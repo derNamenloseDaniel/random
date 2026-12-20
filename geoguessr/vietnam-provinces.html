@@ -188,6 +188,11 @@ const cmp = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) re
 // Best match per province: exact > a word starts with it > contains; ties by field, then south→north.
 function find(raw) {
   const fq = fold(raw).trim().replace(/\s+/g, " "), sq = squash(fq);
+  // A typed phone number ("0286 251 0916", "+84 28 6251 0916") matches the area code it starts with.
+  // Hà Nội (024) and HCM (028) have 3-digit codes, so "0286…" belongs to 028.
+  const isNumber = /^\+?[\d\s().\-]+$/.test(raw.trim());
+  let digits = raw.replace(/\D/g, "");
+  if (/^\+?84/.test(raw.trim()) && digits.length > 4) digits = "0" + digits.slice(2);
   if (!sq) return [];
   const hits = [];
   DATA.forEach((p, order) => {
@@ -196,6 +201,8 @@ function find(raw) {
       let i = fl.f.indexOf(fq), needle = fq, score;
       if (i >= 0) score = fl.f === fq ? 0 : (i === 0 || /[\s(–-]/.test(fl.f[i - 1])) ? 1 : 2;
       else if (sq.length > 1 && fl.s.includes(sq)) { score = fl.s.startsWith(sq) ? 1 : 2; needle = null; } // ignoring spaces: "hochiminh"
+      else if (isNumber && fl.label === "Phone code" && digits.length > 2 &&
+               (digits[0] === "0" ? digits.startsWith(fl.text) : digits.startsWith(fl.text.slice(1)))) { score = 1; needle = fl.f; }
       else continue;
       const cand = { p, fl, needle, rank: [score, FIELD_ORDER.indexOf(fl.label), order] };
       if (!best || cmp(cand.rank, best.rank) < 0) best = cand;
