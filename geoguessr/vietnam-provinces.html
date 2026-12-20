@@ -25,6 +25,40 @@
   .cap { fill: var(--dot); stroke: #fff; stroke-width: 1; cursor: pointer; transition: r .12s; }
   .cap.on { fill: var(--hi); }
   .isl { font-size: 11px; fill: var(--muted); pointer-events: none; }
+  svg.searching .prov { opacity: .35; }
+  svg.searching .prov.match { opacity: 1; fill: #f7e2d7; }
+  svg.searching .prov.on { opacity: 1; fill: var(--hi-soft); }
+  svg.searching .cap { opacity: .3; }
+  svg.searching .cap.match, svg.searching .cap.on { opacity: 1; }
+
+  .search { position: relative; margin: 0 0 20px; }
+  .search input {
+    width: 100%; font: inherit; padding: 9px 34px 9px 12px; border: 1px solid var(--line);
+    border-radius: 8px; background: #fbfaf7; color: var(--ink); outline: none;
+  }
+  .search input:focus { border-color: var(--hi); background: #fff; box-shadow: 0 0 0 3px #d9572b22; }
+  .search button {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none;
+    font-size: 18px; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px 6px; display: none;
+  }
+  .search.has-q button { display: block; }
+  .results {
+    position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px;
+    list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 8px 24px #1d232b1f; max-height: 50vh; overflow-y: auto;
+  }
+  .results[hidden] { display: none; }
+  .results li {
+    display: grid; grid-template-columns: 3.4em 1fr; gap: 1px 10px; align-items: baseline;
+    padding: 7px 8px; border-radius: 6px; cursor: pointer;
+  }
+  .results li.active { background: #f7e2d7; }
+  .results li.none { display: block; color: var(--muted); cursor: default; }
+  .results .ab { font-weight: 700; color: var(--hi); font-size: 13px; }
+  .results .nm { font-weight: 600; }
+  .results .why { grid-column: 2; font-size: 12px; color: var(--muted); }
+  mark { background: #ffe08a; color: inherit; border-radius: 2px; padding: 0 1px; }
+  #info { border-top: 1px solid var(--line); padding-top: 18px; }
 
   aside {
     background: var(--panel); border-left: 1px solid var(--line);
@@ -63,7 +97,13 @@
 </div>
 <aside id="panel" aria-live="polite">
   <p class="eyebrow">Vietnam · 34 provinces &amp; cities</p>
-  <div id="info"><p class="empty">Hover over a province to see its details.</p></div>
+  <div class="search" id="searchbox">
+    <input id="q" type="text" placeholder="Name, abbreviation, capital, phone code…" autocomplete="off" spellcheck="false"
+      aria-label="Search provinces" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+    <button id="clear" type="button" aria-label="Clear search">×</button>
+    <ul class="results" id="results" role="listbox" hidden></ul>
+  </div>
+  <div id="info"><p class="empty">Hover over a province, or search above, to see its details.</p></div>
   <div class="foot">Boundaries after the July 2025 merger. Abbreviations from Joint Circular 13/2025/TTLT-BTP-BNG-TANDTC. Each phone area code belongs to a pre-merger province, shown next to it.</div>
 </aside>
 
@@ -112,10 +152,114 @@ function show(id) {
       <dt>Formed from</dt><dd>${p.formed.length > 1 ? p.formed.map(esc).join(", ") : "Unchanged in the 2025 merger"}</dd>
     </dl>`;
 }
-document.getElementById("map").addEventListener("mouseover", e => {
+const svg = document.getElementById("map");
+svg.addEventListener("mouseover", e => {
   const id = e.target.dataset && e.target.dataset.id;
   if (id) show(id);
 });
+
+/* ---------- search: accent- and case-insensitive ---------- */
+// Strip diacritics (ă â ê ô ơ ư + tone marks) and map đ→d, so "Da Nang" matches "Đà Nẵng".
+// Each Vietnamese letter (in NFC) becomes exactly one base letter, so string positions are kept
+// and the match can be marked in the original text.
+const fold = s => s.normalize("NFC").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+const squash = s => s.replace(/[\s\-–.·]+/g, "");
+const q = document.getElementById("q"), box = document.getElementById("searchbox"), list = document.getElementById("results");
+
+// Searchable details: abbreviation, full name, capital, phone codes, and the former provinces it was formed from.
+const FIELD_ORDER = ["Abbreviation", "Name", "Capital", "Phone code", "Formed from"];
+for (const p of DATA) {
+  p.fields = [
+    ["Abbreviation", p.id], ["Name", p.name], ["Capital", p.capital],
+    ...p.phones.map(x => ["Phone code", x.code]),
+    ...(p.formed.length > 1 ? p.formed.map(f => ["Formed from", f]) : []),
+  ].map(([label, text]) => ({ label, text, f: fold(text), s: squash(fold(text)) }));
+}
+
+function mark(text, folded, needle) {
+  const i = needle ? folded.indexOf(needle) : -1;
+  if (i < 0 || folded.length !== text.length) return esc(text);
+  return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + needle.length)) + "</mark>" + esc(text.slice(i + needle.length));
+}
+
+const cmp = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+
+// Best match per province: exact > a word starts with it > contains; ties by field, then south→north.
+function find(raw) {
+  const fq = fold(raw).trim().replace(/\s+/g, " "), sq = squash(fq);
+  if (!sq) return [];
+  const hits = [];
+  DATA.forEach((p, order) => {
+    let best = null;
+    for (const fl of p.fields) {
+      let i = fl.f.indexOf(fq), needle = fq, score;
+      if (i >= 0) score = fl.f === fq ? 0 : (i === 0 || /[\s(–-]/.test(fl.f[i - 1])) ? 1 : 2;
+      else if (sq.length > 1 && fl.s.includes(sq)) { score = fl.s.startsWith(sq) ? 1 : 2; needle = null; } // ignoring spaces: "hochiminh"
+      else continue;
+      const cand = { p, fl, needle, rank: [score, FIELD_ORDER.indexOf(fl.label), order] };
+      if (!best || cmp(cand.rank, best.rank) < 0) best = cand;
+    }
+    if (best) hits.push(best);
+  });
+  return hits.sort((a, b) => cmp(a.rank, b.rank));
+}
+
+let hits = [], active = -1;
+function render() {
+  const raw = q.value;
+  box.classList.toggle("has-q", raw.trim().length > 0);
+  hits = find(raw);
+  for (const { path, c } of Object.values(els)) { path.classList.remove("match"); c.classList.remove("match"); }
+  svg.classList.toggle("searching", hits.length > 0);
+  for (const h of hits) { els[h.p.id].path.classList.add("match"); els[h.p.id].c.classList.add("match"); }
+  if (!raw.trim()) { close(); return; }
+  list.innerHTML = hits.length ? hits.map((h, k) => {
+    const name = h.fl.label === "Name" ? mark(h.p.name, h.fl.f, h.needle) : esc(h.p.name);
+    const ab = h.fl.label === "Abbreviation" ? mark(h.p.id, h.fl.f, h.needle) : esc(h.p.id);
+    const why = h.fl.label === "Name" || h.fl.label === "Abbreviation" ? ""
+      : `<span class="why">${h.fl.label}: ${mark(h.fl.text, h.fl.f, h.needle)}</span>`;
+    return `<li role="option" id="opt${k}" data-k="${k}"><span class="ab">${ab}</span><span class="nm">${name}</span>${why}</li>`;
+  }).join("") : `<li class="none">No matches</li>`;
+  open(); setActive(hits.length ? 0 : -1);
+}
+function setActive(k) {
+  active = k;
+  [...list.children].forEach((li, i) => li.classList.toggle("active", i === k));
+  if (k >= 0 && hits[k]) {
+    q.setAttribute("aria-activedescendant", "opt" + k);
+    list.children[k].scrollIntoView({ block: "nearest" });
+    show(hits[k].p.id); // preview on the map and in the panel
+  }
+}
+function choose(k) {
+  if (!hits[k]) return;
+  show(hits[k].p.id);
+  q.value = hits[k].p.name; box.classList.add("has-q");
+  svg.classList.remove("searching");
+  close();
+}
+function open() { list.hidden = false; q.setAttribute("aria-expanded", "true"); }
+function close() { list.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); }
+
+q.addEventListener("input", render);
+q.addEventListener("focus", () => { if (q.value.trim() && list.hidden) render(); });
+q.addEventListener("blur", () => { close(); svg.classList.remove("searching"); });
+q.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    if (list.hidden) { render(); return; }
+    if (hits.length) setActive((active + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length);
+  } else if (e.key === "Enter") {
+    e.preventDefault(); if (!list.hidden) choose(active);
+  } else if (e.key === "Escape") {
+    if (!list.hidden) { close(); svg.classList.remove("searching"); } else { q.value = ""; box.classList.remove("has-q"); }
+  }
+});
+list.addEventListener("mousedown", e => e.preventDefault()); // keep focus in the input while clicking
+list.addEventListener("mousemove", e => { const li = e.target.closest("li[data-k]"); if (li && +li.dataset.k !== active) setActive(+li.dataset.k); });
+list.addEventListener("click", e => { const li = e.target.closest("li[data-k]"); if (li) choose(+li.dataset.k); });
+document.getElementById("clear").addEventListener("click", () => { q.value = ""; render(); q.focus(); });
 </script>
 </body>
 </html>
