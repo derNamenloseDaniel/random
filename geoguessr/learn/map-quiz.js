@@ -7,7 +7,6 @@ document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${C.title}</h1></div>
   <div class="seg" role="group" aria-label="Digits to learn"><button id="m2" title="The first two digits: big regions (2)">2-digit</button><button id="m3" title="Three digits: finer regions. Same colour means same first two digits (3)">3-digit</button></div>
-  <div class="seg" role="group" aria-label="Map style"><button id="vCode" title="Regions in colour (R)">Code map</button><button id="vRoad" title="Roads, rivers, cities and borders, like the map in the game (R)">Road map</button></div>
   <select id="set" aria-label="What to practise"></select>
   <button class="btn main" id="go">Start learning</button>
 </header>
@@ -16,7 +15,8 @@ document.body.innerHTML = `
     <svg id="map" role="group" aria-label="Map of ${C.country}'s phone code regions"><g id="view"></g></svg>
     <div id="side-r"><div id="hud" hidden></div><div id="insets"></div></div>
     <div id="lens" aria-hidden="true" hidden><b></b></div>
-    <button class="btn" id="blind" hidden>Hide borders</button>
+    <div id="style"${GEO ? "" : " hidden"}><button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button>
+      <button id="blind" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H22L17 15 0 20Z" fill="#8fc7ee"/><path d="M22 0H40V24L17 15Z" fill="#f2b56b"/><path d="M0 20 17 15 24 40H0Z" fill="#9fd48c"/><path d="M17 15 40 24V40H24Z" fill="#c79be0"/><path d="M0 20 17 15 22 0M17 15 40 24M17 15 24 40" fill="none" stroke="#5a2ca0" stroke-width="2"/></svg><span></span></button></div>
     <p id="tip" hidden></p>
     <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole country" title="Show whole country (0)">⤢</button></div>
   </div>
@@ -103,7 +103,7 @@ function openLens() {
   const bw = (q[2] - q[0]) * 1.3, bh = (q[3] - q[1]) * 1.3, ar = Math.max(.75, Math.min(1.45, bw / bh)), vw = Math.max(bw, bh * ar), vh = vw / ar;
   // where it covers least: never the region itself; close-ups, quiz box and other regions only if nothing else is free; smaller if it does not fit
   const g = 16, cy = src && !pinned && !ask ? curY : (r[1] + r[3]) / 2, cx = (r[0] + r[2]) / 2, N = panes[0].root.getScreenCTM(), land = Object.values(REG[mode]).flatMap(v => v.l.map(([x, y]) => [x * N.a + N.e, y * N.d + N.f]));
-  const ins = [...document.querySelectorAll(".insetbox,#hud:not([hidden]),#zoom")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
+  const ins = [...document.querySelectorAll(".insetbox,#hud:not([hidden]),#zoom,#style")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
   let best = null, w, h; for (const max of narrow() ? [180, 140] : [330, 270, 210]) {
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); const W = w + 4, H = h + 4, over = (x, y, o) => Math.max(0, Math.min(x + W, o[2]) - Math.max(x, o[0])) * Math.max(0, Math.min(y + H, o[3]) - Math.max(y, o[1]));
     best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g].entries()) {
@@ -253,7 +253,8 @@ const narrow = () => innerWidth <= 820;
 function fitted(b = D.fit, max = 14) { // the view that shows box b in the free part of the stage
   const w = map.clientWidth, h = map.clientHeight, free = narrow() ? w : w - $("#side-r").offsetWidth - 20, pad = 22;
   const s = Math.min((free - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
-  return {s, x:(free - (b[0] + b[2]) * s) / 2, y:(h - (b[1] + b[3]) * s) / 2};
+  let x = (free - (b[0] + b[2]) * s) / 2; if (!narrow() && b === D.fit) x = Math.max(x, Math.min((innerWidth < 1250 ? 122 : 212) - b[0] * s, free - b[2] * s)); // keep clear of the map switch
+  return {s, x, y:(h - (b[1] + b[3]) * s) / 2};
 }
 function fit(b, quick) { moveTo(fitted(b), quick); }
 const coast = Object.values(D.r2).flatMap(r => r.d.split("M").filter(Boolean).map(d => d.match(/[\d.-]+,[\d.-]+/g).map(v => v.split(",").map(Number))).filter(v => { const s = i => Math.max(...v.map(q => q[i])) - Math.min(...v.map(q => q[i])); return s(0) * s(1) > 60; }).flat()) // without small islands
@@ -487,10 +488,10 @@ function stop() { Q = null; idle(); shown = null; show(null); chips(); fit(); }
 $("#go").onclick = () => live() ? stop() : begin();
 
 /* ---- switches ---- */
-function looks() { // which map style, and whether borders are visible on the road map
+function looks() { // which map style, and whether the phone code areas are visible on the road map
   recolour();
-  document.body.classList.toggle("road", road); document.body.classList.toggle("blind", road && (live() || blind)); $("#vRoad").setAttribute("aria-pressed", road); $("#vCode").setAttribute("aria-pressed", !road);
-  $("#blind").hidden = !road || live(); $("#blind").textContent = blind ? "Show borders" : "Hide borders"; $("#blind").setAttribute("aria-pressed", blind);
+  document.body.classList.toggle("road", road); document.body.classList.toggle("blind", road && (live() || blind)); $("#vMap span").textContent = road ? "Code map" : "Road map"; // like Google Maps: the tile shows the other map
+  $("#blind").hidden = !road || live(); $("#blind span").textContent = blind ? "Show phone code areas" : "Hide phone code areas"; $("#blind").classList.toggle("on", !blind);
 }
 function setRoad(v) { road = v && !!GEO; store.set("road", road); looks(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; }
 function scale() { // legend of the shades, 3-digit only
@@ -502,7 +503,11 @@ function setMode(m) {
   fillSets(); scale(); draw(); show(null); chips(); if (on) begin();
 }
 $("#m2").onclick = () => setMode(2); $("#m3").onclick = () => setMode(3); if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);
-$("#vCode").onclick = () => setRoad(false); $("#vRoad").onclick = () => setRoad(true);
+$("#vMap").onclick = () => setRoad(!road);
+if (GEO) { // small previews of both maps
+  const [x, y, w, h] = D.insets[0].b, vb = [x - w * .5, y - h * .5, w * 2, h * 2].join(" "), a = $(".t-code"), r = $(".t-road"); a.setAttribute("viewBox", vb); r.setAttribute("viewBox", vb);
+  for (const k in D.r2) { const f = FAM[k]; el("path", {d:D.r2[k].d, fill:`hsl(${f.h} ${f.s}% 70%)`}, a); } base(r);
+}
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
 dark.addEventListener("change", recolour);
 document.body.classList.toggle("nomark", !opt.mark);
