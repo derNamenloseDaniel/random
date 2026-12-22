@@ -274,7 +274,7 @@ const small = k => roads ? Math.max(I[k].b[2] - I[k].b[0], I[k].b[3] - I[k].b[1]
 
 /* ---- road filter: the matches of all layers are drawn on top of the faded map. A match is named by its full id, because it can belong to another layer ---- */
 let filt = null, fhov = null, kept = ""; // filt: {list: full ids, box, ways: path of each one}, fhov: the match that is pointed at, kept: text of the filter while a quiz runs
-const as = (f, fn) => { const a = [cur, I, L]; cur = kindOf(f); I = D.layers[cur].items; L = C.layers.find(l => l.id === cur); try { return fn(keyOf(f)); } finally { [cur, I, L] = a; } }; // does something with an item as if its layer was open
+const as = (f, fn) => { const a = [cur, I, L]; cur = kindOf(f); I = D.layers[cur].items; L = C.layers.find(l => l.id === cur) || L; try { return fn(keyOf(f)); } finally { [cur, I, L] = a; } }; // does something with an item as if its layer was open
 const SIGN = ["is", "us", "zan", "zar"], number = f => as(f, k => fold(digits(k)));
 function readFilter(t) { // "N1, R56x" -> [{raw, sign, num}]. null: this is not a list of roads but a name, []: only the letter is there so far
   const q = fold(t).trim(), out = []; let i = 0; if (!q) return null; if (/^(interstate|is|i|u\.? ?s\.?|n|r|route|highway|hwy)[\s.-]*$/.test(q)) return [];
