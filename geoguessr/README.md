@@ -20,6 +20,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/geo/<key>.js` | What each border follows, plus the road map (roads, rivers, cities) |
 | `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
 | `learn/img/<key>/` | Pictures of road signs |
+| `notes/` | Own notes (German): short rules to learn first, explanation and source below |
 | `learn/tools/` | Python scripts that made the files above (shapely, scipy) |
 
 ## Add a map with `quiz.js`

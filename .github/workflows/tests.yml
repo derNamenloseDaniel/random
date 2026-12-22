@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths: ["geoguessr/**", "tests/**", ".github/workflows/tests.yml"]
+    paths: ["geoguessr/**", "!geoguessr/notes/**", "tests/**", ".github/workflows/tests.yml"]
   pull_request:
   workflow_dispatch:
     inputs:
