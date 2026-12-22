@@ -44,7 +44,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     const heads = await p.evaluate(() => Object.keys(FAM).filter(k => FAM[k].k).map(k => Object.keys(D.r3).find(q => fam(q) === k)));
     for (const k of await p.evaluate(() => Object.keys(C.hints))) { const fam1 = heads.includes(k); if (road && !fam1) continue; await p.evaluate((k, o) => { openF = o; pinned = k; show(null); show(k); }, k, fam1); await z(20);
       if (fam1) { const m = await p.evaluate(() => missing("#fk")); if (m.length) gone.push(k + " family " + m); note(await p.evaluate(() => plain("#fk p")), k); await all("#fk", k + " family", bad); } await p.evaluate(k => { pinned = k; show(k); }, k); await z(20); note(await p.evaluate(() => plain("#info .hook")), k); { const m = await p.evaluate(() => missing("#info .hook")); if (m.length) gone.push(k + " " + m); } await all("#info .hook", k, bad); }
-    if (W === "argentina" && !road) { await p.evaluate(() => { openF = false; pinned = "345"; show(null); show("345"); }); await z(60); ok(await p.evaluate(() => !/34[1246789]/.test(document.querySelector("#info .hook").textContent) && !document.querySelector("#fk").open), `${n}: 345 talks about 345 only, the family is closed`); await p.screenshot({ path: `${out}/ref_${w}_345.png` }); }
+    if (W === "argentina" && !road) { await p.evaluate(() => { pinned = "345"; show(null); show("345"); }); await z(60); ok(await p.evaluate(() => !/34[1246789]/.test(document.querySelector("#info .hook").textContent)), `${n}: 345 talks about 345 only`); await p.screenshot({ path: `${out}/ref_${w}_345.png` }); }
     ok(!gone.length, `${n}: every town the 3-digit explanations name is on the map ${JSON.stringify(gone)}`);
     ok(!bad.length && done > 10, `${n}: ${done} references in the 3-digit explanations light up ${JSON.stringify(bad.slice(0, 12))}`); await p.evaluate(() => { pinned = null; show(null); });
     if (!road) { // the lesson
@@ -55,6 +55,11 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
       ok(!gone.length, `${n}: every town the lesson names is on the map ${JSON.stringify(gone)}`); ok(!bad.length && done > 10, `${n}: ${done} references in the lesson light up ${JSON.stringify(bad.slice(0, 12))}`); await p.click("#tx"); await z(100);
       // after a miss in the quiz the sentence about the code works too
       await p.evaluate(() => { setMode(3); begin(); const k = Object.keys(D.r3).find(k => tipFor(k)); Q.key = k; Q.code = byKey[3][k][0]; answer(Object.keys(D.r3).find(x => x !== k)); }); await z(450); bad.length = 0; done = 0; await all("#msg", "quiz", bad); ok(done > 0 && !bad.length, `${n}: ${done} references after a miss in the quiz ${JSON.stringify(bad)}`);
+    }
+    if (W === "argentina" && !road) { // the family section: open at first, and it stays the way it was left
+      await p.reload(); await z(300); await p.evaluate(() => { localStorage.clear(); }); await p.reload(); await z(300); await p.evaluate(() => setMode(3)); // from here on without the helpers above
+      const see = () => p.evaluate(() => { pinned = "345"; show(null); show("345"); return document.querySelector("#fk").open; }), a = await see(); await p.evaluate(() => document.querySelector("#fk summary").click()); await z(60); const c = await see(); await p.reload(); await z(300); await p.evaluate(() => setMode(3)); const d = await see(); await p.evaluate(() => document.querySelector("#fk summary").click()); await z(60);
+      ok(a && !c && !d && await see(), `${n}: family section open at first, closing it is remembered ${[a, c, d]}`); await p.evaluate(() => { pinned = null; show(null); fit(undefined, true); });
     }
     console.log(`     ${n}: names that are no reference: ${Object.entries(words).map(([k, v]) => `${k} (${[...new Set(v)].slice(0, 3)})`).join(", ") || "none"}`);
     ok(!words["["] && !words["]"], `${n}: no brackets left in the texts`); ok(!er.length, `${n}: no errors ${er.slice(0, 2)}`); await c.close();

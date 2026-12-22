@@ -139,7 +139,7 @@ const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.
 const live = () => Q && !Q.over;
 
 const tipFor = k => C.hints?.[k] || ""; // one hint about this code only
-let openF = false; // the explanation of the whole family in the panel
+let openF = store.get("family", true); // the explanation of the whole family in the panel: open until it is closed by hand
 const told3 = k => tipFor(k) + (openF && fam(k) !== k ? " " + (FAM[fam(k)].k || "") : ""); // all that is written in the panel right now
 const townOf = {}; for (const k in D.r3) for (const c of byKey[3][k]) townOf[D.towns[c].slice(1, 3)] = k; // place -> 3-digit area
 function labelSet() { // which codes may be written on the map right now
@@ -377,7 +377,7 @@ function show(k) {
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }
   $("#x").onclick = () => { pinned = null; src = null; $("#find").value = $("#found").textContent = ""; show(null); };
   if ($("#drill")) $("#drill").onclick = () => { const f = fam(k); setMode(3); fillSets(f); begin(); };
-  if ($("#fk")) $("#fk").ontoggle = e => { if (openF !== e.target.open) { openF = e.target.open; paint(); } };
+  if ($("#fk")) $("#fk").ontoggle = e => { if (openF !== e.target.open) { openF = e.target.open; store.set("family", openF); paint(); } };
   if ($("#bd")) $("#bd").ontoggle = e => { openB = e.target.open; };
   box.querySelectorAll("[data-b]").forEach(e => e.onclick = () => { const b = +e.dataset.b; openGuide(b, bs, k); });
 }
