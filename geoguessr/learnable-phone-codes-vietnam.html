@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Phone Codes Vietnam</title>
+<meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without code borders and a timed click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=1">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/data/vietnam-phone.js?v=1"></script>
+<script src="learn/geo/vietnam-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"vietnam-phone", id:"vncodes", country:"Vietnam", title:"Learnable Phone Codes Vietnam", placeholder:"e.g. 0236 3821 234 or Da Nang",
+  intro:`<p>Landline codes start with <b>02</b>. The digit after that tells you the part of the country, the next one the province. Hanoi (024) and Ho Chi Minh City (028) stop after two digits.</p>
+    <p>Skip a leading <b>0</b> or <b>+84</b>. Numbers starting with <b>03, 05, 07, 08</b> or <b>09</b> are mobile numbers and say nothing about the place.</p>
+    <p class="small soft">The codes still belong to the 63 old provinces, although Vietnam merged them into 34 in July 2025.</p>`,
+  families:{
+    20:{h:176,s:52,n:"Far north-east",k:"20 is top right: from Cao Bằng (206) and Lạng Sơn (205) on the Chinese border down to Hạ Long Bay (203)."},
+    21:{h:28,s:82,n:"North-west mountains",k:"21 is top left: Lào Cai with Sa Pa (214), Điện Biên (215) and Hà Giang (219), down to the hills west of Hanoi."},
+    22:{h:62,s:58,n:"Red River Delta",k:"22 lies around Hanoi down to the sea. The port city Hải Phòng is 225."},
+    23:{h:214,s:72,n:"North-central coast",k:"Two runs down the coast. 237, 238, 239 in the north: Thanh Hóa, Nghệ An, Hà Tĩnh. Below them 232, 233, 234 to Huế, then Đà Nẵng (236) and Quảng Nam (235)."},
+    24:{h:2,s:78,n:"Hanoi",k:"One of the two giant cities with a short code. 4 comes before 8, north comes before south."},
+    25:{h:322,s:62,n:"South-central coast",k:"255 to 259 run down the coast in order: Quảng Ngãi, Quy Nhơn, Tuy Hòa, Nha Trang, Phan Rang. 251, 252 and 254 follow near Saigon."},
+    26:{h:104,s:48,n:"Central Highlands",k:"26 is the inland highlands: Kon Tum (260), Đắk Lắk (262), Đà Lạt (263)."},
+    27:{h:256,s:62,n:"Around Saigon and northern Mekong",k:"27 wraps around Saigon: Bình Dương and Tây Ninh, then into the Mekong Delta."},
+    28:{h:346,s:76,n:"Ho Chi Minh City",k:"The other short code. 028 is Saigon, the big city in the south."},
+    29:{h:150,s:48,n:"Southern tip",k:"The highest number sits at the very bottom: Cần Thơ (292) down to Cà Mau (290)."}
+  },
+  borders:{ // memory hooks for the 2-digit borders
+    "20|21":"Hà Giang at the very top and Việt Trì are 21. Cao Bằng, Tuyên Quang and Thái Nguyên are 20.",
+    "20|22":"The flat delta is 22, the hills and Hạ Long Bay are 20. On the coast the code changes right behind Hải Phòng.",
+    "20|24":"Straight north of Hanoi, Thái Nguyên province starts the 20.",
+    "21|22":"Hòa Bình in the hills is 21, the flat land from Phủ Lý to Ninh Bình is 22.",
+    "21|23":"Thanh Hóa is 23. The mountains behind it, Hòa Bình and Sơn La, are 21.",
+    "21|24":"West and north-west of Hanoi: Hòa Bình, Việt Trì and Vĩnh Yên are 21.",
+    "22|23":"Tam Điệp in Ninh Bình is the last 22, Bỉm Sơn in Thanh Hóa the first 23.",
+    "22|24":"Bắc Ninh starts right at Hanoi's edge: Từ Sơn is already 22.",
+    "23|25":"On the coast between Tam Kỳ (23) and Quảng Ngãi (25).",
+    "23|26":"In the mountains between Quảng Nam and Kon Tum, with hardly any towns nearby.",
+    "25|26":"Coast against highlands. When a road climbs inland from the coast, 25 turns into 26.",
+    "25|27":"Two neighbours of Saigon: Biên Hòa is 25, Thủ Dầu Một is 27.",
+    "25|28":"East of Saigon, Biên Hòa and Vũng Tàu are 25.",
+    "26|27":"Đắk Nông in the highlands is 26, Bình Phước below it is 27.",
+    "27|28":"Saigon is 28. Its neighbours Thủ Dầu Một, Tân An and Tây Ninh are 27.",
+    "27|29":"Think of the Mekong: Cao Lãnh and Vĩnh Long are 27, Long Xuyên and Cần Thơ are 29. Trà Vinh on the coast is 29 too."
+  },
+  top:{label:"Main cities", codes:["24", "28", "225", "236", "292", "234", "258", "263", "254", "238", "251", "203"]},
+  formats(c, rnd) { let s = "3"; while (s.length < (c.length === 2 ? 8 : 7)) s += rnd(0, 9); const a = s.slice(0, -4), b = s.slice(-4), x = s.slice(0, -3), y = s.slice(-3); return [`0{} ${a} ${b}`, `(0{}) ${a} ${b}`, `0{}.${x}.${y}`, `0{}-${s}`, `ĐT: 0{} ${x} ${y}`, `+84 {} ${a} ${b}`]; },
+  parse(t) { let d = t.replace(/\D/g, ""); if (/^\s*(\+|00)\s*84/.test(t)) d = d.replace(/^(00)?84/, ""); return d.replace(/^0/, ""); },
+  noCode(d) { return /^[35789]/.test(d) ? "That is a mobile number. It does not belong to a region." : "No area code starts like this. Signs from before 2017 can show older codes."; },
+  links:[
+    ["https://www.geoguessr.com/maps/6824efee8646292930db9807", "Area Codes (World – ALM)", "Real phone numbers on signs; 10 of its locations are in Vietnam."],
+    ["https://www.geoguessr.com/maps/68fa9c8b683fad7cd50084cf", "Plonk It Vietnam", "Practises the regional clues of the Plonk It guide."],
+    ["https://www.geoguessr.com/maps/685f296859482938d5b066f0", "A Balanced Vietnam", "The whole country. Good for using the codes in a normal game."],
+    ["https://www.geoguessr.com/maps/68625861476fc8d0684af786", "Vietnamese licence plate and truck codes", "The other number clue in Vietnam."],
+    ["https://www.plonkit.net/vietnam", "Plonk It guide to Vietnam", "All other clues for the country."],
+    ["vietnam-provinces.html", "Vietnam provinces map", "Look up today's 34 provinces, their capitals and which old provinces they were made from."]
+  ],
+  about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
+};
+</script>
+<script src="learn/map-quiz.js?v=1"></script>
+</body>
+</html>

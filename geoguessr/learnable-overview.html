@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable maps for GeoGuessr</title>
+<meta name="description" content="All learnable maps in one place, sorted by what they teach. Learn phone codes of Argentina and Vietnam by clicking on a map and see your progress.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/overview.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>Learnable maps</h1>
+  <p>Learn the clues that tell you where you are in GeoGuessr, one click at a time.</p>
+  <div class="search">
+    <label for="q">Search a code, city or country</label>
+    <input id="q" type="search" autocomplete="off" placeholder="0351, +84 236 or Nha Trang" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <ul id="hits" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+</header>
+<main>
+  <section id="today" aria-label="Your next step"></section>
+  <nav id="cats" aria-label="Categories" hidden></nav>
+  <div id="sections"><noscript>This page needs JavaScript.</noscript></div>
+  <section id="refs"></section>
+  <footer class="small soft"><p>Progress is saved in this browser only. <button class="link" id="reset">Delete my progress</button></p></footer>
+</main>
+<script src="learn/catalog.js?v=1"></script>
+<script src="learn/overview.js?v=1"></script>
+</body>
+</html>

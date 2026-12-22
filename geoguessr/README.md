@@ -1,0 +1,37 @@
+# GeoGuessr learning maps
+
+Static pages without a build step. They also work when opened straight from disk.
+
+| File | What it is |
+| --- | --- |
+| `learnable-overview.html` | Start page: search, reviews due, all maps by category |
+| `learnable-phone-codes-*.html` | One learnable map per country. Only texts and number formats |
+| `vietnam-provinces.html` | Stand-alone reference map |
+| `learn/catalog.js` | The list of categories, maps and reference pages shown on the overview |
+| `learn/map-quiz.js`, `.css` | Shared map: study view, border guide, road map, quiz, progress |
+| `learn/overview.js`, `.css` | The overview |
+| `learn/theme.css` | Colours and buttons for all pages, light and dark |
+| `learn/data/<key>.js` | Region outlines, codes and towns |
+| `learn/geo/<key>.js` | What each border follows, plus the road map (roads, rivers, cities) |
+| `learn/index/<key>.js` | Small file for the overview: silhouette and searchable codes |
+| `learn/tools/` | Python scripts that made the files above (shapely, scipy) |
+
+## Add a country to "Phone codes"
+
+1. Create `data/`, `geo/` and `index/` files with the same shape as the existing ones.
+2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (colour, name, memory hook), number formats, links. `id` is the prefix of the saved progress and must never change later.
+3. Add an entry to `maps` in `learn/catalog.js`.
+
+The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, simplify with mapshaper (`s2.json`, `s3.json`), `argentina_3_data.py`, `geography.py`. For Vietnam: `vietnam_phone.py`, `geography.py`.
+
+## Add a new category
+
+Add it to `categories` in `learn/catalog.js` and give at least one map that `cat`. The category bar appears from two categories on, the continent filter from nine maps on. A map with another kind of quiz can have its own page. To show progress on the overview it saves `<store>.levels` (code → 0 to 5, learned from 3) and `<store>.seen` (code → time) in localStorage.
+
+After changing a shared file, raise `?v=` in the pages so browsers load the new version.
+
+## Sources
+
+- Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Code borders are estimated from about 2,900 towns.
+- Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.
+- Road map: roads and Vietnamese towns © OpenStreetMap contributors (ODbL), rivers, lakes and countries from Natural Earth.
