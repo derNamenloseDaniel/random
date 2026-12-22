@@ -71,12 +71,13 @@ if (C.lesson) (() => {
     box.querySelectorAll("[data-row]").forEach(e => { const on = v => { if (lesson.test) return; const k = e.dataset.row; if (s.first) box.querySelectorAll("#tmap [data-d]").forEach(p => p.classList.toggle("off", v && p.dataset.d !== k)); else point(v ? k : null); }; e.onpointerenter = e.onfocus = () => on(true); e.onpointerleave = e.onblur = () => on(false); });
     if (s.first) $("#tmap").onclick = e => tap(e.target.closest("[data-d]")?.dataset.d);
     box.querySelectorAll("details").forEach(d => d.ontoggle = () => { if (lesson) place(); });
-    if (last()) store.set("taught", 1); store.set("step", last() ? 0 : [i, sub, zone]);
+    if (last()) store.set("taught", 1); store.set("step", i);
     place(); $("#tt").focus({preventScroll:true});
   }
-  /* the step is saved on every slide, so it survives closing the lesson, the tab or the browser; after the last slide it starts again */
-  const saved = () => { const [n, m, z] = [].concat(store.get("step", 0)); return S[n] && n < S.length - 1 ? [n, S[n].trail && S[n].trail[m] ? m : 0, z] : [0, 0]; };
-  function button() { const [n] = saved(), e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (n) e.insertAdjacentHTML("beforeend", `<small>(step ${n + 1})</small>`); }
+  /* the chapter is remembered, also when the tab is closed: basics (nothing on the button), 2 digits, 3 digits and beyond. The lesson then starts at its first slide */
+  const two = S.findIndex(s => s.keys), three = S.findIndex(s => s.zones);
+  const chapter = () => { const n = +[].concat(store.get("step", 0))[0] || 0; return n >= three ? [three, "3-digits"] : n >= two ? [two, "2-digits"] : [0, ""]; };
+  function button() { const [, t] = chapter(), e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${t})</small>`); }
   const next = () => S[i].trail && sub < S[i].trail.length - 1 ? slide(i, sub + 1) : last() || slide(i + 1), prev = () => sub ? slide(i, sub - 1) : i && slide(i - 1, S[i - 1].trail ? S[i - 1].trail.length - 1 : 0);
 
   /* ---- short exercise: click where the number is from; a missed one comes back ---- */
@@ -117,11 +118,11 @@ if (C.lesson) (() => {
     if (Q) stop(); if (guide) endGuide(); before = {mode, road, blind}; hideTip(); show(null);
     lesson = {labels:[], on:[], near:[], towns:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? (b => [b[0], b[1], b[2], b[3]])(boxOf(lesson.fit)) : undefined, quick),
       click(k, e, p) { const t = lesson.test; if (!t) return point(free1(k, e)); // a tap highlights on phones
-        const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit) tap(t.key); else if (k && !e.target.classList.contains("dim")) tap(k); },
+        const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit && (t.reveal || closer(t.key, k, e, p))) tap(t.key); else if (k && !e.target.classList.contains("dim")) tap(k); },
       hov:null, lit, over(k, e) { point(free1(k, e)); },
       key(e, k) { if (k === "escape") close(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); },
       resize() { place(); if (!mid(S[i])) lesson.refit(true); }};
-    document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; box.classList.add("in"); const [n, m, z] = saved(); if (z) zone = z; slide(n, m); // goes on where it was left
+    document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; box.classList.add("in"); zone = null; slide(chapter()[0]);
   }
   function close() {
     clearTimeout(timer); point(null); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));

@@ -317,13 +317,18 @@ addEventListener("pointermove", e => {
 });
 for (const n of ["pointerup", "pointercancel"]) addEventListener(n, e => { ptr.delete(e.pointerId); map.classList.remove("drag"); });
 // the asked region may be only a few pixels wide: a click right next to it counts
+// a click beside a small region counts for it, but not if it is closer to the middle of the region that was really hit
+function closer(key, k, e, p) { const m = p.root.getScreenCTM(), d = q => Math.min(...REG[mode][q].l.map(([x, y]) => Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)))); return !k || k === key || !REG[mode][k] || d(key) < d(k); }
 function near(e, p) {
   const m = p.root.getScreenCTM(); return REG[mode][Q.key].l.some(([x, y, r], i) => (Q.reveal && !i ? r * p.s < 16 : r * p.s < 7) && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < (Q.reveal && !i ? 26 : 10));
 }
 for (const p of panes) {
+  let down = null; p.svg.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; }, true);
   p.svg.addEventListener("click", e => {
-    if (p.svg === map && dragged) return; const k = e.target.dataset?.k; if (lesson) return lesson.click(k, e, p);
-    if (live()) { if (again2(e)) return; const a = near(e, p) ? Q.key : k; if (a && (a === Q.key || !e.target.classList.contains("dim"))) answer(a); return; }
+    if (p.svg === map && dragged) return;
+    if (e.pointerType === "touch" && down) { const [clientX, clientY] = down, o = document.elementFromPoint(clientX, clientY); e = {clientX, clientY, target:o && p.svg.contains(o) ? o : e.target, detail:e.detail, pointerType:"touch"}; } // phones move a tap a few pixels towards a neighbour: take the real place
+    const k = e.target.dataset?.k; if (lesson) return lesson.click(k, e, p);
+    if (live()) { if (again2(e)) return; const a = near(e, p) && (Q.reveal || closer(Q.key, k, e, p)) ? Q.key : k; if (a && (a === Q.key || !e.target.classList.contains("dim"))) answer(a); return; }
     if (guide) endGuide(); pinned = k && k !== pinned ? k : null; src = p; curY = e.clientY; if (e.pointerType === "touch") hov = null; show(pinned); paint();
   });
   p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k; if (e.pointerType === "touch") return; if (lesson) return lesson.over(k, e); clearCls("hot"); if (road && live()) return; if (k) cls(k, "hot"); if (live()) return focus(); hov = k || null; if (!pinned) { src = p; curY = e.clientY; } if (!pinned && !guide && k) show(k); paint(); });
