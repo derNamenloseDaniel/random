@@ -13,7 +13,7 @@ document.body.innerHTML = `
 <main>
   <div id="stage">
     <svg id="map" role="group" aria-label="Map of ${C.country}'s phone code regions"><g id="view"></g></svg>
-    <div id="side-r"><div id="hud" hidden></div><div id="insets"></div></div>
+    <div id="side-r"><div id="hud" hidden></div></div>
     <div id="lens" aria-hidden="true" hidden><b></b></div>
     <div id="style"${GEO ? "" : " hidden"}><button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button>
       <button id="blind" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H22L17 15 0 20Z" fill="#8fc7ee"/><path d="M22 0H40V24L17 15Z" fill="#f2b56b"/><path d="M0 20 17 15 24 40H0Z" fill="#9fd48c"/><path d="M17 15 40 24V40H24Z" fill="#c79be0"/><path d="M0 20 17 15 22 0M17 15 40 24M17 15 24 40" fill="none" stroke="#5a2ca0" stroke-width="2"/></svg><span></span></button></div>
@@ -74,17 +74,10 @@ const dark = matchMedia("(prefers-color-scheme:dark)"), calm = matchMedia("(pref
 const tint = k => { const f = FAM[fam(k)]; return `hsl(${f.h} ${f.s}% ${(depth(k) - (dark.matches ? 6 : 0)).toFixed(1)}%)`; };
 const fillOf = k => live() || window.lesson?.test ? "var(--plain)" : tint(k); // coloured for studying, neutral in the quiz: colours would give the answer away
 
-/* ---- map: the main map and its close-ups are drawn the same way ---- */
+/* ---- map: the main map and the zoom window are drawn the same way ---- */
 const map = $("#map"), view = $("#view");
 let V = {x:0, y:0, s:1};
 const panes = [{svg:map, root:view, get s() { return V.s; }, sees:(x, y) => { const X = x * V.s + V.x, Y = y * V.s + V.y; return X > -20 && Y > -20 && X < map.clientWidth + 20 && Y < map.clientHeight + 20; }}];
-$("#insets").style.setProperty("--n", Math.max(1.35, D.insets.length));
-const room = () => $("#insets").style.setProperty("--room", $("#stage").clientHeight - 358 - 36 * D.insets.length + "px"); room(); // what the quiz box leaves free
-D.insets.forEach(({t, b}) => {
-  const box = document.createElement("div"); box.className = "insetbox"; box.style.setProperty("--ar", b[2] / b[3]); box.innerHTML = `<p>${t}</p>`; $("#insets").append(box);
-  const svg = el("svg", {viewBox:b.join(" "), role:"group", "aria-label":t}, box);
-  panes.push({svg, root:svg, b, get s() { return (svg.clientWidth || 240) / b[2]; }, sees:(x, y) => x > b[0] + b[2] * .02 && x < b[0] + b[2] * .98 && y > b[1] + b[3] * .02 && y < b[1] + b[3] * .98});
-});
 /* zoom window: opens next to the region that is pointed at or open, as long as the region is small on screen */
 const lens = {svg:el("svg", {}, $("#lens")), b:[0, 0, 1, 1], on:false, w:1, get s() { return this.w / this.b[2]; }, sees(x, y) { const b = this.b; return x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]; }};
 lens.root = lens.svg; panes.push(lens);
@@ -102,11 +95,10 @@ function openLens() {
   if (r[2] <= r[0] || r[3] <= r[1] || Math.max(a.right - a.left, a.bottom - a.top) > (narrow() ? 110 : 190)) return false; // out of view, or big enough already
   if (ask && REG[mode][k].l[0][2] * V.s >= 16) return false; // clearly visible on the map
   if (ask) { r[0] -= 34; r[1] -= 34; r[2] += 34; r[3] += 50; } // room for the circle and its code
-  if (p !== panes[0]) { const o = p.svg.parentNode.getBoundingClientRect(); r.splice(0, 4, o.left, o.top, o.right, o.bottom); } // keep a whole close-up free
   const bw = (q[2] - q[0]) * 1.3, bh = (q[3] - q[1]) * 1.3, ar = Math.max(.75, Math.min(1.45, bw / bh)), vw = Math.max(bw, bh * ar), vh = vw / ar;
-  // where it covers least: never the region itself; close-ups, quiz box and other regions only if nothing else is free; smaller if it does not fit
+  // where it covers least: never the region itself; quiz box and other regions only if nothing else is free; smaller if it does not fit
   const g = 16, cy = src && !pinned && !ask ? curY : (r[1] + r[3]) / 2, cx = (r[0] + r[2]) / 2, N = panes[0].root.getScreenCTM(), land = Object.values(REG[mode]).flatMap(v => v.l.map(([x, y]) => [x * N.a + N.e, y * N.d + N.f]));
-  const ins = [...document.querySelectorAll(".insetbox,#hud:not([hidden]),#zoom,#style")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
+  const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
   let best = null, w, h; for (const max of narrow() ? [180, 140] : [330, 270, 210]) {
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); const W = w + 4, H = h + 4, over = (x, y, o) => Math.max(0, Math.min(x + W, o[2]) - Math.max(x, o[0])) * Math.max(0, Math.min(y + H, o[3]) - Math.max(y, o[1]));
     best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g].entries()) {
@@ -135,7 +127,6 @@ function draw() {
       if (mode === 3 && D.r4?.[k]) { e.classList.add("has"); const q = el("g", {class:"subs"}, g); for (const [c, d] of D.r4[k]) el("path", {d, "data-c":c}, q).style.fill = tint(c); el("path", {d:R[k].d, class:"edge"}, q); } } // areas of the 4-digit codes: to look at, not to point at
     if (mode === 3) for (const k in D.r2) el("path", {d:D.r2[k].d, class:"fam"}, p.root);
     el("path", {d:D.prov, class:"prov"}, p.root).toggleAttribute("hidden", !opt.prov);
-    if (p.svg === map) for (const i of D.insets) el("rect", {x:i.b[0], y:i.b[1], width:i.b[2], height:i.b[3], class:"box"}, p.root);
     p.gB = el("g", {}, p.root); p.gL = el("g", {}, p.root); p.gX = el("g", {}, p.root); p.gT = el("g", {}, p.root);
   }
   paint();
@@ -156,6 +147,7 @@ function labelSet() { // which codes may be written on the map right now
 let shields = null;
 const space = s => { const used = []; return Object.assign((x, y, w, h) => { const b = [x * s, y * s - h / 2, x * s + w, y * s + h / 2]; if (used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) return false; used.push(b); return true; }, {used}); };
 const zoomed = s => s / fitted().s; // 1 = the whole country is in view
+const BIG = 1500, near2 = (w, gap) => w > BIG ? Math.min(gap, 30) : gap; // two big cities may stand closer together (La Plata and Buenos Aires)
 const MAIN3 = new Set(Object.values(byKey[3]).map(cs => city(cs[0]))), byRank = GEO ? GEO.base.cities.slice().sort((a, b) => b[3] * (MAIN3.has(b[0]) ? 2 : 1) - a[3] * (MAIN3.has(a[0]) ? 2 : 1)) : [];
 const baseCity = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c[0], c])) : {}, hit = document.createElement("canvas").getContext("2d");
 function partOf(k, x, y) { // which of the separate parts of an area a city is in (number of the label point)
@@ -167,18 +159,19 @@ const MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => { const seen = 
 const isMark = t => MARKS.some(m => m.c[0] === t);
 function marksFor(p, s) { // on the code map: cities to remember that are not too close together, more of them when zoomed in
   const o = []; for (const m of MARKS) { // the first city of every separate part comes before all others
-    const [t, x, y] = m.c; if (p.sees(x, y) && !o.some(q => Math.hypot(q[1] - x, q[2] - y) * s < (m.i && zoomed(s) < 1.5 ? 56 : 40))) o.push([t, x, y, m.k]); } return o;
+    const [t, x, y] = m.c; if (p.sees(x, y) && !o.some(q => Math.hypot(q[1] - x, q[2] - y) * s < near2(m.c[3], m.i && zoomed(s) < 1.5 ? 56 : 40))) o.push([t, x, y, m.k]); } return o;
 }
 /* As little text as possible. 2-digit: province names and one or two anchor cities per area. 3-digit: one main city per area; road numbers and provinces only when zoomed in. */
 function roadLabels(p, s, free, named, anchors) {
-  const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || mode === 3 || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), room = (x, y, W, H) => inside(x, W) && free(x, y, W, H);
+  const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), room = (x, y, W, H) => inside(x, W) && free(x, y, W, H);
   const town = ([t, x, y, w], gap, rows = [0]) => { // rows: heights the name may be written at, next to its dot
-    if (!p.sees(x, y) || named.has(t) || spots.some(q => Math.hypot(q[0] - x, q[1] - y) * s < gap)) return;
+    if (!p.sees(x, y) || named.has(t) || spots.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, gap))) return;
     const f = w > 1500 ? 13.5 : 12.5; let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12; return rows.some(d => { dy = d / s; left = !room(x - 5 / s, y + dy, W, f + 5); return !left || room(x + (5 - W) / s, y + dy, W, f + 5); }); }); if (!n) return; spots.push([x, y]); named.add(t);
     el("circle", {cx:x, cy:y, r:(w > 1500 ? 3.2 : 2.6) / s, class:"b-dot"}, g);
     el("text", {x:x + (left ? -6 : 6) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":600}, g).textContent = n;
   };
   const provs = f => { if (main) provNames(p, s, free, f, "b-big" + (mode === 3 ? " low" : ""), null, named); };
+  if (anchors && mode === 3) { if (z > 2.5) for (const c of byRank) if (MAIN3.has(c[0]) && c[3] > BIG) town(c, 64); return; }
   if (mode === 2) {
     if (anchors) { for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0); return; }
     if (!main) for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0);
@@ -241,14 +234,18 @@ function paint() { // everything with a constant on-screen size
         el("circle", {cx:D.towns[c][1], cy:D.towns[c][2], r:3.2 / s, class:"dot"}, p.gX); named.add(city(c));
       });
     };
-    if (p === lens) cities(); if (lesson) p.spots = []; else if (road && GEO && mode === 2 && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
+    const at3 = [], mains = min => { // 3 digits, code map: main cities. The big ones come before the codes, which move aside
+      if (mode !== 3 || !GEO || road || guide || lesson && lesson.towns !== "auto" || p === lens) return; const z = main ? zoomed(s) : 1.5; if (min === BIG && z < 2.5) return;
+      for (const [t, x, y, w] of byRank) if (MAIN3.has(t) && w > (min === BIG ? BIG : min / z ** 2) && p.sees(x, y) && !named.has(t) && !at3.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, 64)) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => { const e = put(p.gL, ...a); if (lesson) e.setAttribute("data-of", townOf[[x, y]]); return e; }, x, y, t, "town", 12)) { at3.push([x, y]); named.add(t); el("circle", {cx:x, cy:y, r:3 / s, class:"dot", ...(lesson && {"data-of":townOf[[x, y]]})}, p.gL); }
+    };
+    if (p === lens) cities(); mains(BIG); if (lesson) p.spots = []; else if (road && GEO && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
     const under = []; dots = lesson && lesson.towns !== "auto" ? lesson.towns.map(c => D.towns[c] ? [lesson.towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3), Object.keys(byKey[mode]).find(k => byKey[mode][k].includes(c))] : [...baseCity[c].slice(0, 3), MARKS.find(m => m.c[0] === c)?.k]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && p !== lens ? marksFor(p, s) : []; for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
     for (const k of labelSet()) { const on = big && shown === k; if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else
       REG[mode][k].l.forEach(([x, y, r], i) => {
         if (!p.sees(x, y)) return; const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5;
         if (px < (mode === 2 ? 3.4 : 9.5) && !((on || force.has(k)) && i === 0)) return;
         const F = on ? Math.max(15, Math.min(f * 1.2, 24)) : Math.min(f * (px > 40 ? 1.25 : 1), 24); const Y = live() && force.has(k) && i === 0 && px < 16 ? y + (k === Q.key ? 35 : px + 11) / s : y; // beside a tiny region, not on top of it
-        const w = F * .6 * k.length, at = ((road && mode === 2) || lesson || dots.length ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (lesson && road ? Math.max(px, 30) : lesson || (dots.length && zoomed(s) > 1.5) ? Math.max(px, 20) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
+        const w = F * .6 * k.length, at = ((road && mode === 2) || lesson || dots.length || mode === 3 && zoomed(s) > 2.5 ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (lesson && road ? Math.max(px, 30) : lesson || (dots.length && zoomed(s) > 1.5) || mode === 3 && zoomed(s) > 2.5 ? Math.max(px, 20) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
         if (!at) under.push([x - w / 2 / s, y - F / 2 / s, x + w / 2 / s, y + F / 2 / s]);
         if (!at && p === lens) return; put(on ? p.gT : p.gL, x + (at ? at[0] : 0) / s, Y + (at ? at[1] : 0) / s, k, on ? "lab on" : "lab", F).setAttribute("data-of", k);
       }); }
@@ -260,9 +257,7 @@ function paint() { // everything with a constant on-screen size
       cities();
       if (GEO && main && mode === 2 && big && !road && !lens.on) { const e = view.querySelector(`.r[data-k="${shown}"]`); provNames(p, s, free, 11, "b-big in", (x, y) => e.isPointInFill(new DOMPoint(x, y))); }
     }
-    if (mode === 3 && GEO && !road && !guide && (!lesson || lesson.towns === "auto") && p !== lens) { // main cities where there is room between the codes
-      const z = main ? zoomed(s) : 1.5, at = []; for (const [t, x, y, w] of byRank) if (MAIN3.has(t) && w > 600 / z ** 2 && p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < 64) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => { const e = put(p.gL, ...a); if (lesson) e.setAttribute("data-of", townOf[[x, y]]); return e; }, x, y, t, "town", 12)) { at.push([x, y]); named.add(t); el("circle", {cx:x, cy:y, r:3 / s, class:"dot", ...(lesson && {"data-of":townOf[[x, y]]})}, p.gL); }
-    }
+    mains(600); // the other main cities where there is room between the codes
     const seek = live() ? Q.reveal && Q.key : lesson?.test?.reveal && lesson.test.key;
     if (seek && p !== lens && REG[mode][seek]) { const [x, y, r] = REG[mode][seek].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
     if (road && GEO) roadLabels(p, s, free, named);
@@ -281,7 +276,7 @@ function moveTo(t, quick) {
 }
 const narrow = () => innerWidth <= 820;
 function fitted(b = D.fit, max = 14) { // the view that shows box b in the free part of the stage
-  const w = map.clientWidth, h = map.clientHeight, free = narrow() ? w : w - $("#side-r").offsetWidth - 20, pad = 22;
+  const w = map.clientWidth, h = map.clientHeight, free = narrow() || $("#hud").hidden ? w : w - $("#side-r").offsetWidth - 20, pad = 22;
   const s = Math.min((free - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
   let x = (free - (b[0] + b[2]) * s) / 2; if (!narrow() && b === D.fit) x = Math.max(x, Math.min((innerWidth < 1250 ? 122 : 212) - b[0] * s, free - b[2] * s)); // keep clear of the map switch
   return {s, x, y:(h - (b[1] + b[3]) * s) / 2};
@@ -544,7 +539,7 @@ function setMode(m) {
 $("#m2").onclick = () => setMode(2); $("#m3").onclick = () => setMode(3); if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);
 $("#vMap").onclick = () => setRoad(!road);
 if (GEO) { // small previews of both maps
-  const [x, y, w, h] = D.insets[0].b, vb = [x - w * .5, y - h * .5, w * 2, h * 2].join(" "), a = $(".t-code"), r = $(".t-road"); a.setAttribute("viewBox", vb); r.setAttribute("viewBox", vb);
+  const [x, y, w, h] = D.thumb, vb = [x - w * .5, y - h * .5, w * 2, h * 2].join(" "), a = $(".t-code"), r = $(".t-road"); a.setAttribute("viewBox", vb); r.setAttribute("viewBox", vb);
   for (const k in D.r2) { const f = FAM[k]; el("path", {d:D.r2[k].d, fill:`hsl(${f.h} ${f.s}% 70%)`}, a); } base(r);
 }
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
@@ -557,7 +552,7 @@ addEventListener("keydown", e => {
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
 { const m = mode; mode = 0; setMode(m); setRoad(road); fit(undefined, true); }
-let rs, first = true; new ResizeObserver(() => { if (first) { first = false; return; } clearTimeout(rs); rs = setTimeout(() => { room(); if (lesson) lesson.resize(); else if (guide) openGuide(tour.i, tour.list, tour.from); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : undefined, true); }, 80); }).observe($("#stage"));
+let rs, first = true; new ResizeObserver(() => { if (first) { first = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) openGuide(tour.i, tour.list, tour.from); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : undefined, true); }, 80); }).observe($("#stage"));
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
 if (url.get("set")) fillSets(url.get("set")); if (url.has("start")) begin(); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (url.has("start") || url.has("find")) history.replaceState(null, "", location.pathname);

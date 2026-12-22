@@ -83,5 +83,5 @@ for q, A in list(r4.items()):
     else: del r4[q]
 print("regions with 4-digit areas:", len(r4), sum(map(len, r4.values())))
 b = [max(r["b"][2] for r in r2.values()), max(r["b"][3] for r in r2.values())]
-write_js(os.path.join(OUT, "data", "argentina-phone.js"), "window.LEARN_DATA", dict(r2=r2, r3=r3, r4=r4, prov=P.lines(W("sprov.json")), towns=towns, fit=[0, 0, *b], insets=[dict(t="Buenos Aires close-up", b=P.box(-60.0, -33.85, -57.35, -35.55))]))
+write_js(os.path.join(OUT, "data", "argentina-phone.js"), "window.LEARN_DATA", dict(r2=r2, r3=r3, r4=r4, prov=P.lines(W("sprov.json")), towns=towns, fit=[0, 0, *b], thumb=P.box(-60.0, -33.85, -57.35, -35.55)))
 write_index(os.path.join(OUT, "index", "argentina-phone.js"), "argentina-phone", os.path.join(D, "c2.json"), (-73.7, -21.7, -53.5, -55.1), towns)

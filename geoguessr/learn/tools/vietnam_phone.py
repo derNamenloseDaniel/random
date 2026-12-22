@@ -74,7 +74,6 @@ S3 = {f["properties"]["p"]: P.shape(f["geometry"]) for f in rd(at("s3.json"))["f
 off = [(c, v[2], round(S3[c].distance(Point(*P(v[4], v[3]))), 2)) for c, v in V.items() if S3[c].distance(Point(*P(v[4], v[3]))) > 0]
 print("main cities outside their own region:", off)
 main = P.box(102.1, 23.45, 109.6, 8.45)
-insets = [dict(t="Red River Delta close-up", b=P.box(105.1, 21.75, 107.15, 19.95)), dict(t="Mekong Delta and Saigon close-up", b=P.box(104.75, 11.45, 107.6, 9.0))]
-write_js(os.path.join(OUT, "data", "vietnam-phone.js"), "window.LEARN_DATA", dict(r2=R2, r3=R3, prov=P.lines(rd(at("sprov.json"))), towns=towns, fit=[main[0], main[1], main[0] + main[2], main[1] + main[3]], insets=insets))
+write_js(os.path.join(OUT, "data", "vietnam-phone.js"), "window.LEARN_DATA", dict(r2=R2, r3=R3, prov=P.lines(rd(at("sprov.json"))), towns=towns, fit=[main[0], main[1], main[0] + main[2], main[1] + main[3]], thumb=P.box(105.1, 21.75, 107.15, 19.95)))
 write_index(os.path.join(OUT, "index", "vietnam-phone.js"), "vietnam-phone", at("c2.json"), (102.0, 23.5, 109.6, 8.4), towns)
 print(len(R2), len(R3), {k: len(r["l"]) for k, r in R2.items()})
