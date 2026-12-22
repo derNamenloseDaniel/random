@@ -1,0 +1,40 @@
+# Browser tests of the learnable maps, every suite on its own machine. Windows, because text widths depend on its fonts.
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths: ["geoguessr/**", "tests/**", ".github/workflows/tests.yml"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Test the published pages instead of the files
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.suite }}
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [lesson_ar, lesson_vn, chapters, rounds, page_ar, page_vn, overview, cities, sizes, hover, clicks, zoom, card]
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci --no-audit --no-fund
+      - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suite }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: shots-${{ matrix.suite }}
+          path: tests/shots
+          retention-days: 7

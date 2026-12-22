@@ -1,0 +1,28 @@
+// Browser tests of the learnable maps.
+//   node run.js [--live] [suite ...]     no suite = all of them; one after the other, at low priority
+// --live tests the published pages instead of the files in this repo. Chrome is taken from the CHROME variable or its usual place on Windows.
+const { spawn } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path"), { pathToFileURL } = require("url");
+const SUITES = { // name: file, extra argument
+  lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"], rounds: ["all3_test.js"],
+  page_ar: ["learn_test.js", "ar"], page_vn: ["learn_test.js", "vn"], overview: ["over_test.js"],
+  cities: ["mark_test.js"], sizes: ["size_test.js"], hover: ["hover_test.js"], clicks: ["near_test.js"], zoom: ["close_test.js"], card: ["card_test.js"],
+};
+const args = process.argv.slice(2), live = args.includes("--live"), names = args.filter(a => !a.startsWith("--")), out = path.join(__dirname, "shots");
+if (names.some(n => !SUITES[n])) { console.error("Suites: " + Object.keys(SUITES).join(" ")); process.exit(2); }
+const base = live ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : pathToFileURL(path.join(__dirname, "..", "geoguessr")).href + "/";
+fs.mkdirSync(out, { recursive: true });
+
+const run = name => new Promise(done => {
+  const [file, extra] = SUITES[name], t0 = Date.now(); let log = "";
+  const p = spawn(process.execPath, [path.join(__dirname, file), require.resolve("puppeteer-core"), base, out, ...(extra ? [extra] : [])]);
+  try { os.setPriority(p.pid, os.constants.priority.PRIORITY_LOW); } catch {}
+  const timer = setTimeout(() => { log += "\nFAIL stopped after 4 minutes"; p.kill(); }, 240000);
+  p.stdout.on("data", d => log += d); p.stderr.on("data", d => log += d);
+  p.on("close", () => {
+    clearTimeout(timer); const good = /^ALL PASSED/m.test(log) && !/^FAIL/m.test(log), n = (log.match(/^ok /gm) || []).length;
+    console.log(`${good ? "passed" : "FAILED"}  ${name}: ${n} checks in ${Math.round((Date.now() - t0) / 1000)} s`);
+    if (!good) console.log(log.split("\n").filter(l => !l.startsWith("ok ")).join("\n").slice(0, 6000));
+    done(good);
+  });
+});
+(async () => { let bad = 0; for (const n of names.length ? names : Object.keys(SUITES)) if (!await run(n)) bad++; process.exit(bad ? 1 : 0); })();
