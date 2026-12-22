@@ -178,7 +178,7 @@ body.road .subs{filter:none} body.road .subs path{fill-opacity:.38} body.road .s
 .sign{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 8px} .skip{margin:0 0 10px} .skip td{padding:2px 12px 2px 0} .skip td:first-child{white-space:nowrap}
 #more .signs{border:0;padding:0} #more .signs summary{padding:5px 0;font-weight:600} .signs figure{margin:6px 0 14px} .signs figcaption{text-align:center;font:700 15px/1.4 ui-monospace,Consolas,Menlo,monospace} .signs mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 3px} .credit{margin:8px 0 0}
 
-.r.dim+.subs{opacity:.15} .r.faint{opacity:.3} .field{display:flex;align-items:center;gap:8px;margin:2px 0 8px} .field select{flex:1;min-width:0;max-width:none} #setnow{font-style:normal;font-weight:500;font-size:13px;color:var(--accent);margin-left:8px}
+.r.dim+.subs{opacity:.15} .field{display:flex;align-items:center;gap:8px;margin:2px 0 8px} .field select{flex:1;min-width:0;max-width:none} #setnow{font-style:normal;font-weight:500;font-size:13px;color:var(--accent);margin-left:8px}
 .subs .pick{fill:var(--mark)!important;stroke:#141a22!important;stroke-width:2.500!important}
 
 /* ---- Teach me ---- */
@@ -210,4 +210,17 @@ aside,.tbody{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--
 /* the header is locked during a lesson and looks like it */
 header button,header .name a{transition:opacity .25s,filter .25s,transform .15s,box-shadow .15s} .teach header button,.teach header .name a{opacity:.35;filter:grayscale(1);cursor:default} .teach #learn{box-shadow:none;animation:none}
 .teach .box{display:none}
+@media (max-width:385px){header{padding-left:10px;padding-right:10px;column-gap:5px} header .btn,.seg button{padding:8px 7px;font-size:13px} #learn{padding:7px 9px 7px 7px;gap:5px;font-size:13.5px}}
+#learn small{font-size:13px;font-weight:700;margin-left:-3px;white-space:nowrap} @media (max-width:480px){#learn:has(small){display:inline-grid;grid-template-columns:auto auto;gap:0 5px;padding-top:3px;padding-bottom:3px;line-height:1.1} #learn:has(small) svg{grid-row:1/3} #learn small{grid-column:2;margin:0;font-size:11.5px;text-align:left}}
+/* lesson: one area is pointed at */
+.subs,.teach .lab,.teach .town,.teach .dot{transition:opacity .15s}
+#stage.point .r:not(.hot,.dim,.good,.bad,.target){opacity:.28} #stage.point .r:not(.hot,.dim)+.subs{opacity:.28} #stage.point .fam{opacity:.25}
+.quiz #stage.point .r:not(.hot,.dim,.good,.bad,.target){opacity:.6}
+#stage.point .lab[data-of]:not(.up){opacity:.4} body:not(.quiz) #stage.point :is(.town,.dot)[data-of]:not(.up){opacity:.4}
+body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
+.halo{fill:none;stroke:var(--ink);stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} body.road .halo{stroke:#5a2ca0;stroke-width:4} body.road .r.hot{fill-opacity:.5}
+.lab.up{fill:#000;stroke:#fff;font-weight:900;transform-box:fill-box;transform-origin:center;transform:scale(var(--g))} .lab.pop{animation:grow .16s ease-out} @keyframes grow{from{transform:scale(1)}} .town.up{font-weight:800}
+.teach:not(.quiz) .r.hot,.teach:not(.quiz) .r.hot+.subs{filter:none} /* the shade stands for the digit */
+.trow.on{box-shadow:0 0 0 2px var(--ink)}
+@media (prefers-reduced-motion:reduce){.lab.pop{animation:none}}
 .town.beside{font-style:italic;font-weight:500}

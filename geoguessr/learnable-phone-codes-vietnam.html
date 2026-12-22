@@ -6,7 +6,7 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=14">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=15">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -22,8 +22,8 @@ window.LEARN = {
   families:{ // k = how the 3rd digit is laid out, only where there is a pattern
     20:{h:176,s:52,n:"Far north-east",k:"203, 204, 205, 206 climb from Hạ Long Bay up to the Chinese border. 207, 208, 209 lie west of them."},
     21:{h:28,s:82,n:"North-west mountains"},
-    22:{h:62,s:58,n:"Red River Delta",k:"220 to 225 are the north half of the delta, 226 to 229 the south half."},
-    23:{h:214,s:72,n:"North-central coast",k:"Down the coast in two runs: first 237, 238, 239, then 232, 233, 234."},
+    22:{h:62,s:58,n:"Red River Delta",k:"220, 221, 222 and 225 are the north half of the delta, 226 to 229 the south half."},
+    23:{h:214,s:72,n:"North-central coast",k:"Down the coast in two runs: first 237, 238, 239, then 232, 233, 234. Last come Đà Nẵng 236 and Tam Kỳ 235."},
     24:{h:2,s:78,n:"Hanoi"},
     25:{h:322,s:62,n:"South-central coast",k:"255 to 259 run down the coast in order. 251, 252 and 254 come after them, near Saigon."},
     26:{h:104,s:48,n:"Central Highlands"},
@@ -36,9 +36,10 @@ window.LEARN = {
     {t:"Two digits: the north", html:"Every area code starts with 2, so look at the second digit. It runs roughly from north to south: 20 is at the top, 29 at the bottom.", keys:["20", "21", "24", "22"], rows:["North-east, up to China: Hạ Long, Lạng Sơn", "North-west, the mountains: Lào Cai, Sơn La", "Hanoi", "The delta down to the sea: Hải Phòng"]},
     {t:"Two digits: the middle", html:"Two areas follow the coast, one lies inland.", keys:["23", "25", "26"], rows:["Upper coast: Vinh, Huế, Đà Nẵng", "Lower coast: Quy Nhơn, Nha Trang", "Inland, the highlands: Buôn Ma Thuột, Đà Lạt"]},
     {t:"Two digits: the south", html:"The highest numbers are at the bottom.", keys:["27", "28", "29"], rows:["Around Saigon and into the Mekong Delta: Tây Ninh, Mỹ Tho", "Ho Chi Minh City (Saigon)", "The southern tip: Cần Thơ, Cà Mau"]},
-    {t:"All 10 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:1},
+    {t:"All 10 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:2},
     {t:"On the map in the game", html:"The game shows no codes, only cities, provinces and roads. So tie each area to a city, then try it with the areas hidden.", road:[["24", "Hà Nội"], ["23", "Vinh"], ["25", "Nha Trang"], ["26", "Buôn Ma Thuột"], ["28", "Hồ Chí Minh City"], ["29", "Cần Thơ"]]},
     {t:"The third digit: the province", html:"It splits each area into provinces. The shade shows the digit: 1 is darkest, 9 and 0 are lightest. Some areas follow a pattern. Pick one:", zones:["25", "23", "22", "20"]},
+    {t:"All 63 together", html:"Now 3 digits across the whole country, in short rounds. Zoom in where the areas are small. A missed one comes back.", all:3},
     {t:"One number, step by step", html:"A sign says 0236 3821 234. Skip the 0, then each digit zooms in further.", trail:[["23", "The upper coast"], ["236", "Đà Nẵng"]]},
     {t:"You know the system", html:"Now make it stick. A few short rounds beat one long one.", steps:["Play the 2-digit quiz until you get a perfect round.", "Move on to 3 digits, one area at a time in the quiz options.", "Then use it in the game."], end:1}
   ],
@@ -74,7 +75,7 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=13"></script>
-<script src="learn/lesson.js?v=3"></script>
+<script src="learn/map-quiz.js?v=14"></script>
+<script src="learn/lesson.js?v=4"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=14">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=15">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -27,18 +27,18 @@ window.LEARN = {
     <p class="small soft credit">Photos: Google Street View</p>`,
   families:{ // k = how the 3rd digit is laid out, only where there is a pattern
     11:{h:2,s:78,n:"Buenos Aires"},
-    22:{h:214,s:72,n:"Buenos Aires coast",k:"Down the coast the numbers climb: 221, 222, 224, 225, 226. Only Mar del Plata (223) is out of line."},
+    22:{h:214,s:72,n:"Buenos Aires coast",k:"220 touches the capital. Down the coast the numbers climb: 221, 222, 224, 225, 226, only Mar del Plata (223) is out of line. Mostly inland: 227, 228, 229."},
     23:{h:62,s:58,n:"West of Buenos Aires, La Pampa"},
     24:{h:322,s:62,n:"Pergamino and Tandil"},
     26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",k:"One province after the other: 260 to 263 Mendoza, 264 San Juan, 265 and 266 San Luis."},
     28:{h:28,s:82,n:"Northern Chubut"},
-    29:{h:256,s:62,n:"Patagonia and Bahía Blanca",k:"291, 292, 293, 294 run from Bahía Blanca on the coast west to Bariloche in the Andes."},
+    29:{h:256,s:62,n:"Patagonia and Bahía Blanca",k:"291 to 294 run from Bahía Blanca west to Bariloche. In the north, going west: Santa Rosa 295, General Roca 298, Neuquén 299. Going south: Comodoro Rivadavia 297, Río Gallegos 296, Ushuaia 290."},
     33:{h:104,s:48,n:"Where three provinces meet",k:"From the Paraná river going inland: 332, 336, 338."},
-    34:{h:346,s:70,n:"Santa Fe and Entre Ríos",k:"Up the river: Rosario 341, Santa Fe 342, Paraná 343. Across it, 343 to 345 are Entre Ríos."},
-    35:{h:200,s:74,n:"Córdoba",k:"351 is the capital, the rest lies around it: 352 north, 357 east, 353 south-east, 358 south, 354 west."},
+    34:{h:346,s:70,n:"Santa Fe and Entre Ríos",k:"Up the river: Rosario 341, Santa Fe 342, Paraná 343. 343 to 345 are Entre Ríos. 346, 347, 349 climb along the west. 348 is the north-east, plus a spot near Buenos Aires. 340 is scattered."},
+    35:{h:200,s:74,n:"Córdoba",k:"351 is the capital, the rest lies around it: 352 north, 357 east, 356 further east, 353 south-east, 358 south, 354 west."},
     36:{h:46,s:84,n:"Chaco cities"},
     37:{h:288,s:52,n:"North-east",k:"One province after the other: 370 and 371 Formosa, 372 and 373 Chaco, 374 to 376 Misiones, 377 to 379 Corrientes."},
-    38:{h:150,s:48,n:"North-west",k:"The numbers climb to the north: La Rioja 382, Catamarca 383, Salta 387, Jujuy 388."}
+    38:{h:150,s:48,n:"North-west",k:"The numbers climb to the north: La Rioja 380 and 382, Catamarca 383, Santiago del Estero 384 and 385, Salta 387, Jujuy 388. Tucumán is 381, with 386 and 389 around it."}
   },
   lesson:[ // the slides of "Teach me", see learn/lesson.js
     {t:"Reading a number", read:1},
@@ -47,9 +47,10 @@ window.LEARN = {
     {t:"Two digits: around the capital", html:"Four areas share the land around Buenos Aires. <i>Santa Rosa</i> and <i>Bahía Blanca</i> are just outside (29).", near:["Santa Rosa", "Bahía Blanca"], keys:["11", "22", "23", "24"], rows:["The capital and its suburbs", "The coast: La Plata, Mar del Plata", "Inland, to the west: Junín, General Pico, Santa Isabel", "Two small spots: Pergamino and Tandil"]},
     {t:"Two digits: the middle", html:"Now the codes that begin with 3. These lie closest to the south.", keys:["35", "34", "33"], rows:["Córdoba", "Along the Paraná river: Rosario, Santa Fe", "Two pieces just below them: San Nicolás and Laboulaye"]},
     {t:"Two digits: the north", html:"The highest numbers are at the top.", keys:["38", "37", "36"], rows:["North-west: Tucumán, Salta, Jujuy", "North-east: Formosa, Corrientes, Misiones", "Two small spots inside 37: Resistencia, Sáenz Peña"]},
-    {t:"All 13 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:1},
+    {t:"All 13 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:2},
     {t:"On the map in the game", html:"The game shows no codes, only cities, provinces and roads. So tie each area to a city, then try it with the areas hidden.", road:[["35", "Córdoba"], ["34", "Rosario"], ["26", "Mendoza"], ["38", "Salta"], ["22", "Mar del Plata"], ["29", "Bahía Blanca"]]},
     {t:"The third digit: closer", html:"It splits each area again. The shade shows the digit: 1 is darkest, 9 and 0 are lightest. Many areas follow a pattern. Pick one:", zones:["37", "26", "35", "34", "22", "38", "29", "33"]},
+    {t:"All 82 together", html:"Now 3 digits across the whole country, in short rounds. Zoom in where the areas are small. A missed one comes back.", all:3},
     {t:"The fourth digit: the town", html:"Follow the number from the pink sign, 3725 588009. Each digit zooms in further.", trail:[["3", "The north"], ["37", "The north-east"], ["372", "Eastern Chaco"], ["3725", "General José de San Martín and the towns around it. No need to learn these by heart, three digits get you close."]]},
     {t:"You know the system", html:"Now make it stick. A few short rounds beat one long one.", steps:["Play the 2-digit quiz until you get a perfect round.", "Move on to 3 digits, one area at a time in the quiz options.", "Then use it in the game."], end:1}
   ],
@@ -95,7 +96,7 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/map-quiz.js?v=13"></script>
-<script src="learn/lesson.js?v=3"></script>
+<script src="learn/map-quiz.js?v=14"></script>
+<script src="learn/lesson.js?v=4"></script>
 </body>
 </html>

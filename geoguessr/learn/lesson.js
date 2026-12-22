@@ -1,7 +1,7 @@
 /* "Teach me": a guided lesson. It starts as a dialog in the middle and then moves beside the map, which shows what the text is about.
    The slides are in LEARN.lesson of each page:
    read:1 = how to read a number, first:[[digit, text, colour hue]] = small map of the first digit, keys = a group of 2-digit areas (near = cities just outside, to see where the border is),
-   all:1 = every 2-digit area, road:[[code, city]] = road map, zones:[codes] = patterns of the 3rd digit, trail:[[code, text]] = one number step by step, end:1 = last slide.
+   all:2 or all:3 = every 2-digit or 3-digit area (3 digits in short rounds), road:[[code, city]] = road map, zones:[codes] = patterns of the 3rd digit, trail:[[code, text]] = one number step by step, end:1 = last slide.
    Uses the map of map-quiz.js, which asks `lesson` what to draw while a lesson is open. */
 if (C.lesson) (() => {
   const S = C.lesson, box = document.createElement("div"), back = document.createElement("div"), header = $("header"), side = $("aside"), stage = $("#stage");
@@ -15,20 +15,35 @@ if (C.lesson) (() => {
   function look(m, ks, o = {}) { // mode, highlighted codes (null = all), options: road, towns, fit, pick
     lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; blind = false;
     if (m !== mode) setMode(m); if (road !== !!o.road) setRoad(!!o.road); else looks();
-    clearCls("good", "bad", "target", "hot"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
+    point(null); clearCls("good", "bad", "target"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
     document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick")); if (o.pick) document.querySelectorAll(`.subs [data-c="${o.pick}"]`).forEach(e => e.classList.add("pick"));
     recolour(); lesson.refit();
   }
+  /* one area is pointed at, on the map or in the list: the others step back, its number grows, its cities stay */
+  function point(k) {
+    k = k || null; if (k === lesson.hov) return; lesson.hov = k; clearCls("hot"); if (k) cls(k, "hot");
+    stage.classList.toggle("point", !!k); box.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", e.dataset.row === k)); lit(true);
+  }
+  function lit(fresh) { // also after every repaint, for example while zooming
+    const p = panes[0], k = lesson.hov; view.querySelectorAll(".halo").forEach(e => e.remove()); view.querySelectorAll("[data-of]").forEach(e => e.classList.remove("up", "pop")); if (!k) return;
+    if (REG[mode][k]) p.gB.prepend(el("path", {d:REG[mode][k].d, class:"halo"})); // in front of the neighbours, behind all names
+    const r = view.querySelector(`.r[data-k="${k}"]`); if (r) p.gB.querySelectorAll(".b-big.in").forEach(e => e.classList.toggle("up", r.isPointInFill(new DOMPoint(+e.getAttribute("x"), +e.getAttribute("y"))))); // province names
+    view.querySelectorAll(`[data-of="${k}"]`).forEach(e => { e.classList.add("up"); if (!e.classList.contains("lab")) return; e.style.setProperty("--g", Math.max(1.3, 19 / (e.getAttribute("font-size") * p.s))); p.gT.append(e); e.classList.toggle("pop", !!fresh); });
+  }
+  const free1 = (k, e) => k && !e.target.classList.contains("dim") && !(road && lesson.test) ? k : null;
   const marks = (ks, n) => MARKS.filter(m => ks.includes(m.k) && m.i < n).map(m => m.c[0]); // cities to remember, most important first
   const zoneKeys = z => Object.keys(D.r3).filter(k => fam(k) === z);
   function scene() {
     const s = S[i]; if (mid(s)) return;
     if (s.keys) look(2, s.keys, {fit:s.keys, towns:[...marks(s.keys, 9), ...(s.near || [])], near:s.near});
-    else if (s.all) look(2, null, {towns:"auto"}); // auto: more cities when zoomed in
+    else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
     else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:ks.map(town)}); }
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
   }
+
+  /* every 3-digit area, in short rounds; what is left is remembered */
+  const all3 = Object.keys(D.r3), left3 = () => store.get("all3", []).filter(k => D.r3[k]), pool3 = () => { const l = left3(); return l.length ? l : all3; }, round3 = Math.ceil(all3.length / Math.ceil(all3.length / 20)), count3 = () => `${all3.length - left3().length} of ${all3.length}`;
 
   /* ---- slides ---- */
   const svgFirst = s => { // the country split by the first digit
@@ -40,31 +55,34 @@ if (C.lesson) (() => {
     if (s.first) return `<div class="tcols"><div>${svgFirst(s)}</div><div><p>${s.html}</p><div class="trows">${s.first.map(r => row(...r)).join("")}</div><div id="ask" aria-live="polite"></div></div></div>`;
     if (s.end) return `<div class="tend"><p>${s.html}</p><ol>${s.steps.map(x => `<li>${x}</li>`).join("")}</ol><div class="row"><button class="btn main" data-quiz="2">Start the 2-digit quiz</button><button class="btn" data-quiz="3">3-digit quiz</button></div><div class="tplay">${playBtn}</div></div>`;
     if (s.trail) { const c = s.trail[sub][0], full = s.trail.at(-1)[0]; return `<p>${s.html}</p><div class="digits" aria-hidden="true">${[...full].map((d, n) => `<b class="${n < c.length ? "on" : ""}">${d}</b>`).join("")}</div><div class="trows">${s.trail.slice(0, sub + 1).map(([k, t]) => `<p class="step"><b class="code">${k}</b><span>${t}</span></p>`).join("")}</div>`; }
-    const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}</button>`).join("")}</div><p class="hook">${esc(FAM[zone].k)}</p>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
-    return `<p>${s.html}</p>${extra}<div id="ask" aria-live="polite"></div>`;
+    const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}</button>`).join("")}</div><p class="hook">${esc(FAM[zone].k).replace(/\d{3}/g, "<b>$&</b>")}</p>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
+    return `<p>${s.html}</p>${extra}<div id="ask" aria-live="polite">${s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
   }
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones);
   function slide(to, n = 0) {
-    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); i = to; sub = n; const s = S[i]; if (s.zones && !s.zones.includes(zone)) zone = s.zones[0];
+    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; sub = n; const s = S[i]; if (s.zones && !s.zones.includes(zone)) zone = s.zones[0];
     scene(); // first: colours below depend on the mode
     box.innerHTML = `<div class="ttop"><div class="tdots">${S.map((x, n) => `<button data-go="${n}" class="${n < i ? "was" : n === i ? "is" : ""}" aria-label="Slide ${n + 1}: ${esc(x.t)}"></button>`).join("")}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
       <div class="tbody"><h2 id="tt" tabindex="-1">${s.t}</h2>${body(s)}</div>
-      <div class="tfoot"><button class="btn" id="tb"${i || sub ? "" : " disabled"}>Back</button>${canTry(s) ? `<button class="btn try" id="ty">Try it</button>` : ""}${last() ? "" : `<button class="btn ${canTry(s) ? "" : "main"}" id="tn">Next</button>`}</div>`;
+      <div class="tfoot"><button class="btn" id="tb"${i || sub ? "" : " disabled"}>Back</button>${canTry(s) ? `<button class="btn try" id="ty">${s.all === 3 && left3().length ? "Next round" : "Try it"}</button>` : ""}${last() ? "" : `<button class="btn ${canTry(s) ? "" : "main"}" id="tn">Next</button>`}</div>`;
     $("#tx").onclick = () => close(); $("#tb").onclick = prev; if ($("#tn")) $("#tn").onclick = next; if ($("#ty")) $("#ty").onclick = practise;
     box.querySelectorAll("[data-go]").forEach(e => e.onclick = () => slide(+e.dataset.go)); box.querySelectorAll("[data-zone]").forEach(e => e.onclick = () => { zone = e.dataset.zone; slide(i); });
     box.querySelectorAll("[data-quiz]").forEach(e => e.onclick = () => { close(); setMode(+e.dataset.quiz); fillSets(); begin(); });
-    box.querySelectorAll("[data-row]").forEach(e => { const on = v => { if (lesson.test) return; const k = e.dataset.row; if (s.first) box.querySelectorAll("#tmap [data-d]").forEach(p => p.classList.toggle("off", v && p.dataset.d !== k)); else for (const o of s.keys || []) { cls(o, "hot", v && o === k); cls(o, "faint", v && o !== k); } }; e.onpointerenter = e.onfocus = () => on(true); e.onpointerleave = e.onblur = () => on(false); });
+    box.querySelectorAll("[data-row]").forEach(e => { const on = v => { if (lesson.test) return; const k = e.dataset.row; if (s.first) box.querySelectorAll("#tmap [data-d]").forEach(p => p.classList.toggle("off", v && p.dataset.d !== k)); else point(v ? k : null); }; e.onpointerenter = e.onfocus = () => on(true); e.onpointerleave = e.onblur = () => on(false); });
     if (s.first) $("#tmap").onclick = e => tap(e.target.closest("[data-d]")?.dataset.d);
     box.querySelectorAll("details").forEach(d => d.ontoggle = () => { if (lesson) place(); });
-    if (last()) store.set("taught", 1);
+    if (last()) store.set("taught", 1); store.set("step", last() ? 0 : [i, sub, zone]);
     place(); $("#tt").focus({preventScroll:true});
   }
+  /* the step is saved on every slide, so it survives closing the lesson, the tab or the browser; after the last slide it starts again */
+  const saved = () => { const [n, m, z] = [].concat(store.get("step", 0)); return S[n] && n < S.length - 1 ? [n, S[n].trail && S[n].trail[m] ? m : 0, z] : [0, 0]; };
+  function button() { const [n] = saved(), e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (n) e.insertAdjacentHTML("beforeend", `<small>(step ${n + 1})</small>`); }
   const next = () => S[i].trail && sub < S[i].trail.length - 1 ? slide(i, sub + 1) : last() || slide(i + 1), prev = () => sub ? slide(i, sub - 1) : i && slide(i - 1, S[i - 1].trail ? S[i - 1].trail.length - 1 : 0);
 
   /* ---- short exercise: click where the number is from; a missed one comes back ---- */
   function practise() {
-    const s = S[i]; clearTimeout(timer); if (!s.first) { scene(); clearCls("faint"); if (s.road) { blind = true; } document.body.classList.add("quiz"); }
-    const ks = s.first ? s.ask.slice() : s.keys ? s.keys.slice() : s.road ? s.road.map(r => r[0]) : s.zones ? zoneKeys(zone) : Object.keys(D.r2);
+    const s = S[i]; clearTimeout(timer); if (!s.first) { scene(); if (s.road) { blind = true; } document.body.classList.add("quiz"); }
+    const ks = s.first ? s.ask.slice() : s.keys ? s.keys.slice() : s.road ? s.road.map(r => r[0]) : s.zones ? zoneKeys(zone) : s.all === 3 ? shuffle(pool3().slice()).slice(0, round3) : Object.keys(D.r2);
     lesson.test = {queue:shuffle(ks), n:ks.length, done:0, missed:new Set(), key:null, reveal:false}; lesson.labels = []; lesson.four = null; // cities stay: they are what the game shows
     if (!s.first) { looks(); recolour(); } box.classList.add("asking"); $("#ty").hidden = true; ask1();
   }
@@ -76,14 +94,15 @@ if (C.lesson) (() => {
   }
   function tap(k) {
     const t = lesson.test; if (!t || !k || !t.key) return; clearTimeout(timer); wipe();
-    if (k === t.key) { if (!t.missed.has(k) || !t.reveal) t.done++; const w = `0${t.code} is ${esc(name(t.code))}`; ask1(w); if (lesson.test) { mark(k, "good"); timer = setTimeout(wipe, 700); } return; }
+    if (k === t.key) { if (!t.missed.has(k) || !t.reveal) { t.done++; if (S[i].all === 3) store.set("all3", pool3().filter(o => o !== k)); } const w = `0${t.code} is ${esc(name(t.code))}`; ask1(w); if (lesson.test) { mark(k, "good"); timer = setTimeout(wipe, 700); } return; }
     if (!t.reveal) { t.missed.add(t.key); t.queue.splice(Math.min(2, t.queue.length), 0, t.key); } t.reveal = true; mark(k, "bad"); mark(t.key, "target"); lesson.labels = [k, t.key];
-    $(".tmsg").innerHTML = `<span class="no">That is ${k}. Click <b>${t.key}</b>, marked in yellow.</span>`; if (!S[i].first) paint();
+    $(".tmsg").innerHTML = `<span class="no">That is ${k}. Click <b>${t.key}</b>, marked in yellow.</span>`; if (!S[i].first) { if (!panes[0].sees(...REG[mode][t.key].l[0])) lesson.refit(); paint(); } // the answer has to be in view
   }
   function done() {
     const t = lesson.test, m = t.missed.size; lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); scene();
-    $("#ask").innerHTML = `<p class="tdone">${m ? `Done. ${[...t.missed].join(", ")} ${m === 1 ? "was" : "were"} tricky, have another look.` : "All correct!"}</p>`;
-    $("#ty").hidden = false; $("#ty").textContent = "Again"; $("#ty").classList.remove("try"); $("#tn").classList.add("main"); $("#tn").focus({preventScroll:true});
+    const more = S[i].all === 3 && left3().length > 0;
+    $("#ask").innerHTML = `<p class="tdone">${S[i].all === 3 ? `${more ? count3() : "All " + all3.length} found. ` : ""}${m ? `${S[i].all === 3 ? "" : "Done. "}${[...t.missed].join(", ")} ${m === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}</p>`;
+    $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn").classList.toggle("main", !more); if (more) return $("#ty").focus({preventScroll:true}); $("#tn").focus({preventScroll:true});
   }
 
   /* ---- place: in the middle, or beside the map (on phones below it) ---- */
@@ -97,16 +116,17 @@ if (C.lesson) (() => {
   function open() {
     if (Q) stop(); if (guide) endGuide(); before = {mode, road, blind}; hideTip(); show(null);
     lesson = {labels:[], on:[], near:[], towns:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? (b => [b[0], b[1], b[2], b[3]])(boxOf(lesson.fit)) : undefined, quick),
-      click(k, e, p) { const t = lesson.test; if (!t) return; const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit) tap(t.key); else if (k && !e.target.classList.contains("dim")) tap(k); },
-      over(k, e) { clearCls("hot"); if (k && !e.target.classList.contains("dim") && !(road && lesson.test)) cls(k, "hot"); },
+      click(k, e, p) { const t = lesson.test; if (!t) return point(free1(k, e)); // a tap highlights on phones
+        const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit) tap(t.key); else if (k && !e.target.classList.contains("dim")) tap(k); },
+      hov:null, lit, over(k, e) { point(free1(k, e)); },
       key(e, k) { if (k === "escape") close(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); },
       resize() { place(); if (!mid(S[i])) lesson.refit(true); }};
-    document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; box.classList.add("in"); slide(0);
+    document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; box.classList.add("in"); const [n, m, z] = saved(); if (z) zone = z; slide(n, m); // goes on where it was left
   }
   function close() {
-    clearTimeout(timer); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "dim", "hot", "faint"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
-    blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); fit(); $("#learn").classList.toggle("new", !store.get("taught", 0)); $("#learn").focus({preventScroll:true});
+    clearTimeout(timer); point(null); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
+    blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) lesson.resize(); });
-  $("#learn").onclick = open; $("#learn").classList.toggle("new", !store.get("taught", 0)); if (url.has("teach")) open();
+  $("#learn").onclick = open; button(); if (url.has("teach")) open();
 })();
