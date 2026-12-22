@@ -30,7 +30,7 @@ Add it to `categories` in `learn/catalog.js` and give at least one map that `cat
 
 Every push to `main` is published by `.github/workflows/pages.yml`.
 
-`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, each suite on its own GitHub machine. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`).
+`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in three groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`).
 
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 

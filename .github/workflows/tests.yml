@@ -1,4 +1,4 @@
-# Browser tests of the learnable maps, every suite on its own machine. Windows, because text widths depend on its fonts.
+# Browser tests of the learnable maps, in three groups: free Windows machines can be scarce. Windows, because text widths depend on its fonts.
 name: Tests
 on:
   push:
@@ -18,23 +18,26 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
-    name: ${{ matrix.suite }}
+    name: ${{ matrix.group }}
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        suite: [lesson_ar, lesson_vn, chapters, rounds, page_ar, page_vn, overview, cities, sizes, hover, clicks, zoom, card]
+        include:
+          - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
+          - {group: pages, suites: page_ar page_vn overview card}
+          - {group: map, suites: cities sizes hover clicks zoom}
     defaults:
       run:
         working-directory: tests
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
-      - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suite }}
+      - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suites }}
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: shots-${{ matrix.suite }}
+          name: shots-${{ matrix.group }}
           path: tests/shots
           retention-days: 7
