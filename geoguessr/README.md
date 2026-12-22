@@ -28,6 +28,8 @@ The scripts read downloaded source files from a work folder; each one says at th
 
 Add it to `categories` in `learn/catalog.js` and give at least one map that `cat`. The category bar appears from two categories on, the continent filter from nine maps on. A map with another kind of quiz can have its own page. To show progress on the overview it saves `<store>.levels` (code → 0 to 5, learned from 3) and `<store>.seen` (code → time) in localStorage.
 
+Every push to `main` is published by `.github/workflows/pages.yml`.
+
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 
 ## Sources
