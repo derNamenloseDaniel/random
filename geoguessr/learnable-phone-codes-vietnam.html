@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learnable Phone Codes Vietnam</title>
-<meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without code borders and a timed click quiz for GeoGuessr.">
+<meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=5">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=6">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -49,6 +49,8 @@ window.LEARN = {
     "27|28":"Saigon is 28. Its neighbours Thủ Dầu Một, Tân An and Tây Ninh are 27.",
     "27|29":"Think of the Mekong: Cao Lãnh and Vĩnh Long are 27, Long Xuyên and Cần Thơ are 29. Trà Vinh on the coast is 29 too."
   },
+  anchors:["Hạ Long", "Lào Cai", "Hải Phòng", "Hà Nội", "Vinh", "Đà Nẵng", "Nha Trang", "Buôn Ma Thuột", "Hồ Chí Minh City", "Sài Gòn", "Cần Thơ"], // the few cities on the 2-digit road map
+  near:[["China", 262, 30], ["Laos", 55, 168], ["Thailand", -5, 355], ["Cambodia", 94, 478]], // neighbour countries and where their names go
   top:{label:"Main cities", codes:["24", "28", "225", "236", "292", "234", "258", "263", "254", "238", "251", "203"]},
   formats(c, rnd) { let s = "3"; while (s.length < (c.length === 2 ? 8 : 7)) s += rnd(0, 9); const a = s.slice(0, -4), b = s.slice(-4), x = s.slice(0, -3), y = s.slice(-3); return [`0{} ${a} ${b}`, `(0{}) ${a} ${b}`, `0{}.${x}.${y}`, `0{}-${s}`, `ĐT: 0{} ${x} ${y}`, `+84 {} ${a} ${b}`]; },
   parse(t) { let d = t.replace(/\D/g, ""); if (/^\s*(\+|00)\s*84/.test(t)) d = d.replace(/^(00)?84/, ""); return d.replace(/^0/, ""); },
@@ -60,6 +62,6 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=5"></script>
+<script src="learn/map-quiz.js?v=6"></script>
 </body>
 </html>

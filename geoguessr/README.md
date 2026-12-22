@@ -19,7 +19,7 @@ Static pages without a build step. They also work when opened straight from disk
 ## Add a country to "Phone codes"
 
 1. Create `data/`, `geo/` and `index/` files with the same shape as the existing ones.
-2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (colour, name, memory hook), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number). `id` is the prefix of the saved progress and must never change later.
+2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (colour, name, memory hook), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `anchors` (one or two big cities per 2-digit area), `near` (neighbour countries on the road map). `id` is the prefix of the saved progress and must never change later.
 3. Add an entry to `maps` in `learn/catalog.js`.
 
 The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, simplify with mapshaper (`s2.json`, `s3.json`), `argentina_3_data.py`, `geography.py`. For Vietnam: `vietnam_phone.py`, `geography.py`.
@@ -34,6 +34,6 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 
 ## Sources
 
-- Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Code borders are estimated from about 2,900 towns.
+- Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.
 - Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.
 - Road map: roads and Vietnamese towns © OpenStreetMap contributors (ODbL), rivers, lakes and countries from Natural Earth.

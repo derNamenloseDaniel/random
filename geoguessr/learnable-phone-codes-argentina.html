@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learnable Phone Codes Argentina</title>
-<meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without code borders and a timed click quiz for GeoGuessr.">
+<meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=5">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=6">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -61,6 +61,8 @@ window.LEARN = {
     "36|38":"Follow RN 16 west out of Chaco. When Santiago del Estero starts, so does 38.",
     "37|38":"The straight province border in the north: Formosa is 37, Salta is 38."
   },
+  anchors:["Buenos Aires", "Mar del Plata", "Mendoza", "Trelew", "Bahía Blanca", "Comodoro Rivadavia", "Rosario", "Córdoba", "Resistencia", "Posadas", "Salta"], // the few cities on the 2-digit road map
+  near:[["Chile", 44, 395], ["Bolivia", 235, -45], ["Paraguay", 368, 22], ["Brazil", 548, 63], ["Uruguay", 412, 272]], // neighbour countries and where their names go
   top:{label:"Big cities", codes:Object.keys(LEARN_DATA.towns).filter(c => c.length <= 3)},
   formats(c, rnd) { let sub = String(rnd(4, 6)); while (sub.length < 10 - c.length) sub += rnd(0, 9); const s = sub.slice(0, -4) + "-" + sub.slice(-4); return [`0{} ${s}`, `(0{}) ${s}`, `0{}-${sub}`, `0{} 15-${s}`, `{} ${s}`, `+54 9 {} ${s}`]; },
   parse(t) { let d = t.replace(/\D/g, ""); if (/^\s*(\+|00)\s*54/.test(t)) d = d.replace(/^(00)?54/, "").replace(/^9/, ""); return d.replace(/^0/, ""); },
@@ -70,6 +72,6 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/map-quiz.js?v=5"></script>
+<script src="learn/map-quiz.js?v=6"></script>
 </body>
 </html>

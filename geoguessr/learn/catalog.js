@@ -4,7 +4,7 @@ window.LEARN_CATALOG = {
   categories:[
     {id:"phone-codes", title:"Phone codes", what:"Tell the region from a phone number",
       why:"Shop signs, vans and adverts are full of phone numbers. If you know which area code belongs where, one number narrows a whole country down to a region.",
-      steps:["Start with 2 digits. That is a handful of big regions.", "Take the border tour to see where one code ends and the next begins.", "Go on to 3 digits, 8 codes at a time.", "Repeat the quiz on the road map, without code borders."]}
+      steps:["Start with 2 digits. That is a handful of big regions.", "Take the border tour to see where one code ends and the next begins.", "Go on to 3 digits, 8 codes at a time.", "Repeat the quiz on the road map, without borders."]}
   ],
   /* store = prefix of the saved progress, modes = the levels of a map, first = the set a new learner starts with,
      colours = [hue, saturation] of each 2-digit region, the same as in the page */

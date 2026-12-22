@@ -43,17 +43,18 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .lab.on{fill:#000;stroke:#fff}
 
 /* road map: always light, like the map in the game */
-body.road #stage,body.road .insetbox,body.road #lens{background:#a9d3e2}
+body.road #stage,body.road .insetbox,body.road #lens{background:#8fd8ea}
 .base{display:none;pointer-events:none} body.road .base{display:block}
 .base path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.b-out{fill:#eeece6;stroke:#8d8d8d;stroke-width:1.2} .b-in{fill:#f8f6ef;stroke:none}
-.b-lake{fill:#a9d3e2} .b-riv{fill:none;stroke:#86bfd6;stroke-width:1.7}
-.b-prov{fill:none;stroke:#8f8a99;stroke-width:1.1;stroke-dasharray:6 3 1.5 3}
-.b-case{fill:none;stroke:#d9a93c;stroke-width:3.2} .b-road{fill:none;stroke:#fde293;stroke-width:1.9}
+.b-out{fill:#f1ede3;stroke:#77797f;stroke-width:1} .b-in{fill:#f8f5ec;stroke:none}
+.b-lake{fill:#8fd8ea} .b-riv{fill:none;stroke:#7cc9de;stroke-width:1.6} .far .b-riv{stroke-width:1.1}
+.b-prov{fill:none;stroke:#7b7f88;stroke-width:1.1;stroke-dasharray:3 3}
+.b-case{fill:none;stroke:#9ba8bb;stroke-width:3.2} .b-road{fill:none;stroke:#e6ebf2;stroke-width:1.8} .far .b-case{display:none} .far .b-road{stroke:#b3bfce;stroke-width:1}
 .b-edge{fill:none;stroke:#6e6a76;stroke-width:1.5}
 .b-city{fill:#3b3f46;paint-order:stroke;stroke:#fffd;stroke-linejoin:round;pointer-events:none}
 .b-dot{fill:#fff;stroke:#4a4f57;stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
 .b-big{fill:#6b6675;font-weight:600;letter-spacing:.06em;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffa}
+.b-big.low{fill:#8b8894;font-weight:500} .b-big.in{fill:#262b33;stroke:#fffc} .b-land{fill:#20242b;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffb}
 .b-sh{fill:#fff;stroke:#5b6470;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none} .b-shn{fill:#333a44;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 body.road .r{fill-opacity:.3;stroke-width:2.2;stroke:#5a2ca0;filter:none} body.road .fam,body.road .prov{display:none}
 body.road .r.dim{opacity:.35}
