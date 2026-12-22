@@ -128,7 +128,11 @@ function roadLabels(p, s, free, named) { // cities, road numbers and names, plac
   }
   if (!inset) for (const [t, x, y] of B.provs) { const f = 11.5, W = t.length * f * .74; if (p.sees(x, y) && free(x - W / 2 / s, y, W, 15)) el("text", {x, y, class:"b-big", "font-size":f / s, "stroke-width":3 / s}, g).textContent = t.toUpperCase(); }
 }
+function focus() { // fade the other regions while one is highlighted
+  $("#stage").classList.toggle("focus", !guide && (!!document.querySelector(".r.hot") || (!!pinned && !live())));
+}
 function paint() { // everything with a constant on-screen size
+  focus();
   for (const p of panes) {
     const s = p.s, main = p === panes[0], big = shown && !live() && !guide, put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
     p.gB.textContent = p.gL.textContent = p.gX.textContent = ""; p.gL.style.opacity = big ? .4 : 1;
@@ -187,8 +191,8 @@ for (const p of panes) {
     if (live()) { const a = near(e, p) ? Q.key : k; if (a && (a === Q.key || !e.target.classList.contains("dim"))) answer(a); return; }
     if (guide) endGuide(); pinned = k && k !== pinned ? k : null; show(pinned);
   });
-  p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k; if (e.pointerType === "touch") return; clearCls("hot"); if (road && live()) return; if (k) cls(k, "hot"); if (!live() && !pinned && !guide && k) show(k); });
-  p.svg.addEventListener("pointerleave", () => { clearCls("hot"); if (!live() && !pinned && !guide) show(null); });
+  p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k; if (e.pointerType === "touch") return; clearCls("hot"); if (road && live()) return; if (k) cls(k, "hot"); if (!live() && !pinned && !guide && k) show(k); focus(); });
+  p.svg.addEventListener("pointerleave", () => { clearCls("hot"); if (!live() && !pinned && !guide) show(null); focus(); });
 }
 $("#zi").onclick = () => zoomAt(1.6, undefined, undefined, true); $("#zo").onclick = () => zoomAt(1 / 1.6, undefined, undefined, true); $("#zr").onclick = () => fit();
 
