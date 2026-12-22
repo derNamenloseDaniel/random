@@ -1,12 +1,12 @@
 /* Learnable map: study view, border guide, road map and timed quiz for one country.
    A page sets window.LEARN (texts, families, number formats) and loads data/<key>.js and geo/<key>.js before this file. See README.md. */
 "use strict";
-const C = window.LEARN, D = window.LEARN_DATA, GEO = window.LEARN_GEO, FAM = C.families;
+const C = window.LEARN, D = window.LEARN_DATA, GEO = window.LEARN_GEO, FAM = C.families, PLAY = "https://www.geoguessr.com/maps?search=" + encodeURIComponent(C.search).replace(/%20/g, "+") + "&sort=relevance";
 document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${C.title}</h1></div>
-  <div class="seg" role="group" aria-label="Digits to learn"><button id="m2">2-digit</button><button id="m3">3-digit</button></div>
-  <div class="seg" role="group" aria-label="Map style"><button id="vCode">Code map</button><button id="vRoad" title="Roads, rivers, cities and borders, like the map in the game (R)">Road map</button></div>
+  <div class="seg" role="group" aria-label="Digits to learn"><button id="m2" title="The first two digits: big regions (2)">2-digit</button><button id="m3" title="Three digits: finer regions. Same colour means same first two digits (3)">3-digit</button></div>
+  <div class="seg" role="group" aria-label="Map style"><button id="vCode" title="Regions in colour (R)">Code map</button><button id="vRoad" title="Roads, rivers, cities and borders, like the map in the game (R)">Road map</button></div>
   <select id="set" aria-label="What to practise"></select>
   <button class="btn main" id="go">Start learning</button>
 </header>
@@ -16,20 +16,25 @@ document.body.innerHTML = `
     <div id="side-r"><div id="hud" hidden></div><div id="insets"></div></div>
     <div id="lens" aria-hidden="true" hidden><b></b></div>
     <button class="btn" id="blind" hidden>Hide code borders</button>
+    <p id="tip" hidden></p>
     <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole country" title="Show whole country (0)">⤢</button></div>
   </div>
   <aside>
+    <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Look up a number or city" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <section id="info" aria-live="polite"></section>
-    <section id="lookup"><h2><label for="find">Look up a number</label></h2>
-      <input id="find" inputmode="tel" autocomplete="off" placeholder="${C.placeholder}"><p class="small soft" id="found" style="margin-top:6px"></p></section>
-    <section><h2 id="ph">Your progress</h2><p class="small soft" id="ptext"></p><div id="chips"></div></section>
-    <section><h2>Quiz options</h2>
-      <label class="ck"><input type="checkbox" id="oMark"> Highlight the digits that matter</label>
-      <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
-      <label class="ck"><input type="checkbox" id="oProv"> Show province borders</label>
-      <p class="small soft" style="margin-top:6px">On the road map the quiz shows no code borders, just like in the game. Keys: <kbd>H</kbd> hint, <kbd>S</kbd> show me, <kbd>R</kbd> road map, <kbd>Esc</kbd> stop. Scroll or pinch to zoom, drag to move.</p></section>
-    <section><h2>Play it on GeoGuessr</h2><ul class="links">${C.links.map(([u, t, d]) => `<li><a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a><br><span class="small soft">${d}</span></li>`).join("")}</ul></section>
-    <section><h2>About the map</h2><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth. The quiz numbers are random. Progress is saved in this browser only.</p></section>
+    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div>
+      <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned after 3 correct answers.</p></details></section>
+    <section id="do">${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}
+      <a class="card" id="play" href="${PLAY}" target="_blank" rel="noopener"><b>Play on GeoGuessr ↗</b><span class="small soft">Phone code maps for ${C.country}</span></a></section>
+    <section id="more">
+      <details name="more" id="read"><summary>How to read a number</summary><div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
+      <details name="more" id="opts"><summary>Quiz options</summary>
+        <label class="ck"><input type="checkbox" id="oMark"> Highlight the digits that matter</label>
+        <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
+        <label class="ck"><input type="checkbox" id="oProv"> Show province borders</label></details>
+      <details name="more" id="links"><summary>More maps and guides</summary><ul class="links">${C.links.map(([u, t, d]) => `<li><a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a><br><span class="small soft">${d}</span></li>`).join("")}</ul></details>
+      <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth. The quiz numbers are random. Progress is saved in this browser only.</p></details>
+    </section>
   </aside>
 </main>`;
 
@@ -267,23 +272,29 @@ $("#lens").onclick = () => { if (live() && Q.reveal) answer(Q.key); };
 $("#zi").onclick = () => zoomAt(1.6, undefined, undefined, true); $("#zo").onclick = () => zoomAt(1 / 1.6, undefined, undefined, true); $("#zr").onclick = () => fit();
 
 /* ---- study panel ---- */
-let shown = null, pinned = null;
+let shown = null, pinned = null, openB = false;
+const panel = () => document.body.classList.toggle("detail", !live() && !!(shown || guide)); // details on a region replace the start panel
+const hideTip = () => { if (!$("#tip").hidden) { $("#tip").hidden = true; save("learn.tip", 1); } };
+if (!load("learn.tip", 0)) { $("#tip").textContent = matchMedia("(hover:hover)").matches ? "Point at a region to see its cities. Click to keep it open." : "Tap a region to see its cities."; $("#tip").hidden = false; }
 const pct = s => s > .985 ? "" : ` ${Math.round(s * 100)}%`, badge = k => `<span style="background:${tint(k)}">${k}</span>`;
 function show(k) {
   if (k === shown && k) return; if (shown) cls(shown, "sel", false);
   shown = k; if (k) cls(k, "sel"); paint();
-  const box = $("#info");
+  const box = $("#info"); panel();
   if (!k) {
-    box.innerHTML = `<h2>How the codes work</h2>${C.intro}<p class="soft">${mode === 2 ? `Learn the ${Object.keys(D.r2).length} two-digit regions first.` : "Same colour means same first two digits. Thick lines show the 2-digit regions."} Point at a region to see its cities, click to keep it open.</p>
-      ${GEO ? `<h2>Learn the borders</h2><p>The real map shows no phone codes. The border tour shows what each border follows and between which towns the code changes.</p><button class="btn" id="tour">Start border tour (${GEO.borders[mode].length})</button>` : ""}`;
-    if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]); return;
+    box.innerHTML = ""; return;
   }
-  const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [];
-  box.innerHTML = `<div id="code">${badge(k)}<strong>${esc(mode === 2 ? f.n : cs.slice(0, 2).map(name).join(", "))}</strong></div>
+  hideTip();
+  const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
+  box.innerHTML = `<div id="code">${badge(k)}<strong>${esc(mode === 2 ? f.n : cs.slice(0, 2).map(name).join(", "))}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
     ${one ? `<p class="soft">Main city: ${esc(city(cs[0]))}${D.towns[cs[0]][5] !== name(cs[0]) ? `. Since 2025 part of ${esc(D.towns[cs[0]][5])}` : ""}.</p>` : `<p class="soft">${r.p.map(([n, s]) => esc(n) + pct(s)).join(", ")}</p>`}<p class="hook">${esc(f.k)}</p>
-    ${one ? "" : `<table>${cs.slice(0, mode === 2 ? 9 : 20).map(c => `<tr><td>0${c}</td><td>${esc(name(c))}${D.towns[c][4] && city(c) !== name(c) ? ` <span class="soft">${esc(city(c))}</span>` : ""}</td></tr>`).join("")}</table>`}
-    ${mode === 2 && cs.length > 9 ? `<p class="small soft" style="margin-top:6px">and ${cs.length - 9} more area codes. Switch to 3-digit to see them.</p>` : ""}
-    ${bs.length ? `<h2>Where its borders run</h2><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div>` : ""}`;
+    ${one ? "" : `<table>${cs.slice(0, mode === 2 ? 6 : 20).map(c => `<tr><td>0${c}</td><td>${esc(name(c))}${D.towns[c][4] && city(c) !== name(c) ? ` <span class="soft">${esc(city(c))}</span>` : ""}</td></tr>`).join("")}</table>`}
+    ${mode === 2 && cs.length > 6 ? `<p class="small soft">and ${cs.length - 6} more area codes</p>` : ""}
+    ${fk.length > 1 ? `<button class="btn main" id="drill">Practise ${fam(k)}x (${fk.length} codes)</button>` : ""}
+    ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Where its borders run (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
+  $("#x").onclick = () => { pinned = null; src = null; $("#find").value = $("#found").textContent = ""; show(null); };
+  if ($("#drill")) $("#drill").onclick = () => { const f = fam(k); setMode(3); fillSets(f); store.set("set3", f); begin(); };
+  if ($("#bd")) $("#bd").ontoggle = e => { openB = e.target.open; };
   box.querySelectorAll("[data-b]").forEach(e => e.onclick = () => { const b = +e.dataset.b; openGuide(b, bs, k); });
 }
 
@@ -292,7 +303,7 @@ let guide = null, tour = null;
 const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
 const brief = b => b.p.length && b.p[0][1] >= 20 ? `Mostly between ${b.p[0][0]}`.replace("Mostly", b.p[0][1] >= 55 ? "Mostly" : "Partly") : b.r.length ? `Partly along the river ${b.r[0][0]}` : b.x.length ? `Between ${b.x[0][1]} and ${b.x[0][2]}` : b.n[0].length && b.n[1].length ? `Between ${b.n[0][0][0]} and ${b.n[1][0][0]}` : "Runs through open country";
 function openGuide(i, list, from) {
-  if (live()) return; const b = list[i]; if (shown) cls(shown, "sel", false); shown = pinned = null; guide = b; tour = {i, list, from}; clearCls("sel", "dim");
+  if (live()) return; const b = list[i]; if (shown) cls(shown, "sel", false); shown = pinned = null; guide = b; tour = {i, list, from}; clearCls("sel", "dim"); hideTip(); panel();
   for (const k in REG[mode]) cls(k, "dim", k !== b.a && k !== b.b);
   const note = (C.borders || {})[b.a + "|" + b.b], facts = [];
   if (b.p.length === 1) facts.push(`${b.p[0][1] >= 95 ? "All" : "About " + b.p[0][1] + "%"} of it follows the province border between ${esc(b.p[0][0])}.`);
@@ -310,7 +321,7 @@ function openGuide(i, list, from) {
   $("#gp").onclick = () => openGuide(i - 1, list, from); $("#gn").onclick = () => openGuide(i + 1, list, from); $("#gr").onclick = () => setRoad(!road); $("#gx").onclick = () => { endGuide(); show(from && mode === (from.length > 2 ? 3 : mode) ? (pinned = from) : null); fit(); };
   const q = b.q, m = Math.max(q[2] - q[0], q[3] - q[1]) * .18 + 3; fit([q[0] - m, q[1] - m, q[2] + m, q[3] + m]);
 }
-function endGuide() { guide = tour = null; clearCls("dim"); paint(); }
+function endGuide() { guide = tour = null; panel(); clearCls("dim"); paint(); }
 function drawGuide(p, s, put, free) {
   for (const [, d] of guide.s) el("path", {d, class:"bd c"}, p.gB); for (const [k, d] of guide.s) el("path", {d, class:"bd " + k}, p.gB);
   const seen = new Set(), pts = [...guide.x.flatMap(x => [[x[1], ...x[5], guide.a], [x[2], ...x[6], guide.b]]), ...guide.n[0].map(t => [t[0], t[1], t[2], guide.a]), ...guide.n[1].map(t => [t[0], t[1], t[2], guide.b])];
@@ -340,7 +351,7 @@ $("#find").addEventListener("input", e => {
 /* ---- progress ---- */
 function chips(missed = []) {
   const ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
-  $("#ptext").textContent = `${done} of ${ks.length} learned. A code counts as learned after 3 correct answers.`;
+  $("#ptext").textContent = `${done} of ${ks.length} learned`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; $("#csum").textContent = `All ${ks.length} codes`;
   $("#chips").innerHTML = ks.map(k => `<button data-c="${k}" class="${missed.includes(k) ? "miss" : ""}" style="--lv:${Math.min(3, lv(k))}" ${live() ? "disabled" : ""} aria-label="${k}, ${Math.min(3, lv(k))} of 3">${k}</button>`).join("");
 }
 $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!k) return; if (guide) endGuide(); src = null; pinned = k; show(k); if (!panes[0].sees(...REG[mode][k].l[0])) fit(); });
@@ -377,11 +388,11 @@ function begin(only) {
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = null; show(null); pinned = null;
   const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return;
   Q = {set:only ? "retry" : set, keys, queue:shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
-  document.body.classList.add("quiz"); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true;
+  document.body.classList.add("quiz"); hideTip(); panel(); $("#opts").open = true; looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true;
   $("#hud").innerHTML = `<div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
-    <div id="num"></div><p id="msg" aria-live="polite"></p><div class="row"><button class="btn" id="hint">Hint</button><button class="btn" id="skip">Show me</button></div>`;
+    <div id="num"></div><p id="msg" aria-live="polite"></p><div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
-  $("#info").innerHTML = `<h2>Learning</h2><p>Click ${road ? "the place on the map where" : "the region"} this phone number belongs${road ? "" : " to"}. If you miss, the right place is marked in yellow. Click it to go on, and the code comes back a few questions later.</p>`;
+  $("#info").innerHTML = "";
   tick = setInterval(() => { $("#clock").textContent = fmt(performance.now() - Q.t0); }, 200);
   if (set in FAM && !only) { for (const k in D.r3) if (fam(k) !== set) cls(k, "dim"); fit(D.r2[set].b); } else fit();
   chips(); ask();
@@ -390,7 +401,7 @@ function ask() {
   clearCls("good", "bad", "target"); if (!Q.queue.length) return finish();
   if (Q.queue.length > 1 && Q.queue[0] === Q.key) Q.queue.push(Q.queue.shift());
   Q.key = Q.queue.shift(); Q.reveal = Q.ok = Q.hinted = false; Q.wrong = null; const n = makeNumber(Q.key); Q.code = n.c;
-  $("#num").innerHTML = n.html; $("#msg").className = ""; $("#msg").textContent = Q.asked ? "Where is this number from?" : `Where is this number from? Look at the first ${mode} digits of the area code.`;
+  $("#num").innerHTML = n.html; $("#msg").className = ""; $("#msg").textContent = Q.asked ? "Where is this number from?" : `Click ${road ? "the place" : "the region"} this number is from. The first ${mode} digits of the area code decide.`;
   $("#hint").disabled = $("#skip").disabled = false; score(); paint();
 }
 function score() { $("#score").textContent = `${Q.solved.size} / ${Q.keys.length}${Q.streak > 2 ? ` · ${Q.streak} in a row` : ""}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
@@ -425,12 +436,13 @@ function finish() {
   $("#hud").innerHTML = `<strong style="font-size:18px">${miss.length ? "Round finished" : "Perfect round"}</strong>
     <div class="stats"><div><b>${fmt(ms)}</b>time</div><div><b>${Math.round(Q.right / Q.asked * 100)}%</b>correct</div><div><b>${miss.length}</b>missed</div></div>
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
-    ${miss.length ? `<p class="small">Look at these again: <b>${miss.join(", ")}</b></p>` : ""}
-    <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">${again}</button>`}<button class="btn" id="close">Close</button></div>`;
+    ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(k => `<button class="btn code" data-m="${k}">${k}</button>`).join("")}</div>` : ""}
+    <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">${again}</button>`}<button class="btn" id="close">Close</button></div><p class="small" style="margin:12px 0 0"><a href="${PLAY}" target="_blank" rel="noopener">Try it in a real game on GeoGuessr ↗</a></p>`;
+  $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { if (guide) endGuide(); src = null; pinned = e.dataset.m; show(pinned); });
   if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
   chips(miss); shown = null; show(null); fit();
 }
-function idle() { clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#hud").hidden = true; $("#lookup").hidden = false; $("#go").textContent = "Start learning"; $("#go").classList.add("main"); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
+function idle() { clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; $("#go").textContent = "Start learning"; $("#go").classList.add("main"); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
 function stop() { Q = null; idle(); shown = null; show(null); chips(); fit(); }
 $("#go").onclick = () => live() ? stop() : begin();
 
@@ -443,10 +455,11 @@ function looks() { // which map style, and whether code borders are visible on t
 function setRoad(v) { road = v && !!GEO; store.set("road", road); looks(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; }
 function setMode(m) {
   if (m === mode && panes[0].gL) return; const on = live(); if (Q) stop(); guide = tour = null; mode = m; store.set("mode", m); shown = pinned = hov = null;
-  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); $("#ph").textContent = `Your progress, ${m}-digit`;
+  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); $("#ph").textContent = `${m}-digit codes`;
   fillSets(); draw(); show(null); chips(); if (on) begin();
 }
-$("#m2").onclick = () => setMode(2); $("#m3").onclick = () => setMode(3); $("#vCode").onclick = () => setRoad(false); $("#vRoad").onclick = () => setRoad(true);
+$("#m2").onclick = () => setMode(2); $("#m3").onclick = () => setMode(3); if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);
+$("#vCode").onclick = () => setRoad(false); $("#vRoad").onclick = () => setRoad(true);
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
 dark.addEventListener("change", recolour);
 for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oProv", "prov"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); document.querySelectorAll(".prov").forEach(p => p.toggleAttribute("hidden", !opt.prov)); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }

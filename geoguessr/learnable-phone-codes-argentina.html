@@ -6,7 +6,7 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without code borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=3">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=4">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -15,8 +15,9 @@
 <script>
 window.LEARN = {
   key:"argentina-phone", id:"arcodes", country:"Argentina", title:"Learnable Phone Codes Argentina", placeholder:"e.g. 0351 412-3456 or Bariloche",
-  intro:`<p>Every number has 10 digits: area code plus local number. The first two digits tell you the part of the country, the third narrows it down.</p>
-    <p>Skip these when reading a sign: <b>+54</b> (country), <b>9</b> right after it (mobile), a leading <b>0</b>, and a <b>15</b> after the area code (mobile).</p>`,
+  search:"argentina phone", read:[["+54", "country"], ["9", "mobile"], ["351", "area code", 1], ["412-3456", "local number"]],
+  intro:`<p>Area code and local number have 10 digits together. The first two digits tell you the part of the country, the third narrows it down.</p>
+    <p>On signs you also see a <b>0</b> before the area code and a <b>15</b> after it (mobile). Skip both.</p>`,
   families:{
     11:{h:2,s:78,n:"Buenos Aires",k:"The only area code with just two digits. Number 1 city, number 11."},
     22:{h:214,s:72,n:"Buenos Aires coast",k:"22 = the two Platas: La Plata (221) and Mar del Plata (223)."},
@@ -73,6 +74,6 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/map-quiz.js?v=3"></script>
+<script src="learn/map-quiz.js?v=4"></script>
 </body>
 </html>

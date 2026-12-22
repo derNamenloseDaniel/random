@@ -6,7 +6,7 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without code borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=3">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=4">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -15,9 +15,10 @@
 <script>
 window.LEARN = {
   key:"vietnam-phone", id:"vncodes", country:"Vietnam", title:"Learnable Phone Codes Vietnam", placeholder:"e.g. 0236 3821 234 or Da Nang",
-  intro:`<p>Landline codes start with <b>02</b>. The digit after that tells you the part of the country, the next one the province. Hanoi (024) and Ho Chi Minh City (028) stop after two digits.</p>
-    <p>Skip a leading <b>0</b> or <b>+84</b>. Numbers starting with <b>03, 05, 07, 08</b> or <b>09</b> are mobile numbers and say nothing about the place.</p>
-    <p class="small soft">The codes still belong to the 63 old provinces, although Vietnam merged them into 34 in July 2025.</p>`,
+  search:"vietnam phone", read:[["+84", "country"], ["236", "area code", 1], ["3821 234", "local number"]],
+  intro:`<p>Inside Vietnam it starts with <b>0</b> instead of +84: 0236. The first two digits tell you the part of the country, the third the province. Hanoi (24) and Ho Chi Minh City (28) stop after two.</p>
+    <p>Numbers starting with <b>03, 05, 07, 08</b> or <b>09</b> are mobile and say nothing about the place.</p>
+    <p class="small soft">The codes still belong to the 63 old provinces, merged into 34 in July 2025.</p>`,
   families:{
     20:{h:176,s:52,n:"Far north-east",k:"20 is top right: from Cao Bằng (206) and Lạng Sơn (205) on the Chinese border down to Hạ Long Bay (203)."},
     21:{h:28,s:82,n:"North-west mountains",k:"21 is top left: Lào Cai with Sa Pa (214), Điện Biên (215) and Hà Giang (219), down to the hills west of Hanoi."},
@@ -63,6 +64,6 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=3"></script>
+<script src="learn/map-quiz.js?v=4"></script>
 </body>
 </html>

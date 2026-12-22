@@ -98,6 +98,23 @@ body.road .r.sel{stroke-width:3.5}
 #zoom button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:19px;line-height:1}
 #blind{position:absolute;left:14px;top:14px}
 aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:18px}
+aside section{margin:0 0 18px} aside section:empty{display:none}
+body.detail :is(#prog,#do,#more),body.quiz :is(#prog,#do,#links,#about){display:none}
+aside #find{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808a98' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px 50%/16px no-repeat;padding-left:36px!important}
+#found{margin:6px 0 0} #found:empty{display:none}
+.prow{display:flex;justify-content:space-between;align-items:baseline}
+#do{display:grid;gap:8px}
+.card{display:grid;gap:1px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:10px 13px;color:var(--ink);text-decoration:none} .card:hover{border-color:var(--soft)}
+aside details{margin-top:8px} aside details p:last-child{margin-bottom:0}
+summary{cursor:pointer;padding:7px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px} summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:7px;height:7px;margin:5px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)} details[open]>summary::after{transform:rotate(225deg);margin-top:9px}
+#more{border-top:1px solid var(--line)} #more details{margin:0;border-bottom:1px solid var(--line)} #more summary{padding:11px 0} #more details[open]{padding-bottom:13px} body.quiz #more{border-top:0}
+#codes summary{font-weight:400;color:var(--soft);font-size:13.5px;padding:3px 0} #codes #chips{margin:5px 0 8px}
+.anat{display:flex;gap:4px;margin:2px 0 11px} .anat div{flex:1 1 auto;text-align:center;border-radius:8px;background:var(--bg);padding:7px 4px} .anat b{display:block;font:700 15px/1.3 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap} .anat span{font-size:11.5px;color:var(--soft)}
+.anat .on{background:var(--mark);color:var(--mark-ink)} .anat .on span{color:inherit}
+.x{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:22px;line-height:1} .x:hover{background:var(--bg);color:var(--ink)}
+#drill{width:100%;margin:12px 0 2px} .again{margin:0 0 12px;max-height:112px;overflow:auto}
+#tip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:8px 15px;border-radius:20px;background:var(--ink);color:var(--panel);font-size:14px;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow)}
 aside h2{font-size:15px;margin:22px 0 8px} aside section:first-child h2:first-child{margin-top:0}
 aside p{margin:0 0 8px}
 #code{display:flex;align-items:center;gap:12px;margin:0 0 6px}
@@ -121,6 +138,7 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
   #stage{display:flex;flex-direction:column;overflow:visible}
   #side-r{display:contents} #hud{order:1;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;padding:10px 14px}
   #map{order:2;height:66vh} #insets{order:3;flex-direction:row;align-items:stretch;margin:0;padding:8px;background:var(--bg)} .insetbox{flex:1;width:auto;min-width:0;max-width:230px}
+  #tip{order:2;position:static;transform:none;border-radius:0;box-shadow:none;text-align:center}
   #num{margin:6px 0;padding:8px} #msg{min-height:42px;margin-bottom:6px;font-size:14px}
   #zoom{left:10px;bottom:auto;top:10px;grid-auto-flow:column} #blind{left:auto;right:10px;top:10px} body.quiz #zoom{display:none}
   aside{border-left:0;border-top:1px solid var(--line)}
