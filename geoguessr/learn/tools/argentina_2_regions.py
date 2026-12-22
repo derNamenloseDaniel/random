@@ -14,6 +14,9 @@ for code, name, lon, lat, prov in [("2267", "General Juan Madariaga", -57.137, -
         ("2257", "Mar de Ajó", -56.677, -36.723, "BUENOS AIRES"), ("261", "Lavalle", -68.594, -32.721, "MENDOZA"),
         ("3835", "Antofagasta de la Sierra", -67.407, -26.060, "CATAMARCA")]:
     pts.append(dict(code=code, name=name, lon=lon, lat=lat, n=1, prov=prov))
+pts = [p for p in pts if not (p["code"] == "2257" and p["lon"] < -58)]   # a village of the same name far inland, not the one on the coast
+for p in pts:
+    if p["code"] == "2271" and p["name"] == "MONTE": p["lon"], p["lat"] = -58.81, -35.435   # San Miguel del Monte, not the hamlet El Monte
 pre = lambda c, k: "11" if c == "11" else c[:k]
 K = math.cos(math.radians(37))
 fw = lambda x, y: (x * K * 111.32, y * 110.9)          # km plane
@@ -52,8 +55,9 @@ def dissolve(k):
     R = {q: unary_union(v).intersection(land) for q, v in grp.items()}
     return R
 def polys(g): return [q for q in (g.geoms if hasattr(g, "geoms") else [g]) if q.geom_type == "Polygon" and q.area > 0]
+HEAD = [(p["code"], Point(*fw(p["lon"], p["lat"]))) for p in site if p["name"] == J["head"].get(p["code"]) or p["code"] in ("2267", "2933", "2257")]
 def clean(R, frac, amax):
-    """hand small detached fragments to the neighbour they share the longest border with"""
+    """hand small detached fragments to the neighbour they share the longest border with, unless the main town of a code lies in them"""
     for _ in range(3):
         moved = 0
         for q in list(R):
@@ -61,7 +65,7 @@ def clean(R, frac, amax):
             if len(ps) < 2: continue
             tot = ps[0].area
             for f in ps[1:]:
-                if f.area < frac * tot and f.area < amax:
+                if f.area < frac * tot and f.area < amax and not any(c.startswith(q) and f.contains(h) for c, h in HEAD):
                     best = max(((R[o].boundary.intersection(f.boundary).length, o) for o in R if o != q and R[o].distance(f) < .01), default=(0, None))
                     if best[0] > .5 and best[0] > .25 * f.length:
                         R[best[1]] = unary_union([R[best[1]], f.buffer(.001)]); R[q] = MultiPolygon([x for x in polys(R[q]) if x is not f and not x.equals(f)]); moved += 1

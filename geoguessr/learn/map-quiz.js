@@ -153,6 +153,11 @@ let shields = null;
 const space = s => { const used = []; return Object.assign((x, y, w, h) => { const b = [x * s, y * s - h / 2, x * s + w, y * s + h / 2]; if (used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) return false; used.push(b); return true; }, {used}); };
 const zoomed = s => s / fitted().s; // 1 = the whole country is in view
 const MAIN3 = new Set(Object.values(byKey[3]).map(cs => city(cs[0]))), byRank = GEO ? GEO.base.cities.slice().sort((a, b) => b[3] * (MAIN3.has(b[0]) ? 2 : 1) - a[3] * (MAIN3.has(a[0]) ? 2 : 1)) : [];
+const baseCity = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c[0], c])) : {}, MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => ts.map((t, i) => ({k, i, c:baseCity[t]}))).sort((a, b) => a.i - b.i || b.c[3] - a.c[3]) : [];
+const isMark = t => MARKS.some(m => m.c[0] === t);
+function marksFor(p, s) { // on the code map: cities to remember that are not too close together, more of them when zoomed in
+  const o = []; for (const m of MARKS) { const [t, x, y] = m.c; if (p.sees(x, y) && !o.some(q => Math.hypot(q[1] - x, q[2] - y) * s < (m.i && zoomed(s) < 1.5 ? 56 : 40))) o.push([t, x, y, m.k]); } return o;
+}
 /* As little text as possible. 2-digit: province names and one or two anchor cities per area. 3-digit: one main city per area; road numbers and provinces only when zoomed in. */
 function roadLabels(p, s, free, named, anchors) {
   const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || mode === 3 || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), room = (x, y, W, H) => inside(x, W) && free(x, y, W, H);
@@ -166,7 +171,7 @@ function roadLabels(p, s, free, named, anchors) {
   if (mode === 2) {
     if (anchors) { for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0); return; }
     if (!main) for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0);
-    provs(11); if (z > 2.5) for (const c of byRank) if (c[3] > 1200) town(c, 150);
+    provs(11); for (const m of MARKS) town(m.c, m.i ? 56 : 40); if (z > 2.5) for (const c of byRank) if (c[3] > 1200) town(c, 150);
   } else for (const c of byRank) if (c[3] > (MAIN3.has(c[0]) ? 600 / z ** 2 : z > 5 ? 100 : 1e9)) town(c, z > 5 ? 130 : 64);
   if (z > (mode === 2 ? 2.6 : 1.6)) {
     shields ||= B.roads.map(([n, d]) => [n, d.match(/[\d.-]+,[\d.-]+/g).map(q => q.split(",").map(Number))]);
@@ -207,39 +212,45 @@ function paint() { // everything with a constant on-screen size
     if (p === lens && !lens.on) continue;
     const s = p.s, main = p === panes[0], big = shown && !live() && !guide, put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
     p.gB.textContent = p.gL.textContent = p.gX.textContent = p.gT.textContent = ""; p.gL.style.opacity = big ? .4 : 1;
-    const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labelled
+    let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labelled
     const force = new Set(lesson ? lesson.labels : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
     const cities = () => { // in the zoom window if it is open, otherwise on the map
       if (p === lens ? !lens.k : !big || lens.on) return;
-      const cs = byKey[mode][p === lens ? lens.k : shown].filter(c => p.sees(D.towns[c][1], D.towns[c][2])).sort((a, b) => mode === 2 ? C.anchors.includes(city(b)) - C.anchors.includes(city(a)) : 0); cs.length = Math.min(cs.length, (mode === 2 ? Math.max(1, cs.filter(c => C.anchors.includes(city(c))).length) : 3) * (main ? Math.max(1, zoomed(s)) : 1) | 0); // zooming in adds towns
+      const cs = byKey[mode][p === lens ? lens.k : shown].filter(c => p.sees(D.towns[c][1], D.towns[c][2])).sort((a, b) => mode === 2 ? isMark(city(b)) - isMark(city(a)) : 0), cap = (mode === 2 ? Math.max(1, cs.filter(c => (road ? C.anchors.includes(city(c)) : isMark(city(c)))).length) : 3) * (main ? Math.max(1, zoomed(s)) : 1) | 0, n0 = cs.length; // zooming in adds towns
+      if (p !== lens && !road) for (let i = cs.length; i--;) if (named.has(city(cs[i])) || dots.some(d => Math.hypot(d[1] - D.towns[cs[i]][1], d[2] - D.towns[cs[i]][2]) * s < 9)) cs.splice(i, 1); // written already
+      cs.length = Math.min(cs.length, Math.max(0, cap - n0 + cs.length));
       const dot = c => free(D.towns[c][1] - 4 / s, D.towns[c][2], 8, 8), name1 = c => nameTown(p, s, free, put, D.towns[c][1], D.towns[c][2], city(c), "town", p === lens ? 13 : 12);
-      if (!cs.length) return; const n = free.used.length; let open = cs.map(() => true); cs.forEach(dot); // names stay off all dots
+      if (!cs.length) return; const n = free.used.length; let open = cs.map(() => true), first = true; cs.forEach(dot); // names stay off all dots
       if (!name1(cs[0])) { // the main city always gets its name, even if smaller towns have to go
-        free.used.length = n; dot(cs[0]); if (!name1(cs[0]) && p === lens) put(p.gX, p.b[0] + p.b[2] / 2, D.towns[cs[0]][2] + 18 / s, city(cs[0]), "town", 12, 3.5).setAttribute("text-anchor", "middle");
+        free.used.length = n; dot(cs[0]); first = name1(cs[0]) || p === lens || cs.length === n0; if (!first || p !== lens) {} else if (![...p.gX.childNodes].some(e => e.textContent === city(cs[0]))) put(p.gX, p.b[0] + p.b[2] / 2, D.towns[cs[0]][2] + 18 / s, city(cs[0]), "town", 12, 3.5).setAttribute("text-anchor", "middle");
         open = cs.map((c, i) => !i || dot(c));
       }
       cs.forEach((c, i) => { // no dot without a name: towns that do not fit show up when zooming in
-        if (i && (!open[i] || !name1(c))) return;
+        if (i ? !open[i] || !name1(c) : !first) return;
         el("circle", {cx:D.towns[c][1], cy:D.towns[c][2], r:3.2 / s, class:"dot"}, p.gX); named.add(city(c));
       });
     };
     if (p === lens) cities(); if (lesson) p.spots = []; else if (road && GEO && mode === 2 && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
-    const dots = !lesson ? [] : (road ? GEO.base.cities.filter(c => lesson.towns.includes(c[0])) : lesson.towns.map(c => [lesson.towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3)])).filter(c => p.sees(c[1], c[2])), under = []; for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
+    const under = []; dots = lesson ? lesson.towns.map(c => D.towns[c] ? [lesson.towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3)] : baseCity[c]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !live() && !guide && p !== lens ? marksFor(p, s) : []; for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
     for (const k of labelSet()) { const on = big && shown === k; if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else
       REG[mode][k].l.forEach(([x, y, r], i) => {
         if (!p.sees(x, y)) return; const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5;
         if (px < (mode === 2 ? 3.4 : 9.5) && !((on || force.has(k)) && i === 0)) return;
         const F = on ? Math.max(15, Math.min(f * 1.2, 24)) : Math.min(f * (px > 40 ? 1.25 : 1), 24); const Y = live() && force.has(k) && i === 0 && px < 16 ? y + (k === Q.key ? 35 : px + 11) / s : y; // beside a tiny region, not on top of it
-        const w = F * .6 * k.length, at = ((road && mode === 2) || lesson ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (lesson && road ? Math.max(px, 30) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
-        if (!at && lesson) under.push([x - w / 2 / s, y - F / 2 / s, x + w / 2 / s, y + F / 2 / s]);
+        const w = F * .6 * k.length, at = ((road && mode === 2) || lesson || dots.length ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (lesson && road ? Math.max(px, 30) : lesson || (dots.length && zoomed(s) > 1.5) ? Math.max(px, 20) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
+        if (!at) under.push([x - w / 2 / s, y - F / 2 / s, x + w / 2 / s, y + F / 2 / s]);
         if (!at && p === lens) return; put(on ? p.gT : p.gL, x + (at ? at[0] : 0) / s, Y + (at ? at[1] : 0) / s, k, on ? "lab on" : "lab", F);
       }); }
     if (lesson?.four && p !== lens) for (const [c, , [x, y]] of D.r4[lesson.four]) if (p.sees(x, y)) { put(p.gL, x, y, c, "lab", 17); free(x - 22 / s, y, 44, 18); }
-    for (const [t, x, y] of dots) { if (!named.has(t) && !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s) && nameTown(p, s, free, put, x, y, t, "town", 12.5)) { el("circle", {cx:x, cy:y, r:3.2 / s, class:"dot"}, p.gX); named.add(t); } }
+    for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s) && [t, C.short?.[t]].some(n => n && nameTown(p, s, free, faded ? (g, ...a) => put(p.gL, ...a) : put, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5))) { el("circle", {cx:x, cy:y, r:3.2 / s, class:"dot"}, faded ? p.gL : p.gX); named.add(t); } }
+    if (lesson && !road && main && mode === 2 && GEO) { const rs = lesson.on.map(k => view.querySelector(`.r[data-k="${k}"]`)); provNames(p, s, free, 11, "b-big in", (x, y) => rs.some(r => r.isPointInFill(new DOMPoint(x, y))), named); } // province names are on the game map too
     if (guide) drawGuide(p, s, put, free);
     else if (p !== lens) {
       cities();
       if (GEO && main && mode === 2 && big && !road && !lens.on) { const e = view.querySelector(`.r[data-k="${shown}"]`); provNames(p, s, free, 11, "b-big in", (x, y) => e.isPointInFill(new DOMPoint(x, y))); }
+    }
+    if (mode === 3 && GEO && !road && !live() && !guide && !lesson && p !== lens) { // main cities where there is room between the codes
+      const z = main ? zoomed(s) : 1.5, at = []; for (const [t, x, y, w] of byRank) if (MAIN3.has(t) && w > 600 / z ** 2 && p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < 64) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", 12)) { at.push([x, y]); named.add(t); el("circle", {cx:x, cy:y, r:3 / s, class:"dot"}, p.gL); }
     }
     const seek = live() ? Q.reveal && Q.key : lesson?.test?.reveal && lesson.test.key;
     if (seek && p !== lens && REG[mode][seek]) { const [x, y, r] = REG[mode][seek].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }

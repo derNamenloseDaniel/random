@@ -64,11 +64,12 @@ RD = {n: g.simplify(.6) for n, g in RD.items() if g.length > 40}
 
 # ---- towns: [name, code, point, weight]
 T = []
+EXTRA = {("2338", "SANTA ISABEL")}   # small, but a landmark on the map: the only town far and wide
 if AR:
     I = rd(w_("info.json")); off = {}
     for f, k in (("asentamientos.json", "asentamientos"), ("localidades.json", "localidades"), ("localidades-censales.json", "localidades_censales")):
         for x in rd(w_(f))[k]: off[(round(x["centroide"]["lon"], 3), round(x["centroide"]["lat"], 3))] = x["nombre"]
-    for c, n, lo, la in I["places"]: T.append([(off.get((lo, la)) or n.title()).replace("Udadondo", "Udaondo"), c, fwd(Point(lo, la)), 0])
+    for c, n, lo, la in I["places"]: T.append([(off.get((lo, la)) or n.title()).replace("Udadondo", "Udaondo"), c, fwd(Point(lo, la)), 20 if (c, n.split(" (")[0].upper()) in EXTRA else 0])
     D = json.loads(open(os.path.join(OUT, "data", "argentina-phone.js"), encoding="utf-8").read().split("= ", 1)[1].rstrip(";\n"))
     inv = lambda x, y: (x / P.s + P.lon0, math.degrees(2 * math.atan(math.exp(math.radians(P.y0 - y / P.s))) - math.pi / 2))
     for c, t in D["towns"].items(): T.append([t[0], c, fwd(Point(*inv(t[1], t[2]))), t[3] + 1])

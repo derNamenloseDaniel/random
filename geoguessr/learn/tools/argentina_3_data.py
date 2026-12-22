@@ -26,12 +26,24 @@ def nice(c):
     w = [x.capitalize() for x in n.lower().split()]
     return " ".join(x.lower() if i and x in small else x for i, x in enumerate(w))
 PLACE = {p[0]: p for p in I["places"]}
+# where the city itself is; the anchors of step 1 are only the middle of all towns with that code
+LISTS = [[(up(x["nombre"]), up(x["provincia"]["nombre"]), x["centroide"]["lon"], x["centroide"]["lat"]) for x in W(f + ".json")[k]] for f, k in (("localidades-censales", "localidades_censales"), ("localidades", "localidades"), ("asentamientos", "asentamientos"))]
+LONG = {"336": "San Nicolás de los Arroyos", "2257": "Mar del Tuyú - Mar de Ajó - San Bernardo", "2264": "Nicanor Olivera", "2267": "General Juan Madariaga", "2271": "San Miguel del Monte", "2286": "General La Madrid", "2314": "San Carlos de Bolívar",
+        "2646": "Villa San Agustín", "2647": "San José de Jáchal", "2657": "Villa Mercedes", "3387": "Hipólito Bouchard", "3781": "Nuestra Señora del Rosario de Caá Catí", "3845": "Villa San Martín (Est. Loreto)", "3856": "Villa Ojo de Agua",
+        "3862": "Villa de Trancas", "3876": "San José de Metán", "3878": "San Ramón de la Nueva Orán", "3894": "Villa Burruyacú"}
+def spot(c, a):
+    n, pr = up(LONG.get(c) or nice(c)), up(I["headprov"].get(c) or "")[:9]
+    for L in LISTS:
+        m = [o for o in L if o[0] == n and o[1][:9] == pr]
+        if m: return min(m, key=lambda o: math.hypot((o[2] - a[0]) * .82, o[3] - a[1]))[2:]
+    print("no exact place for", c, nice(c), pr); return a
 towns = {}
 for c in I["head"]:
     a = I["anchors"].get(c) or PLACE[c][2:4]
-    if c == "2267": a = [-57.137, -37.0]
+    a = list(spot(c, a))
     if c == "2933": a = [-61.933, -37.055]
     if c == "11": a = [-58.42, -34.61]
+    if c == "3543": a = [-64.26, -31.34]
     x, y = P(*a); towns[c] = [nice(c), x, y, round(I["blocks"].get(c, 0) / 1000)]
 short = lambda n: "Tierra del Fuego" if n.startswith("Tierra") else "City of Buenos Aires" if n.startswith("Ciudad") else n
 def regions(f, key):
@@ -40,6 +52,17 @@ def regions(f, key):
         q = ft["properties"][key]; R[q] = P.region(ft["geometry"]); R[q]["p"] = [[short(n), s] for n, s in I["share"].get(q, [])]
     return R
 r3, r2 = regions("s3.json", "p"), regions("s2.json", "f")
+def two_labels(R, q, x0):   # one long area, two wide parts: a label in each
+    from shapely.geometry import box as bx
+    from shapely.ops import polylabel
+    parts = [[(float(a), float(b)) for a, b in re.findall(r"([-\d.]+),([-\d.]+)", d)] for d in re.findall(r"M[^M]+", R[q]["d"])]
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    g = unary_union([Polygon(p).buffer(0) for p in parts if len(p) > 2]); l = []
+    for c in (bx(x0, -99, 999, 9999), bx(-99, -99, x0, 9999)):
+        h = g.intersection(c); h = max(getattr(h, "geoms", [h]), key=lambda p: p.area); o = polylabel(h, .5); l.append([round(o.x, 1), round(o.y, 1), round(h.exterior.distance(o), 1)])
+    R[q]["l"] = l
+two_labels(r2, "23", 200)
 towns = {c: [n, x, y, w] for c, (n, x, y, w) in towns.items()}
 # single area codes inside a 3-digit region, cut to its simplified outline: code, path, label point [x, y, radius]
 from shapely.geometry import MultiPolygon, mapping

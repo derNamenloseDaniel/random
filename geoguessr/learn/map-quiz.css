@@ -208,3 +208,5 @@ aside,.tbody{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--
 @media (max-width:480px){header{gap:8px 6px} header .btn,.seg button{padding:8px 9px;font-size:14px} #learn{padding:7px 11px 7px 8px;gap:6px;font-size:14.500px} #learn svg{width:21px}}
 /* the header is locked during a lesson and looks like it */
 header button,header .name a{transition:opacity .25s,filter .25s,transform .15s,box-shadow .15s} .teach header button,.teach header .name a{opacity:.35;filter:grayscale(1);cursor:default} .teach #learn{box-shadow:none;animation:none}
+.teach .box{display:none}
+.town.beside{font-style:italic;font-weight:500}

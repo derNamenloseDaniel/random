@@ -6,7 +6,7 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=12">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=13">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -33,9 +33,9 @@ window.LEARN = {
   },
   lesson:[ // the slides of "Teach me", see learn/lesson.js
     {t:"Reading a number", read:1},
-    {t:"Two digits: the north", html:"Every area code starts with 2, so look at the second digit. It runs roughly from north to south: 20 is at the top, 29 at the bottom.", keys:["20", "21", "24", "22"], rows:["North-east, up to the Chinese border", "North-west, the mountains", "Hanoi", "The delta between Hanoi and the sea"]},
-    {t:"Two digits: the middle", html:"Two areas follow the coast, one lies inland.", keys:["23", "25", "26"], rows:["Upper coast: Vinh, Huế, Đà Nẵng", "Lower coast: Quy Nhơn, Nha Trang", "Inland, the highlands"]},
-    {t:"Two digits: the south", html:"The highest numbers are at the bottom.", keys:["27", "28", "29"], rows:["Around Saigon and into the Mekong Delta", "Ho Chi Minh City (Saigon)", "The southern tip: Cần Thơ, Cà Mau"]},
+    {t:"Two digits: the north", html:"Every area code starts with 2, so look at the second digit. It runs roughly from north to south: 20 is at the top, 29 at the bottom.", keys:["20", "21", "24", "22"], rows:["North-east, up to China: Hạ Long, Lạng Sơn", "North-west, the mountains: Lào Cai, Sơn La", "Hanoi", "The delta down to the sea: Hải Phòng"]},
+    {t:"Two digits: the middle", html:"Two areas follow the coast, one lies inland.", keys:["23", "25", "26"], rows:["Upper coast: Vinh, Huế, Đà Nẵng", "Lower coast: Quy Nhơn, Nha Trang", "Inland, the highlands: Buôn Ma Thuột, Đà Lạt"]},
+    {t:"Two digits: the south", html:"The highest numbers are at the bottom.", keys:["27", "28", "29"], rows:["Around Saigon and into the Mekong Delta: Tây Ninh, Mỹ Tho", "Ho Chi Minh City (Saigon)", "The southern tip: Cần Thơ, Cà Mau"]},
     {t:"All 10 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:1},
     {t:"On the map in the game", html:"The game shows no codes, only cities, provinces and roads. So tie each area to a city, then try it with the areas hidden.", road:[["24", "Hà Nội"], ["23", "Vinh"], ["25", "Nha Trang"], ["26", "Buôn Ma Thuột"], ["28", "Hồ Chí Minh City"], ["29", "Cần Thơ"]]},
     {t:"The third digit: the province", html:"It splits each area into provinces. The shade shows the digit: 1 is darkest, 9 and 0 are lightest. Some areas follow a pattern. Pick one:", zones:["25", "23", "22", "20"]},
@@ -60,6 +60,7 @@ window.LEARN = {
     "27|28":"Saigon is 28. Its neighbours Thủ Dầu Một, Tân An and Tây Ninh are 27.",
     "27|29":"Think of the Mekong: Cao Lãnh and Vĩnh Long are 27, Long Xuyên and Cần Thơ are 29. Trà Vinh on the coast is 29 too."
   },
+  marks:{"20": ["Hạ Long", "Lạng Sơn", "Thái Nguyên"], "21": ["Lào Cai", "Điện Biên Phủ", "Sơn La"], "22": ["Hải Phòng", "Nam Định"], "23": ["Đà Nẵng", "Vinh", "Huế", "Thanh Hóa"], "24": ["Hà Nội"], "25": ["Nha Trang", "Quy Nhơn", "Phan Thiết"], "26": ["Buôn Ma Thuột", "Đà Lạt", "Pleiku"], "27": ["Mỹ Tho", "Tây Ninh"], "28": ["Hồ Chí Minh City"], "29": ["Cần Thơ", "Cà Mau", "Rạch Giá"]}, // cities to remember per 2-digit area, most important first: lesson and map show them
   anchors:["Hạ Long", "Lào Cai", "Hải Phòng", "Hà Nội", "Vinh", "Đà Nẵng", "Nha Trang", "Buôn Ma Thuột", "Hồ Chí Minh City", "Sài Gòn", "Cần Thơ"], // the few cities on the 2-digit road map
   near:[["China", 262, 30], ["Laos", 55, 168], ["Thailand", -5, 355], ["Cambodia", 94, 478]], // neighbour countries and where their names go
   top:{label:"Main cities", codes:["24", "28", "225", "236", "292", "234", "258", "263", "254", "238", "251", "203"]},
@@ -73,7 +74,7 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=11"></script>
-<script src="learn/lesson.js?v=1"></script>
+<script src="learn/map-quiz.js?v=12"></script>
+<script src="learn/lesson.js?v=2"></script>
 </body>
 </html>
