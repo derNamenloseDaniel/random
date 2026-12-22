@@ -30,6 +30,8 @@ Add it to `categories` in `learn/catalog.js` and give at least one map that `cat
 
 Every push to `main` is published by `.github/workflows/pages.yml`.
 
+`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, each suite on its own GitHub machine. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`).
+
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 
 ## Sources
@@ -37,3 +39,4 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 - Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.
 - Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.
 - Road map: roads and Vietnamese towns © OpenStreetMap contributors (ODbL), rivers, lakes and countries from Natural Earth.
+- City sizes: GeoNames (CC BY 4.0) and Natural Earth, added by `learn/tools/population.py`. They decide which cities show at which zoom.

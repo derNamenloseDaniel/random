@@ -35,7 +35,7 @@ document.body.innerHTML = `
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
         <label class="ck"><input type="checkbox" id="oProv"> Show province borders</label></details>
       <div id="links">${C.links.map(([u, t, d]) => `<a href="${u}" title="${d}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}><span>${t}</span><span aria-hidden="true">${/^http/.test(u) ? "↗" : "→"}</span></a>`).join("")}</div>
-      <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth. The quiz numbers are random. Progress is saved in this browser only.</p></details>
+      <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth, city sizes from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. The quiz numbers are random. Progress is saved in this browser only.</p></details>
     </section>
   </aside>
 </main>`;
@@ -147,7 +147,8 @@ function labelSet() { // which codes may be written on the map right now
 let shields = null;
 const space = s => { const used = []; return Object.assign((x, y, w, h) => { const b = [x * s, y * s - h / 2, x * s + w, y * s + h / 2]; if (used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) return false; used.push(b); return true; }, {used}); };
 const zoomed = s => s / fitted().s; // 1 = the whole country is in view
-const BIG = 1500, near2 = (w, gap) => w > BIG ? Math.min(gap, 30) : gap; // two big cities may stand closer together (La Plata and Buenos Aires)
+/* cities: the last value is the population in thousands. It decides which names show at which zoom, like on Google Maps */
+const BIG = C.big || 250, near2 = (w, gap) => w > BIG ? Math.min(gap, 30) : gap; // two big cities may stand closer together (La Plata and Buenos Aires)
 const MAIN3 = new Set(Object.values(byKey[3]).map(cs => city(cs[0]))), byRank = GEO ? GEO.base.cities.slice().sort((a, b) => b[3] * (MAIN3.has(b[0]) ? 2 : 1) - a[3] * (MAIN3.has(a[0]) ? 2 : 1)) : [];
 const baseCity = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c[0], c])) : {}, hit = document.createElement("canvas").getContext("2d");
 function partOf(k, x, y) { // which of the separate parts of an area a city is in (number of the label point)
@@ -156,18 +157,22 @@ function partOf(k, x, y) { // which of the separate parts of an area a city is i
   return l.indexOf(near(l));
 }
 const MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => { const seen = new Set(); return ts.map((t, i) => { const c = baseCity[t], q = partOf(k, c[1], c[2]), first = !seen.has(q); seen.add(q); return {k, i:first ? 0 : Math.max(i, 1), c}; }); }).sort((a, b) => a.i - b.i || b.c[3] - a.c[3]) : [];
-const isMark = t => MARKS.some(m => m.c[0] === t);
+const isMark = t => MARKS.some(m => m.c[0] === t), popAt = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c.slice(1, 3), c[3]])) : {}, pop = c => popAt[D.towns[c].slice(1, 3)] || 0;
+const FIRST = MARKS.filter(m => !m.i).map(m => m.c), byPop = GEO ? GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]) : [];
+const picks = z => { // 2 digits: big cities first, then a small town for every separate part that has none, then more towns when zoomed in
+  const rest = byPop.filter(c => !FIRST.includes(c) && c[3] >= (isMark(c[0]) ? 90 : C.others || 150) / z ** 1.6), gap = Math.min(100, 48 + z * 8), big = c => c[3] >= 90;
+  return [...FIRST.filter(big).map(c => [c, 40, true]), ...rest.filter(c => big(c) && isMark(c[0])).map(c => [c, gap]), ...FIRST.filter(c => !big(c)).map(c => [c, 24, true]), ...rest.filter(c => !big(c) || !isMark(c[0])).map(c => [c, gap])];
+};
 function marksFor(p, s) { // on the code map: cities to remember that are not too close together, more of them when zoomed in
-  const o = []; for (const m of MARKS) { // the first city of every separate part comes before all others
-    const [t, x, y] = m.c; if (p.sees(x, y) && !o.some(q => Math.hypot(q[1] - x, q[2] - y) * s < near2(m.c[3], m.i && zoomed(s) < 1.5 ? 56 : 40))) o.push([t, x, y, m.k]); } return o;
+  const o = []; for (const [[t, x, y, w], gap] of picks(p === panes[0] ? zoomed(s) : 1.5)) if (p.sees(x, y) && !o.some(q => Math.hypot(q[1] - x, q[2] - y) * s < near2(w, gap))) o.push([t, x, y, MARKS.find(m => m.c[0] === t)?.k || townOf[[x, y]]?.slice(0, 2)]); return o;
 }
 /* As little text as possible. 2-digit: province names and one or two anchor cities per area. 3-digit: one main city per area; road numbers and provinces only when zoomed in. */
 function roadLabels(p, s, free, named, anchors) {
   const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), room = (x, y, W, H) => inside(x, W) && free(x, y, W, H);
   const town = ([t, x, y, w], gap, rows = [0]) => { // rows: heights the name may be written at, next to its dot
     if (!p.sees(x, y) || named.has(t) || spots.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, gap))) return;
-    const f = w > 1500 ? 13.5 : 12.5; let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12; return rows.some(d => { dy = d / s; left = !room(x - 5 / s, y + dy, W, f + 5); return !left || room(x + (5 - W) / s, y + dy, W, f + 5); }); }); if (!n) return; spots.push([x, y]); named.add(t);
-    el("circle", {cx:x, cy:y, r:(w > 1500 ? 3.2 : 2.6) / s, class:"b-dot"}, g);
+    const f = w > BIG ? 13.5 : 12.5; let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12; return rows.some(d => { dy = d / s; const n0 = free.used.length; if (d && !free(x - 5 / s, y, 10, 10)) return false; left = !room(x - 5 / s, y + dy, W, f + 5); const fits = !left || room(x + (5 - W) / s, y + dy, W, f + 5); if (!fits) free.used.length = n0; return fits; }); }); if (!n) return; spots.push([x, y]); named.add(t);
+    el("circle", {cx:x, cy:y, r:(w > BIG ? 3.2 : 2.6) / s, class:"b-dot"}, g);
     el("text", {x:x + (left ? -6 : 6) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":600}, g).textContent = n;
   };
   const provs = f => { if (main) provNames(p, s, free, f, "b-big" + (mode === 3 ? " low" : ""), null, named); };
@@ -175,8 +180,9 @@ function roadLabels(p, s, free, named, anchors) {
   if (mode === 2) {
     if (anchors) { for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0); return; }
     if (!main) for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0);
-    provs(11); for (const m of MARKS) town(m.c, m.i ? 56 : 40, m.i ? [0] : [0, 13, -13]); if (z > 2.5) for (const c of byRank) if (c[3] > 1200) town(c, 150);
-  } else for (const c of byRank) if (c[3] > (MAIN3.has(c[0]) ? 600 / z ** 2 : z > 5 ? 100 : 1e9)) town(c, z > 5 ? 130 : 64);
+    const list = picks(z), put = early => { for (const [c, gap, first] of list) if ((c[3] >= 90 || !!first && z > 1.6) === early) town(c, gap, first || c[3] >= 90 ? [0, 13, -13] : [0]); };
+    put(true); provs(11); put(false); // province names can move aside, cities cannot
+  } else for (const c of byRank) if (c[3] > (MAIN3.has(c[0]) ? 90 / z ** 2 : z > 5 ? 15 : 1e9)) town(c, z > 5 ? 130 : 64);
   if (z > (mode === 2 ? 2.6 : 1.6)) {
     shields ||= B.roads.map(([n, d]) => [n, d.match(/[\d.-]+,[\d.-]+/g).map(q => q.split(",").map(Number))]);
     let m = 0; const max = main ? 9 : 3; for (const [t, v] of shields) {
@@ -220,8 +226,8 @@ function paint() { // everything with a constant on-screen size
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
     const cities = () => { // in the zoom window if it is open, otherwise on the map
       if (p === lens ? !lens.k : !big || lens.on) return;
-      const cs = byKey[mode][p === lens ? lens.k : shown].filter(c => p.sees(D.towns[c][1], D.towns[c][2])).sort((a, b) => mode === 2 ? isMark(city(b)) - isMark(city(a)) : 0), cap = (mode === 2 ? Math.max(1, cs.filter(c => (road ? C.anchors.includes(city(c)) : isMark(city(c)))).length) : 3) * (main ? Math.max(1, zoomed(s)) : 1) | 0, n0 = cs.length; // zooming in adds towns
-      if (p !== lens && !road) for (let i = cs.length; i--;) if (named.has(city(cs[i])) || dots.some(d => Math.hypot(d[1] - D.towns[cs[i]][1], d[2] - D.towns[cs[i]][2]) * s < 9)) cs.splice(i, 1); // written already
+      const cs = byKey[mode][p === lens ? lens.k : shown].filter(c => p.sees(D.towns[c][1], D.towns[c][2])).sort((a, b) => mode === 2 ? pop(b) - pop(a) : 0), cap = (mode === 2 ? Math.max(1, cs.filter(c => isMark(city(c))).length) : 3) * (main ? Math.max(1, zoomed(s)) : 1) | 0, n0 = cs.length; // zooming in adds towns
+      if (p !== lens) for (let i = cs.length; i--;) if (named.has(city(cs[i])) || dots.some(d => Math.hypot(d[1] - D.towns[cs[i]][1], d[2] - D.towns[cs[i]][2]) * s < 9)) cs.splice(i, 1); // written already
       cs.length = Math.min(cs.length, Math.max(0, cap - n0 + cs.length));
       const dot = c => free(D.towns[c][1] - 4 / s, D.towns[c][2], 8, 8), name1 = c => nameTown(p, s, free, put, D.towns[c][1], D.towns[c][2], city(c), "town", p === lens ? 13 : 12);
       if (!cs.length) return; const n = free.used.length; let open = cs.map(() => true), first = true; cs.forEach(dot); // names stay off all dots
@@ -257,7 +263,7 @@ function paint() { // everything with a constant on-screen size
       cities();
       if (GEO && main && mode === 2 && big && !road && !lens.on) { const e = view.querySelector(`.r[data-k="${shown}"]`); provNames(p, s, free, 11, "b-big in", (x, y) => e.isPointInFill(new DOMPoint(x, y))); }
     }
-    mains(600); // the other main cities where there is room between the codes
+    mains(90); // the other main cities where there is room between the codes
     const seek = live() ? Q.reveal && Q.key : lesson?.test?.reveal && lesson.test.key;
     if (seek && p !== lens && REG[mode][seek]) { const [x, y, r] = REG[mode][seek].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
     if (road && GEO) roadLabels(p, s, free, named);

@@ -5,7 +5,7 @@ For every pair of neighbouring code regions it works out what the shared border 
 which national roads cross it and between which towns the code changes, and which main towns lie close to it.
 workdir: the folder used for the region outlines (s2.json, s3.json ...). geo dir: Natural Earth 10m rivers, lakes, admin_0_countries, populated_places_simple
 and <ar|vn>_routes.json (OpenStreetMap ways of the national roads, {elements:[{tags:{ref}, geometry:[{lon, lat}]}]}), vn_towns.json (OSM places, same source).
-Writes learn/geo/<key>.js: {borders:{2:[..],3:[..]}, base:{land, lakes, rivers, roads, cities}}"""
+Writes learn/geo/<key>.js: {borders:{2:[..],3:[..]}, base:{land, lakes, rivers, roads, cities}}. Run population.py afterwards for the city sizes."""
 import sys, os, re, json, math, collections, itertools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from maplib import *
@@ -64,7 +64,7 @@ RD = {n: g.simplify(.6) for n, g in RD.items() if g.length > 40}
 
 # ---- towns: [name, code, point, weight]
 T = []
-EXTRA = {("2338", "SANTA ISABEL")}   # small, but a landmark on the map: the only town far and wide
+EXTRA = {("2338", "SANTA ISABEL")}   # small, but the only town far and wide: shows when zoomed in
 if AR:
     I = rd(w_("info.json")); off = {}
     for f, k in (("asentamientos.json", "asentamientos"), ("localidades.json", "localidades"), ("localidades-censales.json", "localidades_censales")):
