@@ -6,12 +6,12 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=16">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=17">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/data/argentina-phone.js?v=4"></script>
-<script src="learn/geo/argentina-phone.js?v=3"></script>
+<script src="learn/data/argentina-phone.js?v=5"></script>
+<script src="learn/geo/argentina-phone.js?v=4"></script>
 <script>
 window.LEARN = {
   key:"argentina-phone", id:"arcodes", country:"Argentina", title:"Learnable Phone Codes Argentina", placeholder:"e.g. 0351 412-3456 or Bariloche",
@@ -30,23 +30,23 @@ window.LEARN = {
     22:{h:214,s:72,n:"Buenos Aires coast",k:"220 touches the capital. Down the coast the numbers climb: 221, 222, 224, 225, 226, only Mar del Plata (223) is out of line. Mostly inland: 227, 228, 229."},
     23:{h:62,s:58,n:"West of Buenos Aires, La Pampa"},
     24:{h:322,s:62,n:"Pergamino and Tandil"},
-    26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",k:"One province after the other: 260 to 263 Mendoza, 264 San Juan, 265 and 266 San Luis."},
+    26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",k:"One province after the other: 260 to 263 [Mendoza], 264 [San Juan], 265 and 266 [San Luis]."},
     28:{h:28,s:82,n:"Northern Chubut"},
     29:{h:256,s:62,n:"Patagonia and Bahía Blanca",k:"291 to 294 run from Bahía Blanca west to Bariloche. In the north, going west: Santa Rosa 295, General Roca 298, Neuquén 299. Going south: Comodoro Rivadavia 297, Río Gallegos 296, Ushuaia 290."},
     33:{h:104,s:48,n:"Where three provinces meet",k:"From the Paraná river going inland: 332, 336, 338."},
     34:{h:346,s:70,n:"Santa Fe and Entre Ríos",k:"Up the river: Rosario 341, Santa Fe 342, Paraná 343. 343 to 345 are Entre Ríos. 346, 347, 349 climb along the west. 348 is the north-east, plus a spot near Buenos Aires. 340 is scattered."},
     35:{h:200,s:74,n:"Córdoba",k:"351 is the capital, the rest lies around it: 352 north, 357 east, 356 further east, 353 south-east, 358 south, 354 west."},
     36:{h:46,s:84,n:"Chaco cities"},
-    37:{h:288,s:52,n:"North-east",k:"One province after the other: 370 and 371 Formosa, 372 and 373 Chaco, 374 to 376 Misiones, 377 to 379 Corrientes."},
-    38:{h:150,s:48,n:"North-west",k:"The numbers climb to the north: La Rioja 380 and 382, Catamarca 383, Santiago del Estero 384 and 385, Salta 387, Jujuy 388. Tucumán is 381, with 386 and 389 around it."}
+    37:{h:288,s:52,n:"North-east",k:"One province after the other: 370 and 371 [Formosa], 372 and 373 [Chaco], 374 to 376 [Misiones], 377 to 379 [Corrientes]."},
+    38:{h:150,s:48,n:"North-west",k:"The numbers climb to the north: [La Rioja] 380 and 382, [Catamarca] 383, [Santiago del Estero] 384 and 385, [Salta] 387, [Jujuy] 388. [Tucumán] is 381, with 386 and 389 around it."}
   },
   lesson:[ // the slides of "Teach me", see learn/lesson.js
     {t:"Reading a number", read:1},
     {t:"The first digit: north or south?", html:"Every area code starts with 1, 2 or 3. That alone cuts the country in half.", first:[["1", "Buenos Aires, the capital. Its only code is 11.", 2], ["2", "The south, from Buenos Aires province down to Ushuaia.", 214], ["3", "The north, from Córdoba and Rosario upwards.", 40]], ask:["3", "2", "1", "3", "2"]},
-    {t:"Two digits: south and west", html:"The second digit gives you the region. Start with the big ones that begin with 2.", keys:["29", "28", "26"], rows:["Patagonia, the biggest area of all: Bahía Blanca to Ushuaia", "A hole in 29, around Trelew", "Along the Andes: Mendoza, San Juan, San Luis"]},
+    {t:"Two digits: south and west", html:"The second digit gives you the region. Start with the big ones that begin with 2.", keys:["29", "28", "26"], rows:["Patagonia, the biggest area of all: Bahía Blanca to Ushuaia", "A hole in 29, around Trelew", "Along the Andes: [Mendoza], [San Juan], [San Luis]"]},
     {t:"Two digits: around the capital", html:"Four areas share the land around Buenos Aires. <i>Santa Rosa</i> and <i>Bahía Blanca</i> are just outside (29).", near:["Santa Rosa", "Bahía Blanca"], keys:["11", "22", "23", "24"], rows:["The capital and its suburbs", "The coast: La Plata, Mar del Plata", "Inland, to the west: Junín, General Pico", "Two small spots: Pergamino and Tandil"]},
     {t:"Two digits: the middle", html:"Now the codes that begin with 3. These lie closest to the south.", keys:["35", "34", "33"], rows:["Córdoba", "Along the Paraná river: Rosario, Santa Fe", "Two pieces just below them: San Nicolás and Laboulaye"]},
-    {t:"Two digits: the north", html:"The highest numbers are at the top.", keys:["38", "37", "36"], rows:["North-west: Tucumán, Salta, Jujuy", "North-east: Formosa, Corrientes, Misiones", "Two small spots inside 37: Resistencia, Sáenz Peña"]},
+    {t:"Two digits: the north", html:"The highest numbers are at the top.", keys:["38", "37", "36"], rows:["North-west: [Tucumán], [Salta], [Jujuy]", "North-east: [Formosa], [Corrientes], [Misiones]", "Two small spots inside 37: Resistencia, Sáenz Peña"]},
     {t:"All 13 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:2},
     {t:"On the map in the game", html:"The game shows no codes, only cities, provinces and roads. So tie each area to a city, then try it with the areas hidden.", road:[["35", "Córdoba"], ["34", "Rosario"], ["26", "Mendoza"], ["38", "Salta"], ["22", "Mar del Plata"], ["29", "Bahía Blanca"]]},
     {t:"The third digit: closer", html:"It splits each area again. The shade shows the digit: 1 is darkest, 9 and 0 are lightest. Many areas follow a pattern. Pick one:", zones:["37", "26", "35", "34", "22", "38", "29", "33"]},
@@ -62,26 +62,29 @@ window.LEARN = {
     "22|24":"Two places to remember: around Tandil in the south, and further north near Arrecifes and Salto.",
     "22|29":"The coast changes from 22 to 29 before Tres Arroyos and Bahía Blanca. No province border helps here.",
     "23|24":"On RN 188, Junín is 23 and Pergamino's side is 24.",
-    "23|26":"Follow the straight west side of La Pampa: Mendoza and San Luis are 26, La Pampa's north is 23.",
-    "23|29":"La Pampa is cut in two: General Pico in the north is 23, the capital Santa Rosa and the south are 29.",
-    "23|33":"On RN 7 the change comes right where Buenos Aires province ends and Santa Fe begins.",
-    "23|34":"Two separate pieces: the suburbs between Pilar and Escobar, and the Buenos Aires and Santa Fe province border.",
+    "23|26":"Follow the straight west side of [La Pampa]: [Mendoza] and [San Luis] are 26, [La Pampa]'s north is 23.",
+    "23|29":"[La Pampa] is cut in two: General Pico in the north is 23, the capital Santa Rosa and the south are 29.",
+    "23|33":"On RN 7 the change comes right where Buenos Aires province ends and [Santa Fe] begins.",
+    "23|34":"Two separate pieces: the suburbs between Pilar and Escobar, and the [Buenos Aires] and Santa Fe province border.",
     "23|35":"The far south of Córdoba province is not 35: Huinca Renancó is still 23.",
     "24|33":"Pergamino is 24. San Nicolás and San Pedro on the Paraná river are 33.",
-    "24|34":"The province border is the clue: Pergamino in Buenos Aires is 24, southern Santa Fe is 34.",
-    "26|29":"On RN 40 the change comes at Barrancas, where Mendoza (26) ends and Neuquén (29) begins.",
-    "26|35":"The Córdoba and San Luis province border does most of the work: west is 26, east is 35.",
-    "26|38":"San Juan is 26, La Rioja is 38. Leave San Juan to the north-east and the 38 starts.",
+    "24|34":"The province border is the clue: Pergamino in [Buenos Aires] is 24, southern [Santa Fe] is 34.",
+    "26|29":"On RN 40 the change comes at Barrancas, where [Mendoza] (26) ends and [Neuquén] (29) begins.",
+    "26|35":"The [Córdoba] and San Luis province border does most of the work: west is 26, east is 35.",
+    "26|38":"[San Juan] is 26, [La Rioja] is 38. Leave [San Juan] to the north-east and the 38 starts.",
     "28|29":"A bubble around Trelew and Puerto Madryn. Everything around it in Patagonia is 29.",
-    "33|34":"33 is the wedge around the three-province corner. North of it, Santa Fe is 34.",
-    "34|35":"Santa Fe is 34, Córdoba is 35. San Francisco lies right on the line, on the Córdoba side.",
-    "34|37":"In the east it is the Entre Ríos and Corrientes border, in the west the straight Santa Fe and Chaco border.",
-    "34|38":"Take RN 34 north: Ceres is the last town in Santa Fe (34), Selva the first in Santiago del Estero (38).",
+    "33|34":"33 is the wedge around the three-province corner. North of it, [Santa Fe] is 34.",
+    "34|35":"[Santa Fe] is 34, [Córdoba] is 35. San Francisco lies right on the line, on the [Córdoba] side.",
+    "34|37":"In the east it is the [Entre Ríos] and [Corrientes] border, in the west the straight [Santa Fe] and [Chaco] border.",
+    "34|38":"Take RN 34 north: Ceres is the last town in [Santa Fe] (34), Selva the first in [Santiago del Estero] (38).",
     "35|38":"In the north of Córdoba province the big salt flats separate 35 from 38.",
     "36|37":"36 is only the area around Resistencia and Sáenz Peña. The city of Corrientes, across the river from Resistencia, is 37.",
-    "36|38":"Follow RN 16 west out of Chaco. When Santiago del Estero starts, so does 38.",
-    "37|38":"The straight province border in the north: Formosa is 37, Salta is 38."
+    "36|38":"Follow RN 16 west out of Chaco. When [Santiago del Estero] starts, so does 38.",
+    "37|38":"The straight province border in the north: [Formosa] is 37, [Salta] is 38."
   },
+  // for the references in the hints, see learn/refs.js
+  places:{"Selva":[239.1, 185.8], "Barrancas":[81.7, 354.7], "Puerto Madryn":[179.2, 509.8], "Laferrere":[308.2, 303.6], "González Catán":[307.1, 304.2]},
+  regions:{"Patagonia":["Neuquén", "Río Negro", "Chubut", "Santa Cruz", "Tierra del Fuego"]},
   short:{"San Miguel de Tucumán":"Tucumán", "San Salvador de Jujuy":"Jujuy", "Presidencia Roque Sáenz Peña":"Sáenz Peña", "San Carlos de Bariloche":"Bariloche"}, // where the full name does not fit
   marks:{"11": ["Buenos Aires"], "22": ["Mar del Plata", "La Plata", "Olavarría"], "23": ["Junín", "General Pico", "Trenque Lauquen"], "24": ["Tandil", "Pergamino"], "26": ["Mendoza", "San Juan", "San Luis"], "28": ["Trelew"], "29": ["Bahía Blanca", "Comodoro Rivadavia", "Ushuaia", "Neuquén", "San Carlos de Bariloche", "Santa Rosa"], "33": ["San Nicolás", "Laboulaye", "General Villegas"], "34": ["Rosario", "Santa Fe", "Concordia", "Venado Tuerto"], "35": ["Córdoba", "Río Cuarto"], "36": ["Resistencia", "Presidencia Roque Sáenz Peña"], "37": ["Posadas", "Corrientes", "Formosa"], "38": ["Salta", "San Miguel de Tucumán", "San Salvador de Jujuy", "Santiago del Estero", "La Rioja"]}, // cities to remember per 2-digit area, most important first: lesson and map show them
   anchors:["Buenos Aires", "Mar del Plata", "Mendoza", "Trelew", "Bahía Blanca", "Comodoro Rivadavia", "Rosario", "Córdoba", "Resistencia", "Posadas", "Salta"], // the few cities on the 2-digit road map
@@ -96,7 +99,8 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/map-quiz.js?v=17"></script>
-<script src="learn/lesson.js?v=5"></script>
+<script src="learn/map-quiz.js?v=18"></script>
+<script src="learn/refs.js?v=1"></script>
+<script src="learn/lesson.js?v=6"></script>
 </body>
 </html>

@@ -6,12 +6,12 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=16">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=17">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/data/vietnam-phone.js?v=2"></script>
-<script src="learn/geo/vietnam-phone.js?v=2"></script>
+<script src="learn/data/vietnam-phone.js?v=3"></script>
+<script src="learn/geo/vietnam-phone.js?v=3"></script>
 <script>
 window.LEARN = {
   key:"vietnam-phone", id:"vncodes", country:"Vietnam", title:"Learnable Phone Codes Vietnam", placeholder:"e.g. 0236 3821 234 or Da Nang",
@@ -44,16 +44,16 @@ window.LEARN = {
     {t:"You know the system", html:"Now make it stick. A few short rounds beat one long one.", steps:["Play the 2-digit quiz until you get a perfect round.", "Move on to 3 digits, one area at a time in the quiz options.", "Then use it in the game."], end:1}
   ],
   borders:{ // memory hooks for the 2-digit borders
-    "20|21":"Hà Giang at the very top and Việt Trì are 21. Cao Bằng, Tuyên Quang and Thái Nguyên are 20.",
+    "20|21":"[Hà Giang] at the very top and Việt Trì are 21. [Cao Bằng], [Tuyên Quang] and [Thái Nguyên] are 20.",
     "20|22":"The flat delta is 22, the hills and Hạ Long Bay are 20. On the coast the code changes right behind Hải Phòng.",
     "20|24":"Straight north of Hanoi, Thái Nguyên province starts the 20.",
-    "21|22":"Hòa Bình in the hills is 21, the flat land from Phủ Lý to Ninh Bình is 22.",
-    "21|23":"Thanh Hóa is 23. The mountains behind it, Hòa Bình and Sơn La, are 21.",
+    "21|22":"[Hòa Bình] in the hills is 21, the flat land from Phủ Lý to Ninh Bình is 22.",
+    "21|23":"[Thanh Hóa] is 23. The mountains behind it, [Hòa Bình] and [Sơn La], are 21.",
     "21|24":"West and north-west of Hanoi: Hòa Bình, Việt Trì and Vĩnh Yên are 21.",
-    "22|23":"Tam Điệp in Ninh Bình is the last 22, Bỉm Sơn in Thanh Hóa the first 23.",
+    "22|23":"Tam Điệp in [Ninh Bình] is the last 22, Bỉm Sơn in [Thanh Hóa] the first 23.",
     "22|24":"Bắc Ninh starts right at Hanoi's edge: Từ Sơn is already 22.",
     "23|25":"On the coast between Tam Kỳ (23) and Quảng Ngãi (25).",
-    "23|26":"In the mountains between Quảng Nam and Kon Tum, with hardly any towns nearby.",
+    "23|26":"In the mountains between [Quảng Nam] and [Kon Tum], with hardly any towns nearby.",
     "25|26":"Coast against highlands. When a road climbs inland from the coast, 25 turns into 26.",
     "25|27":"Two neighbours of Saigon: Biên Hòa is 25, Thủ Dầu Một is 27.",
     "25|28":"East of Saigon, Biên Hòa and Vũng Tàu are 25.",
@@ -62,6 +62,8 @@ window.LEARN = {
     "27|29":"Think of the Mekong: Cao Lãnh and Vĩnh Long are 27, Long Xuyên and Cần Thơ are 29. Trà Vinh on the coast is 29 too."
   },
   marks:{"20": ["Hạ Long", "Lạng Sơn", "Thái Nguyên"], "21": ["Lào Cai", "Điện Biên Phủ", "Sơn La"], "22": ["Hải Phòng", "Nam Định"], "23": ["Đà Nẵng", "Vinh", "Huế", "Thanh Hóa"], "24": ["Hà Nội"], "25": ["Nha Trang", "Quy Nhơn", "Phan Thiết"], "26": ["Buôn Ma Thuột", "Đà Lạt", "Pleiku"], "27": ["Mỹ Tho", "Tây Ninh"], "28": ["Hồ Chí Minh City"], "29": ["Cần Thơ", "Cà Mau", "Rạch Giá"]}, // cities to remember per 2-digit area, most important first: lesson and map show them
+  // for the references in the hints, see learn/refs.js
+  alias:{"Hanoi":"Hà Nội", "Saigon":"Hồ Chí Minh City", "Ho Chi Minh City":"Hồ Chí Minh City", "Hạ Long Bay":"Hạ Long"}, rivers:["Mekong"],
   big:900, others:400, // population in thousands: names may stand close together / shown on the 2-digit map without being on the list above
   anchors:["Hạ Long", "Lào Cai", "Hải Phòng", "Hà Nội", "Vinh", "Đà Nẵng", "Nha Trang", "Buôn Ma Thuột", "Hồ Chí Minh City", "Sài Gòn", "Cần Thơ"], // the few cities on the 2-digit road map
   near:[["China", 262, 30], ["Laos", 55, 168], ["Thailand", -5, 355], ["Cambodia", 94, 478]], // neighbour countries and where their names go
@@ -76,7 +78,8 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=17"></script>
-<script src="learn/lesson.js?v=5"></script>
+<script src="learn/map-quiz.js?v=18"></script>
+<script src="learn/refs.js?v=1"></script>
+<script src="learn/lesson.js?v=6"></script>
 </body>
 </html>

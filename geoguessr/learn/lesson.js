@@ -7,13 +7,13 @@ if (C.lesson) (() => {
   const S = C.lesson, box = document.createElement("div"), back = document.createElement("div"), header = $("header"), side = $("aside"), stage = $("#stage");
   back.id = "tback"; box.id = "teach"; box.hidden = back.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-labelledby", "tt"); document.body.append(back, box);
   const mid = s => !!(s.read || s.first || s.end), num = (c, m, f) => f.replace("{}", `<mark>${c.slice(0, m)}</mark>${c.slice(m)}`), town = k => byKey[3][k] ? byKey[3][k][0] : byKey[2][k][0];
-  const row = (k, t, hue) => `<button class="trow" data-row="${k}"><b style="background:${hue === undefined ? tint(k) : `hsl(${hue} 68% 70%)`}">${k}</b><span>${t}</span></button>`;
+  const row = (k, t, hue) => `<button class="trow" data-row="${k}"><b style="background:${hue === undefined ? tint(k) : `hsl(${hue} 68% 70%)`}">${k}</b><span>${refs.link(t)}</span></button>`;
   let i = 0, sub = 0, zone = null, before = null, timer = 0;
 
   /* ---- what the map shows ---- */
   const boxOf = ks => ks.map(core).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
   function look(m, ks, o = {}) { // mode, highlighted codes (null = all), options: road, towns, fit, pick
-    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; blind = false;
+    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = false;
     if (m !== mode) setMode(m); if (road !== !!o.road) setRoad(!!o.road); else looks();
     point(null); clearCls("good", "bad", "target"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
     document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick")); if (o.pick) document.querySelectorAll(`.subs [data-c="${o.pick}"]`).forEach(e => e.classList.add("pick"));
@@ -32,13 +32,14 @@ if (C.lesson) (() => {
   }
   const free1 = (k, e) => k && !e.target.classList.contains("dim") && !(road && lesson.test) ? k : null;
   const marks = (ks, n) => MARKS.filter(m => ks.includes(m.k) && m.i < n).map(m => m.c[0]); // cities to remember, most important first
+  const more = (l, text) => { const has = new Set(l.map(c => D.towns[c] ? city(c) : c)); return [...l, ...refs.towns(text).map(t => t[3]).filter(n => baseCity[n] && !has.has(n))]; }; // and every city the text names
   const zoneKeys = z => Object.keys(D.r3).filter(k => fam(k) === z);
   function scene() {
     const s = S[i]; if (mid(s)) return;
-    if (s.keys) look(2, s.keys, {fit:s.keys, towns:[...marks(s.keys, 9), ...(s.near || [])], near:s.near});
+    if (s.keys) look(2, s.keys, {fit:s.keys, towns:more([...marks(s.keys, 9), ...(s.near || [])], s.html + s.rows.join("; ")), near:s.near, text:s.html + s.rows.join("; ")});
     else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
-    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:ks.map(town)}); }
+    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more(ks.map(town), FAM[zone].k), text:FAM[zone].k}); }
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
   }
 
@@ -52,11 +53,11 @@ if (C.lesson) (() => {
   };
   function body(s) {
     if (s.read) return `<div class="tcols"><div>${C.lead || ""}${$("#read .anat").outerHTML}</div><div>${C.intro}</div></div>`;
-    if (s.first) return `<div class="tcols"><div>${svgFirst(s)}</div><div><p>${s.html}</p><div class="trows">${s.first.map(r => row(...r)).join("")}</div><div id="ask" aria-live="polite"></div></div></div>`;
+    if (s.first) return `<div class="tcols"><div>${svgFirst(s)}</div><div><p>${refs.link(s.html)}</p><div class="trows">${s.first.map(r => row(...r)).join("")}</div><div id="ask" aria-live="polite"></div></div></div>`;
     if (s.end) return `<div class="tend"><p>${s.html}</p><ol>${s.steps.map(x => `<li>${x}</li>`).join("")}</ol><div class="row"><button class="btn main" data-quiz="2">Start the 2-digit quiz</button><button class="btn" data-quiz="3">3-digit quiz</button></div><div class="tplay">${playBtn}</div></div>`;
-    if (s.trail) { const c = s.trail[sub][0], full = s.trail.at(-1)[0]; return `<p>${s.html}</p><div class="digits" aria-hidden="true">${[...full].map((d, n) => `<b class="${n < c.length ? "on" : ""}">${d}</b>`).join("")}</div><div class="trows">${s.trail.slice(0, sub + 1).map(([k, t]) => `<p class="step"><b class="code">${k}</b><span>${t}</span></p>`).join("")}</div>`; }
-    const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}</button>`).join("")}</div><p class="hook">${esc(FAM[zone].k).replace(/\d{3}/g, "<b>$&</b>")}</p>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
-    return `<p>${s.html}</p>${extra}<div id="ask" aria-live="polite">${s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
+    if (s.trail) { const c = s.trail[sub][0], full = s.trail.at(-1)[0]; return `<p>${s.html}</p><div class="digits" aria-hidden="true">${[...full].map((d, n) => `<b class="${n < c.length ? "on" : ""}">${d}</b>`).join("")}</div><div class="trows">${s.trail.slice(0, sub + 1).map(([k, t]) => `<p class="step"><b class="code">${k}</b><span>${refs.link(t)}</span></p>`).join("")}</div>`; }
+    const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}</button>`).join("")}</div><p class="hook">${refs.link(esc(FAM[zone].k))}</p>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
+    return `<p>${refs.link(s.html)}</p>${extra}<div id="ask" aria-live="polite">${s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
   }
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones);
   function slide(to, n = 0) {
@@ -116,7 +117,7 @@ if (C.lesson) (() => {
   }
   function open() {
     if (Q) stop(); if (guide) endGuide(); before = {mode, road, blind}; hideTip(); show(null);
-    lesson = {labels:[], on:[], near:[], towns:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? (b => [b[0], b[1], b[2], b[3]])(boxOf(lesson.fit)) : undefined, quick),
+    lesson = {labels:[], on:[], near:[], towns:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, quick),
       click(k, e, p) { const t = lesson.test; if (!t) return point(free1(k, e)); // a tap highlights on phones
         const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit && (t.reveal || closer(t.key, k, e, p))) tap(t.key); else if (k && !e.target.classList.contains("dim")) tap(k); },
       hov:null, lit, over(k, e) { point(free1(k, e)); },

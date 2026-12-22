@@ -10,6 +10,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/catalog.js` | The list of categories, maps and reference pages shown on the overview |
 | `learn/map-quiz.js`, `.css` | Shared map: study view, border guide, road map, quiz, progress |
 | `learn/overview.js`, `.css` | The overview |
+| `learn/refs.js` | Places and codes named in the hints: found in the text, lit up on the map |
 | `learn/theme.css` | Colours and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | What each border follows, plus the road map (roads, rivers, cities) |
@@ -22,7 +23,9 @@ Static pages without a build step. They also work when opened straight from disk
 2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (colour, name, `k` = pattern of the 3rd digit if there is one), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `lead` and `intro` (text around it), `anchors` (one or two big cities per 2-digit area), `marks` (one to five cities per 2-digit area that are easy to find on the game map, most important first), `short` (shorter names for tight spots), `near` (neighbour countries on the road map). `lesson` holds the slides of "Teach me" (types of slides: top of `learn/lesson.js`; without it there is no button). `id` is the prefix of the saved progress and must never change later.
 3. Add an entry to `maps` in `learn/catalog.js`.
 
-The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, simplify with mapshaper (`s2.json`, `s3.json`, `s4.json`), `argentina_3_data.py`, `geography.py`. For Vietnam: `vietnam_phone.py`, `geography.py`.
+The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, simplify with mapshaper (`s2.json`, `s3.json`, `s4.json`), `argentina_3_data.py`, `geography.py`, `provinces.py` (province shapes for the hints). For Vietnam: `vietnam_phone.py`, `geography.py`.
+
+Hint texts need no markup: `refs.js` finds cities, provinces, codes, rivers and roads by name. Write `[Santa Fe]` where the province is meant and a city has the same name. A place that is not in the data goes into `places`, another spelling into `alias`. The test `refs` checks that everything named is on the map.
 
 ## Add a new category
 

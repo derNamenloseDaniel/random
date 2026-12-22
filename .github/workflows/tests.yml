@@ -27,7 +27,7 @@ jobs:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
           - {group: pages, suites: page_ar page_vn overview card}
-          - {group: map, suites: cities sizes hover clicks zoom}
+          - {group: map, suites: refs cities sizes hover clicks zoom}
     defaults:
       run:
         working-directory: tests
