@@ -63,6 +63,7 @@ window.LEARN = {
 | `extra:{layer, option, tag, own, unit}` | layer | A second set from `LEARN_DATA.layers[layer]` that can be added with a checkbox in the quiz options, off at first (e.g. old provinces). `option` = text of the checkbox, `tag` / `own` = label of a question from the second / the first set, `unit` = its singular and plural, `hints` as in a layer. Items with `skip:1` are drawn but never asked. |
 | `modes:["find", "name", "towns"]` | layer | Types of quiz. Default `["find"]`, then no choice is shown. `find`: click the item. `name`: it is marked on the map, four answers to choose from (keys 1 to 4), the wrong ones are close by or of the same group. `towns`: the question is `from` – `via` – `to`, the road has to be clicked; roads without `via` are left out. The last choice is remembered. |
 | `filter:{examples:["N1", "R565", "R56x"]}` | page with roads | The search box becomes a road filter: `x` = any digit, with or without the letter, several with comma or space, over all layers. Matches are thick with their shields, the rest is faded, the panel lists them. One example should have an `x`, the help line explains it. Town names are still found. |
+| `ask:"image"` | layer | Pages with pictures get the quiz option "Show ... names on the map", off at first. |
 | `openOptions:true` | page | The section "Quiz options" is open at first. |
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
