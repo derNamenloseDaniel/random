@@ -298,7 +298,11 @@ for (const p of panes) {
   p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k; if (e.pointerType === "touch") return; clearCls("hot"); if (road && live()) return; if (k) cls(k, "hot"); if (live()) return focus(); hov = k || null; if (!pinned) { src = p; curY = e.clientY; } if (!pinned && !guide && k) show(k); paint(); });
   p.svg.addEventListener("pointerleave", () => { clearCls("hot"); hov = null; if (live()) return focus(); if (!pinned && !guide) show(null); paint(); });
 }
-$("#lens").onclick = () => { if (live() && Q.reveal) answer(Q.key); };
+$("#lens").onclick = e => { // the click has to hit the region, a few pixels beside it are fine
+  if (!live() || !Q.reveal) return; const m = lens.svg.getScreenCTM().inverse(), at = (dx, dy) => new DOMPoint(e.clientX + dx, e.clientY + dy).matrixTransform(m), rs = [...lens.svg.querySelectorAll(".r")], own = rs.find(r => r.dataset.k === Q.key);
+  if ([[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7]].some(d => own.isPointInFill(at(...d)))) return answer(Q.key);
+  answer(rs.find(r => r.isPointInFill(at(0, 0)))?.dataset.k);
+};
 $("#zi").onclick = () => zoomAt(1.6, undefined, undefined, true); $("#zo").onclick = () => zoomAt(1 / 1.6, undefined, undefined, true); $("#zr").onclick = () => fit();
 
 /* ---- study panel ---- */
@@ -445,7 +449,11 @@ function hint() {
 }
 function answer(k) {
   if (Q.ok) return;
-  if (Q.reveal) { if (k === Q.key) { Q.ok = true; ask(); } return; } // had to find the revealed region
+  if (Q.reveal) { // after a miss only a click on the right region goes on
+    if (!k) return; clearCls("bad");
+    if (k === Q.key) { Q.ok = true; clearCls("target"); cls(k, "good"); $("#msg").className = "good"; $("#msg").innerHTML = `That's the one. ${describe()}.`; paint(); wait = setTimeout(ask, 600); return; }
+    Q.wrong = k; cls(k, "bad"); $("#msg").className = "bad"; $("#msg").innerHTML = `That is ${k}. Click <b>${Q.key}</b>, marked in yellow, to go on.`; paint(); return;
+  }
   Q.asked++; $("#hint").disabled = $("#skip").disabled = true; if (!(Q.set in FAM)) clearCls("dim");
   if (k === Q.key) {
     Q.ok = Q.reveal = true; Q.right++; Q.streak++; Q.solved.add(k); record(k, Q.hinted ? null : true);
@@ -456,7 +464,7 @@ function answer(k) {
   Q.queue.splice(Math.min(3, Q.queue.length), 0, Q.key);
   if (k) cls(k, "bad"); cls(Q.key, "target");
   const tip = FAM[fam(Q.key)].k;
-  $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${k ? `That was ${k}. ` : ""}${describe()}. Click the place marked in yellow.<br><span class="small soft">${esc(tip)}</span>`;
+  $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${k ? `That was ${k}. ` : ""}${describe()}. Click the place marked in yellow to go on.<br><span class="small soft">${esc(tip)}</span>`;
   if (!panes[0].sees(...REG[mode][Q.key].l[0])) fit();
   score(); chips(); paint();
 }
