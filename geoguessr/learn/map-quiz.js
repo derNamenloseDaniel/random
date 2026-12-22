@@ -23,7 +23,7 @@ document.body.innerHTML = `
   <aside>
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Look up a number or city" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <section id="info" aria-live="polite"></section>
-    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div>
+    <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div>
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned after 3 correct answers.</p></details></section>
     <section id="do">${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}
       ${playBtn}</section>
@@ -66,13 +66,11 @@ function record(k, right) { // one answer: level, time, daily log
   save("learn.last", {map:C.key, mode});
 }
 
-/* ---- colours: one hue per 2-digit family, neighbours inside it get different shades ---- */
-const shade = {};
-{ const at = {}; for (const k in D.r3) for (const v of D.r3[k].d.match(/[\d.-]+,[\d.-]+/g)) (at[v] ||= new Set()).add(k);
-  const nb = {}; for (const v in at) for (const a of at[v]) for (const b of at[v]) if (a !== b) (nb[a] ||= new Set()).add(b);
-  for (const k of Object.keys(D.r3)) { const used = new Set([...(nb[k] || [])].filter(o => fam(o) === fam(k)).map(o => shade[o])); let i = 0; while (used.has(i)) i++; shade[k] = i; } }
+/* ---- colours: one hue per 2-digit family. The shade is the 3rd digit, 1 darkest to 9 and 0 lightest: 1 has the biggest cities.
+   The 4th digit repeats the pattern in smaller steps around it. ---- */
+const step = d => (+d + 9) % 10, depth = k => k.length < 3 ? (mode === 3 && k in D.r3 ? 56 : 68) : 56 + 3.7 * step(k[2]) + (k[3] ? 1.15 * (step(k[3]) - 4.5) : 0);
 const dark = matchMedia("(prefers-color-scheme:dark)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
-const tint = k => { const f = FAM[fam(k)], i = k.length === 3 ? shade[k] % 5 : 1; return `hsl(${f.h} ${f.s}% ${[77, 68, 85, 60, 73][i] - (dark.matches ? 9 : 0)}%)`; };
+const tint = k => { const f = FAM[fam(k)]; return `hsl(${f.h} ${f.s}% ${(depth(k) - (dark.matches ? 6 : 0)).toFixed(1)}%)`; };
 const fillOf = k => live() ? "var(--plain)" : tint(k); // coloured for studying, neutral in the quiz: colours would give the answer away
 
 /* ---- map: the main map and its close-ups are drawn the same way ---- */
@@ -130,7 +128,8 @@ function draw() {
   for (const p of panes) {
     p.root.textContent = ""; if (GEO) base(p.root);
     const g = el("g", {}, p.root);
-    for (const k in R) { const e = el("path", {d:R[k].d, class:"r", "data-k":k}, g); e.style.fill = fillOf(k); }
+    for (const k in R) { const e = el("path", {d:R[k].d, class:"r", "data-k":k}, g); e.style.fill = fillOf(k);
+      if (mode === 3 && D.r4?.[k]) { e.classList.add("has"); const q = el("g", {class:"subs"}, g); for (const [c, d] of D.r4[k]) el("path", {d, "data-c":c}, q).style.fill = tint(c); el("path", {d:R[k].d, class:"edge"}, q); } } // areas of the 4-digit codes: to look at, not to point at
     if (mode === 3) for (const k in D.r2) el("path", {d:D.r2[k].d, class:"fam"}, p.root);
     el("path", {d:D.prov, class:"prov"}, p.root).toggleAttribute("hidden", !opt.prov);
     if (p.svg === map) for (const i of D.insets) el("rect", {x:i.b[0], y:i.b[1], width:i.b[2], height:i.b[3], class:"box"}, p.root);
@@ -141,7 +140,7 @@ function draw() {
 const paths = k => document.querySelectorAll(`.r[data-k="${k}"]`);
 const cls = (k, c, on = true) => paths(k).forEach(p => p.classList.toggle(c, on));
 const clearCls = (...c) => document.querySelectorAll(".r").forEach(p => p.classList.remove(...c));
-const recolour = () => document.querySelectorAll(".r[data-k]").forEach(p => p.style.fill = fillOf(p.dataset.k));
+const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.fill = fillOf(p.dataset.k)); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.fill = tint(p.dataset.c)); scale(); };
 const live = () => Q && !Q.over;
 
 function labelSet() { // which codes may be written on the map right now
@@ -238,6 +237,9 @@ function paint() { // everything with a constant on-screen size
     }
     if (live() && Q.reveal && p !== lens) { const [x, y, r] = REG[mode][Q.key].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", Q.ok ? "ring ok" : "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
     if (road && GEO) roadLabels(p, s, free, named);
+    if (mode === 3 && D.r4 && !live() && !guide && !(road && blind)) for (const k in D.r4) if (p !== lens || k === lens.k) for (const [c, , [x, y, r]] of D.r4[k]) { // 4-digit codes where there is room
+      const px = r * s; if (c === k || px < (road ? 20 : 14) || !p.sees(x, y)) continue; const f = Math.min(13, 10.5 + px / 40), w = f * 2.4, at = [[0, 0], [0, 14], [0, -14], [0, 22], [0, -22]].find(([dx, dy]) => Math.abs(dy) < px - 5 && free(x + (dx - w / 2) / s, y + dy / s, w, f));
+      if (at) put(big && k === shown ? p.gX : p.gL, x, y + at[1] / s, c, "lab four", f, 2.5); }
   }
 }
 const apply = () => { view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`); paint(); };
@@ -482,10 +484,13 @@ function looks() { // which map style, and whether borders are visible on the ro
   $("#blind").hidden = !road || live(); $("#blind").textContent = blind ? "Show borders" : "Hide borders"; $("#blind").setAttribute("aria-pressed", blind);
 }
 function setRoad(v) { road = v && !!GEO; store.set("road", road); looks(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; }
+function scale() { // legend of the shades, 3-digit only
+  $("#scale").hidden = mode === 2; $("#scale").innerHTML = "<span>3rd digit</span>" + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${56 + 3.7 * step(d) - (dark.matches ? 6 : 0)}%)">${d}</i>`).join("");
+}
 function setMode(m) {
   if (m === mode && panes[0].gL) return; const on = live(); if (Q) stop(); guide = tour = null; mode = m; store.set("mode", m); shown = pinned = hov = null;
   $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); $("#ph").textContent = `${m}-digit codes`; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
-  fillSets(); draw(); show(null); chips(); if (on) begin();
+  fillSets(); scale(); draw(); show(null); chips(); if (on) begin();
 }
 $("#m2").onclick = () => setMode(2); $("#m3").onclick = () => setMode(3); if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);
 $("#vCode").onclick = () => setRoad(false); $("#vRoad").onclick = () => setRoad(true);

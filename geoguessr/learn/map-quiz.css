@@ -145,3 +145,15 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
   #zoom{left:10px;bottom:auto;top:10px;grid-auto-flow:column} #blind{left:auto;right:10px;top:10px} body.quiz #zoom{display:none}
   aside{border-left:0;border-top:1px solid var(--line)}
 }
+
+/* areas of the 4-digit codes inside a 3-digit region: same colour, slightly different shade */
+.subs{pointer-events:none;transition:opacity .15s} .subs path{stroke:#0d1b2e33;stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.subs .edge{fill:none;stroke:var(--stroke);stroke-width:1.7} :where(g:has(>.subs))>.r:not(.hot,.sel,.target){stroke-width:1.7}
+.quiz .subs,body.road.blind .subs{display:none} body:not(.quiz) .r.has{fill-opacity:0!important}
+.r.hot+.subs{filter:brightness(1.05) saturate(1.2)} .r.hot+.subs .edge{stroke-width:3}
+.r.sel+.subs{filter:saturate(1.35) brightness(.98)} .r.sel+.subs .edge{stroke-width:3.5}
+#stage.focus .r:not(.hot,.sel)+.subs{opacity:.3}
+body.road .subs{filter:none} body.road .subs path{fill-opacity:.38} body.road .subs .edge{stroke:#5a2ca0;stroke-width:2.2} body.road .r.sel+.subs .edge{stroke-width:3.5}
+.lab.four{font-weight:500;fill:#2b3440}
+#scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft);margin:8px 0} #scale[hidden]{display:none} #scale span{margin-right:6px;white-space:nowrap}
+#scale i{flex:1;font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:1px 0;color:#141a22}

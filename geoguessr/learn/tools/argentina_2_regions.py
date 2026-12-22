@@ -79,6 +79,21 @@ feats = [dict(type="Feature", properties=dict(p=q, f=pre(q, 2)), geometry=mappin
 json.dump(dict(type="FeatureCollection", features=feats), open(os.path.join(D, "r3.geojson"), "w"))
 json.dump(dict(type="FeatureCollection", features=[dict(type="Feature", properties=dict(n=n), geometry=mapping(transform(bw, g))) for n, g in provs]), open(os.path.join(D, "prov.geojson"), "w", encoding="utf-8"), ensure_ascii=False)
 
+# areas of the single area codes inside each 3-digit region (351 has one, 353 has 353, 3532, 3533 and 3537)
+f4 = []
+for q, g in sorted(R3.items()):
+    grp = collections.defaultdict(list)
+    for p, c in zip(site, cells):
+        if pre(p["code"], 3) == q: grp[p["code"]].append(c)
+    if len(grp) < 2: continue
+    C = {c: unary_union(v).intersection(g) for c, v in grp.items()}
+    for x in polys(g.difference(unary_union(list(C.values())))):  # pieces taken over from a neighbour region
+        c = min(C, key=lambda c: C[c].distance(x)); C[c] = unary_union([C[c], x.buffer(.001)])
+    for c, h in sorted(clean(C, .35, 3000).items()):
+        ps = polys(h)
+        if ps: f4.append(dict(type="Feature", properties=dict(p=q, c=c), geometry=mapping(transform(bw, MultiPolygon(ps)))))
+json.dump(dict(type="FeatureCollection", features=f4), open(os.path.join(D, "r4.geojson"), "w")); print("area codes with an area of their own:", len(f4))
+
 # numbers handed out per area code = how often you'll meet it on signs
 ws = openpyxl.load_workbook(glob.glob(os.path.join(D, "f1", "*.xlsx"))[0], read_only=True).worksheets[0]
 blk = collections.Counter()

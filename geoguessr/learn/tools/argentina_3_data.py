@@ -1,5 +1,5 @@
 """Argentina, step 3 of 3: data files for the learning page and the overview.
-python argentina_3_data.py <workdir> <learn dir>   (workdir: output of steps 1 and 2 plus s3.json, s2.json, c2.json, sprov.json from mapshaper, see README)"""
+python argentina_3_data.py <workdir> <learn dir>   (workdir: output of steps 1 and 2 plus s4.json, s3.json, s2.json, c2.json, sprov.json from mapshaper, see README)"""
 import sys, os, re, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from maplib import *
@@ -41,6 +41,24 @@ def regions(f, key):
     return R
 r3, r2 = regions("s3.json", "p"), regions("s2.json", "f")
 towns = {c: [n, x, y, w] for c, (n, x, y, w) in towns.items()}
+# single area codes inside a 3-digit region, cut to its simplified outline: code, path, label point [x, y, radius]
+from shapely.geometry import MultiPolygon, mapping
+from shapely.ops import unary_union, polylabel
+polys = lambda g: [q for q in (g.geoms if hasattr(g, "geoms") else [g]) if q.geom_type == "Polygon" and q.area > .05]
+flat = lambda ps: "".join("M" + "L".join(f1(x) + "," + f1(y) for x, y in list(r.coords)[:-1]) + "Z" for q in ps for r in [q.exterior, *q.interiors])
+out, r4 = {ft["properties"]["p"]: P.shape(ft["geometry"]) for ft in W("s3.json")["features"]}, {}
+for ft in W("s4.json")["features"]: r4.setdefault(ft["properties"]["p"], {})[ft["properties"]["c"]] = P.shape(ft["geometry"])
+for q, A in list(r4.items()):
+    A = {c: g.intersection(out[q]) for c, g in A.items()}
+    for x in polys(out[q].difference(unary_union(list(A.values())))):
+        c = min(A, key=lambda c: A[c].distance(x)); A[c] = unary_union([A[c], x.buffer(.02)]).intersection(out[q])
+    L = []
+    for c, g in sorted(A.items()):
+        ps = sorted(polys(g), key=lambda x: -x.area)
+        if ps: m = polylabel(ps[0], .3); L.append([c, flat(ps), [round(m.x, 1), round(m.y, 1), round(ps[0].exterior.distance(m), 1)]])
+    if len(L) > 1: r4[q] = L
+    else: del r4[q]
+print("regions with 4-digit areas:", len(r4), sum(map(len, r4.values())))
 b = [max(r["b"][2] for r in r2.values()), max(r["b"][3] for r in r2.values())]
-write_js(os.path.join(OUT, "data", "argentina-phone.js"), "window.LEARN_DATA", dict(r2=r2, r3=r3, prov=P.lines(W("sprov.json")), towns=towns, fit=[0, 0, *b], insets=[dict(t="Buenos Aires close-up", b=P.box(-60.0, -33.85, -57.35, -35.55))]))
+write_js(os.path.join(OUT, "data", "argentina-phone.js"), "window.LEARN_DATA", dict(r2=r2, r3=r3, r4=r4, prov=P.lines(W("sprov.json")), towns=towns, fit=[0, 0, *b], insets=[dict(t="Buenos Aires close-up", b=P.box(-60.0, -33.85, -57.35, -35.55))]))
 write_index(os.path.join(OUT, "index", "argentina-phone.js"), "argentina-phone", os.path.join(D, "c2.json"), (-73.7, -21.7, -53.5, -55.1), towns)
