@@ -620,13 +620,18 @@ function hint() { if (!live() || Q.reveal || !Q.hints.length) return; Q.hinted =
 function answer(k) {
   answerTo(k); if (live() && Q.type === "name") markPicks();
 }
+function take(k) { // several places have this sign: the one that was clicked is solved, the one that was meant is asked later instead. Returns whose progress counts
+  const f = full(k), i = Q.queue.indexOf(f); if (f === Q.f) return f;
+  if (i >= 0) { Q.queue[i] = Q.f; return f; } Q.keys = Q.keys.map(q => q === Q.f ? f : q); return Q.f; // not part of this round: it takes the place of the one that was meant
+}
 function answerTo(k) {
   clearTimeout(wait); Q.flash = null;
   if (Q.reveal) { // after a miss only a click on the right place goes on
     if (!k) return; if (Q.right.includes(k)) return goOn(k); Q.wrong = k; if (Q.type === "name") { $("#msg").className = "bad"; $("#msg").innerHTML = `${esc(label(k))} is marked in red. Click <b>${esc(label(Q.key))}</b> to go on.`; restyle(); return frame(); } $("#msg").className = "bad"; $("#msg").innerHTML = `That is ${esc(label(k))}. Click <b>${esc(Q.right.length > 1 ? "one of the places" : L.ask === "number" ? codeOf(Q.key) : I[Q.key].n)}</b>${Q.right.length > 1 ? "" : ","} marked in yellow${Q.right.length > 1 ? "" : ","} to go on.`; restyle(); return frame();
   }
+  if (k && k !== Q.key && Q.right.includes(k) && Q.solved.has(full(k))) { $("#msg").className = ""; $("#msg").innerHTML = `Right, but <b>${esc(label(k))}</b> is solved already. Which other ${esc(units()[0])} has this sign?`; return; }
   Q.asked++; Q.narrow = null;
-  if (Q.right.includes(k)) { Q.good++; Q.streak++; Q.solved.add(Q.f); record(Q.f, Q.hinted ? null : true); return goOn(k); }
+  if (Q.right.includes(k)) { Q.good++; Q.streak++; record(Q.f = take(k), Q.hinted ? null : true); Q.solved.add(full(k)); return goOn(k); }
   Q.reveal = true; Q.streak = 0; Q.wrong = k; Q.missed.add(Q.f); record(Q.f, false); later(Q.f); $("#hint").disabled = $("#skip").disabled = true;
   const n = `<b>${esc(L.ask === "number" ? `${codeOf(Q.key)} is ${I[Q.key].n}` : I[Q.key].n)}</b>`, tip = hintOf(Q.key), s = Q.right.length > 1;
   $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${Q.type === "name" ? `This is <b>${esc(label(Q.key))}</b>${k ? `, not ${esc(label(k))} (red)` : ""}. Click the right answer to go on.` : k ? `That was ${esc(label(k))}. ` : ""}${Q.type === "name" ? "" : L.ask === "image" ? `This sign is from ${s ? `<b>${esc(andList(Q.right.map(q => I[q].n)))}</b>` : n}, marked in yellow. Click ${s ? "one of them" : "it"} to go on.` : `${n}${L.ask === "number" ? "," : " is"} marked in yellow. Click it to go on.`}${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`;
