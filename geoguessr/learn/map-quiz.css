@@ -89,6 +89,7 @@ body.road .r.sel{stroke-width:3.5}
 .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .25s}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .row .btn{padding:6px 11px;font-size:14px}
+.which{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:13px} .which b{flex:1 0 100%;font-size:16px} .which span{padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
 .stats div{font-size:13px;color:var(--soft)} .stats b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}
 #insets{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:auto;pointer-events:none}

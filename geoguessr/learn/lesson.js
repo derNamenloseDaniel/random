@@ -24,7 +24,8 @@ if (C.lesson) (() => {
   function scene() {
     const s = S[i]; if (mid(s)) return;
     if (s.keys) look(2, s.keys, {fit:s.keys, towns:[...marks(s.keys, 9), ...(s.near || [])], near:s.near});
-    else if (s.all) look(2, null, {towns:marks(Object.keys(D.r2), 1)}); else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
+    else if (s.all) look(2, null, {towns:"auto"}); // auto: more cities when zoomed in
+    else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
     else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:ks.map(town)}); }
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
   }

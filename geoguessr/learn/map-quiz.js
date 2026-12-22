@@ -153,25 +153,32 @@ let shields = null;
 const space = s => { const used = []; return Object.assign((x, y, w, h) => { const b = [x * s, y * s - h / 2, x * s + w, y * s + h / 2]; if (used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) return false; used.push(b); return true; }, {used}); };
 const zoomed = s => s / fitted().s; // 1 = the whole country is in view
 const MAIN3 = new Set(Object.values(byKey[3]).map(cs => city(cs[0]))), byRank = GEO ? GEO.base.cities.slice().sort((a, b) => b[3] * (MAIN3.has(b[0]) ? 2 : 1) - a[3] * (MAIN3.has(a[0]) ? 2 : 1)) : [];
-const baseCity = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c[0], c])) : {}, MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => ts.map((t, i) => ({k, i, c:baseCity[t]}))).sort((a, b) => a.i - b.i || b.c[3] - a.c[3]) : [];
+const baseCity = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c[0], c])) : {}, hit = document.createElement("canvas").getContext("2d");
+function partOf(k, x, y) { // which of the separate parts of an area a city is in (number of the label point)
+  const l = D.r2[k].l, near = ls => ls.reduce((a, b) => Math.hypot(b[0] - x, b[1] - y) < Math.hypot(a[0] - x, a[1] - y) ? b : a), into = (p, a, b, t = 0) => [[0, 0], [t, 0], [-t, 0], [0, t], [0, -t]].some(([u, v]) => hit.isPointInPath(p, a + u, b + v));
+  for (const d of D.r2[k].d.split("M").filter(Boolean)) { const p = new Path2D("M" + d); if (into(p, x, y, 1.5)) { const own = l.filter(q => into(p, q[0], q[1])); if (own.length) return l.indexOf(near(own)); } }
+  return l.indexOf(near(l));
+}
+const MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => { const seen = new Set(); return ts.map((t, i) => { const c = baseCity[t], q = partOf(k, c[1], c[2]), first = !seen.has(q); seen.add(q); return {k, i:first ? 0 : Math.max(i, 1), c}; }); }).sort((a, b) => a.i - b.i || b.c[3] - a.c[3]) : [];
 const isMark = t => MARKS.some(m => m.c[0] === t);
 function marksFor(p, s) { // on the code map: cities to remember that are not too close together, more of them when zoomed in
-  const o = []; for (const m of MARKS) { const [t, x, y] = m.c; if (p.sees(x, y) && !o.some(q => Math.hypot(q[1] - x, q[2] - y) * s < (m.i && zoomed(s) < 1.5 ? 56 : 40))) o.push([t, x, y, m.k]); } return o;
+  const o = []; for (const m of MARKS) { // the first city of every separate part comes before all others
+    const [t, x, y] = m.c; if (p.sees(x, y) && !o.some(q => Math.hypot(q[1] - x, q[2] - y) * s < (m.i && zoomed(s) < 1.5 ? 56 : 40))) o.push([t, x, y, m.k]); } return o;
 }
 /* As little text as possible. 2-digit: province names and one or two anchor cities per area. 3-digit: one main city per area; road numbers and provinces only when zoomed in. */
 function roadLabels(p, s, free, named, anchors) {
   const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || mode === 3 || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), room = (x, y, W, H) => inside(x, W) && free(x, y, W, H);
-  const town = ([t, x, y, w], gap) => {
+  const town = ([t, x, y, w], gap, rows = [0]) => { // rows: heights the name may be written at, next to its dot
     if (!p.sees(x, y) || named.has(t) || spots.some(q => Math.hypot(q[0] - x, q[1] - y) * s < gap)) return;
-    const f = w > 1500 ? 13.5 : 12.5, W = t.length * f * .56 + 12, left = !room(x - 5 / s, y, W, f + 5); if (left && !room(x + (5 - W) / s, y, W, f + 5)) return; spots.push([x, y]); named.add(t);
+    const f = w > 1500 ? 13.5 : 12.5; let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12; return rows.some(d => { dy = d / s; left = !room(x - 5 / s, y + dy, W, f + 5); return !left || room(x + (5 - W) / s, y + dy, W, f + 5); }); }); if (!n) return; spots.push([x, y]); named.add(t);
     el("circle", {cx:x, cy:y, r:(w > 1500 ? 3.2 : 2.6) / s, class:"b-dot"}, g);
-    el("text", {x:x + (left ? -6 : 6) / s, y:y + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":600}, g).textContent = t;
+    el("text", {x:x + (left ? -6 : 6) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":600}, g).textContent = n;
   };
   const provs = f => { if (main) provNames(p, s, free, f, "b-big" + (mode === 3 ? " low" : ""), null, named); };
   if (mode === 2) {
     if (anchors) { for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0); return; }
     if (!main) for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0);
-    provs(11); for (const m of MARKS) town(m.c, m.i ? 56 : 40); if (z > 2.5) for (const c of byRank) if (c[3] > 1200) town(c, 150);
+    provs(11); for (const m of MARKS) town(m.c, m.i ? 56 : 40, m.i ? [0] : [0, 13, -13]); if (z > 2.5) for (const c of byRank) if (c[3] > 1200) town(c, 150);
   } else for (const c of byRank) if (c[3] > (MAIN3.has(c[0]) ? 600 / z ** 2 : z > 5 ? 100 : 1e9)) town(c, z > 5 ? 130 : 64);
   if (z > (mode === 2 ? 2.6 : 1.6)) {
     shields ||= B.roads.map(([n, d]) => [n, d.match(/[\d.-]+,[\d.-]+/g).map(q => q.split(",").map(Number))]);
@@ -231,7 +238,7 @@ function paint() { // everything with a constant on-screen size
       });
     };
     if (p === lens) cities(); if (lesson) p.spots = []; else if (road && GEO && mode === 2 && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
-    const under = []; dots = lesson ? lesson.towns.map(c => D.towns[c] ? [lesson.towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3)] : baseCity[c]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !live() && !guide && p !== lens ? marksFor(p, s) : []; for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
+    const under = []; dots = lesson && lesson.towns !== "auto" ? lesson.towns.map(c => D.towns[c] ? [lesson.towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3)] : baseCity[c]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && p !== lens ? marksFor(p, s) : []; for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
     for (const k of labelSet()) { const on = big && shown === k; if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else
       REG[mode][k].l.forEach(([x, y, r], i) => {
         if (!p.sees(x, y)) return; const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5;
@@ -249,7 +256,7 @@ function paint() { // everything with a constant on-screen size
       cities();
       if (GEO && main && mode === 2 && big && !road && !lens.on) { const e = view.querySelector(`.r[data-k="${shown}"]`); provNames(p, s, free, 11, "b-big in", (x, y) => e.isPointInFill(new DOMPoint(x, y))); }
     }
-    if (mode === 3 && GEO && !road && !live() && !guide && !lesson && p !== lens) { // main cities where there is room between the codes
+    if (mode === 3 && GEO && !road && !guide && !lesson && p !== lens) { // main cities where there is room between the codes
       const z = main ? zoomed(s) : 1.5, at = []; for (const [t, x, y, w] of byRank) if (MAIN3.has(t) && w > 600 / z ** 2 && p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < 64) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", 12)) { at.push([x, y]); named.add(t); el("circle", {cx:x, cy:y, r:3 / s, class:"dot"}, p.gL); }
     }
     const seek = live() ? Q.reveal && Q.key : lesson?.test?.reveal && lesson.test.key;
@@ -380,7 +387,8 @@ function endGuide() { guide = tour = null; panel(); clearCls("dim"); paint(); }
 function drawGuide(p, s, put, free) {
   for (const [, d] of guide.s) el("path", {d, class:"bd c"}, p.gB); for (const [k, d] of guide.s) el("path", {d, class:"bd " + k}, p.gB);
   const seen = new Set(), pts = [...guide.x.flatMap(x => [[x[1], ...x[5], guide.a], [x[2], ...x[6], guide.b]]), ...guide.n[0].map(t => [t[0], t[1], t[2], guide.a]), ...guide.n[1].map(t => [t[0], t[1], t[2], guide.b])];
-  const side = {}, show = pts.filter(([t, x, y, k]) => !seen.has(t) && p.sees(x, y) && (side[k] || 0) < 2 && seen.add(t) && (side[k] = (side[k] || 0) + 1)); // two on each side for (const [, x, y] of show) free(x - 5 / s, y, 10, 10); // keep labels off every dot
+  const side = {}, show = pts.filter(([t, x, y, k]) => !seen.has(t) && p.sees(x, y) && (side[k] || 0) < 2 && seen.add(t) && (side[k] = (side[k] || 0) + 1)); // two on each side
+  for (const [, x, y] of show) free(x - 5 / s, y, 10, 10); // keep labels off every dot
   for (const [t, x, y, k] of show) {
     const e = el("circle", {cx:x, cy:y, r:5 / s, class:"bt"}, p.gX); e.style.fill = tint(k); e.style.stroke = "#141a22";
     nameTown(p, s, free, put, x, y, t, "bl", 13);
@@ -442,7 +450,7 @@ function makeNumber(k) { // a random number in one of the ways it is written on 
 function begin(only) {
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = null; show(null); pinned = null;
   const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return;
-  Q = {set:only ? "retry" : set, keys, queue:shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
+  Q = {set:only ? "retry" : set, label:only ? `${keys.length} missed ${keys.length === 1 ? "code" : "codes"}` : $("#set").selectedOptions[0].textContent, keys, queue:shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
   document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true;
   $("#hud").innerHTML = `<div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
     <div id="num"></div><p id="msg" aria-live="polite"></p><div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div>`;
@@ -494,7 +502,8 @@ function finish() {
   clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], id = mode + "." + Q.set + (road ? ".road" : ""), fixed = !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
   if (rec) { BEST[id] = Math.round(ms); store.set("best", BEST); }
   const again = "Again", fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? $("#set").value : Q.set === "due" ? "all" : Q.set);
-  $("#hud").innerHTML = `<strong style="font-size:18px">${miss.length ? "Round finished" : "Perfect round"}</strong>
+  // a result is often shared as a picture: it says which quiz it was
+  $("#hud").innerHTML = `<div class="which"><b>${C.country} phone codes</b><span>${mode}-digit</span><span>${esc(Q.label)}</span>${road ? "<span>Road map</span>" : ""}</div><strong style="font-size:18px">${miss.length ? "Round finished" : "Perfect round"}</strong>
     <div class="stats"><div><b>${fmt(ms)}</b>time</div><div><b>${Math.round(Q.right / Q.asked * 100)}%</b>correct</div><div><b>${miss.length}</b>missed</div></div>
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(k => `<button class="btn code" data-m="${k}">${k}</button>`).join("")}</div>` : ""}
