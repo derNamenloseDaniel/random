@@ -138,7 +138,9 @@ const clearCls = (...c) => document.querySelectorAll(".r").forEach(p => p.classL
 const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.fill = fillOf(p.dataset.k)); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.fill = tint(p.dataset.c)); scale(); };
 const live = () => Q && !Q.over;
 
-const tipFor = k => (FAM[fam(k)].k || "").split(/(?<=\.) /).filter(s => s.includes(k) || [...s.matchAll(/(\d{3}) to (\d{3})/g)].some(m => k >= m[1] && k <= m[2])).join(" "); // the part of the explanation about one code
+const tipFor = k => C.hints?.[k] || ""; // one hint about this code only
+let openF = false; // the explanation of the whole family in the panel
+const told3 = k => tipFor(k) + (openF && fam(k) !== k ? " " + (FAM[fam(k)].k || "") : ""); // all that is written in the panel right now
 const townOf = {}; for (const k in D.r3) for (const c of byKey[3][k]) townOf[D.towns[c].slice(1, 3)] = k; // place -> 3-digit area
 function labelSet() { // which codes may be written on the map right now
   if (lesson) return lesson.labels;
@@ -266,7 +268,7 @@ function paint() { // everything with a constant on-screen size
     if (lesson && !road && main && mode === 2 && GEO) { const rs = lesson.on.map(k => view.querySelector(`.r[data-k="${k}"]`)); provNames(p, s, free, 11, "b-big in", (x, y) => rs.some(r => r.isPointInFill(new DOMPoint(x, y))), named); } // province names are on the game map too
     if (!guide && !pure && p !== lens) {
       cities();
-      if (big && main && mode === 3) for (const [t, x, y, full] of refs.towns(FAM[fam(shown)].k || "")) if (p.sees(x, y) && !named.has(full) && nameTown(p, s, free, put, x, y, t, "town", 12, true)) { el("circle", {cx:x, cy:y, r:3.2 / s, class:"dot"}, p.gX); named.add(full); } // places the explanation names
+      if (big && main && mode === 3) for (const [t, x, y, full] of refs.towns(told3(shown))) if (p.sees(x, y) && !named.has(full) && nameTown(p, s, free, put, x, y, t, "town", 12, true)) { el("circle", {cx:x, cy:y, r:3.2 / s, class:"dot"}, p.gX); named.add(full); } // places the explanation names
       if (GEO && main && mode === 2 && big && !road && !lens.on) { const e = view.querySelector(`.r[data-k="${shown}"]`); provNames(p, s, free, 11, "b-big in", (x, y) => e.isPointInFill(new DOMPoint(x, y))); }
     }
     mains(90); // the other main cities where there is room between the codes
@@ -368,12 +370,14 @@ function show(k) {
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
   box.innerHTML = `<div id="code">${badge(k)}<strong>${esc(mode === 2 ? f.n : cs.slice(0, 2).map(name).join(", "))}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
     <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${esc(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? esc(city(cs[0])) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => esc(n)))}</p>
-    ${mode === 3 && f.k ? `<p class="hook">${refs.link(esc(f.k))}</p>` : ""}
+    ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">Practise ${fam(k)}x (${fk.length} codes)</button>` : ""}
+    ${mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>How ${fam(k)}x is split</summary><p>${refs.link(esc(f.k))}</p></details>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Where its borders run (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }
   $("#x").onclick = () => { pinned = null; src = null; $("#find").value = $("#found").textContent = ""; show(null); };
   if ($("#drill")) $("#drill").onclick = () => { const f = fam(k); setMode(3); fillSets(f); begin(); };
+  if ($("#fk")) $("#fk").ontoggle = e => { if (openF !== e.target.open) { openF = e.target.open; paint(); } };
   if ($("#bd")) $("#bd").ontoggle = e => { openB = e.target.open; };
   box.querySelectorAll("[data-b]").forEach(e => e.onclick = () => { const b = +e.dataset.b; openGuide(b, bs, k); });
 }

@@ -82,6 +82,17 @@ window.LEARN = {
     "36|38":"Follow RN 16 west out of Chaco. When [Santiago del Estero] starts, so does 38.",
     "37|38":"The straight province border in the north: [Formosa] is 37, [Salta] is 38."
   },
+  // 3-digit panel: one short hint about this code only. `k` in families explains the whole family
+  hints:{
+    220:"Right next to the capital, Buenos Aires.", 221:"First going down the coast.", 222:"Going down the coast: after 221.", 223:"Out of line: on the coast between 225 and 226.", 224:"Going down the coast: after 222.", 225:"Going down the coast: after 224.", 226:"The last going down the coast.", 227:"Mostly inland.", 228:"Mostly inland.", 229:"Mostly inland, but it reaches the coast at Miramar.",
+    260:"260 to 263 are all [Mendoza].", 261:"260 to 263 are all [Mendoza].", 262:"260 to 263 are all [Mendoza].", 263:"260 to 263 are all [Mendoza].", 264:"The only code of [San Juan].", 265:"265 and 266 are [San Luis].", 266:"265 and 266 are [San Luis].",
+    290:"The last one in the south, down to Ushuaia.", 291:"The start: from here 291 to 294 run west to Bariloche.", 292:"Going west from Bahía Blanca: after 291.", 293:"Going west from Bahía Blanca: after 292.", 294:"The west end of the run from Bahía Blanca.", 295:"The north, around Santa Rosa.", 296:"Going south the numbers fall: after 297.", 297:"Going south the numbers fall: this is the first.", 298:"In the north, going west: after 295.", 299:"In the north, going west: after 298.",
+    332:"The first going inland from the Paraná river.", 336:"Going inland from the Paraná river: after 332.", 338:"The furthest inland.",
+    340:"Scattered in several pieces.", 341:"The first going up the river.", 342:"Going up the river: after 341.", 343:"The west of [Entre Ríos], across the river from Santa Fe.", 344:"The south of [Entre Ríos].", 345:"The north-east of [Entre Ríos].", 346:"The south-west of [Santa Fe].", 347:"Going north along the west: after 346.", 348:"The north-east of [Santa Fe], plus a spot near Buenos Aires.", 349:"Going north along the west: after 347.",
+    351:"The city itself. The other 35x codes lie around it.", 352:"North of the city of Córdoba.", 353:"South-east of the city of Córdoba.", 354:"West of the city of Córdoba.", 356:"East of the city of Córdoba, further out than 357.", 357:"East of the city of Córdoba, plus a spot to the south.", 358:"South of the city of Córdoba.",
+    370:"370 and 371 are [Formosa].", 371:"370 and 371 are [Formosa].", 372:"372 and 373 are [Chaco].", 373:"372 and 373 are [Chaco].", 374:"374 to 376 are [Misiones].", 375:"374 to 376 are [Misiones].", 376:"374 to 376 are [Misiones].", 377:"377 to 379 are [Corrientes].", 378:"377 to 379 are [Corrientes].", 379:"377 to 379 are [Corrientes].",
+    380:"380 and 382 are [La Rioja].", 381:"The city itself. 386 and 389 lie around it.", 382:"380 and 382 are [La Rioja].", 383:"The code of [Catamarca].", 384:"384 and 385 are [Santiago del Estero].", 385:"384 and 385 are [Santiago del Estero].", 386:"Around San Miguel de Tucumán (381).", 387:"The code of [Salta], just before 388 in the far north.", 388:"The northernmost code.", 389:"Around San Miguel de Tucumán (381)."
+  },
   // for the references in the hints, see learn/refs.js
   places:{"Selva":[239.1, 185.8], "Barrancas":[81.7, 354.7], "Puerto Madryn":[179.2, 509.8], "Laferrere":[308.2, 303.6], "González Catán":[307.1, 304.2]},
   regions:{"Patagonia":["Neuquén", "Río Negro", "Chubut", "Santa Cruz", "Tierra del Fuego"]},
@@ -99,7 +110,7 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/map-quiz.js?v=19"></script>
+<script src="learn/map-quiz.js?v=20"></script>
 <script src="learn/refs.js?v=1"></script>
 <script src="learn/lesson.js?v=7"></script>
 </body>

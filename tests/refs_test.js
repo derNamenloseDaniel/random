@@ -39,7 +39,12 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     }
     // explanations of the 3rd digit
     await p.evaluate(() => { endGuide(); setMode(3); fit(undefined, true); }); done = 0; bad.length = 0; gone.length = 0;
-    for (const k of await p.evaluate(() => Object.keys(FAM).filter(k => FAM[k].k).map(k => Object.keys(D.r3).find(q => fam(q) === k)))) { await p.evaluate(k => { pinned = k; show(k); }, k); await z(20); note(await p.evaluate(() => plain("#info .hook")), k); { const m = await p.evaluate(() => missing("#info .hook")); if (m.length) gone.push(k + " " + m); } await all("#info .hook", k, bad); }
+    const strange = await p.evaluate(() => Object.keys(D.r3).filter(k => { const t = tipFor(k), f = FAM[fam(k)].k && fam(k) !== k; if (!!t !== !!f) return true; const o = t.replace(/(\d{3}) to (\d{3})/g, (m, a, b) => k >= a && k <= b ? "" : m).match(/(?<!\d)\d{3}(?!\d)/g) || []; return t.length > 75 || o.filter(c => c !== k && !/^(381|386|389)$/.test(k) && !/ and /.test(t)).length > 2; }).concat(Object.keys(C.hints).filter(k => !D.r3[k])));
+    ok(!strange.length, `${n}: every code of an explained family has a short hint of its own ${JSON.stringify(strange)}`);
+    const heads = await p.evaluate(() => Object.keys(FAM).filter(k => FAM[k].k).map(k => Object.keys(D.r3).find(q => fam(q) === k)));
+    for (const k of await p.evaluate(() => Object.keys(C.hints))) { const fam1 = heads.includes(k); if (road && !fam1) continue; await p.evaluate((k, o) => { openF = o; pinned = k; show(null); show(k); }, k, fam1); await z(20);
+      if (fam1) { const m = await p.evaluate(() => missing("#fk")); if (m.length) gone.push(k + " family " + m); note(await p.evaluate(() => plain("#fk p")), k); await all("#fk", k + " family", bad); } await p.evaluate(k => { pinned = k; show(k); }, k); await z(20); note(await p.evaluate(() => plain("#info .hook")), k); { const m = await p.evaluate(() => missing("#info .hook")); if (m.length) gone.push(k + " " + m); } await all("#info .hook", k, bad); }
+    if (W === "argentina" && !road) { await p.evaluate(() => { openF = false; pinned = "345"; show(null); show("345"); }); await z(60); ok(await p.evaluate(() => !/34[1246789]/.test(document.querySelector("#info .hook").textContent) && !document.querySelector("#fk").open), `${n}: 345 talks about 345 only, the family is closed`); await p.screenshot({ path: `${out}/ref_${w}_345.png` }); }
     ok(!gone.length, `${n}: every town the 3-digit explanations name is on the map ${JSON.stringify(gone)}`);
     ok(!bad.length && done > 10, `${n}: ${done} references in the 3-digit explanations light up ${JSON.stringify(bad.slice(0, 12))}`); await p.evaluate(() => { pinned = null; show(null); });
     if (!road) { // the lesson

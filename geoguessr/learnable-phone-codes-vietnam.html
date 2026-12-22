@@ -62,8 +62,15 @@ window.LEARN = {
     "27|29":"Think of the Mekong: Cao Lãnh and Vĩnh Long are 27, Long Xuyên and Cần Thơ are 29. Trà Vinh on the coast is 29 too."
   },
   marks:{"20": ["Hạ Long", "Lạng Sơn", "Thái Nguyên"], "21": ["Lào Cai", "Điện Biên Phủ", "Sơn La"], "22": ["Hải Phòng", "Nam Định"], "23": ["Đà Nẵng", "Vinh", "Huế", "Thanh Hóa"], "24": ["Hà Nội"], "25": ["Nha Trang", "Quy Nhơn", "Phan Thiết"], "26": ["Buôn Ma Thuột", "Đà Lạt", "Pleiku"], "27": ["Mỹ Tho", "Tây Ninh"], "28": ["Hồ Chí Minh City"], "29": ["Cần Thơ", "Cà Mau", "Rạch Giá"]}, // cities to remember per 2-digit area, most important first: lesson and map show them
+  // 3-digit panel: one short hint about this code only. `k` in families explains the whole family
+  hints:{
+    203:"The start: from Hạ Long Bay, 203 to 206 climb to the Chinese border.", 204:"Climbing from Hạ Long Bay to the Chinese border: after 203.", 205:"Climbing from Hạ Long Bay to the Chinese border: after 204.", 206:"The top of the climb from Hạ Long Bay, at the Chinese border.", 207:"207 to 209 lie west of 203 to 206.", 208:"207 to 209 lie west of 203 to 206.", 209:"207 to 209 lie west of 203 to 206.",
+    220:"North half of the Red River delta.", 221:"North half of the Red River delta.", 222:"North half of the Red River delta.", 225:"North half of the Red River delta.", 226:"South half of the Red River delta.", 227:"South half of the Red River delta.", 228:"South half of the Red River delta.", 229:"South half of the Red River delta.",
+    232:"Going down the coast: after 239, the count starts again.", 233:"Going down the coast: after 232.", 234:"Going down the coast: after 233.", 235:"The last going down the coast, out of order.", 236:"Going down the coast: after 234, out of order.", 237:"The first going down the coast.", 238:"Going down the coast: after 237.", 239:"Going down the coast: after 238.",
+    251:"Next to Saigon, inland.", 252:"Going down the coast: after 259.", 254:"Next to Saigon, on the coast.", 255:"The first going down the coast.", 256:"Going down the coast: after 255.", 257:"Going down the coast: after 256.", 258:"Going down the coast: after 257.", 259:"Going down the coast: after 258."
+  },
   // for the references in the hints, see learn/refs.js
-  alias:{"Hanoi":"Hà Nội", "Saigon":"Hồ Chí Minh City", "Ho Chi Minh City":"Hồ Chí Minh City", "Hạ Long Bay":"Hạ Long"}, rivers:["Mekong"],
+  alias:{"Hanoi":"Hà Nội", "Saigon":"Hồ Chí Minh City", "Ho Chi Minh City":"Hồ Chí Minh City", "Hạ Long Bay":"Hạ Long"}, rivers:["Mekong", "Red River"],
   big:900, others:400, // population in thousands: names may stand close together / shown on the 2-digit map without being on the list above
   anchors:["Hạ Long", "Lào Cai", "Hải Phòng", "Hà Nội", "Vinh", "Đà Nẵng", "Nha Trang", "Buôn Ma Thuột", "Hồ Chí Minh City", "Sài Gòn", "Cần Thơ"], // the few cities on the 2-digit road map
   near:[["China", 262, 30], ["Laos", 55, 168], ["Thailand", -5, 355], ["Cambodia", 94, 478]], // neighbour countries and where their names go
@@ -78,7 +85,7 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=19"></script>
+<script src="learn/map-quiz.js?v=20"></script>
 <script src="learn/refs.js?v=1"></script>
 <script src="learn/lesson.js?v=7"></script>
 </body>

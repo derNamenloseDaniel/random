@@ -26,7 +26,7 @@ Static pages without a build step. They also work when opened straight from disk
 
 The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, simplify with mapshaper (`s2.json`, `s3.json`, `s4.json`), `argentina_3_data.py`, `geography.py`, `provinces.py` (province shapes for the hints). For Vietnam: `vietnam_phone.py`, `geography.py`.
 
-Hint texts need no markup: `refs.js` finds cities, provinces, codes, rivers and roads by name. Write `[Santa Fe]` where the province is meant and a city has the same name. A place that is not in the data goes into `places`, another spelling into `alias`. The test `refs` checks that everything named is on the map.
+`hints` holds one short sentence per 3-digit code, about that code only; `k` in `families` explains the whole family and sits in its own section. Hint texts need no markup: `refs.js` finds cities, provinces, codes, rivers and roads by name. Write `[Santa Fe]` where the province is meant and a city has the same name. A place that is not in the data goes into `places`, another spelling into `alias`. The test `refs` checks that everything named is on the map.
 
 ## Add a new category
 
