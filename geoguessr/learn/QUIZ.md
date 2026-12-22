@@ -1,0 +1,102 @@
+# Click quiz pages (`learn/quiz.js`)
+
+One page = one country + one topic, e.g. `learnable-states-usa.html`. A page has one or more **layers** (a switch in the header, e.g. IS / US; three short names fit on a phone). Every layer is a set of things to click: areas or roads. Phone code pages of Argentina and Vietnam use the older `map-quiz.js`; everything new uses this.
+
+## Files of a page
+
+| File | Written by |
+| --- | --- |
+| `learnable-<topic>-<country>.html` | by hand: texts and settings, `window.LEARN` |
+| `learn/data/<key>.js` | `tools/quizlib.py`: shapes, `window.LEARN_DATA` |
+| `learn/index/<key>.js` | `tools/quizlib.py`: small file for the overview, `window.LEARN_INDEX[key]` |
+| `learn/tools/<country>_<topic>.py` | the script that made both; says at the top what it reads and from where |
+| `learn/img/<key>/<item>.svg` | pictures, only for `ask:"image"` |
+
+Check with `node tests/data_check.js <key> ...` (no browser needed).
+
+## Page
+
+```html
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable States USA</title>
+<meta name="description" content="One sentence.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/quiz.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=1"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/usa-states.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"usa-states", id:"usstates",            // id = prefix of the saved progress, never change it
+  country:"USA", title:"Learnable States USA",
+  placeholder:"e.g. Texas or TX",              // search box
+  search:"usa states",                         // words for the GeoGuessr map search
+  layers:[{
+    id:"state", label:"States",                // label = text on the switch (hidden if there is one layer)
+    unit:["state", "states"],
+    ask:"name",                                // name | image | number | shield. A road layer also needs shield:"is", "us", "zan" (South Africa N) or "zar" (South Africa R: diamond, with three digits a rectangle)
+    show:"abbr",                               // written on the study map: abbr | name | key | image | shield
+    groups:{ west:{n:"West", h:28, s:78, k:"Optional: one short sentence that helps to remember this group."}, ... }, // h, s = hue and saturation
+    hints:{ TX:"Optional: one short sentence about this item only." }
+  }],
+  intro:"<p>Optional: what to know before starting.</p>", introTitle:"How to read the signs",
+  formats(key, rnd) { return ["({}) 1234 5678"]; }, // only ask:"number": random numbers as seen on real signs, {} = the code, rnd(a, b) = random digit
+  parse(text) { return digits; },              // only ask:"number": what a typed phone number starts with
+  links:[["https://www.plonkit.net/...", "Plonk It guide: USA", "What it offers."]],
+  about:"Sources with links and licences."
+};
+</script>
+<script src="learn/quiz.js?v=1"></script>
+</body></html>
+```
+
+### Optional settings
+
+| Setting | Where | What it does |
+| --- | --- | --- |
+| `shade:"digit"` | layer | Colour code of the phone maps: one hue per group, the shade is the last digit of the key, 1 darkest to 9 and then 0 lightest. A small scale is shown in the side panel, its title is "2nd digit" for keys of two digits or `shadeLabel`. Without it the shade is `c` of the item. |
+| `altStyle:true` | page | Tile "Alternative style" on the map (key A, remembered): `base.lines` and the outer border thick, the areas only coloured and without lines. Needs `base.lines` = the real province borders. In the quiz the areas keep a faint line. Goes well with `shade:"digit"`. |
+| `same:[["DE","IA"], ...]` | layer, `ask:"image"` | Items with the same picture. Each of them is a right answer, and they are never asked one after the other. |
+| `extra:{layer, option, tag, own, unit}` | layer | A second set from `LEARN_DATA.layers[layer]` that can be added with a checkbox in the quiz options, off at first (e.g. old provinces). `option` = text of the checkbox, `tag` / `own` = label of a question from the second / the first set, `unit` = its singular and plural, `hints` as in a layer. Items with `skip:1` are drawn but never asked. |
+| `modes:["find", "name", "towns"]` | layer | Types of quiz. Default `["find"]`, then no choice is shown. `find`: click the item. `name`: it is marked on the map, four answers to choose from (keys 1 to 4), the wrong ones are close by or of the same group. `towns`: the question is `from` – `via` – `to`, the road has to be clicked; roads without `via` are left out. The last choice is remembered. |
+| `filter:{examples:["N1", "R565", "R56x"]}` | page with roads | The search box becomes a road filter: `x` = any digit, with or without the letter, several with comma or space, over all layers. Matches are thick with their shields, the rest is faded, the panel lists them. One example should have an `x`, the help line explains it. Town names are still found. |
+| `openOptions:true` | page | The section "Quiz options" is open at first. |
+| `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
+
+With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
+
+Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due>&start`, or `?find=<text>`. A road filter keeps `?find=R56x` in the address, so it can be shared.
+
+`base.lines` lies on top of areas as a dashed white line (with more than 150 areas as a dark one), and below roads.
+
+## Data
+
+```js
+window.LEARN_DATA = {
+  fit:[x0, y0, x1, y1],                        // the country, map units; y grows to the south
+  layers:{ state:{ items:{
+    TX:{ n:"Texas", a:"TX", g:"west", c:0,     // name, abbreviation, group, shade 0-3 (neighbours differ)
+         d:"M..Z", l:[[x, y, r], ...], b:[x0, y0, x1, y1], // outline, label points (largest part first, r = free radius), bounds
+         city:["Austin", x, y],                // capital or main city, optional
+         img:"img/usa-signs/TX.svg",           // relative to learn/, only for pictures
+         more:[["Also", "Lone Star State"]] }, // extra lines in the panel, optional, only if useful in the game
+    // a road instead of an area:
+    "10":{ n:"Interstate 10", g:"ew", c:0, line:"M..L..", l:[[x, y], ...], b:[...], from:"Santa Monica", to:"Jacksonville",
+         via:["Phoenix", "San Antonio"] }        // towns in between, in order; needed for the type "towns". Names as in base.cities, then they are shown after the answer
+  }}},
+  base:{ land:"M..Z", lines:"M..", names:[["Mexico", x, y]], cities:[["Dallas", x, y, 1300]] } // all optional: neighbour land, thin border lines, names in the background, cities with population in thousands
+};
+```
+
+Keys: short, unique in a layer, letters and digits only. Progress is saved as `<layer>/<key>`, for the other types of quiz as `name:<layer>/<key>` and `towns:<layer>/<key>`.
+
+## Rules for texts
+
+English, short and precise. Only what helps to recognise a place in the game. No text at all beats an obvious one. A hint is about its own item only. Facts have to be right: directions and neighbours are checked against the shapes, everything else has a source.
+
+## Size
+
+`data` below 450 KB (400 districts: 700 KB). Simplify with shared borders kept together (`quizlib.simplify`).

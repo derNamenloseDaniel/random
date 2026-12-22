@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Highways South Africa</title>
+<meta name="description" content="Learn the N and R roads of South Africa on a map: type a number like R565 or R56x to see where it runs, then take the quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=3"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/south-africa-highways.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"south-africa-highways", id:"zahwy", country:"South Africa", title:"Learnable Highways South Africa", placeholder:"e.g. N1 or R62",
+  search:"south africa highways", filter:{examples:["N1", "R565", "R56x"]},
+  layers:[{
+    id:"n", label:"N", unit:["national road", "national roads"], ask:"shield", show:"shield", shield:"zan", modes:["find", "name", "towns"],
+    groups:{
+      w:{n:"West", h:28, s:80, k:"N7 and N14 meet at Springbok, N10 and N14 at Upington, N8 and N12 at Kimberley."},
+      c:{n:"Centre", h:142, s:52, k:"N1 crosses the whole country. N5, N6 and N8 meet it in the Free State."},
+      e:{n:"East", h:334, s:68, k:"N2 follows the coast, N3 links Durban and Johannesburg, N4 crosses from Botswana to Mozambique."}
+    },
+    hints:{
+      1:"Through the Karoo to Bloemfontein, then Johannesburg, Pretoria and Polokwane.",
+      2:"The coast road: Garden Route, Gqeberha, East London, Durban, then inland to Ermelo.",
+      3:"Climbs from KwaZulu-Natal to the Free State between Ladysmith and Harrismith.",
+      4:"From border to border through Pretoria.",
+      5:"Short link between N1 and N3.",
+      7:"Up the west side to Namibia.",
+      8:"From N10 to Lesotho through Kimberley and Bloemfontein.",
+      9:"Through Graaff-Reinet in the Karoo.",
+      10:"Diagonal through De Aar and Upington to Namibia.",
+      11:"East of Johannesburg, from Ladysmith to Botswana.",
+      12:"Runs west of N1 between Beaufort West and Johannesburg, through Kimberley.",
+      14:"The dry north-west: Upington, Kuruman, Vryburg.",
+      17:"From Johannesburg to Eswatini.",
+      18:"Vryburg and Mahikeng, up to Botswana."
+    }
+  }, {
+    id:"r", label:"R", unit:["regional road", "regional roads"], ask:"shield", show:"shield", shield:"zar", modes:["find", "name", "towns"],
+    groups:{
+      gp:{n:"Gauteng", h:354, s:72, k:"Shorter roads around Johannesburg, Pretoria and Vereeniging."},
+      ne:{n:"Mpumalanga and Limpopo", h:28, s:80, k:"R36 and R37 cross in Lydenburg. R40 runs along the Kruger Park."},
+      kz:{n:"KwaZulu-Natal", h:306, s:56, k:"R66, R68 and R69 lie in the north. R74 crosses the province from west to east."},
+      fs:{n:"Free State and North West", h:110, s:52, k:"R26 follows the Lesotho border, R30 runs north from Bloemfontein, R34 crosses from Vryburg to the sea."},
+      ec:{n:"Eastern Cape and Karoo", h:264, s:60, k:"Four long roads from west to east, from the north: R58, R56, R61, R63."},
+      wc:{n:"Western Cape", h:206, s:76, k:"R43 to R46 lie around Worcester, Paarl and Malmesbury. R60 and R62 lead east from there."}
+    },
+    hints:{
+      22:"The far north-east corner, up to Mozambique.",
+      26:"Along the Lesotho border: Ladybrand and Ficksburg.",
+      27:"Two parts: the West Coast road from Cape Town, and Vredendal to Keimoes.",
+      31:"Into the Kalahari, to the border with Namibia.",
+      33:"Long north–south road from Pietermaritzburg to Lephalale.",
+      34:"From Vryburg to the Indian Ocean.",
+      40:"Along the Kruger Park.",
+      43:"Hermanus and Worcester.",
+      44:"Stellenbosch and Wellington.",
+      49:"From Mahikeng to Botswana.",
+      56:"South of Lesotho: Matatiele and Kokstad.",
+      58:"Aliwal North and Barkly East, just south of Lesotho.",
+      61:"From the Karoo through Mthatha to the coast.",
+      62:"“Route 62” through the Little Karoo: Montagu, Ladismith, Oudtshoorn.",
+      63:"Through the Karoo: Carnarvon, Victoria West, Graaff-Reinet.",
+      66:"Zululand: Eshowe, Ulundi, Nongoma.",
+      71:"From Polokwane to the Kruger Park.",
+      72:"The coast between Gqeberha and East London.",
+      82:"Next to N1, from Johannesburg to Kroonstad."
+    }
+  }, {
+    id:"r3", label:"R 3-digit", unit:["regional road", "regional roads"], ask:"shield", show:"shield", shield:"zar", modes:["find", "name"],
+    groups:{
+      a1:{n:"R1xx: old N roads", h:0, s:0, k:"R101 to R104 and R114 are old stretches of N1 to N4 and N14, close to the new road."},
+      a3:{n:"R3xx: old Cape Province", h:206, s:76, k:"The three Cape provinces, and the west of North West."},
+      a4:{n:"R4xx: old Cape Province", h:264, s:60, k:"Few numbers, most of them in the Eastern Cape."},
+      a5:{n:"R5xx: old Transvaal", h:28, s:80, k:"Gauteng, Mpumalanga, Limpopo and most of North West."},
+      a6:{n:"R6xx: KwaZulu-Natal", h:320, s:62},
+      a7:{n:"R7xx: Free State", h:130, s:50}
+    }
+  }],
+  introTitle:"How the numbers work",
+  intro:`<p><b>N</b> is a national road. <b>R</b> with two digits is a main road between towns, <b>R</b> with three digits a smaller one.</p>
+    <p>With <b>three digits</b> the first one tells the region:</p>
+    <table><tr><td><b>3, 4</b></td><td>Western, Northern and Eastern Cape</td></tr>
+      <tr><td><b>5</b></td><td>Gauteng, Mpumalanga, Limpopo, North West</td></tr>
+      <tr><td><b>6</b></td><td>KwaZulu-Natal</td></tr>
+      <tr><td><b>7</b></td><td>Free State</td></tr>
+      <tr><td><b>1</b></td><td>old stretch of an N road: R102 is the old N2</td></tr></table>`,
+  links:[["https://www.plonkit.net/south-africa", "Plonk It guide: South Africa", "All other clues for the country."]],
+  about:`Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), December 2026, simplified. Lengths, ends and numbers compared with Wikipedia's lists of <a href="https://en.wikipedia.org/wiki/National_routes_(South_Africa)" target="_blank" rel="noopener">national</a>, <a href="https://en.wikipedia.org/wiki/Provincial_routes_(South_Africa)" target="_blank" rel="noopener">provincial</a> and <a href="https://en.wikipedia.org/wiki/List_of_regional_routes_in_South_Africa" target="_blank" rel="noopener">regional routes</a> (CC BY-SA), which also give most end towns of the three-digit roads. Not on the map: R376, R520, R619 and R730, which have no number in OpenStreetMap, and the M roads of the cities. Province borders: Municipal Demarcation Board and OCHA via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> (CC BY 3.0 IGO), simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY) and OpenStreetMap. Neighbouring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).`
+};
+</script>
+<script src="learn/quiz.js?v=1"></script>
+</body></html>

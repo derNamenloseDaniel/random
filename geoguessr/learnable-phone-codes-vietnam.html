@@ -6,10 +6,11 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=19">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=23">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=3"></script><script src="learn/related.js?v=1"></script>
 <script src="learn/data/vietnam-phone.js?v=3"></script>
 <script src="learn/geo/vietnam-phone.js?v=3"></script>
 <script>
@@ -79,13 +80,12 @@ window.LEARN = {
   parse(t) { let d = t.replace(/\D/g, ""); if (/^\s*(\+|00)\s*84/.test(t)) d = d.replace(/^(00)?84/, ""); return d.replace(/^0/, ""); },
   noCode(d) { return /^[35789]/.test(d) ? "That is a mobile number. It does not belong to a region." : "No area code starts like this. Signs from before 2017 can show older codes."; },
   links:[
-    ["https://www.plonkit.net/vietnam", "Plonk It guide: Vietnam", "All other clues for the country."],
-    ["vietnam-provinces.html", "Vietnam provinces map", "Look up today's 34 provinces, their capitals and which old provinces they were made from."]
+    ["https://www.plonkit.net/vietnam", "Plonk It guide: Vietnam", "All other clues for the country."]
   ],
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=22"></script>
+<script src="learn/map-quiz.js?v=26"></script>
 <script src="learn/refs.js?v=1"></script>
 <script src="learn/lesson.js?v=7"></script>
 </body>

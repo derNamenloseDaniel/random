@@ -12,13 +12,13 @@ main{max-width:1128px;margin:0 auto;padding:28px 24px 48px}
 #today{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 #today h2{font-size:19px;margin:0 0 2px} #today p{margin:0} #today .say{flex:1 1 300px} #today .do{display:flex;flex-wrap:wrap;gap:8px}
 .week{display:flex;gap:5px;align-items:flex-end;height:44px} .week i{width:13px;border-radius:3px;background:var(--good);min-height:4px} .week i.no{background:var(--line)}
-#cats{position:sticky;top:0;z-index:3;display:flex;gap:8px;overflow:auto;padding:14px 0;margin-top:14px;background:var(--bg)} #cats a,#cats button{flex:none}
+#cats{position:sticky;top:0;z-index:3;display:flex;gap:8px;overflow:auto;padding:14px 0;margin-top:14px;background:var(--bg)} #cats a,#cats button{flex:none} #cats a+button{margin-left:18px} @media (min-width:821px){#cats{flex-wrap:wrap}}
 .cat{margin-top:40px;scroll-margin-top:70px} .cat>h2{font-size:27px;letter-spacing:-.015em;margin:0} .cat>.what{font-size:17px;color:var(--soft);margin:2px 0 16px}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 36px;margin:0 0 22px} .about p{margin:0} .about ol{margin:0;padding-left:20px} .about li{padding:1px 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}
 .card{display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s}
 .card:hover{border-color:var(--soft)}
-.card .pic{display:flex;align-items:center;justify-content:center;background:var(--sea);padding:14px 8px} .card svg{height:250px;max-width:100%}
+.card .pic{display:flex;align-items:center;justify-content:center;background:var(--sea);padding:14px 8px} .card svg{width:100%;height:auto;max-height:250px}
 .card svg path{stroke:var(--stroke);stroke-width:.8;vector-effect:non-scaling-stroke;fill:var(--plain);stroke-linejoin:round}
 .card .txt{padding:18px 20px;display:flex;flex-direction:column} .card h3{font-size:22px;line-height:1.2;margin:0} .card h3 a{color:inherit;text-decoration:none} .card h3 a:hover{text-decoration:underline}
 .card .txt>p{margin:4px 0 12px}
@@ -29,5 +29,5 @@ main{max-width:1128px;margin:0 auto;padding:28px 24px 48px}
 footer{margin-top:40px} .link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline}
 @media (max-width:640px){
   .top{padding:28px 16px} main{padding:18px 16px 40px} .about{grid-template-columns:1fr;gap:12px}
-  .card{grid-template-columns:104px minmax(0,1fr)} .card svg{height:200px} .card .txt{padding:14px} #hits a{grid-template-columns:62px 1fr} #hits a span:last-child{grid-column:2}
+  .card{grid-template-columns:104px minmax(0,1fr)} .card svg{max-height:200px} .card .txt{padding:14px} #hits a{grid-template-columns:62px 1fr} #hits a span:last-child{grid-column:2}
 }

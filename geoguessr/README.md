@@ -5,20 +5,28 @@ Static pages without a build step. They also work when opened straight from disk
 | File | What it is |
 | --- | --- |
 | `learnable-overview.html` | Start page: search, reviews due, all maps by category |
-| `learnable-phone-codes-*.html` | One learnable map per country. Only texts and number formats |
-| `vietnam-provinces.html` | Stand-alone reference map |
+| `learnable-<topic>-<country>.html` | One learnable map. Only texts and settings |
+| `vietnam-provinces.html` | Archived: first version, no longer linked. `learnable-provinces-vietnam.html` took over its data |
 | `learn/catalog.js` | The list of categories, maps and reference pages shown on the overview |
-| `learn/map-quiz.js`, `.css` | Shared map: study view, border guide, road map, quiz, progress |
+| `learn/quiz.js`, `.css` | Shared map for everything except Argentina and Vietnam: states, districts, road signs, highways, phone codes. How to add one: [`learn/QUIZ.md`](learn/QUIZ.md) |
+| `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
+| `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
 | `learn/overview.js`, `.css` | The overview |
 | | Focus mode (tile on the code map, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
+| | Alternative style (tile, key A): thick province borders, code areas only as colours |
 | `learn/refs.js` | Places and codes named in the hints: found in the text, lit up on the map |
 | `learn/theme.css` | Colours and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | What each border follows, plus the road map (roads, rivers, cities) |
-| `learn/index/<key>.js` | Small file for the overview: silhouette and searchable codes |
+| `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
+| `learn/img/<key>/` | Pictures of road signs |
 | `learn/tools/` | Python scripts that made the files above (shapely, scipy) |
 
-## Add a country to "Phone codes"
+## Add a map with `quiz.js`
+
+See [`learn/QUIZ.md`](learn/QUIZ.md). Then add it to `maps` in `learn/catalog.js` and to a suite in `tests/run.js`. `node tests/data_check.js` checks data, pages and catalog in a second, without a browser.
+
+## Add a country with border tour and lesson (`map-quiz.js`)
 
 1. Create `data/`, `geo/` and `index/` files with the same shape as the existing ones.
 2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (colour, name, `k` = pattern of the 3rd digit if there is one), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `lead` and `intro` (text around it), `anchors` (one or two big cities per 2-digit area), `marks` (one to five cities per 2-digit area that are easy to find on the game map, most important first), `short` (shorter names for tight spots), `near` (neighbour countries on the road map). `lesson` holds the slides of "Teach me" (types of slides: top of `learn/lesson.js`; without it there is no button). `id` is the prefix of the saved progress and must never change later.
@@ -34,7 +42,7 @@ Add it to `categories` in `learn/catalog.js` and give at least one map that `cat
 
 Every push to `main` is published by `.github/workflows/pages.yml`.
 
-`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in three groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`).
+`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in five groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`).
 
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 

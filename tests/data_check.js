@@ -1,0 +1,48 @@
+// Checks pages and data of the click quiz without a browser. node data_check.js [key ...]     no key = every map in catalog.js that uses quiz.js
+const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "..", "geoguessr"), L = path.join(G, "learn");
+let bad = 0; const fail = (k, m) => { bad++; console.log(`FAIL ${k}: ${m}`); }, read = f => fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null;
+const pages = fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f)).map(f => ({ f, t: read(path.join(G, f)) })).filter(p => /learn\/quiz\.js/.test(p.t));
+const want = process.argv.slice(2), seen = [], cfgs = {};
+for (const { f, t } of pages) {
+  const box = { window: {} }; box.window.window = box.window; vm.createContext(box);
+  const run = (code, what) => { try { vm.runInContext(code, box); return true; } catch (e) { fail(f, what + ": " + e.message); return false; } };
+  const cfg = [...t.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n"); if (!run(cfg, "settings")) continue;
+  const C = box.window.LEARN, k = C.key; if (want.length && !want.includes(k)) continue; seen.push(k); cfgs[k] = { C, f };
+  const dt = read(path.join(L, "data", k + ".js")), it = read(path.join(L, "index", k + ".js")); if (!dt || !it) { fail(k, "data or index file is missing"); continue; }
+  if (!run(dt, "data") || !run(it, "index")) continue; const D = box.window.LEARN_DATA, I = (box.window.LEARN_INDEX || {})[k]; if (!I) { fail(k, "index has another key"); continue; }
+  for (const w of ["key", "id", "country", "title", "placeholder", "search", "layers", "about"]) if (!C[w]) fail(k, "setting missing: " + w);
+  if (!t.includes(`learn/data/${k}.js`)) fail(k, "page loads other data"); if (!t.includes(`<title>${C.title}</title>`)) fail(k, "title differs from <title>");
+  const kb = dt.length / 1024, [x0, y0, x1, y1] = D.fit; let n = 0; if (kb > (Object.values(D.layers).some(l => Object.keys(l.items).length > 300) ? 700 : 450)) fail(k, `data is ${kb | 0} KB`); if (it.length > 60000) fail(k, `index is ${it.length / 1024 | 0} KB`);
+  if (!(x1 > x0 && y1 > y0) || Math.max(x1 - x0, y1 - y0) < 150 || Math.max(x1 - x0, y1 - y0) > 1400) fail(k, "size of the map: " + D.fit);
+  for (const l of C.layers) {
+    const S = D.layers[l.id]; if (!S) { fail(k, "no data for layer " + l.id); continue; } const ks = Object.keys(S.items), names = new Set(); n += ks.length;
+    if (!/^(name|image|number|shield)$/.test(l.ask)) fail(k, "ask: " + l.ask); if (!/^(abbr|name|key|image|shield)$/.test(l.show)) fail(k, "show: " + l.show); if (l.unit?.length !== 2) fail(k, "unit");
+    if (I.items[l.id]?.length !== ks.length) fail(k, "index has another number of items: " + l.id);
+    for (const q of ks) {
+      const v = S.items[q], w = `${l.id}/${q}`; if (!/^[A-Za-z0-9]+$/.test(q)) fail(k, w + " key"); if (!v.n) fail(k, w + " has no name");
+      const own = l.ask === "name" ? v.n : q; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
+      if (!l.groups[v.g]) fail(k, w + " unknown group " + v.g); const p = v.d || v.line; if (!p || !/^M-?[\d.]+,-?[\d.]+L/.test(p) || /NaN|Inf/.test(p)) fail(k, w + " path");
+      if (!v.l?.length || v.l.some(c => c[0] < v.b[0] - 1 || c[0] > v.b[2] + 1 || c[1] < v.b[1] - 1 || c[1] > v.b[3] + 1)) fail(k, w + " label outside");
+      if (v.b[0] < x0 - 60 || v.b[1] < y0 - 60 || v.b[2] > x1 + 60 || v.b[3] > y1 + 60) fail(k, w + " outside of the map");
+      if (l.ask === "image" || l.show === "image") { const s = v.img && read(path.join(L, v.img)); if (!s) fail(k, w + " picture missing"); else { if (/\.svg$/.test(v.img) && !/<svg/.test(s)) fail(k, w + " is no SVG"); if (/<script|onload=|href="http/i.test(s)) fail(k, w + " SVG has scripts or outside links"); if (s.length > 60000) fail(k, `${w} picture is ${s.length / 1024 | 0} KB`); } }
+      if (l.show === "abbr" && !v.a) fail(k, w + " has no abbreviation");
+    }
+    for (const g in l.groups) { const G1 = l.groups[g]; if (!G1.n || G1.h === undefined || G1.s === undefined) fail(k, "group " + g); if (!ks.some(q => S.items[q].g === g)) fail(k, "empty group " + g); }
+    for (const q in l.hints || {}) { if (!S.items[q]) fail(k, "hint for unknown item " + q); if (l.hints[q].length > 110) fail(k, `hint too long: ${q}`); if (l.ask === "name" && l.hints[q].includes(S.items[q]?.n)) fail(k, "hint repeats the name: " + q); }
+    if (l.ask === "number") { if (!C.formats || !C.parse) fail(k, "formats or parse missing"); else for (const q of ks) for (const s of C.formats(q, (a, b) => a)) if (!s.includes("{}")) fail(k, "format without {}: " + s); }
+  }
+  console.log(`${k}: ${C.layers.map(l => `${l.id} ${Object.keys(D.layers[l.id]?.items || {}).length}`).join(", ")}, ${kb | 0} KB, index ${it.length / 1024 | 0} KB`); if (!n) fail(k, "empty");
+}
+if (!want.length) { // without a key: the overview has to know the same maps
+  const box = { window: {} }; vm.createContext(box); vm.runInContext(read(path.join(L, "catalog.js")), box); const maps = box.window.LEARN_CATALOG.maps;
+  for (const m of maps) {
+    if (!fs.existsSync(path.join(G, m.page))) fail(m.key, "page missing: " + m.page); if (!m.quiz) continue; const p = cfgs[m.key]; if (!p) { fail(m.key, "no page with this key"); continue; }
+    if (p.f !== m.page) fail(m.key, "catalog names another page"); if (p.C.id !== m.store) fail(m.key, "store differs from id"); if (p.C.country !== m.country) fail(m.key, "country differs");
+    if (p.C.layers.map(l => l.id).join() !== m.modes.map(o => o.id).join()) fail(m.key, "modes differ from layers");
+    const g = Object.assign({}, ...p.C.layers.map(l => l.groups)), t = Object.keys((() => { const b = { window: {} }; vm.createContext(b); vm.runInContext(read(path.join(L, "index", m.key + ".js")).replace("(window.LEARN_INDEX ||= {})", "window.I = {}; window.I"), b); return b.window.I[m.key].thumb; })());
+    for (const k of t) if (k && (!m.colours[k] || m.colours[k][0] !== g[k].h || m.colours[k][1] !== g[k].s)) fail(m.key, "colour of the overview picture differs: " + k);
+  }
+  for (const k in cfgs) if (!maps.some(m => m.key === k)) fail(k, "not in catalog.js");
+}
+for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");
+console.log(bad ? bad + " FAILED" : "ALL PASSED"); process.exit(bad ? 1 : 0);

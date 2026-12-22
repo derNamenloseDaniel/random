@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Phone Codes South Africa</title>
+<meta name="description" content="Learn South Africa's phone area codes on a map: the 5 zones 01 to 05, all 36 areas from 011 to 058 and a click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=3"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/south-africa-phone.js?v=1"></script>
+<script>
+{
+const ZONES = { // both layers use the same colours. k = where the codes are, checked against the shapes
+  1:{n:"North-east", h:150, s:55, k:"011, 012 and 016 are Gauteng. Around it: 015 north, 013 east, 017 south-east, 018 west, 014 north-west."},
+  2:{n:"West", h:214, s:72, k:"The coast from north to south: 027, 022, 021, 028. 023 is inland."},
+  3:{n:"KwaZulu-Natal", h:350, s:70, k:"The coast from north to south: 035, 032, 031, 039. Inland from north to south: 034, 036, 033."},
+  4:{n:"Eastern Cape, Garden Route", h:52, s:85, k:"The coast from west to east: 044, 042, 041, 046, 040, 043, 047. Inland from west to east: 049, 048, 045."},
+  5:{n:"Free State, Northern Cape", h:25, s:86, k:"Free State: 056 north, 058 east, 051 south, 057 between 056 and 051. Northern Cape: 053 east, 054 north-west."}
+};
+const SECOND = {1:"12345678", 2:"12378", 3:"1234569", 4:"0123456789", 5:"134678"}; // second digits in use
+window.LEARN = {
+  key:"south-africa-phone", id:"zacodes", country:"South Africa", title:"Learnable Phone Codes South Africa",
+  placeholder:"e.g. 021 123 4567 or Durban", search:"south africa phone",
+  altStyle:true,
+  layers:[
+    {id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
+    {id:"2", label:"Area codes", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"abbr", groups:ZONES, hints:{
+      13:"From the edge of Gauteng to the south of the Kruger park.", 14:"Also the west of Limpopo.", 15:"The only code on the border with Zimbabwe.", 16:"Both sides of the Vaal: also Sasolburg in the Free State.", 18:"Mahikeng belongs here too.",
+      21:"Also Paarl.", 22:"The west coast north of Cape Town.", 23:"The Karoo, also Sutherland in the Northern Cape.", 27:"Namaqualand, up to the border with Namibia.", 28:"The southern tip of Africa.",
+      32:"The coast just north of Durban.", 33:"Inland from Durban, up to Lesotho.", 35:"Zululand, up to the border with Mozambique.", 36:"The Drakensberg.", 39:"The coast south of Durban, and on into the Eastern Cape.",
+      42:"Two parts: the coast west of Gqeberha, and inland around Somerset East.", 44:"The Garden Route in the Western Cape, and inland into the Eastern Cape.", 45:"Inland, up to Lesotho.", 47:"The Wild Coast.", 49:"Middelburg in the Eastern Cape, not the one in Mpumalanga.",
+      51:"Also Aliwal North in the Eastern Cape and Colesberg in the Northern Cape.", 53:"The largest area. It reaches into North West and the Free State.", 54:"The Kalahari, between Namibia and Botswana.", 57:"The Goldfields.", 58:"North of Lesotho."
+    }}
+  ],
+  introTitle:"How to read a number",
+  intro:`<p>A number has 10 digits with the 0. The first three are the area code: <b>021</b> 123 4567.</p>
+    <p>06, 07 and 08 are mobile or service numbers. They say nothing about the place.</p>`,
+  // as on real signs: with the 0, mostly in groups of 3, 3 and 4
+  formats(key, rnd) {
+    const s = SECOND[key], c = "{}" + (s ? s[rnd(0, s.length - 1)] : ""), d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 9) + d(2), b = d(4);
+    return [`0${c} ${a} ${b}`, `0${c} ${a} ${b}`, `0${c} ${a} ${b}`, `(0${c}) ${a} ${b}`, `(0${c}) ${a} ${b}`, `(0${c}) ${a}-${b}`, `0${c}-${a} ${b}`, `0${c}-${a}-${b}`, `Tel: 0${c} ${a} ${b}`, `Tel: (0${c}) ${a} ${b}`, `+27 ${c} ${a} ${b}`, `+27 (0)${c} ${a} ${b}`];
+  },
+  parse(text) { // without +27, 0027, (0) and the 0, digits only. 010 is the second code of the 011 area
+    let t = text.replace(/^\D*(\+|00)\s*27/, ""), d = t.replace(/\D/g, ""); if (t === text && /^27\d{9}$/.test(d)) d = d.slice(2);
+    return d.replace(/^0/, "").replace(/^10/, "11");
+  },
+  links:[["https://www.plonkit.net/south-africa", "Plonk It guide: South Africa", "All other clues for the country."]],
+  about:`There is no official map of the borders. They are estimated from about 29,000 phone numbers of places and schools, so close to a line the real code can differ. Test with numbers left out: 98% of the places get their own code. Codes: <a href="https://www.gov.za/sites/default/files/gcis_document/202203/46080gen900.pdf" target="_blank" rel="noopener">ICASA, Numbering Plan Regulations</a>. Phone numbers: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) and <a href="https://doi.org/10.25828/0xre-jc41" target="_blank" rel="noopener">Department of Basic Education, Master List of Schools</a> 2013 and 2015 (CC BY). Province borders: Municipal Demarcation Board and OCHA via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> (CC BY 3.0 IGO), simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Neighbouring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Small and far-away islands are left out.`
+};
+}
+</script>
+<script src="learn/quiz.js?v=1"></script>
+</body></html>

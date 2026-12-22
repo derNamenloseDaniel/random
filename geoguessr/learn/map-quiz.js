@@ -17,25 +17,26 @@ document.body.innerHTML = `
     <div id="lens" aria-hidden="true" hidden><b></b></div>
     <div id="style"${GEO ? "" : " hidden"}><button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button>
       <button id="bare" class="tile" title="Only the phone code areas and their numbers (F)"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H22L17 18 0 22Z" fill="#8fc7ee"/><path d="M22 0H40V26L17 18Z" fill="#f2b56b"/><path d="M0 22 17 18 24 40H0Z" fill="#9fd48c"/><path d="M17 18 40 26V40H24Z" fill="#c79be0"/><path d="M0 22 17 18 22 0M17 18 40 26M17 18 24 40" fill="none" stroke="#141a22" stroke-width="2"/><g fill="#141a22" font-size="11" font-weight="800" text-anchor="middle"><text x="9.5" y="14">38</text><text x="29" y="14">37</text><text x="10" y="34">26</text><text x="30.5" y="37">34</text></g></svg><span>Focus mode</span></button>
+      <button id="alt" class="tile" title="Thick province borders, phone code areas only as colours (A)"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H26L20 20 0 26Z" fill="#8fc7ee"/><path d="M26 0H40V22L20 20Z" fill="#5f9fe0"/><path d="M0 26 20 20 24 40H0Z" fill="#9fd48c"/><path d="M20 20 40 22V40H24Z" fill="#6bb35a"/><path d="M12 0 15 17 0 22M15 17 31 24 40 14M31 24 29 40" fill="none" stroke="#141a22" stroke-width="3.6" stroke-linejoin="round"/></svg><span>Alternative style</span></button>
       <button id="blind" class="tile" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H22L17 15 0 20Z" fill="#8fc7ee"/><path d="M22 0H40V24L17 15Z" fill="#f2b56b"/><path d="M0 20 17 15 24 40H0Z" fill="#9fd48c"/><path d="M17 15 40 24V40H24Z" fill="#c79be0"/><path d="M0 20 17 15 22 0M17 15 40 24M17 15 24 40" fill="none" stroke="#5a2ca0" stroke-width="2"/></svg><span></span></button></div>
     <p id="tip" hidden></p>
+    <button id="unfold" aria-controls="panel" hidden><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole country" title="Show whole country (0)">⤢</button></div>
   </div>
-  <aside>
+  <aside id="panel">
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Look up a number or city" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div>
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned after 3 correct answers.</p></details></section>
     <section id="do">${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}
-      ${playBtn}</section>
-    <section id="more">
+      ${playBtn}${window.linksHTML(C.links)}</section>
+    <section id="more">${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details name="more" id="opts"><summary><span>Quiz options<em id="setnow"></em></span></summary>
         <label class="field" id="setrow">Ask me <select id="set"></select></label>
         <label class="ck"><input type="checkbox" id="oMark"> Mark the digits to look at in yellow</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
         <label class="ck"><input type="checkbox" id="oProv"> Show province borders</label></details>
-      <div id="links">${C.links.map(([u, t, d]) => `<a href="${u}" title="${d}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}><span>${t}</span><span aria-hidden="true">${/^http/.test(u) ? "↗" : "→"}</span></a>`).join("")}</div>
       <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth, city sizes from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. The quiz numbers are random. Progress is saved in this browser only.</p></details>
     </section>
   </aside>
@@ -56,7 +57,7 @@ const weight = (k, m) => byKey[m][k].reduce((s, c) => s + D.towns[c][3], 0);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const store = { get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id + "." + k, v) };
 const url = new URLSearchParams(location.search);
-let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false); // bare: focus mode, the code map with nothing but areas and codes
+let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false), alt = store.get("alt", false), folded = bare && !url.has("find"); // bare: focus mode, the code map with nothing but areas and codes. folded: its side panel is closed. alt: thick province borders, code areas without lines
 const LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {});
 const opt = Object.assign({mark:true, keep:true, prov:true}, store.get("opt", {}));
 const lv = k => LV[k] || 0, DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until a code is due again, by level
@@ -123,11 +124,11 @@ function draw() {
   const R = REG[mode];
   for (const p of panes) {
     p.root.textContent = ""; if (GEO) base(p.root);
-    const g = el("g", {}, p.root);
-    for (const k in R) { const e = el("path", {d:R[k].d, class:"r", "data-k":k}, g); e.style.fill = fillOf(k);
-      if (mode === 3 && D.r4?.[k]) { e.classList.add("has"); const q = el("g", {class:"subs"}, g); for (const [c, d] of D.r4[k]) el("path", {d, "data-c":c}, q).style.fill = tint(c); el("path", {d:R[k].d, class:"edge"}, q); } } // areas of the 4-digit codes: to look at, not to point at
+    el("path", {d:Object.values(D.r2).map(r => r.d).join(""), class:"coast"}, p.root); const g = el("g", {}, p.root);
+    for (const k in R) { const e = el("path", {d:R[k].d, class:"r", "data-k":k}, g); e.style.setProperty("--f", e.style.fill = fillOf(k));
+      if (mode === 3 && D.r4?.[k]) { e.classList.add("has"); const q = el("g", {class:"subs"}, g); for (const [c, d] of D.r4[k]) { const s = el("path", {d, "data-c":c}, q).style; s.setProperty("--f", s.fill = tint(c)); } el("path", {d:R[k].d, class:"edge"}, q); } } // areas of the 4-digit codes: to look at, not to point at
     if (mode === 3) for (const k in D.r2) el("path", {d:D.r2[k].d, class:"fam"}, p.root);
-    el("path", {d:D.prov, class:"prov"}, p.root).toggleAttribute("hidden", !opt.prov);
+    el("path", {d:D.prov, class:"prov"}, p.root).toggleAttribute("hidden", !opt.prov && !alt);
     p.gB = el("g", {}, p.root); p.gL = el("g", {}, p.root); p.gX = el("g", {}, p.root); p.gT = el("g", {}, p.root);
   }
   paint();
@@ -135,7 +136,7 @@ function draw() {
 const paths = k => document.querySelectorAll(`.r[data-k="${k}"]`);
 const cls = (k, c, on = true) => paths(k).forEach(p => p.classList.toggle(c, on));
 const clearCls = (...c) => document.querySelectorAll(".r").forEach(p => p.classList.remove(...c));
-const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.fill = fillOf(p.dataset.k)); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.fill = tint(p.dataset.c)); scale(); };
+const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.setProperty("--f", p.style.fill = fillOf(p.dataset.k))); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.setProperty("--f", p.style.fill = tint(p.dataset.c))); scale(); };
 const live = () => Q && !Q.over;
 
 const tipFor = k => C.hints?.[k] || ""; // one hint about this code only
@@ -222,9 +223,9 @@ function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names 
   if (!must) return false;
   const [dx, dy, a] = tight || [(Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x * s + V.x)) - x * s - V.x), -9, "middle"]; put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5).setAttribute("text-anchor", a); return true;
 }
-const isPure = () => bare && !road && !guide && !lesson; // focus mode: pointing and clicking only fill the side panel, a search still shows the place
+const isPure = () => bare && !road && !guide && !lesson; // focus mode: pointing and clicking do nothing, a search still shows the place
 function paint() { // everything with a constant on-screen size
-  const pure = isPure(); document.body.classList.toggle("pure", pure); $("#bare").hidden = road || !!guide; // the border tour needs its towns
+  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson); $("#bare").hidden = $("#alt").hidden = road || !!guide; // the border tour needs its towns
   focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   for (const p of panes) {
     if (p === lens && !lens.on) continue;
@@ -341,10 +342,10 @@ for (const p of panes) {
     if (e.pointerType === "touch" && down) { const [clientX, clientY] = down, o = document.elementFromPoint(clientX, clientY); e = {clientX, clientY, target:o && p.svg.contains(o) ? o : e.target, detail:e.detail, pointerType:"touch"}; } // phones move a tap a few pixels towards a neighbour: take the real place
     const k = e.target.dataset?.k; if (lesson) return lesson.click(k, e, p);
     if (live()) { if (again2(e)) return; const a = near(e, p) && (Q.reveal || closer(Q.key, k, e, p)) ? Q.key : k; if (a && (a === Q.key || !e.target.classList.contains("dim"))) answer(a); return; }
-    if (guide) endGuide(); pinned = k && k !== pinned ? k : null; src = p; curY = e.clientY; if (e.pointerType === "touch") hov = null; show(pinned); paint();
+    if (isPure()) { if (pinned) { pinned = null; show(null); } return; } if (guide) endGuide(); pinned = k && k !== pinned ? k : null; src = p; curY = e.clientY; if (e.pointerType === "touch") hov = null; show(pinned); paint();
   });
-  p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k; if (e.pointerType === "touch") return; if (lesson) return lesson.over(k, e); clearCls("hot"); if (road && live()) return; if (k) cls(k, "hot"); if (live()) return focus(); hov = k || null; if (!pinned) { src = p; curY = e.clientY; } if (!pinned && !guide && k) show(k); paint(); });
-  p.svg.addEventListener("pointerleave", () => { clearCls("hot"); hov = null; if (lesson) return lesson.over(null); if (live()) return focus(); if (!pinned && !guide) show(null); paint(); });
+  p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k; if (e.pointerType === "touch") return; if (lesson) return lesson.over(k, e); clearCls("hot"); if (road && live()) return; if (k) cls(k, "hot"); if (live()) return focus(); if (isPure()) return; hov = k || null; if (!pinned) { src = p; curY = e.clientY; } if (!pinned && !guide && k) show(k); paint(); });
+  p.svg.addEventListener("pointerleave", () => { clearCls("hot"); hov = null; if (lesson) return lesson.over(null); if (live()) return focus(); if (isPure()) return; if (!pinned && !guide) show(null); paint(); });
 }
 const again2 = e => e.detail > 1 && performance.now() - Q.at < 500; // second half of a double click on the last answer
 $("#lens").onclick = e => { // the click has to hit the region, a few pixels beside it are fine
@@ -365,7 +366,8 @@ function show(k) {
   shown = k; if (k) cls(k, "sel"); paint();
   const box = $("#info"); panel();
   if (!k) {
-    box.innerHTML = ""; return;
+    box.innerHTML = isPure() && !live() ? `<h2>Focus mode</h2><p>Only the areas and their codes. No cities, no borders of provinces, and nothing lights up.</p><p>Go from number to number and remember where each one is. Then test yourself with <b>Start learning</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : "";
+    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#bare").focus(); }; return;
   }
   hideTip();
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
@@ -546,7 +548,7 @@ function looks() { // which map style, and whether the phone code areas are visi
   document.body.classList.toggle("road", road); document.body.classList.toggle("blind", road && (live() || blind)); $("#vMap span").textContent = road ? "Code map" : "Road map"; // like Google Maps: the tile shows the other map
   $("#blind").hidden = !road || live(); $("#blind span").textContent = blind ? "Show phone code areas" : "Hide phone code areas"; $("#blind").classList.toggle("on", !blind);
 }
-function setRoad(v) { road = v && !!GEO; store.set("road", road); looks(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; }
+function setRoad(v) { road = v && !!GEO; store.set("road", road); looks(); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; }
 function scale() { // legend of the shades, 3-digit only
   $("#scale").hidden = mode === 2; $("#scale").innerHTML = "<span>3rd digit</span>" + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${56 + 3.7 * step(d) - (dark.matches ? 6 : 0)}%)">${d}</i>`).join("");
 }
@@ -562,18 +564,29 @@ if (GEO) { // small previews of both maps
   for (const k in D.r2) { const f = FAM[k]; el("path", {d:D.r2[k].d, fill:`hsl(${f.h} ${f.s}% 70%)`}, a); } base(r);
 }
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
-function setBare(v) { bare = v; store.set("bare", bare); $("#bare").classList.toggle("on", bare); $("#bare").setAttribute("aria-pressed", bare); paint(); }
+function setBare(v, keepOpen) { bare = v; store.set("bare", bare); $("#bare").classList.toggle("on", bare); $("#bare").setAttribute("aria-pressed", bare); folded = v && !keepOpen; if (!live() && !guide && !(keepOpen && shown)) { pinned = null; show(null); } foldSide(); paint(); }
+/* the side panel closes in focus mode, the button at the edge of the map opens it again. The view stays where it is */
+let folding = false;
+function foldSide() {
+  const on = isPure(), f = on && folded, u = $("#unfold"), was = document.body.classList.contains("folded"); u.hidden = !on; u.setAttribute("aria-expanded", !f); u.setAttribute("aria-label", u.title = f ? "Show side panel" : "Hide side panel");
+  if (f === was) return; const near = zoomed(V.s) > 1.02, c = [(map.clientWidth / 2 - V.x) / V.s, (map.clientHeight / 2 - V.y) / V.s], w = map.clientWidth, h = map.clientHeight; document.body.classList.toggle("folded", f);
+  if (map.clientWidth === w && map.clientHeight === h) return; folding = true; if (near) { V = keep({s:V.s, x:map.clientWidth / 2 - c[0] * V.s, y:map.clientHeight / 2 - c[1] * V.s}); apply(); } else fit(live() && Q.set in FAM ? D.r2[Q.set].b : undefined, true);
+}
+$("#unfold").onclick = () => { folded = !folded; foldSide(); };
 $("#bare").onclick = () => setBare(!bare);
+const provs = () => document.querySelectorAll(".prov").forEach(p => p.toggleAttribute("hidden", !opt.prov && !alt));
+function setAlt(v) { alt = v; store.set("alt", alt); $("#alt").classList.toggle("on", alt); $("#alt").setAttribute("aria-pressed", alt); provs(); paint(); }
+$("#alt").onclick = () => setAlt(!alt);
 dark.addEventListener("change", recolour);
 document.body.classList.toggle("nomark", !opt.mark);
-for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oProv", "prov"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); document.querySelectorAll(".prov").forEach(p => p.toggleAttribute("hidden", !opt.prov)); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
+for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oProv", "prov"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k);
-  if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !$("#bare").hidden) setBare(!bare); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();
+  if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !$("#bare").hidden) setBare(!bare); else if (k === "a" && !$("#alt").hidden) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
-{ const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare); fit(undefined, true); }
-let rs, first = true; new ResizeObserver(() => { if (first) { first = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
+{ const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }
+let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
 if (url.get("set")) fillSets(url.get("set")); if (url.has("start")) begin(); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (url.has("start") || url.has("find")) history.replaceState(null, "", location.pathname);
