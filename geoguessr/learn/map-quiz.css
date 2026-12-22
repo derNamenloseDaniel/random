@@ -17,8 +17,10 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .r.hot{stroke-width:3;filter:brightness(1.07) saturate(1.25)}
 .r.sel{stroke-width:3.5;filter:saturate(1.45) brightness(.97)}
 .r.done{opacity:.45}
-/* one region is pointed at or open: the others step back, in the quiz only a little */
-body:not(.quiz) #stage.focus .r:not(.hot,.sel){opacity:.3} #stage.focus .fam{opacity:.3} .fam{transition:opacity .15s}
+/* one region is pointed at or open: it gets a strong outline, the others keep their colours. In the quiz they step back a little */
+.hl{fill:none;stroke:#141a22;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} .hl.back{stroke:#fff;stroke-width:7.5} .fam{transition:opacity .15s}
+body:not(.quiz,.teach) .r.dim{opacity:.65!important} /* border tour */
+body.pure .prov{display:none}
 .quiz #stage.focus .r:not(.hot,.good,.bad,.target,.done,.dim){opacity:.68} .quiz #stage.focus .fam{opacity:.7}
 .quiz .r.done{fill:color-mix(in srgb,var(--good) 45%,var(--plain))!important;opacity:1} .quiz .fam{display:none}
 .r.good{fill:var(--good)!important;opacity:1}
@@ -94,16 +96,16 @@ body.road .r.sel{stroke-width:3.5}
 #zoom{position:absolute;left:14px;bottom:104px;display:grid;gap:6px}
 #zoom button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:19px;line-height:1}
 /* map switch like in Google Maps: a preview of the other map, next to it what can be shown on the road map */
-#style{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px;align-items:flex-end} #style[hidden],#blind[hidden]{display:none}
+#style{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px;align-items:flex-end} #style[hidden],.tile[hidden]{display:none}
 #style button{border:0;padding:0;cursor:pointer;box-shadow:var(--shadow);font-weight:600}
 #vMap{position:relative;width:78px;height:78px;border-radius:11px;overflow:hidden;background:var(--sea)} #vMap:hover svg{transform:scale(1.07)}
 #vMap svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .2s} .road #vMap .t-road,body:not(.road) #vMap .t-code{display:none}
 #vMap .t-road{background:#8fd8ea} #vMap .base{display:block} #vMap .b-case{display:none} #vMap .b-road{stroke:#94a3b8;stroke-width:1} #vMap .t-code path{stroke:#1c2430;stroke-width:1;vector-effect:non-scaling-stroke}
 #vMap::after{content:"";position:absolute;inset:0;border:3px solid #fff;border-radius:11px}
 #vMap span{position:absolute;left:3px;right:3px;bottom:3px;padding:12px 0 4px;font-size:12px;line-height:1.1;color:#fff;background:linear-gradient(#0000,#000b);border-radius:0 0 8px 8px}
-#blind{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px;height:78px;padding:6px 6px 0!important;border-radius:11px;background:var(--panel);color:var(--soft);font-size:11.5px;line-height:1.15}
-#blind svg{flex:none;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);filter:grayscale(1);opacity:.7} #blind.on{color:#0b7285} #blind.on svg{border-color:#0b7285;filter:none;opacity:1}
-@media (prefers-color-scheme:dark){#blind.on{color:#5cc8d8} #blind.on svg{border-color:#5cc8d8}}
+.tile{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px;height:78px;padding:6px 6px 0!important;border-radius:11px;background:var(--panel);color:var(--soft);font-size:11.5px;line-height:1.15}
+.tile svg{flex:none;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);filter:grayscale(1);opacity:.7} .tile.on{color:#0b7285} .tile.on svg{border-color:#0b7285;filter:none;opacity:1}
+@media (prefers-color-scheme:dark){.tile.on{color:#5cc8d8} .tile.on svg{border-color:#5cc8d8}}
 aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:18px}
 aside section{margin:0 0 18px} aside section:empty{display:none}
 body.detail :is(#prog,#do,#more),body.quiz :is(#prog,#do,#links,#about){display:none}
@@ -140,7 +142,7 @@ table{border-collapse:collapse;width:100%;font-size:14px} td{padding:3px 0;verti
 label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--bg)}
 @media (max-width:1150px){header{gap:8px;padding:10px 14px} header select{max-width:140px} header .btn,.seg button{padding:8px 10px}}
-@media (min-width:821px) and (max-width:1249px){#style{flex-direction:column-reverse;align-items:flex-start} #blind{width:96px} body.road:not(.quiz) #zoom{bottom:190px}}
+@media (min-width:821px) and (max-width:1249px){#style{flex-direction:column-reverse;align-items:flex-start} .tile{width:96px} body:not(.road.quiz) #zoom{bottom:190px}}
 @media (max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}}
 @media (max-width:820px){
   html,body{height:auto} main{display:block} header .name{width:100%}
@@ -150,7 +152,7 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
   #tip{order:2;position:static;transform:none;border-radius:0;box-shadow:none;text-align:center}
   #num{margin:6px 0;padding:8px} #msg{min-height:42px;margin-bottom:6px;font-size:14px}
   #zoom{order:1;position:relative;align-self:flex-start;height:0;z-index:2;left:10px;bottom:auto!important;top:10px;grid-auto-flow:column}
-  #style{order:2;position:relative;left:10px;bottom:10px;width:0;height:0} #vMap,#blind{flex:none} #vMap{width:66px;height:66px} #blind{height:66px;width:100px;padding-top:4px!important} #blind svg{width:26px;height:26px}
+  #style{order:2;position:relative;left:10px;bottom:10px;width:0;height:0} #vMap,.tile{flex:none} #vMap{width:66px;height:66px} .tile{height:66px;width:100px;padding-top:4px!important} .tile svg{width:26px;height:26px} #bare{width:66px;font-size:11px}
   aside{border-left:0;border-top:1px solid var(--line)}
 }
 
@@ -160,7 +162,6 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
 .quiz .subs,body.road.blind .subs{display:none} body:not(.quiz) .r.has{fill-opacity:0!important}
 .r.hot+.subs{filter:brightness(1.05) saturate(1.2)} .r.hot+.subs .edge{stroke-width:3}
 .r.sel+.subs{filter:saturate(1.35) brightness(.98)} .r.sel+.subs .edge{stroke-width:3.5}
-#stage.focus .r:not(.hot,.sel)+.subs{opacity:.3}
 body.road .subs{filter:none} body.road .subs path{fill-opacity:.38} body.road .subs .edge{stroke:#5a2ca0;stroke-width:2.2} body.road .r.sel+.subs .edge{stroke-width:3.5}
 .lab.four{font-weight:500;fill:#2b3440}
 #scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft);margin:8px 0} #scale[hidden]{display:none} #scale span{margin-right:6px;white-space:nowrap}
@@ -230,5 +231,5 @@ body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .sp-t{fill:#141a22;stroke:var(--mark);font-weight:800;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .sp-d{fill:#141a22;stroke:var(--mark);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .sp-r{fill:none;stroke:var(--mark);stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:spot 1s ease-out infinite} @keyframes spot{from{transform:scale(.45);opacity:1}to{transform:scale(1.35);opacity:0}}
-#stage.spot #lens{opacity:0} #stage.spot :is(.lab,.town,.bl,.b-city,.b-big,.b-dot,.dot){opacity:.45} #stage.spot-area .r{opacity:.3} #stage.spot-area .fam{opacity:.3}
+#stage.spot #lens{opacity:0} #stage.spot :is(.lab,.town,.bl,.b-city,.b-big,.b-dot,.dot){opacity:.45}
 @media (prefers-reduced-motion:reduce){.sp-r{animation:none}}

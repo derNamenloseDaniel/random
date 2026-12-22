@@ -117,7 +117,7 @@ if (C.lesson) (() => {
   }
   function open() {
     if (Q) stop(); if (guide) endGuide(); before = {mode, road, blind}; hideTip(); show(null);
-    lesson = {labels:[], on:[], near:[], towns:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, quick),
+    lesson = {labels:[], on:[], near:[], towns:[], also:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, quick),
       click(k, e, p) { const t = lesson.test; if (!t) return point(free1(k, e)); // a tap highlights on phones
         const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit && (t.reveal || closer(t.key, k, e, p))) tap(t.key); else if (k && !e.target.classList.contains("dim")) tap(k); },
       hov:null, lit, over(k, e) { point(free1(k, e)); },
