@@ -204,7 +204,7 @@ let fails = 0, W = ""; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL "
       }
       await rest(p); await p.evaluate(() => scrollTo(0, 0)); const r = await p.evaluate(() => ({over:Q?.over, t:document.querySelector("#hud").innerText.replace(/\s+/g, " "), lv:Object.keys(LV), again:!!document.querySelector("#again"), last:JSON.parse(localStorage.getItem("learn.last"))})); ok(!bad.length, `${what}: ${n} questions, nothing gives the answer away ${[...new Set(bad)].slice(0, 5)}`); await shot(p, ty + "_result" + (touch ? "_phone" : ""));
       ok(r.over && r.t.includes(names[ty]) && r.again && r.lv.length && r.lv.every(k => k.startsWith(ty + ":" + m + "/")) && r.last.type === ty, `${what}: result "${r.t.slice(0, 70)}", progress ${r.lv[0]}`);
-      await press(p, "#again"); ok(await p.evaluate((ty, k) => live() && Q.type === ty && Q.keys.length === 1 && Q.key === k, ty, missed), what + ": retry missed"); await p.evaluate(() => stop()); if (!touch) { await p.reload(); await sleep(250); ok(await p.evaluate(ty => type === ty, ty), what + ": remembered"); }
+      await press(p, "#again"); ok(await p.evaluate((ty, k) => live() && Q.type === ty && Q.keys.length === 1 && Q.key === k, ty, missed), what + ": retry missed"); await p.evaluate(() => stop()); if (!touch) { await p.reload(); await sleep(250); const r = await p.evaluate(() => [type, wanted, store.get("type", "nothing saved"), mode, location.search, document.readyState]); ok(r[0] === ty, what + ": remembered" + (r[0] === ty ? "" : " " + r.join(", "))); }
       await done(p, what); p = await open(page, 1440, 900, {q:`?mode=${m}&type=${ty}&start`}); ok(await p.evaluate(ty => live() && Q.type === ty, ty), `&type=${ty}`);
     }
     await p.ctx.close();
