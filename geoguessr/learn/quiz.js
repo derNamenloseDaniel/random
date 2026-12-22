@@ -376,22 +376,20 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
   return v(S, .5, .5);
 }
 function whole() {
-  const w = map.clientWidth, h = map.clientHeight, on = live(), hud = !narrow() && !$("#hud").hidden, pad = narrow() ? 12 : 22, right = hud ? w - $("#side-r").offsetWidth - 14 : w, high = on && !narrow() && Q.high || 0, key = [cur, w, h, right, high].join(); if (key === room.key) return room.v;
+  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h].join(); if (key === room.key) return room.v;
   const st = map.getBoundingClientRect(), things = () => $$("#zoom button,#style .tile").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]);
-  const beside = () => place([pad, pad, right - pad, h - pad], things()), pile = v => document.body.classList.toggle("pile", v); let v;
-  if (!hud) { pile(false); v = beside(); if (!narrow() && C.altStyle) { pile(true); const q = beside(); if (q.s > v.s * 1.03) v = q; else pile(false); } } else v = beside(); // two tiles stand on top of each other if that leaves more room. A quiz does not move them
-  if (high) { const q = place([pad, high, w - pad, h - pad], things()); if (q.s > v.s * 1.15) v = q; } // a wide country in a small window: below the question box there is more room than beside it
+  const beside = () => place([pad, pad, w - pad, h - pad], things()), pile = v => document.body.classList.toggle("pile", v); let v;
+  pile(false); v = beside(); if (!narrow() && C.altStyle) { pile(true); const q = beside(); if (q.s > v.s * 1.03) v = q; else pile(false); } // two tiles stand on top of each other if that leaves more room
   room = {key, v:{s:v.s, x:v.x, y:v.y}}; return room.v;
 }
 function fitted(b) { // the view that shows box b in the free part of the map. Without a box: the whole country
   if (!b) return {...whole()};
-  const w = map.clientWidth, h = map.clientHeight, room = narrow() || $("#hud").hidden ? w : w - $("#side-r").offsetWidth - 14, pad = narrow() ? 12 : 22, top = live() && !narrow() && Q.high, max = fitted().s * (roads ? 16 : 9), s = Math.min((room - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
-  if (top) { const t = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - top - pad) / (b[3] - b[1]), max); if (t > s * 1.15) return {s:t, x:(w - (b[0] + b[2]) * t) / 2, y:(top + h - pad - (b[1] + b[3]) * t) / 2}; }
-  return {s, x:(room - (b[0] + b[2]) * s) / 2, y:(h - (b[1] + b[3]) * s) / 2};
+  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, max = fitted().s * (roads ? 16 : 9), s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
+  return {s, x:(w - (b[0] + b[2]) * s) / 2, y:(h - (b[1] + b[3]) * s) / 2};
 }
 function closeUp(k) { // a small asked item is enlarged, but only so far that one still sees where it is
   const b = roads ? I[k].b : core(k), s0 = fitted().s, size = Math.max(b[2] - b[0], b[3] - b[1], .01) * s0, r = narrow() ? 60 : 110; if (size >= r) return undefined;
-  const s = s0 * Math.max(Math.min(narrow() ? 6 : 4, r / size), 28 / size), pad = narrow() ? 24 : 44, w = (map.clientWidth - (narrow() ? 0 : $("#side-r").offsetWidth + 14) - pad) / s / 2, h = (map.clientHeight - pad) / s / 2, x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; return [x - w, y - h, x + w, y + h];
+  const s = s0 * Math.max(Math.min(narrow() ? 6 : 4, r / size), 28 / size), pad = narrow() ? 24 : 44, w = (map.clientWidth - pad) / s / 2, h = (map.clientHeight - pad) / s / 2, x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; return [x - w, y - h, x + w, y + h];
 }
 const home = () => live() && Q.type === "name" ? closeUp(Q.key) : live() && Q.group && !roads ? boxOf(KS.filter(k => I[k].g === Q.group).flatMap(k => { const b = core(k); return [[b[0], b[1]], [b[2], b[3]]]; })) : undefined, fit = (b, quick) => { settled = true; moveTo(fitted(b), quick); };
 let solid = []; // points of the country: some of them always stay in view
@@ -578,14 +576,17 @@ function hintsFor(k) { // from general to exact, without the answer itself
   const v = I[k], o = [], n = fold(v.n), bad = t => fold(t).includes(n) || n.includes(fold(t)), h = hintOf(k); if (!Q.group && groupList().length && KS.some(q => I[q].g !== v.g)) o.push({g:v.g, t:`<b>${esc(L.groups[v.g].n)}</b>.`});
   if (v.from && v.to && Q.type !== "towns") o.push({t:`from <b>${esc(v.from)}</b> to <b>${esc(v.to)}</b>.`}); if (h && !bad(h)) o.push({t:esc(h)}); if (v.city && !bad(v.city[0])) o.push({t:`the ${cityWord().toLowerCase()} is <b>${esc(v.city[0])}</b>.`}); return o;
 }
+function seat() { // the question never covers the map: in the side panel, on phones above the map
+  const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) to.prepend(h);
+}
 function begin(only) {
   const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return; clearTimeout(wait); clearInterval(tick); if (filt) { const t = $("#find").value; before = null; setFilter(null, true); kept = t; } clearFind(true); pinned = hov = Q = null; folded = false; show(null);
   const text = set === "all" ? allText() : $("#set").selectedOptions[0].textContent; Q = {type, set:only ? "retry" : set, label:only ? `${keys.length} missed` : text, group:!only && L.groups[set] ? set : null, keys, queue:inRuns(keys), solved:new Set(), missed:new Set(), asked:0, good:0, streak:0, right:[], t0:performance.now()}; // solved, missed, queue: full ids; key, right, wrong: keys on the map
-  document.body.classList.add("quiz"); $("#info").innerHTML = ""; hideTip(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#lookup").hidden = true; const h = $("#hud"); h.hidden = false;
+  document.body.classList.add("quiz"); $("#info").innerHTML = ""; hideTip(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#lookup").hidden = true; const h = $("#hud"); h.hidden = false; seat(); $("#panel").scrollTop = 0;
   h.innerHTML = `<div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
     <div id="num" class="${type === "find" ? L.ask : type}"></div>${type === "name" ? `<div id="picks" role="group" aria-label="Answers"></div>` : ""}<p id="msg" aria-live="polite"></p><div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div>`;
   if (type === "name") $("#picks").onclick = e => { const b = e.target.closest("[data-p]"); if (b && live() && !twice(e)) answer(b.dataset.p); };
-  $("#hint").onclick = hint; $("#skip").onclick = () => answer(null); tick = setInterval(() => { $("#clock").textContent = fmt(performance.now() - Q.t0); }, 200); ask(); Q.high = h.offsetHeight + 50; foldSide();
+  $("#hint").onclick = hint; $("#skip").onclick = () => answer(null); tick = setInterval(() => { $("#clock").textContent = fmt(performance.now() - Q.t0); }, 200); ask(); Q.begun = true; foldSide();
   if (narrow()) { const used = $("header").offsetHeight + h.offsetHeight; document.body.style.setProperty("--used", used + "px"); if (used + 300 > innerHeight) toMapTop(); else scrollTo(0, 0); } fit(home()); // phones: question and whole map on one screen
 }
 function next() { // not the same again, and not two places with the same picture one after the other
@@ -596,7 +597,7 @@ function later(f) { // a missed one comes back a few questions later, inside a r
   const q = Q.queue, same = i => i < q.length && kindOf(q[i]) === kindOf(f); let i = 0; while (i < 3 && same(i)) i++; if (!i) { i = q.findIndex((x, j) => same(j)); i = i < 0 ? q.length : i + 1; } q.splice(i, 0, f);
 }
 function ask(done) {
-  if (!Q.queue.length) return finish(); const first = !Q.f; Q.f = next(); const kind = kindOf(Q.f), turned = kind !== cur && !first; Q.key = keyOf(Q.f); Q.reveal = Q.hinted = false; Q.wrong = Q.narrow = null; if (kind !== cur) { Q.flash = null; use(kind); } Q.right = Q.type === "name" ? [Q.key] : sameOf(Q.key); Q.hints = hintsFor(Q.key); if (Q.type === "name") { Q.options = options(Q.key); showPicks(); if (Q.high) fit(home()); }
+  if (!Q.queue.length) return finish(); const first = !Q.f; Q.f = next(); const kind = kindOf(Q.f), turned = kind !== cur && !first; Q.key = keyOf(Q.f); Q.reveal = Q.hinted = false; Q.wrong = Q.narrow = null; if (kind !== cur) { Q.flash = null; use(kind); } Q.right = Q.type === "name" ? [Q.key] : sameOf(Q.key); Q.hints = hintsFor(Q.key); if (Q.type === "name") { Q.options = options(Q.key); showPicks(); if (Q.begun) fit(home()); }
   $("#num").innerHTML = question(Q.key, turned); $("#msg").className = ""; $("#msg").innerHTML = done ? `<span class="yes">✓ ${done}</span>${turned ? `<br>The map shows the <b>${esc(cur === mode ? `${L.unit[1]} ${L.extra.own}` : L.extra.unit[1])}</b> now.` : ""}` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame();
 }
 function goOn(k) { // right: the next question is there at once, the place stays green for a moment
@@ -629,7 +630,7 @@ function finish() {
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(f => `<button class="btn" data-m="${f}">${name(f)}</button>`).join("")}</div>` : ""}
     <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">Again</button>`}<button class="btn" id="close">Close</button></div><div style="margin-top:12px">${playBtn}</div>`;
-  $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); }); if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
+  $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); if (!narrow()) $("#info").scrollIntoView({block:"nearest"}); }); if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
   progress(miss); shown = null; show(null); fit();
 }
 function idle() { clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#opts").open = !!C.openOptions; $("#hud").hidden = true; $("#lookup").hidden = false; $("#go").textContent = "Start learning"; $("#go").classList.add("main"); if (cur !== mode) use(mode); else restyle(); foldSide(); }
@@ -654,7 +655,7 @@ $("#types").onclick = e => { const b = e.target.closest("[data-type]"); if (!b) 
 $("#type").onchange = e => setType(e.target.value);
 $("#oExtra").onchange = e => { withExtra = e.target.checked; store.set("extra." + mode, withExtra); const on = live(), set = $("#set").value; fillSets(set); progress(); if (on) begin(); else { use(mode); shown = null; pin(null); } };
 function setBare(v, open) { // focus mode: the map alone. The side panel closes with it and can be opened again at the edge of the map
-  bare = v; folded = v && !open; store.set("bare", v); $("#bare").classList.toggle("on", v); $("#bare").setAttribute("aria-pressed", v); if (v) hideTip(); if (!live() && !(open && shown)) { clearFind(); hov = pinned = null; show(null); } foldSide(); frame();
+  bare = v; folded = v && !open && !Q; store.set("bare", v); $("#bare").classList.toggle("on", v); $("#bare").setAttribute("aria-pressed", v); if (v) hideTip(); if (!live() && !(open && shown)) { clearFind(); hov = pinned = null; show(null); } foldSide(); frame();
 }
 function foldSide() {
   const f = isPure() && folded, u = $("#unfold"); u.hidden = !isPure(); u.setAttribute("aria-expanded", !f); u.setAttribute("aria-label", u.title = f ? "Show side panel" : "Hide side panel"); if ($("#panel").hidden === f) return;
@@ -677,7 +678,7 @@ addEventListener("keydown", e => {
 });
 document.body.style.setProperty("--tall", ((D.fit[3] - D.fit[1]) / (D.fit[2] - D.fit[0])).toFixed(3)); // phones: the map is as high as the country needs
 setLayer([url.get("mode"), store.get("mode", ""), C.layers[0].id].find(m => C.layers.some(l => l.id === m))); if (!load("learn.tip", 0) && !bare) $("#tip").hidden = false; setBare(bare, !folded); refit();
-let rs = 0; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(refit, 80); }).observe(map);
+addEventListener("resize", seat); let rs = 0; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(refit, 80); }).observe(map);
 /* links from the overview: ?mode=<layer>&type=<find|name|towns>&set=<group|all|due>&start or ?find=<text>. A road filter stays in the address, so that it can be shared */
 if (url.get("set")) fillSets(url.get("set")); if (url.has("start")) begin(); else if (url.get("find")) { $("#find").value = url.get("find"); if (!C.filter || !runFilter(url.get("find"), true)) $("#find").dispatchEvent(new Event("input")); if (found.length) { if (!here(found[0])) pick(0); else listOpen(false); } }
 if (url.has("start") || url.has("find") && !(C.filter && readFilter(url.get("find"))?.length)) history.replaceState(null, "", location.pathname);

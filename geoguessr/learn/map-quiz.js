@@ -294,9 +294,9 @@ function moveTo(t, quick) {
 }
 const narrow = () => innerWidth <= 820;
 function fitted(b = D.fit, max = 14) { // the view that shows box b in the free part of the stage
-  const w = map.clientWidth, h = map.clientHeight, free = narrow() || $("#hud").hidden ? w : w - $("#side-r").offsetWidth - 20, pad = 22;
-  const s = Math.min((free - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
-  let x = (free - (b[0] + b[2]) * s) / 2; if (!narrow() && b === D.fit) x = Math.max(x, Math.min((innerWidth < 1250 ? 122 : 212) - b[0] * s, free - b[2] * s)); // keep clear of the map switch
+  const w = map.clientWidth, h = map.clientHeight, pad = 22;
+  const s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
+  let x = (w - (b[0] + b[2]) * s) / 2; if (!narrow() && b === D.fit) x = Math.max(x, Math.min((innerWidth < 1250 ? 122 : 212) - b[0] * s, w - b[2] * s)); // keep clear of the map switch
   return {s, x, y:(h - (b[1] + b[3]) * s) / 2};
 }
 function fit(b, quick) { moveTo(fitted(b), quick); }
@@ -473,11 +473,14 @@ function makeNumber(k) { // a random number in one of the ways it is written on 
   const f = C.formats(c, rnd), m = Math.min(mode, c.length);
   return {c, f:f[rnd(0, f.length - 1)].replace("{}", `<mark>${c.slice(0, m)}</mark>${c.slice(m)}`)};
 }
+function seat() { // the question never covers the map: in the side panel, on phones above the map
+  const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) to.prepend(h);
+}
 function begin(only) {
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = null; show(null); pinned = null;
   const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return;
   Q = {set:only ? "retry" : set, label:only ? `${keys.length} missed ${keys.length === 1 ? "code" : "codes"}` : $("#set").selectedOptions[0].textContent, keys, queue:shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
-  document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true;
+  document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
   $("#hud").innerHTML = `<div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
     <div id="num"></div><p id="msg" aria-live="polite"></p><div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
@@ -534,7 +537,7 @@ function finish() {
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(k => `<button class="btn code" data-m="${k}">${k}</button>`).join("")}</div>` : ""}
     <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">${again}</button>`}<button class="btn" id="close">Close</button></div><div style="margin-top:12px">${playBtn}</div>`;
-  $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { if (guide) endGuide(); src = null; pinned = e.dataset.m; show(pinned); });
+  $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { if (guide) endGuide(); src = null; pinned = e.dataset.m; show(pinned); if (!narrow()) $("#info").scrollIntoView({block:"nearest"}); });
   if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
   chips(miss); shown = null; show(null); fit();
 }
@@ -564,7 +567,7 @@ if (GEO) { // small previews of both maps
   for (const k in D.r2) { const f = FAM[k]; el("path", {d:D.r2[k].d, fill:`hsl(${f.h} ${f.s}% 70%)`}, a); } base(r);
 }
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
-function setBare(v, keepOpen) { bare = v; store.set("bare", bare); $("#bare").classList.toggle("on", bare); $("#bare").setAttribute("aria-pressed", bare); folded = v && !keepOpen; if (!live() && !guide && !(keepOpen && shown)) { pinned = null; show(null); } foldSide(); paint(); }
+function setBare(v, keepOpen) { bare = v; store.set("bare", bare); $("#bare").classList.toggle("on", bare); $("#bare").setAttribute("aria-pressed", bare); folded = v && !keepOpen && !Q; if (!live() && !guide && !(keepOpen && shown)) { pinned = null; show(null); } foldSide(); paint(); }
 /* the side panel closes in focus mode, the button at the edge of the map opens it again. The view stays where it is */
 let folding = false;
 function foldSide() {
@@ -586,7 +589,7 @@ addEventListener("keydown", e => {
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }
-let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
+addEventListener("resize", seat); let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
 if (url.get("set")) fillSets(url.get("set")); if (url.has("start")) begin(); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (url.has("start") || url.has("find")) history.replaceState(null, "", location.pathname);

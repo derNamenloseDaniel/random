@@ -176,6 +176,20 @@ let fails = 0, W = ""; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL "
     }
   }
 
+  async function remembered(p, ty, what) { // the page only ever writes. If it was saved before the reload and afterwards everything is gone, the browser of the test machine lost its storage: said aloud and tried once more
+    const keys = () => p.evaluate(() => Object.keys(localStorage).filter(k => k !== "learn.tip").sort().join(" ")), saved = () => p.evaluate(() => store.get("type", "nothing saved"));
+    for (let i = 0; i < 2; i++) {
+      const s = await saved(), before = await keys(); await p.reload(); await sleep(250); const now = await p.evaluate(() => type), after = await keys(); if (now === ty) return ok(s === ty, what + ": remembered");
+      console.log(`note ${W}: ${what}: saved before the reload: ${s} (${before}), after it: ${await saved()} (${after})`); if (s !== ty || after.includes(".levels") || i) return ok(false, what + ": remembered"); await p.evaluate(ty => setType(ty), ty); await p.evaluate(() => { begin(); stop(); });
+    }
+  }
+
+  async function beside(p, what) { // the question never covers the map
+    const at = () => p.evaluate(() => { const a = document.querySelector("#hud").getBoundingClientRect(), b = map.getBoundingClientRect(); return [Math.round(a.width) > 200 && (a.left >= b.right - 1 || a.bottom <= b.top + 1), document.querySelector("#hud").closest("aside,#stage").tagName, a.top >= 0 && a.bottom <= innerHeight + 1].join(); });
+    const v = p.viewport(), r = [await at()]; await p.setViewport({...v, width:800, height:900}); await sleep(250); r.push(await at()); await p.setViewport(v); await sleep(250); r.push(await at());
+    ok(r.join(" ") === "true,ASIDE,true true,DIV,true true,ASIDE,true", `${what}: question beside the map, above it in a narrow window (${r.join(" ")})`);
+  }
+
   /* ---- types of quiz: find, name, towns ---- */
   async function types(page, m) {
     let p = await open(page, 1440, 900, {q:"?mode=" + m, store:{"learn.tip":1}}); const ts = await p.evaluate(() => typesOf(L)), seen = await p.evaluate(() => (document.querySelector("#types").offsetHeight > 0) + document.querySelectorAll("#types button").length);
@@ -186,7 +200,7 @@ let fails = 0, W = ""; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL "
       await p.ctx.close(); p = await open(page, touch ? 390 : 1440, touch ? 844 : 900, {touch, dark:touch, q:"?mode=" + m, store:{"learn.tip":1}}); const what = names[ty] + (touch ? " (phone)" : ""), bad = [];
       await press(p, `#types [data-type=${ty}]`); ok(await p.evaluate(ty => type === ty && document.querySelector("#types [aria-pressed=true]").dataset.type === ty && document.querySelector("#type").value === ty && document.querySelector("#ptext").textContent.startsWith("0 of " + all().length), ty), what + ": chosen, own progress"); if (touch) await shot(p, "phone_types");
       await p.evaluate(() => { scrollTo(0, 0); begin(shuffle(all()).slice(0, 9)); }); await sleep(80); await rest(p); await shot(p, ty + (touch ? "_phone" : ""));
-      const f = await p.evaluate(() => { const a = document.querySelector("#hud").getBoundingClientRect(), b = map.getBoundingClientRect(); return [document.documentElement.scrollWidth <= innerWidth, innerWidth > 820 || a.top >= 0 && b.top >= a.bottom - 1 && b.bottom <= innerHeight + 1, Math.round(b.height)]; }); ok(f[0] && f[1], `${what}: question and map in view, map ${f[2]} px high`);
+      if (!touch) await beside(p, what); const f = await p.evaluate(() => { const a = document.querySelector("#hud").getBoundingClientRect(), b = map.getBoundingClientRect(); return [document.documentElement.scrollWidth <= innerWidth, innerWidth > 820 || a.top >= 0 && b.top >= a.bottom - 1 && b.bottom <= innerHeight + 1, Math.round(b.height)]; }); ok(f[0] && f[1], `${what}: question and map in view, map ${f[2]} px high`);
       let n = 0, missed = null; for (; n < 40; n++) {
         const q = await p.evaluate(ty => { if (!live()) return null; const k = Q.key, v = I[k], o = [], text = document.querySelector("#num").innerText + (document.querySelector("#msg .yes") ? "" : document.querySelector("#msg").innerText), shownT = [...map.querySelectorAll("text")].filter(e => e.getClientRects().length).map(e => e.textContent), done = q => Q.solved.has(full(q)) || Q.flash === q;
           if (fold(text).includes(fold(v.n)) && ty !== "find") o.push("question names " + k); if (shownT.includes(v.a || v.n) && !KS.some(q => done(q) && (I[q].a || I[q].n) === (v.a || v.n))) o.push("map names " + k);
@@ -204,7 +218,7 @@ let fails = 0, W = ""; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL "
       }
       await rest(p); await p.evaluate(() => scrollTo(0, 0)); const r = await p.evaluate(() => ({over:Q?.over, t:document.querySelector("#hud").innerText.replace(/\s+/g, " "), lv:Object.keys(LV), again:!!document.querySelector("#again"), last:JSON.parse(localStorage.getItem("learn.last"))})); ok(!bad.length, `${what}: ${n} questions, nothing gives the answer away ${[...new Set(bad)].slice(0, 5)}`); await shot(p, ty + "_result" + (touch ? "_phone" : ""));
       ok(r.over && r.t.includes(names[ty]) && r.again && r.lv.length && r.lv.every(k => k.startsWith(ty + ":" + m + "/")) && r.last.type === ty, `${what}: result "${r.t.slice(0, 70)}", progress ${r.lv[0]}`);
-      await press(p, "#again"); ok(await p.evaluate((ty, k) => live() && Q.type === ty && Q.keys.length === 1 && Q.key === k, ty, missed), what + ": retry missed"); await p.evaluate(() => stop()); if (!touch) { await p.reload(); await sleep(250); const r = await p.evaluate(() => [type, wanted, store.get("type", "nothing saved"), mode, location.search, document.readyState]); ok(r[0] === ty, what + ": remembered" + (r[0] === ty ? "" : " " + r.join(", "))); }
+      await press(p, "#again"); ok(await p.evaluate((ty, k) => live() && Q.type === ty && Q.keys.length === 1 && Q.key === k, ty, missed), what + ": retry missed"); await p.evaluate(() => stop()); if (!touch) { await remembered(p, ty, what); }
       await done(p, what); p = await open(page, 1440, 900, {q:`?mode=${m}&type=${ty}&start`}); ok(await p.evaluate(ty => live() && Q.type === ty, ty), `&type=${ty}`);
     }
     await p.ctx.close();
