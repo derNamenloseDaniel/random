@@ -21,7 +21,7 @@ function today() {
   const log = load("learn.log", {}), last = load("learn.last", null), t = new Date(), days = [...Array(7)].map((_, i) => { const d = new Date(t); d.setDate(d.getDate() - 6 + i); return [d, log[day(d)] || 0]; });
   const all = CAT.maps.flatMap(m => m.modes.map(o => ({m, o, p:progress(m, o.id)}))), due = all.filter(x => x.p.due), n = due.reduce((s, x) => s + x.p.due, 0), tried = all.some(x => x.p.tried);
   const cur = last && all.find(x => x.m.key === last.map && x.o.id === last.mode), next = cur && cur.p.done < cur.p.n ? cur : all.find(x => x.m.key === (last?.map) && x.p.done < x.p.n) || all.find(x => x.p.done < x.p.n);
-  const go = (x, cls) => `<a class="btn ${cls}" href="${href(x.m, x.o.id, `&set=${x.p.tried ? "weak" : x.o.first}&start`)}">${x.p.tried ? "Continue" : "Start"} ${esc(x.m.country)}, ${x.o.label}</a>`;
+  const go = (x, cls) => `<a class="btn ${cls}" href="${href(x.m, x.o.id, `&set=${x.o.first}&start`)}">${x.p.tried ? "Continue" : "Start"} ${esc(x.m.country)}, ${x.o.label}</a>`;
   let say, act;
   if (!tried) { say = `<h2>New here?</h2><p class="soft">Pick a country and start with the 2-digit regions. One round takes a few minutes.</p>`; act = CAT.maps.slice(0, 3).map((m, i) => `<a class="btn ${i ? "" : "main"}" href="${href(m, m.modes[0].id, `&set=${m.modes[0].first}&start`)}">Start ${esc(m.country)}</a>`).join(""); }
   else {
@@ -40,7 +40,7 @@ function picture(m) { // regions light up in colour as their codes are learned
 }
 function card(m) {
   return `<article class="card" id="${m.key}"><a class="pic" href="${m.page}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${m.page}">${esc(m.country)}</a></h3><p class="soft">${esc(m.note)}</p>
-    ${m.modes.map(o => { const p = progress(m, o.id); return `<div class="lvl"><span><b>${o.label}</b> <span class="small soft">${p.done} of ${p.n} learned${p.due ? `, ${p.due} due` : ""}</span></span><a class="btn" href="${href(m, o.id, `&set=${p.due ? "due" : p.tried ? "weak" : o.first}&start`)}" aria-label="${p.due ? "Review" : p.tried ? "Continue" : "Start"} ${esc(m.country)}, ${o.label}">${p.due ? "Review" : p.tried ? "Continue" : "Start"}</a><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span></div>`; }).join("")}
+    ${m.modes.map(o => { const p = progress(m, o.id); return `<div class="lvl"><span><b>${o.label}</b> <span class="small soft">${p.done} of ${p.n} learned${p.due ? `, ${p.due} due` : ""}</span></span><a class="btn" href="${href(m, o.id, `&set=${p.due ? "due" : o.first}&start`)}" aria-label="${p.due ? "Review" : p.tried ? "Continue" : "Start"} ${esc(m.country)}, ${o.label}">${p.due ? "Review" : p.tried ? "Continue" : "Start"}</a><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span></div>`; }).join("")}
     <p class="more small"><a href="${m.page}">Open the map</a></p></div></article>`;
 }
 let place = "";

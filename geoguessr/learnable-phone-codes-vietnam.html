@@ -6,7 +6,7 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=8">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=9">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -19,17 +19,17 @@ window.LEARN = {
   intro:`<p>Inside Vietnam it starts with <b>0</b> instead of +84: 0236. The first two digits tell you the part of the country, the third the province. Hanoi (24) and Ho Chi Minh City (28) stop after two.</p>
     <p>Numbers starting with <b>03, 05, 07, 08</b> or <b>09</b> are mobile and say nothing about the place.</p>
     <p class="small soft">The codes still belong to the 63 old provinces, merged into 34 in July 2025.</p>`,
-  families:{
-    20:{h:176,s:52,n:"Far north-east",k:"20 is top right: from Cao Bằng (206) and Lạng Sơn (205) on the Chinese border down to Hạ Long Bay (203)."},
-    21:{h:28,s:82,n:"North-west mountains",k:"21 is top left: Lào Cai with Sa Pa (214), Điện Biên (215) and Hà Giang (219), down to the hills west of Hanoi."},
-    22:{h:62,s:58,n:"Red River Delta",k:"22 lies around Hanoi down to the sea. The port city Hải Phòng is 225."},
-    23:{h:214,s:72,n:"North-central coast",k:"Two runs down the coast. 237, 238, 239 in the north: Thanh Hóa, Nghệ An, Hà Tĩnh. Below them 232, 233, 234 to Huế, then Đà Nẵng (236) and Quảng Nam (235)."},
-    24:{h:2,s:78,n:"Hanoi",k:"One of the two giant cities with a short code. 4 comes before 8, north comes before south."},
-    25:{h:322,s:62,n:"South-central coast",k:"255 to 259 run down the coast in order: Quảng Ngãi, Quy Nhơn, Tuy Hòa, Nha Trang, Phan Rang. 251, 252 and 254 follow near Saigon."},
-    26:{h:104,s:48,n:"Central Highlands",k:"26 is the inland highlands: Kon Tum (260), Đắk Lắk (262), Đà Lạt (263)."},
-    27:{h:256,s:62,n:"Around Saigon and northern Mekong",k:"27 wraps around Saigon: Bình Dương and Tây Ninh, then into the Mekong Delta."},
-    28:{h:346,s:76,n:"Ho Chi Minh City",k:"The other short code. 028 is Saigon, the big city in the south."},
-    29:{h:150,s:48,n:"Southern tip",k:"The highest number sits at the very bottom: Cần Thơ (292) down to Cà Mau (290)."}
+  families:{ // k = how the 3rd digit is laid out, only where there is a pattern
+    20:{h:176,s:52,n:"Far north-east",k:"203, 204, 205, 206 climb from Hạ Long Bay up to the Chinese border. 207, 208, 209 lie west of them."},
+    21:{h:28,s:82,n:"North-west mountains"},
+    22:{h:62,s:58,n:"Red River Delta",k:"220 to 225 are the north half of the delta, 226 to 229 the south half."},
+    23:{h:214,s:72,n:"North-central coast",k:"Down the coast in two runs: first 237, 238, 239, then 232, 233, 234."},
+    24:{h:2,s:78,n:"Hanoi"},
+    25:{h:322,s:62,n:"South-central coast",k:"255 to 259 run down the coast in order. 251, 252 and 254 come after them, near Saigon."},
+    26:{h:104,s:48,n:"Central Highlands"},
+    27:{h:256,s:62,n:"Around Saigon and northern Mekong"},
+    28:{h:346,s:76,n:"Ho Chi Minh City"},
+    29:{h:150,s:48,n:"Southern tip"}
   },
   borders:{ // memory hooks for the 2-digit borders
     "20|21":"Hà Giang at the very top and Việt Trì are 21. Cao Bằng, Tuyên Quang and Thái Nguyên are 20.",
@@ -62,6 +62,6 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/map-quiz.js?v=8"></script>
+<script src="learn/map-quiz.js?v=9"></script>
 </body>
 </html>

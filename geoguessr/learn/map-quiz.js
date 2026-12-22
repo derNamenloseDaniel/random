@@ -28,9 +28,9 @@ document.body.innerHTML = `
     <section id="do">${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}
       ${playBtn}</section>
     <section id="more">
-      <details name="more" id="read"><summary>How to read a number</summary><div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
+      <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details name="more" id="opts"><summary>Quiz options</summary>
-        <label class="ck"><input type="checkbox" id="oMark"> Highlight the digits that matter</label>
+        <label class="ck"><input type="checkbox" id="oMark"> Mark the digits to look at in yellow</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
         <label class="ck"><input type="checkbox" id="oProv"> Show province borders</label></details>
       <div id="links">${C.links.map(([u, t, d]) => `<a href="${u}" title="${d}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}><span>${t}</span><span aria-hidden="true">${/^http/.test(u) ? "↗" : "→"}</span></a>`).join("")}</div>
@@ -93,7 +93,7 @@ const cores = {}, core = k => cores[mode + k] ||= (() => { // box of a region wi
 let hov = null, src = null, curY = 0; // hovered code, the pane it is hovered in, mouse height
 function placeLens() { lens.on = openLens(); $("#lens").hidden = !lens.on; }
 function openLens() {
-  const box = $("#lens"), ask = live() && Q.reveal && !Q.ok, k = lens.k = ask ? Q.key : !live() && !guide && (pinned || hov); box.classList.toggle("ask", ask); if (!k) return false;
+  const box = $("#lens"), ask = live() && Q.reveal, k = lens.k = ask ? Q.key : !live() && !guide && (pinned || hov); box.classList.toggle("ask", ask); if (!k) return false;
   const p = !ask && src || panes[0], q = core(k), M = p.root.getScreenCTM();
   const st = map.getBoundingClientRect(), pr = p.svg.getBoundingClientRect(), a = {left:q[0] * M.a + M.e, top:q[1] * M.d + M.f, right:q[2] * M.a + M.e, bottom:q[3] * M.d + M.f}, r = [Math.max(a.left, pr.left), Math.max(a.top, pr.top), Math.min(a.right, pr.right), Math.min(a.bottom, pr.bottom)];
   if (r[2] <= r[0] || r[3] <= r[1] || Math.max(a.right - a.left, a.bottom - a.top) > (narrow() ? 110 : 190)) return false; // out of view, or big enough already
@@ -235,7 +235,7 @@ function paint() { // everything with a constant on-screen size
       cities();
       if (GEO && main && mode === 2 && big && !road && !lens.on) { const e = view.querySelector(`.r[data-k="${shown}"]`); provNames(p, s, free, 11, "b-big in", (x, y) => e.isPointInFill(new DOMPoint(x, y))); }
     }
-    if (live() && Q.reveal && p !== lens) { const [x, y, r] = REG[mode][Q.key].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", Q.ok ? "ring ok" : "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
+    if (live() && Q.reveal && p !== lens) { const [x, y, r] = REG[mode][Q.key].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
     if (road && GEO) roadLabels(p, s, free, named);
     if (mode === 3 && D.r4 && !live() && !guide && !(road && blind)) for (const k in D.r4) if (p !== lens || k === lens.k) for (const [c, , [x, y, r]] of D.r4[k]) { // 4-digit codes where there is room
       const px = r * s; if (c === k || px < (road ? 20 : 14) || !p.sees(x, y)) continue; const f = Math.min(13, 10.5 + px / 40), w = f * 2.4, at = [[0, 0], [0, 14], [0, -14], [0, 22], [0, -22]].find(([dx, dy]) => Math.abs(dy) < px - 5 && free(x + (dx - w / 2) / s, y + dy / s, w, f));
@@ -292,14 +292,15 @@ function near(e, p) {
 for (const p of panes) {
   p.svg.addEventListener("click", e => {
     if (p.svg === map && dragged) return; const k = e.target.dataset?.k;
-    if (live()) { const a = near(e, p) ? Q.key : k; if (a && (a === Q.key || !e.target.classList.contains("dim"))) answer(a); return; }
+    if (live()) { if (again2(e)) return; const a = near(e, p) ? Q.key : k; if (a && (a === Q.key || !e.target.classList.contains("dim"))) answer(a); return; }
     if (guide) endGuide(); pinned = k && k !== pinned ? k : null; src = p; curY = e.clientY; if (e.pointerType === "touch") hov = null; show(pinned); paint();
   });
   p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k; if (e.pointerType === "touch") return; clearCls("hot"); if (road && live()) return; if (k) cls(k, "hot"); if (live()) return focus(); hov = k || null; if (!pinned) { src = p; curY = e.clientY; } if (!pinned && !guide && k) show(k); paint(); });
   p.svg.addEventListener("pointerleave", () => { clearCls("hot"); hov = null; if (live()) return focus(); if (!pinned && !guide) show(null); paint(); });
 }
+const again2 = e => e.detail > 1 && performance.now() - Q.at < 500; // second half of a double click on the last answer
 $("#lens").onclick = e => { // the click has to hit the region, a few pixels beside it are fine
-  if (!live() || !Q.reveal) return; const m = lens.svg.getScreenCTM().inverse(), at = (dx, dy) => new DOMPoint(e.clientX + dx, e.clientY + dy).matrixTransform(m), rs = [...lens.svg.querySelectorAll(".r")], own = rs.find(r => r.dataset.k === Q.key);
+  if (!live() || !Q.reveal || again2(e)) return; const m = lens.svg.getScreenCTM().inverse(), at = (dx, dy) => new DOMPoint(e.clientX + dx, e.clientY + dy).matrixTransform(m), rs = [...lens.svg.querySelectorAll(".r")], own = rs.find(r => r.dataset.k === Q.key);
   if ([[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7]].some(d => own.isPointInFill(at(...d)))) return answer(Q.key);
   answer(rs.find(r => r.isPointInFill(at(0, 0)))?.dataset.k);
 };
@@ -322,12 +323,12 @@ function show(k) {
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
   box.innerHTML = `<div id="code">${badge(k)}<strong>${esc(mode === 2 ? f.n : cs.slice(0, 2).map(name).join(", "))}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
     <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${esc(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? esc(city(cs[0])) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => esc(n)))}</p>
-    <p class="hook">${esc(f.k)}</p>
+    ${mode === 3 && f.k ? `<p class="hook">${esc(f.k)}</p>` : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">Practise ${fam(k)}x (${fk.length} codes)</button>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Where its borders run (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }
   $("#x").onclick = () => { pinned = null; src = null; $("#find").value = $("#found").textContent = ""; show(null); };
-  if ($("#drill")) $("#drill").onclick = () => { const f = fam(k); setMode(3); fillSets(f); store.set("set3", f); begin(); };
+  if ($("#drill")) $("#drill").onclick = () => { const f = fam(k); setMode(3); fillSets(f); begin(); };
   if ($("#bd")) $("#bd").ontoggle = e => { openB = e.target.open; };
   box.querySelectorAll("[data-b]").forEach(e => e.onclick = () => { const b = +e.dataset.b; openGuide(b, bs, k); });
 }
@@ -394,18 +395,16 @@ $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!
 /* ---- what to practise ---- */
 const dueKeys = () => Object.keys(REG[mode]).filter(due);
 function fillSets(want) {
-  const s = $("#set"), last = want || store.get("set" + mode, ""), o = [], n = Object.keys(REG[mode]).length, d = dueKeys().length;
-  if (d) o.push(["due", `Review (${d} due)`]);
-  if (mode === 2) o.push(["all", `All ${n} codes`], ["weak", "My 6 weakest"]);
-  else { o.push(["weak", "Next 8 for me"], ["top", `${C.top.label} (${C.top.codes.length})`]); for (const f in FAM) { const n = Object.keys(D.r3).filter(k => fam(k) === f).length; if (n > 1) o.push([f, `${f}x ${FAM[f].n.split(":")[0]} (${n})`]); } o.push(["all", `All ${n} codes`]); }
-  s.innerHTML = o.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join(""); if (o.some(x => x[0] === last)) s.value = last;
+  const s = $("#set"), n = Object.keys(REG[mode]).length, d = dueKeys().length, o = [["all", `All ${n} codes`]]; // always all codes, unless something else is picked
+  if (want === "due" && d) o.push(["due", `Review (${d} due)`]);
+  if (mode === 3) { o.push(["top", `${C.top.label} (${C.top.codes.length})`]); for (const f in FAM) { const n = Object.keys(D.r3).filter(k => fam(k) === f).length; if (n > 1) o.push([f, `${f}x ${FAM[f].n.split(":")[0]} (${n})`]); } }
+  s.innerHTML = o.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join(""); s.value = o.some(x => x[0] === want) ? want : "all"; s.hidden = o.length < 2;
 }
-$("#set").onchange = e => { store.set("set" + mode, e.target.value); if (live()) begin(); };
+$("#set").onchange = () => { if (live()) begin(); };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function keysFor(set) {
   const all = Object.keys(REG[mode]);
   if (set === "due") return dueKeys().slice(0, 20);
-  if (set === "weak") return all.sort((a, b) => Math.min(3, lv(a)) - Math.min(3, lv(b)) || weight(b, mode) - weight(a, mode)).slice(0, mode === 2 ? 6 : 8);
   if (set === "top") return C.top.codes.slice(); if (set in FAM) return all.filter(k => fam(k) === set); return all;
 }
 
@@ -417,13 +416,13 @@ function makeNumber(k) { // a random number in one of the ways it is written on 
   const cs = byKey[mode][k].filter(c => Q.set !== "top" || C.top.codes.includes(c)), w = cs.map(c => Math.sqrt(D.towns[c][3] + 1)); let t = Math.random() * w.reduce((a, b) => a + b, 0), c = cs[0];
   for (let i = 0; i < cs.length; i++) if ((t -= w[i]) <= 0) { c = cs[i]; break; }
   const f = C.formats(c, rnd), m = Math.min(mode, c.length);
-  return {c, html:f[rnd(0, f.length - 1)].replace("{}", (opt.mark ? `<mark>${c.slice(0, m)}</mark>` : c.slice(0, m)) + c.slice(m))};
+  return {c, f:f[rnd(0, f.length - 1)].replace("{}", `<mark>${c.slice(0, m)}</mark>${c.slice(m)}`)};
 }
 function begin(only) {
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = null; show(null); pinned = null;
   const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return;
   Q = {set:only ? "retry" : set, keys, queue:shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
-  document.body.classList.add("quiz"); hideTip(); panel(); $("#opts").open = true; looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true;
+  document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true;
   $("#hud").innerHTML = `<div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
     <div id="num"></div><p id="msg" aria-live="polite"></p><div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
@@ -432,11 +431,14 @@ function begin(only) {
   if (set in FAM && !only) { for (const k in D.r3) if (fam(k) !== set) cls(k, "dim"); fit(D.r2[set].b); } else fit();
   chips(); ask();
 }
-function ask() {
+function goOn(k) { // right region clicked: the next number is there at once, the region stays green for a moment
+  const done = describe(); Q.at = performance.now(); ask(done); if (!live()) return; cls(k, "good"); wait = setTimeout(() => clearCls("good"), 700);
+}
+function ask(done) {
   clearCls("good", "bad", "target"); if (!Q.queue.length) return finish();
   if (Q.queue.length > 1 && Q.queue[0] === Q.key) Q.queue.push(Q.queue.shift());
-  Q.key = Q.queue.shift(); Q.reveal = Q.ok = Q.hinted = false; Q.wrong = null; const n = makeNumber(Q.key); Q.code = n.c;
-  $("#num").innerHTML = n.html; $("#msg").className = ""; $("#msg").textContent = Q.asked ? "Where is this number from?" : `Click ${road ? "the place" : "the region"} this number is from. The first ${mode} digits of the area code decide.`;
+  Q.key = Q.queue.shift(); Q.reveal = Q.hinted = false; Q.wrong = null; const n = makeNumber(Q.key); Q.code = n.c;
+  $("#num").innerHTML = `<span>${n.f}</span>`; $("#msg").className = ""; if (done) $("#msg").innerHTML = `<span class="yes">✓ ${done}</span>`; else $("#msg").textContent = Q.asked ? "Where is this number from?" : `Click ${road ? "the place" : "the region"} this number is from. The first ${mode} digits of the area code decide.`;
   $("#hint").disabled = $("#skip").disabled = false; score(); paint();
 }
 function score() { $("#score").textContent = `${Q.solved.size} / ${Q.keys.length}${Q.streak > 2 ? ` · ${Q.streak} in a row` : ""}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
@@ -448,30 +450,29 @@ function hint() {
   else $("#msg").innerHTML = `Hint: ${esc(andList(REG[2][Q.key].p.slice(0, 2).map(p => p[0])))}.`;
 }
 function answer(k) {
-  if (Q.ok) return;
+  clearTimeout(wait); clearCls("good");
   if (Q.reveal) { // after a miss only a click on the right region goes on
     if (!k) return; clearCls("bad");
-    if (k === Q.key) { Q.ok = true; clearCls("target"); cls(k, "good"); $("#msg").className = "good"; $("#msg").innerHTML = `That's the one. ${describe()}.`; paint(); wait = setTimeout(ask, 600); return; }
+    if (k === Q.key) return goOn(k);
     Q.wrong = k; cls(k, "bad"); $("#msg").className = "bad"; $("#msg").innerHTML = `That is ${k}. Click <b>${Q.key}</b>, marked in yellow, to go on.`; paint(); return;
   }
   Q.asked++; $("#hint").disabled = $("#skip").disabled = true; if (!(Q.set in FAM)) clearCls("dim");
   if (k === Q.key) {
-    Q.ok = Q.reveal = true; Q.right++; Q.streak++; Q.solved.add(k); record(k, Q.hinted ? null : true);
-    cls(k, "good"); if (opt.keep) cls(k, "done"); $("#msg").className = "good"; $("#msg").innerHTML = `Correct. ${describe()}.`;
-    score(); paint(); chips(); wait = setTimeout(ask, 1000); return;
+    Q.right++; Q.streak++; Q.solved.add(k); record(k, Q.hinted ? null : true);
+    if (opt.keep) cls(k, "done"); goOn(k); if (live()) chips(); return;
   }
   Q.reveal = true; Q.streak = 0; Q.wrong = k; Q.missed.add(Q.key); record(Q.key, false);
   Q.queue.splice(Math.min(3, Q.queue.length), 0, Q.key);
   if (k) cls(k, "bad"); cls(Q.key, "target");
-  const tip = FAM[fam(Q.key)].k;
-  $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${k ? `That was ${k}. ` : ""}${describe()}. Click the place marked in yellow to go on.<br><span class="small soft">${esc(tip)}</span>`;
+  const tip = mode === 3 && FAM[fam(Q.key)].k;
+  $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${k ? `That was ${k}. ` : ""}${describe()}. Click the place marked in yellow to go on.${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`;
   if (!panes[0].sees(...REG[mode][Q.key].l[0])) fit();
   score(); chips(); paint();
 }
 function finish() {
-  clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], id = mode + "." + Q.set + (road ? ".road" : ""), fixed = !["weak", "retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
+  clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], id = mode + "." + Q.set + (road ? ".road" : ""), fixed = !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
   if (rec) { BEST[id] = Math.round(ms); store.set("best", BEST); }
-  const again = Q.set === "weak" ? "Next round" : "Again", fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? $("#set").value : Q.set);
+  const again = "Again", fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? $("#set").value : Q.set === "due" ? "all" : Q.set);
   $("#hud").innerHTML = `<strong style="font-size:18px">${miss.length ? "Round finished" : "Perfect round"}</strong>
     <div class="stats"><div><b>${fmt(ms)}</b>time</div><div><b>${Math.round(Q.right / Q.asked * 100)}%</b>correct</div><div><b>${miss.length}</b>missed</div></div>
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
@@ -504,7 +505,8 @@ $("#m2").onclick = () => setMode(2); $("#m3").onclick = () => setMode(3); if (GE
 $("#vCode").onclick = () => setRoad(false); $("#vRoad").onclick = () => setRoad(true);
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
 dark.addEventListener("change", recolour);
-for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oProv", "prov"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); document.querySelectorAll(".prov").forEach(p => p.toggleAttribute("hidden", !opt.prov)); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
+document.body.classList.toggle("nomark", !opt.mark);
+for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oProv", "prov"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); document.querySelectorAll(".prov").forEach(p => p.toggleAttribute("hidden", !opt.prov)); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase();
   if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();

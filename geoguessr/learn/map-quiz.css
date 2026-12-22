@@ -157,3 +157,10 @@ body.road .subs{filter:none} body.road .subs path{fill-opacity:.38} body.road .s
 .lab.four{font-weight:500;fill:#2b3440}
 #scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft);margin:8px 0} #scale[hidden]{display:none} #scale span{margin-right:6px;white-space:nowrap}
 #scale i{flex:1;font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:1px 0;color:#141a22}
+
+/* quiz number: marker can be switched off; short pop when a new number comes */
+.nomark #num mark{background:none;color:inherit;padding:0} #num span{display:inline-block;animation:pop .2s ease-out} @keyframes pop{from{transform:scale(1.12)}} #msg .yes{color:var(--good)}
+@media (prefers-reduced-motion:reduce){#num span{animation:none}}
+/* how to read a number: photos of real signs */
+.sign{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 8px} .skip{margin:0 0 10px} .skip td{padding:2px 12px 2px 0} .skip td:first-child{white-space:nowrap}
+#more .signs{border:0;padding:0} #more .signs summary{padding:5px 0;font-weight:600} .signs figure{margin:6px 0 14px} .signs figcaption{text-align:center;font:700 15px/1.4 ui-monospace,Consolas,Menlo,monospace} .signs mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 3px} .credit{margin:8px 0 0}
