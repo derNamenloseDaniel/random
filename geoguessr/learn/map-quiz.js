@@ -88,7 +88,7 @@ const cores = {}, core = k => cores[mode + k] ||= (() => { // box of a region wi
 let hov = null, src = null, curY = 0; // hovered code, the pane it is hovered in, mouse height
 function placeLens() { lens.on = openLens(); $("#lens").hidden = !lens.on; }
 function openLens() {
-  const box = $("#lens"), ask = live() && Q.reveal, k = lens.k = ask ? Q.key : !live() && !guide && (pinned || hov); box.classList.toggle("ask", ask); if (!k) return false;
+  const box = $("#lens"), ask = live() && Q.reveal, k = lens.k = ask ? Q.key : !live() && !guide && !isPure() && (pinned || hov); box.classList.toggle("ask", ask); if (!k) return false;
   const sig = ask ? [k, V.x, V.y, V.s, innerWidth, innerHeight].join() : ""; if (sig && sig === lens.sig) { const a = box.getBoundingClientRect(), h = $("#hud").getBoundingClientRect(); if (!(a.left < h.right && a.right > h.left && a.top < h.bottom && a.bottom > h.top)) return true; } // it must not jump away from the mouse
   lens.sig = "";
   const p = !ask && src || panes[0], q = core(k), M = p.root.getScreenCTM();
@@ -222,12 +222,13 @@ function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names 
   if (!must) return false;
   const [dx, dy, a] = tight || [(Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x * s + V.x)) - x * s - V.x), -9, "middle"]; put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5).setAttribute("text-anchor", a); return true;
 }
+const isPure = () => bare && !road && !guide && !lesson; // focus mode: pointing and clicking only fill the side panel, a search still shows the place
 function paint() { // everything with a constant on-screen size
-  const pure = bare && !road && !guide && !lesson; document.body.classList.toggle("pure", pure); $("#bare").hidden = road || !!guide; // the border tour needs its towns
+  const pure = isPure(); document.body.classList.toggle("pure", pure); $("#bare").hidden = road || !!guide; // the border tour needs its towns
   focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   for (const p of panes) {
     if (p === lens && !lens.on) continue;
-    const s = p.s, main = p === panes[0], big = shown && !live() && !guide, put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
+    const s = p.s, main = p === panes[0], big = shown && !live() && !guide && !(pure && (src || !pinned)), put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
     p.gB.textContent = p.gL.textContent = p.gX.textContent = p.gT.textContent = ""; if (big) for (const c of ["hl back", "hl"]) el("path", {d:REG[mode][shown].d, class:c}, p.gB); // a strong outline, the other areas keep their colours
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labelled
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);

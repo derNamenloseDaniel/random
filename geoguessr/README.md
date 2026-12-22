@@ -10,7 +10,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/catalog.js` | The list of categories, maps and reference pages shown on the overview |
 | `learn/map-quiz.js`, `.css` | Shared map: study view, border guide, road map, quiz, progress |
 | `learn/overview.js`, `.css` | The overview |
-| | Focus mode (tile on the code map, key F) leaves only areas and codes; the border tour, the lesson and the road map ignore it |
+| | Focus mode (tile on the code map, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
 | `learn/refs.js` | Places and codes named in the hints: found in the text, lit up on the map |
 | `learn/theme.css` | Colours and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |

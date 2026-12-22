@@ -21,6 +21,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .hl{fill:none;stroke:#141a22;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} .hl.back{stroke:#fff;stroke-width:7.5} .fam{transition:opacity .15s}
 body:not(.quiz,.teach) .r.dim{opacity:.65!important} /* border tour */
 body.pure .prov{display:none}
+body.pure:not(.quiz) .r:is(.hot,.sel){stroke-width:1;filter:none} body.pure:not(.quiz) :where(g:has(>.subs))>.r:is(.hot,.sel){stroke-width:1.7}
+body.pure:not(.quiz) .r:is(.hot,.sel)+.subs{filter:none} body.pure:not(.quiz) .r:is(.hot,.sel)+.subs .edge{stroke-width:1.7}
 .quiz #stage.focus .r:not(.hot,.good,.bad,.target,.done,.dim){opacity:.68} .quiz #stage.focus .fam{opacity:.7}
 .quiz .r.done{fill:color-mix(in srgb,var(--good) 45%,var(--plain))!important;opacity:1} .quiz .fam{display:none}
 .r.good{fill:var(--good)!important;opacity:1}
