@@ -30,6 +30,10 @@ window.LEARN_CATALOG = {
     {key:"vietnam-phone", cat:"phone-codes", topic:"Phone codes", country:"Vietnam", place:"Asia", cc:"84", trunk:"0", page:"learnable-phone-codes-vietnam.html", store:"vncodes",
       colours:{20:[176,52], 21:[28,82], 22:[62,58], 23:[214,72], 24:[2,78], 25:[322,62], 26:[104,48], 27:[256,62], 28:[346,76], 29:[150,48]},
       note:"10 regions, then one code for each of the 63 old provinces.", modes:[{id:2, label:"2-digit", first:"all"}, {id:3, label:"3-digit", first:"all"}]},
+    {key:"usa-signs", quiz:true, cat:"road-signs", topic:"Highway signs", country:"USA", place:"North America", page:"learnable-highway-signs-usa.html", store:"ussigns",
+      colours:{outline:[200, 72], picture:[322, 60], colour:[2, 72], square:[256, 60], round:[52, 72], shape:[150, 48]}, note:"The state highway sign of all 50 states.", modes:[{id:"sign", label:"Highway signs", first:"all"}]},
+    {key:"canada-signs", quiz:true, cat:"road-signs", topic:"Highway signs", country:"Canada", place:"North America", page:"learnable-highway-signs-canada.html", store:"casigns",
+      colours:{white:[214, 70], colour:[28, 80]}, note:"The highway signs of the provinces.", modes:[{id:"sign", label:"Highway signs", first:"all"}]},
     {key:"usa-highways", quiz:true, cat:"highways", topic:"Interstates and US highways", country:"USA", place:"North America", page:"learnable-highways-usa.html", store:"ushwy",
       colours:{}, note:"The long roads and how they are numbered.", modes:[{id:"is", label:"Interstates", first:"all"}, {id:"us", label:"US Highways", first:"all"}]},
     {key:"south-africa-highways", quiz:true, cat:"highways", topic:"National and regional roads", country:"South Africa", place:"Africa", page:"learnable-highways-south-africa.html", store:"zahwy",
@@ -53,6 +57,6 @@ window.LEARN_CATALOG = {
     {key:"vietnam-provinces", quiz:true, cat:"regions", topic:"Provinces", country:"Vietnam", place:"Asia", page:"learnable-provinces-vietnam.html", store:"vnprov",
       colours:{m:[28, 80], d:[62, 58], n:[214, 72], c:[322, 60], s:[150, 48]}, note:"The 34 provinces since the merger of 2025.", modes:[{id:"province", label:"Provinces", first:"all"}]}
   ],
-  start:["usa-states", "argentina-phone", "usa-highways"], // offered to new visitors
+  start:["usa-states", "usa-signs", "argentina-phone"], // offered to new visitors
   references:[] // pages without a quiz: {title, country, page, text}
 };

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Highway Signs Canada</title>
+<meta name="description" content="Learn the highway signs of Canada's provinces and territories on a map, with what to look at on each sign and a click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=4"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/canada-signs.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"canada-signs", id:"casigns", country:"Canada", title:"Learnable Highway Signs Canada", placeholder:"e.g. Alberta or AB", search:"canada provinces",
+  layers:[{
+    id:"sign", label:"Highway signs", unit:["province", "provinces"], ask:"image", show:"image",
+    groups:{
+      white:{n:"White", h:214, s:70, k:"Look at the top: arms, a name or a crown. Nothing there and the shape of a US route: Nova Scotia."},
+      colour:{n:"In colour", h:28, s:80, k:"Green: Quebec and the Atlantic provinces except Nova Scotia. Blue: Saskatchewan and the Northwest Territories."}
+    },
+    hints:{
+      BC:"White and blue shield with the provincial arms on top and B.C. below.",
+      AB:"The name on top, in handwriting. In Manitoba it is in block letters.",
+      SK:"Blue, with three bundles of wheat on top.",
+      MB:"The name on top in block letters. Real signs also show a small bison there, left out here.",
+      ON:"A crown on top. On junction signs the number is inside a crown.",
+      QC:"Green, with three lilies (fleur-de-lis) on top.",
+      NB:"The outline of the province with the letters NB.",
+      NS:"The same shape as the sign of a US route.",
+      PE:"Green top with trees, white below.",
+      NL:"Green, with the word ROUTE.",
+      YT:"Every road has its own colour. On real signs there is also a picture, for highway 1 mountains.",
+      NT:"Blue, with a polar bear."
+    }
+  }],
+  introTitle:"How to read the signs",
+  intro:`<p>The green <b>Trans-Canada</b> sign with a maple leaf stands in all ten provinces, so it does not tell the province.</p>
+    <table><tr><td style="width:70px;padding:6px 0"><img src="learn/img/canada-signs/autoroute.svg" width="46" alt="Sign of a Quebec motorway"></td><td style="vertical-align:middle">Motorways in <b>Quebec</b> have this sign. It looks like a US Interstate sign, but has a bridge on top.</td></tr></table>
+    <p>Some provinces have other signs for smaller roads. The quiz shows the main one, click a province to read about the others. Nunavut has no numbered highways and is not part of the quiz.</p>`,
+  links:[["https://www.plonkit.net/canada", "Plonk It guide: Canada", "All other clues for the country."]],
+  about:`Signs: <a href="https://commons.wikimedia.org/wiki/Category:Highway_shields_in_Canada" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain), with a typical number each. Shapes and capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). The map stops at about 71° north.`
+};
+</script>
+<script src="learn/quiz.js?v=1"></script>
+</body></html>

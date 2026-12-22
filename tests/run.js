@@ -7,8 +7,8 @@ const SUITES = { // name: file, extra argument
   page_ar: ["learn_test.js", "ar"], page_vn: ["learn_test.js", "vn"], overview: ["over_test.js"],
   refs: ["refs_test.js"], cities: ["mark_test.js"], sizes: ["size_test.js"], hover: ["hover_test.js"], clicks: ["near_test.js"], zoom: ["close_test.js"], card: ["card_test.js"],
   data: ["data_check.js"], // data of the pages with quiz.js, no browser
-  quiz_usa: ["quiz_test.js", "learnable-states-usa.html", "learnable-highways-usa.html"],
-  quiz_america: ["quiz_test.js", "learnable-provinces-canada.html", "learnable-states-mexico.html", "learnable-states-brazil.html", "learnable-provinces-vietnam.html"],
+  quiz_usa: ["quiz_test.js", "learnable-states-usa.html", "learnable-highway-signs-usa.html", "learnable-highways-usa.html"],
+  quiz_america: ["quiz_test.js", "learnable-provinces-canada.html", "learnable-highway-signs-canada.html", "learnable-states-mexico.html", "learnable-states-brazil.html", "learnable-provinces-vietnam.html"],
   quiz_phone: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html", "learnable-phone-codes-south-africa.html", "learnable-highways-south-africa.html"],
   quiz_europe: ["quiz_test.js", "learnable-states-germany.html", "learnable-districts-germany.html", "learnable-states-austria.html", "learnable-cantons-switzerland.html"],
 };
