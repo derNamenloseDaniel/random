@@ -6,11 +6,11 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=10">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=11">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/data/argentina-phone.js?v=1"></script>
+<script src="learn/data/argentina-phone.js?v=2"></script>
 <script src="learn/geo/argentina-phone.js?v=1"></script>
 <script>
 window.LEARN = {
@@ -40,6 +40,19 @@ window.LEARN = {
     37:{h:288,s:52,n:"North-east",k:"One province after the other: 370 and 371 Formosa, 372 and 373 Chaco, 374 to 376 Misiones, 377 to 379 Corrientes."},
     38:{h:150,s:48,n:"North-west",k:"The numbers climb to the north: La Rioja 382, Catamarca 383, Salta 387, Jujuy 388."}
   },
+  lesson:[ // the slides of "Teach me", see learn/lesson.js
+    {t:"Reading a number", read:1},
+    {t:"The first digit: north or south?", html:"Every area code starts with 1, 2 or 3. That alone cuts the country in half.", first:[["1", "Buenos Aires, the capital. Its only code is 11.", 2], ["2", "The south, from Buenos Aires province down to Ushuaia.", 214], ["3", "The north, from Córdoba and Rosario upwards.", 40]], ask:["3", "2", "1", "3", "2"]},
+    {t:"Two digits: south and west", html:"The second digit gives you the region. Start with the big ones that begin with 2.", keys:["29", "28", "26"], rows:["Patagonia, the biggest area of all", "A hole in 29, around Trelew", "Along the Andes: Mendoza, San Juan, San Luis"]},
+    {t:"Two digits: around the capital", html:"Four areas share the land around Buenos Aires.", keys:["11", "22", "23", "24"], rows:["The capital and its suburbs", "The coast: La Plata, Mar del Plata", "Inland, to the west", "Two small spots: Pergamino and Tandil"]},
+    {t:"Two digits: the middle", html:"Now the codes that begin with 3. These lie closest to the south.", keys:["35", "34", "33"], rows:["Córdoba", "Along the Paraná river: Rosario, Santa Fe", "Small pieces just below them"]},
+    {t:"Two digits: the north", html:"The highest numbers are at the top.", keys:["38", "37", "36"], rows:["North-west: Tucumán, Salta, Jujuy", "North-east: Formosa, Corrientes, Misiones", "Two small spots inside 37: Resistencia, Sáenz Peña"]},
+    {t:"All 13 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:1},
+    {t:"On the map in the game", html:"The game shows no codes, only cities, provinces and roads. So tie each area to a city, then try it with the areas hidden.", road:[["35", "Córdoba"], ["34", "Rosario"], ["26", "Mendoza"], ["38", "Salta"], ["22", "Mar del Plata"], ["29", "Bahía Blanca"]]},
+    {t:"The third digit: closer", html:"It splits each area again. The shade shows the digit: 1 is darkest, 9 and 0 are lightest. Many areas follow a pattern. Pick one:", zones:["37", "26", "35", "34", "22", "38", "29", "33"]},
+    {t:"The fourth digit: the town", html:"Follow the number from the pink sign, 3725 588009. Each digit zooms in further.", trail:[["3", "The north"], ["37", "The north-east"], ["372", "Eastern Chaco"], ["3725", "General José de San Martín and the towns around it. No need to learn these by heart, three digits get you close."]]},
+    {t:"You know the system", html:"Now make it stick. A few short rounds beat one long one.", steps:["Play the 2-digit quiz until you get a perfect round.", "Move on to 3 digits, one area at a time in the quiz options.", "Then use it in the game."], end:1}
+  ],
   borders:{ // memory hooks for the 2-digit borders
     "11|22":"Leaving the capital to the south-west on RN 3, Laferrere is still 11. The next suburb, González Catán, is already 22.",
     "11|23":"Going west on RN 7, the 11 ends before Moreno.",
@@ -80,6 +93,7 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/map-quiz.js?v=10"></script>
+<script src="learn/map-quiz.js?v=11"></script>
+<script src="learn/lesson.js?v=1"></script>
 </body>
 </html>
