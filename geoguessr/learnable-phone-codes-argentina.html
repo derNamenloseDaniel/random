@@ -6,7 +6,7 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without code borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=4">
+<link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/map-quiz.css?v=5">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -65,15 +65,11 @@ window.LEARN = {
   formats(c, rnd) { let sub = String(rnd(4, 6)); while (sub.length < 10 - c.length) sub += rnd(0, 9); const s = sub.slice(0, -4) + "-" + sub.slice(-4); return [`0{} ${s}`, `(0{}) ${s}`, `0{}-${sub}`, `0{} 15-${s}`, `{} ${s}`, `+54 9 {} ${s}`]; },
   parse(t) { let d = t.replace(/\D/g, ""); if (/^\s*(\+|00)\s*54/.test(t)) d = d.replace(/^(00)?54/, "").replace(/^9/, ""); return d.replace(/^0/, ""); },
   links:[
-    ["https://www.geoguessr.com/maps/6824efee8646292930db9807", "Area Codes (World – ALM)", "Real phone numbers on signs; 13 of its locations are in Argentina."],
-    ["https://www.geoguessr.com/maps/690e55288d7a34b4626a6e9b", "Plonk It Argentina", "Practises the regional clues of the Plonk It guide."],
-    ["https://www.geoguessr.com/maps/6801bfbe200c6c723ca0ce7e", "A Learnable Meta Argentina", "71 clues, explained after each guess with the Learnable Meta script."],
-    ["https://www.geoguessr.com/maps/63a3cef9571dcbb3660427c4", "An Arbitrary Argentina", "Balanced map of the whole country. Good for using the codes in a normal game."],
     ["https://www.plonkit.net/argentina", "Plonk It guide: Argentina", "All other clues for the country."]
   ],
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/map-quiz.js?v=4"></script>
+<script src="learn/map-quiz.js?v=5"></script>
 </body>
 </html>

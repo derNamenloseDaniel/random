@@ -2,6 +2,7 @@
    A page sets window.LEARN (texts, families, number formats) and loads data/<key>.js and geo/<key>.js before this file. See README.md. */
 "use strict";
 const C = window.LEARN, D = window.LEARN_DATA, GEO = window.LEARN_GEO, FAM = C.families, PLAY = "https://www.geoguessr.com/maps?search=" + encodeURIComponent(C.search).replace(/%20/g, "+") + "&sort=relevance";
+const playBtn = `<a class="gg" href="${PLAY}" target="_blank" rel="noopener" title="Phone code maps for ${C.country} on GeoGuessr"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C5.9 1 1 5.8 1 11.8 1 19.600 12 29 12 29s11-9.400 11-17.200C23 5.800 18.100 1 12 1z" fill="#e8323c" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11.500" r="4.200" fill="#fff"/></svg>Play on GeoGuessr</a>`;
 document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${C.title}</h1></div>
@@ -25,14 +26,14 @@ document.body.innerHTML = `
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div>
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned after 3 correct answers.</p></details></section>
     <section id="do">${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}
-      <a class="card" id="play" href="${PLAY}" target="_blank" rel="noopener"><b>Play on GeoGuessr ↗</b><span class="small soft">Phone code maps for ${C.country}</span></a></section>
+      ${playBtn}</section>
     <section id="more">
       <details name="more" id="read"><summary>How to read a number</summary><div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details name="more" id="opts"><summary>Quiz options</summary>
         <label class="ck"><input type="checkbox" id="oMark"> Highlight the digits that matter</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
         <label class="ck"><input type="checkbox" id="oProv"> Show province borders</label></details>
-      <details name="more" id="links"><summary>More maps and guides</summary><ul class="links">${C.links.map(([u, t, d]) => `<li><a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a><br><span class="small soft">${d}</span></li>`).join("")}</ul></details>
+      <div id="links">${C.links.map(([u, t, d]) => `<a href="${u}" title="${d}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}><span>${t}</span><span aria-hidden="true">${/^http/.test(u) ? "↗" : "→"}</span></a>`).join("")}</div>
       <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth. The quiz numbers are random. Progress is saved in this browser only.</p></details>
     </section>
   </aside>
@@ -437,7 +438,7 @@ function finish() {
     <div class="stats"><div><b>${fmt(ms)}</b>time</div><div><b>${Math.round(Q.right / Q.asked * 100)}%</b>correct</div><div><b>${miss.length}</b>missed</div></div>
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(k => `<button class="btn code" data-m="${k}">${k}</button>`).join("")}</div>` : ""}
-    <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">${again}</button>`}<button class="btn" id="close">Close</button></div><p class="small" style="margin:12px 0 0"><a href="${PLAY}" target="_blank" rel="noopener">Try it in a real game on GeoGuessr ↗</a></p>`;
+    <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">${again}</button>`}<button class="btn" id="close">Close</button></div><div style="margin-top:12px">${playBtn}</div>`;
   $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { if (guide) endGuide(); src = null; pinned = e.dataset.m; show(pinned); });
   if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
   chips(miss); shown = null; show(null); fit();
