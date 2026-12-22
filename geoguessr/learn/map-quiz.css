@@ -20,6 +20,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 /* one region is pointed at or open: the others step back, in the quiz only a little */
 #stage.focus .r:not(.hot,.sel){opacity:.3} #stage.focus .fam{opacity:.3} .fam{transition:opacity .15s}
 .quiz #stage.focus .r:not(.hot,.good,.bad,.target,.done,.dim){opacity:.68} .quiz #stage.focus .fam{opacity:.7}
+.quiz .r.done{fill:color-mix(in srgb,var(--good) 45%,var(--plain))!important;opacity:1} .quiz .fam{display:none}
 .r.good{fill:var(--good)!important;opacity:1}
 .r.bad{fill:var(--bad)!important;opacity:1} .r.good,.r.bad,.r.target{filter:none}
 .r.target{fill:var(--mark)!important;opacity:1;stroke-width:3.5;animation:pulse .8s ease-in-out infinite alternate}
@@ -29,12 +30,20 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .lab,.town{pointer-events:none;paint-order:stroke;stroke-linejoin:round;fill:#141a22}
 .lab{text-anchor:middle;dominant-baseline:central;font-weight:700;stroke:#ffffffb8}
 .town{stroke:#ffffffd9;font-weight:600}
-.ring{fill:none;stroke:var(--bad);stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+.ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none}
+.ring.back{fill:none;stroke:#141a22;stroke-width:8} .ring.ok{fill:none;stroke:var(--good)}
 .dot{fill:#141a22;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .box{fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;pointer-events:none}
 
+/* zoom window next to a small region; the mouse passes through it */
+#lens{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:var(--sea);border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+#lens b{position:absolute;left:0;top:0;padding:3px 9px;border-radius:0 0 9px 0;color:#141a22;font:800 19px/1.3 ui-monospace,Consolas,Menlo,monospace}
+#lens *{pointer-events:none!important} #lens svg{display:block;width:100%}
+#lens.ask{pointer-events:auto;cursor:pointer;border-color:#ffd84d}
+.lab.on{fill:#000;stroke:#fff}
+
 /* road map: always light, like the map in the game */
-body.road #stage,body.road .insetbox{background:#a9d3e2}
+body.road #stage,body.road .insetbox,body.road #lens{background:#a9d3e2}
 .base{display:none;pointer-events:none} body.road .base{display:block}
 .base path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .b-out{fill:#eeece6;stroke:#8d8d8d;stroke-width:1.2} .b-in{fill:#f8f6ef;stroke:none}
