@@ -15,10 +15,7 @@ document.body.innerHTML = `
     <svg id="map" role="group" aria-label="Map of ${C.country}'s phone code regions"><g id="view"></g></svg>
     <div id="side-r"><div id="hud" hidden></div></div>
     <div id="lens" aria-hidden="true" hidden><b></b></div>
-    <div id="style"${GEO ? "" : " hidden"}><button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button>
-      <button id="bare" class="tile" title="Only the phone code areas and their numbers (F)"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H22L17 18 0 22Z" fill="#8fc7ee"/><path d="M22 0H40V26L17 18Z" fill="#f2b56b"/><path d="M0 22 17 18 24 40H0Z" fill="#9fd48c"/><path d="M17 18 40 26V40H24Z" fill="#c79be0"/><path d="M0 22 17 18 22 0M17 18 40 26M17 18 24 40" fill="none" stroke="#141a22" stroke-width="2"/><g fill="#141a22" font-size="11" font-weight="800" text-anchor="middle"><text x="9.5" y="14">38</text><text x="29" y="14">37</text><text x="10" y="34">26</text><text x="30.5" y="37">34</text></g></svg><span>Focus mode</span></button>
-      <button id="alt" class="tile" title="Thick province borders, phone code areas only as colours (A)"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H26L20 20 0 26Z" fill="#8fc7ee"/><path d="M26 0H40V22L20 20Z" fill="#5f9fe0"/><path d="M0 26 20 20 24 40H0Z" fill="#9fd48c"/><path d="M20 20 40 22V40H24Z" fill="#6bb35a"/><path d="M12 0 15 17 0 22M15 17 31 24 40 14M31 24 29 40" fill="none" stroke="#141a22" stroke-width="3.6" stroke-linejoin="round"/></svg><span>Alternative style</span></button>
-      <button id="blind" class="tile" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H22L17 15 0 20Z" fill="#8fc7ee"/><path d="M22 0H40V24L17 15Z" fill="#f2b56b"/><path d="M0 20 17 15 24 40H0Z" fill="#9fd48c"/><path d="M17 15 40 24V40H24Z" fill="#c79be0"/><path d="M0 20 17 15 22 0M17 15 40 24M17 15 24 40" fill="none" stroke="#5a2ca0" stroke-width="2"/></svg><span></span></button></div>
+    <div id="style"${GEO ? "" : " hidden"}><button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button></div>
     <p id="tip" hidden></p>
     <button id="unfold" aria-controls="panel" hidden><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole country" title="Show whole country (0)">⤢</button></div>
@@ -32,11 +29,15 @@ document.body.innerHTML = `
       ${playBtn}${window.linksHTML(C.links)}</section>
     <section id="more">${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
-      <details name="more" id="opts"><summary><span>Quiz options<em id="setnow"></em></span></summary>
+      <details name="more" id="opts"><summary><span>Map and quiz options<em id="setnow"></em></span></summary>
+        <label class="ck" id="barerow" title="Only the phone code areas and their numbers (F)"><input type="checkbox" id="bare"> Focus mode: map only</label>
+        <label class="ck" id="altrow" title="Thick borders, codes only by colour (A)"><input type="checkbox" id="alt"> Highlight province borders</label>
+        <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
         <label class="field" id="setrow">Ask me <select id="set"></select></label>
         <label class="ck"><input type="checkbox" id="oMark"> Mark the digits to look at in yellow</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
-        <label class="ck"><input type="checkbox" id="oProv"> Show province borders</label></details>
+        <label class="ck"><input type="checkbox" id="oCities"> Show big cities</label>
+        <label class="ck"><input type="checkbox" id="oStates"> Show province names</label></details>
       <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} Road map: roads from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, rivers and countries from Natural Earth, city sizes from <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. The quiz numbers are random. Progress is saved in this browser only.</p></details>
     </section>
   </aside>
@@ -57,9 +58,9 @@ const weight = (k, m) => byKey[m][k].reduce((s, c) => s + D.towns[c][3], 0);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const store = { get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id + "." + k, v) };
 const url = new URLSearchParams(location.search);
-let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false), alt = store.get("alt", false), folded = bare && !url.has("find"); // bare: focus mode, the code map with nothing but areas and codes. folded: its side panel is closed. alt: thick province borders, code areas without lines
+let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false), alt = store.get("borders", true), folded = bare && !url.has("find"); // bare: focus mode, the code map with nothing but areas and codes. folded: its side panel is closed. alt: thick province borders, code areas without lines
 const LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {});
-const opt = Object.assign({mark:true, keep:true, prov:true}, store.get("opt", {}));
+const opt = Object.assign({mark:true, keep:true, prov:true, cities:false, states:false}, store.get("opt", {}), {prov:true}); // the thin province borders are always there
 const lv = k => LV[k] || 0, DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until a code is due again, by level
 for (const k in LV) SEEN[k] ||= Date.now();
 const due = k => lv(k) > 0 && Date.now() - (SEEN[k] || 0) >= GAP[Math.min(5, lv(k))] * DAY;
@@ -225,7 +226,7 @@ function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names 
 }
 const isPure = () => bare && !road && !guide && !lesson; // focus mode: pointing and clicking do nothing, a search still shows the place
 function paint() { // everything with a constant on-screen size
-  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson); $("#bare").hidden = $("#alt").hidden = road || !!guide; // the border tour needs its towns
+  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
   focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   for (const p of panes) {
     if (p === lens && !lens.on) continue;
@@ -268,6 +269,10 @@ function paint() { // everything with a constant on-screen size
     if (lesson?.four && p !== lens) for (const [c, , [x, y]] of D.r4[lesson.four]) if (p.sees(x, y)) { put(p.gL, x, y, c, "lab", 17); free(x - 22 / s, y, 44, 18); }
     for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && (told.has(t) || !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s)) && [t, C.short?.[t]].filter(Boolean).some((n, i, l) => nameTown(p, s, free, (g, ...a) => { const e = put(faded ? p.gL : g, ...a); if (lesson) e.setAttribute("data-of", k); return e; }, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5, told.has(t) && i === l.length - 1))) { el("circle", {cx:x, cy:y, r:3.2 / s, class:"dot", "data-of":k}, faded ? p.gL : p.gX); named.add(t); } }
     if (lesson && !road && main && mode === 2 && GEO) { const rs = lesson.on.map(k => view.querySelector(`.r[data-k="${k}"]`)); provNames(p, s, free, 11, "b-big in", (x, y) => rs.some(r => r.isPointInFill(new DOMPoint(x, y))), named); } // province names are on the game map too
+    if (main && live() && !road && GEO) { // quiz options: something to go by
+      const z = Math.max(1, zoomed(s)), at = []; if (opt.cities) for (const [t, x, y, w] of byPop.slice(0, (narrow() ? 14 : 30) * z ** 1.8 | 0)) if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < 56) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", 12)) { at.push([x, y]); named.add(t); el("circle", {cx:x, cy:y, r:3.2 / s, class:"dot"}, p.gL); }
+      if (opt.states) provNames(p, s, free, narrow() ? 10 : 11, "b-big in", null, named);
+    }
     if (!guide && !pure && p !== lens) {
       cities();
       if (big && main && mode === 3) for (const [t, x, y, full] of refs.towns(told3(shown))) if (p.sees(x, y) && !named.has(full) && nameTown(p, s, free, put, x, y, t, "town", 12, true)) { el("circle", {cx:x, cy:y, r:3.2 / s, class:"dot"}, p.gX); named.add(full); } // places the explanation names
@@ -375,7 +380,7 @@ function show(k) {
   const box = $("#info"); panel();
   if (!k) {
     box.innerHTML = isPure() && !live() ? `<h2>Focus mode</h2><p>Only the areas and their codes. No cities, no borders of provinces, and nothing lights up.</p><p>Go from number to number and remember where each one is. Then test yourself with <b>Start learning</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : "";
-    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#bare").focus(); }; return;
+    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
   }
   hideTip();
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
@@ -557,7 +562,7 @@ $("#go").onclick = () => live() ? stop() : begin();
 function looks() { // which map style, and whether the phone code areas are visible on the road map
   recolour();
   document.body.classList.toggle("road", road); document.body.classList.toggle("blind", road && (live() || blind)); $("#vMap span").textContent = road ? "Code map" : "Road map"; // like Google Maps: the tile shows the other map
-  $("#blind").hidden = !road || live(); $("#blind span").textContent = blind ? "Show phone code areas" : "Hide phone code areas"; $("#blind").classList.toggle("on", !blind);
+  $("#blindrow").hidden = !road || live(); $("#blind").checked = !blind;
 }
 function setRoad(v) { road = v && !!GEO; store.set("road", road); looks(); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Show on code map" : "Show on road map"; }
 function scale() { // legend of the shades, 3-digit only
@@ -575,7 +580,7 @@ if (GEO) { // small previews of both maps
   for (const k in D.r2) { const f = FAM[k]; el("path", {d:D.r2[k].d, fill:`hsl(${f.h} ${f.s}% 70%)`}, a); } base(r);
 }
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
-function setBare(v, keepOpen) { bare = v; store.set("bare", bare); $("#bare").classList.toggle("on", bare); $("#bare").setAttribute("aria-pressed", bare); folded = v && !keepOpen && !Q; if (!live() && !guide && !(keepOpen && shown)) { pinned = null; show(null); } foldSide(); paint(); }
+function setBare(v, keepOpen) { bare = v; store.set("bare", bare); $("#bare").checked = bare; folded = v && !keepOpen && !Q; if (!live() && !guide && !(keepOpen && shown)) { pinned = null; show(null); } foldSide(); paint(); }
 /* the side panel closes in focus mode, the button at the edge of the map opens it again. The view stays where it is */
 let folding = false;
 function foldSide() {
@@ -586,14 +591,14 @@ function foldSide() {
 $("#unfold").onclick = () => { folded = !folded; foldSide(); };
 $("#bare").onclick = () => setBare(!bare);
 const provs = () => document.querySelectorAll(".prov").forEach(p => p.toggleAttribute("hidden", !opt.prov && !alt));
-function setAlt(v) { alt = v; store.set("alt", alt); $("#alt").classList.toggle("on", alt); $("#alt").setAttribute("aria-pressed", alt); provs(); paint(); }
+function setAlt(v) { alt = v; store.set("borders", alt); $("#alt").checked = alt; provs(); paint(); }
 $("#alt").onclick = () => setAlt(!alt);
 dark.addEventListener("change", recolour);
-document.body.classList.toggle("nomark", !opt.mark);
-for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oProv", "prov"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
+document.body.classList.toggle("nomark", !opt.mark); document.body.classList.toggle("states", opt.states);
+for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oCities", "cities"], ["oStates", "states"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("states", opt.states); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k);
-  if (k === "escape") { if (Q && !(Q.over && (pinned || guide))) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !$("#bare").hidden) setBare(!bare); else if (k === "a" && !$("#alt").hidden) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();
+  if (k === "escape") { if (Q && !(Q.over && (pinned || guide))) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }

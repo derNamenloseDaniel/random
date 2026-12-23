@@ -92,7 +92,7 @@ if (C.lesson) (() => {
   function ask1(ok) {
     const t = lesson.test; t.reveal = false; t.bad = null; t.show = []; t.names = []; if (!t.queue.length) return done(); const twin = t.key && t.kind === "item" ? sameOf(t.key) : [], n = Math.max(0, t.queue.findIndex(k => !twin.includes(k))); t.key = t.queue.splice(n, 1)[0];
     t.part = t.kind === "name" ? now.parts.find(p => p.id === t.key) : t.kind === "part" ? partOf(t.key) : null; t.right = t.part ? t.part.keys : sameOf(t.key);
-    $("#ask").innerHTML = `<div id="num" class="${t.kind === "name" ? "name" : L.ask}">${t.kind === "name" ? `<span>${esc(t.part.n)}</span>` : question(t.key)}</div><p class="tmsg">${ok ? `<span class="yes">✓ ${ok}</span>` : now.s.task || (t.kind === "name" ? `Click this ${word()} on the map.` : t.kind === "part" ? `Which ${word()} is it in? Click the ${word()}.` : TASKS[L.ask]())}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; look();
+    $("#ask").innerHTML = `<div id="num" class="${t.kind === "name" ? "name" : L.ask + photoBox()}">${t.kind === "name" ? `<span>${esc(t.part.n)}</span>` : question(t.key)}</div><p class="tmsg">${ok ? `<span class="yes">✓ ${ok}</span>` : now.s.task || (t.kind === "name" ? `Click this ${word()} on the map.` : t.kind === "part" ? `Which ${word()} is it in? Click the ${word()}.` : TASKS[L.ask]())}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; look();
   }
   function tap(k) {
     const t = lesson.test; clearTimeout(timer); t.good = t.flash = null;
@@ -103,7 +103,7 @@ if (C.lesson) (() => {
     }
     if (!t.reveal && t.kind === "item" && alsoIn(t.key, k)) { $(".tmsg").innerHTML = alsoText(k); return; }
     if (!t.reveal) t.missed.add(t.key); t.reveal = true; t.bad = k; const q = t.part && partOf(k), tip = t.part ? "" : hintOf(t.key);
-    if (t.part) t.names = [q, t.part].filter(Boolean); else t.show = L.show === "image" && narrow() ? [k] : [k, t.key]; // on a phone the sign would cover the yellow state
+    if (!t.part) compare(t.key); if (t.part) t.names = [q, t.part].filter(Boolean); else t.show = L.show === "image" && narrow() ? [k] : [k, t.key]; // on a phone the sign would cover the yellow state
     $(".tmsg").innerHTML = `<span class="no">${t.part ? `${q && q !== t.part ? `That is ${esc(q.n)}. ` : ""}${t.kind === "part" ? `It is in <b>${esc(t.part.n)}</b>` : `<b>${esc(t.part.n)}</b> is`}` : t.right.length > 1 ? `That is ${esc(I[k].n)}. This ${THING()} is ${REL()} <b>${esc(andList(t.right.map(r => I[r].n)))}</b>` : `That is ${esc(label(k))}. <b>${esc(label(t.key))}</b> is`}${t.part && t.kind === "part" || t.right.length > 1 && !t.part ? "," : ""} marked in yellow. Click it to go on.</span>${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`;
     look(); if (!t.right.some(inView)) fit(lesson.box());
   }
@@ -129,7 +129,7 @@ if (C.lesson) (() => {
       box() { if (!lesson.fit) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : core(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = VIEW; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
       over, click(k, e) { const t = lesson.test; if (!t) return e.pointerType === "touch" ? over(k, true) : undefined; if (e.detail > 1 && performance.now() - t.at < 500) return; const a = t.kind === "item" || roads ? meant(k, e, t.right, t.reveal) : k; if (a && (t.right.includes(a) || lesson.on.has(a))) tap(a); },
       key(e, k) { if (k === "escape") close(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); }};
-    if (before.extra) use(mode); document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; slide(chapter()[0]);
+    if (before.extra) use(mode); document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]);
   }
   function close() {
     clearTimeout(timer); lesson = null; shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;

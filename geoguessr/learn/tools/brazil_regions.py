@@ -116,4 +116,4 @@ one = []
 for z in "123456789":
     m = max((m for c in codes if c[0] == z for m in codes[c]), key=lambda m: POP.get(m, 0))
     one.append(dict(key=z, n=", ".join(UF[u][0] for u in ZONE[z].split()), g=z, geom=Z[z], city=seat(m)))
-q.write("brazil-phone", OUT, P, {"1": one, "2": two}, base=dict(base, lines=lines), thumb="1")
+q.write("brazil-phone", OUT, P, {"1": one, "2": two}, base=dict(base, lines=lines, states=[(n, u, U[u]) for u, (n, *_) in UF.items()]), thumb="1")

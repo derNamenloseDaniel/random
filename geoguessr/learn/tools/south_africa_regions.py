@@ -130,6 +130,7 @@ for c, g in C2.items():
     share = {n: g.intersection(PR[n]).area / g.area for n in PN}; print(c, "parts km2", sorted((round(p.area * K * KY) for p in q._polys(g)), reverse=True), {n: round(v, 2) for n, v in share.items() if v > .005})
 json.dump(dict(codes={c: q.mapping(g) for c, g in C2.items()}, zones={z: q.mapping(g) for z, g in Z.items()}), open(at("result.json"), "w"))  # for checks
 _all = unary_union([p.boundary for g in PR.values() for p in q._polys(g)])
+SHORT = {"Eastern Cape": "EC", "Free State": "FS", "Gauteng": "GP", "KwaZulu-Natal": "KZN", "Limpopo": "LP", "Mpumalanga": "MP", "North West": "NW", "Northern Cape": "NC", "Western Cape": "WC"}
 lines = linemerge(_all.difference(unary_union([g.buffer(1e-6) for g in PR.values()]).boundary.buffer(.004)))  # only the borders between provinces, each line once: the page draws the outer border itself
 
 # 4. the background
@@ -167,4 +168,4 @@ for c, v in CODE.items():
     two.append(dict(key=c, a="0" + c, n=", ".join(v), g=c[0], geom=C2[c], city=(v[0], *town(v[0], c)[:2]), more=more)); print("0" + c, two[-1]["n"], more)
 BIG = {"1": ("Johannesburg", "11"), "2": ("Cape Town", "21"), "3": ("Durban", "31"), "4": ("Gqeberha", "41"), "5": ("Bloemfontein", "51")}
 one = [dict(key=z, a="0" + z, n=n, g=z, geom=Z[z], city=(BIG[z][0], *town(*BIG[z])[:2])) for z, n in ZONE.items()]
-q.write("south-africa-phone", OUT, q.Proj(16.4, -22.0, 48), {"1": one, "2": two}, base=dict(land=back, lines=lines, names=names, cities=cities), thumb="1")
+q.write("south-africa-phone", OUT, q.Proj(16.4, -22.0, 48), {"1": one, "2": two}, base=dict(land=back, lines=lines, names=names, cities=cities, states=[(n, SHORT[n], PR[n]) for n in PN]), thumb="1")

@@ -286,7 +286,7 @@ def main():
         n, m = CITY[k]; assert A[m].startswith(k), (k, m, A[m])
         return dict(key=k, n=n, g=k[0], geom=merged(lambda x: x.startswith(k)), city=(n.split(",")[0], *seat(m)[1:]), more=more(k) + ([["Also", "56, the newer code for the same area"]] if k == "55" else []))
     two_ = sorted(set(A.values())); assert set(two_) | set("23456789") == set(CITY), set(two_) ^ set(CITY)
-    D = q.write("mexico-phone", LEARN, P, {"1": [item(k) for k in "23456789"], "2": [item(k) for k in two_]}, base=dict(land=near, lines=lines, names=names, cities=towns), fit=fit)
+    D = q.write("mexico-phone", LEARN, P, {"1": [item(k) for k in "23456789"], "2": [item(k) for k in two_]}, base=dict(land=near, lines=lines, names=names, cities=towns, states=[(i["n"], i["a"], i["geom"]) for i in items]), fit=fit)
     json.dump(A, open(os.path.join(WORK, "codes.json"), "w"))
     for l in ("1", "2"):
         for k, v in D["layers"][l]["items"].items(): print(k, v["n"], "|", v["more"], "| pieces", v["d"].count("M"))

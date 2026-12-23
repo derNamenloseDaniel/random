@@ -71,7 +71,7 @@ def _shades(geoms):
 
 def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None, fits=None):
     """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, pics?, more?, from_?, to?, s? = short name for the map)
-    base = dict(land=geom?, lines=geom?, names=[(text, lon, lat)]?, cities=[(name, lon, lat, population in thousands)]?)
+    base = dict(land=geom?, lines=geom?, names=[(text, lon, lat)]?, cities=[(name, lon, lat, population in thousands)]?, states=[(name, short name, geom)]?)
     fits = {layer id: [x0, y0, x1, y1]}: a layer that shows only a part of the map
     thumb = layer id for the small picture on the overview (default: the first one with areas, or base["land"] for roads)"""
     place = place or {}; L = {}; IX = {}; allg = []; tg = {}
@@ -101,6 +101,7 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
         if base.get("lines") is not None: B["lines"] = line_path(project(base["lines"], P))
         if base.get("names"): B["names"] = [[t, *P(x, y)] for t, x, y in base["names"]]
         if base.get("cities"): B["cities"] = [[t, *P(x, y), round(w)] for t, x, y, w in base["cities"]]
+        if base.get("states"): B["states"] = [[n, *_labels(project(g, P))[0], a] for n, a, g in base["states"]]
         D["base"] = B
         if not tg and land: tg = {"": {"": [land]}}
     write_js(os.path.join(out, "data", key + ".js"), "window.LEARN_DATA", D)

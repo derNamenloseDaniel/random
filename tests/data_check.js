@@ -14,6 +14,14 @@ for (const { f, t } of pages) {
   if (!t.includes(`learn/data/${k}.js`)) fail(k, "page loads other data"); if (!t.includes(`<title>${C.title}</title>`)) fail(k, "title differs from <title>");
   const kb = dt.length / 1024, [x0, y0, x1, y1] = D.fit; let n = 0; if (kb > (Object.values(D.layers).some(l => Object.keys(l.items).length > 300) ? 700 : 450)) fail(k, `data is ${kb | 0} KB`); if (it.length > 60000) fail(k, `index is ${it.length / 1024 | 0} KB`);
   if (!(x1 > x0 && y1 > y0) || Math.max(x1 - x0, y1 - y0) < 150 || Math.max(x1 - x0, y1 - y0) > 1400) fail(k, "size of the map: " + D.fit);
+  const dir = path.join(L, "img", k, "photo"), files = new Set(fs.existsSync(dir) ? fs.readdirSync(dir) : []), pt = read(path.join(L, "data", k + "-photos.js")); // real photos: file, author, free licence, link to the source
+  if (!!pt !== t.includes(`learn/data/${k}-photos.js`)) fail(k, "photos: page and data do not fit together");
+  if (pt && run(pt, "photos")) for (const [l, o] of Object.entries(box.window.LEARN_PHOTOS)) for (const [q, a] of Object.entries(o)) {
+    if (!D.layers[l]?.items[q] || D.layers[l].items[q].skip) fail(k, `photo of an unknown item: ${l}/${q}`); if (!a.length) fail(k, `no photo in ${l}/${q}`);
+    for (const p of a) { const f = path.join(L, p.f), size = fs.existsSync(f) && fs.statSync(f).size; files.delete(path.basename(p.f)); if (!size || size > 130000 || fs.readFileSync(f).readUInt16BE(0) !== 0xffd8) fail(k, `photo ${p.f}: missing, no JPG or too big`);
+      if (!p.by || !/^(CC BY(-SA)? \d|CC0|Public domain)/.test(p.lic) || !/^https?:\/\//.test(p.lu) || !/^https:\/\//.test(p.url)) fail(k, `photo ${p.f}: author, licence or link`); }
+  }
+  if (files.size) fail(k, "photos that nothing shows: " + [...files].join(" "));
   for (const l of C.layers) {
     const S = D.layers[l.id]; if (!S) { fail(k, "no data for layer " + l.id); continue; } const ks = Object.keys(S.items), names = new Set(); n += ks.length;
     if (!/^(name|image|number|shield)$/.test(l.ask)) fail(k, "ask: " + l.ask); if (!/^(abbr|name|key|image|shield)$/.test(l.show)) fail(k, "show: " + l.show); if (l.unit?.length !== 2) fail(k, "unit");

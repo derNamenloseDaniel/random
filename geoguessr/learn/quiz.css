@@ -19,7 +19,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .land{fill:var(--land);stroke:var(--land-line);stroke-width:1;pointer-events:none}
 .lines{fill:none;stroke:var(--land-line);stroke-width:1.2;pointer-events:none} .lines.top{stroke:var(--prov);stroke-width:1.3;stroke-dasharray:4 4} .many .lines.top{stroke:var(--stroke);stroke-width:1.3;stroke-dasharray:none}
 /* alternative style: only the real borders, thick. The areas have a line in their own colour, so that no gaps show; in the quiz, where all have one colour, a faint one */
-.coast{fill:none;stroke:var(--stroke);stroke-width:2.6;pointer-events:none} body:not(.alt) .coast{display:none} .alt .lines.top,.quiz.many.alt .lines.top{stroke:var(--stroke);stroke-width:2.6;stroke-dasharray:none}
+.coast{fill:none;stroke:var(--stroke);stroke-width:1.7;pointer-events:none} body:not(.alt) .coast{display:none} .alt .lines.top,.quiz.many.alt .lines.top{stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
 .olds{fill:none;stroke:#141a22;stroke-opacity:.6;stroke-width:1;stroke-dasharray:3 3.5;pointer-events:none} .quiz .olds{display:none}
 .areas .r,#lens .r{fill:var(--plain);stroke:var(--stroke);stroke-width:.8} .many .areas .r{stroke-width:.5} .quiz .areas .r,.quiz #lens .r{stroke-width:1.3} .quiz.many .areas .r{stroke-width:.8} .quiz.many .lines.top{stroke-width:1.8}
 body.alt:not(.quiz) .areas .r,body.alt:not(.quiz) #lens .r{stroke-width:1} .alt.quiz .areas .r,.alt.quiz #lens .r{stroke:color-mix(in srgb,var(--stroke) var(--faint,45%),var(--plain));stroke-width:1.2} @media (prefers-color-scheme:dark){body.alt{--faint:72%}}
@@ -31,16 +31,26 @@ body.alt:not(.quiz) .areas .r,body.alt:not(.quiz) #lens .r{stroke-width:1} .alt.
 .net .r.dim{opacity:.18} .net .r.done{stroke:var(--good)}
 .edge{stroke:#141a22;stroke-width:10} .mark{stroke-width:6} .mark.asked{stroke:var(--accent);stroke-width:7} .edge:has(+.asked){stroke:#fff;stroke-width:12} .mark.good{stroke:var(--good)} .mark.bad{stroke:var(--bad)} .mark.target{stroke:var(--mark);animation:line .8s ease-in-out infinite alternate} @keyframes line{to{stroke:#ff9d2e}}
 /* the item that is pointed at or open: a strong outline, the others keep their colours */
-.hl{fill:none;pointer-events:none} .hl.back{stroke:#fff;stroke-width:7.5} .hl.front{stroke:#141a22;stroke-width:3} .hl.core{display:none}
+.hl{fill:none;pointer-events:none} .hl.back{stroke:#fff;stroke-width:5} .hl.front{stroke:#141a22;stroke-width:2.2} .hl.core{display:none}
 .roads .hl.back{stroke-width:12} .roads .hl.front{stroke-width:8.5} .roads .hl.core{display:block;stroke:#fff;stroke-width:4}
 .over{pointer-events:none} .over text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 .lab,.far{text-anchor:middle;dominant-baseline:central;font-weight:700;paint-order:stroke;stroke-linejoin:round;fill:#141a22;stroke:#ffffffb8;stroke-width:3px}
 .lab.on{fill:#000;stroke:#fff;stroke-width:4px} .lab.was{font-weight:600;fill:#39424f;stroke-width:2.5px}
+.quiz.states .lines.top{stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
+/* road map: always light, like the map in the game */
+.base{display:none;pointer-events:none} body.road .base{display:block} body.road #stage{background:#8fd8ea} body.road .land,body.road .lines.top,body.road .coast{display:none}
+.b-out{fill:#f1ede3;stroke:#77797f;stroke-width:1} .b-in{fill:#f8f5ec;stroke:none} .b-lake{fill:#8fd8ea} .b-riv{fill:none;stroke:#7cc9de;stroke-width:1.6} .wide .b-riv{stroke-width:1.1}
+.b-prov{fill:none;stroke:#7b7f88;stroke-width:1.1;stroke-dasharray:3 3} .b-case{fill:none;stroke:#9ba8bb;stroke-width:3.2} .b-road{fill:none;stroke:#e6ebf2;stroke-width:1.8} .wide .b-case{display:none} .wide .b-road{stroke:#b3bfce;stroke-width:1}
+.b-sh{fill:#fff;stroke:#5b6470;stroke-width:1} .b-shn{fill:#333a44;font-weight:700;text-anchor:middle;dominant-baseline:central}
+body.road .areas .r{fill-opacity:.3;stroke:#5a2ca0;stroke-width:2;filter:none} body.road.blind .areas .r:not(.good,.bad,.target,.done){fill-opacity:0;stroke:none} body.road .areas :is(.good,.bad,.target){fill-opacity:.5;stroke-width:3} body.road.blind .areas .r.done{fill-opacity:.3;stroke-width:1.2} body.road .hl.front{stroke:#5a2ca0;stroke-width:3.5}
+body.road #map .town{fill:#3b3f46;stroke:#fffd} body.road #map .dot{fill:#fff;stroke:#4a4f57} body.road #map .lab.st{fill:#6b6675;stroke:#fffa} body.road #map .far{fill:#20242b;stroke:#fffb;stroke-width:3px;paint-order:stroke}
+.lab.st{font-weight:600;letter-spacing:.05em;fill:#33303f;stroke:#ffffffa6;stroke-width:2.5px}
+@media (prefers-color-scheme:dark){.quiz:not(.road,.teach) #map .town{fill:#f2f5f9;stroke:#1b222ccc} .quiz:not(.road,.teach) #map .lab.st{fill:#b9c3d0;stroke:#1b222c99}}
 .far{fill:var(--soft);stroke:none;font-weight:600;letter-spacing:.03em}
 .town{fill:#141a22;stroke:#ffffffd9;stroke-width:3.5px;font-weight:600;paint-order:stroke;stroke-linejoin:round} .dot{fill:#141a22;stroke:#fff;stroke-width:1.5}
 .ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4} .ring.back{fill:none;stroke:#141a22;stroke-width:8}
 .over .sh text,.shield text{text-anchor:middle;dominant-baseline:central;font-weight:800;font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;font-stretch:condensed}
-body.pure .lines:not(.top),body.pure:not(.roads) .land,body.pure #tip{display:none}
+body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.roads) .land,body.pure #tip{display:none}
 
 /* zoom window next to a tiny area; the mouse passes through it */
 #lens{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:var(--sea);border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
@@ -56,6 +66,8 @@ body.pure .lines:not(.top),body.pure:not(.roads) .land,body.pure #tip{display:no
 #num{display:grid;place-items:center;gap:7px;margin:12px 0 10px;padding:14px 8px;min-height:62px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-weight:700;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
 #num.number{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap;padding:14px 6px} #num mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px} .nomark #num mark{background:none;color:inherit;padding:0}
 #num.image,.pic{background:#aab4bf} #num img,.pic img{display:block;max-width:86%;height:150px;object-fit:contain} #num.image{padding:12px 8px}
+.shot{display:grid;gap:4px;justify-items:center;margin:0;min-width:0;max-width:100%} .shot figcaption{font:400 11px/1.3 "Segoe UI",system-ui,sans-serif;color:#26303a;overflow-wrap:anywhere} .shot a{color:inherit} .shot img{border-radius:6px}
+#num.image .shot img{height:200px;max-width:100%} #num.photos{height:264px;align-content:center} #num.photos .shot figcaption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} #num.both{grid-template-columns:3fr 2fr} #num.both .shot img{height:200px;object-fit:cover;width:100%} #num.both>img{height:150px;max-width:100%}
 #num>*{animation:pop .2s ease-out} @keyframes pop{from{transform:scale(1.1)}}
 .tag{font:600 13px/1.3 "Segoe UI",system-ui,sans-serif;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--soft)} .tag.old{background:var(--ink);border-color:var(--ink);color:var(--panel)} #num .tag.turned{animation:turn .7s ease-in-out 3} @keyframes turn{50%{background:var(--mark);border-color:var(--mark);color:var(--mark-ink);transform:scale(1.12)}}
 #hud p{margin:0 0 10px} #hud #msg{min-height:44px} #msg.bad{color:var(--bad)} #msg .yes{color:var(--good)}
@@ -66,9 +78,10 @@ body.pure .lines:not(.top),body.pure:not(.roads) .land,body.pure #tip{display:no
 .again{margin:0 0 12px;max-height:128px;overflow:auto} .again .btn{display:inline-flex;align-items:center;gap:6px} .again img{height:26px;width:auto;max-width:40px} .again .btn:has(.shield){padding:3px 7px} .again small{font-weight:500;color:var(--soft)}
 #zoom{position:absolute;left:14px;bottom:104px;display:grid;gap:6px} #zoom button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:19px;line-height:1}
 #style{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px;align-items:flex-end}
-.tile{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px;height:78px;padding:6px 6px 0;border:0;border-radius:11px;background:var(--panel);color:var(--soft);font-weight:600;font-size:11.5px;line-height:1.15;box-shadow:var(--shadow)}
-.tile svg{flex:none;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);filter:grayscale(1);opacity:.7} .tile.on{color:#0b7285} .tile.on svg{border-color:#0b7285;filter:none;opacity:1}
-@media (prefers-color-scheme:dark){.tile.on{color:#5cc8d8} .tile.on svg{border-color:#5cc8d8}}
+#vMap{position:relative;flex:none;width:78px;height:78px;padding:0;border:0;border-radius:11px;overflow:hidden;background:var(--sea);box-shadow:var(--shadow);font-weight:600} #vMap:hover svg{transform:scale(1.07)} #vMap[hidden],#style[hidden]{display:none} body:has(#style[hidden]) #zoom{bottom:14px}
+#vMap svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .2s} #vMap path{vector-effect:non-scaling-stroke;stroke-linejoin:round} .road #vMap .t-road,body:not(.road) #vMap .t-code{display:none}
+#vMap .t-road{background:#8fd8ea} #vMap .base{display:block} #vMap .b-case{display:none} #vMap .b-road{stroke:#94a3b8;stroke-width:1} #vMap .t-code path{stroke:#1c2430;stroke-width:1}
+#vMap::after{content:"";position:absolute;inset:0;border:3px solid #fff;border-radius:11px} #vMap span{position:absolute;left:3px;right:3px;bottom:3px;padding:12px 0 4px;font-size:12px;line-height:1.1;color:#fff;background:linear-gradient(#0000,#000b);border-radius:0 0 8px 8px}
 #tip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:8px 15px;border-radius:20px;background:var(--ink);color:var(--panel);font-size:14px;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow)}
 /* focus mode closes the side panel, a tab at the edge of the map opens it again */
 body.folded main{grid-template-columns:minmax(0,1fr)}
@@ -96,14 +109,13 @@ summary::after{content:"";flex:none;width:7px;height:7px;margin:5px 4px 0;border
 #rounds{display:grid;gap:5px;margin:5px 0 8px} #rounds .btn{position:relative;padding:6px 10px;font-size:14px;text-align:left;overflow:hidden} #rounds .btn::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--good)}
 .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px;border:1px solid #0003}
 #code{display:flex;align-items:center;gap:12px;margin:0 0 6px} #code>span{flex:none;font:800 34px/1 ui-monospace,Consolas,Menlo,monospace;padding:7px 11px;border-radius:9px;color:#141a22} #code strong{font-size:17px;line-height:1.25;overflow-wrap:anywhere} #code .shield{flex:none}
-.pic{display:grid;place-items:center;border-radius:11px;padding:14px 8px;margin:10px 0} .pic img{height:170px} .pic.many{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px} .pic.many img{height:auto;max-height:120px;width:100%;max-width:150px}
+.pic{display:grid;place-items:center;border-radius:11px;padding:14px 8px;margin:10px 0} .pic img{height:170px} .pic.many{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px} .pic.many .shot img{max-height:none;max-width:100%} .pic.many img{height:auto;max-height:120px;width:100%;max-width:150px}
 .x{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:22px;line-height:1} .x:hover{background:var(--bg);color:var(--ink)}
 table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;vertical-align:baseline} #info td:first-child{width:108px;color:var(--soft);font-size:13.5px;padding-right:10px} #info td+td{font-weight:600}
 .hook{border-radius:9px;background:var(--bg);padding:9px 12px} aside .hook{margin:10px 0} #drill{width:100%;margin:12px 0 2px}
 .field{display:flex;align-items:center;gap:8px;margin:2px 0 8px;white-space:nowrap} .field select{flex:1;min-width:0;max-width:none} #setnow{font-style:normal;font-weight:500;font-size:13px;color:var(--accent);margin-left:8px} label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 
 @media (max-width:1150px){header{gap:8px;padding:10px 14px} header .btn,.seg button{padding:8px 10px}}
-@media (min-width:821px){.pile #style{flex-direction:column-reverse;align-items:flex-start} .pile #zoom{bottom:190px}}
 /* nothing moves while the quiz runs: the text comes last and has room to grow, the sections stay at the bottom */
 @media (min-width:821px){.quiz #panel{display:flex;flex-direction:column} .quiz #panel>*{flex:none} .quiz #hud{margin:0;border-bottom:0} .quiz #more{margin:auto 0 0;border-top:1px solid var(--line)}}
 /* a photo with numbers on it, the list below explains them */
@@ -118,9 +130,9 @@ table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;ve
   #side-r{display:contents} #hud{order:0;margin:0;background:var(--panel);position:sticky;top:0;z-index:5;padding:10px 14px}
   #map{order:2;height:clamp(50vh,calc(100vw*var(--tall) + 130px),66vh)} .quiz #map{height:max(300px,calc(100svh - var(--used,300px)))}
   #tip{order:2;position:static;transform:none;border-radius:0;box-shadow:none;text-align:center}
-  #num{margin:6px 0;padding:7px;min-height:46px;font-size:20px;gap:4px} #num.number{padding:8px} #num.image{padding:6px} #num img{height:88px} #hud #msg{min-height:42px;margin-bottom:6px;font-size:14px}
+  #num{margin:6px 0;padding:7px;min-height:46px;font-size:20px;gap:4px} #num.number{padding:8px} #num.image{padding:6px} #num img{height:88px} #num.image .shot img,#num.both .shot img{height:120px} #num.photos{height:172px} #num.both>img{height:110px} #hud #msg{min-height:42px;margin-bottom:6px;font-size:14px}
   #zoom{order:1;position:relative;align-self:flex-start;height:0;z-index:2;left:10px;bottom:auto;top:10px;grid-auto-flow:column}
-  #style{order:2;position:relative;left:10px;bottom:10px;width:0;height:0} #style .tile{position:absolute;left:0;bottom:0;width:66px;height:66px;padding-top:4px;font-size:11px} #style .tile+.tile{left:74px;width:78px} .tile svg{width:26px;height:26px}
+  #style{order:2;position:relative;left:10px;bottom:10px;width:0;height:0} #style #vMap{position:absolute;left:0;bottom:0;width:66px;height:66px}
   #unfold{order:3;position:static;transform:none;width:100%;height:40px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none} #unfold svg{transform:rotate(-90deg)} #unfold[aria-expanded=true] svg{transform:rotate(90deg)}
   .quiz #hud .row{height:36px;flex-wrap:nowrap} .quiz #hud #msg{height:44px;min-height:0;margin:6px 0 0;overflow:auto} .quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{height:86px;margin:0}
   @media (max-width:480px){.quiz #hud #msg{font-size:13px;line-height:1.28;height:52px} .quiz #hud .row:has(#skip:disabled)+#msg{height:94px}} /* after a miss the text takes the place of the buttons, so the map stays where it is */

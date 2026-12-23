@@ -27,7 +27,7 @@ document.body.innerHTML = `
     <svg id="map" role="group" aria-label="Map of ${esc(C.country)}"><g id="view"></g><g class="over"></g></svg>
     <div id="side-r"><div id="hud" hidden></div></div>
     <div id="lens" aria-hidden="true" hidden><svg><g></g><g class="over"></g></svg><b></b></div>
-    <div id="style"><button id="bare" class="tile"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H22L17 18 0 22Z" fill="#8fc7ee"/><path d="M22 0H40V26L17 18Z" fill="#f2b56b"/><path d="M0 22 17 18 24 40H0Z" fill="#9fd48c"/><path d="M17 18 40 26V40H24Z" fill="#c79be0"/><path d="M0 22 17 18 22 0M17 18 40 26M17 18 24 40" fill="none" stroke="#141a22" stroke-width="2"/><g fill="#141a22" font-size="12" font-weight="800" text-anchor="middle"><text x="9.500" y="14.500">A</text><text x="29" y="14.500">B</text><text x="9.500" y="34.500">C</text><text x="30.500" y="37">D</text></g></svg><span>Focus mode</span></button>${C.altStyle ? `<button id="alt" class="tile" title="Thick province borders, codes only by colour (A)"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0H40V40H0Z" fill="#6aa6e8"/><path d="M0 0H17L24 13 9 24 0 20Z" fill="#b9d6f6"/><path d="M40 0V22L26 28 24 13 17 0Z" fill="#f2b56b"/><path d="M40 22V40H22L26 28Z" fill="#d98a35"/><path d="M27 0 22 15 31 24 19 40M0 29 23 32" fill="none" stroke="#141a22" stroke-width="3.500" stroke-linejoin="round"/></svg><span>Alternative style</span></button>` : ""}</div>
+    <div id="style"${window.LEARN_GEO ? "" : " hidden"}>${window.LEARN_GEO ? `<button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button>` : ""}</div>
     <p id="tip" hidden></p>
     <button id="unfold" aria-controls="panel" hidden><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole country" title="Show whole country (0)">⤢</button></div>
@@ -42,12 +42,18 @@ document.body.innerHTML = `
     <section id="do">${playBtn}${window.linksHTML?.(C.links) || ""}</section>
     <section id="more">${window.relatedHTML?.(C.key) || ""}
       ${C.intro ? `<details name="more" id="read"><summary>${esc(C.introTitle || "Good to know")}</summary>${C.intro}</details>` : ""}
-      <details name="more" id="opts"${C.openOptions ? " open" : ""}><summary><span>Quiz options<em id="setnow"></em></span></summary>
+      <details name="more" id="opts"${C.openOptions ? " open" : ""}><summary><span>Map and quiz options<em id="setnow"></em></span></summary>
+        <label class="ck" id="barerow"><input type="checkbox" id="bare"> Focus mode: map only</label>
+        ${C.altStyle ? `<label class="ck" id="altrow"><input type="checkbox" id="alt"> Highlight ${C.stateWord || "state"} borders</label>` : ""}
+        <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
         <label class="field" id="typerow" hidden>Quiz type <select id="type"></select></label>
         <label class="field" id="setrow">Ask me <select id="set"></select></label>
         <label class="ck" id="extrarow" hidden><input type="checkbox" id="oExtra"> <span></span></label>
         <label class="ck" id="markrow"><input type="checkbox" id="oMark"> Mark the code in yellow</label>
+        <label class="ck" id="photorow" hidden><input type="checkbox" id="oPhotos"> <span></span></label>
         <label class="ck" id="namesrow" hidden><input type="checkbox" id="oNames"> <span></span></label>
+        <label class="ck" id="cityrow" hidden><input type="checkbox" id="oCities"> Show big cities</label>
+        <label class="ck" id="staterow" hidden><input type="checkbox" id="oStates"> Show ${C.stateWord || "state"} names</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved ones on the map</label></details>
       <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "The quiz numbers are random. " : ""}Progress is saved in this browser only.</p></details>
     </section>
@@ -65,7 +71,7 @@ const ofGroup = g => all().filter(f => itemOf(f).g === g), units = () => cur ===
 /* ---- saved state: the same as in the other maps ---- */
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const store = {get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id + "." + k, v)};
-const url = new URLSearchParams(location.search), LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {}), opt = Object.assign({mark:true, keep:true, names:false}, store.get("opt", {}));
+const url = new URLSearchParams(location.search), LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {}), opt = Object.assign({mark:true, keep:true, names:false, photos:true, cities:false, states:false}, store.get("opt", {}));
 const DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until an item is due again, by level
 const own = f => type === "find" ? f : type + ":" + f; // every type has its own progress: "n/N1", "name:n/N1"
 const lv = f => LV[own(f)] || 0, due = f => lv(f) > 0 && Date.now() - (SEEN[own(f)] || 0) >= GAP[Math.min(5, lv(f))] * DAY;
@@ -80,6 +86,8 @@ function record(f, right) { // one answer: level, time, daily log. null = right,
 const G = k => L.groups[I[k].g] || {n:"", h:210, s:10};
 const digits = (k, items = I) => String(items[k].a || k).replace(/^(US|IS|I|N|R)[- ]?(?=\d)/i, "");
 const isShield = (l = L) => !!l.shield && (l.ask === "shield" || l.show === "shield"), pic = k => "learn/" + I[k].img, picsOf = k => L.icons && I[k].pics || [I[k].img, ...(I[k].pics || [])], THING = () => L.thing || "sign", REL = () => L.rel || "from", alsoIn = (k, q) => cur === mode && !!L.also?.[k]?.includes(q); // pics: more pictures of the same item, each question shows one of them. With icons:true in the layer img is only the small picture on the map
+const photosOf = k => cur === mode && L.ask === "image" && window.LEARN_PHOTOS?.[mode]?.[k] || [], byPhoto = k => opt.photos && photosOf(k).length > 0; // real photos of the item, see learn/data/<key>-photos.js. The quiz asks with them, with the drawing where there is none
+const credit = (p, link) => `<figcaption>Photo: ${link ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.by)}</a>, <a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : `${esc(p.by)}, ${esc(p.lic)}`}</figcaption>`, shot = (p, alt, link) => `<figure class="shot"><img src="learn/${esc(p.f)}" alt="${esc(alt)}">${credit(p, link)}</figure>`;
 const codeOf = (k, items = I, l = L) => l.ask === "number" && l.show === "abbr" && items[k].a ? items[k].a : l.ask === "number" || l.show === "key" ? k : l.ask === "shield" || l.show === "shield" ? digits(k, items) : items[k].a || ""; // the short text of an item, "" if it has none
 const label = k => L.ask === "number" ? `${codeOf(k)}, ${I[k].n}` : I[k].n; // how the quiz calls an item
 const sameOf = k => L.ask === "image" && cur === mode && L.same?.find(s => s.includes(k))?.filter(q => I[q]) || [k]; // places that share one picture: each of them is a right answer
@@ -151,8 +159,13 @@ let V = {x:0, y:0, s:1}, E = {}, looks = 0; // the view, the path of every item,
 const pane = (svg, view) => ({svg, view, over:svg.querySelector(".over"), pool:new Map(), boxes:[], t:{x:0, y:0, s:1}, w:1, h:1}), main = pane(map, view), lens = pane($("#lens svg"), $("#lens g"));
 for (const p of [main, lens]) { p.gL = el("g", {}, p.over); p.gT = el("g", {}, p.over); }
 let lesson = null; // an open lesson (teach.js): it decides what the map shows and what a click means
-const live = () => !!Q && !Q.over, asking = () => live() || !!lesson?.test, isPure = () => bare && !live(); // focus mode: nothing happens when an area is pointed at, only a search shows its place
-let alt = !!C.altStyle && store.get("alt", false), bare = store.get("bare", false), folded = bare && !url.has("find"), hl = [], marks = null, landPath = null, olds = null; // folded: the side panel is closed in focus mode; olds: borders of the extra set
+const live = () => !!Q && !Q.over, asking = () => live() || !!lesson?.test, isPure = () => bare && !live() && !onRoad(); // focus mode: nothing happens when an area is pointed at, only a search shows its place
+const GEO = window.LEARN_GEO; let street = !!GEO && (url.has("view") ? url.get("view") === "road" : store.get("road", false)), blind = false; // road map like in the game: roads, rivers, cities, borders of states. blind: without the areas, always so in the quiz
+const onRoad = () => street && !roads && !lesson;
+function roadMap(g) { // what is under the areas
+  const add = (d, c) => d && el("path", {d, class:c}, g), all = GEO.roads.map(r => r[1]).join(""); add(B.land, "b-out"); add(Object.values(D.layers[C.layers[0].id].items).map(v => v.d).join(""), "b-in"); add(GEO.lakes, "b-lake"); add(GEO.rivers.map(r => r[1]).join(""), "b-riv"); add(B.lines, "b-prov"); add(all, "b-case"); add(all, "b-road");
+}
+let alt = !!C.altStyle && store.get("borders", true), bare = store.get("bare", false), folded = bare && !url.has("find"), hl = [], marks = null, landPath = null, olds = null; // folded: the side panel is closed in focus mode; olds: borders of the extra set
 
 const size = k => (I[k].b[2] - I[k].b[0]) * (I[k].b[3] - I[k].b[1]);
 function use(l) { // draws the data of a layer or of its extra set
@@ -162,7 +175,7 @@ function use(l) { // draws the data of a layer or of its extra set
   view.textContent = main.gL.textContent = main.gT.textContent = lens.gL.textContent = lens.gT.textContent = ""; main.pool.clear(); lens.pool.clear(); main.sig = lens.sig = lens.drawn = main.top = lens.top = ""; E = {};
   document.body.classList.toggle("roads", roads); document.body.classList.toggle("many", KS.length > 150);
   landPath = B.land ? el("path", {d:B.land, class:"land"}, view) : null; if (roads && B.lines) el("path", {d:B.lines, class:"lines"}, view);
-  const g = el("g", {class:roads ? "net" : "areas"}, view); if (roads) el("path", {d:KS.map(k => I[k].line).join(""), class:"case"}, g);
+  if (GEO && !roads) roadMap(el("g", {class:"base"}, view)); const g = el("g", {class:roads ? "net" : "areas"}, view); if (roads) el("path", {d:KS.map(k => I[k].line).join(""), class:"case"}, g);
   for (const k of [...KS].sort((a, b) => size(b) - size(a))) E[k] = el("path", {d:I[k].d || I[k].line, class:"r", "data-k":k}, g); // small ones on top
   trace(); olds = withExtra && cur === mode && !roads ? el("path", {d:Object.values(D.layers[L.extra.layer].items).map(v => v.d).join(""), class:"olds"}, view) : null;
   if (!roads && B.lines) el("path", {d:B.lines, class:"lines top"}, view); if (C.altStyle && !roads) el("path", {d:outer(), class:"coast"}, view);
@@ -171,8 +184,8 @@ function use(l) { // draws the data of a layer or of its extra set
 const faint = k => !!sel && !live() && cur === mode && !sel.keys.has(k); // map filter: not one of the chosen items
 const dim = k => lesson ? lesson.out(k) : live() && !!(Q.group && I[k].g !== Q.group || Q.narrow && I[k].g !== Q.narrow);
 function restyle() { // colours: full in the study view, neutral in the quiz, because they would give the answer away
-  const q = asking(), right = q && !lesson && Q.reveal ? Q.right : [], asked = q && !lesson && Q.type === "name" && !Q.reveal ? Q.key : null, cls = k => lesson ? lesson.cls(k) : !q ? faint(k) ? " off" : "" : k === asked ? " asked" : right.includes(k) ? " target" : Q.wrong === k ? " bad" : Q.flash === k ? " good" : opt.keep && Q.solved.has(full(k)) ? " done" : dim(k) ? " dim" : ""; looks++;
-  for (const k of KS) { E[k].setAttribute("class", "r" + cls(k) + (q && !roads && hov === k ? " hot" : "")); const c = lesson ? lesson.tint(k) : q || faint(k) ? "" : tint(k); E[k].style[roads ? "stroke" : "fill"] = c; if (!roads) E[k].style.stroke = alt ? c : ""; }
+  const q = asking(), right = q && !lesson && Q.reveal ? Q.right : [], asked = q && !lesson && Q.type === "name" && !Q.reveal ? Q.key : null, cls = k => lesson ? lesson.cls(k) : !q ? faint(k) ? " off" : "" : k === asked ? " asked" : right.includes(k) ? " target" : Q.wrong === k ? " bad" : Q.flash === k ? " good" : opt.keep && Q.solved.has(full(k)) ? " done" : dim(k) && !onRoad() ? " dim" : ""; looks++; styles();
+  for (const k of KS) { E[k].setAttribute("class", "r" + cls(k) + (q && !roads && !onRoad() && hov === k ? " hot" : "")); const c = lesson ? lesson.tint(k) : q || faint(k) ? "" : tint(k); E[k].style[roads ? "stroke" : "fill"] = c; if (!roads) E[k].style.stroke = edged() ? c : ""; }
   paintFilter(); marks.textContent = ""; if (q && roads) for (const [k, c] of lesson ? lesson.marks : [[Q.flash, "good"], [Q.wrong, "bad"], ...right.map(k => [k, "target"]), [asked, "asked"]]) if (k && I[k]) { el("path", {d:I[k].line, class:"edge"}, marks); el("path", {d:I[k].line, class:"mark " + c}, marks); }
 }
 function outline(k) { // a strong outline, the others keep their colours
@@ -238,9 +251,22 @@ const cityBox = (x, y, t, f, [dx, dy, a]) => { const w = wide(t, f, 600), l = x 
 const SIDES = [[8, 4, "start"], [-8, 4, "end"], [0, 18, "middle"], [0, -10, "middle"], [8, 16, "start"], [-8, 16, "end"], [8, -8, "start"], [-8, -8, "end"]];
 function cityAt(P, x, y, t, list, f = 12) { for (const q of SIDES) { const b = cityBox(x, y, t, f, q); if (free(P, b, list)) return {html:`<circle class="dot" r="3.200"/><text class="town" x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="${f}">${esc(t)}</text>`, box:b}; } return null; }
 const CITIES = (B.cities || []).slice().sort((a, b) => (b[3] || 0) - (a[3] || 0));
+const tells = t => L.ask === "name" && KS.some(k => fold(I[k].n).includes(fold(t)) || fold(t).includes(fold(I[k].n))); // this name would give an answer away
+const withCities = () => CITIES.length > 0 && type !== "towns" && !onRoad(), withStates = () => !!B.states && L.ask === "number" && !onRoad(); // quiz options that fit this layer
+function stateNames(P) { // full name, the short one where it is tight. Cities stay where they are, the names move aside
+  const {x:X, y:Y, s} = P.t, f = narrow() ? 10 : 11.5; for (const [n, x, y, r, a] of B.states) { const px = r * s; if (px < 5) continue;
+    let done = false; for (const t of [n, a]) { const W = wide(t, f) * 1.12, two = t === n && t.includes(" ") && W > px * 2.1; if (done || !two && W / 2 > px * 1.5 + (t === a ? 6 : 0)) continue; const m = t.indexOf(" ", t.split(" ").length > 2 ? t.indexOf(" ") + 1 : 0), ls = two ? [t.slice(0, m), t.slice(m + 1)] : [t], w = Math.max(...ls.map(l => wide(l, f) * 1.12)) / 2 + 2, h = ls.length * f * .6; if (w > px * 1.7 + 6) continue;
+      for (const [u, v] of [[0, 0], [0, .35], [0, -.35], [.3, 0], [-.3, 0], [0, .7], [0, -.7], [.5, .4], [-.5, .4], [.5, -.4], [-.5, -.4]]) { const cx = x * s + X + u * px, cy = y * s + Y + v * px, b = [cx - w, cy - h, cx + w, cy + h]; if (free(P, b)) { put(P, "q" + n, textHTML(ls, f, "lab st"), cx, cy, b); done = true; break; } } } }
+}
+let numbers = null;
+function roadNumbers(P) { // one number per road, the long roads first
+  const {x:X, y:Y, s} = P.t; let n = 0; numbers ||= GEO.roads.map(([t, d]) => [t, d.match(/[\d.-]+,[\d.-]+/g).map(q => q.split(",").map(Number))]);
+  for (const [t, v] of numbers) for (let i = 1; i < 14 && n < (narrow() ? 7 : 16); i++) { const p = v[v.length * i * 5 / 14 % v.length | 0], x = p[0] * s + X, y = p[1] * s + Y, w = wide(t, 10.5) + 9, b = [x - w / 2 - 6, y - 14, x + w / 2 + 6, y + 14]; if (!free(P, b)) continue; put(P, "h" + t, `<rect class="b-sh" x="${-w / 2}" y="-7.500" width="${w}" height="15" rx="3.500"/><text class="b-shn" font-size="10.500">${esc(t)}</text>`, x, y, b); n++; break; }
+}
 function layout(P) { // everything that stays while the mouse moves. Order = importance
   const q = asking(), {x:X, y:Y, s} = P.t, z = P.z = zoomed(), here = (x, y) => x > 0 && y > 0 && x < P.w && y < P.h;
   const list = P === lens ? ORD.filter(k => k !== P.k || q) : ORD, open = lesson ? list.filter(k => lesson.labels.has(k)) : !q ? list : list.filter(k => opt.keep && Q.solved.has(full(k)) || Q.flash === k || Q.reveal && (Q.right.includes(k) || Q.wrong === k)); P.used = new Set(); P.boxes = []; P.beside = [];
+  const map2 = onRoad() && P === main; if (map2 && blind && !q) open.length = 0; view.classList.toggle("wide", V.s / fitted().s < 1.7);
   const seen = [], add = (t, x, y) => { const a = x * s + X, b = y * s + Y; if (!here(a, b) || seen.some(c => c[0] === t || Math.hypot(c[1] - a, c[2] - b) < 84)) return; const c = cityAt(P, a, b, t); if (c) { seen.push([t, a, b]); put(P, "c" + t, c.html, a, b, c.box); } };
   if (roads && P === main && !q && !bare && !filt) for (const [t, x, y] of CITIES.slice(0, narrow() ? 14 : 22)) if (seen.length < (narrow() ? 5 : 9)) add(t, x, y); // roads need places: the biggest cities come before the shields
   const towns = q && !lesson && Q.type === "towns" ? stops(Q.key) : []; if (towns.length && Q.reveal && P === main) { // the towns of the question, after the answer: they come before the shield, a short road would hide them
@@ -249,9 +275,15 @@ function layout(P) { // everything that stays while the mouse moves. Order = imp
   }
   if (lesson && P === main) for (const n of lesson.names) { const x = n.at[0] * s + X, y = n.at[1] * s + Y; for (const f of narrow() ? [12.5, 11] : [15, 13, 11.5]) for (const w of inTwo(n.n)) for (const d of [0, -1, 1]) { const m = Math.max(...w.map(t => wide(t, f))) / 2 + 3, h = w.length * f * .56 + 1, c = y + d * f * 1.6, b = [x - m, c - h, x + m, c + h]; if (!P.used.has("z" + n.id) && free(P, b)) put(P, "z" + n.id, textHTML(w, f, "lab on"), x, c, b); } } // names of whole parts
   if (filt && !q) labelFilter(P); else for (const off of sel && !q ? [false, true] : [false]) { const ks = sel && !q ? open.filter(k => faint(k) === off) : open; P.faint = off; if (roads) labelRoads(P, ks); else for (const k of ks) labelItem(P, k); if ((sel || lesson) && !q && !off && !roads && L.show === "image" && P === main) labelBeside(P, ks); } P.faint = false; // the chosen ones of the map filter come first
+  if (map2) { // the names of a real map: big cities first, more of them when zoomed in
+    for (const [t, x, y] of CITIES.slice(0, (narrow() ? 14 : 26) * Math.max(1, z) ** 1.8 | 0)) add(t, x, y); if (B.states) stateNames(P); if (z > 1.6) roadNumbers(P);
+  } else if (q && !lesson && P === main) { // quiz options: something to go by
+    if (opt.cities && withCities()) for (const [t, x, y] of CITIES.slice(0, (narrow() ? 14 : 30) * Math.max(1, z) ** 1.8 | 0)) if (!tells(t)) add(t, x, y);
+    if (opt.states && withStates()) stateNames(P);
+  }
   if (q && opt.names && L.ask === "image") for (const k of ORD) if (P === main || !open.includes(k)) nameItem(P, k);
   if (olds && !q && !bare) for (const [k, v] of Object.entries(D.layers[L.extra.layer].items)) { const [x, y, r] = v.l[0], px = r * s, w = wide(v.n, 10.5, 600), a = x * s + X, b = y * s + Y; if (v.skip || px < 9 || w / 2 > px * 1.5) continue; for (const d of [0, .55, -.55]) { const c = b + d * px, box = [a - w / 2 - 2, c - 6, a + w / 2 + 2, c + 6]; if (free(P, box)) { put(P, "o" + k, textHTML([v.n], 10.5, "lab was"), a, c, box); break; } } }
-  if (P === main && !q && !bare && z > 1.5) { // cities: more of them when zoomed in, never two close together
+  if (P === main && !q && !bare && !map2 && z > 1.5) { // cities: more of them when zoomed in, never two close together
     for (const [t, x, y] of CITIES.slice(0, 14 * z ** 1.8 | 0)) add(t, x, y);
     if (!roads) for (const k of ORD) { const v = I[k], c = v.city; if (c && v.l[0][2] * s > 34 && !(L.show === "name" && c[0] === v.n)) add(c[0], c[1], c[2]); }
   }
@@ -350,12 +382,12 @@ function paint() {
 }
 
 /* ---- zoom window: beside a tiny area that is pointed at or open, or that has to be clicked in the quiz. It never covers the area ---- */
-function placeLens() { lens.on = !roads && openLens(); $("#lens").hidden = !lens.on; if (!lens.on) lens.key = ""; }
+function placeLens() { lens.on = !roads && !onRoad() && openLens(); $("#lens").hidden = !lens.on; if (!lens.on) lens.key = ""; }
 function openLens() {
   const box = $("#lens"), ask = live() && Q.reveal && Q.type !== "name", k = lens.k = ask ? Q.key : !live() && !bare && shown; box.classList.toggle("ask", !!ask); if (!k) return false;
   const st = map.getBoundingClientRect(), o0 = $("#stage").getBoundingClientRect(), q = core(k), a = [q[0] * V.s + V.x, q[1] * V.s + V.y, q[2] * V.s + V.x, q[3] * V.s + V.y], W = st.width, H = st.height;
   if (a[2] < 0 || a[3] < 0 || a[0] > W || a[1] > H || Math.max(a[2] - a[0], a[3] - a[1]) > (ask ? 90 : 54) || ask && !Q.right.every(small)) return false; // out of view, or big enough already
-  const things = $$("#hud:not([hidden]),#zoom button,#style .tile,#unfold:not([hidden])").map(e => { const b = e.getBoundingClientRect(); return [b.left - st.left, b.top - st.top, b.right - st.left, b.bottom - st.top]; });
+  const things = $$("#hud:not([hidden]),#zoom button,#vMap,#unfold:not([hidden])").map(e => { const b = e.getBoundingClientRect(); return [b.left - st.left, b.top - st.top, b.right - st.left, b.bottom - st.top]; });
   if (ask) for (const n of [Q.wrong, ...Q.right]) if (n && n !== k) { const [x, y] = I[n].l[0], u = x * V.s + V.x, v = y * V.s + V.y; things.push([u - 26, v - 26, u + 26, v + 26]); } // what was clicked stays visible
   const key = [full(k), ask, V.x, V.y, V.s, W, H].join(); if (key === lens.key && !(ask && things.some(t => hits(t, lens.at)))) return fillLens(); // it must not jump away from the mouse
   const r = ask ? [a[0] - 34, a[1] - 34, a[2] + 34, a[3] + 34] : a, bw = (q[2] - q[0]) * 1.9, bh = (q[3] - q[1]) * 1.9, ar = clamp(.8, bw / bh, 1.4), vw = Math.max(bw, bh * ar, 24 / V.s), g = 16, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
@@ -396,9 +428,9 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
 }
 function whole() {
   const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h].join(); if (key === room.key) return room.v;
-  const st = map.getBoundingClientRect(), things = () => $$("#zoom button,#style .tile").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]);
-  const beside = () => place([pad, pad, w - pad, h - pad], things()), pile = v => document.body.classList.toggle("pile", v); let v;
-  pile(false); v = beside(); if (!narrow() && C.altStyle) { pile(true); const q = beside(); if (q.s > v.s * 1.03) v = q; else pile(false); } // two tiles stand on top of each other if that leaves more room
+  const st = map.getBoundingClientRect(), things = () => $$("#zoom button,#vMap").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]);
+  const beside = () => place([pad, pad, w - pad, h - pad], things()); let v;
+  v = beside();
   room = {key, v:{s:v.s, x:v.x, y:v.y}}; return room.v;
 }
 function fitted(b) { // the view that shows box b in the free part of the map. Without a box: the whole country
@@ -470,7 +502,7 @@ let hov = null, moved = null;
 function point(k) { // the pointer is over another item
   if (lesson) return lesson.over(k || null, true);
   if (filt && !live()) return overMatch(isPure() ? null : k || null); if (live() && Q.type === "name") k = null; if (k === hov) return; const old = hov; hov = k || null; map.classList.toggle("hand", !!k && !isPure());
-  if (live()) { if (!roads) { E[old]?.classList.remove("hot"); if (k && !dim(k)) E[k].classList.add("hot"); } frame(); } else if (!pinned && !isPure()) show(hov);
+  if (live()) { if (!roads) { E[old]?.classList.remove("hot"); if (k && !dim(k) && !onRoad()) E[k].classList.add("hot"); } frame(); } else if (!pinned && !isPure()) show(hov);
 }
 map.addEventListener("pointermove", e => { if (e.pointerType === "touch" || ptr.size) return; if (!moved) requestAnimationFrame(() => { const m = moved; moved = null; if (m && !ptr.size && (roads || m.target.isConnected)) point(under(m) || null); }); moved = {clientX:e.clientX, clientY:e.clientY, target:e.target, pointerType:e.pointerType}; });
 map.addEventListener("pointerleave", () => { moved = null; point(null); });
@@ -499,12 +531,12 @@ function show(k) {
   if (!k) {
     if (!live() && cur !== mode) use(mode); // back from the extra set
     if (filt && !live()) { details(true); box.innerHTML = listHTML(); return; }
-    box.innerHTML = isPure() ? `<h2>Focus mode</h2><p>Only the ${esc(L.unit[1])} and their labels. No cities, no other names, and nothing lights up.</p><p>Look at the map and try to remember what is where. Then test yourself with <b>Start learning</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#bare").focus(); }; return;
+    box.innerHTML = isPure() ? `<h2>Focus mode</h2><p>Only the ${esc(L.unit[1])} and their labels. No cities, no other names, and nothing lights up.</p><p>Look at the map and try to remember what is where. Then test yourself with <b>Start learning</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
   }
   hideTip(); const v = I[k], g = G(k), t = codeOf(k), hint = hintOf(k), many = Object.keys(L.groups).length > 1, n = ofGroup(v.g).length;
   const rows = [...(v.city && v.city[0] !== v.n ? [[cityWord(), v.city[0]]] : []), ...(v.from && v.to ? [["From", v.from], ...(v.via?.length ? [["Via", v.via.join(", ")]] : []), ["To", v.to]] : []), ...(v.more || [])], image = v.img && (L.ask === "image" || L.show === "image");
   box.innerHTML = `<div id="code">${isShield() ? shieldIcon(L.shield, t, 58) : t ? `<span style="background:${paper(k)}${inkOn(k) && ";color:" + inkOn(k)}">${esc(t)}</span>` : ""}<strong>${esc(v.n)}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
-    ${cur !== mode ? `<p class="soft where">${esc(Cap(L.extra.tag))}</p>` : ""}${image ? `<div class="pic${v.pics ? " many" : ""}">${picsOf(k).map(u => `<img src="learn/${esc(u)}" alt="${esc(Cap(THING()))}: ${esc(v.n)}">`).join("")}</div>` : ""}${sameNote(k) ? `<p class="soft">${sameNote(k)}</p>` : ""}
+    ${cur !== mode ? `<p class="soft where">${esc(Cap(L.extra.tag))}</p>` : ""}${image ? `<div class="pic${v.pics || photosOf(k).length ? " many" : ""}">${photosOf(k).map(p => shot(p, `Photo of a ${THING()}: ${v.n}`, true)).join("")}${picsOf(k).map(u => `<img src="learn/${esc(u)}" alt="${esc(Cap(THING()))}: ${esc(v.n)}">`).join("")}</div>` : ""}${sameNote(k) ? `<p class="soft">${sameNote(k)}</p>` : ""}
     ${rows.length ? `<table>${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>` : ""}
     ${hint ? `<p class="hook">${esc(hint)}</p>` : ""}
     ${many && n > 1 ? `<button class="btn main" id="drill">Practise ${esc(g.n)} (${n})</button>` : ""}
@@ -614,11 +646,16 @@ function showPicks() { // the answer buttons
   const box = $("#picks"), had = box.contains(document.activeElement); box.innerHTML = Q.options.map((k, i) => `<button data-p="${esc(k)}"><i>${i + 1}</i>${face(k)}</button>`).join(""); if (had) box.firstChild.focus();
 }
 const markPicks = () => { for (const b of $$("#picks [data-p]")) b.className = Q.reveal ? Q.right.includes(b.dataset.p) ? "right" : b.dataset.p === Q.wrong ? "wrong" : "" : ""; };
-const lastPic = {};
-function anyPic(k) { const a = picsOf(k), b = a.filter(u => u !== lastPic[k]); return lastPic[k] = (b.length ? b : a)[rnd(0, (b.length || 1) - 1)]; } // another one than last time
+const lastPic = {}, another = (k, a) => { const b = a.filter(u => u !== lastPic[k]); return lastPic[k] = (b.length ? b : a)[rnd(0, (b.length || 1) - 1)]; }; // another one than last time
+const photoBox = () => opt.photos && KS.some(byPhoto) ? " photos" : ""; // keeps the box as high as a photo
+const anyPic = k => another(k, picsOf(k));
+function compare(k) { // after a miss: the drawing beside the photo, it shows the part that decides
+  const e = $("#num"); if (e.querySelector(".shot") && !e.classList.contains("both")) { e.classList.add("both"); e.insertAdjacentHTML("beforeend", `<img src="${esc(pic(k))}" alt="Drawing of this ${esc(THING())}">`); }
+}
 function question(k, turned) { // what is shown. It never contains the name, unless the name is the question. With two kinds of items a tag says which one is meant
   const tag = withExtra ? `<em class="tag${cur === mode ? "" : " old"}${turned ? " turned" : ""}">${esc(cur === mode ? L.extra.own : L.extra.tag)}</em>` : "";
   if (Q?.type === "name") return `<span>Which ${esc(units()[0])} is this?</span>${tag}`; if (Q?.type === "towns") return `<span>${stops(k).map(t => `<span class="stop">${esc(t)}</span>`).join(" – ")}</span>${tag}`;
+  if (L.ask === "image" && byPhoto(k)) return shot(another(k, photosOf(k)), Cap(THING())) + tag;
   if (L.ask === "image") return `<img src="learn/${esc(anyPic(k))}" alt="${esc(Cap(THING()))}">${tag}`; if (L.ask === "shield") return shieldIcon(L.shield, digits(k), narrow() ? 66 : 96) + tag;
   if (L.ask === "number") { const f = C.formats(k, rnd); const t = codeOf(k), front = t !== k && t.endsWith(k) ? t.slice(0, -k.length) : "", s = f[rnd(0, f.length - 1)], full = front && s.includes(front + "{}"); return `<span>${esc(s).replace(full ? front + "{}" : "{}", `<mark>${esc(full ? t : k)}</mark>`)}</span>${tag}`; } return `<span>${esc(I[k].n)}</span>${tag}`;
 }
@@ -639,9 +676,9 @@ function begin(only) {
   const text = set === "all" ? allText() : $("#set").selectedOptions[0].textContent; Q = {type, set:only ? "retry" : set, label:only ? `${keys.length} missed` : text, group:!only && L.groups[set] ? set : null, keys, queue:inRuns(keys), solved:new Set(), missed:new Set(), asked:0, good:0, streak:0, right:[], t0:performance.now()}; // solved, missed, queue: full ids; key, right, wrong: keys on the map
   document.body.classList.add("quiz"); $("#info").innerHTML = ""; hideTip(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#lookup").hidden = true; const h = $("#hud"); h.hidden = false; seat(); $("#panel").scrollTop = 0;
   h.innerHTML = `<div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
-    <div id="num" class="${type === "find" ? L.ask : type}"></div>${type === "name" ? `<div id="picks" role="group" aria-label="Answers"></div>` : ""}<div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div><p id="msg" aria-live="polite"></p>`;
+    <div id="num" class="${type === "find" ? L.ask + photoBox() : type}"></div>${type === "name" ? `<div id="picks" role="group" aria-label="Answers"></div>` : ""}<div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div><p id="msg" aria-live="polite"></p>`;
   if (type === "name") $("#picks").onclick = e => { const b = e.target.closest("[data-p]"); if (b && live() && !twice(e)) answer(b.dataset.p); };
-  $("#hint").onclick = hint; $("#skip").onclick = () => answer(null); tick = setInterval(() => { $("#clock").textContent = fmt(performance.now() - Q.t0); }, 200); ask(); steady(); Q.begun = true; foldSide();
+  $("#hint").onclick = hint; $("#skip").onclick = () => answer(null); tick = setInterval(() => { $("#clock").textContent = fmt(performance.now() - Q.t0); }, 200); ask(); steady(); Q.begun = true; foldSide(); if (opt.photos) for (const f of keys) for (const p of kindOf(f) === mode ? photosOf(keyOf(f)) : []) new Image().src = "learn/" + p.f;
   if (narrow()) { const used = $("header").offsetHeight + h.offsetHeight; document.body.style.setProperty("--used", used + "px"); if (used + 300 > innerHeight) toMapTop(); else scrollTo(0, 0); } fit(home()); // phones: question and whole map on one screen
 }
 function next() { // not the same again, and not two places with the same picture one after the other
@@ -653,7 +690,7 @@ function later(f) { // a missed one comes back a few questions later, inside a r
 }
 function ask(done) {
   if (!Q.queue.length) return finish(); const first = !Q.f; Q.f = next(); const kind = kindOf(Q.f), turned = kind !== cur && !first; Q.key = keyOf(Q.f); Q.reveal = Q.hinted = false; Q.wrong = Q.narrow = null; if (kind !== cur) { Q.flash = null; use(kind); } Q.right = Q.type === "name" ? [Q.key] : sameOf(Q.key); Q.hints = hintsFor(Q.key); if (Q.type === "name") { Q.options = options(Q.key); showPicks(); if (Q.begun) fit(home()); }
-  $("#num").innerHTML = question(Q.key, turned); $("#msg").className = ""; $("#msg").innerHTML = done ? `<span class="yes">✓ ${done}</span>${turned ? `<br>The map shows the <b>${esc(cur === mode ? `${L.unit[1]} ${L.extra.own}` : L.extra.unit[1])}</b> now.` : ""}` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame();
+  $("#num").classList.remove("both"); $("#num").innerHTML = question(Q.key, turned); $("#msg").className = ""; $("#msg").innerHTML = done ? `<span class="yes">✓ ${done}</span>${turned ? `<br>The map shows the <b>${esc(cur === mode ? `${L.unit[1]} ${L.extra.own}` : L.extra.unit[1])}</b> now.` : ""}` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame();
 }
 function goOn(k) { // right: the next question is there at once, the place stays green for a moment
   const note = sameNote(k); Q.at = performance.now(); Q.flash = k; ask(`<b>${esc(label(k))}</b>${note ? `. <span class="small soft">${note}</span>` : ""}`); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700);
@@ -680,14 +717,14 @@ function answerTo(k) {
   Q.reveal = true; Q.streak = 0; Q.wrong = k; Q.missed.add(Q.f); record(Q.f, false); later(Q.f); $("#hint").disabled = $("#skip").disabled = true;
   const n = `<b>${esc(L.ask === "number" ? `${codeOf(Q.key)} is ${I[Q.key].n}` : I[Q.key].n)}</b>`, tip = hintOf(Q.key), s = Q.right.length > 1;
   $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${Q.type === "name" ? `This is <b>${esc(label(Q.key))}</b>${k ? `, not ${esc(label(k))} (red)` : ""}. Click the right answer to go on.` : k ? `That was ${esc(label(k))}. ` : ""}${Q.type === "name" ? "" : L.ask === "image" ? `This ${THING()} is ${REL()} ${s ? `<b>${esc(andList(Q.right.map(q => I[q].n)))}</b>` : n}, marked in yellow. Click ${s ? "one of them" : "it"} to go on.` : `${n}${L.ask === "number" ? "," : " is"} marked in yellow. Click it to go on.`}${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`;
-  score(); restyle(); reach(Q.key);
+  compare(Q.key); score(); restyle(); reach(Q.key);
 }
 function finish() {
-  clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], key = own(mode + "." + Q.set) + (withExtra ? "+" + L.extra.layer : ""), fixed = !["retry", "due"].includes(Q.set), old = BEST[key], rec = fixed && (!old || ms < old); if (rec) { BEST[key] = Math.round(ms); store.set("best", BEST); }
+  clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], key = own(mode + "." + Q.set) + (withExtra ? "+" + L.extra.layer : "") + (onRoad() ? ".road" : ""), fixed = !["retry", "due"].includes(Q.set), old = BEST[key], rec = fixed && (!old || ms < old); if (rec) { BEST[key] = Math.round(ms); store.set("best", BEST); }
   const fin = Q.set === "due", kinds = withExtra && Q.set !== "all"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? $("#set").value : fin ? "all" : Q.set);
   const name = f => { const k = keyOf(f), v = itemOf(f), t = isShield() ? shieldIcon(L.shield, codeOf(k), 26) : L.ask === "image" ? `<img src="learn/${esc(v.img)}" alt="">${esc(v.a || v.n)}` : L.ask === "number" ? `<span class="code">${esc(codeOf(k))}</span>` : esc(v.n); return t + (kindOf(f) === mode ? "" : ` <small>${esc(L.extra.tag)}</small>`); };
   // a result is often shared as a picture: it says which quiz it was
-  $("#hud").innerHTML = `<div class="which"><b>${esc(C.title.replace(/^Learnable /, ""))}</b>${C.layers.length > 1 ? `<span>${esc(L.label)}</span>` : ""}${typesOf(L).length > 1 ? `<span>${TYPES[Q.type]}</span>` : ""}<span>${esc(Q.label)}</span>${kinds ? `<span>with ${esc(L.extra.unit[1])}</span>` : ""}</div><strong style="font-size:18px">${miss.length ? "Round finished" : "Perfect round"}</strong>
+  $("#hud").innerHTML = `<div class="which"><b>${esc(C.title.replace(/^Learnable /, ""))}</b>${C.layers.length > 1 ? `<span>${esc(L.label)}</span>` : ""}${typesOf(L).length > 1 ? `<span>${TYPES[Q.type]}</span>` : ""}<span>${esc(Q.label)}</span>${kinds ? `<span>with ${esc(L.extra.unit[1])}</span>` : ""}${onRoad() ? "<span>Road map</span>" : ""}</div><strong style="font-size:18px">${miss.length ? "Round finished" : "Perfect round"}</strong>
     <div class="stats"><div><b>${fmt(ms)}</b>time</div><div><b>${Math.round(Q.good / Q.asked * 100)}%</b>correct</div><div><b>${miss.length}</b>missed</div></div>
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(f => `<button class="btn" data-m="${f}">${name(f)}</button>`).join("")}</div>` : ""}
@@ -704,21 +741,22 @@ const tall = () => document.body.style.setProperty("--tall", ((VIEW[3] - VIEW[1]
 let wanted = url.get("type") || store.get("type", "find"); // the type that was picked last. A layer without it uses its first one
 function setLayer(m) {
   if (m === mode) return; const on = live(); if (Q) stop(); mode = m; store.set("mode", m); L = C.layers.find(l => l.id === m); VIEW = D.layers[m].fit || D.fit; tall(); withExtra = !!L.extra && store.get("extra." + m, false); shown = pinned = null; type = wanted; showTypes(); use(m); choosable();
-  $$("[data-layer]").forEach(b => b.setAttribute("aria-pressed", b.dataset.layer === m)); $("#ph").textContent = Cap(L.unit[1]); $("#cnote").textContent = `${Cap(an(L.unit[0]))} counts as learned after 3 correct answers.${typesOf(L).length > 1 ? " Each type of quiz has its own progress." : ""}`; $("#markrow").hidden = L.ask !== "number"; $("#namesrow").hidden = L.ask !== "image"; $("#namesrow span").textContent = `Show ${L.unit[0]} names on the map`; $("#extrarow").hidden = !L.extra; if (L.extra) { $("#extrarow span").textContent = L.extra.option; $("#oExtra").checked = withExtra; }
-  $("#bare").title = `Only the ${L.unit[1]} and their labels (F)`; $("#tip").textContent = matchMedia("(hover:hover)").matches ? `Point at ${an(L.unit[0])} to see more. Click to keep it open.` : `Tap ${an(L.unit[0])} to see more.`;
+  $$("[data-layer]").forEach(b => b.setAttribute("aria-pressed", b.dataset.layer === m)); $("#ph").textContent = Cap(L.unit[1]); $("#cnote").textContent = `${Cap(an(L.unit[0]))} counts as learned after 3 correct answers.${typesOf(L).length > 1 ? " Each type of quiz has its own progress." : ""}`; $("#markrow").hidden = L.ask !== "number"; $("#namesrow").hidden = L.ask !== "image"; helpers(); { const a = idsOf(m).map(keyOf), n = a.filter(k => window.LEARN_PHOTOS?.[m]?.[k]).length; $("#photorow").hidden = !n; $("#photorow span").textContent = `Ask with real photos${n < a.length ? ` (${n} of ${a.length} ${L.unit[1]} have one)` : ""}`; } $("#namesrow span").textContent = `Show ${L.unit[0]} names on the map`; $("#extrarow").hidden = !L.extra; if (L.extra) { $("#extrarow span").textContent = L.extra.option; $("#oExtra").checked = withExtra; }
+  $("#barerow").title = `Only the ${L.unit[1]} and their labels (F)`; $("#tip").textContent = matchMedia("(hover:hover)").matches ? `Point at ${an(L.unit[0])} to see more. Click to keep it open.` : `Tap ${an(L.unit[0])} to see more.`;
   loadPictures(); scale(); fillSets(); show(null); progress(); if (on) begin();
 }
 $$("[data-layer]").forEach(b => b.onclick = () => { if (!live()) clearFind(); setLayer(b.dataset.layer); });
 function showTypes() { // the choice is only there if the layer has more than one type
-  const t = typesOf(L); if (!t.includes(type)) type = t[0] || "find"; $("#types").hidden = $("#typerow").hidden = t.length < 2; if (t.length < 2) return;
+  const t = typesOf(L); if (!t.includes(type)) type = t[0] || "find"; helpers(); $("#types").hidden = $("#typerow").hidden = t.length < 2; if (t.length < 2) return;
   $("#types").innerHTML = t.map(q => `<button data-type="${q}" aria-pressed="${q === type}">${TYPES[q]}</button>`).join(""); $("#type").innerHTML = t.map(q => `<option value="${q}">${TYPES[q]}</option>`).join(""); $("#type").value = type;
 }
+function helpers() { $("#cityrow").hidden = !withCities(); $("#staterow").hidden = !withStates(); document.body.classList.toggle("states", opt.states && withStates()); } // the options that show names
 function setType(t) { if (t === type || !typesOf(L).includes(t)) return; const on = live(), set = $("#set").value; if (Q) stop(); type = wanted = t; store.set("type", t); showTypes(); fillSets(set); progress(); if (on) begin(); }
 $("#types").onclick = e => { const b = e.target.closest("[data-type]"); if (!b) return; setType(b.dataset.type); $(`#types [data-type=${type}]`).focus(); };
 $("#type").onchange = e => setType(e.target.value);
 $("#oExtra").onchange = e => { withExtra = e.target.checked; store.set("extra." + mode, withExtra); const on = live(), set = $("#set").value; fillSets(set); progress(); if (on) begin(); else { use(mode); shown = null; pin(null); } };
 function setBare(v, open) { // focus mode: the map alone. The side panel closes with it and can be opened again at the edge of the map
-  bare = v; folded = v && !open && !Q; store.set("bare", v); $("#bare").classList.toggle("on", v); $("#bare").setAttribute("aria-pressed", v); if (v) hideTip(); if (!live() && !(open && shown)) { clearFind(); hov = pinned = null; show(null); } foldSide(); frame();
+  bare = v; folded = v && !open && !Q; store.set("bare", v); $("#bare").checked = v; if (v) hideTip(); if (!live() && !(open && shown)) { clearFind(); hov = pinned = null; show(null); } foldSide(); if (C.altStyle && L) restyle(); frame();
 }
 function foldSide() {
   const f = isPure() && folded, u = $("#unfold"); u.hidden = !isPure(); u.setAttribute("aria-expanded", !f); u.setAttribute("aria-label", u.title = f ? "Show side panel" : "Hide side panel"); if ($("#panel").hidden === f) return;
@@ -726,18 +764,29 @@ function foldSide() {
 }
 $("#unfold").onclick = () => { folded = !folded; if (folded && pinned) { clearFind(); pin(null); } foldSide(); };
 $("#bare").onclick = () => setBare(!bare);
-function setAlt(v) { alt = v; store.set("alt", v); $("#alt").classList.toggle("on", v); $("#alt").setAttribute("aria-pressed", v); document.body.classList.toggle("alt", v); if (L) { restyle(); frame(); } } // alternative style: only the real borders are drawn, the areas are told apart by colour
+const edged = () => alt && !onRoad() && !isPure(); // focus mode is about the areas alone
+function styles() { // which map, and which tiles belong to it
+  const r = onRoad(); document.body.classList.toggle("road", r); document.body.classList.toggle("blind", r && (live() || blind)); document.body.classList.toggle("alt", edged()); $("#barerow").hidden = r || live(); if (!GEO) return;
+  $("#vMap").hidden = roads; $("#vMap span").textContent = street ? "Code map" : "Road map"; if ($("#alt")) $("#altrow").hidden = r; $("#blindrow").hidden = !r || live(); $("#blind").checked = !blind;
+}
+function setRoad(v) { street = v; store.set("road", v); hl.d = null; helpers(); setBare(bare, !folded); restyle(); if (!live() && !shown) { shown = undefined; show(null); } lens.key = ""; refit(); frame(); }
+if (GEO) {
+  $("#vMap").onclick = () => setRoad(!street); $("#blind").onclick = () => { blind = !blind; restyle(); frame(); };
+  const [x, y, x1, y1] = D.fit, vb = [x + (x1 - x) * .3, y + (y1 - y) * .3, (x1 - x) * .5, (y1 - y) * .5].join(" "), a = $(".t-code"), r = $(".t-road"), l = C.layers[0]; a.setAttribute("viewBox", vb); r.setAttribute("viewBox", vb); // small pictures of both maps
+  for (const v of Object.values(D.layers[l.id].items)) el("path", {d:v.d, fill:`hsl(${l.groups[v.g].h} ${l.groups[v.g].s}% 70%)`}, a); roadMap(el("g", {class:"base"}, r));
+}
+function setAlt(v) { alt = v; store.set("borders", v); $("#alt").checked = v; if (L) { restyle(); frame(); } } // only the real borders are drawn, the areas are told apart by colour
 if (C.altStyle) { $("#alt").onclick = () => setAlt(!alt); setAlt(alt); }
 function scale() { // legend of the shades
   const n = Math.max(...KS.map(k => codeOf(k).length)); $("#scale").hidden = L.shade !== "digit"; $("#scale").innerHTML = `<span>${L.shadeLabel || ["1st", "2nd", "3rd"][n - 1] + " digit"}</span>` + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${byDigit(d).toFixed(1)}%)${byDigit(d) > 57 ? "" : ";color:#fff"}">${d}</i>`).join("");
 }
 dark.addEventListener("change", () => { scale(); restyle(); hl.d = null; lens.key = ""; frame(); });
 document.body.classList.toggle("nomark", !opt.mark);
-for (const [b, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oNames", "names"]]) { $("#" + b).checked = opt[k]; $("#" + b).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); document.body.classList.toggle("nomark", !opt.mark); restyle(); frame(); }; }
+for (const [b, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oNames", "names"], ["oPhotos", "photos"], ["oCities", "cities"], ["oStates", "states"]]) { $("#" + b).checked = opt[k]; $("#" + b).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); document.body.classList.toggle("nomark", !opt.mark); helpers(); restyle(); frame(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.id === "find" || e.target.tagName === "SELECT") return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k);
   if (live() && Q.type === "name" && Q.options[k - 1]) { if (!e.repeat) answer(Q.options[k - 1]); return; }
-  if (k === "escape") { if (Q && !(Q.over && pinned)) stop(); else if (pinned) { clearFind(); back(); } else if (filt) noFilter(); else if (sel) select(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "f") setBare(!bare); else if (k === "a" && C.altStyle) setAlt(!alt); else if (k === "0") fit(); else if (!Q && C.layers.length > 1 && C.layers[k - 1]) setLayer(C.layers[k - 1].id);
+  if (k === "escape") { if (Q && !(Q.over && pinned)) stop(); else if (pinned) { clearFind(); back(); } else if (filt) noFilter(); else if (sel) select(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "f" && !onRoad()) setBare(!bare); else if (k === "a" && C.altStyle && !onRoad()) setAlt(!alt); else if (k === "r" && GEO) setRoad(!street); else if (k === "0") fit(); else if (!Q && C.layers.length > 1 && C.layers[k - 1]) setLayer(C.layers[k - 1].id);
 });
 setLayer([url.get("mode"), store.get("mode", ""), C.layers[0].id].find(m => C.layers.some(l => l.id === m))); if (!load("learn.tip", 0) && !bare) $("#tip").hidden = false; setBare(bare, !folded); refit();
 addEventListener("resize", seat); let rs = 0; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(refit, 80); }).observe(map);

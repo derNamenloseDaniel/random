@@ -13,12 +13,12 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
 | `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
 | `learn/overview.js`, `.css` | The overview |
-| | Focus mode (tile on the code map, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
-| | Alternative style (tile, key A): thick province borders, code areas only as colours |
+| | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map and quiz options" in the side panel. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
+| | Highlight province borders (option, key A): thick province borders, code areas only as colours |
 | `learn/refs.js` | Places and codes named in the hints: found in the text, lit up on the map |
 | `learn/theme.css` | Colours and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
-| `learn/geo/<key>.js` | What each border follows, plus the road map (roads, rivers, cities) |
+| `learn/geo/<key>.js` | The road map: roads, rivers, lakes. For Argentina and Vietnam also what each border follows |
 | `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
 | `learn/img/<key>/` | Pictures: road signs, and own drawings of poles, plates and writing |
 | `notes/` | Own notes (German): short rules to learn first, explanation and source below |
