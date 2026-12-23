@@ -504,12 +504,12 @@ let sel = null, laid = null; // sel: {id: "<filter>:<option>", o: the option, ke
 const optionOf = id => { for (const f of L.mapFilter || []) for (const o of f.options) if (f.id + ":" + o.id === id) return o; return null; }, inOption = o => idsOf(mode).filter(f => o.items.includes(keyOf(f)));
 function choosable() { // the buttons of the open layer
   const box = $("#mfil"); sel = laid = null; if (!box) return; box.hidden = !L.mapFilter;
-  box.querySelector("div").innerHTML = (L.mapFilter || []).map(f => `<div class="mhead"><span class="small soft">${esc(f.label)}</span><button class="btn" data-go="${esc(f.id)}"></button></div><div class="mopts" role="group" aria-label="${esc(f.label)}">${f.options.map(o => `<button data-o="${esc(f.id + ":" + o.id)}" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true">${o.icon}</svg><span>${esc(o.label)}</span></button>`).join("")}</div>`).join(""); select(null);
+  box.querySelector("div").innerHTML = (L.mapFilter || []).map(f => `<div class="mhead small soft">${esc(f.label)}</div><div class="mopts" role="group" aria-label="${esc(f.label)}">${f.options.map(o => `<button data-o="${esc(f.id + ":" + o.id)}" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true">${o.icon}</svg><span>${esc(o.label)}</span></button>`).join("")}</div><button class="btn" data-go="${esc(f.id)}" data-none="Choose a ${esc(f.label.toLowerCase())} to learn it"></button>`).join(""); select(null);
 }
 function select(id) { // null: everything is shown again
   const o = id && optionOf(id), box = $("#mfil"); sel = o ? {id, o, keys:new Set(o.items)} : null; laid = null; if (!box) return;
   for (const b of box.querySelectorAll("[data-o]")) b.setAttribute("aria-pressed", !!sel && b.dataset.o === id); box.querySelector("em").textContent = o ? o.label : "";
-  for (const b of box.querySelectorAll("[data-go]")) { const on = !!o && id.startsWith(b.dataset.go + ":"), n = on && inOption(o).length; b.style.visibility = on ? "" : "hidden"; b.textContent = `Practise ${n || 0} ${L.unit[n === 1 ? 0 : 1]}`; }
+  for (const b of box.querySelectorAll("[data-go]")) { const on = !!o && id.startsWith(b.dataset.go + ":"), n = on && inOption(o).length; b.disabled = !on; b.classList.toggle("main", on); b.textContent = on ? `Start learning: ${o.label} (${n})` : b.dataset.none; }
   if (o && pinned && !sel.keys.has(pinned)) { clearFind(); pin(null); } if (KS.length) restyle(); lens.key = ""; frame();
 }
 if ($("#mfil")) {
