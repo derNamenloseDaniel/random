@@ -478,14 +478,22 @@ $("#lens").onclick = e => { // the click has to hit the area, a few pixels besid
 let shown = null, pinned = null, openG = store.get("group", true); // shown: pointed at or open, pinned: stays open; openG: the sentence about the group is open until it is closed by hand
 const hideTip = () => { if (!$("#tip").hidden) { $("#tip").hidden = true; save("learn.tip", 1); } };
 const cityWord = () => L.cityLabel || (L.ask === "number" ? "Main city" : "Capital"), swatch = g => `<i class="sw" style="background:hsl(${g.h} ${g.s}% ${roads ? 48 : 62}%)"></i>`;
+/* one thing at a time below the search: what is open or pointed at, or else the result of a round and the rest of the panel */
+let fresh = 0, wants = false, scrolled = 0; // fresh: timer, a new result stays for a moment although the mouse is still on the map
+function details(on) {
+  wants = on; const b = document.body.classList, p = $("#panel"); if (on && (pinned || filt)) { clearTimeout(fresh); fresh = 0; }
+  b.toggle("hold", on && !!fresh); const v = on && !fresh, was = b.contains("detail"); if (v && !was) scrolled = p.scrollTop;
+  b.toggle("detail", v); if (v) p.scrollTop = 0; else if (was) p.scrollTop = scrolled;
+}
+function keepResult(ms) { clearTimeout(fresh); fresh = ms ? setTimeout(() => { fresh = 0; details(wants); }, ms) : 0; }
 function pin(k) { pinned = k || null; show(pinned); }
 const open = f => { if (kindOf(f) !== cur) { shown = pinned = null; use(kindOf(f)); } pin(keyOf(f)); }; // shows an item by its full id, also one of the extra set
 function show(k) {
-  frame(); if (k === shown && k) return; shown = k || null; document.body.classList.toggle("detail", !live() && !!k); const box = $("#info");
+  frame(); if (k === shown && k) return; shown = k || null; details(!live() && !!k); const box = $("#info");
   box.setAttribute("aria-live", !k && filt ? "off" : "polite");
   if (!k) {
     if (!live() && cur !== mode) use(mode); // back from the extra set
-    if (filt && !live()) { document.body.classList.add("detail"); box.innerHTML = listHTML(); return; }
+    if (filt && !live()) { details(true); box.innerHTML = listHTML(); return; }
     box.innerHTML = isPure() ? `<h2>Focus mode</h2><p>Only the ${esc(L.unit[1])} and their labels. No cities, no other names, and nothing lights up.</p><p>Look at the map and try to remember what is where. Then test yourself with <b>Start learning</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#bare").focus(); }; return;
   }
   hideTip(); const v = I[k], g = G(k), t = codeOf(k), hint = hintOf(k), many = Object.keys(L.groups).length > 1, n = ofGroup(v.g).length;
@@ -613,14 +621,14 @@ function hintsFor(k) { // from general to exact, without the answer itself
   if (v.from && v.to && Q.type !== "towns") o.push({t:`from <b>${esc(v.from)}</b> to <b>${esc(v.to)}</b>.`}); if (h && !bad(h)) o.push({t:esc(h)}); if (v.city && !bad(v.city[0])) o.push({t:`the ${cityWord().toLowerCase()} is <b>${esc(v.city[0])}</b>.`}); return o;
 }
 function seat() { // the question never covers the map: in the side panel, on phones above the map
-  const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) to.prepend(h); steady();
+  const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) if (narrow()) to.prepend(h); else $("#lookup").after(h); steady();
 }
 function steady() { // the box is as high as the longest question of the round, so the buttons never move
   const e = $("#num"); if (!live() || !e || Q.type === "name" || !(Q.type === "towns" || L.ask === "name")) return; e.style.minHeight = ""; const c = e.cloneNode(), h = f => { c.innerHTML = as(f, k => question(k)); return Math.ceil(c.getBoundingClientRect().height); };
   c.style.cssText = `position:absolute;visibility:hidden;width:${e.offsetWidth}px`; e.after(c); const max = Math.max(...Q.keys.map(h)); c.remove(); e.style.minHeight = max + "px";
 }
 function begin(only) {
-  const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return; clearTimeout(wait); clearInterval(tick); if (filt) { const t = $("#find").value; before = null; setFilter(null, true); kept = t; } if (sel) { const id = sel.id; select(null); laid = id; } clearFind(true); pinned = hov = Q = null; folded = false; show(null);
+  const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return; clearTimeout(wait); clearInterval(tick); if (filt) { const t = $("#find").value; before = null; setFilter(null, true); kept = t; } if (sel) { const id = sel.id; select(null); laid = id; } clearFind(true); pinned = hov = Q = null; folded = false; keepResult(0); show(null); $("#panel").scrollTop = 0;
   const text = set === "all" ? allText() : $("#set").selectedOptions[0].textContent; Q = {type, set:only ? "retry" : set, label:only ? `${keys.length} missed` : text, group:!only && L.groups[set] ? set : null, keys, queue:inRuns(keys), solved:new Set(), missed:new Set(), asked:0, good:0, streak:0, right:[], t0:performance.now()}; // solved, missed, queue: full ids; key, right, wrong: keys on the map
   document.body.classList.add("quiz"); $("#info").innerHTML = ""; hideTip(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#lookup").hidden = true; const h = $("#hud"); h.hidden = false; seat(); $("#panel").scrollTop = 0;
   h.innerHTML = `<div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
@@ -675,11 +683,11 @@ function finish() {
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(f => `<button class="btn" data-m="${f}">${name(f)}</button>`).join("")}</div>` : ""}
     <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">Again</button>`}<button class="btn" id="close">Close</button></div><div style="margin-top:12px">${playBtn}</div>`;
-  $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); if (!narrow()) $("#info").scrollIntoView({block:"nearest"}); }); if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
-  progress(miss); shown = null; show(null); fit();
+  $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); if (!narrow()) $("#x").focus({preventScroll:true}); }); if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
+  progress(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
 }
 function idle() { clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#opts").open = !!C.openOptions; $("#hud").hidden = true; $("#lookup").hidden = false; $("#go").textContent = "Start learning"; $("#go").classList.add("main"); if (cur !== mode) use(mode); else restyle(); foldSide(); }
-function stop() { Q = null; idle(); shown = pinned = null; show(null); fillSets($("#set").value); progress(); fit(); if (kept) { const t = kept; $("#find").value = t; runFilter(t); } if (laid) select(laid); }
+function stop() { Q = null; keepResult(0); idle(); shown = pinned = null; show(null); fillSets($("#set").value); progress(); fit(); if (kept) { const t = kept; $("#find").value = t; runFilter(t); } if (laid) select(laid); }
 $("#go").onclick = () => live() ? stop() : begin();
 
 /* ---- switches ---- */
@@ -719,7 +727,7 @@ for (const [b, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oNames", "names"]]
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.id === "find" || e.target.tagName === "SELECT") return; const k = e.key.toLowerCase();
   if (live() && Q.type === "name" && Q.options[k - 1]) { if (!e.repeat) answer(Q.options[k - 1]); return; }
-  if (k === "escape") { if (Q) stop(); else if (pinned) { clearFind(); back(); } else if (filt) noFilter(); else if (sel) select(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "f") setBare(!bare); else if (k === "a" && C.altStyle) setAlt(!alt); else if (k === "0") fit(); else if (!Q && C.layers.length > 1 && C.layers[k - 1]) setLayer(C.layers[k - 1].id);
+  if (k === "escape") { if (Q && !(Q.over && pinned)) stop(); else if (pinned) { clearFind(); back(); } else if (filt) noFilter(); else if (sel) select(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "f") setBare(!bare); else if (k === "a" && C.altStyle) setAlt(!alt); else if (k === "0") fit(); else if (!Q && C.layers.length > 1 && C.layers[k - 1]) setLayer(C.layers[k - 1].id);
 });
 document.body.style.setProperty("--tall", ((D.fit[3] - D.fit[1]) / (D.fit[2] - D.fit[0])).toFixed(3)); // phones: the map is as high as the country needs
 setLayer([url.get("mode"), store.get("mode", ""), C.layers[0].id].find(m => C.layers.some(l => l.id === m))); if (!load("learn.tip", 0) && !bare) $("#tip").hidden = false; setBare(bare, !folded); refit();

@@ -357,7 +357,15 @@ $("#zi").onclick = () => zoomAt(1.6, undefined, undefined, true); $("#zo").oncli
 
 /* ---- study panel ---- */
 let shown = null, pinned = null, openB = false, openG = false;
-const panel = () => document.body.classList.toggle("detail", !live() && !!(shown || guide)); // details on a region replace the start panel
+/* one thing at a time below the search: what is open or pointed at, or else the result of a round and the rest of the panel */
+let fresh = 0, wants = false, scrolled = 0; // fresh: timer, a new result stays for a moment although the mouse is still on the map
+function details(on) {
+  wants = on; const b = document.body.classList, p = $("#panel"); if (on && (pinned || guide)) { clearTimeout(fresh); fresh = 0; }
+  b.toggle("hold", on && !!fresh); const v = on && !fresh, was = b.contains("detail"); if (v && !was) scrolled = p.scrollTop;
+  b.toggle("detail", v); if (v) p.scrollTop = 0; else if (was) p.scrollTop = scrolled;
+}
+function keepResult(ms) { clearTimeout(fresh); fresh = ms ? setTimeout(() => { fresh = 0; details(wants); }, ms) : 0; }
+const panel = () => details(!live() && !!(shown || guide));
 const hideTip = () => { if (!$("#tip").hidden) { $("#tip").hidden = true; save("learn.tip", 1); } };
 if (!load("learn.tip", 0)) { $("#tip").textContent = matchMedia("(hover:hover)").matches ? "Point at a region to see its cities. Click to keep it open." : "Tap a region to see its cities."; $("#tip").hidden = false; }
 const pct = s => s > .985 ? "" : ` ${Math.round(s * 100)}%`, badge = k => `<span style="background:${tint(k)}">${k}</span>`;
@@ -474,10 +482,10 @@ function makeNumber(k) { // a random number in one of the ways it is written on 
   return {c, f:f[rnd(0, f.length - 1)].replace("{}", `<mark>${c.slice(0, m)}</mark>${c.slice(m)}`)};
 }
 function seat() { // the question never covers the map: in the side panel, on phones above the map
-  const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) to.prepend(h);
+  const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) if (narrow()) to.prepend(h); else $("#lookup").after(h);
 }
 function begin(only) {
-  clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = null; show(null); pinned = null;
+  clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = null; keepResult(0); show(null); pinned = null; $("#panel").scrollTop = 0;
   const set = $("#set").value, keys = only || keysFor(set); if (!keys.length) return;
   Q = {set:only ? "retry" : set, label:only ? `${keys.length} missed ${keys.length === 1 ? "code" : "codes"}` : $("#set").selectedOptions[0].textContent, keys, queue:shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
   document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
@@ -537,12 +545,12 @@ function finish() {
     ${fixed ? `<p class="small soft">${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Look at these again:</p><div class="row again">${miss.map(k => `<button class="btn code" data-m="${k}">${k}</button>`).join("")}</div>` : ""}
     <div class="row">${miss.length ? `<button class="btn main" id="again">Retry missed</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">All maps</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">${again}</button>`}<button class="btn" id="close">Close</button></div><div style="margin-top:12px">${playBtn}</div>`;
-  $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { if (guide) endGuide(); src = null; pinned = e.dataset.m; show(pinned); if (!narrow()) $("#info").scrollIntoView({block:"nearest"}); });
+  $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { if (guide) endGuide(); src = null; pinned = e.dataset.m; show(pinned); if (!narrow()) $("#x").focus({preventScroll:true}); });
   if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
-  chips(miss); shown = null; show(null); fit();
+  chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
 }
 function idle() { clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; $("#go").textContent = "Start learning"; $("#go").classList.add("main"); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
-function stop() { Q = null; idle(); shown = null; show(null); chips(); fit(); }
+function stop() { Q = null; keepResult(0); idle(); shown = null; show(null); chips(); fit(); }
 $("#go").onclick = () => live() ? stop() : begin();
 
 /* ---- switches ---- */
@@ -585,7 +593,7 @@ document.body.classList.toggle("nomark", !opt.mark);
 for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oProv", "prov"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k);
-  if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !$("#bare").hidden) setBare(!bare); else if (k === "a" && !$("#alt").hidden) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();
+  if (k === "escape") { if (Q && !(Q.over && (pinned || guide))) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !$("#bare").hidden) setBare(!bare); else if (k === "a" && !$("#alt").hidden) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }

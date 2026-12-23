@@ -26,7 +26,7 @@ jobs:
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
-          - {group: pages, suites: page_ar page_vn overview card steady}
+          - {group: pages, suites: page_ar page_vn overview card steady result}
           - {group: map, suites: refs cities sizes hover clicks zoom}
           - {group: quiz-1, suites: data quiz_usa quiz_phone}
           - {group: quiz-2, suites: quiz_america quiz_europe}
