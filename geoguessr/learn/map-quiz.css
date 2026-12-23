@@ -222,7 +222,7 @@ aside,.tbody{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--
 @media (max-width:480px){header{gap:8px 6px} header .btn,.seg button{padding:8px 9px;font-size:14px} #learn{padding:7px 11px 7px 8px;gap:6px;font-size:14.500px} #learn svg{width:21px}}
 /* the header is locked during a lesson and looks like it */
 header button,header .name a{transition:opacity .25s,filter .25s,transform .15s,box-shadow .15s} .teach header button,.teach header .name a{opacity:.35;filter:grayscale(1);cursor:default} .teach #learn{box-shadow:none;animation:none}
-@media (max-width:385px){header{padding-left:10px;padding-right:10px;column-gap:5px} header .btn,.seg button{padding:8px 7px;font-size:13px} #learn{padding:7px 9px 7px 7px;gap:5px;font-size:13.5px}}
+@media (max-width:400px){header{padding-left:10px;padding-right:10px;column-gap:5px} header .btn,.seg button{padding:8px 7px;font-size:13px} #learn{padding:7px 9px 7px 7px;gap:5px;font-size:13.5px}}
 #learn small{font-size:13px;font-weight:700;margin-left:-3px;white-space:nowrap} @media (max-width:480px){#learn:has(small){display:inline-grid;grid-template-columns:auto auto;gap:0 5px;padding-top:3px;padding-bottom:3px;line-height:1.1} #learn:has(small) svg{grid-row:1/3} #learn small{grid-column:2;margin:0;font-size:11.5px;text-align:left}}
 /* lesson: one area is pointed at */
 .subs,.teach .lab,.teach .town,.teach .dot{transition:opacity .15s}

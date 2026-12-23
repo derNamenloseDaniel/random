@@ -19,7 +19,7 @@ document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${esc(C.title)}</h1></div>
   ${C.layers.length > 1 ? `<div class="seg" role="group" aria-label="What to learn">${C.layers.map((l, i) => `<button data-layer="${l.id}" title="${esc(Cap(l.unit[1]))} (${i + 1})">${esc(l.label)}</button>`).join("")}</div>` : ""}
-  <button class="btn main" id="go">Start learning</button>
+  <button class="btn main" id="go">Start<i> learning</i></button>
 </header>
 <main>
   <div id="stage">
@@ -690,7 +690,7 @@ function finish() {
   $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); if (!narrow()) $("#x").focus({preventScroll:true}); }); if (miss.length) $("#again").onclick = () => begin(miss); if (!fin) $("#next").onclick = () => begin(); $("#close").onclick = stop;
   progress(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
 }
-function idle() { clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#opts").open = !!C.openOptions; $("#hud").hidden = true; $("#lookup").hidden = false; $("#go").textContent = "Start learning"; $("#go").classList.add("main"); if (cur !== mode) use(mode); else restyle(); foldSide(); }
+function idle() { clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#opts").open = !!C.openOptions; $("#hud").hidden = true; $("#lookup").hidden = false; $("#go").innerHTML = "Start<i> learning</i>"; $("#go").classList.add("main"); if (cur !== mode) use(mode); else restyle(); foldSide(); }
 function stop() { Q = null; keepResult(0); idle(); shown = pinned = null; show(null); fillSets($("#set").value); progress(); fit(); if (kept) { const t = kept; $("#find").value = t; runFilter(t); } if (laid) select(laid); }
 $("#go").onclick = () => live() ? stop() : begin();
 
