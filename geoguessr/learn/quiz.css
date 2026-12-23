@@ -126,7 +126,7 @@ table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;ve
   @media (max-width:480px){.quiz #hud #msg{font-size:13px;line-height:1.28;height:52px} .quiz #hud .row:has(#skip:disabled)+#msg{height:94px}} /* after a miss the text takes the place of the buttons, so the map stays where it is */
   aside{border-left:0;border-top:1px solid var(--line)} .pic img{height:140px}
 }
-@media (max-width:480px){header{gap:8px 6px} header .btn,.seg button{padding:8px 9px;font-size:14px}}
+@media (max-width:480px){header{gap:8px 6px} header .btn,.seg button{padding:8px 9px;font-size:14px}} @media (max-width:400px){header{padding-left:10px;padding-right:10px;column-gap:5px} header .btn,.seg button{padding:8px 7px;font-size:13px}}
 #scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft);margin:8px 0} #scale[hidden]{display:none} #scale span{margin-right:6px;white-space:nowrap}
 #scale i{flex:1;font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:1px 0;color:#141a22}
 /* type of quiz, and the answer buttons of "Name it" */
