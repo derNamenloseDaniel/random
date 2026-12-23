@@ -4,17 +4,17 @@
 <title>Learnable Languages India</title>
 <meta name="description" content="Learn to tell the languages of India apart on signs, and the Bengali of West Bengal, Tripura, Assam and Bangladesh, with a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=13">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=14">
 <link rel="stylesheet" href="learn/picker.css?v=2"><link rel="stylesheet" href="learn/teach.css?v=4">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
-<script src="learn/data/india-languages.js?v=1"></script>
+<script src="learn/data/india-languages.js?v=1"></script><script src="learn/data/india-languages-photos.js?v=1"></script>
 <script>
 window.LEARN = {
   key:"india-languages", id:"inlang", country:"India", title:"Learnable Languages India", placeholder:"e.g. Tamil or Kerala", search:"india",
   layers:[{
-    id:"all", label:"All languages", unit:["area", "areas"], ask:"image", show:"image", icons:true, thing:"sign", rel:"in",
+    id:"all", label:"All languages", unit:["area", "areas"], ask:"image", show:"image", icons:true, thing:"sign", mixPhotos:true, rel:"in",
     groups:{
       line:{n:"Line along the top", h:28, s:82, k:"The letters hang from a line. Marathi has the letter ळ, Bengali is full of triangles, Assamese has ৰ and ৱ."},
       open:{n:"No line", h:214, s:72, k:"Each letter stands alone. Mostly round: the south and Odisha. Right angles: Tamil."},
@@ -27,7 +27,7 @@ window.LEARN = {
       ta:"Right angles and dots above the letters.", ml:"Very round and wide, with many loops.", mni:"Angular letters without a line on top.", lus:"Latin letters. The word Veng means quarter.", ur:"Arabic letters, written from right to left.", bo:"Tibetan letters, with dots between the syllables."
     }
   }, {
-    id:"bn", label:"Bengali", unit:["area", "areas"], ask:"image", show:"image", icons:true, thing:"sign",
+    id:"bn", label:"Bengali", unit:["area", "areas"], ask:"image", show:"image", icons:true, thing:"sign", mixPhotos:true,
     groups:{
       india:{n:"India", h:28, s:82, k:"Postcodes with six digits, phone numbers with ten, English next to Bengali."},
       bd:{n:"Bangladesh", h:150, s:52, k:"Phone numbers with 11 digits that start with 01, Bengali digits, the word উপজেলা."}
@@ -59,5 +59,5 @@ window.LEARN = {
 };
 </script>
 <script src="learn/picker.js?v=2"></script>
-<script src="learn/quiz.js?v=15"></script><script src="learn/teach.js?v=6"></script>
+<script src="learn/quiz.js?v=16"></script><script src="learn/teach.js?v=6"></script>
 </body></html>

@@ -84,7 +84,7 @@ const G = k => L.groups[I[k].g] || {n:"", h:210, s:10};
 const digits = (k, items = I) => String(items[k].a || k).replace(/^(US|IS|I|N|R)[- ]?(?=\d)/i, "");
 const isShield = (l = L) => !!l.shield && (l.ask === "shield" || l.show === "shield"), pic = k => "learn/" + I[k].img, picsOf = k => L.icons && I[k].pics || [I[k].img, ...(I[k].pics || [])], THING = () => L.thing || "sign", REL = () => L.rel || "from", alsoIn = (k, q) => cur === mode && !!L.also?.[k]?.includes(q); // pics: more pictures of the same item, each question shows one of them. With icons:true in the layer img is only the small picture on the map
 const photosOf = k => cur === mode && L.ask === "image" && window.LEARN_PHOTOS?.[mode]?.[k] || [], byPhoto = k => opt.photos && photosOf(k).length > 0; // real photos of the item, see learn/data/<key>-photos.js. The quiz asks with them, with the drawing where there is none
-const credit = (p, link) => `<figcaption>Photo: ${link ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.by)}</a>, <a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : `${esc(p.by)}, ${esc(p.lic)}`}</figcaption>`, shot = (p, alt, link) => `<figure class="shot"><img src="learn/${esc(p.f)}" alt="${esc(alt)}">${credit(p, link)}</figure>`;
+const credit = (p, link) => `<figcaption>Photo: ${link ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.by)}</a>, <a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : `${esc(p.by)}, ${esc(p.lic)}`}${p.ed ? ", partly blurred" : ""}</figcaption>`, shot = (p, alt, link) => `<figure class="shot"><img src="learn/${esc(p.f)}" alt="${esc(alt)}">${credit(p, link)}</figure>`;
 const codeOf = (k, items = I, l = L) => l.ask === "number" && l.show === "abbr" && items[k].a ? items[k].a : l.ask === "number" || l.show === "key" ? k : l.ask === "shield" || l.show === "shield" ? digits(k, items) : items[k].a || ""; // the short text of an item, "" if it has none
 const label = k => L.ask === "number" ? `${codeOf(k)}, ${I[k].n}` : I[k].n; // how the quiz calls an item
 const sameOf = k => L.ask === "image" && cur === mode && L.same?.find(s => s.includes(k))?.filter(q => I[q]) || [k]; // places that share one picture: each of them is a right answer
@@ -648,7 +648,7 @@ function showPicks() { // the answer buttons
 }
 const markPicks = () => { for (const b of $$("#picks [data-p]")) b.className = Q.reveal ? Q.right.includes(b.dataset.p) ? "right" : b.dataset.p === Q.wrong ? "wrong" : "" : ""; };
 const lastPic = {}, another = (k, a) => { const b = a.filter(u => u !== lastPic[k]); return lastPic[k] = (b.length ? b : a)[rnd(0, (b.length || 1) - 1)]; }; // another one than last time
-const photoBox = () => opt.photos && KS.some(byPhoto) ? " photos" : ""; // keeps the box as high as a photo
+const photoBox = () => opt.photos && KS.some(byPhoto) ? L.mixPhotos ? " photos wide" : " photos" : ""; // keeps the box as high as a photo
 const anyPic = k => another(k, picsOf(k));
 function compare(k) { // after a miss: the drawing beside the photo, it shows the part that decides
   const e = $("#num"); if (e.querySelector(".shot") && !e.classList.contains("both")) { e.classList.add("both"); e.insertAdjacentHTML("beforeend", `<img src="${esc(pic(k))}" alt="Drawing of this ${esc(THING())}">`); }
@@ -656,7 +656,7 @@ function compare(k) { // after a miss: the drawing beside the photo, it shows th
 function question(k, turned) { // what is shown. It never contains the name, unless the name is the question. With two kinds of items a tag says which one is meant
   const tag = withExtra ? `<em class="tag${cur === mode ? "" : " old"}${turned ? " turned" : ""}">${esc(cur === mode ? L.extra.own : L.extra.tag)}</em>` : "";
   if (Q?.type === "name") return `<span>Which ${esc(units()[0])} is this?</span>${tag}`; if (Q?.type === "towns") return `<span>${stops(k).map(t => `<span class="stop">${esc(t)}</span>`).join(" – ")}</span>${tag}`;
-  if (L.ask === "image" && byPhoto(k)) return shot(another(k, photosOf(k)), Cap(THING())) + tag;
+  if (L.ask === "image" && byPhoto(k) && !(L.mixPhotos && Math.random() < .5)) return shot(another(k, photosOf(k)), Cap(THING())) + tag;
   if (L.ask === "image") return `<img src="learn/${esc(anyPic(k))}" alt="${esc(Cap(THING()))}">${tag}`; if (L.ask === "shield") return shieldIcon(L.shield, digits(k), narrow() ? 66 : 96) + tag;
   if (L.ask === "number") { const f = C.formats(k, rnd); const t = codeOf(k), front = t !== k && t.endsWith(k) ? t.slice(0, -k.length) : "", s = f[rnd(0, f.length - 1)], full = front && s.includes(front + "{}"); return `<span>${esc(s).replace(full ? front + "{}" : "{}", `<mark>${esc(full ? t : k)}</mark>`)}</span>${tag}`; } return `<span>${esc(I[k].n)}</span>${tag}`;
 }
