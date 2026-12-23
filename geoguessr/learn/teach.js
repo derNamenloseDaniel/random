@@ -44,8 +44,8 @@ if (C.lesson) (() => {
     restyle(); lens.key = ""; frame();
   }
   function over(k, map) { // an item, or a whole part, is pointed at on the map or in the list
-    if (lesson.test) return; const p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
-    lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id || !!(now.ways && on) && e.dataset.row === "y:" + waysOf(now.s.g).findIndex(w => w.includes(on)); e.classList.toggle("on", v); /* v has to be true or false: toggle flips on undefined */ if (v && map) e.scrollIntoView({block:"nearest"}); } if (now.parts) look(); else frame();
+    if (lesson.test) return; const had = lesson.hot, p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
+    lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id; e.classList.toggle("on", v); if (v && map) e.scrollIntoView({block:"nearest"}); } if (now.parts || had) look(); else frame();
   }
   function overRow(id) { // "i:key", "p:part" or "w:word"
     if (lesson.test) return; const [t, q] = id ? [id[0], id.slice(2)] : []; if (t === "i") return over(q); if (t === "p") return over(now.parts.find(p => p.id === q).keys[0]);
@@ -58,7 +58,7 @@ if (C.lesson) (() => {
   function rows() {
     if (now.words) return `<div class="trows thide">${now.words.map((w, n) => `<button class="trow" data-row="w:${n}"><b class="word">${esc(w.w)}</b><span>${esc(w.t)}</span></button>`).join("")}</div>`;
     if (now.parts) return `<div class="trows thide">${now.parts.length > 9 ? "" : now.parts.map(p => `<button class="trow" data-row="p:${esc(p.id)}"><b class="dotc" style="background:${p.hue === undefined ? paper(p.keys[0]) : `hsl(${p.hue} 60% 62%)`}"></b><span><strong>${esc(p.n)}</strong>${p.t ? `<br>${esc(p.t)}` : ""}</span></button>`).join("")}</div>`;
-    if (now.ways) return `<div class="trows thide">${now.ways.map((w, n) => `<button class="trow way${wayName(w).length > 11 ? " long" : ""}" data-row="y:${n}"><b style="background-color:${paper(w[0].split(" ")[0])};--bar:${wayBar(w[0].split(" ").length)}">${wayName(w)}</b><span>${esc(w[1])}</span></button>`).join("")}</div>`;
+    if (now.ways) return `<div class="trows thide">${now.ways.map((w, n) => `<div class="trow way" tabindex="0" data-row="y:${n}">${wayNums(w[0].split(" ").filter(k => I[k]), paper, (k, a) => `<button class="wn" data-row="i:${k}" ${a}>${esc(codeOf(k))}</button>`)}<span>${esc(w[1])}</span></div>`).join("")}</div>`;
     if (!now.items) return ""; const tight = now.items.length > 14 || now.s.pick && !now.items.some(hintOf); return `<div class="trows thide${tight ? " tight" : ""}">${now.items.map(k => `<button class="trow" data-row="i:${esc(k)}">${badge(k)}<span>${tight ? esc(I[k].n) : `<strong>${esc(I[k].n)}</strong>${about(k) ? `<br>${esc(about(k))}` : ""}`}</span></button>`).join("")}</div>`;
   }
   function body(s) {
@@ -80,7 +80,7 @@ if (C.lesson) (() => {
     for (const e of box.querySelectorAll("[data-go]")) e.onclick = () => slide(+e.dataset.go);
     for (const e of box.querySelectorAll("[data-zone]")) e.onclick = () => { zone = e.dataset.zone; area = null; again("zone", zone); }; for (const e of box.querySelectorAll("[data-area]")) e.onclick = () => { area = e.dataset.area; again("area", area); };
     for (const e of box.querySelectorAll("[data-quiz]")) e.onclick = () => { close(); setLayer(e.dataset.quiz); fillSets("all"); begin(); };
-    for (const e of box.querySelectorAll("[data-row]")) { e.onpointerenter = e.onfocus = () => overRow(e.dataset.row); e.onpointerleave = e.onblur = () => overRow(null); e.onclick = () => overRow(e.dataset.row); }
+    for (const e of box.querySelectorAll("[data-row]")) { e.onpointerenter = e.onfocus = () => overRow(e.dataset.row); e.onpointerleave = e.onblur = v => overRow(v.relatedTarget?.closest?.("[data-row]")?.dataset.row || null); e.onclick = v => { v.stopPropagation(); overRow(e.dataset.row); }; /* from a number back to its line */ }
     if (last()) store.set("taught", 1); store.set("step", i); place(); $("#tt").focus({preventScroll:true});
   }
   /* all chapters with a tick for what is done: one click goes there, so nobody has to do everything at once */
@@ -124,7 +124,7 @@ if (C.lesson) (() => {
   function done() {
     const t = lesson.test, m = [...t.missed].map(k => t.kind === "name" ? now.parts.find(p => p.id === k).n : isShield() ? label(k) : L.ask === "number" ? codeOf(k) : I[k].n); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking", "resulting");
     if (t.stage) { if (t.stage === 2) { keep("did", 1); box.querySelector(".tdots .is")?.classList.add("ok"); $("#tl span").textContent = `${doneN()} of ${STEPS.length}`; } box.querySelector(".twice")?.remove(); look();
-      partResult($("#ask"), {part:t.stage, n:t.n, miss:m, next:"Next chapter", start:practise, go:next, note:t.stage === 2 ? `<p class="tsaved">Chapter saved, ${doneN()} of ${STEPS.length} done. A good place to <button class="stop" id="tstop">stop</button>.</p>` : ""}); if ($("#tstop")) $("#tstop").onclick = close; return; }
+      partResult($("#ask"), {part:t.stage, n:t.n, miss:m, other:rightOf(now.pool.map(full), t.stage === 2), next:"Next chapter", start:practise, go:next, note:t.stage === 2 ? `<p class="tsaved">Chapter saved, ${doneN()} of ${STEPS.length} done. A good place to <button class="stop" id="tstop">stop</button>.</p>` : ""}); if ($("#tstop")) $("#tstop").onclick = close; return; }
     const more = big() && foundOf().length < now.pool.length; if (!more) keep("did", 1); if (box.querySelector(".tchips") && !more) for (const e of box.querySelectorAll("[data-zone],[data-area]")) if (e.getAttribute("aria-pressed") === "true" && did(e.dataset.area ? zone + "/" + e.dataset.area : regionsOf(zone).length && !now.s.split ? null : zone)) e.classList.add("did");
     $("#ask").innerHTML = `<p class="tdone">${big() ? `${more ? countOf() : `All ${now.pool.length}`} found. ` : ""}${m.length ? `${esc(andList(m.slice(0, 6)))}${m.length > 6 ? ` and ${m.length - 6} more` : ""} ${m.length === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}${more || S[i].pick ? "" : `<span class="tsaved">Chapter saved, ${doneN()} of ${STEPS.length} done. A good place to stop.</span>`}</p>`; look();
     if (!more && !last()) $("#ask").insertAdjacentHTML("beforeend", `<button class="btn" id="tstop">Stop here</button>`), $("#tstop").onclick = close; $("#tl span").textContent = `${doneN()} of ${STEPS.length}`; box.querySelector(".tdots .is")?.classList.toggle("ok", doneOf(S[i])); $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn")?.classList.toggle("main", !more); $("#ask").scrollIntoView({block:"nearest"}); (more ? $("#ty") : $("#tn")).focus({preventScroll:true});

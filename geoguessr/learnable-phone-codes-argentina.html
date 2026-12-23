@@ -7,7 +7,7 @@
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=32">
-<link rel="stylesheet" href="learn/picker.css?v=4">
+<link rel="stylesheet" href="learn/picker.css?v=5">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -39,7 +39,7 @@ window.LEARN = {
     34:{h:346,s:70,n:"Santa Fe and Entre Ríos",ways:[["341 342 343 344 345", "Zigzag from Rosario to the right: up, down, up.", "341 266,260; 342 263,231; 343 279,238; 344 299,263; 345 309,212"], ["346 347 348 349", "Up the left side. 348 is also near Buenos Aires.", "346 239,273; 347 250,255; 348 278,171; 349 253,155 261,213"], ["340", "Small spots in between."]]},
     35:{h:200,s:74,n:"Córdoba",ways:[["351 352 353 354", "A spiral from the capital: top, right, left.", "351 199,223; 352 193,190; 353 ~224,214 222,248; 354 ~200,258 177,228"], ["356 357 358", "From the top right down to the bottom.", "356 234,208; 357 212,219 198,244; 358 192,271"]]},
     36:{h:46,s:84,n:"Chaco cities"},
-    37:{h:288,s:52,n:"North-east",ways:[["370 371 372 373", "The left side, an S: [Formosa], then [Chaco].", "370 309,102; 371 282,78 ~275,86; 372 290,111 286,137; 373 261,137"], ["374 375 376 377 378 379", "The right side, a U: down [Misiones], up [Corrientes].", "374 401,103 383,120; 375 390,130; 376 359,137; 377 327,178; 378 319,151; 379 312,135"]]},
+    37:{h:288,s:52,n:"North-east",ways:[["370 371 372 373", "The left side, an S: [Formosa], then [Chaco].", "370 309,102; 371 282,78 ~275,86; 372 290,111 286,137; 373 261,137"], ["374 375 376 377 378 379", "The right side, a snake: from both parts of 374 through [Misiones], then down and up in [Corrientes].", "374 401,103 +383,120; 375 390,130; 376 359,137; 377 327,178; 378 319,151; 379 312,135"]]},
     38:{h:150,s:48,n:"North-west",ways:[["380 381 382 383", "A loop through [La Rioja] and [Catamarca].", "380 139.5,192; 381 175,117; 382 152,209 111,166; 383 136,120"], ["384 385 386 387 388", "Zigzag up, from [Santiago del Estero] to [Jujuy].", "384 230,112; 385 228,177 207,135; 386 202,108 151,89; 387 207,79; 388 160,35"], ["389", "Small spots around [Tucumán]."]]}
   },
   lesson:[ // the slides of "Teach me", see learn/lesson.js
@@ -112,9 +112,9 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=4"></script>
-<script src="learn/map-quiz.js?v=35"></script>
-<script src="learn/refs.js?v=1"></script>
-<script src="learn/lesson.js?v=11"></script>
+<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=5"></script>
+<script src="learn/map-quiz.js?v=36"></script>
+<script src="learn/refs.js?v=2"></script>
+<script src="learn/lesson.js?v=12"></script>
 </body>
 </html>

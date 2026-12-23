@@ -1,7 +1,7 @@
 // a click on the middle of one region never counts for its neighbour. node near_test.js <puppeteer> <base url>
 const flip = async (p, tap) => { await (tap || p.touch ? p.tap("#go") : p.click("#go")); if (await p.evaluate(() => picking())) await p.$eval("#pgo", e => e.click()); }; // starts the chosen quiz, or stops the one that runs
 const pp=require(process.argv[2]),base=process.argv[3];let f=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)f++;},z=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{const br=await pp.launch({executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new"});
+(async()=>{const br=await pp.launch(require("./browser.js"));
 const run=async(W,w)=>{const c=await br.createBrowserContext(),p=await c.newPage(),er=[];p.on("pageerror",e=>er.push(e.message));await p.setViewport({width:w,height:w<500?844:900});await p.goto(base+`learnable-phone-codes-${W}.html?mode=3&view=code`);await z(300);
 const check=les=>p.evaluate(les=>{const pos=k=>{const m=view.getScreenCTM(),l=REG[3][k].l[0];return[l[0]*m.a+m.e,l[1]*m.d+m.f];},ks=Object.keys(REG[3]);let n=0,bad=[],own=[];const say=(x,y)=>{const e=document.elementFromPoint(x,y);if(!e?.dataset?.k)return null;e.dispatchEvent(new MouseEvent("click",{bubbles:true,clientX:x,clientY:y}));return e.dataset.k;};
  const set=k=>{if(les){lesson.test={queue:["11","24"].filter(q=>REG[3][q]&&q!==k).slice(0,1).concat(ks.filter(q=>q!==k).slice(0,2)),n:9,done:0,missed:new Set(),key:k,code:byKey[3][k][0],reveal:false};}else{clearTimeout(wait);clearCls("good","bad","target");Q.key=k;Q.code=byKey[3][k][0];Q.reveal=Q.ok=false;Q.wrong=null;again2.t=0;}},right=k=>les?!lesson.test||lesson.test.key!==k:!Q.reveal;

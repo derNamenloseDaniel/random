@@ -11,7 +11,7 @@ const T = {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
-  const br = await pp.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
+  const br = await pp.launch(require("./browser.js"));
   async function open(w, h, o = {}) {
     const ctx = await br.createBrowserContext(), p = await ctx.newPage(); p.errs = [];
     p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => m.type() === "error" && p.errs.push(m.text())); p.on("requestfailed", r => p.errs.push("failed " + r.url())); await p.evaluateOnNewDocument(() => { const t = DOMTokenList.prototype.toggle; DOMTokenList.prototype.toggle = function (...a) { if (a.length > 1 && typeof a[1] === "undefined") console.error("class " + a[0] + ": toggle with undefined flips it"); return t.apply(this, a); }; });

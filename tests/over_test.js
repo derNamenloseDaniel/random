@@ -2,7 +2,7 @@
 const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], sleep = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
-  const br = await pp.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
+  const br = await pp.launch(require("./browser.js"));
   async function open(w, h, o = {}) {
     const ctx = await br.createBrowserContext(), p = await ctx.newPage(); p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => m.type() === "error" && p.errs.push(m.text())); p.on("requestfailed", r => p.errs.push("failed " + r.url()));
     await p.setViewport({ width: w, height: h, isMobile: !!o.touch, hasTouch: !!o.touch }); await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: o.dark ? "dark" : "light" }]);

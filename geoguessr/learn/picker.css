@@ -12,9 +12,13 @@
 .pfoot{padding:10px 16px 14px;border-top:1px solid var(--line)} #pnow{height:80px;margin:0 0 8px;font-size:14px;overflow:hidden} #pnow p{margin:2px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.35} #pnow>b{margin-right:4px}
 .ppics{display:flex;gap:6px;height:44px;margin:5px 0 4px;overflow:hidden} .ppics img{height:44px;max-width:64px;object-fit:contain;border-radius:5px} .haspics #pnow{height:112px}
 #pgo{width:100%;min-height:46px;font-size:16px} #pgo span{font-weight:500;opacity:.9;margin-left:3px}
-.route,.step{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none} .route{stroke:#141a22;stroke-width:2.4;stroke-dasharray:1 9;animation:route .9s linear infinite} .route.back{stroke-width:9;stroke-dasharray:none;opacity:.8;animation:none} .step{stroke-width:5.5;stroke-linecap:butt} .teach .ways b{padding-bottom:4px;background:var(--bar) bottom/100% 3px no-repeat} .teach .way>b{border-bottom:0;background-image:var(--bar);background-position:bottom;background-size:100% 4px;background-repeat:no-repeat} @keyframes route{to{stroke-dashoffset:-20}}
+.route,.step{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none} .route{stroke:#141a22;stroke-width:2.4;stroke-dasharray:1 9;animation:route .9s linear infinite} .route.back{stroke-width:9;stroke-dasharray:none;opacity:.8;animation:none} .step{stroke-width:5.5;stroke-linecap:butt} @keyframes route{to{stroke-dashoffset:-20}}
 .picking #map .r{cursor:pointer}
-.ways{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px} .hook .ways{margin:0} .ways b{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.95em}
+.ways{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px} .ways li{line-height:1.4}
+.wnums{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px} .wnums:has(>:only-child){display:inline-flex;margin:0 6px 0 0;vertical-align:middle}
+.wnums .wn{border:0;margin:0;border-radius:5px;padding:2px 6px 6px;font:700 13.5px/1.25 ui-monospace,Consolas,Menlo,monospace;color:#141a22;background:linear-gradient(to top,var(--w) 4px,#141a22 4px 5px,var(--c) 5px);cursor:pointer} .wnums .wn:is(.on,:hover,:focus-visible){background:var(--mark,#ffd84d);box-shadow:0 0 0 2px var(--ink)}
+.peek{fill:#fff4;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none} .peek.back{fill:none;stroke:#141a22;stroke-width:6}
+ .hook .ways{margin:0} .ways b{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.95em}
 @media (max-width:820px){ /* the map above, the choice below: both always in view */
   body.picking{height:100dvh;overflow:hidden;display:flex;flex-direction:column} .picking main{flex:1;min-height:0;display:flex;flex-direction:column} .picking #stage{flex:0 0 38%;min-height:0} .picking #map{height:100%!important} .picking #panel{flex:1;min-height:0}
   .phead{padding:6px 8px 2px 16px} #pick fieldset{margin-bottom:8px} .pfoot{padding:7px 16px 10px} #pnow{height:42px;margin-bottom:6px} #pnow p{-webkit-line-clamp:1} .haspics #pnow{height:84px} .ppics,.ppics img{height:36px}

@@ -1,6 +1,6 @@
 // result card after a perfect round with all codes. node card_test.js <puppeteer> <base url> <outdir>
 const pp=require(process.argv[2]),base=process.argv[3],out=process.argv[4];let f=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)f++;},z=ms=>new Promise(r=>setTimeout(r,ms));
-(async()=>{const br=await pp.launch({executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe",headless:"new"});
+(async()=>{const br=await pp.launch(require("./browser.js"));
 const run=async([W,m,road,w,dark])=>{const c=await br.createBrowserContext(),p=await c.newPage();const er=[];p.on("pageerror",e=>er.push(e.message));await p.emulateMediaFeatures([{name:"prefers-color-scheme",value:dark?"dark":"light"}]);await p.setViewport({width:w,height:844,deviceScaleFactor:2});await p.goto(base+`learnable-phone-codes-${W}.html?mode=${m}&view=${road?"road":"code"}`);await z(400);
 await p.evaluate(r=>{setRoad(r);begin();while(live()){answer(Q.key);if(Q.ok){clearTimeout(wait);ask();}}},road);await z(200);
 const r=await p.evaluate(()=>{const h=document.querySelector("#hud"),b=h.getBoundingClientRect();return{t:h.querySelector(".which").innerText.replace(/\s+/g," "),want:`${C.country} phone codes ${mode}-digit All ${Object.keys(REG[mode]).length} codes${road?" Road map":""}`,s:h.innerText.includes("Perfect round"),fit:h.scrollWidth<=h.clientWidth+1&&b.left>=0&&b.right<=innerWidth}});

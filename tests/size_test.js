@@ -1,7 +1,7 @@
 // which cities show: whole country, and the same view as the Google Maps screenshot (about 52 px per degree). node size_test.js <puppeteer> <base> <out>
 const pp = require(process.argv[2]), z = ms => new Promise(r => setTimeout(r, ms)); let f = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) f++; };
 (async () => {
-  const br = await pp.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
+  const br = await pp.launch(require("./browser.js"));
   try {
     for (const W of ["argentina", "vietnam"]) await Promise.all([2, 3].flatMap(m => ["code", "road"].map(async v => {
       const ctx = await br.createBrowserContext(), p = await ctx.newPage(), er = []; // own window: screenshots of tabs in the background can hang

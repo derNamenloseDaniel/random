@@ -4,7 +4,7 @@ const ALL = ["districts-germany", "states-germany", "states-usa", "states-mexico
 const want = !process.argv[5] || process.argv[5] === "all" ? [...ALL, ...NONE] : process.argv[5].split(","), sizes = (process.argv[6] || "1440,390").split(",").map(Number), shots = !!process.env.SHOTS;
 const sleep = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log("FAIL " + m); } else console.log("ok   " + m); };
 (async () => {
-  fs.mkdirSync(out, { recursive: true }); const br = await pp.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
+  fs.mkdirSync(out, { recursive: true }); const br = await pp.launch(require("./browser.js"));
   async function run(page, w) {
     const n = page + " " + w, ctx = await br.createBrowserContext(), p = await ctx.newPage(), errs = [], touch = w < 821; p.on("pageerror", e => errs.push(e.message)); p.on("console", m => m.type() === "error" && errs.push(m.text())); p.on("requestfailed", r => errs.push("failed " + r.url())); await p.evaluateOnNewDocument(() => { const t = DOMTokenList.prototype.toggle; DOMTokenList.prototype.toggle = function (...a) { if (a.length > 1 && typeof a[1] === "undefined") console.error("class " + a[0] + ": toggle with undefined flips it"); return t.apply(this, a); }; });
     await p.setViewport({ width: w, height: touch ? 844 : 900, isMobile: touch, hasTouch: touch }); await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]); await p.goto(`${base}learnable-${page}.html`); await sleep(300);
@@ -21,7 +21,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok
         for (const k of ks) { const at = await p.evaluate(k => { const r = map.getBoundingClientRect(), l = I[k].l[0]; return [l[0] * V.s + V.x + r.left, l[1] * V.s + V.y + r.top]; }, k); await p.mouse.move(...at, { steps: 2 }); await sleep(30); r.push(await lit()); }
         for (const e of (await p.$$("[data-row]")).slice(0, 3)) { await e.hover(); await sleep(20); r.push(await lit()); } await p.mouse.move(5, 5); await sleep(30); r.push(await lit());
         ok(r.every(x => x < 2) && r.at(-1) === 0, `${n} slide ${i + 1}: never more than one row marked ${r}`);
-        await p.hover("[data-row]"); await sleep(40); ok(await p.evaluate(() => !!shown || !!lesson.hot), `${n} slide ${i + 1}: pointing at a row marks it on the map`); if (i < 5) await shot(i + 1 + "_row"); await p.mouse.move(5, 5); await sleep(20); }
+        await p.hover("[data-row]"); await sleep(40); ok(await p.evaluate(() => !!shown || !!lesson.hot), `${n} slide ${i + 1}: pointing at a row marks it on the map`);
+        if (await p.$("#teach .wn")) { // the numbers under the lines
+          const c = await p.evaluate(() => ({ list: [...document.querySelectorAll("#teach .wn")].map(e => e.dataset.row.slice(2)).sort().join(), all: [...lesson.on].sort().join() })); ok(c.list === c.all, `${n} slide ${i + 1}: every number is listed ${c.list}`);
+          const w = (await p.$$("#teach .wn"))[1]; await w.hover(); await sleep(40); ok(await p.evaluate(e => shown === e.dataset.row.slice(2) && !lesson.hot && document.querySelectorAll("#teach [data-row].on").length === 1, w), `${n} slide ${i + 1}: pointing at a number marks only its area`); } if (i < 5) await shot(i + 1 + "_row"); await p.mouse.move(5, 5); await sleep(20); }
       if (await p.$("#ty")) {
         ex++; await tap("#ty"); await sleep(120); let first = true, q = 0; await shot(i + 1 + "_try");
         ok(await p.evaluate(() => !document.querySelector("#view .over .lab:not(.was), #view .over .sh") || !!lesson.names.length), `${n} slide ${i + 1}: nothing gives the answer away`);

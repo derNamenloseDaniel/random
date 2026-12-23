@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), b = process.argv[3], only = process.argv[5];
 const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)).map(f => f.slice(10, -5));
 (async () => {
-  const br = await pp.launch({executablePath:process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless:"new"}), jobs = pages.flatMap(g => [[1440, 900], [1024, 700], [390, 844], [360, 740]].map(s => [g, ...s])); let next = 0, fails = 0; const res = [];
+  const br = await pp.launch(require("./browser.js")), jobs = pages.flatMap(g => [[1440, 900], [1024, 700], [390, 844], [360, 740]].map(s => [g, ...s])); let next = 0, fails = 0; const res = [];
   await Promise.all([...Array(4)].map(async () => { while (next < jobs.length) {
     const [g, w, h] = jobs[next++], c = await br.createBrowserContext(), p = await c.newPage(); p.on("pageerror", e => { fails++; console.log("FAIL", g, e.message); }); await p.setViewport({width:w, height:h}); await p.goto(b + `learnable-${g}.html`);
     const r = await p.evaluate(async () => {

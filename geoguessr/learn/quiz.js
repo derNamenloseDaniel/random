@@ -182,7 +182,7 @@ function use(l) { // draws the data of a layer or of its extra set
   if (!roads && B.lines) el("path", {d:B.lines, class:"lines top"}, view); if (C.altStyle && !roads) el("path", {d:outer(), class:"coast"}, view);
   marks = el("g", {}, view); drawFilter(); hl = ["back", "front", "core"].map(c => el("path", {class:"hl " + c}, view)); restyle(); frame();
 }
-const wayName = w => { const c = w[0].split(" ").map(k => codeOf(k)); return c.length < 3 || !c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c.join(" ") : `${c[0]}–${c.at(-1)}`; }, wayRows = g => g.ways ? `<ul class="ways">${g.ways.map(w => `<li><b>${wayName(w)}</b> ${esc(w[1])}</li>`).join("")}</ul>` : "";
+const wayRows = g => g.ways ? `<ul class="ways">${g.ways.map(w => `<li>${wayNums(w[0].split(" ").filter(k => I[k]), tint, (k, a) => `<button type="button" class="wn" data-peek="${k}" ${a}>${esc(codeOf(k))}</button>`)}${esc(w[1])}</li>`).join("")}</ul>` : "";
 const waysOf = g => (L.groups[g]?.ways || []).map(w => w[0].split(" ").filter(k => I[k])); // how to walk through a group: [["42 43 44", "text"], ...]
 const only = () => live() ? null : picking() ? picker.keys : cur === mode && sel ? sel.keys : null, faint = k => !!only() && !only().has(k); // not one of the chosen items: map filter, or choosing a quiz
 const dim = k => lesson ? lesson.out(k) : live() && !!(Q.group && I[k].g !== Q.group || Q.narrow && I[k].g !== Q.narrow);
@@ -530,6 +530,7 @@ function details(on) {
 function keepResult(ms) { clearTimeout(fresh); fresh = ms ? setTimeout(() => { fresh = 0; details(wants); }, ms) : 0; }
 function pin(k) { pinned = k || null; show(pinned); }
 const open = f => { if (kindOf(f) !== cur) { shown = pinned = null; use(kindOf(f)); } pin(keyOf(f)); }; // shows an item by its full id, also one of the extra set
+function peek(k) { marks.querySelectorAll(".peek").forEach(e => e.remove()); if (k && !roads) for (const c of ["peek back", "peek"]) el("path", {d:I[k].d, class:c}, marks); } // a number in the panel is pointed at
 function show(k) {
   frame(); if (k === shown && k) return; shown = k || null; details(!live() && !!k); const box = $("#info");
   box.setAttribute("aria-live", !k && filt ? "off" : "polite");
@@ -546,7 +547,7 @@ function show(k) {
     ${hint ? `<p class="hook">${esc(hint)}</p>` : ""}
     ${many && n > 1 ? `<button class="btn main" id="drill">Practise ${esc(g.n)} (${n})</button>` : ""}
     ${many ? g.k ? `<details id="gk"${openG ? " open" : ""}><summary><span>${swatch(g)}${esc(g.n)}</span></summary><p>${esc(g.k)}</p>${wayRows(g)}</details>` : n > 1 ? "" : `<p class="where">${swatch(g)}${esc(g.n)}</p>` : ""}`;
-  $("#x").onclick = () => { clearFind(); back(); }; if ($("#drill")) $("#drill").onclick = () => { fillSets(v.g); begin(); }; if ($("#gk")) $("#gk").ontoggle = e => { openG = e.target.open; store.set("group", openG); };
+  $("#x").onclick = () => { clearFind(); back(); }; if ($("#drill")) $("#drill").onclick = () => { fillSets(v.g); begin(); }; box.querySelectorAll("[data-peek]").forEach(e => { e.onpointerenter = e.onfocus = e.onclick = () => peek(e.dataset.peek); e.onpointerleave = e.onblur = () => peek(null); }); if ($("#gk")) $("#gk").ontoggle = e => { openG = e.target.open; store.set("group", openG); };
 }
 
 /* ---- map filter: options that show some of the items, the others are faded. One option at a time. Data: mapFilter of the layer ---- */

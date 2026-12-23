@@ -3,7 +3,7 @@ const flip = async (p, tap) => { await (tap || p.touch ? p.tap("#go") : p.click(
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), b = process.argv[3], out = process.argv[4], only = process.argv[5], z = ms => new Promise(r => setTimeout(r, ms));
 const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)).map(f => f.slice(10, -5));
 (async () => {
-  const br = await pp.launch({executablePath:process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless:"new"}), jobs = pages.flatMap(g => [[1440, 900], [1100, 640]].map(s => [g, ...s])), res = []; let next = 0, fails = 0;
+  const br = await pp.launch(require("./browser.js")), jobs = pages.flatMap(g => [[1440, 900], [1100, 640]].map(s => [g, ...s])), res = []; let next = 0, fails = 0;
   await Promise.all([...Array(4)].map(async () => { while (next < jobs.length) {
     const [g, w, h] = jobs[next++], c = await br.createBrowserContext(), p = await c.newPage(), bad = [], ok = (v, t) => { if (!v) bad.push(t); }, pic = /signs-usa|argentina/.test(g);
     p.on("pageerror", e => bad.push(e.message)); await p.setViewport({width:w, height:h}); await p.goto(b + `learnable-${g}.html`); await z(250);

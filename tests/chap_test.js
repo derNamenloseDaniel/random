@@ -1,7 +1,7 @@
 // "Teach me" remembers the chapter. node chap_test.js <puppeteer> <base url> <outdir>
 const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4]; let f = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) f++; }, z = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const br = await pp.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
+  const br = await pp.launch(require("./browser.js"));
   const run = async (W, w) => {
     const n = `${W} ${w}`, c = await br.createBrowserContext(), er = [], url = base + `learnable-phone-codes-${W}.html`;
     const page = async (q = "") => { const p = await c.newPage(); p.on("pageerror", e => er.push(e.message)); await p.setViewport({ width: w, height: 844 }); await p.goto(url + q); await z(350); return p; };

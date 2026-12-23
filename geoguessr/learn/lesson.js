@@ -22,7 +22,7 @@ if (C.lesson) (() => {
   /* one area is pointed at, on the map or in the list: the others step back, its number grows, its cities stay */
   function point(k) {
     k = k || null; if (k === lesson.hov) return; lesson.hov = k; clearCls("hot"); if (k) cls(k, "hot");
-    stage.classList.toggle("point", !!k); box.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", e.dataset.row === k)); lit(true);
+    stage.classList.toggle("point", !!k); box.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", e.dataset.row === k)); box.querySelectorAll(".wn").forEach(e => e.classList.toggle("on", e.textContent === k)); lit(true);
   }
   function lit(fresh) { // also after every repaint, for example while zooming
     const p = panes[0], k = lesson.hov; view.querySelectorAll(".halo").forEach(e => e.remove()); view.querySelectorAll("[data-of]").forEach(e => e.classList.remove("up", "pop")); if (!k) return;
@@ -106,7 +106,7 @@ if (C.lesson) (() => {
   function done() {
     const t = lesson.test, m = t.missed.size; lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking", "resulting"); scene();
     if (t.stage) { const zs = S[i].zones, z = zs[zs.indexOf(zone) + 1]; box.querySelector(".twice")?.remove();
-      return partResult($("#ask"), {part:t.stage, n:t.n, miss:[...t.missed], next:z ? `Next area: ${z}` : "Next step", start:practise, go:() => { if (!z) return next(); zone = z; slide(i); }}); }
+      return partResult($("#ask"), {part:t.stage, n:t.n, miss:[...t.missed], other:rightOf(zoneKeys(zone), t.stage === 2), next:z ? `Next area: ${z}` : "Next step", start:practise, go:() => { if (!z) return next(); zone = z; slide(i); }}); }
     const more = S[i].all === 3 && left3().length > 0;
     $("#ask").innerHTML = `<p class="tdone">${S[i].all === 3 ? `${more ? count3() : "All " + all3.length} found. ` : ""}${m ? `${S[i].all === 3 ? "" : "Done. "}${[...t.missed].join(", ")} ${m === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}</p>`;
     $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn").classList.toggle("main", !more); if (more) return $("#ty").focus({preventScroll:true}); $("#tn").focus({preventScroll:true});

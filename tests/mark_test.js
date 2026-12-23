@@ -1,7 +1,7 @@
 // Every separate part of every area needs a city inside it once the part is a fair size on screen. node mark_test.js <puppeteer> <base url> <outdir>
 const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4]; const sleep = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
-  const br = await pp.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
+  const br = await pp.launch(require("./browser.js"));
   async function run(W, w, h) {
     const ctx = await br.createBrowserContext(), p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message)); await p.setViewport({ width: w, height: h });
     await p.goto(base + `learnable-phone-codes-${W}.html?mode=2&view=code`); await sleep(300);

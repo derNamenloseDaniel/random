@@ -42,7 +42,7 @@ if (GEO) {
   function resolve(e) {
     const [type, a, b, n] = e.dataset.ref.split("|");
     if (type === "c") return {type, x:+a, y:+b, same:[n, C.short?.[n], e.textContent], label:e.textContent, box:[+a, +b, +a, +b]};
-    if (type === "k") { const ks = a.split(","), ds = ks.map(codePath); return {type, areas:ks.map((k, i) => [ds[i], tint(k)]), box:ds.map(box).reduce((p, q) => [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]), same:ks, tags:ks.map(k => { const l = (D.r2[k] || D.r3[k])?.l[0] || D.r4[k.slice(0, 3)].find(r => r[0] === k)[2]; return [k, l[0], l[1]]; })}; }
+    if (type === "k") { const ks = a.split(","), ds = ks.map(codePath); return {type, areas:ks.map((k, i) => [ds[i], tint(k)]), box:ds.map(box).reduce((p, q) => [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]), same:ks, tags:ks.flatMap(k => { const l = (D.r2[k] || D.r3[k])?.l || [D.r4[k.slice(0, 3)].find(r => r[0] === k)[2]]; const v = ks.length === 1 && VIA[k]?.filter(q => q[2]) || []; return (v.length > 1 ? v : l.filter((q, i) => !i || ks.length === 1 && q[2] > l[0][2] * .4)).map(q => [k, q[0], q[1]]); })}; /* a code in several parts: its number on each */ }
     if (type === "p") { const d = AREA[a], q = B.provs.find(p => p[0] === a), c = box(d), at = q && B.area ? [q[1], q[2]] : [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2]; return {type, areas:[[d, null]], box:c, same:[a, a.toUpperCase()], tags:[[a, ...at]]}; }
     const d = type === "r" ? RIVER[a] : ROAD[a]; return {type, line:d, box:box(d), same:type === "w" ? [a] : [], label:type === "w" ? e.textContent : `${a} river`.replace(/River river$/, "River")};
   }
