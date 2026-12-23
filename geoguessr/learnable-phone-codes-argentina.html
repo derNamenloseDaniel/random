@@ -6,8 +6,8 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=29">
-<link rel="stylesheet" href="learn/picker.css?v=1">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=30">
+<link rel="stylesheet" href="learn/picker.css?v=2">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -29,18 +29,18 @@ window.LEARN = {
     <p class="small soft credit">Photos: Google Street View</p>`,
   families:{ // k = how the 3rd digit is laid out, only where there is a pattern
     11:{h:2,s:78,n:"Buenos Aires"},
-    22:{h:214,s:72,n:"Buenos Aires coast",k:"220 touches the capital. Down the coast the numbers climb: 221, 222, 224, 225, 226, only Mar del Plata (223) is out of line. Mostly inland: 227, 228, 229."},
+    22:{h:214,s:72,n:"Buenos Aires coast",ways:[["220", "Right next to the capital."], ["221 222 224 225 226", "Down the coast from La Plata."], ["223", "Mar del Plata, out of line."], ["227 228 229", "Mostly inland."]]},
     23:{h:62,s:58,n:"West of Buenos Aires, La Pampa"},
     24:{h:322,s:62,n:"Pergamino and Tandil"},
-    26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",k:"One province after the other: 260 to 263 [Mendoza], 264 [San Juan], 265 and 266 [San Luis]."},
+    26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",ways:[["260 261 262 263", "[Mendoza]."], ["264", "[San Juan]."], ["265 266", "[San Luis]."]]},
     28:{h:28,s:82,n:"Northern Chubut"},
-    29:{h:256,s:62,n:"Patagonia and Bahía Blanca",k:"291 to 294 run from Bahía Blanca west to Bariloche. In the north, going west: Santa Rosa 295, General Roca 298, Neuquén 299. Going south: Comodoro Rivadavia 297, Río Gallegos 296, Ushuaia 290."},
-    33:{h:104,s:48,n:"Where three provinces meet",k:"From the Paraná river going inland: 332, 336, 338."},
-    34:{h:346,s:70,n:"Santa Fe and Entre Ríos",k:"Up the river: Rosario 341, Santa Fe 342, Paraná 343. 343 to 345 are Entre Ríos. 346, 347, 349 climb along the west. 348 is the north-east, plus a spot near Buenos Aires. 340 is scattered."},
-    35:{h:200,s:74,n:"Córdoba",k:"351 is the capital, the rest lies around it: 352 north, 357 east, 356 further east, 353 south-east, 358 south, 354 west."},
+    29:{h:256,s:62,n:"Patagonia and Bahía Blanca",ways:[["291 292 293 294", "From Bahía Blanca west to Bariloche."], ["295 298 299", "The north, going west: Santa Rosa, General Roca, Neuquén."], ["297 296 290", "Going south: Comodoro Rivadavia, Río Gallegos, Ushuaia."]]},
+    33:{h:104,s:48,n:"Where three provinces meet",ways:[["332 336 338", "From the Paraná river going inland."]]},
+    34:{h:346,s:70,n:"Santa Fe and Entre Ríos",ways:[["341 342", "Up the river: Rosario, Santa Fe."], ["343 344 345", "[Entre Ríos]: west, south, north-east."], ["346 347 349", "Up along the west."], ["348", "The north-east, plus a spot near Buenos Aires."], ["340", "Scattered."]]},
+    35:{h:200,s:74,n:"Córdoba",ways:[["351", "The capital, Córdoba."], ["352 357 356 353 358 354", "Around it, clockwise from the north."]]},
     36:{h:46,s:84,n:"Chaco cities"},
-    37:{h:288,s:52,n:"North-east",k:"One province after the other: 370 and 371 [Formosa], 372 and 373 [Chaco], 374 to 376 [Misiones], 377 to 379 [Corrientes]."},
-    38:{h:150,s:48,n:"North-west",k:"The numbers climb to the north: [La Rioja] 380 and 382, [Catamarca] 383, [Santiago del Estero] 384 and 385, [Salta] 387, [Jujuy] 388. [Tucumán] is 381, with 386 and 389 around it."}
+    37:{h:288,s:52,n:"North-east",ways:[["370 371", "[Formosa]."], ["372 373", "[Chaco]."], ["374 375 376", "[Misiones]."], ["377 378 379", "[Corrientes], going north."]]},
+    38:{h:150,s:48,n:"North-west",ways:[["380 382 383", "[La Rioja], then [Catamarca]."], ["384 385", "[Santiago del Estero]."], ["387 388", "[Salta], then [Jujuy] in the far north."], ["381 386 389", "[Tucumán] and around it."]]}
   },
   lesson:[ // the slides of "Teach me", see learn/lesson.js
     {t:"Reading a number", read:1},
@@ -112,9 +112,9 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/picker.js?v=1"></script>
-<script src="learn/map-quiz.js?v=31"></script>
+<script src="learn/picker.js?v=2"></script>
+<script src="learn/map-quiz.js?v=32"></script>
 <script src="learn/refs.js?v=1"></script>
-<script src="learn/lesson.js?v=8"></script>
+<script src="learn/lesson.js?v=9"></script>
 </body>
 </html>

@@ -136,6 +136,9 @@ function draw() {
 const paths = k => document.querySelectorAll(`.r[data-k="${k}"]`);
 const cls = (k, c, on = true) => paths(k).forEach(p => p.classList.toggle(c, on));
 const clearCls = (...c) => document.querySelectorAll(".r").forEach(p => p.classList.remove(...c));
+/* ways: how to walk through an area, [["341 342", "text"], ...]. Every line is a row in the panel and drawn on the map */
+const waysOf = f => (FAM[f]?.ways || []).map(w => w[0].split(" ")), wayName = (w, to = "–") => { const c = w[0].split(" "); return c.length > 2 && c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c[0] + to + c.at(-1) : c.join(" "); }, wayRows = f => FAM[f].ways ? `<ul class="ways">${FAM[f].ways.map(w => `<li><b>${wayName(w)}</b> ${refs.link(esc(w[1]))}</li>`).join("")}</ul>` : `<p>${refs.link(esc(FAM[f].k))}</p>`;
+for (const f in FAM) if (FAM[f].ways) FAM[f].k = FAM[f].ways.map(w => `${wayName(w, " to ")}: ${w[1]}`).join(" ");
 const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.setProperty("--f", p.style.fill = fillOf(p.dataset.k))); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.setProperty("--f", p.style.fill = tint(p.dataset.c))); scale(); };
 const live = () => Q && !Q.over;
 
@@ -232,7 +235,7 @@ function paint() { // everything with a constant on-screen size
     if (p === lens && !lens.on) continue;
     const s = p.s, main = p === panes[0], big = shown && !live() && !guide && !(pure && (src || !pinned)), put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
     p.gB.textContent = p.gL.textContent = p.gX.textContent = p.gT.textContent = ""; if (big) for (const c of ["hl back", "hl"]) el("path", {d:REG[mode][shown].d, class:c}, p.gB); // a strong outline, the other areas keep their colours
-    if (main && picking() && picker.line && picker.keys?.size > 1 && picker.keys.size <= 30) { const d = "M" + inOrder([...picker.keys]).map(k => REG[mode][k].l[0].slice(0, 2).join()).join("L"); for (const c of ["route back", "route"]) el("path", {d, class:c}, p.gB); } // the way from the first to the last
+    if (main) for (const ks of lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : []) if (ks.length > 1) { const d = wayLine(ks, k => REG[mode][k].l); for (const c of ["route back", "route"]) el("path", {d, class:c}, p.gB); } // the way through an area, one line after the other
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labelled
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
     const cities = () => { // in the zoom window if it is open, otherwise on the map
@@ -389,7 +392,7 @@ function show(k) {
     <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${esc(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? esc(city(cs[0])) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => esc(n)))}</p>
     ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">Practise ${fam(k)}x (${fk.length} codes)</button>` : ""}
-    ${mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>How ${fam(k)}x is split</summary><p>${refs.link(esc(f.k))}</p></details>` : ""}
+    ${mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>How ${fam(k)}x is split</summary>${wayRows(fam(k))}</details>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Where its borders run (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }
   $("#x").onclick = () => { pinned = null; src = null; $("#find").value = $("#found").textContent = ""; show(null); };
@@ -462,7 +465,7 @@ $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!
 /* ---- what to practise ---- */
 const dueKeys = () => Object.keys(REG[mode]).filter(due);
 let setId = "all", ordered = store.get("order", false); // what the next quiz asks, and whether it counts up
-const inOrder = ks => [...ks].sort((a, b) => a.localeCompare(b)), bestKey = (set, row) => mode + "." + set + (road ? ".road" : "") + (row ? ".order" : "");
+const rankOf = k => { const i = waysOf(fam(k)).flat().indexOf(k); return +fam(k) * 100 + (i < 0 ? +k.slice(2) : i); }, inOrder = ks => [...ks].sort((a, b) => mode === 3 ? rankOf(a) - rankOf(b) : a.localeCompare(b)), bestKey = (set, row) => mode + "." + set + (road ? ".road" : "") + (row ? ".order" : "");
 function setList() { // everything there is to choose from: [id, text, codes]
   const o = [["all", "All codes", keysFor("all")]], d = dueKeys().slice(0, 20); if (d.length) o.push(["due", "Due for review", d]);
   if (mode === 3) { o.push(["top", C.top.label, keysFor("top")]); for (const f in FAM) { const ks = keysFor(f); if (ks.length > 1) o.push([f, `${f}x ${FAM[f].n.split(":")[0]}`, ks]); } } return o;
@@ -564,10 +567,10 @@ picker = quizPicker({
   opened() { lifted = folded; folded = false; if (guide) endGuide(); hov = pinned = null; clearCls("hot"); keepResult(0); show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); clearCls("dim"); looks(); shown = undefined; show(null); foldSide(); fit(); },
   show(chosen) { for (const k in REG[mode]) cls(k, "dim", !picker.keys.has(k)); paint(); if (chosen && narrow()) fit(FAM[setId] ? D.r2[setId].b : undefined); },
-  types:() => ["find"], type:() => "find", setType() {}, order:() => "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); },
+  types:() => ["find"], type:() => "find", setType() {}, order:() => mode === 3 ? "Along the lines." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); },
   set:() => setId, setSet(id) { setId = id; }, count:n => `${n} ${n === 1 ? "code" : "codes"}`, start() { begin(undefined, ordered); },
   sets:() => setList().map(([id, label, ks]) => { const f = FAM[id], b = BEST[bestKey(id, ordered)], in3 = id === "top" ? new Set(ks.map(c => c in REG[mode] ? c : pre(c, mode))) : new Set(ks);
-    return {id, label, n:ks.length, done:ks.filter(k => lv(k) >= 3).length, group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "") : id === "due" ? "Learned before. Refresh them before you forget." : "", keys:() => in3, has:k => ks.includes(k)}; })
+    return {id, label, n:ks.length, done:ks.filter(k => lv(k) >= 3).length, group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "").replace(/(\d) to (\d)/g, "$1–$2") : id === "due" ? "Learned before. Refresh them before you forget." : "", keys:() => in3, has:k => ks.includes(k)}; })
 });
 
 /* ---- switches ---- */

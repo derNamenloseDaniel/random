@@ -4,12 +4,12 @@
 <title>Learnable Poles Indonesia</title>
 <meta name="description" content="Learn the pole tops and pole paint of Indonesia's provinces on a map, with a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=11">
-<link rel="stylesheet" href="learn/picker.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=4">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=12">
+<link rel="stylesheet" href="learn/picker.css?v=2"><link rel="stylesheet" href="learn/teach.css?v=4">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
-<script src="learn/data/indonesia-poles.js?v=1"></script><script src="learn/data/indonesia-poles-photos.js?v=1"></script>
+<script src="learn/data/indonesia-poles.js?v=1"></script><script src="learn/data/indonesia-poles-photos.js?v=2"></script>
 <script>
 window.LEARN = {
   key:"indonesia-poles", id:"idpoles", country:"Indonesia", title:"Learnable Poles Indonesia", placeholder:"e.g. Bali or Medan", search:"indonesia",
@@ -22,15 +22,15 @@ window.LEARN = {
       uneven:{n:"Pole off-centre", h:28, s:82, k:"One side of the crossbar is longer. Count the supports: one is Kalimantan, two is Sumatra or South Sulawesi."}
     },
     hints:{
-      BT:"Upside-down triangle below the crossbar.", JK:"Upside-down triangle below the crossbar.", JB:"Upside-down triangle below the crossbar.", RI:"Upside-down triangle, as in the west of Java. Giant metal poles with a big X stand here too.", KR:"Upside-down triangle, as in the west of Java.",
+      BT:"Small upside-down triangle right below the crossbar.", JK:"Small upside-down triangle right below the crossbar.", JB:"Small upside-down triangle right below the crossbar.", RI:"Small upside-down triangle, but many poles have two supports. Also giant metal poles with a big X.", KR:"Small upside-down triangle, as in the west of Java.",
       JT:"Trident: the middle insulator stands higher than the others.", YO:"Trident: the middle insulator stands higher than the others.",
-      JI:"The pole goes on far above the crossbar.", BA:"Rectangle below the crossbar.",
+      JI:"The pole goes on far above the crossbar.", BA:"Small rectangle right below the crossbar. Poles with one support are common too.",
       NB:"One very long support, out to the end of the crossbar. Concrete poles.", NT:"One very long support, out to the end of the crossbar. Metal poles.",
-      SA:"Small U-shaped bar below the crossbar, only seen on this island.", GO:"Small U-shaped bar below the crossbar, only seen on this island.", ST:"Small U-shaped bar below the crossbar, only seen on this island.",
-      SU:"One insulator on one side of the pole, two on the other.", SB:"Steep supports with a flat beam between them.",
+      SA:"Short bar below the crossbar that holds both supports, only seen on this island.", GO:"Short bar below the crossbar that holds both supports, only seen on this island.", ST:"Short bar below the crossbar that holds both supports, only seen on this island.",
+      SU:"One insulator on one side of the pole, two on the other. Compare several poles.", SB:"Steep supports with a flat beam between them.",
       KB:"Nothing special at the top, look at the paint. Not part of this quiz.", BB:"Often a rod at the side with an insulator on top. Not part of this quiz.", SG:"One short support close to the middle insulator. Not part of this quiz.",
       KT:"One support, on the long side.", KS:"One support, on the long side.", KI:"One support, on the long side.",
-      AC:"Two supports, one on each side.", SS:"Two supports, one on each side.", LA:"Two supports, one on each side.", BE:"Two supports, one on each side.", JA:"Two supports, one on each side.", SN:"Two supports, one on each side.",
+      AC:"Two supports, one on each side.", SS:"Two supports, one on each side.", LA:"Two supports, one on each side.", BE:"Two supports, one on each side.", JA:"Two supports, one on each side.", SN:"Two supports, one on each side. Many poles have only one.",
       SR:"One very long support, out to the end of the long side."
     }
   }, {
@@ -56,7 +56,7 @@ window.LEARN = {
   lesson:[
     {intro:1},
     {parts:true, t:"In the middle or not", html:`Blue: the pole is in the middle of the crossbar. Orange: it is not.`, ch:"tops"},
-    {keys:["BT", "JK", "JB", "RI", "KR", "JT", "YO", "JI", "BA", "NB", "NT"], t:"Java, Bali, Nusa Tenggara and Riau", html:`From west to east the top changes: triangle, trident, long pole, rectangle, long support. Riau has the triangle of West Java.`},
+    {keys:["BT", "JK", "JB", "RI", "KR", "JT", "YO", "JI", "BA", "NB", "NT"], t:"Java, Bali, Nusa Tenggara and Riau", html:`From west to east the top changes: triangle, trident, long pole, rectangle, long support. Riau often has the triangle of West Java.`},
     {keys:["SU", "SB", "AC", "SS", "LA", "BE", "JA", "SN"], t:"Sumatra and South Sulawesi", html:`Two supports are the usual kind. North and West Sumatra have their own.`},
     {keys:["KT", "KS", "KI", "SA", "GO", "ST", "SR"], t:"Kalimantan and Sulawesi", html:`One support in Kalimantan, a small U in the north of Sulawesi.`},
     {t:"All pole tops together", html:`Now all of them mixed. Where several provinces have the same one, each of them counts.`, ch:"all tops"},
@@ -65,6 +65,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/picker.js?v=1"></script>
-<script src="learn/quiz.js?v=13"></script><script src="learn/teach.js?v=4"></script>
+<script src="learn/picker.js?v=2"></script>
+<script src="learn/quiz.js?v=14"></script><script src="learn/teach.js?v=5"></script>
 </body></html>

@@ -1,5 +1,9 @@
 /* Choosing a quiz: how, in which order and what. Opens in the side panel, next to the map (phones: below it), so the map can show
    what a choice contains before it starts. Used by quiz.js and map-quiz.js, which hand over what they can do (see their calls of quizPicker). */
+/* a soft line through points [[x, y], ...]: the way from code to code */
+window.curveOf = p => p.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i], d = p[i + 1] || c, r = q => q.toFixed(1); return `C${r(b[0] + (c[0] - a[0]) / 6)} ${r(b[1] + (c[1] - a[1]) / 6)} ${r(c[0] - (d[0] - b[0]) / 6)} ${r(c[1] - (d[1] - b[1]) / 6)} ${c[0]} ${c[1]}`; }).join("");
+/* the points for it. An area in several parts: the one on the way. at(key) = its label points [x, y, r], largest first */
+window.wayLine = (ks, at) => curveOf(ks.map((k, i) => { const l = at(k), near = [ks[i - 1], ks[i + 1]].filter(Boolean).map(q => at(q)[0]), far = p => near.reduce((s, q) => s + Math.hypot(p[0] - q[0], p[1] - q[1]), 0); return l.filter(p => p[2] > l[0][2] * .5).sort((a, b) => far(a) - far(b))[0] || l[0]; }));
 window.quizPicker = api => {
   const box = document.createElement("form"), $ = s => box.querySelector(s), esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;

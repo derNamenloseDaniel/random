@@ -35,11 +35,11 @@ if (C.lesson) (() => {
   const more = (l, text) => { const has = new Set(l.map(c => D.towns[c] ? city(c) : c)); return [...l, ...refs.towns(text).map(t => t[3]).filter(n => baseCity[n] && !has.has(n))]; }; // and every city the text names
   const zoneKeys = z => Object.keys(D.r3).filter(k => fam(k) === z);
   function scene() {
-    const s = S[i]; if (mid(s)) return;
+    const s = S[i]; lesson.route = []; if (mid(s)) return;
     if (s.keys) look(2, s.keys, {fit:s.keys, towns:more([...marks(s.keys, 9), ...(s.near || [])], s.html + s.rows.join("; ")), near:s.near, text:s.html + s.rows.join("; ")});
     else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
-    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more(ks.map(town), FAM[zone].k), text:FAM[zone].k}); }
+    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more(ks.map(town), FAM[zone].k), text:FAM[zone].k}); lesson.route = waysOf(zone); paint(); }
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
   }
 
@@ -56,7 +56,7 @@ if (C.lesson) (() => {
     if (s.first) return `<div class="tcols"><div>${svgFirst(s)}</div><div><p>${refs.link(s.html)}</p><div class="trows">${s.first.map(r => row(...r)).join("")}</div><div id="ask" aria-live="polite"></div></div></div>`;
     if (s.end) return `<div class="tend"><p>${s.html}</p><ol>${s.steps.map(x => `<li>${x}</li>`).join("")}</ol><div class="row"><button class="btn main" data-quiz="2">Start the 2-digit quiz</button><button class="btn" data-quiz="3">3-digit quiz</button></div><div class="tplay">${playBtn}</div></div>`;
     if (s.trail) { const c = s.trail[sub][0], full = s.trail.at(-1)[0]; return `<p>${s.html}</p><div class="digits" aria-hidden="true">${[...full].map((d, n) => `<b class="${n < c.length ? "on" : ""}">${d}</b>`).join("")}</div><div class="trows">${s.trail.slice(0, sub + 1).map(([k, t]) => `<p class="step"><b class="code">${k}</b><span>${refs.link(t)}</span></p>`).join("")}</div>`; }
-    const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}</button>`).join("")}</div><p class="hook">${refs.link(esc(FAM[zone].k))}</p>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
+    const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}</button>`).join("")}</div><div class="hook">${wayRows(zone)}</div>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
     return `<p>${refs.link(s.html)}</p>${extra}<div id="ask" aria-live="polite">${s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
   }
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones);
@@ -85,19 +85,20 @@ if (C.lesson) (() => {
   function practise() {
     const s = S[i]; clearTimeout(timer); if (!s.first) { scene(); if (s.road) { blind = true; } document.body.classList.add("quiz"); }
     const ks = s.first ? s.ask.slice() : s.keys ? s.keys.slice() : s.road ? s.road.map(r => r[0]) : s.zones ? zoneKeys(zone) : s.all === 3 ? shuffle(pool3().slice()).slice(0, round3) : Object.keys(D.r2);
-    lesson.test = {queue:shuffle(ks), n:ks.length, done:0, missed:new Set(), key:null, reveal:false}; lesson.labels = []; lesson.four = null; // cities stay: they are what the game shows
+    const row = s.zones ? waysOf(zone).flat() : [], mix = shuffle(ks); if (row.length && mix[0] === row.at(-1)) mix.push(mix.shift()); lesson.route = []; // first along the lines, then mixed
+    lesson.test = {queue:[...row, ...mix], n:row.length + ks.length, row:row.length, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, reveal:false}; lesson.labels = []; lesson.four = null; // cities stay: they are what the game shows
     if (!s.first) { looks(); recolour(); } box.classList.add("asking"); $("#ty").hidden = true; ask1();
   }
   const mark = (k, c, on = true) => S[i].first ? box.querySelectorAll(`#tmap [data-d="${k}"]`).forEach(e => e.classList.toggle(c, on)) : cls(k, c, on), wipe = () => { clearCls("good", "bad", "target"); box.querySelectorAll("#tmap [data-d]").forEach(e => e.classList.remove("good", "bad", "target", "off")); };
   function ask1(ok) {
-    const t = lesson.test, s = S[i]; t.reveal = false; lesson.labels = []; if (!t.queue.length) return done();
+    const t = lesson.test, s = S[i]; t.reveal = false; const mixed = t.row && t.walk && t.walk.length === t.row && t.queue.length <= t.n - t.row; if (mixed) t.walk = null; lesson.labels = [...t.walk || []]; lesson.route = t.walk ? waysOf(zone).map(w => w.filter(k => t.walk.includes(k))) : []; if (!t.queue.length) return done();
     t.key = t.queue.shift(); const m = s.first ? 1 : mode, cs = s.first ? Object.keys(D.towns).filter(c => c[0] === t.key && D.towns[c][3] > 700) : byKey[mode][t.key].slice(0, 3), c = cs[rnd(0, cs.length - 1)], f = C.formats(c, rnd);
-    $("#ask").innerHTML = `<div class="tnum">${num(c, Math.min(m, c.length), f[rnd(0, f.length - 1)])}</div><p class="tmsg">${ok ? `<span class="yes">✓ ${ok}</span>` : "Click where this number is from."}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; if (!s.first) paint(); t.code = c;
+    $("#ask").innerHTML = `<div class="tnum">${num(c, Math.min(m, c.length), f[rnd(0, f.length - 1)])}</div><p class="tmsg">${ok ? `<span class="yes">✓ ${ok}</span>${mixed ? "<br><b>Now mixed, without the lines.</b>" : ""}` : t.row ? "First along the lines. Click where this number is from." : "Click where this number is from."}</p><div class="bar"><i style="width:${t.done / t.n * 100}%"></i></div>`; if (!s.first) paint(); t.code = c;
   }
   function tap(k) {
     const t = lesson.test; if (!t || !k || !t.key) return; clearTimeout(timer); wipe();
-    if (k === t.key) { if (!t.missed.has(k) || !t.reveal) { t.done++; if (S[i].all === 3) store.set("all3", pool3().filter(o => o !== k)); } const w = `0${t.code} is ${esc(name(t.code))}`; ask1(w); if (lesson.test) { mark(k, "good"); timer = setTimeout(wipe, 700); } return; }
-    if (!t.reveal) { t.missed.add(t.key); t.queue.splice(Math.min(2, t.queue.length), 0, t.key); } t.reveal = true; mark(k, "bad"); mark(t.key, "target"); lesson.labels = [k, t.key];
+    if (k === t.key) { if (t.walk && !t.walk.includes(k)) t.walk.push(k); if (!t.missed.has(k) || !t.reveal) { t.done++; if (S[i].all === 3) store.set("all3", pool3().filter(o => o !== k)); } const w = `0${t.code} is ${esc(name(t.code))}`; ask1(w); if (lesson.test) { mark(k, "good"); timer = setTimeout(wipe, 700); } return; }
+    if (!t.reveal) { t.missed.add(t.key); t.queue.splice(Math.min(2, t.queue.length), 0, t.key); } t.reveal = true; mark(k, "bad"); mark(t.key, "target"); lesson.labels = [...new Set([k, t.key, ...t.walk || []])];
     $(".tmsg").innerHTML = `<span class="no">That is ${k}. Click <b>${t.key}</b>, marked in yellow.</span>`; if (!S[i].first) { if (!panes[0].sees(...REG[mode][t.key].l[0])) lesson.refit(); paint(); } // the answer has to be in view
   }
   function done() {

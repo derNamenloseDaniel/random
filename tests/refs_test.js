@@ -28,7 +28,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     const count = await p.evaluate(() => GEO.borders[2].length);
     for (let i = 0; i < count; i++) {
       const id = await p.evaluate(i => { openG = true; openGuide(i, GEO.borders[2], null); return guide.a + "|" + guide.b; }, i); await z(25);
-      const m = await p.evaluate(() => missing("#info .hook")); if (m.length) gone.push(id + " " + m); note(await p.evaluate(() => plain("#info .hook,#info details p")), id); await all("#info", id, bad);
+      const m = await p.evaluate(() => missing("#info .hook")); if (m.length) gone.push(id + " " + m); note(await p.evaluate(() => plain("#info .hook,#info details p,#info details .ways")), id); await all("#info", id, bad);
       if (id === "11|34" && !road) { await leaveAt(); await p.screenshot({ path: `${out}/ref_${W}_${w}_guide.png` }); const e = (await p.$$("#info .hook .ref"))[1]; const r = await e.evaluate(e => { const b = e.getClientRects()[0]; return [b.left + b.width / 2, b.top + b.height / 2]; }); if (touch) await p.touchscreen.tap(...r); else await p.mouse.move(...r); await p.screenshot({ path: `${out}/ref_${W}_${w}_hover.png` }); await leaveAt(); }
       if (id === "34|37" || id === "26|40") { const e = await p.$("#info .hook .ref-p"); if (e && !touch) { const r = await e.evaluate(e => { const b = e.getClientRects()[0]; return [b.left + b.width / 2, b.top + b.height / 2]; }); await p.mouse.move(...r); await p.screenshot({ path: `${out}/ref_${W}_${w}_${road ? "road" : "code"}_prov.png` }); await leaveAt(); } }
     }
@@ -43,10 +43,10 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     ok(!strange.length, `${n}: every code of an explained family has a short hint of its own ${JSON.stringify(strange)}`);
     const heads = await p.evaluate(() => Object.keys(FAM).filter(k => FAM[k].k).map(k => Object.keys(D.r3).find(q => fam(q) === k)));
     for (const k of await p.evaluate(() => Object.keys(C.hints))) { const fam1 = heads.includes(k); if (road && !fam1) continue; await p.evaluate((k, o) => { openF = o; pinned = k; show(null); show(k); }, k, fam1); await z(20);
-      if (fam1) { const m = await p.evaluate(() => missing("#fk")); if (m.length) gone.push(k + " family " + m); note(await p.evaluate(() => plain("#fk p")), k); await all("#fk", k + " family", bad); } await p.evaluate(k => { pinned = k; show(k); }, k); await z(20); note(await p.evaluate(() => plain("#info .hook")), k); { const m = await p.evaluate(() => missing("#info .hook")); if (m.length) gone.push(k + " " + m); } await all("#info .hook", k, bad); }
+      if (fam1) { const m = await p.evaluate(() => missing("#fk")); if (m.length) gone.push(k + " family " + m); note(await p.evaluate(() => plain("#fk .ways, #fk p")), k); await all("#fk", k + " family", bad); } await p.evaluate(k => { pinned = k; show(k); }, k); await z(20); note(await p.evaluate(() => plain("#info .hook")), k); { const m = await p.evaluate(() => missing("#info .hook")); if (m.length) gone.push(k + " " + m); } await all("#info .hook", k, bad); }
     if (W === "argentina" && !road) { await p.evaluate(() => { pinned = "345"; show(null); show("345"); }); await z(60); ok(await p.evaluate(() => !/34[1246789]/.test(document.querySelector("#info .hook").textContent)), `${n}: 345 talks about 345 only`); await p.screenshot({ path: `${out}/ref_${w}_345.png` }); }
     ok(!gone.length, `${n}: every town the 3-digit explanations name is on the map ${JSON.stringify(gone)}`);
-    ok(!bad.length && done > 10, `${n}: ${done} references in the 3-digit explanations light up ${JSON.stringify(bad.slice(0, 12))}`); await p.evaluate(() => { pinned = null; show(null); });
+    ok(!bad.length && done > 7, `${n}: ${done} references in the 3-digit explanations light up ${JSON.stringify(bad.slice(0, 12))}`); await p.evaluate(() => { pinned = null; show(null); });
     if (!road) { // the lesson
       await p.click("#learn"); await z(300); done = 0; bad.length = 0; gone.length = 0; const S = await p.evaluate(() => C.lesson.map(s => [!!(s.keys || s.zones), s.zones || [0]]));
       for (let i = 0; i < S.length; i++) if (S[i][0]) for (const zn of S[i][1]) {

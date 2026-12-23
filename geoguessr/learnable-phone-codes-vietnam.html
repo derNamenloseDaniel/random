@@ -6,8 +6,8 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=29">
-<link rel="stylesheet" href="learn/picker.css?v=1">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=30">
+<link rel="stylesheet" href="learn/picker.css?v=2">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -18,16 +18,17 @@
 window.LEARN = {
   key:"vietnam-phone", id:"vncodes", country:"Vietnam", title:"Learnable Phone Codes Vietnam", placeholder:"e.g. 0236 3821 234 or Da Nang",
   search:"vietnam phone", read:[["+84", "country"], ["236", "area code", 1], ["3821 234", "local number"]],
+  lead:`<figure class="photo"><img src="learn/img/vn-sign.webp" width="640" height="160" loading="lazy" alt="Shop sign with the number (024) 3825 2625"><figcaption>(0<mark>24</mark>) 3825 2625 <span>Hanoi</span></figcaption><small>Photo: <a href="https://api.panoramax.xyz/#focus=pic&amp;pic=54f6cc60-94be-479e-b691-f9efba41589f" target="_blank" rel="noopener">sykul</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped, straightened</small></figure>`,
   intro:`<p>Inside Vietnam it starts with <b>0</b> instead of +84: 0236. The first two digits tell you the part of the country, the third the province. Hanoi (24) and Ho Chi Minh City (28) stop after two.</p>
     <p>Numbers starting with <b>03, 05, 07, 08</b> or <b>09</b> are mobile and say nothing about the place.</p>
     <p class="small soft">The codes still belong to the 63 old provinces, merged into 34 in July 2025.</p>`,
   families:{ // k = how the 3rd digit is laid out, only where there is a pattern
-    20:{h:176,s:52,n:"Far north-east",k:"203, 204, 205, 206 climb from Hạ Long Bay up to the Chinese border. 207, 208, 209 lie west of them."},
+    20:{h:176,s:52,n:"Far north-east",ways:[["203 204 205 206", "From Hạ Long Bay up to the Chinese border."], ["207 208 209", "West of them."]]},
     21:{h:28,s:82,n:"North-west mountains"},
-    22:{h:62,s:58,n:"Red River Delta",k:"220, 221, 222 and 225 are the north half of the delta, 226 to 229 the south half."},
-    23:{h:214,s:72,n:"North-central coast",k:"Down the coast in two runs: first 237, 238, 239, then 232, 233, 234. Last come Đà Nẵng 236 and Tam Kỳ 235."},
+    22:{h:62,s:58,n:"Red River Delta",ways:[["220 221 222 225", "The north half of the delta."], ["226 227 228 229", "The south half."]]},
+    23:{h:214,s:72,n:"North-central coast",ways:[["237 238 239", "Down the coast."], ["232 233 234", "On down the coast, the count starts again."], ["236 235", "Đà Nẵng, then Tam Kỳ."]]},
     24:{h:2,s:78,n:"Hanoi"},
-    25:{h:322,s:62,n:"South-central coast",k:"255 to 259 run down the coast in order. 251, 252 and 254 come after them, near Saigon."},
+    25:{h:322,s:62,n:"South-central coast",ways:[["255 256 257 258 259", "Down the coast."], ["252 251 254", "Last, near Saigon."]]},
     26:{h:104,s:48,n:"Central Highlands"},
     27:{h:256,s:62,n:"Around Saigon and northern Mekong"},
     28:{h:346,s:76,n:"Ho Chi Minh City"},
@@ -86,9 +87,9 @@ window.LEARN = {
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/picker.js?v=1"></script>
-<script src="learn/map-quiz.js?v=31"></script>
+<script src="learn/picker.js?v=2"></script>
+<script src="learn/map-quiz.js?v=32"></script>
 <script src="learn/refs.js?v=1"></script>
-<script src="learn/lesson.js?v=8"></script>
+<script src="learn/lesson.js?v=9"></script>
 </body>
 </html>
