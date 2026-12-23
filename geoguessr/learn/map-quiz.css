@@ -68,6 +68,7 @@ body.road #stage,body.road #lens{background:#8fd8ea}
 .b-case{fill:none;stroke:#9ba8bb;stroke-width:3.2} .b-road{fill:none;stroke:#e6ebf2;stroke-width:1.8} .far .b-case{display:none} .far .b-road{stroke:#b3bfce;stroke-width:1}
 .b-edge{fill:none;stroke:#6e6a76;stroke-width:1.5}
 .b-city{fill:#3b3f46;paint-order:stroke;stroke:#fffd;stroke-linejoin:round;pointer-events:none}
+.cap{fill:#fff;stroke:#141a22;stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none} .dot.in{stroke:none} .cap.low{stroke:#4a4f57}
 .b-dot{fill:#fff;stroke:#4a4f57;stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
 .b-big{fill:#6b6675;font-weight:600;letter-spacing:.06em;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffa}
 .b-big.low{fill:#8b8894;font-weight:500} .b-big.in{fill:#262b33;stroke:#fffc} .b-land{fill:#20242b;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffb}
@@ -224,10 +225,10 @@ header button,header .name a{transition:opacity .25s,filter .25s,transform .15s,
 @media (max-width:400px){header{padding-left:10px;padding-right:10px;column-gap:5px} header .btn,.seg button{padding:8px 7px;font-size:13px} #learn{padding:7px 9px 7px 7px;gap:5px;font-size:13.5px}}
 #learn small{font-size:13px;font-weight:700;margin-left:-3px;white-space:nowrap} @media (max-width:480px){#learn:has(small){display:inline-grid;grid-template-columns:auto auto;gap:0 5px;padding-top:3px;padding-bottom:3px;line-height:1.1} #learn:has(small) svg{grid-row:1/3} #learn small{grid-column:2;margin:0;font-size:11.5px;text-align:left}}
 /* lesson: one area is pointed at */
-.subs,.teach .lab,.teach .town,.teach .dot{transition:opacity .15s}
+.subs,.teach .lab,.teach .town,.teach .dot,.teach .cap{transition:opacity .15s}
 #stage.point .r:not(.hot,.dim,.good,.bad,.target){opacity:.28} #stage.point .r:not(.hot,.dim)+.subs{opacity:.28} #stage.point .fam{opacity:.25}
 .quiz #stage.point .r:not(.hot,.dim,.good,.bad,.target){opacity:.6}
-#stage.point .lab[data-of]:not(.up){opacity:.4} body:not(.quiz) #stage.point :is(.town,.dot)[data-of]:not(.up){opacity:.4}
+#stage.point .lab[data-of]:not(.up){opacity:.4} body:not(.quiz) #stage.point :is(.town,.dot,.cap)[data-of]:not(.up){opacity:.4}
 body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .halo{fill:none;stroke:var(--ink);stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} body.road .halo{stroke:#5a2ca0;stroke-width:4} body.road .r.hot{fill-opacity:.5}
 .lab.up{fill:#000;stroke:#fff;font-weight:900;transform-box:fill-box;transform-origin:center;transform:scale(var(--g))} .lab.pop{animation:grow .16s ease-out} @keyframes grow{from{transform:scale(1)}} .town.up{font-weight:800}
@@ -247,6 +248,6 @@ body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .sp-t{fill:#141a22;stroke:var(--mark);font-weight:800;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .sp-d{fill:#141a22;stroke:var(--mark);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .sp-r{fill:none;stroke:var(--mark);stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:spot 1s ease-out infinite} @keyframes spot{from{transform:scale(.45);opacity:1}to{transform:scale(1.35);opacity:0}}
-#stage.spot #lens{opacity:0} #stage.spot :is(.lab,.town,.bl,.b-city,.b-big,.b-dot,.dot){opacity:.45}
+#stage.spot #lens{opacity:0} #stage.spot :is(.lab,.town,.bl,.b-city,.b-big,.b-dot,.dot,.cap){opacity:.45} .b-dot.in{fill:#4a4f57;stroke:none}
 @media (prefers-reduced-motion:reduce){.sp-r{animation:none}}
 .picking .r.dim{opacity:.18} .picking .r.dim+.subs{opacity:.12} .picking .fam{opacity:.35} body.road.picking .r.dim{fill-opacity:0;stroke:none} .picking #hud{display:none!important}

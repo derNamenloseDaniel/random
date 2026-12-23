@@ -225,11 +225,11 @@ let fails = 0, W = ""; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL "
     }
   }
 
-  async function remembered(p, ty, what) { // the page only ever writes. If it was saved before the reload and afterwards everything is gone, the browser of the test machine lost its storage: said aloud and tried once more
+  async function remembered(p, ty, what) { // the page only ever writes. If it was saved before the reload and afterwards everything is gone, the browser of the test machine lost its storage: said aloud and tried again, with more time to write it to disk
     const keys = () => p.evaluate(() => Object.keys(localStorage).filter(k => k !== "learn.tip").sort().join(" ")), saved = () => p.evaluate(() => store.get("type", "nothing saved"));
-    for (let i = 0; i < 2; i++) {
-      const s = await saved(), before = await keys(); await p.reload(); await sleep(250); const now = await p.evaluate(() => type), after = await keys(); if (now === ty) return ok(s === ty, what + ": remembered");
-      console.log(`note ${W}: ${what}: saved before the reload: ${s} (${before}), after it: ${await saved()} (${after})`); if (s !== ty || after.includes(".levels") || i) return ok(false, what + ": remembered"); await p.evaluate(ty => setType(ty), ty); await p.evaluate(() => { begin(); stop(); });
+    for (let i = 0; i < 3; i++) {
+      const s = await saved(), before = await keys(); if (i) await sleep(1500 * i); await p.reload(); await sleep(250); const now = await p.evaluate(() => type), after = await keys(); if (now === ty) return ok(s === ty, what + ": remembered");
+      console.log(`note ${W}: ${what}: saved before the reload: ${s} (${before}), after it: ${await saved()} (${after})`); if (s !== ty || after.includes(".levels") || i === 2) return ok(false, what + ": remembered"); await p.evaluate(ty => setType(ty), ty); await p.evaluate(() => { begin(); stop(); });
     }
   }
 

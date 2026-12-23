@@ -97,7 +97,7 @@ addEventListener("click", e => { if (!e.target.closest(".search")) { $("#hits").
 
 $("#reset").onclick = () => {
   if (!confirm("Delete all progress and best times of every map? This cannot be undone.")) return;
-  try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); } catch {} render();
+  try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best", "right"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); } catch {} render();
 };
 function render() { today(); sections(); }
 Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `learn/index/${m.key}.js?v=3`; s.onload = s.onerror = r; document.head.append(s); }))).then(() => { render(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });

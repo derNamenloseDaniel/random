@@ -49,7 +49,7 @@ window.quizPicker = api => {
   }
   function mark() { // what is selected, in words. The button says what will start
     const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true;
-    const facts = [s.done ? `${s.done} of ${s.n} learned` : "", s.best ? `best time ${s.best}` : ""].filter(Boolean).join(" · ");
+    const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} of ${s.n} right` : "", s.best ? `best time ${s.best}` : ""].filter(Boolean).join(" · ");
     $("#pnow").innerHTML = `<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc(s.note || "")}</p>`;
     $("#pgo").innerHTML = `Start <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
@@ -57,8 +57,8 @@ window.quizPicker = api => {
     sets = api.sets(); const types = api.types(), o = api.order(), at = $(".pbody")?.scrollTop || 0;
     box.innerHTML = `<div class="phead"><h2>Choose a quiz</h2><button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><div class="pbody">
       ${types.length > 1 ? `<fieldset class="pseg"><legend>How</legend><div>${types.map(t => choice("type", t, t === api.type(), TYPE[t][2], TYPE[t][0])).join("")}</div><p class="small soft">${TYPE[api.type()][1]}</p></fieldset>` : ""}
-      ${o ? `<fieldset class="pseg"><legend>Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed")}${choice("order", "1", api.ordered(), LINE, "In order")}</div><p class="small soft">${api.ordered() ? `${o} Only mixed counts as learned.` : "Every question can be anywhere, like in the game."}</p></fieldset>` : ""}
-      <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small>${s.n}</small><i style="width:${Math.round((s.done || 0) / s.n * 100)}%"></i></label>`).join("")}</fieldset></div>
+      ${o ? `<fieldset class="pseg"><legend>Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed")}${choice("order", "1", api.ordered(), LINE, "In order")}</div><p class="small soft">${api.ordered() ? `${o} Has its own score.` : "Every question can be anywhere, like in the game."}</p></fieldset>` : ""}
+      <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${s.done ? `<i class="pbar" style="--w:${Math.max(3, s.done / s.n * 100).toFixed(0)}%"></i>` : ""}</label>`).join("")}</fieldset></div>
       <div class="pfoot"><div id="pnow"></div><button class="btn main" id="pgo"></button></div>`;
     box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); mark(); $(".pbody").scrollTop = at;
   }
@@ -80,7 +80,7 @@ window.quizPicker = api => {
 {
   const PARTS = ["In order", "Mixed"], listOf = a => a.length < 2 ? a.join("") : a.length > 6 ? a.slice(0, 5).join(", ") + ` and ${a.length - 5} more` : a.slice(0, -1).join(", ") + " and " + a.at(-1);
   window.partTag = n => `<p class="part p${n}"><b>Part ${n} of 2</b>${PARTS[n - 1]}</p>`;
-  window.partList = (best, n) => !best ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}"><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${r == null ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // best results so far, a click repeats that part
+  window.partList = (best, n) => !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}"><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. A click repeats that part
   window.partResult = (el, o) => { // o: part, n, miss (names), next (text), start(part), go(), note
     const ok = !o.miss.length, again = () => o.start(o.part), text = ok ? (o.part === 1 ? "Well done! Time for a harder challenge: mixed, without the lines." : "Well done, you know this area now.") : `${listOf(o.miss)} ${o.miss.length === 1 ? "was" : "were"} tricky.`;
     const two = o.part === 1 ? (ok ? [["Mixed quiz", () => o.start(2)], ["In order again", again]] : [["Try again", again], ["Go on to mixed", () => o.start(2)]]) : ok ? [[o.next, o.go], ["Again", again]] : [["Try again", again], [o.next, o.go]];

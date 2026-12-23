@@ -54,4 +54,4 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 - Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.
 - Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.
 - Road map: roads and Vietnamese towns © OpenStreetMap contributors (ODbL), rivers, lakes and countries from Natural Earth.
-- City sizes: GeoNames (CC BY 4.0) and Natural Earth, added by `learn/tools/population.py`. They decide which cities show at which zoom.
+- City sizes: GeoNames (CC BY 4.0) and Natural Earth, added by `learn/tools/population.py`. They decide which cities show at which zoom and how big the dot is. Capitals of states and provinces get a second ring; the list is in `learn/towns.js`.
