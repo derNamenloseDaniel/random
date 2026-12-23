@@ -118,3 +118,11 @@ English, short and precise. Only what helps to recognise a place in the game. No
 ## Size
 
 `data` below 450 KB (400 districts: 700 KB). Simplify with shared borders kept together (`quizlib.simplify`).
+
+## Links into a quiz
+
+`?mode=<layer>&set=<group>` chooses the level and the part. `&quiz` opens "Choose a quiz" with it, nothing runs yet; `&start` starts at once. `&order` = in order, `&type=<type>`, `&view=road` or `&view=code` = which map.
+
+Names to go by (big cities, states) are on at first. They never show in focus mode, and a name that is the answer is left out.
+
+After a group was added or renamed: `node learn/tools/parts.js`, the overview needs the names.
