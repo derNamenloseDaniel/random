@@ -78,6 +78,10 @@ window.LEARN = {
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
 
+## Choosing a quiz
+
+`learn/picker.js` builds the choice from the layer: `modes` (how), order (with `ask` `"number"`, `"shield"` or `"name"`), all, due for review, the 20 known least (more than 40 items) and every group. `k` of a group is the text at the bottom, so keep it to about 100 characters. In order: missed ones come again at the end, the round has its own best time and does not count as learned, because the order gives a lot away.
+
 Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>&start`, or `?find=<text>`. A road filter keeps `?find=R56x` in the address, so it can be shared.
 
 `base.lines` lies on top of areas as a dashed white line (with more than 150 areas as a dark one), and below roads.

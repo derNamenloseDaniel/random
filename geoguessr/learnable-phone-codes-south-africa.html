@@ -4,7 +4,8 @@
 <title>Learnable Phone Codes South Africa</title>
 <meta name="description" content="Learn South Africa's phone area codes on a map: the 5 zones 01 to 05, all 36 areas from 011 to 058 and a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=10"><link rel="stylesheet" href="learn/teach.css?v=3">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=11">
+<link rel="stylesheet" href="learn/picker.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=4">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
@@ -12,11 +13,16 @@
 <script>
 {
 const ZONES = { // both layers use the same colours. k = where the codes are, checked against the shapes
-  1:{n:"North-east", h:150, s:55, k:"011, 012 and 016 are Gauteng. Around it: 015 north, 013 east, 017 south-east, 018 west, 014 north-west."},
-  2:{n:"West", h:214, s:72, k:"The coast from north to south: 027, 022, 021, 028. 023 is inland."},
-  3:{n:"KwaZulu-Natal", h:350, s:70, k:"The coast from north to south: 035, 032, 031, 039. Inland from north to south: 034, 036, 033."},
-  4:{n:"Eastern Cape, Garden Route", h:52, s:85, k:"The coast from west to east: 044, 042, 041, 046, 040, 043, 047. Inland from west to east: 049, 048, 045."},
-  5:{n:"Free State, Northern Cape", h:25, s:86, k:"Free State: 056 north, 058 east, 051 south, 057 between 056 and 051. Northern Cape: 053 east, 054 north-west."}
+  1:{n:"North-east", h:150, s:55, k:"Gauteng in the middle, then clockwise around it.",
+    ways:[["11 12 16", "Gauteng: middle, top, bottom."], ["15 13 17 18 14", "Around it, clockwise from the top."]]},
+  2:{n:"West", h:214, s:72, k:"Down the coast. 023 is inland.",
+    ways:[["27 22 21 28", "The coast, top to bottom."], ["23", "Inland."]]},
+  3:{n:"KwaZulu-Natal", h:350, s:70, k:"Down the coast, then down the inland.",
+    ways:[["35 32 31 39", "The coast, top to bottom."], ["34 36 33", "Inland, top to bottom."]]},
+  4:{n:"Eastern Cape, Garden Route", h:52, s:85, k:"Along the coast, then along the inland.",
+    ways:[["44 42 41 46 40 43 47", "The coast, left to right."], ["49 48 45", "Inland, left to right."]]},
+  5:{n:"Free State, Northern Cape", h:25, s:86, k:"Down the Free State, then the Northern Cape.",
+    ways:[["56 57 51", "Free State, top to bottom."], ["58", "Free State, right."], ["53 54", "Northern Cape, right to left."]]}
 };
 const SECOND = {1:"12345678", 2:"12378", 3:"1234569", 4:"0123456789", 5:"134678"}; // second digits in use
 window.LEARN = {
@@ -24,7 +30,7 @@ window.LEARN = {
   placeholder:"e.g. 021 123 4567 or Durban", search:"south africa phone",
   altStyle:true, stateWord:"province",
   layers:[
-    {id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
+    {id:"1", whole:true, label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
     {id:"2", label:"Area codes", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"abbr", groups:ZONES, hints:{
       13:"From the edge of Gauteng to the south of the Kruger park.", 14:"Also the west of Limpopo.", 15:"The only code on the border with Zimbabwe.", 16:"Both sides of the Vaal: also Sasolburg in the Free State.", 18:"Mahikeng belongs here too.",
       21:"Also Paarl.", 22:"The west coast north of Cape Town.", 23:"The Karoo, also Sutherland in the Northern Cape.", 27:"Namaqualand, up to the border with Namibia.", 28:"The southern tip of Africa.",
@@ -51,16 +57,18 @@ window.LEARN = {
   lesson:[
     {intro:1},
     {layer:"1", t:"The first digit", ch:"1st digit", html:`The digit after the 0 gives you the part of the country.`, keys:"1 2 3 4 5".split(" ")},
-    {layer:"2", g:"1", ch:"area codes"},
-    {layer:"2", g:"2"},
-    {layer:"2", g:"3"},
-    {layer:"2", g:"4"},
-    {layer:"2", g:"5"},
+    {layer:"2", t:"Ends in 1: the biggest city", ch:"0x1", html:"The biggest city of every zone. Learn these 5 first.", keys:"11 21 31 41 51".split(" ")},
+    {layer:"2", g:"1", ch:"01x"},
+    {layer:"2", g:"2", ch:"02x"},
+    {layer:"2", g:"3", ch:"03x"},
+    {layer:"2", g:"4", ch:"04x"},
+    {layer:"2", g:"5", ch:"05x"},
     {layer:"2", t:"All area codes", html:`12 at a time. What you find is ticked off.`, ch:"all"},
     {t:"Ready for the quiz", end:1}
   ]
 };
 }
 </script>
-<script src="learn/geo/south-africa-phone.js?v=1"></script><script src="learn/quiz.js?v=12"></script><script src="learn/teach.js?v=3"></script>
+<script src="learn/geo/south-africa-phone.js?v=1"></script><script src="learn/picker.js?v=1"></script>
+<script src="learn/quiz.js?v=13"></script><script src="learn/teach.js?v=4"></script>
 </body></html>

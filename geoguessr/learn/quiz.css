@@ -106,14 +106,13 @@ summary::after{content:"";flex:none;width:7px;height:7px;margin:5px 4px 0;border
 #more{border-top:1px solid var(--line)} #more details{margin:0;border-bottom:1px solid var(--line)} #more summary{padding:11px 0} #more details[open]{padding-bottom:13px}
 #prog details{margin-top:0} #prog details:first-of-type{margin-top:8px} #prog summary{font-weight:400;color:var(--soft);font-size:13.5px;padding:3px 0} #chips{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 8px} #chips p{flex:1 0 100%;margin:4px 0 0}
 #chips button{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:3px 7px 7px;font-weight:600;font-size:13px;line-height:1.3;overflow:hidden} #chips button:hover{border-color:var(--soft)} #chips button::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--lv)*33.34%);background:var(--good)} #chips button.miss{border-color:var(--bad)} #chips .code{font-weight:600}
-#rounds{display:grid;gap:5px;margin:5px 0 8px} #rounds .btn{position:relative;padding:6px 10px;font-size:14px;text-align:left;overflow:hidden} #rounds .btn::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--good)}
 .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px;border:1px solid #0003}
 #code{display:flex;align-items:center;gap:12px;margin:0 0 6px} #code>span{flex:none;font:800 34px/1 ui-monospace,Consolas,Menlo,monospace;padding:7px 11px;border-radius:9px;color:#141a22} #code strong{font-size:17px;line-height:1.25;overflow-wrap:anywhere} #code .shield{flex:none}
 .pic{display:grid;place-items:center;border-radius:11px;padding:14px 8px;margin:10px 0} .pic img{height:170px} .pic.many{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px} .pic.many .shot img{max-height:none;max-width:100%} .pic.many img{height:auto;max-height:120px;width:100%;max-width:150px}
 .x{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:22px;line-height:1} .x:hover{background:var(--bg);color:var(--ink)}
 table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;vertical-align:baseline} #info td:first-child{width:108px;color:var(--soft);font-size:13.5px;padding-right:10px} #info td+td{font-weight:600}
 .hook{border-radius:9px;background:var(--bg);padding:9px 12px} aside .hook{margin:10px 0} #drill{width:100%;margin:12px 0 2px}
-.field{display:flex;align-items:center;gap:8px;margin:2px 0 8px;white-space:nowrap} .field select{flex:1;min-width:0;max-width:none} #setnow{font-style:normal;font-weight:500;font-size:13px;color:var(--accent);margin-left:8px} label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
+label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 
 @media (max-width:1150px){header{gap:8px;padding:10px 14px} header .btn,.seg button{padding:8px 10px}}
 /* nothing moves while the quiz runs: the text comes last and has room to grow, the sections stay at the bottom */
@@ -123,7 +122,7 @@ table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;ve
 .parts{list-style:none;counter-reset:n;margin:0 0 10px;padding:0;display:grid;gap:7px} .parts li{position:relative;counter-increment:n;padding-left:29px} .parts li::before{content:counter(n);position:absolute;left:0;top:1px;box-shadow:0 0 0 1px var(--line)} .photo b:last-child,.parts .key::before{background:#1f63d6}
 #hud .row+#msg{margin:12px 0 0}
 @media (max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}}
-@media (min-width:821px) and (max-height:760px){#num img{height:110px}}
+@media (min-width:821px) and (max-height:760px){#num img{height:110px} #num.photos{height:214px} #num.image .shot img,#num.both .shot img{height:150px}}
 @media (max-width:820px){
   html,body{height:auto} main{display:block} header .name{width:100%}
   #stage{display:flex;flex-direction:column;overflow:visible}
@@ -142,13 +141,11 @@ table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;ve
 #scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft);margin:8px 0} #scale[hidden]{display:none} #scale span{margin-right:6px;white-space:nowrap}
 #scale i{flex:1;font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:1px 0;color:#141a22}
 /* type of quiz, and the answer buttons of "Name it" */
-#types{display:flex;gap:2px;margin:10px 0 4px;padding:3px;border-radius:10px;background:var(--bg);border:1px solid var(--line)} #types[hidden],.field[hidden]{display:none}
-#types button{flex:1;min-height:34px;padding:5px 4px;border:0;border-radius:7px;background:none;color:var(--soft);font-weight:600;font-size:14px} #types button:hover{color:var(--ink)} #types [aria-pressed=true],#types [aria-pressed=true]:hover{background:var(--ink);color:var(--panel)}
 #picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px} #picks button{position:relative;display:grid;place-items:center;min-height:62px;padding:6px 20px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:15px;line-height:1.2;overflow-wrap:anywhere} #picks button:hover{border-color:var(--soft);background:var(--bg)}
 #picks i{position:absolute;left:7px;top:4px;font:600 12px/1.3 "Segoe UI",system-ui,sans-serif;color:var(--soft)} #picks img{height:46px;max-width:100%;object-fit:contain}
 #picks .wrong,#picks .wrong:hover{background:var(--bad);border-color:var(--bad);color:#fff} #picks .right,#picks .right:hover{background:var(--mark);border-color:#ff9d2e;color:var(--mark-ink);box-shadow:0 0 0 3px #ff9d2e66} #picks :is(.wrong,.right) i{color:inherit}
 #num.name{min-height:0;padding:9px 8px;font-size:18px} #num.towns{font-size:18px;line-height:1.4} .stop{white-space:nowrap}
-@media (max-width:820px){#types button{min-height:40px} #picks{margin:6px 0} #picks button{min-height:54px;padding:3px 18px} #picks .shield{height:42px;width:auto} #num.name,#num.towns{font-size:16.500px;min-height:0}}
+@media (max-width:820px){#picks{margin:6px 0} #picks button{min-height:54px;padding:3px 18px} #picks .shield{height:42px;width:auto} #num.name,#num.towns{font-size:16.500px;min-height:0}}
 @media (max-width:820px){#picks i{display:none}}
 /* road filter */
 .found path{fill:none;pointer-events:none} .found .case{stroke:var(--casing);stroke-width:9} .found .way{stroke-width:5.5} body.filter:not(.quiz) .net{opacity:.3} body.quiz .found{display:none}
@@ -162,3 +159,6 @@ table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;ve
 .mhead{margin:0 0 6px} #mfil [data-go]{display:block;width:100%;margin:0 0 14px}
 .mopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px} .mopts button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 2px 6px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:600;font-size:12px;line-height:1.2} .mopts button:hover{border-color:var(--soft)}
 .mopts svg{width:30px;height:30px;fill:currentColor} .mopts [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+body.road .areas .r.off{fill-opacity:0;stroke:none} .picking .areas .r.off,.picking .net .r.off{opacity:.2} .picking #hud{display:none!important}
+.whole .areas .r,.whole #lens .r,.whole.quiz .areas .r{stroke-width:2.2;stroke-linejoin:round} .whole .lines.top,.whole.quiz .lines.top{stroke:var(--stroke);stroke-width:1;stroke-dasharray:4 4;opacity:.55} /* zones over several states: the zone is what counts */
+.ways{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px} .ways b{font-family:ui-monospace,Consolas,Menlo,monospace}

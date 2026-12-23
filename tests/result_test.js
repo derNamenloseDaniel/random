@@ -1,4 +1,5 @@
 // Side panel after a round: details of an item are always at the top and in view, the result comes back afterwards at the same place.
+const flip = async (p, tap) => { await (tap || p.touch ? p.tap("#go") : p.click("#go")); if (await p.evaluate(() => picking())) await p.$eval("#pgo", e => e.click()); }; // starts the chosen quiz, or stops the one that runs
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), b = process.argv[3], out = process.argv[4], only = process.argv[5], z = ms => new Promise(r => setTimeout(r, ms));
 const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)).map(f => f.slice(10, -5));
 (async () => {
@@ -20,7 +21,7 @@ const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..",
       const y = await p.evaluate(() => { const e = document.querySelector("#panel"); e.scrollTop = 120; return e.scrollTop; }); await go(pts.on[1]); s = await look(); ok(shown(s), "in view from a scrolled panel " + J(s)); await go(pts.sea); s = await look(); ok(s.y === y, `scrolled back to ${y}: ${s.y}`); await p.evaluate(() => { document.querySelector("#panel").scrollTop = 0; });
       await p.click("#hud [data-m]"); await z(90); s = await look(); ok(shown(s), "a missed one " + J(s)); await p.keyboard.press("Escape"); await z(60); await go(pts.sea); s = await look(); ok(s.hud && !s.code, "Escape goes back to the result " + J(s));
       await p.click("#hud [data-m]"); await z(60); await p.click("#x"); await z(60); await go(pts.sea); s = await look(); ok(s.hud && !s.code, "x goes back to the result " + J(s)); await p.keyboard.press("Escape"); await z(60); s = await look(); ok(!s.hud && s.find, "Escape closes the result");
-      await go(pts.on[0]); s = await look(); ok(shown(s), "without a result at once " + J(s)); await p.click("#go"); await z(100); s = await look(); ok(s.hud && !s.code && s.y === 0, "next round starts at the top " + J(s));
+      await go(pts.on[0]); s = await look(); ok(shown(s), "without a result at once " + J(s)); await flip(p); await z(100); s = await look(); ok(s.hud && !s.code && s.y === 0, "next round starts at the top " + J(s));
     } catch (e) { bad.push(e.message); }
     fails += bad.length; res.push(`${bad.length ? "FAIL" : "ok  "} ${g} ${w}x${h}: ${bad.length ? bad.slice(0, 4).join("\n       ") : "details in view, result comes back"}`); await c.close(); } }));
   console.log(res.sort().join("\n")); await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);

@@ -19,7 +19,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .r.done{opacity:.45}
 /* one region is pointed at or open: it gets a strong outline, the others keep their colours. In the quiz they step back a little */
 .hl{fill:none;stroke:#141a22;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} .hl.back{stroke:#fff;stroke-width:5} .fam{transition:opacity .15s}
-body:not(.quiz,.teach) .r.dim{opacity:.65!important} /* border tour */
+body:not(.quiz,.teach,.picking) .r.dim{opacity:.65!important} /* border tour */
 body.pure .prov,body.pure #tip{display:none}
 /* alternative style: the province borders of the game map are the thick lines, the code areas are only colours (--f = own colour, closes the gaps between them) */
 .coast{display:none;fill:none;stroke:var(--stroke);stroke-width:3.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} body.alt .coast{display:inline}
@@ -189,7 +189,7 @@ body.road .subs{filter:none} body.road .subs path{fill-opacity:.38} body.road .s
 .sign{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 8px} .skip{margin:0 0 10px} .skip td{padding:2px 12px 2px 0} .skip td:first-child{white-space:nowrap}
 #more .signs{border:0;padding:0} #more .signs summary{padding:5px 0;font-weight:600} .signs figure{margin:6px 0 14px} .signs figcaption{text-align:center;font:700 15px/1.4 ui-monospace,Consolas,Menlo,monospace} .signs mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 3px} .credit{margin:8px 0 0}
 
-.r.dim+.subs{opacity:.15} .field{display:flex;align-items:center;gap:8px;margin:2px 0 8px} .field select{flex:1;min-width:0;max-width:none} #setnow{font-style:normal;font-weight:500;font-size:13px;color:var(--accent);margin-left:8px}
+.r.dim+.subs{opacity:.15} 
 .subs .pick{fill:var(--mark)!important;stroke:#141a22!important;stroke-width:2.500!important}
 
 /* ---- Teach me ---- */
@@ -248,3 +248,4 @@ body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .sp-r{fill:none;stroke:var(--mark);stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:spot 1s ease-out infinite} @keyframes spot{from{transform:scale(.45);opacity:1}to{transform:scale(1.35);opacity:0}}
 #stage.spot #lens{opacity:0} #stage.spot :is(.lab,.town,.bl,.b-city,.b-big,.b-dot,.dot){opacity:.45}
 @media (prefers-reduced-motion:reduce){.sp-r{animation:none}}
+.picking .r.dim{opacity:.18} .picking .r.dim+.subs{opacity:.12} .picking .fam{opacity:.35} body.road.picking .r.dim{fill-opacity:0;stroke:none} .picking #hud{display:none!important}

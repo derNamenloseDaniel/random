@@ -1,4 +1,5 @@
 // no close-ups any more: map in the middle, zoom window on hover, main cities show up when zooming in. node close_test.js <puppeteer> <base url> <outdir>
+const flip = async (p, tap) => { await (tap || p.touch ? p.tap("#go") : p.click("#go")); if (await p.evaluate(() => picking())) await p.$eval("#pgo", e => e.click()); }; // starts the chosen quiz, or stops the one that runs
 const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4]; let f = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) f++; }, z = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const br = await pp.launch({ executablePath: process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
@@ -14,10 +15,10 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
       const seen = await p.evaluate(name => { pinned = null; show(null); const c = GEO.base.cities.find(c => c[0] === name), r = []; for (const z of [2, 3, 4, 5, 6]) { const s = fitted().s * z; V = keep({ s, x: map.clientWidth / 2 - c[1] * s, y: map.clientHeight / 2 - c[2] * s }); apply(); if ([...view.querySelectorAll("text")].some(e => e.textContent === name)) r.push(z); } fit(undefined, true); return r; }, city[0]);
       ok(seen.length >= 2 && seen.includes(6), `  ${city[0]} is there when zoomed in: ${seen.map(v => v + "x")}`);
     }
-    await p.goto(base + `learnable-phone-codes-${W}.html?mode=3&view=code`); await z(300); await p.click("#go"); await z(500);
+    await p.goto(base + `learnable-phone-codes-${W}.html?mode=3&view=code`); await z(300); await flip(p); await z(500);
     const q = await p.evaluate(() => { const h = document.querySelector("#hud").getBoundingClientRect(), m = view.getScreenCTM(), v = map.getBoundingClientRect(), o = document.querySelector("#zoom").getBoundingClientRect(); return { free: innerWidth <= 820 || D.fit[2] * m.a + m.e <= h.left + 2, zoom: o.width > 0 && o.top >= v.top - 1 && o.top >= h.top, hit: document.elementFromPoint(o.left + 12, o.top + 12)?.closest("#zoom") != null }; });
     ok(q.free && q.zoom && q.hit, `${n} quiz: country beside the quiz box, zoom buttons usable ${JSON.stringify(q)}`); await p.screenshot({ path: `${out}/cl_${W}_${w}_quiz.png` });
-    const s0 = await p.evaluate(() => V.s); await p.click("#zi"); await z(450); ok(await p.evaluate(s => V.s > s * 1.3 && live() && !Q.reveal, s0), "  zooming in does not answer"); await p.click("#go"); await z(450); const e = await p.evaluate(() => { const m = view.getScreenCTM(), v = map.getBoundingClientRect(); return Math.abs((D.fit[0] + D.fit[2]) / 2 * m.a + m.e - (v.left + v.right) / 2); }); ok(!big || e < 60 || w < 1250, `  back in the middle after stopping (${Math.round(e)} px off)`);
+    const s0 = await p.evaluate(() => V.s); await p.click("#zi"); await z(450); ok(await p.evaluate(s => V.s > s * 1.3 && live() && !Q.reveal, s0), "  zooming in does not answer"); await flip(p); await z(450); const e = await p.evaluate(() => { const m = view.getScreenCTM(), v = map.getBoundingClientRect(); return Math.abs((D.fit[0] + D.fit[2]) / 2 * m.a + m.e - (v.left + v.right) / 2); }); ok(!big || e < 60 || w < 1250, `  back in the middle after stopping (${Math.round(e)} px off)`);
     ok(!er.length, `${n} no errors ${er.slice(0, 2)}`); await c.close();
   };
   try { (await Promise.allSettled([run("argentina", 1440, 900), run("vietnam", 1440, 900), run("argentina", 1024, 700), run("argentina", 390, 844), run("vietnam", 390, 844)])).forEach(r => r.status === "rejected" && ok(false, r.reason.stack.slice(0, 500))); } finally { await br.close(); }

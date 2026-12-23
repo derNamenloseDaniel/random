@@ -19,6 +19,9 @@
 
 For every slide: `t` title, `html` text, `layer` (default: the first one), `ch` name of the chapter that starts here, `word` what a part is called, `task` own text for the exercise, `plain:1` no labels.
 
+- `ways:[["42 43 44 45 46", "Paraná: from the middle to the top, then left and down."], ...]` in a group: how to walk through it, one line on the map after the other. The slide shows these lines instead of a hint per item, the exercise asks along them first (they grow with every right answer) and then mixed. "In order" in the quiz follows them too. `k` is then the headline, one short sentence. Only where there really is a pattern: Mexico has none.
+- `whole:true` in a layer: its areas cover several states. Their outline is bold, the state borders inside are thin and dashed.
+- Every slide with an exercise is a chapter to stop after. The list at the top shows what is done, the button goes on at the next one.
 - The button remembers the chapter ("Teach me (states)"). `?teach` in the address opens the lesson.
 - More than 16 items are asked in rounds of 12, what was found without a mistake is ticked off (`lesson` in the storage of the page).
 - `regions:{id:{g, n, t}}` and `regionOf(key)` split large groups, see `learnable-districts-germany.html`.
