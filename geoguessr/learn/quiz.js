@@ -162,7 +162,7 @@ let picker = null; const picking = () => !!picker?.on; // choosing a quiz (picke
 let lesson = null; // an open lesson (teach.js): it decides what the map shows and what a click means
 const live = () => !!Q && !Q.over, asking = () => live() || !!lesson?.test, isPure = () => bare && !live() && !onRoad() && !picking(); // focus mode: nothing happens when an area is pointed at, only a search shows its place
 const GEO = window.LEARN_GEO; let street = !!GEO && (url.has("view") ? url.get("view") === "road" : store.get("road", false)), blind = false; // road map like in the game: roads, rivers, cities, borders of states. blind: without the areas, always so in the quiz
-let hard = !!GEO && store.get("lessonroad", false); const onRoad = () => !roads && (lesson ? hard && !!lesson.test : street); // hard: the exercises of the lesson use the real map
+let hard = !!GEO && store.get("lessonroad", false); const onRoad = () => !roads && (lesson ? lesson.test ? hard : lesson.real : street); // hard: the exercises of the lesson use the real map, lesson.real: a slide shows it
 function roadMap(g) { // what is under the areas
   const add = (d, c) => d && el("path", {d, class:c}, g), all = GEO.roads.map(r => r[1]).join(""); add(B.land, "b-out"); add(Object.values(D.layers[C.layers[0].id].items).map(v => v.d).join(""), "b-in"); add(GEO.lakes, "b-lake"); add(GEO.rivers.map(r => r[1]).join(""), "b-riv"); add(B.lines, "b-prov"); add(all, "b-case"); add(all, "b-road");
 }

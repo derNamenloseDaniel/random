@@ -35,12 +35,12 @@ if (C.lesson) (() => {
   /* ---- the map ---- */
   const none = new Set();
   function look() { // after every change of what is shown
-    const t = lesson.test, on = new Set(t && now.words ? asked() : now.keys), hot = lesson.hot; lesson.on = on;
-    lesson.labels = t ? new Set([...t.show, ...(t.walk || [])]) : now.parts || now.s.plain ? none : on; lesson.names = t ? t.names : now.parts && now.s.names !== false ? now.parts : [];
+    const t = lesson.test, on = new Set(t && now.words ? asked() : now.keys), hot = lesson.hot, real = !t && onRoad(); lesson.on = on; // real: the plain real map, an area comes when it is pointed at
+    lesson.labels = t ? new Set([...t.show, ...(t.walk || [])]) : real || now.parts || now.s.plain ? none : on; lesson.names = t ? t.names : !real && now.parts && now.s.names !== false ? now.parts : [];
     lesson.ring = t && t.reveal && (t.kind === "item" || t.right.length < 3) ? t.right : []; lesson.marks = !t ? [] : [...(t.good ? [[t.good, "good"]] : []), ...(t.reveal && t.kind !== "item" ? t.right.map(k => [k, "target"]) : []), ...(t.bad ? [[t.bad, "bad"]] : []), ...(t.reveal && t.kind === "item" ? t.right.map(k => [k, "target"]) : [])];
-    lesson.cls = k => t ? t.reveal && t.right.includes(k) ? " target" : t.bad === k ? " bad" : t.good === k || t.flash?.has(k) ? " good" : on.has(k) ? "" : " dim" : !on.has(k) || hot && !hot.has(k) ? " off" : "";
+    lesson.cls = k => t ? t.reveal && t.right.includes(k) ? " target" : t.bad === k ? " bad" : t.good === k || t.flash?.has(k) ? " good" : on.has(k) ? "" : " dim" : real ? hot?.has(k) ? " target" : "" : !on.has(k) || hot && !hot.has(k) ? " off" : "";
     lesson.tint = k => { if (t || !on.has(k)) return ""; const p = now.parts && partOf(k); return p?.hue === undefined ? tint(k) : `hsl(${p.hue} 60% ${(dark.matches ? 56 : 62) + (I[k].c || 0) * 5}%)`; };
-    lesson.route = !now.ways ? [] : !t ? waysOf(now.s.g).filter(w => !hot || w.some(k => hot.has(k))) : t.walk ? waysOf(now.s.g).map(w => w.filter(k => t.walk.includes(k))) : []; // while practising it grows with every right answer
+    lesson.route = !now.ways || real ? [] : !t ? waysOf(now.s.g).filter(w => !hot || w.some(k => hot.has(k))) : t.walk ? waysOf(now.s.g).map(w => w.filter(k => t.walk.includes(k))) : []; // while practising it grows with every right answer
     restyle(); lens.key = ""; frame();
   }
   function over(k, map) { // an item, or a whole part, is pointed at on the map or in the list
@@ -72,7 +72,7 @@ if (C.lesson) (() => {
   const foundOf = () => (saved().found?.[now.id] || []).filter(k => now.pool.includes(k)), leftOf = () => { const f = foundOf(), l = now.pool.filter(k => !f.includes(k)); return l.length ? l : now.pool; }, countOf = () => `${foundOf().length} of ${now.pool.length}`, big = () => now.pool.length > ROUND + 4;
   const keep = (what, v) => { const o = saved(); (o[what] ||= {})[now.id] = v; store.set("lesson", o); }, last = () => i === S.length - 1;
   function slide(to) {
-    clearTimeout(timer); lesson.test = null; lesson.hot = lesson.at = null; shown = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; const s = S[i]; document.body.classList.toggle("docked", !mid(s)); room = {}; // first, the map has another height then
+    if (to !== i) lesson.real = false; clearTimeout(timer); lesson.test = null; lesson.hot = lesson.at = null; shown = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; const s = S[i]; document.body.classList.toggle("docked", !mid(s)); room = {}; // first, the map has another height then
     if (!mid(s)) { const l = s.layer || C.layers[0].id; if (l !== mode) setLayer(l); now = read(s); lesson.fit = now.keys.length < asked().length ? now.keys : null; settled = true; look(); fit(lesson.box()); }
     const can = !mid(s) && now.ask !== "none";
     box.innerHTML = `<div class="ttop"><button class="tlist" id="tl" aria-expanded="false" title="All chapters">${svgList}<span>${doneN()} of ${STEPS.length}</span></button><div class="tdots">${S.map((x, n) => `<button data-go="${n}" class="${n === i ? "is" : doneOf(x) ? "ok" : n < i ? "was" : ""}" title="${esc(titleOf(x))}" aria-label="Step ${n + 1} of ${S.length}: ${esc(titleOf(x))}"></button>`).join("")}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
@@ -102,7 +102,7 @@ if (C.lesson) (() => {
   /* ---- exercise: a missed one comes back ---- */
   const word = () => now.s.word || (now.s.split ? "region" : "group"), TASKS = {name:() => `Click this ${L.unit[0]} on the map.`, image:() => `Click the ${L.unit[0]} with this ${THING()}.`, shield:() => `Click this ${L.unit[0]} on the map.`, number:() => "Click the area this number is from."};
   function practise(stage = 1) { // stage: areas with lines have two parts, 1 = in order, 2 = mixed
-    clearTimeout(timer); const mix = shuffle(leftOf().slice()).slice(0, big() ? ROUND : 99), row = now.ways && stage === 1 ? waysOf(now.s.g).flat() : [], ks = row.length ? row : mix; if (!now.ways) stage = 0; shown = null; lesson.hot = lesson.at = null;
+    clearTimeout(timer); const mix = shuffle(leftOf().slice()).slice(0, big() ? ROUND : 99), row = now.ways && stage === 1 ? waysOf(now.s.g).flat() : [], ks = row.length ? row : mix; if (!now.ways) stage = 0; lesson.real = false; shown = null; lesson.hot = lesson.at = null;
     lesson.test = {kind:now.ask, queue:[...ks], n:ks.length, stage, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, right:[], reveal:false, bad:null, good:null, show:[], names:[], at:0}; document.body.classList.add("quiz"); box.classList.add("asking"); $("#ty").hidden = true; $(".tbody").scrollTop = 0; ask1();
   }
   function ask1(ok) {
@@ -146,7 +146,7 @@ if (C.lesson) (() => {
     picker.close(true); goText(); if (Q) stop(); $("#hud").innerHTML = ""; const text = $("#find").value; if (filt) noFilter(); const chosen = sel?.id; select(null); clearFind(); pinned = null; show(null); hideTip(); before = {mode, type, bare, extra:withExtra, chosen, text:C.filter ? text : ""}; if (bare) setBare(false);
     type = "find"; withExtra = false; hov = null; map.classList.remove("hand"); room = {};
     lesson = {test:null, on:none, labels:none, names:[], ring:[], marks:[], hot:null, at:null, fit:null, cls:() => "", tint, out:k => !!lesson.test && !lesson.on.has(k) && !onRoad(), /* on the real map nothing says where the zone ends: outside of it is a miss */
-      flip() { if (!lesson.test || !GEO || roads) return; hard = !hard; store.set("lessonroad", hard); room = {}; look(); },
+      real:false, flip() { if (!GEO || roads || mid(S[i])) return; if (!lesson.test) { lesson.real = !lesson.real; room = {}; return look(); } hard = !hard; store.set("lessonroad", hard); room = {}; look(); },
       box() { if (!lesson.fit) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : core(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = VIEW; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
       over, click(k, e) { const t = lesson.test; if (!t) return e.pointerType === "touch" ? over(k, true) : undefined; if (e.detail > 1 && performance.now() - t.at < 500) return; const a = t.kind === "item" || roads ? meant(k, e, t.right, t.reveal) : k; if (a && (t.right.includes(a) || lesson.on.has(a) || onRoad())) tap(a); },
       key(e, k) { if (k === "escape") close(); else if (k === "r") lesson.flip(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); }};

@@ -8,20 +8,20 @@ if (C.lesson) (() => {
   back.id = "tback"; box.id = "teach"; box.hidden = back.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-labelledby", "tt"); document.body.append(back, box);
   const mid = s => !!(s.read || s.first || s.end), num = (c, m, f) => f.replace("{}", `<mark>${c.slice(0, m)}</mark>${c.slice(m)}`), town = k => byKey[3][k] ? byKey[3][k][0] : byKey[2][k][0];
   const row = (k, t, hue) => `<button class="trow" data-row="${k}"><b style="background:${hue === undefined ? tint(k) : `hsl(${hue} 68% 70%)`}">${k}</b><span>${refs.link(t)}</span></button>`;
-  let i = 0, sub = 0, zone = null, before = null, timer = 0, hard = store.get("lessonroad", false); // hard: the exercises use the real map, without the areas
+  let i = 0, sub = 0, zone = null, before = null, timer = 0, hard = store.get("lessonroad", false), real = false; // hard: the exercises use the real map, without the areas. real: this slide shows it, a look at how it is in the game
 
   /* ---- what the map shows ---- */
   const boxOf = ks => ks.map(core).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
   function look(m, ks, o = {}) { // mode, highlighted codes (null = all), options: road, towns, fit, pick
-    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = false;
-    if (m !== mode) setMode(m); if (road !== !!o.road) setRoad(!!o.road); else looks();
+    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = real && !o.road;
+    if (m !== mode) setMode(m); if (road !== (real || !!o.road)) setRoad(real || !!o.road); else looks();
     point(null); clearCls("good", "bad", "target"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
     document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick")); if (o.pick) document.querySelectorAll(`.subs [data-c="${o.pick}"]`).forEach(e => e.classList.add("pick"));
     recolour(); lesson.refit();
   }
   /* one area is pointed at, on the map or in the list: the others step back, its number grows, its cities stay */
   function point(k) {
-    k = k || null; if (k === lesson.hov) return; lesson.hov = k; clearCls("hot"); if (k) cls(k, "hot");
+    k = k || null; if (k === lesson.hov) return; lesson.hov = k; clearCls("hot"); if (k) cls(k, "hot"); if (real && !lesson.test) { lesson.labels = k ? [k] : []; paint(); }
     stage.classList.toggle("point", !!k); box.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", e.dataset.row === k)); box.querySelectorAll(".wn").forEach(e => e.classList.toggle("at", e.textContent === k)); lit(true);
   }
   function lit(fresh) { // also after every repaint, for example while zooming
@@ -41,6 +41,7 @@ if (C.lesson) (() => {
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
     else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more(ks.map(town), FAM[zone].k), text:FAM[zone].k}); lesson.route = waysOf(zone); paint(); }
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
+    if (real) { lesson.labels = []; lesson.route = []; paint(); } // the plain real map: an area and its number come when it is pointed at
   }
 
   /* every 3-digit area, in short rounds; what is left is remembered */
@@ -63,7 +64,7 @@ if (C.lesson) (() => {
   }
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones);
   function slide(to, n = 0) {
-    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; sub = n; const s = S[i]; if (s.zones && !s.zones.includes(zone)) zone = s.zones[0];
+    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); if (to !== i) real = false; i = to; sub = n; const s = S[i]; document.body.classList.toggle("fixed", !!s.road); if (s.zones && !s.zones.includes(zone)) zone = s.zones[0];
     scene(); // first: colours below depend on the mode
     box.innerHTML = `<div class="ttop"><div class="tdots">${S.map((x, n) => `<button data-go="${n}" class="${n < i ? "was" : n === i ? "is" : ""}" aria-label="Slide ${n + 1}: ${esc(x.t)}"></button>`).join("")}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
       <div class="tbody"><h2 id="tt" tabindex="-1">${s.t}</h2>${body(s)}</div>
@@ -86,13 +87,13 @@ if (C.lesson) (() => {
 
   /* ---- short exercise: click where the number is from; a missed one comes back ---- */
   function practise(stage = 1) { // stage: areas with lines have two parts, 1 = in order, 2 = mixed
-    const s = S[i]; clearTimeout(timer); if (!s.first) { scene(); if (s.road || hard) { blind = true; if (!road) setRoad(true); } document.body.classList.toggle("fixed", !!s.road); document.body.classList.add("quiz"); }
+    const s = S[i]; clearTimeout(timer); real = false; if (!s.first) { scene(); if (s.road || hard) { blind = true; if (!road) setRoad(true); } document.body.classList.add("quiz"); }
     const ks = s.first ? s.ask.slice() : s.keys ? s.keys.slice() : s.road ? s.road.map(r => r[0]) : s.zones ? zoneKeys(zone) : s.all === 3 ? shuffle(pool3().slice()).slice(0, round3) : Object.keys(D.r2);
     if (!s.zones) stage = 0; const row = stage === 1 ? waysOf(zone).flat() : []; lesson.route = [];
     lesson.test = {queue:row.length ? row : shuffle(ks), n:ks.length, stage, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, reveal:false}; lesson.labels = []; lesson.four = null; // cities stay: they are what the game shows
     if (!s.first) { looks(); recolour(); } box.classList.add("asking"); $("#ty").hidden = true; ask1();
   }
-  function flip() { if (!lesson.test || S[i].first || S[i].road || !GEO) return; hard = !hard; store.set("lessonroad", hard); blind = hard; setRoad(hard); recolour(); } // road map or code map, in the middle of an exercise
+  function flip() { if (mid(S[i]) || S[i].road || !GEO) return; if (!lesson.test) { const fit = lesson.refit; real = !real; lesson.refit = () => {}; scene(); lesson.refit = fit; return; } hard = !hard; store.set("lessonroad", hard); blind = hard; setRoad(hard); recolour(); } // road map or code map, in the middle of an exercise
   const mark = (k, c, on = true) => S[i].first ? box.querySelectorAll(`#tmap [data-d="${k}"]`).forEach(e => e.classList.toggle(c, on)) : cls(k, c, on), wipe = () => { clearCls("good", "bad", "target"); box.querySelectorAll("#tmap [data-d]").forEach(e => e.classList.remove("good", "bad", "target", "off")); };
   function ask1(ok) {
     const t = lesson.test, s = S[i]; t.reveal = false; lesson.labels = [...t.walk || []]; lesson.route = t.walk ? waysOf(zone).map(w => w.filter(k => t.walk.includes(k))) : []; if (!t.queue.length) return done();
