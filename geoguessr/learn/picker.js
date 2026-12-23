@@ -3,8 +3,8 @@
 /* The way from code to code. at(key) = its label points [x, y, r], largest first; via[key] = points chosen by hand, all of them are passed.
    Without via an area in several parts gets the line through the part on the way. Returns the whole line and its steps: one colour per code. */
 /* third entry of a line: where it passes, "372 288,108 286,137; 265 ~131,250 *". Several points per code, all are passed. ~ = only a bend, no number,
-   + = a second start or end, * = the own label point. at(key) as below. Returns {key: [[x, y, number stands here, second start]]} */
-window.wayVia = (ways, at) => Object.fromEntries((ways || []).flatMap(w => (w[2] || "").split(";").filter(Boolean)).map(v => { const [k, ...p] = v.trim().split(" "); return [k, p.map(q => q === "*" ? [...at(k)[0].slice(0, 2), true, false] : [...q.replace(/[~+]/, "").split(",").map(Number), q[0] !== "~", q[0] === "+"])]; }));
+   + = a second start or end, several of them are one piece ("+264,243 +~262,253"), * = the own label point. at(key) as below. Returns {key: [[x, y, number stands here, second start]]} */
+window.wayVia = (ways, at) => Object.fromEntries((ways || []).flatMap(w => (w[2] || "").split(";").filter(Boolean)).map(v => { const [k, ...p] = v.trim().split(" "); return [k, p.map(q => q === "*" ? [...at(k)[0].slice(0, 2), true, false] : [...q.replace(/[~+]/g, "").split(",").map(Number), !q.includes("~"), q[0] === "+"])]; }));
 window.wayPoints = (ks, at, via = {}) => ks.flatMap((k, i) => { if (via[k]) return via[k].filter(v => !v[3]).map(([x, y]) => [x, y, i]); const l = at(k), near = [ks[i - 1], ks[i + 1]].filter(Boolean).map(q => (via[q] || at(q))[0]), far = p => near.reduce((s, q) => s + Math.hypot(p[0] - q[0], p[1] - q[1]), 0), p = l.filter(p => p[2] > l[0][2] * .5).sort((a, b) => far(a) - far(b))[0] || l[0]; return [[p[0], p[1], i]]; });
 window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${(56 - 62 * t).toFixed(0)} 100% ${(88 - 38 * t).toFixed(0)}%)`; }; // pale yellow at the start, red at the end
 /* every code of a line, each with its colour of the line. tag(code, style) = html of one code */
@@ -25,7 +25,7 @@ window.wayLine = (ks, at, via, shape) => {
       const N = Math.max(4, Math.ceil(len / tol * 2)), on = t => { const u = 1 - t; return [0, 1].map(v => u * u * u * q[0][v] + 3 * u * u * t * q[1][v] + 3 * u * t * t * q[2][v] + t * t * t * q[3][v]); }; from = q[0];
       for (let j = 1; j <= N; j++) { const z = on(j / N), [x, y] = on((j - .5) / N), first = j <= N / 2 ? [b[2], c[2]] : [c[2], b[2]], k = first.find(k => above(k, x, y)) ?? first.find(k => near(k, x, y)) ?? -1; go(k, from, z); from = z; }
     } };
-  run(all, all.length); ks.forEach((k, i) => { for (const v of via?.[k] || []) if (v[3]) i < ks.length - 1 ? run([[v[0], v[1], i], ...all.filter(q => q[2] > i)], 2) : run([all.filter(q => q[2] < i).at(-1), [v[0], v[1], i]], 2); }); // a second start joins at the next code, a second end leaves from the one before
+  run(all, all.length); ks.forEach((k, i) => { const v = (via?.[k] || []).filter(v => v[3]).map(([x, y]) => [x, y, i]); if (v.length) i < ks.length - 1 ? run([...v, ...all.filter(q => q[2] > i)], v.length + 1) : run([all.filter(q => q[2] < i).at(-1), ...v], v.length + 1); }); // a second start joins at the next code, a second end leaves from the one before
   return wayKept[id] = {d:d.join(""), steps};
 };
 window.drawWay = (ks, at, via, shape, el, g, all = ks) => { // all: every code of the line, so the colours stay while it grows
