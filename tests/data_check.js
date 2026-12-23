@@ -29,6 +29,10 @@ for (const { f, t } of pages) {
     }
     for (const g in l.groups) { const G1 = l.groups[g]; if (!G1.n || G1.h === undefined || G1.s === undefined) fail(k, "group " + g); if (!ks.some(q => S.items[q].g === g)) fail(k, "empty group " + g); }
     for (const q in l.hints || {}) { if (!S.items[q]) fail(k, "hint for unknown item " + q); if (l.hints[q].length > 110) fail(k, `hint too long: ${q}`); if (l.ask === "name" && l.hints[q].includes(S.items[q]?.n)) fail(k, "hint repeats the name: " + q); }
+    for (const f of l.mapFilter || []) { // map filter: ids, icons, only known items and none left out
+      const ids = f.options.map(o => o.id), used = new Set(f.options.flatMap(o => [...o.items])), left = ks.filter(q => !used.has(q)); if (!/^\w+$/.test(f.id) || !f.label || new Set(ids).size !== ids.length) fail(k, "map filter " + f.id); if (left.length) fail(k, `map filter ${f.id}: in no option: ${left}`);
+      for (const o of f.options) { if (!/^\w+$/.test(o.id) || !o.label || !/^</.test(o.icon || "")) fail(k, `map filter ${f.id}: option ${o.id}`); if (o.items.length < 2 || new Set(o.items).size !== o.items.length || o.items.some(q => !S.items[q])) fail(k, `map filter ${f.id}: items of ${o.id}`); }
+    }
     if (l.ask === "number") { if (!C.formats || !C.parse) fail(k, "formats or parse missing"); else for (const q of ks) for (const s of C.formats(q, (a, b) => a)) if (!s.includes("{}")) fail(k, "format without {}: " + s); }
   }
   console.log(`${k}: ${C.layers.map(l => `${l.id} ${Object.keys(D.layers[l.id]?.items || {}).length}`).join(", ")}, ${kb | 0} KB, index ${it.length / 1024 | 0} KB`); if (!n) fail(k, "empty");
