@@ -63,13 +63,14 @@ window.LEARN = {
 | `extra:{layer, option, tag, own, unit}` | layer | A second set from `LEARN_DATA.layers[layer]` that can be added with a checkbox in the quiz options, off at first (e.g. old provinces). `option` = text of the checkbox, `tag` / `own` = label of a question from the second / the first set, `unit` = its singular and plural, `hints` as in a layer. Items with `skip:1` are drawn but never asked. |
 | `modes:["find", "name", "towns"]` | layer | Types of quiz. Default `["find"]`, then no choice is shown. `find`: click the item. `name`: it is marked on the map, four answers to choose from (keys 1 to 4), the wrong ones are close by or of the same group. `towns`: the question is `from` – `via` – `to`, the road has to be clicked; roads without `via` are left out. The last choice is remembered. |
 | `filter:{examples:["N1", "R565", "R56x"]}` | page with roads | The search box becomes a road filter: `x` = any digit, with or without the letter, several with comma or space, over all layers. Matches are thick with their shields, the rest is faded, the panel lists them. One example should have an `x`, the help line explains it. Town names are still found. |
+| `mapFilter:[{id, label, options:[{id, label, icon, items}]}]` | layer | Section "Map filter" below the search box: buttons that keep some items and fade the others. One entry = one kind of filter (`{id:"shape", label:"Shape", ...}`), more of them stand below each other. One option at a time over all kinds, a second click or Esc clears it. `icon` = inside of an SVG with `viewBox="0 0 40 40"`, `items` = keys; an item may be in several options. "Practise ..." starts a quiz with the option, its set is `<filter>:<option>`, also in the address and the best times, so never change the ids. Off while a quiz runs. |
 | `ask:"image"` | layer | Pages with pictures get the quiz option "Show ... names on the map", off at first. |
 | `openOptions:true` | page | The section "Quiz options" is open at first. |
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
 
-Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due>&start`, or `?find=<text>`. A road filter keeps `?find=R56x` in the address, so it can be shared.
+Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>&start`, or `?find=<text>`. A road filter keeps `?find=R56x` in the address, so it can be shared.
 
 `base.lines` lies on top of areas as a dashed white line (with more than 150 areas as a dark one), and below roads.
 

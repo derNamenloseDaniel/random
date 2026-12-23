@@ -4,7 +4,7 @@
 <title>Learnable Highway Signs USA</title>
 <meta name="description" content="Learn the state highway signs of all 50 US states on a map, with what to look at on each sign and a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=3">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=4">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=4"></script><script src="learn/related.js?v=1"></script>
@@ -23,6 +23,15 @@ window.LEARN = {
       colour:{n:"In colour", h:2, s:72, k:"Colour alone gives these away. South Dakota is green too, but shows its outline."}
     },
     same:[["DE", "IA", "KY", "MS", "NJ"], ["MA", "ME"]],
+    mapFilter:[{id:"shape", label:"Shape", options:[ // by the pictures. A state can be in two of them, every state is in one
+      {id:"round", label:"Round", icon:`<circle cx="20" cy="20" r="16"/>`, items:["DE", "IA", "KS", "KY", "MS", "NJ", "NM"]},
+      {id:"diamond", label:"Diamond", icon:`<path d="M20 2.500 37.500 20 20 37.500 2.500 20Z"/>`, items:["MI", "NC"]},
+      {id:"square", label:"Square", icon:`<rect x="5" y="5" width="30" height="30" rx="3.500"/>`, items:["AK", "CO", "CT", "IL", "IN", "MA", "MD", "ME", "MN", "MT", "RI", "SC", "TN", "TX", "VT", "WV", "WY"]},
+      {id:"pick", label:"Guitar pick", icon:`<path d="M20 4C27 4 32 5.200 34.500 6.500 36.500 7.600 37 9.500 36.700 12 35.500 22 29 32 22.500 36.500 20.800 37.600 19.200 37.600 17.500 36.500 11 32 4.500 22 3.300 12 3 9.500 3.500 7.600 5.500 6.500 8 5.200 13 4 20 4Z"/>`, items:["CA", "HI", "OR", "VA"]},
+      {id:"outline", label:"State outline", icon:`<path d="M36.300 28.500 34.400 26.600 34.500 24.100 30.300 20.800 31.500 16.800 28.800 16.300 28.500 14.200 25.300 11.100 25 7 23.500 5.400 3.500 5.600 5.300 9.200 7.700 10.200 6.800 12.400 9.400 14.900 9.200 31.500 31.300 31.500 30.200 34.600 33.500 34.500 34.200 31.200Z"/>`, items:["AL", "AR", "AZ", "FL", "GA", "ID", "LA", "MO", "ND", "NV", "OH", "OK", "SD", "TN"]},
+      {id:"special", label:"Special", icon:`<path d="M10.500 4H29.500V8.500H37L32 36H8L3 8.500H10.500Z"/>`, items:["NE", "NH", "NY", "PA", "UT", "WA", "WI"]},
+      {id:"colour", label:"In colour", icon:`<path d="M20 5H8.500A3.500 3.500 0 0 0 5 8.500V20H20Z" fill="#12845f"/><path d="M20 5H31.500A3.500 3.500 0 0 1 35 8.500V20H20Z" fill="#fdc50f"/><path d="M5 20V31.500A3.500 3.500 0 0 0 8.500 35H20V20Z" fill="#2f6fd0"/><path d="M35 20V31.500A3.500 3.500 0 0 1 31.500 35H20V20Z" fill="#e23b3b"/>`, items:["CA", "CO", "KS", "MN", "NM", "SC", "SD", "VT", "WY"]}
+    ]}],
     hints:{
       AL:"Almost a rectangle, with a small foot at the bottom left.",
       AK:"The Big Dipper and the North Star, as on the state flag.",
@@ -84,5 +93,5 @@ window.LEARN = {
   about:`Signs: <a href="https://commons.wikimedia.org/wiki/Category:Diagrams_of_route_signs_of_the_United_States" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain), with a typical number each. Shapes: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a>, 2023, capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (both public domain). Alaska and Hawaii are not drawn to scale.`
 };
 </script>
-<script src="learn/quiz.js?v=5"></script>
+<script src="learn/quiz.js?v=6"></script>
 </body></html>
