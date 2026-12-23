@@ -159,7 +159,7 @@ let picker = null; const picking = () => !!picker?.on; // choosing a quiz (picke
 let lesson = null; // an open lesson (teach.js): it decides what the map shows and what a click means
 const live = () => !!Q && !Q.over, asking = () => live() || !!lesson?.test, isPure = () => bare && !live() && !onRoad() && !picking(); // focus mode: nothing happens when an area is pointed at, only a search shows its place
 const GEO = window.LEARN_GEO; let street = !!GEO && (url.has("view") ? url.get("view") === "road" : store.get("road", false)), blind = false; // road map like in the game: roads, rivers, cities, borders of states. blind: without the areas, always so in the quiz
-const onRoad = () => street && !roads && !lesson;
+let hard = !!GEO && store.get("lessonroad", false); const onRoad = () => !roads && (lesson ? hard && !!lesson.test : street); // hard: the exercises of the lesson use the real map
 function roadMap(g) { // what is under the areas
   const add = (d, c) => d && el("path", {d, class:c}, g), all = GEO.roads.map(r => r[1]).join(""); add(B.land, "b-out"); add(Object.values(D.layers[C.layers[0].id].items).map(v => v.d).join(""), "b-in"); add(GEO.lakes, "b-lake"); add(GEO.rivers.map(r => r[1]).join(""), "b-riv"); add(B.lines, "b-prov"); add(all, "b-case"); add(all, "b-road");
 }
@@ -186,7 +186,7 @@ const dim = k => lesson ? lesson.out(k) : live() && !!(Q.group && I[k].g !== Q.g
 function restyle() { // colours: full in the study view, neutral in the quiz, because they would give the answer away
   const q = asking(), right = q && !lesson && Q.reveal ? Q.right : [], asked = q && !lesson && Q.type === "name" && !Q.reveal ? Q.key : null, cls = k => lesson ? lesson.cls(k) : !q ? faint(k) ? " off" : "" : k === asked ? " asked" : right.includes(k) ? " target" : Q.wrong === k ? " bad" : Q.flash === k ? " good" : opt.keep && Q.solved.has(full(k)) ? " done" : dim(k) && !onRoad() ? " dim" : ""; looks++; styles();
   for (const k of KS) { E[k].setAttribute("class", "r" + cls(k) + (q && !roads && !onRoad() && hov === k ? " hot" : "")); const c = lesson ? lesson.tint(k) : q || faint(k) ? "" : tint(k); E[k].style[roads ? "stroke" : "fill"] = c; if (!roads) E[k].style.stroke = edged() ? c : ""; }
-  paintFilter(); marks.textContent = ""; for (const ks of lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : []) if (ks.length > 1) { const d = wayLine(ks, k => I[k].l); for (const c of ["route back", "route"]) el("path", {d, class:c}, marks); } // the way through a group, one line after the other
+  paintFilter(); marks.textContent = ""; for (const ks of lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : []) if (ks.length > 1) drawWay(ks, k => I[k].l, {}, el, marks, waysOf(I[ks[0]].g).find(w => w.includes(ks[0]))); // the way through a group, one line after the other
   if (q && roads) for (const [k, c] of lesson ? lesson.marks : [[Q.flash, "good"], [Q.wrong, "bad"], ...right.map(k => [k, "target"]), [asked, "asked"]]) if (k && I[k]) { el("path", {d:I[k].line, class:"edge"}, marks); el("path", {d:I[k].line, class:"mark " + c}, marks); }
 }
 function outline(k) { // a strong outline, the others keep their colours
@@ -781,12 +781,12 @@ $("#unfold").onclick = () => { folded = !folded; if (folded && pinned) { clearFi
 $("#bare").onclick = () => setBare(!bare);
 const edged = () => alt && !onRoad() && !isPure() && !L.whole; // whole: one zone over several states, its own outline counts. Focus mode is about the areas alone
 function styles() { // which map, and which tiles belong to it
-  const r = onRoad(); document.body.classList.toggle("road", r); document.body.classList.toggle("blind", r && (live() || blind && !picking())); document.body.classList.toggle("alt", edged()); document.body.classList.toggle("whole", !!L.whole); $("#barerow").hidden = r || live(); if (!GEO) return;
-  $("#vMap").hidden = roads; $("#vMap span").textContent = street ? "Code map" : "Road map"; if ($("#alt")) $("#altrow").hidden = r || !!L.whole; $("#blindrow").hidden = !r || live(); $("#blind").checked = !blind;
+  const r = onRoad(); document.body.classList.toggle("road", r); document.body.classList.toggle("blind", r && (live() || !!lesson || blind && !picking())); document.body.classList.toggle("alt", edged()); document.body.classList.toggle("whole", !!L.whole); $("#barerow").hidden = r || live(); if (!GEO) return;
+  $("#vMap").hidden = roads; $("#vMap span").textContent = r ? "Code map" : "Road map"; if ($("#alt")) $("#altrow").hidden = r || !!L.whole; $("#blindrow").hidden = !r || live(); $("#blind").checked = !blind;
 }
 function setRoad(v) { street = v; store.set("road", v); hl.d = null; helpers(); setBare(bare, !folded); restyle(); if (!live() && !shown) { shown = undefined; show(null); } lens.key = ""; refit(); frame(); }
 if (GEO) {
-  $("#vMap").onclick = () => setRoad(!street); $("#blind").onclick = () => { blind = !blind; restyle(); frame(); };
+  $("#vMap").onclick = () => lesson ? lesson.flip() : setRoad(!street); $("#blind").onclick = () => { blind = !blind; restyle(); frame(); };
   const [x, y, x1, y1] = D.fit, vb = [x + (x1 - x) * .3, y + (y1 - y) * .3, (x1 - x) * .5, (y1 - y) * .5].join(" "), a = $(".t-code"), r = $(".t-road"), l = C.layers[0]; a.setAttribute("viewBox", vb); r.setAttribute("viewBox", vb); // small pictures of both maps
   for (const v of Object.values(D.layers[l.id].items)) el("path", {d:v.d, fill:`hsl(${l.groups[v.g].h} ${l.groups[v.g].s}% 70%)`}, a); roadMap(el("g", {class:"base"}, r));
 }

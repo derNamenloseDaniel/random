@@ -1,9 +1,23 @@
 /* Choosing a quiz: how, in which order and what. Opens in the side panel, next to the map (phones: below it), so the map can show
    what a choice contains before it starts. Used by quiz.js and map-quiz.js, which hand over what they can do (see their calls of quizPicker). */
-/* a soft line through points [[x, y], ...]: the way from code to code */
-window.curveOf = p => p.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i], d = p[i + 1] || c, r = q => q.toFixed(1); return `C${r(b[0] + (c[0] - a[0]) / 6)} ${r(b[1] + (c[1] - a[1]) / 6)} ${r(c[0] - (d[0] - b[0]) / 6)} ${r(c[1] - (d[1] - b[1]) / 6)} ${c[0]} ${c[1]}`; }).join("");
-/* the points for it. An area in several parts: the one on the way. at(key) = its label points [x, y, r], largest first */
-window.wayLine = (ks, at) => curveOf(ks.map((k, i) => { const l = at(k), near = [ks[i - 1], ks[i + 1]].filter(Boolean).map(q => at(q)[0]), far = p => near.reduce((s, q) => s + Math.hypot(p[0] - q[0], p[1] - q[1]), 0); return l.filter(p => p[2] > l[0][2] * .5).sort((a, b) => far(a) - far(b))[0] || l[0]; }));
+/* The way from code to code. at(key) = its label points [x, y, r], largest first; via[key] = points chosen by hand, all of them are passed.
+   Without via an area in several parts gets the line through the part on the way. Returns the whole line and its steps: one colour per code. */
+window.wayPoints = (ks, at, via = {}) => ks.flatMap((k, i) => { if (via[k]) return via[k].map(([x, y]) => [x, y, i]); const l = at(k), near = [ks[i - 1], ks[i + 1]].filter(Boolean).map(q => (via[q] || at(q))[0]), far = p => near.reduce((s, q) => s + Math.hypot(p[0] - q[0], p[1] - q[1]), 0), p = l.filter(p => p[2] > l[0][2] * .5).sort((a, b) => far(a) - far(b))[0] || l[0]; return [[p[0], p[1], i]]; });
+window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${(56 - 62 * t).toFixed(0)} 100% ${(88 - 38 * t).toFixed(0)}%)`; }; // pale yellow at the start, red at the end
+window.wayBar = n => n > 1 ? `linear-gradient(90deg,${Array.from({length:n}, (_, i) => `${wayColour(i, n)} ${(i / n * 100).toFixed(1)}% ${((i + 1) / n * 100).toFixed(1)}%`).join()})` : "none"; // the same colours beside the text
+window.wayLine = (ks, at, via) => {
+  const p = wayPoints(ks, at, via), r = q => q.map(v => v.toFixed(1)).join(" "), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [`M${r(p[0].slice(0, 2))}`], steps = ks.map(() => []);
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i], e = p[i + 1] || c, len = Math.hypot(c[0] - b[0], c[1] - b[1]), soft = (u, v) => { const x = v[0] - u[0], y = v[1] - u[1], h = Math.hypot(x, y) || 1, f = Math.min(h / 4.6, len * .46) / h; return [x * f, y * f]; }, m = soft(a, c), n = soft(b, e); // short pieces get short handles, so nothing overshoots
+    const q0 = b.slice(0, 2), q1 = [b[0] + m[0], b[1] + m[1]], q2 = [c[0] - n[0], c[1] - n[1]], q3 = c.slice(0, 2); d.push(`C${r(q1)} ${r(q2)} ${r(q3)}`);
+    if (b[2] === c[2]) { steps[b[2]].push(`M${r(q0)}C${r(q1)} ${r(q2)} ${r(q3)}`); continue; }
+    const s = mid(q0, q1), h = mid(q1, q2), u = mid(q2, q3), sh = mid(s, h), hu = mid(h, u), o = mid(sh, hu); steps[b[2]].push(`M${r(q0)}C${r(s)} ${r(sh)} ${r(o)}`); steps[c[2]].push(`M${r(o)}C${r(hu)} ${r(u)} ${r(q3)}`); // the colour changes half way
+  }
+  return {d:d.join(""), steps:steps.map((s, i) => [s.join(""), wayColour(i, ks.length)])};
+};
+window.drawWay = (ks, at, via, el, g, all) => { // all: every code of the line, so the colours stay while it grows
+  const w = wayLine(ks, at, via); el("path", {d:w.d, class:"route back"}, g); w.steps.forEach(([d], i) => d && el("path", {d, class:"step", style:"stroke:" + wayColour((all || ks).indexOf(ks[i]), (all || ks).length)}, g)); el("path", {d:w.d, class:"route"}, g);
+};
 window.quizPicker = api => {
   const box = document.createElement("form"), $ = s => box.querySelector(s), esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -61,3 +75,16 @@ window.quizPicker = api => {
   addEventListener("keydown", e => { if (p.on && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); leave(); } }, true);
   return p;
 };
+
+/* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */
+{
+  const PARTS = ["In order", "Mixed"], listOf = a => a.length < 2 ? a.join("") : a.length > 6 ? a.slice(0, 5).join(", ") + ` and ${a.length - 5} more` : a.slice(0, -1).join(", ") + " and " + a.at(-1);
+  window.partTag = n => `<p class="part p${n}"><b>Part ${n} of 2</b>${PARTS[n - 1]}</p>`;
+  window.partList = (best, n) => !best ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}"><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${r == null ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // best results so far, a click repeats that part
+  window.partResult = (el, o) => { // o: part, n, miss (names), next (text), start(part), go(), note
+    const ok = !o.miss.length, again = () => o.start(o.part), text = ok ? (o.part === 1 ? "Well done! Time for a harder challenge: mixed, without the lines." : "Well done, you know this area now.") : `${listOf(o.miss)} ${o.miss.length === 1 ? "was" : "were"} tricky.`;
+    const two = o.part === 1 ? (ok ? [["Mixed quiz", () => o.start(2)], ["In order again", again]] : [["Try again", again], ["Go on to mixed", () => o.start(2)]]) : ok ? [[o.next, o.go], ["Again", again]] : [["Try again", again], [o.next, o.go]];
+    el.innerHTML = `${partTag(o.part)}<div class="res${ok ? " good" : ""}"><strong>${ok ? "No mistakes!" : `${o.n - o.miss.length} of ${o.n} right`}</strong><p></p></div><div class="resb"><button class="btn main" id="r1"></button><button class="btn" id="r2"></button></div>${o.note || ""}`;
+    el.querySelector(".res p").textContent = text; two.forEach(([t, f], i) => { const e = el.querySelector("#r" + (i + 1)); e.textContent = t; e.onclick = f; }); el.closest("#teach").classList.add("resulting"); el.parentNode.scrollTop = 0; el.querySelector("#r1").focus({preventScroll:true});
+  };
+}
