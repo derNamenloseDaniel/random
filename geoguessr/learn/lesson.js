@@ -66,9 +66,10 @@ if (C.lesson) (() => {
     const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}${rightOf(zoneKeys(z)) === zoneKeys(z).length ? " ✓" : ""}</button>`).join("")}</div><div class="hook">${wayRows(zone)}</div>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
     return `<p>${refs.link(s.html)}</p>${extra}${s.zones ? partList([true, false].map(r => rightOf(zoneKeys(zone), r)), zoneKeys(zone).length, said ? partNext(said) : undefined) : ""}<div id="ask" aria-live="polite">${said ? refs.link(partSay(said)) : s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
   }
+  const openZone = z => { const zs = S.find(s => s.zones).zones, n = zs.indexOf(z) + 1; return [...zs.slice(n), ...zs.slice(0, Math.max(0, n - 1))].find(z => rightOf(zoneKeys(z)) < zoneKeys(z).length); }; // the next area that is not all right yet
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones);
   function slide(to, n = 0) {
-    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); if (to !== i) real = false; i = to; sub = n; const s = S[i]; document.body.classList.toggle("fixed", !!s.road); if (s.zones && !s.zones.includes(zone)) zone = s.zones[0];
+    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); if (to !== i) real = false; i = to; sub = n; const s = S[i]; document.body.classList.toggle("fixed", !!s.road); if (s.zones && !s.zones.includes(zone)) zone = openZone() || s.zones[0];
     scene(); // first: colours below depend on the mode
     box.innerHTML = `<div class="ttop"><div class="tdots">${S.map((x, n) => `<button data-go="${n}" class="${n < i ? "was" : n === i ? "is" : ""}" aria-label="Slide ${n + 1}: ${esc(x.t)}"></button>`).join("")}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
       <div class="tbody"><h2 id="tt" tabindex="-1">${s.t}</h2>${body(s)}</div>
@@ -112,7 +113,7 @@ if (C.lesson) (() => {
   }
   function done() {
     const t = lesson.test, m = t.missed.size; lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); scene();
-    if (t.stage) { const zs = S[i].zones, z = zs[zs.indexOf(zone) + 1], ks = zoneKeys(zone), miss = [...t.missed]; said = {part:t.stage, n:t.n, miss, other:rightOf(ks, t.stage === 2), name:k => k, more:"pick another area"};
+    if (t.stage) { const o = setList().find(o => o[0] === zone); if (o && t.n === o[2].length) HIST.add({id:C.id + "|3." + zone + (t.stage === 1 ? ".order" : ""), store:C.id, mode:3, set:zone, row:t.stage === 1, label:o[1], n:t.n, missed:m}); const z = openZone(zone), ks = zoneKeys(zone), miss = [...t.missed]; said = {part:t.stage, n:t.n, miss, other:rightOf(ks, t.stage === 2), name:k => k, more:"pick another area"};
       const go = partNext(said); slide(i); said = null; box.querySelectorAll(".wn").forEach(e => e.classList.toggle("miss", miss.includes(e.textContent)));
       if (!go) $("#ty").classList.remove("try"); if (!go || t.stage === 2) { $(".said").insertAdjacentHTML("beforeend", `<button class="btn${go ? "" : " main"}" id="tgo">${z ? `Next area: ${z}` : "Next step"}</button>`); $("#tgo").onclick = () => { if (!z) return next(); zone = z; slide(i); }; }
       $(".said").scrollIntoView({block:"nearest"}); return (box.querySelector(".twice .go") || $("#tgo") || $("#tn")).focus({preventScroll:true}); }

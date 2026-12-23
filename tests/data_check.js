@@ -55,6 +55,7 @@ if (!want.length) { // without a key: the overview has to know the same maps
     const g = Object.assign({}, ...p.C.layers.map(l => l.groups)), t = Object.keys((() => { const b = { window: {} }; vm.createContext(b); vm.runInContext(read(path.join(L, "index", m.key + ".js")).replace("(window.LEARN_INDEX ||= {})", "window.I = {}; window.I"), b); return b.window.I[m.key].thumb; })());
     for (const k of t) if (k && (!m.colours[k] || m.colours[k][0] !== g[k].h || m.colours[k][1] !== g[k].s)) fail(m.key, "colour of the overview picture differs: " + k);
   }
+  if (require(path.join(L, "tools", "parts.js")).build() !== read(path.join(L, "parts.js")).replace(/\r\n/g, "\n")) fail("parts.js", "out of date, run node learn/tools/parts.js");
   for (const k in cfgs) if (!maps.some(m => m.key === k)) fail(k, "not in catalog.js");
 }
 for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");

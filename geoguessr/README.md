@@ -13,7 +13,9 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
 | `learn/picker.js`, `.css` | "Quiz me" on every map: how (find, name, towns), mixed or in order, and which part. Opens beside the map, which shows what a choice contains. Nothing starts before the button at the bottom. Both engines hand over what they can do in their call of `quizPicker` |
 | `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
-| `learn/overview.js`, `.css` | The overview |
+| `learn/overview.js`, `.css` | The overview. Its buttons: Review (something is due), Continue (the next part that is not all right yet, from `learn/parts.js`), Again (all perfect), Explore (never tried: only opens the map). They open "Choose a quiz", the clock starts with the button there |
+| `learn/history.js`, `.css` | Finished rounds on every map: `learn.sets` (last perfect round, when to ask again: after 1, 3, 7, 16, 35, 90 days), `learn.rounds` (the last 40), the sentence after a round, and the pictures to share (drawn in the browser). No streaks, a break takes nothing away |
+| `learn/parts.js` | Names of the quiz parts for the overview. Made from the pages: `node learn/tools/parts.js` after a group was added or renamed |
 | | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map and quiz options" in the side panel. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
 | | Highlight province borders (option, key A): thick province borders, code areas only as colours |
 | `learn/refs.js` | Places and codes named in the hints: found in the text, lit up on the map |

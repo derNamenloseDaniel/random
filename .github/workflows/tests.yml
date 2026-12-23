@@ -27,7 +27,7 @@ jobs:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
-          - {group: pages, suites: page_ar page_vn overview card steady result score}
+          - {group: pages, suites: page_ar page_vn overview card steady result score history}
           - {group: map, suites: refs cities sizes hover clicks zoom}
           - {group: quiz-1, suites: data quiz_usa quiz_phone quiz_roads}
           - {group: quiz-2, suites: quiz_america quiz_europe}

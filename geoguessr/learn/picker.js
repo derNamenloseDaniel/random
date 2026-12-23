@@ -38,7 +38,7 @@ window.quizPicker = api => {
     find:["Find it", "You see the question and click the place.", svg('<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.200"/>')],
     name:["Name it", "A place is marked and you pick its name.", svg('<path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 17 2 2 4-4"/>')],
     towns:["Towns", "You see towns and click the road that links them.", svg('<circle cx="5" cy="17" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="14" r="2"/><path d="m6.300 15.400 4.400-5.700M13.800 9.400l3.500 3"/>')]};
-  const MIX = svg('<path d="M3 7h3.500c4 0 6 10 10 10H21M3 17h3.500c1.600 0 2.900-1.600 4-3.600M13.500 9.600C14.500 8 15.500 7 16.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>'), LINE = svg('<circle cx="4" cy="12" r="1.800"/><circle cx="11" cy="12" r="1.800"/><path d="M14.500 12H21M18 9l3 3-3 3"/>');
+  const MIX = svg('<path d="M3 7h3.500c4 0 6 10 10 10H21M3 17h3.500c1.600 0 2.900-1.600 4-3.600M13.500 9.600C14.500 8 15.500 7 16.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>'), AREAS = svg('<path d="M4 5h7v6H4zM11 5h9v9h-9zM4 11h7v8H4zM11 14h9v5h-9z"/>'), ROADS = svg('<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.500v3M12 17v3"/>'), LINE = svg('<circle cx="4" cy="12" r="1.800"/><circle cx="11" cy="12" r="1.800"/><path d="M14.500 12H21M18 9l3 3-3 3"/>');
   box.id = "pick"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Choose a quiz"); document.querySelector("#panel").prepend(box);
   let sets = [], over = null, fresh = false;
   const now = () => sets.find(s => s.id === api.set()) || sets[0], row = id => box.querySelector(`[data-set="${CSS.escape(id)}"]`), show = e => e?.scrollIntoView({block:"nearest"});
@@ -71,6 +71,7 @@ window.quizPicker = api => {
     box.innerHTML = `<div class="phead"><h2>Choose a quiz</h2><button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><div class="pbody">
       ${types.length > 1 ? `<fieldset class="pseg"><legend>How</legend><div>${types.map(t => choice("type", t, t === api.type(), TYPE[t][2], TYPE[t][0])).join("")}</div><p class="small soft">${TYPE[api.type()][1]}</p></fieldset>` : ""}
       ${o ? `<fieldset class="pseg"><legend>Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed")}${choice("order", "1", api.ordered(), LINE, "In order")}</div><p class="small soft">${api.ordered() ? `${o} Has its own score.` : "Every question can be anywhere, like in the game."}</p></fieldset>` : ""}
+      ${api.maps() ? `<fieldset class="pseg"><legend>Map</legend><div>${choice("map", "", !api.road(), AREAS, "Code map")}${choice("map", "1", api.road(), ROADS, "Road map")}</div><p class="small soft">${api.road() ? "Harder, like in the game: only towns, borders and roads. Has its own best time." : "The areas are drawn. Good to start with."}</p></fieldset>` : ""}
       <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${s.done ? `<i class="pbar" style="--w:${Math.max(3, s.done / s.n * 100).toFixed(0)}%"></i>` : ""}</label>`).join("")}</fieldset></div>
       <div class="pfoot"><div id="pnow"></div><button class="btn main" id="pgo"></button></div>`;
     box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); mark(); $(".pbody").scrollTop = at;
@@ -78,7 +79,7 @@ window.quizPicker = api => {
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {
     const {name, value} = e.target; if (name === "set") { fresh = true; api.setSet(value); return mark(); }
-    if (name === "type") api.setType(value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
+    if (name === "type") api.setType(value); else if (name === "map") api.setRoad(!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
   });
   box.addEventListener("submit", e => { e.preventDefault(); if (p.on) { p.close(true); api.start(); } });
   const at = e => e.target.closest?.("[data-set]")?.dataset.set || null;

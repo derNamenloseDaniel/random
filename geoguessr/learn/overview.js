@@ -18,44 +18,96 @@ const href = (m, mode, extra) => `${m.page}?mode=${mode}${extra || ""}`;
 const mapOf = k => CAT.maps.find(m => m.key === k);
 
 /* ---- what to do next ---- */
+const {mapBy, nameOf} = HIST;
+/* "Continue": the part that is worth doing now. Due ones first, then parts that were started, then new ones, then everything together.
+   A part is done when all of it was right the last time it was asked, the same as the ticks in "Choose a quiz" */
+function nextOf(m, o) {
+  const p = progress(m, o.id), info = (window.LEARN_PARTS || {})[m.key] || {parts:{}}, all = keysOf(m, o.id), lv = load(m.store + ".levels", {}), right = load(m.store + ".right", null)?.mixed || Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1]));
+  const to = (set, extra = "") => `${m.page}?mode=${o.id}&set=${set}${m.quiz ? "&type=find" : ""}&view=code${extra}&quiz`, ok = ks => ks.filter(k => right[k]).length;
+  if (p.due) return {p, word:"Review", url:to("due"), text:`${p.due} due for review`};
+  if (!p.tried) return {p, word:"Explore", url:`${m.page}?mode=${o.id}&view=code`, text:""}; // never tried: only the map, nothing starts. "Teach me" and "Quiz me" are there
+  const parts = all.length > 15 ? (info.parts[o.id] || []).map(([id, name]) => { const ks = m.quiz ? keysOf(m, o.id, id) : all.filter(k => k.startsWith(id)); return {id, name, n:ks.length, ok:ok(ks)}; }).filter(x => x.n > 1) : [], open = parts.filter(x => x.ok < x.n);
+  const x = parts.length > 1 && open.length && (open.filter(x => x.ok).sort((a, b) => b.ok / b.n - a.ok / a.n)[0] || open[0]); if (x) return {p, word:"Continue", part:x.name, url:to(x.id), text:`Next: ${x.name}${x.ok ? `, ${x.ok} of ${x.n} right` : ""}`};
+  const done = ok(all), perfect = known().some(e => e.p && !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (perfect && done === all.length) return {p, word:"Again", url:to("all"), text:"", over:true};
+  return {p, word:"Continue", part:`all ${all.length}`, url:to("all"), text:`Next: all ${all.length} together${done && done < all.length ? `, ${done} right so far` : ""}`};
+}
+const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : e.l, e.type === "name" && "name it", e.type === "towns" && "towns", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
+const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
+let openH = load("learn.history", false);
 function today() {
   const log = load("learn.log", {}), last = load("learn.last", null), t = new Date(), days = [...Array(7)].map((_, i) => { const d = new Date(t); d.setDate(d.getDate() - 6 + i); return [d, log[day(d)] || 0]; });
-  const all = CAT.maps.flatMap(m => m.modes.map(o => ({m, o, p:progress(m, o.id)}))), due = all.filter(x => x.p.due), n = due.reduce((s, x) => s + x.p.due, 0), tried = all.some(x => x.p.tried);
-  const cur = last && all.find(x => x.m.key === last.map && x.o.id === last.mode), next = cur && cur.p.done < cur.p.n ? cur : all.find(x => x.m.key === (last?.map) && x.p.done < x.p.n) || all.find(x => x.p.done < x.p.n);
-  const go = (x, cls) => `<a class="btn ${cls}" href="${href(x.m, x.o.id, `&set=${x.o.first}&start`)}">${x.p.tried ? "Continue" : "Start"} ${esc(x.m.country)}, ${x.o.label}</a>`;
+  const all = CAT.maps.flatMap(m => m.modes.map(o => ({m, o, p:progress(m, o.id)}))), due = all.filter(x => x.p.due), n = due.reduce((s, x) => s + x.p.due, 0), tried = all.some(x => x.p.tried), proofs = HIST.due().filter(e => mapBy(e.store));
+  const cur = last && all.find(x => x.m.key === last.map && x.o.id === last.mode), open = x => !nextOf(x.m, x.o).over, next = cur && open(cur) ? cur : all.find(x => x.m.key === last?.map && open(x)) || all.find(x => x.p.tried && open(x)) || all.find(open);
+  const go = (x, cls) => { const q = nextOf(x.m, x.o); return `<a class="btn ${cls}" href="${q.url}">${q.word} ${esc(x.m.country)}, ${esc(q.part && q.part.length < 26 ? q.part : x.o.label)}</a>`; };
+  const before = Object.keys(log).filter(d => log[d] && d < day(t)).sort().at(-1), away = before && !log[day(t)] ? HIST.dayOf(Date.now()) - HIST.dayOf(new Date(before + "T12:00").getTime()) : 0, hello = away > 6 ? "Welcome back! " : ""; // a break is nothing to be sorry about
   let say, act;
-  if (!tried) { say = `<h2>New here?</h2><p class="soft">Pick a map and click your way through it. One round takes a few minutes.</p>`; act = CAT.start.map(mapOf).map((m, i) => `<a class="btn ${i ? "" : "main"}" href="${href(m, m.modes[0].id, `&set=${m.modes[0].first}&start`)}">Start ${esc(m.country)}, ${m.modes[0].label}</a>`).join(""); }
+  if (!tried) { say = `<h2>New here?</h2><p class="soft">Learn the clues that tell you where you are in GeoGuessr. One round takes a few minutes.</p>`; act = CAT.start.map(mapOf).map((m, i) => `<a class="btn ${i ? "" : "main"}" href="${nextOf(m, m.modes[0]).url}">${esc(nameOf(m))}</a>`).join(""); }
+  else if (proofs.length) { // a perfect score that is old enough to be shown again
+    const e = proofs[0], p = partOf(e); say = `<h2>${hello}Still got it?</h2><p class="soft"><b>${esc(nameOf(mapBy(e.store)))}${p ? `, ${esc(p)}` : ""}</b>: perfect ${HIST.ago(e.p)}. One round will tell.</p>`;
+    act = `<a class="btn main" href="${hrefOf(e)}">Prove it</a>` + (proofs[1] ? `<a class="btn" href="${hrefOf(proofs[1])}">Or ${esc(nameOf(mapBy(proofs[1].store)))}</a>` : due[0] ? `<a class="btn" href="${href(due[0].m, due[0].o.id, "&set=due&view=code&quiz")}">Review ${esc(due[0].m.country)}, ${due[0].o.label} (${due[0].p.due})</a>` : next ? go(next, "") : "");
+  }
   else {
-    say = n ? `<h2>${n} due for review</h2><p class="soft">Repeating something just before you forget it makes it stick.</p>` : next ? `<h2>Nothing to review today</h2><p class="soft">A good moment to learn something new.</p>` : `<h2>Everything learned</h2><p class="soft">Reviews show up here when something is due.</p>`;
-    act = due.slice(0, 3).map((x, i) => `<a class="btn ${i ? "" : "main"}" href="${href(x.m, x.o.id, "&set=due&start")}">Review ${esc(x.m.country)}, ${x.o.label} (${x.p.due})</a>`).join("") + (next ? go(next, n ? "" : "main") : "");
+    const soon = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due)[0], k = soon && soon.due - HIST.dayOf(Date.now());
+    say = n ? `<h2>${hello}${n} due for review</h2><p class="soft">Repeating something just before you forget it makes it stick.</p>` : `<h2>${hello}${next ? "Nothing to review today" : "Everything learned"}</h2><p class="soft">${soon ? `All fresh. Next check: ${esc(nameOf(mapBy(soon.store)))}, ${HIST.inDays(k)}.` : next ? "A good moment to learn something new." : "Reviews show up here when something is due."}</p>`;
+    act = due.slice(0, 2).map((x, i) => `<a class="btn ${i ? "" : "main"}" href="${href(x.m, x.o.id, "&set=due&view=code&quiz")}">Review ${esc(x.m.country)}, ${x.o.label} (${x.p.due})</a>`).join("") + (next && due.length < 2 ? go(next, n ? "" : "main") : "");
   }
   const max = Math.max(10, ...days.map(d => d[1])), sum = days.at(-1)[1];
-  $("#today").innerHTML = `<div class="say">${say}</div>${tried ? `<div role="img" aria-label="Answers in the last 7 days: ${days.map(d => d[1]).join(", ")}"><div class="week">${days.map(([d, v]) => `<i class="${v ? "" : "no"}" style="height:${v ? Math.max(12, v / max * 100) : 9}%" title="${d.toLocaleDateString("en", {weekday:"long"})}: ${v}"></i>`).join("")}</div><span class="small soft">${sum} ${sum === 1 ? "answer" : "answers"} today</span></div>` : ""}<div class="do">${act}</div>`;
+  $("#today").innerHTML = `<div class="say">${say}</div>${tried ? `<div role="img" aria-label="Answers in the last 7 days: ${days.map(d => d[1]).join(", ")}" title="${sum} ${sum === 1 ? "answer" : "answers"} today"><div class="week">${days.map(([d, v]) => `<i class="${v ? "" : "no"}" style="height:${v ? Math.max(12, v / max * 100) : 9}%" title="${d.toLocaleDateString("en", {weekday:"long"})}: ${v}"></i>`).join("")}</div></div>` : ""}<div class="do">${act}${tried ? `<button class="btn" id="hopen" aria-expanded="${openH}" aria-controls="history">History</button>` : ""}</div>`;
+  if ($("#hopen")) $("#hopen").onclick = () => { openH = !openH; try { localStorage.setItem("learn.history", openH); } catch {} $("#hopen").setAttribute("aria-expanded", openH); history(); };
+  history();
+}
+
+/* ---- what was done so far. No streaks: a day off takes nothing away ---- */
+let allRows = false;
+const stats = () => {
+  const log = load("learn.log", {}), sets = known(), learned = CAT.maps.reduce((s, m) => s + m.modes.reduce((s, o) => s + progress(m, o.id).done, 0), 0), days = Object.values(log).filter(Boolean).length, perfect = sets.reduce((s, e) => s + e.np, 0), keep = Math.max(0, ...sets.map(e => e.keep));
+  return [[learned, "learned"], [perfect, perfect === 1 ? "perfect round" : "perfect rounds"], [days, days === 1 ? "day practised" : "days practised"], ...(keep ? [[HIST.plural(keep, "day"), "longest memory"]] : [])];
+};
+function history() {
+  const box = $("#history"); box.hidden = !openH || !$("#hopen"); if (box.hidden) return;
+  const t = HIST.dayOf(Date.now()), rows = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due || b.p - a.p), few = allRows ? rows : rows.slice(0, 5), last = HIST.rounds().filter(r => mapBy(r[1])).reverse().slice(0, 6);
+  box.innerHTML = `<div class="nums">${stats().map(([v, w]) => `<div><b>${v}</b>${w}</div>`).join("")}${HIST.button("hprofile", "Share my profile")}</div>
+    <div class="two"><div><h3>Perfect scores</h3>${rows.length ? `<ul>${few.map((e, i) => { const p = partOf(e), d = e.due - t; return `<li><span class="mem" role="img" aria-label="Memory: ${HIST.STAGE[e.lv]}, ${e.lv} of 6" title="${HIST.STAGE[e.lv]}: grows with every perfect round after a break">${[1, 2, 3, 4, 5, 6].map(n => `<i class="${n <= e.lv ? "on" : ""}"></i>`).join("")}</span><span class="what"><b>${esc(nameOf(mapBy(e.store)))}</b>${p ? ` ${esc(p)}` : ""}<br><span class="small soft">Perfect ${HIST.ago(e.p)}${d > 0 ? `, next check ${HIST.inDays(d)}` : ""}</span></span><button class="ic" data-share="${i}" aria-label="Share ${esc(nameOf(mapBy(e.store)))}" title="Share">${HIST.ICON}</button><a class="btn${d > 0 ? "" : " main"}" href="${hrefOf(e)}">${d > 0 ? "Again" : "Prove it"}</a></li>`; }).join("")}</ul>${rows.length > few.length ? `<button class="link" id="hall">Show all ${rows.length}</button>` : ""}` : `<p class="soft">Finish a quiz without a mistake and it shows up here. After a while you are asked whether you still know it.</p>`}</div>
+    ${last.length ? `<div><h3>Last rounds</h3><table>${last.map(([at, s, m, l, n, miss, ms]) => `<tr><td>${esc(nameOf(mapBy(s)))} <span class="soft">${esc(l)}</span></td><td>${miss ? `${n - miss} of ${n}` : `<i class="pstar">★</i> ${n} of ${n}`}</td><td class="soft">${ms ? HIST.time(ms) : ""}</td><td class="soft">${HIST.ago(at)}</td></tr>`).join("")}</table></div>` : ""}</div>`;
+  if ($("#hall")) $("#hall").onclick = () => { allRows = true; history(); };
+  $("#hprofile").onclick = shareProfile; box.querySelectorAll("[data-share]").forEach(b => b.onclick = () => shareScore(few[+b.dataset.share]));
+}
+const thumb = (m, full) => { const ix = index(m), lv = load(m.store + ".levels", {}); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
+function shareScore(e) {
+  const m = mapBy(e.store), p = partOf(e); HIST.share(HIST.quizCard({title:nameOf(m), tags:[p || `All ${e.n}`], n:e.n, missed:0, ms:e.ms, kept:e.keep, map:thumb(m, true)}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfect round, all ${e.n} right${e.ms ? ` in ${HIST.time(e.ms)}` : ""}. Can you do it too?`, hrefOf(e));
+}
+function shareProfile() {
+  const sets = known(), list = CAT.maps.filter(index).map(m => { const p = m.modes.map(o => progress(m, o.id)), n = p.reduce((s, x) => s + x.n, 0), d = p.reduce((s, x) => s + x.done, 0), q = p.reduce((s, x) => s + x.part, 0); return {m, d, n, v:(d + q / 3) / n, star:sets.some(e => e.p && e.store === m.store && e.set === "all")}; }).sort((a, b) => b.v - a.v || b.d - a.d).filter(x => x.v), s = stats();
+  HIST.share(HIST.profileCard({stats:s.map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:`${nameOf(x.m).slice(x.m.country.length + 1)}, ${x.d} of ${x.n}`, star:x.star}))}), `My map knowledge for GeoGuessr: ${s.map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
 }
 
 /* ---- categories and cards ---- */
+function shareOf(m, lv, g) { // 0 to 1: how much of region g is learned
+  if (m.quiz) return Math.max(...m.modes.map(o => { const ks = keysOf(m, o.id, g); return ks.length ? ks.reduce((s, k) => s + Math.min(3, lv[k] || 0) / 3, 0) / ks.length : 0; }));
+  const ks = new Set([g, ...keysOf(m, 3).filter(k => k.startsWith(g))]); let s = 0; ks.forEach(k => s += Math.min(3, lv[k] || 0) / 3); return Math.max(Math.min(3, lv[g] || 0) / 3 * .6, s / ks.size);
+}
 function picture(m) { // regions light up in colour as their codes are learned
   const ix = index(m); if (!ix) return ""; const lv = load(m.store + ".levels", {});
-  if (m.quiz) return `<svg viewBox="0 0 ${ix.w} ${ix.h}" aria-hidden="true">${Object.entries(ix.thumb).map(([g, d]) => { const v = Math.max(...m.modes.map(o => { const ks = keysOf(m, o.id, g); return ks.length ? ks.reduce((s, k) => s + Math.min(3, lv[k] || 0) / 3, 0) / ks.length : 0; })), c = m.colours[g] || [214, 60];
-    return `<path d="${d}"${v ? ` style="fill:color-mix(in srgb,hsl(${c[0]} ${c[1]}% 62%) ${Math.round(25 + v * 75)}%,var(--plain))"` : ""}/>`; }).join("")}</svg>`;
-  return `<svg viewBox="0 0 ${ix.w} ${ix.h}" aria-hidden="true">${Object.entries(ix.thumb).map(([f, d]) => { const ks = new Set([f, ...keysOf(m, 3).filter(k => k.startsWith(f))]); let s = 0; ks.forEach(k => s += Math.min(3, lv[k] || 0) / 3); const own = Math.min(3, lv[f] || 0) / 3, v = Math.max(own * .6, s / ks.size);
-    return `<path d="${d}"${v ? ` style="fill:color-mix(in srgb,hsl(${m.colours[f][0]} ${m.colours[f][1]}% 62%) ${Math.round(25 + v * 75)}%,var(--plain))"` : ""}/>`; }).join("")}</svg>`;
+  return `<svg viewBox="0 0 ${ix.w} ${ix.h}" aria-hidden="true">${Object.entries(ix.thumb).map(([g, d]) => { const v = shareOf(m, lv, g), c = m.colours[g] || [214, 60]; return `<path d="${d}"${v ? ` style="fill:color-mix(in srgb,hsl(${c[0]} ${c[1]}% 62%) ${Math.round(25 + v * 75)}%,var(--plain))"` : ""}/>`; }).join("")}</svg>`;
 }
+const when = (m, o) => { // last practised, last perfect
+  const p = Math.max(0, ...known().filter(e => e.p && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all").map(e => e.p)), seen = load(m.store + ".seen", {}), at = Math.max(0, ...keysOf(m, o.id).map(k => seen[k] || 0));
+  return p ? `<span class="small soft"><i class="pstar">★</i> Perfect ${HIST.ago(p)}</span>` : at ? `<span class="small soft">Practised ${HIST.ago(at)}</span>` : "";
+};
 function card(m) {
-  return `<article class="card" id="${m.key}"><a class="pic" href="${m.page}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${m.page}">${esc(m.country)}</a></h3><p class="soft">${esc(m.note)}</p>
-    ${m.modes.map(o => { const p = progress(m, o.id); return `<div class="lvl"><span><b>${o.label}</b> <span class="small soft">${p.done} of ${p.n} learned${p.due ? `, ${p.due} due` : ""}</span></span><a class="btn" href="${href(m, o.id, `&set=${p.due ? "due" : o.first}&start`)}" aria-label="${p.due ? "Review" : p.tried ? "Continue" : "Start"} ${esc(m.country)}, ${o.label}">${p.due ? "Review" : p.tried ? "Continue" : "Start"}</a><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span></div>`; }).join("")}
-    <p class="more small"><a href="${m.page}">Open the map</a></p></div></article>`;
+  return `<article class="card" id="${m.key}"><a class="pic" href="${m.page}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${m.page}" title="${esc(m.note)}">${esc(m.country)}</a>${CAT.maps.some(x => x !== m && x.cat === m.cat && x.country === m.country) ? ` <span class="small soft">${esc(m.topic)}</span>` : ""}</h3>
+    ${m.modes.map(o => { const q = nextOf(m, o), {p, word:w} = q; return `<div class="lvl"><span>${m.modes.length > 1 ? `<b>${o.label}</b> ` : ""}<span class="small soft">${p.done} of ${p.n} learned</span></span><a class="btn" href="${q.url}" aria-label="${w} ${esc(m.country)}, ${o.label}${q.part ? `, ${esc(q.part)}` : ""}">${w}</a><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span>${q.text ? `<span class="small soft">${esc(q.text)}</span>` : when(m, o)}</div>`; }).join("")}</div></article>`;
 }
 let place = "";
 function sections() {
   const cats = CAT.categories.filter(c => CAT.maps.some(m => m.cat === c.id)), places = [...new Set(CAT.maps.map(m => m.place))].sort(), filter = CAT.maps.length > 8 && places.length > 1;
   $("#cats").hidden = cats.length < 2 && !filter;
-  $("#cats").innerHTML = (cats.length > 1 ? cats.map(c => `<a class="btn" href="#${c.id}">${esc(c.title)}</a>`).join("") : "") + (filter ? ["", ...places].map(p => `<button class="btn" data-place="${esc(p)}" aria-pressed="${p === place}">${esc(p || "Everywhere")}</button>`).join("") : "");
-  $("#sections").innerHTML = cats.map(c => { const ms = CAT.maps.filter(m => m.cat === c.id && (!place || m.place === place)); return ms.length ? `<section class="cat" id="${c.id}"><h2>${esc(c.title)}</h2><p class="what">${esc(c.what)}</p>
-    <div class="about"><p>${esc(c.why)}</p><ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div><div class="cards">${ms.map(card).join("")}</div></section>` : ""; }).join("");
+  $("#cats").innerHTML = (cats.length > 1 ? cats.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join("") : "") + (filter ? `<select id="place" aria-label="Part of the world">${["", ...places].map(p => `<option value="${esc(p)}"${p === place ? " selected" : ""}>${esc(p || "Everywhere")}</option>`).join("")}</select>` : "");
+  $("#sections").innerHTML = cats.map(c => { const ms = CAT.maps.filter(m => m.cat === c.id && (!place || m.place === place)); return ms.length ? `<section class="cat" id="${c.id}"><h2>${esc(c.title)} <span class="what">${esc(c.what)}</span></h2>
+    <details class="about"><summary>How to learn this</summary><p>${esc(c.why)}</p><ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details><div class="cards">${ms.map(card).join("")}</div></section>` : ""; }).join("");
   $("#refs").innerHTML = CAT.references.length ? `<h2>For looking things up</h2><ul>${CAT.references.map(r => `<li><a href="${r.page}">${esc(r.title)}</a><br><span class="soft">${esc(r.text)}</span></li>`).join("")}</ul>` : "";
 }
-$("#cats").addEventListener("click", e => { if ("place" in e.target.dataset) { place = e.target.dataset.place; sections(); } });
+$("#cats").addEventListener("change", e => { place = e.target.value; sections(); $("#place").focus({preventScroll:true}); });
 
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
@@ -96,8 +148,8 @@ $("#q").addEventListener("keydown", e => {
 addEventListener("click", e => { if (!e.target.closest(".search")) { $("#hits").hidden = true; $("#q").setAttribute("aria-expanded", false); } });
 
 $("#reset").onclick = () => {
-  if (!confirm("Delete all progress and best times of every map? This cannot be undone.")) return;
-  try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best", "right"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); } catch {} render();
+  if (!confirm("Delete all progress, best times and the history of every map? This cannot be undone.")) return;
+  try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best", "right"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); } catch {} HIST.clear(); render();
 };
 function render() { today(); sections(); }
 Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `learn/index/${m.key}.js?v=3`; s.onload = s.onerror = r; document.head.append(s); }))).then(() => { render(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });

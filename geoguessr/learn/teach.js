@@ -125,6 +125,7 @@ if (C.lesson) (() => {
   }
   function done() {
     const t = lesson.test, m = [...t.missed].map(k => t.kind === "name" ? now.parts.find(p => p.id === k).n : isShield() ? label(k) : L.ask === "number" ? codeOf(k) : I[k].n); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking");
+    { const g = now.s.g, layer = layerOf(now.s).id; if (g && L.groups[g] && !now.s.split && t.kind === "item" && !big() && t.n === ofGroup(g).length) HIST.add({id:C.id + "|" + layer + "." + g + (t.stage === 1 ? ".order" : ""), store:C.id, mode:layer, set:g, row:t.stage === 1, label:L.groups[g].n, n:t.n, missed:t.missed.size}); } // the same as this part in the quiz
     if (t.stage) { const miss = [...t.missed]; if (t.stage === 2) keep("did", 1);
       said = {part:t.stage, n:t.n, miss, other:rightOf(now.pool.map(full), t.stage === 2), name:k => `<button class="mk" data-row="i:${k}" style="--c:${paper(k)}">${esc(codeOf(k))}</button>`, more:last() ? "stop here" : "go on to the next chapter", note:t.stage === 2 ? `<p class="tsaved">Chapter saved, ${doneN()} of ${STEPS.length} done. A good place to <button class="stop" id="tstop">stop</button>.</p>` : ""};
       const go = partNext(said); slide(i); said = null; box.querySelectorAll(".wn").forEach(e => e.classList.toggle("miss", miss.includes(e.dataset.row.slice(2)))); if ($("#tstop")) $("#tstop").onclick = close;

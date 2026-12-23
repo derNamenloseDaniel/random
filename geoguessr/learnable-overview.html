@@ -6,26 +6,26 @@
 <title>Learnable maps for GeoGuessr</title>
 <meta name="description" content="Learn phone codes, road signs, highways and states for GeoGuessr by clicking on a map, and see your progress.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/overview.css?v=2">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/overview.css?v=3"><link rel="stylesheet" href="learn/history.css?v=1">
 </head>
 <body>
-<header class="top">
+<header class="top"><div>
   <h1>Learnable maps</h1>
-  <p>Learn the clues that tell you where you are in GeoGuessr, one click at a time.</p>
   <div class="search">
-    <label for="q">Search a state, city, phone code or country</label>
-    <input id="q" type="search" autocomplete="off" placeholder="Texas, I-80, +84 236 or Nha Trang" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <input id="q" type="search" autocomplete="off" aria-label="Search a state, city, phone code or country" placeholder="Search: Texas, I-80, +84 236, Nha Trang" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
     <ul id="hits" role="listbox" aria-label="Search results" hidden></ul>
   </div>
-</header>
+</div></header>
 <main>
   <section id="today" aria-label="Your next step"></section>
+  <section id="history" aria-label="Your history" hidden></section>
   <nav id="cats" aria-label="Categories" hidden></nav>
   <div id="sections"><noscript>This page needs JavaScript.</noscript></div>
   <section id="refs"></section>
   <footer class="small soft"><p>Progress is saved in this browser only. <button class="link" id="reset">Delete my progress</button></p></footer>
 </main>
 <script src="learn/catalog.js?v=5"></script>
-<script src="learn/overview.js?v=5"></script>
+<script src="learn/parts.js?v=1"></script><script src="learn/history.js?v=1"></script>
+<script src="learn/overview.js?v=6"></script>
 </body>
 </html>

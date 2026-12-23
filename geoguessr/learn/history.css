@@ -1,0 +1,7 @@
+/* What history.js shows on every page: the words after a round, the share button and its window. */
+.pstar{font-style:normal;color:#e0a200} @media (prefers-color-scheme:dark){.pstar{color:#ffd24a}}
+.hsay{margin:4px 0 2px;line-height:1.4}
+.after{display:grid;gap:10px;margin-top:12px}
+.btn.share{display:inline-flex;align-items:center;justify-content:center;gap:8px} .btn.share svg{width:17px;height:17px;flex:none}
+#share{width:min(760px,calc(100vw - 24px));padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)} #share::backdrop{background:#0009}
+#share img{display:block;width:100%;aspect-ratio:1200/630;border-radius:10px;background:#141b25} #share p{margin:10px 0 12px} #share .row{display:flex;flex-wrap:wrap;gap:8px}
