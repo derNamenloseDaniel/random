@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Poles India</title>
+<meta name="description" content="Learn the pole tops, pole shapes and pole paint of India's states on a map, with a click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=3">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/india-poles.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"india-poles", id:"inpoles", country:"India", title:"Learnable Poles India", placeholder:"e.g. Kerala or Mumbai", search:"india",
+  layers:[{
+    id:"top", label:"Pole tops", unit:["state", "states"], ask:"image", show:"image", thing:"pole top",
+    same:[["PB", "HR"], ["ML", "AR"]],
+    also:{MH:["CT", "MP"], MZ:["AS", "ML"]},
+    groups:{
+      pins:{n:"Tridents", h:150, s:48, k:"Three insulators, the middle one higher. All metal: Manipur. Middle tip bent: Assam."},
+      frame:{n:"Frames", h:214, s:72, k:"A shape at the crossbar: triangle, A, trapezoid, window or rectangle."},
+      bars:{n:"Several bars", h:28, s:82, k:"Two bars like an arrow: Meghalaya and Arunachal. Short above long: Goa. All the same: Mizoram."}
+    },
+    hints:{
+      KA:"The middle insulator stands right on top of a concrete pole.", MN:"Trident made of metal only.", AS:"The middle bar of the trident is bent to the side.",
+      MH:"Upside-down triangle below the top.", MP:"Looks like an upside-down A.", CT:"Upside-down trapezoid below the crossbar.",
+      PB:"Small window on top of the crossbar.", HR:"Small window on top of the crossbar, here often on a column.", WB:"A tall, narrow rectangle, or two crossbars linked at the sides.",
+      ML:"Two slanted bars that look like an arrow.", AR:"Two slanted bars that look like an arrow.", MZ:"Two or more crossbars with two insulators each.", GA:"A short crossbar above a longer one."
+    }
+  }, {
+    id:"body", label:"Poles and paint", unit:["state", "states"], ask:"image", show:"image", thing:"pole",
+    same:[["AP", "TG"], ["HP", "UT"]],
+    groups:{
+      shape:{n:"Shape of the pole", h:285, s:48, k:"Holes: Gujarat, in metal Kerala. Dents like a ladder: Andhra Pradesh and Telangana. Mesh: Sikkim."},
+      paint:{n:"Paint and stickers", h:46, s:84, k:"White, black, white: Tamil Nadu. Yellow and black: many thin stripes in Delhi, four thick ones in Bihar."}
+    },
+    hints:{
+      GJ:"Concrete with holes all the way through.", AP:"Concrete with dents, like a ladder.", TG:"Concrete with dents, like a ladder.", SK:"Metal mesh.", KL:"Metal with round holes, often a small yellow sticker.",
+      HP:"Thin grey metal poles, often two together. Also seen in the north-east.", UT:"Thin grey metal poles, often two together. Also seen in the north-east.",
+      TN:"White, black, white.", DL:"Five or more thin yellow and black stripes.", BR:"Exactly four thick stripes. Trees have four in red and white.", AN:"Black sticker with an arrow."
+    }
+  }],
+  introTitle:"How to read a pole",
+  intro:`<p>Look at the <b>top</b> first. The part that decides is orange here, real poles have no such colour. Then look at the <b>pole itself</b>: holes, dents, paint.</p>
+    <p>Poles differ within a state and some kinds cross its borders. Take them as a strong hint and check the <a href="learnable-languages-india.html">language</a> of the signs.</p>
+    <p>States without a known own type are grey and not part of the quiz.</p>`,
+  links:[["https://www.plonkit.net/india", "Plonk It guide: India", "Photos of these poles and all other clues."]],
+  about:`The pictures are own drawings made from descriptions, so proportions can differ from real poles. Facts: <a href="https://www.plonkit.net/india" target="_blank" rel="noopener">Plonk It</a>, <a href="https://www.youtube.com/watch?v=X8z58YidC18" target="_blank" rel="noopener">video on Indian poles</a>. Shapes and capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), borders as drawn there.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {g:"pins", ch:"tops"},
+    {g:"frame"},
+    {g:"bars"},
+    {t:"All pole tops together", html:`Now all of them mixed.`, ch:"all tops"},
+    {g:"shape", layer:"body", ch:"poles"},
+    {g:"paint", layer:"body"},
+    {t:"All poles together", layer:"body", html:`Shapes and paint mixed.`, ch:"all poles"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/quiz.js?v=11"></script><script src="learn/teach.js?v=2"></script>
+</body></html>

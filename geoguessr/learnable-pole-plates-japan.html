@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Pole Plates Japan</title>
+<meta name="description" content="Learn the pole plates and guy wire covers of Japan's ten power companies on a map, with a click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=3">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/japan-poles.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"japan-poles", id:"jppoles", country:"Japan", title:"Learnable Pole Plates Japan", placeholder:"e.g. Kansai or Osaka", search:"japan",
+  layers:[{
+    id:"plate", label:"Plates", unit:["area", "areas"], ask:"image", show:"image", thing:"plate", cityLabel:"Main city",
+    groups:{
+      shape:{n:"Special shape", h:28, s:82, k:"Wide or oval: the shape is enough, no reading needed."},
+      kanji:{n:"Place name in kanji", h:322, s:60, k:"Written from left to right: Tokyo. From top to bottom: Kansai."},
+      kana:{n:"Katakana", h:214, s:72, k:"Text on the right: Chugoku. On the left: Shikoku. One letter and many numbers: Kyushu."},
+      num:{n:"Almost only numbers", h:150, s:48, k:"Two-digit numbers below each other: Hokkaido. Lines between the numbers: Okinawa."}
+    },
+    hints:{
+      hokkaido:"Tall and full of two-digit numbers, the small ones on top.",
+      tohoku:"One wide plate with a line name and a large number.",
+      tokyo:"Kanji from left to right, one large number, a date at the bottom. Some plates are dark.",
+      chubu:"The only plate with round ends.",
+      hokuriku:"Several wide, flat plates. A line with four digits, then a letter and a long number.",
+      kansai:"The name runs from top to bottom, in kanji or katakana.",
+      chugoku:"Katakana moved to the right. Often an orange arrow above.",
+      shikoku:"Katakana moved to the left, a logo on top.",
+      kyushu:"One large katakana letter, then numbers from top to bottom.",
+      okinawa:"Short lines between the numbers, usually three plates."
+    }
+  }, {
+    id:"guy", label:"Guy wires", unit:["area", "areas"], ask:"image", show:"image", thing:"guy wire", cityLabel:"Main city",
+    same:[["hokkaido", "tohoku"], ["hokuriku", "kansai", "shikoku"]],
+    also:{hokkaido:["hokuriku", "shikoku"], tohoku:["hokuriku", "shikoku"], tokyo:["kansai", "shikoku", "chubu"]},
+    groups:{
+      striped:{n:"Yellow and black", h:46, s:86, k:"Thin all the way: the north. Thick at the bottom: the west. Long blocks: Chubu."},
+      plain:{n:"Yellow or orange", h:14, s:80, k:"Black joint: Tokyo. Bulb: Chugoku. Wide box: Kyushu."}
+    },
+    hints:{
+      hokkaido:"Black tape around thin yellow, often very long.",
+      tohoku:"Black tape around thin yellow, the same width all the way.",
+      tokyo:"Plain yellow with a black joint, thicker below it.",
+      chubu:"Long blocks: black, yellow, black, yellow.",
+      hokuriku:"Striped like a bottle: thin on top, thick below.",
+      kansai:"Striped like a bottle: thin on top, thick below. Plain yellow is seen too.",
+      shikoku:"Striped like a bottle: thin on top, thick below. The other yellow kinds are seen too.",
+      chugoku:"Orange, with a bulb near the bottom.",
+      kyushu:"A thin rod in a wide orange box.",
+      okinawa:"Sources disagree about Okinawa, so it is not part of this quiz."
+    }
+  }],
+  introTitle:"How to read a pole",
+  intro:`<p>Japan has ten power companies. Each has its own <b>plates</b> on the poles and its own <b>covers on the guy wires</b>, the cables that hold a pole.</p>
+    <p>Look at the shape of the plate first, then at the direction of the writing. You do not have to read it.</p>
+    <p>Most poles carry a second plate from the phone company. A <b>wide NTT plate</b> points to Niigata, Nagano or the west of Fukui.</p>`,
+  links:[["https://www.plonkit.net/japan", "Plonk It guide: Japan", "All other clues for the country."]],
+  about:`The pictures are own drawings with typical text. Facts: <a href="https://note.com/91rp0jno/n/n21c29e7d3d0a" target="_blank" rel="noopener">guide with photos (Japanese)</a>, <a href="https://wikiwiki.jp/geoguessr/%E9%9B%BB%E6%9F%B1/%E6%97%A5%E6%9C%AC" target="_blank" rel="noopener">GeoGuessr wiki (Japanese)</a>. Shapes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). The company borders inside Shizuoka, Fukui and Mie are right to a few kilometres. Okinawa is drawn closer and larger than it is.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {g:"shape", ch:"plates"},
+    {g:"kanji"},
+    {g:"kana"},
+    {g:"num"},
+    {t:"All plates together", html:`Now all of them mixed.`, ch:"all plates"},
+    {g:"plain", layer:"guy", ch:"guy wires"},
+    {g:"striped", layer:"guy"},
+    {t:"All guy wires together", layer:"guy", html:`Where several areas use the same one, each of them counts.`, ch:"all guy wires"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/quiz.js?v=11"></script><script src="learn/teach.js?v=2"></script>
+</body></html>

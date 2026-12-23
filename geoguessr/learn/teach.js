@@ -84,7 +84,7 @@ if (C.lesson) (() => {
   function button() { const t = chapter()[1], e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${esc(t)})</small>`); }
 
   /* ---- exercise: a missed one comes back ---- */
-  const word = () => now.s.word || (now.s.split ? "region" : "group"), TASKS = {name:() => `Click this ${L.unit[0]} on the map.`, image:() => `Click the ${L.unit[0]} with this sign.`, shield:() => `Click this ${L.unit[0]} on the map.`, number:() => "Click the area this number is from."};
+  const word = () => now.s.word || (now.s.split ? "region" : "group"), TASKS = {name:() => `Click this ${L.unit[0]} on the map.`, image:() => `Click the ${L.unit[0]} with this ${THING()}.`, shield:() => `Click this ${L.unit[0]} on the map.`, number:() => "Click the area this number is from."};
   function practise() {
     clearTimeout(timer); const ks = shuffle(leftOf().slice()).slice(0, big() ? ROUND : 99); shown = null; lesson.hot = lesson.at = null;
     lesson.test = {kind:now.ask, queue:ks, n:ks.length, done:0, missed:new Set(), key:null, right:[], reveal:false, bad:null, good:null, show:[], names:[], at:0}; document.body.classList.add("quiz"); box.classList.add("asking"); $("#ty").hidden = true; $(".tbody").scrollTop = 0; ask1();
@@ -101,9 +101,10 @@ if (C.lesson) (() => {
       t.at = performance.now(); const p = t.part; ask1(t.kind === "name" ? `<b>${esc(p.n)}</b>` : t.kind === "part" ? `${esc(I[t.key].n)}: <b>${esc(p.n)}</b>` : `<b>${esc(label(k))}</b>${sameNote(k) ? `. <span class="small soft">${sameNote(k)}</span>` : ""}`);
       if (lesson.test) { t.good = p ? null : k; t.flash = p && !roads ? new Set(p.keys) : null; if (roads) t.good = k; look(); timer = setTimeout(() => { t.good = t.flash = null; if (lesson?.test === t) look(); }, 700); } return;
     }
+    if (!t.reveal && t.kind === "item" && alsoIn(t.key, k)) { $(".tmsg").innerHTML = alsoText(k); return; }
     if (!t.reveal) t.missed.add(t.key); t.reveal = true; t.bad = k; const q = t.part && partOf(k), tip = t.part ? "" : hintOf(t.key);
     if (t.part) t.names = [q, t.part].filter(Boolean); else t.show = L.show === "image" && narrow() ? [k] : [k, t.key]; // on a phone the sign would cover the yellow state
-    $(".tmsg").innerHTML = `<span class="no">${t.part ? `${q && q !== t.part ? `That is ${esc(q.n)}. ` : ""}${t.kind === "part" ? `It is in <b>${esc(t.part.n)}</b>` : `<b>${esc(t.part.n)}</b> is`}` : t.right.length > 1 ? `That is ${esc(I[k].n)}. This sign is from <b>${esc(andList(t.right.map(r => I[r].n)))}</b>` : `That is ${esc(label(k))}. <b>${esc(label(t.key))}</b> is`}${t.part && t.kind === "part" || t.right.length > 1 && !t.part ? "," : ""} marked in yellow. Click it to go on.</span>${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`;
+    $(".tmsg").innerHTML = `<span class="no">${t.part ? `${q && q !== t.part ? `That is ${esc(q.n)}. ` : ""}${t.kind === "part" ? `It is in <b>${esc(t.part.n)}</b>` : `<b>${esc(t.part.n)}</b> is`}` : t.right.length > 1 ? `That is ${esc(I[k].n)}. This ${THING()} is ${REL()} <b>${esc(andList(t.right.map(r => I[r].n)))}</b>` : `That is ${esc(label(k))}. <b>${esc(label(t.key))}</b> is`}${t.part && t.kind === "part" || t.right.length > 1 && !t.part ? "," : ""} marked in yellow. Click it to go on.</span>${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`;
     look(); if (!t.right.some(inView)) fit(lesson.box());
   }
   function done() {
@@ -125,7 +126,7 @@ if (C.lesson) (() => {
     if (Q) stop(); $("#hud").innerHTML = ""; const text = $("#find").value; if (filt) noFilter(); const chosen = sel?.id; select(null); clearFind(); pinned = null; show(null); hideTip(); before = {mode, type, bare, extra:withExtra, chosen, text:C.filter ? text : ""}; if (bare) setBare(false);
     type = "find"; withExtra = false; hov = null; map.classList.remove("hand"); room = {};
     lesson = {test:null, on:none, labels:none, names:[], ring:[], marks:[], hot:null, at:null, fit:null, cls:() => "", tint, out:k => !!lesson.test && !lesson.on.has(k),
-      box() { if (!lesson.fit) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : core(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = D.fit; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
+      box() { if (!lesson.fit) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : core(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = VIEW; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
       over, click(k, e) { const t = lesson.test; if (!t) return e.pointerType === "touch" ? over(k, true) : undefined; if (e.detail > 1 && performance.now() - t.at < 500) return; const a = t.kind === "item" || roads ? meant(k, e, t.right, t.reveal) : k; if (a && (t.right.includes(a) || lesson.on.has(a))) tap(a); },
       key(e, k) { if (k === "escape") close(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); }};
     if (before.extra) use(mode); document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; slide(chapter()[0]);

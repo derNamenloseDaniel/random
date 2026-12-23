@@ -17,16 +17,17 @@ for (const { f, t } of pages) {
   for (const l of C.layers) {
     const S = D.layers[l.id]; if (!S) { fail(k, "no data for layer " + l.id); continue; } const ks = Object.keys(S.items), names = new Set(); n += ks.length;
     if (!/^(name|image|number|shield)$/.test(l.ask)) fail(k, "ask: " + l.ask); if (!/^(abbr|name|key|image|shield)$/.test(l.show)) fail(k, "show: " + l.show); if (l.unit?.length !== 2) fail(k, "unit");
-    if (I.items[l.id]?.length !== ks.length) fail(k, "index has another number of items: " + l.id);
+    if (I.items[l.id]?.length !== ks.filter(q => !S.items[q].skip).length) fail(k, "index has another number of items: " + l.id);
     for (const q of ks) {
       const v = S.items[q], w = `${l.id}/${q}`; if (!/^[A-Za-z0-9]+$/.test(q)) fail(k, w + " key"); if (!v.n) fail(k, w + " has no name");
       const own = l.ask === "name" ? v.n : q; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
       if (!l.groups[v.g]) fail(k, w + " unknown group " + v.g); const p = v.d || v.line; if (!p || !/^M-?[\d.]+,-?[\d.]+L/.test(p) || /NaN|Inf/.test(p)) fail(k, w + " path");
       if (!v.l?.length || v.l.some(c => c[0] < v.b[0] - 1 || c[0] > v.b[2] + 1 || c[1] < v.b[1] - 1 || c[1] > v.b[3] + 1)) fail(k, w + " label outside");
       if (v.b[0] < x0 - 60 || v.b[1] < y0 - 60 || v.b[2] > x1 + 60 || v.b[3] > y1 + 60) fail(k, w + " outside of the map");
-      if (l.ask === "image" || l.show === "image") { const s = v.img && read(path.join(L, v.img)); if (!s) fail(k, w + " picture missing"); else { if (/\.svg$/.test(v.img) && !/<svg/.test(s)) fail(k, w + " is no SVG"); if (/<script|onload=|href="http/i.test(s)) fail(k, w + " SVG has scripts or outside links"); if (s.length > 60000) fail(k, `${w} picture is ${s.length / 1024 | 0} KB`); } }
+      if ((l.ask === "image" || l.show === "image") && (v.img || !v.skip)) { const s = v.img && read(path.join(L, v.img)); if (!s) fail(k, w + " picture missing"); else { if (/\.svg$/.test(v.img) && !/<svg/.test(s)) fail(k, w + " is no SVG"); if (/<script|onload=|href="http/i.test(s)) fail(k, w + " SVG has scripts or outside links"); if (s.length > 60000) fail(k, `${w} picture is ${s.length / 1024 | 0} KB`); } for (const u of v.pics || []) if (!/<svg/.test(read(path.join(L, u)) || "")) fail(k, `${w} picture missing: ${u}`); if (l.icons && !v.pics?.length) fail(k, w + " has only a small picture"); }
       if (l.show === "abbr" && !v.a) fail(k, w + " has no abbreviation");
     }
+    if (S.fit && !(S.fit[0] >= x0 - 1 && S.fit[1] >= y0 - 1 && S.fit[2] <= x1 + 1 && S.fit[3] <= y1 + 1)) fail(k, l.id + " shows more than the map");
     for (const g in l.groups) { const G1 = l.groups[g]; if (!G1.n || G1.h === undefined || G1.s === undefined) fail(k, "group " + g); if (!ks.some(q => S.items[q].g === g)) fail(k, "empty group " + g); }
     for (const q in l.hints || {}) { if (!S.items[q]) fail(k, "hint for unknown item " + q); if (l.hints[q].length > 110) fail(k, `hint too long: ${q}`); if (l.ask === "name" && l.hints[q].includes(S.items[q]?.n)) fail(k, "hint repeats the name: " + q); }
     for (const f of l.mapFilter || []) { // map filter: ids, icons, only known items and none left out

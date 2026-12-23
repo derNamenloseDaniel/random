@@ -23,4 +23,4 @@ For every slide: `t` title, `html` text, `layer` (default: the first one), `ch` 
 - More than 16 items are asked in rounds of 12, what was found without a mistake is ticked off (`lesson` in the storage of the page).
 - `regions:{id:{g, n, t}}` and `regionOf(key)` split large groups, see `learnable-districts-germany.html`.
 - No lesson for Austria and the provinces of Canada: with 9 and 13 areas the quiz itself is the shortest way.
-- Test: `node tests/run.js lessons_1 lessons_2`. Argentina and Vietnam (phone codes) have their own lesson in `lesson.js`.
+- Test: `node tests/run.js lessons_1 lessons_2 lessons_3`. Argentina and Vietnam (phone codes) have their own lesson in `lesson.js`.

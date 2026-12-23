@@ -12,6 +12,8 @@ One page = one country + one topic, e.g. `learnable-states-usa.html`. A page has
 | `learn/tools/<country>_<topic>.py` | the script that made both; says at the top what it reads and from where |
 | `learn/img/<key>/<item>.svg` | pictures, only for `ask:"image"` |
 
+Own drawings and text as shapes (Indian and Japanese writing without a font on the device): `tools/asia_pictures.py`, `tools/glyphs.py`.
+
 Check with `node tests/data_check.js <key> ...` (no browser needed).
 
 ## Page
@@ -65,6 +67,9 @@ window.LEARN = {
 | `filter:{examples:["N1", "R565", "R56x"]}` | page with roads | The search box becomes a road filter: `x` = any digit, with or without the letter, several with comma or space, over all layers. Matches are thick with their shields, the rest is faded, the panel lists them. One example should have an `x`, the help line explains it. Town names are still found. |
 | `mapFilter:[{id, label, options:[{id, label, icon, items}]}]` | layer | Section "Map filter" below the search box: buttons that keep some items and fade the others. One entry = one kind of filter (`{id:"shape", label:"Shape", ...}`), more of them stand below each other. One option at a time over all kinds, a second click or Esc clears it. `icon` = inside of an SVG with `viewBox="0 0 40 40"`, `items` = keys; an item may be in several options. The button below the options, "Start learning: Round (7)", starts a quiz with the chosen one, its set is `<filter>:<option>`, also in the address and the best times, so never change the ids. Off while a quiz runs, out of sight while an item is open. |
 | `ask:"image"` | layer | Pages with pictures get the quiz option "Show ... names on the map", off at first. |
+| `thing:"plate"`, `rel:"in"` | layer, `ask:"image"` | What the picture shows, for the texts ("Click the area with this plate", "This sign is in Tamil"). Default `"sign"` and `"from"`. |
+| `icons:true` | layer, `ask:"image"` | `img` is only the small picture on the map, the questions and the panel use `pics`. |
+| `also:{tokyo:["kansai"]}` | layer, `ask:"image"` | Where the picture of an item is seen too, but less often. A click there is no mistake: it says so and the question stays. |
 | `openOptions:true` | page | The section "Quiz options" is open at first. |
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
@@ -79,11 +84,13 @@ Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>
 ```js
 window.LEARN_DATA = {
   fit:[x0, y0, x1, y1],                        // the country, map units; y grows to the south
-  layers:{ state:{ items:{
+  layers:{ state:{ /* fit:[...] optional: this layer shows only a part of the map */ items:{
     TX:{ n:"Texas", a:"TX", g:"west", c:0,     // name, abbreviation, group, shade 0-3 (neighbours differ)
          d:"M..Z", l:[[x, y, r], ...], b:[x0, y0, x1, y1], // outline, label points (largest part first, r = free radius), bounds
          city:["Austin", x, y],                // capital or main city, optional
          img:"img/usa-signs/TX.svg",           // relative to learn/, only for pictures
+         pics:["img/.../TX2.svg"],             // more pictures of the same item: the panel shows all, each question another one
+         s:"W. Tex.",                          // short name for "Show names on the map", if there is no a
          more:[["Also", "Lone Star State"]] }, // extra lines in the panel, optional, only if useful in the game
     // a road instead of an area:
     "10":{ n:"Interstate 10", g:"ew", c:0, line:"M..L..", l:[[x, y], ...], b:[...], from:"Santa Monica", to:"Jacksonville",

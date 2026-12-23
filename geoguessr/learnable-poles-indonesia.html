@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Poles Indonesia</title>
+<meta name="description" content="Learn the pole tops and pole paint of Indonesia's provinces on a map, with a click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=3">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/indonesia-poles.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"indonesia-poles", id:"idpoles", country:"Indonesia", title:"Learnable Poles Indonesia", placeholder:"e.g. Bali or Medan", search:"indonesia",
+  layers:[{
+    id:"top", label:"Pole tops", unit:["province", "provinces"], ask:"image", show:"image", thing:"pole top",
+    same:[["BT", "JK", "JB", "RI", "KR"], ["JT", "YO"], ["NB", "NT"], ["SA", "GO", "ST"], ["KT", "KS", "KI"], ["AC", "SS", "LA", "BE", "JA", "SN"]],
+    also:{KT:["JI"], KS:["JI"], KI:["JI"]},
+    groups:{
+      even:{n:"Pole in the middle", h:214, s:72, k:"The pole meets the crossbar in its middle. Look at the part below the crossbar."},
+      uneven:{n:"Pole off-centre", h:28, s:82, k:"One side of the crossbar is longer. Count the supports: one is Kalimantan, two is Sumatra or South Sulawesi."}
+    },
+    hints:{
+      BT:"Upside-down triangle below the crossbar.", JK:"Upside-down triangle below the crossbar.", JB:"Upside-down triangle below the crossbar.", RI:"Upside-down triangle, as in the west of Java. Giant metal poles with a big X stand here too.", KR:"Upside-down triangle, as in the west of Java.",
+      JT:"Trident: the middle insulator stands higher than the others.", YO:"Trident: the middle insulator stands higher than the others.",
+      JI:"The pole goes on far above the crossbar.", BA:"Rectangle below the crossbar.",
+      NB:"One very long support, out to the end of the crossbar. Concrete poles.", NT:"One very long support, out to the end of the crossbar. Metal poles.",
+      SA:"Small U-shaped bar below the crossbar, only seen on this island.", GO:"Small U-shaped bar below the crossbar, only seen on this island.", ST:"Small U-shaped bar below the crossbar, only seen on this island.",
+      SU:"One insulator on one side of the pole, two on the other.", SB:"Steep supports with a flat beam between them.",
+      KB:"Nothing special at the top, look at the paint. Not part of this quiz.", BB:"Often a rod at the side with an insulator on top. Not part of this quiz.", SG:"One short support close to the middle insulator. Not part of this quiz.",
+      KT:"One support, on the long side.", KS:"One support, on the long side.", KI:"One support, on the long side.",
+      AC:"Two supports, one on each side.", SS:"Two supports, one on each side.", LA:"Two supports, one on each side.", BE:"Two supports, one on each side.", JA:"Two supports, one on each side.", SN:"Two supports, one on each side.",
+      SR:"One very long support, out to the end of the long side."
+    }
+  }, {
+    id:"paint", label:"Paint", unit:["province", "provinces"], ask:"image", show:"image", thing:"paint",
+    groups:{
+      two:{n:"Two colours", h:285, s:50, k:"Light blue and green with a gap: Central Sulawesi. Purple on green: East Kalimantan. Pink on grey: Central Kalimantan."},
+      one:{n:"One colour", h:46, s:84, k:"One yellow stripe: West Sulawesi. A second one at the very top: West Kalimantan. Dark blue: Bali."}
+    },
+    hints:{
+      ST:"Light blue, a gap, then green.", KI:"Light purple right on top of green, no gap.", KT:"Pink right on top of grey, no gap. Mostly north of Sampit.",
+      SR:"One yellow stripe in the middle.", KB:"Yellow in the middle and at the very top.", BA:"Dark blue with white text on it."
+    }
+  }],
+  introTitle:"How to read a pole",
+  intro:`<p>Look at the <b>top of the pole</b>. The part that decides is orange here, real poles have no such colour.</p>
+    <table><tr><td style="width:104px;padding:5px 0"><img src="learn/img/indonesia-poles/even.svg" width="92" alt="Pole in the middle"></td><td style="vertical-align:middle">Pole in the middle.</td></tr><tr><td style="padding:5px 0"><img src="learn/img/indonesia-poles/uneven.svg" width="92" alt="Pole off-centre"></td><td style="vertical-align:middle">Pole off-centre.</td></tr></table>
+    <ol><li><b>Is the pole in the middle of the crossbar?</b> That splits the country in two.</li><li><b>What is below the crossbar?</b> A triangle, a rectangle, one support or two.</li></ol>
+    <p>In some provinces the thin <b>support pole</b> next to it is painted. Poles differ within a province, so look at more than one.</p>
+    <p>Papua and the Maluku islands are left out, they have hardly any coverage.</p>`,
+  links:[["https://www.plonkit.net/indonesia", "Plonk It guide: Indonesia", "Photos of these poles and all other clues."]],
+  about:`The pictures are own drawings. Facts: <a href="https://www.youtube.com/watch?v=-mgoi9gJh-g" target="_blank" rel="noopener">video by Azuryne</a>, <a href="https://www.plonkit.net/indonesia" target="_blank" rel="noopener">Plonk It</a>. Shapes and capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), which draws East and North Kalimantan as one area.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {parts:true, t:"In the middle or not", html:`Blue: the pole is in the middle of the crossbar. Orange: it is not.`, ch:"tops"},
+    {keys:["BT", "JK", "JB", "RI", "KR", "JT", "YO", "JI", "BA", "NB", "NT"], t:"Java, Bali, Nusa Tenggara and Riau", html:`From west to east the top changes: triangle, trident, long pole, rectangle, long support. Riau has the triangle of West Java.`},
+    {keys:["SU", "SB", "AC", "SS", "LA", "BE", "JA", "SN"], t:"Sumatra and South Sulawesi", html:`Two supports are the usual kind. North and West Sumatra have their own.`},
+    {keys:["KT", "KS", "KI", "SA", "GO", "ST", "SR"], t:"Kalimantan and Sulawesi", html:`One support in Kalimantan, a small U in the north of Sulawesi.`},
+    {t:"All pole tops together", html:`Now all of them mixed. Where several provinces have the same one, each of them counts.`, ch:"all tops"},
+    {t:"Paint on the poles", layer:"paint", html:`Six provinces paint their poles. Two colours: is there a gap? One colour: where is the stripe?`, ch:"paint"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/quiz.js?v=11"></script><script src="learn/teach.js?v=2"></script>
+</body></html>

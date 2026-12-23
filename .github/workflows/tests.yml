@@ -1,4 +1,4 @@
-# Browser tests of the learnable maps, in six groups: free Windows machines can be scarce. Windows, because text widths depend on its fonts.
+# Browser tests of the learnable maps, in seven groups: free Windows machines can be scarce. Windows, because text widths depend on its fonts.
 name: Tests
 on:
   push:
@@ -26,11 +26,12 @@ jobs:
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
-          - {group: lessons, suites: lessons_1 lessons_2}
+          - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview card steady result}
           - {group: map, suites: refs cities sizes hover clicks zoom}
           - {group: quiz-1, suites: data quiz_usa quiz_phone}
           - {group: quiz-2, suites: quiz_america quiz_europe}
+          - {group: quiz-3, suites: quiz_asia}
     defaults:
       run:
         working-directory: tests

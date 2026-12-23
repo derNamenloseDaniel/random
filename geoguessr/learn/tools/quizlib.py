@@ -69,9 +69,10 @@ def _shades(geoms):
     return c
 
 
-def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None):
-    """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, more?, from_?, to?)
+def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None, fits=None):
+    """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, pics?, more?, from_?, to?, s? = short name for the map)
     base = dict(land=geom?, lines=geom?, names=[(text, lon, lat)]?, cities=[(name, lon, lat, population in thousands)]?)
+    fits = {layer id: [x0, y0, x1, y1]}: a layer that shows only a part of the map
     thumb = layer id for the small picture on the overview (default: the first one with areas, or base["land"] for roads)"""
     place = place or {}; L = {}; IX = {}; allg = []; tg = {}
     for lid, items in layers.items():
@@ -89,10 +90,10 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
             r["b"] = [round(v, 1) for v in g.bounds]; allg.append(r["b"])
             if i.get("city"):
                 c = i["city"]; x, y = P(c[1], c[2]); s, dx, dy = place.get(i["key"], (1, 0, 0)); r["city"] = [c[0], round(x * s + dx, 1), round(y * s + dy, 1)]
-            for a, b in (("img", "img"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via")):
+            for a, b in (("img", "img"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via"), ("pics", "pics"), ("s", "s")):
                 if i.get(a): r[b] = i[a]
             o[k] = r
-        L[lid] = dict(items=o); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"]] for k, v in o.items()]
+        L[lid] = dict(items=o, **({"fit": [round(v, 1) for v in fits[lid]]} if fits and lid in fits else {})); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"]] for k, v in o.items() if not v.get("skip")]  # what is never asked does not count on the overview
     f = fit or [min(b[0] for b in allg), min(b[1] for b in allg), max(b[2] for b in allg), max(b[3] for b in allg)]; D = dict(fit=[round(v, 1) for v in f], layers=L)
     if base:
         B = {}; land = base.get("land") is not None and project(base["land"], P)

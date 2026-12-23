@@ -8,7 +8,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learnable-<topic>-<country>.html` | One learnable map. Only texts and settings |
 | `vietnam-provinces.html` | Archived: first version, no longer linked. `learnable-provinces-vietnam.html` took over its data |
 | `learn/catalog.js` | The list of categories, maps and reference pages shown on the overview |
-| `learn/quiz.js`, `.css` | Shared map for everything except Argentina and Vietnam: states, districts, road signs, highways, phone codes. How to add one: [`learn/QUIZ.md`](learn/QUIZ.md) |
+| `learn/quiz.js`, `.css` | Shared map for everything except Argentina and Vietnam: states, districts, road signs, highways, phone codes, poles, languages. How to add one: [`learn/QUIZ.md`](learn/QUIZ.md) |
 | `learn/teach.js`, `.css` | "Teach me", the guided lesson on the pages with `quiz.js`. How to write one: [`learn/TEACH.md`](learn/TEACH.md) |
 | `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
 | `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
@@ -20,7 +20,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | What each border follows, plus the road map (roads, rivers, cities) |
 | `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
-| `learn/img/<key>/` | Pictures of road signs |
+| `learn/img/<key>/` | Pictures: road signs, and own drawings of poles, plates and writing |
 | `notes/` | Own notes (German): short rules to learn first, explanation and source below |
 | `learn/tools/` | Python scripts that made the files above (shapely, scipy) |
 
