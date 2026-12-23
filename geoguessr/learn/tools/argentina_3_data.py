@@ -64,6 +64,8 @@ def two_labels(R, q, x0):   # one long area, two wide parts: a label in each
     R[q]["l"] = l
 two_labels(r2, "23", 200)
 r3["346"]["l"] = [*r3["346"]["l"][:1], [258.9,244.6,3.6]]   # the small part between Rosario and Santa Fe, below the size limit for labels
+r3["227"]["l"] = [*r3["227"]["l"][:2], *[[283.4, 294.9, 2.8]]]   # its other parts
+r3["229"]["l"] = [*r3["229"]["l"][:2], *[[322.2, 389.2, 2.6]]]   # its other parts
 towns = {c: [n, x, y, w] for c, (n, x, y, w) in towns.items()}
 # single area codes inside a 3-digit region, cut to its simplified outline: code, path, label point [x, y, radius]
 from shapely.geometry import MultiPolygon, mapping

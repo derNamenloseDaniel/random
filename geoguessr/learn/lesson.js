@@ -33,13 +33,17 @@ if (C.lesson) (() => {
   const free1 = (k, e) => k && !e.target.classList.contains("dim") && !(road && lesson.test) ? k : null;
   const marks = (ks, n) => MARKS.filter(m => ks.includes(m.k) && m.i < n).map(m => m.c[0]); // cities to remember, most important first
   const more = (l, text) => { const has = new Set(l.map(c => D.towns[c] ? city(c) : c)); return [...l, ...refs.towns(text).map(t => t[3]).filter(n => baseCity[n] && !has.has(n))]; }; // and every city the text names
+  /* a number in several places: the biggest town of each place. A town counts if the way from the number to it stays inside the area */
+  const ctx = document.createElement("canvas").getContext("2d"), partTowns = ks => ks.flatMap(k => {
+    const l = D.r3[k].l, area = l.length > 1 && new Path2D(D.r3[k].d); if (!area) return []; const all = (D.r4?.[k] || []).map(r => r[0]).filter(c => D.towns[c]).sort((a, b) => D.towns[b][3] - D.towns[a][3]);
+    return l.map(([x, y]) => all.find(c => { const [, u, v] = D.towns[c]; let n = 0; for (let j = 0; j < 20; j++) n += ctx.isPointInPath(area, x + (u - x) * j / 20, y + (v - y) * j / 20); return n > 17; })).filter(c => c && !ks.some(q => town(q) === c)); });
   const zoneKeys = z => Object.keys(D.r3).filter(k => fam(k) === z);
   function scene() {
     const s = S[i]; lesson.route = []; if (mid(s)) return;
     if (s.keys) look(2, s.keys, {fit:s.keys, towns:more([...marks(s.keys, 9), ...(s.near || [])], s.html + s.rows.join("; ")), near:s.near, text:s.html + s.rows.join("; ")});
     else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
-    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more(ks.map(town), FAM[zone].k), text:FAM[zone].k}); lesson.route = waysOf(zone); paint(); }
+    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more([...ks.map(town), ...partTowns(ks)], FAM[zone].k), text:FAM[zone].k}); lesson.route = waysOf(zone); paint(); }
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
     if (real) { lesson.labels = []; lesson.route = []; paint(); } // the plain real map: an area and its number come when it is pointed at
   }
