@@ -62,7 +62,7 @@ let L = null, mode = "", cur = "", I = {}, KS = [], ORD = [], roads = false, wit
 const full = k => cur + "/" + k, kindOf = f => f.slice(0, f.indexOf("/")), keyOf = f => f.slice(f.indexOf("/") + 1), itemsOf = f => D.layers[kindOf(f)].items, itemOf = f => itemsOf(f)[keyOf(f)];
 const TYPES = {find:"Find it", name:"Name it", towns:"Towns"}; let type = "find"; // find: click it on the map, name: the reverse, towns: a road by the towns on it
 const typesOf = l => (l.modes || ["find"]).filter(t => TYPES[t] && (t !== "towns" || Object.values(D.layers[l.id].items).some(v => v.via?.length && !v.skip)));
-const idsOf = l => { const o = D.layers[l].items; return Object.keys(o).filter(k => !o[k].skip && (type !== "towns" || o[k].via?.length)).map(k => l + "/" + k); }, all = () => [...idsOf(mode), ...(withExtra ? idsOf(L.extra.layer) : [])]; // everything that can be asked
+const idsOf = (l, t = type) => { const o = D.layers[l].items; return Object.keys(o).filter(k => !o[k].skip && (t !== "towns" || o[k].via?.length)).map(k => l + "/" + k); }, all = () => [...idsOf(mode), ...(withExtra ? idsOf(L.extra.layer) : [])]; // everything that can be asked
 const ofGroup = g => all().filter(f => itemOf(f).g === g), units = () => cur === mode ? L.unit : L.extra.unit, hintOf = k => (cur === mode ? L : L.extra).hints?.[k];
 
 /* ---- saved state: the same as in the other maps ---- */
@@ -73,10 +73,10 @@ const DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until an item is due agai
 const own = f => type === "find" ? f : type + ":" + f; // every type has its own progress: "n/N1", "name:n/N1"
 const lv = f => LV[own(f)] || 0, due = f => lv(f) > 0 && Date.now() - (SEEN[own(f)] || 0) >= GAP[Math.min(5, lv(f))] * DAY;
 for (const f in LV) SEEN[f] ||= Date.now();
-const RIGHT = store.get("right", null) || {mixed:Object.fromEntries(Object.keys(LV).filter(k => LV[k] > 0).map(k => [k, 1])), order:{}}; // what was right at the first try when it was last asked, in order and mixed on their own. The quiz and "Teach me" share it
-const rightOf = (fs, row) => fs.filter(f => RIGHT[row ? "order" : "mixed"][own(f)]).length;
+const RIGHT = scoresOf(store.get("right", null), LV, C.id, e => { const o = D.layers[e.mode]?.items || {}; return Object.keys(o).filter(k => e.set === "all" || o[k].g === e.set).map(k => (e.type && e.type !== "find" ? e.type + ":" : "") + e.mode + "/" + k); }); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
+const rightOf = (fs, row, road, t = type) => fs.filter(f => RIGHT[scoreAt(row, road)][t === "find" ? f : t + ":" + f]).length;
 function record(f, right, row, again) { // one answer: score, level, time, daily log. null = right, but with a hint. row: asked in order, which says nothing about the level. again: it was missed before in this round
-  const s = RIGHT[row ? "order" : "mixed"]; if (right === false) delete s[own(f)]; else if (right && !again) s[own(f)] = 1; store.set("right", RIGHT);
+  for (const r of lesson ? [false, true] : [onRoad()]) if (!r || onRoad()) { const s = RIGHT[scoreAt(row, r)]; if (right === false) delete s[own(f)]; else if (right && !again) s[own(f)] = 1; } store.set("right", RIGHT); // a lesson has one score, on the real map it counts for that one too
   if (!row) { LV[own(f)] = right ? Math.min(5, lv(f) + 1) : right === false ? Math.max(0, Math.min(3, lv(f)) - 1) : lv(f); SEEN[own(f)] = Date.now(); store.set("levels", LV); store.set("seen", SEEN); }
   const log = load("learn.log", {}), d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; log[t] = (log[t] || 0) + 1; save("learn.log", log);
   save("learn.last", type === "find" ? {map:C.key, mode} : {map:C.key, mode, type});
@@ -627,7 +627,7 @@ function setList() { // everything there is to choose from: [id, text, ids of th
 }
 function fillSets(want) { setId = "all"; if (want && (want === "short" ? all().length > 40 : want === "due" ? dueKeys().length : optionOf(want) || groupList().includes(want))) setId = want; } // everything, unless something else is picked
 /* in order: codes and road numbers count up, names go from A to Z. Not for pictures: their order would say nothing */
-const ORDER = () => type !== "find" ? "" : Object.values(L.groups).some(g => g.ways) ? "Along the lines." : L.ask === "number" || L.ask === "shield" ? "1, 2, 3…" : L.ask === "name" ? "A to Z." : "", sorter = new Intl.Collator("en", {numeric:true}), wordOf = f => { const k = keyOf(f), i = itemsOf(f); return L.ask === "number" ? codeOf(k, i) : L.ask === "shield" ? digits(k, i) : i[k].n; }, rankOf = f => { const k = keyOf(f), g = itemOf(f).g, i = waysOf(g).flat().indexOf(k); return i < 0 ? -1 : Object.keys(L.groups).indexOf(g) * 100 + i; }, inOrder = fs => [...fs].sort((a, b) => (kindOf(a) !== mode) - (kindOf(b) !== mode) || rankOf(a) - rankOf(b) || sorter.compare(wordOf(a), wordOf(b)));
+const ORDER = (t = type) => t !== "find" ? "" : Object.values(L.groups).some(g => g.ways) ? "Along the lines." : L.ask === "number" || L.ask === "shield" ? "1, 2, 3…" : L.ask === "name" ? "A to Z." : "", sorter = new Intl.Collator("en", {numeric:true}), wordOf = f => { const k = keyOf(f), i = itemsOf(f); return L.ask === "number" ? codeOf(k, i) : L.ask === "shield" ? digits(k, i) : i[k].n; }, rankOf = f => { const k = keyOf(f), g = itemOf(f).g, i = waysOf(g).flat().indexOf(k); return i < 0 ? -1 : Object.keys(L.groups).indexOf(g) * 100 + i; }, inOrder = fs => [...fs].sort((a, b) => (kindOf(a) !== mode) - (kindOf(b) !== mode) || rankOf(a) - rankOf(b) || sorter.compare(wordOf(a), wordOf(b)));
 let ordered = store.get("order", false); const bestKey = (set, row) => own(mode + "." + set) + (withExtra ? "+" + L.extra.layer : "") + (onRoad() ? ".road" : "") + (row ? ".order" : "");
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function keysFor(set) {
@@ -762,10 +762,10 @@ picker = quizPicker({
   opened() { lifted = folded; folded = false; hov = pinned = null; keepResult(0); layAside(); show(null); hideTip(); goText(); foldSide(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); shown = undefined; show(null); restyle(); foldSide(); fit(); putBack(); },
   show(chosen) { restyle(); frame(); if (chosen && narrow()) fit(nearBy(picker.keys)); },
-  maps:() => !!GEO, road:() => onRoad(), setRoad(v) { setRoad(v); }, types:() => typesOf(L), type:() => type, setType, order:ORDER, ordered:() => ordered && !!ORDER(), setOrdered(v) { ordered = v; store.set("order", v); },
+  maps:() => !!GEO, road:() => onRoad(), setRoad(v) { setRoad(v); }, types:() => typesOf(L), type:() => type, setType, part(t, row, road) { const fs = [...idsOf(mode, t), ...(withExtra ? idsOf(L.extra.layer, t) : [])]; return [rightOf(fs, row, road, t), fs.length]; }, order:ORDER, ordered:() => ordered && !!ORDER(), setOrdered(v) { ordered = v; store.set("order", v); },
   set:() => setId, setSet(id) { setId = id; }, count:n => `${n} ${n === 1 ? L.unit[0] : L.unit[1]}`, start() { begin(undefined, ordered); },
   sets:() => setList().map(([id, t, fs]) => { const g = L.groups[id], b = BEST[bestKey(id, ordered && !!ORDER())], pics = L.ask === "image" ? [...new Set(fs.filter(f => kindOf(f) === mode).map(f => pic(keyOf(f))))] : [], n = Math.ceil(pics.length / 5);
-    return {id, label:id === "all" ? `All ${L.unit[1]}${withExtra ? ` and ${L.extra.unit[1]}` : ""}` : g && L.ask === "number" && fs.every(f => keyOf(f).startsWith(id)) ? `${id}x ${t}` : t, n:fs.length, done:id === "due" || id === "short" ? 0 : rightOf(fs, ordered && !!ORDER()), group:!!g, icon:g ? swatch(g) : "", best:b ? fmt(b) : "", pics:pics.filter((u, i) => i % n === 0), note:g ? g.k || "" : id === "due" ? "Learned before. Refresh them before you forget." : id === "short" ? "A quick round." : "", keys:() => new Set(fs.filter(f => kindOf(f) === cur).map(keyOf)), has:k => fs.includes(full(k))}; })
+    return {id, label:id === "all" ? `All ${L.unit[1]}${withExtra ? ` and ${L.extra.unit[1]}` : ""}` : g && L.ask === "number" && fs.every(f => keyOf(f).startsWith(id)) ? `${id}x ${t}` : t, n:fs.length, done:id === "due" || id === "short" ? 0 : rightOf(fs, ordered && !!ORDER(), onRoad()), group:!!g, icon:g ? swatch(g) : "", best:b ? fmt(b) : "", pics:pics.filter((u, i) => i % n === 0), note:g ? g.k || "" : id === "due" ? "Learned before. Refresh them before you forget." : id === "short" ? "A quick round." : "", keys:() => new Set(fs.filter(f => kindOf(f) === cur).map(keyOf)), has:k => fs.includes(full(k))}; })
 });
 
 /* ---- switches ---- */

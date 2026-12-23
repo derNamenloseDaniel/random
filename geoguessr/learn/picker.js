@@ -48,7 +48,10 @@ window.quizPicker = api => {
   let sets = [], over = null, fresh = false;
   const now = () => sets.find(s => s.id === api.set()) || sets[0], row = id => box.querySelector(`[data-set="${CSS.escape(id)}"]`), show = e => e?.scrollIntoView({block:"nearest"});
   const ICON = {all:svg('<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'), due:svg('<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>'), short:svg('<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>'), top:svg('<path d="M4 20V10h5v10M9 20V5h6v15M15 20v-7h5v7M3 20h18"/>')};
-  const choice = (name, id, on, icon, t) => `<label><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span></label>`;
+  const bar = (done, n) => done ? `<i class="pbar" style="--w:${Math.max(3, Math.floor(done / n * 100))}%"></i>` : "";
+  /* how much of everything behind a button is right. A button stands for every choice below it: "Mixed" for both maps, a map only for the order that is chosen */
+  const behind = (types, rows, maps) => types.flatMap(t => (rows || (api.order(t) ? [false, true] : [false])).flatMap(r => maps.map(m => api.part(t, r, m)))).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
+  const choice = (name, id, on, icon, t, [done, n]) => `<label title="${done} of ${n} right"><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span>${done === n ? `<small class="full" aria-hidden="true">✓</small>` : ""}<small class="vh">, ${done} of ${n} right</small>${bar(done, n)}</label>`;
   const p = {
     on:false, keys:null, line:false, // keys: what the map shows in colour, line: draw the way from one to the next
     open() {
@@ -72,12 +75,12 @@ window.quizPicker = api => {
     $("#pgo").innerHTML = `Start <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
   function draw() {
-    sets = api.sets(); const types = api.types(), o = api.order(), at = $(".pbody")?.scrollTop || 0;
+    sets = api.sets(); const types = api.types(), o = api.order(), at = $(".pbody")?.scrollTop || 0, ty = [api.type()], maps = api.maps() ? [false, true] : [false], row = [!!o && api.ordered()];
     box.innerHTML = `<div class="phead"><h2>Choose a quiz</h2><button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><div class="pbody">
-      ${types.length > 1 ? `<fieldset class="pseg"><legend>How</legend><div>${types.map(t => choice("type", t, t === api.type(), TYPE[t][2], TYPE[t][0])).join("")}</div><p class="small soft">${TYPE[api.type()][1]}</p></fieldset>` : ""}
-      ${o ? `<fieldset class="pseg"><legend>Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed")}${choice("order", "1", api.ordered(), LINE, "In order")}</div><p class="small soft">${api.ordered() ? `${o} Has its own score.` : "Every question can be anywhere, like in the game."}</p></fieldset>` : ""}
-      ${api.maps() ? `<fieldset class="pseg"><legend>Map</legend><div>${choice("map", "", !api.road(), AREAS, "Code map")}${choice("map", "1", api.road(), ROADS, "Road map")}</div><p class="small soft">${api.road() ? "Harder, like in the game: only towns, borders and roads. Has its own best time." : "The areas are drawn. Good to start with."}</p></fieldset>` : ""}
-      <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${s.done ? `<i class="pbar" style="--w:${Math.max(3, s.done / s.n * 100).toFixed(0)}%"></i>` : ""}</label>`).join("")}</fieldset></div>
+      ${types.length > 1 ? `<fieldset class="pseg"><legend>How</legend><div>${types.map(t => choice("type", t, t === api.type(), TYPE[t][2], TYPE[t][0], behind([t], null, maps))).join("")}</div><p class="small soft">${TYPE[api.type()][1]}</p></fieldset>` : ""}
+      ${o ? `<fieldset class="pseg"><legend>Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed", behind(ty, [false], maps))}${choice("order", "1", api.ordered(), LINE, "In order", behind(ty, [true], maps))}</div><p class="small soft">${api.ordered() ? `${o} Has its own score.` : "Every question can be anywhere, like in the game."}</p></fieldset>` : ""}
+      ${api.maps() ? `<fieldset class="pseg"><legend>Map</legend><div>${choice("map", "", !api.road(), AREAS, "Code map", behind(ty, row, [false]))}${choice("map", "1", api.road(), ROADS, "Road map", behind(ty, row, [true]))}</div><p class="small soft">${api.road() ? "Harder, like in the game: only towns, borders and roads. Has its own score." : "The areas are drawn. Good to start with."}</p></fieldset>` : ""}
+      <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
       <div class="pfoot"><div id="pnow"></div><button class="btn main" id="pgo"></button></div>`;
     box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); mark(); $(".pbody").scrollTop = at;
   }

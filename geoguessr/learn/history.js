@@ -98,5 +98,10 @@
   const button = (id, text = "Share") => `<button class="btn share" id="${id}">${ICON}${text}</button>`;
   /* the options as they were saved. Cities and names of states are on since version 2 */
   window.savedOptions = o => { o = {...o}; if (!(o.v >= 2)) { delete o.cities; delete o.states; } o.v = 2; return o; };
+  /* What was right at the first try when it was last asked: {mixed, order, "mixed.road", "order.road"}, the road map has its own score.
+     Before, both maps shared one: only a perfect round on the road map that is in the history is taken over. keysOf(entry) = what was asked */
+  window.scoresOf = (saved, lv, id, keysOf) => { const s = saved || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1])), order:{}};
+    if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return s; };
+  window.scoreAt = (row, road) => (row ? "order" : "mixed") + (road ? ".road" : "");
   window.HIST = {add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); } catch {} }};
 })();

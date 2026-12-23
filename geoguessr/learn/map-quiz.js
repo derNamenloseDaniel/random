@@ -63,10 +63,10 @@ const opt = Object.assign({mark:true, keep:true, prov:true, cities:true, states:
 const lv = k => LV[k] || 0, DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until a code is due again, by level
 for (const k in LV) SEEN[k] ||= Date.now();
 const due = k => lv(k) > 0 && Date.now() - (SEEN[k] || 0) >= GAP[Math.min(5, lv(k))] * DAY;
-const RIGHT = store.get("right", null) || {mixed:Object.fromEntries(Object.keys(LV).filter(k => LV[k] > 0).map(k => [k, 1])), order:{}}; // what was right at the first try when it was last asked, in order and mixed on their own. The quiz and "Teach me" share it
-const rightOf = (ks, row) => ks.filter(k => RIGHT[row ? "order" : "mixed"][k]).length;
+const RIGHT = scoresOf(store.get("right", null), LV, C.id, e => Object.keys(D["r" + e.mode] || {}).filter(k => e.set === "all" || k.startsWith(e.set))); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
+const rightOf = (ks, row, onRoad) => ks.filter(k => RIGHT[scoreAt(row, onRoad)][k]).length;
 function record(k, right, row, again) { // one answer: score, level, time, daily log. row: asked in order, which says nothing about the level. again: it was missed before in this round
-  const s = RIGHT[row ? "order" : "mixed"]; if (right === false) delete s[k]; else if (right && !again) s[k] = 1; store.set("right", RIGHT);
+  for (const r of lesson ? [false, true] : [road]) if (!r || road) { const s = RIGHT[scoreAt(row, r)]; if (right === false) delete s[k]; else if (right && !again) s[k] = 1; } store.set("right", RIGHT); // a lesson has one score, on the real map it counts for that one too
   if (!row) { LV[k] = right ? Math.min(5, lv(k) + 1) : right === false ? Math.max(0, Math.min(3, lv(k)) - 1) : lv(k); SEEN[k] = Date.now(); store.set("levels", LV); store.set("seen", SEEN); }
   const log = load("learn.log", {}), d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; log[t] = (log[t] || 0) + 1; save("learn.log", log);
   save("learn.last", {map:C.key, mode});
@@ -591,10 +591,10 @@ picker = quizPicker({
   opened() { lifted = folded; folded = false; if (guide) endGuide(); hov = pinned = null; clearCls("hot"); keepResult(0); show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); clearCls("dim"); looks(); shown = undefined; show(null); foldSide(); fit(); },
   show(chosen) { for (const k in REG[mode]) cls(k, "dim", !picker.keys.has(k)); paint(); if (chosen && narrow()) fit(FAM[setId] ? D.r2[setId].b : undefined); },
-  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:() => ["find"], type:() => "find", setType() {}, order:() => mode === 3 ? "Along the lines." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); },
+  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:() => ["find"], type:() => "find", setType() {}, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]); return [rightOf(ks, row, onRoad), ks.length]; }, order:() => mode === 3 ? "Along the lines." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); },
   set:() => setId, setSet(id) { setId = id; }, count:n => `${n} ${n === 1 ? "code" : "codes"}`, start() { begin(undefined, ordered); },
   sets:() => setList().map(([id, label, ks]) => { const f = FAM[id], b = BEST[bestKey(id, ordered)], in3 = id === "top" ? new Set(ks.map(c => c in REG[mode] ? c : pre(c, mode))) : new Set(ks);
-    return {id, label, n:ks.length, done:id === "due" ? 0 : rightOf(ks, ordered), group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "").replace(/(\d) to (\d)/g, "$1–$2") : id === "due" ? "Learned before. Refresh them before you forget." : "", keys:() => in3, has:k => ks.includes(k)}; })
+    return {id, label, n:ks.length, done:id === "due" ? 0 : rightOf(ks, ordered, road), group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "").replace(/(\d) to (\d)/g, "$1–$2") : id === "due" ? "Learned before. Refresh them before you forget." : "", keys:() => in3, has:k => ks.includes(k)}; })
 });
 
 /* ---- switches ---- */
