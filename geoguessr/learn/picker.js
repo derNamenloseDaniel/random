@@ -9,19 +9,27 @@ window.wayPoints = (ks, at, via = {}) => ks.flatMap((k, i) => { if (via[k]) retu
 window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${(56 - 62 * t).toFixed(0)} 100% ${(88 - 38 * t).toFixed(0)}%)`; }; // pale yellow at the start, red at the end
 /* every code of a line, each with its colour of the line. tag(code, style) = html of one code */
 window.wayNums = (ks, paint, tag) => `<span class="wnums">${ks.map((k, i) => tag(k, `style="--c:${paint(k)};--w:${ks.length > 1 ? wayColour(i, ks.length) : paint(k)}"`)).join("")}</span>`;
-window.wayLine = (ks, at, via) => {
-  const all = wayPoints(ks, at, via), r = q => q.map(v => v.toFixed(1)).join(" "), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = [], steps = ks.map(() => []);
-  const run = (p, end) => { d.push(`M${r(p[0].slice(0, 2))}`); for (let i = 1; i < end; i++) {
-    const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i], e = p[i + 1] || c, len = Math.hypot(c[0] - b[0], c[1] - b[1]), soft = (u, v) => { const x = v[0] - u[0], y = v[1] - u[1], h = Math.hypot(x, y) || 1, f = Math.min(h / 4.6, len * .46) / h; return [x * f, y * f]; }, m = soft(a, c), n = soft(b, e); // short pieces get short handles, so nothing overshoots
-    const q0 = b.slice(0, 2), q1 = [b[0] + m[0], b[1] + m[1]], q2 = [c[0] - n[0], c[1] - n[1]], q3 = c.slice(0, 2); d.push(`C${r(q1)} ${r(q2)} ${r(q3)}`);
-    if (b[2] === c[2]) { steps[b[2]].push(`M${r(q0)}C${r(q1)} ${r(q2)} ${r(q3)}`); continue; }
-    const s = mid(q0, q1), h = mid(q1, q2), u = mid(q2, q3), sh = mid(s, h), hu = mid(h, u), o = mid(sh, hu); steps[b[2]].push(`M${r(q0)}C${r(s)} ${r(sh)} ${r(o)}`); steps[c[2]].push(`M${r(o)}C${r(hu)} ${r(u)} ${r(q3)}`); // the colour changes half way
-  } };
+/* A line and its coloured pieces. A piece has the colour of a code only above the area of this code (shape(key) = its path), a few pixels more are fine.
+   Above other areas or the sea it is neutral (i = -1), so nobody learns a code where it is not. Only the two codes a piece joins count.
+   Returns {d, steps: [[path, index in ks]]}, in map units. The way from code to code is walked in small steps, the result is kept. */
+const wayCtx = document.createElement("canvas").getContext("2d"), wayShape = {}, wayKept = {};
+window.wayLine = (ks, at, via, shape) => {
+  const all = wayPoints(ks, at, via), id = ks.join() + all.join(); if (wayKept[id]) return wayKept[id];
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]), tol = Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / 90; wayCtx.lineWidth = tol * 2;
+  const areas = ks.map(k => wayShape[k + shape(k).length] ||= new Path2D(shape(k))), above = (i, x, y) => wayCtx.isPointInPath(areas[i], x, y, "evenodd"), near = (i, x, y) => wayCtx.isPointInStroke(areas[i], x, y);
+  const r = q => q.map(v => v.toFixed(1)).join(" "), d = [], steps = [];
+  const run = (p, end) => { d.push(`M${r(p[0].slice(0, 2))}`); let own = null, from = null; const go = (i, a, z) => { if (i !== own) { steps.push([`M${r(a)}`, i]); own = i; } steps.at(-1)[0] += `L${r(z)}`; };
+    for (let i = 1; i < end; i++) {
+      const a = p[i - 2] || p[i - 1], b = p[i - 1], c = p[i], e = p[i + 1] || c, len = Math.hypot(c[0] - b[0], c[1] - b[1]), soft = (u, v) => { const x = v[0] - u[0], y = v[1] - u[1], h = Math.hypot(x, y) || 1, f = Math.min(h / 4.6, len * .46) / h; return [x * f, y * f]; }, m = soft(a, c), n = soft(b, e); // short pieces get short handles, so nothing overshoots
+      const q = [b.slice(0, 2), [b[0] + m[0], b[1] + m[1]], [c[0] - n[0], c[1] - n[1]], c.slice(0, 2)]; d.push(`C${q.slice(1).map(r).join(" ")}`);
+      const N = Math.max(4, Math.ceil(len / tol * 2)), on = t => { const u = 1 - t; return [0, 1].map(v => u * u * u * q[0][v] + 3 * u * u * t * q[1][v] + 3 * u * t * t * q[2][v] + t * t * t * q[3][v]); }; from = q[0];
+      for (let j = 1; j <= N; j++) { const z = on(j / N), [x, y] = on((j - .5) / N), first = j <= N / 2 ? [b[2], c[2]] : [c[2], b[2]], k = first.find(k => above(k, x, y)) ?? first.find(k => near(k, x, y)) ?? -1; go(k, from, z); from = z; }
+    } };
   run(all, all.length); ks.forEach((k, i) => { for (const v of via?.[k] || []) if (v[3]) i < ks.length - 1 ? run([[v[0], v[1], i], ...all.filter(q => q[2] > i)], 2) : run([all.filter(q => q[2] < i).at(-1), [v[0], v[1], i]], 2); }); // a second start joins at the next code, a second end leaves from the one before
-  return {d:d.join(""), steps:steps.map((s, i) => [s.join(""), wayColour(i, ks.length)])};
+  return wayKept[id] = {d:d.join(""), steps};
 };
-window.drawWay = (ks, at, via, el, g, all) => { // all: every code of the line, so the colours stay while it grows
-  const w = wayLine(ks, at, via); el("path", {d:w.d, class:"route back"}, g); w.steps.forEach(([d], i) => d && el("path", {d, class:"step", style:"stroke:" + wayColour((all || ks).indexOf(ks[i]), (all || ks).length)}, g)); el("path", {d:w.d, class:"route"}, g);
+window.drawWay = (ks, at, via, shape, el, g, all = ks) => { // all: every code of the line, so the colours stay while it grows
+  const w = wayLine(ks, at, via, shape); el("path", {d:w.d, class:"route back"}, g); for (const [d, i] of w.steps) el("path", {d, class:i < 0 ? "step not" : "step", ...i < 0 ? {} : {style:"stroke:" + wayColour(all.indexOf(ks[i]), all.length), "data-w":ks[i]}}, g); el("path", {d:w.d, class:"route"}, g);
 };
 window.quizPicker = api => {
   const box = document.createElement("form"), $ = s => box.querySelector(s), esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);

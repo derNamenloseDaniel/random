@@ -251,7 +251,7 @@ function paint() { // everything with a constant on-screen size
     if (p === lens && !lens.on) continue;
     const s = p.s, main = p === panes[0], big = shown && !live() && !guide && !(pure && (src || !pinned)), put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
     p.gB.textContent = p.gL.textContent = p.gX.textContent = p.gT.textContent = ""; if (big) for (const c of ["hl back", "hl"]) el("path", {d:REG[mode][shown].d, class:c}, p.gB); // a strong outline, the other areas keep their colours
-    if (main) for (const ks of route) if (ks.length > 1) drawWay(ks, k => REG[mode][k].l, VIA, el, p.gB, waysOf(fam(ks[0])).find(w => w.includes(ks[0]))); // the way through an area, one line after the other
+    if (main) for (const ks of route) if (ks.length > 1) drawWay(ks, k => REG[mode][k].l, VIA, k => REG[mode][k].d, el, p.gB, waysOf(fam(ks[0])).find(w => w.includes(ks[0]))); // the way through an area, one line after the other
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labelled
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
     const cities = () => { // in the zoom window if it is open, otherwise on the map
