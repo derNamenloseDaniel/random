@@ -89,7 +89,7 @@ const cores = {}, core = k => cores[mode + k] ||= (() => { // box of a region wi
 let hov = null, src = null, curY = 0; // hovered code, the pane it is hovered in, mouse height
 function placeLens() { lens.on = openLens(); $("#lens").hidden = !lens.on; }
 function openLens() {
-  const box = $("#lens"), ask = live() && Q.reveal, k = lens.k = ask ? Q.key : !live() && !guide && !isPure() && (pinned || hov); box.classList.toggle("ask", ask); if (!k) return false;
+  const box = $("#lens"), ask = live() && Q.reveal, k = lens.k = ask ? Q.key : !live() && !guide && !isPure() && (pinned || hov); box.classList.toggle("ask", !!ask); if (!k) return false;
   const sig = ask ? [k, V.x, V.y, V.s, innerWidth, innerHeight].join() : ""; if (sig && sig === lens.sig) { const a = box.getBoundingClientRect(), h = $("#hud").getBoundingClientRect(); if (!(a.left < h.right && a.right > h.left && a.top < h.bottom && a.bottom > h.top)) return true; } // it must not jump away from the mouse
   lens.sig = "";
   const p = !ask && src || panes[0], q = core(k), M = p.root.getScreenCTM();

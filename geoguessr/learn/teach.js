@@ -45,11 +45,11 @@ if (C.lesson) (() => {
   }
   function over(k, map) { // an item, or a whole part, is pointed at on the map or in the list
     if (lesson.test) return; const p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
-    lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id || now.ways && on && e.dataset.row === "y:" + waysOf(now.s.g).findIndex(w => w.includes(on)); e.classList.toggle("on", v); if (v && map) e.scrollIntoView({block:"nearest"}); } if (now.parts) look(); else frame();
+    lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id || !!(now.ways && on) && e.dataset.row === "y:" + waysOf(now.s.g).findIndex(w => w.includes(on)); e.classList.toggle("on", v); /* v has to be true or false: toggle flips on undefined */ if (v && map) e.scrollIntoView({block:"nearest"}); } if (now.parts) look(); else frame();
   }
   function overRow(id) { // "i:key", "p:part" or "w:word"
     if (lesson.test) return; const [t, q] = id ? [id[0], id.slice(2)] : []; if (t === "i") return over(q); if (t === "p") return over(now.parts.find(p => p.id === q).keys[0]);
-    lesson.at = id; shown = null; lesson.hot = t === "w" ? new Set(now.words[q].keys) : t === "y" ? new Set(waysOf(now.s.g)[q]) : null; look();
+    lesson.at = id; shown = null; box.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", e.dataset.row === id)); lesson.hot = t === "w" ? new Set(now.words[q].keys) : t === "y" ? new Set(waysOf(now.s.g)[q]) : null; look();
   }
 
   /* ---- slides ---- */
