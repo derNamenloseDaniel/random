@@ -21,7 +21,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
         if (!r) { bad.push(`${where} text replaced while pointing, connected: ${await e.evaluate(e => e.isConnected)}, before: ${last}`); return; } last = await e.evaluate(e => e.textContent);
         if (touch) await p.touchscreen.tap(...r); else await p.mouse.move(...r); const s = await e.evaluate(e => spotOk(e)); if (s) bad.push(`${where} ${await e.evaluate(e => e.textContent)}: ${s}`); done++;
         await leaveAt(); if (await p.evaluate(v => JSON.stringify(V) !== v, v0)) { await z(200); if (await p.evaluate(v => { const a = JSON.parse(v); return Math.abs(a.s - V.s) > .01 || Math.abs(a.x - V.x) > 1 || Math.abs(a.y - V.y) > 1; }, v0)) bad.push(`${where} view does not come back after ${await e.evaluate(e => e.textContent)} ${v0} ${await p.evaluate(() => JSON.stringify(V))}`); }
-        if (await p.evaluate(() => document.querySelectorAll(".sp-r,.sp-a,.sp-l,.sp-t,.ref.on").length)) bad.push(where + " stays lit"); }
+        const lit = () => p.evaluate(() => [...document.querySelectorAll(".sp-r,.sp-a,.sp-l,.sp-t,.ref.on")].map(e => (e.getAttribute("class") || "") + " " + e.textContent.slice(0, 12))), l = await lit(); if (l.length) { await z(300); bad.push(`${where} stays lit after ${last}: ${l.slice(0, 3)}; a moment later: ${(await lit()).slice(0, 3)}`); } }
     };
     let last = "", done = 0; const gone = [], bad = [], words = {}; const note = (l, w) => l.forEach(x => (words[x] ||= []).push(w));
     // border tour

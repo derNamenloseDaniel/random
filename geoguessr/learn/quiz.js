@@ -189,7 +189,7 @@ const dim = k => lesson ? lesson.out(k) : live() && !!(Q.group && I[k].g !== Q.g
 function restyle() { // colours: full in the study view, neutral in the quiz, because they would give the answer away
   const q = asking(), right = q && !lesson && Q.reveal ? Q.right : [], asked = q && !lesson && Q.type === "name" && !Q.reveal ? Q.key : null, cls = k => lesson ? lesson.cls(k) : !q ? faint(k) ? " off" : "" : k === asked ? " asked" : right.includes(k) ? " target" : Q.wrong === k ? " bad" : Q.flash === k ? " good" : opt.keep && Q.solved.has(full(k)) ? " done" : dim(k) && !onRoad() ? " dim" : ""; looks++; styles();
   for (const k of KS) { E[k].setAttribute("class", "r" + cls(k) + (q && !roads && !onRoad() && hov === k ? " hot" : "")); const c = lesson ? lesson.tint(k) : q || faint(k) ? "" : tint(k); E[k].style[roads ? "stroke" : "fill"] = c; if (!roads) E[k].style.stroke = edged() ? c : ""; }
-  paintFilter(); marks.textContent = ""; for (const ks of lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : []) if (ks.length > 1) drawWay(ks, k => I[k].l, {}, el, marks, waysOf(I[ks[0]].g).find(w => w.includes(ks[0]))); // the way through a group, one line after the other
+  paintFilter(); marks.textContent = ""; for (const ks of lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : []) if (ks.length > 1) drawWay(ks, k => I[k].l, wayVia(L.groups[I[ks[0]].g].ways, k => I[k].l), el, marks, waysOf(I[ks[0]].g).find(w => w.includes(ks[0]))); // the way through a group, one line after the other
   if (q && roads) for (const [k, c] of lesson ? lesson.marks : [[Q.flash, "good"], [Q.wrong, "bad"], ...right.map(k => [k, "target"]), [asked, "asked"]]) if (k && I[k]) { el("path", {d:I[k].line, class:"edge"}, marks); el("path", {d:I[k].line, class:"mark " + c}, marks); }
 }
 function outline(k) { // a strong outline, the others keep their colours
@@ -309,7 +309,7 @@ function overlay(P) { // what belongs to the item that is pointed at or open, an
         if (L.show === "image") { const old = P.boxes.find(q => q.n === P.pool.get("i" + k)), m = old ? (old.b[2] - old.b[0] - 3) / 2 / picSize(k, 1)[0] : Math.min(58, 34 + r * s * .5); if (I[k].img && !P.used.has("l" + k) && (old || r * s > 9)) { half = picSize(k, m); text = picHTML(k); z = m / 100; } }
         else { const code = L.show !== "name" && codeOf(k), t = code || I[k].n, f = code ? clamp(15, 11 + r * s * .34, 25) : 14.5; half = [wide(t, f) / 2 + 3, f * .6]; text = textHTML([t], f, "lab on"); }
       }
-      const px = r * s, ways = half ? [[0, 0], [0, -.4], [0, .4], [-.4, 0], [.4, 0], [0, -.75], [0, .75], [-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3]].map(([u, v]) => { const x = clamp(half[0] + 4, cx + u * px, P.w - half[0] - 4), y = cy + v * px; return [x, y, [x - half[0], y - half[1], x + half[0], y + half[1]]]; }) : [];
+      const px = r * s, ways = half ? [[0, 0], [0, -.4], [0, .4], [-.4, 0], [.4, 0], [0, -.75], [0, .75], [-.7, -.3], [.7, -.3], [-.7, .3], [.7, .3], [0, -1.15], [0, 1.15], [-1.15, 0], [1.15, 0]].map(([u, v]) => { const x = clamp(half[0] + 4, cx + u * px, P.w - half[0] - 4), y = cy + v * px; return [x, y, [x - half[0], y - half[1], x + half[0], y + half[1]]]; }) : [];
       let way = ways[0], name = null; if (town) for (const w of half ? ways : [null]) { name = cityAt(P, x, y, c[0], w ? [{b:w[2]}] : tag, 12.5); if (name) { way = w; break; } }
       if (way) add(way[2], text, way[0], way[1], z); if (town && (name ||= cityAt(P, x, y, c[0], [], 12.5))) add(name.box, name.html, x, y);
     }

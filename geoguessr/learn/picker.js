@@ -2,6 +2,9 @@
    what a choice contains before it starts. Used by quiz.js and map-quiz.js, which hand over what they can do (see their calls of quizPicker). */
 /* The way from code to code. at(key) = its label points [x, y, r], largest first; via[key] = points chosen by hand, all of them are passed.
    Without via an area in several parts gets the line through the part on the way. Returns the whole line and its steps: one colour per code. */
+/* third entry of a line: where it passes, "372 288,108 286,137; 265 ~131,250 *". Several points per code, all are passed. ~ = only a bend, no number,
+   + = a second start or end, * = the own label point. at(key) as below. Returns {key: [[x, y, number stands here, second start]]} */
+window.wayVia = (ways, at) => Object.fromEntries((ways || []).flatMap(w => (w[2] || "").split(";").filter(Boolean)).map(v => { const [k, ...p] = v.trim().split(" "); return [k, p.map(q => q === "*" ? [...at(k)[0].slice(0, 2), true, false] : [...q.replace(/[~+]/, "").split(",").map(Number), q[0] !== "~", q[0] === "+"])]; }));
 window.wayPoints = (ks, at, via = {}) => ks.flatMap((k, i) => { if (via[k]) return via[k].filter(v => !v[3]).map(([x, y]) => [x, y, i]); const l = at(k), near = [ks[i - 1], ks[i + 1]].filter(Boolean).map(q => (via[q] || at(q))[0]), far = p => near.reduce((s, q) => s + Math.hypot(p[0] - q[0], p[1] - q[1]), 0), p = l.filter(p => p[2] > l[0][2] * .5).sort((a, b) => far(a) - far(b))[0] || l[0]; return [[p[0], p[1], i]]; });
 window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${(56 - 62 * t).toFixed(0)} 100% ${(88 - 38 * t).toFixed(0)}%)`; }; // pale yellow at the start, red at the end
 /* every code of a line, each with its colour of the line. tag(code, style) = html of one code */
@@ -14,7 +17,7 @@ window.wayLine = (ks, at, via) => {
     if (b[2] === c[2]) { steps[b[2]].push(`M${r(q0)}C${r(q1)} ${r(q2)} ${r(q3)}`); continue; }
     const s = mid(q0, q1), h = mid(q1, q2), u = mid(q2, q3), sh = mid(s, h), hu = mid(h, u), o = mid(sh, hu); steps[b[2]].push(`M${r(q0)}C${r(s)} ${r(sh)} ${r(o)}`); steps[c[2]].push(`M${r(o)}C${r(hu)} ${r(u)} ${r(q3)}`); // the colour changes half way
   } };
-  run(all, all.length); ks.forEach((k, i) => { if (i < ks.length - 1) for (const v of via?.[k] || []) if (v[3]) run([[v[0], v[1], i], ...all.filter(q => q[2] > i)], 2); }); // a second start joins at the next code
+  run(all, all.length); ks.forEach((k, i) => { for (const v of via?.[k] || []) if (v[3]) i < ks.length - 1 ? run([[v[0], v[1], i], ...all.filter(q => q[2] > i)], 2) : run([all.filter(q => q[2] < i).at(-1), [v[0], v[1], i]], 2); }); // a second start joins at the next code, a second end leaves from the one before
   return {d:d.join(""), steps:steps.map((s, i) => [s.join(""), wayColour(i, ks.length)])};
 };
 window.drawWay = (ks, at, via, el, g, all) => { // all: every code of the line, so the colours stay while it grows
@@ -82,11 +85,10 @@ window.quizPicker = api => {
 {
   const PARTS = ["In order", "Mixed"], listOf = a => a.length < 2 ? a.join("") : a.length > 6 ? a.slice(0, 5).join(", ") + ` and ${a.length - 5} more` : a.slice(0, -1).join(", ") + " and " + a.at(-1);
   window.partTag = n => `<p class="part p${n}"><b>Part ${n} of 2</b>${PARTS[n - 1]}</p>`;
-  window.partList = (best, n) => !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}"><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. A click repeats that part
-  window.partResult = (el, o) => { // o: part, n, miss (names), other (right in the other part so far), next (text), start(part), go(), note
-    const ok = !o.miss.length, both = o.other === o.n, again = () => o.start(o.part), text = ok ? (both ? "Both parts without a mistake. You know this area now." : o.part === 2 ? "Well done, you know this area now." : o.other ? `Well done! Mixed is at ${o.other} of ${o.n} so far. Get the rest too?` : "Well done! Time for a harder challenge: mixed, without the lines.") : `${listOf(o.miss)} ${o.miss.length === 1 ? "was" : "were"} tricky.`;
-    const two = o.part === 1 && !both ? (ok ? [["Mixed quiz", () => o.start(2)], ["In order again", again]] : [["Try again", again], ["Go on to mixed", () => o.start(2)]]) : ok ? [[o.next, o.go], ["Again", again]] : [["Try again", again], [o.next, o.go]];
-    el.innerHTML = `${partTag(o.part)}<div class="res${ok ? " good" : ""}"><strong>${ok ? "No mistakes!" : `${o.n - o.miss.length} of ${o.n} right`}</strong><p></p></div><div class="resb"><button class="btn main" id="r1"></button><button class="btn" id="r2"></button></div>${o.note || ""}`;
-    el.querySelector(".res p").textContent = text; two.forEach(([t, f], i) => { const e = el.querySelector("#r" + (i + 1)); e.textContent = t; e.onclick = f; }); el.closest("#teach").classList.add("resulting"); el.parentNode.scrollTop = 0; el.querySelector("#r1").focus({preventScroll:true});
-  };
+  window.partList = (best, n, now) => now === undefined && !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}"${now === i + 1 ? ' class="go"' : ""}><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. A click repeats that part. now: the part to do next, it stands out
+  /* after a part the slide is back, so the lines can be looked at again, with one sentence below the scores.
+     o: part, n, miss (keys), other (right in the other part so far), name(key) (html), more (what else to do), note. partNext(o) = the part to do now, 0 = move on */
+  window.partNext = o => o.miss.length ? o.part : o.part === 1 && o.other < o.n ? 2 : 0;
+  window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `You missed ${listOf(o.miss.map(o.name))}. Look at ${o.miss.length === 1 ? "it" : "them"} on the map, then try again${o.part === 1 && !both ? ", go on to mixed" : ""} or ${o.more}.`
+    : both ? "Both parts without a mistake. You know this area now!" : o.part === 2 ? "Nicely done! You know this area now." : o.other ? `Nicely done! Mixed is at ${o.other} of ${o.n} so far, get the rest too.` : "Nicely done! Now try mixed for a greater challenge."}</p>${o.note || ""}</div>`; };
 }

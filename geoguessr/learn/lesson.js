@@ -22,7 +22,7 @@ if (C.lesson) (() => {
   /* one area is pointed at, on the map or in the list: the others step back, its number grows, its cities stay */
   function point(k) {
     k = k || null; if (k === lesson.hov) return; lesson.hov = k; clearCls("hot"); if (k) cls(k, "hot");
-    stage.classList.toggle("point", !!k); box.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", e.dataset.row === k)); box.querySelectorAll(".wn").forEach(e => e.classList.toggle("on", e.textContent === k)); lit(true);
+    stage.classList.toggle("point", !!k); box.querySelectorAll("[data-row]").forEach(e => e.classList.toggle("on", e.dataset.row === k)); box.querySelectorAll(".wn").forEach(e => e.classList.toggle("at", e.textContent === k)); lit(true);
   }
   function lit(fresh) { // also after every repaint, for example while zooming
     const p = panes[0], k = lesson.hov; view.querySelectorAll(".halo").forEach(e => e.remove()); view.querySelectorAll("[data-of]").forEach(e => e.classList.remove("up", "pop")); if (!k) return;
@@ -51,22 +51,24 @@ if (C.lesson) (() => {
     const f = D.fit, hue = Object.fromEntries(s.first.map(r => [r[0], r[2]])), paths = Object.entries(D.r2).filter(([k]) => k !== "11").map(([k, r]) => `<path d="${r.d}" data-d="${k[0]}" style="--h:${hue[k[0]]}"/>`).join("");
     return `<svg id="tmap" viewBox="${f[0] - 12} ${f[1] - 12} ${f[2] + 24} ${f[3] + 24}" role="group" aria-label="${C.country} split by the first digit">${paths}<g data-d="1" style="--h:${hue[1]}"><circle cx="318" cy="299" r="46" class="hit"/><circle cx="318" cy="299" r="25"/><text x="318" y="299">1</text></g><text x="235" y="185" class="big">3</text><text x="150" y="440" class="big">2</text></svg>`;
   };
+  let said = null; // the result of the part that was just finished
+  const partNow = () => said ? partNext(said) || 1 : rightOf(zoneKeys(zone), true) === zoneKeys(zone).length && rightOf(zoneKeys(zone)) < zoneKeys(zone).length ? 2 : 1; // what "Try it" starts
   function body(s) {
     if (s.read) return `<div class="tcols"><div>${C.lead || ""}${$("#read .anat").outerHTML}</div><div>${C.intro}</div></div>`;
     if (s.first) return `<div class="tcols"><div>${svgFirst(s)}</div><div><p>${refs.link(s.html)}</p><div class="trows">${s.first.map(r => row(...r)).join("")}</div><div id="ask" aria-live="polite"></div></div></div>`;
     if (s.end) return `<div class="tend"><p>${s.html}</p><ol>${s.steps.map(x => `<li>${x}</li>`).join("")}</ol><div class="row"><button class="btn main" data-quiz="2">Start the 2-digit quiz</button><button class="btn" data-quiz="3">3-digit quiz</button></div><div class="tplay">${playBtn}</div></div>`;
     if (s.trail) { const c = s.trail[sub][0], full = s.trail.at(-1)[0]; return `<p>${s.html}</p><div class="digits" aria-hidden="true">${[...full].map((d, n) => `<b class="${n < c.length ? "on" : ""}">${d}</b>`).join("")}</div><div class="trows">${s.trail.slice(0, sub + 1).map(([k, t]) => `<p class="step"><b class="code">${k}</b><span>${refs.link(t)}</span></p>`).join("")}</div>`; }
     const extra = s.zones ? `<div class="tchips">${s.zones.map(z => `<button data-zone="${z}" aria-pressed="${z === zone}" style="--c:${tint(z)}">${z}${rightOf(zoneKeys(z)) === zoneKeys(z).length ? " ✓" : ""}</button>`).join("")}</div><div class="hook">${wayRows(zone)}</div>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
-    return `<p>${refs.link(s.html)}</p>${extra}<div id="ask" aria-live="polite">${s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>${s.zones ? partList([true, false].map(r => rightOf(zoneKeys(zone), r)), zoneKeys(zone).length) : ""}`;
+    return `<p>${refs.link(s.html)}</p>${extra}${s.zones ? partList([true, false].map(r => rightOf(zoneKeys(zone), r)), zoneKeys(zone).length, said ? partNext(said) : undefined) : ""}<div id="ask" aria-live="polite">${said ? refs.link(partSay(said)) : s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
   }
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones);
   function slide(to, n = 0) {
-    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking", "resulting"); i = to; sub = n; const s = S[i]; if (s.zones && !s.zones.includes(zone)) zone = s.zones[0];
+    clearTimeout(timer); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; sub = n; const s = S[i]; if (s.zones && !s.zones.includes(zone)) zone = s.zones[0];
     scene(); // first: colours below depend on the mode
     box.innerHTML = `<div class="ttop"><div class="tdots">${S.map((x, n) => `<button data-go="${n}" class="${n < i ? "was" : n === i ? "is" : ""}" aria-label="Slide ${n + 1}: ${esc(x.t)}"></button>`).join("")}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
       <div class="tbody"><h2 id="tt" tabindex="-1">${s.t}</h2>${body(s)}</div>
       <div class="tfoot"><button class="btn" id="tb"${i || sub ? "" : " disabled"}>Back</button>${canTry(s) ? `<button class="btn try" id="ty">${s.all === 3 && left3().length ? "Next round" : "Try it"}</button>` : ""}${last() ? "" : `<button class="btn ${canTry(s) ? "" : "main"}" id="tn">Next</button>`}</div>`;
-    $("#tx").onclick = () => close(); $("#tb").onclick = prev; if ($("#tn")) $("#tn").onclick = next; if ($("#ty")) $("#ty").onclick = () => practise(); box.querySelectorAll("[data-part]").forEach(e => e.onclick = () => practise(+e.dataset.part));
+    $("#tx").onclick = () => close(); $("#tb").onclick = prev; if ($("#tn")) $("#tn").onclick = next; const part = s.zones ? partNow() : 1; if ($("#ty")) $("#ty").onclick = () => practise(part); box.querySelectorAll("[data-part]").forEach(e => e.onclick = () => practise(+e.dataset.part));
     box.querySelectorAll("[data-go]").forEach(e => e.onclick = () => slide(+e.dataset.go)); box.querySelectorAll("[data-zone]").forEach(e => e.onclick = () => { zone = e.dataset.zone; slide(i); });
     box.querySelectorAll("[data-quiz]").forEach(e => e.onclick = () => { close(); setMode(+e.dataset.quiz); fillSets(); begin(); });
     box.querySelectorAll("[data-row]").forEach(e => { const on = v => { if (lesson.test) return; const k = e.dataset.row; if (s.first) box.querySelectorAll("#tmap [data-d]").forEach(p => p.classList.toggle("off", v && p.dataset.d !== k)); else point(v ? k : null); }; e.onpointerenter = e.onfocus = () => on(true); e.onpointerleave = e.onblur = () => on(false); });
@@ -88,7 +90,7 @@ if (C.lesson) (() => {
     const ks = s.first ? s.ask.slice() : s.keys ? s.keys.slice() : s.road ? s.road.map(r => r[0]) : s.zones ? zoneKeys(zone) : s.all === 3 ? shuffle(pool3().slice()).slice(0, round3) : Object.keys(D.r2);
     if (!s.zones) stage = 0; const row = stage === 1 ? waysOf(zone).flat() : []; lesson.route = [];
     lesson.test = {queue:row.length ? row : shuffle(ks), n:ks.length, stage, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, reveal:false}; lesson.labels = []; lesson.four = null; // cities stay: they are what the game shows
-    if (!s.first) { looks(); recolour(); } box.classList.remove("resulting"); box.classList.add("asking"); $("#ty").hidden = true; ask1();
+    if (!s.first) { looks(); recolour(); } box.classList.add("asking"); $("#ty").hidden = true; ask1();
   }
   function flip() { if (!lesson.test || S[i].first || S[i].road || !GEO) return; hard = !hard; store.set("lessonroad", hard); blind = hard; setRoad(hard); recolour(); } // road map or code map, in the middle of an exercise
   const mark = (k, c, on = true) => S[i].first ? box.querySelectorAll(`#tmap [data-d="${k}"]`).forEach(e => e.classList.toggle(c, on)) : cls(k, c, on), wipe = () => { clearCls("good", "bad", "target"); box.querySelectorAll("#tmap [data-d]").forEach(e => e.classList.remove("good", "bad", "target", "off")); };
@@ -104,9 +106,11 @@ if (C.lesson) (() => {
     $(".tmsg").innerHTML = `<span class="no">That is ${k}. Click <b>${t.key}</b>, marked in yellow.</span>`; if (!S[i].first) { if (!panes[0].sees(...REG[mode][t.key].l[0])) lesson.refit(); paint(); } // the answer has to be in view
   }
   function done() {
-    const t = lesson.test, m = t.missed.size; lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking", "resulting"); scene();
-    if (t.stage) { const zs = S[i].zones, z = zs[zs.indexOf(zone) + 1]; box.querySelector(".twice")?.remove();
-      return partResult($("#ask"), {part:t.stage, n:t.n, miss:[...t.missed], other:rightOf(zoneKeys(zone), t.stage === 2), next:z ? `Next area: ${z}` : "Next step", start:practise, go:() => { if (!z) return next(); zone = z; slide(i); }}); }
+    const t = lesson.test, m = t.missed.size; lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); scene();
+    if (t.stage) { const zs = S[i].zones, z = zs[zs.indexOf(zone) + 1], ks = zoneKeys(zone), miss = [...t.missed]; said = {part:t.stage, n:t.n, miss, other:rightOf(ks, t.stage === 2), name:k => k, more:"pick another area"};
+      const go = partNext(said); slide(i); said = null; box.querySelectorAll(".wn").forEach(e => e.classList.toggle("miss", miss.includes(e.textContent)));
+      if (!go) $("#ty").classList.remove("try"); if (!go || t.stage === 2) { $(".said").insertAdjacentHTML("beforeend", `<button class="btn${go ? "" : " main"}" id="tgo">${z ? `Next area: ${z}` : "Next step"}</button>`); $("#tgo").onclick = () => { if (!z) return next(); zone = z; slide(i); }; }
+      $(".said").scrollIntoView({block:"nearest"}); return (box.querySelector(".twice .go") || $("#tgo") || $("#tn")).focus({preventScroll:true}); }
     const more = S[i].all === 3 && left3().length > 0;
     $("#ask").innerHTML = `<p class="tdone">${S[i].all === 3 ? `${more ? count3() : "All " + all3.length} found. ` : ""}${m ? `${S[i].all === 3 ? "" : "Done. "}${[...t.missed].join(", ")} ${m === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}</p>`;
     $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn").classList.toggle("main", !more); if (more) return $("#ty").focus({preventScroll:true}); $("#tn").focus({preventScroll:true});
