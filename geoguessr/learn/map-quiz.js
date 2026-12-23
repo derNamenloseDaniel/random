@@ -8,7 +8,7 @@ document.body.innerHTML = `
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${C.title}</h1></div>
   ${C.lesson ? '<button id="learn" title="A short guided lesson"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Teach me</button>' : ""}
   <div class="seg" role="group" aria-label="Digits to learn"><button id="m2" title="The first two digits: big regions (2)">2-digit</button><button id="m3" title="Three digits: finer regions. Same colour means same first two digits (3)">3-digit</button></div>
-  <button class="btn main" id="go">Start learning</button>
+  <button class="btn main" id="go">Quiz me</button>
 </header>
 <main>
   <div id="stage">
@@ -399,7 +399,7 @@ function show(k) {
   shown = k; if (k) cls(k, "sel"); paint();
   const box = $("#info"); panel();
   if (!k) {
-    box.innerHTML = isPure() && !live() ? `<h2>Focus mode</h2><p>Only the areas and their codes. No cities, no borders of provinces, and nothing lights up.</p><p>Go from number to number and remember where each one is. Then test yourself with <b>Start learning</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : "";
+    box.innerHTML = isPure() && !live() ? `<h2>Focus mode</h2><p>Only the areas and their codes. No cities, no borders of provinces, and nothing lights up.</p><p>Go from number to number and remember where each one is. Then test yourself with <b>Quiz me</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : "";
     if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
   }
   hideTip();
@@ -574,7 +574,7 @@ function finish() {
   if (miss.length) $("#again").onclick = () => begin(miss, Q.row); if (!fin) $("#next").onclick = () => begin(undefined, Q.row); $("#other").onclick = () => picker.open(); $("#close").onclick = stop;
   chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
 }
-const goText = () => { const p = picking(); $("#go").textContent = p ? "Cancel" : "Start learning"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
+const goText = () => { const p = picking(); $("#go").textContent = p ? "Cancel" : "Quiz me"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
 function idle() { clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
 function stop() { Q = null; keepResult(0); idle(); shown = null; show(null); chips(); fit(); }
 $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();

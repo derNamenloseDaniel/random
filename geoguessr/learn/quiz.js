@@ -20,7 +20,7 @@ document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${esc(C.title)}</h1></div>
   ${C.layers.length > 1 ? `<div class="seg" role="group" aria-label="What to learn">${C.layers.map((l, i) => `<button data-layer="${l.id}" title="${esc(Cap(l.unit[1]))} (${i + 1})">${esc(l.label)}</button>`).join("")}</div>` : ""}
-  <button class="btn main" id="go">Start<i> learning</i></button>
+  <button class="btn main" id="go">Quiz<i> me</i></button>
 </header>
 <main>
   <div id="stage">
@@ -537,7 +537,7 @@ function show(k) {
   if (!k) {
     if (!live() && cur !== mode) use(mode); // back from the extra set
     if (filt && !live()) { details(true); box.innerHTML = listHTML(); return; }
-    box.innerHTML = isPure() ? `<h2>Focus mode</h2><p>Only the ${esc(L.unit[1])} and their labels. No cities, no other names, and nothing lights up.</p><p>Look at the map and try to remember what is where. Then test yourself with <b>Start learning</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
+    box.innerHTML = isPure() ? `<h2>Focus mode</h2><p>Only the ${esc(L.unit[1])} and their labels. No cities, no other names, and nothing lights up.</p><p>Look at the map and try to remember what is where. Then test yourself with <b>Quiz me</b>.</p><button class="btn" id="unbare" title="F">End focus mode</button>` : ""; if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
   }
   hideTip(); const v = I[k], g = G(k), t = codeOf(k), hint = hintOf(k), many = Object.keys(L.groups).length > 1, n = ofGroup(v.g).length;
   const rows = [...(v.city && v.city[0] !== v.n ? [[cityWord(), v.city[0]]] : []), ...(v.from && v.to ? [["From", v.from], ...(v.via?.length ? [["Via", v.via.join(", ")]] : []), ["To", v.to]] : []), ...(v.more || [])], image = v.img && (L.ask === "image" || L.show === "image");
@@ -560,7 +560,7 @@ function choosable() { // the buttons of the open layer
 function select(id) { // null: everything is shown again
   const o = id && optionOf(id), box = $("#mfil"); sel = o ? {id, o, keys:new Set(o.items)} : null; laid = null; if (!box) return;
   for (const b of box.querySelectorAll("[data-o]")) b.setAttribute("aria-pressed", !!sel && b.dataset.o === id); box.querySelector("em").textContent = o ? o.label : "";
-  for (const b of box.querySelectorAll("[data-go]")) { const on = !!o && id.startsWith(b.dataset.go + ":"), n = on && inOption(o).length; b.disabled = !on; b.classList.toggle("main", on); b.textContent = on ? `Start learning: ${o.label} (${n})` : b.dataset.none; }
+  for (const b of box.querySelectorAll("[data-go]")) { const on = !!o && id.startsWith(b.dataset.go + ":"), n = on && inOption(o).length; b.disabled = !on; b.classList.toggle("main", on); b.textContent = on ? `Quiz me: ${o.label} (${n})` : b.dataset.none; }
   if (o && pinned && !sel.keys.has(pinned)) { clearFind(); pin(null); } if (KS.length) restyle(); lens.key = ""; frame();
 }
 if ($("#mfil")) {
@@ -742,7 +742,7 @@ function finish() {
   $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); if (!narrow()) $("#x").focus({preventScroll:true}); }); if (miss.length) $("#again").onclick = () => begin(miss, Q.row); if (!fin) $("#next").onclick = () => begin(undefined, Q.row); $("#other").onclick = () => picker.open(); $("#close").onclick = stop;
   progress(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
 }
-const goText = () => { const p = picking(); $("#go").innerHTML = p ? "Cancel" : "Start<i> learning</i>"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
+const goText = () => { const p = picking(); $("#go").innerHTML = p ? "Cancel" : "Quiz<i> me</i>"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
 function idle() { clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#opts").open = !!C.openOptions; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); if (cur !== mode) use(mode); else restyle(); foldSide(); }
 function stop() { Q = null; keepResult(0); idle(); shown = pinned = null; show(null); fillSets(setId); progress(); fit(); putBack(); }
 $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();

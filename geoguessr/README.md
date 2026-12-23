@@ -11,7 +11,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/quiz.js`, `.css` | Shared map for everything except Argentina and Vietnam: states, districts, road signs, highways, phone codes, poles, languages. How to add one: [`learn/QUIZ.md`](learn/QUIZ.md) |
 | `learn/teach.js`, `.css` | "Teach me", the guided lesson on the pages with `quiz.js`. How to write one: [`learn/TEACH.md`](learn/TEACH.md) |
 | `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
-| `learn/picker.js`, `.css` | "Start learning" on every map: how (find, name, towns), mixed or in order, and which part. Opens beside the map, which shows what a choice contains. Nothing starts before the button at the bottom. Both engines hand over what they can do in their call of `quizPicker` |
+| `learn/picker.js`, `.css` | "Quiz me" on every map: how (find, name, towns), mixed or in order, and which part. Opens beside the map, which shows what a choice contains. Nothing starts before the button at the bottom. Both engines hand over what they can do in their call of `quizPicker` |
 | `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
 | `learn/overview.js`, `.css` | The overview |
 | | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map and quiz options" in the side panel. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |

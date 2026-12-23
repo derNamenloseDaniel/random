@@ -5,7 +5,7 @@
 <meta name="description" content="Learn Brazil's phone area codes (DDD) on a map: the 9 zones of the first digit, all 67 two-digit codes and a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=16">
-<link rel="stylesheet" href="learn/picker.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=7">
+<link rel="stylesheet" href="learn/picker.css?v=8"><link rel="stylesheet" href="learn/teach.css?v=7">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
@@ -70,7 +70,7 @@ window.LEARN = {
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
-    {layer:"1", t:"The first digit", ch:"1st digit", html:`It gives you the part of the country and never cuts through a state.`, keys:"1 2 3 4 5 6 7 8 9".split(" ")},
+    {layer:"1", t:"The first digit", ch:"1st digit", html:`It gives you the part of the country and never cuts through a state.`, keys:"1 2 3 4 5 6 7 8 9".split(" "), play:["you already know the part of the country from the first digit", "the second digit gets you much closer"]},
     {layer:"2", t:"Ends in 1: a capital", ch:"x1", html:"Every zone starts at a big capital. Learn these 9 first.", keys:"11 21 31 41 51 61 71 81 91".split(" ")},
     {layer:"2", g:"1", ch:"1x"},
     {layer:"2", g:"2", ch:"2x"},
@@ -87,6 +87,6 @@ window.LEARN = {
 };
 }
 </script>
-<script src="learn/geo/brazil-phone.js?v=1"></script><script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=9"></script>
-<script src="learn/quiz.js?v=22"></script><script src="learn/teach.js?v=11"></script>
+<script src="learn/geo/brazil-phone.js?v=1"></script><script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=10"></script>
+<script src="learn/quiz.js?v=23"></script><script src="learn/teach.js?v=12"></script>
 </body></html>

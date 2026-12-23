@@ -5,7 +5,7 @@ if (C.lesson) (() => {
   back.id = "tback"; box.id = "teach"; box.hidden = back.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-labelledby", "tt"); document.body.append(back, box);
   ($("header .seg") || $("#go")).insertAdjacentHTML("beforebegin", '<button id="learn" title="A short guided lesson"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Teach me</button>');
   const mid = s => !!(s.intro || s.end), ROUND = 12, HUES = [208, 32, 128, 285, 350, 58, 178];
-  let i = 0, zone = null, area = null, now = null, before = null, timer = 0; // zone, area: the chosen group and region, now: what the slide shows
+  let i = 0, zone = null, area = null, now = null, before = null, timer = 0, rest = null; // rest: the area of the last click, the mouse is still on it, zone, area: the chosen group and region, now: what the slide shows
 
   /* ---- what a slide is about ---- */
   const asked = () => KS.filter(k => !I[k].skip), inG = g => asked().filter(k => [].concat(g).includes(I[k].g)), regionsOf = g => Object.entries(C.regions || {}).filter(([, r]) => r.g === g);
@@ -44,8 +44,8 @@ if (C.lesson) (() => {
     restyle(); lens.key = ""; frame();
   }
   function over(k, map) { // an item, or a whole part, is pointed at on the map or in the list
-    if (lesson.test) return; const had = lesson.hot, p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
-    lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id; e.classList.toggle("on", v); if (v && map) e.scrollIntoView({block:"nearest"}); } if (now.parts || had) look(); else frame();
+    if (lesson.test) return; if (map && k !== rest) rest = null; const had = lesson.hot, p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
+    lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id; e.classList.toggle("on", v); if (v && map && !rest) e.scrollIntoView({block:"nearest"}); } if (now.parts || had) look(); else frame();
   }
   function overRow(id) { // "i:key", "p:part" or "w:word"
     if (lesson.test) return; const [t, q] = id ? [id[0], id.slice(2)] : []; if (t === "i") return over(q); if (t === "p") return over(now.parts.find(p => p.id === q).keys[0]);
@@ -130,7 +130,7 @@ if (C.lesson) (() => {
       const go = partNext(said); slide(i); said = null; box.querySelectorAll(".wn").forEach(e => e.classList.toggle("miss", miss.includes(e.dataset.row.slice(2)))); if ($("#tstop")) $("#tstop").onclick = close;
       if (!go) $("#ty").classList.remove("try"); if (!last() && (!go || t.stage === 2)) { $(".said p").insertAdjacentHTML("afterend", `<button class="btn${go ? "" : " main"}" id="tgo">Next chapter${S[i + 1].ch ? `: ${esc(S[i + 1].ch)}` : ""}</button>`); $("#tgo").onclick = next; } $(".said").scrollIntoView({block:"nearest"}); return (box.querySelector(".twice .go") || $("#tgo") || $("#ty")).focus({preventScroll:true}); }
     const more = big() && foundOf().length < now.pool.length; if (!more) keep("did", 1); if (box.querySelector(".tchips") && !more) for (const e of box.querySelectorAll("[data-zone],[data-area]")) if (e.getAttribute("aria-pressed") === "true" && did(e.dataset.area ? zone + "/" + e.dataset.area : regionsOf(zone).length && !now.s.split ? null : zone)) e.classList.add("did");
-    $("#ask").innerHTML = `<p class="tdone">${big() ? `${more ? countOf() : `All ${now.pool.length}`} found. ` : ""}${m.length ? `${esc(andList(m.slice(0, 6)))}${m.length > 6 ? ` and ${m.length - 6} more` : ""} ${m.length === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}${more || S[i].pick ? "" : `<span class="tsaved">Chapter saved, ${doneN()} of ${STEPS.length} done. A good place to stop.</span>`}</p>`; look();
+    $("#ask").innerHTML = `<p class="tdone">${big() ? `${more ? countOf() : `All ${now.pool.length}`} found. ` : ""}${m.length ? `${esc(andList(m.slice(0, 6)))}${m.length > 6 ? ` and ${m.length - 6} more` : ""} ${m.length === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}${more || S[i].pick ? "" : `<span class="tsaved">Chapter saved, ${doneN()} of ${STEPS.length} done.${S[i].play ? "" : " A good place to stop."}</span>`}</p>${more ? "" : playNote(S[i].play, playBtn)}`; look();
     if (!more && !last()) $("#ask").insertAdjacentHTML("beforeend", `<button class="btn" id="tstop">Stop here</button>`), $("#tstop").onclick = close; $("#tl span").textContent = `${doneN()} of ${STEPS.length}`; box.querySelector(".tdots .is")?.classList.toggle("ok", doneOf(S[i])); $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn")?.classList.toggle("main", !more); $("#ask").scrollIntoView({block:"nearest"}); (more ? $("#ty") : $("#tn")).focus({preventScroll:true});
   }
 
@@ -148,7 +148,7 @@ if (C.lesson) (() => {
     lesson = {test:null, on:none, labels:none, names:[], ring:[], marks:[], hot:null, at:null, fit:null, cls:() => "", tint, out:k => !!lesson.test && !lesson.on.has(k) && !onRoad(), /* on the real map nothing says where the zone ends: outside of it is a miss */
       real:false, flip() { if (!GEO || roads || mid(S[i])) return; if (!lesson.test) { lesson.real = !lesson.real; room = {}; return look(); } hard = !hard; store.set("lessonroad", hard); room = {}; look(); },
       box() { if (!lesson.fit) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : core(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = VIEW; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
-      over, click(k, e) { const t = lesson.test; if (!t) return e.pointerType === "touch" ? over(k, true) : undefined; if (e.detail > 1 && performance.now() - t.at < 500) return; const a = t.kind === "item" || roads ? meant(k, e, t.right, t.reveal) : k; if (a && (t.right.includes(a) || lesson.on.has(a) || onRoad())) tap(a); },
+      over, click(k, e) { const t = lesson.test; if (!t) return e.pointerType === "touch" ? over(k, true) : undefined; if (e.detail > 1 && performance.now() - t.at < 500) return; rest = e.pointerType === "touch" ? null : k; /* the result stays in view until the mouse moves on */ const a = t.kind === "item" || roads ? meant(k, e, t.right, t.reveal) : k; if (a && (t.right.includes(a) || lesson.on.has(a) || onRoad())) tap(a); },
       key(e, k) { if (k === "escape") close(); else if (k === "r") lesson.flip(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); }};
     if (before.extra) use(mode); document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]);
   }

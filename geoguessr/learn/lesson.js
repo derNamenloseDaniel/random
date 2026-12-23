@@ -117,8 +117,8 @@ if (C.lesson) (() => {
       if (!go) $("#ty").classList.remove("try"); if (!go || t.stage === 2) { $(".said").insertAdjacentHTML("beforeend", `<button class="btn${go ? "" : " main"}" id="tgo">${z ? `Next area: ${z}` : "Next step"}</button>`); $("#tgo").onclick = () => { if (!z) return next(); zone = z; slide(i); }; }
       $(".said").scrollIntoView({block:"nearest"}); return (box.querySelector(".twice .go") || $("#tgo") || $("#tn")).focus({preventScroll:true}); }
     const more = S[i].all === 3 && left3().length > 0;
-    $("#ask").innerHTML = `<p class="tdone">${S[i].all === 3 ? `${more ? count3() : "All " + all3.length} found. ` : ""}${m ? `${S[i].all === 3 ? "" : "Done. "}${[...t.missed].join(", ")} ${m === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}</p>`;
-    $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn").classList.toggle("main", !more); if (more) return $("#ty").focus({preventScroll:true}); $("#tn").focus({preventScroll:true});
+    $("#ask").innerHTML = `<p class="tdone">${S[i].all === 3 ? `${more ? count3() : "All " + all3.length} found. ` : ""}${m ? `${S[i].all === 3 ? "" : "Done. "}${[...t.missed].join(", ")} ${m === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}</p>${more ? "" : playNote(S[i].play, playBtn)}`;
+    $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn").classList.toggle("main", !more); if (S[i].play) $("#ask").scrollIntoView({block:"nearest"}); if (more) return $("#ty").focus({preventScroll:true}); $("#tn").focus({preventScroll:true});
   }
 
   /* ---- place: in the middle, or beside the map (on phones below it) ---- */

@@ -91,6 +91,8 @@ window.quizPicker = api => {
 
 /* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */
 {
+  /* halfway through a lesson: an invitation to use it in a real round. play: [what the learner can do now, what comes next] */
+  window.playNote = (play, btn) => !play ? "" : `<div class="goplay"><p><b>Yay, ${play[0]}!</b> How about a real round before you go on? Come back afterwards: ${play[1]}.</p>${btn}</div>`;
   const PARTS = ["In order", "Mixed"], listOf = a => a.length < 2 ? a.join("") : a.length > 6 ? a.slice(0, 5).join(", ") + ` and ${a.length - 5} more` : a.slice(0, -1).join(", ") + " and " + a.at(-1);
   window.partTag = n => `<p class="part p${n}"><b>Part ${n} of 2</b>${PARTS[n - 1]}</p>`;
   window.partList = (best, n, now) => now === undefined && !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}"${now === i + 1 ? ' class="go"' : ""}><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. A click repeats that part. now: the part to do next, it stands out
