@@ -43,7 +43,7 @@ if (C.lesson) (() => {
     if (s.keys) look(2, s.keys, {fit:s.keys, towns:more([...marks(s.keys, 9), ...(s.near || [])], s.html + s.rows.join("; ")), near:s.near, text:s.html + s.rows.join("; ")});
     else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
-    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more([...ks.map(town), ...partTowns(ks)], FAM[zone].k), text:FAM[zone].k}); lesson.route = waysOf(zone); paint(); }
+    else if (s.zones) { const ks = zoneKeys(zone); look(3, ks, {fit:ks, towns:more([...new Set([...bigOf(zone), ...ks.map(town), ...partTowns(ks)])], FAM[zone].k), text:FAM[zone].k}); lesson.route = waysOf(zone); paint(); }
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
     if (real) { lesson.labels = []; lesson.route = []; paint(); } // the plain real map: an area and its number come when it is pointed at
   }
@@ -63,13 +63,14 @@ if (C.lesson) (() => {
     if (s.first) return `<div class="tcols"><div>${svgFirst(s)}</div><div><p>${refs.link(s.html)}</p><div class="trows">${s.first.map(r => row(...r)).join("")}</div><div id="ask" aria-live="polite"></div></div></div>`;
     if (s.end) return `<div class="tend"><p>${s.html}</p><ol>${s.steps.map(x => `<li>${x}</li>`).join("")}</ol><div class="row"><button class="btn main" data-quiz="2">Start the 2-digit quiz</button><button class="btn" data-quiz="3">3-digit quiz</button></div><div class="tplay">${playBtn}</div></div>`;
     if (s.trail) { const c = s.trail[sub][0], full = s.trail.at(-1)[0]; return `<p>${s.html}</p><div class="digits" aria-hidden="true">${[...full].map((d, n) => `<b class="${n < c.length ? "on" : ""}">${d}</b>`).join("")}</div><div class="trows">${s.trail.slice(0, sub + 1).map(([k, t]) => `<p class="step"><b class="code">${k}</b><span>${refs.link(t)}</span></p>`).join("")}</div>`; }
-    const extra = s.zones ? `<div class="tchips tabs">${s.zones.map(z => { const ok = rightOf(zoneKeys(z)) === zoneKeys(z).length; return `<button data-zone="${z}" aria-pressed="${z === zone}"${z === zone ? ` aria-expanded="${zoneOpen}"` : ""}${ok ? ` aria-label="${z}, all right"` : ""} style="--c:${tint(z)}">${z}${ok ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>${zoneInfo(zone)}<div class="hook">${wayRows(zone)}</div>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
+    const extra = s.zones ? `<div class="tchips tabs">${s.zones.map(z => { const ok = rightOf(zoneKeys(z)) === zoneKeys(z).length; return `<button data-zone="${z}" aria-pressed="${z === zone}"${z === zone ? ` aria-expanded="${zoneOpen}"` : ""}${ok ? ` aria-label="${z}, all right"` : ""} style="--c:${tint(z)}">${z}${ok ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>${zoneInfo(zone)}<div class="hook withline">${eyeBtn}${wayRows(zone)}</div>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
     return `<p>${refs.link(s.html)}</p>${extra}${s.zones ? partList([true, false].map(r => rightOf(zoneKeys(zone), r)), zoneKeys(zone).length, said ? partNext(said) : undefined) : ""}<div id="ask" aria-live="polite">${said ? refs.link(partSay(said)) : s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
   }
   /* the chosen area in its own colour, joined to its button: which provinces, which big cities. Pointing at it shows only the shades, see clean() */
+  const bigOf = z => { const seen = new Set(); return CODES.filter(c => c.startsWith(z) && D.towns[c][3] >= 400).sort((a, b) => D.towns[b][3] - D.towns[a][3]).filter(c => !seen.has(city(c)) && seen.add(city(c))).slice(0, 5); };
   const zoneInfo = z => {
     const f = FAM[z], ks = zoneKeys(z), cs = CODES.filter(c => c.startsWith(z)), l = t => t.split(", ").map(refs.prov).join(", "), all = f.all ? l(f.all) : f.part ? "" : [...new Set(cs.map(c => D.towns[c][0]))].map(refs.prov).join(", ");
-    const big = [...new Map(cs.slice().sort((a, b) => D.towns[b][3] - D.towns[a][3]).map(c => [city(c), D.towns[c]]))].slice(0, 5).map(([n, t]) => refs.town(n, t[1], t[2])).join(", ");
+    const big = bigOf(z).map(c => refs.town(city(c), D.towns[c][1], D.towns[c][2])).join(", ");
     return `<section class="zone${zoneOpen ? "" : " shut"}" style="--c:${tint(z)}"><button class="zh" id="zh" aria-expanded="${zoneOpen}" aria-controls="zi"><span>${esc(f.n.split(":")[0])}</span><small>${ks.length} codes</small></button><div class="zi" id="zi"><div><dl><dt>Provinces</dt><dd>${[all, f.part ? `${all ? "parts" : "Parts"} of ${l(f.part)}` : ""].filter(Boolean).join(" and ")}</dd><dt>Big cities</dt><dd>${big}</dd></dl></div></div></section>`;
   };
   const clean = v => { clearTimeout(cleanT); document.body.classList.toggle("clean", !!v && !real && !lesson?.test); }; // only the shades of the third digit and their numbers
@@ -78,7 +79,7 @@ if (C.lesson) (() => {
   const openZone = z => { const zs = S.find(s => s.zones).zones, n = zs.indexOf(z) + 1; return [...zs.slice(n), ...zs.slice(0, Math.max(0, n - 1))].find(z => rightOf(zoneKeys(z)) < zoneKeys(z).length); }; // the next area that is not all right yet
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones);
   function slide(to, n = 0) {
-    clearTimeout(timer); clean(false); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); if (to !== i) real = false; i = to; sub = n; const s = S[i]; document.body.classList.toggle("fixed", !!s.road); if (s.zones && !s.zones.includes(zone)) zone = openZone() || s.zones[0];
+    clearTimeout(timer); clean(false); hideLines(false); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); if (to !== i) real = false; i = to; sub = n; const s = S[i]; document.body.classList.toggle("fixed", !!s.road); if (s.zones && !s.zones.includes(zone)) zone = openZone() || s.zones[0];
     scene(); // first: colours below depend on the mode
     box.innerHTML = `<div class="ttop"><div class="tdots">${S.map((x, n) => `<button data-go="${n}" class="${n < i ? "was" : n === i ? "is" : ""}" aria-label="Slide ${n + 1}: ${esc(x.t)}"></button>`).join("")}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
       <div class="tbody"><h2 id="tt" tabindex="-1">${s.t}</h2>${body(s)}</div>
@@ -153,7 +154,7 @@ if (C.lesson) (() => {
     document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; box.classList.add("in"); zone = null; slide(chapter()[0]);
   }
   function close() {
-    clearTimeout(timer); clean(false); point(null); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "docked", "quiz", "fixed"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
+    clearTimeout(timer); clean(false); hideLines(false); point(null); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "docked", "quiz", "fixed"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
     blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); chips(); fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) lesson.resize(); });

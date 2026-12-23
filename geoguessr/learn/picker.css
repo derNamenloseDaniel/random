@@ -13,6 +13,8 @@
 .ppics{display:flex;gap:6px;height:44px;margin:5px 0 4px;overflow:hidden} .ppics img{height:44px;max-width:64px;object-fit:contain;border-radius:5px} .haspics #pnow{height:112px}
 #pgo{width:100%;min-height:46px;font-size:16px} #pgo span{font-weight:500;opacity:.9;margin-left:3px}
 .route,.step{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none} .route{stroke:#141a22;stroke-width:2.4;stroke-dasharray:1 9;animation:route .9s linear infinite} .route.back{stroke-width:9;stroke-dasharray:none;opacity:.8;animation:none} .step{stroke-width:5.5;stroke-linecap:butt} .step.not{stroke:#9aa4b2;stroke-width:3.5} /* above another area: it only passes */ @keyframes route{to{stroke-dashoffset:-20}}
+.nolines :is(.route,svg .step){visibility:hidden} .withline{position:relative} :is(.withline .ways li:first-child,.withline .way:nth-child(2)) .wnums:has(>:nth-child(2)),.withline .ways li:first-child:has(.wnums>:only-child){padding-right:32px}
+.eye{position:absolute;top:4px;right:4px;width:34px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--soft);cursor:pointer;transition:background .15s,color .15s} .eye svg{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linejoin:round} .eye:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--ink);color:var(--panel)}
 .picking #map .r{cursor:pointer}
 .ways{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px} .ways li{line-height:1.4}
 .wnums{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px} .wnums:has(>:only-child){display:inline-flex;margin:0 6px 0 0;vertical-align:middle}

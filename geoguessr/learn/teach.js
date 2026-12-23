@@ -58,7 +58,7 @@ if (C.lesson) (() => {
   function rows() {
     if (now.words) return `<div class="trows thide">${now.words.map((w, n) => `<button class="trow" data-row="w:${n}"><b class="word">${esc(w.w)}</b><span>${esc(w.t)}</span></button>`).join("")}</div>`;
     if (now.parts) return `<div class="trows thide">${now.parts.length > 9 ? "" : now.parts.map(p => `<button class="trow" data-row="p:${esc(p.id)}"><b class="dotc" style="background:${p.hue === undefined ? paper(p.keys[0]) : `hsl(${p.hue} 60% 62%)`}"></b><span><strong>${esc(p.n)}</strong>${p.t ? `<br>${esc(p.t)}` : ""}</span></button>`).join("")}</div>`;
-    if (now.ways) return `<div class="trows thide">${now.ways.map((w, n) => `<div class="trow way" tabindex="0" data-row="y:${n}">${wayNums(w[0].split(" ").filter(k => I[k]), paper, (k, a) => `<button class="wn" data-row="i:${k}" ${a}>${esc(codeOf(k))}</button>`)}<span>${esc(w[1])}</span></div>`).join("")}</div>`;
+    if (now.ways) return `<div class="trows thide withline">${eyeBtn}${now.ways.map((w, n) => `<div class="trow way" tabindex="0" data-row="y:${n}">${wayNums(w[0].split(" ").filter(k => I[k]), paper, (k, a) => `<button class="wn" data-row="i:${k}" ${a}>${esc(codeOf(k))}</button>`)}<span>${esc(w[1])}</span></div>`).join("")}</div>`;
     if (!now.items) return ""; const tight = now.items.length > 14 || now.s.pick && !now.items.some(hintOf); return `<div class="trows thide${tight ? " tight" : ""}">${now.items.map(k => `<button class="trow" data-row="i:${esc(k)}">${badge(k)}<span>${tight ? esc(I[k].n) : `<strong>${esc(I[k].n)}</strong>${about(k) ? `<br>${esc(about(k))}` : ""}`}</span></button>`).join("")}</div>`;
   }
   let said = null; // the result of the part that was just finished
@@ -72,7 +72,7 @@ if (C.lesson) (() => {
   const foundOf = () => (saved().found?.[now.id] || []).filter(k => now.pool.includes(k)), leftOf = () => { const f = foundOf(), l = now.pool.filter(k => !f.includes(k)); return l.length ? l : now.pool; }, countOf = () => `${foundOf().length} of ${now.pool.length}`, big = () => now.pool.length > ROUND + 4;
   const keep = (what, v) => { const o = saved(); (o[what] ||= {})[now.id] = v; store.set("lesson", o); }, last = () => i === S.length - 1;
   function slide(to) {
-    if (to !== i) lesson.real = false; clearTimeout(timer); lesson.test = null; lesson.hot = lesson.at = null; shown = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; const s = S[i]; document.body.classList.toggle("docked", !mid(s)); room = {}; // first, the map has another height then
+    if (to !== i) lesson.real = false; clearTimeout(timer); hideLines(false); lesson.test = null; lesson.hot = lesson.at = null; shown = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); i = to; const s = S[i]; document.body.classList.toggle("docked", !mid(s)); room = {}; // first, the map has another height then
     if (!mid(s)) { const l = s.layer || C.layers[0].id; if (l !== mode) setLayer(l); now = read(s); lesson.fit = now.keys.length < asked().length ? now.keys : null; settled = true; look(); fit(lesson.box()); }
     const can = !mid(s) && now.ask !== "none";
     box.innerHTML = `<div class="ttop"><button class="tlist" id="tl" aria-expanded="false" title="All chapters">${svgList}<span>${doneN()} of ${STEPS.length}</span></button><div class="tdots">${S.map((x, n) => `<button data-go="${n}" class="${n === i ? "is" : doneOf(x) ? "ok" : n < i ? "was" : ""}" title="${esc(titleOf(x))}" aria-label="Step ${n + 1} of ${S.length}: ${esc(titleOf(x))}"></button>`).join("")}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
@@ -154,7 +154,7 @@ if (C.lesson) (() => {
     if (before.extra) use(mode); document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]);
   }
   function close() {
-    clearTimeout(timer); lesson = null; shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
+    clearTimeout(timer); hideLines(false); lesson = null; shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
     type = before.type; if (before.mode !== mode) setLayer(before.mode); else { withExtra = before.extra; use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) { place(); room = {}; } });
