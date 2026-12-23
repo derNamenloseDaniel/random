@@ -4,7 +4,7 @@
 <title>Learnable Highways USA</title>
 <meta name="description" content="Learn the US Interstates and US highways on a map: how the numbers work, where each road runs and a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=7">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=4"></script><script src="learn/related.js?v=1"></script>
@@ -183,8 +183,19 @@ window.LEARN = {
       <tr><td>Main roads end in</td><td><b>0</b> or <b>5</b></td><td><b>0</b> or <b>1</b></td></tr></table>
     <p><b>3 digits</b> belong to the last two: I-405 to I-5, US 195 to US 95. On Interstates an even first digit is a loop around or through a city, an odd one a spur. US 101 is the exception, it is a main road.</p>`,
   links:[["https://www.plonkit.net/united-states", "Plonk It guide: USA", "All other clues for the country."]],
-  about:`Roads: <a href="https://geodata.bts.gov/datasets/usdot::national-highway-planning-network/about" target="_blank" rel="noopener">National Highway Planning Network</a> and <a href="https://geodata.bts.gov/datasets/usdot::national-highway-system-nhs/about" target="_blank" rel="noopener">National Highway System</a>, US Department of Transportation (public domain), simplified. Lengths and ends compared with Wikipedia's lists of <a href="https://en.wikipedia.org/wiki/List_of_primary_Interstate_Highways" target="_blank" rel="noopener">Interstates</a> and <a href="https://en.wikipedia.org/wiki/List_of_United_States_Numbered_Highways" target="_blank" rel="noopener">US highways</a>. States and cities: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), some towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Not included: 3-digit roads except US 101, the short I-14, I-42 and I-97, and the short US 46, 48, 57, 73, 91, 92 and 96.`
+  about:`Roads: <a href="https://geodata.bts.gov/datasets/usdot::national-highway-planning-network/about" target="_blank" rel="noopener">National Highway Planning Network</a> and <a href="https://geodata.bts.gov/datasets/usdot::national-highway-system-nhs/about" target="_blank" rel="noopener">National Highway System</a>, US Department of Transportation (public domain), simplified. Lengths and ends compared with Wikipedia's lists of <a href="https://en.wikipedia.org/wiki/List_of_primary_Interstate_Highways" target="_blank" rel="noopener">Interstates</a> and <a href="https://en.wikipedia.org/wiki/List_of_United_States_Numbered_Highways" target="_blank" rel="noopener">US highways</a>. States and cities: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), some towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Not included: 3-digit roads except US 101, the short I-14, I-42 and I-97, and the short US 46, 48, 57, 73, 91, 92 and 96.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"is", t:"Interstates that end in 5", html:`The main roads from north to south. The numbers grow from the west coast to the east coast.`, keys:"5 15 25 35 45 55 65 75 85 95".split(" "), ch:"Interstates"},
+    {layer:"is", t:"Interstates that end in 0", html:`The main roads from west to east. The numbers grow from the south to the north.`, keys:"10 20 30 40 70 80 90".split(" ")},
+    {layer:"is", t:"All Interstates, part by part", ch:"more Interstates", pick:true, html:`Any other number lies between the main roads. I-81 is between I-75 and I-85.`},
+    {layer:"us", t:"US highways that end in 1", html:`Now the other way round: 1 is on the east coast, 101 on the west coast.`, keys:"1 11 21 31 41 51 61 71 81 101".split(" "), ch:"US highways"},
+    {layer:"us", t:"US highways that end in 0", html:`Also the other way round: small numbers are in the north, large ones in the south.`, keys:"10 20 30 40 50 60 70 80 90".split(" ")},
+    {layer:"us", t:"All US highways, part by part", ch:"more US highways", pick:true, html:`Two-digit numbers also lie between the main ones, but many roads run at an angle.`},
+    {t:"Ready for the quiz", end:1}
+  ]
 };
 </script>
-<script src="learn/quiz.js?v=8"></script>
+<script src="learn/quiz.js?v=9"></script><script src="learn/teach.js?v=1"></script>
 </body></html>

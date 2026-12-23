@@ -3,7 +3,10 @@
 // --live tests the published pages instead of the files in this repo. Chrome is taken from the CHROME variable or its usual place on Windows.
 const { spawn } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path"), { pathToFileURL } = require("url");
 const SUITES = { // name: file, extra argument
-  lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"], rounds: ["all3_test.js"],
+  lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"],
+  lessons_1: ["lessons_test.js", "districts-germany,states-germany,states-usa,states-mexico,states-brazil,provinces-vietnam,cantons-switzerland,states-austria,provinces-canada"],
+  lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa"],
+  rounds: ["all3_test.js"],
   page_ar: ["learn_test.js", "ar"], page_vn: ["learn_test.js", "vn"], overview: ["over_test.js"],
   refs: ["refs_test.js"], cities: ["mark_test.js"], sizes: ["size_test.js"], hover: ["hover_test.js"], clicks: ["near_test.js"], zoom: ["close_test.js"], card: ["card_test.js"], steady: ["steady_test.js"], result: ["result_test.js"],
   data: ["data_check.js"], // data of the pages with quiz.js, no browser

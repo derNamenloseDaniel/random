@@ -9,6 +9,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `vietnam-provinces.html` | Archived: first version, no longer linked. `learnable-provinces-vietnam.html` took over its data |
 | `learn/catalog.js` | The list of categories, maps and reference pages shown on the overview |
 | `learn/quiz.js`, `.css` | Shared map for everything except Argentina and Vietnam: states, districts, road signs, highways, phone codes. How to add one: [`learn/QUIZ.md`](learn/QUIZ.md) |
+| `learn/teach.js`, `.css` | "Teach me", the guided lesson on the pages with `quiz.js`. How to write one: [`learn/TEACH.md`](learn/TEACH.md) |
 | `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
 | `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
 | `learn/overview.js`, `.css` | The overview |
