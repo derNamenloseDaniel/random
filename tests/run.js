@@ -13,7 +13,8 @@ const SUITES = { // name: file, extra argument
   data: ["data_check.js"], // data of the pages with quiz.js, no browser
   quiz_usa: ["quiz_test.js", "learnable-states-usa.html", "learnable-highway-signs-usa.html", "learnable-highways-usa.html"],
   quiz_america: ["quiz_test.js", "learnable-provinces-canada.html", "learnable-highway-signs-canada.html", "learnable-states-mexico.html", "learnable-states-brazil.html", "learnable-provinces-vietnam.html"],
-  quiz_phone: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html", "learnable-phone-codes-south-africa.html", "learnable-highways-south-africa.html"],
+  quiz_phone: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html", "learnable-phone-codes-south-africa.html"],
+  quiz_roads: ["quiz_test.js", "learnable-highways-south-africa.html"],
   quiz_asia: ["quiz_test.js", "learnable-pole-plates-japan.html", "learnable-poles-indonesia.html", "learnable-poles-india.html", "learnable-languages-india.html"],
   quiz_europe: ["quiz_test.js", "learnable-states-germany.html", "learnable-districts-germany.html", "learnable-states-austria.html", "learnable-cantons-switzerland.html"],
 };
