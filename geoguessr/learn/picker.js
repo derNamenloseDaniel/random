@@ -7,11 +7,10 @@
 window.wayVia = (ways, at) => Object.fromEntries((ways || []).flatMap(w => (w[2] || "").split(";").filter(Boolean)).map(v => { const [k, ...p] = v.trim().split(" "); return [k, p.map(q => q === "*" ? [...at(k)[0].slice(0, 2), true, false] : [...q.replace(/[~+^]/g, "").split(",").map(Number), !q.includes("~"), "+^".includes(q[0]), q[0] === "^"])]; }));
 window.wayPoints = (ks, at, via = {}) => ks.flatMap((k, i) => { if (via[k]) return via[k].filter(v => !v[3]).map(([x, y]) => [x, y, i]); const l = at(k), near = [ks[i - 1], ks[i + 1]].filter(Boolean).map(q => (via[q] || at(q))[0]), far = p => near.reduce((s, q) => s + Math.hypot(p[0] - q[0], p[1] - q[1]), 0), p = l.filter(p => p[2] > l[0][2] * .5).sort((a, b) => far(a) - far(b))[0] || l[0]; return [[p[0], p[1], i]]; });
 window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${(56 - 62 * t).toFixed(0)} 100% ${(88 - 38 * t).toFixed(0)}%)`; }; // pale yellow at the start, red at the end
-/* the eye in a lesson: the map without the lines. Only while it is pointed at, on phones a tap hides them and the next one brings them back */
-window.eyeBtn = `<button type="button" class="eye" aria-pressed="false" aria-label="Look without the lines" title="Look without the lines"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="2.900"/></svg></button>`;
-window.hideLines = v => { document.body.classList.toggle("nolines", !!v); document.querySelector("#teach .eye")?.setAttribute("aria-pressed", !!v); };
-document.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const v = !!e.target.closest?.("#teach .eye"); if (v !== document.body.classList.contains("nolines") && (v || !hideLines.keys)) hideLines(v); if (v) hideLines.keys = false; });
-document.addEventListener("click", e => { if (e.target.closest?.("#teach .eye") && (e.pointerType === "touch" || !e.detail)) hideLines(hideLines.keys = !document.body.classList.contains("nolines")); }); // a tap, or Enter on the keyboard
+/* the eye in a lesson: a switch for the map without its lines, to move around and look. Never saved: the lines are back with another area or step, before and after an exercise and when the lesson closes */
+window.eyeBtn = `<button type="button" class="eye" aria-pressed="false" aria-label="Hide the lines" title="Hide the lines"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="2.900"/></svg></button>`;
+window.hideLines = v => { document.body.classList.toggle("nolines", !!v); const e = document.querySelector("#teach .eye"); if (e) { e.setAttribute("aria-pressed", !!v); e.title = v ? "Show the lines" : "Hide the lines"; } };
+document.addEventListener("click", e => { if (e.target.closest?.("#teach .eye")) hideLines(!document.body.classList.contains("nolines")); });
 /* every code of a line, each with its colour of the line. tag(code, style) = html of one code */
 window.wayNums = (ks, paint, tag) => `<span class="wnums">${ks.map((k, i) => tag(k, `style="--c:${paint(k)};--w:${ks.length > 1 ? wayColour(i, ks.length) : paint(k)}"`)).join("")}</span>`;
 /* A line and its coloured pieces. A piece has the colour of a code only above the area of this code (shape(key) = its path), a few pixels more are fine.
@@ -45,6 +44,7 @@ window.quizPicker = api => {
     towns:["Towns", "You see towns and click the road that links them.", svg('<circle cx="5" cy="17" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="14" r="2"/><path d="m6.300 15.400 4.400-5.700M13.800 9.400l3.500 3"/>')]};
   const MIX = svg('<path d="M3 7h3.500c4 0 6 10 10 10H21M3 17h3.500c1.600 0 2.900-1.600 4-3.600M13.500 9.600C14.500 8 15.500 7 16.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>'), AREAS = svg('<path d="M4 5h7v6H4zM11 5h9v9h-9zM4 11h7v8H4zM11 14h9v5h-9z"/>'), ROADS = svg('<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.500v3M12 17v3"/>'), LINE = svg('<circle cx="4" cy="12" r="1.800"/><circle cx="11" cy="12" r="1.800"/><path d="M14.500 12H21M18 9l3 3-3 3"/>');
   box.id = "pick"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Choose a quiz"); document.querySelector("#panel").prepend(box);
+  const opts = document.querySelector("#qopts"), home = opts?.nextElementSibling; // the quiz options: here while choosing, in the side panel during a quiz
   let sets = [], over = null, fresh = false;
   const now = () => sets.find(s => s.id === api.set()) || sets[0], row = id => box.querySelector(`[data-set="${CSS.escape(id)}"]`), show = e => e?.scrollIntoView({block:"nearest"});
   const ICON = {all:svg('<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'), due:svg('<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>'), short:svg('<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>'), top:svg('<path d="M4 20V10h5v10M9 20V5h6v15M15 20v-7h5v7M3 20h18"/>')};
@@ -58,7 +58,7 @@ window.quizPicker = api => {
       if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
     },
     close(starts) { // starts: a quiz follows, the map does not have to be put back
-      if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed();
+      if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; if (opts) home.before(opts); box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed();
     },
     refresh() { if (p.on) { over = null; draw(); } }, // another layer was opened
     hover(k) { if (!p.on) return; const s = k && sets.find(s => s.group && s.has(k)), id = s ? s.id : null; if (id === over) return; look(id); if (s) show(row(id)); }, // pointing at the map works like pointing at the list
@@ -82,11 +82,11 @@ window.quizPicker = api => {
       ${api.maps() ? `<fieldset class="pseg"><legend>Map</legend><div>${choice("map", "", !api.road(), AREAS, "Code map", behind(ty, row, [false]))}${choice("map", "1", api.road(), ROADS, "Road map", behind(ty, row, [true]))}</div><p class="small soft">${api.road() ? "Harder, like in the game: only towns, borders and roads. Has its own score." : "The areas are drawn. Good to start with."}</p></fieldset>` : ""}
       <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
       <div class="pfoot"><div id="pnow"></div><button class="btn main" id="pgo"></button></div>`;
-    box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); mark(); $(".pbody").scrollTop = at;
+    if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); mark(); $(".pbody").scrollTop = at;
   }
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {
-    const {name, value} = e.target; if (name === "set") { fresh = true; api.setSet(value); return mark(); }
+    if (opts?.contains(e.target)) return; const {name, value} = e.target; if (name === "set") { fresh = true; api.setSet(value); return mark(); }
     if (name === "type") api.setType(value); else if (name === "map") api.setRoad(!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
   });
   box.addEventListener("submit", e => { e.preventDefault(); if (p.on) { p.close(true); api.start(); } });
@@ -107,6 +107,7 @@ window.quizPicker = api => {
   window.partList = (best, n, now) => now === undefined && !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}"${now === i + 1 ? ' class="go"' : ""}><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Start" : r === n ? `✓ ${r} of ${n}` : `${r} of ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. A click repeats that part. now: the part to do next, it stands out
   /* after a part the slide is back, so the lines can be looked at again, with one sentence below the scores.
      o: part, n, miss (keys), other (right in the other part so far), name(key) (html), more (what else to do), note. partNext(o) = the part to do now, 0 = move on */
+  window.saidBtns = (miss, next) => `<div class="row">${next ? `<button class="btn${miss ? "" : " main"}" id="tgo">${next}</button>` : ""}<button class="btn${miss ? " main" : ""}" id="tre">Try again</button></div>`; // below the sentence: the same part once more. The better choice stands out
   window.partNext = o => o.miss.length ? o.part : o.part === 1 && o.other < o.n ? 2 : 0;
   window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `You missed ${listOf(o.miss.map(o.name))}. Look at ${o.miss.length === 1 ? "it" : "them"} on the map, then try again${o.part === 1 && !both ? ", go on to mixed" : ""} or ${o.more}.`
     : both ? "Both parts without a mistake. You know this area now!" : o.part === 2 ? "Nicely done! You know this area now." : o.other ? `Nicely done! Mixed is at ${o.other} of ${o.n} so far, get the rest too.` : "Nicely done! Now try mixed for a greater challenge."}</p>${o.note || ""}</div>`; };

@@ -47,7 +47,7 @@ body.road #map .town{fill:#3b3f46;stroke:#fffd} body.road #map .dot{fill:#fff;st
 .lab.st{font-weight:600;letter-spacing:.05em;fill:#33303f;stroke:#ffffffa6;stroke-width:2.5px}
 @media (prefers-color-scheme:dark){.quiz:not(.road,.teach) #map .town{fill:#f2f5f9;stroke:#1b222ccc} .quiz:not(.road,.teach) #map .lab.st{fill:#b9c3d0;stroke:#1b222c99}}
 .far{fill:var(--soft);stroke:none;font-weight:600;letter-spacing:.03em}
-.town{fill:#141a22;stroke:#ffffffd9;stroke-width:3.5px;font-weight:600;paint-order:stroke;stroke-linejoin:round} .dot{fill:#141a22;stroke:#fff;stroke-width:1.5} .cap{fill:#fff;stroke:#141a22;stroke-width:1.4} .dot.in{stroke:none} body.road #map .cap{stroke:#4a4f57} body.road #map .dot.in{fill:#4a4f57;stroke:none}
+#map .town.told.told{fill:#0b5c31!important;stroke:#fff!important;font-weight:800} #map .dot.told{fill:#0b5c31!important;stroke:#fff} .town{fill:#141a22;stroke:#ffffffd9;stroke-width:3.5px;font-weight:600;paint-order:stroke;stroke-linejoin:round} .dot{fill:#141a22;stroke:#fff;stroke-width:1.5} .cap{fill:#fff;stroke:#141a22;stroke-width:1.4} .dot.in{stroke:none} body.road #map .cap{stroke:#4a4f57} body.road #map .dot.in{fill:#4a4f57;stroke:none}
 .ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4} .ring.back{fill:none;stroke:#141a22;stroke-width:8}
 .over .sh text,.shield text{text-anchor:middle;dominant-baseline:central;font-weight:800;font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;font-stretch:condensed}
 body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.roads) .land,body.pure #tip{display:none}
@@ -64,7 +64,7 @@ body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.road
 #hud .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums}
 #which{margin:0 0 4px;color:var(--soft);font-size:13.5px;line-height:1.35} #clock{font-size:22px;font-weight:700;color:var(--ink)}
 #num{display:grid;place-items:center;gap:7px;margin:12px 0 10px;padding:14px 8px;min-height:62px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-weight:700;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
-#num.number{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap;padding:14px 6px} #num mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px} .nomark #num mark{background:none;color:inherit;padding:0}
+#num.number{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap;padding:14px 6px} #num mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px} 
 #num.image,.pic{background:#aab4bf} #num img,.pic img{display:block;max-width:86%;height:150px;object-fit:contain} #num.image{padding:12px 8px}
 .shot{display:grid;gap:4px;justify-items:center;margin:0;min-width:0;max-width:100%} .shot figcaption{font:400 11px/1.3 "Segoe UI",system-ui,sans-serif;color:#26303a;overflow-wrap:anywhere} .shot a{color:inherit} .shot img{border-radius:6px}
 #num.image .shot img{height:200px;max-width:100%} #num.photos{height:264px;align-content:center} #num.photos .shot figcaption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} #num.both{grid-template-columns:3fr 2fr} #num.both .shot img{height:200px;object-fit:contain;width:auto;max-width:100%} #num.both>img{height:150px;max-width:100%}

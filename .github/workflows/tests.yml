@@ -28,8 +28,8 @@ jobs:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview card steady result score history zone eye bars four}
-          - {group: map, suites: refs cities sizes hover clicks zoom}
-          - {group: quiz-1, suites: data quiz_usa quiz_phone quiz_roads}
+          - {group: map, suites: refs cities sizes hover clicks zoom area same told}
+          - {group: quiz-1, suites: data codes quiz_usa quiz_phone quiz_roads}
           - {group: quiz-2, suites: quiz_america quiz_europe}
           - {group: quiz-3, suites: quiz_asia}
     defaults:

@@ -9,7 +9,7 @@ const SUITES = { // name: file, extra argument
   lessons_3: ["lessons_test.js", "pole-plates-japan,poles-indonesia,poles-india,languages-india"],
   rounds: ["all3_test.js"],
   page_ar: ["learn_test.js", "ar"], page_vn: ["learn_test.js", "vn"], overview: ["over_test.js"],
-  refs: ["refs_test.js"], cities: ["mark_test.js"], sizes: ["size_test.js"], hover: ["hover_test.js"], clicks: ["near_test.js"], zoom: ["close_test.js"], card: ["card_test.js"], steady: ["steady_test.js"], result: ["result_test.js"], score: ["score_test.js"], history: ["history_test.js"], zone: ["zone_test.js"], eye: ["eye_test.js"], bars: ["bars_test.js"], four: ["four_test.js"],
+  refs: ["refs_test.js"], cities: ["mark_test.js"], sizes: ["size_test.js"], hover: ["hover_test.js"], clicks: ["near_test.js"], zoom: ["close_test.js"], card: ["card_test.js"], steady: ["steady_test.js"], result: ["result_test.js"], score: ["score_test.js"], history: ["history_test.js"], zone: ["zone_test.js"], eye: ["eye_test.js"], bars: ["bars_test.js"], four: ["four_test.js"], area: ["area_test.js"], same: ["same_test.js"], told: ["told_test.js"], codes: ["codes_check.js"],
   data: ["data_check.js"], // data of the pages with quiz.js, no browser
   quiz_usa: ["quiz_test.js", "learnable-states-usa.html", "learnable-highway-signs-usa.html", "learnable-highways-usa.html"],
   quiz_america: ["quiz_test.js", "learnable-provinces-canada.html", "learnable-highway-signs-canada.html", "learnable-states-mexico.html", "learnable-states-brazil.html", "learnable-provinces-vietnam.html"],
@@ -25,7 +25,7 @@ fs.mkdirSync(out, { recursive: true });
 
 const run = name => new Promise(done => {
   const [file, ...extra] = SUITES[name], t0 = Date.now(); let log = "";
-  const p = spawn(process.execPath, [path.join(__dirname, file), ...(file === "data_check.js" ? [] : [require.resolve("puppeteer-core"), base, out]), ...extra]);
+  const p = spawn(process.execPath, [path.join(__dirname, file), ...(/_check\.js$/.test(file) ? [] : [require.resolve("puppeteer-core"), base, out]), ...extra]);
   try { os.setPriority(p.pid, os.constants.priority.PRIORITY_LOW); } catch {}
   const timer = setTimeout(() => { log += "\nFAIL stopped after 4 minutes"; p.kill(); }, 240000);
   p.stdout.on("data", d => log += d); p.stderr.on("data", d => log += d);

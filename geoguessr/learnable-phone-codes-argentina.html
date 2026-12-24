@@ -6,14 +6,14 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=36">
-<link rel="stylesheet" href="learn/picker.css?v=10"><link rel="stylesheet" href="learn/history.css?v=1">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=37">
+<link rel="stylesheet" href="learn/picker.css?v=11"><link rel="stylesheet" href="learn/history.css?v=1">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=5"></script><script src="learn/related.js?v=1"></script>
-<script src="learn/data/argentina-phone.js?v=7"></script>
-<script src="learn/geo/argentina-phone.js?v=4"></script>
+<script src="learn/data/argentina-phone.js?v=8"></script>
+<script src="learn/geo/argentina-phone.js?v=5"></script>
 <script>
 window.LEARN = {
   key:"argentina-phone", id:"arcodes", country:"Argentina", title:"Learnable Phone Codes Argentina", placeholder:"e.g. 0351 412-3456 or Bariloche",
@@ -29,7 +29,7 @@ window.LEARN = {
     <p class="small soft credit">Photos: Google Street View</p>`,
   families:{ // ways = how the 3rd digit is laid out, only where there is a pattern; all, part = provinces it covers (nearly) whole or in part
     11:{h:2,s:78,n:"Buenos Aires"},
-    22:{h:214,s:72,n:"Buenos Aires coast",part:"Buenos Aires",ways:[["220 221 222", "Side by side, just south of Buenos Aires.", "220 300,306; 221 322,311; 222 332,326"], ["223 224 225 226", "A loop: from Mar del Plata inland and up, back along the coast, down to Necochea.", "223 328,379; 224 ~315,373 ~306,357 312,336; 225 ~328,331 342,353; 226 ~338,364 ~322,370 305,391"], ["227", "On its own: three spots around Lobos."], ["228 229", "Inland, from Olavarría. 229 forks: north and to Miramar.", "228 275,361; 229 284,377 296,352 ^~302,380 ^318,393"]]},
+    22:{h:214,s:72,n:"Buenos Aires coast",part:"Buenos Aires",ways:[["220 221 222", "Side by side, just south of Buenos Aires.", "220 300,306; 221 322,311; 222 332,326"], ["223 224 225 226", "A loop: from Mar del Plata inland and up, back along the coast, down to Necochea.", "223 328,379; 224 ~315,373 ~306,357 312,336; 225 ~328,331 342,353; 226 ~338,364 ~322,370 305,391"], ["227", "Four spots around Lobos, the smallest next to Buenos Aires: Carlos Spegazzini."], ["228 229", "Inland, from Olavarría. 229 forks: north and to Miramar.", "228 275,361; 229 284,377 296,352 ^~302,380 ^318,393"]]},
     23:{h:62,s:58,n:"West of Buenos Aires, La Pampa"},
     24:{h:322,s:62,n:"Pergamino and Tandil"},
     26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",all:"Mendoza, San Juan, San Luis",ways:[["260 261 262 263 264", "A snail in [Mendoza], then up to [San Juan].", "260 94,321; 261 104,253; 262 93,283 128,316 135,275; 263 117,264; 264 107,215"], ["265 266", "[San Luis]: 265 is a mirrored C around 266.", "265 ~133,247 ~157,244 ~175,261 ~172,284 159,313; 266 149,284"]]},
@@ -39,7 +39,7 @@ window.LEARN = {
     34:{h:346,s:70,n:"Santa Fe and Entre Ríos",all:"Santa Fe, Entre Ríos",ways:[["341 342 343 344 345", "From Rosario up to Santa Fe, then a simple U that ends at 345.", "341 266,260; 342 ~264,246 263,231; 343 ~274,231 282,240; 344 ~287,256 299,263; 345 ~312,241 309,212"], ["346 347 348 349", "Up the left side. 346 is also between Rosario and Santa Fe, 348 near Buenos Aires.", "346 239,273 +258,243 +~259,250; 347 248,254; 348 ~253,238 278,171; 349 253,155 261,213"], ["340", "Small spots next to Rosario and around Santa Fe."]]},
     35:{h:200,s:74,n:"Córdoba",all:"Córdoba",ways:[["351 352 353 354", "A spiral from the capital: top, right, left.", "351 199,223; 352 193,190; 353 ~224,214 222,248; 354 ~200,258 177,228"], ["356 357 358", "From the top right down to the bottom.", "356 234,208; 357 212,219 198,244; 358 192,271"]]},
     36:{h:46,s:84,n:"Chaco cities"},
-    37:{h:288,s:52,n:"North-east",all:"Corrientes, Misiones, Formosa",part:"Chaco",ways:[["370 371 372 373", "The left side, an S: [Formosa], then [Chaco].", "370 309,102; 371 278,78 ~252,64 ~264,88; 372 290,111 286,137; 373 261,137"], ["374 375 376 377 378 379", "The right side, a snake: from both parts of 374 through [Misiones], then down and up in [Corrientes].", "374 401,103 +383,120; 375 390,130; 376 359,137; 377 327,178; 378 319,151; 379 312,135"]]},
+    37:{h:288,s:52,n:"North-east",all:"Corrientes, Misiones, Formosa",part:"Chaco",ways:[["370 371 372 373", "The left side, an S: [Formosa], then [Chaco].", "370 309,102; 371 278,78 ~252,64 ~264,88; 372 290,111 286,137; 373 261,137"], ["374 375 376 377 378 379", "The right side, a snake: from both parts of 374 through [Misiones], then down and up in [Corrientes].", "374 401,103 +383,120; 375 390,130; 376 366,136; 377 327,178; 378 319,151; 379 312,135"]]},
     38:{h:150,s:48,n:"North-west",all:"Jujuy, Salta, Tucumán, Santiago del Estero, Catamarca, La Rioja",ways:[["380", "The city of La Rioja."], ["381", "The city of San Miguel de Tucumán."], ["382 383", "Around 380, then up through [Catamarca].", "382 152,209 111,166; 383 136,120"], ["384 385 386 387 388", "Zigzag up, from [Santiago del Estero] to [Jujuy].", "384 230,112; 385 228,177 207,135; 386 202,108 151,89; 387 207,79; 388 160,35"], ["389", "Small spots around [Tucumán]."]]}
   },
   lesson:[ // the slides of "Teach me", see learn/lesson.js
@@ -51,7 +51,8 @@ window.LEARN = {
     {t:"Two digits: the north", html:"The highest numbers are at the top.", keys:["38", "37", "36"], rows:["North-west: [Tucumán], [Salta], [Jujuy]", "North-east: [Formosa], [Corrientes], [Misiones]", "Two small spots inside 37: Resistencia, Sáenz Peña"]},
     {t:"All 13 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:2},
     {t:"On the map in the game", html:"The game shows no codes, only cities, provinces and roads. So tie each area to a city, then try it with the areas hidden.", road:[["22", "Mar del Plata"], ["26", "Mendoza"], ["29", "Bahía Blanca"], ["34", "Rosario"], ["35", "Córdoba"], ["38", "Salta"]], play:["two digits are enough now to find the area of a phone number", "the third digit gets you even closer"]},
-    {t:"The third digit: closer", html:"It splits each area again. The shade shows the digit: 1 is darkest, 9 and 0 are lightest. Many areas follow a pattern. Pick one:", zones:["22", "26", "29", "33", "34", "35", "37", "38"]},
+    {t:"Three digits: how it works", html:"The third digit cuts each area into smaller ones, 82 in all. You learn them one area at a time. On the map: 37, the north-east.", about:"37", rows:[["Shade", "It shows the third digit: 1 is darkest, then it gets lighter up to 9 and 0."], ["Line", "Numbers in a row are often neighbours. Follow the line from yellow to red. Where it is grey, it crosses other codes."], ["Point", "Point at a number, here or on the map, to see its area."], ["Two rounds", "First in order along the line, then mixed. A ✓ marks an area you got all right."]]},
+    {t:"The third digit: closer", zones:["22", "26", "29", "33", "34", "35", "37", "38"]},
     {t:"All 82 together", html:"Now 3 digits across the whole country, in short rounds. Zoom in where the areas are small. A missed one comes back.", all:3},
     {t:"The fourth digit: the town", html:"Follow the number from the pink sign, 3725 588009. Each digit zooms in further.", trail:[["3", "The north"], ["37", "The north-east"], ["372", "Eastern Chaco"], ["3725", "General José de San Martín and the towns around it. No need to learn these by heart, three digits get you close."]]},
     {t:"You know the system", html:"Now make it stick. A few short rounds beat one long one.", steps:["Play the 2-digit quiz until you get a perfect round.", 'Move on to 3 digits, one area at a time: "Quiz me" lets you choose.', "Then use it in the game."], end:1}
@@ -86,7 +87,7 @@ window.LEARN = {
   },
   // 3-digit panel: one short hint about this code only. `k` in families explains the whole family
   hints:{
-    220:"Right next to the capital, Buenos Aires.", 221:"First going down the coast.", 222:"Going down the coast: after 221.", 223:"Out of line: on the coast between 225 and 226.", 224:"Going down the coast: after 222.", 225:"Going down the coast: after 224.", 226:"The last going down the coast.", 227:"Mostly inland.", 228:"Mostly inland.", 229:"Mostly inland, but it reaches the coast at Miramar.",
+    220:"Right next to the capital, Buenos Aires.", 221:"First going down the coast.", 222:"Going down the coast: after 221.", 223:"Out of line: on the coast between 225 and 226.", 224:"Going down the coast: after 222.", 225:"Going down the coast: after 224.", 226:"The last going down the coast.", 227:"Small spots inland, one right next to Buenos Aires.", 228:"Mostly inland.", 229:"Mostly inland, but it reaches the coast at Miramar.",
     260:"260 to 263 are all [Mendoza].", 261:"260 to 263 are all [Mendoza].", 262:"260 to 263 are all [Mendoza].", 263:"260 to 263 are all [Mendoza].", 264:"The only code of [San Juan].", 265:"265 and 266 are [San Luis].", 266:"265 and 266 are [San Luis].",
     290:"The last one in the south, down to Ushuaia.", 291:"The start: from here 291 to 294 run west to Bariloche.", 292:"Going west from Bahía Blanca: after 291.", 293:"Going west from Bahía Blanca: after 292.", 294:"The west end of the run from Bahía Blanca.", 295:"The north, around Santa Rosa.", 296:"Going south the numbers fall: after 297.", 297:"Going south the numbers fall: this is the first.", 298:"In the north, going west: after 295.", 299:"In the north, going west: after 298.",
     332:"The first going inland from the Paraná river.", 336:"Going inland from the Paraná river: after 332.", 338:"The furthest inland.",
@@ -98,7 +99,7 @@ window.LEARN = {
   // for the references in the hints, see learn/refs.js
   places:{"Selva":[239.1, 185.8], "Barrancas":[81.7, 354.7], "Puerto Madryn":[179.2, 509.8], "Laferrere":[308.2, 303.6], "González Catán":[307.1, 304.2]},
   regions:{"Patagonia":["Neuquén", "Río Negro", "Chubut", "Santa Cruz", "Tierra del Fuego"]},
-  short:{"San Miguel de Tucumán":"Tucumán", "San Salvador de Jujuy":"Jujuy", "Presidencia Roque Sáenz Peña":"Sáenz Peña", "San Carlos de Bariloche":"Bariloche"}, // where the full name does not fit
+  short:{"San Miguel de Tucumán":"Tucumán", "San Salvador de Jujuy":"Jujuy", "Presidencia Roque Sáenz Peña":"Sáenz Peña", "San Carlos de Bariloche":"Bariloche", "Carlos Spegazzini":"Spegazzini"}, // where the full name does not fit
   marks:{"11": ["Buenos Aires"], "22": ["Mar del Plata", "La Plata", "Olavarría"], "23": ["Junín", "General Pico", "Trenque Lauquen"], "24": ["Tandil", "Pergamino"], "26": ["Mendoza", "San Juan", "San Luis"], "28": ["Trelew"], "29": ["Bahía Blanca", "Comodoro Rivadavia", "Ushuaia", "Neuquén", "San Carlos de Bariloche", "Santa Rosa"], "33": ["San Nicolás", "Laboulaye", "General Villegas"], "34": ["Rosario", "Santa Fe", "Concordia", "Venado Tuerto"], "35": ["Córdoba", "Río Cuarto"], "36": ["Resistencia", "Presidencia Roque Sáenz Peña"], "37": ["Posadas", "Corrientes", "Formosa"], "38": ["Salta", "San Miguel de Tucumán", "San Salvador de Jujuy", "Santiago del Estero", "La Rioja"]}, // cities to remember per 2-digit area, most important first: lesson and map show them
   anchors:["Buenos Aires", "Mar del Plata", "Mendoza", "Trelew", "Bahía Blanca", "Comodoro Rivadavia", "Rosario", "Córdoba", "Resistencia", "Posadas", "Salta"], // the few cities on the 2-digit road map
   near:[["Chile", 44, 395], ["Bolivia", 235, -45], ["Paraguay", 368, 22], ["Brazil", 548, 63], ["Uruguay", 412, 272]], // neighbour countries and where their names go
@@ -109,12 +110,12 @@ window.LEARN = {
   links:[
     ["https://www.plonkit.net/argentina", "Plonk It guide: Argentina", "All other clues for the country."]
   ],
-  about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 2,900 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
+  about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 4,000 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=13"></script><script src="learn/history.js?v=2"></script>
-<script src="learn/map-quiz.js?v=43"></script>
-<script src="learn/refs.js?v=3"></script>
-<script src="learn/lesson.js?v=20"></script>
+<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=14"></script><script src="learn/history.js?v=2"></script>
+<script src="learn/map-quiz.js?v=44"></script>
+<script src="learn/refs.js?v=4"></script>
+<script src="learn/lesson.js?v=21"></script>
 </body>
 </html>

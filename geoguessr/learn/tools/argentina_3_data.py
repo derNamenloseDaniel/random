@@ -43,6 +43,7 @@ for c in I["head"]:
     a = list(spot(c, a))
     if c == "2933": a = [-61.933, -37.055]
     if c == "11": a = [-58.42, -34.61]
+    if c == "3327": a = [-58.692, -34.400]   # between López Camelo and Benavídez
     if c == "3543": a = [-64.26, -31.34]
     x, y = P(*a); towns[c] = [nice(c), x, y, round(I["blocks"].get(c, 0) / 1000)]
 short = lambda n: "Tierra del Fuego" if n.startswith("Tierra") else "City of Buenos Aires" if n.startswith("Ciudad") else n
@@ -74,8 +75,13 @@ polys = lambda g: [q for q in (g.geoms if hasattr(g, "geoms") else [g]) if q.geo
 flat = lambda ps: "".join("M" + "L".join(f1(x) + "," + f1(y) for x, y in list(r.coords)[:-1]) + "Z" for q in ps for r in [q.exterior, *q.interiors])
 out, r4 = {ft["properties"]["p"]: P.shape(ft["geometry"]) for ft in W("s3.json")["features"]}, {}
 for ft in W("s4.json")["features"]: r4.setdefault(ft["properties"]["p"], {})[ft["properties"]["c"]] = P.shape(ft["geometry"])
+from shapely.geometry import Point
+exact = {ft["properties"]["c"]: P.shape(ft["geometry"]).buffer(0) for ft in W("r4.geojson")["features"]}
 for q, A in list(r4.items()):
     A = {c: g.intersection(out[q]) for c, g in A.items()}
+    for c in list(A):   # a small area whose town ended up outside: simplifying took too much, the exact shape is used
+        if A[c].contains(Point(towns[c][1:3])) or not exact[c].contains(Point(towns[c][1:3])): continue
+        g = exact[c].simplify(.12).intersection(out[q]); A = {o: (g if o == c else h.difference(g)) for o, h in A.items()}; print("exact shape for", c, towns[c][0])
     for x in polys(out[q].difference(unary_union(list(A.values())))):
         c = min(A, key=lambda c: A[c].distance(x)); A[c] = unary_union([A[c], x.buffer(.02)]).intersection(out[q])
     L = []
@@ -84,6 +90,17 @@ for q, A in list(r4.items()):
         if ps: m = polylabel(ps[0], .3); L.append([c, flat(ps), [round(m.x, 1), round(m.y, 1), round(ps[0].exterior.distance(m), 1)]])
     if len(L) > 1: r4[q] = L
     else: del r4[q]
+# every part that holds a town gets its own number, however small (227 has one right next to Buenos Aires)
+import re
+from shapely.geometry import Point, Polygon
+for k, R in r3.items():
+    land3 = out[k].buffer(-.02)
+    for s in R["d"].split("M"):
+        n = [float(v) for v in re.findall(r"-?\d+\.?\d*", s)]
+        if len(n) < 6: continue
+        q = Polygon(list(zip(n[::2], n[1::2]))).buffer(0); q = max(getattr(q, "geoms", [q]), key=lambda g: g.area)
+        if not land3.intersects(q.buffer(-.1)) or land3.intersection(q).area < q.area * .5 or any(q.contains(Point(l[:2])) for l in R["l"]) or not (q.area > 7 and k != "290" or any(c[:3] == k and q.contains(Point(v[1:3])) for c, v in towns.items())): continue   # 290: an island nobody lives on
+        m = polylabel(q, .05); R["l"].append([round(m.x, 1), round(m.y, 1), round(q.exterior.distance(m), 1)])
 print("regions with 4-digit areas:", len(r4), sum(map(len, r4.values())))
 b = [max(r["b"][2] for r in r2.values()), max(r["b"][3] for r in r2.values())]
 write_js(os.path.join(OUT, "data", "argentina-phone.js"), "window.LEARN_DATA", dict(r2=r2, r3=r3, r4=r4, prov=P.lines(W("sprov.json")), towns=towns, fit=[0, 0, *b], thumb=P.box(-60.0, -33.85, -57.35, -35.55)))

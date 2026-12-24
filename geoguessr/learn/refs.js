@@ -42,7 +42,7 @@ if (GEO) {
   function resolve(e) {
     const [type, a, b, n] = e.dataset.ref.split("|");
     if (type === "c") return {type, x:+a, y:+b, same:[n, C.short?.[n], e.textContent], label:e.textContent, box:[+a, +b, +a, +b]};
-    if (type === "k") { const ks = a.split(","), ds = ks.map(codePath); return {type, areas:ks.map((k, i) => [ds[i], tint(k)]), box:ds.map(box).reduce((p, q) => [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]), same:ks, tags:ks.flatMap(k => { const l = (D.r2[k] || D.r3[k])?.l || [D.r4[k.slice(0, 3)].find(r => r[0] === k)[2]]; const v = ks.length === 1 && VIA[k]?.filter(q => q[2]) || []; return (v.length > 1 ? v : l.filter((q, i) => !i || ks.length === 1 && q[2] > l[0][2] * .4)).map(q => [k, q[0], q[1]]); })}; /* a code in several parts: its number on each */ }
+    if (type === "k") { const ks = a.split(","), ds = ks.map(codePath); return {type, areas:ks.map((k, i) => [ds[i], tint(k)]), box:ds.map(box).reduce((p, q) => [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]), same:ks, tags:ks.flatMap(k => { const l = (D.r2[k] || D.r3[k])?.l || [D.r4[k.slice(0, 3)].find(r => r[0] === k)[2]]; const v = ks.length === 1 && VIA[k]?.filter(q => q[2]) || []; const near = v.map(o => l.reduce((a, q) => Math.hypot(q[0] - o[0], q[1] - o[1]) < Math.hypot(a[0] - o[0], a[1] - o[1]) ? q : a)); return (v.length > 1 ? [...v.map(q => [q[0], q[1], 99]), ...l.filter(q => !near.includes(q))] : l.filter((q, i) => !i || ks.length === 1)).map(q => [k, ...q]); })}; /* a code in several parts: its number on each */ }
     if (type === "p") { const d = AREA[a], q = B.provs.find(p => p[0] === a), c = box(d), at = q && B.area ? [q[1], q[2]] : [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2]; return {type, areas:[[d, null]], box:c, same:[a, a.toUpperCase()], tags:[[a, ...at]]}; }
     const d = type === "r" ? RIVER[a] : ROAD[a]; return {type, line:d, box:box(d), same:type === "w" ? [a] : [], label:type === "w" ? e.textContent : `${a} river`.replace(/River river$/, "River")};
   }
@@ -52,35 +52,38 @@ if (GEO) {
     if (t.line) return nums(t.line).filter(q => q[0] > r[0] + m && q[0] < r[2] - m && q[1] > r[1] + m && q[1] < r[3] - m).length > 2;
     const w = Math.min(t.box[2], r[2]) - Math.max(t.box[0], r[0]), h = Math.min(t.box[3], r[3]) - Math.max(t.box[1], r[1]); return w > 0 && h > 0 && w * h > .4 * Math.min((t.box[2] - t.box[0]) * (t.box[3] - t.box[1]), (r[2] - r[0]) * (r[3] - r[1]));
   }
+  /* one code whose area can be pointed at on the map: the text does exactly what the area itself does, nothing is drawn here */
+  const asArea = t => { const k = t.type === "k" && t.same.length === 1 && t.same[0]; return k && REG[mode][k] && !guide && !isPure() && (lesson ? !lesson.test && lesson.on.includes(k) : !live() && !picking() && !!shown) ? k : null; };
+  const light = (k, v, e) => { if (lesson) { if (v || lesson.hov === k) lesson.point(v ? k : e.closest("[data-row]:hover")?.dataset.row); /* back on its row */ } else cls(k, "hot", v); };
   function point(e) {
-    clearTimeout(back); if (on?.e === e) return; on?.e.classList.remove("on"); on = {e, ...resolve(e)}; e.classList.add("on");
-    const st = $("#stage").classList; st.toggle("spot-area", !!on.areas); st.add("spot");
+    clearTimeout(back); if (on?.e === e) return; if (on) { on.e.classList.remove("on"); if (on.as) light(on.as, false, on.e); } on = {e, ...resolve(e)}; on.as = asArea(on); e.classList.add("on");
+    const st = $("#stage").classList; st.toggle("spot-area", !!on.areas && !on.as); st.toggle("spot", !on.as); st.toggle("aside", !!on.as); if (on.as) light(on.as, true);
     const v0 = goal || V; if (!seen(on, v0)) { // zoom out just far enough to take it in, and return afterwards
       home ||= {...v0}; const r = rect(v0), f = D.fit, t = on.box, m = 42 / v0.s, v = [Math.max(r[0], Math.min(f[0], t[0])), Math.max(r[1], Math.min(f[1], t[1])), Math.min(r[2], Math.max(f[2], t[2])), Math.min(r[3], Math.max(f[3], t[3]))];
       go(fitted([Math.min(v[0], t[0] - m), Math.min(v[1], t[1] - m), Math.max(v[2], t[2] + m), Math.max(v[3], t[3] + m)], v0.s));
-    } else paint();
+    } else if (!lesson || !on.as) paint(); // the lesson has drawn it already
     if (narrow() && !lesson) { // bring the map into view, the text stays on screen
       const b = map.getBoundingClientRect(); const up = Math.min(-b.top, innerHeight - 60 - e.getBoundingClientRect().bottom); if (up > 0) scrollBy({top:-up, behavior:calm.matches ? "auto" : "smooth"}); }
   }
   function leave(now) {
-    if (!on) return; on.e.classList.remove("on"); on = null; $("#stage").classList.remove("spot", "spot-area"); paint();
+    if (!on) return; const {as:k, e} = on; e.classList.remove("on"); on = null; if (k) light(k, false, e); $("#stage").classList.remove("spot", "spot-area", "aside"); paint();
     clearTimeout(back); if (home) back = setTimeout(() => { const h = home; home = null; if (h) go(h); }, now ? 0 : 160);
   }
   const at = e => e.target.closest?.(".ref");
-  document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const r = at(e); if (r) point(r); else leave(); });
-  document.addEventListener("click", e => { const r = at(e); if (e.pointerType !== "touch") return; if (r && on?.e !== r) point(r); else leave(); });
+  document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const r = at(e); if (r) point(r); else leave(); }, true); // before the map hears of it: first the old place goes, then the new one comes
+  document.addEventListener("click", e => { const r = at(e); if (e.pointerType !== "touch") return; if (r && on?.e !== r) point(r); else leave(); }, true);
   document.addEventListener("pointerleave", () => leave());
 
   const inside = (x, y, t, f, s) => { const r = rect(), w = (t.length * f * .32 + 8) / s, h = f / s; return [Math.max(r[0] + w, Math.min(r[2] - w, x)), Math.max(r[1] + h, Math.min(r[3] - h, y)) + f * .35 / s]; }; // the middle of a name, never cut off at the edge
   function drawSpot(p, s) {
-    if (p !== panes[0]) return; if (on && !on.e.isConnected) { on = home = null; $("#stage").classList.remove("spot", "spot-area"); } // the text is gone: the map has moved on as well
-    if (!on) return; const g = p.gT, put = (x, y, t, f, a = "middle") => { const e = el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g); e.textContent = t; };
+    if (p !== panes[0]) return; if (on && !on.e.isConnected) { if (on.as) cls(on.as, "hot", false); on = home = null; $("#stage").classList.remove("spot", "spot-area", "aside"); } // the text is gone: the map has moved on as well
+    if (!on || on.as) return; const g = p.gT, put = (x, y, t, f, a = "middle") => { const e = el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g); e.textContent = t; };
     for (const e of view.querySelectorAll("text")) if (on.same.includes(e.textContent) || (on.type === "p" && on.same[1].split(" ").includes(e.textContent) && e.classList.contains("b-big"))) e.style.visibility = "hidden"; // written once, bigger
     if (on.type === "k") for (const e of view.querySelectorAll(".lab.four")) e.classList.toggle("own", on.same.includes(e.textContent.slice(0, 3))); // its 4-digit codes stay readable
     if (on.areas) {
       for (const [d, c] of on.areas) { const e = el("path", {d, class:"sp-a" + (c ? "" : " whole")}, p.gB); if (c) e.style.fill = c; }
       for (const c of ["back", ""]) for (const [d] of on.areas) el("path", {d, class:"sp-l " + c}, p.gB);
-      const f = on.type === "p" ? 17 : on.tags.length > 1 ? 15 : 20; for (const [t, x, y] of on.tags) put(...inside(x, y, t, f, s), t, f);
+      const f = on.type === "p" ? 17 : on.tags.length > 1 ? 15 : 20; for (const [t, x, y, r] of on.tags) { const small = on.tags.length > 1 && on.same.length === 1 && r * s < 13; put(...inside(x, small ? y + (r + 12 / s) : y, t, small ? 14 : f, s), t, small ? 14 : f); } /* a tiny part: below it, not on top */
     } else if (on.line) {
       for (const c of ["back", ""]) el("path", {d:on.line, class:"sp-l " + c}, g);
       const r = rect(), m = 50 / s, v = nums(on.line).filter(q => q[0] > r[0] + m && q[0] < r[2] - m && q[1] > r[1] + m && q[1] < r[3] - m), q = v[v.length >> 1]; if (q) put(...inside(q[0], q[1] - 17 / s, on.label, 15, s), on.label, 15);
@@ -92,5 +95,5 @@ if (GEO) {
   }
   const codeAt = (x, y) => Object.keys(D.r2).find(k => hit.isPointInPath(new Path2D(D.r2[k].d), x, y));
   const again = () => { const e = on?.e; if (e?.isConnected) { on = null; point(e); } }; // the map got a new size: keep the place in view
-  Object.assign(refs, {link, moved, again, towns, codeAt, draw:drawSpot, prov:n => AREA[n] ? tag("p", n, esc(n)) : esc(n), river:n => RIVER[n] ? tag("r", n, esc(n)) : esc(n), town:(n, x, y) => tag("c", `${x}|${y}|${n}`, esc(n))});
+  Object.assign(refs, {code:() => on?.as || null, inside, link, moved, again, towns, codeAt, draw:drawSpot, prov:n => AREA[n] ? tag("p", n, esc(n)) : esc(n), river:n => RIVER[n] ? tag("r", n, esc(n)) : esc(n), town:(n, x, y) => tag("c", `${x}|${y}|${n}`, esc(n))});
 }

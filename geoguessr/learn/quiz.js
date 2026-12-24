@@ -41,12 +41,13 @@ document.body.innerHTML = `
     <section id="do">${playBtn}${window.linksHTML?.(C.links) || ""}</section>
     <section id="more">${window.relatedHTML?.(C.key) || ""}
       ${C.intro ? `<details name="more" id="read"><summary>${esc(C.introTitle || "Good to know")}</summary>${C.intro}</details>` : ""}
-      <details name="more" id="opts"${C.openOptions ? " open" : ""}><summary><span>Map and quiz options</span></summary>
+      <details name="more" id="opts"${C.openOptions ? " open" : ""}><summary><span>Map options</span></summary>
         <label class="ck" id="barerow"><input type="checkbox" id="bare"> Focus mode: map only</label>
         ${C.altStyle ? `<label class="ck" id="altrow"><input type="checkbox" id="alt"> Highlight ${C.stateWord || "state"} borders</label>` : ""}
         <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
         <label class="ck" id="extrarow" hidden><input type="checkbox" id="oExtra"> <span></span></label>
-        <label class="ck" id="markrow"><input type="checkbox" id="oMark"> Mark the code in yellow</label>
+        <label class="ck" id="bigrow" hidden><input type="checkbox" id="oBig"> Show only big cities</label></details>
+      <details id="qopts"><summary><span>Quiz options</span></summary>
         <label class="ck" id="photorow" hidden><input type="checkbox" id="oPhotos"> <span></span></label>
         <label class="ck" id="namesrow" hidden><input type="checkbox" id="oNames"> <span></span></label>
         <label class="ck" id="cityrow" hidden><input type="checkbox" id="oCities"> Show big cities</label>
@@ -68,7 +69,7 @@ const ofGroup = g => all().filter(f => itemOf(f).g === g), units = () => cur ===
 /* ---- saved state: the same as in the other maps ---- */
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const store = {get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id + "." + k, v)};
-const url = new URLSearchParams(location.search), LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {}), opt = Object.assign({mark:true, keep:true, names:false, photos:true, cities:true, states:true}, savedOptions(store.get("opt", {})));
+const url = new URLSearchParams(location.search), LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {}), opt = Object.assign({keep:true, big:false, names:false, photos:true, cities:true, states:true}, savedOptions(store.get("opt", {})));
 const DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until an item is due again, by level
 const own = f => type === "find" ? f : type + ":" + f; // every type has its own progress: "n/N1", "name:n/N1"
 const lv = f => LV[own(f)] || 0, due = f => lv(f) > 0 && Date.now() - (SEEN[own(f)] || 0) >= GAP[Math.min(5, lv(f))] * DAY;
@@ -251,12 +252,14 @@ function labelRoads(P, list) { // every road gets one shield before any gets a s
     (own[k] ||= []).push([x, y]); if (isShield()) put(P, "s" + k + "." + i, `<g class="sh">${shield(L.shield, t)}</g>`, x, y, box, h / 60); else put(P, "s" + k + "." + i, textHTML([t], 12.5), x, y, box); break;
   }
 }
-const POP = Object.fromEntries((B.cities || []).map(c => [c[0], c[3]])), dotOf = t => townDot(t, POP[t]); // size by people, a second ring for capitals (towns.js)
+const SMALL = (window.LEARN_GEO?.towns || []).slice().sort((a, b) => b[4] - a[4]); // every other town, [name, x, y, thousands, distance to the next more important place], the loneliest first
+const POP = Object.fromEntries([...SMALL, ...B.cities || []].map(c => [c[0], c[3]])), dotOf = t => townDot(t, POP[t]); // size by people, a second ring for capitals (towns.js)
 const cityBox = (x, y, t, f, [dx, dy, a], o = 5) => { const w = wide(t, f, 600), l = x + dx - (a === "end" ? w : a === "middle" ? w / 2 : 0); return [Math.min(l, x - o), Math.min(y + dy - f * .8, y - o), Math.max(l + w, x + o), Math.max(y + dy + f * .3, y + o)]; };
 const SIDES = [[8, 4, "start"], [-8, 4, "end"], [0, 18, "middle"], [0, -10, "middle"], [8, 16, "start"], [-8, 16, "end"], [8, -8, "start"], [-8, -8, "end"]];
 function cityAt(P, x, y, t, list, f = 12) { const d = dotOf(t), o = Math.max(0, d.out - 3.2); for (const [u, v, a] of SIDES) { const q = [u + Math.sign(u) * o, v + (u ? 0 : Math.sign(v) * o), a], b = cityBox(x, y, t, f, q, Math.max(5, d.out + 1)); if (free(P, b, list)) return {html:`${d.cap ? `<circle class="cap" r="${d.out}"/>` : ""}<circle class="dot${d.cap ? " in" : ""}" r="${d.r}"/><text class="town" x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="${f}">${esc(t)}</text>`, box:b}; } return null; }
 const CITIES = (B.cities || []).slice().sort((a, b) => (b[3] || 0) - (a[3] || 0));
 const tells = t => L.ask === "name" && KS.some(k => ` ${fold(t)} `.includes(` ${fold(I[k].n)} `)); // this name would give an answer away
+const AT = Object.fromEntries([...SMALL.slice().reverse(), ...CITIES.slice().reverse()].map(c => [c[0], c])), placesIn = k => I[k].n.split(", ").map(t => AT[t] || (I[k].city?.[0] === t ? I[k].city : null)).filter(Boolean); // the towns an area is named after
 const withCities = () => CITIES.length > 0 && type !== "towns" && !onRoad(), withStates = () => !!B.states && L.ask === "number" && !onRoad(); // quiz options that fit this layer
 function stateNames(P) { // full name, the short one where it is tight. Cities stay where they are, the names move aside
   const {x:X, y:Y, s} = P.t, f = narrow() ? 10 : 11.5; for (const [n, x, y, r, a] of B.states) { const px = r * s; if (px < 5) continue;
@@ -271,20 +274,23 @@ function roadNumbers(P) { // one number per road, the long roads first
 function layout(P) { // everything that stays while the mouse moves. Order = importance
   const q = asking(), {x:X, y:Y, s} = P.t, z = P.z = zoomed(), here = (x, y) => x > 0 && y > 0 && x < P.w && y < P.h;
   const list = P === lens ? ORD.filter(k => k !== P.k || q) : ORD, open = lesson ? list.filter(k => lesson.labels.has(k)) : !q ? list : list.filter(k => opt.keep && Q.solved.has(full(k)) || Q.flash === k || Q.reveal && (Q.right.includes(k) || Q.wrong === k)); P.used = new Set(); P.boxes = []; P.beside = [];
+  const small = gap => { if (!opt.big) for (const [t, x, y, w, r] of SMALL) { if (r * s < gap) break; if (!tells(t)) add(t, x, y, gap * .75, w > 20 ? 12 : 11); } }; // written as soon as the next more important place is far enough away: villages in empty regions, only the main towns in busy ones
   const map2 = onRoad() && P === main; if (map2 && blind && !q && !picking()) open.length = 0; view.classList.toggle("wide", V.s / fitted().s < 1.7);
-  const seen = [], add = (t, x, y) => { const a = x * s + X, b = y * s + Y; if (!here(a, b) || seen.some(c => c[0] === t || Math.hypot(c[1] - a, c[2] - b) < 84)) return; const c = cityAt(P, a, b, t); if (c) { seen.push([t, a, b]); put(P, "c" + t, c.html, a, b, c.box); } };
+  const seen = [], add = (t, x, y, gap = 84, f = 12) => { const a = x * s + X, b = y * s + Y; if (!here(a, b) || seen.some(c => c[0] === t || Math.hypot(c[1] - a, c[2] - b) < gap)) return; const c = cityAt(P, a, b, t, undefined, f); if (c) { seen.push([t, a, b]); put(P, "c" + t, c.html, a, b, c.box); } };
   if (roads && P === main && !q && !bare && !filt) for (const [t, x, y] of CITIES.slice(0, narrow() ? 14 : 22)) if (seen.length < (narrow() ? 5 : 9)) add(t, x, y); // roads need places: the biggest cities come before the shields
   const towns = q && !lesson && Q.type === "towns" ? stops(Q.key) : []; if (towns.length && Q.reveal && P === main) { // the towns of the question, after the answer: they come before the shield, a short road would hide them
     const w = I[Q.key].b, m = 6 / s + 2, by = (x, y) => x > w[0] - m && x < w[2] + m && y > w[1] - m && y < w[3] + m, plain = towns.map(t => t.split(",")[0]); // "Portland, OR": the one at this road
     for (const [t, x, y] of CITIES) if (towns.includes(t) || plain.includes(t) && by(x, y)) { const a = x * s + X, b = y * s + Y, c = here(a, b) && cityAt(P, a, b, t); if (c) put(P, "c" + t, c.html, a, b, c.box); }
   }
+  const said = q && !bare && P === main && !roads && L.ask === "number" && (lesson ? null : Q.reveal ? Q.key : Q.told); if (said && I[said]) for (const [t, x, y] of placesIn(said)) { // the towns the solution names are on the map, before everything else
+    const a = x * s + X, b = y * s + Y, c = here(a, b) && (cityAt(P, a, b, t, undefined, 13) || cityAt(P, a, b, t, [], 13)); if (c) { seen.push([t, a, b]); put(P, "c" + t, c.html.replace('class="town"', 'class="town told"').replace(/class="dot/, 'class="told dot'), a, b, c.box); } }
   if (lesson && P === main) for (const n of lesson.names) { const x = n.at[0] * s + X, y = n.at[1] * s + Y; for (const f of narrow() ? [12.5, 11] : [15, 13, 11.5]) for (const w of inTwo(n.n)) for (const d of [0, -1, 1]) { const m = Math.max(...w.map(t => wide(t, f))) / 2 + 3, h = w.length * f * .56 + 1, c = y + d * f * 1.6, b = [x - m, c - h, x + m, c + h]; if (!P.used.has("z" + n.id) && free(P, b)) put(P, "z" + n.id, textHTML(w, f, "lab on"), x, c, b); } } // names of whole parts
   if (filt && !q) labelFilter(P); else for (const off of only() && !q ? [false, true] : [false]) { const ks = only() && !q ? open.filter(k => faint(k) === off) : open; P.faint = off; if (roads) labelRoads(P, ks); else for (const k of ks) labelItem(P, k); if ((sel || lesson) && !picking() && !q && !off && !roads && L.show === "image" && P === main) labelBeside(P, ks); } P.faint = false; // the chosen ones of the map filter come first
   if (map2) { // the names of a real map: big cities first, more of them when zoomed in
-    for (const [t, x, y] of CITIES.slice(0, (narrow() ? 14 : 26) * Math.max(1, z) ** 1.8 | 0)) add(t, x, y); if (B.states) stateNames(P); if (z > 1.6) roadNumbers(P);
+    for (const [t, x, y] of CITIES.slice(0, (narrow() ? 14 : 26) * Math.max(1, z) ** 1.8 | 0)) add(t, x, y); if (B.states) stateNames(P); small(narrow() ? 50 : 54); if (z > 1.6) roadNumbers(P);
   } else if (q && !lesson && !bare && P === main) { // quiz options: something to go by, not in focus mode
-    if (opt.cities && withCities()) for (const [t, x, y] of CITIES.slice(0, (narrow() ? 14 : 30) * Math.max(1, z) ** 1.8 | 0)) if (!tells(t)) add(t, x, y); if (opt.cities && withCities() && z > 1.4) for (const k of ORD) { const c = I[k].city; if (c && seen.length < 8 && !tells(c[0])) add(...c); } // zoomed in: main cities where no big one is
-    if (opt.states && withStates()) stateNames(P);
+    const wants = (SMALL.length > 0 || opt.cities) && withCities(); if (wants) for (const [t, x, y] of CITIES.slice(0, (narrow() ? 14 : 30) * Math.max(1, z) ** 1.8 | 0)) if (!tells(t)) add(t, x, y); if (wants && z > 1.4) for (const k of ORD) { const c = I[k].city; if (c && seen.length < 8 && !tells(c[0])) add(...c); } // zoomed in: main cities where no big one is
+    if (opt.states && withStates()) stateNames(P); if (wants) small(96);
   }
   if (q && opt.names && L.ask === "image") for (const k of ORD) if (P === main || !open.includes(k)) nameItem(P, k);
   if (olds && !q && !bare) for (const [k, v] of Object.entries(D.layers[L.extra.layer].items)) { const [x, y, r] = v.l[0], px = r * s, w = wide(v.n, 10.5, 600), a = x * s + X, b = y * s + Y; if (v.skip || px < 9 || w / 2 > px * 1.5) continue; for (const d of [0, .55, -.55]) { const c = b + d * px, box = [a - w / 2 - 2, c - 6, a + w / 2 + 2, c + 6]; if (free(P, box)) { put(P, "o" + k, textHTML([v.n], 10.5, "lab was"), a, c, box); break; } } }
@@ -704,7 +710,7 @@ function ask(done) {
   $("#num").classList.remove("both"); $("#num").innerHTML = question(Q.key, turned); $("#msg").className = ""; $("#msg").innerHTML = done ? `<span class="yes">✓ ${done}</span>${turned ? `<br>The map shows the <b>${esc(cur === mode ? `${L.unit[1]} ${L.extra.own}` : L.extra.unit[1])}</b> now.` : ""}` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame();
 }
 function goOn(k) { // right: the next question is there at once, the place stays green for a moment
-  const note = sameNote(k); Q.at = performance.now(); Q.flash = k; ask(`<b>${esc(label(k))}</b>${note ? `. <span class="small soft">${note}</span>` : ""}`); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700);
+  const note = sameNote(k); Q.at = performance.now(); Q.flash = Q.told = k; ask(`<b>${esc(label(k))}</b>${note ? `. <span class="small soft">${note}</span>` : ""}`); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700);
 }
 function score() { $("#score").textContent = `${Q.solved.size} / ${Q.keys.length}${Q.streak > 2 ? ` · ${Q.streak} in a row` : ""}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
 function hint() { if (!live() || Q.reveal || !Q.hints.length) return; Q.hinted = true; const h = Q.hints.shift(); if (h.g) Q.narrow = h.g; $("#msg").className = ""; $("#msg").innerHTML = "Hint: " + h.t; $("#hint").disabled = !Q.hints.length; restyle(); frame(); }
@@ -773,7 +779,7 @@ const tall = () => document.body.style.setProperty("--tall", ((VIEW[3] - VIEW[1]
 let wanted = url.get("type") || store.get("type", "find"); // the type that was picked last. A layer without it uses its first one
 function setLayer(m) {
   if (m === mode) return; const on = live(), row = Q?.row; if (Q) stop(); mode = m; store.set("mode", m); least = null; L = C.layers.find(l => l.id === m); VIEW = D.layers[m].fit || D.fit; tall(); withExtra = !!L.extra && store.get("extra." + m, false); shown = pinned = null; type = wanted; showTypes(); use(m); choosable();
-  $$("[data-layer]").forEach(b => b.setAttribute("aria-pressed", b.dataset.layer === m)); $("#ph").textContent = Cap(L.unit[1]); $("#cnote").textContent = `${Cap(an(L.unit[0]))} counts as learned after 3 correct answers.${typesOf(L).length > 1 ? " Each type of quiz has its own progress." : ""}`; $("#markrow").hidden = L.ask !== "number"; $("#namesrow").hidden = L.ask !== "image"; helpers(); { const a = idsOf(m).map(keyOf), n = a.filter(k => window.LEARN_PHOTOS?.[m]?.[k]).length; $("#photorow").hidden = !n; $("#photorow span").textContent = `Ask with real photos${n < a.length ? ` (${n} of ${a.length} ${L.unit[1]} have one)` : ""}`; } $("#namesrow span").textContent = `Show ${L.unit[0]} names on the map`; $("#extrarow").hidden = !L.extra; if (L.extra) { $("#extrarow span").textContent = L.extra.option; $("#oExtra").checked = withExtra; }
+  $$("[data-layer]").forEach(b => b.setAttribute("aria-pressed", b.dataset.layer === m)); $("#ph").textContent = Cap(L.unit[1]); $("#cnote").textContent = `${Cap(an(L.unit[0]))} counts as learned after 3 correct answers.${typesOf(L).length > 1 ? " Each type of quiz has its own progress." : ""}`; $("#namesrow").hidden = L.ask !== "image"; helpers(); { const a = idsOf(m).map(keyOf), n = a.filter(k => window.LEARN_PHOTOS?.[m]?.[k]).length; $("#photorow").hidden = !n; $("#photorow span").textContent = `Ask with real photos${n < a.length ? ` (${n} of ${a.length} ${L.unit[1]} have one)` : ""}`; } $("#namesrow span").textContent = `Show ${L.unit[0]} names on the map`; $("#extrarow").hidden = !L.extra; if (L.extra) { $("#extrarow span").textContent = L.extra.option; $("#oExtra").checked = withExtra; }
   $("#barerow").title = `Only the ${L.unit[1]} and their labels (F)`; $("#tip").textContent = matchMedia("(hover:hover)").matches ? `Point at ${an(L.unit[0])} to see more. Click to keep it open.` : `Tap ${an(L.unit[0])} to see more.`;
   loadPictures(); scale(); fillSets(); show(null); progress(); if (on) begin(undefined, row); picker?.refresh();
 }
@@ -781,7 +787,7 @@ $$("[data-layer]").forEach(b => b.onclick = () => { if (!live()) clearFind(); se
 function showTypes() { // the choice is only there if the layer has more than one type
   const t = typesOf(L); if (!t.includes(type)) type = t[0] || "find"; helpers();
 }
-function helpers() { $("#cityrow").hidden = !withCities(); $("#staterow").hidden = !withStates(); document.body.classList.toggle("states", opt.states && withStates()); } // the options that show names
+function helpers() { $("#cityrow").hidden = !withCities() || SMALL.length > 0; $("#bigrow").hidden = !SMALL.length; $("#staterow").hidden = !withStates(); document.body.classList.toggle("states", opt.states && withStates()); } // the options that show names
 function setType(t) { if (t === type || !typesOf(L).includes(t)) return; const set = setId; if (Q) stop(); type = wanted = t; store.set("type", t); least = null; showTypes(); fillSets(set); progress(); }
 $("#oExtra").onchange = e => { withExtra = e.target.checked; store.set("extra." + mode, withExtra); const on = live(), row = Q?.row, set = setId; least = null; fillSets(set); progress(); if (on) begin(undefined, row); else { use(mode); shown = null; pin(null); } };
 function setBare(v, open) { // focus mode: the map alone. The side panel closes with it and can be opened again at the edge of the map
@@ -810,8 +816,7 @@ function scale() { // legend of the shades
   const n = Math.max(...KS.map(k => codeOf(k).length)); $("#scale").hidden = L.shade !== "digit"; $("#scale").innerHTML = `<span>${L.shadeLabel || ["1st", "2nd", "3rd"][n - 1] + " digit"}</span>` + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${byDigit(d).toFixed(1)}%)${byDigit(d) > 57 ? "" : ";color:#fff"}">${d}</i>`).join("");
 }
 dark.addEventListener("change", () => { scale(); restyle(); hl.d = null; lens.key = ""; frame(); });
-document.body.classList.toggle("nomark", !opt.mark);
-for (const [b, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oNames", "names"], ["oPhotos", "photos"], ["oCities", "cities"], ["oStates", "states"]]) { $("#" + b).checked = opt[k]; $("#" + b).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); document.body.classList.toggle("nomark", !opt.mark); helpers(); restyle(); frame(); }; }
+for (const [b, k] of [["oBig", "big"], ["oKeep", "keep"], ["oNames", "names"], ["oPhotos", "photos"], ["oCities", "cities"], ["oStates", "states"]]) { $("#" + b).checked = opt[k]; $("#" + b).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); helpers(); restyle(); frame(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.id === "find" || e.target.tagName === "SELECT") return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k); if (picking() && k !== "r" && k !== "0") { if (k === "enter" && e.target === document.body) $("#pgo").click(); return; }
   if (live() && Q.type === "name" && Q.options[k - 1]) { if (!e.repeat) answer(Q.options[k - 1]); return; }

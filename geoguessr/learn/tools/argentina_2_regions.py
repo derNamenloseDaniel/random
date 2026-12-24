@@ -14,9 +14,15 @@ for code, name, lon, lat, prov in [("2267", "General Juan Madariaga", -57.137, -
         ("2257", "Mar de Ajó", -56.677, -36.723, "BUENOS AIRES"), ("261", "Lavalle", -68.594, -32.721, "MENDOZA"),
         ("3835", "Antofagasta de la Sierra", -67.407, -26.060, "CATAMARCA")]:
     pts.append(dict(code=code, name=name, lon=lon, lat=lat, n=1, prov=prov))
+# towns other listings name (extra_towns.json), and the two of 3327 on the edge of Buenos Aires, which no gazetteer has under these names
+X = json.load(open(os.path.join(D, "extra_towns.json"), encoding="utf-8")) if os.path.exists(os.path.join(D, "extra_towns.json")) else dict(extra=[], confirmed={})
+for code, name, lon, lat, prov in [*X["extra"], ("3327", "Benavídez", -58.692, -34.412, "BUENOS AIRES"), ("3327", "López Camelo", -58.700, -34.390, "BUENOS AIRES"), ("2264", "Nicanor Olivera", -59.203, -38.283, "BUENOS AIRES")]:
+    pts.append(dict(code=code, name=name, lon=lon, lat=lat, n=1, prov=prov))
+pts = [p for p in pts if not (p["code"] == "2264" and p["lat"] > -36)]   # another La Dulce
 pts = [p for p in pts if not (p["code"] == "2257" and p["lon"] < -58)]   # a village of the same name far inland, not the one on the coast
 for p in pts:
     if p["code"] == "2271" and p["name"] == "MONTE": p["lon"], p["lat"] = -58.81, -35.435   # San Miguel del Monte, not the hamlet El Monte
+    if p["code"] == "3758" and p["name"].startswith("SAN CARLOS"): p["lon"], p["lat"] = -55.897, -27.745   # the one near Apóstoles
 pre = lambda c, k: "11" if c == "11" else c[:k]
 K = math.cos(math.radians(37))
 fw = lambda x, y: (x * K * 111.32, y * 110.9)          # km plane
@@ -32,13 +38,20 @@ for f in P["features"]:
 land = unary_union([g.buffer(0.02) for _, g in provs]).buffer(0)
 print("land km2", round(land.area), "provs", len(provs))
 
+sure = lambda p: X["confirmed"].get(f"{p['code']}|{p['lon']:.3f}|{p['lat']:.3f}", -1)   # people living there, -1: only one listing has it
 # one point per place; drop lone outliers (none of the 7 nearest places share the 3-digit prefix)
 heads = {(c, tuple(a)) for c, a in J["anchors"].items()}
 xy = np.array([fw(p["lon"], p["lat"]) for p in pts])
 t = cKDTree(xy); _, nb = t.query(xy, k=8)
 cnt = collections.Counter(p["code"] for p in pts)
 drop = [i for i, p in enumerate(pts) if cnt[p["code"]] > 3 and p["code"] != "11" and sum(pre(pts[j]["code"], 3) == pre(p["code"], 3) for j in nb[i][1:]) == 0
-        and (p["code"], (round(p["lon"], 3), round(p["lat"], 3))) not in heads]
+        and (p["code"], (round(p["lon"], 3), round(p["lat"], 3))) not in heads and sure(p) < 1000 and (p["name"], p["code"]) != ("ALEJANDRA", "3405")]
+# a hamlet far from every other place of its code, among places of other codes: the gazetteer took another village of that name
+trees = {c: cKDTree(np.array([xy[i] for i, p in enumerate(pts) if p["code"] == c])) for c in cnt}
+near = lambda i: min([d for d in np.atleast_1d(trees[pts[i]["code"]].query(xy[i], k=min(6, cnt[pts[i]["code"]]))[0]) if d > .5], default=0)
+lone = [i for i, p in enumerate(pts) if i not in set(drop) and cnt[p["code"]] > 3 and p["code"] != "11" and sure(p) < 1000 and (p["code"], (round(p["lon"], 3), round(p["lat"], 3))) not in heads
+        and p["name"] not in ("ALEJANDRA", "HELVECIA", "CAYASTA") and all(pts[j]["code"] != p["code"] or math.dist(xy[i], xy[j]) < .5 for j in nb[i][1:]) and near(i) > 25 and near(i) > 3 * t.query(xy[i], k=3)[0][2]]
+print("namesakes dropped", len(lone), [(pts[i]["name"], pts[i]["code"], round(near(i))) for i in lone]); drop += lone
 print("outliers dropped", len(drop), [(pts[i]["name"], pts[i]["code"]) for i in drop][:30])
 good = [p for i, p in enumerate(pts) if i not in set(drop)]
 uniq = {}
@@ -55,7 +68,11 @@ def dissolve(k):
     R = {q: unary_union(v).intersection(land) for q, v in grp.items()}
     return R
 def polys(g): return [q for q in (g.geoms if hasattr(g, "geoms") else [g]) if q.geom_type == "Polygon" and q.area > 0]
-HEAD = [(p["code"], Point(*fw(p["lon"], p["lat"]))) for p in site if p["name"] == J["head"].get(p["code"]) or p["code"] in ("2267", "2933", "2257")]
+HEAD = [(p["code"], Point(*fw(p["lon"], p["lat"]))) for p in site if p["name"] == J["head"].get(p["code"]) or p["code"] in ("2267", "2933", "2257", "3327")]
+SURE = [(p["code"], Point(*fw(p["lon"], p["lat"])), sure(p)) for p in site if sure(p) >= 0]
+def real(q, f):
+    """a part of its own: a town of some size, or several towns, and two listings agree"""
+    w = [n for c, h, n in SURE if c.startswith(q) and f.contains(h)]; return max(w, default=0) >= 1000 or len(w) > 2
 def clean(R, frac, amax):
     """hand small detached fragments to the neighbour they share the longest border with, unless the main town of a code lies in them"""
     for _ in range(3):
@@ -65,7 +82,7 @@ def clean(R, frac, amax):
             if len(ps) < 2: continue
             tot = ps[0].area
             for f in ps[1:]:
-                if f.area < frac * tot and f.area < amax and not any(c.startswith(q) and f.contains(h) for c, h in HEAD):
+                if f.area < frac * tot and f.area < amax and not any(c.startswith(q) and f.contains(h) for c, h in HEAD) and not real(q, f):
                     best = max(((R[o].boundary.intersection(f.boundary).length, o) for o in R if o != q and R[o].distance(f) < .01), default=(0, None))
                     if best[0] > .5 and best[0] > .25 * f.length:
                         R[best[1]] = unary_union([R[best[1]], f.buffer(.001)]); R[q] = MultiPolygon([x for x in polys(R[q]) if x is not f and not x.equals(f)]); moved += 1

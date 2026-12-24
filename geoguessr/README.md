@@ -16,7 +16,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/overview.js`, `.css` | The overview. Its buttons: Review (something is due), Continue (the next part that is not all right yet, from `learn/parts.js`), Again (all perfect), Explore (never tried: only opens the map). They open "Choose a quiz", the clock starts with the button there |
 | `learn/history.js`, `.css` | Finished rounds on every map: `learn.sets` (last perfect round, when to ask again: after 1, 3, 7, 16, 35, 90 days), `learn.rounds` (the last 40), the sentence after a round, and the pictures to share (drawn in the browser). No streaks, a break takes nothing away |
 | `learn/parts.js` | Names of the quiz parts for the overview. Made from the pages: `node learn/tools/parts.js` after a group was added or renamed |
-| | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map and quiz options" in the side panel. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
+| | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map options" in the side panel; "Quiz options" shows where a quiz is chosen and while it runs. The digits to look at are always yellow. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
 | | Highlight province borders (option, key A): thick province borders, code areas only as colours |
 | `learn/refs.js` | Places and codes named in the hints: found in the text, lit up on the map |
 | `learn/theme.css` | Colours and buttons for all pages, light and dark |
@@ -37,7 +37,13 @@ See [`learn/QUIZ.md`](learn/QUIZ.md). Then add it to `maps` in `learn/catalog.js
 2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (colour, name, `ways` = how to walk through the area by the 3rd digit, `[["341 342", "Up the river"], ...]`, only where that helps: each line is a row in the panel, drawn on the map in changing colours and practised first in the lesson, at most three lines per area: neighbours get a line, an area far from the others stands alone (`["227", "On its own."]`), no line is mostly grey, see `learn/TEACH.md`; every code of the area is in one of them), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `lead` and `intro` (text around it), `anchors` (one or two big cities per 2-digit area), `marks` (one to five cities per 2-digit area that are easy to find on the game map, most important first), `short` (shorter names for tight spots), `near` (neighbour countries on the road map). `lesson` holds the slides of "Teach me" (types of slides: top of `learn/lesson.js`; without it there is no button). `id` is the prefix of the saved progress and must never change later.
 3. Add an entry to `maps` in `learn/catalog.js`.
 
-The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, simplify with mapshaper (`s2.json`, `s3.json`, `s4.json`), `argentina_3_data.py`, `geography.py`, `provinces.py` (province shapes for the hints). For Vietnam: `vietnam_phone.py`, `geography.py`.
+The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, `argentina_shapes.sh` (mapshaper: `s2.json`, `s3.json`, `s4.json`, `c2.json`), `argentina_3_data.py`, `geography.py`, `population.py`, `provinces.py` (province shapes for the hints), `places.py` (small towns). For Vietnam: `vietnam_phone.py`, `geography.py`, `population.py`, `places.py`.
+
+`places.py` adds the small towns of a road map (`LEARN_GEO.towns`, also for Brazil, Mexico and South Africa after `road_map.py`). Each has a reach, the distance to the next more important place: it is written as soon as that is wide enough on the screen, so empty regions show villages early. With such towns the page has the option "Show only big cities", off at first.
+
+**Argentina, are the areas right?** `extra_towns.json` in the work folder holds what other listings of area codes add (about 1,100 towns) and which towns at least two independent ones agree on. A detached piece with such a town stays a part of its own; before, small ones went to the neighbour. A hamlet far from every other place of its code is a namesake and left out. `node tests/codes_check.js` checks 730 towns and all 300 codes, no browser needed.
+
+The lesson has one slide `about` (how 3 digits work, with an example area) before the slide `zones`. Whoever went past it once starts at the areas, so explanations belong there and not above the practice. Pointing at a code in a text does exactly what pointing at its area does (`same_test.js`), and the town a solution names is always written on the map (`told_test.js`).
 
 `hints` holds one short sentence per 3-digit code, about that code only; `ways` in `families` explains the whole family and sits in its own section, open until the user closes it. Hint texts need no markup: `refs.js` finds cities, provinces, codes, rivers and roads by name. Write `[Santa Fe]` where the province is meant and a city has the same name. A place that is not in the data goes into `places`, another spelling into `alias`. The test `refs` checks that everything named is on the map.
 
@@ -47,7 +53,7 @@ Add it to `categories` in `learn/catalog.js` and give at least one map that `cat
 
 Every push to `main` is published by `.github/workflows/pages.yml`.
 
-`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in five groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`). `tests/browser.js` picks a browser without windows, so nothing shows up in Alt+Tab.
+`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in seven groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`). `tests/browser.js` picks a browser without windows, so nothing shows up in Alt+Tab.
 
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 
