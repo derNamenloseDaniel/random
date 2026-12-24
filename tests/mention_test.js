@@ -6,7 +6,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
 const pages = fs.readdirSync(dir).filter(f => /^learnable-/.test(f) && fs.readFileSync(path.join(dir, f), "utf8").includes("learn/mentions.js") && (!only.length || only.some(o => f.includes(o))));
 (async () => {
   const br = await pp.launch(require("./browser.js"));
-  const open = async (f, w = 1366, h = 840) => { const p = await br.newPage(); p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); await p.setViewport({width:w, height:h, hasTouch:w < 500, isMobile:w < 500}); await p.emulateMediaFeatures([{name:"prefers-reduced-motion", value:"reduce"}]); await p.goto(base + f); await sleep(300); return p; };
+  const open = async (f, w = 1366, h = 840) => { const p = await (await br.createBrowserContext()).newPage(); p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); await p.setViewport({width:w, height:h, hasTouch:w < 500, isMobile:w < 500}); await p.emulateMediaFeatures([{name:"prefers-reduced-motion", value:"reduce"}]); await p.goto(base + f); await p.bringToFront(); await sleep(300); return p; }; // to the front: Chrome draws nothing in a window it takes for hidden
   const every = async f => {
     const n = f.replace(/learnable-|\.html/g, ""), p = await open(f);
     const r = await p.evaluate(async () => { // every text of the panel, for the items of every layer (at most 130 each)
@@ -37,7 +37,7 @@ const pages = fs.readdirSync(dir).filter(f => /^learnable-/.test(f) && fs.readFi
   };
   const quiz = async () => { // nothing is given away while a question is open. The zoom decides how many towns there are
     const p = await open("learnable-provinces-vietnam.html"), towns = () => p.evaluate(() => { const o = new Set(SMALL.filter(c => c[3] < 60 && !CITIES.some(q => q[0] === c[0])).map(c => c[0])); return [...document.querySelectorAll("#map text.town")].filter(e => e.getClientRects().length && e.style.visibility !== "hidden" && o.has(e.textContent)).length; }), zoom = async in2 => { await p.evaluate(i => moveTo(fitted(i ? [VIEW[0], VIEW[1], VIEW[2], (VIEW[1] + VIEW[3]) / 2] : undefined), true), in2); for (let i = 0, n = -1, m; i < 20 && (m = await towns(), m !== n || i < 2); i++) { n = m; await sleep(200); } return towns(); };
-    for (const road of [false, true]) { await p.evaluate(r => setRoad(r), road); const a = await zoom(false), b = await zoom(true); ok(a < 4 && b > a + 5, `${road ? "road map" : "province map"}: ${a} small towns, ${b} on the northern half`); await p.screenshot({path:`${out}/mention_towns_${road ? "road" : "area"}.png`}); } ok(!await p.$("#oBig"), "no option for it"); await p.evaluate(() => setRoad(false));
+    for (const road of [false, true]) { await p.evaluate(r => setRoad(r), road); const a = await zoom(false), b = await zoom(true); ok(a < 4 && b > a + 5, `${road ? "road map" : "province map"}: ${a} small towns, ${b} on the northern half ${await p.evaluate(() => document.visibilityState)}`); await p.screenshot({path:`${out}/mention_towns_${road ? "road" : "area"}.png`}); } ok(!await p.$("#oBig"), "no option for it"); await p.evaluate(() => setRoad(false));
     await p.evaluate(() => { fillSets("all"); begin(); }); await sleep(300); ok(await p.$$eval("#panel [data-ref]", l => l.filter(e => e.offsetParent && !e.closest("#more,#read")).length) === 0, "quiz: no mention in view"); await p.close();
   };
   const phone = async () => {

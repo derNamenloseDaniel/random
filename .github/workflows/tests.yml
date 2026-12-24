@@ -28,10 +28,10 @@ jobs:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview card steady result score history zone eye bars four dots pointer}
-          - {group: map, suites: refs_1 refs_2 names_1 names_2 names_3 cities sizes hover clicks zoom area same told steps green tips old}
+          - {group: map, suites: refs_1 refs_2 cities sizes hover clicks zoom area same told steps green tips old}
           - {group: quiz-1, suites: data codes fourth quiz_usa quiz_phone quiz_roads}
           - {group: quiz-2, suites: quiz_america quiz_europe}
-          - {group: quiz-3, suites: quiz_asia}
+          - {group: quiz-3, suites: quiz_asia names_1 names_2 names_3}
     defaults:
       run:
         working-directory: tests
