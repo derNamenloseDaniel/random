@@ -9,7 +9,7 @@ const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..",
     const r = await p.evaluate(async () => {
       const $ = s => document.querySelector(s), size = k => typeof I !== "undefined" ? I[k].n.length : 0, out = [], // the longest wrong name = the longest text
         layers = typeof L !== "undefined" ? C.layers.map(l => l.id) : [2, 3];
-      for (const m of layers) { if (typeof L !== "undefined") { setLayer(m); if (L.extra) document.querySelector("#oExtra").click(); } else setMode(m);
+      for (const m of layers) { if (typeof L !== "undefined") { setLayer(m); } else setMode(m);
         for (const t of typeof typesOf === "function" ? typesOf(L) : [""]) { if (t && t !== type) setType(t); begin();
           const o = {}, cut = new Set(), max = {msg:[0, ""], num:[0, ""], picks:[0, ""]}, look = what => { if (!live()) return; const top = s => Math.round($(s).getBoundingClientRect().top + scrollY), v = {...$("#hint").offsetHeight ? {hint:top("#hint")} : {}, more:innerWidth > 820 ? top("#more") : 0, map:top("#map"), num:Math.round($("#num").offsetHeight), msgH:Math.round($("#msg").scrollHeight), picks:$("#picks") ? $("#picks").offsetHeight : 0};
             for (const k in v) (o[k] ||= new Set()).add(v[k]); if ($("#msg").scrollHeight > $("#msg").clientHeight + 1) cut.add($("#msg").innerText.replace(/\s+/g, " ")); if (v.msgH > max.msg[0]) max.msg = [v.msgH, what + ": " + $("#msg").innerText]; if (v.num > max.num[0]) max.num = [v.num, $("#num").innerText]; if (v.picks > max.picks[0]) max.picks = [v.picks, $("#picks").innerText.replace(/\n/g, " | ")]; };

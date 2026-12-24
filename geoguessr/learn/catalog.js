@@ -69,7 +69,7 @@ window.LEARN_CATALOG = {
     {key:"switzerland-cantons", quiz:true, cat:"regions", topic:"Cantons", country:"Switzerland", place:"Europe", page:"learnable-cantons-switzerland.html", store:"chkant",
       colours:{north:[46, 78], bi:[275, 55], centre:[22, 78], east:[346, 66], south:[120, 48], french:[214, 72]}, note:"All 26 cantons.", modes:[{id:"canton", label:"Cantons", first:"all"}]},
     {key:"vietnam-provinces", quiz:true, cat:"regions", topic:"Provinces", country:"Vietnam", place:"Asia", page:"learnable-provinces-vietnam.html", store:"vnprov",
-      colours:{m:[28, 80], d:[62, 58], n:[214, 72], c:[322, 60], s:[150, 48]}, note:"The 34 provinces since the merger of 2025.", modes:[{id:"province", label:"Provinces", first:"all"}]}
+      colours:{m:[28, 80], d:[62, 58], n:[214, 72], c:[322, 60], s:[150, 48]}, note:"The 34 provinces since 2025, and the 63 old ones that are still on the signs.", modes:[{id:"province", label:"Since 2025", first:"all"}, {id:"old", label:"Before 2025", first:"all"}]}
   ],
   start:["usa-states", "usa-signs", "argentina-phone"], // offered to new visitors
   references:[] // pages without a quiz: {title, country, page, text}

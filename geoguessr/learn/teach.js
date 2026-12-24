@@ -145,18 +145,18 @@ if (C.lesson) (() => {
     ["left", "top", "width", "height"].forEach((p, n) => box.style[p] = r[n] + "px");
   }
   function open() {
-    picker.close(true); goText(); if (Q) stop(); $("#hud").innerHTML = ""; const text = $("#find").value; if (filt) noFilter(); const chosen = sel?.id; select(null); clearFind(); pinned = null; show(null); hideTip(); before = {mode, type, bare, extra:withExtra, chosen, text:C.filter ? text : ""}; if (bare) setBare(false);
-    type = "find"; withExtra = false; hov = null; map.classList.remove("hand"); room = {};
+    picker.close(true); goText(); if (Q) stop(); $("#hud").innerHTML = ""; const text = $("#find").value; if (filt) noFilter(); const chosen = sel?.id; select(null); clearFind(); pinned = null; show(null); hideTip(); before = {mode, type, bare, chosen, text:C.filter ? text : ""}; if (bare) setBare(false);
+    type = "find"; hov = null; map.classList.remove("hand"); room = {};
     lesson = {test:null, on:none, labels:none, names:[], ring:[], marks:[], hot:null, at:null, fit:null, cls:() => "", tint, out:k => !!lesson.test && !lesson.on.has(k) && !onRoad(), /* on the real map nothing says where the zone ends: outside of it is a miss */
       real:false, flip() { if (!GEO || roads || mid(S[i])) return; if (!lesson.test) { lesson.real = !lesson.real; room = {}; return look(); } hard = !hard; store.set("lessonroad", hard); room = {}; look(); },
       box() { if (!lesson.fit) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : core(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = VIEW; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
       over, click(k, e) { const t = lesson.test; if (!t) return e.pointerType === "touch" ? over(k, true) : undefined; if (e.detail > 1 && performance.now() - t.at < 500) return; rest = e.pointerType === "touch" ? null : k; /* the result stays in view until the mouse moves on */ const a = t.kind === "item" || roads ? meant(k, e, t.right, t.reveal) : k; if (a && (t.right.includes(a) || lesson.on.has(a) || onRoad())) tap(a); },
       key(e, k) { if (k === "escape") close(); else if (k === "r") lesson.flip(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); }};
-    if (before.extra) use(mode); document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]);
+    document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]);
   }
   function close() {
     clearTimeout(timer); hideLines(false); lesson = null; shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
-    type = before.type; if (before.mode !== mode) setLayer(before.mode); else { withExtra = before.extra; use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
+    type = before.type; if (before.mode !== mode) setLayer(before.mode); else use(mode); if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) { place(); room = {}; } });
   $("#learn").onclick = open; button(); if (url.has("teach")) open();

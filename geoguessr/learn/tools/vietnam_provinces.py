@@ -28,6 +28,12 @@ P = {
  "30": ("VL", "Vĩnh Long", "s", "Vĩnh Long", 10.253, 105.972, "Vĩnh Long, Bến Tre, Trà Vinh"), "33": ("CT", "Cần Thơ", "s", "Cần Thơ", 10.034, 105.784, "Cần Thơ, Sóc Trăng, Hậu Giang"),
  "32": ("AG", "An Giang", "s", "Rạch Giá", 10.012, 105.080, "An Giang, Kiên Giang"), "34": ("CM", "Cà Mau", "s", "Cà Mau", 9.177, 105.150, "Cà Mau, Bạc Liêu"),
 }
+# the 63 old ones in the eight regions they were grouped in
+OLD = {"w": "Lào Cai, Yên Bái, Lai Châu, Điện Biên, Sơn La, Hòa Bình", "e": "Hà Giang, Cao Bằng, Bắc Kạn, Lạng Sơn, Tuyên Quang, Thái Nguyên, Phú Thọ, Bắc Giang, Quảng Ninh",
+       "d": "Hà Nội, Vĩnh Phúc, Bắc Ninh, Hải Dương, Hải Phòng, Hưng Yên, Hà Nam, Thái Bình, Nam Định, Ninh Bình", "n": "Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình, Quảng Trị, Thừa Thiên Huế",
+       "c": "Đà Nẵng, Quảng Nam, Quảng Ngãi, Bình Định, Phú Yên, Khánh Hòa, Ninh Thuận, Bình Thuận", "h": "Kon Tum, Gia Lai, Đắk Lắk, Đắk Nông, Lâm Đồng",
+       "o": "Bình Phước, Tây Ninh, Bình Dương, Đồng Nai, Hồ Chí Minh City, Bà Rịa – Vũng Tàu", "s": "Long An, Tiền Giang, Bến Tre, Trà Vinh, Vĩnh Long, Đồng Tháp, An Giang, Kiên Giang, Cần Thơ, Hậu Giang, Sóc Trăng, Bạc Liêu, Cà Mau"}
+OLD = {n: g for g, l in OLD.items() for n in l.split(", ")}
 CITIES = [("Hà Nội", 105.852, 21.028, 8054), ("Sài Gòn", 106.701, 10.776, 8993), ("Hải Phòng", 106.683, 20.857, 2029), ("Đà Nẵng", 108.215, 16.060, 1134), ("Cần Thơ", 105.784, 10.034, 1235),
           ("Huế", 107.585, 16.463, 455), ("Vinh", 105.692, 18.673, 340), ("Nha Trang", 109.185, 12.238, 422), ("Buôn Ma Thuột", 108.038, 12.667, 375), ("Đà Lạt", 108.458, 11.940, 227),
           ("Quy Nhơn", 109.215, 13.776, 290), ("Hạ Long", 107.085, 20.955, 300), ("Pleiku", 108.000, 13.983, 254), ("Lào Cai", 103.975, 22.480, 130), ("Điện Biên Phủ", 103.023, 21.386, 80), ("Cà Mau", 105.150, 9.177, 226)]
@@ -46,8 +52,7 @@ def facts(a, town, cs):
 for a, n, g, town, lat, lon, _ in P.values():
     cs = [c for c in V if V[c][5] == n]; assert cs, n
     new.append(dict(key=a.replace("Đ", "D"), n=n, a=a, g=g, geom=q.unary_union([old[c] for c in cs]), city=(town, lon, lat), more=facts(a, town, cs)))
-    for c in cs: before.append(dict(key=c, n=V[c][1], g=g, geom=old[c], city=(V[c][2], V[c][4], V[c][3]), more=[["Phone code", "0" + c]] + ([["Now in", n]] if len(cs) > 1 else []), skip=1 if len(cs) == 1 else None))
-assert len(before) == 63
-for l in (new, before): l.sort(key=lambda i: "mdncs".index(i["g"]))
+    for c in cs: before.append(dict(key=c, n=V[c][1], g=OLD[V[c][1]], geom=old[c], city=(V[c][2], V[c][4], V[c][3]), more=[["Phone code", "0" + c]] + ([["Now in", n]] if len(cs) > 1 else [])))
+assert len(before) == 63 == len(OLD)
+new.sort(key=lambda i: "mdncs".index(i["g"])); before.sort(key=lambda i: list(OLD).index(i["n"]))
 q.write("vietnam-provinces", OUT, q.Proj(102.1, 23.5, 46), {"province": new, "old": before}, base=dict(cities=CITIES, names=[("China", 105.6, 23.55), ("Laos", 103.6, 19.6), ("Cambodia", 105.2, 12.6)]))
-print("not asked, unchanged:", sum(1 for i in before if i["skip"]))

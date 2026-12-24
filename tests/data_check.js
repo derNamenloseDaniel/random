@@ -6,7 +6,7 @@ const want = process.argv.slice(2), seen = [], cfgs = {};
 for (const { f, t } of pages) {
   const box = { window: {} }; box.window.window = box.window; vm.createContext(box);
   const run = (code, what) => { try { vm.runInContext(code, box); return true; } catch (e) { fail(f, what + ": " + e.message); return false; } };
-  const cfg = [...t.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n"); if (!run(cfg, "settings")) continue;
+  const cfg = [...t.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n"); for (const m of t.matchAll(/src="learn\/data\/([a-z-]+)\.js/g)) if (!m[1].endsWith("-photos")) { run(read(path.join(L, "data", m[1] + ".js")) || "", "data"); vm.runInContext("var LEARN_DATA = window.LEARN_DATA", box); } /* a page may build its settings from the data */ if (!run(cfg, "settings")) continue;
   const C = box.window.LEARN, k = C.key; if (want.length && !want.includes(k)) continue; seen.push(k); cfgs[k] = { C, f };
   const dt = read(path.join(L, "data", k + ".js")), it = read(path.join(L, "index", k + ".js")); if (!dt || !it) { fail(k, "data or index file is missing"); continue; }
   if (!run(dt, "data") || !run(it, "index")) continue; const D = box.window.LEARN_DATA, I = (box.window.LEARN_INDEX || {})[k]; if (!I) { fail(k, "index has another key"); continue; }

@@ -39,6 +39,8 @@ See [`learn/QUIZ.md`](learn/QUIZ.md). Then add it to `maps` in `learn/catalog.js
 
 The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, `argentina_shapes.sh` (mapshaper: `s2.json`, `s3.json`, `s4.json`, `c2.json`), `argentina_3_data.py`, `geography.py`, `population.py`, `provinces.py` (province shapes for the hints), `places.py` (small towns). For Vietnam: `vietnam_phone.py`, `geography.py`, `population.py`, `places.py`.
 
+`vietnam_roads.py` makes the road map of the provinces of Vietnam from the one of its phone codes. The page has two sets, "Since 2025" (34) and "Before 2025" (63, still on most signs), as two layers with their own quiz, scores and lesson.
+
 `places.py` adds the small towns of a road map (`LEARN_GEO.towns`, also for Brazil, Mexico and South Africa after `road_map.py`). Each has a reach, the distance to the next more important place: it is written as soon as that is wide enough on the screen, so empty regions show villages early. With such towns the page has the option "Show only big cities", off at first.
 
 **Argentina, are the areas right?** `extra_towns.json` in the work folder holds what other listings of area codes add (about 1,100 towns) and which towns at least two independent ones agree on. A detached piece with such a town stays a part of its own; before, small ones went to the neighbour. A hamlet far from every other place of its code is a namesake and left out. `node tests/codes_check.js` checks 730 towns and all 300 codes, no browser needed.
