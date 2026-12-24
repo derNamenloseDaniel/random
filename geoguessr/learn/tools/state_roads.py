@@ -10,7 +10,7 @@ Writes geo/<key>.js: {roads:[[number, line, length]], rivers:[[name, line]], lak
 import sys, os, re, json, math, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
-from maplib import fold, merc
+from maplib import fold, merc, sunk
 from shapely import make_valid
 from shapely.affinity import affine_transform
 from shapely.geometry import shape, LineString, MultiLineString, box
@@ -49,7 +49,7 @@ def towns(have):
     rows = []
     for l in open(GN, encoding="utf-8"):
         f = l.rstrip("\n").split("\t")
-        if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW"): continue
+        if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or sunk(f[1], float(f[5])): continue
         lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get(f[10]); x, y = P(lon - 360 if put and lon > 0 else lon, lat)
         if put: s, dx, dy = put; x, y = round(x * s + dx, 1), round(y * s + dy, 1)
         if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]), x, y, pop])

@@ -62,6 +62,8 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
       ok(!a && c && d && !await see(), `${n}: "Show pattern" is off at first, brings lines and text, and is remembered ${[a, c, d]}`); await p.evaluate(() => { pinned = null; show(null); fit(undefined, true); });
     }
     console.log(`     ${n}: names that are no reference: ${Object.entries(words).map(([k, v]) => `${k} (${[...new Set(v)].slice(0, 3)})`).join(", ") || "none"}`);
+    const big = await p.evaluate(() => { setMode(3); const o = []; for (const k of Object.keys(D.r3)) { pinned = k; show(k); for (const e of document.querySelectorAll("#code strong .ref")) if (getComputedStyle(e).fontSize !== getComputedStyle(e.parentNode).fontSize) o.push(k); } pinned = null; show(null); return o; });
+    ok(!big.length, `${n}: names in a title are as big as the title ${big.slice(0, 5)}`);
     ok(!words["["] && !words["]"], `${n}: no brackets left in the texts`); ok(!er.length, `${n}: no errors ${er.slice(0, 2)}`); await c.close();
   };
   const jobs = [["argentina", 1440, 900], ["argentina", 1440, 900, true], ["vietnam", 1440, 900], ["vietnam", 1440, 900, true], ["argentina", 390, 844], ["vietnam", 390, 844]];

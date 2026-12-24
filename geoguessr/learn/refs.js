@@ -12,6 +12,7 @@ if (GEO) {
   if (B.area) for (const n in B.area) AREA[n] = B.area[n];
   else for (const c of CODES) for (const n of new Set([name(c), D.towns[c][5]])) if (n && D.r3[c]) AREA[n] = (AREA[n] || "") + D.r3[c].d; // provinces made of 3-digit areas
   for (const n in C.regions || {}) AREA[n] = C.regions[n].map(p => AREA[p]).join("");
+  const SHAPE = window.LEARN_PLACES?.all || {}; for (const n in SHAPE) AREA[n] ||= SHAPE[n].d; // landscapes and neighbours, tools/mentions.py
   for (const [n, d] of B.rivers) if (n) RIVER[n] = d;
   for (const [n, d] of B.roads) ROAD[n] = d;
   const ALIAS = Object.assign(Object.fromEntries(Object.entries(C.short || {}).map(([a, b]) => [b, a])), C.alias), real = n => ALIAS[n] || n;
@@ -43,7 +44,7 @@ if (GEO) {
     const [type, a, b, n] = e.dataset.ref.split("|");
     if (type === "c") return {type, x:+a, y:+b, same:[n, C.short?.[n], e.textContent], label:e.textContent, box:[+a, +b, +a, +b]};
     if (type === "k") { const ks = a.split(","), ds = ks.map(codePath); return {type, areas:ks.map((k, i) => [ds[i], tint(k)]), box:ds.map(box).reduce((p, q) => [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]), same:ks, tags:ks.flatMap(k => { const l = (D.r2[k] || D.r3[k])?.l || [D.r4[k.slice(0, 3)].find(r => r[0] === k)[2]]; const v = ks.length === 1 && VIA[k]?.filter(q => q[2]) || []; const near = v.map(o => l.reduce((a, q) => Math.hypot(q[0] - o[0], q[1] - o[1]) < Math.hypot(a[0] - o[0], a[1] - o[1]) ? q : a)); return (v.length > 1 ? [...v.map(q => [q[0], q[1], 99]), ...l.filter(q => !near.includes(q))] : l.filter((q, i) => !i || ks.length === 1)).map(q => [k, ...q]); })}; /* a code in several parts: its number on each */ }
-    if (type === "p") { const d = AREA[a], q = B.provs.find(p => p[0] === a), c = box(d), at = q && B.area ? [q[1], q[2]] : [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2]; return {type, areas:[[d, null]], box:c, same:[a, a.toUpperCase()], tags:[[a, ...at]]}; }
+    if (type === "p") { const d = AREA[a], q = B.provs.find(p => p[0] === a), c = box(d), at = SHAPE[a] ? [SHAPE[a].x, SHAPE[a].y] : q && B.area ? [q[1], q[2]] : [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2]; return {type, areas:[[d, null]], box:c, same:[a, a.toUpperCase(), SHAPE[a]?.n], tags:[[SHAPE[a]?.n || a, ...at]]}; }
     const d = type === "r" ? RIVER[a] : ROAD[a]; return {type, line:d, box:box(d), same:type === "w" ? [a] : [], label:type === "w" ? e.textContent : `${a} river`.replace(/River river$/, "River")};
   }
   const rect = (v = V) => [-v.x / v.s, -v.y / v.s, (map.clientWidth - v.x) / v.s, (map.clientHeight - v.y) / v.s];
@@ -72,7 +73,7 @@ if (GEO) {
   const at = e => e.target.closest?.(".ref");
   document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const r = at(e); if (r) point(r); else leave(); }, true); // before the map hears of it: first the old place goes, then the new one comes
   document.addEventListener("click", e => { const r = at(e); if (e.pointerType !== "touch") return; if (r && on?.e !== r) point(r); else leave(); }, true);
-  document.addEventListener("pointerleave", () => leave());
+  document.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") leave(); }); // a lifted finger is no leaving
 
   const inside = (x, y, t, f, s) => { const r = rect(), w = (t.length * f * .32 + 8) / s, h = f / s; return [Math.max(r[0] + w, Math.min(r[2] - w, x)), Math.max(r[1] + h, Math.min(r[3] - h, y)) + f * .35 / s]; }; // the middle of a name, never cut off at the edge
   function drawSpot(p, s) {

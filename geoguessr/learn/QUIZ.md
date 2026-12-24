@@ -67,7 +67,7 @@ window.LEARN = {
 | `filter:{examples:["N1", "R565", "R56x"]}` | page with roads | The search box becomes a road filter: `x` = any digit, with or without the letter, several with comma or space, over all layers. Matches are thick with their shields, the rest is faded, the panel lists them. One example should have an `x`, the help line explains it. Town names are still found. |
 | `mapFilter:[{id, label, options:[{id, label, icon, items}]}]` | layer | Section "Map filter" below the search box: buttons that keep some items and fade the others. One entry = one kind of filter (`{id:"shape", label:"Shape", ...}`), more of them stand below each other. One option at a time over all kinds, a second click or Esc clears it. `icon` = inside of an SVG with `viewBox="0 0 40 40"`, `items` = keys; an item may be in several options. The button below the options, "Quiz me: Round (7)", starts a quiz with the chosen one, its set is `<filter>:<option>`, also in the address and the best times, so never change the ids. Off while a quiz runs, out of sight while an item is open. |
 | `geo/<key>.js` | page, loaded before `quiz.js` | `window.LEARN_GEO` = roads, rivers and lakes, made by `tools/road_map.py` or `tools/state_roads.py`, there with `land` (neighbours), `lines` (borders), `cities` and `towns`. The page gets the switch "Road map" at the bottom left, the only button there besides zoom (key R, remembered, `?view=road`): a light map like in the game with cities, borders and names of the states. The areas can be hidden there (option "Show phone code areas") and are always hidden in the quiz. Needs `base.lines`, `base.states` and `base.cities`. Where the quiz is about the provinces themselves (`provinces-vietnam`, made by `tools/vietnam_roads.py`) the file has its own `lines` (borders of today) and `land`, and towns whose name would give the answer away are left out in the quiz. |
-| `base.cities`, `base.states` | data | Quiz options "Show big cities" and "Show state names", both on at first. With small towns in `geo/<key>.js` (`tools/places.py`) all towns that fit are shown, and "Show only big cities" (map options, off at first) limits them. A city whose name is an answer of the quiz is left out. The dot grows with the population; capitals listed in `learn/towns.js` (by the start of `key`) get a second ring. |
+| `base.cities`, `base.states` | data | Quiz options "Show big cities" and "Show state names", both on at first. With small towns in `geo/<key>.js` (`tools/places.py`) the zoom decides: only the big cities while the whole country is in view, then every town that fits. A city whose name is an answer of the quiz is left out. The dot grows with the population; capitals listed in `learn/towns.js` (by the start of `key`) get a second ring. |
 | `data/<key>-photos.js` | page, loaded before `quiz.js` | Real photos (`window.LEARN_PHOTOS`), made by `tools/photos_build.py` from chosen pictures with a free licence. The quiz asks with them (option "Ask with real photos", on at first) and with the drawing where there is none; after a miss the drawing stands beside the photo. A layer with `mixPhotos:true` asks with photo and drawing by turns (for wide signs, where the drawings show more samples than the photos). Author and licence are always shown. |
 | `ask:"image"` | layer | Pages with pictures get the quiz option "Show ... names on the map", off at first. |
 | `thing:"plate"`, `rel:"in"` | layer, `ask:"image"` | What the picture shows, for the texts ("Click the area with this plate", "This sign is in Tamil"). Default `"sign"` and `"from"`. |
@@ -114,6 +114,16 @@ Keys: short, unique in a layer, letters and digits only. Progress is saved as `<
 ## Rules for texts
 
 English, short and precise. Only what helps to recognise a place in the game. No text at all beats an obvious one. A hint is about its own item only. Facts have to be right: directions and neighbours are checked against the shapes, everything else has a source.
+
+## Names in texts
+
+Every place named in a text can be pointed at (on a phone: tapped), and the map shows it: towns, areas, old provinces, roads, rivers, lakes, seas, mountains, neighbours. This works by itself for the table, the hint, the group, "Good to know" and "Teach me"; nothing is marked in the texts.
+
+- `learn/mentions.js` finds the names and draws the place. `learn/places/<key>.js` (`window.LEARN_PLACES`) says where they are.
+- After a text was added or changed: `node learn/tools/mention_texts.js > texts.json`, then `python learn/tools/mentions.py texts.json <work dir> <learn dir> report <key>`. It lists names it cannot find: put them into `HAND` (with the place) or `SKIP` (no place). `data_check.js` fails while the places are older than the texts.
+- A name that lies outside the map stays plain text.
+- `tests/mention_test.js` points at every name of a page: `node tests/run.js names_1 names_2 names_3`.
+- The 3-digit maps (Argentina, Vietnam) do the same with `learn/refs.js`; only landscapes and neighbours come from `learn/places/`.
 
 ## Size
 

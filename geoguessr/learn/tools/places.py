@@ -6,7 +6,7 @@ reach = distance to the next more important place, in map units. A town is writt
 villages early, busy ones only when zoomed in, and a name that is on the map stays there while zooming in."""
 import sys, os, re, json, math, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from maplib import Proj
+from maplib import Proj, sunk
 sys.stdout.reconfigure(encoding="utf-8")
 WHO, GN, OUT = sys.argv[1:4]; CENSUS = sys.argv[4] if len(sys.argv) > 4 else None
 P, CC, LEAST = {"argentina": (Proj(-74.0, -21.4, 20), "AR", 2.2), "brazil": (Proj(-74.1, 5.4, 20), "BR", 3.4), "mexico": (Proj(-117.2, 32.8, 26), "MX", 3.6),
@@ -18,7 +18,7 @@ m = re.search(r'"cities":(\[\[.*?\]\])', t) or re.search(r'"cities":(\[\[.*?\]\]
 gn = []
 for l in open(GN, encoding="utf-8"):
     f = l.rstrip("\n").split("\t")
-    if f[8] == CC and f[1] != "Hoàng Sa" and f[7] not in ("PPLX", "PPLH", "PPLQ", "PPLW"): gn.append([re.sub(r"^(Thị Trấn|Thị Xã|Huyện) ", "", f[1]), *P(float(f[5]), float(f[4])), int(f[14] or 0) / 1000, {fold(n) for n in [f[1], f[2], *f[3].split(",")]}])
+    if f[8] == CC and f[1] != "Hoàng Sa" and not sunk(f[1], float(f[5])) and f[7] not in ("PPLX", "PPLH", "PPLQ", "PPLW"): gn.append([re.sub(r"^(Thị Trấn|Thị Xã|Huyện) ", "", f[1]), *P(float(f[5]), float(f[4])), int(f[14] or 0) / 1000, {fold(n) for n in [f[1], f[2], *f[3].split(",")]}])
 if CENSUS:
     rows = []
     for x in json.load(open(CENSUS, encoding="utf-8"))["localidades_censales"]:

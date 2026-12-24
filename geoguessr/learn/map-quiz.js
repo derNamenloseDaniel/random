@@ -33,8 +33,7 @@ document.body.innerHTML = `
         <label class="ck" id="barerow" title="Only the phone code areas and their numbers (F)"><input type="checkbox" id="bare"> Focus mode: map only</label>
         <label class="ck" id="altrow" title="Thick borders, codes only by colour (A)"><input type="checkbox" id="alt"> Highlight province borders</label>
         <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
-        <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> Show 4-digit codes</label>
-        <label class="ck"><input type="checkbox" id="oBig"> Show only big cities</label></details>
+        <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> Show 4-digit codes</label></details>
       <details id="qopts"><summary><span>Quiz options</span></summary>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
         <label class="ck"><input type="checkbox" id="oStates"> Show province names</label></details>
@@ -61,7 +60,7 @@ const store = { get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id +
 const url = new URLSearchParams(location.search);
 let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false), alt = store.get("borders", true), folded = bare && !url.has("find"); // bare: focus mode, the code map with nothing but areas and codes. folded: its side panel is closed. alt: thick province borders, code areas without lines
 const LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {});
-const opt = Object.assign({keep:true, prov:true, big:false, states:true, four:true}, savedOptions(store.get("opt", {})), {prov:true}); // the thin province borders are always there
+const opt = Object.assign({keep:true, prov:true, states:true, four:true}, savedOptions(store.get("opt", {})), {prov:true}); // the thin province borders are always there
 const lv = k => LV[k] || 0, DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until a code is due again, by level
 for (const k in LV) SEEN[k] ||= Date.now();
 const due = k => lv(k) > 0 && Date.now() - (SEEN[k] || 0) >= GAP[Math.min(5, lv(k))] * DAY;
@@ -224,7 +223,7 @@ const MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => { const seen = 
 let refs = {link:t => t.replace(/[[\]]/g, ""), towns:() => [], codeAt:() => null, draw() {}, code:() => null, moved() {}, again() {}, prov:esc, river:esc, town:esc}; // places and codes named in a hint, see refs.js
 /* every other town: written as soon as the next more important place is far enough away on the screen, so empty regions show villages early and a name stays while zooming in */
 const SMALL = GEO ? (() => { const big = GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]); return [...big.map((c, i) => [...c, Math.min(...big.slice(0, i).map(o => Math.hypot(o[1] - c[1], o[2] - c[2])), 999)]), ...GEO.towns || []].sort((a, b) => b[4] - a[4]); })() : [];
-function smallTowns(p, s, gap, write) { if (opt.big) return; for (const c of SMALL) { if (c[4] * s < gap) break; if (p.sees(c[1], c[2])) write(c); } }
+function smallTowns(p, s, gap, write) { if (p === panes[0] && zoomed(s) < 1.2) return; /* only big cities while the whole country is in view */ for (const c of SMALL) { if (c[4] * s < gap) break; if (p.sees(c[1], c[2])) write(c); } }
 const isMark = t => MARKS.some(m => m.c[0] === t), popAt = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c.slice(1, 3), c[3]])) : {}, pop = c => popAt[D.towns[c].slice(1, 3)] || 0;
 const FIRST = MARKS.filter(m => !m.i).map(m => m.c), byPop = GEO ? GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]) : [];
 const picks = z => { // 2 digits: big cities first, then a small town for every separate part that has none, then more towns when zoomed in
@@ -459,8 +458,8 @@ function show(k) {
   }
   hideTip();
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
-  box.innerHTML = `<div id="code">${badge(k)}<strong>${esc(mode === 2 ? f.n : cs.slice(0, 2).map(name).join(", "))}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
-    <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${esc(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? esc(city(cs[0])) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => esc(n)))}</p>
+  box.innerHTML = `<div id="code">${badge(k)}<strong>${mode === 2 ? esc(f.n) : cs.slice(0, 2).map(c => refs.link(esc(name(c)))).join(", ")}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
+    <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${refs.prov(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? refs.link(esc(city(cs[0]))) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => refs.prov(n)))}</p>
     ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
     ${mode === 3 ? tip4(k) : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">Practise ${fam(k)}x (${fk.length} codes)</button>${mode === 3 ? '<button class="btn" id="near"></button>' : ""}` : ""}
@@ -691,7 +690,7 @@ function setAlt(v) { alt = v; store.set("borders", alt); $("#alt").checked = alt
 $("#alt").onclick = () => setAlt(!alt);
 dark.addEventListener("change", recolour);
 document.body.classList.toggle("states", opt.states);
-for (const [id, k] of [["oKeep", "keep"], ["oBig", "big"], ["oStates", "states"], ["oFour", "four"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("states", opt.states); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
+for (const [id, k] of [["oKeep", "keep"], ["oStates", "states"], ["oFour", "four"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("states", opt.states); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k); if (picking() && k !== "r" && k !== "0" && k !== "2" && k !== "3") { if (k === "enter" && e.target === document.body) $("#pgo").click(); return; }
   if (k === "escape") { if (Q && !(Q.over && (pinned || guide))) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } else closeUp(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") $("#zr").click();

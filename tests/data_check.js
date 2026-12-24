@@ -56,6 +56,8 @@ if (!want.length) { // without a key: the overview has to know the same maps
     for (const k of t) if (k && (!m.colours[k] || m.colours[k][0] !== g[k].h || m.colours[k][1] !== g[k].s)) fail(m.key, "colour of the overview picture differs: " + k);
   }
   if (require(path.join(L, "tools", "parts.js")).build() !== read(path.join(L, "parts.js")).replace(/\r\n/g, "\n")) fail("parts.js", "out of date, run node learn/tools/parts.js");
+  const ids = require(path.join(L, "tools", "mention_texts.js")); // places named in the texts, see "Names in texts" in QUIZ.md
+  for (const k in cfgs) { const f = path.join(L, "places", k + ".js"); if (!fs.existsSync(f)) { fail(k, "learn/places/" + k + ".js missing"); continue; } if (/"id":"(\w+)"/.exec(read(f))?.[1] !== ids[k]) fail(k, "texts have changed since learn/places/" + k + ".js was made, run tools/mentions.py"); }
   for (const k in cfgs) if (!maps.some(m => m.key === k)) fail(k, "not in catalog.js");
 }
 for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");

@@ -18,7 +18,8 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/parts.js` | Names of the quiz parts for the overview. Made from the pages: `node learn/tools/parts.js` after a group was added or renamed |
 | | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map options" in the side panel; "Quiz options" shows where a quiz is chosen and while it runs. The digits to look at are always yellow. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
 | | Highlight province borders (option, key A): thick province borders, code areas only as colours |
-| `learn/refs.js` | Places and codes named in the hints: found in the text, lit up on the map |
+| `learn/refs.js` | 3-digit maps: places and codes named in the texts, lit up on the map |
+| `learn/mentions.js`, `learn/places/<key>.js` | The same for all other maps. Made by `learn/tools/mentions.py`, see "Names in texts" in `learn/QUIZ.md` |
 | `learn/theme.css` | Colours and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | The road map: roads, rivers, lakes. For Argentina and Vietnam also what each border follows |
@@ -45,7 +46,7 @@ The scripts read downloaded source files from a work folder; each one says at th
 
 `vietnam_roads.py` makes the road map of the provinces of Vietnam from the one of its phone codes. The page has two sets, "Since 2025" (34) and "Before 2025" (63, still on most signs), as two layers with their own quiz, scores and lesson.
 
-`places.py` adds the small towns of a road map (`LEARN_GEO.towns`, also for Brazil, Mexico and South Africa after `road_map.py`). Each has a reach, the distance to the next more important place: it is written as soon as that is wide enough on the screen, so empty regions show villages early. With such towns the page has the option "Show only big cities", off at first.
+`places.py` adds the small towns of a road map (`LEARN_GEO.towns`, also for Brazil, Mexico and South Africa after `road_map.py`). Each has a reach, the distance to the next more important place: it is written as soon as that is wide enough on the screen, so empty regions show villages early. While the whole country is in view only the big cities are written.
 
 **Argentina, are the areas right?** `extra_towns.json` in the work folder holds what other listings of area codes add (about 1,100 towns) and which towns at least two independent ones agree on. A detached piece with such a town stays a part of its own; before, small ones went to the neighbour. A hamlet far from every other place of its code is a namesake and left out. `node tests/codes_check.js` checks 730 towns and all 300 codes, no browser needed.
 

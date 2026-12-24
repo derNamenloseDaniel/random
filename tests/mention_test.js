@@ -1,0 +1,50 @@
+// Mentions: every name, code and road that is marked in a text leads to a place on the map, is drawn while it is pointed at, and leaves nothing behind.
+// node mention_test.js <puppeteer> <base url> <outdir> [part of the page names, comma separated]
+const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], only = (process.argv[5] || "").split(",").filter(Boolean), sleep = ms => new Promise(r => setTimeout(r, ms));
+const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "../geoguessr");
+let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
+const pages = fs.readdirSync(dir).filter(f => /^learnable-/.test(f) && fs.readFileSync(path.join(dir, f), "utf8").includes("learn/mentions.js") && (!only.length || only.some(o => f.includes(o))));
+(async () => {
+  const br = await pp.launch(require("./browser.js"));
+  const open = async (f, w = 1366, h = 840) => { const p = await br.newPage(); p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); await p.setViewport({width:w, height:h, hasTouch:w < 500, isMobile:w < 500}); await p.emulateMediaFeatures([{name:"prefers-reduced-motion", value:"reduce"}]); await p.goto(base + f); await sleep(300); return p; };
+  const every = async f => {
+    const n = f.replace(/learnable-|\.html/g, ""), p = await open(f);
+    const r = await p.evaluate(async () => { // every text of the panel, for the items of every layer (at most 130 each)
+      const bad = [], kinds = {}; let count = 0, items = 0; const fake = (e, t) => e.dispatchEvent(new PointerEvent(t, {bubbles:true, pointerType:"mouse"}));
+      const tryAll = (box, what) => { for (const e of box.querySelectorAll("[data-ref]")) {
+        count++; const k = e.className.match(/ref-(\w)/)?.[1] || "group", v = {...V}, name = e.textContent.trim().slice(0, 40); kinds[k] = (kinds[k] || 0) + 1;
+        try {
+          fake(e, "pointerover"); paint(); const g = document.querySelector("#map .spots"), a = map.getBoundingClientRect(), m = [...g.querySelectorAll("path,circle")].filter(q => { const b = q.getBBox(); return b.width + b.height > 0; });
+          const view = m.some(q => { const b = q.getBoundingClientRect(); return b.right > a.left && b.left < a.right && b.bottom > a.top && b.top < a.bottom; }); if (!view) bad.push([what, name, m.length ? "out of view" : "nothing drawn"]); if ([...g.querySelectorAll("text")].some(t => !t.textContent || /undefined|NaN/.test(t.outerHTML))) bad.push([what, name, "label"]);
+        } catch (x) { bad.push([what, name, x.message]); }
+        fake(document.body, "pointerover"); refs.moved(); V = v; if (document.querySelector("#map .spots, .ref.on, #stage.spot")) bad.push([what, name, "left behind"]);
+      } };
+      for (const l of C.layers) { if (l.id !== mode) setLayer(l.id); const step = Math.max(1, Math.ceil(KS.length / 130)); for (const [i, k] of KS.entries()) { if (i % step) continue; items++; show(k); tryAll(document.querySelector("#info"), l.id + "/" + k); } show(null); }
+      const d = document.querySelector("#read"); if (d) tryAll(d, "intro"); return {bad, kinds, count, items};
+    });
+    ok(!r.bad.length, `${n}: ${r.count} mentions of ${r.items} items ${JSON.stringify(r.kinds)} ${JSON.stringify(r.bad.slice(0, 6))}${r.bad.length > 6 ? " of " + r.bad.length : ""}`); ok(!p.errs.length, `${n}: no errors ${p.errs.slice(0, 3)}`); await p.close();
+  };
+  const vietnam = async () => { // the province made of two, since 2025
+    const p = await open("learnable-provinces-vietnam.html"), at = t => p.evaluate(t => { const e = [...document.querySelectorAll("#info .ref")].find(e => e.textContent.startsWith(t)); if (!e) return null; e.scrollIntoView({block:"nearest"}); const r = e.getClientRects()[0]; return [r.x + r.width / 2, r.y + r.height / 2]; /* a name may go over two lines */ }, t);
+    await p.evaluate(() => { setLayer("province"); pin("DL"); }); await sleep(150); const view = () => p.evaluate(() => [V.x, V.y, V.s].map(v => v.toFixed(2)).join()), v0 = await view();
+    for (const [t, kind] of [["Tuy Hòa", "town"], ["Buôn Ma Thuột", "town"], ["Phú Yên", "area"], ["Đắk Lắk", "area"]]) {
+      const q = await at(t); if (!q) { ok(false, "not marked: " + t); continue; } await p.mouse.move(...q); await sleep(120);
+      const r = await p.evaluate(() => { const g = document.querySelector("#map .spots"), d = g?.querySelector(".sp-a")?.getAttribute("d"); return g && {text:g.querySelector("text").textContent, town:!!g.querySelector(".sp-d"), old:Object.values(D.layers.old.items).find(v => v.d === d)?.n, panel:document.querySelector("#info strong").textContent}; });
+      ok(r && r.text === t && r.town === (kind === "town") && (kind === "town" || r.old === t) && r.panel === "Đắk Lắk", `Since 2025, ${t}: ${JSON.stringify(r)}`); await p.screenshot({path:`${out}/mention_${kind}_${t.normalize("NFD").replace(/[^a-zA-Z]/g, "")}.png`});
+    }
+    await p.mouse.move(700, 830); await sleep(300); ok(await view() === v0 && !await p.$("#map .spots"), "the map is as before");
+    await p.evaluate(() => { const b = VIEW; moveTo(fitted([b[0], b[1], b[0] + 120, b[1] + 90]), true); }); await sleep(200); const v1 = await view(); await p.mouse.move(...await at("Tuy Hòa")); await sleep(200); const v2 = await view(); await p.mouse.move(700, 830); await sleep(400); ok(v2 !== v1 && await view() === v1, "a place out of view: the map moves there and back"); await p.close();
+  };
+  const quiz = async () => { // nothing is given away while a question is open. The zoom decides how many towns there are
+    const p = await open("learnable-provinces-vietnam.html"), towns = () => p.evaluate(() => { const o = new Set(SMALL.filter(c => c[3] < 60 && !CITIES.some(q => q[0] === c[0])).map(c => c[0])); return [...document.querySelectorAll("#map text.town")].filter(e => e.getClientRects().length && e.style.visibility !== "hidden" && o.has(e.textContent)).length; }), zoom = async in2 => { await p.evaluate(i => moveTo(fitted(i ? [VIEW[0], VIEW[1], VIEW[2], (VIEW[1] + VIEW[3]) / 2] : undefined), true), in2); await sleep(200); return towns(); };
+    for (const road of [false, true]) { await p.evaluate(r => setRoad(r), road); const a = await zoom(false), b = await zoom(true); ok(a < 4 && b > a + 5, `${road ? "road map" : "province map"}: ${a} small towns, ${b} on the northern half`); await p.screenshot({path:`${out}/mention_towns_${road ? "road" : "area"}.png`}); } ok(!await p.$("#oBig"), "no option for it"); await p.evaluate(() => setRoad(false));
+    await p.evaluate(() => { fillSets("all"); begin(); }); await sleep(300); ok(await p.$$eval("#panel [data-ref]", l => l.filter(e => e.offsetParent && !e.closest("#more,#read")).length) === 0, "quiz: no mention in view"); await p.close();
+  };
+  const phone = async () => {
+    const p = await open("learnable-provinces-vietnam.html", 390, 800); await p.evaluate(() => { setLayer("province"); pin("DL"); }); await sleep(200); const e = await p.evaluateHandle(() => [...document.querySelectorAll("#info .ref")].find(e => e.textContent.startsWith("Đắk Lắk"))); await e.evaluate(e => e.scrollIntoView({block:"center"})); await sleep(150); await e.tap(); await sleep(400);
+    const r = await p.evaluate(() => { const g = document.querySelector("#map .spots .sp-l"); if (!g) return null; const b = g.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }); ok(r, "phone: a tap shows it, in view"); await p.screenshot({path:`${out}/mention_phone.png`}); await e.tap(); await sleep(150); ok(!await p.$("#map .spots"), "phone: a second tap takes it away"); await p.close();
+  };
+  const jobs = [...pages.map(f => () => every(f)), ...(pages.some(f => f.includes("provinces-vietnam")) ? [vietnam, quiz, phone] : [])];
+  await Promise.all([0, 1, 2, 3].map(async () => { for (let j; j = jobs.shift();) await j().catch(e => ok(false, "stopped: " + e.message.slice(0, 300))); }));
+  await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
+})();

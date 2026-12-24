@@ -62,3 +62,8 @@ def write_index(path, key, coarse2, box, towns):
     w, n, e, s = box; p = Proj(w, n, 100 / (merc(n) - merc(s)))
     thumb = {f["properties"]["f"]: p.path(f["geometry"]) for f in rd(coarse2)["features"]}
     write_js(path, f'(window.LEARN_INDEX ||= {{}})["{key}"]', dict(w=round((e - w) * p.s, 1), h=100, thumb=thumb, codes=[[c] + [t[0]] + ([t[4]] if len(t) > 4 else []) for c, t in towns.items()]))
+
+
+# towns on islands that are too small for the outlines: their names would float in the sea. Name and longitude, some have a namesake on the mainland
+SUNK = {"Bạch Long Vĩ": 107.7, "Kiên Hải": 104.8, "Thổ Châu": 103.5, "Phú Quý": 108.9, "Lý Sơn": 109.1, "Cô Tô": 107.8, "Tân Hiệp": 108.5, "Vila dos Remédios": -32.4, "Cap-aux-Meules": -61.9, "Twillingate": -54.8, "Helgoland": 7.9, "Tangier": -76.0}
+def sunk(name, lon): return name in SUNK and abs(SUNK[name] - lon) < .3
