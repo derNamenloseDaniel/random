@@ -163,9 +163,9 @@ let lesson = null; // an open lesson (teach.js): it decides what the map shows a
 const live = () => !!Q && !Q.over, asking = () => live() || !!lesson?.test, isPure = () => bare && !live() && !onRoad() && !picking(); // focus mode: nothing happens when an area is pointed at, only a search shows its place
 const GEO = window.LEARN_GEO; let street = !!GEO && (url.has("view") ? url.get("view") === "road" : store.get("road", false)), blind = false; // road map like in the game: roads, rivers, cities, borders of states. blind: without the areas, always so in the quiz
 let hard = !!GEO && store.get("lessonroad", false); const onRoad = () => !roads && (lesson ? lesson.test ? hard : lesson.real : street); // hard: the exercises of the lesson use the real map, lesson.real: a slide shows it
-const AREAMAP = C.layers[0].ask === "name" ? Cap(C.layers[0].unit[0]) + " map" : "Code map";
+const AREAMAP = C.layers[0].ask === "name" ? Cap(C.layers[0].unit[0]) + " map" : C.layers[0].ask === "image" ? "Sign map" : "Code map";
 function roadMap(g) { // what is under the areas
-  const add = (d, c) => d && el("path", {d, class:c}, g), all = GEO.roads.map(r => r[1]).join(""); add(GEO.land || B.land, "b-out"); add(Object.values(D.layers[C.layers[0].id].items).map(v => v.d).join(""), "b-in"); add(GEO.lakes, "b-lake"); add(GEO.rivers.map(r => r[1]).join(""), "b-riv"); add(GEO.lines || B.lines, "b-prov"); add(all, "b-case"); add(all, "b-road");
+  const add = (d, c) => d && el("path", {d, class:c}, g), all = GEO.roads.map(r => r[1]).join(""); add((GEO.land || "") + (B.land || ""), "b-out"); add(Object.values(D.layers[C.layers[0].id].items).map(v => v.d).join(""), "b-in"); add(GEO.lakes, "b-lake"); add(GEO.rivers.map(r => r[1]).join(""), "b-riv"); add(GEO.lines || B.lines, "b-prov"); add(all, "b-case"); add(all, "b-road");
 }
 let alt = !!C.altStyle && store.get("borders", true), bare = store.get("bare", false), folded = bare && !url.has("find"), hl = [], marks = null, landPath = null; // folded: the side panel is closed in focus mode
 
@@ -261,12 +261,15 @@ function labelRoads(P, list) { // every road gets one shield before any gets a s
   }
 }
 const SMALL = (window.LEARN_GEO?.towns || []).slice().sort((a, b) => b[4] - a[4]); // every other town, [name, x, y, thousands, distance to the next more important place], the loneliest first
-const POP = Object.fromEntries([...SMALL, ...B.cities || []].map(c => [c[0], c[3]])), dotOf = t => townDot(t, POP[t]); // size by people, a second ring for capitals (towns.js)
+const POP = Object.fromEntries([...SMALL, ...B.cities || GEO?.cities || []].map(c => [c[0], c[3]])), dotOf = t => townDot(t, POP[t]); // size by people, a second ring for capitals (towns.js)
 const cityBox = (x, y, t, f, [dx, dy, a], o = 5) => { const w = wide(t, f, 600), l = x + dx - (a === "end" ? w : a === "middle" ? w / 2 : 0); return [Math.min(l, x - o), Math.min(y + dy - f * .8, y - o), Math.max(l + w, x + o), Math.max(y + dy + f * .3, y + o)]; };
 const SIDES = [[8, 4, "start"], [-8, 4, "end"], [0, 18, "middle"], [0, -10, "middle"], [8, 16, "start"], [-8, 16, "end"], [8, -8, "start"], [-8, -8, "end"]];
 function cityAt(P, x, y, t, list, f = 12, sides = SIDES, near) { /* near: only the names stay apart, the dots may touch */ const d = dotOf(t), o = Math.max(0, d.out - 3.2); for (const [u, v, a] of sides) { const q = [u + Math.sign(u) * o, v + (u ? 0 : Math.sign(v) * o), a], b = cityBox(x, y, t, f, q, near ? -99 : Math.max(5, d.out + 1)); if (free(P, b, list)) return {html:`${d.cap ? `<circle class="cap" r="${d.out}"/>` : ""}<circle class="dot${d.cap ? " in" : ""}" r="${d.r}"/><text class="town" x="${q[0]}" y="${q[1]}" text-anchor="${q[2]}" font-size="${f}">${esc(t)}</text>`, box:b}; } return null; }
-const CITIES = (B.cities || []).slice().sort((a, b) => (b[3] || 0) - (a[3] || 0));
-const tells = t => L.ask === "name" && KS.some(k => { const n = ` ${fold(I[k].n)} `, c = ` ${fold(t)} `; return c.includes(n) || n.endsWith(c); }); // this name would give an answer away
+const CITIES = (B.cities || GEO?.cities || []).slice().sort((a, b) => (b[3] || 0) - (a[3] || 0));
+let told = null; const tells = t => { // this name would give an answer away: "Kansas City", "Huế" for Thừa Thiên Huế, "Kassel" for Kassel (Landkreis)
+  if (L.ask === "number") return false; if (told?.of !== I) told = {of:I, names:KS.map(k => plainly(I[k].n)), known:new Map()}; let r = told.known.get(t); if (r === undefined) { const c = plainly(t); told.known.set(t, r = told.names.some(n => c.includes(n) || n.includes(c))); } return r;
+};
+const plainly = t => ` ${fold(t).replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim()} `;
 function together(P, ts) { // a few towns that must all be written: in the order and size in which none covers another, next to the other labels if there is room
   const orders = ts.length < 2 ? [ts] : ts.flatMap((t, i) => { const r = ts.filter((q, j) => j !== i); return r.length < 2 ? [[t, ...r]] : [[t, ...r], [t, ...r.slice().reverse()]]; });
   for (const [f, all] of [[13, true], [13, false]]) for (const o of orders) { const done = [], got = []; for (const [t, a, b] of o) { const c = cityAt(P, a, b, t, all ? [...P.boxes, ...done] : done, f); if (!c) break; done.push({b:c.box}); got.push([t, a, b, c]); } if (got.length === ts.length) return got; }

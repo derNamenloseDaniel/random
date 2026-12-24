@@ -1,0 +1,159 @@
+"""The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
+key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons
+Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
+
+geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
+cities500.txt: GeoNames (CC BY 4.0)
+roads: USA and Canada from Natural Earth, Mexico and Brazil from geo/<country>-phone.js, the others from OpenStreetMap (ODbL), files of the
+Overpass API: ways with highway=motorway|trunk and a ref in the country, "out tags geom"
+Writes geo/<key>.js: {roads:[[number, line, length]], rivers:[[name, line]], lakes, land (neighbour countries), lines (borders), cities, towns}, format as in places.py"""
+import sys, os, re, json, math, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import quizlib as q
+from maplib import fold, merc
+from shapely import make_valid
+from shapely.affinity import affine_transform
+from shapely.geometry import shape, LineString, MultiLineString, box
+from shapely.ops import unary_union, linemerge
+sys.stdout.reconfigure(encoding="utf-8")
+G, GN, OUT, KEY, *FILES = sys.argv[1:]
+# projection as in the script of the page, country codes, distance between towns, tolerance of the lines, how many cities count as big, part of the world that is needed
+SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 15, -58, 73)), "canada-provinces": (q.Proj(-141, 68.9, 10), "CAN", "CA", 4, .3, 40, (-170, 27, -30, 72)),
+       "mexico-states": (q.Proj(-117.2, 32.8, 26), "MEX", "MX", 3.6, 0, 0, None), "brazil-states": (q.Proj(-74.1, 5.4, 20), "BRA", "BR", 3.4, 0, 0, None),
+       "germany-states": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .4, 60, (-2, 44, 23, 58)), "austria-states": (q.Proj(9.52, 49.03, 100), "AUT", "AT", 6, .4, 16, (4, 44, 22, 51.5)),
+       "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5))}
+P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
+def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]
+D = js(f"data/{KEY}.js")[1]; ITEMS = next(iter(D["layers"].values()))["items"]
+INSET = {}
+if KEY == "usa-states":
+    from north_america_states import US_PLACE as INSET  # Alaska and Hawaii are drawn below the west
+
+exact = lambda lo, la: ((lo - P.lon0) * P.s, (P.y0 - merc(la)) * P.s)  # not rounded: the two carriageways of a motorway would fall on each other and break into pieces
+lines = lambda g: [l for l in (g.geoms if hasattr(g, "geoms") else [g]) if l.geom_type == "LineString" and l.length]
+poly = lambda d: unary_union([q.Polygon([tuple(map(float, c.split(","))) for c in r.rstrip("Z").split("L")]).buffer(0) for r in d.split("M")[1:] if r.count("L") > 1])
+def thin(g, tol): return linemerge(unary_union(lines(g))).simplify(tol) if len(lines(g)) > 1 else g.simplify(tol)
+
+
+def borders():
+    """every border between two areas once"""
+    seg = collections.defaultdict(set)
+    for k, v in ITEMS.items():
+        for ring in v["d"].split("M")[1:]:
+            p = [tuple(map(float, c.split(","))) for c in ring.rstrip("Z").split("L")]
+            for a, b in zip(p, p[1:] + p[:1]): seg[min(a, b), max(a, b)].add(k)
+    return q.line_path(linemerge(MultiLineString([s for s, k in seg.items() if len(k) > 1])))
+
+
+def towns(have):
+    rows = []
+    for l in open(GN, encoding="utf-8"):
+        f = l.rstrip("\n").split("\t")
+        if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW"): continue
+        lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get(f[10]); x, y = P(lon - 360 if put and lon > 0 else lon, lat)
+        if put: s, dx, dy = put; x, y = round(x * s + dx, 1), round(y * s + dy, 1)
+        if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]), x, y, pop])
+    rows.sort(key=lambda r: (-r[3], len(r[0]))); big = []
+    if have is None: # the biggest cities, two of them never at the same place. Capitals come with the areas
+        have = big; cap = [v["city"] for v in ITEMS.values() if v.get("city")]
+        for n, x, y, w in rows:
+            if len(big) < BIG and all(math.hypot(a - x, b - y) > LEAST * 1.6 for _, a, b, _ in big): big.append([n, x, y, round(w)])
+        for n, x, y in cap:
+            near = [r for r in rows if math.hypot(r[1] - x, r[2] - y) < 5]; w = max([r[3] for r in near if fold(r[0]) == fold(n)] or [r[3] for r in near[:1]] or [1])
+            big[:] = [b for b in big if math.hypot(b[1] - x, b[2] - y) > LEAST or b[3] > w * 3 and fold(b[0]) != fold(n)] + [[n, x, y, max(1, round(w))]]
+        big.sort(key=lambda r: -r[3])
+    seen, keep, names = [(c[1], c[2]) for c in have], [], {(fold(c[0])): (c[1], c[2]) for c in have}
+    for n, x, y, w in rows:
+        t = names.get(fold(n))
+        if t and math.hypot(t[0] - x, t[1] - y) < P.s * .25: continue
+        d = min(math.hypot(a - x, b - y) for a, b in seen)
+        if d < LEAST: continue
+        seen.append((x, y)); keep.append([n, x, y, round(w) if w >= 10 else round(w, 1), round(d, 1)])
+    return big, keep
+
+
+NAMES = {"New York City": "New York", "Montréal": "Montreal", "Québec": "Quebec", "Munich": "München", "Nuremberg": "Nürnberg", "Cologne": "Köln", "Hanover": "Hannover", "Vienna": "Wien", "Geneva": "Genève", "Lucerne": "Luzern", "Zurich": "Zürich",
+         "Frankfurt am Main": "Frankfurt", "Brunswick": "Braunschweig", "Hamelin": "Hameln", "Constance": "Konstanz", "Sankt Pölten": "St. Pölten", "Biel/Bienne": "Biel"}
+
+
+def write(key, O): q.write_js(os.path.join(OUT, "geo", key + ".js"), "window.LEARN_GEO", O); print(key, {k: len(json.dumps(v, ensure_ascii=False)) // 1024 for k, v in O.items()}, "KB,", len(O["roads"]), "roads:", [r[0] for r in O["roads"][:10]], len(O["towns"]), "towns; big:", [c[0] for c in O.get("cities", [])[:9]])
+
+
+if WORLD is None: # the page of the phone codes has the same projection and everything but the borders
+    old = json.loads(re.search(r"\{.*?\};\n", js(f"geo/{KEY.split('-')[0]}-phone.js")[0], re.S)[0].rstrip().rstrip(";")); t = js(f"geo/{KEY.split('-')[0]}-phone.js")[0]
+    write(KEY, dict(roads=old["roads"], rivers=old["rivers"], lakes=old["lakes"], lines=borders(), towns=json.JSONDecoder().raw_decode(t, t.index("[", t.index("LEARN_GEO.towns")))[0])); sys.exit()
+
+m = 60; F = D["fit"]; view = box(F[0] - F[2] * .35, F[1] - F[3] * .35, F[2] * 1.35, F[3] * 1.35); world = box(*WORLD); own = unary_union([poly(v["d"]) for k, v in ITEMS.items() if k not in INSET])
+def flat(g): # to the map, with the insets
+    o = [q.project(g, P)]
+    for s, dx, dy in INSET.values(): o.append(affine_transform(o[0], [s, 0, 0, s, dx, dy]))
+    return o
+AREA = {k: poly(ITEMS[k]["d"]).buffer(.6) for k in INSET}; KEEP = unary_union(list(AREA.values())).envelope if AREA else None
+cut = lambda g, pad=3: g.difference(unary_union([a.envelope.buffer(pad, join_style=2) for a in AREA.values()])) if AREA else g # the neighbour country ends where an inset begins
+
+
+def on_map(g, inside=False):
+    """lines of the world on the map: the main part, and what belongs into an inset"""
+    a, *rest = flat(g); o = [cut(a.intersection(view), .5)]
+    for k, r in zip(AREA, rest): o.append(r.intersection(AREA[k]))
+    return [l for x in o for l in lines(x)]
+
+
+# ---- roads
+R = collections.defaultdict(list)
+if FILES:
+    seen = set()
+    for f in FILES:
+        for e in rd(f)["elements"]:
+            if e["type"] != "way" or e["id"] in seen or len(e.get("geometry", [])) < 2: continue
+            seen.add(e["id"]); l = LineString([exact(c["lon"], c["lat"]) for c in e["geometry"]])
+            r = re.split(r"\s*;\s*", e["tags"]["ref"])[0].replace(" ", "")
+            if A3 == "CHE": r = ("A" if e["tags"]["highway"] == "motorway" else "") + r.lstrip("A")
+            if l.length and (A3 != "AUT" or r[0] in "AS"): R[r].append(l)
+    for n, v in R.items(): # both carriageways as one line, see road_map.py
+        out, used, u = [], set(), unary_union(v); u = linemerge(u) if hasattr(u, "geoms") else u
+        for l in sorted(lines(u), key=lambda l: -l.length):
+            pts = [l.interpolate(i * .08) for i in range(int(l.length / .08) + 1)] + [l.interpolate(1, normalized=True)]; run, last = [], None; c = lambda p: (round(p.x / .18), round(p.y / .18))
+            for p in pts:
+                x, y = c(p)
+                if any((x + a, y + b) in used for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                    if len(run) > 1: out.append(LineString([*run, (p.x, p.y)]))
+                    run = []; last = (p.x, p.y)
+                else: run += [last, (p.x, p.y)] if last and not run else [(p.x, p.y)]; last = None
+            if len(run) > 1: out.append(LineString(run))
+            used |= {c(p) for p in pts}
+        R[n] = out
+else:
+    for f in rd(os.path.join(G, "ne_roads.geojson"))["features"]:
+        p = f["properties"]; n = (p["name"] or "").strip()
+        if p["sov_a3"] != A3 or not n or "Ferry" in p["type"] or p["level"] == "U/C": continue
+        if A3 == "USA":
+            if p["level"] not in ("Interstate", "Federal") or not re.fullmatch(r"\d+[A-Z]?", n) or p["level"] == "Interstate" and len(n) > 2: continue
+            n = ("I-" if p["level"] == "Interstate" else "US ") + n
+        g = shape(f["geometry"])
+        if KEY == "usa-states" and g.bounds[0] > 0: continue
+        R[n] += on_map(g)
+roads = []
+for n, v in R.items():
+    if not v: continue
+    s = thin(MultiLineString(v), TOL); ls = [l for l in lines(s) if l.length > (.4 if FILES else 1.2)]
+    if ls: s = MultiLineString(ls); roads.append([n, q.line_path(s), round(s.length)])
+roads = [r for r in roads if r[1]]; roads.sort(key=lambda r: (not r[0].startswith(("I-", "A")), -r[2])) # the numbers of motorways are written first
+
+# ---- rivers, lakes, neighbours
+RV = collections.defaultdict(list)
+for f in rd(os.path.join(G, "rivers.geojson"))["features"]:
+    if f["geometry"] and f["geometry"]["coordinates"] and shape(f["geometry"]).intersects(world): RV[f["properties"]["name"] or ""] += on_map(shape(f["geometry"]).intersection(world))
+rivers = [r for r in ([n, q.line_path(thin(MultiLineString(v), TOL + .1))] for n, v in RV.items() if v) if r[1]]
+lk = []
+for f in rd(os.path.join(G, "ne_10m_lakes.geojson"))["features"]:
+    if f["geometry"] and shape(f["geometry"]).intersects(world):
+        a, *rest = flat(make_valid(shape(f["geometry"])).intersection(world)); lk += [cut(a.buffer(0).intersection(view), .5), *(r.buffer(0).intersection(AREA[k]) for k, r in zip(AREA, rest))]
+lakes = q.area_path(unary_union([l.buffer(0) for l in lk]).simplify(.3), 3 if WORLD[2] < 0 else .8)
+O = dict(roads=roads, rivers=rivers, lakes=lakes, lines=borders())
+if KEY in ("usa-states", "canada-provinces"): # the data of these pages has no neighbours. A little under the own country, so that no gap shows
+    nb = [f for f in rd(os.path.join(G, "ne_10m_admin_0_countries.geojson"))["features"] if f["properties"]["ADM0_A3"] != A3 and shape(f["geometry"]).intersects(world)]
+    land = unary_union([q.project(make_valid(shape(f["geometry"])).intersection(world), P).buffer(0) for f in nb]).intersection(view).buffer(.8).difference(own)
+    O["land"] = q.area_path(cut(land).simplify(.35), 1.2)
+O["cities"], O["towns"] = towns(None)
+write(KEY, O)
