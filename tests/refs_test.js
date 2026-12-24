@@ -67,7 +67,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     ok(!words["["] && !words["]"], `${n}: no brackets left in the texts`); ok(!er.length, `${n}: no errors ${er.slice(0, 2)}`); await c.close();
   };
   const jobs = [["argentina", 1440, 900], ["argentina", 1440, 900, true], ["vietnam", 1440, 900], ["vietnam", 1440, 900, true], ["argentina", 390, 844], ["vietnam", 390, 844]];
-  if (process.env.ONLY) jobs.splice(0, 9, ...jobs.filter(j => process.env.ONLY.split(",").includes(j[0] + j[1] + (j[3] ? "road" : ""))));
+  const only = process.argv[5] || process.env.ONLY; if (only) jobs.splice(0, 9, ...jobs.filter(j => only.split(",").includes(j[0] + j[1] + (j[3] ? "road" : ""))));
   const next = async () => { for (let j; j = jobs.shift();) await run(...j).catch(e => ok(false, j.join(" ") + " " + e.stack.slice(0, 400))); };
   try { await Promise.all([next(), next()]); } finally { await br.close(); }
   console.log(f ? f + " FAILED" : "ALL PASSED");

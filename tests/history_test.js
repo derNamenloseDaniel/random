@@ -38,8 +38,8 @@ const ago = (n, o) => ({c:1, np:1, lv:1, best:o.n, keep:0, ms:30000, at:now - n 
     },
     async () => { // names in the quiz are on, an old "off" was saved together with other options and is not a choice
       for (const [f, id] of [[AR, "arcodes"], ["learnable-phone-codes-brazil.html", "brcodes"]]) {
-        const p = await open(f, {store:{[id + ".opt"]:{keep:false, cities:false, states:false}}}), see = () => p.evaluate(() => ["oStates", "oKeep"].map(i => +document.getElementById(i).checked).join("")); ok(await see() === "10", id + ": the states are on, the other choice stays " + await see());
-        await p.evaluate(() => document.querySelector("#oStates").click()); await sleep(200); await p.reload(); await sleep(300); ok(await see() === "00", id + ": switched off stays off " + await see()); ok(!p.errs.length, "no errors " + p.errs); await p.close();
+        const p = await open(f), kept = () => p.evaluate(i => localStorage.getItem(i + ".opt"), id), again = async () => { await p.reload(); await p.waitForFunction(() => document.readyState === "complete" && document.getElementById("oStates")?.onchange, {timeout:8000}); }; await p.evaluate(i => localStorage.setItem(i + ".opt", JSON.stringify({keep:false, cities:false, states:false})), id); await sleep(100); await again(); const see = () => p.evaluate(() => ["oStates", "oKeep"].map(i => +document.getElementById(i).checked).join("")); ok(await see() === "10", id + ": the states are on, the other choice stays " + await see());
+        await p.evaluate(() => document.querySelector("#oStates").click()); const k1 = await kept(); await sleep(200); await again(); const k2 = await kept(); ok(await see() === "00", id + ": switched off stays off " + [await see(), k1, k2].join(" ")); ok(!p.errs.length, "no errors " + p.errs); await p.close();
       }
     },
     async () => { // a part of the lesson counts as well
