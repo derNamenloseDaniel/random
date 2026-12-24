@@ -214,7 +214,7 @@ function roadLabels(p, s, free, named, anchors) {
   const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), later = (x, y, W, H, t) => mode === 2 && FIRST.some(c => c[0] !== t && c[3] > (baseCity[t]?.[3] || 0) / 2 && !named.has(c[0]) && c[1] > x - 5 / s && c[1] < x + (W + 5) / s && Math.abs(c[2] - y) < (H / 2 + 5) / s), room = (x, y, W, H, t) => inside(x, W) && !later(x, y, W, H, t) && free(x, y, W, H); // later: the dot of a main city of similar size that is still to come
   const town = ([t, x, y, w], gap, rows = [0]) => { // rows: heights the name may be written at, next to its dot
     if (!p.sees(x, y) || named.has(t) || spots.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, gap))) return;
-    const f = w > BIG ? 13.5 : w > 20 ? 12.5 : 11.5, o = Math.max(0, dotOf(x, y, t).out - 3); let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12 + o; return rows.some(d => { dy = d / s; const n0 = free.used.length; if (d && !free(x - 5 / s, y, 10, 10)) return false; left = !room(x - 5 / s, y + dy, W, f + 5, t); const fits = !left || room(x + (5 - W) / s, y + dy, W, f + 5, t); if (!fits) free.used.length = n0; return fits; }); }); if (!n) return; spots.push([x, y]); named.add(t);
+    const f = w > BIG ? 13.5 : w > 20 ? 12.5 : 11.5, o = Math.max(0, dotOf(x, y, t).out - 3); let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12 + o; return rows.some(d => { dy = d / s; const n0 = free.used.length; if (Math.abs(d) > 9 && !free(x - 5 / s, y, 10, 10)) return false; /* a small shift still covers the dot */ left = !room(x - 5 / s, y + dy, W, f + 5, t); const fits = !left || room(x + (5 - W) / s, y + dy, W, f + 5, t); if (!fits) free.used.length = n0; return fits; }); }); if (!n) return; spots.push([x, y]); named.add(t);
     drawDot(g, x, y, s, {}, "b-dot", t);
     el("text", {x:x + (left ? -6 - o : 6 + o) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":w > 20 ? 600 : 500}, g).textContent = n;
   };
@@ -223,7 +223,7 @@ function roadLabels(p, s, free, named, anchors) {
   if (mode === 2) {
     if (anchors) { for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0); return; }
     if (!main) for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0);
-    const list = picks(z), put = early => { for (const [c, gap, first] of list) if ((c[3] >= 90 || !!first && z > 1.6) === early) town(c, gap, first || c[3] >= 90 ? [0, 13, -13] : [0]); };
+    const list = picks(z), put = early => { for (const [c, gap, first] of list) if ((c[3] >= 90 || !!first && z > 1.6) === early) town(c, gap, first || c[3] >= 90 ? [0, 4, -4, 13, -13] : [0]); };
     put(true); provs(11); put(false); // province names can move aside, cities cannot
   } else for (const c of byRank) if (c[3] > (MAIN3.has(c[0]) ? 90 / z ** 2 : z > 5 ? 15 : 1e9)) town(c, z > 5 ? 130 : 64);
   smallTowns(p, s, narrow() ? 50 : 54, c => town(c, 44));
@@ -308,7 +308,7 @@ function paint() { // everything with a constant on-screen size
         if (!p.sees(x, y)) return; const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5;
         if (px < (mode === 2 ? 3.4 : 9.5) && !own && !((on || force.has(k)) && i === 0) && k !== also) return;
         const F = on ? Math.max(15, Math.min(f * 1.2, 24)) : Math.min(f * (px > 40 ? 1.25 : 1), 24); const Y = live() && force.has(k) && i === 0 && px < 16 ? y + (k === Q.key ? 35 : px + 11) / s : y; // beside a tiny region, not on top of it
-        const w = F * .6 * k.length, at = ((road && mode === 2) || lesson || guide || solved || dots.length || mode === 3 && zoomed(s) > 2.5 ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (lesson && road ? Math.max(px, 30) : lesson || guide || solved || (dots.length && zoomed(s) > 1.5) || mode === 3 && zoomed(s) > 2.5 ? Math.max(px, 20) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
+        const w = F * .6 * k.length, at = ((road && mode === 2) || lesson || guide || solved && !force.has(k) || dots.length || mode === 3 && zoomed(s) > 2.5 ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (lesson && road ? Math.max(px, 30) : lesson || guide || solved || (dots.length && zoomed(s) > 1.5) || mode === 3 && zoomed(s) > 2.5 ? Math.max(px, 20) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
         if (!at) under.push([x - w / 2 / s, y - F / 2 / s, x + w / 2 / s, y + F / 2 / s]);
         if (!at && p === lens) return; put(on ? p.gT : p.gL, x + (at ? at[0] : 0) / s, Y + (at ? at[1] : 0) / s, k, on ? "lab on" : "lab", F).setAttribute("data-of", k);
       }); }

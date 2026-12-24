@@ -9,9 +9,9 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     const row = p => p.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(), a = q("#learn"), b = q("#go"); return Math.abs(a.top + a.height / 2 - b.top - b.height / 2) < 8 && document.documentElement.scrollWidth <= innerWidth && a.height < 50; });
     const still = async p => { let a = ""; for (let i = 0; i < 40; i++) { const b = await p.evaluate(() => { const r = document.querySelector("#tx").getBoundingClientRect(); return r.left + "," + r.top; }); if (b === a) return; a = b; await z(40); } }; // the dialog glides to its place
     let p = await page(); ok(await lab(p) === "Teach me", `${n}: first visit: ${await lab(p)}`); await p.click("#learn"); await z(400); ok(await at(p) === 0, "  starts at step 1");
-    const S = await p.evaluate(() => C.lesson.map(s => s.read || s.first ? "" : s.keys || s.all === 2 || s.road ? " (2-digits)" : " (3-digits)")), first = { "": 0, " (2-digits)": S.indexOf(" (2-digits)"), " (3-digits)": S.indexOf(" (3-digits)") }; const bad = [];
+    const S = await p.evaluate(() => C.lesson.map(s => s.read || s.first ? "" : s.keys || s.all === 2 || s.road ? " (2-digits)" : " (3-digits)")), first = { "": 0, " (2-digits)": S.indexOf(" (2-digits)"), " (3-digits)": S.indexOf(" (3-digits)") }, intro = await p.evaluate(() => C.lesson.findIndex(s => s.about)); let read = false; const bad = []; // the introduction to 3 digits is only the start until someone went past it
     for (let i = 0; i < S.length; i++) { // leave on every step in turn, by x, Esc or closing the tab
-      await p.evaluate(i => document.querySelectorAll("[data-go]").item(i).click(), i); await z(200); const how = i % 3;
+      await p.evaluate(i => document.querySelectorAll("[data-go]").item(i).click(), i); await z(200); if (i > intro && !read) { read = true; first[" (3-digits)"]++; } const how = i % 3;
       if (how === 0) { await still(p); await p.click("#tx"); await z(120); } else if (how === 1) { await p.keyboard.press("Escape"); await z(120); } else { await p.close(); p = await page(); }
       const l = await lab(p), r = await row(p); await p.click("#learn"); await z(250); const g = await at(p); if (l !== "Teach me" + S[i] || g !== first[S[i]] || !r) bad.push([i + 1, l, g + 1, r]);
     }

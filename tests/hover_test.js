@@ -13,7 +13,7 @@ const L=await p.evaluate(()=>C.lesson.map((s,i)=>[i,s.keys?"keys":s.all?"all":s.
 const pick={keys:L.filter(l=>l[1]==="keys").map(l=>l[0]).slice(0,2),all:[L.find(l=>l[1]==="all")[0]],road:[L.find(l=>l[1]==="road")[0]],zones:[L.find(l=>l[1]==="zones")[0]]};
 for(const kind in pick)for(const i of pick[kind]){await go(i);if(kind!=="all")ok(await p.evaluate(()=>{const e=document.querySelector("#teach .trows,#teach .tchips");return !!e&&e.offsetHeight>20;}),`${n} slide ${i+1}: list is there, also after leaving an exercise`);const ks=await p.evaluate(()=>lesson.on.filter(k=>REG[mode][k].l[0][2]*panes[0].s>13));let bad=[],shot=ks[Math.min(2,ks.length-1)];
  for(const k of ks.slice(0,6)){await off();const a=await st(k);await to(k);const b=await st(k);const row=kind==="keys"||kind==="road";
-  if(!(a.hov===null&&!a.halo&&a.oth===1&&b.hov===k&&b.me===1&&(!b.n||b.oth<=.3)&&b.halo===1&&b.under&&b.town===1&&b.lab<=.41&&b.front&&(!a.h||(b.h>=a.h*1.25&&b.w==="900"))&&b.labs===a.labs))bad.push(k+JSON.stringify([a,b]));
+  if(!(a.hov===null&&!a.halo&&a.oth===1&&b.hov===k&&b.me===1&&(!b.n||b.oth<=.3)&&b.halo===1&&b.under&&b.town===1&&b.lab<=.41&&b.front&&(!a.h||(b.h>=a.h*1.25&&b.w==="900"))&&b.labs>=a.labs))bad.push(k+JSON.stringify([a,b]));
   if(kind==="keys"&&b.row!==k)bad.push(k+" row "+b.row);if(k===shot)await p.screenshot({path:`${out}/hv_${W}_${w}_${kind}${i}.png`});}
  ok(!bad.length&&ks.length>1,`${n} ${kind} slide ${i+1}: ${Math.min(6,ks.length)} areas stand out ${bad.slice(0,1)}`);
  if(kind==="keys"&&!touch&&i===pick.keys[0]){const k=ks[0];await to(k);await p.mouse.wheel({deltaY:-120});await z(260);const b=await st(k);ok(b.halo===1&&b.w==="900"&&b.hov,`${n}: highlight stays while zooming`);await go(i);

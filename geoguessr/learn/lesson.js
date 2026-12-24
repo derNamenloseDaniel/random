@@ -31,7 +31,7 @@ if (C.lesson) (() => {
     view.querySelectorAll(`[data-of="${k}"]`).forEach(e => { e.classList.add("up"); if (!e.classList.contains("lab") || e.classList.contains("four")) return; e.style.setProperty("--g", Math.max(1.3, 19 / (e.getAttribute("font-size") * p.s))); p.gT.append(e); e.classList.toggle("pop", !!fresh); });
     if (!REG[mode][k] || lesson.test) return; const l = REG[mode][k].l, parts = REG[mode][k].d.split("M").filter(Boolean).map(d => new Path2D("M" + d)), at = [...view.querySelectorAll(`.lab[data-of="${k}"]:not(.four)`)].map(e => [+e.getAttribute("x"), +e.getAttribute("y")]); // every part of it shows the number
     const write = (x, y, f) => { const e = el("text", {x, y, class:"lab up extra", "font-size":f / p.s, "stroke-width":3 / p.s}, p.gT); e.textContent = k; e.style.setProperty("--g", 1); e.setAttribute("data-of", k); at.push([x, y]); };
-    for (const [x, y, r] of l) if (p.sees(x, y) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * p.s < 36 || parts.some(a => ctx.isPointInPath(a, x, y) && ctx.isPointInPath(a, ...q)))) write(x, r * p.s < 13 ? y + r + 12 / p.s : y, 14);
+    for (const [x, y, r] of l) if (p.sees(x, y) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * p.s < 36 || parts.some(a => ctx.isPointInPath(a, x, y) && ctx.isPointInPath(a, ...q)))) write(x, r * p.s < 13 ? y + r + 12 / p.s : y, 16);
     if (!at.length) write(...refs.inside(l[0][0], l[0][1], k, 19, p.s).map((v, i) => i ? v - 6.6 / p.s : v), 19); // zoomed in past its number
   }
   const free1 = (k, e) => k && !e.target.classList.contains("dim") && !(road && lesson.test) ? k : null;
