@@ -28,7 +28,7 @@ if (C.lesson) (() => {
     const p = panes[0], k = lesson.hov; view.querySelectorAll(".halo").forEach(e => e.remove()); view.querySelectorAll("[data-of]").forEach(e => e.classList.remove("up", "pop")); if (!k) return;
     if (REG[mode][k]) p.gB.prepend(el("path", {d:REG[mode][k].d, class:"halo"})); // in front of the neighbours, behind all names
     const r = view.querySelector(`.r[data-k="${k}"]`); if (r) p.gB.querySelectorAll(".b-big.in").forEach(e => e.classList.toggle("up", r.isPointInFill(new DOMPoint(+e.getAttribute("x"), +e.getAttribute("y"))))); // province names
-    view.querySelectorAll(`[data-of="${k}"]`).forEach(e => { e.classList.add("up"); if (!e.classList.contains("lab")) return; e.style.setProperty("--g", Math.max(1.3, 19 / (e.getAttribute("font-size") * p.s))); p.gT.append(e); e.classList.toggle("pop", !!fresh); });
+    view.querySelectorAll(`[data-of="${k}"]`).forEach(e => { e.classList.add("up"); if (!e.classList.contains("lab") || e.classList.contains("four")) return; e.style.setProperty("--g", Math.max(1.3, 19 / (e.getAttribute("font-size") * p.s))); p.gT.append(e); e.classList.toggle("pop", !!fresh); });
   }
   const free1 = (k, e) => k && !e.target.classList.contains("dim") && !(road && lesson.test) ? k : null;
   const marks = (ks, n) => MARKS.filter(m => ks.includes(m.k) && m.i < n).map(m => m.c[0]); // cities to remember, most important first
@@ -39,7 +39,7 @@ if (C.lesson) (() => {
     return l.map(([x, y]) => all.find(c => { const [, u, v] = D.towns[c]; let n = 0; for (let j = 0; j < 20; j++) n += ctx.isPointInPath(area, x + (u - x) * j / 20, y + (v - y) * j / 20); return n > 17; })).filter(c => c && !ks.some(q => town(q) === c)); });
   const zoneKeys = z => Object.keys(D.r3).filter(k => fam(k) === z);
   function scene() {
-    const s = S[i]; lesson.route = []; if (mid(s)) return;
+    const s = S[i]; lesson.route = []; lesson.sub = !!s.zones && !real && store.get("lesson4", false); if (mid(s)) return;
     if (s.keys) look(2, s.keys, {fit:s.keys, towns:more([...marks(s.keys, 9), ...(s.near || [])], s.html + s.rows.join("; ")), near:s.near, text:s.html + s.rows.join("; ")});
     else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
@@ -63,7 +63,7 @@ if (C.lesson) (() => {
     if (s.first) return `<div class="tcols"><div>${svgFirst(s)}</div><div><p>${refs.link(s.html)}</p><div class="trows">${s.first.map(r => row(...r)).join("")}</div><div id="ask" aria-live="polite"></div></div></div>`;
     if (s.end) return `<div class="tend"><p>${s.html}</p><ol>${s.steps.map(x => `<li>${x}</li>`).join("")}</ol><div class="row"><button class="btn main" data-quiz="2">Start the 2-digit quiz</button><button class="btn" data-quiz="3">3-digit quiz</button></div><div class="tplay">${playBtn}</div></div>`;
     if (s.trail) { const c = s.trail[sub][0], full = s.trail.at(-1)[0]; return `<p>${s.html}</p><div class="digits" aria-hidden="true">${[...full].map((d, n) => `<b class="${n < c.length ? "on" : ""}">${d}</b>`).join("")}</div><div class="trows">${s.trail.slice(0, sub + 1).map(([k, t]) => `<p class="step"><b class="code">${k}</b><span>${refs.link(t)}</span></p>`).join("")}</div>`; }
-    const extra = s.zones ? `<div class="tchips tabs">${s.zones.map(z => { const ok = rightOf(zoneKeys(z)) === zoneKeys(z).length; return `<button data-zone="${z}" aria-pressed="${z === zone}"${z === zone ? ` aria-expanded="${zoneOpen}"` : ""}${ok ? ` aria-label="${z}, all right"` : ""} style="--c:${tint(z)}">${z}${ok ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>${zoneInfo(zone)}<div class="hook withline">${eyeBtn}${wayRows(zone)}</div>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
+    const extra = s.zones ? `<div class="tchips tabs">${s.zones.map(z => { const ok = rightOf(zoneKeys(z)) === zoneKeys(z).length; return `<button data-zone="${z}" aria-pressed="${z === zone}"${z === zone ? ` aria-expanded="${zoneOpen}"` : ""}${ok ? ` aria-label="${z}, all right"` : ""} style="--c:${tint(z)}">${z}${ok ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>${zoneInfo(zone)}<div class="hook withline">${eyeBtn}${wayRows(zone)}${D.r4 ? `<label class="ck four4"><input type="checkbox" id="t4"${store.get("lesson4", false) ? " checked" : ""}> Show 4-digit codes</label>` : ""}</div>` : s.road ? `<div class="trows two">${s.road.map(r => row(...r)).join("")}</div>` : s.keys ? `<div class="trows">${s.keys.map((k, n) => row(k, s.rows[n])).join("")}</div>` : "";
     return `<p>${refs.link(s.html)}</p>${extra}${s.zones ? partList([true, false].map(r => rightOf(zoneKeys(zone), r)), zoneKeys(zone).length, said ? partNext(said) : undefined) : ""}<div id="ask" aria-live="polite">${said ? refs.link(partSay(said)) : s.all === 3 && left3().length ? `<p class="tdone">${count3()} found so far.</p>` : ""}</div>`;
   }
   /* the chosen area in its own colour, joined to its button: which provinces, which big cities. Pointing at it shows only the shades, see clean() */
@@ -88,7 +88,7 @@ if (C.lesson) (() => {
     box.querySelectorAll("[data-go]").forEach(e => e.onclick = () => slide(+e.dataset.go)); box.querySelectorAll("[data-zone]").forEach(e => e.onclick = v => {
       if (e.dataset.zone === zone) flap(); else { zone = e.dataset.zone; zoneOpen = true; slide(i); box.querySelector(".zone").classList.add("new"); box.querySelector(`[data-zone="${zone}"]`).focus({preventScroll:true}); }
       if (v.detail) clean(true); if (v.pointerType === "touch") cleanT = setTimeout(() => clean(false), 2600); // a finger cannot point: a short look, then the lines
-    }); if ($("#zh")) $("#zh").onclick = flap;
+    }); if ($("#zh")) $("#zh").onclick = flap; if ($("#t4")) $("#t4").onchange = e => { store.set("lesson4", e.target.checked); lesson.sub = e.target.checked && !real; paint(); };
     box.querySelectorAll("[data-quiz]").forEach(e => e.onclick = () => { close(); setMode(+e.dataset.quiz); fillSets(); begin(); });
     box.querySelectorAll("[data-row]").forEach(e => { const on = v => { if (lesson.test) return; const k = e.dataset.row; if (s.first) box.querySelectorAll("#tmap [data-d]").forEach(p => p.classList.toggle("off", v && p.dataset.d !== k)); else point(v ? k : null); }; e.onpointerenter = e.onfocus = () => on(true); e.onpointerleave = e.onblur = () => on(false); });
     if (s.first) $("#tmap").onclick = e => tap(e.target.closest("[data-d]")?.dataset.d);

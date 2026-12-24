@@ -33,6 +33,7 @@ document.body.innerHTML = `
         <label class="ck" id="barerow" title="Only the phone code areas and their numbers (F)"><input type="checkbox" id="bare"> Focus mode: map only</label>
         <label class="ck" id="altrow" title="Thick borders, codes only by colour (A)"><input type="checkbox" id="alt"> Highlight province borders</label>
         <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
+        <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> Show 4-digit codes</label>
         <label class="ck"><input type="checkbox" id="oMark"> Mark the digits to look at in yellow</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved codes on the map</label>
         <label class="ck"><input type="checkbox" id="oCities"> Show big cities</label>
@@ -59,7 +60,7 @@ const store = { get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id +
 const url = new URLSearchParams(location.search);
 let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false), alt = store.get("borders", true), folded = bare && !url.has("find"); // bare: focus mode, the code map with nothing but areas and codes. folded: its side panel is closed. alt: thick province borders, code areas without lines
 const LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {});
-const opt = Object.assign({mark:true, keep:true, prov:true, cities:true, states:true}, savedOptions(store.get("opt", {})), {prov:true}); // the thin province borders are always there
+const opt = Object.assign({mark:true, keep:true, prov:true, cities:true, states:true, four:true}, savedOptions(store.get("opt", {})), {prov:true}); // the thin province borders are always there
 const lv = k => LV[k] || 0, DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until a code is due again, by level
 for (const k in LV) SEEN[k] ||= Date.now();
 const due = k => lv(k) > 0 && Date.now() - (SEEN[k] || 0) >= GAP[Math.min(5, lv(k))] * DAY;
@@ -157,6 +158,8 @@ function labelSet() { // which codes may be written on the map right now
 }
 let shields = null;
 const space = s => { const used = []; return Object.assign((x, y, w, h) => { const b = [x * s, y * s - h / 2, x * s + w, y * s + h / 2]; if (used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) return false; used.push(b); return true; }, {used}); };
+const BESIDE = [16, 28, 40].flatMap(d => [[d, 0], [-d, 0], [d, 14], [-d, 14], [d, -14], [-d, -14]]).concat([[0, 32], [0, -32], [20, 26], [-20, 26], [20, -26], [-20, -26]]), linePoints = new Map();
+const pointsOf = e => { const d = e.getAttribute("d"); if (!linePoints.has(d)) { const n = e.getTotalLength(); linePoints.set(d, Array.from({length:241}, (_, i) => { const q = e.getPointAtLength(n * i / 240); return [q.x, q.y]; })); } return linePoints.get(d); };
 const zoomed = s => s / fitted().s; // 1 = the whole country is in view
 /* cities: the last value is the population in thousands. It decides which names show at which zoom, like on Google Maps */
 const BIG = C.big || 250, near2 = (w, gap) => w > BIG ? Math.min(gap, 30) : gap; // two big cities may stand closer together (La Plata and Buenos Aires)
@@ -244,7 +247,7 @@ function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names 
 let picker = null; const picking = () => !!picker?.on; // choosing a quiz (picker.js): the map shows what a choice contains
 const isPure = () => bare && !road && !guide && !lesson && !picking(); // focus mode: pointing and clicking do nothing, a search still shows the place
 function paint() { // everything with a constant on-screen size
-  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
+  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4 || live(); $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
   focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   const route = mode !== 3 ? [] : lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : [], onWay = new Set(route.flat().filter(k => VIA[k]));
   for (const p of panes) {
@@ -302,9 +305,10 @@ function paint() { // everything with a constant on-screen size
     const seek = live() ? Q.reveal && Q.key : lesson?.test?.reveal && lesson.test.key;
     if (seek && p !== lens && REG[mode][seek]) { const [x, y, r] = REG[mode][seek].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
     if (road && GEO) roadLabels(p, s, free, named);
-    if (mode === 3 && D.r4 && !live() && !guide && !lesson && !picking() && !(road && blind)) for (const k in D.r4) if (p !== lens || k === lens.k) for (const [c, , [x, y, r]] of D.r4[k]) { // 4-digit codes where there is room
-      const px = r * s; if (pure && p !== lens && zoomed(s) < 2.5) break; if (c === k || px < (road ? 20 : 14) || !p.sees(x, y)) continue; const f = Math.min(13, 10.5 + px / 40), w = f * 2.4, at = [[0, 0], [0, 14], [0, -14], [0, 22], [0, -22]].find(([dx, dy]) => Math.abs(dy) < px - 5 && free(x + (dx - w / 2) / s, y + dy / s, w, f));
-      if (at) put(big && k === shown ? p.gX : p.gL, x, y + at[1] / s, c, "lab four", f, 2.5); }
+    const onLine = lesson?.sub ? [...p.gB.querySelectorAll(".route:not(.back)")].flatMap(pointsOf) : [];
+    if (mode === 3 && D.r4 && !live() && !guide && (lesson ? lesson.sub && !lesson.test && !road : opt.four) && !picking() && !(road && blind)) for (const k in D.r4) if (lesson ? lesson.on.includes(k) : p !== lens || k === lens.k) for (const [c, , [x, y, r]] of D.r4[k]) { // 4-digit codes where there is room
+      const px = r * s; if (pure && p !== lens && zoomed(s) < 2.5) break; if (c === k || px < (road ? 20 : 14) || !p.sees(x, y)) continue; const f = Math.min(13, 10.5 + px / 40), w = f * 2.4, spots = [[0, 0], [0, 14], [0, -14], [0, 22], [0, -22], ...lesson ? BESIDE : []], fits = ([dx, dy]) => Math.hypot(dx * .8, dy) < px - 5 && free(x + (dx - w / 2) / s, y + dy / s, w, f), off = ([dx, dy]) => !onLine.some(q => Math.abs((q[0] - x) * s - dx) < w / 2 + 5 && Math.abs((q[1] - y) * s - dy) < f / 2 + 4), at = spots.find(o => off(o) && fits(o)) || spots.find(fits); // beside the lines of the lesson, on them only if there is no other place
+      if (at) { const e = put(big && k === shown ? p.gX : p.gL, x + at[0] / s, y + at[1] / s, c, "lab four", f, 2.5); if (lesson) e.setAttribute("data-of", k); } }
     refs.draw(p, s);
   }
   if (lesson?.hov) lesson.lit();
@@ -634,7 +638,7 @@ function setAlt(v) { alt = v; store.set("borders", alt); $("#alt").checked = alt
 $("#alt").onclick = () => setAlt(!alt);
 dark.addEventListener("change", recolour);
 document.body.classList.toggle("nomark", !opt.mark); document.body.classList.toggle("states", opt.states);
-for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oCities", "cities"], ["oStates", "states"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("states", opt.states); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
+for (const [id, k] of [["oMark", "mark"], ["oKeep", "keep"], ["oCities", "cities"], ["oStates", "states"], ["oFour", "four"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); provs(); document.body.classList.toggle("states", opt.states); document.body.classList.toggle("nomark", !opt.mark); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k); if (picking() && k !== "r" && k !== "0" && k !== "2" && k !== "3") { if (k === "enter" && e.target === document.body) $("#pgo").click(); return; }
   if (k === "escape") { if (Q && !(Q.over && (pinned || guide))) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") fit();
