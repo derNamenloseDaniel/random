@@ -19,7 +19,7 @@ const filterHelp = () => { // what x means, explained with the example that has 
 document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${esc(C.title)}</h1></div>
-  ${C.layers.length > 1 ? `<div class="seg" role="group" aria-label="What to learn">${C.layers.map((l, i) => `<button data-layer="${l.id}" title="${esc(Cap(l.unit[1]))} (${i + 1})">${esc(l.label)}</button>`).join("")}</div>` : ""}
+  ${C.layers.length > 1 ? `<div class="seg" role="group" aria-label="What to learn">${C.layers.map((l, i) => `<button data-layer="${l.id}" title="${esc(Cap(l.unit[1]))} (${i + 1})">${esc(l.label)}</button>`).join("")}${C.other ? `<a href="${C.other.page}" title="${esc(C.other.title)}"><span>${esc(C.other.label)}</span><span>${esc(C.other.short)}</span></a>` : ""}</div>` : ""}
   <button class="btn main" id="go">Quiz<i> me</i></button>
 </header>
 <main>
@@ -609,8 +609,8 @@ function search(t) { // [{f, l, r, why}], best first; the open layer before the 
 const listOpen = on => { $("#hits").hidden = !on; $("#find").setAttribute("aria-expanded", on); if (!on) $("#find").removeAttribute("aria-activedescendant"); };
 function clearFind(all) { if (filt && !all) return; if (C.filter) $("#fx").hidden = true; $("#find").value = $("#found").textContent = ""; found = []; listOpen(false); }
 const here = f => f.l === L; // a place of the open layer is shown at once, one of another layer when it is chosen
-function choose(i) {
-  at = i; $$("#hits [role=option]").forEach((e, j) => { e.setAttribute("aria-selected", j === i); if (j === i) e.scrollIntoView({block:"nearest"}); }); const f = found[i]; if (!$("#hits").hidden) $("#find").setAttribute("aria-activedescendant", "h" + i); else $("#found").textContent = f.why || "";
+function choose(i, still) { // still: the mouse is on it, the list must not scroll away under it
+  at = i; $$("#hits [role=option]").forEach((e, j) => { e.setAttribute("aria-selected", j === i); if (j === i && !still) e.scrollIntoView({block:"nearest"}); }); const f = found[i]; if (!$("#hits").hidden) $("#find").setAttribute("aria-activedescendant", "h" + i); else $("#found").textContent = f.why || "";
   if (here(f)) open(f.f); else pin(null); if (pinned && !inView(pinned)) fit();
 }
 function pick(i) { const f = found[i]; if (!f) return; if (!here(f)) setLayer(f.l.id); listOpen(false); $("#found").textContent = f.why || ""; open(f.f); if (!inView(pinned)) fit(); if (narrow()) { $("#find").blur(); toMapTop(); } } // take a match: close the list and show the place
@@ -619,6 +619,7 @@ $("#find").addEventListener("input", () => {
   $("#hits").innerHTML = found.map((f, i) => { const v = itemOf(f.f), c = codeOf(keyOf(f.f), itemsOf(f.f), f.l), sub = f.why || (v.city && v.city[0] !== v.n ? v.city[0] : ""), tag = here(f) || isShield(f.l) ? "" : f.l.label; return `<li role="option" id="h${i}">${isShield(f.l) ? shieldIcon(f.l.shield, c, 24) : c ? `<b class="code">${esc(c)}</b>` : ""}<span>${esc(v.n)}${sub ? ` <span class="soft">${esc(sub)}</span>` : ""}</span>${tag ? `<span class="small soft">${esc(tag)}</span>` : ""}</li>`; }).join("");
   listOpen(found.length > 1 || !here(found[0])); choose(0);
 });
+{ let was = ""; $("#hits").addEventListener("pointermove", e => { const p = e.screenX + "," + e.screenY, li = e.target.closest("[role=option]"); if (e.pointerType === "touch" || p === was) return; was = p; /* only a real move, not a list that scrolls or opens under a resting mouse */ const i = li ? +li.id.slice(1) : at; if (i !== at) choose(i, true); }); } // the mouse selects like the arrow keys: one entry stands out, not two
 $("#find").addEventListener("keydown", e => { if (e.key === "Escape") { noFilter(); pin(null); $("#find").blur(); } else if (e.key === "Enter" && filt) { e.preventDefault(); if (filt.list.length === 1) openMatch(filt.list[0]); if (narrow()) { $("#find").blur(); toMapTop(); } } else if (e.key === "Enter") { e.preventDefault(); pick(at); } else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && found.length && !$("#hits").hidden) { e.preventDefault(); choose((at + (e.key === "ArrowDown" ? 1 : -1) + found.length) % found.length); } });
 if (C.filter) {
   $("#fx").onclick = () => { noFilter(); pin(null); $("#find").focus(); };

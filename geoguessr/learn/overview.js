@@ -155,8 +155,10 @@ function hits() {
 $("#q").addEventListener("input", hits); $("#q").addEventListener("focus", hits);
 $("#q").addEventListener("keydown", e => {
   const li = [...document.querySelectorAll("#hits [role=option]")]; if (e.key === "Escape") { $("#hits").hidden = true; $("#q").setAttribute("aria-expanded", false); return; } if (!li.length || $("#hits").hidden) return;
-  if (e.key === "Enter") { e.preventDefault(); li[at].querySelector("a").click(); return; } const d = {ArrowDown:1, ArrowUp:-1}[e.key]; if (!d) return; e.preventDefault(); at = (at + d + li.length) % li.length; li.forEach((x, i) => x.setAttribute("aria-selected", i === at)); $("#q").setAttribute("aria-activedescendant", "h" + at); li[at].scrollIntoView({block:"nearest"});
+  if (e.key === "Enter") { e.preventDefault(); li[at].querySelector("a").click(); return; } const d = {ArrowDown:1, ArrowUp:-1}[e.key]; if (!d) return; e.preventDefault(); choose((at + d + li.length) % li.length); li[at].scrollIntoView({block:"nearest"});
 });
+function choose(n) { at = n; document.querySelectorAll("#hits [role=option]").forEach((x, i) => x.setAttribute("aria-selected", i === at)); $("#q").setAttribute("aria-activedescendant", "h" + at); }
+let was = ""; $("#hits").addEventListener("pointermove", e => { const p = e.screenX + "," + e.screenY, li = e.target.closest("[role=option]"); if (e.pointerType === "touch" || p === was) return; was = p; if (li && +li.id.slice(1) !== at) choose(+li.id.slice(1)); }); // the mouse selects like the arrow keys, but only when it really moves
 addEventListener("click", e => { if (!e.target.closest(".search")) { $("#hits").hidden = true; $("#q").setAttribute("aria-expanded", false); } });
 
 $("#reset").onclick = () => {

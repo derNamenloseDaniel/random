@@ -6,17 +6,18 @@
 <title>Learnable Phone Codes Vietnam</title>
 <meta name="description" content="Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=39">
-<link rel="stylesheet" href="learn/picker.css?v=12"><link rel="stylesheet" href="learn/history.css?v=1">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=40">
+<link rel="stylesheet" href="learn/picker.css?v=13"><link rel="stylesheet" href="learn/history.css?v=1">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=7"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/catalog.js?v=8"></script><script src="learn/related.js?v=1"></script>
 <script src="learn/data/vietnam-phone.js?v=3"></script>
 <script src="learn/geo/vietnam-phone.js?v=4"></script>
 <script>
 window.LEARN = {
   key:"vietnam-phone", id:"vncodes", country:"Vietnam", title:"Learnable Phone Codes Vietnam", placeholder:"e.g. 0236 3821 234 or Da Nang",
+  other:{label:"Before 2017", short:"Old", page:"learnable-phone-codes-vietnam-old.html", title:"The old area codes, still on many signs"},
   search:"vietnam phone", read:[["+84", "country"], ["236", "area code", 1], ["3821 234", "local number"]],
   lead:`<figure class="photo"><img src="learn/img/vn-sign.webp" width="640" height="160" loading="lazy" alt="Shop sign with the number (024) 3825 2625"><figcaption>(0<mark>24</mark>) 3825 2625 <span>Hanoi</span></figcaption><small>Photo: <a href="https://api.panoramax.xyz/#focus=pic&amp;pic=54f6cc60-94be-479e-b691-f9efba41589f" target="_blank" rel="noopener">sykul</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped, straightened</small></figure>`,
   intro:`<p>Inside Vietnam it starts with <b>0</b> instead of +84: 0236. The first two digits tell you the part of the country, the third the province. Hanoi (24) and Ho Chi Minh City (28) stop after two.</p>
@@ -85,16 +86,16 @@ window.LEARN = {
   top:{label:"Main cities", codes:["24", "28", "225", "236", "292", "234", "258", "263", "254", "238", "251", "203"]},
   formats(c, rnd) { let s = "3"; while (s.length < (c.length === 2 ? 8 : 7)) s += rnd(0, 9); const a = s.slice(0, -4), b = s.slice(-4), x = s.slice(0, -3), y = s.slice(-3); return [`0{} ${a} ${b}`, `(0{}) ${a} ${b}`, `0{}.${x}.${y}`, `0{}-${s}`, `ĐT: 0{} ${x} ${y}`, `+84 {} ${a} ${b}`]; },
   parse(t) { let d = t.replace(/\D/g, ""); if (/^\s*(\+|00)\s*84/.test(t)) d = d.replace(/^(00)?84/, ""); return d.replace(/^0/, ""); },
-  noCode(d) { return /^[35789]/.test(d) ? "That is a mobile number. It does not belong to a region." : "No area code starts like this. Signs from before 2017 can show older codes."; },
+  noCode(d) { return /^[35789]/.test(d) ? "That is a mobile number, or an area code from before 2017. For those see the switch at the top." : "No area code starts like this. For codes from before 2017 see the switch at the top."; },
   links:[
     ["https://www.plonkit.net/vietnam", "Plonk It guide: Vietnam", "All other clues for the country."]
   ],
   about:`Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Outlines are simplified, so close to a line they can be slightly off.`
 };
 </script>
-<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=16"></script><script src="learn/history.js?v=2"></script>
-<script src="learn/map-quiz.js?v=47"></script>
+<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=17"></script><script src="learn/history.js?v=2"></script>
+<script src="learn/map-quiz.js?v=48"></script>
 <script src="learn/refs.js?v=4"></script>
-<script src="learn/lesson.js?v=24"></script>
+<script src="learn/lesson.js?v=25"></script>
 </body>
 </html>

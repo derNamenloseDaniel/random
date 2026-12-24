@@ -33,3 +33,7 @@ For every slide: `t` title, `html` text, `layer` (default: the first one), `ch` 
 - `regions:{id:{g, n, t}}` and `regionOf(key)` split large groups, see `learnable-districts-germany.html`.
 - No lesson for Austria and the provinces of Canada: with 9 and 13 areas the quiz itself is the shortest way.
 - Test: `node tests/run.js lessons_1 lessons_2 lessons_3`. Argentina and Vietnam (phone codes) have their own lesson in `lesson.js`.
+
+## Colours of the steps
+
+The bar at the top shows the result of every step: green = done without a mistake (also when it was done in the quiz), red = the last "Try it" had mistakes, yellow = seen, but not done yet, grey = not opened yet. The current step has a ring, never a colour of its own. A red step says at the top what was missed last time. "Try it" has a yellow border until the step is done, then a green one. Steps that are only read turn green when one goes on. Shared code: `stepDots` and `whyBad` in `picker.js`, colours in `picker.css`.

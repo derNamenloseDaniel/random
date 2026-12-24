@@ -5,15 +5,15 @@ const { spawn } = require("child_process"), fs = require("fs"), os = require("os
 const SUITES = { // name: file, extra argument
   lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"],
   lessons_1: ["lessons_test.js", "districts-germany,states-germany,states-usa,states-mexico,states-brazil,provinces-vietnam,cantons-switzerland,states-austria,provinces-canada"],
-  lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa"],
+  lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa,phone-codes-vietnam-old"],
   lessons_3: ["lessons_test.js", "pole-plates-japan,poles-indonesia,poles-india,languages-india"],
   rounds: ["all3_test.js"],
   page_ar: ["learn_test.js", "ar"], page_vn: ["learn_test.js", "vn"], overview: ["over_test.js"],
-  refs: ["refs_test.js"], cities: ["mark_test.js"], sizes: ["size_test.js"], hover: ["hover_test.js"], clicks: ["near_test.js"], zoom: ["close_test.js"], card: ["card_test.js"], steady: ["steady_test.js"], result: ["result_test.js"], score: ["score_test.js"], history: ["history_test.js"], zone: ["zone_test.js"], eye: ["eye_test.js"], bars: ["bars_test.js"], four: ["four_test.js"], area: ["area_test.js"], same: ["same_test.js"], told: ["told_test.js"], steps: ["steps_test.js"], green: ["green_test.js"], codes: ["codes_check.js"],
+  refs: ["refs_test.js"], cities: ["mark_test.js"], sizes: ["size_test.js"], hover: ["hover_test.js"], clicks: ["near_test.js"], zoom: ["close_test.js"], card: ["card_test.js"], steady: ["steady_test.js"], result: ["result_test.js"], score: ["score_test.js"], history: ["history_test.js"], zone: ["zone_test.js"], eye: ["eye_test.js"], bars: ["bars_test.js"], dots: ["dots_test.js"], pointer: ["pointer_test.js"], four: ["four_test.js"], area: ["area_test.js"], same: ["same_test.js"], told: ["told_test.js"], steps: ["steps_test.js"], green: ["green_test.js"], codes: ["codes_check.js"],
   data: ["data_check.js"], fourth: ["fourth_check.js"], tips: ["fourth_test.js"], old: ["old_test.js"], // data of the pages with quiz.js, no browser
   quiz_usa: ["quiz_test.js", "learnable-states-usa.html", "learnable-highway-signs-usa.html", "learnable-highways-usa.html"],
   quiz_america: ["quiz_test.js", "learnable-provinces-canada.html", "learnable-highway-signs-canada.html", "learnable-states-mexico.html", "learnable-states-brazil.html", "learnable-provinces-vietnam.html"],
-  quiz_phone: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html", "learnable-phone-codes-south-africa.html"],
+  quiz_phone: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html", "learnable-phone-codes-south-africa.html", "learnable-phone-codes-vietnam-old.html"],
   quiz_roads: ["quiz_test.js", "learnable-highways-south-africa.html"],
   quiz_asia: ["quiz_test.js", "learnable-pole-plates-japan.html", "learnable-poles-indonesia.html", "learnable-poles-india.html", "learnable-languages-india.html"],
   quiz_europe: ["quiz_test.js", "learnable-states-germany.html", "learnable-districts-germany.html", "learnable-states-austria.html", "learnable-cantons-switzerland.html"],

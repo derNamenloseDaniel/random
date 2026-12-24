@@ -41,6 +41,8 @@ The scripts read downloaded source files from a work folder; each one says at th
 
 `state_roads.py` makes the road maps of the pages about states, provinces, districts and cantons. Two pages of one country share a file: `usa-states` (also highway signs), `canada-provinces` (also highway signs), `germany-states` (also districts). No road map on purpose: highways (the roads are the question), poles and languages (their regions are only known roughly, so there is no exact border to find).
 
+`vietnam_old_codes.py` writes the data of `learnable-phone-codes-vietnam-old.html`, the codes from before 2017. Two versions that are two pages link to each other in the switch at the top: `other:{label, short, page, title}` in `window.LEARN`.
+
 `vietnam_roads.py` makes the road map of the provinces of Vietnam from the one of its phone codes. The page has two sets, "Since 2025" (34) and "Before 2025" (63, still on most signs), as two layers with their own quiz, scores and lesson.
 
 `places.py` adds the small towns of a road map (`LEARN_GEO.towns`, also for Brazil, Mexico and South Africa after `road_map.py`). Each has a reach, the distance to the next more important place: it is written as soon as that is wide enough on the screen, so empty regions show villages early. With such towns the page has the option "Show only big cities", off at first.

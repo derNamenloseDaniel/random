@@ -37,6 +37,8 @@ window.LEARN_CATALOG = {
     {key:"vietnam-phone", cat:"phone-codes", topic:"Phone codes", country:"Vietnam", place:"Asia", cc:"84", trunk:"0", page:"learnable-phone-codes-vietnam.html", store:"vncodes",
       colours:{20:[176,52], 21:[28,82], 22:[62,58], 23:[214,72], 24:[2,78], 25:[322,62], 26:[104,48], 27:[256,62], 28:[346,76], 29:[150,48]},
       note:"10 regions, then one code for each of the 63 old provinces.", modes:[{id:2, label:"2-digit", first:"all"}, {id:3, label:"3-digit", first:"all"}]},
+    {key:"vietnam-phone-old", quiz:true, cat:"phone-codes", topic:"Phone codes before 2017", country:"Vietnam", place:"Asia", cc:"84", trunk:"0", page:"learnable-phone-codes-vietnam-old.html", store:"vnold",
+      colours:{2:[28,82], 3:[214,72], 4:[2,78], 5:[322,62], 6:[150,48], 7:[256,62], 8:[2,78]}, note:"The old codes, still on many signs.", modes:[{id:"1", label:"1st digit", first:"all"}, {id:"2", label:"Full code", first:"all"}]},
     {key:"usa-signs", quiz:true, cat:"road-signs", topic:"Highway signs", country:"USA", place:"North America", page:"learnable-highway-signs-usa.html", store:"ussigns",
       colours:{outline:[200, 72], picture:[322, 60], colour:[2, 72], square:[256, 60], round:[52, 72], shape:[150, 48]}, note:"The state highway sign of all 50 states.", modes:[{id:"sign", label:"Highway signs", first:"all"}]},
     {key:"canada-signs", quiz:true, cat:"road-signs", topic:"Highway signs", country:"Canada", place:"North America", page:"learnable-highway-signs-canada.html", store:"casigns",
