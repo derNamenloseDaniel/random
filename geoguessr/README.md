@@ -45,6 +45,10 @@ The scripts read downloaded source files from a work folder; each one says at th
 
 The lesson has one slide `about` (how 3 digits work, with an example area) before the slide `zones`. Whoever went past it once starts at the areas, so explanations belong there and not above the practice. Pointing at a code in a text does exactly what pointing at its area does (`same_test.js`), and the town a solution names is always written on the map (`told_test.js`).
 
+An area whose codes lie too scattered for lines (29: ten codes in 21 pieces) has `steps` in `families`: `{t, clean:1, html, tip}` shows only the shades, `{t, keys, rows, tip}` a few codes at a time, `tip` is the "Picture it" line with borders and big cities. `halves:[["North", "291 292"], ["South", "296 297"]]` adds a practice for each half next to "All"; a half asks every separate piece once and does not count for the score. Test: `steps_test.js`.
+
+Without anything chosen the side panel lists the 2-digit areas. A click opens the same section as in the lesson (`zoneInfo`, `list2d` in `map-quiz.js`; test `area_test.js`).
+
 `hints` holds one short sentence per 3-digit code, about that code only; `ways` in `families` explains the whole family and sits in its own section, open until the user closes it. Hint texts need no markup: `refs.js` finds cities, provinces, codes, rivers and roads by name. Write `[Santa Fe]` where the province is meant and a city has the same name. A place that is not in the data goes into `places`, another spelling into `alias`. The test `refs` checks that everything named is on the map.
 
 ## Add a new category

@@ -38,7 +38,7 @@ if (C.lesson) (() => {
     const t = lesson.test, on = new Set(t && now.words ? asked() : now.keys), hot = lesson.hot, real = !t && onRoad(); lesson.on = on; // real: the plain real map, an area comes when it is pointed at
     lesson.labels = t ? new Set([...t.show, ...(t.walk || [])]) : real || now.parts || now.s.plain ? none : on; lesson.names = t ? t.names : !real && now.parts && now.s.names !== false ? now.parts : [];
     lesson.ring = t && t.reveal && (t.kind === "item" || t.right.length < 3) ? t.right : []; lesson.marks = !t ? [] : [...(t.good ? [[t.good, "good"]] : []), ...(t.reveal && t.kind !== "item" ? t.right.map(k => [k, "target"]) : []), ...(t.bad ? [[t.bad, "bad"]] : []), ...(t.reveal && t.kind === "item" ? t.right.map(k => [k, "target"]) : [])];
-    lesson.cls = k => t ? t.reveal && t.right.includes(k) ? " target" : t.bad === k ? " bad" : t.good === k || t.flash?.has(k) ? " good" : on.has(k) ? "" : " dim" : real ? hot?.has(k) ? " target" : "" : !on.has(k) || hot && !hot.has(k) ? " off" : "";
+    lesson.cls = k => t ? t.reveal && t.right.includes(k) ? " target" : t.bad === k ? " bad" : t.good === k || t.flash?.has(k) ? " good" : t.got.has(k) ? " done" : on.has(k) ? "" : " dim" : real ? hot?.has(k) ? " target" : "" : !on.has(k) || hot && !hot.has(k) ? " off" : "";
     lesson.tint = k => { if (t || !on.has(k)) return ""; const p = now.parts && partOf(k); return p?.hue === undefined ? tint(k) : `hsl(${p.hue} 60% ${(dark.matches ? 56 : 62) + (I[k].c || 0) * 5}%)`; };
     lesson.route = !now.ways || real ? [] : !t ? waysOf(now.s.g).filter(w => !hot || w.some(k => hot.has(k))) : t.walk ? waysOf(now.s.g).map(w => w.filter(k => t.walk.includes(k))) : []; // while practising it grows with every right answer
     restyle(); lens.key = ""; frame();
@@ -58,7 +58,7 @@ if (C.lesson) (() => {
   function rows() {
     if (now.words) return `<div class="trows thide">${now.words.map((w, n) => `<button class="trow" data-row="w:${n}"><b class="word">${esc(w.w)}</b><span>${esc(w.t)}</span></button>`).join("")}</div>`;
     if (now.parts) return `<div class="trows thide">${now.parts.length > 9 ? "" : now.parts.map(p => `<button class="trow" data-row="p:${esc(p.id)}"><b class="dotc" style="background:${p.hue === undefined ? paper(p.keys[0]) : `hsl(${p.hue} 60% 62%)`}"></b><span><strong>${esc(p.n)}</strong>${p.t ? `<br>${esc(p.t)}` : ""}</span></button>`).join("")}</div>`;
-    if (now.ways) return `<div class="trows thide withline">${eyeBtn}${now.ways.map((w, n) => `<div class="trow way" tabindex="0" data-row="y:${n}">${wayNums(w[0].split(" ").filter(k => I[k]), paper, (k, a) => `<button class="wn" data-row="i:${k}" ${a}>${esc(codeOf(k))}</button>`)}<span>${esc(w[1])}</span></div>`).join("")}</div>`;
+    if (now.ways) return `<div class="trows thide">${patBtn()}${now.ways.map((w, n) => `<div class="trow way" tabindex="0" data-row="y:${n}">${wayNums(w[0].split(" ").filter(k => I[k]), paper, (k, a) => `<button class="wn" data-row="i:${k}" ${a}>${esc(codeOf(k))}</button>`)}<span class="wt">${esc(w[1])}</span></div>`).join("")}</div>`;
     if (!now.items) return ""; const tight = now.items.length > 14 || now.s.pick && !now.items.some(hintOf); return `<div class="trows thide${tight ? " tight" : ""}">${now.items.map(k => `<button class="trow" data-row="i:${esc(k)}">${badge(k)}<span>${tight ? esc(I[k].n) : `<strong>${esc(I[k].n)}</strong>${about(k) ? `<br>${esc(about(k))}` : ""}`}</span></button>`).join("")}</div>`;
   }
   let said = null; // the result of the part that was just finished
@@ -103,7 +103,7 @@ if (C.lesson) (() => {
   const word = () => now.s.word || (now.s.split ? "region" : "group"), TASKS = {name:() => `Click this ${L.unit[0]} on the map.`, image:() => `Click the ${L.unit[0]} with this ${THING()}.`, shield:() => `Click this ${L.unit[0]} on the map.`, number:() => "Click the area this number is from."};
   function practise(stage = 1) { // stage: areas with lines have two parts, 1 = in order, 2 = mixed
     clearTimeout(timer); hideLines(false); const mix = shuffle(leftOf().slice()).slice(0, big() ? ROUND : 99), row = now.ways && stage === 1 ? waysOf(now.s.g).flat() : [], ks = row.length ? row : mix; if (!now.ways) stage = 0; lesson.real = false; shown = null; lesson.hot = lesson.at = null;
-    lesson.test = {kind:now.ask, queue:[...ks], n:ks.length, stage, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, right:[], reveal:false, bad:null, good:null, show:[], names:[], at:0}; document.body.classList.add("quiz"); box.classList.add("asking"); $("#ty").hidden = true; $(".tbody").scrollTop = 0; ask1();
+    lesson.test = {kind:now.ask, queue:[...ks], n:ks.length, stage, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, right:[], got:new Set(), reveal:false, bad:null, good:null, show:[], names:[], at:0}; document.body.classList.add("quiz"); box.classList.add("asking"); $("#ty").hidden = true; $(".tbody").scrollTop = 0; ask1();
   }
   function ask1(ok) {
     const t = lesson.test; t.reveal = false; t.bad = null; t.show = []; t.names = []; if (!t.queue.length) return done(); const twin = t.key && t.kind === "item" ? sameOf(t.key) : [], n = Math.max(0, t.queue.findIndex(k => !twin.includes(k))); t.key = t.queue.splice(n, 1)[0];
@@ -114,6 +114,7 @@ if (C.lesson) (() => {
     const t = lesson.test; clearTimeout(timer); t.good = t.flash = null;
     if (t.right.includes(k)) {
       if (t.walk && !t.walk.includes(k)) t.walk.push(k); if (!t.reveal) { if (t.kind === "item") record(full(t.key), true, t.stage === 1, t.missed.has(t.key)); t.done++; if (big() && !t.missed.has(t.key)) keep("found", [...new Set([...foundOf(), t.key])]); } else if (t.stage === 1) t.done++; /* it can be repeated as a whole */ else if (!t.queue.includes(t.key)) t.queue.splice(Math.min(2, t.queue.length), 0, t.key);
+      { const p = t.part, q = t.queue; if (!p) for (const g of [k, t.key]) q.includes(g) || t.got.add(g); else if (!q.includes(p.id) && !(t.kind === "part" && q.some(g => p.keys.includes(g)))) p.keys.forEach(g => t.got.add(g)); } // stays green, like in the quiz, once it does not come again
       t.at = performance.now(); const p = t.part; ask1(t.kind === "name" ? `<b>${esc(p.n)}</b>` : t.kind === "part" ? `${esc(I[t.key].n)}: <b>${esc(p.n)}</b>` : `<b>${esc(label(k))}</b>${sameNote(k) ? `. <span class="small soft">${sameNote(k)}</span>` : ""}`);
       if (lesson.test) { t.good = p ? null : k; t.flash = p && !roads ? new Set(p.keys) : null; if (roads) t.good = k; look(); timer = setTimeout(() => { t.good = t.flash = null; if (lesson?.test === t) look(); }, 700); } return;
     }

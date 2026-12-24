@@ -6,8 +6,8 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=37">
-<link rel="stylesheet" href="learn/picker.css?v=11"><link rel="stylesheet" href="learn/history.css?v=1">
+<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/map-quiz.css?v=38">
+<link rel="stylesheet" href="learn/picker.css?v=12"><link rel="stylesheet" href="learn/history.css?v=1">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -34,7 +34,14 @@ window.LEARN = {
     24:{h:322,s:62,n:"Pergamino and Tandil"},
     26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",all:"Mendoza, San Juan, San Luis",ways:[["260 261 262 263 264", "A snail in [Mendoza], then up to [San Juan].", "260 94,321; 261 104,253; 262 93,283 128,316 135,275; 263 117,264; 264 107,215"], ["265 266", "[San Luis]: 265 is a mirrored C around 266.", "265 ~133,247 ~157,244 ~175,261 ~172,284 159,313; 266 149,284"]]},
     28:{h:28,s:82,n:"Northern Chubut"},
-    29:{h:256,s:62,n:"Patagonia and Bahía Blanca",all:"Neuquén, Río Negro, Santa Cruz, Tierra del Fuego",part:"Chubut, La Pampa, Buenos Aires",ways:[["291 292 293 294", "From Bahía Blanca west to Bariloche.", "291 242,392; 292 ~231,375 214,449; 293 155,459; 294 68,515 ~48,470 ~76,405 ~67,356 +168,420"], ["295 298 299", "From Santa Rosa west to Neuquén. 298 is also east of Bahía Blanca.", "295 185,382; 298 136,409; 299 108,398"], ["297 296 290", "From Comodoro Rivadavia down to Ushuaia. 297 is also at San Martín de los Andes.", "297 108,597; 296 80,678; 290 53,750 135,868 +76,575"]]},
+    29:{h:256,s:62,n:"Patagonia and Bahía Blanca",all:"Neuquén, Río Negro, Santa Cruz, Tierra del Fuego",part:"Chubut, La Pampa, Buenos Aires",ways:[["291 292 293", "Bahía Blanca, then around it, then further west."], ["299 298", "Neuquén, then General Roca next to it. 298 is also at Tres Arroyos."], ["295 294", "Santa Rosa, then along the Andes with Bariloche."], ["297 296 290", "From Comodoro Rivadavia down to Ushuaia. 297 is also at San Martín de los Andes."]],
+      halves:[["North", "291 292 293 294 295 298 299"], ["South", "296 297 290"]], steps:[ // too scattered for lines: one small group after the other, see learn/TEACH.md
+        {t:"First look", clean:1, html:"1 to 5, 8 and 9 are the north. 6, 7 and 0 are the south.", tip:"Two cross over: 297 has a small piece in the north, 294 reaches down to Esquel."},
+        {t:"Bahía Blanca", keys:["291", "292", "293"], rows:["The city of Bahía Blanca.", "All around it, from Coronel Suárez down to Viedma.", "Further west, from Río Colorado to San Antonio Oeste. Small spots: Punta Alta, Carhué."], tip:"292 ends in the west close to the straight border of [La Pampa]. 293 ends in the south close to the straight border of [Chubut]."},
+        {t:"Neuquén", keys:["299", "298"], rows:["The city of Neuquén and the land around it.", "Next to it: General Roca. And again on the coast, at Tres Arroyos."], tip:"The city of Neuquén sits right on a province border. 299 is mostly in [Neuquén], 298 on the [Río Negro] side."},
+        {t:"Santa Rosa and Bariloche", keys:["295", "294"], rows:["Santa Rosa and General Acha.", "A long strip: Zapala, Bariloche, Esquel. And a small piece at Choele Choel."], tip:"295 ends where [La Pampa] ends in the south. 294 follows the Andes, along the border with Chile."},
+        {t:"The south", keys:["297", "296", "290"], rows:["Comodoro Rivadavia on the coast. And a small piece far north: San Martín de los Andes.", "Río Gallegos, and Río Grande on the island.", "Three pieces: Río Mayo, Río Turbio, Ushuaia."], tip:"297 lies on both sides of the border between [Chubut] and [Santa Cruz]. 296 is most of [Santa Cruz]. 290 is what is left at the edges."},
+        {t:"All of 29"}]},
     33:{h:104,s:48,n:"Where three provinces meet",part:"Buenos Aires, Córdoba, Santa Fe",ways:[["332 336", "Neighbours on the Paraná river, at San Nicolás."], ["338", "On its own, where three provinces meet."]]},
     34:{h:346,s:70,n:"Santa Fe and Entre Ríos",all:"Santa Fe, Entre Ríos",ways:[["341 342 343 344 345", "From Rosario up to Santa Fe, then a simple U that ends at 345.", "341 266,260; 342 ~264,246 263,231; 343 ~274,231 282,240; 344 ~287,256 299,263; 345 ~312,241 309,212"], ["346 347 348 349", "Up the left side. 346 is also between Rosario and Santa Fe, 348 near Buenos Aires.", "346 239,273 +258,243 +~259,250; 347 248,254; 348 ~253,238 278,171; 349 253,155 261,213"], ["340", "Small spots next to Rosario and around Santa Fe."]]},
     35:{h:200,s:74,n:"Córdoba",all:"Córdoba",ways:[["351 352 353 354", "A spiral from the capital: top, right, left.", "351 199,223; 352 193,190; 353 ~224,214 222,248; 354 ~200,258 177,228"], ["356 357 358", "From the top right down to the bottom.", "356 234,208; 357 212,219 198,244; 358 192,271"]]},
@@ -51,7 +58,7 @@ window.LEARN = {
     {t:"Two digits: the north", html:"The highest numbers are at the top.", keys:["38", "37", "36"], rows:["North-west: [Tucumán], [Salta], [Jujuy]", "North-east: [Formosa], [Corrientes], [Misiones]", "Two small spots inside 37: Resistencia, Sáenz Peña"]},
     {t:"All 13 together", html:"That was every 2-digit area. Can you find them without colours? A missed one comes back.", all:2},
     {t:"On the map in the game", html:"The game shows no codes, only cities, provinces and roads. So tie each area to a city, then try it with the areas hidden.", road:[["22", "Mar del Plata"], ["26", "Mendoza"], ["29", "Bahía Blanca"], ["34", "Rosario"], ["35", "Córdoba"], ["38", "Salta"]], play:["two digits are enough now to find the area of a phone number", "the third digit gets you even closer"]},
-    {t:"Three digits: how it works", html:"The third digit cuts each area into smaller ones, 82 in all. You learn them one area at a time. On the map: 37, the north-east.", about:"37", rows:[["Shade", "It shows the third digit: 1 is darkest, then it gets lighter up to 9 and 0."], ["Line", "Numbers in a row are often neighbours. Follow the line from yellow to red. Where it is grey, it crosses other codes."], ["Point", "Point at a number, here or on the map, to see its area."], ["Two rounds", "First in order along the line, then mixed. A ✓ marks an area you got all right."]]},
+    {t:"Three digits: how it works", html:"The third digit cuts each area into smaller ones, 82 in all. You learn them one area at a time. On the map: 37, the north-east.", about:"37", rows:[["Shade", "It shows the third digit: 1 is darkest, then it gets lighter up to 9 and 0."], ["Line", "Numbers in a row are often neighbours. Then a line joins them, from yellow to red. Where it is grey, it crosses other codes."], ["Point", "Point at a number, here or on the map, to see its area."], ["Two rounds", "First in order along the line, then mixed. A ✓ marks an area you got all right."]]},
     {t:"The third digit: closer", zones:["22", "26", "29", "33", "34", "35", "37", "38"]},
     {t:"All 82 together", html:"Now 3 digits across the whole country, in short rounds. Zoom in where the areas are small. A missed one comes back.", all:3},
     {t:"The fourth digit: the town", html:"Follow the number from the pink sign, 3725 588009. Each digit zooms in further.", trail:[["3", "The north"], ["37", "The north-east"], ["372", "Eastern Chaco"], ["3725", "General José de San Martín and the towns around it. No need to learn these by heart, three digits get you close."]]},
@@ -89,7 +96,7 @@ window.LEARN = {
   hints:{
     220:"Right next to the capital, Buenos Aires.", 221:"First going down the coast.", 222:"Going down the coast: after 221.", 223:"Out of line: on the coast between 225 and 226.", 224:"Going down the coast: after 222.", 225:"Going down the coast: after 224.", 226:"The last going down the coast.", 227:"Small spots inland, one right next to Buenos Aires.", 228:"Mostly inland.", 229:"Mostly inland, but it reaches the coast at Miramar.",
     260:"260 to 263 are all [Mendoza].", 261:"260 to 263 are all [Mendoza].", 262:"260 to 263 are all [Mendoza].", 263:"260 to 263 are all [Mendoza].", 264:"The only code of [San Juan].", 265:"265 and 266 are [San Luis].", 266:"265 and 266 are [San Luis].",
-    290:"The last one in the south, down to Ushuaia.", 291:"The start: from here 291 to 294 run west to Bariloche.", 292:"Going west from Bahía Blanca: after 291.", 293:"Going west from Bahía Blanca: after 292.", 294:"The west end of the run from Bahía Blanca.", 295:"The north, around Santa Rosa.", 296:"Going south the numbers fall: after 297.", 297:"Going south the numbers fall: this is the first.", 298:"In the north, going west: after 295.", 299:"In the north, going west: after 298.",
+    290:"Three pieces at the edges of the south: Río Mayo, Río Turbio and Ushuaia.", 291:"The city of Bahía Blanca.", 292:"All around Bahía Blanca, from Coronel Suárez down to Viedma.", 293:"From Río Colorado to San Antonio Oeste, with small spots near Bahía Blanca.", 294:"Along the Andes, and a small piece at Choele Choel.", 295:"Santa Rosa and the south-east of [La Pampa].", 296:"Most of [Santa Cruz], and Río Grande on the island.", 297:"Around Comodoro Rivadavia, and a small piece in the Andes.", 298:"General Roca, next to Neuquén. A second piece lies at Tres Arroyos.", 299:"The city of Neuquén and the land around it.",
     332:"The first going inland from the Paraná river.", 336:"Going inland from the Paraná river: after 332.", 338:"The furthest inland.",
     340:"Scattered in several pieces.", 341:"The first going up the river.", 342:"Going up the river: after 341.", 343:"The west of [Entre Ríos], across the river from Santa Fe.", 344:"The south of [Entre Ríos].", 345:"The north-east of [Entre Ríos].", 346:"The south-west of [Santa Fe], plus a small part north of Rosario.", 347:"Going north along the west: after 346.", 348:"The north-east of [Santa Fe], plus a spot near Buenos Aires.", 349:"Going north along the west: after 347.",
     351:"The city itself. The other 35x codes lie around it.", 352:"North of the city of Córdoba.", 353:"South-east of the city of Córdoba.", 354:"West of the city of Córdoba.", 356:"East of the city of Córdoba, further out than 357.", 357:"East of the city of Córdoba, plus a spot to the south.", 358:"South of the city of Córdoba.",
@@ -113,9 +120,9 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 4,000 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=14"></script><script src="learn/history.js?v=2"></script>
-<script src="learn/map-quiz.js?v=45"></script>
+<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=15"></script><script src="learn/history.js?v=2"></script>
+<script src="learn/map-quiz.js?v=46"></script>
 <script src="learn/refs.js?v=4"></script>
-<script src="learn/lesson.js?v=22"></script>
+<script src="learn/lesson.js?v=23"></script>
 </body>
 </html>

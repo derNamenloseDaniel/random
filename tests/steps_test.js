@@ -1,0 +1,35 @@
+// Lesson, third digit: a scattered area is taught in small steps, with a quiz for each half and one for all. node steps_test.js <puppeteer> <base url> <outdir>
+const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], sleep = ms => new Promise(r => setTimeout(r, ms));
+let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
+(async () => {
+  require("fs").mkdirSync(out, {recursive:true}); const br = await pp.launch(require("./browser.js"));
+  await Promise.all([[1366, 860], [390, 844], [360, 640]].map(async ([w, h]) => {
+    const p = await (await br.createBrowserContext()).newPage(), errs = [], touch = w < 800; p.on("pageerror", e => errs.push(e.message)); await p.setViewport({width:w, height:h, hasTouch:touch, isMobile:touch}); await p.goto(base + "learnable-phone-codes-argentina.html?mode=3"); await sleep(350);
+    const begin = () => p.evaluate(() => { document.querySelector("#learn").click(); document.querySelectorAll("#teach [data-go]")[C.lesson.findIndex(s => s.zones)].click(); }), zones = await p.evaluate(() => Object.keys(FAM).filter(z => FAM[z].steps));
+    ok(zones.length > 0, `${w}: areas in steps: ${zones}`);
+    for (const z of zones) {
+      const n = `${w} ${z}`, see = () => p.evaluate(() => { const f = document.querySelector(".tfoot").getBoundingClientRect(), q = [...document.querySelectorAll(".halves button")].map(e => e.getBoundingClientRect()); return {at:+document.querySelector(".bites [aria-current]").dataset.bite, h3:document.querySelector(".hook h3").innerText, rows:[...document.querySelectorAll("#teach [data-row]")].map(e => e.dataset.row), on:[...lesson.on], lines:view.querySelectorAll(".route").length, clean:document.body.classList.contains("clean"), towns:view.querySelectorAll(".town").length, go:document.querySelector(".halves .go")?.dataset.half || "", three:q.length, inside:q.every(r => r.left >= f.left && r.right <= f.right + 1 && r.bottom <= innerHeight), top:Math.round(q[0].top), wide:document.documentElement.scrollWidth <= innerWidth,
+        lost:lesson.on.filter(k => { const m = view.getScreenCTM(), b = map.getBoundingClientRect(); return !REG[3][k].l.some(([x, y]) => { const X = x * m.a + m.e, Y = y * m.d + m.f; return X > b.left && X < b.right && Y > b.top && Y < b.bottom; }); })}; });
+      await begin(); await sleep(200); await p.evaluate(z => document.querySelector(`[data-zone="${z}"]`).click(), z); await sleep(500);
+      const F = await p.evaluate(z => ({steps:FAM[z].steps, halves:FAM[z].halves.map(h => h[1].split(" ")), all:Object.keys(D.r3).filter(k => fam(k) === z)}), z), same = (a, b) => [...a].sort().join() === [...b].sort().join();
+      ok(same(F.halves.flat(), F.all) && same(F.steps.flatMap(s => s.keys || []), F.all), `${n}: the halves and the steps contain every code once`);
+      const seen = []; for (let i = 0; i < F.steps.length; i++) { if (i) { await p.click("#tn"); await sleep(420); } seen.push(await see()); await p.screenshot({path:`${out}/steps_${w}_${z}_${i}.png`}); }
+      ok(seen.every((s, i) => s.at === i && s.h3 === F.steps[i].t && (!F.steps[i].keys || same(s.rows, F.steps[i].keys) && same(s.on, F.steps[i].keys))), `${n}: Next goes through the ${seen.length} steps, each shows only its codes ${seen.map(s => s.at + ":" + s.on.length).join(" ")}`);
+      ok(seen[0].clean && !seen.slice(1).some(s => s.clean) && !seen.some(s => s.lines) && seen.slice(1).every(s => s.towns > 1), `${n}: the first is the plain map, then towns, never lines`);
+      ok(seen.every(s => s.three === F.halves.length + 1 && s.inside && s.wide && s.top === seen[0].top) && !seen.some(s => s.lost.length), `${n}: the quiz buttons are always at the same place, every code is in view ${seen.flatMap(s => s.lost)}`);
+      ok(seen.filter(s => s.go).map(s => s.go).join() === [...F.halves.keys(), F.halves.length].join(), `${n}: each quiz stands out where its codes were just explained ${seen.map(s => s.go || "-").join(" ")}`);
+      await p.click("#tb"); await sleep(200); ok((await see()).at === F.steps.length - 2, `${n}: Back is one step back`);
+      const play = miss => p.evaluate(miss => { const o = [], c = k => lesson.click(k, {target:view.querySelector(`.r[data-k="${k}"]`), clientX:0, clientY:0}, panes[0]); for (let i = 0; i < 80 && lesson.test; i++) { const k = lesson.test.key; o.push([k, lesson.test.code]); if (miss && !i) c(lesson.on.find(q => q !== k)); c(k); } return {o, say:document.querySelector(".said").innerText, primary:document.querySelector(".said .main")?.id, row:document.querySelectorAll(".halves .ok").length}; }, miss);
+      const scores = () => p.evaluate(z => { const ks = Object.keys(D.r3).filter(k => fam(k) === z); return rightOf(ks) + rightOf(ks, true); }, z);
+      for (const [i, ks] of F.halves.entries()) {
+        const parts = await p.evaluate(ks => ks.reduce((a, k) => a + REG[3][k].l.length, 0), ks); await p.click(`[data-half="${i}"]`); await sleep(200); const on = await p.evaluate(() => [...lesson.on]); if (!i) await p.screenshot({path:`${out}/steps_${w}_${z}_quiz.png`}); const a = await play(true); ok(same(on, ks) && same(new Set(a.o.map(q => q[0])), ks) && a.o.length > ks.length && a.o.length <= parts + ks.length + 1, `${n}: quiz ${i + 1} asks its ${ks.length} codes, more than once where an area has several pieces (${a.o.length})`);
+        ok(/^You missed \d{3}\./.test(a.say) && a.primary === "tre" && a.row === i, `${n}: after a mistake: try again ${JSON.stringify(a.say)}`); await sleep(150); await p.click("#tre"); const b = await play(); ok(/no mistakes/.test(b.say) && b.primary === "tgo" && b.row === i + 1 && new Set(b.o.map(q => q[1])).size === b.o.length, `${n}: without a mistake: a tick, every piece once, then on ${JSON.stringify(b.say)}`); await sleep(100); await p.click("#tgo"); await sleep(250);
+      }
+      ok(await scores() === 0, `${n}: the halves do not count for the quiz of the whole area`); ok((await see()).at === F.steps.length - 1, `${n}: after the halves comes the whole area`);
+      await p.click("#ty"); await sleep(150); const c = await play(); ok(c.o.length === F.all.length && await scores() === F.all.length, `${n}: all ${F.all.length} in order, counted ${c.o.map(q => q[0]).join(" ")}`); await p.click(".twice .go"); await play(); ok(await scores() === F.all.length * 2, `${n}: then mixed`);
+      await p.keyboard.press("Escape"); await sleep(200); ok(await p.evaluate(() => !document.body.classList.contains("clean")), `${n}: nothing stays after closing`); await begin(); await sleep(200); await p.evaluate(z => { const e = document.querySelector(`[data-zone="${z}"]`); if (e.getAttribute("aria-pressed") !== "true") e.click(); }, z); await sleep(300); ok((await see()).at === F.steps.length - 1, `${n}: it opens where one stopped`); await p.keyboard.press("Escape"); await sleep(150);
+    }
+    ok(!errs.length, `${w}: no errors ${errs}`); await p.close();
+  }));
+  await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
+})().catch(e => { console.log("FAIL run", e.message); process.exit(1); });
