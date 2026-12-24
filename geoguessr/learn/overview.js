@@ -113,13 +113,25 @@ $("#cats").addEventListener("change", e => { place = e.target.value; sections();
 /* every searchable thing of a map: mode, key, shown code, name, second name */
 const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.flatMap(o => (ix.items[o.id] || []).map(([k, n, a]) => ({mode:o.id, k, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
 const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), r});
-function search(t) {
+/* "phone", "cod", "phone vietnam", "vietnam phone": the maps of a category, of a country or continent in it. Every word has to be the beginning of a known one */
+const wordsOf = m => fold(`${CAT.categories.find(c => c.id === m.cat).words} ${m.topic}`).split(/\s+/).filter(w => w !== "and"), begins = (list, w, n) => w.length >= n && list.some(x => x.startsWith(w));
+function byTopic(t) {
+  const ws = fold(t).split(/[\s,:]+/).filter(Boolean), found = CAT.maps.filter(m => { const own = wordsOf(m), at = fold(`${m.country} ${m.place}`).split(/\s+/); return ws.some(w => begins(own, w, 3)) && ws.every(w => begins(own, w, 3) || begins(at, w, 2)); });
+  const whole = ws.some(w => found.some(m => wordsOf(m).includes(w))); let rest = []; // "phone nha trang": the place, only in maps of this category
+  if (!found.length && ws.length > 1) for (let n = ws.length - 1; n && !rest.length; n--) { const ms = CAT.maps.filter(m => ws.slice(0, n).every(w => begins(wordsOf(m), w, 3))); if (ms.length) rest = search(t.trim().split(/[\s,:]+/).slice(n).join(" "), ms) || []; }
+  return {found:found.map(m => ({m, code:m.cc ? "+" + m.cc : "", name:`${m.country}: ${m.topic.toLowerCase()}`, url:m.page})), whole, rest};
+}
+function find(t) { // a whole word of a category comes first, a beginning after the best places
+  const all = search(t); if (!all) return null; const {found, whole, rest} = byTopic(t); if (rest.length) return rest; if (!found.length) return all;
+  const others = all.filter(x => !found.some(f => f.url === x.url)); return whole ? [...found, ...others.slice(0, Math.max(0, 8 - found.length))] : [...others.slice(0, 4), ...found];
+}
+function search(t, maps = CAT.maps) {
   const out = []; t = t.trim(); if (!t) return null;
   const road = /^(i|is|interstate|us|n|r|route|hwy|highway)?[\s-]*(\d{1,3})$/i.exec(t), kind = road && {i:"is", is:"is", interstate:"is", us:"us", n:"n", r:"r"}[(road[1] || "").toLowerCase()]; // I-80, US 50, N1, R62
-  if (road) for (const m of CAT.maps) if (m.cat === "highways") for (const x of things(m)) if (x.k === road[2] && (!kind || x.mode === kind || kind === "r" && x.mode === "r3")) out.push(hit(m, x, road[1] ? -1 : 2));
+  if (road) for (const m of maps) if (m.cat === "highways") for (const x of things(m)) if (x.k === road[2] && (!kind || x.mode === kind || kind === "r" && x.mode === "r3")) out.push(hit(m, x, road[1] ? -1 : 2));
   if (/\d/.test(t) && !/[a-z]/i.test(t)) {
     let d = t.replace(/\D/g, ""); const intl = /^\s*(\+|00)/.test(t); if (/^\s*00/.test(t)) d = d.slice(2);
-    for (const m of CAT.maps.filter(m => m.cc)) {
+    for (const m of maps.filter(m => m.cc)) {
       let x = d; if (intl) { if (!d.startsWith(m.cc)) { if (m.cc.startsWith(d)) out.push({m, code:"+" + m.cc, name:"All codes", url:m.page}); continue; } x = d.slice(m.cc.length); if (m.cc === "54") x = x.replace(/^9/, ""); if (!x) { out.push({m, code:"+" + m.cc, name:"All codes", url:m.page}); continue; } }
       x = x.replace(/^0/, ""); if (!x) continue; const cs = things(m);
       const full = cs.filter(c => x.startsWith(c.k)).sort((a, b) => b.k.length - a.k.length).slice(0, 1), part = full.length ? [] : cs.filter(c => c.k.startsWith(x)).slice(0, 5);
@@ -127,7 +139,7 @@ function search(t) {
     }
   } else if (!road) {
     const f = fold(t), rank = s => { s = fold(s || ""); return s.startsWith(f) ? 0 : s.split(/[\s(,-]+/).some((w, i, a) => a.slice(i).join(" ").startsWith(f)) ? 1 : 9; };
-    for (const m of CAT.maps) {
+    for (const m of maps) {
       if (rank(m.country) < 9) out.push({m, code:m.cc ? "+" + m.cc : "", name:`${m.country}: ${m.topic.toLowerCase()}`, url:m.page, r:-1});
       for (const x of things(m)) { const abbr = !m.cc && x.code && fold(x.code) === f, r = abbr ? -.5 : Math.min(rank(x.name), rank(x.city)); if (r < 9) out.push(hit(m, x, r + x.k.length / 10 * !!m.cc)); }
     }
@@ -136,8 +148,8 @@ function search(t) {
 }
 let at = -1;
 function hits() {
-  const r = search($("#q").value), ul = $("#hits"); at = r?.length ? 0 : -1; ul.hidden = !r; $("#q").setAttribute("aria-expanded", !!r); $("#q").removeAttribute("aria-activedescendant"); if (!r) return;
-  ul.innerHTML = r.length ? r.map((x, i) => `<li role="option" id="h${i}" aria-selected="${!i}"><a href="${x.url}" tabindex="-1"><span class="code">${x.code}</span><span>${esc(x.name)}${x.city && x.city !== x.name ? ` <span class="soft">${esc(x.city)}</span>` : ""}</span><span class="small soft">${esc(x.m.country)}</span></a></li>`).join("") : `<li><p class="soft">Nothing found. Try a state, a bigger town or the first digits of a number.</p></li>`;
+  const r = find($("#q").value), ul = $("#hits"); at = r?.length ? 0 : -1; ul.hidden = !r; $("#q").setAttribute("aria-expanded", !!r); $("#q").removeAttribute("aria-activedescendant"); if (!r) return;
+  ul.innerHTML = r.length ? r.map((x, i) => `<li role="option" id="h${i}" aria-selected="${!i}"><a href="${x.url}" tabindex="-1"><span class="code">${x.code}</span><span>${esc(x.name)}${x.city && x.city !== x.name ? ` <span class="soft">${esc(x.city)}</span>` : ""}</span><span class="small soft">${esc(x.m.country)}</span></a></li>`).join("") : `<li><p class="soft">Nothing found. Try a state, a bigger town, the first digits of a number or a topic like “phone”.</p></li>`;
   if (r.length) $("#q").setAttribute("aria-activedescendant", "h0");
 }
 $("#q").addEventListener("input", hits); $("#q").addEventListener("focus", hits);

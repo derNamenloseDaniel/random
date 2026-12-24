@@ -2,25 +2,26 @@
 "use strict";
 window.LEARN_CATALOG = {
   categories:[
-    {id:"phone-codes", title:"Phone codes", what:"Tell the region from a phone number",
+    {id:"phone-codes", words:"phone telephone code codes area number numbers dialling prefix digits", title:"Phone codes", what:"Tell the region from a phone number",
       why:"Shop signs, vans and adverts are full of phone numbers. If you know which area code belongs where, one number narrows a whole country down to a region.",
       steps:["Start with the first digits. That is a handful of big regions.", "Go on to the finer codes, all at once or one zone at a time.", "Repeat the quiz until a number makes you look at the right spot."]},
-    {id:"road-signs", title:"Road signs", what:"Tell the state from a highway sign",
+    {id:"road-signs", words:"road sign signs highway shield shields", title:"Road signs", what:"Tell the state from a highway sign",
       why:"State and provincial highways have their own signs. One of them by the road tells you the state right away.",
       steps:["Learn the states first if you do not know where they are.", "Look through the signs on the map.", "Practise one kind of sign at a time, then all of them."]},
-    {id:"poles", title:"Poles", what:"Tell the region from a utility pole",
+    {id:"poles", words:"pole poles post posts utility electricity power", title:"Poles", what:"Tell the region from a utility pole",
       why:"Poles stand along almost every road, and power companies build them in their own way. Often one look up is enough.",
       steps:["Learn what to look at: the crossbar, the plate, the paint.", "Go through one kind at a time.", "Then all of them mixed. In the game check two or three poles."]},
-    {id:"languages", title:"Languages", what:"Tell the region from the writing on signs",
+    {id:"languages", words:"language languages writing script letters alphabet", title:"Languages", what:"Tell the region from the writing on signs",
       why:"In India most states have their own language, often with its own letters. You can tell them apart without reading them.",
       steps:["Learn to see the big difference first: with or without a line on top.", "Then one typical letter per language.", "Finish with the difficult pairs, such as Bengali and Assamese."]},
-    {id:"highways", title:"Highways", what:"Find a road by its number",
+    {id:"highways", words:"highway highways road roads interstate interstates route routes motorway", title:"Highways", what:"Find a road by its number",
       why:"The numbers follow a system. Knowing it, and the long roads, turns a road number into a line on the map.",
       steps:["Read how the numbers work. It takes a minute.", "Start with the main roads: Interstates in the USA, N roads in South Africa.", "Then add the smaller ones."]},
-    {id:"regions", title:"States and regions", what:"Know where every state is",
+    {id:"regions", words:"state states region regions", title:"States and regions", what:"Know where every state is",
       why:"Plates, signs and town names often give you a state or a district. That only helps if you can point to it.",
       steps:["Look at the map once.", "Play the quiz one region at a time.", "Finish with all of them."]}
   ],
+  /* words of a category: what finds it in the search, next to the topics of its maps. A beginning is enough, a wrong letter is not. */
   /* topic = name in "Related maps", store = prefix of the saved progress, modes = the levels of a map, first = the set a new learner starts with,
      colours = [hue, saturation] of each region in the small picture, the same as in the page. quiz = uses quiz.js, cc and trunk = for searching phone numbers */
   maps:[
