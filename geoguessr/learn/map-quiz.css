@@ -211,7 +211,7 @@ body.road .subs{filter:none} body.road .subs path{fill-opacity:.38} body.road .s
 .mid .tbody{padding:8px 30px 16px;font-size:16px} .mid .tbody h2{font-size:27px} .tcols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 .tfoot{display:flex;gap:8px;padding:12px 22px 16px;border-top:1px solid var(--line)} .tfoot .btn{padding:10px 16px} .tfoot #tb{margin-right:auto} .btn.try{background:linear-gradient(100deg,#e0561b,#d42f6b);border-color:transparent;color:#fff}
 .trows{display:grid;gap:6px;margin:0 0 14px} .trow{display:flex;gap:12px;align-items:center;text-align:left;border:0;border-radius:10px;background:var(--bg);padding:8px 10px;cursor:default} .trow:hover{box-shadow:0 0 0 2px var(--soft)} .trow b{flex:none;min-width:42px;padding:4px 7px;border-radius:7px;text-align:center;color:#141a22;font:800 18px/1.3 ui-monospace,Consolas,Menlo,monospace}
-.asking .trows,.asking .tchips,.asking .zone,.asking .hook,.asking .tbody>p{display:none}
+.asking .d4,.asking .trows,.asking .tchips,.asking .zone,.asking .hook,.asking .tbody>p{display:none}
 .tnum{font:700 clamp(19px,2vw,25px)/1.25 ui-monospace,Consolas,Menlo,monospace;padding:14px 6px;margin:4px 0 10px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);white-space:nowrap} .tnum mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px} .tmsg{min-height:44px} .yes{color:var(--good)} .no{color:var(--bad)} .tdone{font-weight:600;color:var(--good)}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px} .tchips button{border:2px solid transparent;border-radius:9px;background:var(--c);color:#141a22;padding:5px 11px;font:800 16px/1.3 ui-monospace,Consolas,Menlo,monospace} .tchips [aria-pressed=true]{border-color:var(--ink)}
 /* third digit: one row of tabs, the chosen one is joined to its section */
@@ -277,3 +277,7 @@ body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .hook .parts{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;margin:9px 0 0;align-items:baseline} .parts dt{font-weight:700} .parts dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
 .bites~.ways{margin-top:8px} .bites~.ways .wn:not(.on,.at,:hover,:focus-visible){background:var(--c)} .bites~.ways .wn{padding:3px 6px}
 @media (max-width:820px){.tbody:has(.bites) h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden} .halves small{display:none} .halves button{padding:6px 4px} .halves .ok::before{content:"✓ ";color:#2fae6b} .halves .go.ok::before{color:inherit}}
+
+/* what the 4th digit tells */
+.t4 h4{margin:0 0 6px;font-size:14.5px} .f4{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.4} .f4 li{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;align-items:baseline} .f4 li>span:last-child{min-width:0} .c4{display:inline-grid;grid-template-columns:repeat(2,auto);gap:3px;width:max-content} .c4:has(>:only-child){grid-template-columns:auto} .c4 b{border-radius:5px;background:var(--c);color:#141a22;padding:1px 5px;font:700 13px/1.35 ui-monospace,Consolas,Menlo,monospace;text-align:center}
+.d4{margin:10px 0} .d4 .f4{margin:4px 0 0} .d4 .f4+.f4{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}

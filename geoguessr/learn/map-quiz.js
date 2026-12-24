@@ -49,6 +49,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 const fam = k => k.slice(0, 2), pre = (c, m) => c.slice(0, m);
 /* town = [name, x, y, weight, main city?, current province?] */
+for (const c in C.weight || {}) D.towns[c][3] = C.weight[c];
 const CODES = Object.keys(D.towns), name = c => D.towns[c][0], city = c => D.towns[c][4] || D.towns[c][0];
 const byKey = {2:{}, 3:{}}, REG = {2:D.r2, 3:D.r3};
 for (const m of [2, 3]) { for (const c of CODES) (byKey[m][pre(c, m)] ||= []).push(c); for (const k in byKey[m]) byKey[m][k].sort((a, b) => D.towns[b][3] - D.towns[a][3]); }
@@ -141,18 +142,25 @@ const paths = k => document.querySelectorAll(`.r[data-k="${k}"]`);
 const cls = (k, c, on = true) => paths(k).forEach(p => p.classList.toggle(c, on));
 const clearCls = (...c) => document.querySelectorAll(".r").forEach(p => p.classList.remove(...c));
 /* ways: how to walk through an area, [["341 342", "text"], ...]. Every line is a row in the panel and drawn on the map */
-const linesOf = f => FAM[f]?.steps ? [] : waysOf(f); // an area taught in steps has no lines, its codes are too scattered for them
+const linesOf = f => FAM[f]?.steps || !waysOf(f).some(w => w.length > 1) ? [] : waysOf(f); // an area taught in steps has no lines, its codes are too scattered for them. Neither has one where every code stands alone
 const VIA = wayVia(Object.values(FAM).flatMap(f => f.ways || []), k => D.r3[k].l); // where a line passes and its numbers stand, map units
 const waysOf = f => (FAM[f]?.ways || []).map(w => w[0].split(" ")), wayName = (w, to = "–") => { const c = w[0].split(" "); return c.length > 2 && c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c[0] + to + c.at(-1) : c.join(" "); }, wayRows = f => FAM[f].ways ? `<ul class="ways">${FAM[f].ways.map(w => `<li>${wayNums(w[0].split(" "), tint, (k, a, b = FAM[f].steps ? `style="--c:${tint(k)};--w:transparent"` : a) => `<span class="ref ref-k wn" data-ref="k|${k}" ${b}>${k}</span>`)}<span class="wt">${refs.link(esc(w[1]))}</span></li>`).join("")}</ul>` : `<p>${refs.link(esc(FAM[f].k))}</p>`;
 for (const f in FAM) if (FAM[f].ways) FAM[f].k = FAM[f].ways.map(w => `${wayName(w, " to ")}: ${w[1]}`).join(" ");
 const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.setProperty("--f", p.style.fill = fillOf(p.dataset.k))); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.setProperty("--f", p.style.fill = tint(p.dataset.c))); scale(); };
 const live = () => Q && !Q.over;
 
+/* what the 4th digit tells: C.fourth. C.apart: pieces far apart, always visible. The rest opens and stays the way it was left */
+let open4 = store.get("fourth", false); const FOUR = C.fourth || {}, far4 = k => !!C.apart?.includes(k), say4 = k => FOUR[k].map(r => r[1]).join(". ");
+const rows4 = k => `<ul class="f4">${FOUR[k].map(([d, t]) => `<li><span class="c4">${(d ? d.split(" ").map(x => k + x) : [k]).map(c => `<b style="--c:${tint(k)}">${c}</b>`).join("")}</span><span>${refs.link(esc(t))}</span></li>`).join("")}</ul>`, shut4 = (t, html) => `<details class="d4"${open4 ? " open" : ""}><summary>${t}</summary>${html}</details>`;
+const tip4 = k => !FOUR[k] ? "" : far4(k) ? `<div class="hook t4"><h4>${k} is split: look at the 4th digit</h4>${rows4(k)}</div>` : shut4("What the 4th digit tells you", rows4(k));
+const now4 = ks => { const f = ks.filter(k => FOUR[k] && far4(k)); return f.length > 2 ? [] : f; }, list4 = ks => { const now = now4(ks), rest = ks.filter(k => FOUR[k] && !now.includes(k)); return now.map(tip4).join("") + (rest.length ? shut4(`What the 4th digit tells you (${rest.length})`, rest.map(rows4).join("")) : ""); }; // a whole area: with many far pieces (29) they are shown step by step
+const text4 = (ks, all) => ks.filter(k => FOUR[k] && (all || open4 || now4(ks).includes(k))).map(say4).join(". "); // what is written right now: the map shows these towns
+document.addEventListener("toggle", e => { if (!e.target.matches?.(".d4") || open4 === e.target.open) return; open4 = e.target.open; store.set("fourth", open4); if (lesson) lesson.again?.(); else paint(); }, true);
 const tipFor = k => C.hints?.[k] || ""; // one hint about this code only
 let openF = store.get("family", true); // the explanation of the whole family in the panel: open until it is closed by hand
 let openP = store.get("pattern", false); // "Show pattern" for the open code: the lines of its family and the words about them
 const withText = f => linesOf(f).length ? openP : openF, pattern = () => openP && mode === 3 && !!pinned && pinned === shown && !live() && !lesson && !guide && !picking() && !isPure();
-const told3 = k => tipFor(k) + (withText(fam(k)) && fam(k) !== k ? " " + (FAM[fam(k)].k || "") : ""); // all that is written in the panel right now
+const told3 = k => tipFor(k) + (withText(fam(k)) && fam(k) !== k ? " " + (FAM[fam(k)].k || "") : "") + (mode === 3 && FOUR[k] && (far4(k) || open4) ? " " + say4(k) : ""); // all that is written in the panel right now
 const townOf = {}; for (const k in D.r3) for (const c of byKey[3][k]) townOf[D.towns[c].slice(1, 3)] = k; // place -> 3-digit area
 /* 3-digit map, one 2-digit area by itself. near2d: seen from close up, until it is left again. hov2d: pointed at in the list of the side panel */
 let near2d = null, hov2d = null, back2d = null; const only2d = () => hov2d || near2d, off2d = k => !!only2d() && k?.slice(0, 2) !== only2d();
@@ -175,7 +183,7 @@ const shades = v => document.body.classList.toggle("clean", !!v); // only the sh
 function list2d() { // nothing is open: the 2-digit areas. A click opens one like in the lesson: its section, the map close up with its lines
   const fs = Object.keys(D.r2), per = Math.ceil(fs.length / 2), at = fs.indexOf(near2d), end = at < 0 ? -1 : Math.min(fs.length, (Math.floor(at / per) + 1) * per) - 1, n = near2d && Object.keys(D.r3).filter(k => fam(k) === near2d).length, line = near2d && linesOf(near2d).length;
   const say = f => f ? `<b>${f}</b> ${esc(FAM[f].n)}` : matchMedia("(hover:hover)").matches ? "Point at an area to see it on the map." : "Tap an area to zoom in on it.";
-  const card = near2d ? `<div class="fz${at % per ? "" : " l"}${at % per === per - 1 ? " r" : ""}">${zoneInfo(near2d, true)}${FAM[near2d].k ? `<div class="hook">${line ? patBtn() : ""}${wayRows(near2d)}</div>` : ""}${n > 1 ? `<button class="btn main" id="drill2">Practise ${near2d}x (${n} codes)</button>` : ""}</div>` : "";
+  const card = near2d ? `<div class="fz${at % per ? "" : " l"}${at % per === per - 1 ? " r" : ""}">${zoneInfo(near2d, true)}${FAM[near2d].k ? `<div class="hook">${line ? patBtn() : ""}${wayRows(near2d)}</div>${list4(Object.keys(D.r3).filter(k => fam(k) === near2d))}` : ""}${n > 1 ? `<button class="btn main" id="drill2">Practise ${near2d}x (${n} codes)</button>` : ""}</div>` : "";
   return {html:`<div class="fams"><div class="ft" style="--n:${per}">${fs.map((f, i) => `<button data-f="${f}" style="--c:${tint(f)}" aria-pressed="${f === near2d}" aria-expanded="${f === near2d}" title="${f === near2d ? "Back to the whole map" : `Zoom in on ${f}x`}">${f}</button>${i === end ? card : ""}`).join("")}</div>${near2d ? "" : `<p class="small soft">${say()}</p>`}</div>`,
     wire(box) { const p = box.querySelector(".fams p"); box.querySelectorAll("[data-f]").forEach(b => { const f = b.dataset.f, on = v => { if (!p) return; hov2d = v ? f : null; p.innerHTML = say(v ? f : null); flat2d(); paint(); };
       b.onpointerenter = e => { if (e.pointerType !== "touch") on(true); }; b.onpointerleave = e => { if (e.pointerType !== "touch" && hov2d) on(false); }; b.onfocus = () => { if (b.matches(":focus-visible")) on(true); }; b.onblur = () => { if (hov2d) on(false); };
@@ -454,6 +462,7 @@ function show(k) {
   box.innerHTML = `<div id="code">${badge(k)}<strong>${esc(mode === 2 ? f.n : cs.slice(0, 2).map(name).join(", "))}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>
     <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${esc(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? esc(city(cs[0])) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => esc(n)))}</p>
     ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
+    ${mode === 3 ? tip4(k) : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">Practise ${fam(k)}x (${fk.length} codes)</button>${mode === 3 ? '<button class="btn" id="near"></button>' : ""}` : ""}
     ${mode === 3 && linesOf(fam(k)).length ? `<div class="hook" id="fk">${patBtn(openP, true)}${openP ? wayRows(fam(k)) : ""}</div>` : mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>How ${fam(k)}x is split</summary>${wayRows(fam(k))}</details>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Where its borders run (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
