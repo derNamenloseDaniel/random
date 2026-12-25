@@ -1633,3 +1633,39 @@ After a lesson the map stays on what you learned
 = Nach dem Lernen bleibt die Karte bei dem, was du gelernt hast
 World: names of islands such as Tobago, in a color of their own
 = Welt: Namen von Inseln wie Tobago, in eigener Farbe
+Result
+= Ergebnis
+{0} of {1} at the first try
+= {0} von {1} beim ersten Versuch
+of {0}
+= von {0}
+per question
+= pro Frage
+too slow
+= zu langsam
+in a row
+= in Folge
+{0} per question
+= {0} pro Frage
+{0} s per question
+= {0} s pro Frage
+Time is up.
+= Die Zeit ist um.
+Time rush
+= Time Rush
+Off
+= Aus
+A time of your own, 1 to 120 seconds
+= Eine eigene Zeit, 1 bis 120 Sekunden
+A time of your own in seconds
+= Eigene Zeit in Sekunden
+Answer each question within this time.
+= So viel Zeit hast du für jede Frage.
+No time limit.
+= Ohne Zeitlimit.
+Time rush: a time limit for each question, also your own
+= Time Rush: Zeitlimit für jede Frage, auch ein eigenes
+The result: every question is a ray, long ones took long
+= Das Ergebnis: Jede Frage ist ein Strahl, lange haben lang gedauert
+Time limit and rays are in the picture, text and link to share
+= Zeitlimit und Strahlen sind im Bild, Text und Link zum Teilen

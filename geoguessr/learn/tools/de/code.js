@@ -43,10 +43,11 @@ module.exports = { NOUNS, NAMES, words,
       [/plural = \(n, w\) => [^,;]+/, "plural = (n, w) => `${n} ${w}${n === 1 ? \"\" : \"e\"}`"],
       ["`${m.country} ${/^[A-Z][a-z]/.test(m.topic) ? m.topic[0].toLowerCase() + m.topic.slice(1) : m.topic}`", "`${m.country}: ${m.topic}`"]
     ],
+    round:[["</b>time</div>", "</b>Zeit</div>"]],
     towns:[[`Cape Town`, `Kapstadt`]],
     related:[["m.topic.toLowerCase()", "m.topic"], [`n + " learned "`, `n + " gelernt "`], [`cat.title + " elsewhere"`, `cat.title + " anderswo"`]],
     quiz:[
-      [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [`L.thing || "sign"`, `L.thing || "Schild"`], [`C.stateWord || "state"`, `C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")`], [`Cap(C.layers[0].unit[0]) + " map"`, `Cap(C.layers[0].unit[0]) + "karte"`], ["</b>time</div>", "</b>Zeit</div>"], [`Cap(C.layers[0].clues[0]) + " map"`, `Cap(C.layers[0].clues[0]) + "karte"`], [`["1st", "2nd", "3rd"][n - 1] + " digit"`, `n + ". Ziffer"`],
+      [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [`L.thing || "sign"`, `L.thing || "Schild"`], [`C.stateWord || "state"`, `C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")`], [`Cap(C.layers[0].unit[0]) + " map"`, `Cap(C.layers[0].unit[0]) + "karte"`], [`Cap(C.layers[0].clues[0]) + " map"`, `Cap(C.layers[0].clues[0]) + "karte"`], [`["1st", "2nd", "3rd"][n - 1] + " digit"`, `n + ". Ziffer"`],
       ["Quiz<i> me</i>", "Quiz"], ['["Von", v.from]', '["From", v.from]'], ['["Über", ', '["Via", '], ['["Nach", v.to]', '["To", v.to]'], // the names of the rows are ids, see mentions.js
       ["<td>${esc(a)}</td><td>${b.h ?", "<td>${esc(_de.label(a))}</td><td>${b.h ?"], ["`${name}: ${part}`", "`${_de.label(name)}: ${part}`"]
     ],
@@ -56,7 +57,7 @@ module.exports = { NOUNS, NAMES, words,
     ],
     refs:[["window.LEARN_PLACES?.all", "(window.LEARN_PLACES && _de.places(LEARN_PLACES).all)"], ["(?: to ", "(?: bis "]],
     "map-quiz":[
-      [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [">2-digit<", ">2-stellig<"], [">3-digit<", ">3-stellig<"], ["${mode}-digit", "${mode}-stellig"], ["</b>time</div>", "</b>Zeit</div>"], ["</b>correct</div>", "</b>richtig</div>"], ["</b>missed</div>", "</b>falsch</div>"], [`["r", "river"]`, `["r", "Fluss"]`], [`"code" : "codes"`, `"Vorwahl" : "Vorwahlen"`],
+      [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [">2-digit<", ">2-stellig<"], [">3-digit<", ">3-stellig<"], ["${mode}-digit", "${mode}-stellig"], [`["r", "river"]`, `["r", "Fluss"]`], [`"code" : "codes"`, `"Vorwahl" : "Vorwahlen"`],
       [". The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.", ". Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite."],
       // the borders of the data are named "A and B"
       ['.join(" and ")', '.join(" und ")'], ['by = " and "', 'by = " und "'], ["`Meist zwischen ${b.p[0][0]}`", '`Meist zwischen ${b.p[0][0].replace(" and ", " und ")}`']

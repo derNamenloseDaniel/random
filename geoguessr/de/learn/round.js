@@ -1,0 +1,58 @@
+/* made by learn/tools/translate.js from learn/round.js and learn/tools/de/, do not edit */
+/* What every quiz shares about a round, for quiz.js and map-quiz.js:
+   Time rush   a time limit for each question. Three times that fit the quiz, or a time of your own (picker.js draws the choice)
+   Result      the screen after a round. Every question is a ray of the wheel: its color says how it went, its length how long it took */
+"use strict";
+window.Round = (() => {
+  const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), url = new URLSearchParams(location.search), PAGE = location.pathname.split("/").pop(), KEY = "learn.rush", lang = document.documentElement.lang || "en";
+  const all = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, clean = v => { v = Math.round(+String(v).replace(",", ".") * 2) / 2; return v > 0 ? Math.max(1, Math.min(120, v)) : 0; };
+  let cur = url.has("quiz") || url.has("start") ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
+  const say = s => `${s.toLocaleString(lang, {maximumFractionDigits:1})} s`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  /* ---- time rush. o: {type, road, all: places on the map} ---- */
+  const choices = o => /.w$/.test(o.type || "") ? [8, 12, 20] : o.type === "two" ? [2, 3, 5] : o.road || o.type === "towns" ? [5, 10, 20] : o.all > 60 ? [4, 8, 15] : o.all > 15 ? [3, 5, 10] : [2, 5, 10];
+  const level = (s, o) => s ? 1 + choices(o).slice(0, 2).filter(c => s <= c).length : 0; // how much harder: 1 to 3
+  let timer = 0, tick = 0, end = 0, q = null;
+  function stop() { clearTimeout(timer); clearInterval(tick); timer = tick = 0; $e("#rush")?.classList.add("held"); }
+  function ask(Q, late) { // a new question: its clock starts. The first one gets a second more, to look at the map
+    stop(); q = Q; const first = !Q.log.length && !Q.at0; Q.at0 = performance.now() + (first && Q.rush ? 1000 : 0); const e = $e("#rush"); if (!Q.rush || !e) return;
+    e.innerHTML = `<i style="animation-duration:${Q.rush}s;animation-delay:${first ? 1 : 0}s"></i><b></b>`; e.classList.remove("held"); end = Q.at0 + Q.rush * 1000;
+    const b = e.lastChild, show = () => { const s = Math.min(Q.rush, Math.max(0, (end - performance.now()) / 1000)); b.textContent = s.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}); }; show(); tick = setInterval(show, 100);
+    timer = setTimeout(() => { if (q !== Q || Q.over || Q.reveal) return; stop(); b.textContent = "0"; Q.late = true; late(); Q.late = false; const m = $e("#msg"); if (m) { m.classList.add("bad"); m.insertAdjacentHTML("afterbegin", "<b>Die Zeit ist um.</b> "); } }, end - performance.now());
+  }
+  const note = (Q, id, ok) => { stop(); if (!Q.log.some(l => l[0] === id)) Q.log.push([id, Math.max(0, performance.now() - Q.at0), ok ? Q.hinted ? "hint" : "ok" : Q.late ? "late" : "no"]); }; // the first answer to a question
+
+  /* ---- the wheel: [[x, y, x, y, x, y, x, y], kind] for each question, inside a circle of 100 around 0/0 ---- */
+  function rays(log) {
+    const n = Math.max(log.length, 1), top = Math.max(...log.map(l => l[1]), 1), mid = [...log].map(l => l[1]).sort((a, b) => a - b)[n >> 1] || 1, max = Math.min(top, mid * 4), gap = n > 90 ? .06 : .16, IN = 46;
+    return log.map((l, i) => { const r = IN + 8 + 46 * Math.sqrt(Math.min(1, l[1] / max)), a = (i + gap / 2) / n * 2 * Math.PI - Math.PI / 2, b = (i + 1 - gap / 2) / n * 2 * Math.PI - Math.PI / 2; return [a, b, IN, r, l[2]]; });
+  }
+  const ray = ([a, b, r, R]) => { const p = (t, d) => `${(Math.cos(t) * d).toFixed(2)} ${(Math.sin(t) * d).toFixed(2)}`, big = b - a > Math.PI ? 1 : 0; return `M${p(a, r)}L${p(a, R)}A${R.toFixed(2)} ${R.toFixed(2)} 0 ${big} 1 ${p(b, R)}L${p(b, r)}A${r} ${r} 0 ${big} 0 ${p(a, r)}Z`; };
+  const secs = ms => say(Math.max(.1, ms / 1000 > 10 ? Math.round(ms / 1000) : ms / 1000)), time = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
+
+  /* o: {Q, ms, miss: number missed, tags: html, words: what is said about it, best: a line about the best time, again: html of the missed ones, buttons, after, name(id), ref(id): attributes that light it up on the map} */
+  function result(o) {
+    const {Q} = o, log = Q.log || [], n = Q.keys.length, right = n - o.miss, late = log.filter(l => l[2] === "late").length, avg = log.length ? log.reduce((s, l) => s + l[1], 0) / log.length : 0; let run = 0, top = 0; for (const l of log) top = Math.max(top, run = l[2] === "ok" || l[2] === "hint" ? run + 1 : 0);
+    const R = rays(log), step = Math.min(28, 900 / Math.max(1, n));
+    return `<div class="rtop"><h2>Ergebnis</h2><button class="btn" id="close" title="Schließen (Esc)">Schließen</button></div><div class="which">${o.tags}</div>
+      <div class="rsum${o.miss ? "" : " best"}"><div class="wheel"><svg viewBox="-102 -102 204 204" role="img" aria-label="${right} von ${n} beim ersten Versuch">${log.map((l, i) => `<path class="${l[2]}" d="${ray(R[i])}" data-i="${i}" ${o.ref(l[0])} style="--d:${Math.round(i * step)}ms"/>`).join("")}</svg><div class="hub"><b>${right}</b><small>von ${n}</small></div></div>
+      <div class="rsay"><strong>${o.miss ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}</div></div>
+      <div class="stats"><div><b>${time(o.ms)}</b>Zeit</div><div><b>${secs(avg)}</b>pro Frage</div><div><b>${Q.rush ? late : top}</b>${Q.rush ? "zu langsam" : "in Folge"}</div></div>
+      ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
+  }
+  function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
+    const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
+    const to = e => { const p = e?.closest?.("path[data-i]") || null; if (p === on) return; on?.classList.remove("on"); on = p; if (!p) { hub.classList.remove("told"); hub.innerHTML = home; return; } p.classList.add("on"); const l = o.Q.log[p.dataset.i]; hub.classList.add("told"); hub.innerHTML = `<span>${esc(o.name(l[0]))}</span><small class="${l[2]}">${l[2] === "late" ? "zu langsam" : secs(l[1])}</small>`; };
+    w.addEventListener("pointerover", e => to(e.target)); w.addEventListener("pointerleave", () => to(null)); w.addEventListener("click", e => to(e.target));
+  }
+  /* the map plays the round again: one area after the other gets its color back. ks: their keys, in the order of the questions */
+  function replay(ks) {
+    ks = [...new Set(ks)]; if (still() || ks.length > 80) return; const step = Math.min(45, 900 / ks.length);
+    ks.forEach((k, i) => { for (const e of document.querySelectorAll(`#map .r[data-k="${CSS.escape(k)}"]`)) e.animate?.([{opacity:.12}, {opacity:1}], {duration:320, delay:150 + i * step, fill:"backwards", easing:"ease-out"}); });
+  }
+  return {
+    choices, level, ask, stop, note, result, wire, replay, rays, say,
+    get rush() { return cur; }, set rush(v) { cur = clean(v); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
+    bar:Q => Q.rush ? '<div id="rush" aria-hidden="true"></div>' : "", key:s => s ? ".r" + s : "", tag:s => s ? `${say(s)} pro Frage` : ""
+  };
+})();
