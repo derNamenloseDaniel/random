@@ -931,14 +931,10 @@ Practice one kind of sign at a time, then all of them.
 = Üb eine Art von Schild nach der anderen, dann alle.
 Poles
 = Masten
-Tell the region from a utility pole
-= Die Region an einem Strommast erkennen
 Poles stand along almost every road, and power companies build them in their own way. Often one look up is enough.
 = Masten stehen an fast jeder Straße, und jeder Stromversorger baut sie auf seine Art. Oft reicht ein Blick nach oben.
 Learn what to look at: the crossbar, the plate, the paint.
 = Lern, worauf es ankommt: Querbalken, Schild, Farbe.
-Go through one kind at a time.
-= Geh eine Art nach der anderen durch.
 Then all of them mixed. In the game check two or three poles.
 = Dann alle gemischt. Schau dir im Spiel zwei oder drei Masten an.
 Languages
@@ -1937,3 +1933,13 @@ Numbers are back after hiding the areas on the road map
 = Nummern sind wieder da, wenn man auf der Straßenkarte die Gebiete ausgeblendet hatte
 Phone codes: Turkey, Thailand, Germany, France and Italy
 = Vorwahlen: Türkei, Thailand, Deutschland, Frankreich und Italien
+Tell the country or the region from a utility pole
+= Das Land oder die Region an einem Strommast erkennen
+Start with the easy poles of the world, then the regions of one country.
+= Fang mit den leichten Masten der Welt an, dann kommen die Regionen eines Landes.
+Utility poles
+= Strommasten
+50 poles, each with its top and its foot: easy, medium and hard.
+= 50 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
+50 utility poles of the world, with Teach me
+= 50 Strommasten der Welt, mit Lernmodus

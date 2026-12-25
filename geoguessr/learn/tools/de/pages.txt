@@ -7849,3 +7849,142 @@ From Pescara to Naples and Bari
 = Von Pescara bis Neapel und Bari
 Sicily, Calabria, Taranto
 = Sizilien, Kalabrien, Tarent
+## poles-world
+Geomastr: utility poles
+= Geomastr: Strommasten
+MetaSpotter: utility poles
+= MetaSpotter: Strommasten
+Learnable Utility Poles
+= Lernkarte: Strommasten
+Learn to tell the country from utility poles: stripes, holes and ladders first, then the insulators at the top. For the countries in GeoGuessr.
+= Lern, das Land am Strommast zu erkennen: zuerst Streifen, Löcher und Leitern, dann die Isolatoren an der Spitze. Für die Länder in GeoGuessr.
+e.g. Romania or holes
+= z. B. Rumänien oder Löcher
+Easy
+= Leicht
+pole
+= Mast
+No easy one here.
+= Hier gibt es keinen leichten.
+Painted
+= Bemalt
+Which colors, and do they reach the ground?
+= Welche Farben, und reichen sie bis zum Boden?
+Large holes
+= Große Löcher
+Do the holes go down to the ground?
+= Reichen die Löcher bis zum Boden?
+Shape of its own
+= Eigene Form
+Seen once, never forgotten.
+= Einmal gesehen, nie vergessen.
+Medium
+= Mittel
+None of medium difficulty here.
+= Hier gibt es keinen mittelschweren.
+Like a ladder
+= Wie eine Leiter
+How tall is one step?
+= Wie hoch ist eine Stufe?
+Holes and bands
+= Löcher und Bänder
+Thailand and Belgium look alike, only Belgium has bands.
+= Thailand und Belgien sehen ähnlich aus, nur Belgien hat Bänder.
+Color, material or a sticker is enough.
+= Farbe, Material oder ein Aufkleber reicht.
+Hard
+= Schwer
+No hard one here.
+= Hier gibt es keinen schweren.
+Look at the top
+= Schau auf die Spitze
+How many insulators, and which way do they point?
+= Wie viele Isolatoren, und wohin zeigen sie?
+Made of wood
+= Aus Holz
+Look for a cap, a sticker or steps.
+= Such nach einer Kappe, einem Aufkleber oder Stufen.
+Look at the foot
+= Schau auf den Fuß
+Paint or a support.
+= Farbe oder eine Stütze.
+How to use poles
+= So nutzt du Masten
+In the pictures, the top of the pole is on the left and its foot on the right.
+= Auf den Bildern ist links die Spitze des Masts und rechts sein Fuß.
+Look at the material first: wood, concrete or metal. Then look for holes, steps and paint at the foot.
+= Schau zuerst auf das Material: Holz, Beton oder Metall. Such dann am Fuß nach Löchern, Stufen und Farbe.
+If the foot is plain, look at the top. Count the insulators, the small bells that hold the wires.
+= Ist der Fuß schlicht, schau auf die Spitze. Zähl die Isolatoren, die kleinen Glocken, die die Drähte halten.
+Every country has several kinds. A pole from here is a strong clue, but another pole does not rule the country out.
+= Jedes Land hat mehrere Arten. Ein Mast von hier ist ein starker Hinweis, aber ein anderer Mast schließt das Land nicht aus.
+The poles of 115 countries, drawn.
+= Die Masten von 115 Ländern, gezeichnet.
+Photos and practice cards.
+= Fotos und Übungskarten.
+Compared:
+= Verglichen:
+Geomastr
+= Geomastr
+Geometas
+= Geometas
+MetaSpotter
+= MetaSpotter
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Slanted in Asia, straight in Colombia. Only in Taiwan do they reach the ground.
+= In Asien schräg, in Kolumbien gerade. Nur in Taiwan reichen sie bis zum Boden.
+In Poland the lowest part is solid. In Hungary and Romania the holes go on down to the ground.
+= In Polen ist der unterste Teil massiv. In Ungarn und Rumänien gehen die Löcher bis zum Boden.
+Large holes, but not there
+= Große Löcher in anderen Ländern
+Concrete in Sri Lanka, metal in Turkey.
+= Beton in Sri Lanka, Metall in der Türkei.
+Easy to recognize
+= Leicht zu erkennen
+you know the easy ones now
+= du kennst jetzt die leichten
+the medium ones are next
+= als Nächstes kommen die mittleren
+Ladders: how tall is one step?
+= Leitern: Wie hoch ist eine Stufe?
+medium ones
+= mittlere
+Short in Spain and France, very tall in Portugal.
+= In Spanien und Frankreich niedrig, in Portugal sehr hoch.
+Tiny holes and double poles
+= Winzige Löcher und Doppelmasten
+Band, sticker or color
+= Band, Aufkleber oder Farbe
+Metal lattice and a concrete block
+= Metallgitter und ein Betonblock
+you know the medium ones now
+= du kennst jetzt die mittleren
+the hard ones are next
+= als Nächstes kommen die schweren
+Trident or triangle
+= Dreizack oder Dreieck
+hard ones
+= schwere
+Three tips are a trident. In Nepal there is a triangle below, in Albania the triangle is the top.
+= Drei Spitzen sind ein Dreizack. In Nepal sitzt darunter ein Dreieck, in Albanien ist das Dreieck die Spitze.
+Hooks and arms
+= Haken und Arme
+Hooks point up in Bulgaria, arms are straight in Argentina. In Italy everything hangs.
+= In Bulgarien zeigen Haken nach oben, in Argentinien sind die Arme gerade. In Italien hängt alles.
+Not the same on both sides
+= Links und rechts verschieden
+Wood in Europe
+= Holz in Europa
+Hooks, a cap, steps, a sticker or a lamp.
+= Haken, eine Kappe, Stufen, ein Aufkleber oder eine Lampe.
+Wood in the rest of the world
+= Holz im Rest der Welt
+Start with \"Easy\". These alone are worth many points.
+= Fang mit „Leicht“ an. Schon die bringen viele Punkte.
+Then do \"Medium\". Leave \"Hard\" for later.
+= Mach dann „Mittel“. Heb dir „Schwer“ für später auf.
+In the game, check the foot of a pole first, then its top.
+= Schau im Spiel zuerst auf den Fuß eines Masts, dann auf die Spitze.
+. The source is linked below every entry. All pictures are our own drawings, simplified. Outlines:
+= . Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind eigene, vereinfachte Zeichnungen. Umrisse:
