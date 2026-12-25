@@ -5,15 +5,15 @@
 <title>Lernkarte: Welt</title>
 <meta name="description" content="Lern alle Länder der Welt, ihre Flaggen und ihre Hauptstädte auf einer Karte: Klick sie an oder schreib ihre Namen, für die ganze Welt oder einen Kontinent.">
 <link rel="alternate" hreflang="en" href="../learnable-world.html">
-<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=1cd665"></script>
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=a01bac"></script>
 <script src="learn/city-tips.js?v=4959d8" data-cities="world.js?v=913794"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=32">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=33">
 <link rel="stylesheet" href="../learn/picker.css?v=23"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=10">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="learn/words.js?v=dc5858"></script><script src="learn/catalog.js?v=e084c3"></script><script src="learn/related.js?v=ace0d7"></script>
-<script src="../learn/data/world.js?v=1"></script><script src="learn/names/world.js?v=7f1e5e"></script>
+<script src="../learn/data/world.js?v=2"></script><script src="learn/names/world.js?v=7f1e5e"></script>
 <script>
 window.LEARN = {
   key:"world", id:"world", country:"Welt", title:"Lernkarte: Welt", placeholder:"z. B. Laos, Quito oder Holland", search:"world",
@@ -84,9 +84,9 @@ window.LEARN = {
 { // the capitals use the outlines, groups and regions of the countries, hints come with the data. See learn/tools/world.py
   const C = window.LEARN, D = window.LEARN_DATA.layers, A = D.country.items, B = D.capital.items; C.layers[1].groups = C.layers[0].groups; C.of = {};
   for (const l of C.layers) { l.hints = {}; const I = D[l.id].items; for (const k in I) { C.of[k] = I[k].r; if (I[k].hint) l.hints[k] = I[k].hint; } }
-  for (const k in B) if (A[k]) for (const p of "dlbc") B[k][p] = A[k][p];
+  for (const k in B) if (A[k]) for (const p of "dlbci") B[k][p] = A[k][p];
 }
 </script>
 <script src="learn/towns.js?v=279d90"></script><script src="learn/picker.js?v=65367b"></script><script src="learn/history.js?v=0a6147"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=edc3ee"></script><script src="../learn/places/world.js?v=1"></script><script src="learn/mentions.js?v=467605"></script><script src="learn/teach.js?v=5a3ab4"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=2a7c3c"></script><script src="../learn/places/world.js?v=1"></script><script src="learn/mentions.js?v=467605"></script><script src="learn/teach.js?v=7aa2be"></script>
 </body></html>

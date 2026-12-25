@@ -86,7 +86,7 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 | `modes:["abbr"]` | layer | The short form `a` is the question, the place is clicked. |
 | `high` (automatic) | layer with `ask:"number"` | "Highlight": an area lights up, its number is picked from the list of all numbers (`codeList` in `picker.js`) or typed. The list always shows every number of the quiz, also when only the missed ones are asked again. `map-quiz.js` has it too, and there `split`: every separate piece of an area on its own (`293#2` is the third piece of 293), offered only where at least five areas are in pieces. |
 | `areas:["country", "countries"]` | layer | The items belong to an area and are not the area itself: capitals. `of` is the name of the area. A second item of the same area has `on:["ZA"]` and no outline; `role` says what it is ("parliament"). The option "Ask for one capital per country only" leaves these out. |
-| `dots:true` | layer | Areas too small to see are dots of the same size until one zooms in. |
+| `dots:true` | layer | Areas too small to see are dots of the same size until one zooms in. An item with `i` (all its islands, `[[x, y, radius], …]`, the main one first) gets a dot and a ring for each group of islands. |
 
 `vb:[x0, y0, x1, y1]` in the data: what to show of an item when the map moves to it, for example Russia without Siberia.
 

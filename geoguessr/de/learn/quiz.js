@@ -61,9 +61,10 @@ document.body.innerHTML = `
 </main>`;
 
 /* ---- the open layer. An item is named by its key on the map and by its full id <layer>/<key> in the progress and in the quiz ---- */
-let tiny = {}, tinyAt = 0; // the dots, and the zoom they were drawn for
+let tiny = {}, atolls = {}, tinyAt = 0; // the dots, and the zoom they were drawn for
 function dots() { const ask = L.dots && live() && marked(Q.type) ? Q.right : [], now = V.s + ask.join(); if (!L.dots || tinyAt === now) return; tinyAt = now; // the asked one is never smaller than 14 px
-  for (const k in tiny) { const b = I[k].b, px = I[k].l[0][2] * V.s, big = ask.includes(k) && Math.max(b[2] - b[0], b[3] - b[1]) * V.s < 14, on = big || px < (narrow() ? 1.4 : 3); tiny[k].style.display = on ? "" : "none"; if (on) tiny[k].setAttribute("r", ((big ? 7 : narrow() ? 3.6 : 5) / V.s).toFixed(3)); } }
+  for (const k in tiny) { const b = I[k].b, px = I[k].l[0][2] * V.s, big = ask.includes(k) && !I[k].i && Math.max(b[2] - b[0], b[3] - b[1]) * V.s < 14, on = big || px < (narrow() ? 1.4 : 3); tiny[k].style.display = on ? "" : "none"; if (on) tiny[k].setAttribute("r", ((big ? 7 : narrow() ? 3.6 : 5) / V.s).toFixed(3)); }
+  for (const k in atolls) { const own = atolls[k], gap = narrow() ? 9 : 13, put = [I[k].i[0]]; I[k].i.forEach((p, i) => { if (!i) return; const on = p[2] * V.s < (narrow() ? 1.4 : 3) && put.every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) * V.s >= gap), e = own[i - 1]; e.style.display = on ? "" : "none"; if (on) { put.push(p); e.setAttribute("r", ((narrow() ? 3 : 4) / V.s).toFixed(3)); } }); } } // every group of islands has its dot, not only the largest island
 let L = null, mode = "", cur = "", I = {}, KS = [], ORD = [], roads = false; // settings and id of the layer; cur = the layer that is drawn; its items, keys, keys in the order of labeling, roads or areas
 const full = k => cur + "/" + k, kindOf = f => f.slice(0, f.indexOf("/")), keyOf = f => f.slice(f.indexOf("/") + 1), itemsOf = f => D.layers[kindOf(f)].items, itemOf = f => itemsOf(f)[keyOf(f)];
 const TYPES = {high:"Highlight", find:"Finden", name:"Benennen", namew:"Benennen, schriftlich", flag:"Flagge", flagw:"Flagge, schriftlich", shape:"Umriss", shapew:"Umriss, geschrieben", abbr:"Kürzel", abbrw:"Kürzel, geschrieben", towns:"Orte"}; let type = "find"; // find: click it on the map, name: the reverse, towns: a road by the towns on it, flag: the country of a flag, shape: the name of an outline, abbr: the state of two letters. ...w: the answer is written (layer option `write`)
@@ -129,7 +130,7 @@ const memo = f => { const m = new Map(); return k => { const q = full(k); if (!m
 const boxOf = ps => ps.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]);
 const areaOf = r => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]); return Math.abs(a / 2); };
 const rings = memo(k => ringsOf(I[k].d || I[k].line));
-const core = memo(k => { if (roads || I[k].vb) return I[k].vb || I[k].b; const a = rings(k).map(r => [areaOf(r), r]), m = Math.max(...a.map(q => q[0])); return boxOf(a.filter(q => q[0] >= m * .1).flatMap(q => q[1])); }); // bounds without small far-away islands
+const core = memo(k => { if (roads || I[k].vb || I[k].i) return I[k].vb || I[k].b; const a = rings(k).map(r => [areaOf(r), r]), m = Math.max(...a.map(q => q[0])); return boxOf(a.filter(q => q[0] >= m * .1).flatMap(q => q[1])); }); // bounds without small far-away islands
 const STEP = [0, .2, .4, .6, .8, 1, 1.25, 1.5];
 const chords = memo(k => { // free width to the left and right of the label point, for text up to 2 * STEP[i] * r high
   const [x, y, r] = I[k].l[0], o = []; let a = 1e9, b = 1e9;
@@ -191,7 +192,7 @@ function use(l) { // draws the data of a layer
   { const d = B.land || GEO?.land; landPath = d ? el("path", {d, class:"land"}, view) : null; } if (roads && B.lines) el("path", {d:B.lines, class:"lines"}, view);
   if (GEO && !roads) roadMap(el("g", {class:"base"}, view)); const g = el("g", {class:roads ? "net" : "areas"}, view); if (roads) el("path", {d:KS.map(k => I[k].line).join(""), class:"case"}, g);
   for (const k of [...KS].sort((a, b) => size(b) - size(a))) E[k] = el("path", {d:I[k].d || I[k].line, class:"r", "data-k":k}, g); // small ones on top
-  tiny = {}; if (L.dots) for (const k of KS) tiny[k] = el("circle", {cx:I[k].l[0][0], cy:I[k].l[0][1], class:"r tiny", "data-k":k}, g); tinyAt = 0; // layer option `dots`: what is too small to see is a dot of the same size at every zoom
+  tiny = {}; atolls = {}; if (L.dots) for (const k of KS) if (I[k].i?.length > 1) atolls[k] = I[k].i.slice(1).map(([cx, cy]) => el("circle", {cx, cy, class:"r tiny", "data-k":k}, g)); if (L.dots) for (const k of KS) tiny[k] = el("circle", {cx:I[k].l[0][0], cy:I[k].l[0][1], class:"r tiny", "data-k":k}, g); tinyAt = 0; // layer option `dots`: what is too small to see is a dot of the same size at every zoom
   trace();
   if (!roads && B.lines) el("path", {d:B.lines, class:"lines top"}, view); if (C.altStyle && !roads) el("path", {d:outer(), class:"coast"}, view);
   marks = el("g", {}, view); drawFilter(); hl = ["back", "front", "core"].map(c => el("path", {class:"hl " + c}, view)); restyle(); frame();
@@ -202,7 +203,7 @@ const only = () => live() ? null : picking() ? picker.keys : sel ? sel.keys : sh
 const dim = k => lesson ? lesson.out(k) : live() && !L.clues && !!(Q.group && I[k].g !== Q.group || Q.narrow && I[k].g !== Q.narrow);
 function restyle() { // colors: full in the study view, neutral in the quiz, because they would give the answer away
   const q = asking(), right = q && !lesson && Q.reveal ? Q.right.map(spotOf) : [], asked = q && !lesson && marked(Q.type) && !Q.reveal ? spotOf(Q.key) : null, cls = k => lesson ? lesson.cls(k) : !q ? faint(k) ? " off" : "" : k === asked ? " asked" : right.includes(k) ? " target" : spotOf(Q.wrong) === k ? " bad" : spotOf(Q.flash) === k ? " good" : opt.keep && Q.solved.has(full(k)) ? " done" : dim(k) && !onRoad() ? " dim" : ""; looks++; styles();
-  for (const k of KS) { E[k].setAttribute("class", "r" + cls(k) + (q && !roads && !onRoad() && hov === k ? " hot" : "")); const c = lesson ? lesson.tint(k) : q || faint(k) ? "" : tint(k); E[k].style[roads ? "stroke" : "fill"] = c; if (!roads) E[k].style.stroke = edged() ? c : ""; if (tiny[k]) { tiny[k].setAttribute("class", E[k].getAttribute("class") + " tiny"); tiny[k].style.fill = c; } }
+  for (const k of KS) { E[k].setAttribute("class", "r" + cls(k) + (q && !roads && !onRoad() && hov === k ? " hot" : "")); const c = lesson ? lesson.tint(k) : q || faint(k) ? "" : tint(k); E[k].style[roads ? "stroke" : "fill"] = c; if (!roads) E[k].style.stroke = edged() ? c : ""; if (tiny[k]) { tiny[k].setAttribute("class", E[k].getAttribute("class") + " tiny"); tiny[k].style.fill = c; } for (const e of atolls[k] || []) { e.setAttribute("class", tiny[k].getAttribute("class")); e.style.fill = c; } }
   paintFilter(); marks.textContent = ""; for (const ks of lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : []) if (ks.length > 1) drawWay(ks, k => I[k].l, wayVia(L.groups[I[ks[0]].g].ways, k => I[k].l), k => I[k].d, el, marks, waysOf(I[ks[0]].g).find(w => w.includes(ks[0]))); // the way through a group, one line after the other
   if (q && roads) for (const [k, c] of lesson ? lesson.marks : [[Q.flash, "good"], [Q.wrong, "bad"], ...right.map(k => [k, "target"]), [asked, "asked"]]) if (k && I[k]) { el("path", {d:I[k].line, class:"edge"}, marks); el("path", {d:I[k].line, class:"mark " + c}, marks); }
 }
@@ -359,10 +360,16 @@ function overlay(P) { // what belongs to the item that is pointed at or open, an
       if (way) add(way[2], text, way[0], way[1], z); if (town && (name ||= cityAt(P, x, y, c[0], [], 12.5))) add(name.box, name.html, x, y);
     }
   }
-  if (P === main) for (const a of lesson ? lesson.ring : live() && (Q.reveal || marked(Q.type)) ? Q.right : []) if (small(a)) { const [x, y] = I[a].l[0], cx = (x * s + X).toFixed(1), cy = (y * s + Y).toFixed(1); html += `<circle class="ring back" cx="${cx}" cy="${cy}" r="24"/><circle class="ring" cx="${cx}" cy="${cy}" r="24"/>`; }
+  if (P === main) for (const a of lesson ? lesson.ring : live() && (Q.reveal || marked(Q.type)) ? Q.right : []) if (small(a)) for (const b of flocks(isles(a), 44 / s)) { const cx = (b[0] + b[2]) / 2 * s + X, cy = (b[1] + b[3]) / 2 * s + Y, r = Math.max(24, Math.hypot(b[2] - b[0], b[3] - b[1]) * s / 2 + 10), e = Math.min(cx, cy, P.w - cx, P.h - cy) - 3, at = `cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r > 24 || e < 8 ? r : clamp(12, e, r)).toFixed(1)}"`; html += `<circle class="ring back" ${at}/><circle class="ring" ${at}/>`; } // one ring for each group of islands, smaller at the edge of the map
   if (P.top !== html) P.gT.innerHTML = P.top = html;
   for (const c of P.boxes) { const v = used.some(u => hits(u.b, c.b)) || k && !live() && P === main && c.n === P.pool.get("i" + k) && used.length > 0; if (c.n.hid !== v) { c.n.hid = v; c.n.style.visibility = v ? "hidden" : ""; } }
 }
+const isles = k => I[k].i || I[k].l.slice(0, 1); // where all islands of a country are
+function flocks(ps, gap) { // boxes around the points that are closer together than gap, the one with the first point comes first
+  const o = []; for (const [x, y] of ps) { let b = [x, y, x, y], ps = [[x, y]]; const near = o.filter(g => g.ps.some(p => Math.hypot(p[0] - x, p[1] - y) < gap)); for (const g of near) { b = [Math.min(b[0], g.b[0]), Math.min(b[1], g.b[1]), Math.max(b[2], g.b[2]), Math.max(b[3], g.b[3])]; ps = ps.concat(g.ps); } const i = near.length ? o.indexOf(near[0]) : o.length; o[i] = {b, ps}; for (const g of near.slice(1)) o.splice(o.indexOf(g), 1); }
+  return o.map(g => g.b);
+}
+const near = k => I[k].i ? flocks(I[k].i, 40)[0] : core(k); // Kiribati is spread over both edges of the map: only the islands around its capital
 const small = k => roads ? Math.max(I[k].b[2] - I[k].b[0], I[k].b[3] - I[k].b[1]) * V.s < 34 : I[k].l[0][2] * V.s < 16; // hard to see: it gets a ring in the quiz
 
 /* ---- road filter: the matches of all layers are drawn on top of the faded map. A match is named by its full id, because it can belong to another layer ---- */
@@ -438,10 +445,10 @@ function repaint() {
 function placeLens() { lens.on = !roads && !onRoad() && openLens(); $("#lens").hidden = !lens.on; if (!lens.on) lens.key = ""; }
 function openLens() {
   const box = $("#lens"), ask = live() && Q.reveal && !marked(Q.type), k = lens.k = ask ? Q.key : !live() && !bare && shown; box.classList.toggle("ask", !!ask); if (!k) return false;
-  const st = map.getBoundingClientRect(), o0 = $("#stage").getBoundingClientRect(), q = core(k), a = [q[0] * V.s + V.x, q[1] * V.s + V.y, q[2] * V.s + V.x, q[3] * V.s + V.y], W = st.width, H = st.height;
+  const st = map.getBoundingClientRect(), o0 = $("#stage").getBoundingClientRect(), q = near(k), a = [q[0] * V.s + V.x, q[1] * V.s + V.y, q[2] * V.s + V.x, q[3] * V.s + V.y], W = st.width, H = st.height;
   if (a[2] < 0 || a[3] < 0 || a[0] > W || a[1] > H || Math.max(a[2] - a[0], a[3] - a[1]) > (ask ? 90 : 54) || ask && !Q.right.every(small)) return false; // out of view, or big enough already
   const things = $$("#hud:not([hidden]),#zoom button,#vMap,#unfold:not([hidden])").map(e => { const b = e.getBoundingClientRect(); return [b.left - st.left, b.top - st.top, b.right - st.left, b.bottom - st.top]; });
-  if (ask) for (const n of [Q.wrong, ...Q.right]) if (n && n !== k) { const [x, y] = I[n].l[0], u = x * V.s + V.x, v = y * V.s + V.y; things.push([u - 26, v - 26, u + 26, v + 26]); } // what was clicked stays visible
+  if (ask) for (const n of [Q.wrong, ...Q.right]) if (n) for (const [x, y] of n === k ? isles(k) : [I[n].l[0]]) { const u = x * V.s + V.x, v = y * V.s + V.y; things.push([u - 26, v - 26, u + 26, v + 26]); } // what was clicked stays visible
   const key = [full(k), ask, V.x, V.y, V.s, W, H].join(); if (key === lens.key && !(ask && things.some(t => hits(t, lens.at)))) return fillLens(); // it must not jump away from the mouse
   const r = ask ? [a[0] - 34, a[1] - 34, a[2] + 34, a[3] + 34] : a, bw = (q[2] - q[0]) * 1.9, bh = (q[3] - q[1]) * 1.9, ar = clamp(.8, bw / bh, 1.4), vw = Math.max(bw, bh * ar, 24 / V.s), g = 16, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
   const pts = KS.map(n => [I[n].l[0][0] * V.s + V.x, I[n].l[0][1] * V.s + V.y]), each = Math.min(4, 200 / KS.length); let best = null, w, h;
@@ -459,7 +466,7 @@ function openLens() {
 function fillLens() { // the shapes in the zoom window look like those on the map
   const sig = [lens.key, looks].join(); if (sig === lens.sig) return true; lens.sig = sig; const {x, y, s} = lens.t, g = lens.view, b = [-x / s, -y / s, (lens.w - x) / s, (lens.h - y) / s];
   g.textContent = ""; g.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); if (B.land) el("path", {d:B.land, class:"land"}, g);
-  for (const e of view.querySelectorAll(".areas .r:not(.tiny)")) if (hits(b, I[e.dataset.k].b)) { const c = e.cloneNode(); c.classList.remove("hot"); g.append(c); } if (alt) for (const e of view.querySelectorAll(".lines.top,.coast")) g.append(e.cloneNode()); if (!live()) for (const c of ["back", "front"]) el("path", {d:I[lens.k].d, class:"hl " + c}, g);
+  for (const e of view.querySelectorAll(".areas .r:not(.tiny)")) if (hits(b, I[e.dataset.k].b)) { const c = e.cloneNode(); c.classList.remove("hot"); g.append(c); } for (const k of KS) for (const [x, y, r] of I[k].i || []) if (r * s < 4 && x > b[0] && x < b[2] && y > b[1] && y < b[3]) el("circle", {cx:x, cy:y, r:4 / s, class:E[k].getAttribute("class").replace(" hot", "") + " tiny", style:`fill:${E[k].style.fill}`}, g); if (alt) for (const e of view.querySelectorAll(".lines.top,.coast")) g.append(e.cloneNode()); if (!live()) for (const c of ["back", "front"]) el("path", {d:I[lens.k].d, class:"hl " + c}, g);
   return true;
 }
 
@@ -495,7 +502,7 @@ function closeUp(k) { // a small asked item is enlarged, but only so far that on
   const b = roads ? I[k].b : core(k), s0 = fitted().s, size = Math.max(b[2] - b[0], b[3] - b[1], .01) * s0, r = narrow() ? 60 : 110; if (size >= r) return undefined;
   const s = s0 * Math.max(Math.min(narrow() ? 6 : 4, r / size), 28 / size), pad = narrow() ? 24 : 44, w = (map.clientWidth - pad) / s / 2, h = (map.clientHeight - pad) / s / 2, x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; return [x - w, y - h, x + w, y + h];
 }
-const home = () => lesson ? lesson.box() : live() && marked(Q.type) ? closeUp(Q.key) : live() && Q.group && !roads && !L.clues ? boxOf(KS.filter(k => I[k].g === Q.group).flatMap(k => { const b = core(k); return [[b[0], b[1]], [b[2], b[3]]]; })) : undefined, fit = (b, quick) => { settled = true; moveTo(fitted(b), quick); };
+const home = () => lesson ? lesson.box() : live() && marked(Q.type) ? closeUp(Q.key) : live() && Q.group && !roads && !L.clues ? boxOf(KS.filter(k => I[k].g === Q.group).flatMap(k => { const b = near(k); return [[b[0], b[1]], [b[2], b[3]]]; })) : undefined, fit = (b, quick) => { settled = true; moveTo(fitted(b), quick); };
 let solid = []; // points of the country: some of them always stay in view
 const deepest = () => Math.max(fitted().s * (L.dots ? 70 : 26), Math.min(120, 26 / Math.min(...KS.map(k => I[k].l[0][2] || 9)))); // as far in as it goes: the smallest area is easy to hit
 function keep(v) { // never lose the country: all of it stays in view while it fits, and some land always does
@@ -536,11 +543,11 @@ function under(e) {
   const [x, y] = toMap(e.clientX, e.clientY), max = REACH(e) / V.s; let best = null, m = max; if (filt && !live()) { for (const f of filt.list) { const d = distTo(itemOf(f).b, lineOf(f), x, y, max); if (d < m - 1e-6) { m = d; best = f; } } return best; } // only the matches
   for (const k of KS) { if (dim(k)) continue; const d = roadDist(k, x, y, max); if (d < m - 1e-6) { m = d; best = k; } } return best;
 }
-const away = (k, x, y) => Math.min(...I[k].l.map(p => Math.hypot(p[0] * V.s + V.x - x, p[1] * V.s + V.y - y))); // pixels to the nearest label point
+const away = (k, x, y) => Math.min(...(I[k].i || I[k].l).map(p => Math.hypot(p[0] * V.s + V.x - x, p[1] * V.s + V.y - y))); // pixels to the nearest label point
 function meant(k, e, R = Q.right, shows = Q.reveal) { // the answer a click stands for. Right next to a tiny asked area counts, unless the middle of the area that was really hit is closer
   if (R.includes(k)) return k; const b = map.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, touch = e.pointerType === "touch";
   if (roads) { const [u, v] = toMap(e.clientX, e.clientY), max = REACH(e) / V.s; return R.find(q => roadDist(q, u, v, max) <= max) || k; } // roads share stretches
-  return R.find(q => I[q].l.some((p, i) => { const px = p[2] * V.s, ring = shows && !i; return (ring ? px < 16 : px < (touch ? 10 : 7)) && Math.hypot(p[0] * V.s + V.x - x, p[1] * V.s + V.y - y) < (ring ? 26 : touch ? 16 : 10); }) && (shows || !k || away(q, x, y) < away(k, x, y))) || k;
+  return R.find(q => (I[q].i || I[q].l).some((p, i) => { const px = p[2] * V.s, ring = shows && (!i || I[q].i); return (ring ? px < 16 : px < (touch ? 10 : 7)) && Math.hypot(p[0] * V.s + V.x - x, p[1] * V.s + V.y - y) < (ring ? 26 : touch ? 16 : 10); }) && (shows || !k || away(q, x, y) < away(k, x, y))) || k;
 }
 const twice = e => e.detail > 1 && performance.now() - Q.at < 500; // second half of a double click on the last answer
 map.addEventListener("click", e => {

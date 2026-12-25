@@ -63,6 +63,7 @@ FLAG = dict(ID="Red above white. Monaco has the same flag, only shorter.", MC="R
             QA="Dark red, much longer than others, nine points.", BH="Red, five points.", JP="Red disc on white.", BD="Red disc on green, a little left of the middle.", PW="Yellow disc on light blue.", TN="The star and crescent are in a white disc.", TR="White star and crescent on red, no disc.", PK="Green with a white stripe at the pole.", KP="Red star in a white disc.", CU="Five stripes, red triangle. Puerto Rico has the colors swapped.", JO="Star with seven points in the red triangle.", PS="Like Jordan, without the star.", SD="Green triangle, red on top.", KW="Black shape at the pole, green on top.", AE="Red stripe at the pole.",
             SY="Green on top, three red stars.", IQ="Green writing in the middle.", EG="Golden eagle in the middle.", YE="No symbol at all.", GH="Black star in the yellow stripe.", ET="Blue disc with a star.", BO="Red, yellow, green, lying down, with a coat of arms.", LT="Yellow, green, red, lying down.", BE="Black, yellow, red, standing up.", DE="Black, red, gold, lying down.", FR="Blue, white, red, standing up.", TH="Five stripes, the blue one in the middle is wide.", CR="Five stripes, the red one in the middle is wide.", LR="One star. Eleven stripes, not thirteen.", MY="Fourteen stripes, crescent and star.", GR="", FI="Blue cross on white.", SE="Yellow cross on blue.", DK="White cross on red.", CH="A square flag.", VA="A square flag.", NP="The only flag that is not a rectangle.")
 FAR = {"FR": box(-10, 40, 10, 52), "NL": box(3, 50, 8, 54), "NO": box(0, 55, 35, 82), "US": box(-168.6, 15, -50, 75), "PT": box(-32, 30, -5, 43), "ES": box(-19, 27, 5, 44), "AU": box(112, -45, 155, -9), "NZ": box(165, -48, 179.9, -34), "ZA": box(15, -36, 34, -21), "CL": box(-76, -57, -66, -17), "EC": box(-93, -6, -75, 2)}
+ISLES = "AG BB BH BS CV DM FJ FM GD JM KI KM KN LC MH MT MU MV NR PW SB SC SG ST TO TT TV VC VU WS".split()  # states without a land border: every island is kept, however small
 rd = lambda f: json.load(open(f"{W}/{f}", encoding="utf-8")); fold = lambda t: re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFD", t.replace("ß", "ss").replace("’", "").replace("'", "").replace("ʻ", "").replace("Ø", "O")).encode("ascii", "ignore").decode().lower()).strip()
 
 
@@ -90,6 +91,9 @@ json.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "proper
 S = {f["properties"]["k"]: shape(f["geometry"]).buffer(0) for f in q.simplify(src, "interval=0.12", f"{W}/work", name="world_s.json")["features"]}
 print("lost while simplifying:", [k for k in geo if k not in S])
 for k, g in geo.items():
+    if k in ISLES: S[k] = unary_union([p.simplify(min(.015, p.area ** .5 / 12)) for p in q._polys(g)]); continue
+    more = [p.simplify(.03) for p in q._polys(g) if p.area > .006 and not p.intersects(S[k])]  # islands that got lost, from about 70 km2
+    if more: S[k] = unary_union([S[k], *more])
     if g.area < .25: S[k] = g.simplify(min(.01, g.area ** .5 / 30))  # small islands and states keep their shape
 
 wd = {}
@@ -109,12 +113,21 @@ for c, (_, t) in WORLD.items():
         no = uniq(n, a[0]["n"], a[0]["de"], nm[k], ALT.get(k, "")); countries.append(dict(key=k, n=n, a=k, g=c, r=OF[k][1], geom=g, city=[cap, *xy], img=f"img/{KEY}/{k.lower()}.webp", alt=no, fh=FLAG.get(k) or None))
         capitals.append(dict(key=k, n=cap, a=k, g=c, r=OF[k][1], of=n, geom=g, city=[cap, *xy], alt=uniq(cap, w["cap"], w["capde"], CALT.get(k, "")), role=role or None, hint=HINT.get(k) or None))
         for i, s in enumerate(MORE.get(k, []), 2): m, x, y, role = s.split(":"); capitals.append(dict(key=f"{k}{i}", n=m, g=c, r=OF[k][1], of=n, on=[k], city=[m, *at(float(x), float(y))], alt=uniq(m, {"Cape Town": "Kapstadt", "The Hague": "Den Haag|Hague", "Valparaíso": "Valparaiso"}.get(m, "")), role=role))
-for a in countries + capitals:  # where to look: Russia without Siberia, so that Europe is not a thin strip, and the capital's side of Kiribati
+for a in countries + capitals:  # where to look: Russia without Siberia, so that Europe is not a thin strip
     if a["key"] == "RU": a["vb"] = [round(v, 1) for v in (*P(27.5, 69), *P(60, 41.5))]
-    if a["key"] == "KI": x, y = a["city"][1:]; a["geom"] = unary_union([a["geom"], Point(x, y).buffer(.5, 4)])
 FIT = [*P(-168, 77), *P(190, -56)]
-D = q.write(KEY, LEARN, lambda x, y: (x, y), {"country": countries, "capital": capitals}, base=dict(land=q.project(S["-"], P)), fit=FIT, minarea=1.2)
+D = q.write(KEY, LEARN, lambda x, y: (x, y), {"country": countries, "capital": capitals}, base=dict(land=q.project(S["-"], P)), fit=FIT, minarea=.3)
+def isles(k, g, city):  # path of all islands, and i: where they are, [x, y, radius], the capital's island first, then by size. What is closer than 1.2 units is one
+    ps = sorted(q._polys(g), key=lambda p: -p.area); c = Point(*city); home = min(ps, key=lambda p: (round(p.distance(c), 1), -p.area)) if k == "KI" else ps[0]; ps.remove(home); o, d = [], ""
+    for p in [home, *ps]:
+        a = q.polylabel(p, max(.02, p.area ** .5 / 60)); r = p.exterior.distance(a); d += "M" + "L".join(f"{x:.2f},{y:.2f}" for x, y in p.exterior.coords[:-1]) + "Z"
+        if all(math.hypot(a.x - x, a.y - y) > 1.2 for x, y, _ in o): o.append([round(a.x, 1), round(a.y, 1), round(r, 1)])
+    return d, o
+
+
 B = D["layers"]["capital"]["items"]
+for a in countries:
+    if a["key"] in ISLES: v = D["layers"]["country"]["items"][a["key"]]; v["d"], v["i"] = isles(a["key"], a["geom"], a["city"][1:]); v["l"] = [v["i"][0], *(p for p in v["l"] if p != v["i"][0])][:6]
 for l, a in (("country", countries), ("capital", capitals)):
     for i in a: D["layers"][l]["items"][i["key"]].update({x: i[x] for x in ("alt", "role", "hint", "fh", "of", "r") if i.get(x)}); i.get("on") and B[i["key"]].update(city=i["city"])
 for v in B.values(): [v.pop(x, None) for x in "dlbc"]  # the same shapes as the countries, the page puts them in

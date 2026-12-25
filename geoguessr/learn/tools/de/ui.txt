@@ -1403,3 +1403,9 @@ Phones and tablets: zooming and moving the map is much faster now, on every map
 = Handy und Tablet: Zoomen und Verschieben geht jetzt viel schneller, auf jeder Karte
 German version: Bundesländer for Germany and Austria
 = „Bundesländer“ statt „Bundesstaaten“ bei Deutschland und Österreich
+World: Kiribati is marked on both sides of the map, with all its islands
+= Welt: Kiribati ist auf beiden Seiten der Karte markiert, mit allen Inseln
+World: island countries show every group of islands, not only the largest island
+= Welt: Inselstaaten zeigen jede Inselgruppe, nicht nur die größte Insel
+World: islands that were missing are back, like the Azores
+= Welt: Fehlende Inseln sind wieder da, zum Beispiel die Azoren

@@ -4,15 +4,15 @@
 <title>Learnable World</title>
 <meta name="description" content="Learn all countries of the world, their flags and their capitals on a map: click them or write their names, for the whole world or one continent.">
 <link rel="alternate" hreflang="de" href="de/learnable-world.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=6"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=7"></script>
 <script src="learn/city-tips.js?v=1" data-cities="world.js?v=913794"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=32">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=33">
 <link rel="stylesheet" href="learn/picker.css?v=23"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=10">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=12"></script><script src="learn/related.js?v=1"></script>
-<script src="learn/data/world.js?v=1"></script>
+<script src="learn/data/world.js?v=2"></script>
 <script>
 window.LEARN = {
   key:"world", id:"world", country:"World", title:"Learnable World", placeholder:"e.g. Laos, Quito or Holland", search:"world",
@@ -83,9 +83,9 @@ window.LEARN = {
 { // the capitals use the outlines, groups and regions of the countries, hints come with the data. See learn/tools/world.py
   const C = window.LEARN, D = window.LEARN_DATA.layers, A = D.country.items, B = D.capital.items; C.layers[1].groups = C.layers[0].groups; C.of = {};
   for (const l of C.layers) { l.hints = {}; const I = D[l.id].items; for (const k in I) { C.of[k] = I[k].r; if (I[k].hint) l.hints[k] = I[k].hint; } }
-  for (const k in B) if (A[k]) for (const p of "dlbc") B[k][p] = A[k][p];
+  for (const k in B) if (A[k]) for (const p of "dlbci") B[k][p] = A[k][p];
 }
 </script>
 <script src="learn/towns.js?v=3"></script><script src="learn/picker.js?v=25"></script><script src="learn/history.js?v=8"></script>
-<script src="learn/quiz.js?v=42"></script><script src="learn/places/world.js?v=1"></script><script src="learn/mentions.js?v=5"></script><script src="learn/teach.js?v=25"></script>
+<script src="learn/quiz.js?v=43"></script><script src="learn/places/world.js?v=1"></script><script src="learn/mentions.js?v=5"></script><script src="learn/teach.js?v=26"></script>
 </body></html>
