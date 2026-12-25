@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Writing on Signs</title>
+<meta name="description" content="Learn to tell the country from the writing on signs: the script, special letters such as ł or ő, and the word for street. For every country in GeoGuessr.">
+<link rel="alternate" hreflang="de" href="de/learnable-writing-world.html">
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=21"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=39">
+<link rel="stylesheet" href="learn/picker.css?v=29"><link rel="stylesheet" href="learn/history.css?v=3"><link rel="stylesheet" href="learn/teach.css?v=11">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=19"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/data/world-writing.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"world-writing", id:"wwriting", country:"World", title:"Learnable Writing on Signs", placeholder:"e.g. Lithuania or gatvė", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"script", label:"Scripts", unit:["script", "scripts"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"script", none:"Only our own letters here.",
+    groups:{
+      sea:{n:"Southeast Asia", h:36, s:80, k:"Thailand, Cambodia and Laos each have their own script."},
+      east:{n:"East Asia", h:350, s:62, k:"Korea has circles, Japan curved letters between the dense ones, Taiwan only dense ones."},
+      south:{n:"South Asia", h:168, s:52, k:"With a line on top: India, Nepal or Bangladesh. Round without a line: Sri Lanka."},
+      west:{n:"Europe and Middle East", h:250, s:60, k:"Greek, Cyrillic, Georgian, Hebrew and Arabic."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"letter", label:"Letters", unit:["letter group", "letter groups"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"letter group", none:"No special letters here.",
+    groups:{
+      north:{n:"Northern Europe", h:200, s:70, k:"The Baltic states, the Nordic countries and Wales."},
+      middle:{n:"Central and Western Europe", h:46, s:84, k:"One letter is often enough: ł, ř, ő or ß."},
+      balkan:{n:"Southeastern Europe", h:330, s:58, k:"From Slovenia to Turkey, and Malta."},
+      latin:{n:"Around the world", h:120, s:48, k:"Spanish, Portuguese, Catalan and Vietnamese."},
+      cyr:{n:"Cyrillic", h:262, s:56, k:"Each country has letters that the others do not have."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"street", label:"Street", unit:["word", "words"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"word", none:"No special word for street here, or it is English.",
+    groups:{
+      north:{n:"Northern Europe", h:200, s:70, k:"Often one word with the name in front of it."},
+      west:{n:"Western Europe", h:46, s:84, k:"German, Dutch, French, Italian and some regional languages."},
+      east:{n:"Eastern Europe and Central Asia", h:330, s:58, k:"Many have ulica. All others are easy to tell apart."},
+      far:{n:"Rest of the world", h:120, s:48, k:"Spanish, Portuguese and the languages of Asia."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }],
+  introTitle:"How to use the writing",
+  intro:`<p>Look at the script first. Many are used in only one country, so one sign is enough.</p>
+    <p>With our own letters, look for marks on, below or through them. One ł means Poland.</p>
+    <p>The word for street is on every corner. It also helps where a language has no special letters.</p>
+    <p>Do not trust names of shops and brands, they can be in any language. Longer texts and road signs are better.</p>`,
+  links:[["https://geomastr.com/street-names", "Geomastr: street names", "The word for street in 114 countries, with a search."], ["https://geoguess.com/guides/latin-alphabet-letters-by-language", "GeoGuess: letters by language", "Which language has which letter, and pairs that are easily mixed up."]],
+  about:`Compared: <a href="https://geoguess.com/guides/latin-alphabet-letters-by-language" target="_blank" rel="noopener">GeoGuess</a>, <a href="https://academygeo.com/en/guides/script-and-language/alphabets-and-accents" target="_blank" rel="noopener">AcademyGeo</a>, <a href="https://geomastr.com/street-names" target="_blank" rel="noopener">Geomastr</a>, <a href="https://dingyiyi0226.github.io/geoguessr-note/docs/language" target="_blank" rel="noopener">GeoGuessr Note</a> and <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. The source is linked below every entry. The signs are our own drawings, their colors mean nothing. Font: <a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Noto</a> (SIL Open Font License). Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Scripts of Southeast Asia", ch:"scripts", keys:["thai", "lao", "khmer"], html:`Three neighbors, three scripts. Count the small circles.`},
+    {t:"Scripts of East Asia", keys:["korean", "japanese", "chinese"]},
+    {t:"Scripts of South Asia", keys:["devanagari", "bengali", "tibetan", "sinhala", "tamil"], html:`Look for the line on top first.`},
+    {t:"Scripts of Europe and the Middle East", keys:["greek", "cyrillic", "georgian", "hebrew", "arabic"]},
+    {layer:"letter", t:"Letters of the three Baltic states", ch:"letters", keys:["lt", "lv", "ee"], html:`They look alike on the road, but not in writing.`},
+    {layer:"letter", t:"Letters of the Nordic countries", keys:["fi", "se", "dkno", "is"]},
+    {layer:"letter", t:"Letters of Central Europe", keys:["pl", "cz", "sk", "hu", "de"], html:`Czech and Slovak are the hardest pair: ř, ě and ů are only Czech.`},
+    {layer:"letter", t:"Letters of Southeastern Europe", keys:["si", "hr", "al", "ro", "tr"]},
+    {layer:"letter", t:"Letters of Western Europe and beyond", keys:["fr", "nl", "es", "pt", "vn"]},
+    {layer:"letter", t:"Letters of small regions", keys:["mt", "cat", "cy"], html:`Rarely seen, but then you know exactly where you are.`},
+    {layer:"letter", t:"Cyrillic in Europe", keys:["ua", "bg", "rs", "mk"], html:`One of these letters is enough. Without any of them it is probably Russian.`},
+    {layer:"letter", t:"Cyrillic from Russia to Mongolia", keys:["ru", "kz", "mn"], play:["you can read the country from most signs now", "the word for street is next"]},
+    {layer:"street", t:"Street in the three Baltic states", ch:"the word for street", keys:["gatve", "iela", "tee"], html:`The quickest way to tell them apart: g., iela or tänav.`},
+    {layer:"street", t:"Street in the Nordic countries", keys:["tie", "vagen", "vei", "vej", "braut"]},
+    {layer:"street", t:"Street in German and Dutch", keys:["strasse", "schweiz", "gasse", "straat"]},
+    {layer:"street", t:"Street in French, Italian, Spanish and Portuguese", keys:["rue", "via", "calle", "carrera", "rua"]},
+    {layer:"street", t:"Street in Eastern Europe", keys:["ul", "ulice", "utca", "strada"]},
+    {layer:"street", t:"Street from Albania to Turkey", keys:["rruga", "odos", "sokak"]},
+    {layer:"street", t:"Street in Cyrillic", keys:["ulcyr", "vul", "koshesi", "kochosu", "gudamj"]},
+    {layer:"street", t:"Street in Asia", keys:["jalan", "duong", "soi", "mawatha", "lam"]},
+    {layer:"street", t:"Street in small regions", keys:["triq", "carrer", "kalea", "stryd", "sraid", "kn"]},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Scripts\". That is quick and helps at once.", "Then do \"Letters\" and \"Street\", one part of the world at a time.", "In the game, zoom in on the longest text that you can find."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D[C.layers[0].id].items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=3"></script><script src="learn/picker.js?v=30"></script><script src="learn/sync.js?v=2"></script><script src="learn/history.js?v=12"></script>
+<script src="learn/quiz.js?v=55"></script><script src="learn/places/world-writing.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=30"></script>
+</body></html>

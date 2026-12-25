@@ -6555,3 +6555,175 @@ Then do \"Special\".
 = Mach dann „Besondere“.
 In the game, look at the middle first and at the edges second.
 = Schau im Spiel zuerst auf die Mitte und dann auf den Rand.
+
+## writing-world
+Learnable Writing on Signs
+= Lernkarte: Schrift auf Schildern
+Learn to tell the country from the writing on signs: the script, special letters such as ł or ő, and the word for street. For every country in GeoGuessr.
+= Lern, das Land an der Schrift auf Schildern zu erkennen: an der Schriftart, an besonderen Buchstaben wie ł oder ő und am Wort für Straße. Für alle Länder in GeoGuessr.
+e.g. Lithuania or gatvė
+= z. B. Litauen oder gatvė
+Scripts
+= Schriften
+script
+= Schrift
+scripts
+= Schriften
+Only our own letters here.
+= Hier gibt es nur unsere eigenen Buchstaben.
+Thailand, Cambodia and Laos each have their own script.
+= Thailand, Kambodscha und Laos haben jeweils eine eigene Schrift.
+Korea has circles, Japan curved letters between the dense ones, Taiwan only dense ones.
+= Korea hat Kreise, Japan geschwungene Zeichen zwischen den dichten, Taiwan nur dichte.
+With a line on top: India, Nepal or Bangladesh. Round without a line: Sri Lanka.
+= Mit einem Strich oben: Indien, Nepal oder Bangladesch. Rund und ohne Strich: Sri Lanka.
+Europe and Middle East
+= Europa und Naher Osten
+Greek, Cyrillic, Georgian, Hebrew and Arabic.
+= Griechisch, Kyrillisch, Georgisch, Hebräisch und Arabisch.
+Letters
+= Buchstaben
+letter group
+= Buchstabengruppe
+letter groups
+= Buchstabengruppen
+No special letters here.
+= Hier gibt es keine besonderen Buchstaben.
+The Baltic states, the Nordic countries and Wales.
+= Das Baltikum, die nordischen Länder und Wales.
+Central and Western Europe
+= Mittel- und Westeuropa
+One letter is often enough: ł, ř, ő or ß.
+= Oft reicht ein Buchstabe: ł, ř, ő oder ß.
+Southeastern Europe
+= Südosteuropa
+From Slovenia to Turkey, and Malta.
+= Von Slowenien bis zur Türkei, und Malta.
+Around the world
+= Rund um die Welt
+Spanish, Portuguese, Catalan and Vietnamese.
+= Spanisch, Portugiesisch, Katalanisch und Vietnamesisch.
+Each country has letters that the others do not have.
+= Jedes Land hat Buchstaben, die den anderen fehlen.
+Street
+= Straße
+word
+= Wort
+words
+= Wörter
+No special word for street here, or it is English.
+= Hier gibt es kein besonderes Wort für Straße oder es ist englisch.
+Often one word with the name in front of it.
+= Oft ein einziges Wort mit dem Namen davor.
+German, Dutch, French, Italian and some regional languages.
+= Deutsch, Niederländisch, Französisch, Italienisch und einige Regionalsprachen.
+Eastern Europe and Central Asia
+= Osteuropa und Zentralasien
+Many have ulica. All others are easy to tell apart.
+= Viele haben ulica. Alle anderen sind leicht zu unterscheiden.
+Rest of the world
+= Rest der Welt
+Spanish, Portuguese and the languages of Asia.
+= Spanisch, Portugiesisch und die Sprachen Asiens.
+How to use the writing
+= So hilft dir die Schrift
+Look at the script first. Many are used in only one country, so one sign is enough.
+= Achte zuerst auf die Schrift. Viele gibt es nur in einem Land, dann reicht ein Schild.
+With our own letters, look for marks on, below or through them. One ł means Poland.
+= Bei unseren eigenen Buchstaben: Such nach Zeichen darüber, darunter oder hindurch. Ein ł heißt Polen.
+The word for street is on every corner. It also helps where a language has no special letters.
+= Das Wort für Straße steht an jeder Ecke. Es hilft auch, wenn eine Sprache keine besonderen Buchstaben hat.
+Do not trust names of shops and brands, they can be in any language. Longer texts and road signs are better.
+= Verlass dich nicht auf Namen von Läden und Marken, sie können in jeder Sprache sein. Längere Texte und Straßenschilder sind besser.
+Geomastr: street names
+= Geomastr: Straßennamen
+The word for street in 114 countries, with a search.
+= Das Wort für Straße in 114 Ländern, mit Suche. Auf Englisch.
+GeoGuess: letters by language
+= GeoGuess: Buchstaben nach Sprache
+Which language has which letter, and pairs that are easily mixed up.
+= Welche Sprache welchen Buchstaben hat und welche leicht zu verwechseln sind. Auf Englisch.
+Compared:
+= Verglichen:
+. The source is linked below every entry. The signs are our own drawings, their colors mean nothing. Font:
+= . Die Quelle ist unter jedem Eintrag verlinkt. Die Schilder sind selbst gezeichnet, ihre Farben haben keine Bedeutung. Schriftart:
+(SIL Open Font License). Outlines:
+= (SIL Open Font License). Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Scripts of Southeast Asia
+= Schriften in Südostasien
+Three neighbors, three scripts. Count the small circles.
+= Drei Nachbarn, drei Schriften. Zähl die kleinen Kreise.
+Scripts of East Asia
+= Schriften in Ostasien
+Scripts of South Asia
+= Schriften in Südasien
+Look for the line on top first.
+= Such zuerst nach dem Strich oben.
+Scripts of Europe and the Middle East
+= Schriften in Europa und im Nahen Osten
+Letters of the three Baltic states
+= Buchstaben im Baltikum
+They look alike on the road, but not in writing.
+= Auf der Straße sehen sie ähnlich aus, geschrieben nicht.
+Letters of the Nordic countries
+= Buchstaben im Norden
+Letters of Central Europe
+= Buchstaben in Mitteleuropa
+Czech and Slovak are the hardest pair: ř, ě and ů are only Czech.
+= Tschechisch und Slowakisch sind am schwersten zu trennen: ř, ě und ů gibt es nur im Tschechischen.
+Letters of Southeastern Europe
+= Buchstaben in Südosteuropa
+Letters of Western Europe and beyond
+= Buchstaben in Westeuropa und darüber hinaus
+Letters of small regions
+= Buchstaben kleiner Gebiete
+Rarely seen, but then you know exactly where you are.
+= Selten zu sehen, aber dann weißt du genau, wo du bist.
+Cyrillic in Europe
+= Kyrillisch in Europa
+One of these letters is enough. Without any of them it is probably Russian.
+= Einer dieser Buchstaben reicht. Ohne sie ist es wahrscheinlich Russisch.
+Cyrillic from Russia to Mongolia
+= Kyrillisch von Russland bis zur Mongolei
+you can read the country from most signs now
+= du erkennst jetzt an den meisten Schildern das Land
+the word for street is next
+= als Nächstes kommt das Wort für Straße
+Street in the three Baltic states
+= Straße im Baltikum
+the word for street
+= das Wort für Straße
+The quickest way to tell them apart: g., iela or tänav.
+= So unterscheidest du sie am schnellsten: g., iela oder tänav.
+Street in the Nordic countries
+= Straße im Norden
+Street in German and Dutch
+= Straße auf Deutsch und Niederländisch
+Street in French, Italian, Spanish and Portuguese
+= Straße auf Französisch, Italienisch, Spanisch und Portugiesisch
+Street in Eastern Europe
+= Straße in Osteuropa
+Street from Albania to Turkey
+= Straße von Albanien bis zur Türkei
+Street in Cyrillic
+= Straße auf Kyrillisch
+Street in Asia
+= Straße in Asien
+Street in small regions
+= Straße in kleinen Gebieten
+Start with \"Scripts\". That is quick and helps at once.
+= Fang mit „Schriften“ an. Das geht schnell und hilft sofort.
+Then do \"Letters\" and \"Street\", one part of the world at a time.
+= Dann „Buchstaben“ und „Straße“, ein Teil der Welt nach dem anderen.
+In the game, zoom in on the longest text that you can find.
+= Zoom im Spiel auf den längsten Text, den du findest.
+GeoGuess
+= GeoGuess
+AcademyGeo
+= AcademyGeo
+Geomastr
+= Geomastr
+GeoGuessr Note
+= GeoGuessr Note

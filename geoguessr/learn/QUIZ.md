@@ -182,5 +182,6 @@ Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was r
 - `learnable-world.html` is the main one. Others, such as the road lines, have `country:"World"` in `catalog.js` and stand below "World quiz" on the overview. The name of their page ends in `-world.html`, so the German names of the countries come from the section `world` of `data.txt`.
 - `sv:true` in `LEARN`: only countries in Street View at first, the whole world is an option (layer option `scope`). All others are gray, `tints[0]`. The index, and so the overview, counts only the countries in Street View.
 - `by`, `two`: a question with two or three answers beside the map. The arrow keys left, right and down answer. `picture:true`: the picture of a country (`img`) is shown in its panel.
+- Writing on signs: `FONTS=... python learn/tools/world_writing.py learn` after `world.py`. The tables of clues with their sources are in that file, `world_clues.py` makes the data of such a page. `together:true` in `LEARN`: the panel of a country also shows its clues from the other layers.
 - Road lines: `python learn/tools/road_lines.py learn` after `world.py`. All facts and their sources are in that file, the drawings are made by it too. `none` is the text for a country without a clue.
 - Tests: `lines_test.js`, and `clue_test.js` for the special lines.

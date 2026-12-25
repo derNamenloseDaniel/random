@@ -943,16 +943,6 @@ Then all of them mixed. In the game check two or three poles.
 = Dann alle gemischt. Schau dir im Spiel zwei oder drei Masten an.
 Languages
 = Sprachen
-Tell the region from the writing on signs
-= Die Region an der Schrift auf Schildern erkennen
-In India most states have their own language, often with its own letters. You can tell them apart without reading them.
-= In Indien haben die meisten Bundesstaaten eine eigene Sprache, oft mit eigener Schrift. Du kannst sie unterscheiden, ohne sie zu lesen.
-Learn to see the big difference first: with or without a line on top.
-= Lern zuerst den großen Unterschied: mit oder ohne Linie oben.
-Then one typical letter per language.
-= Dann einen typischen Buchstaben pro Sprache.
-Finish with the difficult pairs, such as Bengali and Assamese.
-= Zum Schluss die schwierigen Paare, etwa Bengali und Assamesisch.
 Highways
 = Fernstraßen
 Find a road by its number
@@ -993,8 +983,6 @@ road sign signs highway shield shields
 = strassenschild strassenschilder schild schilder strasse strassen road sign signs highway shield
 pole poles post posts utility electricity power
 = mast masten strommast strommasten strom pole poles
-language languages writing script letters alphabet
-= sprache sprachen schrift buchstaben alphabet language languages
 highway highways road roads interstate interstates route routes freeway
 = autobahn autobahnen fernstrasse fernstrassen strasse strassen highway highways road interstate interstates route
 clue clues meta metas regional
@@ -1867,3 +1855,29 @@ Road lines of the world: white or yellow in 102 countries, 22 special lines, wit
 = Straßenlinien der Welt: weiß oder gelb in 102 Ländern, 22 besondere Linien, mit Lernmodus
 It asks only countries in Street View, all others are an option
 = Es fragt nur Länder aus Street View ab, alle anderen sind eine Option
+writing script letters alphabet language languages street word sign signs accent accents
+= schrift schriften buchstaben alphabet sprache sprachen straße wort schild schilder akzent akzente writing letters
+Writing on signs
+= Schrift auf Schildern
+Tell the place from letters and words
+= Den Ort an Buchstaben und Wörtern erkennen
+Many scripts and letters are used in only one country, or in one state of India. You do not have to understand a word of it.
+= Viele Schriften und Buchstaben gibt es nur in einem Land oder in einem Bundesstaat Indiens. Du musst kein Wort davon verstehen.
+Learn the scripts first, each of them is an answer.
+= Lern zuerst die Schriften, jede davon ist eine Antwort.
+Then the letters with marks, such as ł, ő or ı.
+= Dann die besonderen Buchstaben wie ł, ő oder ı.
+Finish with the word for street, it is on every corner.
+= Zum Schluss das Wort für Straße, es steht an jeder Ecke.
+16 scripts, the special letters of 32 languages and 40 words for street.
+= 16 Schriften, die besonderen Buchstaben von 32 Sprachen und 40 Wörter für Straße.
+Scripts
+= Schriften
+Street
+= Straße
+Writing
+= Schrift
+Writing on signs: 16 scripts, special letters of 32 languages and 40 words for street, with Teach me
+= Schrift auf Schildern: 16 Schriften, besondere Buchstaben von 32 Sprachen und 40 Wörter für Straße, mit Lernmodus
+A country shows its script, its letters and its word for street together
+= Ein Land zeigt Schrift, Buchstaben und das Wort für Straße zusammen

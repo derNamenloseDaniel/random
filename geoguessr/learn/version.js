@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.29", at:"2026-12-25T23:07+01:00", list:[["new", "Writing on signs: 16 scripts, special letters of 32 languages and 40 words for street, with Teach me"], ["new", "A country shows its script, its letters and its word for street together"]]},
     {v:"1.28", at:"2026-12-25T22:57+01:00", list:[["new", "Road lines of the world: white or yellow in 102 countries, 22 special lines, with Teach me"], ["new", "It asks only countries in Street View, all others are an option"]]},
     {v:"1.27", at:"2026-12-25T22:40+01:00", list:[["fixed", "Teach me: up to 30 areas are asked in one go"]]},
     {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["changed", "Teach me: the end of a chapter shows what comes next and leads to the game"], ["fixed", "Teach me: Back during an exercise ends the exercise first"], ["fixed", "Borders between the neighbors on all maps, China and Japan are written in their middle"]]},

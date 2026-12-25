@@ -2573,3 +2573,243 @@ In front of a crosswalk, mostly in cities.
 = Vor einem Zebrastreifen, meist in Städten.
 They tell drivers to slow down.
 = Sie sollen Autofahrer bremsen.
+
+## writing-world
+Khmer
+= Khmer
+Lao
+= Laotisch
+Korean
+= Koreanisch
+Japanese
+= Japanisch
+Chinese, traditional
+= Chinesisch, traditionell
+Chinese, simplified
+= Chinesisch, vereinfacht
+Bengali
+= Bengalisch
+Sinhala
+= Singhalesisch
+Tamil
+= Tamilisch
+Dzongkha
+= Dzongkha
+Greek
+= Griechisch
+Cyrillic
+= Kyrillisch
+Georgian
+= Georgisch
+Hebrew
+= Hebräisch
+Arabic
+= Arabisch
+Burmese
+= Birmanisch
+Armenian
+= Armenisch
+Ethiopic
+= Äthiopisch
+ä ö and double letters
+= ä ö und doppelte Buchstaben
+č š ž, no ć and no đ
+= č š ž, kein ć und kein đ
+ъ щ, no ы and no э
+= ъ щ, kein ы und kein э
+-strasse with ss
+= -strasse mit ss
+KN, KG or KK with a number
+= KN, KG oder KK mit einer Nummer
+Tiny circles in most letters.
+= Winzige Kreise in den meisten Buchstaben.
+Small hooks on top, and more signs below the letters.
+= Oben kleine Haken, unter den Buchstaben weitere Zeichen.
+Like Thai, but rounder and with fewer circles.
+= Wie Thai, aber runder und mit weniger Kreisen.
+Circles and straight strokes, put together in blocks.
+= Kreise und gerade Striche, zu Blöcken zusammengesetzt.
+Simple, curved letters between the dense Chinese ones.
+= Einfache, geschwungene Zeichen zwischen den dichten chinesischen.
+Only dense characters. In Hong Kong with English, in Macau with Portuguese.
+= Nur dichte Zeichen. In Hongkong mit Englisch, in Macau mit Portugiesisch.
+Hangs from a line on top, with many vertical strokes. Numbers like १२३ point to Nepal.
+= Hängt an einem Strich, mit vielen senkrechten Linien. Zahlen wie १२३ sprechen für Nepal.
+Hangs from a line on top, with many triangles.
+= Hängt an einem Strich, mit vielen Dreiecken.
+Very round, like bubbles. Often together with Tamil and English.
+= Sehr rund, wie Blasen. Oft zusammen mit Tamilisch und Englisch.
+Curves, straight lines and right angles.
+= Bögen, gerade Linien und rechte Winkel.
+Wedges with long tails below.
+= Keile mit langen Schwänzen nach unten.
+Look for Δ, Λ, Σ and Ω. If they drive on the left, it is Cyprus.
+= Achte auf Δ, Λ, Σ und Ω. Bei Linksverkehr ist es Zypern.
+Some letters look like ours, others are mirrored. A few special letters tell the country.
+= Manche Buchstaben sehen aus wie unsere, andere sind gespiegelt. Einige besondere verraten das Land.
+Round and curly, without capital letters.
+= Rund und verschnörkelt, ohne Großbuchstaben.
+Square letters, written from right to left.
+= Eckige Buchstaben, von rechts nach links geschrieben.
+Joined letters, from right to left. In Tunisia and Lebanon often with French.
+= Verbundene Buchstaben, von rechts nach links. In Tunesien und im Libanon oft mit Französisch.
+Fewer strokes than the characters in Taiwan.
+= Weniger Striche als bei den Zeichen in Taiwan.
+Nearly every letter is a circle or a part of one.
+= Fast jeder Buchstabe ist ein Kreis oder ein Teil davon.
+Many letters look like a u, an n or an h with small hooks.
+= Viele Buchstaben sehen aus wie ein u, n oder h mit kleinen Haken.
+Every letter stands alone, on thin legs.
+= Jeder Buchstabe steht allein, auf dünnen Beinen.
+Like Arabic, but every word runs down from right to left.
+= Wie Arabisch, aber jedes Wort fällt von rechts nach links ab.
+A dot on the ė and small hooks below. Many place names end in -ai.
+= Ein Punkt auf dem ė und kleine Haken unten. Viele Ortsnamen enden auf -ai.
+Poland has ą and ę, but none of the others.
+= Polen hat ą und ę, aber keinen der anderen.
+Lines on top, commas below.
+= Striche oben, Kommas unten.
+õ together with ä, ö and ü. Many double letters.
+= õ zusammen mit ä, ö und ü. Viele doppelte Buchstaben.
+No õ and no ü. Many double letters, å only in Swedish names.
+= Kein õ und kein ü. Viele doppelte Buchstaben, å nur in schwedischen Namen.
+å together with ä and ö.
+= å zusammen mit ä und ö.
+Same letters in both. Denmark writes vej and gade, Norway vei and gate.
+= In beiden gleich. Dänemark schreibt vej und gade, Norwegen vei und gate.
+Only Iceland has the þ. The Faroe Islands have the ð, but no þ.
+= Nur Island hat das þ. Die Färöer haben das ð, aber kein þ.
+Welsh. Only in Wales, always with English.
+= Walisisch. Nur in Wales, immer mit Englisch.
+The line through the ł is enough.
+= Der Strich durch das ł reicht schon.
+Slovakia has none of these three.
+= Die Slowakei hat keinen dieser drei.
+Czechia has none of these five.
+= Tschechien hat keinen dieser fünf.
+Two long strokes on top.
+= Zwei lange Striche obendrauf.
+Switzerland and Liechtenstein write ss instead.
+= Die Schweiz und Liechtenstein schreiben stattdessen ss.
+Dutch has no special letter, but the ij and many double vowels.
+= Niederländisch hat keinen besonderen Buchstaben, aber das ij und viele doppelte Vokale.
+French. Not only in France.
+= Französisch. Nicht nur in Frankreich.
+Only these three. With ć or đ it is one of the countries to the south.
+= Nur diese drei. Mit ć oder đ ist es eines der Länder weiter südlich.
+If there is Cyrillic as well, think of Serbia first.
+= Steht auch Kyrillisch dabei, denk zuerst an Serbien.
+ë on nearly every sign, often at the end of a word.
+= ë auf fast jedem Schild, oft am Ende eines Wortes.
+Commas below the ș and the ț.
+= Kommas unter dem ș und dem ț.
+An i without a dot, and a capital İ with one.
+= Ein i ohne Punkt und ein großes İ mit Punkt.
+Only Malta has the ħ.
+= Nur Malta hat das ħ.
+Spanish. The ñ alone is found in the Philippines, too.
+= Spanisch. Das ñ allein gibt es auch auf den Philippinen.
+Portuguese. Many words end in -ção.
+= Portugiesisch. Viele Wörter enden auf -ção.
+Catalan, in Andorra and in northeastern Spain.
+= Katalanisch, in Andorra und im Nordosten von Spanien.
+Up to two marks on one letter.
+= Bis zu zwei Zeichen auf einem Buchstaben.
+Only Ukraine has the ї.
+= Nur die Ukraine hat das ї.
+Russian. Ukraine, Bulgaria and Serbia have none of these.
+= Russisch. Die Ukraine, Bulgarien und Serbien haben keinen davon.
+Many extra letters at once. Kyrgyzstan and Mongolia have far fewer.
+= Viele zusätzliche Buchstaben auf einmal. Kirgisistan und die Mongolei haben viel weniger.
+Mongolia writes double vowels like аа and уу. Kyrgyzstan often has Russian next to it.
+= Die Mongolei schreibt doppelte Vokale wie аа und уу. In Kirgisistan steht oft Russisch daneben.
+The ъ stands in the middle of words.
+= Das ъ steht mitten im Wort.
+North Macedonia writes ѓ and ќ instead.
+= Nordmazedonien schreibt stattdessen ѓ und ќ.
+Serbia writes ђ and ћ instead.
+= Serbien schreibt stattdessen ђ und ћ.
+No other language has it.
+= Keine andere Sprache hat ihn.
+Otherwise like Turkish.
+= Sonst wie Türkisch.
+No other marks.
+= Sonst keine Zeichen.
+All four together.
+= Alle vier zusammen.
+A small g. behind the name is enough. Latvia writes iela, Estonia tänav or tee.
+= Ein kleines g. hinter dem Namen reicht. Lettland schreibt iela, Estland tänav oder tee.
+Very rarely gatve is found in Riga, short gat.
+= Sehr selten gibt es gatve in Riga, kurz gat.
+Lithuania writes gatvė or g., Estonia tänav or tee.
+= Litauen schreibt gatvė oder g., Estland tänav oder tee.
+tänav is a street, tee a road. Finland writes tie.
+= tänav ist eine Straße im Ort, tee eine Landstraße. Finnland schreibt tie.
+katu is a street, tie a road. At the end of the name, in one word.
+= katu ist eine Straße im Ort, tie eine Landstraße. Am Ende des Namens, in einem Wort.
+At the end of the name, in one word.
+= Am Ende des Namens, in einem Wort.
+Denmark writes gade and vej.
+= Dänemark schreibt gade und vej.
+Norway writes gate and vei.
+= Norwegen schreibt gate und vei.
+Welsh. Only in Wales, usually with English.
+= Walisisch. Nur in Wales, meistens mit Englisch.
+Irish, on nearly every sign above the English name.
+= Irisch, auf fast jedem Schild über dem englischen Namen.
+Switzerland and Liechtenstein write strasse.
+= Die Schweiz und Liechtenstein schreiben strasse.
+Germany and Austria write straße with ß.
+= Deutschland und Österreich schreiben straße mit ß.
+Small streets in towns. Nowhere as common as in Austria.
+= Kleine Straßen in Orten. Nirgends so häufig wie in Österreich.
+Belgium has French names, too.
+= In Belgien gibt es auch französische Namen.
+French. In Belgium often together with Dutch.
+= Französisch. In Belgien oft zusammen mit Niederländisch.
+Basque, in the north of Spain.
+= Baskisch, im Norden von Spanien.
+Italian. In Switzerland only in the south.
+= Italienisch. In der Schweiz nur im Süden.
+No other country has this word.
+= Kein anderes Land hat dieses Wort.
+Many countries. The letters around it tell which one.
+= Viele Länder. Die Buchstaben daneben verraten, welches.
+Slovakia and Poland write ulica.
+= Die Slowakei und Polen schreiben ulica.
+utca is a street, út a road.
+= utca ist eine Straße im Ort, út eine Landstraße.
+In front of the name, short Str.
+= Vor dem Namen, kurz Str.
+In Kosovo often together with ul.
+= Im Kosovo oft zusammen mit ul.
+sokak is a small street, cadde a large one. Short Sk. and Cd.
+= sokak ist eine kleine Straße, cadde eine große. Kurz Sk. und Cd.
+Often in Latin letters below: Odos.
+= Darunter oft in lateinischen Buchstaben: Odos.
+Ukraine writes вулиця.
+= Die Ukraine schreibt вулиця.
+Starts with a в. Russia and Bulgaria write улица.
+= Beginnt mit einem в. Russland und Bulgarien schreiben улица.
+Behind the name. Kyrgyzstan writes көчөсү.
+= Hinter dem Namen. Kirgisistan schreibt көчөсү.
+Behind the name. Kazakhstan writes көшесі.
+= Hinter dem Namen. Kasachstan schreibt көшесі.
+Behind the name.
+= Hinter dem Namen.
+Spanish. Spain or Latin America.
+= Spanisch. Spanien oder Lateinamerika.
+Streets have numbers: calle and carrera cross each other.
+= Straßen haben Nummern: calle und carrera kreuzen sich.
+Portuguese. Portugal, Brazil or São Tomé.
+= Portugiesisch. Portugal, Brasilien oder São Tomé.
+Jl. is Indonesia, Jln Malaysia.
+= Jl. ist Indonesien, Jln Malaysia.
+đường often is just Đ.
+= đường steht oft nur als Đ. da.
+soi is a side street and often has a number.
+= soi ist eine Seitenstraße und hat oft eine Nummer.
+Behind the name, short Mw.
+= Hinter dem Namen, kurz Mw.
+The start tells the part of Kigali.
+= Der Anfang verrät den Teil von Kigali.
