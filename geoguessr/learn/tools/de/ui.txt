@@ -1773,3 +1773,11 @@ Exceptions
 = Ausnahmen
 Source:
 = Quelle:
+Looks similar
+= Sieht ähnlich aus
+Clues: the source of every clue, with a link
+= Hinweise: die Quelle jedes Hinweises, mit Link
+Clues: exceptions, open right away if they are far off
+= Hinweise: Ausnahmen, gleich aufgeklappt, wenn sie weit weg liegen
+Clues of Indonesia and India: many areas corrected with the guides
+= Hinweise zu Indonesien und Indien: viele Gebiete mit den Guides berichtigt

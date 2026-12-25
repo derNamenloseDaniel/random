@@ -91,7 +91,7 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
         for i in items:
             k = str(i["key"]); assert re.fullmatch(r"[A-Za-z0-9]+", k), k
             if i.get("on"): # a clue without a shape of its own: the areas it is found in
-                assert all(a in G for a in i["on"]), k; o[k] = {a: i[a] for a in ("n", "g", "on", "also", "two", "img", "hint", "src", "but", "open") if i.get(a)}; continue
+                assert all(a in G for a in i["on"]), k; o[k] = {a: i[a] for a in ("n", "g", "on", "also", "two", "img", "hint", "src", "but", "like", "open") if i.get(a)}; continue
             g = G[i["key"]]; assert not g.is_empty, k
             r = dict(n=i["n"]);
             if i.get("a"): r["a"] = i["a"]

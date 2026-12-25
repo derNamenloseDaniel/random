@@ -688,6 +688,68 @@ East and North Kalimantan
 = Ost- und Nordkalimantan
 
 ## clues-india
+Far away only in the east of Gujarat and, rarely, in the northeast of Tamil Nadu.
+= Weit weg nur im Osten von Gujarat und selten im Nordosten von Tamil Nadu.
+In a darker brown such tiles are common further north.
+= In dunklerem Braun sind solche Ziegel weiter im Norden häufig.
+Metal roofs in the northeast have a small triangle near the top.
+= Metalldächer im Nordosten haben oben ein kleines Dreieck.
+Rarely in other parts of India too.
+= Selten auch in anderen Teilen Indiens.
+Maharashtra, on the other side of India, may have many black rickshaws too.
+= Auch Maharashtra auf der anderen Seite Indiens kann viele schwarze Rikschas haben.
+Seen in the whole country, only more often in the north.
+= Gibt es im ganzen Land, nur im Norden häufiger.
+In Meghalaya and Tripura only the foot of the pole is black and white.
+= In Meghalaya und Tripura ist nur der Fuß des Masts schwarz-weiß.
+Coconut palms on Lakshadweep are often red and white too.
+= Auch Kokospalmen auf Lakshadweep sind oft rot-weiß.
+In Bihar there are exactly four thick stripes.
+= In Bihar sind es genau vier dicke Streifen.
+Sometimes in Odisha too, but the landscape there is very different.
+= Manchmal auch in Odisha, aber dort sieht die Landschaft ganz anders aus.
+Rarely far away in Maharashtra, around Nagpur.
+= Selten weit weg in Maharashtra, rund um Nagpur.
+Far away in the east of Tamil Nadu they are fairly common too.
+= Weit weg im Osten von Tamil Nadu sind sie auch recht häufig.
+Far away in Tripura and from Bihar to Chhattisgarh sometimes, in Maharashtra, Assam and Manipur rarely.
+= Weit weg manchmal in Tripura und von Bihar bis Chhattisgarh, selten in Maharashtra, Assam und Manipur.
+Sometimes also in Haryana, far in the north.
+= Manchmal auch in Haryana, weit im Norden.
+A few also stand in Jharkhand, Chhattisgarh, Karnataka and Tamil Nadu.
+= Ein paar stehen auch in Jharkhand, Chhattisgarh, Karnataka und Tamil Nadu.
+With three insulators on top it is Jammu and Kashmir or Himachal Pradesh.
+= Mit drei Isolatoren oben ist es Jammu und Kaschmir oder Himachal Pradesh.
+Somewhat common far away in Meghalaya and Tripura too.
+= Weit weg in Meghalaya und Tripura auch recht häufig.
+Very few also stand in Delhi, Jammu, Rajasthan and Ladakh.
+= Ganz wenige stehen auch in Delhi, Jammu, Rajasthan und Ladakh.
+Assam, Meghalaya and Mizoram have two crossbars with two insulators on each.
+= Assam, Meghalaya und Mizoram haben zwei Querbalken mit je zwei Isolatoren.
+Metal poles with holes are from Kerala.
+= Metallmasten mit Löchern stehen in Kerala.
+The mesh poles in Rajasthan and Telangana are thicker.
+= Die Gittermasten in Rajasthan und Telangana sind dicker.
+The yellow sign alone is rarely found in Goa, Delhi and Uttarakhand too.
+= Das gelbe Schild allein gibt es selten auch in Goa, Delhi und Uttarakhand.
+Two roads in Uttarakhand have them too, but in the mountains.
+= Zwei Straßen in Uttarakhand haben sie auch, aber in den Bergen.
+A small rocky desert lies far in the south, near Nandyala in Andhra Pradesh.
+= Eine kleine Steinwüste liegt weit im Süden, bei Nandyala in Andhra Pradesh.
+The west of Rajasthan is much sandier, with short shrubs.
+= Der Westen von Rajasthan ist viel sandiger, mit kurzen Sträuchern.
+The northeast grows tea too, mostly on flat land.
+= Auch im Nordosten wächst Tee, meist auf flachem Land.
+Far from the east coast they also grow around Mumbai and in the east of Gujarat.
+= Weit weg von der Ostküste wachsen sie auch rund um Mumbai und im Osten von Gujarat.
+Chir pines in the western Himalayas have smooth, round crowns.
+= Chir-Kiefern im westlichen Himalaya haben glatte, runde Kronen.
+Khasi pines in Meghalaya and Manipur have messy crowns.
+= Khasi-Kiefern in Meghalaya und Manipur haben unordentliche Kronen.
+Telangana and Andhra Pradesh have many boulders and rocky slopes too.
+= Auch Telangana und Andhra Pradesh haben viele Felsblöcke und felsige Hänge.
+The dry ranges near Badvel in Andhra Pradesh run straight from north to south.
+= Die trockenen Bergketten bei Badvel in Andhra Pradesh verlaufen gerade von Nord nach Süd.
 Round tiles, uneven rows
 = Runde Ziegel, unebene Reihen
 Half-round tiles in uneven rows, often dark with age.
@@ -898,6 +960,78 @@ Flat tops and dark steps in the slopes: the Western Ghats.
 = Flache Gipfel und dunkle Stufen in den Hängen: die Western Ghats.
 
 ## clues-indonesia
+Boat-shaped roofs in Sumatera Utara are flatter and have no spires.
+= Bootsförmige Dächer in Sumatera Utara sind flacher und haben keine Spitzen.
+With spires it is Sumatera Barat. Tongkonan houses in Sulawesi Selatan have a saddle roof too.
+= Mit Spitzen ist es Sumatera Barat. Auch Tongkonan-Häuser in Sulawesi Selatan haben ein Satteldach.
+In Jambi the horns are often only simple crosses or hooks.
+= In Jambi sind die Hörner oft nur einfache Kreuze oder Haken.
+In Kepulauan Riau the tiles are gray. Bawean, a small island north of Jawa Timur, has reddish ones too.
+= In Kepulauan Riau sind die Ziegel grau. Auch Bawean, eine kleine Insel nördlich von Jawa Timur, hat rötliche.
+Limasan roofs in the same area are flatter.
+= Limasan-Dächer in derselben Gegend sind flacher.
+Far from Java, simple wooden houses in Sulawesi Tenggara often have tiles too.
+= Weit weg von Java haben auch einfache Holzhäuser in Sulawesi Tenggara oft Ziegel.
+Many Balinese live in Lampung, Sumatera Selatan and Sulawesi Tengah and build like this there.
+= Viele Balinesen leben in Lampung, Sumatera Selatan und Sulawesi Tengah und bauen dort genauso.
+Historic sites all over Java have split gates too, often in red brick.
+= Auch historische Stätten in ganz Java haben gespaltene Tore, oft aus rotem Backstein.
+Round straw houses on Timor often have a short ridge with two small horns.
+= Runde Strohhäuser auf Timor haben oft einen kurzen First mit zwei kleinen Hörnern.
+Crossed boards alone are not enough: Sulawesi Selatan and Riau have them too.
+= Gekreuzte Bretter allein reichen nicht: Die gibt es auch in Sulawesi Selatan und Riau.
+Found wherever a large Chinese community lives. The largest is in Kalimantan Barat.
+= Gibt es überall, wo viele Chinesen leben. Die meisten leben in Kalimantan Barat.
+Rarely far away: in Kalimantan Timur and Nusa Tenggara Barat.
+= Selten auch weit weg: in Kalimantan Timur und Nusa Tenggara Barat.
+Mamasa houses in Sulawesi Barat are similar, but one end is usually taller.
+= Mamasa-Häuser in Sulawesi Barat sind ähnlich, aber ein Ende ist meist höher.
+Bridges in Jawa Timur can be white and green, rarely dark green in Sumatera Selatan.
+= Brücken in Jawa Timur können weiß-grün sein, in Sumatera Selatan selten dunkelgrün.
+Rare in other provinces as well. Look for a second clue.
+= Selten auch in anderen Provinzen. Such nach einem zweiten Hinweis.
+Rarely in the rest of Java too.
+= Selten auch im übrigen Java.
+Most common on Bali, but not only there.
+= Auf Bali am häufigsten, aber nicht nur dort.
+Less often far away in Kalimantan Utara. Bridge stones alone are not enough: Gorontalo and Sulawesi Utara have them in these colors too, with red railings.
+= Seltener weit weg in Kalimantan Utara. Brückensteine allein reichen nicht: Die gibt es in diesen Farben auch in Gorontalo und Sulawesi Utara, mit rotem Geländer.
+Poles in Sumatera Barat have steeper supports and a longer bar.
+= Masten in Sumatera Barat haben steilere Stützen und einen längeren Balken.
+A few single poles stand in Kalimantan Timur and Sulawesi Tengah.
+= Ein paar einzelne Masten stehen in Kalimantan Timur und Sulawesi Tengah.
+Rarely far away: on a few roads in Kalimantan, in Sumatera Utara and Riau.
+= Selten auch weit weg: an ein paar Straßen in Kalimantan, in Sumatera Utara und Riau.
+Across the sea also around Banjarmasin.
+= Jenseits des Meeres auch rund um Banjarmasin.
+Very rare on Lombok and in the far west of Flores.
+= Sehr selten auf Lombok und ganz im Westen von Flores.
+Similar: southern Sumatra (extra bar at the base), Sulawesi Barat (off-center) and Maluku Utara.
+= Ähnlich: der Süden von Sumatra (extra Balken unten), Sulawesi Barat (nicht mittig) und Maluku Utara.
+In Kalimantan Barat and the north of Sulawesi the supports are less steep.
+= In Kalimantan Barat und im Norden von Sulawesi sind die Stützen weniger steil.
+A handful stand in Jawa Tengah. Never in Kalimantan.
+= Eine Handvoll steht in Jawa Tengah. Nie in Kalimantan.
+A weak clue: such poles stand nearly everywhere. Only Kalimantan Barat hardly has any.
+= Ein schwacher Hinweis: Solche Masten stehen fast überall. Nur Kalimantan Barat hat kaum welche.
+Nusa Tenggara also has off-center poles with one long support.
+= Auch Nusa Tenggara hat nicht mittige Masten mit einer langen Stütze.
+In Kalimantan Timur there is no gap between the bands.
+= In Kalimantan Timur ist keine Lücke zwischen den Streifen.
+In Sulawesi Tengah there is a gap between the bands.
+= In Sulawesi Tengah ist eine Lücke zwischen den Streifen.
+Across the sea the main road around Balikpapan has them too, since 2023.
+= Jenseits des Meeres hat sie seit 2023 auch die Hauptstraße rund um Balikpapan.
+Sulawesi Tenggara has dry grassy hills too, but with fields and shrubs in between.
+= Auch Sulawesi Tenggara hat trockene Grashügel, aber mit Feldern und Sträuchern dazwischen.
+The east of the Banggai peninsula in Sulawesi Tengah looks similar, with thin trees.
+= Der Osten der Banggai-Halbinsel in Sulawesi Tengah sieht ähnlich aus, mit dünnen Bäumen.
+Lake Poso in Sulawesi Tengah is also very big, with mountains right at the water.
+= Auch der Pososee in Sulawesi Tengah ist sehr groß, mit Bergen direkt am Wasser.
+Sugar palms have larger, darker leaves and never stand in plantations.
+= Zuckerpalmen haben größere, dunklere Blätter und stehen nie in Plantagen.
+Madura is similar, but drier. Penida, an island beside Bali, has them everywhere.
+= Madura ist ähnlich, aber trockener. Penida, eine Insel neben Bali, hat sie überall.
 Roof with many spires
 = Dach mit vielen Spitzen
 Curved like a boat, with several pointed spires. Offices have it too.
@@ -1016,10 +1150,10 @@ Tall curved bamboo pole
 = Hohe gebogene Bambusstange
 Decorated bamboo that bends over the street.
 = Geschmückter Bambus, der sich über die Straße biegt.
-Yellow and blue bridge stones
-= Gelb-blaue Brückensteine
-Bridge stones and bollards in yellow and blue.
-= Brückensteine und Poller in Gelb und Blau.
+Yellow and blue bollards and fences
+= Gelb-blaue Poller und Zäune
+Bollards or low fences painted in yellow and blue.
+= Poller oder niedrige Zäune in Gelb und Blau.
 Supports end at a short bar
 = Stützen enden an einem kurzen Balken
 The supports end at a short bar below the crossbar, not at the pole.
@@ -1080,10 +1214,6 @@ One yellow band
 = Ein gelbes Band
 One yellow band in the middle, nothing at the top.
 = Ein gelbes Band in der Mitte, oben nichts.
-Two yellow bands
-= Zwei gelbe Bänder
-Yellow in the middle and at the very top.
-= Gelb in der Mitte und ganz oben.
 Round green hills
 = Runde grüne Hügel
 Round hills with few trees, often corn or palms.

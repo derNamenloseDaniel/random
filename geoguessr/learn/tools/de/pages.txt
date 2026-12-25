@@ -174,12 +174,12 @@ Regions of the clues:
 = Regionen der Hinweise:
 Plonk It
 =
-and the lists on
-= und die Listen auf
+and the list by Major Bajor on
+= und die Liste von Major Bajor auf
 Learnable Meta
 =
-by Major Bajor, Alok, BZH and Cassa. Nobody has checked every road, so take a clue as a strong hint, not as proof. Photos:
-= von Major Bajor, Alok, BZH und Cassa. Niemand hat jede Straße geprüft, nimm einen Hinweis also als starkes Indiz, nicht als Beweis. Fotos:
+. The source is linked below every clue. Nobody has checked every road, so take a clue as a strong hint, not as proof. Photos:
+= . Die Quelle ist unter jedem Hinweis verlinkt. Niemand hat jede Straße geprüft, nimm einen Hinweis also als starkes Indiz, nicht als Beweis. Fotos:
 Wikimedia Commons
 =
 KartaView
@@ -266,8 +266,8 @@ Video: regional clues of Indonesia
 = Video: regionale Hinweise in Indonesien
 Many of these clues shown in Street View.
 = Viele dieser Hinweise in Street View gezeigt.
-by RMRG, CxlvxnandHobbes and Major Bajor. Nobody has checked every road, so take a clue as a strong hint, not as proof. Photos:
-= von RMRG, CxlvxnandHobbes und Major Bajor. Niemand hat jede Straße geprüft, nimm einen Hinweis also als starkes Indiz, nicht als Beweis. Fotos:
+and Azuryne. The source is linked below every clue. Nobody has checked every road, so take a clue as a strong hint, not as proof. Photos:
+= und Azuryne. Die Quelle ist unter jedem Hinweis verlinkt. Niemand hat jede Straße geprüft, nimm einen Hinweis also als starkes Indiz, nicht als Beweis. Fotos:
 , cropped, author and license below each one. Borders:
 = , zugeschnitten, Urheber und Lizenz stehen jeweils darunter. Grenzen:
 geoBoundaries

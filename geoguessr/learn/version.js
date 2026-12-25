@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.21", at:"2026-12-25T21:16+01:00", list:[["new", "Clues: the source of every clue, with a link"], ["new", "Clues: exceptions, open right away if they are far off"], ["better", "Clues of Indonesia and India: many areas corrected with the guides"]]},
     {v:"1.20", at:"2026-12-25T21:11+01:00", list:[["new", "Russia: phone codes with road map and lessons"], ["new", "Norway: E roads and all numbered roads with 2 and 3 digits"], ["new", "World: facts for cities on the road map"], ["fixed", "Overview as a list: no more flash of the world map"], ["fixed", "Phones: areas in lessons are never below a button"]]},
     {v:"1.19", at:"2026-12-25T20:37+01:00", list:[["new", "Every quiz has a level and points: 1, 3, 5 or 15"], ["new", "Filter the list by level"], ["new", "Points lose value if you do not repeat a quiz in time"], ["new", "The result shows your slowest question, average, median and pace"], ["better", "A completely new profile"]]},
     {v:"1.18", at:"2026-12-25T20:20+01:00", list:[["new", "Time rush: a time limit for each question, also your own"], ["new", "The result: every question is a ray, long ones took long"], ["better", "Time limit and rays are in the picture, text and link to share"]]},

@@ -4,7 +4,7 @@
 <title>Learnable Clues Indonesia</title>
 <meta name="description" content="Learn the regional clues of Indonesia on a map: roofs, fences, poles and landscapes that only a few provinces have, with a photo quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-clues-indonesia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=12"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=13"></script>
 <script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=35">
@@ -12,7 +12,7 @@
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=15"></script><script src="learn/related.js?v=1"></script>
-<script src="learn/data/indonesia-clues.js?v=1"></script><script src="learn/data/indonesia-clues-photos.js?v=1"></script>
+<script src="learn/data/indonesia-clues.js?v=2"></script><script src="learn/data/indonesia-clues-photos.js?v=1"></script>
 <script>
 window.LEARN = {
   key:"indonesia-clues", id:"idclues", country:"Indonesia", title:"Learnable Clues Indonesia", placeholder:"e.g. Bali, painted fence or Siger", search:"indonesia",
@@ -32,7 +32,7 @@ window.LEARN = {
     <p><b>Two clues are better than one.</b> A pole from three provinces and a roof from four often leave just one.</p>
     <p><b>Satellite dishes</b> help everywhere: they point to a satellite above the equator, near the middle of Kalimantan Barat. A dish that points north means you are south of the equator.</p>`,
   links:[["https://www.plonkit.net/indonesia", "Plonk It guide: Indonesia", "Street View photos of many of these clues."], ["https://www.youtube.com/watch?v=emMwexxykrY", "Video: regional clues of Indonesia", "Many of these clues shown in Street View."]],
-  about:`Regions of the clues: <a href="https://www.plonkit.net/indonesia" target="_blank" rel="noopener">Plonk It</a> and the lists on <a href="https://learnablemeta.com" target="_blank" rel="noopener">Learnable Meta</a> by RMRG, CxlvxnandHobbes and Major Bajor. Nobody has checked every road, so take a clue as a strong hint, not as proof. Photos: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> and <a href="https://kartaview.org" target="_blank" rel="noopener">KartaView</a>, cropped, author and license below each one. Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (BPS and OCHA, CC BY 3.0 IGO), simplified. Nusa Tenggara Timur and a few islands are split off, because their clues differ. Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>.`,
+  about:`Regions of the clues: <a href="https://rmrg.me/indonesia/" target="_blank" rel="noopener">RMRG</a>, <a href="https://www.plonkit.net/indonesia" target="_blank" rel="noopener">Plonk It</a> and Azuryne. The source is linked below every clue. Nobody has checked every road, so take a clue as a strong hint, not as proof. Photos: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> and <a href="https://kartaview.org" target="_blank" rel="noopener">KartaView</a>, cropped, author and license below each one. Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (BPS and OCHA, CC BY 3.0 IGO), simplified. Nusa Tenggara Timur and a few islands are split off, because their clues differ. Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
@@ -42,10 +42,10 @@ window.LEARN = {
     {t:"Fences, bollards and bridges", ch:"beside the road", keys:["bollard","blueyellow","siger","sticks","greenbridge","fence"]},
     {t:"Streets and other things", ch:"beside the road", keys:["quadpod","balipave","strips","penjor","herringbone"]},
     {t:"The top of the pole", ch:"poles", keys:["extended","boxpole","steep","trident","channel","longpole","triangle"], html:`Look at what holds the crossbar.`, play:["you know the roofs, the roads and the pole tops", "a single pole can already leave one province"]},
-    {t:"Off-center poles and paint", ch:"poles", keys:["west","paintst","paintki","paintkt","paintsr","paintkb","onepole","indent","twopole"]},
+    {t:"Off-center poles and paint", ch:"poles", keys:["west","paintst","paintki","paintkt","paintsr","onepole","indent","twopole"]},
     {t:"Rock and hills", ch:"landscape", keys:["kelam","terraces","laketoba","gorontalo","karst"]},
     {t:"Plants and coast", ch:"landscape", keys:["savannah","coal","salt","drynusa","oilpalm"]},
-    {t:"Two clues, one place", ch:"two clues", keys:["tileslongpole","twopolefence","greenbridgekarst","ulinkarst","jogloherringbone"], html:`Each clue alone leaves several places. Look at what both have in common.`},
+    {t:"Two clues, one place", ch:"two clues", keys:["greenbridgekarst","ulinkarst","fencekarst","twopolekarst"], html:`Each clue alone leaves several places. Look at what both have in common.`},
     {t:"Ready for the quiz", end:1, steps:["Start with one group: \"Quiz me\" lets you choose it.", "Then do \"Two clues together\". That is how a real round works.", "Come back tomorrow. The quiz then offers what is due for review."]}
   ]
 };
@@ -55,5 +55,5 @@ window.LEARN = {
 }
 </script>
 <script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=2"></script><script src="learn/picker.js?v=28"></script><script src="learn/sync.js?v=1"></script><script src="learn/history.js?v=11"></script>
-<script src="learn/quiz.js?v=48"></script><script src="learn/places/indonesia-clues.js?v=1"></script><script src="learn/mentions.js?v=5"></script><script src="learn/teach.js?v=28"></script>
+<script src="learn/quiz.js?v=49"></script><script src="learn/places/indonesia-clues.js?v=2"></script><script src="learn/mentions.js?v=5"></script><script src="learn/teach.js?v=28"></script>
 </body></html>

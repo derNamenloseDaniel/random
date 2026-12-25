@@ -56,10 +56,9 @@ def strips():
 
 
 def blueyellow():
-    s = scene(P(ROAD, (0, 180), (150, 96), (170, 96), (240, 150), (240, 180)), ground="#7fa9bd", at=96)
-    for i in range(6):
-        k = 1 - i * .12; x = 6 + i * 25; h = 58 * k; y = 158 - i * 11; s += [R(x, y - h, 20 * k, h, YELLOW if i % 2 == 0 else BLUE)]
-    return s + [L(WHITE, 5, (6, 118), (146, 76))]
+    s = scene(P(ROAD, (90, 180), (128, 104), (150, 104), (240, 180)), R(0, 96, 118, 5, YELLOW), R(0, 110, 112, 5, BLUE), *[R(4 + i * 19, 88, 8, 34, BLUE if i % 2 else YELLOW) for i in range(6)], at=104)
+    for x, y, k in ((106, 92, .42), (76, 86, .75), (22, 66, 1.3)): w = 26 * k; h = 17 * k; s += [R(x, y + i * h, w, h + .4, BLUE if i % 2 else YELLOW) for i in range(5)]
+    return s
 
 
 def indent():

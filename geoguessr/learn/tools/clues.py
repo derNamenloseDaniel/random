@@ -5,7 +5,8 @@ work dir: poles/src/adm1.geojson (Natural Earth 1:10m, public domain). The outli
 The areas of Indonesia are the provinces by their code and a few islands of their own in capitals (NIAS, BANGKA, ...).
 One line per clue: id | group | name | areas | sometimes in | how to recognize it (at most 110 characters, without the names of the areas if they fit into the list)
 A clue without a photo and without a drawing is left out and printed, and so is a pair that needs it. tests/data_check.js proves that a pair fits one area only.
-Facts: Plonk It guides, the lists by RMRG, CxlvxnandHobbes and Major Bajor on learnablemeta.com, videos by GeoGuessr, Azuryne and duskden2 (all linked on the pages). Only facts were taken, no pictures."""
+Facts: the source of every clue is in clue_sources.json (RMRG, Plonk It, Azuryne, Major Bajor on learnablemeta.com, GeoPinning) and shown with a link below the clue. Only facts were taken, no pictures.
+The same file has the exceptions: but = the text, level = some, rare, extreme or look (only looks similar), at = regions they are in, * = everywhere"""
 import glob, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
@@ -20,12 +21,12 @@ gadang | house | Roof with many spires | SB | | Curved like a boat, with several
 toba | house | Batak saddle roof | SU | | Saddle roof without spires, high front. Around Lake Toba.
 karo | house | Four gables with buffalo heads | SU | | A crown of four gables on top. In the north of the province.
 nias | house | Nias house | NIAS | | Very steep roof, thick slanted posts below.
-riauhorn | house | Floral gable horns | RI KR JA | | Richly carved gable, often yellow or green, with small crossed boards on top.
+riauhorn | house | Floral gable horns | RI KR | JA | Richly carved gable, often yellow or green, with small crossed boards on top.
 limas | house | Raised house with a tiled roof | SS | | Wooden house on posts, many windows, wide roof with tiles.
 bangka | house | Red edges on a gray roof | BANGKA | | Gray sheets, red tiles only along the edges.
-joglo | house | Joglo, the hat roof | JT YO JI | | Steep hat in the middle, flat roof all around it.
-ridge | house | Winged ridge ends | JI | JT MADURA | Curled or winged ornaments at both ends of the ridge.
-tiles | house | Clay tile roofs | BT JK JB JT YO JI MADURA BA NB LA SS | KS JA | Nearly every roof is red-brown tiles. Further north and east it is metal.
+joglo | house | Joglo, the hat roof | JT YO JI | MADURA | Steep hat in the middle, flat roof all around it.
+ridge | house | Winged ridge ends | JI JT YO | MADURA | Curled or winged ornaments at both ends of the ridge.
+tiles | house | Clay tile roofs | BT JK JB JT YO JI MADURA BA NB LA SS | KS JA KT KI SG BANGKA | Nearly every roof is red-brown tiles. Further north and east it is metal.
 bali | house | Dark carved stone | BA | NB JI | Carved dark stone at gates and walls, crowns on the roofs.
 candibentar | house | Split gate | BA | JI NB | One gate cut into two mirrored halves, with nothing above.
 sasak | house | Bell-shaped roof | NB | | Curved like a bell, the shape of old rice barns. On Lombok.
@@ -35,12 +36,12 @@ timor | house | Round straw house | TIMOR | | A round thatched roof that nearly 
 ulin | house | Wooden shingles | KT KS KI | | Small brown wooden plates instead of tiles.
 banjar | house | Steep Banjar roof | KS | KT | Very steep roof in the middle, crossed boards like long ears.
 dayak | house | Dayak ornaments | KI KU KB KT | | Curved, tangled lines on roofs, walls and gates.
-longhouse | house | Longhouse on posts | KB KI KU | KT | One very long wooden house on posts.
+longhouse | house | Longhouse on posts | KB KI KU | KT KS | One very long wooden house on posts.
 chinese | house | Chinese temples and gates | KB | BANGKA KR SU JI | Red and gold temples and gates in the streets.
-bugis | house | Bugis gable | SN | SR SG NB | Wooden stilt house, the gable has flat steps or slots.
+bugis | house | Bugis gable | SN SR | SG ST NB KI KU | Wooden stilt house, the gable has flat steps or slots.
 tongkonan | house | Tongkonan | SN | | Huge saddle-shaped roof, both ends point to the sky. Around Rantepao.
 minahasa | house | Minahasa house | SA | | Brown wooden house on short posts, many windows, stairs at the front.
-fence | road | Painted low fence | SN SR ST GO SA SG | MU | Low fence in front of the houses, white with blue or red.
+fence | road | Painted low fence | SN SR ST GO SA SG | MU NB | Low fence in front of the houses, white with blue or red.
 bollard | road | Black, white and yellow bollard | ST | | Black at the bottom, white in the middle, yellow on top.
 greenbridge | road | Green on the bridge | KT KS | | Bright green footpaths or sides, often with yellow rails.
 siger | road | Golden crown with many points | LA | | The Siger crown: on bridges, gates, lamps and houses.
@@ -49,46 +50,45 @@ quadpod | road | Dish on four legs | BANGKA | | A big satellite dish on four met
 pipeline | road | Oil pipes and pumps | RI | | Pipes run beside the road, pumps stand in the fields.
 herringbone | road | Zigzag brick street | JI MADURA | | Bricks laid in a zigzag. Around Surabaya.
 balipave | road | Dark square paving stones | BA | | Paths and streets of dark square stones.
-strips | road | Two strips of concrete | JT | | Two narrow strips for the wheels, grass between them.
+strips | road | Two strips of concrete | JT YO | JI JB | Two narrow strips for the wheels, grass between them.
 penjor | road | Tall curved bamboo pole | BA | | Decorated bamboo that bends over the street.
-blueyellow | road | Yellow and blue bridge stones | MU | | Bridge stones and bollards in yellow and blue.
+blueyellow | road | Yellow and blue bollards and fences | MU | KU | Bollards or low fences painted in yellow and blue.
 channel | pole | Supports end at a short bar | SA GO ST | | The supports end at a short bar below the crossbar, not at the pole.
-triangle | pole | Small triangle at the top | BT JK JB RI KR | | Small upside-down triangle right below the crossbar.
-trident | pole | Trident | JT YO | | The middle insulator stands higher than the other two.
-extended | pole | Pole goes on above the crossbar | JI | | The pole goes on far above the crossbar.
+triangle | pole | Small triangle at the top | BT JK JB RI KR SS | | Small upside-down triangle right below the crossbar.
+trident | pole | Trident | JT YO | KT KS KB SU RI | The middle insulator stands higher than the other two.
+extended | pole | Pole goes on above the crossbar | JI MADURA | KS | The pole goes on far above the crossbar.
 boxpole | pole | Small rectangle at the top | BA | | Small rectangle right below the crossbar.
-longpole | pole | One very long support | NB SUMBA FLORES TIMOR | | One support reaches out to the end of the crossbar.
+longpole | pole | One very long support | NB SUMBA FLORES TIMOR BA | | One support reaches out to the end of the crossbar.
 steep | pole | Steep supports, flat beam | SB | | Two steep supports with a flat beam between them.
-twopole | pole | Off-center, two supports | AC SS LA BE JA SN | RI | The pole is off-center and has a support on each side.
-onepole | pole | Off-center, one support | KT KS KI | JI SN | The pole is off-center with one support, on the long side.
-west | pole | Off-center, long support | SR | | One very long support, out to the end of the long side.
+twopole | pole | Off-center, two supports | AC SS LA BE JA BANGKA BELITUNG SN SG | RI SU SR | The pole is off-center and has a support on each side.
+onepole | pole | Off-center, one support | KT KS KI KU JI MADURA SS LA BE | JA SN SR SG | The pole is off-center with one support, on the long side.
+west | pole | Off-center, long support | SR | SN | One very long support, out to the end of the long side.
 indent | pole | Long groove in the pole | BT JB JK | | Concrete pole with a long flat groove on two sides.
-paintst | pole | Light blue, gap, green | ST | | Two bands with bare pole between them.
+paintst | pole | Light blue, gap, green | ST | SG | Two bands with bare pole between them.
 paintki | pole | Purple on green | KI | | Light purple right on top of green, no gap.
 paintkt | pole | Pink on gray | KT | | Pink right on top of gray, no gap.
-paintsr | pole | One yellow band | SR | | One yellow band in the middle, nothing at the top.
-paintkb | pole | Two yellow bands | KB | | Yellow in the middle and at the very top.
-gorontalo | land | Round green hills | GO | | Round hills with few trees, often corn or palms.
+paintsr | pole | One yellow band | SR | KI | One yellow band in the middle, nothing at the top.
+gorontalo | land | Round green hills | GO | ST | Round hills with few trees, often corn or palms.
 savannah | land | Dry grassland | SUMBA | FLORES TIMOR NB | Wide dry hills of grass, hardly a tree.
 drynusa | land | Dry land with low shrubs | NB SUMBA FLORES TIMOR | JI | Dry hills, shrubs and few big trees.
 whitesoil | land | White sand on red soil | BANGKA BELITUNG | | Red soil with white sand on top, white sand beside the road.
 whitesand | land | Very white sandy soil | KT | BANGKA BELITUNG | Nearly white sand beside the road, flat land.
 karst | land | Limestone towers | SN SB KS | | Steep gray rocks rise straight from the fields.
 laketoba | land | Huge lake between mountains | SU | | Lake Toba: steep dry slopes, water far below.
-oilpalm | land | Oil palms in rows | SU RI JA SS BE LA AC SB KB KT KI KS KU | ST SR BT GO BANGKA BELITUNG | Thick palms in endless rows.
-tea | land | Tea on hills | JB JT SU SB JA | SS BE | Low, evenly cut bushes on slopes.
+oilpalm | land | Oil palms in rows | SU RI JA SS BE LA AC SB KB KT KI KS KU | ST SR SG BT GO BANGKA BELITUNG | Thick palms in endless rows.
+tea | land | Tea on hills | JB | JT JI SU SB JA SS BE | Low, evenly cut bushes on slopes.
 kelam | land | Giant bare rock | KB | | One huge bare rock on flat land. Near Sintang.
-coal | land | Coal barges | KI | KS KU | Barges with black heaps on a wide brown river.
-terraces | land | Terraces of dark limestone | YO | | Slopes in steps with walls of jagged rock. In the southeast.
-rotewall | land | Long stone walls | TIMOR | FLORES | Low walls of piled-up stones along the fields. On Rote.
+coal | land | Coal barges | KI KS | | Barges with black heaps on a wide brown river.
+terraces | land | Terraces of dark limestone | YO | JT JI MADURA BA | Slopes in steps with walls of jagged rock. In the southeast.
+rotewall | land | Long stone walls | TIMOR | FLORES BA | Low walls of piled-up stones along the fields. On Rote.
 salt | land | Salt ponds | MADURA | JI | Flat ponds with white heaps of salt.
 """
-ID2 = "tiles longpole NB|twopole fence SN|greenbridge karst KS|ulin karst KS|joglo herringbone JI"
+ID2 = "greenbridge karst KS|ulin karst KS|fence karst SN|twopole karst SN"
 IN = """
-utile | house | Round tiles, uneven rows | CT JH BR MP OR | TN UP KA TG | Half-round tiles in uneven rows, often dark with age.
+utile | house | Round tiles, uneven rows | CT JH BR MP OR | TN TG GJ UP | Half-round tiles in uneven rows, often dark with age.
 wtile | house | Flat orange tiles | KL KA TN GA MH | MP OR TG | Flat tiles in neat rows, with a clear edge at every tile.
 widetile | house | Wide tiles with a small point | WB | BR JH | Wide flat tiles, each with a small point in the middle.
-tinhip | house | Steep metal roof on all sides | WB | AS TR | Large metal roof, all four sides are steep, often a spike on top.
+tinhip | house | Steep metal roof on all sides | WB | BR OR | Large metal roof, all four sides are steep, often a spike on top.
 panel | house | White walls in squares | SK AR MN AS ML | NL MZ TR | Thin dark beams divide white walls into squares.
 sikkimroof | house | Roof edge like a curtain | SK | | A short edge hangs down from the roof like a curtain.
 gurdwara | house | White temple with domes | PB | HR DL | Sikh temple: white, domes, often orange flags.
@@ -97,42 +97,42 @@ bluewall | house | Blue wall below a tiled roof | JH CT | MP | Village houses wi
 gopuram | house | High colorful gate tower | TN AP KA | TG KL PY | A temple gate as a tall pyramid full of figures.
 hayhut | house | Hut made of straw | BR | | Everything is straw, the walls too.
 greenhouse | house | Hill town with green roofs | HP | | Steep town with many bright green and red metal roofs.
-dream | house | Strong pink, purple and yellow | TN | | Houses in several strong colors at once.
+dream | house | Strong pink, purple and yellow | TN | KL AP | Houses in several strong colors at once.
 tuktuk | road | Yellow rickshaw, black roof | TN AP TG | PY UP KA | Yellow body, black roof.
 nagatuk | road | Black rickshaw, yellow roof | NL | | Black body, yellow roof: the other way round than in the south.
-greentuk | road | Green and yellow rickshaw | HR UP BR JH WB DL | AP TG | Green body with a yellow roof or front.
+greentuk | road | Green and yellow rickshaw | HR UP BR JH DL | WB AP TG | Green body with a yellow roof or front.
 erick | road | Blue electric rickshaw | WB | BR AS | Small, square and open. Often blue, also red or green.
 blacktaxi | road | Black taxi, yellow roof | ML MH | | Black car with a yellow roof. Shillong or Mumbai.
 sikkimtaxi | road | Taxi with a yellow hood | SK | | Yellow hood, or a yellow circle on it.
 delhibus | road | Orange or bright green city bus | DL | | City buses in one strong color, orange or green.
 treewbw | road | White, black, white | TN | PY | One black band between two white ones, on trees and poles.
-treered | road | Red and white trees | BR JH | | Four red and white bands near the ground.
+treered | road | Red and white trees | BR | JH | Four red and white bands near the ground.
 polestripes | road | Many thin yellow and black stripes | DL | | Five or more thin stripes on poles.
-bamboo | road | Fence of thin sticks | AS TR ML WB | MN MZ NL AR | Thin bamboo sticks in a square pattern.
-prayer | road | Prayer flags | SK AR LA HP | UT WB ML MZ TR | Rows of small flags, or tall narrow ones on poles.
+bamboo | road | Fence of thin sticks | AS TR ML WB | MN MZ NL AR OR BR | Thin bamboo sticks in a square pattern.
+prayer | road | Prayer flags | SK AR LA HP | UT WB ML MZ TR MH | Rows of small flags, or tall narrow ones on poles.
 meter | road | Mint green meter boxes | PB | HR | Mint green boxes with small windows, on poles or walls.
 cactus | road | Hedge of cactus | GJ RJ MH | | Tall green plants like a cactus as a fence around fields.
 kiln | road | Brick kilns | UP BR | TN WB PB HR | One tall chimney in flat fields.
 shivaji | road | Rider with orange flags | MH | TG KA | Statue of Shivaji on a horse, often with orange flags.
-communist | road | Hammer and sickle | KL | TN TR WB | Red flags and paintings with hammer and sickle.
+communist | road | Hammer and sickle | KL | TN TR BR JH OR CT WB | Red flags and paintings with hammer and sickle.
 dmk | road | Black and red flag | TN | PY | Party flag, black above red. Walls and poles have it too.
 bluebridge | road | Blue and white bridge | WB KL | BR | The blocks of the railing are blue and white.
 greenbridge | road | Green and white bridge | OR | KL | The blocks of the railing are green and white.
 pinkbridge | road | Red and white bridge | AP TG | | Upright blocks in red, pink or orange, flat ones in white.
 pavers | road | Village road of gray blocks | AS | | Gray blocks, even on small roads far from any town.
-roundabout | road | Big blue sector signs | CH | | A planned city: wide roads, roundabouts and sector numbers.
-indtrident | pole | Trident on concrete | KA | | The middle insulator stands right on top of a concrete pole.
+roundabout | road | Big blue sector signs | CH | PB HR | A planned city: wide roads, roundabouts and sector numbers.
+indtrident | pole | Trident on concrete | KA | HR AP | The middle insulator stands right on top of a concrete pole.
 mptop | pole | Flat upside-down A | MP | | Often several of them below each other.
-mhtop | pole | Triangle below the top | MH | CT MP | Upside-down triangle below the top.
-cttop | pole | Open frame | CT | | An open frame below the crossbar, wider at the top.
+mhtop | pole | Triangle below the top | MH CT | MP | Upside-down triangle below the top.
+cttop | pole | Open frame | CT | ML TR MH | An open frame below the crossbar, wider at the top.
 window | pole | Small window on top | PB HR | | Small window on top of the pole.
 wbtop | pole | Tall narrow rectangle | WB | | Or two crossbars that are linked at the sides.
 goatop | pole | Short bar above a long one | GA | | Two crossbars, the short one right above the long one.
-holes | pole | Long holes in the pole | GJ | | Concrete with long holes all the way through.
+holes | pole | Long holes in the pole | GJ DH | MH MP CT | Concrete with long holes all the way through.
 dents | pole | Long dents in the pole | AP TG | | Concrete with long dents, but no holes.
 mesh | pole | Metal mesh | SK | AR | The whole pole is a metal mesh.
 klpole | pole | Metal pole with round holes | KL | | Often a small orange or yellow sign on it.
-hppole | pole | Thin gray metal pole | HP UT | AR SK | Thin gray metal poles, sometimes several together.
+hppole | pole | Thin gray metal pole | HP UT SK AR AS ML NL MN MZ TR | | Thin gray metal poles, sometimes several together.
 brpole | pole | Four thick stripes | BR | | Exactly four thick yellow and black stripes.
 blacksoil | land | Nearly black soil | MH KA | MP TG GJ | The fields are dark gray to black.
 redsoil | land | Deep red soil | GA KA KL CT OR AP TN | MP JH | Strong red soil beside the road.
@@ -141,11 +141,11 @@ ladakh | land | Bare high mountains | LA | HP | High, dry and brown, without tre
 salt | land | Salt flats | GJ | RJ TN | White ground without plants up to the horizon.
 tea | land | Tea on flat land | AS WB | BR TR | Low bushes on flat land, thin shade trees above.
 teahill | land | Tea on hills | KL TN | WB | Low, evenly cut bushes on steep slopes.
-areca | land | Very thin palms | AS KL KA ML TR WB | OR AN GA MZ | Areca palms: thin straight trunks, small crowns, close together.
-palmyra | land | Palms with round crowns | TN AP OR BR | TG JH WB | Palmyra palms: thick trunk, round crown of fan leaves.
+areca | land | Very thin palms | AS KL KA ML TR WB AN | OR GA MZ | Areca palms: thin straight trunks, small crowns, close together.
+palmyra | land | Palms with round crowns | TN AP OR BR TG | JH WB MH GJ UP | Palmyra palms: thick trunk, round crown of fan leaves.
 datepalm | land | Two kinds of palms | JH | TG BR | Many date palms with feathers, palmyra palms with fans.
-khasi | land | Pines on rolling hills | ML | MN MZ AR NL | Khasi pines: loose crowns on green, rolling hills.
-chir | land | Pines on mountain slopes | UT HP | JK AR | Chir pines: tall, far apart, round crowns.
+khasi | land | Pines on rolling hills | ML MN | MZ AR NL | Khasi pines: loose crowns on green, rolling hills.
+chir | land | Pines on mountain slopes | UT HP JK | AR | Chir pines: tall, far apart, round crowns.
 monolith | land | Giant rocks on flat land | TN | | Huge bare rocks rise from the flat land. In the far south.
 basalt | land | Dark rock with white dots | MH | | Dark volcanic rock with many small white spots.
 ghats | land | Mountains with flat tops | MH | | Flat tops and dark steps in the slopes: the Western Ghats.
@@ -155,7 +155,7 @@ grapes | land | Vineyards | MH | KA | Grapes on wires. Around Nashik.
 IN2 = "bluebridge wtile KL|tuktuk teahill TN|blacktaxi panel ML|blacktaxi areca ML"
 # photos and drawings of the pole pages: clue -> (page, layer, areas of the photos), the drawing comes from the first area
 POLES = {
-    "indonesia-clues": ("indonesia-poles", dict(channel="top SA GO ST", triangle="top BT JB KR", trident="top JT YO", extended="top JI", boxpole="top BA", longpole="top NB NT", steep="top SB", twopole="top AC LA JA", onepole="top KT KS KI", west="top SR", paintst="paint ST", paintki="paint KI", paintkt="paint KT", paintsr="paint SR", paintkb="paint KB")),
+    "indonesia-clues": ("indonesia-poles", dict(channel="top SA GO ST", triangle="top BT JB KR", trident="top JT YO", extended="top JI", boxpole="top BA", longpole="top NB NT", steep="top SB", twopole="top AC LA JA", onepole="top KT KS KI", west="top SR", paintst="paint ST", paintki="paint KI", paintkt="paint KT", paintsr="paint SR")),
     "india-clues": ("india-poles", dict(indtrident="top KA", mptop="top MP", mhtop="top MH", cttop="top CT", window="top PB", wbtop="top WB", goatop="top GA", holes="body GJ", dents="body AP TG", mesh="body SK", klpole="body KL", hppole="body HP UT", brpole="body BR", treewbw="body TN", polestripes="body DL"))}
 rd = lambda f: json.JSONDecoder().raw_decode((t := open(f, encoding="utf-8").read()), t.index("{", t.index("=")))[0]
 data = lambda k: rd(f"{LEARN}/data/{k}.js"); same = lambda x, y: (x, y)
@@ -167,11 +167,11 @@ def thumb(im, w, h):  # the middle of a photo
 
 
 def caveat(s, on, shapes, deg):
-    """exceptions of a clue: open from the start if they can cost the player a lot. A neighbor is less bad than a place far away.
-    level: some (a real chance of being wrong), rare, extreme (single cases). deg: units of the map per degree"""
+    """exceptions of a clue: open from the start if they can cost the player a lot. A neighbor is less bad than a place far away. deg: units of the map per degree"""
     if not s.get("but"): return {}
-    away = max([min(shapes[a].distance(shapes[o]) for o in on) * 111 / deg for a in s.get("at") or []] or [999])  # km between the regions
-    return dict(but=s["but"], **({"open": 1} if s["level"] == "some" and away > 100 or s["level"] == "rare" and away > 500 else {}))
+    if s["level"] == "look": return dict(but=s["but"], like=1)
+    away = 999 if s["at"] == ["*"] else max(min(shapes[a].distance(shapes[o]) for o in on) * 111 / deg for a in s["at"])  # km between the regions
+    return dict(but=s["but"], **({"open": 1} if away > {"some": 100, "rare": 500, "extreme": 9999}[s["level"]] else {}))
 
 
 def build(key, table, pairs, areas, base, fit):

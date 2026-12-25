@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.21", at:"2026-12-25T21:16+01:00", list:[["new", "Hinweise: die Quelle jedes Hinweises, mit Link"], ["new", "Hinweise: Ausnahmen, gleich aufgeklappt, wenn sie weit weg liegen"], ["better", "Hinweise zu Indonesien und Indien: viele Gebiete mit den Guides berichtigt"]]},
     {v:"1.20", at:"2026-12-25T21:11+01:00", list:[["new", "Russland: Vorwahlen mit Straßenkarte und Lernmodus"], ["new", "Norwegen: Europastraßen und alle nummerierten Straßen mit 2 und 3 Ziffern"], ["new", "Welt: Infos zu Städten auf der Straßenkarte"], ["fixed", "Übersicht als Liste: Die Weltkarte blitzt nicht mehr auf"], ["fixed", "Handy: Gebiete im Lernmodus liegen nie unter einem Knopf"]]},
     {v:"1.19", at:"2026-12-25T20:37+01:00", list:[["new", "Jedes Quiz hat eine Stufe und Punkte: 1, 3, 5 oder 15"], ["new", "Die Liste nach Stufe filtern"], ["new", "Punkte verlieren an Wert, wenn du ein Quiz nicht rechtzeitig wiederholst"], ["new", "Das Ergebnis zeigt deine langsamste Frage, Durchschnitt, Median und Tempo"], ["better", "Ein ganz neues Profil"]]},
     {v:"1.18", at:"2026-12-25T20:20+01:00", list:[["new", "Time Rush: Zeitlimit für jede Frage, auch ein eigenes"], ["new", "Das Ergebnis: Jede Frage ist ein Strahl, lange haben lang gedauert"], ["better", "Zeitlimit und Strahlen sind im Bild, Text und Link zum Teilen"]]},
