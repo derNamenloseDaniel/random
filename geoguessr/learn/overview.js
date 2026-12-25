@@ -42,7 +42,7 @@ const stats = () => {
 };
 const thumb = (m, full) => { const ix = index(m), lv = load(m.store + ".levels", {}); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
 function shareScore(e) {
-  const m = mapBy(e.store), p = partOf(e); HIST.share(HIST.quizCard({title:nameOf(m), tags:[p || `All ${e.n}`], n:e.n, missed:0, ms:e.ms, kept:e.keep, map:thumb(m, true)}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfect round, all ${e.n} right${e.ms ? ` in ${HIST.time(e.ms)}` : ""}. Can you do it too?`, hrefOf(e));
+  const m = mapBy(e.store), p = partOf(e); HIST.share(HIST.quizCard({title:nameOf(m), tags:[p || `All ${e.n}`], n:e.n, missed:0, ms:e.ms, kept:e.keep, hard:e.hard, map:thumb(m, true)}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfect round, all ${e.n} right${e.ms ? ` in ${HIST.time(e.ms)}` : ""}.${e.hard ? ` Difficulty ${e.hard} of 10 ${HIST.meterText(e.hard)}` : ""} Can you do it too?`, mapBy(e.store).page + HIST.link(e, true));
 }
 async function shareProfile() {
   const sets = known(), list = CAT.maps.filter(index).map(m => { const p = m.modes.map(o => progress(m, o.id)), n = p.reduce((s, x) => s + x.n, 0), d = p.reduce((s, x) => s + x.done, 0), q = p.reduce((s, x) => s + x.part, 0); return {m, d, n, v:(d + q / 3) / n, star:sets.some(e => e.p && e.store === m.store && e.set === "all")}; }).sort((a, b) => b.v - a.v || b.d - a.d).filter(x => x.v), s = stats();

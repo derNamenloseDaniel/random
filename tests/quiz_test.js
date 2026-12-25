@@ -1,7 +1,7 @@
 // Drives the pages made with quiz.js with real mouse / touch / keyboard input: every layer of every page, on a desktop and on a phone.
 // node quiz_test.js <puppeteer> <base url ending in /geoguessr/> <outdir> <page.html ...>
 const flip = async (p, tap) => { await (tap || p.touch ? p.tap("#go") : p.click("#go")); if (await p.evaluate(() => picking())) await p.$eval("#pgo", e => e.click()); }; // starts the chosen quiz, or stops the one that runs
-const tick = (p, s) => p.$eval(s, e => { e.closest("details").open = true; e.click(); }), off = (p, s) => p.$eval(s, e => e.closest("label").hidden); // an option in the side panel
+const tick = (p, s) => p.$eval(s, e => { e.closest("details").open = true; e.click(); }), off = (p, s) => p.$eval(s, e => (e.closest("label") || e.closest("#barerow")).hidden); // an option in the side panel
 const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], PAGES = process.argv.slice(5);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0, W = ""; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + W + ": " + m); if (!c) fails++; };

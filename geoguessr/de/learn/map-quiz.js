@@ -7,6 +7,7 @@ const playBtn = `<a class="gg" href="${PLAY}" target="_blank" rel="noopener" tit
 document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← Alle Karten</a><h1>${C.title}</h1></div>
+  ${focusTop}
   ${C.lesson ? '<button id="learn" title="Eine kurze geführte Lektion"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Lernen</button>' : ""}
   <div class="seg" role="group" aria-label="Ziffern zum Lernen"><button id="m2" title="Die ersten zwei Ziffern: große Gebiete (2)">2-stellig</button><button id="m3" title="Drei Ziffern: feinere Gebiete. Gleiche Farbe heißt gleiche erste zwei Ziffern (3)">3-stellig</button>${window.LEARN.other ? `<a href="${window.LEARN.other.page}" title="${window.LEARN.other.title}"><span>${window.LEARN.other.label}</span><span>${window.LEARN.other.short}</span></a>` : ""}</div>
   <button class="btn main" id="go">Quiz</button>
@@ -31,7 +32,7 @@ document.body.innerHTML = `
     <section id="more">${window.relatedHTML?.(C.key) || ""}
       <details name="more" id="read"><summary>So liest du eine Nummer</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details name="more" id="opts"><summary><span>Kartenoptionen</span></summary>
-        <label class="ck" id="barerow" title="Nur die Vorwahlgebiete und ihre Nummern (F)"><input type="checkbox" id="bare"> Fokusmodus: nur die Karte</label>
+        <div id="barerow" title="Nur die Vorwahlgebiete und ihre Nummern">${focusBtn}</div>
         <label class="ck" id="altrow" title="Dicke Grenzen, Vorwahlen nur als Farbe (A)"><input type="checkbox" id="alt"> Provinzgrenzen hervorheben</label>
         <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Vorwahlgebiete zeigen</label>
         <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> 4-stellige Vorwahlen zeigen</label></details>
@@ -61,7 +62,7 @@ const store = { get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id +
 const url = new URLSearchParams(location.search);
 let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false), alt = store.get("borders", true), folded = bare && !url.has("find"); // bare: focus mode, the code map with nothing but areas and codes. folded: its side panel is closed. alt: thick province borders, code areas without lines
 const LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {});
-const opt = Object.assign({keep:true, prov:true, states:true, four:true}, savedOptions(store.get("opt", {})), {prov:true}); // the thin province borders are always there
+const opt = Object.assign({keep:true, prov:true, states:true, four:true}, savedOptions(store.get("opt", {})), {prov:true}, HIST.shownBy(["keep", "states"])); // the thin province borders are always there
 const lv = k => LV[k] || 0, DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until a code is due again, by level
 for (const k in LV) SEEN[k] ||= Date.now();
 const due = k => lv(k) > 0 && Date.now() - (SEEN[k] || 0) >= GAP[Math.min(5, lv(k))] * DAY;
@@ -628,10 +629,11 @@ function answer(k) {
 function finish() {
   clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], id = bestKey(Q.set, Q.row), fixed = !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
   if (rec) { BEST[id] = Math.round(ms); store.set("best", BEST); }
-  const name0 = Q.label.replace(/ \(\d+\)$/, ""), h = Q.set === "retry" ? null : HIST.add({id:C.id + "|" + id, store:C.id, mode, set:Q.set, row:Q.row, road, label:name0, n:Q.keys.length, missed:miss.length, ms}), over = {...Q, road};
+  const name0 = Q.label.replace(/ \(\d+\)$/, ""), h = Q.set === "retry" ? null : HIST.add({id:C.id + "|" + id, store:C.id, mode, set:Q.set, row:Q.row, road, label:name0, n:Q.keys.length, missed:miss.length, ms, hard:hardOf(Q.keys.length, Q.row), show:showOf()}), over = {...Q, road};
   const again = "Noch mal", fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? setId : Q.set === "due" ? "all" : Q.set);
   // a result is often shared as a picture: it says which quiz it was
-  $("#hud").innerHTML = `<div class="which"><b>Vorwahlen: ${C.country}</b><span>${mode}-stellig</span><span>${esc(Q.label)}</span>${Q.row ? "<span>Der Reihe nach</span>" : ""}${road ? "<span>Straßenkarte</span>" : ""}</div><strong style="font-size:18px">${miss.length ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${h ? `<p class="hsay">${h.say}</p>` : ""}
+  const hard = over.hard = hardOf(Q.keys.length, Q.row); over.show = showOf();
+  $("#hud").innerHTML = `<div class="which"><b>Vorwahlen: ${C.country}</b><span>${mode}-stellig</span><span>${esc(Q.label)}</span>${Q.row ? "<span>Der Reihe nach</span>" : ""}${road ? "<span>Straßenkarte</span>" : ""}${HIST.meter(hard, true)}</div><strong style="font-size:18px">${miss.length ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${h ? `<p class="hsay">${h.say}</p>` : ""}
     <div class="stats"><div><b>${fmt(ms)}</b>Zeit</div><div><b>${Math.round(Q.right / Q.asked * 100)}%</b>richtig</div><div><b>${miss.length}</b>falsch</div></div>
     ${fixed ? `<p class="small soft">${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}</p>` : ""}
     ${miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${miss.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : ""}
@@ -642,16 +644,19 @@ function finish() {
   chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; fit();
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
-  const mine = new Set(q.keys), no = new Set(miss), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms)}. ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;
-  return HIST.share(HIST.quizCard({title, tags:[`${mode}-stellig`, what, q.row && "Der Reihe nach", q.road && "Straßenkarte"], n:q.keys.length, missed:miss.length, ms, kept:h.kept, map:{fit:D.fit, near:q.keys.map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
-    location.pathname.split("/").pop() + HIST.link({mode, set:q.set, row:q.row, road:q.road}));
+  const mine = new Set(q.keys), no = new Set(miss), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms)}. Schwierigkeit ${q.hard} von 10 ${HIST.meterText(q.hard)} ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;
+  return HIST.share(HIST.quizCard({title, tags:[`${mode}-stellig`, what, q.row && "Der Reihe nach", q.road && "Straßenkarte"], n:q.keys.length, missed:miss.length, ms, kept:h.kept, hard:q.hard, map:{fit:D.fit, near:q.keys.map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
+    location.pathname.split("/").pop() + HIST.link({mode, set:q.set, row:q.row, road:q.road, show:q.show}, true));
 }
 const goText = () => { const p = picking(); $("#go").textContent = p ? "Abbrechen" : "Quiz"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
 function idle() { clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
 function stop() { Q = null; idle(); shown = pinned = null; show(null); chips(); fit(); }
 $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
+/* what makes a round harder or easier, see hardness in history.js. show: the helps that are on, a shared link brings them along */
+const helpsOf = () => ["keep", ...(road ? [] : ["states"])], hardOf = (n, row) => HIST.hardness({row, road, n, off:helpsOf().filter(k => !opt[k]).length}), showOf = () => ["keep", "states"].filter(k => opt[k]).join();
 let lifted = false; // the side panel was closed (focus mode)
 picker = quizPicker({
+  hard:s => hardOf(s.n, ordered),
   opened() { lifted = folded; folded = false; if (guide) endGuide(); leave2d(); hov = pinned = null; clearCls("hot"); if (Q?.over) { Q = null; $("#hud").hidden = true; } show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); clearCls("dim"); looks(); shown = undefined; show(null); foldSide(); fit(); },
   show(chosen) { for (const k in REG[mode]) cls(k, "dim", !picker.keys.has(k)); paint(); if (chosen && narrow()) fit(FAM[setId] ? D.r2[setId].b : undefined); },
@@ -683,7 +688,7 @@ if (GEO) { // small previews of both maps
   for (const k in D.r2) { const f = FAM[k]; el("path", {d:D.r2[k].d, fill:`hsl(${f.h} ${f.s}% 70%)`}, a); } base(r);
 }
 $("#blind").onclick = () => { blind = !blind; looks(); paint(); };
-function setBare(v, keepOpen) { if (v) closeUp(null); bare = v; store.set("bare", bare); $("#bare").checked = bare; folded = v && !keepOpen && !Q; if (!live() && !guide && !(keepOpen && shown)) { pinned = null; show(null); } foldSide(); paint(); }
+function setBare(v, keepOpen) { if (v) closeUp(null); bare = v; store.set("bare", bare); $("#bare").setAttribute("aria-pressed", bare); folded = v && !keepOpen && !Q; if (!live() && !guide && !(keepOpen && shown)) { pinned = null; show(null); } foldSide(); paint(); }
 /* the side panel closes in focus mode, the button at the edge of the map opens it again. The view stays where it is */
 let folding = false;
 function foldSide() {
@@ -692,7 +697,7 @@ function foldSide() {
   if (map.clientWidth === w && map.clientHeight === h) return; folding = true; if (near) { V = keep({s:V.s, x:map.clientWidth / 2 - c[0] * V.s, y:map.clientHeight / 2 - c[1] * V.s}); apply(); } else fit(live() && Q.set in FAM ? D.r2[Q.set].b : undefined, true);
 }
 $("#unfold").onclick = () => { folded = !folded; foldSide(); };
-$("#bare").onclick = () => setBare(!bare);
+$("#bare").onclick = () => setBare(!bare); $("#focus").onclick = () => setBare(false);
 const provs = () => document.querySelectorAll(".prov").forEach(p => p.toggleAttribute("hidden", !opt.prov && !alt));
 function setAlt(v) { alt = v; store.set("borders", alt); $("#alt").checked = alt; provs(); paint(); }
 $("#alt").onclick = () => setAlt(!alt);

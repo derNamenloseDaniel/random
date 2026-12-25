@@ -61,7 +61,7 @@ General Roca|128.5|410.9|73000|298
 Goya|294.7|171.6|72000|3777
 Venado Tuerto|240.7|279.2|72000|3462
 Escobar|304.4|294.1|70000|348
-Villa Carlos Paz|190|224.1|69000|3541||a giant cuckoo clock and a lake~eine riesige Kuckucksuhr und ein See
+Villa Carlos Paz|190|224.1|69000|3541||on San Roque Lake~am Stausee San Roque
 Concepción del Uruguay|314.4|249|68000|3442
 General Pico|204.8|326|67000|2302
 Concepción|168.1|130.7|66000|3865

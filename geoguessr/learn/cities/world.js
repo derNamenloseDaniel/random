@@ -52,7 +52,7 @@ Windhoek|1341|1367.3|390000|+264|Namibia~Namibia
 Pretoria|1421.2|1392.5|2100000|+27|South Africa, South Africa (government)~Südafrika, Südafrika (Regierungssitz)|purple jacaranda trees and the Union Buildings~violette Jacaranda-Bäume und die Union Buildings
 Maseru|1416.1|1421.5|360000|+266|Lesotho~Lesotho
 Mbabane|1442.5|1397.1|76000|+268|Eswatini, Eswatini (government)~Eswatini, Eswatini (Regierungssitz)
-Ankara|1454.8|884.9|3500000|+90|Turkey~Türkei|Atatürk's mausoleum on a hill~das Atatürk-Mausoleum auf einem Hügel
+Ankara|1454.8|884.9|3500000|+36|Turkey~Türkei|Atatürk's mausoleum on a hill~das Atatürk-Mausoleum auf einem Hügel
 Damascus|1479.8|942.8|1600000|+963|Syria~Syrien
 Beirut|1474.1|939.6|1900000|+961|Lebanon~Libanon
 Jerusalem|1472.1|957.7|970000|+972|Israel~Israel|the golden Dome of the Rock~der goldene Felsendom
@@ -159,7 +159,7 @@ Panama City|643.2|1134.9|410000|+507|Panama~Panama|a skyline at the entrance of 
 Havana|622.9|1028.1|2200000|+53|Cuba~Kuba|old American cars and the sea wall Malecón~alte amerikanische Autos und die Ufermauer Malecón
 Kingston|663.1|1068|940000|+1876|Jamaica~Jamaika
 Port-au-Prince|695.2|1063.6|1200000|+509|Haiti~Haiti
-Santo Domingo|712.6|1064.2|2200000|+1809|Dominican Republic~Dominikanische Republik
+Santo Domingo|712.6|1064.2|2200000|+1829|Dominican Republic~Dominikanische Republik
 Nassau|659.1|1012.8|230000|+1242|Bahamas~Bahamas
 Basseterre|764.6|1073.1|13000|+1869|Saint Kitts and Nevis~St. Kitts und Nevis
 St. John's|771|1074.4|52000|+1268|Antigua and Barbuda~Antigua und Barbuda

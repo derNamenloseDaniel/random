@@ -188,7 +188,7 @@ Bunawan|557.4|810.4|51000|085
 Tubod|425.4|817.1|50000|063|Lanao del Norte~Lanao del Norte
 Balayan|241.9|457.5|50000|043
 Cabiao|249.3|376.1|50000|044
-Vigan|221.2|230.6|49000|077|Ilocos Sur~Ilocos Sur|Spanish stone houses and cobbled streets~spanische Steinhäuser und Kopfsteinpflaster
+Vigan|221.2|230.6|49000|077|Ilocos Sur~Ilocos Sur|old houses from Spanish times~alte Häuser aus der spanischen Zeit
 Liloan|438|674.7|49000|032
 Inabanga|442|697.1|49000|038
 Bangued|236.3|228.5|48000|074|Abra~Abra

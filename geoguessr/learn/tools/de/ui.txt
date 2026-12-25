@@ -355,8 +355,8 @@ All maps
 = Alle Karten
 Again
 = Noch mal
-{0}, {1}: {2} in {3}. Can you {4}?
-= {0}, {1}: {2} in {3}. {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
+{0}, {1}: {2} in {3}. Difficulty {4} of 10 {5} Can you {6}?
+= {0}, {1}: {2} in {3}. Schwierigkeit {4} von 10 {5} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
 {0} of {1} right at the first try
 = {0} von {1} beim ersten Versuch richtig
 perfect round, all {0} right
@@ -381,8 +381,8 @@ Show {0}
 = {=L.ask === "number" ? "Vorwahlgebiete" : AREA()[1]} zeigen
 Show {0} names on the map
 = Namen auf der Karte zeigen
-Only the {0} and their labels (F)
-= Nur die {0} und ihre Beschriftung (F)
+Only the {0} and their labels
+= Nur die {0} und ihre Beschriftung
 Point at {0} to see {1}. Click to keep it open.
 = Zeig auf {=_de.ein(AREA()[0], "a")}, um {=L.clues ? "die Hinweise" : "mehr"} zu sehen. Ein Klick hält es offen.
 Tap {0} to see {1}.
@@ -679,8 +679,8 @@ Show all {0}
 = Alle {0} zeigen
 Last rounds
 = Letzte Runden
-{0}{1}: perfect round, all {2} right{3}. Can you do it too?
-= {0}{1}: perfekte Runde, alle {2} richtig{3}. Schaffst du das auch?
+{0}{1}: perfect round, all {2} right{3}.{4} Can you do it too?
+= {0}{1}: perfekte Runde, alle {2} richtig{3}.{4} Schaffst du das auch?
 {0}, {1} of {2}
 = {0}, {1} von {2}
 My map knowledge for GeoGuessr: {0}.
@@ -785,8 +785,8 @@ A code counts as learned after 3 correct answers.
 = Nach 3 richtigen Antworten gilt eine Vorwahl als gelernt.
 How to read a number
 = So liest du eine Nummer
-Only the phone code areas and their numbers (F)
-= Nur die Vorwahlgebiete und ihre Nummern (F)
+Only the phone code areas and their numbers
+= Nur die Vorwahlgebiete und ihre Nummern
 Thick borders, codes only by color (A)
 = Dicke Grenzen, Vorwahlen nur als Farbe (A)
 Highlight province borders
@@ -1331,3 +1331,17 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
+Difficulty {0} of 10
+= Schwierigkeit {0} von 10
+Difficulty
+= Schwierigkeit
+End focus mode (F)
+= Fokusmodus beenden (F)
+Every quiz shows how hard it is, 1 to 10
+= Jedes Quiz zeigt seine Schwierigkeit, 1 bis 10
+A shared link opens the same quiz
+= Ein geteilter Link öffnet dasselbe Quiz
+Focus mode: a button, and an icon to end it
+= Fokusmodus: ein Knopf, und ein Symbol zum Beenden
+Difficulty {0} of 10 {1}
+= Schwierigkeit {0} von 10 {1}

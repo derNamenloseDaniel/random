@@ -152,7 +152,13 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 
 ## Links into a quiz
 
-`?mode=<layer>&set=<group>` chooses the level and the part. `&quiz` opens "Choose a quiz" with it, nothing runs yet; `&start` starts at once. `&order` = in order, `&type=<type>`, `&view=road` or `&view=code` = which map.
+`?mode=<layer>&set=<group>` chooses the level and the part. `&quiz` opens "Choose a quiz" with it, nothing runs yet; `&start` starts at once. `&order` = in order, `&type=<type>`, `&view=road` or `&view=code` = which map. `&show=<keep,cities,…>` = the quiz options that are on, only in shared links.
+
+Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3. In order -1, road map +2, written +2, choice of names -1, more than 30 or 100 questions +1 or +2, every help switched off +1.
+
+## Patch notes
+
+Every publish that people can see gets an entry at the top of `NOTES` in `learn/version.js`, with the German texts in `tools/de/ui.txt`.
 
 Names to go by (big cities, states) are on at first. They never show in focus mode, and a name that is the answer is left out.
 

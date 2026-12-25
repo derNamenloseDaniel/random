@@ -12,7 +12,7 @@ Ushuaia | the southernmost city, between sharp peaks and the Beagle Channel | di
 El Calafate | the gateway to the Perito Moreno Glacier | das Tor zum Perito-Moreno-Gletscher | El Calafate | Perito Moreno Glacier
 Puerto Madryn | whales off the coast, next to the Valdés Peninsula | Wale vor der Küste, neben der Halbinsel Valdés | Puerto Madryn | whale;Vald
 Puerto Iguazú | the Iguazú Falls | die Iguazú-Wasserfälle | Puerto Iguazú | Iguazu
-Villa Carlos Paz | a giant cuckoo clock and a lake | eine riesige Kuckucksuhr und ein See | Villa Carlos Paz | cuckoo clock;lake
+Villa Carlos Paz | on San Roque Lake | am Stausee San Roque | Villa Carlos Paz | San Roque Lake
 Tandil | low rocky hills and a balancing stone | niedrige Felshügel und ein Wackelstein | Tandil | Piedra Movediza
 Luján | the neo-Gothic basilica with two tall towers | die neugotische Basilika mit zwei hohen Türmen | Luján, Buenos Aires | towers
 Chascomús | its large lagoon | seine große Lagune | Chascomús | lagoon
@@ -75,9 +75,9 @@ Hội An | yellow old houses and lanterns | gelbe alte Häuser und Laternen | Ho
 Nha Trang | a long city beach | ein langer Stadtstrand | Nha Trang | beach
 Cần Thơ | floating markets and a large cable-stayed bridge | schwimmende Märkte und eine große Schrägseilbrücke | Cần Thơ | floating market;bridge
 Vũng Tàu | a large Christ statue on a hill by the sea | eine große Christusstatue auf einem Hügel am Meer | Vũng Tàu | Christ
-Sa Pa | rice terraces below the highest mountain, Fansipan | Reisterrassen unter dem höchsten Berg, dem Fansipan | Sa Pa | Fansipan;terrace
+Sa Pa | near the highest mountain, Fansipan | nahe dem höchsten Berg, dem Fansipan | Sa Pa | Fansipan
 Ninh Bình | limestone towers between rice fields | Kalkfelsen zwischen Reisfeldern | Ninh Bình province | limestone
-Tây Ninh | the colorful Cao Đài temple | der bunte Cao-Đài-Tempel | Tây Ninh | Cao
+Tây Ninh | the great Cao Đài temple | der große Cao-Đài-Tempel | Tây Ninh Holy See | Caodai
 Phan Thiết | red and white sand dunes at Mũi Né | rote und weiße Sanddünen bei Mũi Né | Mũi Né | dunes
 ## USA
 New York | the Empire State Building and the Statue of Liberty | das Empire State Building und die Freiheitsstatue | New York City | Empire State Building;Statue of Liberty
@@ -199,7 +199,7 @@ Cebu City | Magellan's Cross and the oldest Spanish fort | das Magellan-Kreuz un
 Davao City | Mount Apo, the highest mountain, on the horizon | der Mount Apo, der höchste Berg, am Horizont | Davao City | Mount Apo
 Legazpi | the perfect cone of the volcano Mayon | der perfekte Kegel des Vulkans Mayon | Legazpi, Albay | Mayon
 Baguio | cool air and pine trees in the mountains | kühle Luft und Kiefern in den Bergen | Baguio | pine
-Vigan | Spanish stone houses and cobbled streets | spanische Steinhäuser und Kopfsteinpflaster | Vigan | Spanish;cobble
+Vigan | old houses from Spanish times | alte Häuser aus der spanischen Zeit | Vigan | Spanish;Crisologo
 Zamboanga City | colorful vinta sails and a Spanish creole | bunte Vinta-Segel und eine spanische Kreolsprache | Zamboanga City | vinta;Chavacano
 Puerto Princesa | an underground river | ein unterirdischer Fluss | Puerto Princesa | Underground River
 Tagbilaran | the Chocolate Hills on the same island | die Schokoladenhügel auf derselben Insel | Bohol | Chocolate Hills;Tagbilaran

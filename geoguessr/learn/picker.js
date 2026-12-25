@@ -80,7 +80,7 @@ window.quizPicker = api => {
   function mark() { // what is selected, in words. The button says what will start
     const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true;
     const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} of ${s.n} right` : "", s.best ? `best time ${s.best}` : ""].filter(Boolean).join(" · ");
-    $("#pnow").innerHTML = `<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc(s.note || "")}</p>`;
+    $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard(s)) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc(s.note || "")}</p>`;
     $("#pgo").innerHTML = `Start <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
   function draw() {
@@ -96,7 +96,7 @@ window.quizPicker = api => {
   }
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {
-    if (opts?.contains(e.target)) return; const {name, value} = e.target; if (name === "set") { fresh = true; api.setSet(value); return mark(); }
+    if (opts?.contains(e.target)) return setTimeout(mark); const {name, value} = e.target; if (name === "set") { fresh = true; api.setSet(value); return mark(); }
     if (name === "type") api.setType(api.types().includes(value + "w") && writes ? value + "w" : value); else if (name === "write") { writes = !!value; api.setType(api.type().replace(/w$/, "") + value); } else if (name === "map") api.setRoad(!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
   });
   box.addEventListener("submit", e => { e.preventDefault(); if (p.on) { p.close(true); api.start(); } });
@@ -126,6 +126,10 @@ window.quizPicker = api => {
   window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `You missed ${listOf(o.miss.map(o.name))}. Look at ${o.miss.length === 1 ? "it" : "them"} on the map, then try again${o.part === 1 && !both ? ", go on to mixed" : ""} or ${o.more}.`
     : both ? "Both parts without a mistake. You know this area now!" : o.part === 2 ? "Nicely done! You know this area now." : o.other ? `Nicely done! Mixed is at ${o.other} of ${o.n} so far, get the rest too.` : "Nicely done! Now try mixed for a greater challenge."}</p>${o.note || ""}</div>`; };
 }
+/* Focus mode: the button in the map options, and an icon in the header that is only there while it is on */
+const FOCUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 7V4a1.500 1.500 0 0 1 1.500-1.500h3M13 2.500h3A1.500 1.500 0 0 1 17.500 4v3M17.500 13v3a1.500 1.500 0 0 1-1.500 1.500h-3M7 17.500H4A1.500 1.500 0 0 1 2.500 16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>`;
+window.focusBtn = `<button type="button" id="bare" aria-pressed="false" aria-keyshortcuts="F">${FOCUS}<span>Focus mode: map only</span><kbd>F</kbd></button>`;
+window.focusTop = `<button type="button" id="focus" title="End focus mode (F)" aria-label="End focus mode" aria-keyshortcuts="F">${FOCUS}<kbd>F</kbd></button>`;
 /* The open one of several labels and its section below them: a line in its color joins the two. It runs between the labels, never over one, however many rows they take. */
 window.perRow = n => n > 8 ? Math.ceil(n / 2) : n; // labels in one row
 window.tie = (row, sec) => {

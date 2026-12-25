@@ -229,7 +229,7 @@ Na Hang|151|57.5|11000|207
 Lăng Cô|275.1|355.4|11000|234
 Hương Khê|165.6|262.1|11000|239
 Đại Quang|273.7|373.3|11000|235
-Sa Pa|80.3|58|11000|214||rice terraces below the highest mountain, Fansipan~Reisterrassen unter dem höchsten Berg, dem Fansipan
+Sa Pa|80.3|58|11000|214||near the highest mountain, Fansipan~nahe dem höchsten Berg, dem Fansipan
 Lộc Ninh|206.6|563.8|11000|271
 Mường Pồn|41.9|97.6|10000|215
 Thạnh Phú|203.2|652.7|10000|275
@@ -599,4 +599,4 @@ Cần Thơ|169.5|648.7|1500000|292|Cần Thơ~Cần Thơ|floating markets and a 
 Cà Mau|140.3|688.7|320000|290|Cà Mau~Cà Mau
 Lào Cai|86.2|51|130000|214|Lào Cai until 2025~Lào Cai bis 2025
 Pleiku|271.4|462.9|110000|269|Gia Lai until 2025~Gia Lai bis 2025
-Tây Ninh|184|589|140000|276|Tây Ninh until 2025~Tây Ninh bis 2025|the colorful Cao Đài temple~der bunte Cao-Đài-Tempel`;
+Tây Ninh|184|589|140000|276|Tây Ninh until 2025~Tây Ninh bis 2025|the great Cao Đài temple~der große Cao-Đài-Tempel`;

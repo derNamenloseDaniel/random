@@ -229,7 +229,7 @@ Na Hang|151|57.5|11000|27
 Lăng Cô|275.1|355.4|11000|54
 Hương Khê|165.6|262.1|11000|39
 Đại Quang|273.7|373.3|11000|510
-Sa Pa|80.3|58|11000|20||rice terraces below the highest mountain, Fansipan~Reisterrassen unter dem höchsten Berg, dem Fansipan
+Sa Pa|80.3|58|11000|20||near the highest mountain, Fansipan~nahe dem höchsten Berg, dem Fansipan
 Lộc Ninh|206.6|563.8|11000|651
 Mường Pồn|41.9|97.6|10000|230
 Thạnh Phú|203.2|652.7|10000|75
@@ -607,7 +607,7 @@ Quy Nhơn|327.7|472.8|520000|56
 Nha Trang|325.9|545|580000|58||a long city beach~ein langer Stadtstrand
 Pleiku|271.4|462.9|110000|59
 Đà Lạt|292.5|559.4|410000|63||pine forests and French villas in the cool highlands~Kiefernwälder und französische Villen im kühlen Hochland
-Tây Ninh|184|589|140000|66||the colorful Cao Đài temple~der bunte Cao-Đài-Tempel
+Tây Ninh|184|589|140000|66||the great Cao Đài temple~der große Cao-Đài-Tempel
 Điện Biên Phủ|42.5|105.2|85000|230
 Buôn Ma Thuột|273.1|525.2|430000|500
 Đà Nẵng|281.1|364|1300000|511||the Dragon Bridge and Mỹ Khê beach~die Drachenbrücke und der Strand Mỹ Khê

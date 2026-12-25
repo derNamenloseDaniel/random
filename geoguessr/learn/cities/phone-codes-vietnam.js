@@ -83,7 +83,7 @@ Tịnh Biên|127.5|572.9|140000|296
 Cai Lậy|177.2|580.9|140000|273
 Vĩnh Long|170.7|587.9|200000|270
 Phủ Lý|168.6|138.7|140000|226
-Tây Ninh|176.4|542.3|140000|276||the colorful Cao Đài temple~der bunte Cao-Đài-Tempel
+Tây Ninh|176.4|542.3|140000|276||the great Cao Đài temple~der große Cao-Đài-Tempel
 Hải Châu|261.8|343.2|130000|235
 Lào Cai|87.1|51.1|130000|214
 Ô Môn|156.4|593.6|130000|292
@@ -248,7 +248,7 @@ Na Hang|146.3|57.1|11000|207
 Lăng Cô|259.6|329.1|11000|234
 Hương Khê|159.6|243.9|11000|239
 Đại Quang|258.3|345.4|11000|235
-Sa Pa|81.7|57.5|11000|214||rice terraces below the highest mountain, Fansipan~Reisterrassen unter dem höchsten Berg, dem Fansipan
+Sa Pa|81.7|57.5|11000|214||near the highest mountain, Fansipan~nahe dem höchsten Berg, dem Fansipan
 Lộc Ninh|197|519.4|11000|271
 Tam Điệp|168.7|155.9|11000|229
 Mường Pồn|46.7|93.7|10000|215
