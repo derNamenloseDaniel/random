@@ -7988,3 +7988,236 @@ In the game, check the foot of a pole first, then its top.
 = Schau im Spiel zuerst auf den Fuß eines Masts, dann auf die Spitze.
 . The source is linked below every entry. All pictures are our own drawings, simplified. Outlines:
 = . Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind eigene, vereinfachte Zeichnungen. Umrisse:
+## pairs-world
+Learnable Lookalike Countries
+= Lernkarte: Ähnliche Länder
+Learn to tell countries apart that look alike in GeoGuessr: Norway or Sweden, Czechia or Slovakia, Argentina or Uruguay. 42 pairs, each with its differences.
+= Lerne Länder zu unterscheiden, die in GeoGuessr ähnlich aussehen: Norwegen oder Schweden, Tschechien oder Slowakei, Argentinien oder Uruguay. 42 Paare mit ihren Unterschieden.
+e.g. Norway or yellow
+= z. B. Norwegen oder gelb
+Asia
+= Asien
+Which of the two countries is it?
+= Welches der beiden Länder ist es?
+This country is not in a pair here.
+= Dieses Land kommt hier in keinem Paar vor.
+East and Central Asia
+= Ost- und Zentralasien
+Middle East and Africa
+= Naher Osten und Afrika
+East and southeast
+= Osten und Südosten
+America
+= Amerika
+North and Central America
+= Nord- und Mittelamerika
+Andes
+= Anden
+Two countries, one difference
+= Zwei Länder, ein Unterschied
+Geomastr: lookalike countries
+= Geomastr: ähnliche Länder
+128 pairs side by side, with photos.
+= 128 Paare nebeneinander, mit Fotos.
+Plonk It: guide
+= Plonk It: Guide
+Every country with all its clues.
+= Jedes Land mit allen Hinweisen.
+Compared:
+= Verglichen:
+Geomastr
+= Geomastr
+. The source is linked below every entry. All pictures are our own drawings, simplified. Outlines:
+= . Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind eigene, vereinfachte Zeichnungen. Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Thailand or Laos?
+= Thailand oder Laos?
+Same style of letters, but in Laos they drive on the right.
+= Ähnliche Schrift, aber in Laos fährt man rechts.
+Thailand or Cambodia?
+= Thailand oder Kambodscha?
+In Cambodia they drive on the right.
+= In Kambodscha fährt man rechts.
+Malaysia or Indonesia?
+= Malaysia oder Indonesien?
+Count the white blocks on the black plate: two are Malaysia, three are Indonesia.
+= Zähl die weißen Blöcke auf dem schwarzen Kennzeichen: Zwei sind Malaysia, drei sind Indonesien.
+South Korea or Japan?
+= Südkorea oder Japan?
+Circles in the letters are South Korea.
+= Kreise in der Schrift sind Südkorea.
+Taiwan or South Korea?
+= Taiwan oder Südkorea?
+Kyrgyzstan or Mongolia?
+= Kirgisistan oder Mongolei?
+In Mongolia the posts look like bowling pins.
+= In der Mongolei sehen die Pfosten aus wie Kegel.
+India or Bangladesh?
+= Indien oder Bangladesch?
+A turquoise plate is Bangladesh.
+= Ein türkises Kennzeichen ist Bangladesch.
+India or Sri Lanka?
+= Indien oder Sri Lanka?
+Round letters are Sri Lanka.
+= Runde Buchstaben sind Sri Lanka.
+Nepal or Bhutan?
+= Nepal oder Bhutan?
+Both have red plates. Look at the letters.
+= Beide haben rote Kennzeichen. Achte auf die Schrift.
+Israel or Jordan?
+= Israel oder Jordanien?
+Hebrew is only in Israel.
+= Hebräisch gibt es nur in Israel.
+Ghana or Kenya?
+= Ghana oder Kenia?
+In Kenya they drive on the left.
+= In Kenia fährt man links.
+Rwanda or Uganda?
+= Ruanda oder Uganda?
+In Uganda they drive on the left.
+= In Uganda fährt man links.
+you know these pairs now
+= diese Paare kennst du jetzt
+Europe is next
+= als Nächstes kommt Europa
+Norway or Sweden?
+= Norwegen oder Schweden?
+north of Europe
+= Norden Europas
+Look at the line in the middle: orange-yellow is Norway.
+= Schau auf die Linie in der Mitte: Orangegelb ist Norwegen.
+Sweden or Finland?
+= Schweden oder Finnland?
+Two names on one sign is Finland.
+= Zwei Namen auf einem Schild sind Finnland.
+Norway or Denmark?
+= Norwegen oder Dänemark?
+An orange-yellow line is Norway. Denmark is flat.
+= Eine orangegelbe Linie ist Norwegen. Dänemark ist flach.
+Estonia or Latvia?
+= Estland oder Lettland?
+Lines above the letters are Latvia, õ is Estonia.
+= Striche über den Buchstaben sind Lettland, õ ist Estland.
+Lithuania or Latvia?
+= Litauen oder Lettland?
+ā is Latvia, ė is Lithuania.
+= ā ist Lettland, ė ist Litauen.
+Czechia or Slovakia?
+= Tschechien oder Slowakei?
+middle of Europe
+= Mitte Europas
+ř and ě are Czechia, ľ and ô are Slovakia.
+= ř und ě sind Tschechien, ľ und ô sind die Slowakei.
+Czechia or Poland?
+= Tschechien oder Polen?
+Large holes in the poles are Poland.
+= Große Löcher in den Masten sind Polen.
+Germany or Austria?
+= Deutschland oder Österreich?
+The reflector decides: white in Germany, red in Austria.
+= Der Reflektor entscheidet: weiß in Deutschland, rot in Österreich.
+Switzerland or Austria?
+= Schweiz oder Österreich?
+ß is never used in Switzerland.
+= ß gibt es in der Schweiz nie.
+Hungary or Romania?
+= Ungarn oder Rumänien?
+Street names: utca in Hungary, strada in Romania.
+= Straßennamen: utca in Ungarn, strada in Rumänien.
+Slovenia or Croatia?
+= Slowenien oder Kroatien?
+ć and đ are Croatia.
+= ć und đ sind Kroatien.
+Ireland or United Kingdom?
+= Irland oder Vereinigtes Königreich?
+west of Europe
+= Westen Europas
+Yellow at the edges of the road is Ireland, yellow plates are the United Kingdom.
+= Gelb am Straßenrand ist Irland, gelbe Kennzeichen sind das Vereinigte Königreich.
+Belgium or Netherlands?
+= Belgien oder Niederlande?
+Yellow plates are the Netherlands, reddish letters are Belgium.
+= Gelbe Kennzeichen sind die Niederlande, rötliche Buchstaben sind Belgien.
+France or Belgium?
+= Frankreich oder Belgien?
+Blue strips at both ends of the plate are France.
+= Blaue Streifen an beiden Enden des Kennzeichens sind Frankreich.
+Portugal or Spain?
+= Portugal oder Spanien?
+ã and ç are Portugal, ñ is Spain.
+= ã und ç sind Portugal, ñ ist Spanien.
+Ukraine or Russia?
+= Ukraine oder Russland?
+east of Europe
+= Osten Europas
+ї and є are Ukraine, ы and э are Russia.
+= ї und є sind die Ukraine, ы und э sind Russland.
+Kazakhstan or Russia?
+= Kasachstan oder Russland?
+ә, қ and ң are Kazakhstan.
+= ә, қ und ң sind Kasachstan.
+Serbia or Bulgaria?
+= Serbien oder Bulgarien?
+ћ and ђ are Serbia, many ъ are Bulgaria.
+= ћ und ђ sind Serbien, viele ъ sind Bulgarien.
+North Macedonia or Bulgaria?
+= Nordmazedonien oder Bulgarien?
+ѓ and ќ are North Macedonia, many ъ are Bulgaria.
+= ѓ und ќ sind Nordmazedonien, viele ъ sind Bulgarien.
+Greece or Cyprus?
+= Griechenland oder Zypern?
+Same letters, but in Cyprus they drive on the left.
+= Gleiche Schrift, aber auf Zypern fährt man links.
+America and Oceania are next
+= als Nächstes kommen Amerika und Ozeanien
+Canada or United States?
+= Kanada oder USA?
+Miles are the United States, km/h is Canada.
+= Meilen sind die USA, km/h ist Kanada.
+Mexico or Guatemala?
+= Mexiko oder Guatemala?
+Rings on the post are Guatemala.
+= Ringe am Pfosten sind Guatemala.
+Costa Rica or Panama?
+= Costa Rica oder Panama?
+No plate in front is Panama.
+= Kein Kennzeichen vorne ist Panama.
+Ecuador or Colombia?
+= Ecuador oder Kolumbien?
+A yellow plate is Colombia.
+= Ein gelbes Kennzeichen ist Kolumbien.
+Ecuador or Peru?
+= Ecuador oder Peru?
+White lines only at the edges are Peru.
+= Weiße Linien nur am Rand sind Peru.
+Peru or Bolivia?
+= Peru oder Bolivien?
+Chile or Argentina?
+= Chile oder Argentinien?
+Yellow lines at the edges, too, are Chile.
+= Auch am Rand gelbe Linien, das ist Chile.
+Argentina or Uruguay?
+= Argentinien oder Uruguay?
+The arrows in bends decide: red and white is Argentina.
+= Die Pfeile in Kurven entscheiden: Rot und Weiß ist Argentinien.
+Brazil or Portugal?
+= Brasilien oder Portugal?
+Yellow lines in the middle are Brazil.
+= Gelbe Linien in der Mitte sind Brasilien.
+Australia or New Zealand?
+= Australien oder Neuseeland?
+A red strip around the post is New Zealand.
+= Ein roter Streifen rund um den Pfosten ist Neuseeland.
+Then do Europe, one part after the other.
+= Mach dann Europa, einen Teil nach dem anderen.
+In the game, stop when two countries come to mind, and look for the one difference.
+= Wenn dir im Spiel zwei Länder einfallen, halt an und such den einen Unterschied.
+42 pairs of countries that look alike. For each pair you learn what tells them apart.
+= 42 Länderpaare, die sich ähnlich sehen. Zu jedem Paar lernst du, was es unterscheidet.
+In the quiz you see one clue and two countries. Click the right one.
+= Im Quiz siehst du einen Hinweis und zwei Länder. Klick auf das richtige.
+Every clue is found in only one of the two. Other countries can have it, too.
+= Jeden Hinweis gibt es nur in einem der beiden Länder. Andere Länder können ihn auch haben.
+Start with \"Asia\": most of these pairs have different letters.
+= Fang mit „Asien“ an: Die meisten dieser Paare haben verschiedene Schriften.

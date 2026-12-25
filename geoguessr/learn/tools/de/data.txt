@@ -3757,3 +3757,618 @@ Square, with a white foot
 = Eckig, mit weißem Fuß
 Thin metal with a black foot
 = Dünnes Metall mit schwarzem Fuß
+## pairs-world
+Plonk It: United States
+= Plonk It: USA
+The yellow has a clear touch of orange. On larger roads, small ones have no line in the middle.
+= Das Gelb geht deutlich ins Orange. Auf größeren Straßen, kleine haben keine Linie in der Mitte.
+Smaller roads. The dashes are clearly longer than those of the neighbors.
+= Kleinere Straßen. Die Striche sind deutlich länger als die der Nachbarländer.
+The white reflector is inside the slanted black field. Two dots at the back.
+= Der weiße Reflektor sitzt im schrägen schwarzen Feld. Hinten zwei Punkte.
+Triangle with a red edge, white inside.
+= Dreieck mit rotem Rand, innen weiß.
+Clearly shorter than a car. All lines are white.
+= Deutlich kürzer als ein Auto. Alle Linien sind weiß.
+A narrow gray reflector, orange at junctions. Many shapes: slanted, round or flat.
+= Ein schmaler grauer Reflektor, an Kreuzungen orange. Viele Formen: schräg, rund oder flach.
+Triangle with a red edge, yellow inside.
+= Dreieck mit rotem Rand, innen gelb.
+Swedish only.
+= Nur Schwedisch.
+katu is a street, tie a road. At the end of the name, in one word.
+= katu ist eine Straße im Ort, tie eine Landstraße. Am Ende des Namens, in einem Wort.
+The black band is slanted. Round or bent, two dots at the back.
+= Das schwarze Band ist schräg. Rund oder gebogen, hinten zwei Punkte.
+Finnish and Swedish, on the coast in the south and west.
+= Finnisch und Schwedisch, an der Küste im Süden und Westen.
+Denmark writes gade and vej.
+= Dänemark schreibt gade und vej.
+The only one in Scandinavia without black.
+= Der einzige in Skandinavien ohne Schwarz.
+Norway writes gate and vei.
+= Norwegen schreibt gate und vei.
+Each piece is about as long as it is wide.
+= Jedes Stück ist etwa so lang wie breit.
+õ together with ä, ö and ü. Many double letters.
+= õ zusammen mit ä, ö und ü. Viele doppelte Buchstaben.
+tänav is a street, tee a road. Finland writes tie.
+= tänav ist eine Straße im Ort, tee eine Landstraße. Finnland schreibt tie.
+One reflector in front, two dots at the back, white or orange.
+= Vorne ein Reflektor, hinten zwei Punkte, weiß oder orange.
+Lines on top, commas below.
+= Striche oben, Kommas unten.
+Lithuania writes gatvė or g., Estonia tänav or tee.
+= Litauen schreibt gatvė oder g., Estland tänav oder tee.
+A dot on the ė and small hooks below. Many place names end in -ai.
+= Ein Punkt auf dem ė und kleine Haken unten. Viele Ortsnamen enden auf -ai.
+A small g. behind the name is enough. Latvia writes iela, Estonia tänav or tee.
+= Ein kleines g. hinter dem Namen reicht. Lettland schreibt iela, Estland tänav oder tee.
+Slanted at the top. The other two Baltic states have dots at the back.
+= Oben schräg. Die anderen beiden baltischen Staaten haben hinten Punkte.
+Slovakia has none of these three.
+= Die Slowakei hat keinen dieser drei.
+The number is white on a colored plate.
+= Die Nummer steht weiß auf einem farbigen Schild.
+Slovakia and Poland write ulica.
+= Die Slowakei und Polen schreiben ulica.
+Czechia has none of these five.
+= Tschechien hat keinen dieser fünf.
+Dark number, with a thin red or black border.
+= Dunkle Nummer, mit dünnem rotem oder schwarzem Rand.
+Many countries. The letters around it tell which one.
+= Viele Länder. Die Buchstaben daneben verraten, welches.
+Concrete. Single ones are just as wide.
+= Beton. Einzelne sind genauso breit.
+One white reflector at the back.
+= Hinten ein weißer Reflektor.
+The line through the ł is enough.
+= Der Strich durch das ł reicht schon.
+Thin concrete. The lowest part is solid.
+= Dünner Beton. Der unterste Teil ist massiv.
+A dark red reflector inside the band, often a number below.
+= Ein dunkelroter Reflektor im Band, darunter oft eine Nummer.
+Slanted black band, two dots at the back.
+= Schräges schwarzes Band, hinten zwei Punkte.
+A small rectangle on a wooden pole.
+= Ein kleines Rechteck an einem Holzmast.
+Dark gray at the back. Many have a small knob on top.
+= Hinten dunkelgrau. Viele haben oben einen kleinen Knopf.
+White with a blue strip.
+= Weiß mit blauem Streifen.
+Germany and Austria write straße with ß.
+= Deutschland und Österreich schreiben straße mit ß.
+Rare in Europe. In Switzerland the one in front is short.
+= Selten in Europa. In der Schweiz ist das vordere kurz.
+A light reflector, two dots at the back.
+= Ein heller Reflektor, hinten zwei Punkte.
+Two long strokes on top.
+= Zwei lange Striche obendrauf.
+utca is a street, út a road.
+= utca ist eine Straße im Ort, út eine Landstraße.
+The black band is lower, more white above it.
+= Das schwarze Band sitzt tiefer, darüber ist mehr Weiß.
+Commas below the ș and the ț.
+= Kommas unter dem ș und dem ț.
+In front of the name, short Str.
+= Vor dem Namen, kurz Str.
+White at the back.
+= Hinten weiß.
+If there is Cyrillic as well, think of Serbia first.
+= Steht auch Kyrillisch dabei, denk zuerst an Serbien.
+The black band is high up, little white above it.
+= Das schwarze Band sitzt weit oben, darüber ist wenig Weiß.
+White in the middle. Very common there.
+= In der Mitte weiß. Dort sehr häufig.
+Warning signs stand on their tip and are yellow, as in America.
+= Warnschilder stehen auf der Spitze und sind gelb, wie in Amerika.
+Always look at both ends of a car.
+= Sieh dir ein Auto immer von vorne und hinten an.
+Small reflectors sit in the gaps between the dashes.
+= In den Lücken zwischen den Strichen sitzen kleine Reflektoren.
+Round, with a large red reflector.
+= Rund, mit großem rotem Reflektor.
+White with a blue strip, the number looks pink.
+= Weiß mit blauem Streifen, die Nummer wirkt rosa.
+Square concrete, the bands go around it.
+= Eckiger Beton, die Bänder gehen rundherum.
+At both ends of the car.
+= Vorne und hinten am Auto.
+Between two white lines. Not on every road, but found nowhere else.
+= Zwischen zwei weißen Linien. Nicht auf jeder Straße, aber nirgends sonst zu finden.
+Light gray or white, with a flat dome.
+= Hellgrau oder weiß, oben leicht rund.
+The longest ones in Europe, with wide gaps. White dashes in the middle.
+= Die längsten in Europa, mit großen Lücken. In der Mitte weiße Striche.
+White with a small tip.
+= Weiß mit kleiner Spitze.
+On wooden and metal poles, all over the country.
+= An Masten aus Holz und Metall, im ganzen Land.
+Portuguese. Many words end in -ção.
+= Portugiesisch. Viele Wörter enden auf -ção.
+Blue on the left, yellow on the right.
+= Links blau, rechts gelb.
+Concrete. In Spain the steps are short.
+= Beton. In Spanien sind die Stufen niedrig.
+Spanish. The ñ alone is found in the Philippines, too.
+= Spanisch. Das ñ allein gibt es auch auf den Philippinen.
+Spanish. Spain or Latin America.
+= Spanisch. Spanien oder Lateinamerika.
+Shallow steps in concrete, no holes.
+= Flache Stufen im Beton, keine Löcher.
+Only Ukraine has the ї.
+= Nur die Ukraine hat das ї.
+Blue on top, yellow below.
+= Oben blau, unten gelb.
+Starts with a в. Russia and Bulgaria write улица.
+= Beginnt mit einem в. Russland und Bulgarien schreiben улица.
+Russian. Ukraine, Bulgaria and Serbia have none of these.
+= Russisch. Die Ukraine, Bulgarien und Serbien haben keinen davon.
+Ukraine writes вулиця.
+= Die Ukraine schreibt вулиця.
+Many extra letters at once. Kyrgyzstan and Mongolia have far fewer.
+= Viele zusätzliche Buchstaben auf einmal. Kirgisistan und die Mongolei haben viel weniger.
+Red on one side, white on the other, in black.
+= Auf einer Seite rot, auf der anderen weiß, in Schwarz.
+Behind the name. Kyrgyzstan writes көчөсү.
+= Hinter dem Namen. Kirgisistan schreibt көчөсү.
+North Macedonia writes ѓ and ќ instead.
+= Nordmazedonien schreibt stattdessen ѓ und ќ.
+Flat, often with a black top. White at the back.
+= Flach, oft mit schwarzer Spitze. Hinten weiß.
+The ъ stands in the middle of words.
+= Das ъ steht mitten im Wort.
+Round concrete, the hooks point up.
+= Runder Beton, die Haken zeigen nach oben.
+Serbia writes ђ and ћ instead.
+= Serbien schreibt stattdessen ђ und ћ.
+White, some with a blue strip.
+= Weiß, manche mit blauem Streifen.
+Look at the other cars and at the parked ones.
+= Achte auf die anderen Autos und auf die geparkten.
+High up, in a slanted black band.
+= Weit oben, in einem schrägen schwarzen Band.
+No black, white at the back. In Turkey the post is flat.
+= Kein Schwarz, hinten weiß. In der Türkei ist der Pfosten flach.
+Tiny circles in most letters.
+= Winzige Kreise in den meisten Buchstaben.
+Like Thai, but rounder and with fewer circles.
+= Wie Thai, aber runder und mit weniger Kreisen.
+At both ends of the car. The first two are short, in Namibia they are long.
+= Vorne und hinten am Auto. Meist kurz, in Namibia lang.
+One row from the bottom to the top.
+= Eine Reihe von unten bis oben.
+Small hooks on top, and more signs below the letters.
+= Oben kleine Haken, unter den Buchstaben weitere Zeichen.
+Square concrete, the steps do not reach the ground.
+= Eckiger Beton, die Stufen reichen nicht bis zum Boden.
+Long or in two lines, without any strip.
+= Lang oder in zwei Zeilen, ohne Streifen.
+They tell drivers to slow down.
+= Sie sollen Autofahrer bremsen.
+Only on the mainland. In Sarawak the stickers are white.
+= Nur auf dem Festland. In Sarawak sind die Aufkleber weiß.
+Motorcycles have one in front as well.
+= Auch Motorräder haben vorne eines.
+The colors of the flag, often on black steel.
+= Die Farben der Flagge, oft auf schwarzem Stahl.
+Circles and straight strokes, put together in blocks.
+= Kreise und gerade Striche, zu Blöcken zusammengesetzt.
+Yellow and black. The stripes stop before the ground.
+= Gelb und Schwarz. Die Streifen enden vor dem Boden.
+Simple, curved letters between the dense Chinese ones.
+= Einfache, geschwungene Zeichen zwischen den dichten chinesischen.
+The pad hangs above the ground. The small plates tell you the region.
+= Die Matte endet über dem Boden. Die kleinen Schilder verraten die Region.
+Only dense characters. In Hong Kong with English, in Macau with Portuguese.
+= Nur dichte Zeichen. In Hongkong mit Englisch, in Macau mit Portugiesisch.
+Yellow and black. Often with a small blue plate.
+= Gelb und Schwarz. Oft mit einem kleinen blauen Schild.
+No stopping here. Mostly in cities.
+= Hier ist Halten verboten. Meist in Städten.
+White on one side, yellow on the other.
+= Auf einer Seite weiß, auf der anderen gelb.
+White, the stripe is slanted and near the top.
+= Weiß, der Streifen ist schräg und weit oben.
+White otherwise.
+= Sonst weiß.
+Behind the name. Kazakhstan writes көшесі.
+= Hinter dem Namen. Kasachstan schreibt көшесі.
+Two red bands and a wide foot.
+= Zwei rote Bänder und ein breiter Fuß.
+Alone on the open steppe.
+= Allein in der offenen Steppe.
+Behind the name.
+= Hinter dem Namen.
+Hangs from a line on top, with many vertical strokes. Numbers like १२३ point to Nepal.
+= Hängt an einem Strich, mit vielen senkrechten Linien. Zahlen wie १२३ sprechen für Nepal.
+Two tips on the crossbar, one in the middle.
+= Zwei Spitzen auf dem Querbalken, eine in der Mitte.
+Often together with white and black ones.
+= Oft zusammen mit weißen und schwarzen.
+Concrete, round or square, in many stripes.
+= Aus Beton, rund oder eckig, mit vielen Streifen.
+Very round, like bubbles. Often together with Tamil and English.
+= Sehr rund, wie Blasen. Oft zusammen mit Tamilisch und Englisch.
+Concrete, the upper half is solid.
+= Beton, die obere Hälfte ist massiv.
+Stone, with a white top.
+= Aus Stein, oben weiß.
+Square concrete, found only there.
+= Eckiger Beton, gibt es nur dort.
+On steep slopes.
+= An steilen Hängen.
+Square letters, written from right to left.
+= Eckige Buchstaben, von rechts nach links geschrieben.
+Road signs without Hebrew.
+= Straßenschilder ohne Hebräisch.
+The one in front is long and white.
+= Das vordere ist lang und weiß.
+The start tells the part of Kigali.
+= Der Anfang verrät den Teil von Kigali.
+In miles, on a tall white sign.
+= In Meilen, auf einem hohen weißen Schild.
+In kilometers, on a tall white sign.
+= In Kilometern, auf einem hohen weißen Schild.
+Only in the parts that speak French, most of all in Quebec.
+= Nur in den französischsprachigen Teilen, vor allem in Québec.
+White, often with a light ring near the top.
+= Weiß, oft mit hellem Ring nahe der Spitze.
+Often letters or numbers pressed into the side.
+= Oft sind Buchstaben oder Zahlen in die Seite geprägt.
+White with a small tip. Bollards are rare there.
+= Weiß mit kleiner Spitze. Leitpfosten sind dort selten.
+Sometimes both colors on one pole.
+= Manchmal beide Farben an einem Mast.
+Short, and only at the back of the car.
+= Kurz und nur hinten am Auto.
+Round concrete, the insulators are long and silver.
+= Runder Beton, die Isolatoren sind lang und silbern.
+Normal cars are white.
+= Normale Autos haben Weiß.
+The only ladder like this in Latin America.
+= Die einzige Leiter dieser Art in Lateinamerika.
+Very common there.
+= Dort sehr häufig.
+Straight bands around the pole, sometimes orange and black.
+= Gerade Bänder um den Mast, manchmal orange und schwarz.
+Streets have numbers: calle and carrera cross each other.
+= Straßen haben Nummern: calle und carrera kreuzen sich.
+Nothing in the middle, on smaller roads.
+= In der Mitte nichts, auf kleineren Straßen.
+Concrete, sometimes with a red top instead.
+= Aus Beton, manchmal oben rot.
+One side may pass, the other may not.
+= Eine Seite darf überholen, die andere nicht.
+Raw wood, all kinds of tops.
+= Rohes Holz, alle möglichen Spitzen.
+In the snowy south, in the mountains and in national parks. All other roads have only white lines.
+= Im verschneiten Süden, in den Bergen und in Nationalparks. Alle anderen Straßen haben nur weiße Linien.
+A groove on both sides, tiny holes near the top.
+= Eine Rille auf beiden Seiten, weit oben winzige Löcher.
+A black plate with a white edge. The blur leaves only the dot.
+= Ein schwarzes Kennzeichen mit weißem Rand. Unscharf bleibt nur der Punkt.
+Round concrete. Often two or three poles joined.
+= Runder Beton. Oft sind zwei oder drei Masten verbunden.
+The boards in sharp bends.
+= Die Tafeln in engen Kurven.
+Three lines in the middle. In South America nobody else has them.
+= Drei Linien in der Mitte. In Südamerika hat sie sonst niemand.
+Round and plain below.
+= Unten rund und schlicht.
+White in front, tall and made of concrete.
+= Vorne weiß, hoch und aus Beton.
+The normal line in the middle here. White lines at the edges.
+= Hier die normale Linie in der Mitte. Weiße Linien am Rand.
+White, a bit shorter than in Europe.
+= Weiß, etwas kürzer als in Europa.
+Flat concrete, small holes further up.
+= Flacher Beton, weiter oben kleine Löcher.
+The black band is slanted, the back is plain.
+= Das schwarze Band ist schräg, hinten ist kein Reflektor.
+Flat, no black at all. The red ones are mostly on the left, the side they drive on.
+= Flach, ganz ohne Schwarz. Die roten stehen meist links, auf der Fahrseite.
+Called Stobie pole. Almost only in South Australia.
+= Heißt Stobie-Mast. Fast nur in South Australia.
+In Australia the red stops at the edge.
+= In Australien hört das Rot an der Kante auf.
+The band keeps possums from climbing up.
+= Das Band hält Possums vom Klettern ab.
+Orange-yellow line
+= Orangegelbe Linie
+Long white dashes at the edges, no line in the middle
+= Lange weiße Striche am Rand, keine Linie in der Mitte
+Flat and bent, black right at the top
+= Flach und gebogen, ganz oben schwarz
+White warning sign
+= Weißes Warnschild
+Geomastr: Norway and Sweden
+= Geomastr: Norwegen und Schweden
+Short white dashes at the edges
+= Kurze weiße Striche am Rand
+White top, black band further down
+= Oben weiß, schwarzes Band weiter unten
+Yellow warning sign
+= Gelbes Warnschild
+Place names in one language
+= Ortsnamen in einer Sprache
+Geomastr: Sweden and Finland
+= Geomastr: Schweden und Finnland
+Tall and slim, tall white reflector
+= Hoch und schlank, hoher weißer Reflektor
+Place names in two languages
+= Ortsnamen in zwei Sprachen
+Orange stripe above a yellow reflector
+= Oranger Streifen über gelbem Reflektor
+Small white squares at the edges
+= Kleine weiße Quadrate am Rand
+Round like a baton, straight band
+= Rund wie ein Stab, gerades Band
+Thin and bent, number below
+= Dünn und gebogen, darunter eine Nummer
+Orange in front, white rectangle at the back
+= Vorne orange, hinten weißes Rechteck
+House number on red or blue
+= Hausnummer auf Rot oder Blau
+House number on white
+= Hausnummer auf Weiß
+Geomastr: street names
+= Geomastr: Straßennamen
+Two wide round poles tied together
+= Zwei breite runde Masten, verbunden
+Geomastr: utility poles
+= Geomastr: Strommasten
+Two orange reflectors, one above the other
+= Zwei orange Reflektoren übereinander
+Geomastr: bollards
+= Geomastr: Leitpfosten
+Holes stop above the ground
+= Löcher enden über dem Boden
+Slanted red band
+= Schräges rotes Band
+White reflector with two screws
+= Weißer Reflektor mit zwei Schrauben
+Signlore: bollards
+= Signlore: Leitpfosten
+White sticker
+= Weißer Aufkleber
+Black top, dark red reflector
+= Schwarze Spitze, dunkelroter Reflektor
+Red lines above and below
+= Rote Linien oben und unten
+GeoGuess: license plates
+= GeoGuess: Kennzeichen
+-strasse with ss
+= -strasse mit ss
+Long and white, no strip
+= Lang und weiß, kein Streifen
+Geometas: license plates
+= Geometas: Kennzeichen
+Round with a dome, straight band
+= Rund mit Kuppe, gerades Band
+Red reflector, rounded top
+= Roter Reflektor, runde Spitze
+Green frame
+= Grüner Rahmen
+Signlore: license plates
+= Signlore: Kennzeichen
+Black top, bright red reflector
+= Schwarze Spitze, hellroter Reflektor
+Red reflector, sharp top
+= Roter Reflektor, scharfe Spitze
+Yellow dashes at the edges
+= Gelbe Striche am Rand
+Yellow diamond
+= Gelbe Raute
+White in front, yellow at the back
+= Vorne weiß, hinten gelb
+Long dashes with reflectors
+= Lange Striche mit Reflektoren
+Black top, white middle, black foot
+= Oben schwarz, Mitte weiß, unten schwarz
+Reddish characters
+= Rötliche Zeichen
+Orange reflector, no black
+= Oranger Reflektor, kein Schwarz
+Tiny holes and thin metal bands
+= Winzige Löcher und dünne Metallbänder
+Yellow with a blue strip
+= Gelb mit blauem Streifen
+Green line in the middle
+= Grüne Linie in der Mitte
+Red reflector, no black
+= Roter Reflektor, kein Schwarz
+Very long white dashes at the edges
+= Sehr lange weiße Striche am Rand
+Geometas
+= Geometas
+Round, red band below the top
+= Rund, rotes Band unter der Spitze
+Small blue plate
+= Kleines blaues Schild
+MetaSpotter: utility poles
+= MetaSpotter: Strommasten
+Yellow strip on the right
+= Gelber Streifen rechts
+Very tall steps, a small hole in each
+= Sehr hohe Stufen, in jeder ein kleines Loch
+Ladder with short steps
+= Leiter mit niedrigen Stufen
+Blue and yellow strip
+= Blau-gelber Streifen
+Two boards at a right angle
+= Zwei Bretter im rechten Winkel
+Red reflector off the middle
+= Roter Reflektor neben der Mitte
+ъ щ, no ы and no э
+= ъ щ, kein ы und kein э
+Three large hooks, left and right
+= Drei große Haken, links und rechts
+Small red block after the first letters
+= Kleiner roter Block nach den ersten Buchstaben
+They drive on the right
+= Man fährt rechts
+Geomastr: Greece and Cyprus
+= Geomastr: Griechenland und Zypern
+Almost square red reflector
+= Fast quadratischer roter Reflektor
+They drive on the left
+= Man fährt links
+Small red reflector, slanted top
+= Kleiner roter Reflektor, schräge Spitze
+Geomastr: Thailand and Laos
+= Geomastr: Thailand und Laos
+Lao
+= Laotisch
+Yellow without a strip
+= Gelb ohne Streifen
+Geomastr: Thailand and Cambodia
+= Geomastr: Thailand und Kambodscha
+Square, tiny holes all the way
+= Eckig, durchgehend winzige Löcher
+Khmer
+= Khmer
+Ladder, but smooth at the foot
+= Leiter, aber unten glatt
+Geometas: poles
+= Geometas: Masten
+Black with two white blocks
+= Schwarz mit zwei weißen Blöcken
+Thick yellow bars across the road
+= Dicke gelbe Balken quer über die Straße
+Black sticker with white letters
+= Schwarzer Aufkleber mit weißer Schrift
+Black with three white blocks
+= Schwarz mit drei weißen Blöcken
+Red and white bands
+= Rote und weiße Bänder
+Korean
+= Koreanisch
+Stripes above the ground, spike on top
+= Streifen über dem Boden, oben ein Dorn
+Geomastr: South Korea and Japan
+= Geomastr: Südkorea und Japan
+Japanese
+= Japanisch
+Short striped pad, bolts up the side
+= Kurze gestreifte Matte, Bolzen an der Seite
+Chinese, traditional
+= Chinesisch, traditionell
+Stripes down to the ground
+= Streifen bis zum Boden
+Red lines at the edges
+= Rote Linien am Rand
+Round reflector on black
+= Runder Reflektor auf Schwarz
+One thin black stripe, no reflector
+= Ein dünner schwarzer Streifen, kein Reflektor
+Red strip on the left
+= Roter Streifen links
+Like a bowling pin
+= Wie ein Bowling-Pin
+Wood on a block of concrete
+= Holz an einem Betonblock
+Trident on square concrete
+= Dreizack auf eckigem Beton
+Turquoise
+= Türkis
+Thick, red and white
+= Dick, rot und weiß
+Sinhala
+= Singhalesisch
+Large holes in the lower half
+= Große Löcher in der unteren Hälfte
+Short, wide block with a black foot
+= Kurzer, breiter Block, unten schwarz
+Trident with a triangle below
+= Dreizack mit einem Dreieck darunter
+Thin metal with a black foot
+= Dünnes Metall mit schwarzem Fuß
+Hebrew
+= Hebräisch
+Arabic and English only
+= Nur Arabisch und Englisch
+Geomastr: Israel and Jordan
+= Geomastr: Israel und Jordanien
+Geomastr: Ghana and Kenya
+= Geomastr: Ghana und Kenia
+Yellow at the back and nearly square
+= Hinten gelb und fast quadratisch
+Geomastr: Rwanda and Uganda
+= Geomastr: Ruanda und Uganda
+KN, KG or KK with a number
+= KN, KG oder KK mit einer Nummer
+Stop sign with ARRÊT
+= Stoppschild mit ARRÊT
+Short and round, black foot
+= Kurz und rund, unten schwarz
+Concrete with eight sides
+= Beton mit acht Seiten
+Round, two thin black rings
+= Rund, zwei dünne schwarze Ringe
+Pink or green paint
+= Rosa oder grüne Farbe
+Turquoise bar on top, none in front
+= Türkiser Balken oben, vorne keines
+One insulator left, two right
+= Links ein Isolator, rechts zwei
+Orange on taxis, buses and trucks
+= Orange an Taxis, Bussen und Lkw
+Many small steps
+= Viele kleine Stufen
+Round, two red rings
+= Rund, zwei rote Ringe
+Yellow and black bands
+= Gelbe und schwarze Bänder
+White lines at the edges only
+= Nur am Rand weiße Linien
+Yellow top
+= Oben gelb
+Yellow line beside white dashes
+= Gelbe Linie neben weißen Strichen
+Crooked like a tree trunk
+= Krumm wie ein Baumstamm
+All lines yellow
+= Alle Linien gelb
+One or two long steps
+= Eine oder zwei lange Stufen
+White with a black dot in the middle
+= Weiß mit schwarzem Punkt in der Mitte
+Three arms, left and right
+= Drei Arme, links und rechts
+Arrows in red and white
+= Pfeile in Rot und Weiß
+Geomastr: Argentina and Uruguay
+= Geomastr: Argentinien und Uruguay
+Arrows in black and yellow
+= Pfeile in Schwarz und Gelb
+White dashes between two yellow lines
+= Weiße Striche zwischen zwei gelben Linien
+Trident: three tips straight up
+= Dreizack: drei Spitzen gerade nach oben
+Square, one side is yellow
+= Eckig, eine Seite ist gelb
+Two yellow lines
+= Zwei gelbe Linien
+Blue bar on top
+= Blauer Balken oben
+Three or more long steps
+= Drei oder mehr lange Stufen
+Round, wide orange reflector
+= Rund, breiter oranger Reflektor
+White, red in front, gray at the back
+= Weiß, vorne rot, hinten grau
+Arrows in black and white
+= Pfeile in Schwarz und Weiß
+Geomastr: Australia and New Zealand
+= Geomastr: Australien und Neuseeland
+Two steel beams with concrete between
+= Zwei Stahlträger mit Beton dazwischen
+Red strip around the post
+= Roter Streifen um den Pfosten
+Long groove and a silver band
+= Lange Rille und ein silbernes Band
+SPEED LIMIT
+= SPEED LIMIT
+MAXIMUM
+= MAXIMUM

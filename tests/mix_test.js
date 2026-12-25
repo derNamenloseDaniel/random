@@ -17,7 +17,7 @@ const pp = require(process.argv[2]), base = process.argv[3], z = ms => new Promi
       await p.evaluate(() => begin()); await quiz(p, true); ok(await party(p) === "", "none after a mistake"); ok(!p.er.length, "no errors " + p.er);
     })(),
     (async () => {
-      const p = await open("learnable-states-usa.html"); await p.evaluate(() => begin()); await quiz(p); ok(await party(p) === "none true", "USA: confetti, too");
+      const p = await open("learnable-states-usa.html"); await p.evaluate(() => { begin(); window.seen = false; const c = confetti; window.confetti = () => { c(); seen = !!document.querySelector("#confetti"); }; }); await quiz(p); ok(await p.evaluate(() => seen), "USA: confetti, too"); // it lasts two seconds, a slow computer looks too late
       const q = await open("learnable-states-usa.html", true); await q.evaluate(() => begin()); await quiz(q); ok(await party(q) === "", "none if animations are switched off"); ok(!p.er.length && !q.er.length, "no errors " + p.er + q.er);
     })(),
     (async () => {

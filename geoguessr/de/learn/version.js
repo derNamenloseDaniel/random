@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.35", at:"2026-12-26T00:55+01:00", list:[["new", "Ähnliche Länder: 42 Paare und was sie unterscheidet"], ["fixed", "Straßennummern Großbritannien: Ein Tipp bei Highlight verriet die Antwort"]]},
     {v:"1.34", at:"2026-12-26T00:42+01:00", list:[["new", "50 Strommasten der Welt, mit Lernmodus"]]},
     {v:"1.33", at:"2026-12-26T00:26+01:00", list:[["new", "Vorwahlen: Türkei, Thailand, Deutschland, Frankreich und Italien"], ["fixed", "Leitpfosten, Kennzeichen und Schrift: Gelöste Länder bleiben grün"], ["fixed", "Nummern sind wieder da, wenn man auf der Straßenkarte die Gebiete ausgeblendet hatte"]]},
     {v:"1.32", at:"2026-12-25T23:47+01:00", list:[["new", "Straßennummern: die erste Ziffer in 5 Ländern"], ["fixed", "Straßenlinien-Quiz: Nichts springt mehr, während ein Bild lädt"]]},

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Lookalike Countries</title>
+<meta name="description" content="Learn to tell countries apart that look alike in GeoGuessr: Norway or Sweden, Czechia or Slovakia, Argentina or Uruguay. 42 pairs, each with its differences.">
+<link rel="alternate" hreflang="de" href="de/learnable-pairs-world.html">
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=28"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=43">
+<link rel="stylesheet" href="learn/picker.css?v=29"><link rel="stylesheet" href="learn/history.css?v=3"><link rel="stylesheet" href="learn/teach.css?v=11">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/data/world-pairs.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"world-pairs", id:"wpairs", country:"World", title:"Learnable Lookalike Countries", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"asia", label:"Asia", unit:["clue", "clues"], clues:["country", "countries"], ask:"image", show:"name", modes:["two"], task:"Which of the two countries is it?", dots:true, scope:true, thing:"clue", none:"This country is not in a pair here.",
+    groups:{
+      southeast:{n:"Southeast Asia", h:140, s:42},
+      eastasia:{n:"East and Central Asia", h:350, s:55},
+      southasia:{n:"South Asia", h:30, s:74},
+      dry:{n:"Middle East and Africa", h:46, s:66},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"europe", label:"Europe", unit:["clue", "clues"], clues:["country", "countries"], ask:"image", show:"name", modes:["two"], task:"Which of the two countries is it?", dots:true, scope:true, thing:"clue", none:"This country is not in a pair here.",
+    groups:{
+      nordic:{n:"North", h:200, s:50},
+      central:{n:"Middle", h:140, s:40},
+      west:{n:"West", h:24, s:70},
+      east:{n:"East and southeast", h:276, s:42},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"america", label:"America", unit:["clue", "clues"], clues:["country", "countries"], ask:"image", show:"name", modes:["two"], task:"Which of the two countries is it?", dots:true, scope:true, thing:"clue", none:"This country is not in a pair here.",
+    groups:{
+      north:{n:"North and Central America", h:214, s:55},
+      andes:{n:"Andes", h:24, s:70},
+      south:{n:"South America", h:140, s:42},
+      oceania:{n:"Oceania", h:276, s:42},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}
+    }
+  }],
+  introTitle:"Two countries, one difference",
+  intro:`<p>42 pairs of countries that look alike. For each pair you learn what tells them apart.</p>
+    <p>In the quiz you see one clue and two countries. Click the right one.</p>
+    <p>Every clue is found in only one of the two. Other countries can have it, too.</p>`,
+  links:[["https://geomastr.com/compare/", "Geomastr: lookalike countries", "128 pairs side by side, with photos."], ["https://www.plonkit.net/guide", "Plonk It: guide", "Every country with all its clues."]],
+  about:`Compared: <a href="https://geomastr.com/compare/" target="_blank" rel="noopener">Geomastr</a> and <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. The source is linked below every entry. All pictures are our own drawings, simplified. Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Thailand or Laos?", ch:"Southeast Asia", keys:["thlaWrthai", "thlaOwleft", "thlaWrlao", "thlaOwright", "thlaPlyellow"], html:`Same style of letters, but in Laos they drive on the right.`},
+    {t:"Thailand or Cambodia?", keys:["thkhWrthai", "thkhOwleft", "thkhPothla", "thkhWrkhmer", "thkhOwright", "thkhPokh"], html:`In Cambodia they drive on the right.`},
+    {t:"Malaysia or Indonesia?", keys:["myidPlblocks2", "myidLibars", "myidPomy", "myidPlblocks3", "myidPoid"], html:`Count the white blocks on the black plate: two are Malaysia, three are Indonesia.`},
+    {t:"South Korea or Japan?", ch:"East and Central Asia", keys:["krjpWrkorean", "krjpPokr", "krjpOwright", "krjpWrjapanese", "krjpPojp", "krjpOwleft"], html:`Circles in the letters are South Korea.`},
+    {t:"Taiwan or South Korea?", keys:["twkrWrchinese", "twkrPotw", "twkrLirededge", "twkrWrkorean", "twkrPokr", "twkrBokr"], html:`Circles in the letters are South Korea.`},
+    {t:"Kyrgyzstan or Mongolia?", keys:["kgmnBokg", "kgmnPlredstrip", "kgmnWrkochosu", "kgmnBomn", "kgmnPomn", "kgmnWrgudamj"], html:`In Mongolia the posts look like bowling pins.`},
+    {t:"India or Bangladesh?", ch:"South Asia", keys:["inbdWrdevanagari", "inbdPoin", "inbdPlturquoise", "inbdBobd"], html:`A turquoise plate is Bangladesh.`},
+    {t:"India or Sri Lanka?", keys:["inlkWrdevanagari", "inlkPoin", "inlkWrsinhala", "inlkPolk", "inlkBolk"], html:`Round letters are Sri Lanka.`},
+    {t:"Nepal or Bhutan?", keys:["npbtWrdevanagari", "npbtPonp", "npbtWrlam", "npbtPobt"], html:`Both have red plates. Look at the letters.`},
+    {t:"Israel or Jordan?", ch:"Middle East and Africa", keys:["iljoWrhebrew", "iljoPlyellowstrip", "iljoOwnohebrew"], html:`Hebrew is only in Israel.`},
+    {t:"Ghana or Kenya?", keys:["ghkeOwright", "ghkeOwleft", "ghkePlsquare"], html:`In Kenya they drive on the left.`},
+    {t:"Rwanda or Uganda?", keys:["rwugOwright", "rwugWrkn", "rwugOwleft"], html:`In Uganda they drive on the left.`, play:["you know these pairs now", "Europe is next"]},
+    {layer:"europe", t:"Norway or Sweden?", ch:"north of Europe", keys:["noseLiorange", "noseLilongdash", "noseBono", "noseOwwarnwhite", "noseLishortdash", "noseBose", "noseOwwarnyellow"], html:`Look at the line in the middle: orange-yellow is Norway.`},
+    {layer:"europe", t:"Sweden or Finland?", keys:["sefiBose", "sefiOwonename", "sefiWrtie", "sefiBofi", "sefiOwtwonames"], html:`Two names on one sign is Finland.`},
+    {layer:"europe", t:"Norway or Denmark?", keys:["nodkLiorange", "nodkWrvei", "nodkBodk", "nodkWrvej", "nodkLisquares"], html:`An orange-yellow line is Norway. Denmark is flat.`},
+    {layer:"europe", t:"Estonia or Latvia?", keys:["eelvWree", "eelvWrtee", "eelvBoee", "eelvWrlv", "eelvWriela", "eelvBolv"], html:`Lines above the letters are Latvia, õ is Estonia.`},
+    {layer:"europe", t:"Lithuania or Latvia?", keys:["lvltWrlv", "lvltWriela", "lvltBolv", "lvltWrlt", "lvltWrgatve", "lvltBolt"], html:`ā is Latvia, ė is Lithuania.`},
+    {layer:"europe", t:"Czechia or Slovakia?", ch:"middle of Europe", keys:["czskWrcz", "czskOwhousered", "czskWrulice", "czskWrsk", "czskOwhousewhite", "czskWrul"], html:`ř and ě are Czechia, ľ and ô are Slovakia.`},
+    {layer:"europe", t:"Czechia or Poland?", keys:["czplWrcz", "czplPoczsk", "czplBoczsk", "czplWrpl", "czplPopl", "czplBopl"], html:`Large holes in the poles are Poland.`},
+    {layer:"europe", t:"Germany or Austria?", keys:["deatBode", "deatPode", "deatBoat", "deatPlredlines"], html:`The reflector decides: white in Germany, red in Austria.`},
+    {layer:"europe", t:"Switzerland or Austria?", keys:["chatWrschweiz", "chatPlnostrip", "chatBoch", "chatPlredlines", "chatBoat"], html:`ß is never used in Switzerland.`},
+    {layer:"europe", t:"Hungary or Romania?", keys:["huroWrhu", "huroWrutca", "huroBohu", "huroWrro", "huroWrstrada"], html:`Street names: utca in Hungary, strada in Romania.`},
+    {layer:"europe", t:"Slovenia or Croatia?", keys:["sihrPlgreenframe", "sihrBosime", "sihrWrhr", "sihrBohr"], html:`ć and đ are Croatia.`},
+    {layer:"europe", t:"Ireland or United Kingdom?", ch:"west of Europe", keys:["gbieLiyellowdash", "gbieOwwarndiamond", "gbiePlrear", "gbieLireflect", "gbieBogb"], html:`Yellow at the edges of the road is Ireland, yellow plates are the United Kingdom.`},
+    {layer:"europe", t:"Belgium or Netherlands?", keys:["nlbePlredfont", "nlbeBobe", "nlbePobe", "nlbePlyellowstrip", "nlbeLigreen", "nlbeBonl"], html:`Yellow plates are the Netherlands, reddish letters are Belgium.`},
+    {layer:"europe", t:"France or Belgium?", keys:["frbeLiverylong", "frbeBofr", "frbePofr", "frbePlredfont", "frbeBobe", "frbePobe"], html:`Blue strips at both ends of the plate are France.`},
+    {layer:"europe", t:"Portugal or Spain?", keys:["ptesWrpt", "ptesPlyellowright", "ptesPopt", "ptesWres", "ptesWrcalle", "ptesPoesfr"], html:`ã and ç are Portugal, ñ is Spain.`},
+    {layer:"europe", t:"Ukraine or Russia?", ch:"east of Europe", keys:["uaruWrua", "uaruPluastrip", "uaruWrvul", "uaruWrru", "uaruPlnostrip", "uaruWrulcyr"], html:`ї and є are Ukraine, ы and э are Russia.`},
+    {layer:"europe", t:"Kazakhstan or Russia?", keys:["rukzPlnostrip", "rukzWrkz", "rukzBokz", "rukzWrkoshesi"], html:`ә, қ and ң are Kazakhstan.`},
+    {layer:"europe", t:"Serbia or Bulgaria?", keys:["rsbgWrrs", "rsbgBors", "rsbgWrbg", "rsbgPobg"], html:`ћ and ђ are Serbia, many ъ are Bulgaria.`},
+    {layer:"europe", t:"North Macedonia or Bulgaria?", keys:["mkbgWrmk", "mkbgPlredblock", "mkbgWrbg", "mkbgPobg"], html:`ѓ and ќ are North Macedonia, many ъ are Bulgaria.`},
+    {layer:"europe", t:"Greece or Cyprus?", keys:["grcyOwright", "grcyBogr", "grcyOwleft", "grcyBocy"], html:`Same letters, but in Cyprus they drive on the left.`, play:["you know these pairs now", "America and Oceania are next"]},
+    {layer:"america", t:"Canada or United States?", ch:"North and Central America", keys:["uscaOwspeedlimit", "uscaOwmaximum", "uscaOwarret"], html:`Miles are the United States, km/h is Canada.`},
+    {layer:"america", t:"Mexico or Guatemala?", keys:["mxgtBomx", "mxgtPomx", "mxgtBogt"], html:`Rings on the post are Guatemala.`},
+    {layer:"america", t:"Costa Rica or Panama?", keys:["crpaPocr", "crpaPlturqbar", "crpaPopa"], html:`No plate in front is Panama.`},
+    {layer:"america", t:"Ecuador or Colombia?", ch:"Andes", keys:["coecPlorange", "coecPoec", "coecBoec", "coecPlyellow", "coecPoco", "coecWrcarrera"], html:`A yellow plate is Colombia.`},
+    {layer:"america", t:"Ecuador or Peru?", keys:["ecpePlorange", "ecpeBoec", "ecpeLinomiddle", "ecpeBope"], html:`White lines only at the edges are Peru.`},
+    {layer:"america", t:"Peru or Bolivia?", keys:["peboLinomiddle", "peboBope", "peboLimix", "peboPobo"], html:`White lines only at the edges are Peru.`},
+    {layer:"america", t:"Chile or Argentina?", ch:"South America", keys:["clarLiallyellow", "clarPlorange", "clarPocl", "clarPldot", "clarPoar"], html:`Yellow lines at the edges, too, are Chile.`},
+    {layer:"america", t:"Argentina or Uruguay?", keys:["aruyOwchevred", "aruyPldot", "aruyPoar", "aruyOwchevyellow", "aruyLitriple", "aruyPouy", "aruyBouy"], html:`The arrows in bends decide: red and white is Argentina.`},
+    {layer:"america", t:"Brazil or Portugal?", keys:["brptLidouble", "brptPlbluebar", "brptPobr", "brptPlyellowright", "brptPopt", "brptBopt"], html:`Yellow lines in the middle are Brazil.`},
+    {layer:"america", t:"Australia or New Zealand?", ch:"Oceania", keys:["aunzBoau", "aunzOwchevblack", "aunzPoau", "aunzBonz", "aunzOwchevyellow", "aunzPonz"], html:`A red strip around the post is New Zealand.`},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Asia\": most of these pairs have different letters.", "Then do Europe, one part after the other.", "In the game, stop when two countries come to mind, and look for the one difference."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D.europe.items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=3"></script><script src="learn/picker.js?v=31"></script><script src="learn/sync.js?v=2"></script><script src="learn/history.js?v=12"></script>
+<script src="learn/quiz.js?v=58"></script><script src="learn/places/world-pairs.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=32"></script>
+</body></html>

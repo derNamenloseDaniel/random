@@ -195,3 +195,7 @@ ul.plates{list-style:none;padding:0}ul.plates li{margin:7px 0}
 @media (max-width:820px){#teach #num.image>[src*="/world-lines/"]{height:104px}}
 .clue:has(>img:is([src*="/world-writing/"],[src*="/world-plates/"],[src*="/world-bollards/"])){grid-template-columns:92px 1fr} :is(.clue,.trow)>img:is([src*="/world-writing/"],[src*="/world-plates/"],[src*="/world-bollards/"]){width:92px;height:auto;max-width:none;object-fit:contain;background:none;border-radius:0}
 .trow>img[src*="/world-lines/"]{width:84px;height:55px;max-width:none;object-fit:cover;border-radius:6px}
+/* pictures of several maps on one page: all as high, whatever their shape */
+.vs #num#num.image{height:178px;padding:12px 8px;box-sizing:border-box;overflow:hidden} .vs #num#num.image>img{width:auto;max-width:96%;height:150px;aspect-ratio:auto}
+@media (min-width:821px) and (max-height:760px){.vs #num#num.image{height:138px} .vs #num#num.image>img{height:110px}}
+@media (max-width:820px){.vs #num#num.image{height:104px;padding:6px} .vs #num#num.image>img{height:88px}}

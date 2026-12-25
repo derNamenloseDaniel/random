@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-pairs-world.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Ähnliche Länder</title>
+<meta name="description" content="Lerne Länder zu unterscheiden, die in GeoGuessr ähnlich aussehen: Norwegen oder Schweden, Tschechien oder Slowakei, Argentinien oder Uruguay. 42 Paare mit ihren Unterschieden.">
+<link rel="alternate" hreflang="en" href="../learnable-pairs-world.html">
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=f37f66"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=43">
+<link rel="stylesheet" href="../learn/picker.css?v=29"><link rel="stylesheet" href="../learn/history.css?v=3"><link rel="stylesheet" href="../learn/teach.css?v=11">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=2d539e"></script><script src="learn/catalog.js?v=805224"></script><script src="learn/related.js?v=d68015"></script>
+<script src="../learn/data/world-pairs.js?v=1"></script><script src="learn/names/world-pairs.js?v=487e05"></script>
+<script>
+window.LEARN = {
+  key:"world-pairs", id:"wpairs", country:"Welt", title:"Lernkarte: Ähnliche Länder", placeholder:"z. B. Norwegen oder gelb", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"asia", label:"Asien", unit:["Hinweis", "Hinweise"], clues:["Land", "Länder"], ask:"image", show:"name", modes:["two"], task:"Welches der beiden Länder ist es?", dots:true, scope:true, thing:"Hinweis", none:"Dieses Land kommt hier in keinem Paar vor.",
+    groups:{
+      southeast:{n:"Südostasien", h:140, s:42},
+      eastasia:{n:"Ost- und Zentralasien", h:350, s:55},
+      southasia:{n:"Südasien", h:30, s:74},
+      dry:{n:"Naher Osten und Afrika", h:46, s:66},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }, {
+    id:"europe", label:"Europa", unit:["Hinweis", "Hinweise"], clues:["Land", "Länder"], ask:"image", show:"name", modes:["two"], task:"Welches der beiden Länder ist es?", dots:true, scope:true, thing:"Hinweis", none:"Dieses Land kommt hier in keinem Paar vor.",
+    groups:{
+      nordic:{n:"Norden", h:200, s:50},
+      central:{n:"Mitte", h:140, s:40},
+      west:{n:"Westen", h:24, s:70},
+      east:{n:"Osten und Südosten", h:276, s:42},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }, {
+    id:"america", label:"Amerika", unit:["Hinweis", "Hinweise"], clues:["Land", "Länder"], ask:"image", show:"name", modes:["two"], task:"Welches der beiden Länder ist es?", dots:true, scope:true, thing:"Hinweis", none:"Dieses Land kommt hier in keinem Paar vor.",
+    groups:{
+      north:{n:"Nord- und Mittelamerika", h:214, s:55},
+      andes:{n:"Anden", h:24, s:70},
+      south:{n:"Südamerika", h:140, s:42},
+      oceania:{n:"Ozeanien", h:276, s:42},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}
+    }
+  }],
+  introTitle:"Zwei Länder, ein Unterschied",
+  intro:`<p>42 Länderpaare, die sich ähnlich sehen. Zu jedem Paar lernst du, was es unterscheidet.</p>
+    <p>Im Quiz siehst du einen Hinweis und zwei Länder. Klick auf das richtige.</p>
+    <p>Jeden Hinweis gibt es nur in einem der beiden Länder. Andere Länder können ihn auch haben.</p>`,
+  links:[["https://geomastr.com/compare/", "Geomastr: ähnliche Länder", "128 Paare nebeneinander, mit Fotos."], ["https://www.plonkit.net/guide", "Plonk It: Guide", "Jedes Land mit allen Hinweisen."]],
+  about:`Verglichen: <a href="https://geomastr.com/compare/" target="_blank" rel="noopener">Geomastr</a> und <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind eigene, vereinfachte Zeichnungen. Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Thailand oder Laos?", en:"Thailand or Laos?", ch:"Südostasien", keys:["thlaWrthai", "thlaOwleft", "thlaWrlao", "thlaOwright", "thlaPlyellow"], html:`Ähnliche Schrift, aber in Laos fährt man rechts.`},
+    {t:"Thailand oder Kambodscha?", en:"Thailand or Cambodia?", keys:["thkhWrthai", "thkhOwleft", "thkhPothla", "thkhWrkhmer", "thkhOwright", "thkhPokh"], html:`In Kambodscha fährt man rechts.`},
+    {t:"Malaysia oder Indonesien?", en:"Malaysia or Indonesia?", keys:["myidPlblocks2", "myidLibars", "myidPomy", "myidPlblocks3", "myidPoid"], html:`Zähl die weißen Blöcke auf dem schwarzen Kennzeichen: Zwei sind Malaysia, drei sind Indonesien.`},
+    {t:"Südkorea oder Japan?", en:"South Korea or Japan?", ch:"Ost- und Zentralasien", keys:["krjpWrkorean", "krjpPokr", "krjpOwright", "krjpWrjapanese", "krjpPojp", "krjpOwleft"], html:`Kreise in der Schrift sind Südkorea.`},
+    {t:"Taiwan oder Südkorea?", en:"Taiwan or South Korea?", keys:["twkrWrchinese", "twkrPotw", "twkrLirededge", "twkrWrkorean", "twkrPokr", "twkrBokr"], html:`Kreise in der Schrift sind Südkorea.`},
+    {t:"Kirgisistan oder Mongolei?", en:"Kyrgyzstan or Mongolia?", keys:["kgmnBokg", "kgmnPlredstrip", "kgmnWrkochosu", "kgmnBomn", "kgmnPomn", "kgmnWrgudamj"], html:`In der Mongolei sehen die Pfosten aus wie Kegel.`},
+    {t:"Indien oder Bangladesch?", en:"India or Bangladesh?", ch:"Südasien", keys:["inbdWrdevanagari", "inbdPoin", "inbdPlturquoise", "inbdBobd"], html:`Ein türkises Kennzeichen ist Bangladesch.`},
+    {t:"Indien oder Sri Lanka?", en:"India or Sri Lanka?", keys:["inlkWrdevanagari", "inlkPoin", "inlkWrsinhala", "inlkPolk", "inlkBolk"], html:`Runde Buchstaben sind Sri Lanka.`},
+    {t:"Nepal oder Bhutan?", en:"Nepal or Bhutan?", keys:["npbtWrdevanagari", "npbtPonp", "npbtWrlam", "npbtPobt"], html:`Beide haben rote Kennzeichen. Achte auf die Schrift.`},
+    {t:"Israel oder Jordanien?", en:"Israel or Jordan?", ch:"Naher Osten und Afrika", keys:["iljoWrhebrew", "iljoPlyellowstrip", "iljoOwnohebrew"], html:`Hebräisch gibt es nur in Israel.`},
+    {t:"Ghana oder Kenia?", en:"Ghana or Kenya?", keys:["ghkeOwright", "ghkeOwleft", "ghkePlsquare"], html:`In Kenia fährt man links.`},
+    {t:"Ruanda oder Uganda?", en:"Rwanda or Uganda?", keys:["rwugOwright", "rwugWrkn", "rwugOwleft"], html:`In Uganda fährt man links.`, play:["diese Paare kennst du jetzt", "als Nächstes kommt Europa"]},
+    {layer:"europe", t:"Norwegen oder Schweden?", en:"Norway or Sweden?", ch:"Norden Europas", keys:["noseLiorange", "noseLilongdash", "noseBono", "noseOwwarnwhite", "noseLishortdash", "noseBose", "noseOwwarnyellow"], html:`Schau auf die Linie in der Mitte: Orangegelb ist Norwegen.`},
+    {layer:"europe", t:"Schweden oder Finnland?", en:"Sweden or Finland?", keys:["sefiBose", "sefiOwonename", "sefiWrtie", "sefiBofi", "sefiOwtwonames"], html:`Zwei Namen auf einem Schild sind Finnland.`},
+    {layer:"europe", t:"Norwegen oder Dänemark?", en:"Norway or Denmark?", keys:["nodkLiorange", "nodkWrvei", "nodkBodk", "nodkWrvej", "nodkLisquares"], html:`Eine orangegelbe Linie ist Norwegen. Dänemark ist flach.`},
+    {layer:"europe", t:"Estland oder Lettland?", en:"Estonia or Latvia?", keys:["eelvWree", "eelvWrtee", "eelvBoee", "eelvWrlv", "eelvWriela", "eelvBolv"], html:`Striche über den Buchstaben sind Lettland, õ ist Estland.`},
+    {layer:"europe", t:"Litauen oder Lettland?", en:"Lithuania or Latvia?", keys:["lvltWrlv", "lvltWriela", "lvltBolv", "lvltWrlt", "lvltWrgatve", "lvltBolt"], html:`ā ist Lettland, ė ist Litauen.`},
+    {layer:"europe", t:"Tschechien oder Slowakei?", en:"Czechia or Slovakia?", ch:"Mitte Europas", keys:["czskWrcz", "czskOwhousered", "czskWrulice", "czskWrsk", "czskOwhousewhite", "czskWrul"], html:`ř und ě sind Tschechien, ľ und ô sind die Slowakei.`},
+    {layer:"europe", t:"Tschechien oder Polen?", en:"Czechia or Poland?", keys:["czplWrcz", "czplPoczsk", "czplBoczsk", "czplWrpl", "czplPopl", "czplBopl"], html:`Große Löcher in den Masten sind Polen.`},
+    {layer:"europe", t:"Deutschland oder Österreich?", en:"Germany or Austria?", keys:["deatBode", "deatPode", "deatBoat", "deatPlredlines"], html:`Der Reflektor entscheidet: weiß in Deutschland, rot in Österreich.`},
+    {layer:"europe", t:"Schweiz oder Österreich?", en:"Switzerland or Austria?", keys:["chatWrschweiz", "chatPlnostrip", "chatBoch", "chatPlredlines", "chatBoat"], html:`ß gibt es in der Schweiz nie.`},
+    {layer:"europe", t:"Ungarn oder Rumänien?", en:"Hungary or Romania?", keys:["huroWrhu", "huroWrutca", "huroBohu", "huroWrro", "huroWrstrada"], html:`Straßennamen: utca in Ungarn, strada in Rumänien.`},
+    {layer:"europe", t:"Slowenien oder Kroatien?", en:"Slovenia or Croatia?", keys:["sihrPlgreenframe", "sihrBosime", "sihrWrhr", "sihrBohr"], html:`ć und đ sind Kroatien.`},
+    {layer:"europe", t:"Irland oder Vereinigtes Königreich?", en:"Ireland or United Kingdom?", ch:"Westen Europas", keys:["gbieLiyellowdash", "gbieOwwarndiamond", "gbiePlrear", "gbieLireflect", "gbieBogb"], html:`Gelb am Straßenrand ist Irland, gelbe Kennzeichen sind das Vereinigte Königreich.`},
+    {layer:"europe", t:"Belgien oder Niederlande?", en:"Belgium or Netherlands?", keys:["nlbePlredfont", "nlbeBobe", "nlbePobe", "nlbePlyellowstrip", "nlbeLigreen", "nlbeBonl"], html:`Gelbe Kennzeichen sind die Niederlande, rötliche Buchstaben sind Belgien.`},
+    {layer:"europe", t:"Frankreich oder Belgien?", en:"France or Belgium?", keys:["frbeLiverylong", "frbeBofr", "frbePofr", "frbePlredfont", "frbeBobe", "frbePobe"], html:`Blaue Streifen an beiden Enden des Kennzeichens sind Frankreich.`},
+    {layer:"europe", t:"Portugal oder Spanien?", en:"Portugal or Spain?", keys:["ptesWrpt", "ptesPlyellowright", "ptesPopt", "ptesWres", "ptesWrcalle", "ptesPoesfr"], html:`ã und ç sind Portugal, ñ ist Spanien.`},
+    {layer:"europe", t:"Ukraine oder Russland?", en:"Ukraine or Russia?", ch:"Osten Europas", keys:["uaruWrua", "uaruPluastrip", "uaruWrvul", "uaruWrru", "uaruPlnostrip", "uaruWrulcyr"], html:`ї und є sind die Ukraine, ы und э sind Russland.`},
+    {layer:"europe", t:"Kasachstan oder Russland?", en:"Kazakhstan or Russia?", keys:["rukzPlnostrip", "rukzWrkz", "rukzBokz", "rukzWrkoshesi"], html:`ә, қ und ң sind Kasachstan.`},
+    {layer:"europe", t:"Serbien oder Bulgarien?", en:"Serbia or Bulgaria?", keys:["rsbgWrrs", "rsbgBors", "rsbgWrbg", "rsbgPobg"], html:`ћ und ђ sind Serbien, viele ъ sind Bulgarien.`},
+    {layer:"europe", t:"Nordmazedonien oder Bulgarien?", en:"North Macedonia or Bulgaria?", keys:["mkbgWrmk", "mkbgPlredblock", "mkbgWrbg", "mkbgPobg"], html:`ѓ und ќ sind Nordmazedonien, viele ъ sind Bulgarien.`},
+    {layer:"europe", t:"Griechenland oder Zypern?", en:"Greece or Cyprus?", keys:["grcyOwright", "grcyBogr", "grcyOwleft", "grcyBocy"], html:`Gleiche Schrift, aber auf Zypern fährt man links.`, play:["diese Paare kennst du jetzt", "als Nächstes kommen Amerika und Ozeanien"]},
+    {layer:"america", t:"Kanada oder USA?", en:"Canada or United States?", ch:"Nord- und Mittelamerika", keys:["uscaOwspeedlimit", "uscaOwmaximum", "uscaOwarret"], html:`Meilen sind die USA, km/h ist Kanada.`},
+    {layer:"america", t:"Mexiko oder Guatemala?", en:"Mexico or Guatemala?", keys:["mxgtBomx", "mxgtPomx", "mxgtBogt"], html:`Ringe am Pfosten sind Guatemala.`},
+    {layer:"america", t:"Costa Rica oder Panama?", en:"Costa Rica or Panama?", keys:["crpaPocr", "crpaPlturqbar", "crpaPopa"], html:`Kein Kennzeichen vorne ist Panama.`},
+    {layer:"america", t:"Ecuador oder Kolumbien?", en:"Ecuador or Colombia?", ch:"Anden", keys:["coecPlorange", "coecPoec", "coecBoec", "coecPlyellow", "coecPoco", "coecWrcarrera"], html:`Ein gelbes Kennzeichen ist Kolumbien.`},
+    {layer:"america", t:"Ecuador oder Peru?", en:"Ecuador or Peru?", keys:["ecpePlorange", "ecpeBoec", "ecpeLinomiddle", "ecpeBope"], html:`Weiße Linien nur am Rand sind Peru.`},
+    {layer:"america", t:"Peru oder Bolivien?", en:"Peru or Bolivia?", keys:["peboLinomiddle", "peboBope", "peboLimix", "peboPobo"], html:`Weiße Linien nur am Rand sind Peru.`},
+    {layer:"america", t:"Chile oder Argentinien?", en:"Chile or Argentina?", ch:"Südamerika", keys:["clarLiallyellow", "clarPlorange", "clarPocl", "clarPldot", "clarPoar"], html:`Auch am Rand gelbe Linien, das ist Chile.`},
+    {layer:"america", t:"Argentinien oder Uruguay?", en:"Argentina or Uruguay?", keys:["aruyOwchevred", "aruyPldot", "aruyPoar", "aruyOwchevyellow", "aruyLitriple", "aruyPouy", "aruyBouy"], html:`Die Pfeile in Kurven entscheiden: Rot und Weiß ist Argentinien.`},
+    {layer:"america", t:"Brasilien oder Portugal?", en:"Brazil or Portugal?", keys:["brptLidouble", "brptPlbluebar", "brptPobr", "brptPlyellowright", "brptPopt", "brptBopt"], html:`Gelbe Linien in der Mitte sind Brasilien.`},
+    {layer:"america", t:"Australien oder Neuseeland?", en:"Australia or New Zealand?", ch:"Ozeanien", keys:["aunzBoau", "aunzOwchevblack", "aunzPoau", "aunzBonz", "aunzOwchevyellow", "aunzPonz"], html:`Ein roter Streifen rund um den Pfosten ist Neuseeland.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit „Asien“ an: Die meisten dieser Paare haben verschiedene Schriften.", "Mach dann Europa, einen Teil nach dem anderen.", "Wenn dir im Spiel zwei Länder einfallen, halt an und such den einen Unterschied."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D.europe.items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/round.js?v=e18888"></script><script src="learn/picker.js?v=0207d7"></script><script src="../learn/sync.js?v=2"></script><script src="learn/history.js?v=8b2638"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=d2c953"></script><script src="../learn/places/world-pairs.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ef678e"></script>
+</body></html>

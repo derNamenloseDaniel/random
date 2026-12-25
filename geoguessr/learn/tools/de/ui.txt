@@ -1567,8 +1567,6 @@ All {0} territories
 = Alle {0} Gebiete
 That was {0}. It belongs to {1}, so it is a correct answer.
 = Das war {0}. Es gehört zu {1}, also ist die Antwort richtig.
-{0}. Click the green answer to go on.
-= {0}. Klick auf die grüne Antwort, um weiterzumachen.
 Animate right answers
 = Richtige Antworten animieren
 World: which side they drive on
@@ -1883,8 +1881,6 @@ Two clues
 = 31 Paare aus Kennzeichen und zweitem Hinweis
 Road lines and license plates are now together in one category
 = Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie
-road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector
-= straße linie linien markierung markierungen farbe mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos leitpfosten pfosten poller reflektor road line lines plate plates bollard bollards
 Tell the country from lines, posts and license plates
 = Das Land an Linien, Leitpfosten und Kennzeichen erkennen
 Then the easy bollards, and the license plates that are yellow, black or red.
@@ -1943,3 +1939,25 @@ Utility poles
 = 50 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
 50 utility poles of the world, with Teach me
 = 50 Strommasten der Welt, mit Lernmodus
+road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference
+= straße linie linien markierung markierungen mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos leitpfosten pfosten poller reflektor verwechslung ähnlich paar paare unterschied
+Lookalike countries
+= Ähnliche Länder
+42 pairs that are easily mixed up, and what tells them apart.
+= 42 Paare, die man leicht verwechselt, und was sie unterscheidet.
+not in {0}
+= nicht {0}
+This is {0}, not {1}.
+= Das ist {0}, nicht {1}.
+In {0} instead:
+= Dagegen {0}:
+{0}. Click the green answer to go on.{1}
+= {0}. Klick auf die grüne Antwort, dann geht es weiter.{1}
+{0} or {1}? Click the country.
+= {0} oder {1}? Klick auf das Land.
+America
+= Amerika
+Lookalike countries: 42 pairs and what tells them apart
+= Ähnliche Länder: 42 Paare und was sie unterscheidet
+Road numbers of Britain: a hint in Highlight named the answer
+= Straßennummern Großbritannien: Ein Tipp bei Highlight verriet die Antwort
