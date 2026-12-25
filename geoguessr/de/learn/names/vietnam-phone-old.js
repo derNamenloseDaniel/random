@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/vietnam-phone-old.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"2":{"items":{"210":{"more":{"1":{"1":"gleich"}}},"211":{"more":{"1":{"1":"gleich"}}},"218":{"more":{"1":{"1":"gleich"}}},"219":{"more":{"1":{"1":"gleich"}}}}}},"base":{"names":{"2":{"0":"Kambodscha"}}}},"also":{"Hạ Long Bay":"Hạ-Long-Bucht","Mekong Delta":["Mekongdelta","Mekongdeltas"]}});

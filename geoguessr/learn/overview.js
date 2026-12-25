@@ -31,7 +31,8 @@ function nextOf(m, o) {
   const done = ok(all), perfect = known().some(e => e.p && !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (perfect && done === all.length) return {p, word:"Again", url:to("all"), text:"", over:true};
   return {p, word:"Continue", part:`all ${all.length}`, url:to("all"), text:`Next: all ${all.length} together${done && done < all.length ? `, ${done} right so far` : ""}`};
 }
-const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : e.l, e.type?.startsWith("name") && "name it", e.type?.startsWith("flag") && "flags", /^(name|flag)w$/.test(e.type) && "written", e.type === "towns" && "towns", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
+const setName = (m, mode, set) => m.quiz && (window.LEARN_PARTS || {})[m.key]?.parts[mode]?.find(p => p[0] === set)?.[1]; // in the language of the page, not of the round
+const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, e.type?.startsWith("name") && "name it", e.type?.startsWith("flag") && "flags", /^(name|flag)w$/.test(e.type) && "written", e.type === "towns" && "towns", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
 let openH = load("learn.history", false);
 function today() {

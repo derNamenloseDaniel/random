@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/germany-states.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"base":{"names":{"0":{"0":"Dänemark"},"1":{"0":"Polen"},"2":{"0":"Tschechien"},"3":{"0":"Österreich"},"4":{"0":"Schweiz"},"5":{"0":"Frankreich"},"6":{"0":"Luxemburg"},"7":{"0":"Belgien"},"8":{"0":"Niederlande"}}}},"also":{"Bavaria":"Bayern","Hesse":"Hessen","Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern","North Rhine-Westphalia":"Nordrhein-Westfalen","Saxony":"Sachsen"}});

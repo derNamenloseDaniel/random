@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-phone-codes-vietnam.html and learn/tools/de/, do not edit -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Vorwahlen in Vietnam</title>
+<meta name="description" content="Lern Vietnams Vorwahlen auf einer Karte: Gebiete mit 2 und 3 Ziffern, wo die Grenzen verlaufen, eine Straßenkarte ohne Grenzen und ein Klick-Quiz auf Zeit für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-phone-codes-vietnam.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/map-quiz.css?v=43">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1">
+</head>
+<body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/vietnam-phone.js?v=3"></script><script src="learn/names/vietnam-phone.js?v=fb7059"></script>
+<script src="../learn/geo/vietnam-phone.js?v=5"></script>
+<script>
+window.LEARN = {
+  key:"vietnam-phone", id:"vncodes", country:"Vietnam", title:"Lernkarte: Vorwahlen in Vietnam", placeholder:"z. B. 0236 3821 234 oder Da Nang",
+  other:{label:"Vor 2017", short:"Alt", page:"learnable-phone-codes-vietnam-old.html", title:"Die alten Vorwahlen, noch auf vielen Schildern"},
+  search:"vietnam phone", read:[["+84", "Land"], ["236", "Vorwahl", 1], ["3821 234", "Ortsnummer"]],
+  lead:`<figure class="photo"><img src="../learn/img/vn-sign.webp" width="640" height="160" loading="lazy" alt="Ladenschild mit der Nummer (024) 3825 2625"><figcaption>(0<mark>24</mark>) 3825 2625 <span>Hanoi</span></figcaption><small>Foto: <a href="https://api.panoramax.xyz/#focus=pic&amp;pic=54f6cc60-94be-479e-b691-f9efba41589f" target="_blank" rel="noopener">sykul</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten, begradigt</small></figure>`,
+  intro:`<p>Innerhalb Vietnams beginnt sie mit <b>0</b> statt +84: 0236. Die ersten zwei Ziffern verraten dir den Teil des Landes, die dritte die Provinz. Hanoi (24) und Ho Chi Minh City (28) haben nur zwei.</p>
+    <p>Nummern, die mit <b>03, 05, 07, 08</b> oder <b>09</b> beginnen, sind Handynummern und sagen nichts über den Ort.</p>
+    <p class="small soft">Die Vorwahlen gehören weiter zu den 63 alten Provinzen, die im Juli 2025 zu 34 zusammengelegt wurden.</p>`,
+  families:{ // k = how the 3rd digit is laid out, only where there is a pattern
+    20:{h:176,s:52,n:"Äußerster Nordosten",ways:[["203 204 205 206", "Von der Hạ-Long-Bucht hinauf zur chinesischen Grenze.", "203 ~236,98 *"], ["207 208 209", "Westlich davon."]]},
+    21:{h:28,s:82,n:"Berge im Nordwesten",ways:[["210 211", "Nebeneinander, nordwestlich von Hanoi."], ["212 213 214 215", "Der äußerste Westen: hinauf, nach rechts, dann links zurück."], ["216", "Yên Bái, in der Mitte."], ["218", "Hòa Bình, der Süden."], ["219", "Hà Giang, ganz oben."]]},
+    22:{h:62,s:58,n:"Delta des Roten Flusses",ways:[["220 221 222 225", "Die Nordhälfte des Deltas."], ["226 227 228 229", "Die Südhälfte."]]},
+    23:{h:214,s:72,n:"Nördliche Zentralküste",ways:[["237 238 239", "Die Küste hinunter.", "239 * ~176,248"], ["232 233 234 236 235", "Weiter die Küste hinunter. Nur die letzten beiden sind vertauscht: Đà Nẵng, dann Tam Kỳ."]]},
+    24:{h:2,s:78,n:"Hanoi"},
+    25:{h:322,s:62,n:"Südliche Zentralküste",ways:[["255 256 257 258 259", "Die Küste hinunter."], ["252 251 254", "Zuletzt, bei Saigon.", "252 ~268,549 *"]]},
+    26:{h:104,s:48,n:"Zentrales Hochland",ways:[["260 269", "Der Norden, von oben nach unten."], ["261 262 263", "Der Süden mit Buôn Ma Thuột und Đà Lạt."]]},
+    27:{h:256,s:62,n:"Um Saigon und nördlicher Mekong",ways:[["271 274 276", "Nördlich von Saigon, von rechts nach links."], ["272 273 275", "Südlich von Saigon, bis hinunter zum Meer."], ["277 270", "Im Landesinneren des Mekongdeltas."]]},
+    28:{h:346,s:76,n:"Ho Chi Minh City"},
+    29:{h:150,s:48,n:"Südspitze",ways:[["290 291", "Die äußerste Spitze: Cà Mau, dann rechts."], ["292 293 294", "Von Cần Thơ hinunter, dann rechts zum Meer."], ["296 297", "Der Westen, an der Grenze: An Giang, dann hinunter."], ["299", "Sóc Trăng, an der Küste zwischen 291 und 294."]]}
+  },
+  lesson:[ // the slides of "Teach me", see learn/lesson.js
+    {t:"So liest du eine Nummer", en:"Reading a number", read:1},
+    {t:"Zwei Ziffern: der Norden", en:"Two digits: the north", html:"Jede Vorwahl beginnt mit 2, schau also auf die zweite Ziffer. Sie läuft ungefähr von Nord nach Süd: 20 liegt oben, 29 unten.", keys:["20", "21", "24", "22"], rows:["Nordosten, bis nach China: Hạ Long, Lạng Sơn", "Nordwesten, die Berge: Lào Cai, Sơn La", "Hanoi", "Das Delta bis hinunter zum Meer: Hải Phòng"]},
+    {t:"Zwei Ziffern: die Mitte", en:"Two digits: the middle", html:"Zwei Gebiete folgen der Küste, eines liegt im Landesinneren.", keys:["23", "25", "26"], rows:["Obere Küste: Vinh, Huế, Đà Nẵng", "Untere Küste: Quy Nhơn, Nha Trang", "Im Landesinneren, das Hochland: Buôn Ma Thuột, Đà Lạt"]},
+    {t:"Zwei Ziffern: der Süden", en:"Two digits: the south", html:"Die höchsten Nummern liegen ganz unten.", keys:["27", "28", "29"], rows:["Um Saigon und bis ins Mekongdelta: Tây Ninh, Mỹ Tho", "Ho Chi Minh City (Saigon)", "Die Südspitze: Cần Thơ, Cà Mau"]},
+    {t:"Alle 10 zusammen", en:"All 10 together", html:"Das waren alle 2-stelligen Gebiete. Findest du sie ohne Farben? Was falsch war, kommt noch mal.", all:2},
+    {t:"Auf der Karte im Spiel", en:"On the map in the game", html:"Das Spiel zeigt keine Vorwahlen, nur Städte, Provinzen und Straßen. Verbinde also jedes Gebiet mit einer Stadt und versuch es dann mit ausgeblendeten Gebieten.", road:[["23", "Vinh"], ["24", "Hà Nội"], ["25", "Nha Trang"], ["26", "Buôn Ma Thuột"], ["28", "Hồ Chí Minh City"], ["29", "Cần Thơ"]], play:["zwei Ziffern reichen jetzt, um das Gebiet einer Telefonnummer zu finden", "die dritte Ziffer verrät dir die Provinz"]},
+    {t:"Drei Ziffern: So funktioniert es", en:"Three digits: how it works", html:"Die dritte Ziffer verrät dir die Provinz, zusammen 63 Vorwahlen. Du lernst sie Gebiet für Gebiet. Auf der Karte: 25, die untere Küste.", about:"25", rows:[["Farbton", "Er zeigt die dritte Ziffer: 1 ist am dunkelsten, dann wird es heller bis 9 und 0."], ["Linie", "Aufeinanderfolgende Nummern sind oft Nachbarn. Dann verbindet sie eine Linie, von Gelb nach Rot. Wo sie grau ist, quert sie andere Vorwahlen."], ["Zeigen", "Zeig hier oder auf der Karte auf eine Nummer, um ihr Gebiet zu sehen."], ["Zwei Runden", "Erst der Reihe nach entlang der Linie, dann gemischt. Ein ✓ markiert ein Gebiet, das du ganz richtig hattest."]]},
+    {t:"Dritte Ziffer: Provinz", en:"Third digit: province", zones:["20", "21", "22", "23", "25", "26", "27", "29"]},
+    {t:"Alle 63 zusammen", en:"All 63 together", html:"Jetzt 3 Ziffern im ganzen Land, in kurzen Runden. Vergrößere, wo die Gebiete klein sind. Was falsch war, kommt noch mal.", all:3},
+    {t:"Eine Nummer, Schritt für Schritt", en:"One number, step by step", html:"Auf einem Schild steht 0236 3821 234. Lass die 0 weg, dann führt jede Ziffer näher heran.", trail:[["23", "Die obere Küste"], ["236", "Đà Nẵng"]]},
+    {t:"Du kennst das System", en:"You know the system", html:"Jetzt festigen. Ein paar kurze Runden bringen mehr als eine lange.", steps:["Spiel das Quiz mit 2 Ziffern, bis dir eine perfekte Runde gelingt.", 'Mach mit 3 Ziffern weiter, Gebiet für Gebiet: Über „Quiz“ kannst du wählen.', "Dann nutz es im Spiel."], end:1}
+  ],
+  borders:{ // memory hooks for the 2-digit borders
+    "20|21":"[Hà Giang] ganz oben und Việt Trì sind 21. [Cao Bằng], [Tuyên Quang] und [Thái Nguyên] sind 20.",
+    "20|22":"Das flache Delta ist 22, die Hügel und die Hạ-Long-Bucht sind 20. An der Küste wechselt die Vorwahl direkt hinter Hải Phòng.",
+    "20|24":"Direkt nördlich von Hanoi beginnt mit der Provinz Thái Nguyên die 20.",
+    "21|22":"[Hòa Bình] in den Hügeln ist 21, das flache Land von Phủ Lý bis Ninh Bình ist 22.",
+    "21|23":"[Thanh Hóa] ist 23. Die Berge dahinter, [Hòa Bình] und [Sơn La], sind 21.",
+    "21|24":"Westlich und nordwestlich von Hanoi: Hòa Bình, Việt Trì und Vĩnh Yên sind 21.",
+    "22|23":"Tam Điệp in [Ninh Bình] ist die letzte 22, Bỉm Sơn in [Thanh Hóa] die erste 23.",
+    "22|24":"Bắc Ninh beginnt direkt am Rand von Hanoi: Từ Sơn ist schon 22.",
+    "23|25":"An der Küste zwischen Tam Kỳ (23) und Quảng Ngãi (25).",
+    "23|26":"In den Bergen zwischen [Quảng Nam] und [Kon Tum], fast ohne Orte in der Nähe.",
+    "25|26":"Küste gegen Hochland. Steigt eine Straße von der Küste ins Landesinnere, wird aus 25 die 26.",
+    "25|27":"Zwei Nachbarn von Saigon: Biên Hòa ist 25, Thủ Dầu Một ist 27.",
+    "25|28":"Östlich von Saigon sind Biên Hòa und Vũng Tàu 25.",
+    "26|27":"Đắk Nông im Hochland ist 26, Bình Phước darunter ist 27.",
+    "27|28":"Saigon ist 28. Die Nachbarn Thủ Dầu Một, Tân An und Tây Ninh sind 27.",
+    "27|29":"Denk an den Mekong: Cao Lãnh und Vĩnh Long sind 27, Long Xuyên und Cần Thơ sind 29. Auch Trà Vinh an der Küste ist 29."
+  },
+  marks:{"20": ["Hạ Long", "Lạng Sơn", "Thái Nguyên"], "21": ["Lào Cai", "Điện Biên Phủ", "Sơn La"], "22": ["Hải Phòng", "Nam Định"], "23": ["Đà Nẵng", "Vinh", "Huế", "Thanh Hóa"], "24": ["Hà Nội"], "25": ["Nha Trang", "Quy Nhơn", "Phan Thiết"], "26": ["Buôn Ma Thuột", "Đà Lạt", "Pleiku"], "27": ["Mỹ Tho", "Tây Ninh"], "28": ["Hồ Chí Minh City"], "29": ["Cần Thơ", "Cà Mau", "Rạch Giá"]}, // cities to remember per 2-digit area, most important first: lesson and map show them
+  // 3-digit panel: one short hint about this code only. `k` in families explains the whole family
+  hints:{
+    203:"Der Anfang: Von der Hạ-Long-Bucht steigen 203 bis 206 zur chinesischen Grenze hinauf.", 204:"Von der Hạ-Long-Bucht hinauf zur chinesischen Grenze: nach 203.", 205:"Von der Hạ-Long-Bucht hinauf zur chinesischen Grenze: nach 204.", 206:"Das obere Ende des Wegs von der Hạ-Long-Bucht, an der chinesischen Grenze.", 207:"207 bis 209 liegen westlich von 203 bis 206.", 208:"207 bis 209 liegen westlich von 203 bis 206.", 209:"207 bis 209 liegen westlich von 203 bis 206.",
+    210:"Neben [Vĩnh Phúc], nordwestlich von Hanoi.", 211:"Am nächsten an Hanoi.", 212:"Der Anfang des äußersten Westens: 212 bis 215.", 213:"Die äußerste Ecke im Nordwesten.", 214:"An der chinesischen Grenze.", 215:"Am weitesten westlich.", 216:"Mitten in den Bergen.", 218:"Der Süden, direkt unterhalb von Hanoi.", 219:"Ganz oben in Vietnam.",
+    220:"Nordhälfte im Delta des Roten Flusses.", 221:"Nordhälfte im Delta des Roten Flusses.", 222:"Nordhälfte im Delta des Roten Flusses.", 225:"Nordhälfte im Delta des Roten Flusses.", 226:"Südhälfte im Delta des Roten Flusses.", 227:"Südhälfte im Delta des Roten Flusses.", 228:"Südhälfte im Delta des Roten Flusses.", 229:"Südhälfte im Delta des Roten Flusses.",
+    232:"Die Küste hinunter: Nach 239 beginnt die Zählung von vorn.", 233:"Die Küste hinunter: nach 232.", 234:"Die Küste hinunter: nach 233.", 235:"Die letzte die Küste hinunter, aus der Reihe.", 236:"Die Küste hinunter: nach 234, aus der Reihe.", 237:"Die erste die Küste hinunter.", 238:"Die Küste hinunter: nach 237.", 239:"Die Küste hinunter: nach 238.",
+    251:"Neben Saigon, im Landesinneren.", 252:"Die Küste hinunter: nach 259.", 254:"Neben Saigon, an der Küste.", 255:"Die erste die Küste hinunter.", 256:"Die Küste hinunter: nach 255.", 257:"Die Küste hinunter: nach 256.", 258:"Die Küste hinunter: nach 257.", 259:"Die Küste hinunter: nach 258.",
+    260:"Das obere Ende des Hochlands.", 261:"Der Süden, an der Grenze zu Kambodscha.", 262:"Um Buôn Ma Thuột.", 263:"Um Đà Lạt, am weitesten südlich.", 269:"Unterhalb von 260, um Pleiku.",
+    270:"Im Landesinneren des Mekongdeltas, neben Cần Thơ.", 271:"Nördlich von Saigon, am weitesten nördlich.", 272:"Direkt südwestlich von Saigon.", 273:"Am Fluss, unterhalb von 272.", 274:"Direkt am Rand von Saigon, im Norden.", 275:"Am Meer, die letzte von Saigon nach Süden.", 276:"Nordwestlich von Saigon, an der Grenze zu Kambodscha.", 277:"Im Landesinneren des Mekongdeltas.",
+    290:"Die äußerste Spitze Vietnams.", 291:"Neben der Spitze, an der Küste.", 292:"Die Stadt Cần Thơ.", 293:"Direkt unterhalb von Cần Thơ.", 294:"Am Meer, östlich von Cần Thơ.", 296:"Das Mekongdelta an der Grenze zu Kambodscha.", 297:"Die Westküste, von 296 hinunter.", 299:"An der Küste, zwischen 291 und 294."
+  },
+  // for the references in the hints, see learn/refs.js
+  alias:{"Hạ-Long-Bucht":"Hạ Long", "Roten Flusses":"Red River", "Roten Fluss":"Red River", "Hanoi":"Hà Nội", "Saigon":"Hồ Chí Minh City", "Ho Chi Minh City":"Hồ Chí Minh City", "Hạ Long Bay":"Hạ Long"}, rivers:["Mekong", "Red River"],
+  big:900, others:400, // population in thousands: names may stand close together / shown on the 2-digit map without being on the list above
+  anchors:["Hạ Long", "Lào Cai", "Hải Phòng", "Hà Nội", "Vinh", "Đà Nẵng", "Nha Trang", "Buôn Ma Thuột", "Hồ Chí Minh City", "Sài Gòn", "Cần Thơ"], // the few cities on the 2-digit road map
+  near:[["China", 262, 30], ["Laos", 55, 168], ["Thailand", -5, 355], ["Kambodscha", 94, 478]], // neighbor countries and where their names go
+  top:{label:"Größte Städte", codes:["24", "28", "225", "236", "292", "234", "258", "263", "254", "238", "251", "203"]},
+  formats(c, rnd) { let s = "3"; while (s.length < (c.length === 2 ? 8 : 7)) s += rnd(0, 9); const a = s.slice(0, -4), b = s.slice(-4), x = s.slice(0, -3), y = s.slice(-3); return [`0{} ${a} ${b}`, `(0{}) ${a} ${b}`, `0{}.${x}.${y}`, `0{}-${s}`, `ĐT: 0{} ${x} ${y}`, `+84 {} ${a} ${b}`]; },
+  parse(t) { let d = t.replace(/\D/g, ""); if (/^\s*(\+|00)\s*84/.test(t)) d = d.replace(/^(00)?84/, ""); return d.replace(/^0/, ""); },
+  noCode(d) { return /^[35789]/.test(d) ? "Das ist eine Handynummer oder eine Vorwahl von vor 2017. Dafür gibt es den Umschalter oben." : "Keine Vorwahl beginnt so. Für Vorwahlen von vor 2017 gibt es den Umschalter oben."; },
+  links:[
+    ["https://www.plonkit.net/vietnam", "Guide von Plonk It: Vietnam", "Alle anderen Hinweise zum Land."]
+  ],
+  about:`Jede Vorwahl gehört zu einer der 63 Provinzen von vor Juli 2025. Die gestrichelten Linien zeigen die heutigen 34 Provinzen. Umrisse: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>. Die Umrisse sind vereinfacht und können nahe an einer Linie leicht abweichen.`
+};
+</script>
+<script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/map-quiz.js?v=9359f3"></script>
+<script src="../learn/places/vietnam-phone.js?v=1"></script><script src="learn/refs.js?v=38c8df"></script>
+<script src="learn/lesson.js?v=984534"></script>
+</body>
+</html>

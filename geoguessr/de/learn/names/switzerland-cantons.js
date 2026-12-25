@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/switzerland-cantons.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"base":{"names":{"0":{"0":"Deutschland"},"1":{"0":"Frankreich"},"2":{"0":"Italien"},"3":{"0":"Österreich"}}}},"also":{"Appenzells":"Appenzell","Basels":"Basel","Lake Constance":"Bodensee","Lake Lucerne":"Vierwaldstättersee","Lake Zug":["Zugersee","Zugersees"],"Rhine":["Rhein","Rheins"]}});

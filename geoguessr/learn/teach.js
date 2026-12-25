@@ -13,7 +13,7 @@ if (C.lesson) (() => {
     let x = 0, y = 0, w = 0; for (const k of ks) { const [a, b, r] = I[k].l[0], q = (r || 1) ** 2; x += a * q; y += b * q; w += q; } x /= w; y /= w; return ks.map(k => I[k].l[0]).sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0].slice(0, 2);
   }
   const part = (id, n, t, keys, hue) => ({id, n, t, keys, hue, at:middle(keys)}), groups = (rows = {}) => Object.keys(L.groups).map(g => [g, inG(g)]).filter(([, ks]) => ks.length).map(([g, ks]) => part(g, L.groups[g].n, rows[g] || "", ks));
-  const nameOf = s => { const q = String(s.t || s.g || (s.intro ? "intro" : "end")), first = S.find(x => String(x.t || x.g) === q); return first && first !== s ? q + "#" + (s.layer || "") : q; }; // what is saved for a step. Two layers can have the same group: each on its own
+  const nameOf = s => { const q = String(s.en || s.t || s.g || (s.intro ? "intro" : "end")), first = S.find(x => String(x.en || x.t || x.g) === q); return first && first !== s ? q + "#" + (s.layer || "") : q; }; // what is saved for a step, the same in every language. Two layers can have the same group: each on its own
   function read(s) { // keys: what stays strong on the map, parts: pieces that light up together, ask: what the exercise wants
     const o = {s, keys:asked(), parts:null, words:null, items:null, ask:s.ask, chips:"", hook:""};
     if (s.words) { o.words = s.words.map(([w, re, t]) => ({w, t, keys:asked().filter(k => re.test(I[k].n))})); o.keys = [...new Set(o.words.flatMap(w => w.keys))]; o.parts = groups(); o.ask ||= "part"; }

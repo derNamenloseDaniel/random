@@ -1,0 +1,1285 @@
+# German for the data of the maps. Two lines per text: the English one, then "= " and the German one. See tools/translate.js
+# "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages
+
+## *
+
+# rows of the side panel
+French
+= Französisch
+English
+= Englisch
+German
+= Deutsch
+Also
+= Auch
+Other plates
+= Andere Kennzeichen
+Smaller roads
+= Kleinere Straßen
+Other roads
+= Andere Straßen
+Freeways
+= Autobahnen
+County roads
+= Kreisstraßen
+Until recently
+= Bis vor Kurzem
+Where
+= Wo
+Postal code
+= Postleitzahl
+Postal codes
+= Postleitzahlen
+Plates
+= Schilder
+Phone
+= Telefon
+State
+= Bundesstaat
+States
+= Bundesstaaten
+Parts of
+= Teile von
+Province
+= Provinz
+Provinces
+= Provinzen
+Older names
+= Ältere Namen
+Older name
+= Älterer Name
+New name
+= Neuer Name
+Since 2017
+= Seit 2017
+Prefectures
+= Präfekturen
+Other cities
+= Weitere Städte
+Phone code
+= Vorwahl
+Official capital
+= Offizieller Hauptort
+Merged from
+= Entstanden aus
+Now in
+= Heute in
+
+# neighboring countries
+Germany
+= Deutschland
+France
+= Frankreich
+Italy
+= Italien
+Austria
+= Österreich
+Philippines
+= Philippinen
+Papua New Guinea
+= Papua-Neuguinea
+Australia
+= Australien
+Denmark
+= Dänemark
+Poland
+= Polen
+Czechia
+= Tschechien
+Switzerland
+= Schweiz
+Luxembourg
+= Luxemburg
+Belgium
+= Belgien
+Netherlands
+= Niederlande
+Botswana
+= Botsuana
+Zimbabwe
+= Simbabwe
+Mozambique
+= Mosambik
+Canada
+= Kanada
+Mexico
+= Mexiko
+Argentina
+= Argentinien
+Bolivia
+= Bolivien
+Colombia
+= Kolumbien
+French Guiana
+= Französisch-Guayana
+United States
+= USA
+Cambodia
+= Kambodscha
+Slovakia
+= Slowakei
+Hungary
+= Ungarn
+Slovenia
+= Slowenien
+
+# parts of a country
+the north
+= der Norden
+the northeast
+= der Nordosten
+the east
+= der Osten
+the west
+= der Westen
+the south
+= der Süden
+the islands
+= die Inseln
+the middle
+= die Mitte
+Bali and Nusa Tenggara
+= Bali und Nusa Tenggara
+
+# values
+the same
+= gleich
+All of Kyushu, with Amami
+= Ganz Kyushu, mit Amami
+Short pieces in Houston, the Rio Grande Valley, Memphis and western Kentucky
+= Kurze Stücke in Houston, im Tal des Rio Grande, in Memphis und im Westen von Kentucky
+Pieces in North Carolina
+= Stücke in North Carolina
+
+# names that stay
+Sumatra
+=
+Java
+=
+Kalimantan
+=
+Sulawesi
+=
+Maluku
+=
+Papua
+=
+Madura
+=
+Halmahera
+=
+Gauteng
+=
+KwaZulu-Natal
+=
+Free State
+=
+Paraguay
+=
+China
+=
+Laos
+=
+Japan
+=
+Venezuela
+=
+El Salvador
+=
+Schleswig-Holstein
+=
+Niedersachsen
+=
+Mecklenburg-Vorpommern
+=
+Nordrhein-Westfalen
+=
+Hessen
+=
+Rheinland-Pfalz
+=
+Saarland
+=
+Baden-Württemberg
+=
+Bayern
+=
+Brandenburg
+=
+Sachsen-Anhalt
+=
+Sachsen
+=
+Thüringen
+=
+
+# provinces of Indonesia
+North Sumatra
+= Nordsumatra
+West Sumatra
+= Westsumatra
+South Sumatra
+= Südsumatra
+West Java
+= Westjava
+Central Java
+= Zentraljava
+East Java
+= Ostjava
+West Nusa Tenggara
+= West-Nusa Tenggara
+East Nusa Tenggara
+= Ost-Nusa Tenggara
+West Kalimantan
+= Westkalimantan
+Central Kalimantan
+= Zentralkalimantan
+South Kalimantan
+= Südkalimantan
+East Kalimantan
+= Ostkalimantan
+North Kalimantan
+= Nordkalimantan
+North Sulawesi
+= Nordsulawesi
+Central Sulawesi
+= Zentralsulawesi
+West Sulawesi
+= Westsulawesi
+South Sulawesi
+= Südsulawesi
+Southeast Sulawesi
+= Südostsulawesi
+North Maluku
+= Nordmolukken
+West Papua
+= Westpapua
+Southwest Papua
+= Südwestpapua
+Central Papua
+= Zentralpapua
+Highland Papua
+= Hochland-Papua
+South Papua
+= Südpapua
+Riau Islands
+= Riau-Inseln
+
+## highway-signs-canada
+Number in a black oval
+= Nummer in einem schwarzen Oval
+The same in blue, the smallest in black
+= Dasselbe in Blau, die kleinsten in Schwarz
+100 to 199: blue with the flag on top. 200 and up: brown rectangle
+= 100 bis 199: blau mit der Flagge oben. Ab 200: braunes Rechteck
+White trapezoid, wide at the bottom
+= Weißes Trapez, unten breit
+Blue shield with a red top
+= Blaues Schild, oben rot
+
+## highway-signs-usa
+Square with one or two letters, no number
+= Quadrat mit einem oder zwei Buchstaben, ohne Nummer
+White shape of Texas with FARM ROAD or RANCH ROAD
+= Weißer Umriss von Texas mit FARM ROAD oder RANCH ROAD
+Plain circle, numbers from 600 up
+= Einfacher Kreis, Nummern ab 600
+Square with one to three letters
+= Quadrat mit einem bis drei Buchstaben
+
+## highways-south-africa
+Cape Town
+= Kapstadt
+Cape Town to Velddrif, the West Coast road
+= Kapstadt bis Velddrif, die Straße an der Westküste
+
+## phone-codes-south-africa
+Cape Town
+= Kapstadt
+Gauteng, Limpopo, Mpumalanga, most of North West
+= Gauteng, Limpopo, Mpumalanga, der größte Teil von North West
+Western Cape without the Garden Route, west of the Northern Cape
+= Western Cape ohne die Garden Route, Westen des Northern Cape
+Free State, most of the Northern Cape
+= Free State, der größte Teil des Northern Cape
+010, a second code for the same area
+= 010, eine zweite Vorwahl für dasselbe Gebiet
+KuGompo City, since 2026
+= KuGompo City, seit 2026
+Nxuba, since 2022
+= Nxuba, seit 2022
+Robert Sobukwe Town, since 2026 (Graaff-Reinet)
+= Robert Sobukwe Town, seit 2026 (Graaff-Reinet)
+
+## phone-codes-mexico
+56, the newer code for the same area
+= 56, die neuere Vorwahl für dasselbe Gebiet
+
+## phone-codes-argentina
+City of Buenos Aires
+= Stadt Buenos Aires
+
+## languages-india
+Rest of Assam
+= Übriges Assam
+Bangladesh
+= Bangladesch
+The north and the center, from Rajasthan to Bihar
+= Der Norden und die Mitte, von Rajasthan bis Bihar
+Maharashtra. Goa writes Konkani with the same letters
+= Maharashtra. Goa schreibt Konkani mit denselben Buchstaben
+West Bengal, Tripura, Barak Valley in the south of Assam
+= West Bengal, Tripura, Barak Valley im Süden von Assam
+Assam without the Barak Valley
+= Assam ohne das Barak Valley
+11 digits, mobile numbers start with 01
+= 11 Ziffern, Handynummern beginnen mit 01
+Bengali letters, white or green
+= Bengalische Buchstaben, weiß oder grün
+
+## pole-plates-japan
+Tokyo area
+= Gebiet Tokyo
+Aomori to Fukushima, with Niigata
+= Aomori bis Fukushima, mit Niigata
+Kanto, Yamanashi, Shizuoka east of the Fuji river
+= Kanto, Yamanashi, Shizuoka östlich des Flusses Fuji
+Nagano, Gifu, Aichi, Mie, most of Shizuoka
+= Nagano, Gifu, Aichi, Mie, der größte Teil von Shizuoka
+Toyama, Ishikawa, east of Fukui
+= Toyama, Ishikawa, Osten von Fukui
+Shiga, Kyoto, Osaka, Hyogo, Nara, Wakayama, west of Fukui
+= Shiga, Kyoto, Osaka, Hyogo, Nara, Wakayama, Westen von Fukui
+
+## poles-indonesia
+East and North Kalimantan
+= Ost- und Nordkalimantan
+
+## clues-india
+Round tiles, uneven rows
+= Runde Ziegel, unebene Reihen
+Half-round tiles in uneven rows, often dark with age.
+= Halbrunde Ziegel in unebenen Reihen, oft dunkel vom Alter.
+Flat orange tiles
+= Flache orangefarbene Ziegel
+Flat tiles in neat rows, with a clear edge at every tile.
+= Flache Ziegel in geraden Reihen, mit einer klaren Kante an jedem Ziegel.
+Steep metal roof on all sides
+= Steiles Metalldach auf allen Seiten
+Large metal roof, all four sides are steep, often a spike on top.
+= Großes Metalldach, alle vier Seiten sind steil, oben oft eine Spitze.
+White walls in squares
+= Weiße Wände in Feldern
+Thin dark beams divide white walls into squares.
+= Dünne dunkle Balken teilen weiße Wände in Quadrate.
+White temple with domes
+= Weißer Tempel mit Kuppeln
+Sikh temple: white, domes, often orange flags.
+= Sikh-Tempel: weiß, Kuppeln, oft orangefarbene Fahnen.
+High colorful gate tower
+= Hoher bunter Torturm
+A temple gate as a tall pyramid full of figures.
+= Ein Tempeltor als hohe Pyramide voller Figuren.
+Yellow rickshaw, black roof
+= Gelbe Rikscha, schwarzes Dach
+Yellow body, black roof.
+= Gelbe Karosserie, schwarzes Dach.
+Black rickshaw, yellow roof
+= Schwarze Rikscha, gelbes Dach
+Black body, yellow roof: the other way round than in the south.
+= Schwarze Karosserie, gelbes Dach: umgekehrt wie im Süden.
+Green and yellow rickshaw
+= Grün-gelbe Rikscha
+Green body with a yellow roof or front.
+= Grüne Karosserie mit gelbem Dach oder gelber Front.
+Blue electric rickshaw
+= Blaue Elektro-Rikscha
+Small, square and open. Often blue, also red or green.
+= Klein, eckig und offen. Oft blau, auch rot oder grün.
+Black taxi, yellow roof
+= Schwarzes Taxi, gelbes Dach
+Black car with a yellow roof. Shillong or Mumbai.
+= Schwarzes Auto mit gelbem Dach. Shillong oder Mumbai.
+Taxi with a yellow hood
+= Taxi mit gelber Motorhaube
+Yellow hood, or a yellow circle on it.
+= Gelbe Motorhaube oder ein gelber Kreis darauf.
+Orange or bright green city bus
+= Orangefarbener oder hellgrüner Stadtbus
+City buses in one strong color, orange or green.
+= Stadtbusse in einer kräftigen Farbe, orange oder grün.
+White, black, white
+= Weiß, schwarz, weiß
+One black band between two white ones, on trees and poles.
+= Ein schwarzes Band zwischen zwei weißen, an Bäumen und Masten.
+Red and white trees
+= Rot-weiße Bäume
+Four red and white bands near the ground.
+= Vier rot-weiße Bänder nahe am Boden.
+Many thin yellow and black stripes
+= Viele dünne gelb-schwarze Streifen
+Five or more thin stripes on poles.
+= Fünf oder mehr dünne Streifen an Masten.
+Fence of thin sticks
+= Zaun aus dünnen Stäben
+Thin bamboo sticks in a square pattern.
+= Dünne Bambusstäbe in einem Muster aus Quadraten.
+Prayer flags
+= Gebetsfahnen
+Rows of small flags, or tall narrow ones on poles.
+= Reihen kleiner Fahnen oder hohe schmale an Stangen.
+Mint green meter boxes
+= Mintgrüne Zählerkästen
+Mint green boxes with small windows, on poles or walls.
+= Mintgrüne Kästen mit kleinen Fenstern, an Masten oder Wänden.
+Brick kilns
+= Ziegelöfen
+One tall chimney in flat fields.
+= Ein hoher Schornstein in flachen Feldern.
+Rider with orange flags
+= Reiter mit orangefarbenen Fahnen
+Statue of Shivaji on a horse, often with orange flags.
+= Statue von Shivaji auf einem Pferd, oft mit orangefarbenen Fahnen.
+Hammer and sickle
+= Hammer und Sichel
+Red flags and paintings with hammer and sickle.
+= Rote Fahnen und Malereien mit Hammer und Sichel.
+Black and red flag
+= Schwarz-rote Fahne
+Party flag, black above red. Walls and poles have it too.
+= Parteifahne, schwarz über rot. Auch an Wänden und Masten.
+Blue and white bridge
+= Blau-weiße Brücke
+The blocks of the railing are blue and white.
+= Die Blöcke des Geländers sind blau und weiß.
+Red and white bridge
+= Rot-weiße Brücke
+Upright blocks in red, pink or orange, flat ones in white.
+= Stehende Blöcke in Rot, Rosa oder Orange, liegende in Weiß.
+Village road of gray blocks
+= Dorfstraße aus grauen Steinen
+Gray blocks, even on small roads far from any town.
+= Graue Pflastersteine, sogar auf kleinen Straßen weit weg von Orten.
+Trident on concrete
+= Dreizack auf Beton
+The middle insulator stands right on top of a concrete pole.
+= Der mittlere Isolator sitzt direkt auf einem Betonmast.
+Flat upside-down A
+= Flaches A auf dem Kopf
+Often several of them below each other.
+= Oft mehrere untereinander.
+Triangle below the top
+= Dreieck unter der Spitze
+Upside-down triangle below the top.
+= Auf dem Kopf stehendes Dreieck unter der Spitze.
+Open frame
+= Offener Rahmen
+An open frame below the crossbar, wider at the top.
+= Ein offener Rahmen unter dem Querbalken, oben breiter.
+Small window on top
+= Kleines Fenster oben
+Small window on top of the pole.
+= Kleines Fenster oben auf dem Mast.
+Tall narrow rectangle
+= Hohes schmales Rechteck
+Or two crossbars that are linked at the sides.
+= Oder zwei Querbalken, die an den Seiten verbunden sind.
+Short bar above a long one
+= Kurzer Balken über einem langen
+Two crossbars, the short one right above the long one.
+= Zwei Querbalken, der kurze direkt über dem langen.
+Long holes in the pole
+= Lange Löcher im Mast
+Concrete with long holes all the way through.
+= Beton mit langen Löchern, die ganz hindurchgehen.
+Long dents in the pole
+= Lange Vertiefungen im Mast
+Concrete with long dents, but no holes.
+= Beton mit langen Vertiefungen, aber ohne Löcher.
+Metal mesh
+= Metallgitter
+The whole pole is a metal mesh.
+= Der ganze Mast ist ein Metallgitter.
+Metal pole with round holes
+= Metallmast mit runden Löchern
+Often a small orange or yellow sign on it.
+= Oft mit einem kleinen orangefarbenen oder gelben Schild.
+Thin gray metal pole
+= Dünner grauer Metallmast
+Thin gray metal poles, sometimes several together.
+= Dünne graue Metallmasten, manchmal mehrere zusammen.
+Four thick stripes
+= Vier dicke Streifen
+Exactly four thick yellow and black stripes.
+= Genau vier dicke gelb-schwarze Streifen.
+Nearly black soil
+= Fast schwarzer Boden
+The fields are dark gray to black.
+= Die Felder sind dunkelgrau bis schwarz.
+Deep red soil
+= Tiefroter Boden
+Strong red soil beside the road.
+= Kräftig roter Boden neben der Straße.
+Sand and desert shrubs
+= Sand und Wüstensträucher
+Dry and sandy, few shrubs.
+= Trocken und sandig, wenige Sträucher.
+Bare high mountains
+= Kahle hohe Berge
+High, dry and brown, without trees.
+= Hoch, trocken und braun, ohne Bäume.
+Salt flats
+= Salzebene
+White ground without plants up to the horizon.
+= Weißer Boden ohne Pflanzen bis zum Horizont.
+Tea on flat land
+= Tee auf flachem Land
+Low bushes on flat land, thin shade trees above.
+= Niedrige Büsche auf flachem Land, darüber dünne Schattenbäume.
+Tea on hills
+= Tee an Hängen
+Low, evenly cut bushes on steep slopes.
+= Niedrige, gleichmäßig geschnittene Büsche an steilen Hängen.
+Very thin palms
+= Sehr dünne Palmen
+Areca palms: thin straight trunks, small crowns, close together.
+= Arekapalmen: dünne gerade Stämme, kleine Kronen, dicht beieinander.
+Palms with round crowns
+= Palmen mit runden Kronen
+Palmyra palms: thick trunk, round crown of fan leaves.
+= Palmyrapalmen: dicker Stamm, runde Krone aus Fächerblättern.
+Pines on rolling hills
+= Kiefern auf sanften Hügeln
+Khasi pines: loose crowns on green, rolling hills.
+= Khasi-Kiefern: lockere Kronen auf grünen, sanften Hügeln.
+Pines on mountain slopes
+= Kiefern an Berghängen
+Chir pines: tall, far apart, round crowns.
+= Chir-Kiefern: hoch, weit auseinander, runde Kronen.
+Giant rocks on flat land
+= Riesige Felsen auf flachem Land
+Huge bare rocks rise from the flat land. In the far south.
+= Riesige kahle Felsen ragen aus dem flachen Land. Ganz im Süden.
+Mountains with flat tops
+= Berge mit flachen Gipfeln
+Flat tops and dark steps in the slopes: the Western Ghats.
+= Flache Gipfel und dunkle Stufen in den Hängen: die Western Ghats.
+
+## clues-indonesia
+Roof with many spires
+= Dach mit vielen Spitzen
+Curved like a boat, with several pointed spires. Offices have it too.
+= Geschwungen wie ein Boot, mit mehreren Spitzen. Auch auf Behörden.
+Batak saddle roof
+= Batak-Satteldach
+Saddle roof without spires, high front. Around Lake Toba.
+= Satteldach ohne Spitzen, hohe Front. Rund um den Tobasee.
+Four gables with buffalo heads
+= Vier Giebel mit Büffelköpfen
+A crown of four gables on top. In the north of the province.
+= Oben eine Krone aus vier Giebeln. Im Norden der Provinz.
+Nias house
+= Nias-Haus
+Very steep roof, thick slanted posts below.
+= Sehr steiles Dach, darunter dicke schräge Pfosten.
+Floral gable horns
+= Verzierte Giebelhörner
+Richly carved gable, often yellow or green, with small crossed boards on top.
+= Reich geschnitzter Giebel, oft gelb oder grün, oben mit kleinen gekreuzten Brettern.
+Red edges on a gray roof
+= Rote Kanten auf grauem Dach
+Gray sheets, red tiles only along the edges.
+= Graue Platten, rote Ziegel nur an den Kanten.
+Joglo, the hat roof
+= Joglo, das Hutdach
+Steep hat in the middle, flat roof all around it.
+= Steiler Hut in der Mitte, flaches Dach ringsum.
+Clay tile roofs
+= Dächer aus Tonziegeln
+Nearly every roof is red-brown tiles. Further north and east it is metal.
+= Fast jedes Dach hat rotbraune Ziegel. Weiter nördlich und östlich ist es Metall.
+Dark carved stone
+= Dunkler behauener Stein
+Carved dark stone at gates and walls, crowns on the roofs.
+= Behauener dunkler Stein an Toren und Mauern, Kronen auf den Dächern.
+Split gate
+= Gespaltenes Tor
+One gate cut into two mirrored halves, with nothing above.
+= Ein Tor aus zwei gespiegelten Hälften, darüber nichts.
+Bell-shaped roof
+= Glockenförmiges Dach
+Curved like a bell, the shape of old rice barns. On Lombok.
+= Geschwungen wie eine Glocke, die Form alter Reisspeicher. Auf Lombok.
+High peak in the roof
+= Hohe Spitze im Dach
+A tall narrow peak rises from the middle of a wide roof.
+= Aus der Mitte eines breiten Dachs ragt eine hohe schmale Spitze.
+Cone or hat of straw
+= Kegel oder Hut aus Stroh
+Thatched cones in the west, thatched hats around Bajawa.
+= Strohkegel im Westen, Strohhüte um Bajawa.
+Wooden shingles
+= Holzschindeln
+Small brown wooden plates instead of tiles.
+= Kleine braune Holzplatten statt Ziegel.
+Steep Banjar roof
+= Steiles Banjar-Dach
+Very steep roof in the middle, crossed boards like long ears.
+= Sehr steiles Dach in der Mitte, gekreuzte Bretter wie lange Ohren.
+Longhouse on posts
+= Langhaus auf Pfosten
+One very long wooden house on posts.
+= Ein sehr langes Holzhaus auf Pfosten.
+Chinese temples and gates
+= Chinesische Tempel und Tore
+Red and gold temples and gates in the streets.
+= Rot-goldene Tempel und Tore in den Straßen.
+Bugis gable
+= Bugis-Giebel
+Wooden stilt house, the gable has flat steps or slots.
+= Hölzernes Stelzenhaus, der Giebel hat flache Stufen oder Schlitze.
+Huge saddle-shaped roof, both ends point to the sky. Around Rantepao.
+= Riesiges Satteldach, beide Enden zeigen zum Himmel. Um Rantepao.
+Minahasa house
+= Minahasa-Haus
+Brown wooden house on short posts, many windows, stairs at the front.
+= Braunes Holzhaus auf kurzen Pfosten, viele Fenster, vorn eine Treppe.
+Painted low fence
+= Niedriger bemalter Zaun
+Low fence in front of the houses, white with blue or red.
+= Niedriger Zaun vor den Häusern, weiß mit Blau oder Rot.
+Black, white and yellow bollard
+= Schwarz-weiß-gelber Poller
+Black at the bottom, white in the middle, yellow on top.
+= Unten schwarz, in der Mitte weiß, oben gelb.
+Green on the bridge
+= Grün an der Brücke
+Bright green footpaths or sides, often with yellow rails.
+= Hellgrüne Gehwege oder Seiten, oft mit gelbem Geländer.
+Golden crown with many points
+= Goldene Krone mit vielen Zacken
+The Siger crown: on bridges, gates, lamps and houses.
+= Die Siger-Krone: an Brücken, Toren, Laternen und Häusern.
+Rows of sticks
+= Reihen von Stäben
+Knee-high sticks along the street, often red and white.
+= Kniehohe Stäbe entlang der Straße, oft rot und weiß.
+Dish on four legs
+= Schüssel auf vier Beinen
+A big satellite dish on four metal legs.
+= Eine große Satellitenschüssel auf vier Metallbeinen.
+Zigzag brick street
+= Straße aus Ziegeln im Zickzack
+Bricks laid in a zigzag. Around Surabaya.
+= Im Zickzack verlegte Ziegel. Um Surabaya.
+Dark square paving stones
+= Dunkle quadratische Pflastersteine
+Paths and streets of dark square stones.
+= Wege und Straßen aus dunklen quadratischen Steinen.
+Two strips of concrete
+= Zwei Streifen aus Beton
+Two narrow strips for the wheels, grass between them.
+= Zwei schmale Streifen für die Räder, dazwischen Gras.
+Tall curved bamboo pole
+= Hohe gebogene Bambusstange
+Decorated bamboo that bends over the street.
+= Geschmückter Bambus, der sich über die Straße biegt.
+Yellow and blue bridge stones
+= Gelb-blaue Brückensteine
+Bridge stones and bollards in yellow and blue.
+= Brückensteine und Poller in Gelb und Blau.
+Supports end at a short bar
+= Stützen enden an einem kurzen Balken
+The supports end at a short bar below the crossbar, not at the pole.
+= Die Stützen enden an einem kurzen Balken unter dem Querbalken, nicht am Mast.
+Small triangle at the top
+= Kleines Dreieck oben
+Small upside-down triangle right below the crossbar.
+= Kleines, auf dem Kopf stehendes Dreieck direkt unter dem Querbalken.
+Trident
+= Dreizack
+The middle insulator stands higher than the other two.
+= Der mittlere Isolator steht höher als die anderen beiden.
+Pole goes on above the crossbar
+= Mast ragt über den Querbalken hinaus
+The pole goes on far above the crossbar.
+= Der Mast ragt weit über den Querbalken hinaus.
+Small rectangle at the top
+= Kleines Rechteck oben
+Small rectangle right below the crossbar.
+= Kleines Rechteck direkt unter dem Querbalken.
+One very long support
+= Eine sehr lange Stütze
+One support reaches out to the end of the crossbar.
+= Eine Stütze reicht bis ans Ende des Querbalkens.
+Steep supports, flat beam
+= Steile Stützen, flacher Balken
+Two steep supports with a flat beam between them.
+= Zwei steile Stützen mit einem flachen Balken dazwischen.
+Off-center, two supports
+= Versetzt, zwei Stützen
+The pole is off-center and has a support on each side.
+= Der Mast steht versetzt und hat auf jeder Seite eine Stütze.
+Off-center, one support
+= Versetzt, eine Stütze
+The pole is off-center with one support, on the long side.
+= Der Mast steht versetzt, mit einer Stütze auf der langen Seite.
+Off-center, long support
+= Versetzt, lange Stütze
+One very long support, out to the end of the long side.
+= Eine sehr lange Stütze, bis ans Ende der langen Seite.
+Long groove in the pole
+= Lange Rille im Mast
+Concrete pole with a long flat groove on two sides.
+= Betonmast mit einer langen flachen Rille auf zwei Seiten.
+Light blue, gap, green
+= Hellblau, Lücke, grün
+Two bands with bare pole between them.
+= Zwei Bänder, dazwischen blanker Mast.
+Purple on green
+= Lila auf Grün
+Light purple right on top of green, no gap.
+= Hellila direkt über Grün, ohne Lücke.
+Pink on gray
+= Rosa auf Grau
+Pink right on top of gray, no gap.
+= Rosa direkt über Grau, ohne Lücke.
+One yellow band
+= Ein gelbes Band
+One yellow band in the middle, nothing at the top.
+= Ein gelbes Band in der Mitte, oben nichts.
+Two yellow bands
+= Zwei gelbe Bänder
+Yellow in the middle and at the very top.
+= Gelb in der Mitte und ganz oben.
+Round green hills
+= Runde grüne Hügel
+Round hills with few trees, often corn or palms.
+= Runde Hügel mit wenigen Bäumen, oft Mais oder Palmen.
+Dry grassland
+= Trockenes Grasland
+Wide dry hills of grass, hardly a tree.
+= Weite trockene Grashügel, kaum ein Baum.
+Dry land with low shrubs
+= Trockenes Land mit niedrigen Sträuchern
+Dry hills, shrubs and few big trees.
+= Trockene Hügel, Sträucher und wenige große Bäume.
+Limestone towers
+= Kalksteintürme
+Steep gray rocks rise straight from the fields.
+= Steile graue Felsen ragen direkt aus den Feldern.
+Huge lake between mountains
+= Riesiger See zwischen Bergen
+Lake Toba: steep dry slopes, water far below.
+= Der Tobasee: steile trockene Hänge, das Wasser weit unten.
+Oil palms in rows
+= Ölpalmen in Reihen
+Thick palms in endless rows.
+= Dicke Palmen in endlosen Reihen.
+Giant bare rock
+= Riesiger kahler Felsen
+One huge bare rock on flat land. Near Sintang.
+= Ein riesiger kahler Felsen auf flachem Land. Bei Sintang.
+Coal barges
+= Kohlekähne
+Barges with black heaps on a wide brown river.
+= Kähne mit schwarzen Haufen auf einem breiten braunen Fluss.
+Terraces of dark limestone
+= Terrassen aus dunklem Kalkstein
+Slopes in steps with walls of jagged rock. In the southeast.
+= Hänge in Stufen mit Mauern aus zackigem Fels. Im Südosten.
+Salt ponds
+= Salzbecken
+Flat ponds with white heaps of salt.
+= Flache Becken mit weißen Salzhaufen.
+
+Tongkonan
+=
+
+## provinces-indonesia
+English
+= Deutsch
+
+## world
+The star and crescent are in a white disc.
+= Stern und Halbmond liegen in einer weißen Scheibe.
+Golden eagle in the middle.
+= Goldener Adler in der Mitte.
+Green triangle, red on top.
+= Grünes Dreieck, oben rot.
+Like Mali, with a green star.
+= Wie Mali, mit einem grünen Stern.
+Red, yellow, green from the pole. Mali is mirrored.
+= Vom Mast aus rot, gelb, grün. Mali ist gespiegelt.
+One star. Eleven stripes, not thirteen.
+= Ein Stern. Elf Streifen, nicht dreizehn.
+Green, yellow, red from the pole. Guinea is mirrored.
+= Vom Mast aus grün, gelb, rot. Guinea ist gespiegelt.
+Orange at the pole. Green at the pole would be Ireland.
+= Orange am Mast. Grün am Mast wäre Irland.
+Black star in the yellow stripe.
+= Schwarzer Stern im gelben Streifen.
+Orange disc in the middle. India has a blue wheel.
+= Orangefarbene Scheibe in der Mitte. Indien hat ein blaues Rad.
+Romania has the same flag, its blue is only a little lighter.
+= Rumänien hat dieselbe Flagge, nur ist das Blau etwas heller.
+Green, red, yellow with a star.
+= Grün, rot, gelb mit einem Stern.
+Blue disc with a star.
+= Blaue Scheibe mit einem Stern.
+White star and crescent on red, no disc.
+= Weißer Stern und Halbmond auf Rot, keine Scheibe.
+Green on top, three red stars.
+= Oben grün, drei rote Sterne.
+Like Jordan, without the star.
+= Wie Jordanien, ohne den Stern.
+Star with seven points in the red triangle.
+= Stern mit sieben Zacken im roten Dreieck.
+Green writing in the middle.
+= Grüne Schrift in der Mitte.
+No symbol at all.
+= Gar kein Symbol.
+Red stripe at the pole.
+= Roter Streifen am Mast.
+Dark red, much longer than others, nine points.
+= Dunkelrot, viel länger als andere, neun Zacken.
+Red, five points.
+= Rot, fünf Zacken.
+Black shape at the pole, green on top.
+= Schwarze Form am Mast, oben grün.
+Green with a white stripe at the pole.
+= Grün mit weißem Streifen am Mast.
+Blue wheel in the middle. Niger has an orange disc.
+= Blaues Rad in der Mitte. Niger hat eine orangefarbene Scheibe.
+The only flag that is not a rectangle.
+= Die einzige Flagge, die nicht rechteckig ist.
+Red disc on green, a little left of the middle.
+= Rote Scheibe auf Grün, etwas links der Mitte.
+Red star in a white disc.
+= Roter Stern in einer weißen Scheibe.
+Red disc on white.
+= Rote Scheibe auf Weiß.
+Five stripes, the blue one in the middle is wide.
+= Fünf Streifen, der blaue in der Mitte ist breit.
+Fourteen stripes, crescent and star.
+= Vierzehn Streifen, Halbmond und Stern.
+Red above white. Monaco has the same flag, only shorter.
+= Rot über weiß. Monaco hat dieselbe Flagge, nur kürzer.
+Red cross on blue. Norway is the other way round.
+= Rotes Kreuz auf Blau. Bei Norwegen ist es umgekehrt.
+Blue cross on red. Iceland is the other way round.
+= Blaues Kreuz auf Rot. Bei Island ist es umgekehrt.
+Yellow cross on blue.
+= Gelbes Kreuz auf Blau.
+Blue cross on white.
+= Blaues Kreuz auf Weiß.
+White cross on red.
+= Weißes Kreuz auf Rot.
+Dark red, the white stripe is thin.
+= Dunkelrot, der weiße Streifen ist dünn.
+Yellow, green, red, lying down.
+= Gelb, grün, rot, liegend.
+Green at the pole. Orange at the pole would be Ivory Coast.
+= Grün am Mast. Orange am Mast wäre die Elfenbeinküste.
+Blue, white, red, standing up.
+= Blau, weiß, rot, stehend.
+Black, yellow, red, standing up.
+= Schwarz, gelb, rot, stehend.
+Red, white, dark blue. Luxembourg has a lighter blue.
+= Rot, weiß, dunkelblau. Luxemburg hat ein helleres Blau.
+Red, white, light blue. The Netherlands have a darker blue.
+= Rot, weiß, hellblau. Die Niederlande haben ein dunkleres Blau.
+Red above white. Indonesia has the same flag, only longer.
+= Rot über weiß. Indonesien hat dieselbe Flagge, nur länger.
+Black, red, gold, lying down.
+= Schwarz, rot, gold, liegend.
+A square flag.
+= Eine quadratische Flagge.
+Two red stripes, a white one of the same height.
+= Zwei rote Streifen, ein weißer gleich hoher.
+White above red. Red on top would be Indonesia.
+= Weiß über rot. Rot oben wäre Indonesien.
+Like Russia, with a white cross in the arms.
+= Wie Russland, mit einem weißen Kreuz im Wappen.
+Red, white, green, lying down. Standing up it is Italy.
+= Rot, weiß, grün, liegend. Stehend ist es Italien.
+Like Russia, with three mountain tops in the arms.
+= Wie Russland, mit drei Berggipfeln im Wappen.
+Standing stripes. Mexico has an eagle in the middle.
+= Stehende Streifen. Mexiko hat einen Adler in der Mitte.
+White, green, red, lying down.
+= Weiß, grün, rot, liegend.
+Chad has the same flag, its blue is only a little darker.
+= Der Tschad hat dieselbe Flagge, nur ist das Blau etwas dunkler.
+White, blue, red, no coat of arms.
+= Weiß, blau, rot, kein Wappen.
+Like Italy, with an eagle in the middle.
+= Wie Italien, mit einem Adler in der Mitte.
+Standing stripes, a bird in the middle.
+= Stehende Streifen, ein Vogel in der Mitte.
+Round coat of arms with text around it.
+= Rundes Wappen mit Text ringsum.
+Five blue stars in the middle.
+= Fünf blaue Sterne in der Mitte.
+Coat of arms with a triangle.
+= Wappen mit einem Dreieck.
+Five stripes, the red one in the middle is wide.
+= Fünf Streifen, der rote in der Mitte ist breit.
+Five stripes, red triangle. Puerto Rico has the colors swapped.
+= Fünf Streifen, rotes Dreieck. Bei Puerto Rico sind die Farben vertauscht.
+Yellow half, no arms and no stars.
+= Gelbe Hälfte, kein Wappen und keine Sterne.
+Three equal stripes and an arc of stars.
+= Drei gleiche Streifen und ein Bogen aus Sternen.
+Yellow half with a coat of arms.
+= Gelbe Hälfte mit einem Wappen.
+Red, white, red, standing up.
+= Rot, weiß, rot, stehend.
+Red, yellow, green, lying down, with a coat of arms.
+= Rot, gelb, grün, liegend, mit einem Wappen.
+A sun in the middle.
+= Eine Sonne in der Mitte.
+Large white star under the Union Jack, six stars in all.
+= Großer weißer Stern unter dem Union Jack, insgesamt sechs Sterne.
+Four red stars, no large one.
+= Vier rote Sterne, kein großer.
+Yellow disc on light blue.
+= Gelbe Scheibe auf Hellblau.
+Not Casablanca.
+= Nicht Casablanca.
+Until 1991 it was Lagos.
+= Bis 1991 war es Lagos.
+Not Douala.
+= Nicht Douala.
+Until 2026 it was Malabo, on the island in the north.
+= Bis 2026 war es Malabo, auf der Insel im Norden.
+Until 1996 it was Dar es Salaam.
+= Bis 1996 war es Daressalam.
+Not Istanbul.
+= Nicht Istanbul.
+Many countries have their embassy in Tel Aviv instead.
+= Viele Länder haben ihre Botschaft stattdessen in Tel Aviv.
+Seat of the government. East Jerusalem is claimed as the capital.
+= Sitz der Regierung. Ostjerusalem wird als Hauptstadt beansprucht.
+Until 1997 it was Almaty.
+= Bis 1997 war es Almaty.
+Not Karachi.
+= Nicht Karatschi.
+Part of the large city of Delhi.
+= Teil der Millionenstadt Delhi.
+Not Shanghai.
+= Nicht Shanghai.
+Until 2006 it was Yangon.
+= Bis 2006 war es Yangon.
+In the north. The largest city is in the south.
+= Im Norden. Die größte Stadt liegt im Süden.
+Nusantara on Borneo is being built as the next one.
+= Nusantara auf Borneo wird als nächste gebaut.
+By law only the seat of the government.
+= Per Gesetz nur der Sitz der Regierung.
+Not Toronto, not Montreal.
+= Nicht Toronto, nicht Montreal.
+Not in a state, but in a district of its own.
+= Nicht in einem Bundesstaat, sondern in einem eigenen Distrikt.
+Not Belize City.
+= Nicht Belize City.
+Not Guayaquil.
+= Nicht Guayaquil.
+Built for this in the late 1950s. Not Rio, not São Paulo.
+= Ende der 1950er dafür gebaut. Nicht Rio, nicht São Paulo.
+Between Sydney and Melbourne, neither of the two.
+= Zwischen Sydney und Melbourne, keine der beiden.
+Not Auckland.
+= Nicht Auckland.
+Not an official capital, but the parliament is there.
+= Keine offizielle Hauptstadt, aber das Parlament ist dort.
+by law
+= per Gesetz
+government
+= Regierungssitz
+by the constitution
+= laut Verfassung
+political capital
+= politische Hauptstadt
+economic capital
+= wirtschaftliche Hauptstadt
+parliament
+= Parlamentssitz
+highest court of appeal
+= oberstes Berufungsgericht
+parliament and royal family
+= Parlament und Königshaus
+government since 2015
+= Regierung seit 2015
+government and parliament
+= Regierung und Parlament
+capital
+= Hauptstadt
+old royal capital
+= alte Königsstadt
+
+# countries
+Morocco
+= Marokko
+Algeria
+= Algerien
+Tunisia
+= Tunesien
+Libya
+= Libyen
+Egypt
+= Ägypten
+Mauritania
+= Mauretanien
+Ivory Coast
+= Elfenbeinküste
+Cape Verde
+= Kap Verde
+Chad
+= Tschad
+Cameroon
+= Kamerun
+Central African Republic
+= Zentralafrikanische Republik
+Equatorial Guinea
+= Äquatorialguinea
+Gabon
+= Gabun
+Republic of the Congo
+= Republik Kongo
+DR Congo
+= DR Kongo
+São Tomé and Príncipe
+= São Tomé und Príncipe
+South Sudan
+= Südsudan
+Ethiopia
+= Äthiopien
+Djibouti
+= Dschibuti
+Kenya
+= Kenia
+Rwanda
+= Ruanda
+Tanzania
+= Tansania
+Seychelles
+= Seychellen
+Comoros
+= Komoren
+Madagascar
+= Madagaskar
+Zambia
+= Sambia
+South Africa
+= Südafrika
+Turkey
+= Türkei
+Syria
+= Syrien
+Lebanon
+= Libanon
+Palestine
+= Palästina
+Jordan
+= Jordanien
+Iraq
+= Irak
+Saudi Arabia
+= Saudi-Arabien
+Yemen
+= Jemen
+United Arab Emirates
+= Vereinigte Arabische Emirate
+Qatar
+= Katar
+Georgia
+= Georgien
+Armenia
+= Armenien
+Azerbaijan
+= Aserbaidschan
+Kazakhstan
+= Kasachstan
+Uzbekistan
+= Usbekistan
+Kyrgyzstan
+= Kirgisistan
+Tajikistan
+= Tadschikistan
+India
+= Indien
+Bangladesh
+= Bangladesch
+Maldives
+= Malediven
+Mongolia
+= Mongolei
+North Korea
+= Nordkorea
+South Korea
+= Südkorea
+Singapore
+= Singapur
+Indonesia
+= Indonesien
+Iceland
+= Island
+Norway
+= Norwegen
+Sweden
+= Schweden
+Finland
+= Finnland
+Estonia
+= Estland
+Latvia
+= Lettland
+Lithuania
+= Litauen
+United Kingdom
+= Vereinigtes Königreich
+Ireland
+= Irland
+Spain
+= Spanien
+Vatican City
+= Vatikanstadt
+Croatia
+= Kroatien
+Bosnia and Herzegovina
+= Bosnien und Herzegowina
+Serbia
+= Serbien
+Albania
+= Albanien
+North Macedonia
+= Nordmazedonien
+Greece
+= Griechenland
+Bulgaria
+= Bulgarien
+Romania
+= Rumänien
+Cyprus
+= Zypern
+Russia
+= Russland
+Moldova
+= Moldau
+Cuba
+= Kuba
+Jamaica
+= Jamaika
+Dominican Republic
+= Dominikanische Republik
+Saint Kitts and Nevis
+= St. Kitts und Nevis
+Antigua and Barbuda
+= Antigua und Barbuda
+Saint Lucia
+= St. Lucia
+Saint Vincent and the Grenadines
+= St. Vincent und die Grenadinen
+Trinidad and Tobago
+= Trinidad und Tobago
+Brazil
+= Brasilien
+New Zealand
+= Neuseeland
+Solomon Islands
+= Salomonen
+Fiji
+= Fidschi
+Marshall Islands
+= Marshallinseln
+Micronesia
+= Mikronesien
+
+# capitals
+Algiers
+= Algier
+Tripoli
+= Tripolis
+Cairo
+= Kairo
+Khartoum
+= Khartum
+Addis Ababa
+= Addis Abeba
+Mogadishu
+= Mogadischu
+Cape Town
+= Kapstadt
+Damascus
+= Damaskus
+Baghdad
+= Bagdad
+Tehran
+= Teheran
+Riyadh
+= Riad
+Muscat
+= Maskat
+Kuwait City
+= Kuwait-Stadt
+Tbilisi
+= Tiflis
+Yerevan
+= Eriwan
+Tashkent
+= Taschkent
+Ashgabat
+= Aschgabat
+Bishkek
+= Bischkek
+Dushanbe
+= Duschanbe
+New Delhi
+= Neu-Delhi
+Beijing
+= Peking
+Ulaanbaatar
+= Ulan Bator
+Pyongyang
+= Pjöngjang
+Tokyo
+= Tokio
+Taipei
+= Taipeh
+Copenhagen
+= Kopenhagen
+Brussels
+= Brüssel
+The Hague
+= Den Haag
+Vienna
+= Wien
+Warsaw
+= Warschau
+Prague
+= Prag
+Lisbon
+= Lissabon
+Rome
+= Rom
+Belgrade
+= Belgrad
+Athens
+= Athen
+Bucharest
+= Bukarest
+Nicosia
+= Nikosia
+Moscow
+= Moskau
+Kyiv
+= Kyjiw
+Mexico City
+= Mexiko-Stadt
+Guatemala City
+= Guatemala-Stadt
+Panama City
+= Panama-Stadt
+Havana
+= Havanna

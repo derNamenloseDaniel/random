@@ -2,5 +2,5 @@
   "private": true,
   "description": "Browser tests of the learnable maps",
   "scripts": { "test": "node run.js" },
-  "dependencies": { "puppeteer-core": "25.4.0" }
+  "dependencies": { "acorn": "8.19.2", "puppeteer-core": "25.4.0" }
 }

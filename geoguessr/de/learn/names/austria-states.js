@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/austria-states.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"base":{"names":{"0":{"0":"Deutschland"},"1":{"0":"Tschechien"},"2":{"0":"Slowakei"},"3":{"0":"Ungarn"},"4":{"0":"Slowenien"},"5":{"0":"Italien"},"6":{"0":"Schweiz"}}}},"also":{"Carinthia":"Kärnten","Lower Austria":"Niederösterreich","Styria":"Steiermark","Tyrol":"Tirol","Upper Austria":"Oberösterreich","Vienna":"Wien"}});

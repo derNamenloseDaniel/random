@@ -67,5 +67,6 @@ if (!want.length) { // without a key: the overview has to know the same maps
   for (const k in cfgs) { const f = path.join(L, "places", k + ".js"); if (!fs.existsSync(f)) { fail(k, "learn/places/" + k + ".js missing"); continue; } if (/"id":"(\w+)"/.exec(read(f))?.[1] !== ids[k]) fail(k, "texts have changed since learn/places/" + k + ".js was made, run tools/mentions.py"); }
   for (const k in cfgs) if (!maps.some(m => m.key === k)) fail(k, "not in catalog.js");
 }
+if (!want.length) { const T = require("../geoguessr/learn/tools/translate.js"); for (const l of T.LANGS) for (const m of T.check(l)) fail(l, m); } // the pages in other languages
 for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");
 console.log(bad ? bad + " FAILED" : "ALL PASSED"); process.exit(bad ? 1 : 0);

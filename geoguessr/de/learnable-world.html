@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-world.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Welt</title>
+<meta name="description" content="Lern alle Länder der Welt, ihre Flaggen und ihre Hauptstädte auf einer Karte: Klick sie an oder schreib ihre Namen, für die ganze Welt oder einen Kontinent.">
+<link rel="alternate" hreflang="en" href="../learnable-world.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/quiz.css?v=23">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=8">
+<style>.like{border-collapse:collapse;width:100%} .like td{padding:5px 0;border-top:1px solid var(--line);vertical-align:middle} .like td:first-child{white-space:nowrap;padding-right:10px} .like img{height:20px;margin-right:4px;vertical-align:middle;box-shadow:0 0 0 1px #0003}</style>
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/world.js?v=1"></script><script src="learn/names/world.js?v=7f1e5e"></script>
+<script>
+window.LEARN = {
+  key:"world", id:"world", country:"Welt", title:"Lernkarte: Welt", placeholder:"z. B. Laos, Quito oder Holland", search:"world",
+  layers:[{
+    id:"country", label:"Länder", unit:["Land", "Länder"], ask:"name", show:"name", modes:["find", "flag", "name"], write:true, dots:true, thing:"Flagge",
+    same:[["ID", "MC"], ["RO", "TD"]], // the same flag
+    groups:{
+      africa:{n:"Afrika", h:36, s:72, k:"54 Länder. Fünf Regionen mit je etwa zehn sind leichter als alle auf einmal."},
+      asia:{n:"Asien", h:4, s:60, k:"48 Länder, von der Türkei bis Japan. Russland zählt hier zu Europa."},
+      europe:{n:"Europa", h:214, s:62, k:"46 Länder. Russland und Zypern gehören hier dazu."},
+      northam:{n:"Nordamerika", h:140, s:42, k:"23 Länder: drei große, sieben in Mittelamerika, dreizehn in der Karibik."},
+      southam:{n:"Südamerika", h:94, s:44, k:"Nur zwölf. Französisch-Guayana ist ein Teil von Frankreich."},
+      oceania:{n:"Ozeanien", h:276, s:46, k:"14 Länder, die meisten davon winzige Inseln."}
+    }
+  }, {
+    id:"capital", label:"Hauptstädte", unit:["Hauptstadt", "Hauptstädte"], areas:["Land", "Länder"], ask:"name", show:"name", modes:["find", "name"], write:true, dots:true, groups:{}
+  }],
+  intro:`<p>197 Länder: die 193 Mitglieder der Vereinten Nationen und Kosovo, Palästina, Taiwan und der Vatikan.</p>
+    <p>Winzige Länder sind Punkte, bis du sie vergrößerst.</p>
+    <p>Zwölf Länder haben mehr als eine Hauptstadt, Südafrika zum Beispiel drei. Das Quiz sagt dir, welche gesucht ist. In den Quizoptionen kannst du es auf eine pro Land beschränken.</p>
+    <p>Beim Schreiben sind Akzente und kleine Tippfehler egal. Andere gängige Namen zählen auch, etwa Holland oder Burma.</p>`, introTitle:"Was als Land zählt",
+  about:`Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Die Krim ist als Teil der Ukraine gezeichnet, wie die Vereinten Nationen es sehen. Grenzen und Namen sind keine politische Aussage. Hauptstädte: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0). Flaggen: <a href="https://flagcdn.com" target="_blank" rel="noopener">Flagcdn</a>, von Wikimedia Commons (gemeinfrei). Stand 2026.`,
+  /* "Teach me", see learn/TEACH.md. k: the keys of a region */
+  regions:{
+    north:{g:"africa", n:"Nordafrika", t:"Von Marokko bis Ägypten, hinunter zum Sudan.", k:"MA DZ TN LY EG SD"},
+    west:{g:"africa", n:"Westafrika", t:"Von Mauretanien die Küste entlang bis Nigeria, dazu Niger.", k:"MR SN GM GW GN SL LR ML CI BF GH TG BJ NE NG CV"},
+    middle:{g:"africa", n:"Zentralafrika", t:"Um das Kongobecken, vom Tschad bis Angola.", k:"TD CM CF GQ GA CG CD ST AO"},
+    east:{g:"africa", n:"Ostafrika", t:"Von Eritrea bis Tansania, mit den Inseln im Indischen Ozean.", k:"SS ET ER DJ SO KE UG RW BI TZ SC KM MG MU"},
+    south:{g:"africa", n:"Südliches Afrika", t:"Von Sambia bis zum Kap.", k:"ZM MW MZ ZW BW NA ZA LS SZ"},
+    mideast:{g:"asia", n:"Naher Osten", t:"Von der Türkei bis Oman, dazu Iran.", k:"TR SY LB IL PS JO IQ IR SA YE OM AE QA BH KW"},
+    caucasus:{g:"asia", n:"Kaukasus und Zentralasien", t:"Drei Länder westlich des Kaspischen Meers, sechs östlich davon.", k:"GE AM AZ KZ UZ TM KG TJ AF"},
+    southasia:{g:"asia", n:"Südasien", t:"Indien und die Länder drumherum.", k:"PK IN NP BT BD LK MV"},
+    eastasia:{g:"asia", n:"Ostasien", t:"China und die Länder drumherum.", k:"CN MN KP KR JP TW"},
+    southeast:{g:"asia", n:"Südostasien", t:"Von Myanmar bis zu den Inseln im Osten.", k:"MM TH LA KH VN MY SG ID BN PH TL"},
+    nordic:{g:"europe", n:"Nordeuropa", t:"Island, Skandinavien und die baltischen Staaten.", k:"IS NO SE FI DK EE LV LT"},
+    westeurope:{g:"europe", n:"Westeuropa", t:"Die Britischen Inseln, Frankreich und die Benelux-Länder.", k:"GB IE FR BE NL LU MC"},
+    mideurope:{g:"europe", n:"Mitteleuropa", t:"Von Deutschland bis Ungarn, dazu die Alpen.", k:"DE CH AT LI PL CZ SK HU SI"},
+    southeurope:{g:"europe", n:"Südeuropa", t:"Spanien, Portugal, Italien und die Zwergstaaten.", k:"ES PT AD IT SM VA MT"},
+    balkans:{g:"europe", n:"Balkan und Zypern", t:"Von Kroatien bis Griechenland, hinauf nach Rumänien.", k:"HR BA RS ME XK AL MK GR BG RO CY"},
+    easteurope:{g:"europe", n:"Osteuropa", t:"Russland, Ukraine, Belarus und Moldau.", k:"RU UA BY MD"},
+    bigthree:{g:"northam", n:"Die drei großen", t:"Kanada, die USA und Mexiko.", k:"CA US MX"},
+    central:{g:"northam", n:"Mittelamerika", t:"Die Landbrücke von Guatemala bis Panama.", k:"GT BZ SV HN NI CR PA"},
+    caribbean:{g:"northam", n:"Die Karibik", t:"Große Inseln im Westen, eine Kette kleiner im Osten.", k:"CU JM HT DO BS KN AG DM LC VC BB GD TT"},
+    andes:{g:"southam", n:"Der Westen", t:"Entlang der Anden.", k:"CO VE EC PE BO CL"},
+    eastsouth:{g:"southam", n:"Der Osten", t:"Von Guyana bis Argentinien.", k:"GY SR BR PY UY AR"},
+    bigisles:{g:"oceania", n:"Die größeren", t:"Australien, Neuseeland und die Inseln nordöstlich davon.", k:"AU NZ PG SB VU FJ"},
+    smallisles:{g:"oceania", n:"Die kleinen Inseln", t:"Über den Pazifik verstreut.", k:"TV KI NR MH FM PW WS TO"}
+  }, regionOf:k => window.LEARN.of[k],
+  lesson:[
+    {intro:1},
+    {t:"Zuerst die Kontinente", en:"First the continents", ch:"Kontinente", word:"Kontinent", parts:true},
+    {t:"Europa", en:"Europe", ch:"Europa", pick:["europe"], html:`Wähle eine Region, dann einen Namen in der Liste, um zu sehen, wo er liegt.`},
+    {t:"Südamerika", en:"South America", ch:"Südamerika", pick:["southam"]},
+    {t:"Nordamerika", en:"North America", ch:"Nordamerika", pick:["northam"]},
+    {t:"Asien", en:"Asia", ch:"Asien", pick:["asia"]},
+    {t:"Afrika", en:"Africa", ch:"Afrika", pick:["africa"]},
+    {t:"Ozeanien", en:"Oceania", ch:"Ozeanien", pick:["oceania"], play:["du kennst jedes Land auf der Karte", "als Nächstes kommen Flaggen und Hauptstädte"]},
+    {t:"Flaggen, die sich ähneln", en:"Flags that look alike", ch:"Flaggen", ask:"none", html:`<table class="like"><tr><td><img src="../learn/img/world/id.webp" alt="Indonesien" title="Indonesien"><img src="../learn/img/world/mc.webp" alt="Monaco" title="Monaco"></td><td>Gleich. Die von Monaco ist nur etwas kürzer. Im Quiz zählen beide.</td></tr><tr><td><img src="../learn/img/world/ro.webp" alt="Rumänien" title="Rumänien"><img src="../learn/img/world/td.webp" alt="Tschad" title="Tschad"></td><td>Gleich. Das Blau des Tschad ist etwas dunkler. Im Quiz zählen beide.</td></tr><tr><td><img src="../learn/img/world/pl.webp" alt="Polen" title="Polen"><img src="../learn/img/world/id.webp" alt="Indonesien" title="Indonesien"></td><td>Weiß oben: Polen. Rot oben: Indonesien.</td></tr><tr><td><img src="../learn/img/world/ie.webp" alt="Irland" title="Irland"><img src="../learn/img/world/ci.webp" alt="Elfenbeinküste" title="Elfenbeinküste"></td><td>Grün am Mast: Irland. Orange am Mast: Elfenbeinküste.</td></tr><tr><td><img src="../learn/img/world/nl.webp" alt="Niederlande" title="Niederlande"><img src="../learn/img/world/lu.webp" alt="Luxemburg" title="Luxemburg"></td><td>Dunkelblau: Niederlande. Hellblau: Luxemburg.</td></tr><tr><td><img src="../learn/img/world/au.webp" alt="Australien" title="Australien"><img src="../learn/img/world/nz.webp" alt="Neuseeland" title="Neuseeland"></td><td>Weiße Sterne, ein großer: Australien. Vier rote Sterne: Neuseeland.</td></tr><tr><td><img src="../learn/img/world/no.webp" alt="Norwegen" title="Norwegen"><img src="../learn/img/world/is.webp" alt="Island" title="Island"></td><td>Blaues Kreuz auf Rot: Norwegen. Rotes Kreuz auf Blau: Island.</td></tr><tr><td><img src="../learn/img/world/ru.webp" alt="Russland" title="Russland"><img src="../learn/img/world/si.webp" alt="Slowenien" title="Slowenien"><img src="../learn/img/world/sk.webp" alt="Slowakei" title="Slowakei"></td><td>Kein Wappen: Russland. Drei Berggipfel: Slowenien. Weißes Kreuz: Slowakei.</td></tr><tr><td><img src="../learn/img/world/co.webp" alt="Kolumbien" title="Kolumbien"><img src="../learn/img/world/ec.webp" alt="Ecuador" title="Ecuador"><img src="../learn/img/world/ve.webp" alt="Venezuela" title="Venezuela"></td><td>Nichts: Kolumbien. Wappen: Ecuador. Bogen aus Sternen: Venezuela.</td></tr><tr><td><img src="../learn/img/world/ml.webp" alt="Mali" title="Mali"><img src="../learn/img/world/gn.webp" alt="Guinea" title="Guinea"><img src="../learn/img/world/sn.webp" alt="Senegal" title="Senegal"></td><td>Grün zuerst: Mali. Rot zuerst: Guinea. Mit Stern: Senegal.</td></tr><tr><td><img src="../learn/img/world/in.webp" alt="Indien" title="Indien"><img src="../learn/img/world/ne.webp" alt="Niger" title="Niger"></td><td>Blaues Rad: Indien. Orangefarbene Scheibe: Niger.</td></tr><tr><td><img src="../learn/img/world/sv.webp" alt="El Salvador" title="El Salvador"><img src="../learn/img/world/ni.webp" alt="Nicaragua" title="Nicaragua"><img src="../learn/img/world/hn.webp" alt="Honduras" title="Honduras"></td><td>Rundes Wappen mit Text: El Salvador. Dreieck: Nicaragua. Fünf Sterne: Honduras.</td></tr><tr><td><img src="../learn/img/world/qa.webp" alt="Katar" title="Katar"><img src="../learn/img/world/bh.webp" alt="Bahrain" title="Bahrain"></td><td>Dunkelrot, sehr lang: Katar. Rot: Bahrain.</td></tr><tr><td><img src="../learn/img/world/jo.webp" alt="Jordanien" title="Jordanien"><img src="../learn/img/world/ps.webp" alt="Palästina" title="Palästina"></td><td>Mit Stern: Jordanien. Ohne: Palästina.</td></tr></table>`},
+    {layer:"capital", t:"Europa", en:"Europe", ch:"Hauptstädte", pick:["europe"], html:`Der Punkt zeigt, wo die Hauptstadt liegt.`},
+    {layer:"capital", t:"Südamerika", en:"South America", ch:"Hauptstädte", pick:["southam"]},
+    {layer:"capital", t:"Nordamerika", en:"North America", ch:"Hauptstädte", pick:["northam"]},
+    {layer:"capital", t:"Asien", en:"Asia", ch:"Hauptstädte", pick:["asia"]},
+    {layer:"capital", t:"Afrika", en:"Africa", ch:"Hauptstädte", pick:["africa"]},
+    {layer:"capital", t:"Ozeanien", en:"Oceania", ch:"Hauptstädte", pick:["oceania"]},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit einem Kontinent und „Finden“ an.", "Dann Flaggen, dann „Benennen“.", "Zuletzt wechsle von „Klicken“ zu „Schreiben“. Was du schreiben kannst, weißt du wirklich."]}
+  ]
+};
+{ // the capitals use the outlines, groups and regions of the countries, hints come with the data. See learn/tools/world.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, A = D.country.items, B = D.capital.items; C.layers[1].groups = C.layers[0].groups; C.of = {};
+  for (const l of C.layers) { l.hints = {}; const I = D[l.id].items; for (const k in I) { C.of[k] = I[k].r; if (I[k].hint) l.hints[k] = I[k].hint; } }
+  for (const k in B) if (A[k]) for (const p of "dlbc") B[k][p] = A[k][p];
+}
+</script>
+<script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c1d28c"></script><script src="../learn/places/world.js?v=1"></script><script src="learn/mentions.js?v=47a441"></script><script src="learn/teach.js?v=f8b2c8"></script>
+</body></html>

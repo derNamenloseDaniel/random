@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-cantons-switzerland.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Kantone der Schweiz</title>
+<meta name="description" content="Lern die 26 Kantone der Schweiz auf einer Karte, nach Sprache geordnet, mit Hauptorten und einem Klick-Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-cantons-switzerland.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/quiz.css?v=23">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=8">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/switzerland-cantons.js?v=1"></script><script src="learn/names/switzerland-cantons.js?v=9cd95b"></script>
+<script>
+window.LEARN = {
+  key:"switzerland-cantons", id:"chkant",
+  country:"Schweiz", title:"Lernkarte: Kantone der Schweiz",
+  placeholder:"z. B. Valais, Wallis oder VS",
+  search:"switzerland cantons",
+  layers:[{
+    id:"canton", label:"Kantone", unit:["Kanton", "Kantone"], ask:"name", show:"abbr",
+    groups:{
+      french:{n:"Französisch", h:214, s:72},
+      bi:{n:"Französisch und Deutsch", h:275, s:55, k:"Die Sprache wechselt im Kanton: Französisch im Westen, Deutsch im Osten."},
+      south:{n:"Italienisch und Rätoromanisch", h:120, s:48, k:"Nur Ticino ist ganz italienisch."},
+      north:{n:"Deutsch: Norden", h:46, s:78},
+      centre:{n:"Deutsch: Mitte", h:22, s:78},
+      east:{n:"Deutsch: Osten", h:346, s:66}
+    },
+    hints:{
+      BE:"Meist Deutsch. Französisch nur im Nordwesten, beides rund um Biel/Bienne.",
+      FR:"Meist Französisch. Deutsch im Nordosten.",
+      VS:"Französisch bis Sierre, weiter oben im Tal Deutsch.",
+      GR:"Meist Deutsch, in manchen Tälern Rätoromanisch, ganz im Süden Italienisch."
+    }
+  }],
+  links:[["https://www.plonkit.net/switzerland", "Guide von Plonk It: Schweiz", "Alle anderen Hinweise zum Land."]],
+  about:`Straßenkarte: Straßen &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Flüsse und Seen <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, Orte <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Grenzen und Seen: <a href="https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d" target="_blank" rel="noopener">swissBOUNDARIES3D</a> und <a href="https://www.swisstopo.admin.ch/en/landscape-model-swisstlmregio" target="_blank" rel="noopener">swissTLMRegio</a> © swisstopo (2026), <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices" target="_blank" rel="noopener">Open Government Data</a>, vereinfacht. Nachbarländer: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, gemeinfrei.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {t:"Zuerst die Sprache", en:"First the language", word:"Teil", parts:true, html:`Die Sprache auf den Schildern schließt schon die meisten Kantone aus.`},
+    {g:"french", html:`Genève an der Spitze. Dann nach Norden Vaud, Neuchâtel und Jura.`, ch:"Sprachen"},
+    {g:"bi"},
+    {g:"south", play:["du kannst die französischen, zweisprachigen und südlichen Kantone unterscheiden", "jetzt fehlen nur noch die deutschsprachigen Kantone"]},
+    {g:"north", html:`Von der Ecke nach Osten: die beiden Basel, Solothurn, Aargau, Zürich. Schaffhausen liegt meist nördlich des Rheins.`, ch:"Deutschsprachige Kantone"},
+    {g:"centre", html:`Kleine Kantone rund um den Vierwaldstättersee und den Zugersee.`},
+    {g:"east", html:`Die beiden Appenzell liegen mitten in St. Gallen. Thurgau liegt am Bodensee, Glarus im Süden.`},
+    {t:"Alle 26 Kantone", en:"All 26 cantons", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/switzerland-cantons.js?v=1"></script><script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c1d28c"></script><script src="../learn/places/switzerland-cantons.js?v=2"></script><script src="learn/mentions.js?v=47a441"></script><script src="learn/teach.js?v=f8b2c8"></script>
+</body></html>

@@ -1,4 +1,4 @@
-// Finished rounds, reminders, where the buttons of the overview lead, pictures to share. node history_test.js <puppeteer> <base url> <outdir>
+// Finished rounds, reminders, where the buttons of the overview lead, pictures to share. node history_test.js <puppeteer> <base url> <outdir> [part]   part: "pages" = everything but the pictures of all maps, 0-2 = a third of those, nothing = all
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], sleep = ms => new Promise(r => setTimeout(r, ms));
 const pages = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)), OV = "learnable-overview.html", AR = "learnable-phone-codes-argentina.html";
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; }, J = JSON.stringify;
@@ -11,10 +11,10 @@ const ago = (n, o) => ({c:1, np:1, lv:1, best:o.n, keep:0, ms:30000, at:now - n 
     if (o.store) await p.evaluateOnNewDocument(s => { try { if (sessionStorage.seeded) return; sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); } catch {} }, o.store);
     await p.goto(base + page); if (page.startsWith(OV)) await p.waitForFunction(() => document.body.dataset.ready, {timeout:6000}); await sleep(350); return p;
   }
-  const play = (p, miss = 0) => p.evaluate(m => { let n = 0; while (live()) { if (n++ < m) answer(null); answer(Q.key); if (live() && Q.ok) { clearTimeout(wait); ask(); } } }, miss);
+  const play = (p, miss = 0) => p.evaluate(m => { let n = 0; while (live()) { if (n++ < m) answer(null); answer(typeof L !== "undefined" && L?.clues ? Q.right[0] : Q.key); if (live() && Q.ok) { clearTimeout(wait); ask(); } } }, miss);
   const picture = p => p.waitForFunction(() => { const i = document.querySelector("#share img"); return i?.complete && i.naturalWidth ? i : null; }, {timeout:5000}).then(() => p.evaluate(() => { const i = document.querySelector("#share img"), c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d"); g.drawImage(i, 0, 0); const d = g.getImageData(48, 48, 460, 530).data, s = new Set(); for (let q = 0; q < d.length; q += 44) s.add([d[q] >> 4, d[q + 1] >> 4, d[q + 2] >> 4].join()); return {size:[i.naturalWidth, i.naturalHeight].join("x"), colours:s.size, alt:i.alt}; }));
   const follow = async (p, sel) => { await Promise.all([p.waitForNavigation(), p.evaluate(s => document.querySelector(s).click(), sel)]); await sleep(500); return p.evaluate(() => ({page:location.pathname.split("/").pop(), picking:picking(), live:!!live(), mode:String(mode), now:document.querySelector("#pnow b")?.innerText, road:typeof onRoad === "function" ? onRoad() : road, order:document.querySelector("input[name=order]:checked")?.value || ""})); };
-  const jobs = [
+  const part = process.argv[5], jobs = [...!part || part === "pages" ? [
     async () => { // days and breaks
       const p = await open("learnable-states-brazil.html"), r = await p.evaluate(() => {
         const real = Date.now, t0 = new Date(2026, 4, 10, 20).getTime(), at = (d, h = 0) => { Date.now = () => t0 + d * 864e5 + h * 36e5; }, id = "x|1.all", add = (missed, o = {}) => HIST.add({id, store:"x", mode:"1", set:"all", type:"find", label:"All", n:20, missed, ms:60000, ...o}), e = (k = id) => { const s = HIST.sets()[k]; return s && [s.lv, s.due - HIST.dayOf(Date.now()), s.np, s.c, s.keep]; }, o = [];
@@ -73,7 +73,7 @@ const ago = (n, o) => ({c:1, np:1, lv:1, best:o.n, keep:0, ms:30000, at:now - n 
         const g = await follow(p, "#today .main"); ok(g.page === "learnable-states-brazil.html" && g.picking && !g.live && g.now === "All states", `${w} Prove it: ${J(g)}`); await p.goBack(); await sleep(500); ok(!await p.$eval("#history", e => e.hidden), w + " history stays open"); p.once("dialog", d => d.accept()); await p.evaluate(() => document.querySelector("#reset").click()); await sleep(120); ok(await p.evaluate(() => !localStorage["learn.sets"] && !localStorage["learn.rounds"] && document.querySelector("#history").hidden), w + " deleting the progress deletes the history"); ok(!p.errs.length, "no errors " + p.errs); await p.close();
       }
     },
-    ...[0, 1, 2].map(n => async () => { for (const f of pages.filter((_, i) => i % 3 === n)) { // the picture of every level of every map
+    ] : [], ...[0, 1, 2].filter(n => !part || n === +part).map(n => async () => { for (const f of pages.filter((_, i) => i % 3 === n)) { // the picture of every level of every map
       const p = await open(f), l = await p.evaluate(() => C.layers ? C.layers.map(l => l.id) : [2, 3]), bad = [];
       for (const m of l) { await p.evaluate(m => { if (typeof setLayer === "function") setLayer(m); else setMode(m); fillSets("all"); begin(); }, m); await play(p, 2); await p.evaluate(() => document.querySelector("#hshare").click()); const i = await picture(p).catch(e => ({error:e.message})); if (i.size !== "1200x630" || !(i.colours > 4) || !/right at the first try/.test(i.alt)) bad.push(m + " " + J(i)); await p.evaluate(() => document.querySelector("#share").close()); await sleep(40); }
       ok(!bad.length && !p.errs.length, `${f.slice(10, -5)}: picture of ${l.length} ${l.length === 1 ? "level" : "levels"} ${bad.concat(p.errs).join("; ")}`); await p.close(); } })];

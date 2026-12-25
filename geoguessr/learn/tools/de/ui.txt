@@ -1,0 +1,1127 @@
+# German for the scripts. Two lines per text: the English one as in the script, then "= " and the German one. See tools/translate.js
+# {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
+
+Search GeoGuessr for maps: {0}
+= Auf GeoGuessr nach Karten suchen: {0}
+Play on GeoGuessr
+= Auf GeoGuessr spielen
+Examples
+= Beispiele
+stands for any digit:
+= steht für eine beliebige Ziffer:
+shows {0} to {1}.
+= zeigt {0} bis {1}.
+← All maps
+= ← Alle Karten
+Map of {0}
+= Karte: {0}
+Zoom in
+= Vergrößern
+Zoom out
+= Verkleinern
+Show the whole map
+= Ganze Karte zeigen
+Show the whole map (0)
+= Ganze Karte zeigen (0)
+Show whole country
+= Ganzes Land zeigen
+Show whole country (0)
+= Ganzes Land zeigen (0)
+Matches
+= Treffer
+Map options
+= Kartenoptionen
+Focus mode: map only
+= Fokusmodus: nur die Karte
+Show phone code areas
+= Vorwahlgebiete zeigen
+Quiz options
+= Quizoptionen
+Show big cities
+= Große Städte zeigen
+Show {0} names
+= Namen der {pl:0} zeigen
+Ask for one capital per country only
+= Nur eine Hauptstadt pro Land fragen
+Keep solved ones on the map
+= Gelöste auf der Karte lassen
+About this map
+= Über diese Karte
+{0} {1}Progress is saved in this browser only.
+= {0} {1}Der Fortschritt wird nur in diesem Browser gespeichert.
+What to learn
+= Was lernen
+Switch the map (R)
+= Karte umschalten (R)
+Filter roads
+= Straßen filtern
+aria-label="Look up a place"
+= aria-label="Ort suchen"
+Clear the filter
+= Filter löschen
+Clear (Esc)
+= Löschen (Esc)
+Map filter
+= Kartenfilter
+Good to know
+= Gut zu wissen
+Highlight {0} borders
+= Grenzen der {pl:0} hervorheben
+The quiz numbers are random.
+= Die Nummern im Quiz sind zufällig.
+Find it
+= Finden
+Name it
+= Benennen
+Name it, written
+= Benennen, schriftlich
+Flag
+= Flagge
+Flag, written
+= Flagge, schriftlich
+Towns
+= Orte
+Photo: {0}{1}
+= Foto: {0}{1}
+, partly blurred
+= , teilweise unscharf gemacht
+Same {0}: {1}
+= {Gleich:0}: {1}
+Sign map
+= Schilderkarte
+Code map
+= Lernkarte
+Road map
+= Straßenkarte
+No road {0} on this map.
+= Keine Straße {0} auf dieser Karte.
+{0} road{1}
+= {0} {=n === 1 ? "Straße" : "Straßen"}
+start{0} like this
+= {=n === 1 ? "beginnt" : "beginnen"} so
+Main city
+= Größte Stadt
+Capital
+= Hauptstadt
+sometimes here
+= manchmal hier
+nearly only here
+= fast nur hier
+only here
+= nur hier
+here and in {0} other{1}
+= hier und in {0} {=n > 2 ? "anderen" : "anderem"}
+Close
+= Schließen
+Close (Esc)
+= Schließen (Esc)
+Both together: only in {0}.
+= Beides zusammen: nur in {0}.
+Photo: {0}
+= Foto: {0}
+Mostly in
+= Meist in
+Only in
+= Nur in
+Found in
+= Zu finden in
+, sometimes in {0}
+= , manchmal in {0}
+Together they leave only this one:
+= Zusammen passt nur dieses Gebiet:
+No clue for this {0} yet.
+= Noch kein Hinweis für {diesen:0}.
+Focus mode
+= Fokusmodus
+Only the {0} and their labels. No cities, no other names, and nothing lights up.
+= Nur die {0} und ihre Beschriftung. Keine Städte, keine anderen Namen, und nichts leuchtet auf.
+Look at the map and try to remember what is where. Then test yourself with
+= Schau dir die Karte an und merk dir, was wo liegt. Dann teste dich mit
+Quiz me
+= Quiz
+End focus mode
+= Fokusmodus beenden
+From
+= Von
+Via
+= Über
+To
+= Nach
+Country
+= Land
+Capitals
+= Hauptstädte
+Photo of a {0}: {1}
+= Foto: {1}
+Practice {0} ({1})
+= {0} üben ({1})
+Choose a {0} to learn it
+= Wähle etwas zum Üben
+Quiz me: {0} ({1})
+= Quiz: {0} ({1})
+No code starts like this.
+= Keine Vorwahl beginnt so.
+Nothing found.
+= Nichts gefunden.
+All {0} {1}
+= Alle {0} {1}
+{0}, {1} of 3
+= {0}, {1} von 3
+{0} of {1} learned{2}
+= {0} von {1} gelernt{2}
+20 you know least
+= Deine 20 schwächsten
+Due for review
+= Zu wiederholen
+Along the lines.
+= Entlang der Linien.
+A to Z.
+= Von A bis Z.
+Drawing of this {0}
+= Zeichnung
+What is the {0}?{1}
+= Wie heißt {der:0}?{1}
+Which {0} is this?
+= {Welcher:0} ist das?
+Which {0} has both? Click it.
+= Wo gibt es beides? Klick auf {den:0}.
+Where is this found? Click {0}{1}.
+= Wo gibt es das? Klick auf {=_de.ein(AREA()[0], "a")}{1}.
+that has it
+= , wo es das gibt
+Write the country of this flag.
+= Schreib das Land zu dieser Flagge.
+Click the country of this flag.
+= Klick auf das Land dieser Flagge.
+Click the {0} with this {1}.
+= Klick auf {den:0} mit {diesem:1}.
+The {0} is marked on the map. Write the name{1}.
+= {Der:0} ist auf der Karte markiert. Schreib den Namen{1}.
+of its {0}
+= der {0}
+{0} is marked on the map.{1}
+= {=L.areas ? _de.Der(L.areas[0]) : "Das Gebiet"} ist auf der Karte markiert.{1}
+Keys 1 to 4 work too.
+= Die Tasten 1 bis 4 gehen auch.
+Click the {0} that links these towns.
+= Klick auf {den:0}, {rel:0} diese Orte verbindet.
+Click this {0} on the map.
+= Klick {diesen:0} auf der Karte an.
+Click the area this number is from. {0}
+= Klick auf das Gebiet, aus dem diese Nummer kommt. {0}
+The digits in yellow decide.
+= Die gelben Ziffern entscheiden.
+The area code decides.
+= Die Vorwahl entscheidet.
+the {0} one is
+= das {=i ? "zweite" : "erste"} ist
+, found in {0} {1}.
+= , zu finden in {0} Gebieten.
+it is in this part:
+= es liegt in diesem Teil:
+the country is
+= das Land ist
+it starts with
+= es beginnt mit
+and has {0} letters.
+= und hat {0} Buchstaben.
+the {0} is
+= {=_de.der(cityWord())} ist
+in order
+= der Reihe nach
+road map
+= Straßenkarte
+Review
+= Wiederholen
+{0} missed
+= {0} Fehler
+Stop
+= Beenden
+Hint
+= Tipp
+Show me
+= Zeigen
+Your answer
+= Deine Antwort
+Name of the {0}
+= Name
+Answers
+= Antworten
+· {0} in a row
+= · {0} in Folge
+Hint:
+= Tipp:
+This {0} is also seen in
+= Das gibt es auch in
+, but less often. Where is it typical?
+= , aber seltener. Wo ist es typisch?
+{0} is marked in red. Click
+= {0} ist rot markiert. Klick auf
+to go on.
+= , um weiterzumachen.
+That is {0}. Click
+= Das ist {0}. Klick auf
+{0} marked in yellow{1} to go on.
+= {0} gelb markiert, um weiterzumachen.
+one of the places
+= einen der Orte
+Right, but
+= Stimmt, aber
+is solved already. Which other {0} has this {1}?
+= ist schon gelöst. Wo gibt es das noch?
+{0} is {1}
+= {0} ist {1}
+Write it to go on.
+= Schreib es, um weiterzumachen.
+Click the right answer to go on.
+= Klick auf die richtige Antwort, um weiterzumachen.
+Click {0} to go on.
+= Klick {=s ? "eines davon" : "es"} an, um weiterzumachen.
+That was {0}.
+= Das war {0}.
+Not {0}.
+= Nicht {0}.
+This is the flag of
+= Das ist die Flagge von
+, marked in yellow.
+= , gelb markiert.
+is {0} capital of
+= ist {=c.role ? "eine" : "die"} Hauptstadt von
+, marked in yellow
+= , gelb markiert
+This is
+= Das ist
+: {0}. Click {1} to go on.{2}
+= : {0}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{2}
+{0} is not right.
+= {0} stimmt nicht.
+{0}. Click the right answer to go on.
+= {0}. Klick auf die richtige Antwort, um weiterzumachen.
+, not {0} (red)
+= , nicht {0} (rot)
+This {0} is {1} {2}. Click {3} to go on.
+= Das gehört zu {2}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.
+{0}{1} marked in yellow. Click it to go on.
+= {0}{=L.ask === "number" ? "," : " ist"} gelb markiert. Klick darauf, um weiterzumachen.
+Not yet. Write
+= Noch nicht. Schreib
+No {0} is called \u201c{1}\u201d. Check the spelling or write another one.
+= „{1}“ gibt es hier nicht. Prüf die Schreibweise oder schreib etwas anderes.
+is a capital of this country too{0}. Which one is it for: {1}?
+= ist auch eine Hauptstadt dieses Landes{0}. Gesucht ist: {=esc(I[Q.key].role || "die Hauptstadt")}.
+Other quiz
+= Anderes Quiz
+In order
+= Der Reihe nach
+Round finished
+= Runde beendet
+Perfect round
+= Perfekte Runde
+New best time. Before: {0}.
+= Neue Bestzeit. Vorher: {0}.
+First best time saved.
+= Erste Bestzeit gespeichert.
+Best time: {0}.
+= Bestzeit: {0}.
+Look at these again:
+= Schau dir diese noch mal an:
+Retry missed
+= Fehler wiederholen
+All maps
+= Alle Karten
+Again
+= Noch mal
+{0}, {1}: {2} in {3}. Can you {4}?
+= {0}, {1}: {2} in {3}. {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
+{0} of {1} right at the first try
+= {0} von {1} beim ersten Versuch richtig
+perfect round, all {0} right
+= perfekte Runde, alle {0} richtig
+Cancel
+= Abbrechen
+All {0}
+= Alle {0}
+Learned before. Refresh them before you forget.
+= Schon gelernt. Frisch sie auf, bevor du sie vergisst.
+A quick round.
+= Eine schnelle Runde.
+{0} counts as learned after 3 correct answers.{1}
+= Nach 3 richtigen Antworten gilt etwas als gelernt.{1}
+Each type of quiz has its own progress.
+= Jede Quizart hat ihren eigenen Fortschritt.
+Ask with real photos{0}
+= Mit echten Fotos fragen{0}
+({0} of {1} {2} have one)
+= ({0} von {1} haben eines)
+Show {0}
+= {=L.ask === "number" ? "Vorwahlgebiete" : AREA()[1]} zeigen
+Show {0} names on the map
+= Namen auf der Karte zeigen
+Only the {0} and their labels (F)
+= Nur die {0} und ihre Beschriftung (F)
+Point at {0} to see {1}. Click to keep it open.
+= Zeig auf {=_de.ein(AREA()[0], "a")}, um {=L.clues ? "die Hinweise" : "mehr"} zu sehen. Ein Klick hält es offen.
+Tap {0} to see {1}.
+= Tipp auf {=_de.ein(AREA()[0], "a")}, um {=L.clues ? "die Hinweise" : "mehr"} zu sehen.
+Show side panel
+= Seitenleiste zeigen
+Hide side panel
+= Seitenleiste ausblenden
+A short guided lesson
+= Eine kurze geführte Lektion
+Teach me
+= Lernen
+{0} to {1}.
+= {0} bis {1}.
+Now make it stick. A few short rounds beat one long one.
+= Jetzt festigen. Ein paar kurze Runden bringen mehr als eine lange.
+Play the quiz until you get a perfect round.
+= Spiel das Quiz, bis dir eine perfekte Runde gelingt.
+Come back tomorrow. The quiz then offers what is due for review.
+= Komm morgen wieder. Das Quiz bietet dann an, was zu wiederholen ist.
+Use it in the game.
+= Nutz es im Spiel.
+Quiz: {0}
+= Quiz: {0}
+Start the quiz
+= Quiz starten
+{0} found so far.
+= {0} bisher gefunden.
+{0} of {1}
+= {0} von {1}
+All chapters
+= Alle Kapitel
+Close the lesson
+= Lektion schließen
+Back
+= Zurück
+Next round
+= Nächste Runde
+Try it
+= Probier es
+Next
+= Weiter
+Chapters
+= Kapitel
+Stop after any of them, your progress is saved.
+= Du kannst nach jedem aufhören, dein Fortschritt wird gespeichert.
+Click the area this number is from.
+= Klick auf das Gebiet, aus dem diese Nummer kommt.
+{0} Click the area this number is from.
+= {0} Klick auf das Gebiet, aus dem diese Nummer kommt.
+The numbers come in order.
+= Die Nummern kommen der Reihe nach.
+Any order now, without the lines.
+= Jetzt gemischt und ohne Linien.
+Which {0} is it in? Click the {1}.
+= Wo liegt das? Klick auf {den:1}.
+: {0}, marked in yellow. Click {1} to go on.
+= : {0}, gelb markiert. Klick {=t.right.length > 1 ? "eines davon" : "es"} an, um weiterzumachen.
+That is {0}.
+= Das ist {0}.
+It is in
+= Es liegt in
+That is {0}. This {1} is {2}
+= Das ist {0}. Gesucht ist
+go on to the next chapter
+= weiter zum nächsten Kapitel
+stop here
+= hier aufhören
+{0} A good place to
+= {0} Hier kannst du gut
+stop
+= aufhören
+Your progress is saved.
+= Dein Fortschritt ist gespeichert.
+Chapter saved, {0} of {1} done.
+= Kapitel gespeichert, {0} von {1} geschafft.
+Next chapter{0}
+= Nächstes Kapitel{0}
+{0} found.
+= {0} gefunden.
+{0}{1} {2} tricky, have another look.
+= {0}{1} {=/war/.test($2) ? $2 : m.length === 1 ? "war" : "waren"} knifflig, schau noch mal hin.
+and {0} more
+= und {0} weitere
+No mistakes!
+= Keine Fehler!
+All correct!
+= Alles richtig!
+Chapter saved, {0} of {1} done.{2}
+= Kapitel gespeichert, {0} von {1} geschafft.{2}
+A good place to stop.
+= Hier kannst du gut aufhören.
+Stop here
+= Hier aufhören
+Show pattern
+= Muster zeigen
+You see the question and click the place.
+= Du siehst die Frage und klickst den Ort an.
+A place is marked and you pick its name.
+= Ein Ort ist markiert und du wählst seinen Namen.
+You see a flag and find its country.
+= Du siehst eine Flagge und findest das Land.
+You see towns and click the road that links them.
+= Du siehst Orte und klickst die Straße an, die sie verbindet.
+Choose a quiz
+= Wähle ein Quiz
+{0} of {1} right
+= {0} von {1} richtig
+, {0} of {1} right
+= , {0} von {1} richtig
+{0}{1} of {2} right
+= {0}{1} von {2} richtig
+best time {0}
+= Bestzeit {0}
+Start
+= Starten
+What
+= Was
+How
+= Wie
+Answer
+= Antwort
+Click
+= Klicken
+Write
+= Schreiben
+Here you always click: the name is the question.
+= Hier klickst du immer: Der Name ist die Frage.
+Harder. Small typos are fine. Has its own score.
+= Schwerer. Kleine Tippfehler sind okay. Eigene Wertung.
+Choose one of four names.
+= Wähle einen von vier Namen.
+Click it on the map.
+= Klick auf der Karte.
+Order
+= Reihenfolge
+Mixed
+= Gemischt
+{0} Has its own score.
+= {0} Eigene Wertung.
+Every question can be anywhere, like in the game.
+= Jede Frage kann überall liegen, wie im Spiel.
+Map
+= Karte
+Harder, like in the game: only towns, borders and roads. Has its own score.
+= Schwerer, wie im Spiel: nur Orte, Grenzen und Straßen. Eigene Wertung.
+The areas are drawn. Good to start with.
+= Die Gebiete sind eingezeichnet. Gut für den Anfang.
+Yay, {0}!
+= Super, {0}!
+How about a real round before you go on? Come back afterwards: {0}.
+= Wie wäre es mit einer echten Runde, bevor du weitermachst? Komm danach wieder: {0}.
+last try had mistakes
+= letzter Versuch mit Fehlern
+not done yet
+= noch nicht gemacht
+not opened yet
+= noch nicht geöffnet
+done
+= geschafft
+Step {0} of {1}: {2}, {3}
+= Schritt {0} von {1}: {2}, {3}
+Last time you missed
+= Letztes Mal falsch:
+Still to repeat:
+= Noch zu wiederholen:
+Part {0} of 2
+= Teil {0} von 2
+✓ {0} of {1}
+= ✓ {0} von {1}
+Try again
+= Noch mal versuchen
+You missed {0}. Look at {1} on the map, then try again{2} or {3}.
+= Falsch waren {0}. Schau auf der Karte nach und versuch es noch mal{2} oder {3}.
+, go on to mixed
+= , mach gemischt weiter
+Both parts without a mistake. You know this area now!
+= Beide Teile ohne Fehler. Dieses Gebiet kannst du jetzt!
+Nicely done! You know this area now.
+= Gut gemacht! Dieses Gebiet kannst du jetzt.
+Nicely done! Mixed is at {0} of {1} so far, get the rest too.
+= Gut gemacht! Gemischt sind es bisher {0} von {1}, hol dir den Rest auch noch.
+Nicely done! Now try mixed for a greater challenge.
+= Gut gemacht! Versuch es jetzt gemischt, das ist schwerer.
+New
+= Neu
+Growing
+= Wächst
+Settled
+= Sitzt
+Solid
+= Fest
+Long-term
+= Langzeit
+For good
+= Für immer
+{0} days ago
+= vor {0} Tagen
+{0} weeks ago
+= vor {0} Wochen
+{0} months ago
+= vor {0} Monaten
+in {0} days
+= in {0} Tagen
+Good that you checked. What you missed comes back soon.
+= Gut, dass du es geprüft hast. Was falsch war, kommt bald wieder.
+All right! Repeating is what makes it stick.
+= Alles richtig! Durch Wiederholen bleibt es hängen.
+Your first perfect round here. Can you still do it {0}?
+= Deine erste perfekte Runde hier. Schaffst du es {0} noch mal?
+Still perfect after {0}! Next check {1}.
+= Nach {=gone === 1 ? "einem Tag" : gone + " Tagen"} immer noch perfekt! Nächste Prüfung {1}.
+Perfect again. It sticks best if you come back {0}.
+= Wieder perfekt. Am besten bleibt es hängen, wenn du {0} wiederkommst.
+{0} slipped away after {1}. That is normal, and they come back faster than the first time.
+= {0} vergessen nach {=gone === 1 ? "einem Tag" : gone + " Tagen"}. Das ist normal, und beim zweiten Mal geht es schneller.
+So close: only {0} from a perfect round.
+= Ganz knapp: Nur {0} {=r.missed === 1 ? "fehlte" : "fehlten"} zur perfekten Runde.
+Your best so far: {0} of {1} at the first try.
+= Dein bisher bestes Ergebnis: {0} von {1} beim ersten Versuch.
+{0} of {1} at the first try. Every round makes it more.
+= {0} von {1} beim ersten Versuch. Mit jeder Runde werden es mehr.
+right at the first try
+= beim ersten Versuch richtig
+at the first try
+= beim ersten Versuch
+Can you do it too?
+= Schaffst du das auch?
+Can you beat it?
+= Schaffst du mehr?
+My map knowledge
+= Mein Kartenwissen
+Learnable maps for GeoGuessr
+= Lernkarten für GeoGuessr
+Share
+= Teilen
+The picture is made in your browser. Nothing is uploaded.
+= Das Bild entsteht in deinem Browser. Nichts wird hochgeladen.
+Save picture
+= Bild speichern
+Copy picture
+= Bild kopieren
+Copy text and link
+= Text und Link kopieren
+Copied
+= Kopiert
+Not possible here
+= Hier nicht möglich
+{0} due for review
+= {0} zu wiederholen
+Explore
+= Entdecken
+Continue
+= Weiter
+Next: {0}{1}
+= Als Nächstes: {0}{1}
+, {0} of {1} right
+= , {0} von {1} richtig
+Next: all {0} together{1}
+= Als Nächstes: alle {0} zusammen{1}
+, {0} right so far
+= , bisher {0} richtig
+Welcome back!
+= Willkommen zurück!
+New here?
+= Neu hier?
+Learn the clues that tell you where you are in GeoGuessr. One round takes a few minutes.
+= Lern die Hinweise, die dir in GeoGuessr verraten, wo du bist. Eine Runde dauert ein paar Minuten.
+{0}Still got it?
+= {0}Kannst du es noch?
+: perfect {0}. One round will tell.
+= : {0} perfekt. Eine Runde zeigt es.
+Prove it
+= Beweis es
+Or {0}
+= Oder {0}
+Review {0}, {1} ({2})
+= {0}, {1} wiederholen ({2})
+{0}{1} due for review
+= {0}{1} zu wiederholen
+Repeating something just before you forget it makes it stick.
+= Was du kurz vor dem Vergessen wiederholst, bleibt hängen.
+Nothing to review today
+= Heute nichts zu wiederholen
+Everything learned
+= Alles gelernt
+All fresh. Next check: {0}, {1}.
+= Alles frisch. Nächste Prüfung: {0}, {1}.
+A good moment to learn something new.
+= Ein guter Moment, um etwas Neues zu lernen.
+Reviews show up here when something is due.
+= Hier steht, wenn etwas zu wiederholen ist.
+Answers in the last 7 days: {0}
+= Antworten in den letzten 7 Tagen: {0}
+{0} {1} today
+= {0} {=sum === 1 ? "Antwort" : "Antworten"} heute
+History
+= Verlauf
+Perfect scores
+= Perfekte Runden
+Share my profile
+= Mein Profil teilen
+Memory: {0}, {1} of 6
+= Gedächtnis: {0}, {1} von 6
+{0}: grows with every perfect round after a break
+= {0}: wächst mit jeder perfekten Runde nach einer Pause
+Perfect {0}{1}
+= Perfekt {0}{1}
+Share {0}
+= {0} teilen
+, next check {0}
+= , nächste Prüfung {0}
+Show all {0}
+= Alle {0} zeigen
+Finish a quiz without a mistake and it shows up here. After a while you are asked whether you still know it.
+= Schaff ein Quiz ohne Fehler, dann steht es hier. Nach einer Weile wirst du gefragt, ob du es noch kannst.
+Last rounds
+= Letzte Runden
+{0}{1}: perfect round, all {2} right{3}. Can you do it too?
+= {0}{1}: perfekte Runde, alle {2} richtig{3}. Schaffst du das auch?
+{0}, {1} of {2}
+= {0}, {1} von {2}
+My map knowledge for GeoGuessr: {0}.
+= Mein Kartenwissen für GeoGuessr: {0}.
+Perfect {0}
+= Perfekt {0}
+Practiced {0}
+= Geübt {0}
+{0} of {1} learned
+= {0} von {1} gelernt
+Part of the world
+= Teil der Welt
+Everywhere
+= Überall
+How to learn this
+= So lernst du das
+For looking things up
+= Zum Nachschlagen
+All codes
+= Alle Vorwahlen
+Nothing found. Try a state, a bigger town, the first digits of a number or a topic like “phone”.
+= Nichts gefunden. Versuch es mit einem Bundesstaat, einer größeren Stadt, den ersten Ziffern einer Nummer oder einem Thema wie „Vorwahl“.
+Delete all progress, best times and the history of every map? This cannot be undone.
+= Den ganzen Fortschritt, alle Bestzeiten und den Verlauf jeder Karte löschen? Das lässt sich nicht rückgängig machen.
+perfect round
+= perfekte Runde
+perfect rounds
+= perfekte Runden
+day practiced
+= Tag geübt
+days practiced
+= Tage geübt
+More about {0}
+= Mehr zu: {0}
+Related maps
+= Verwandte Karten
+{0} river
+= Fluss {0}
+River
+= Fluss
+✓ all right
+= ✓ alles richtig
+All
+= Alle
+{0} split by the first digit
+= {0}, geteilt nach der ersten Ziffer
+aria-label="{0}, all right"
+= aria-label="{0}, alles richtig"
+Steps
+= Schritte
+Step {0}: {1}
+= Schritt {0}: {1}
+Start the 2-digit quiz
+= Quiz mit 2 Ziffern starten
+Stop whenever you like, your progress is saved.
+= Hör auf, wann du willst, dein Fortschritt wird gespeichert.
+Picture it
+= Stell es dir vor
+Show 4-digit codes
+= 4-stellige Vorwahlen zeigen
+{0} Click where this number is from.
+= {0} Klick dorthin, wo diese Nummer herkommt.
+Any order now{0}.
+= Jetzt gemischt{0}.
+, without the lines
+= , ohne die Linien
+{0}Click where this number is from.
+= {0}Klick dorthin, wo diese Nummer herkommt.
+{0}: every piece comes up once.
+= {0}: Jedes Stück kommt einmal dran.
+You missed {0}. Look at {1} on the map, then try again or go on.
+= Falsch waren {0}. Schau auf der Karte nach, dann versuch es noch mal oder mach weiter.
+Nicely done, no mistakes! {0}
+= Gut gemacht, keine Fehler! {0}
+Now everything together.
+= Jetzt alles zusammen.
+Next: all
+= Weiter: alle
+Next:
+= Weiter:
+pick another area
+= wähle ein anderes Gebiet
+Next area: {0}
+= Nächstes Gebiet: {0}
+Next step
+= Nächster Schritt
+Done.
+= Geschafft.
+Phone code maps for {0} on GeoGuessr
+= Vorwahlkarten für {0} auf GeoGuessr
+Digits to learn
+= Ziffern zum Lernen
+The first two digits: big regions (2)
+= Die ersten zwei Ziffern: große Gebiete (2)
+Three digits: finer regions. Same color means same first two digits (3)
+= Drei Ziffern: feinere Gebiete. Gleiche Farbe heißt gleiche erste zwei Ziffern (3)
+Map of {0}'s phone code regions
+= Karte der Vorwahlgebiete: {0}
+Look up a number or city
+= Nummer oder Stadt suchen
+A code counts as learned after 3 correct answers.
+= Nach 3 richtigen Antworten gilt eine Vorwahl als gelernt.
+How to read a number
+= So liest du eine Nummer
+Only the phone code areas and their numbers (F)
+= Nur die Vorwahlgebiete und ihre Nummern (F)
+Thick borders, codes only by color (A)
+= Dicke Grenzen, Vorwahlen nur als Farbe (A)
+Highlight province borders
+= Provinzgrenzen hervorheben
+Keep solved codes on the map
+= Gelöste Vorwahlen auf der Karte lassen
+Show province names
+= Namen der Provinzen zeigen
+{0} Road map: roads from
+= {0} Straßenkarte: Straßen von
+, rivers and countries from Natural Earth, city sizes from
+= , Flüsse und Länder von Natural Earth, Stadtgrößen von
+© OpenStreetMap contributors
+= © OpenStreetMap-Mitwirkende
+Border tour
+= Grenztour
+See where one code ends and the next begins
+= Sieh, wo eine Vorwahl endet und die nächste beginnt
+{0} is split: look at the 4th digit
+= {0} ist geteilt: Schau auf die 4. Ziffer
+What the 4th digit tells you
+= Was die 4. Ziffer verrät
+What the 4th digit tells you ({0})
+= Was die 4. Ziffer verrät ({0})
+Back to the whole map
+= Zurück zur ganzen Karte
+Zoom in on {0}x
+= {0}x vergrößern
+Provinces
+= Provinzen
+Big cities
+= Große Städte
+Parts
+= Teile
+Point at an area to see it on the map.
+= Zeig auf ein Gebiet, um es auf der Karte zu sehen.
+Tap an area to zoom in on it.
+= Tipp auf ein Gebiet, um es zu vergrößern.
+Practice {0}x ({1} codes)
+= {0}x üben ({1} Vorwahlen)
+Point at a region to see its cities. Click to keep it open.
+= Zeig auf ein Gebiet, um seine Städte zu sehen. Ein Klick hält es offen.
+Tap a region to see its cities.
+= Tipp auf ein Gebiet, um seine Städte zu sehen.
+Only the areas and their codes. No cities, no borders of provinces, and nothing lights up.
+= Nur die Gebiete und ihre Vorwahlen. Keine Städte, keine Provinzgrenzen, und nichts leuchtet auf.
+Go from number to number and remember where each one is. Then test yourself with
+= Geh von Nummer zu Nummer und merk dir, wo sie liegt. Dann teste dich mit
+Now part of {0}
+= Heute Teil von {0}
+How {0}x is split
+= So ist {0}x geteilt
+Where its borders run ({0})
+= Wo die Grenzen verlaufen ({0})
+Mostly between {0}
+= Meist zwischen {0}
+Mostly
+= Meist
+Partly
+= Teils
+Partly along the river {0}
+= Teils entlang des Flusses {0}
+Between {0} and {1}
+= Zwischen {0} und {1}
+Runs through open country
+= Verläuft durch offenes Land
+{0} of it follows the province border between {1}.
+= {=b.p[0][1] >= 95 ? "Ganz" : "Zu etwa " + b.p[0][1] + " %"} entlang der Provinzgrenze zwischen {1}.
+It follows the province borders between {0}.
+= Sie folgt den Provinzgrenzen zwischen {0}.
+It runs along the {0} river{1} for part of the way.
+= Sie verläuft ein Stück entlang von: {0}.
+Both sides belong to {0} since 2025, so new maps show no border here.
+= Beide Seiten gehören seit 2025 zu {0}, neue Karten zeigen hier also keine Grenze.
+No province border or large river to go by here. Remember the towns on each side.
+= Hier gibt es keine Provinzgrenze und keinen großen Fluss. Merk dir die Orte auf beiden Seiten.
+Border {0} of {1}
+= Grenze {0} von {1}
+Previous
+= Zurück
+More about this border
+= Mehr zu dieser Grenze
+Show on code map
+= Auf der Lernkarte zeigen
+Show on road map
+= Auf der Straßenkarte zeigen
+No area code starts like this.
+= Keine Vorwahl beginnt so.
+Area code 0{0}: {1}
+= Vorwahl 0{0}: {1}
+Type one more digit.
+= Gib noch eine Ziffer ein.
+{0}{1}: area code 0{2}
+= {0}{1}: Vorwahl 0{2}
+Not found. Only the main town of each area code is listed.
+= Nicht gefunden. Nur der Hauptort jeder Vorwahl steht hier.
+All {0} codes
+= Alle {0} Vorwahlen
+{0} missed {1}
+= {0} {=keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}
+Where is this number from?
+= Woher kommt diese Nummer?
+Click {0} this number is from. The first {1} digits of the area code decide.
+= Klick auf {=road ? "den Ort" : "das Gebiet"}, aus dem diese Nummer kommt. Die ersten {1} Ziffern der Vorwahl entscheiden.
+Hint: it is in the
+= Tipp: Es liegt im Gebiet
+area. {0}.
+= . {0}.
+Hint: think of {0}.
+= Tipp: Denk an {0}.
+Hint: {0}.
+= Tipp: {0}.
+, marked in yellow, to go on.
+= , gelb markiert, um weiterzumachen.
+{0}{1}. Click the place marked in yellow to go on.{2}
+= {0}{1}. Klick auf den gelb markierten Ort, um weiterzumachen.{2}
+{0} phone codes
+= Vorwahlen: {0}
+{0}-digit codes
+= {0}-stellige Vorwahlen
+Official capital
+= Offizieller Hauptort
+
+# catalog.js
+Phone codes
+= Vorwahlen
+Tell the region from a phone number
+= Die Region an einer Telefonnummer erkennen
+Shop signs, vans and adverts are full of phone numbers. If you know which area code belongs where, one number narrows a whole country down to a region.
+= Ladenschilder, Lieferwagen und Werbung sind voller Telefonnummern. Wenn du weißt, welche Vorwahl wohin gehört, grenzt eine Nummer ein ganzes Land auf eine Region ein.
+Start with the first digits. That is a handful of big regions.
+= Fang mit den ersten Ziffern an. Das sind eine Handvoll große Gebiete.
+Go on to the finer codes, all at once or one zone at a time.
+= Mach mit den feineren Vorwahlen weiter, alle auf einmal oder Zone für Zone.
+Repeat the quiz until a number makes you look at the right spot.
+= Wiederhol das Quiz, bis du bei einer Nummer sofort an die richtige Stelle schaust.
+Road signs
+= Straßenschilder
+Tell the state from a highway sign
+= Den Bundesstaat an einem Straßenschild erkennen
+State and provincial highways have their own signs. One of them by the road tells you the state right away.
+= Die Straßen der Bundesstaaten und Provinzen haben eigene Schilder. Eines davon am Straßenrand verrät dir sofort, wo du bist.
+Learn the states first if you do not know where they are.
+= Lern zuerst die Bundesstaaten, wenn du noch nicht weißt, wo sie liegen.
+Look through the signs on the map.
+= Schau dir die Schilder auf der Karte an.
+Practice one kind of sign at a time, then all of them.
+= Üb eine Art von Schild nach der anderen, dann alle.
+Poles
+= Masten
+Tell the region from a utility pole
+= Die Region an einem Strommast erkennen
+Poles stand along almost every road, and power companies build them in their own way. Often one look up is enough.
+= Masten stehen an fast jeder Straße, und jeder Stromversorger baut sie auf seine Art. Oft reicht ein Blick nach oben.
+Learn what to look at: the crossbar, the plate, the paint.
+= Lern, worauf es ankommt: Querbalken, Schild, Farbe.
+Go through one kind at a time.
+= Geh eine Art nach der anderen durch.
+Then all of them mixed. In the game check two or three poles.
+= Dann alle gemischt. Schau dir im Spiel zwei oder drei Masten an.
+Languages
+= Sprachen
+Tell the region from the writing on signs
+= Die Region an der Schrift auf Schildern erkennen
+In India most states have their own language, often with its own letters. You can tell them apart without reading them.
+= In Indien haben die meisten Bundesstaaten eine eigene Sprache, oft mit eigener Schrift. Du kannst sie unterscheiden, ohne sie zu lesen.
+Learn to see the big difference first: with or without a line on top.
+= Lern zuerst den großen Unterschied: mit oder ohne Linie oben.
+Then one typical letter per language.
+= Dann einen typischen Buchstaben pro Sprache.
+Finish with the difficult pairs, such as Bengali and Assamese.
+= Zum Schluss die schwierigen Paare, etwa Bengali und Assamesisch.
+Highways
+= Fernstraßen
+Find a road by its number
+= Eine Straße an ihrer Nummer finden
+The numbers follow a system. Knowing it, and the long roads, turns a road number into a line on the map.
+= Die Nummern folgen einem System. Wenn du es und die langen Straßen kennst, wird aus einer Nummer eine Linie auf der Karte.
+Read how the numbers work. It takes a minute.
+= Lies, wie die Nummern aufgebaut sind. Das dauert eine Minute.
+Start with the main roads: Interstates in the USA, N roads in South Africa.
+= Fang mit den Hauptstraßen an: Interstates in den USA, N-Straßen in Südafrika.
+Then add the smaller ones.
+= Nimm dann die kleineren dazu.
+Regional clues
+= Regionale Hinweise
+Roofs, fences, poles and plants of one region
+= Dächer, Zäune, Masten und Pflanzen einer Region
+Learn the clues that fit only one place first.
+= Lern zuerst die Hinweise, die nur zu einem Ort passen.
+Then two clues together: that is how a real round works.
+= Dann zwei Hinweise zusammen: So läuft eine echte Runde.
+Repeat them. After a few days you see them without thinking.
+= Wiederhol sie. Nach ein paar Tagen erkennst du sie, ohne nachzudenken.
+Countries and regions
+= Länder und Regionen
+Know where every country and state is
+= Wissen, wo jedes Land und jeder Bundesstaat liegt
+Plates, signs and town names often give you a state or a district. That only helps if you can point to it.
+= Kennzeichen, Schilder und Ortsnamen verraten dir oft einen Bundesstaat oder Landkreis. Das hilft nur, wenn du weißt, wo er liegt.
+Look at the map once.
+= Schau dir die Karte einmal an.
+Play the quiz one region at a time.
+= Spiel das Quiz Region für Region.
+Finish with all of them.
+= Zum Schluss alle zusammen.
+phone telephone code codes area number numbers dialling prefix digits
+= vorwahl vorwahlen telefon telefonnummer nummer nummern ziffern phone telephone code codes area number
+road sign signs highway shield shields
+= strassenschild strassenschilder schild schilder strasse strassen road sign signs highway shield
+pole poles post posts utility electricity power
+= mast masten strommast strommasten strom pole poles
+language languages writing script letters alphabet
+= sprache sprachen schrift buchstaben alphabet language languages
+highway highways road roads interstate interstates route routes freeway
+= autobahn autobahnen fernstrasse fernstrassen strasse strassen highway highways road interstate interstates route
+clue clues meta metas regional
+= hinweis hinweise regional regionale meta metas clue clues
+state states region regions country countries flag flags capital capitals
+= bundesstaat bundesstaaten bundesland bundeslander land lander region regionen flagge flaggen hauptstadt hauptstadte provinz provinzen state states country flag capital
+13 regions, then 82 finer ones.
+= 13 Gebiete, dann 82 feinere.
+9 zones, then all 67 area codes.
+= 9 Zonen, dann alle 67 Vorwahlen.
+8 zones, then the first two digits.
+= 8 Zonen, dann die ersten zwei Ziffern.
+5 zones, then all area codes.
+= 5 Zonen, dann alle Vorwahlen.
+10 regions, then one code for each of the 63 old provinces.
+= 10 Gebiete, dann eine Vorwahl für jede der 63 alten Provinzen.
+Phone codes before 2017
+= Vorwahlen vor 2017
+The old codes, still on many signs.
+= Die alten Vorwahlen, noch auf vielen Schildern.
+The state highway sign of all 50 states.
+= Das Straßenschild aller 50 Bundesstaaten.
+The highway signs of the provinces.
+= Die Straßenschilder der Provinzen.
+Pole plates and guy wires
+= Mastschilder und Abspannseile
+The plates and guy wire covers of the ten power companies.
+= Die Schilder und Abspannseil-Hüllen der zehn Stromversorger.
+Pole tops of the provinces, then painted poles.
+= Mastspitzen der Provinzen, dann bemalte Masten.
+Pole tops, then the shape and paint of the poles.
+= Mastspitzen, dann Form und Farbe der Masten.
+15 languages, then Bengali in India and Bangladesh.
+= 15 Sprachen, dann Bengali in Indien und Bangladesch.
+Interstates and US highways
+= Interstates und US-Highways
+The long roads and how they are numbered.
+= Die langen Straßen und wie sie nummeriert sind.
+National and regional roads
+= Nationale und regionale Straßen
+Where the N and R roads run, with three quiz modes.
+= Wo die N- und R-Straßen verlaufen, mit drei Quizarten.
+R, 3 digits
+= R, 3 Ziffern
+Roofs, fences, poles and landscapes that only a few provinces have.
+= Dächer, Zäune, Masten und Landschaften, die es nur in wenigen Provinzen gibt.
+Roofs, rickshaws, bridges, poles and plants that only a few states have.
+= Dächer, Rikschas, Brücken, Masten und Pflanzen, die es nur in wenigen Bundesstaaten gibt.
+Countries, flags and capitals
+= Länder, Flaggen und Hauptstädte
+197 countries by name, flag or place, and their capitals.
+= 197 Länder nach Name, Flagge oder Lage und ihre Hauptstädte.
+All 50 states.
+= Alle 50 Bundesstaaten.
+10 provinces and 3 territories.
+= 10 Provinzen und 3 Territorien.
+All 32 states.
+= Alle 32 Bundesstaaten.
+26 states and the federal district.
+= 26 Bundesstaaten und der Bundesdistrikt.
+The 16 Bundesländer.
+= Die 16 Bundesländer.
+Districts and plates
+= Landkreise und Kennzeichen
+All Landkreise and cities with their number plates, state by state.
+= Alle Landkreise und kreisfreien Städte mit ihren Kennzeichen, Land für Land.
+The 9 Bundesländer.
+= Die 9 Bundesländer.
+All 26 cantons.
+= Alle 26 Kantone.
+Provinces and islands
+= Provinzen und Inseln
+The 38 provinces and the 36 main islands.
+= Die 38 Provinzen und die 36 Hauptinseln.
+All 514 kabupaten and cities, province by province.
+= Alle 514 Kabupaten und Städte, Provinz für Provinz.
+The 34 provinces since 2025, and the 63 old ones that are still on the signs.
+= Die 34 Provinzen seit 2025 und die 63 alten, die noch auf den Schildern stehen.
+
+# short pieces
+Bengali
+=
+National (N)
+=
+Regional (R)
+=
+Quiz
+=
+3-digit quiz
+= Quiz mit 3 Ziffern
+and $1
+= und $1
+{0} code{1}
+= {0} {=$0 === 1 ? "Vorwahl" : "Vorwahlen"}
+About
+= Etwa
+province border
+= Provinzgrenze
+open country
+= offenes Land
+is {0}{1}
+= ist {0}{1}
+3rd digit
+= 3. Ziffer
+all {0}
+= alle {0}
+name it
+= benennen
+longest memory
+= längstes Gedächtnis
+in {0}
+=
+U.S. Route
+=
+Route N
+=
+Route R
+=
+The {0}
+= {Der:0}
+It
+= Es
+the capital
+= die Hauptstadt
+phone code areas
+= Vorwahlgebiete

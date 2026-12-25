@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-phone-codes-brazil.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Vorwahlen in Brasilien</title>
+<meta name="description" content="Lern Brasiliens Vorwahlen (DDD) auf einer Karte: die 9 Zonen der ersten Ziffer, alle 67 zweistelligen Vorwahlen und ein Klick-Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-phone-codes-brazil.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/quiz.css?v=23">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=8">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/brazil-phone.js?v=2"></script><script src="learn/names/brazil-phone.js?v=c1f0e8"></script>
+<script>
+{
+const ZONES = { // both layers use the same colors. k = how the second digit is laid out
+  1:{n:"São Paulo", h:214, s:72, k:"Erst die Küste, dann das Landesinnere, dann oben entlang.",
+    ways:[["11 12 13", "Die Hauptstadt, dann die Küste von rechts nach links."], ["14 15 16 17 18 19", "Im Landesinneren: hinunter, oben entlang, zurück zur Hauptstadt."]]},
+  2:{n:"Rio de Janeiro, Espírito Santo", h:350, s:70, k:"Rio de Janeiro rechts und links, Espírito Santo oben und unten.",
+    ways:[["21 22 24", "Rio de Janeiro: die Hauptstadt, rechts, links.", "21 ~606,581 *"], ["27 28", "Espírito Santo: oben, dann unten."]]},
+  3:{n:"Minas Gerais", h:46, s:80, k:"Die rechte Seite hinauf, dann die linke, dann der große Norden.",
+    ways:[["31 32 33 34", "Die Hauptstadt, die rechte Seite hinauf, dann ganz links."], ["35 37 38", "Von unten hinauf bis zum ganzen Norden."]]},
+  4:{n:"Paraná, Santa Catarina", h:285, s:50, k:"Zwei Spiralen: 42 bis 46 und 47 bis 49.",
+    ways:[["41 42 43 44 45 46", "Paraná: die Hauptstadt, hinauf, dann links und hinunter."], ["47 48 49", "Santa Catarina: die Küste hinunter, dann ins Landesinnere.", "48 * ~490,711; 49 * ~418,664"]]},
+  5:{n:"Rio Grande do Sul", h:24, s:80, k:"Unten, oben, links.",
+    ways:[["51 53 54 55", "Die Hauptstadt, unten, oben, links."]]},
+  6:{n:"Mittelwesten, Tocantins, Acre, Rondônia", h:104, s:46, k:"Um Brasília, dann Mato Grosso, dann ganz links.",
+    ways:[["61 62 63 64", "Die Hauptstadt von Brasilien, dann Goiás, darüber Tocantins und noch mal Goiás."], ["65 66 67 68 69", "Mato Grosso, hinunter nach Mato Grosso do Sul, ganz nach links bis Acre und Rondônia."]]},
+  7:{n:"Bahia, Sergipe", h:186, s:58, k:"Unten, oben, rechts, links. 79 ist Sergipe.",
+    ways:[["71 73 74 75 77", "Bahia: die Hauptstadt, unten, oben, rechts, links."], ["79", "Ganz Sergipe."]]},
+  8:{n:"Nordosten: Pernambuco bis Piauí", h:256, s:58, k:"Die Küste entlang, dann durchs Landesinnere zurück.",
+    ways:[["81 82 83 84 85 86", "Die Küste entlang, je ein Bundesstaat."], ["87 88 89", "Im Landesinneren der Rest von Pernambuco, Ceará und Piauí.", "87 ~738,281 ~708,276 *"]]},
+  9:{n:"Norden, Maranhão", h:322, s:60, k:"Zwei Hauptstädte, die Mitte, oben, dann beide Ränder.",
+    ways:[["91 92 93 94", "Die Hauptstädte: Belém rechts, Manaus links. Dann Pará, von links nach rechts."], ["95 96 97 98 99", "Die beiden Spitzen oben, ganz links, dann den rechten Rand hinunter."]]}
+};
+const SECOND = {1:"123456789", 2:"12478", 3:"1234578", 4:"123456789", 5:"1345", 6:"123456789", 7:"134579", 8:"123456789", 9:"123456789"}; // second digits in use
+window.LEARN = {
+  key:"brazil-phone", id:"brcodes", country:"Brasilien", title:"Lernkarte: Vorwahlen in Brasilien",
+  placeholder:"z. B. (11) 3456-7890 oder Santos", search:"brazil phone",
+  altStyle:true,
+  layers:[
+    {id:"1", label:"1. Ziffer", whole:true, unit:["Zone", "Zonen"], ask:"number", show:"key", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
+    {id:"2", label:"2 Ziffern", shade:"digit", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"key", groups:ZONES, hints:{
+      11:"Die Hauptstadt und ihre Vororte.", 12:"Die Küste nordöstlich der Hauptstadt und das Landesinnere entlang der Grenze zu Rio de Janeiro.", 13:"Die Südküste.", 14:"Die Mitte des Bundesstaats.", 15:"Der Südwesten.",
+      16:"Durch den Norden nach Westen: die erste.", 17:"Durch den Norden nach Westen: die zweite.", 18:"Durch den Norden nach Westen: die letzte.", 19:"Direkt nordwestlich der Hauptstadt.",
+      41:"Die Hauptstadt und die Küste.", 42:"Die Mitte von Paraná.", 43:"Gegen den Uhrzeigersinn durch Paraná: der Norden.", 44:"Gegen den Uhrzeigersinn durch Paraná: der Nordwesten.", 45:"Gegen den Uhrzeigersinn durch Paraná: der Westen.", 46:"Gegen den Uhrzeigersinn durch Paraná: der Südwesten.",
+      47:"Die Nordküste von Santa Catarina.", 48:"Die Südküste von Santa Catarina.", 49:"Das Landesinnere von Santa Catarina.",
+      61:"Nicht nur die Hauptstadt: auch die Orte drumherum in Goiás.", 63:"Die einzige Vorwahl von Tocantins.", 67:"Die einzige Vorwahl von Mato Grosso do Sul.", 68:"Die einzige Vorwahl von Acre.", 69:"Die einzige Vorwahl von Rondônia.",
+      74:"Juazeiro in Bahia, nicht Juazeiro do Norte.", 79:"Die einzige Vorwahl von Sergipe.",
+      82:"Die einzige Vorwahl von Alagoas.", 83:"Die einzige Vorwahl von Paraíba.", 84:"Die einzige Vorwahl von Rio Grande do Norte.", 88:"Ganz Ceará außer dem Gebiet um Fortaleza.", 95:"Die einzige Vorwahl von Roraima.", 96:"Die einzige Vorwahl von Amapá."
+    }}
+  ],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Die zweistellige Vorwahl (<b>DDD</b>) kommt zuerst, meist in Klammern.</p>
+    <figure class="photo"><img src="../learn/img/br-sign.webp?v=2" width="578" height="240" loading="lazy" alt="Pickup einer Polsterei mit der Nummer (11) 3275-2019"><figcaption>(<mark>11</mark>) 3275-2019 <span>São Paulo</span></figcaption><small>Foto: <a href="https://kartaview.org/details/1183105/308" target="_blank" rel="noopener">marcio-sampaio</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>Danach folgen 8 Ziffern beim Festnetz, 9 Ziffern mit einer 9 am Anfang beim Handy. Beide haben die Vorwahl. Auf vielen Schildern fehlt sie.</p>
+    <p>Die erste Ziffer teilt nie einen Bundesstaat. Eine Vorwahl, die auf 1 endet, gehört immer zum Gebiet einer großen Hauptstadt, etwa 21 Rio de Janeiro oder 71 Salvador.</p>`,
+  // as on real signs: mostly the code in brackets
+  formats(key, rnd) {
+    const s = SECOND[key], c = "{}" + (s ? s[rnd(0, s.length - 1)] : ""), four = () => "" + rnd(0, 9) + rnd(0, 9) + rnd(0, 9) + rnd(0, 9), land = () => "3" + four().slice(1) + "-" + four(), mob = () => "9" + rnd(6, 9) + four().slice(1) + "-" + four();
+    return [`(${c}) ${land()}`, `(${c}) ${land()}`, `(${c}) ${land()}`, `(${c}) ${mob()}`, `(${c}) ${mob()}`, `(${c}) ${mob()}`, `${c} ${land()}`, `${c} ${mob()}`, `0xx${c} ${land()}`, `(0xx${c}) ${land()}`, `0${c} ${land()}`, `+55 ${c} ${mob()}`];
+  },
+  parse(text) { // without +55, 0, 0xx and a carrier code (0 15 11 ...), digits only
+    if (/^\s*9?\d{4}[-\s.]\d{4}\s*$/.test(text)) return ""; // local number without area code
+    let t = text.replace(/^[\s(]*(\+|00)\s*55/, ""); const plus = t !== text; t = t.replace(/^[\s(]*0\s*[x*.]{2}/i, "");
+    let d = t.replace(/\D/g, ""); if (!plus && /^55\d{10,11}$/.test(d)) d = d.slice(2);
+    return /^0\d{12,13}$/.test(d) ? d.slice(3) : d.replace(/^0/, "");
+  },
+  links:[["https://www.plonkit.net/brazil", "Guide von Plonk It: Brasilien", "Alle anderen Hinweise zum Land."]],
+  about:`Straßenkarte: Bundesstraßen &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Flüsse und Seen <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Vorwahlen je Gemeinde: <a href="https://informacoes.anatel.gov.br/paineis/areas-tarifarias/pgcn" target="_blank" rel="noopener">Anatel, Plano Geral de Códigos Nacionais</a> (gemeinfrei), Dezember 2026. Grenzen: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE</a>, Einwohner: <a href="https://sidra.ibge.gov.br/tabela/4709" target="_blank" rel="noopener">IBGE-Zensus 2022</a>, freie Nutzung mit Namensnennung, Grenzen vereinfacht. Koordinaten der Städte: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a> (MIT). Nachbarländer: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei). Kleine und weit entfernte Inseln fehlen.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Die erste Ziffer", en:"The first digit", ch:"1. Ziffer", html:`Sie verrät dir den Teil des Landes und teilt nie einen Bundesstaat.`, keys:"1 2 3 4 5 6 7 8 9".split(" "), play:["den Teil des Landes kennst du schon an der ersten Ziffer", "die zweite Ziffer bringt dich viel näher heran"]},
+    {layer:"2", t:"Endet auf 1: eine Hauptstadt", en:"Ends in 1: a capital", ch:"x1", html:"Jede Zone beginnt bei einer großen Hauptstadt. Lern diese 9 zuerst.", keys:"11 21 31 41 51 61 71 81 91".split(" ")},
+    {layer:"2", g:"1", ch:"1x"},
+    {layer:"2", g:"2", ch:"2x"},
+    {layer:"2", g:"3", ch:"3x"},
+    {layer:"2", g:"4", ch:"4x"},
+    {layer:"2", g:"5", ch:"5x"},
+    {layer:"2", g:"6", ch:"6x"},
+    {layer:"2", g:"7", ch:"7x"},
+    {layer:"2", g:"8", ch:"8x"},
+    {layer:"2", g:"9", ch:"9x"},
+    {layer:"2", t:"Alle 67 Vorwahlen", en:"All 67 area codes", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+}
+</script>
+<script src="../learn/geo/brazil-phone.js?v=4"></script><script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c1d28c"></script><script src="../learn/places/brazil-phone.js?v=2"></script><script src="learn/mentions.js?v=47a441"></script><script src="learn/teach.js?v=f8b2c8"></script>
+</body></html>

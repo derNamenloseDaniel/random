@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-phone-codes-south-africa.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Vorwahlen in Südafrika</title>
+<meta name="description" content="Lern Südafrikas Vorwahlen auf einer Karte: die 5 Zonen 01 bis 05, alle 36 Gebiete von 011 bis 058 und ein Klick-Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-phone-codes-south-africa.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/quiz.css?v=23">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=8">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/south-africa-phone.js?v=2"></script><script src="learn/names/south-africa-phone.js?v=a432f7"></script>
+<script>
+{
+const ZONES = { // both layers use the same colors. k = where the codes are, checked against the shapes
+  1:{n:"Nordosten", h:150, s:55, k:"Gauteng in der Mitte, dann im Uhrzeigersinn drumherum.",
+    ways:[["11 12 16", "Gauteng: Mitte, oben, unten."], ["15 13 17 18 14", "Drumherum, von oben im Uhrzeigersinn."]]},
+  2:{n:"Westen", h:214, s:72, k:"Die Küste hinunter. 023 liegt im Landesinneren.",
+    ways:[["27 22 21 28", "Die Küste, von oben nach unten.", "27 ~32,340 ~70,425 *"], ["23", "Im Landesinneren."]]},
+  3:{n:"KwaZulu-Natal", h:350, s:70, k:"Die Küste hinunter, dann im Landesinneren hinunter.",
+    ways:[["35 32 31 39", "Die Küste, von oben nach unten."], ["34 36 33", "Im Landesinneren, von oben nach unten."]]},
+  4:{n:"Eastern Cape, Garden Route", h:52, s:85, k:"Die Küste entlang, dann im Landesinneren entlang.",
+    ways:[["44 42 41 46 40 43 47", "Die Küste, von links nach rechts.", "44 ~262,655 *; 42 382,644 +436,595"], ["49 48 45", "Im Landesinneren, von links nach rechts.", "45 *"]]},
+  5:{n:"Free State, Northern Cape", h:25, s:86, k:"Den Free State hinunter, dann Northern Cape.",
+    ways:[["56 57 51", "Free State, von oben nach unten."], ["58", "Free State, rechts."], ["53 54", "Northern Cape, von rechts nach links.", "53 ~322,470 *"]]}
+};
+const SECOND = {1:"12345678", 2:"12378", 3:"1234569", 4:"0123456789", 5:"134678"}; // second digits in use
+window.LEARN = {
+  key:"south-africa-phone", id:"zacodes", country:"Südafrika", title:"Lernkarte: Vorwahlen in Südafrika",
+  placeholder:"z. B. 021 123 4567 oder Durban", search:"south africa phone",
+  altStyle:true, stateWord:"Provinz",
+  layers:[
+    {id:"1", whole:true, label:"1. Ziffer", unit:["Zone", "Zonen"], ask:"number", show:"abbr", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
+    {id:"2", label:"Vorwahlen", shade:"digit", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"abbr", groups:ZONES, hints:{
+      13:"Vom Rand von Gauteng bis südlich des Kruger-Parks.", 14:"Auch der Westen von Limpopo.", 15:"Die einzige Vorwahl an der Grenze zu Simbabwe.", 16:"Beide Seiten des Vaal: auch Sasolburg im Free State.", 18:"Auch Mahikeng gehört hierher.",
+      21:"Auch Paarl.", 22:"Die Westküste nördlich von Kapstadt.", 23:"Die Karoo, auch Sutherland im Northern Cape.", 27:"Namaqualand, bis zur Grenze mit Namibia.", 28:"Die Südspitze Afrikas.",
+      32:"Die Küste direkt nördlich von Durban.", 33:"Von Durban ins Landesinnere, bis nach Lesotho.", 35:"Zululand, bis zur Grenze mit Mosambik.", 36:"Die Drakensberge.", 39:"Die Küste südlich von Durban und weiter ins Eastern Cape.",
+      42:"Zwei Teile: die Küste westlich von Gqeberha und das Landesinnere um Somerset East.", 44:"Die Garden Route im Western Cape und landeinwärts bis ins Eastern Cape.", 45:"Im Landesinneren, bis nach Lesotho.", 47:"Die Wild Coast.", 49:"Middelburg im Eastern Cape, nicht das in Mpumalanga.",
+      51:"Auch Aliwal North im Eastern Cape und Colesberg im Northern Cape.", 53:"Das größte Gebiet. Es reicht bis nach North West und in den Free State.", 54:"Die Kalahari, zwischen Namibia und Botswana.", 57:"Die Goldfields.", 58:"Nördlich von Lesotho."
+    }}
+  ],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Eine Nummer hat mit der 0 genau 10 Ziffern. Die ersten drei sind die Vorwahl: <b>021</b> 123 4567.</p><figure class="photo"><img src="../learn/img/za-sign.webp" width="432" height="496" loading="lazy" alt="Schild eines Immobilienbüros mit der Nummer 014 537 3036" style="width:216px;margin:0 auto"><figcaption><mark>014</mark> 537 3036 <span>Rustenburg</span></figcaption><small>Foto: <a href="https://kartaview.org/details/1270391/2576" target="_blank" rel="noopener">kaartcam</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>06, 07 und 08 sind Handy- oder Servicenummern. Sie sagen nichts über den Ort.</p>`,
+  // as on real signs: with the 0, mostly in groups of 3, 3 and 4
+  formats(key, rnd) {
+    const s = SECOND[key], c = "{}" + (s ? s[rnd(0, s.length - 1)] : ""), d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 9) + d(2), b = d(4);
+    return [`0${c} ${a} ${b}`, `0${c} ${a} ${b}`, `0${c} ${a} ${b}`, `(0${c}) ${a} ${b}`, `(0${c}) ${a} ${b}`, `(0${c}) ${a}-${b}`, `0${c}-${a} ${b}`, `0${c}-${a}-${b}`, `Tel: 0${c} ${a} ${b}`, `Tel: (0${c}) ${a} ${b}`, `+27 ${c} ${a} ${b}`, `+27 (0)${c} ${a} ${b}`];
+  },
+  parse(text) { // without +27, 0027, (0) and the 0, digits only. 010 is the second code of the 011 area
+    let t = text.replace(/^\D*(\+|00)\s*27/, ""), d = t.replace(/\D/g, ""); if (t === text && /^27\d{9}$/.test(d)) d = d.slice(2);
+    return d.replace(/^0/, "").replace(/^10/, "11");
+  },
+  links:[["https://www.plonkit.net/south-africa", "Guide von Plonk It: Südafrika", "Alle anderen Hinweise zum Land."]],
+  about:`Straßenkarte: Straßen &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Flüsse und Seen <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Eine offizielle Karte der Grenzen gibt es nicht. Sie sind aus rund 29.000 Telefonnummern von Orten und Schulen geschätzt, nahe an einer Linie kann die echte Vorwahl also abweichen. Test mit weggelassenen Nummern: 98 % der Orte bekommen ihre richtige Vorwahl. Vorwahlen: <a href="https://www.gov.za/sites/default/files/gcis_document/202203/46080gen900.pdf" target="_blank" rel="noopener">ICASA, Numbering Plan Regulations</a>. Telefonnummern: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL) und <a href="https://doi.org/10.25828/0xre-jc41" target="_blank" rel="noopener">Department of Basic Education, Master List of Schools</a> 2013 und 2015 (CC BY). Provinzgrenzen: Municipal Demarcation Board und OCHA über <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> (CC BY 3.0 IGO), vereinfacht. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Nachbarländer: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei). Kleine und weit entfernte Inseln fehlen.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Die erste Ziffer", en:"The first digit", ch:"1. Ziffer", html:`Die Ziffer nach der 0 verrät dir den Teil des Landes.`, keys:"1 2 3 4 5".split(" "), play:["den Teil des Landes kennst du schon an der ersten Ziffer", "die zweite Ziffer bringt dich viel näher heran"]},
+    {layer:"2", t:"Endet auf 1: die größte Stadt", en:"Ends in 1: the biggest city", ch:"0x1", html:"Die größte Stadt jeder Zone. Lern diese 5 zuerst.", keys:"11 21 31 41 51".split(" ")},
+    {layer:"2", g:"1", ch:"01x"},
+    {layer:"2", g:"2", ch:"02x"},
+    {layer:"2", g:"3", ch:"03x"},
+    {layer:"2", g:"4", ch:"04x"},
+    {layer:"2", g:"5", ch:"05x"},
+    {layer:"2", t:"Alle Vorwahlen", en:"All area codes", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+}
+</script>
+<script src="../learn/geo/south-africa-phone.js?v=2"></script><script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c1d28c"></script><script src="../learn/places/south-africa-phone.js?v=1"></script><script src="learn/mentions.js?v=47a441"></script><script src="learn/teach.js?v=f8b2c8"></script>
+</body></html>

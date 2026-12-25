@@ -716,7 +716,9 @@ function seat() { // the question never covers the map: in the side panel, on ph
   const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) if (narrow()) to.prepend(h); else $("#lookup").after(h); steady();
 }
 function steady() { // the box is as high as the longest question of the round, so the buttons never move
-  const e = $("#num"); if (!live() || !e || marked(Q.type) || byFlag(Q.type) || !(Q.type === "towns" || L.ask === "name")) return; e.style.minHeight = ""; const c = e.cloneNode(), h = f => { c.innerHTML = as(f, k => question(k)); return Math.ceil(c.getBoundingClientRect().height); };
+  const box = $("#picks"); if (live() && box?.firstChild && L.ask === "name") { // the same for the answers to choose from
+    const b = box.firstChild.cloneNode(); b.style.cssText = `position:absolute;visibility:hidden;min-height:0;width:${box.firstChild.offsetWidth}px`; box.append(b); const max = Math.max(...KS.map(k => { b.innerHTML = `<span>${esc(I[k].n)}</span>`; return b.offsetHeight; })); b.remove(); box.style.setProperty("--ph", max + "px"); }
+  const e = $("#num"); if (!live() || !e || marked(Q.type) && !L.areas || byFlag(Q.type) || !(Q.type === "towns" || L.ask === "name")) return; e.style.minHeight = ""; const c = e.cloneNode(), h = f => { c.innerHTML = as(f, k => question(k)); return Math.ceil(c.getBoundingClientRect().height); };
   c.style.cssText = `position:absolute;visibility:hidden;width:${e.offsetWidth}px`; e.after(c); const max = Math.max(...Q.keys.map(h)); c.remove(); e.style.minHeight = max + "px";
 }
 function layAside() { // filters make room for a quiz and come back after it

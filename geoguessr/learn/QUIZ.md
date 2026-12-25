@@ -21,6 +21,7 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 ```html
 <!DOCTYPE html>
 <html lang="en"><head>
+<link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/lang.js?v=1"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learnable States USA</title>
 <meta name="description" content="One sentence.">
@@ -129,6 +130,8 @@ Keys: short, unique in a layer, letters and digits only. Progress is saved as `<
 ## Rules for texts
 
 English, short and precise. Only what helps to recognize a place in the game. No text at all beats an obvious one. A hint is about its own item only. Facts have to be right: directions and neighbors are checked against the shapes, everything else has a source.
+
+Every text also needs a line in `learn/tools/de/`, see "Languages" in the [README](../README.md).
 
 ## Names in texts
 

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-highway-signs-usa.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Straßenschilder in den USA</title>
+<meta name="description" content="Lern die State-Highway-Schilder aller 50 US-Bundesstaaten auf einer Karte, mit den Merkmalen jedes Schilds und einem Klick-Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-highway-signs-usa.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/quiz.css?v=23">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=8">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/usa-signs.js?v=1"></script><script src="learn/names/usa-signs.js?v=f03644"></script>
+<script>
+window.LEARN = {
+  key:"usa-signs", id:"ussigns", country:"USA", title:"Lernkarte: Straßenschilder in den USA", placeholder:"z. B. Utah oder UT", search:"usa states",
+  layers:[{
+    id:"sign", label:"Highway-Schilder", unit:["Bundesstaat", "Bundesstaaten"], ask:"image", show:"image",
+    groups:{
+      outline:{n:"Umriss des Staats", h:200, s:72, k:"Das Schild zeigt die Form des Bundesstaats selbst."},
+      square:{n:"Schwarz-weißes Quadrat", h:256, s:60, k:"Ohne Wort darauf: Connecticut, Maine, Massachusetts oder West Virginia. Alle anderen kann man lesen."},
+      round:{n:"Kreis oder Raute", h:52, s:72, k:"Fünf Bundesstaaten teilen sich den schlichten Kreis. Auch kleine Straßen in Virginia nutzen ihn, mit Nummern ab 600."},
+      shape:{n:"Besondere Form", h:150, s:48, k:"Nur die weiße Form zählt: breit oder schmal, oben oder unten."},
+      picture:{n:"Bild", h:322, s:60, k:"Etwas aus dem Bundesstaat, schwarz-weiß."},
+      colour:{n:"Farbig", h:2, s:72, k:"Diese verrät schon die Farbe. South Dakota ist auch grün, zeigt aber seinen Umriss."}
+    },
+    same:[["DE", "IA", "KY", "MS", "NJ"], ["MA", "ME"]],
+    mapFilter:[{id:"shape", label:"Form", options:[ // by the pictures. A state can be in two of them, every state is in one
+      {id:"round", label:"Rund", icon:`<circle cx="20" cy="20" r="16"/>`, items:["DE", "IA", "KS", "KY", "MS", "NJ", "NM"]},
+      {id:"diamond", label:"Raute", icon:`<path d="M20 2.500 37.500 20 20 37.500 2.500 20Z"/>`, items:["MI", "NC"]},
+      {id:"square", label:"Quadrat", icon:`<rect x="5" y="5" width="30" height="30" rx="3.500"/>`, items:["AK", "CO", "CT", "IL", "IN", "MA", "MD", "ME", "MN", "MT", "RI", "SC", "TN", "TX", "VT", "WV", "WY"]},
+      {id:"pick", label:"Plektrum", icon:`<path d="M20 4C27 4 32 5.200 34.500 6.500 36.500 7.600 37 9.500 36.700 12 35.500 22 29 32 22.500 36.500 20.800 37.600 19.200 37.600 17.500 36.500 11 32 4.500 22 3.300 12 3 9.500 3.500 7.600 5.500 6.500 8 5.200 13 4 20 4Z"/>`, items:["CA", "HI", "OR", "VA"]},
+      {id:"outline", label:"Umriss des Staats", icon:`<path d="M36.300 28.500 34.400 26.600 34.500 24.100 30.300 20.800 31.500 16.800 28.800 16.300 28.500 14.200 25.300 11.100 25 7 23.500 5.400 3.500 5.600 5.300 9.200 7.700 10.200 6.800 12.400 9.400 14.900 9.200 31.500 31.300 31.500 30.200 34.600 33.500 34.500 34.200 31.200Z"/>`, items:["AL", "AR", "AZ", "FL", "GA", "ID", "LA", "MO", "ND", "NV", "OH", "OK", "SD", "TN"]},
+      {id:"special", label:"Besonders", icon:`<path d="M10.500 4H29.500V8.500H37L32 36H8L3 8.500H10.500Z"/>`, items:["NE", "NH", "NY", "PA", "UT", "WA", "WI"]},
+      {id:"colour", label:"Farbig", icon:`<path d="M20 5H8.500A3.500 3.500 0 0 0 5 8.500V20H20Z" fill="#12845f"/><path d="M20 5H31.500A3.500 3.500 0 0 1 35 8.500V20H20Z" fill="#fdc50f"/><path d="M5 20V31.500A3.500 3.500 0 0 0 8.500 35H20V20Z" fill="#2f6fd0"/><path d="M35 20V31.500A3.500 3.500 0 0 1 31.500 35H20V20Z" fill="#e23b3b"/>`, items:["CA", "CO", "KS", "MN", "NM", "SC", "SD", "VT", "WY"]}
+    ]}],
+    hints:{
+      AL:"Fast ein Rechteck, unten links mit einem kleinen Fuß.",
+      AK:"Der Große Wagen und der Polarstern, wie auf der Flagge des Bundesstaats.",
+      AZ:"Die Ecke unten links ist schräg abgeschnitten. Der Name steht oben.",
+      AR:"Rechte Seite schräg, oben rechts eine kleine Kerbe.",
+      CA:"Grüner Spaten, das Werkzeug der Goldgräber.",
+      CO:"Oben die Flagge des Bundesstaats: blau, weiß, blau mit rotem C.",
+      CT:"Schlichtes Quadrat mit dickem schwarzem Rand und spitzen Ecken. In West Virginia sind die Ecken rund.",
+      FL:"Nur eine schwarze Linie, rechts die lange Küste.",
+      GA:"Linke Seite gerade, die rechte wölbt sich nach außen.",
+      HI:"Eiform: oben schmal, unten breit. Oregon und Virginia sind oben breit.",
+      ID:"Schwarze Form auf Weiß, oben schmal. Ältere Schilder sind weiß auf schwarz, mit dem Namen.",
+      IL:"Der Name oben. Sieht aus wie Indiana, also lies ihn.",
+      IN:"Der Name oben. Sieht aus wie Illinois, also lies ihn.",
+      KS:"Gelbe Sonnenblume, die Blume des Bundesstaats.",
+      KY:"Der einzige der fünf Kreis-Staaten mit vierstelligen Nummern. Ab drei Ziffern ist es oft ein Oval.",
+      LA:"Die Buchstaben LA in einem Stiefel. Ältere Schilder sind grün.",
+      ME:"Schlichtes Quadrat mit dünner schwarzer Linie, genau wie in Massachusetts. Connecticut hat einen dicken Rand.",
+      MD:"Der Name oben, darunter eine Linie.",
+      MA:"Schlichtes Quadrat mit dünner schwarzer Linie, genau wie in Maine. Connecticut hat einen dicken Rand.",
+      MI:"Raute mit einem M. Ohne das M ist es North Carolina.",
+      MN:"Blau, oben mit einem gelben Balken.",
+      MS:"Ungerade Nummern laufen von Nord nach Süd, von 1 im Westen bis 25 im Osten.",
+      MO:"Unten rechts hängt der Stiefelabsatz herunter.",
+      MT:"Der Name oben, mit dickem schwarzem Rand.",
+      NE:"Unten ein Planwagen mit Ochsen.",
+      NV:"Oben gerade, unten eine Spitze, der Name darin.",
+      NH:"Ein Gesicht, das nach links schaut: der Old Man of the Mountain, ein Fels, der 2003 abstürzte.",
+      NJ:"Oft auch auf kleinen Meilentafeln am Straßenrand.",
+      NM:"Rotes Sonnensymbol um die Nummer, wie auf der Flagge des Bundesstaats.",
+      NY:"Gerade Seiten, oben eine runde Wölbung, unten eine breite Spitze.",
+      NC:"Schlichte Raute. Mit einem M oben ist es Michigan.",
+      ND:"Der Name oben, darunter eine breite Form mit welliger rechter Seite. Ältere Schilder zeigen einen Kopf im Profil.",
+      OH:"Oben wellig, unten läuft es spitz zu.",
+      OK:"Eine Pfanne mit dem Stiel nach links.",
+      OR:"Oben rund, dann nach unten spitz. Virginia ist oben flach.",
+      PA:"Ein Schlussstein: Das ist der Keystone State.",
+      RI:"Oben die Buchstaben R.I.",
+      SC:"Blau und weiß, mit Palme und Mondsichel.",
+      SD:"Weiße Form auf Grün.",
+      TN:"Der Name in einem langen flachen Streifen, dem Umriss des Bundesstaats.",
+      TX:"Der Name unten, unter der Nummer.",
+      UT:"Ein Bienenkorb: Das ist der Beehive State.",
+      VT:"Grün und weiß, mit dem Namen oben.",
+      VA:"Oben flach, dann nach unten spitz. Oregon ist oben rund.",
+      WA:"Der Kopf von George Washington.",
+      WV:"Schlichtes Quadrat mit dickem schwarzem Rand und runden Ecken. In Connecticut sind sie spitz.",
+      WI:"Ein Quadrat mit Kerben an den oberen Ecken und einer kleinen Spitze unten.",
+      WY:"Gelb, mit einem Cowboy auf einem bockenden Pferd."
+    }
+  }],
+  introTitle:"So liest du die Schilder",
+  intro:`<table>
+      <tr><td style="width:70px;padding:6px 0"><img src="../learn/img/usa-signs/interstate.svg" width="54" alt="Interstate-Schild"></td><td style="vertical-align:middle"><b>Interstate</b>: blau, oben rot. Überall gleich, verrät den Bundesstaat also nicht.</td></tr>
+      <tr><td style="width:70px;padding:6px 0"><img src="../learn/img/usa-signs/usroute.svg" width="54" alt="US-Route-Schild"></td><td style="vertical-align:middle"><b>US Route</b>: weißes Schild auf Schwarz. Auch überall gleich.</td></tr>
+      <tr><td style="width:70px;padding:6px 0"><img src="../learn/img/usa-signs/UT.svg" width="54" alt="State-Highway-Schild"></td><td style="vertical-align:middle"><b>State Highway</b>: Jeder Bundesstaat hat sein eigenes Schild. Dieses verrät dir den Bundesstaat.</td></tr></table><figure class="photo"><img src="../learn/img/us-state-sign.webp" width="426" height="235" loading="lazy" alt="Zwei State-Highway-Schilder in Form eines Bienenkorbs, 266 und 71"><figcaption><mark>266</mark> <mark>71</mark> <span>der Bienenkorb ist Utah</span></figcaption><small>Foto: <a href="https://kartaview.org/details/1048/100" target="_blank" rel="noopener">mvexel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>Große Schilder an Autobahnen sind oft vereinfacht: Montana, Rhode Island und South Carolina können dort ein schlichtes Quadrat sein, Michigan eine schlichte Raute.</p>`,
+  links:[["https://www.plonkit.net/united-states", "Guide von Plonk It: USA", "Alle anderen Hinweise zum Land."]],
+  about:`Straßenkarte: Straßen, Flüsse und Seen <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, Orte <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Schilder: <a href="https://commons.wikimedia.org/wiki/Category:Diagrams_of_route_signs_of_the_United_States" target="_blank" rel="noopener">Wikimedia Commons</a> (gemeinfrei), jeweils mit einer typischen Nummer. Umrisse: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a>, 2023, Hauptstädte: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (beide gemeinfrei). Alaska und Hawaii sind nicht maßstabsgetreu gezeichnet.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {g:"colour", ch:"leichte"},
+    {g:"picture"},
+    {g:"round", play:["du kennst die Schilder, die man am leichtesten erkennt", "auch die anderen verrät ihre Form"]},
+    {g:"outline", ch:"Formen"},
+    {g:"shape"},
+    {g:"square"},
+    {t:"Alle Schilder", en:"All signs", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c1d28c"></script><script src="../learn/places/usa-signs.js?v=2"></script><script src="learn/mentions.js?v=47a441"></script><script src="learn/teach.js?v=f8b2c8"></script>
+</body></html>

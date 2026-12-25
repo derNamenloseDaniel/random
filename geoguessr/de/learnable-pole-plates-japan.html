@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-pole-plates-japan.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Mastschilder in Japan</title>
+<meta name="description" content="Lern die Mastschilder und Abspannseil-Hüllen der zehn japanischen Stromversorger auf einer Karte, mit einem Klick-Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-pole-plates-japan.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/quiz.css?v=23">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=8">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/japan-poles.js?v=1"></script><script src="learn/names/japan-poles.js?v=fc466b"></script><script src="../learn/data/japan-poles-photos.js?v=5"></script>
+<script>
+window.LEARN = {
+  key:"japan-poles", id:"jppoles", country:"Japan", title:"Lernkarte: Mastschilder in Japan", placeholder:"z. B. Kansai oder Osaka", search:"japan",
+  layers:[{
+    id:"plate", label:"Schilder", unit:["Gebiet", "Gebiete"], ask:"image", show:"image", thing:"Schild", cityLabel:"Größte Stadt",
+    groups:{
+      shape:{n:"Besondere Form", h:28, s:82, k:"Breit oder oval: Die Form reicht, lesen musst du nichts."},
+      kanji:{n:"Ortsname in Kanji", h:322, s:60, k:"Von links nach rechts geschrieben: Tokyo. Von oben nach unten: Kansai."},
+      kana:{n:"Katakana", h:214, s:72, k:"Text rechts: Chugoku. Links: Shikoku. Ein Zeichen und viele Ziffern: Kyushu."},
+      num:{n:"Fast nur Ziffern", h:150, s:48, k:"Zweistellige Zahlen untereinander: Hokkaido. Striche zwischen den Zahlen: Okinawa."}
+    },
+    hints:{
+      hokkaido:"Hoch und voller zweistelliger Zahlen, die kleinen oben.",
+      tohoku:"Ein breites Schild mit dem Namen der Leitung und einer großen Zahl.",
+      tokyo:"Kanji von links nach rechts, eine große Zahl, unten ein Datum. Manche Schilder sind dunkel.",
+      chubu:"Das einzige Schild mit runden Enden.",
+      hokuriku:"Mehrere breite, flache Schilder. Eine Zeile mit vier Ziffern, dann ein Buchstabe und eine lange Zahl.",
+      kansai:"Der Name läuft von oben nach unten, in Kanji oder Katakana.",
+      chugoku:"Katakana nach rechts gerückt. Oft ein orangefarbener Pfeil darüber.",
+      shikoku:"Katakana nach links gerückt, oben ein Logo.",
+      kyushu:"Ein großes Katakana-Zeichen, dann Zahlen von oben nach unten.",
+      okinawa:"Kurze Striche zwischen den Zahlen, meist drei Schilder."
+    }
+  }, {
+    id:"guy", label:"Abspannseile", unit:["Gebiet", "Gebiete"], ask:"image", show:"image", thing:"Abspannseil", cityLabel:"Größte Stadt",
+    same:[["hokkaido", "tohoku"], ["hokuriku", "kansai", "shikoku"]],
+    also:{hokkaido:["hokuriku", "shikoku"], tohoku:["hokuriku", "shikoku"], tokyo:["kansai", "shikoku", "chubu"]},
+    groups:{
+      striped:{n:"Gelb und schwarz", h:46, s:86, k:"Durchgehend dünn: der Norden. Unten dick: der Westen. Lange Blöcke: Chubu."},
+      plain:{n:"Gelb oder orange", h:14, s:80, k:"Schwarzes Gelenk: Tokyo. Knolle: Chugoku. Breiter Kasten: Kyushu."}
+    },
+    hints:{
+      hokkaido:"Schwarzes Band um dünnes Gelb, oft sehr lang.",
+      tohoku:"Schwarzes Band um dünnes Gelb, durchgehend gleich breit.",
+      tokyo:"Gelb mit schwarzem Gelenk, darunter dicker. Ohne das Gelenk kommen viele Gebiete infrage.",
+      chubu:"Lange Blöcke: schwarz, gelb, schwarz, gelb.",
+      hokuriku:"Gestreift wie eine Flasche: oben dünn, unten dick. Auch gleich breite kommen vor.",
+      kansai:"Gestreift wie eine Flasche: oben dünn, unten dick. Auch einfarbig gelbe kommen vor.",
+      shikoku:"Gemischt: gestreift wie eine Flasche, gestreift und gleich breit oder einfarbig gelb.",
+      chugoku:"Orange, unten mit einer Knolle.",
+      kyushu:"Eine dünne Stange in einem breiten orangefarbenen Kasten.",
+      okinawa:"Bei Okinawa sind sich die Quellen nicht einig, darum fehlt es in diesem Quiz."
+    }
+  }],
+  introTitle:"So liest du einen Mast",
+  intro:`<p>Japan hat zehn Stromversorger. Jeder hat seine eigenen <b>Schilder</b> an den Masten und seine eigenen <b>Hüllen an den Abspannseilen</b>, den Seilen, die einen Mast halten.</p>
+    <p>Schau zuerst auf die Form des Schilds, dann auf die Schreibrichtung. Lesen musst du es nicht.</p>
+    <p>Die meisten Masten tragen ein zweites Schild der Telefongesellschaft. Ein <b>breites NTT-Schild</b> deutet auf Niigata, Nagano oder den Westen von Fukui.</p>`,
+  links:[["https://www.plonkit.net/japan", "Guide von Plonk It: Japan", "Alle anderen Hinweise zum Land."]],
+  about:`Fotos: von <a href="https://panoramax.fr" target="_blank" rel="noopener">Panoramax</a> und <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, zugeschnitten, Urheber und Lizenz stehen jeweils darunter. Die Zeichnungen sind eigene mit typischem Text. Fakten: <a href="https://note.com/91rp0jno/n/n21c29e7d3d0a" target="_blank" rel="noopener">Guide mit Fotos (Japanisch)</a>, <a href="https://wikiwiki.jp/geoguessr/%E9%9B%BB%E6%9F%B1/%E6%97%A5%E6%9C%AC" target="_blank" rel="noopener">GeoGuessr-Wiki (Japanisch)</a>. Umrisse: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei). Die Grenzen der Versorger innerhalb von Shizuoka, Fukui und Mie stimmen auf wenige Kilometer. Okinawa ist näher und größer gezeichnet, als es ist.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {g:"shape", ch:"Schilder"},
+    {g:"kanji"},
+    {g:"kana"},
+    {g:"num"},
+    {t:"Alle Schilder zusammen", en:"All plates together", html:`Jetzt alle gemischt.`, ch:"alle Schilder", play:["du kannst die Mastschilder lesen", "die Abspannseile sind ein weiterer Hinweis"]},
+    {g:"plain", layer:"guy", ch:"Abspannseile"},
+    {g:"striped", layer:"guy"},
+    {t:"Alle Abspannseile zusammen", en:"All guy wires together", layer:"guy", html:`Wo mehrere Gebiete dasselbe haben, zählt jedes davon.`, ch:"alle Abspannseile"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c1d28c"></script><script src="../learn/places/japan-poles.js?v=1"></script><script src="learn/mentions.js?v=47a441"></script><script src="learn/teach.js?v=f8b2c8"></script>
+</body></html>

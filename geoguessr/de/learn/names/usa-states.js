@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/usa-states.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_GEO":{"rivers":{"123":{"0":"Englisch"},"192":{"0":"Französisch"}},"towns":{"907":{"0":"Mexiko"},"1859":{"0":"Dänemark"},"2192":{"0":"Belgien"},"2794":{"0":"Dänemark"}}},"also":{"California":"Kalifornien","Canada":"Kanada","Florida":["Florida","Floridas"],"Gulf":["Golf","Golfs"]}});

@@ -1,0 +1,103 @@
+/* Makes the pages in another language: geoguessr/<lang>/ from the English pages and scripts and the texts in tools/<lang>/. Nothing below geoguessr/<lang>/ is written by hand.
+     node translate.js          writes the files of every language
+     node translate.js check    writes nothing, exit 1 if something is out of date (tests/data_check.js does this too)
+   Needs acorn (npm ci in tests/). It stops with a list when a text has no translation or a translation is no longer used.
+   tools/<lang>/ui.txt     texts of the scripts
+                pages.txt  texts of the pages, "## page" = only for that page
+                data.txt   names, clues and labels in learn/data/
+                code.js    what is more than a text: grammar, words, exact places in the scripts
+   What a page loads from learn/ comes from <lang>/learn/ if there is such a file, else from ../learn/. */
+const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "../.."), TESTS = path.join(G, "../tests/node_modules");
+try { require("acorn"); } catch { process.env.NODE_PATH = [process.env.NODE_PATH, TESTS].filter(Boolean).join(path.delimiter); require("module").Module._initPaths(); }
+const T = require("./texts.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
+const SHARED = { quiz: [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
+const SCRIPTS = ["catalog", "history", "lesson", "map-quiz", "mentions", "overview", "picker", "quiz", "refs", "related", "teach", "towns"];
+const PAGES = fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f)), nameOf = f => f.slice(10, -5);
+const NOTE = (what, lang) => `made by learn/tools/translate.js from ${what} and learn/tools/${lang}/, do not edit`;
+
+function pairs(file) { // {section: {English: other}}
+  const out = { "*": {} }, L = fs.readFileSync(file, "utf8").split(/\r?\n/); let s = "*";
+  for (let i = 0; i < L.length; i++) {
+    if (!L[i].trim()) continue; if (/^## /.test(L[i])) { out[s = L[i].slice(3).trim()] ||= {}; continue; } if (/^# /.test(L[i])) continue;
+    const k = L[i].replace(/\\n/g, "\n"), v = L[++i]; if (v === undefined || v[0] !== "=") throw Error(`${path.basename(file)}:${i + 1}: "=" expected after ${k}`);
+    if (k in out[s] && out[s][k] !== (v.slice(2) || k)) throw Error(`${path.basename(file)}:${i}: twice: ${k}`); out[s][k] = v.slice(2) || k;
+  }
+  return out;
+}
+const run = (code, w) => vm.runInContext(code, w), world = () => { const w = {}; w.window = w; return vm.createContext(w); };
+
+/* strings of a page that are no text: ids, search words, addresses */
+const IDS = /^(key|id|search|ask|show|shade|layer|keys|page|url|store|on|on2|modes|same|options\.items|items|pick|zones|shield|also|g|href|src|altStyle|task2|formats|near2|about2)$/;
+const readable = (t, names) => { const ps = t.prop.split("."), p = ps.at(-1), k = t.key;
+  return !(ps.some(x => IDS.test(x)) || !t.prop && !/ /.test(k) || names.has(k) && !/^(North|South|East|West|Center|Middle|State|Capital)/.test(k) || /^(https?:|width=|learn\/)/.test(k) || /^([A-Z]{2}\d? ?)+$/.test(k) || !/\p{L}{2}/u.test(k.replace(/&\w+;/g, ""))
+    || /^[a-z ]+$/.test(k) && (p === "k" || /^[a-z]+$/.test(k) && !/unit|clues|areas|thing|word|rel|stateWord/i.test(p) && !["about", "intro", "html", "lead", "ch", "play", "read"].includes(p))); };
+
+function build(lang) {
+  const dir = path.join(__dirname, lang), ui = pairs(path.join(dir, "ui.txt")), pg = pairs(path.join(dir, "pages.txt")), dt = pairs(path.join(dir, "data.txt")), code = require(path.join(dir, "code.js"));
+  const out = {}, bad = [], labels = {}, used = new Set(), hit = (src, sec, k) => { used.add(src + "\0" + sec + "\0" + k); return true; };
+  const look = (k, ...ds) => { for (const [n, d, s] of ds) if (d[s] && Object.hasOwn(d[s], k)) { hit(n, s, k); return d[s][k]; } }; // the first dictionary that has it
+  const grammar = s => s.replace(/\{([A-Za-z]+):(\d)\}/g, "{=_de.$1($$$2)}".replace("_de", "_" + lang));
+  const edit = (s, list, where) => { for (const [a, b] of list || []) { const n = typeof a === "string" ? s.split(a).length - 1 : (s.match(a) || []).length; if (!n) bad.push(where ? `${lang}/code.js: not found in ${where}: ${a}` : `translate.js: not found: ${a}`); s = typeof a === "string" ? s.replaceAll(a, () => b) : s.replace(a, b); } return s; };
+
+  /* scripts */
+  for (const f of SCRIPTS) {
+    let s = T.put(read(`learn/${f}.js`), t => { const v = /^[a-z-]+$/.test(t.key) ? look(t.key, ["ui", ui, "*"]) : look(t.key, ["ui", ui, "*"], ["pages", pg, "*"], ["data", dt, "*"]); if (v === undefined) { if (!code.same(t.key, f)) bad.push(`ui.txt: missing, ${f}.js: ${t.key.replace(/\n/g, "\\n")}`); return null; } return code.keep?.(t, f) ? null : grammar(v); });
+    out[`learn/${f}.js`] = edit(edit(s, code.scripts[f], f + ".js"), SHARED[f]);
+  }
+  out["learn/words.js"] = code.words.trim() + "\n";
+
+  /* pages */
+  const raw = {};
+  for (const f of PAGES) {
+    const name = nameOf(f), html = read(f), w = world(); for (const m of html.matchAll(/<script src="(learn\/(?:data|geo)\/[^"?]*)/g)) run(read(m[1]), w); const key = /learn\/data\/([\w-]+)\.js/.exec(html)?.[1];
+    const names = new Set(), walk = (v, k) => { if (typeof v === "string") { if (k !== "hint" && k !== "p" && v.length < 50) names.add(v); } else if (Array.isArray(v)) v.forEach(x => walk(x, k)); else if (v && typeof v === "object") for (const q in v) if (q !== "more") walk(v[q], q); }; if (name !== "world") { walk(w.LEARN_DATA, ""); walk(w.LEARN_GEO, ""); }
+    let p = T.page(html, (kind, s) => {
+      const say = t => { if (/^width=/.test(t.key)) return null; const v = look(t.key, ["pages", pg, name], ["pages", pg, "*"], ["data", dt, "*"], name === "world" ? ["data", dt, name] : ["data", {}, ""]) ?? (names.has(t.key) ? t.key : undefined); if (kind === "js" && t.prop.split(".").some(x => IDS.test(x))) return null; if (v === undefined) { if (kind === "html" || readable(t, names)) bad.push(`pages.txt: missing, ${name}: ${t.key.replace(/\n/g, "\\n")}`); return null; }
+        return kind === "js" && /^[a-z]+$/.test(t.key) && !readable(t, names) ? null : /\.lesson\.t$/.test(t.prop) && v !== t.key ? { raw: `${v}${t.quote}, en:${t.quote}${t.key}` } : grammar(v); }; // the English title of a step is the name its progress is saved under
+      if (kind === "js") return T.put(s, say);
+      const L = T.htmlTexts(s).map(t => ({ ...t, v: say({ ...t, prop: "" }) })).filter(t => t.v).reverse(); for (const t of L) s = s.slice(0, t.from) + t.v + s.slice(t.from + t.key.length); return s;
+    });
+    p = edit(p, code.pages?.[name], f);
+    if (w.LEARN_DATA) { // the names and clues in the data: only what is different
+      let own; // labels that are different on this page
+      const diff = (v, k, at) => { if (typeof v === "string") { const r = code.value?.(v, k, name) ?? look(v, ["data", dt, name], ["data", dt, "*"]); return r === undefined || r === v ? undefined : r; }
+        if (Array.isArray(v) && k === "more") { const o = {}; v.forEach(([a, b], i) => { const mine = look(a, ["data", dt, name]); if (mine) (own ||= {})[a] = mine; else (labels[a] = look(a, ["data", dt, "*"])) ?? bad.push(`data.txt: missing, label in ${name}: ${a}`); const r = diff(String(b), "more:" + a); if (r !== undefined) o[i] = { 1: r }; }); return Object.keys(o).length ? o : undefined; }
+        if (!v || typeof v !== "object") return; const o = {}; for (const q in v) if (!/^(d|line|img|pics|g|a|b|l|on|also|two|k)$/.test(q)) { const r = diff(v[q], Array.isArray(v) ? k : q); if (r !== undefined) o[q] = r; }
+        if (v.two) { const I = w.LEARN_DATA.layers.clue.items; o.n = v.two.map(q => look(I[q].n, ["data", dt, name]) ?? I[q].n).join(" + "); } // a pair is named after its two clues
+        if (o.n && !Array.isArray(v) && name === "world") o.alt = [...new Set([...(v.alt || []), v.n.toLowerCase()])]; return Object.keys(o).length ? o : undefined; };
+      for (const l of Object.values(w.LEARN_DATA.layers || {})) for (const v of Object.values(l.items)) for (const q of ["hint", "p", "role", "fh"]) if (v[q] && look(v[q], ["data", dt, name], ["data", dt, "*"]) === undefined && !code.same(v[q], "data")) bad.push(`data.txt: missing, ${name}: ${v[q]}`);
+      if (/^clues/.test(name)) for (const v of Object.values(w.LEARN_DATA.layers.clue.items)) if (v.hint && look(v.n, ["data", dt, name]) === undefined && !code.same(v.n, "data")) bad.push(`data.txt: missing, ${name}: ${v.n}`);
+      const pl = path.join(G, "learn/places", key + ".js"), also = {}; // names in the texts that the German ones write differently
+      if (fs.existsSync(pl)) { run(fs.readFileSync(pl, "utf8"), w); const P = w.LEARN_PLACES; for (const n of new Set([P.all, ...Object.values(P.at || {})].flatMap(o => Object.keys(o)))) { const v = Object.hasOwn(code.NAMES, n) ? code.NAMES[n] : look(n, ["data", dt, name], ["data", dt, "*"]); if (v && v !== n) also[n] = v; } }
+      const o = {}; for (const g of ["LEARN_DATA", "LEARN_GEO"]) { const r = w[g] && diff(w[g], "", g); if (r) o[g] = r; } if (Object.keys(also).length) o.also = also; if (own) o.labels = own; if (Object.keys(o).length) { out[`learn/names/${key}.js`] = `/* ${NOTE(`learn/data/${key}.js`, lang)} */\n_${lang}.names(${JSON.stringify(o)});\n`; }
+    }
+    raw[f] = { html: p, key };
+  }
+  for (const [a, b] of Object.entries(code.labels || {})) labels[a] = b; out["learn/words.js"] = out["learn/words.js"].replace("/*LABELS*/{}", () => JSON.stringify(labels));
+  /* small lists for the overview: the search and the parts */
+  for (const f of fs.readdirSync(path.join(G, "learn/index"))) { const w = world(), key = f.slice(0, -3), page = nameOf(PAGES.find(p => raw[p].key === key) || "learnable-x.html"); run(read("learn/index/" + f), w); let n = 0; const I = w.LEARN_INDEX[key]; for (const l of Object.values(I.items || {})) for (const v of l) for (const i of [1, 2]) { const r = typeof v[i] === "string" && v[i].length > 2 && look(v[i], ["data", dt, page], ["data", dt, "*"]); if (r && r !== v[i]) { v[i] = r; n++; } } if (n) out["learn/index/" + f] = `(window.LEARN_INDEX ||= {})[${JSON.stringify(key)}] = ${JSON.stringify(I)};\n`; }
+  out["learn/parts.js"] = require("./parts.js").build(f => f.startsWith("learn/") ? read(f) : raw[f].html);
+  const own = Object.keys(out).filter(f => /^learn\/index\//.test(f)).map(f => f.slice(12, -3)); out["learn/overview.js"] = out["learn/overview.js"].replace("OWN_INDEX", JSON.stringify(own));
+
+  /* what a page loads: its own file with its hash, else the shared one */
+  for (const f in out) if (f.startsWith("learn/") && !out[f].startsWith("/* made")) out[f] = `/* ${NOTE(fs.existsSync(path.join(G, f)) ? f : `learn/tools/${lang}/code.js`, lang)} */\n${out[f]}`;
+  for (const f of PAGES) {
+    const { key } = raw[f]; let h = raw[f].html.replace('<html lang="en">', `<html lang="${lang}">`).replace(/<!DOCTYPE html>/, `<!DOCTYPE html>\n<!-- ${NOTE(f, lang)} -->`).replace(/<link rel="alternate"[^>]*>/, `<link rel="alternate" hreflang="en" href="../${f}">`);
+    if (out[`learn/names/${key}.js`]) h = h.replace(/<script src="learn\/data\/[\w-]+\.js[^>]*><\/script>/, m => `${m}<script src="learn/names/${key}.js"></script>`).replace(/<script src="learn\/(?:map-)?quiz\.js/, m => `<script>_${lang}.names()</script>${m}`); // some pages use the names at once, the map comes later
+    h = h.replace(/<script src="learn\/catalog\.js/, m => `<script src="learn/words.js"></script>${m}`);
+    h = h.replace(/(src|href)="(learn\/[^"?]+)(\?v=\d+)?"/g, (m, a, p, v) => out[p] ? `${a}="${p}?v=${hash(out[p])}"` : `${a}="../${p}${v || ""}"`);
+    out[f] = h;
+  }
+  for (const [n, d] of [["ui", ui], ["pages", pg], ["data", dt]]) for (const s in d) for (const k in d[s]) if (!used.has(n + "\0" + s + "\0" + k)) bad.push(`${n}.txt: no longer used${s === "*" ? "" : `, ${s}`}: ${k.replace(/\n/g, "\\n")}`);
+  return { out, bad };
+}
+function files(dir, at = "") { return fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(path.join(dir, e.name), at + e.name + "/") : [at + e.name]) : []; }
+const LANGS = fs.readdirSync(__dirname, { withFileTypes: true }).filter(e => e.isDirectory() && fs.existsSync(path.join(__dirname, e.name, "code.js"))).map(e => e.name);
+function check(lang) { const { out, bad } = build(lang), dir = path.join(G, lang), old = new Set(files(dir)); for (const f in out) { if (!old.delete(f)) bad.push(`${lang}/${f}: missing, run translate.js`); else if (fs.readFileSync(path.join(dir, f), "utf8").replace(/\r\n/g, "\n") !== out[f]) bad.push(`${lang}/${f}: out of date, run translate.js`); } for (const f of old) bad.push(`${lang}/${f}: nothing makes this file`); return bad; }
+module.exports = { build, check, LANGS };
+if (require.main === module) for (const lang of LANGS) {
+  if (process.argv[2] === "check") { const bad = check(lang); console.log(bad.join("\n") || `${lang}: up to date`); if (bad.length) process.exitCode = 1; continue; }
+  const { out, bad } = build(lang), dir = path.join(G, lang), old = new Set(files(dir)); console.log(bad.join("\n")); if (bad.length) process.exitCode = 1;
+  for (const f in out) { const p = path.join(dir, f); old.delete(f); fs.mkdirSync(path.dirname(p), { recursive: true }); if (!fs.existsSync(p) || fs.readFileSync(p, "utf8") !== out[f]) fs.writeFileSync(p, out[f]); } for (const f of old) fs.rmSync(path.join(dir, f)); // what the last run made and this one does not
+  console.log(`${lang}: ${Object.keys(out).length} files, ${bad.length} problems`);
+}

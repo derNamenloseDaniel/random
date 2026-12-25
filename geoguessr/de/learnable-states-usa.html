@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-states-usa.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Bundesstaaten der USA</title>
+<meta name="description" content="Lern die 50 Bundesstaaten der USA auf einer Karte, mit Hauptstädten, Abkürzungen und einem Klick-Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-states-usa.html">
+<script src="../learn/lang.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/quiz.css?v=23">
+<link rel="stylesheet" href="../learn/picker.css?v=15"><link rel="stylesheet" href="../learn/history.css?v=1"><link rel="stylesheet" href="../learn/teach.css?v=8">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=b6985e"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/usa-states.js?v=1"></script><script src="learn/names/usa-states.js?v=21287e"></script>
+<script>
+window.LEARN = {
+  key:"usa-states", id:"usstates", country:"USA", title:"Lernkarte: Bundesstaaten der USA", placeholder:"z. B. Texas oder TX", search:"usa states",
+  layers:[{
+    id:"state", label:"Bundesstaaten", unit:["Bundesstaat", "Bundesstaaten"], ask:"name", show:"abbr",
+    groups:{
+      pacific:{n:"Pazifik", h:200, s:72, k:"Die Küste hinunter: Washington, Oregon, California. Alaska und Hawaii sind als eigene Kästen gezeichnet."},
+      mountain:{n:"Gebirge", h:28, s:80, k:"Utah, Colorado, New Mexico und Arizona treffen sich in einem Punkt, im Uhrzeigersinn ab oben links."},
+      plains:{n:"Plains", h:52, s:72, k:"Eine Spalte von Nord nach Süd: North Dakota, South Dakota, Nebraska, Kansas, Oklahoma, Texas."},
+      midwest:{n:"Mittlerer Westen", h:150, s:48, k:"Minnesota, Iowa, Missouri von Nord nach Süd. Östlich davon, nach Osten: Illinois, Indiana, Ohio."},
+      south:{n:"Süden", h:2, s:72, k:"Den Golf entlang nach Westen: Florida, Alabama, Mississippi, Louisiana."},
+      midatlantic:{n:"Mittelatlantik", h:256, s:60, k:"New York und Pennsylvania sind die beiden großen. Die kleinen an der Küste von Nord nach Süd: New Jersey, Delaware, Maryland."},
+      newengland:{n:"New England", h:322, s:60, k:"Vermont, New Hampshire, Maine von West nach Ost. Darunter Massachusetts, ganz unten Connecticut und Rhode Island."}
+    },
+    hints:{
+      AL:"Der östliche der beiden Zwillinge. Mississippi ist der westliche.",
+      MS:"Der westliche der beiden Zwillinge. Alabama ist der östliche.",
+      AR:"Direkt über Louisiana.",
+      AZ:"Zwischen California und New Mexico.",
+      CO:"Das südliche der beiden Rechtecke. Wyoming ist das nördliche.",
+      WY:"Das nördliche der beiden Rechtecke. Colorado ist das südliche.",
+      CT:"Der größere der beiden unter Massachusetts. Rhode Island ist der kleine daneben.",
+      DE:"Der kleine Streifen an der Ostseite der Halbinsel, die er sich mit Maryland teilt.",
+      IA:"Zwischen Minnesota und Missouri.",
+      ID:"Im Norden schmal, im Süden breit.",
+      IL:"Der westliche von zwei hochkant stehenden Nachbarn. Indiana ist der östliche.",
+      IN:"Der östliche von zwei hochkant stehenden Nachbarn. Illinois ist der westliche.",
+      KS:"Ein Rechteck, dem in der Ecke im Nordosten ein Bissen fehlt, unter Nebraska.",
+      KY:"Direkt über Tennessee.",
+      LA:"Geformt wie ein Stiefel, mit der Spitze an der Mündung des Mississippi.",
+      MA:"Der Haken im Osten ist Cape Cod.",
+      MD:"Umschließt eine lange Bucht, mit einem dünnen Arm nach Westen.",
+      MI:"Zwei Teile: der Fausthandschuh und ein Streifen über Wisconsin.",
+      MN:"Der kleine Höcker an der Nordgrenze ragt nach Kanada hinein.",
+      MO:"In der Ecke im Südosten hängt der Stiefelabsatz herunter.",
+      MT:"Der breite an der Grenze zu Kanada, über Wyoming.",
+      NE:"Direkt über Kansas, mit einem Pfannenstiel im Westen.",
+      NV:"Oben gerade, unten eine Spitze, neben California.",
+      NH:"Unten breit. Der Nachbar Vermont ist oben breit.",
+      VT:"Oben breit, wie der Buchstabe V. Der Nachbar New Hampshire ist unten breit.",
+      NM:"Zwischen Arizona und Texas. Eine kleine Stufe in der Ecke im Südwesten.",
+      OK:"Eine Pfanne über Texas, mit dem Stiel nach Westen.",
+      PA:"Fast ein Rechteck, unter New York.",
+      RI:"Der kleinste, zwischen Connecticut und Massachusetts.",
+      TN:"Der lange flache Streifen unter Kentucky.",
+      UT:"Ein Rechteck, dem die Ecke oben rechts fehlt.",
+      VA:"Ein Dreieck mit der Spitze im Westen.",
+      WV:"Keine Küste. Zwei dünne Arme, einer nach Norden und einer nach Osten."
+    }
+  }],
+  links:[["https://www.plonkit.net/united-states", "Guide von Plonk It: USA", "Alle anderen Hinweise zum Land."]],
+  about:`Straßenkarte: Straßen, Flüsse und Seen <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, Orte <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Umrisse: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a>, 2023 (gemeinfrei). Hauptstädte: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei). Alaska und Hawaii sind nicht maßstabsgetreu gezeichnet. Washington, D.C. ist kein Bundesstaat und kommt im Quiz nicht vor.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {t:"Sieben Teile des Landes", en:"Seven parts of the country", word:"Teil", parts:true, html:`50 Bundesstaaten sind viel auf einmal. Fang mit sieben Teilen an und lern dann einen nach dem anderen.`},
+    {g:"pacific", ch:"Westen"},
+    {g:"mountain"},
+    {g:"plains"},
+    {g:"midwest", play:["du kennst den Westen und den Mittleren Westen", "mit dem Osten ist die Karte komplett"]},
+    {g:"south", ch:"Osten"},
+    {g:"midatlantic"},
+    {g:"newengland"},
+    {t:"Alle 50 Bundesstaaten", en:"All 50 states", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=a57fcf"></script><script src="learn/picker.js?v=fab301"></script><script src="learn/history.js?v=4f2dd1"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c1d28c"></script><script src="../learn/places/usa-states.js?v=2"></script><script src="learn/mentions.js?v=47a441"></script><script src="learn/teach.js?v=f8b2c8"></script>
+</body></html>

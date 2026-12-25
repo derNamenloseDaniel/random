@@ -60,6 +60,16 @@ Without anything chosen the side panel lists the 2-digit areas. A click opens th
 
 `hints` holds one short sentence per 3-digit code, about that code only; `ways` in `families` explains the whole family and sits in its own section, open until the user closes it. Hint texts need no markup: `refs.js` finds cities, provinces, codes, rivers and roads by name. Write `[Santa Fe]` where the province is meant and a city has the same name. A place that is not in the data goes into `places`, another spelling into `alias`. The test `refs` checks that everything named is on the map.
 
+## Languages
+
+The pages in `geoguessr/` are English. `geoguessr/de/` holds the same pages in German. Nothing in there is written by hand: `node learn/tools/translate.js` makes it from the English pages and the texts in `learn/tools/de/`. Run it after every change to a page, a script or data, after the `?v=` numbers are raised.
+
+- `ui.txt` texts of the scripts, `pages.txt` texts of the pages, `data.txt` names and clues in `learn/data/`. One line English, one line `= German` (only `=` when it stays the same). `## states-usa` starts texts for one page.
+- `code.js` holds what is more than a text: nouns with article and plural, other forms of place names, exact places in the scripts.
+- It lists every text without a translation and every translation that is no longer used. `tests/data_check.js` fails until the list is empty and the files are up to date. `tests/lang_test.js` looks for English words on the German pages and checks that every place in a text is still found.
+- `learn/lang.js` is the flag at the top right. The choice is kept in `learn.lang`, the progress is shared by all languages.
+- Another language: a folder `learn/tools/<id>/` with the same four files and one line with a flag in `learn/lang.js`.
+
 ## Add a new category
 
 Add it to `categories` in `learn/catalog.js` and give at least one map that `cat`. The category bar appears from two categories on, the continent filter from nine maps on. A map with another kind of quiz can have its own page. To show progress on the overview it saves `<store>.levels` (code → 0 to 5, learned from 3) and `<store>.seen` (code → time) in localStorage.
