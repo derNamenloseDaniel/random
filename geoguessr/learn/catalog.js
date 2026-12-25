@@ -77,6 +77,8 @@ window.LEARN_CATALOG = {
       colours:{west:[28, 80], east:[214, 70], north:[150, 48]}, note:"10 provinces and 3 territories.", modes:[{id:"province", lv:1, label:"Provinces", first:"all"}]},
     {key:"mexico-states", quiz:true, cat:"regions", topic:"States", country:"Mexico", iso:"MX", place:"North America", page:"learnable-states-mexico.html", store:"mxstates",
       colours:{cn:[46, 84], nw:[28, 82], e:[200, 74], ne:[256, 62], w:[322, 62], s:[104, 48], c:[2, 78]}, note:"All 32 states.", modes:[{id:"state", lv:2, label:"States", first:"all"}]},
+    {key:"peru-provinces", quiz:true, cat:"regions", topic:"Departments and provinces", country:"Peru", iso:"PE", place:"South America", page:"learnable-provinces-peru.html", store:"peprov",
+      colours:{ncoast:[28, 84], north:[84, 46], jungle:[140, 46], coast:[350, 62], middle:[268, 48], south:[206, 66]}, note:"25 departments, then all 196 provinces.", modes:[{id:"department", lv:2, label:"Departments", first:"all"}, {id:"province", lv:4, label:"Provinces", first:"all"}]},
     {key:"brazil-states", quiz:true, cat:"regions", topic:"States", country:"Brazil", iso:"BR", place:"South America", page:"learnable-states-brazil.html", store:"brstates",
       colours:{n:[150, 48], ne:[32, 80], co:[285, 48], se:[214, 70], s:[350, 68]}, note:"26 states and the federal district.", modes:[{id:"state", lv:2, label:"States", first:"all"}]},
     {key:"germany-states", quiz:true, cat:"regions", topic:"States", country:"Germany", iso:"DE", place:"Europe", page:"learnable-states-germany.html", store:"destates",

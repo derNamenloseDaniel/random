@@ -1,6 +1,6 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
-indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads)
+indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
@@ -25,6 +25,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14)),
        "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27)),
        "spain-provinces": (q.Proj(-9.4, 43.9, 60), "ESP", "ES", 5, .35, 60, (-25, 22, 14, 52)),
+       "peru-provinces": (q.Proj(-81.4, 0.1, 50), "PER", "PE", 5, .35, 45, (-92, -28, -58, 10)),
        "russia-phone": (q.Proj(18.8, 78.2, 11.6), "RUS", "RU", 4.5, .25, 45, (5, 28, 180, 80))}
 P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
 def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]

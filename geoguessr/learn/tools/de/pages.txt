@@ -3763,6 +3763,168 @@ Start with the regions: \"Quiz me\" lets you choose them.
 Then take the provinces, one region at a time.
 = Nimm danach die Provinzen, eine Region nach der anderen.
 
+# provinces-peru
+Learnable Provinces Peru
+= Provinzen von Peru lernen
+Learn the 25 departments and 196 provinces of Peru on a map, with a click quiz for GeoGuessr.
+= Lerne die 25 Departamentos und 196 Provinzen Perus auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
+Peru
+=
+e.g. Cusco, Juliaca or 084
+= z. B. Cusco, Juliaca oder 084
+Departments
+= Departamentos
+department
+= Departamento
+departments
+= Departamentos
+Northern coast
+= Nordküste
+Four departments, from the border with Ecuador down to Trujillo.
+= Vier Departamentos, von der Grenze zu Ecuador bis hinunter nach Trujillo.
+Green mountains, from the coast to the edge of the jungle.
+= Grüne Berge, von der Küste bis zum Rand des Dschungels.
+Jungle
+= Dschungel
+The whole east, next to Colombia, Brazil and Bolivia. Few roads, many rivers.
+= Der ganze Osten, neben Kolumbien, Brasilien und Bolivien. Wenige Straßen, viele Flüsse.
+Central coast
+= Mittlere Küste
+Dry coast on both sides of the capital. Tiny Callao is the port of Lima.
+= Trockene Küste zu beiden Seiten der Hauptstadt. Das winzige Callao ist der Hafen von Lima.
+Central mountains
+= Mittlere Berge
+Five departments in a row in the high Andes, from Huánuco to Ayacucho.
+= Fünf Departamentos hintereinander in den hohen Anden, von Huánuco bis Ayacucho.
+High mountains around Cusco and Lake Titicaca, dry coast from Arequipa to Chile.
+= Hohe Berge um Cusco und den Titicacasee, trockene Küste von Arequipa bis Chile.
+The small corner on the coast, next to Ecuador.
+= Die kleine Ecke an der Küste, neben Ecuador.
+The westernmost point of South America is here.
+= Hier liegt der westlichste Punkt Südamerikas.
+The small, flat coast around Chiclayo.
+= Die kleine, flache Küste um Chiclayo.
+From the coast around Trujillo up into the mountains.
+= Von der Küste um Trujillo hinauf in die Berge.
+The northern highlands, up to Ecuador.
+= Das nördliche Hochland, bis nach Ecuador.
+Cloud forest around Chachapoyas. It is not the real jungle yet.
+= Nebelwald um Chachapoyas. Noch nicht der richtige Dschungel.
+Where the mountains become jungle, around Tarapoto.
+= Wo die Berge in Dschungel übergehen, um Tarapoto.
+The huge north of the jungle, around Iquitos.
+= Der riesige Norden des Dschungels, um Iquitos.
+The jungle next to Brazil, around Pucallpa.
+= Der Dschungel an der Grenze zu Brasilien, um Pucallpa.
+The jungle in the southeast, around Puerto Maldonado.
+= Der Dschungel im Südosten, um Puerto Maldonado.
+North of Lima, with the highest mountain of Peru, Huascarán.
+= Nördlich von Lima, mit dem höchsten Berg Perus, dem Huascarán.
+The coast in the middle, with the capital.
+= Die Küste in der Mitte, mit der Hauptstadt.
+The port next to the capital, with the airport.
+= Der Hafen neben der Hauptstadt, mit dem Flughafen.
+The desert south of Lima, with the Nasca lines.
+= Die Wüste südlich von Lima, mit den Nasca-Linien.
+The north of the central mountains, around Tingo María.
+= Der Norden der mittleren Berge, um Tingo María.
+Small, between Huánuco and Junín.
+= Klein, zwischen Huánuco und Junín.
+East of Lima, around Huancayo.
+= Östlich von Lima, um Huancayo.
+High mountains east of Ica.
+= Hohe Berge östlich von Ica.
+Long, from the jungle north of Huanta down to the mountains above Nasca.
+= Lang, vom Dschungel nördlich von Huanta bis zu den Bergen oberhalb von Nasca.
+Small, west of Cusco, around Abancay.
+= Klein, westlich von Cusco, um Abancay.
+The mountains with Machu Picchu.
+= Die Berge mit Machu Picchu.
+The high plain at Lake Titicaca.
+= Die Hochebene am Titicacasee.
+The long coast in the south, with the volcano Misti.
+= Die lange Küste im Süden, mit dem Vulkan Misti.
+Narrow, between Arequipa and Tacna.
+= Schmal, zwischen Arequipa und Tacna.
+The southern tip, next to Chile.
+= Die Südspitze, neben Chile.
+Departments and provinces
+= Departamentos und Provinzen
+Peru has 24 departments and
+= Peru hat 24 Departamentos und
+, the port of
+= , den Hafen von
+. Together they have 196 provinces.
+= . Zusammen haben sie 196 Provinzen.
+Municipalidad Provincial de
+=
+: the name of the province follows.
+= : Danach steht der Name der Provinz.
+Municipalidad Distrital de
+=
+: only a district, too small to know.
+= : nur ein Distrikt, zu klein zum Merken.
+Regional roads begin with the letters of the department, like
+= Regionale Straßen beginnen mit den Buchstaben des Departamentos, zum Beispiel
+. Roads with
+= . Straßen mit
+are national and found everywhere.
+= sind national und kommen überall vor.
+Plonk It guide: Peru
+= Plonk It: Peru
+(Instituto Geográfico Nacional and OCHA, 2020, CC BY 3.0 IGO), simplified. Capitals:
+= (Instituto Geográfico Nacional und OCHA, 2020, CC BY 3.0 IGO), vereinfacht. Hauptstädte:
+. Towns:
+= . Orte:
+. Letters of the roads:
+= . Buchstaben der Straßen:
+OpenStreetMap Wiki
+=
+you know every department of Peru
+= du kennst alle Departamentos von Peru
+phone numbers are next
+= als Nächstes kommen die Telefonnummern
+Click any department with this phone code.
+= Klicke auf ein Departamento mit dieser Vorwahl.
+Landline numbers often have the area code in brackets, like (084) for
+= Festnetznummern haben die Vorwahl oft in Klammern, zum Beispiel (084) für
+. The first digit after the 0 already gives the part of the country. Numbers with nine digits that start with 9 are cell phones and do not help.
+= . Schon die erste Ziffer nach der 0 verrät den Landesteil. Neunstellige Nummern, die mit 9 beginnen, sind Handys und helfen nicht.
+Lima and Callao
+= Lima und Callao
+North, from Áncash to Amazonas
+= Norden, von Áncash bis Amazonas
+The coast from Ica to Tacna, and Puno
+= Die Küste von Ica bis Tacna, dazu Puno
+Central mountains and most of the jungle
+= Mittlere Berge und der größte Teil des Dschungels
+The far northwest
+= Der äußerste Nordwesten
+Cusco, Apurímac and Madre de Dios
+= Cusco, Apurímac und Madre de Dios
+Provinces with well-known cities
+= Provinzen mit bekannten Städten
+well-known cities
+= bekannte Städte
+Many provinces have another name than their largest city. These are worth knowing first.
+= Viele Provinzen heißen anders als ihre größte Stadt. Diese lohnen sich zuerst.
+Provinces of the northern coast
+= Provinzen der Nordküste
+Choose a department, then a name in the list to see where it is.
+= Wähle ein Departamento und dann einen Namen in der Liste, um zu sehen, wo er liegt.
+Provinces of the northern mountains
+= Provinzen der nördlichen Berge
+Provinces of the central coast
+= Provinzen der mittleren Küste
+Provinces of the central mountains
+= Provinzen der mittleren Berge
+Provinces of the south
+= Provinzen des Südens
+Provinces of the jungle
+= Provinzen des Dschungels
+All 196, 12 at a time. What you find is ticked off, so you can stop at any time.
+= Alle 196, immer 12 auf einmal. Was du findest, wird abgehakt, du kannst also jederzeit aufhören.
+
 # phone-codes-south-africa
 Learnable Phone Codes South Africa
 = Lernkarte: Vorwahlen in Südafrika

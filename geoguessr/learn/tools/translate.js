@@ -28,8 +28,9 @@ const run = (code, w) => vm.runInContext(code, w), world = () => { const w = {};
 
 /* strings of a page that are no text: ids, search words, addresses */
 const IDS = /^(key|id|search|ask|show|shade|layer|keys|page|url|store|on|on2|modes|same|options\.items|items|pick|zones|shield|also|g|href|src|altStyle|task2|formats|near2|about2)$/;
+const isId = ps => ps.some((x, i) => IDS.test(x) && !/^(groups|parts)$/.test(ps[i - 1])); // a group may be called "g"
 const readable = (t, names) => { const ps = t.prop.split("."), p = ps.at(-1), k = t.key;
-  return !(ps.some(x => IDS.test(x)) || !t.prop && !/ /.test(k) || names.has(k) && !/^(North|South|East|West|Center|Middle|State|Capital)/.test(k) || /^(https?:|width=|learn\/)/.test(k) || /^([A-Z]{2}\d? ?)+$/.test(k) || !/\p{L}{2}/u.test(k.replace(/&\w+;/g, ""))
+  return !(isId(ps) || !t.prop && !/ /.test(k) || names.has(k) && !/^(North|South|East|West|Center|Middle|State|Capital)/.test(k) || /^(https?:|width=|learn\/)/.test(k) || /^([A-Z]{2}\d? ?)+$/.test(k) || !/\p{L}{2}/u.test(k.replace(/&\w+;/g, ""))
     || /^[a-z ]+$/.test(k) && (p === "k" || /^[a-z]+$/.test(k) && !/unit|clues|areas|thing|word|rel|stateWord/i.test(p) && !["about", "intro", "html", "lead", "ch", "play", "read"].includes(p))); };
 
 function build(lang) {
@@ -53,7 +54,7 @@ function build(lang) {
     const name = nameOf(f), html = read(f), w = world(); for (const m of html.matchAll(/<script src="(learn\/(?:data|geo)\/[^"?]*)/g)) run(read(m[1]), w); const key = /learn\/data\/([\w-]+)\.js/.exec(html)?.[1];
     const names = new Set(), walk = (v, k) => { if (typeof v === "string") { if (k !== "hint" && k !== "p" && v.length < 50) names.add(v); } else if (Array.isArray(v)) v.forEach(x => walk(x, k)); else if (v && typeof v === "object") for (const q in v) if (q !== "more") walk(v[q], q); }; if (name !== "world") { walk(w.LEARN_DATA, ""); walk(w.LEARN_GEO, ""); }
     let p = T.page(html, (kind, s) => {
-      const say = t => { if (/^width=/.test(t.key)) return null; const v = look(t.key, ["pages", pg, name], ["pages", pg, "*"], ["data", dt, "*"], name === "world" ? ["data", dt, name] : ["data", {}, ""]) ?? (names.has(t.key) ? t.key : undefined); if (kind === "js" && t.prop.split(".").some(x => IDS.test(x))) return null; if (v === undefined) { if (kind === "html" || readable(t, names)) bad.push(`pages.txt: missing, ${name}: ${t.key.replace(/\n/g, "\\n")}`); return null; }
+      const say = t => { if (/^width=/.test(t.key)) return null; const v = look(t.key, ["pages", pg, name], ["pages", pg, "*"], ["data", dt, "*"], name === "world" ? ["data", dt, name] : ["data", {}, ""]) ?? (names.has(t.key) ? t.key : undefined); if (kind === "js" && isId(t.prop.split("."))) return null; if (v === undefined) { if (kind === "html" || readable(t, names)) bad.push(`pages.txt: missing, ${name}: ${t.key.replace(/\n/g, "\\n")}`); return null; }
         return kind === "js" && /^[a-z]+$/.test(t.key) && !readable(t, names) && !(/(^|\.)(intro|html)$/.test(t.prop) && pg[name]?.[t.key]) ? null : /\.lesson\.t$/.test(t.prop) && v !== t.key ? { raw: `${v}${t.quote}, en:${t.quote}${t.key}` } : grammar(v); }; // the English title of a step is the name its progress is saved under
       if (kind === "js") return T.put(s, say);
       const L = T.htmlTexts(s).map(t => ({ ...t, v: say({ ...t, prop: "" }) })).filter(t => t.v).reverse(); for (const t of L) s = s.slice(0, t.from) + t.v + s.slice(t.from + t.key.length); return s;

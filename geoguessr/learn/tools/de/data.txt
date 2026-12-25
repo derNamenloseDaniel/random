@@ -955,6 +955,14 @@ Eivissa, the Catalan name of Ibiza.
 Palma de Mallorca, the old code of all these islands. Only Formentera still has it.
 = Palma de Mallorca, das alte Kürzel aller dieser Inseln. Nur Formentera hat es noch.
 
+## provinces-peru
+On road signs
+= Auf Straßenschildern
+Other name
+= Anderer Name
+Department
+= Departamento
+
 ## phone-codes-south-africa
 Cape Town
 = Kapstadt

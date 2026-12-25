@@ -7,7 +7,7 @@ const SUITES = { // name: file, extra argument
   lessons_1: ["lessons_test.js", "districts-germany,states-germany,states-usa,states-mexico,states-brazil,provinces-vietnam,cantons-switzerland,states-austria,provinces-canada"],
   lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,highways-norway,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa,phone-codes-russia,phone-codes-vietnam-old"],
   lessons_3: ["lessons_test.js", "pole-plates-japan,poles-indonesia,poles-india,languages-india"],
-  lessons_4: ["lessons_test.js", "provinces-indonesia,kabupaten-indonesia,provinces-philippines,clues-indonesia,clues-india,world"], lessons_5: ["lessons_test.js", "provinces-spain,road-letters-spain"],
+  lessons_4: ["lessons_test.js", "provinces-indonesia,kabupaten-indonesia,provinces-philippines,clues-indonesia,clues-india,world"], lessons_5: ["lessons_test.js", "provinces-spain,road-letters-spain,provinces-peru"],
   clues: ["clue_test.js", "learnable-clues-indonesia.html", "learnable-clues-india.html"], write: ["write_test.js"], // clue maps; flags, written answers and several capitals
   rounds: ["all3_test.js"],
   page_ar: ["learn_test.js", "ar"], page_vn: ["learn_test.js", "vn"], overview: ["over_test.js"], world_map: ["atlas_test.js"], world: ["world_test.js"], rush: ["rush_test.js"], likes: ["likes_test.js"], level: ["level_test.js"],
@@ -21,7 +21,7 @@ const SUITES = { // name: file, extra argument
   quiz_phone_1: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html"], quiz_phone_2: ["quiz_test.js", "learnable-phone-codes-south-africa.html", "learnable-phone-codes-russia.html", "learnable-phone-codes-vietnam-old.html"],
   quiz_roads: ["quiz_test.js", "learnable-highways-south-africa.html"], quiz_roads_no: ["quiz_test.js", "learnable-highways-norway.html"],
   quiz_asia: ["quiz_test.js", "learnable-pole-plates-japan.html", "learnable-poles-indonesia.html", "learnable-poles-india.html", "learnable-languages-india.html"],
-  quiz_indonesia: ["quiz_test.js", "learnable-provinces-indonesia.html", "learnable-kabupaten-indonesia.html"], quiz_philippines: ["quiz_test.js", "learnable-provinces-philippines.html"], quiz_world: ["quiz_test.js", "learnable-world.html"], quiz_spain: ["quiz_test.js", "learnable-provinces-spain.html"], signs_spain: ["clue_test.js", "learnable-road-letters-spain.html@r", "learnable-road-letters-spain.html@i", "learnable-road-letters-spain.html@n", "learnable-road-letters-spain.html@p", "learnable-road-letters-spain.html@c"],
+  quiz_indonesia: ["quiz_test.js", "learnable-provinces-indonesia.html", "learnable-kabupaten-indonesia.html"], quiz_philippines: ["quiz_test.js", "learnable-provinces-philippines.html"], quiz_world: ["quiz_test.js", "learnable-world.html"], quiz_peru: ["quiz_test.js", "learnable-provinces-peru.html"], quiz_spain: ["quiz_test.js", "learnable-provinces-spain.html"], signs_spain: ["clue_test.js", "learnable-road-letters-spain.html@r", "learnable-road-letters-spain.html@i", "learnable-road-letters-spain.html@n", "learnable-road-letters-spain.html@p", "learnable-road-letters-spain.html@c"],
   quiz_europe: ["quiz_test.js", "learnable-states-germany.html", "learnable-districts-germany.html", "learnable-states-austria.html", "learnable-cantons-switzerland.html"],
 };
 const args = process.argv.slice(2), live = args.includes("--live"), names = args.filter(a => !a.startsWith("--")), out = path.join(__dirname, "shots");

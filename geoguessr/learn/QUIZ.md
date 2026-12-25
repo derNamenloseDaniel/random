@@ -76,6 +76,14 @@ window.LEARN = {
 | `also:{tokyo:["kansai"]}` | layer, `ask:"image"` | Where the picture of an item is seen too, but less often. A click there is no mistake: it says so and the question stays. |
 | `title="..."` | any element | Shown by `tips.js` in our own bubble on free space, never by the browser. Leave it out when the element says the same itself. Test: `tips_test.js`. |
 | `openOptions:true` | page | The section "Map options" is open at first. Options that only matter in a quiz belong into `#qopts`: `picker.js` shows them where a quiz is chosen. |
+| `scope:true` | layer | Choice "only countries with official Street View" (`sv` in the data), with a best time of its own. |
+| `terr:true` | layer | Quiz option for territories (`t` in the data): they are only asked when it is on, with a best time of its own. |
+| `quiet:true` | layer | The search only looks here while the layer is open. |
+| `roadCities:true` | page | Cities only on the road map. `cities:false` on a layer: never there, for example a layer that shows only islands. |
+| `fit` | layer in the data (`fits` of `quizlib.write`) | The layer shows only this part of the map. |
+| `modes:["two"]`, `two:[[id, name, text], ...]`, `by` | layer | One of two answers, for example left or right: `by` names the field of the data that decides, `task` is the question. |
+| `green:["85", ...]` | page with `shield:"no"` | Norwegian roads with a green sign, all others are white. |
+| `lv:1` to `4` | each mode in `catalog.js` | How hard it is: beginner 1 point, intermediate 3, advanced 5, pro 15. The points shrink again after some days without a perfect round (`LEVELS` in `history.js`). |
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
@@ -95,6 +103,8 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 Layer with `clues:["province", "provinces"]`: the items are clues, seen in one or several areas. The areas are items too, with `skip`. Data: `tools/clues.py`, one line per clue: id, group, name, areas, sometimes in, how to recognize it. A click on any area that has the clue is right. `also` = seen there too, but less often: no mistake, the question stays.
 
 - Pairs (group `pair`): two clues that are each found in several areas and only together leave one. The script works out the common area and stops if it is not exactly one, counting "sometimes" as well.
+- `sign:[["o", "CL-626"], ...]` instead of `img`: road signs drawn by `quiz.js`, a color (o g y b r w t v d) and a text each. The first one is the picture of the item, an open clue shows up to four.
+- `src:[name, link]` is the source below an open clue, every clue needs one (`tools/clue_sources.json`). `but` = the exceptions, folded; `open:1` unfolds them, for clues that are wrong in more than about 5 % of all cases or far away. `like` = clues that look alike.
 - A clue without a photo or drawing is left out and listed by the script.
 - After `clues.py`, write the page texts anew if clues were added, then `mentions.py` and `parts.js`.
 

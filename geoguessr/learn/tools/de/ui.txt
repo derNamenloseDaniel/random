@@ -1821,3 +1821,15 @@ Highlight: long lists of codes need less room
 = Highlight: Lange Vorwahl-Listen brauchen weniger Platz
 Russia: nothing jumps after a wrong answer
 = Russland: Nach einer falschen Antwort springt nichts mehr
+Departments and provinces
+= Departamentos und Provinzen
+Peru
+=
+25 departments, then all 196 provinces.
+= Erst 25 Departamentos, dann alle 196 Provinzen.
+Departments
+= Departamentos
+Peru: 25 departments and 196 provinces, with phone codes
+= Peru: 25 Departamentos und 196 Provinzen, mit Vorwahlen
+More place names in German texts can be pointed at
+= Mehr Ortsnamen in deutschen Texten lassen sich antippen

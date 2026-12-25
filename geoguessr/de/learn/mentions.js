@@ -54,7 +54,7 @@
     if (p.d || p.l) return {areas:p.d ? [p.d] : [], lines:p.l ? [p.l] : [], tags:[[t, p.x, p.y]], box:box(p.d || p.l)}; const [x, y, r = 0] = p; return {[r ? "round" : "town"]:p, tags:[[t, x, y]], box:[x - r, y - r, x + r, y + r]};
   }
   const rect = (v = V) => [-v.x / v.s, -v.y / v.s, (map.clientWidth - v.x) / v.s, (map.clientHeight - v.y) / v.s], within = (q, r, m) => q[0] > r[0] + m && q[0] < r[2] - m && q[1] > r[1] + m && q[1] < r[3] - m;
-  function near(b) { const f = VIEW, w = (f[2] - f[0]) * .06, h = (f[3] - f[1]) * .06, c = [Math.max(b[0], f[0] - w), Math.max(b[1], f[1] - h), Math.min(b[2], f[2] + w), Math.min(b[3], f[3] + h)]; return c[2] >= c[0] && c[3] >= c[1] ? c : null; } // an ocean or a neighbor: only the part beside the country
+  function near(b) { const f = join(VIEW, D.fit), w = (f[2] - f[0]) * .06, h = (f[3] - f[1]) * .06, c = [Math.max(b[0], f[0] - w), Math.max(b[1], f[1] - h), Math.min(b[2], f[2] + w), Math.min(b[3], f[3] + h)]; return c[2] >= c[0] && c[3] >= c[1] ? c : null; } // an ocean or a neighbor: only the part beside the country
   function seen(t, v) {
     const r = rect(v), m = 24 / v.s, b = near(t.box); if (!b) return true; if (t.town) return within(b, r, m);
     if (t.lines?.length && !t.areas.length) { const q = t.lines.flatMap(pts); return q.filter(q => within(q, r, m)).length > Math.min(2, q.length - 1); }

@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.24", at:"2026-12-25T22:05+01:00", list:[["new", "Peru: 25 departments and 196 provinces, with phone codes"], ["fixed", "More place names in German texts can be pointed at"]]},
     {v:"1.23", at:"2026-12-25T21:46+01:00", list:[["new", "Spain: 17 regions and 50 provinces, with phone codes"], ["new", "Road letters of Spain: from regions to cities, step by step"], ["better", "Highlight: long lists of codes need less room"], ["fixed", "Russia: nothing jumps after a wrong answer"]]},
     {v:"1.22", at:"2026-12-25T21:18+01:00", list:[["new", "Like a quiz: the heart is in the result"], ["new", "Profile: all quizzes you like"]]},
     {v:"1.21", at:"2026-12-25T21:16+01:00", list:[["new", "Clues: the source of every clue, with a link"], ["new", "Clues: exceptions, open right away if they are far off"], ["better", "Clues of Indonesia and India: many areas corrected with the guides"]]},

@@ -248,6 +248,18 @@ Tromsø | a white triangular church beside a long bridge | eine weiße dreieckig
 Trondheim | a huge stone cathedral | ein riesiger Dom aus Stein | Nidaros Cathedral | stone
 Røros | old dark wooden houses | alte dunkle Holzhäuser | Røros (town) | wooden
 Honningsvåg | the North Cape is on the same island | das Nordkap liegt auf derselben Insel | Honningsvåg | North Cape
+## Peru
+Lima | a gray coast with high cliffs and hardly any rain | eine graue Küste mit hohen Klippen und kaum Regen | Lima | cliff;rain
+Arequipa | buildings of white volcanic stone below the volcano Misti | Gebäude aus weißem Vulkanstein unter dem Vulkan Misti | Arequipa | Misti;white
+Cusco | Inca walls below red roofs, the way to Machu Picchu | Inka-Mauern unter roten Dächern, der Weg nach Machu Picchu | Cusco | Machu Picchu;Inca
+Trujillo | the adobe city Chan Chan nearby | die Lehmstadt Chan Chan in der Nähe | Chan Chan | adobe;Trujillo
+Iquitos | no road leads here, only boats and planes | keine Straße führt hierher, nur Boote und Flugzeuge | Iquitos | road;river
+Puno | high up on Lake Titicaca | hoch oben am Titicacasee | Puno | Titicaca
+Nasca | huge lines and animals drawn in the desert | riesige Linien und Tiere in der Wüste | Nazca lines | desert;animal
+Ica | sand dunes and the oasis Huacachina | Sanddünen und die Oase Huacachina | Huacachina | oasis;dune
+Huaraz | the snowy Cordillera Blanca right behind it | die verschneite Cordillera Blanca gleich dahinter | Huaraz | Cordillera Blanca
+Ayacucho | many old churches | viele alte Kirchen | Ayacucho | church
+
 ## Spain
 Madrid | four very tall towers north of the center | vier sehr hohe Türme nördlich des Zentrums | Cuatro Torres Business Area | four;tall
 Barcelona | the towers of the Sagrada Família | die Türme der Sagrada Família | Sagrada Família | tower

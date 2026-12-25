@@ -19,7 +19,9 @@ const NAMES = {
   Appalachians:"Appalachen", Rockies:"Rocky Mountains", Cascades:"Kaskadenkette", "New England":["Neuengland", "Neuenglands"], "Delmarva Peninsula":"Delmarva-Halbinsel", California:"Kalifornien", Florida:["Florida", "Floridas"],
   Basels:"Basel", Appenzells:"Appenzell", Vatican:"Vatikan", Bengal:"Bengalen", Bengali:["Bengalisch", "Bengalisches", "bengalische", "bengalischer"], "Lake Toba":["Tobasee", "Tobasees"], Singapore:"Singapur", "Maluku islands":"Molukken", "North and West Sumatra":"Nord- und Westsumatra", "Fuji river":"Fluss Fuji",
   "Central America":"Mittelamerika", "Congo basin":"Kongobecken", "Baltic states":["baltischen Staaten", "Baltikum"], "East Jerusalem":"Ostjerusalem", Karachi:"Karatschi", "Dar es Salaam":"Daressalam", Benelux:"Benelux-Staaten",
-  Mediterranean:["Mittelmeer", "Mittelmeers"], "Mediterranean coast":"Mittelmeerküste", Pyrenees:"Pyrenäen", Castillas:"Kastilien", Canarias:["Canarias", "Kanaren"]
+  Mediterranean:["Mittelmeer", "Mittelmeers"], "Mediterranean coast":"Mittelmeerküste", Pyrenees:"Pyrenäen", "Lake Titicaca":["Titicacasee", "Titicacasees"], Brazil:"Brasilien", Colombia:"Kolumbien", Bolivia:"Bolivien", Castillas:"Kastilien",
+  Urals:"Ural", Volga:"Wolga", Caucasus:"Kaukasus", Arctic:["Arktis", "arktischen"], "Arctic Ocean":["Arktischen Ozean", "Arktischer Ozean"], Mongolia:"Mongolei", Siberia:["Sibirien", "Sibiriens"], "Lake Baikal":["Baikalsee", "Baikalsees"], Izhevsk:"Ischewsk", Yakutia:["Jakutien", "Jakutiens"], Chukotka:"Tschukotka", Kamchatka:"Kamtschatka", Sakhalin:"Sachalin", Khabarovsk:"Chabarowsk", Vladivostok:"Wladiwostok", Kazan:"Kasan", Rostov:"Rostow", Sochi:"Sotschi", Stavropol:"Stawropol", Buryatia:"Burjatien", Tuva:"Tuwa", Nenets:["Nenzen"],
+  Finland:["Finnland", "Finnlands"], Sweden:["Schweden", "Schwedens"], Russia:["Russland", "Russlands"], "Russian border":"russischen Grenze", "North Cape":["Nordkap", "Nordkaps"], "Atlantic Road":"Atlantikstraße", Canarias:["Canarias", "Kanaren"]
 };
 const words = `
 const _de = (() => {

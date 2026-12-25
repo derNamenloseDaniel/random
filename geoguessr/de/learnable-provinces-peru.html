@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-provinces-peru.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provinzen von Peru lernen</title>
+<meta name="description" content="Lerne die 25 Departamentos und 196 Provinzen Perus auf einer Karte, mit einem Klick-Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-provinces-peru.html">
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=2c6405"></script>
+<script src="learn/city-tips.js?v=4959d8" data-cities="provinces-peru.js?v=943256"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=36">
+<link rel="stylesheet" href="../learn/picker.css?v=28"><link rel="stylesheet" href="../learn/history.css?v=3"><link rel="stylesheet" href="../learn/teach.css?v=10">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dc5858"></script><script src="learn/catalog.js?v=70c2b9"></script><script src="learn/related.js?v=12061d"></script>
+<script src="../learn/data/peru-provinces.js?v=1"></script><script src="learn/names/peru-provinces.js?v=3dc69a"></script>
+<script>
+window.LEARN = {
+  key:"peru-provinces", id:"peprov",
+  country:"Peru", title:"Provinzen von Peru lernen",
+  placeholder:"z. B. Cusco, Juliaca oder 084",
+  search:"peru",
+  layers:[{
+    id:"department", label:"Departamentos", unit:["Departamento", "Departamentos"], ask:"name", show:"name", beside:true,
+    groups:{
+      ncoast:{n:"Nordküste", h:28, s:84, k:"Vier Departamentos, von der Grenze zu Ecuador bis hinunter nach Trujillo."},
+      north:{n:"Berge im Norden", h:84, s:46, k:"Grüne Berge, von der Küste bis zum Rand des Dschungels."},
+      jungle:{n:"Dschungel", h:140, s:46, k:"Der ganze Osten, neben Kolumbien, Brasilien und Bolivien. Wenige Straßen, viele Flüsse."},
+      coast:{n:"Mittlere Küste", h:350, s:62, k:"Trockene Küste zu beiden Seiten der Hauptstadt. Das winzige Callao ist der Hafen von Lima."},
+      middle:{n:"Mittlere Berge", h:268, s:48, k:"Fünf Departamentos hintereinander in den hohen Anden, von Huánuco bis Ayacucho."},
+      south:{n:"Süden", h:206, s:66, k:"Hohe Berge um Cusco und den Titicacasee, trockene Küste von Arequipa bis Chile."}
+    },
+    hints:{
+      TU:"Die kleine Ecke an der Küste, neben Ecuador.", PI:"Hier liegt der westlichste Punkt Südamerikas.", LA:"Die kleine, flache Küste um Chiclayo.", LI:"Von der Küste um Trujillo hinauf in die Berge.",
+      CA:"Das nördliche Hochland, bis nach Ecuador.", AM:"Nebelwald um Chachapoyas. Noch nicht der richtige Dschungel.", SM:"Wo die Berge in Dschungel übergehen, um Tarapoto.",
+      LO:"Der riesige Norden des Dschungels, um Iquitos.", UC:"Der Dschungel an der Grenze zu Brasilien, um Pucallpa.", MD:"Der Dschungel im Südosten, um Puerto Maldonado.",
+      AN:"Nördlich von Lima, mit dem höchsten Berg Perus, dem Huascarán.", LM:"Die Küste in der Mitte, mit der Hauptstadt.", CL:"Der Hafen neben der Hauptstadt, mit dem Flughafen.", IC:"Die Wüste südlich von Lima, mit den Nasca-Linien.",
+      HU:"Der Norden der mittleren Berge, um Tingo María.", PA:"Klein, zwischen Huánuco und Junín.", JU:"Östlich von Lima, um Huancayo.", HV:"Hohe Berge östlich von Ica.", AY:"Lang, vom Dschungel nördlich von Huanta bis zu den Bergen oberhalb von Nasca.",
+      AP:"Klein, westlich von Cusco, um Abancay.", CU:"Die Berge mit Machu Picchu.", PU:"Die Hochebene am Titicacasee.", AR:"Die lange Küste im Süden, mit dem Vulkan Misti.", MO:"Schmal, zwischen Arequipa und Tacna.", TA:"Die Südspitze, neben Chile."
+    }
+  },{
+    id:"province", label:"Provinzen", unit:["Provinz", "Provinzen"], ask:"name", show:"name", beside:true,
+    groups:{
+      TU:{n:"Tumbes", h:20, s:84},
+      PI:{n:"Piura", h:34, s:82},
+      LA:{n:"Lambayeque", h:12, s:78},
+      LI:{n:"La Libertad", h:44, s:84},
+      CA:{n:"Cajamarca", h:64, s:54},
+      AM:{n:"Amazonas", h:84, s:46},
+      SM:{n:"San Martín", h:102, s:44},
+      LO:{n:"Loreto", h:140, s:44},
+      UC:{n:"Ucayali", h:158, s:42},
+      MD:{n:"Madre de Dios", h:124, s:46},
+      AN:{n:"Áncash", h:350, s:62},
+      LM:{n:"Lima", h:332, s:56},
+      CL:{n:"Callao", h:4, s:72},
+      IC:{n:"Ica", h:316, s:52},
+      HU:{n:"Huánuco", h:268, s:48},
+      PA:{n:"Pasco", h:286, s:44},
+      JU:{n:"Junín", h:252, s:54},
+      HV:{n:"Huancavelica", h:300, s:44},
+      AY:{n:"Ayacucho", h:240, s:54},
+      AP:{n:"Apurímac", h:214, s:60},
+      CU:{n:"Cusco", h:200, s:64},
+      PU:{n:"Puno", h:186, s:50},
+      AR:{n:"Arequipa", h:224, s:60},
+      MO:{n:"Moquegua", h:176, s:44},
+      TA:{n:"Tacna", h:208, s:72}
+    },
+    hints:{}
+  }],
+  introTitle:"Departamentos und Provinzen",
+  intro:`<p>Peru hat 24 Departamentos und <b>Callao</b>, den Hafen von <b>Lima</b>. Zusammen haben sie 196 Provinzen.</p>
+    <ul><li><b>Municipalidad Provincial de</b>: Danach steht der Name der Provinz.</li><li><b>Municipalidad Distrital de</b>: nur ein Distrikt, zu klein zum Merken.</li></ul>
+    <p>Regionale Straßen beginnen mit den Buchstaben des Departamentos, zum Beispiel <b>CU</b> in <b>Cusco</b>. Straßen mit <b>PE</b> sind national und kommen überall vor.</p>`,
+  links:[["https://www.plonkit.net/peru", "Plonk It: Peru", "Alle anderen Hinweise zum Land."]],
+  about:`Grenzen: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (Instituto Geográfico Nacional und OCHA, 2020, CC BY 3.0 IGO), vereinfacht. Hauptstädte: <a href="https://en.wikipedia.org/wiki/Provinces_of_Peru" target="_blank" rel="noopener">Wikipedia</a>. Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Peru" target="_blank" rel="noopener">Wikipedia</a>. Buchstaben der Straßen: <a href="https://wiki.openstreetmap.org/wiki/ES:Perú/Rutas_de_carretera" target="_blank" rel="noopener">OpenStreetMap Wiki</a>. Straßenkarte: Straßen &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Flüsse, Seen und Nachbarländer <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>.`,
+  lesson:[
+    {intro:1},
+    {g:"ncoast", ch:"Departamentos", t:"Nordküste", en:"Northern coast"}, {g:"north", t:"Berge im Norden", en:"Northern mountains"}, {g:"jungle", t:"Dschungel", en:"Jungle"}, {g:"coast", t:"Mittlere Küste", en:"Central coast"}, {g:"middle", t:"Mittlere Berge", en:"Central mountains"}, {g:"south", t:"Süden", en:"South", play:["du kennst alle Departamentos von Peru", "als Nächstes kommen die Telefonnummern"]},
+    {t:"Telefonnummern", en:"Phone numbers", ch:"Telefonnummern", ask:"name", word:"Gebiet", task:"Klicke auf ein Departamento mit dieser Vorwahl.", html:`Festnetznummern haben die Vorwahl oft in Klammern, zum Beispiel (084) für <b>Cusco</b>. Schon die erste Ziffer nach der 0 verrät den Landesteil. Neunstellige Nummern, die mit 9 beginnen, sind Handys und helfen nicht.`, parts:{
+      t1:{n:"01", t:"Lima und Callao", more:/^01$/, h:350}, t4:{n:"04x", t:"Norden, von Áncash bis Amazonas", more:/^04/, h:84}, t5:{n:"05x", t:"Die Küste von Ica bis Tacna, dazu Puno", more:/^05/, h:28}, t6:{n:"06x", t:"Mittlere Berge und der größte Teil des Dschungels", more:/^06/, h:268}, t7:{n:"07x", t:"Der äußerste Nordwesten", more:/^07/, h:178}, t8:{n:"08x", t:"Cusco, Apurímac und Madre de Dios", more:/^08/, h:208}}},
+    {layer:"province", t:"Provinzen mit bekannten Städten", en:"Provinces with well-known cities", ch:"bekannte Städte", word:"Provinz", html:`Viele Provinzen heißen anders als ihre größte Stadt. Diese lohnen sich zuerst.`, words:[
+      ["Maynas", /^Maynas$/, "Iquitos"],
+      ["Coronel Portillo", /^Coronel Portillo$/, "Pucallpa"],
+      ["Tambopata", /^Tambopata$/, "Puerto Maldonado"],
+      ["San Martín", /^San Martín$/, "Tarapoto"],
+      ["Santa", /^Santa$/, "Chimbote"],
+      ["Leoncio Prado", /^Leoncio Prado$/, "Tingo María"],
+      ["Huamanga", /^Huamanga$/, "Ayacucho"],
+      ["La Convención", /^La Convención$/, "Quillabamba"],
+      ["San Román", /^San Román$/, "Juliaca"],
+      ["Mariscal Nieto", /^Mariscal Nieto$/, "Moquegua"]]},
+    {layer:"province", t:"Provinzen der Nordküste", en:"Provinces of the northern coast", ch:"Provinzen", pick:["TU", "PI", "LA", "LI"], html:`Wähle ein Departamento und dann einen Namen in der Liste, um zu sehen, wo er liegt.`},
+    {layer:"province", t:"Provinzen der nördlichen Berge", en:"Provinces of the northern mountains", pick:["CA", "AM", "SM"]},
+    {layer:"province", t:"Provinzen der mittleren Küste", en:"Provinces of the central coast", pick:["AN", "LM", "IC"]},
+    {layer:"province", t:"Provinzen der mittleren Berge", en:"Provinces of the central mountains", pick:["HU", "PA", "JU", "HV", "AY"]},
+    {layer:"province", t:"Provinzen des Südens", en:"Provinces of the south", pick:["AP", "CU", "PU", "AR", "MO", "TA"]},
+    {layer:"province", t:"Provinzen des Dschungels", en:"Provinces of the jungle", pick:["LO", "UC", "MD"]},
+    {layer:"province", t:"Alle Provinzen", en:"All provinces", ch:"alle Provinzen", html:`Alle 196, immer 12 auf einmal. Was du findest, wird abgehakt, du kannst also jederzeit aufhören.`, plain:1},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/peru-provinces.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/round.js?v=e18888"></script><script src="learn/picker.js?v=37bdc3"></script><script src="../learn/sync.js?v=2"></script><script src="learn/history.js?v=8b2638"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=1ba691"></script><script src="../learn/places/peru-provinces.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=4a1944"></script>
+</body></html>

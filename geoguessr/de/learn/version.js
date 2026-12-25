@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.24", at:"2026-12-25T22:05+01:00", list:[["new", "Peru: 25 Departamentos und 196 Provinzen, mit Vorwahlen"], ["fixed", "Mehr Ortsnamen in deutschen Texten lassen sich antippen"]]},
     {v:"1.23", at:"2026-12-25T21:46+01:00", list:[["new", "Spanien: 17 Regionen und 50 Provinzen, mit Vorwahlen"], ["new", "Straßenbuchstaben in Spanien: von Regionen bis Städte, Schritt für Schritt"], ["better", "Highlight: Lange Vorwahl-Listen brauchen weniger Platz"], ["fixed", "Russland: Nach einer falschen Antwort springt nichts mehr"]]},
     {v:"1.22", at:"2026-12-25T21:18+01:00", list:[["new", "Quiz mit „Gefällt mir“ merken: Das Herz steht im Ergebnis"], ["new", "Profil: alle Quizze, die dir gefallen"]]},
     {v:"1.21", at:"2026-12-25T21:16+01:00", list:[["new", "Hinweise: die Quelle jedes Hinweises, mit Link"], ["new", "Hinweise: Ausnahmen, gleich aufgeklappt, wenn sie weit weg liegen"], ["better", "Hinweise zu Indonesien und Indien: viele Gebiete mit den Guides berichtigt"]]},
