@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/poland-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"1":{"n":"Der Nordwesten"},"2":{"n":"Der Norden und ein Stück im Westen"},"3":{"n":"Der Südwesten"},"4":{"n":"Von Posen bis Oppeln"},"5":{"n":"Von Thorn bis Allenstein"},"6":{"n":"Der Nordosten"},"7":{"n":"Die Mitte"},"8":{"n":"Der Osten"},"9":{"n":"Der Süden"}}}},"base":{"names":{"0":{"0":"Deutschland"},"1":{"0":"Tschechien"},"2":{"0":"Slowakei"},"5":{"0":"Litauen"}}}}});

@@ -3,13 +3,14 @@
 "use strict";
 (() => {
   const NOTES = [
-    {v:"1.31", at:"2026-12-25T23:21+01:00", list:[["new", "Bollards of the world: 48 posts from the front and the back, easy, medium and hard, with Teach me"]]},
-    {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "License plates of the world: 33 plates by color, strips and shape, with Teach me"], ["new", "31 pairs of a plate and a second clue, such as yellow and tropical for Colombia"], ["changed", "Road lines and license plates are now together in one category"]]},
-    {v:"1.29", at:"2026-12-25T23:07+01:00", list:[["new", "Writing on signs: 16 scripts, special letters of 32 languages and 40 words for street, with Teach me"], ["new", "A country shows its script, its letters and its word for street together"]]},
+    {v:"1.32", at:"2026-12-25T23:47+01:00", list:[["new", "Road numbers: the first digit in 5 countries"], ["fixed", "Road lines quiz: nothing jumps while a picture loads"]]},
+    {v:"1.31", at:"2026-12-25T23:21+01:00", list:[["new", "48 bollards of the world, with Teach me"]]},
+    {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "33 license plates of the world, with Teach me"], ["new", "31 pairs of a plate and a second clue"], ["better", "Road lines and license plates are now together in one category"]]},
+    {v:"1.29", at:"2026-12-25T23:07+01:00", list:[["new", "Writing on signs: scripts, letters, words for street"], ["new", "A country shows its script, its letters and its word for street together"]]},
     {v:"1.28", at:"2026-12-25T22:57+01:00", list:[["new", "Road lines of the world: white or yellow in 102 countries, 22 special lines, with Teach me"], ["new", "It asks only countries in Street View, all others are an option"]]},
     {v:"1.27", at:"2026-12-25T22:40+01:00", list:[["fixed", "Teach me: up to 30 areas are asked in one go"]]},
-    {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["changed", "Teach me: the end of a chapter shows what comes next and leads to the game"], ["fixed", "Teach me: Back during an exercise ends the exercise first"], ["fixed", "Borders between the neighbors on all maps, China and Japan are written in their middle"]]},
-    {v:"1.25", at:"2026-12-25T22:17+01:00", list:[["new", "Russia: Kaliningrad (40 and 401) now has a label and its own row in Teach me"], ["changed", "Maps can be moved further to every side"], ["fixed", "German maps: all neighbors have German names"]]},
+    {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["better", "Teach me: the end of a chapter shows what comes next and leads to the game"], ["fixed", "Teach me: Back during an exercise ends the exercise first"], ["fixed", "Borders between the neighbors on all maps, China and Japan are written in their middle"]]},
+    {v:"1.25", at:"2026-12-25T22:17+01:00", list:[["new", "Russia: Kaliningrad (40 and 401) now has a label and its own row in Teach me"], ["better", "Maps can be moved further to every side"], ["fixed", "German maps: all neighbors have German names"]]},
     {v:"1.24", at:"2026-12-25T22:05+01:00", list:[["new", "Peru: 25 departments and 196 provinces, with phone codes"], ["fixed", "More place names in German texts can be pointed at"]]},
     {v:"1.23", at:"2026-12-25T21:46+01:00", list:[["new", "Spain: 17 regions and 50 provinces, with phone codes"], ["new", "Road letters of Spain: from regions to cities, step by step"], ["better", "Highlight: long lists of codes need less room"], ["fixed", "Russia: nothing jumps after a wrong answer"]]},
     {v:"1.22", at:"2026-12-25T21:18+01:00", list:[["new", "Like a quiz: the heart is in the result"], ["new", "Profile: all quizzes you like"]]},

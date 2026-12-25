@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-road-numbers-britain.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Straßennummern Vereinigtes Königreich</title>
+<meta name="description" content="Lern, zu welchem Teil des Vereinigten Königreichs eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-road-numbers-britain.html">
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=3a82f4"></script>
+<script src="learn/city-tips.js?v=4959d8" data-cities="road-numbers-britain.js?v=612185"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=42">
+<link rel="stylesheet" href="../learn/picker.css?v=29"><link rel="stylesheet" href="../learn/history.css?v=3"><link rel="stylesheet" href="../learn/teach.css?v=11">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=adf200"></script><script src="learn/catalog.js?v=a96943"></script><script src="learn/related.js?v=d68015"></script>
+<script src="../learn/data/britain-roads.js?v=1"></script><script src="learn/names/britain-roads.js?v=dc43de"></script>
+<script>
+window.LEARN = {
+  key:"britain-roads", id:"gbroads", country:"Vereinigtes Königreich", title:"Lernkarte: Straßennummern Vereinigtes Königreich", placeholder:"z. B. A38, B3217 oder Leeds", areaMap:"Ziffernkarte", search:"united kingdom",
+  layers:[{
+    id:"1", label:"1. Ziffer", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", rule:"Die erste Ziffer entscheidet.",
+    groups:{1:{n:"Östlich der A1", h:350, s:66}, 2:{n:"Der Südosten", h:140, s:46}, 3:{n:"Der Südwesten", h:46, s:84}, 4:{n:"Wales und die Midlands", h:214, s:72}, 5:{n:"Der Nordwesten", h:24, s:82}, 6:{n:"Die Pennines und östlich davon", h:276, s:50}, 7:{n:"Der Süden von Schottland", h:184, s:56}, 8:{n:"Der Westen von Schottland", h:322, s:58}, 9:{n:"Der Osten von Schottland", h:92, s:50}},
+    hints:{4:"Im Süden ist die A4 die Grenze, im Norden die A5.", 5:"Zwischen A5 und A6.", 6:"Zwischen A6 und A1."}
+  }],
+  introTitle:"So liest du eine Straßennummer",
+  intro:`<p>Achte bei <b>A</b> und <b>B</b> auf die erste Ziffer. <b>A38</b> und <b>B3217</b> liegen beide im Südwesten.</p>
+    <p>Etwa 1 von 10 Straßen führt ins Nachbargebiet.</p>
+    <p>Autobahnen (<b>M</b>) folgen meist denselben Ziffern. In Nordirland sagt die Ziffer nichts aus.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads, the longest ones of each digit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/united-kingdom", "Plonk-It-Leitfaden: Vereinigtes Königreich", "Alle anderen Hinweise zum Land. Auf Englisch."]],
+  about:`Straßen: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, vereinfacht. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Nachbarländer, Flüsse und Seen: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"England und Wales", en:"England and Wales", ch:"1 bis 6", keys:["1", "2", "3", "4", "5", "6"], html:`Im Uhrzeigersinn um London, von Osten an. Die Straßen A1 bis A6 trennen die Gebiete.`},
+    {layer:"1", t:"Schottland", en:"Scotland", ch:"7 bis 9", keys:["7", "8", "9"], html:`7 ist der Süden, 8 der Westen, 9 der Osten.`},
+    {layer:"1", t:"Alle Ziffern", en:"All digits", ch:"alle"},
+    {t:"Bereit fürs Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/britain-roads.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/round.js?v=e18888"></script><script src="learn/picker.js?v=67fbba"></script><script src="../learn/sync.js?v=2"></script><script src="learn/history.js?v=8b2638"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=c9db61"></script><script src="../learn/places/britain-roads.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=c686a9"></script>
+</body></html>

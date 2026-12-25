@@ -70,6 +70,9 @@ if (!want.length) { // without a key: the overview has to know the same maps
   for (const k in cfgs) { const f = path.join(L, "places", k + ".js"); if (!fs.existsSync(f)) { fail(k, "learn/places/" + k + ".js missing"); continue; } if (/"id":"(\w+)"/.exec(read(f))?.[1] !== ids[k]) fail(k, "texts have changed since learn/places/" + k + ".js was made, run tools/mentions.py"); }
   for (const k in cfgs) if (!maps.some(m => m.key === k)) fail(k, "not in catalog.js");
 }
+if (!want.length) { const run = read(path.join(__dirname, "run.js")), groups = read(path.join(__dirname, "..", ".github", "workflows", "tests.yml")); // every suite runs on GitHub, and patch notes have a known kind
+  for (const [, n] of run.split("const SUITES = {")[1].split("\n};")[0].matchAll(/(\w+): \["\w+\.js"/g)) if (!new RegExp(`suites:[^}]*\\b${n}\\b`).test(groups)) fail("run.js", `${n} is in no group of tests.yml`);
+  for (const [, k] of read(path.join(L, "version.js")).matchAll(/\["(\w+)", "/g)) if (!/^(new|better|fixed)$/.test(k)) fail("version.js", `unknown kind ${k}`); }
 if (!want.length) { const T = require("../geoguessr/learn/tools/translate.js"); for (const l of T.LANGS) for (const m of T.check(l)) fail(l, m); } // the pages in other languages
 for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");
 console.log(bad ? bad + " FAILED" : "ALL PASSED"); process.exit(bad ? 1 : 0);

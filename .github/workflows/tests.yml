@@ -27,16 +27,19 @@ jobs:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
-          - {group: pages, suites: page_ar page_vn overview world_map card steady result score zone eye bars four bubbles dots pointer move}
+          - {group: pages, suites: page_ar page_vn overview world_map card score zone eye bars four bubbles dots pointer move}
           - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}
-          - {group: quiz-1, suites: data codes fourth quiz_usa quiz_usa_roads quiz_phone_1 quiz_phone_2}
+          - {group: quiz-1, suites: data codes fourth quiz_usa quiz_usa_roads quiz_phone_1 quiz_phone_2 quiz_phone_3}
           - {group: quiz-2, suites: quiz_america quiz_europe quiz_roads quiz_roads_no}
           - {group: quiz-3, suites: quiz_asia names_1 names_2 names_3}
           - {group: german, suites: german_flag german_1 german_2 german_3 german_4}
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
-          - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write sync world rush level likes}
+          - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write sync world rush level likes hard mix high}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: world, suites: road_lines writing plates bollards lessons_6}
+          - {group: digits, suites: digits lessons_7 towntips version}
+          - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
+          - {group: result, suites: result_1 result_2 result_3 result_4}
     defaults:
       run:
         working-directory: tests

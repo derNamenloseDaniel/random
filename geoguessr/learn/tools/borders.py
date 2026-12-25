@@ -16,6 +16,7 @@ DE, MX, BR, ZA, ID = (5.86, 55.06, 62), (-117.2, 32.8, 26), (-74.1, 5.4, 20), (1
 MAPS = {"russia-phone": ((18.8, 78.2, 11.6), "RUS"), "brazil-phone": (BR, "BRA"), "brazil-states": (BR, "BRA"), "mexico-phone": (MX, "MEX"), "mexico-states": (MX, "MEX"), "peru-provinces": ((-81.4, 0.1, 50), "PER"),
         "south-africa-phone": (ZA, "ZAF"), "south-africa-highways": (ZA, "ZAF"), "germany-states": (DE, "DEU"), "germany-districts": (DE, "DEU"), "austria-states": ((9.52, 49.03, 100), "AUT"), "switzerland-cantons": ((5.95, 47.81, 172), "CHE"),
         "norway-highways": ((4.0, 71.4, 46), "NOR"), "indonesia-provinces": (ID, "IDN"), "indonesia-kabupaten": (ID, "IDN"), "indonesia-clues": (ID, "IDN"),
+        "britain-roads": ((-8.8, 60.95, 40), "GBR"), "poland-roads": ((14.0, 54.95, 75), "POL"), "finland-roads": ((19.0, 70.15, 32), "FIN"), "thailand-roads": ((97.2, 20.6, 50), "THA"),
         "philippines-provinces": ((116.7, 21.2, 60), "PHL")}
 SKIP = {"KAB", "USG", "CNM", "KAS"}  # leases and strips that no map of ours shows as a country
 

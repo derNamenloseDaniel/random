@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/finland-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"1":{"n":"Die Südküste"},"2":{"n":"Der Südwesten"},"3":{"n":"Der Süden im Landesinneren"},"4":{"n":"Der Südosten"},"5":{"n":"Der Osten"},"6":{"n":"Die Mitte und ein Stück im Westen"},"7":{"n":"Die Westküste"},"8":{"n":"Rund um Oulu"},"9":{"n":"Lappland"}}}},"base":{"names":{"0":{"0":"Schweden"},"1":{"0":"Norwegen"},"2":{"0":"Russland"},"3":{"0":"Estland"}}}},"also":{"Around Oulu":"Rund um Oulu","Lapland":"Lappland"}});

@@ -1,7 +1,8 @@
 // Nothing moves during a round: a whole round with hints and wrong answers on every map, on computers and phones.
 // Checked: the place of the buttons, of the sections in the side panel and of the map. DETAILS=1 also prints the longest texts.
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), b = process.argv[3], only = process.argv[5];
-const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)).map(f => f.slice(10, -5));
+const every = fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)).map(f => f.slice(10, -5)), [nr, of] = /^\d+\/\d+$/.test(only) ? only.split("/").map(Number) : []; // only: names, or a part such as 2/4
+const pages = of ? every.filter((_, i) => i % of === nr - 1) : only ? only.split(",") : every;
 (async () => {
   const br = await pp.launch(require("./browser.js")), jobs = pages.flatMap(g => [[1440, 900], [1024, 700], [390, 844], [360, 740]].map(s => [g, ...s])); let next = 0, fails = 0; const res = [];
   await Promise.all([...Array(4)].map(async () => { while (next < jobs.length) {

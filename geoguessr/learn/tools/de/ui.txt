@@ -951,8 +951,6 @@ The numbers follow a system. Knowing it, and the long roads, turns a road number
 = Die Nummern folgen einem System. Wenn du es und die langen Straßen kennst, wird aus einer Nummer eine Linie auf der Karte.
 Read how the numbers work. It takes a minute.
 = Lies, wie die Nummern aufgebaut sind. Das dauert eine Minute.
-Start with the main roads: Interstates in the USA, N roads in South Africa.
-= Fang mit den Hauptstraßen an: Interstates in den USA, N-Straßen in Südafrika.
 Then add the smaller ones.
 = Nimm dann die kleineren dazu.
 Regional clues
@@ -1867,8 +1865,8 @@ Street
 = Straße
 Writing
 = Schrift
-Writing on signs: 16 scripts, special letters of 32 languages and 40 words for street, with Teach me
-= Schrift auf Schildern: 16 Schriften, besondere Buchstaben von 32 Sprachen und 40 Wörter für Straße, mit Lernmodus
+Writing on signs: scripts, letters, words for street
+= Schrift auf Schildern: Schriften, Buchstaben, Wörter für Straße
 A country shows its script, its letters and its word for street together
 = Ein Land zeigt Schrift, Buchstaben und das Wort für Straße zusammen
 On the road
@@ -1883,10 +1881,10 @@ License plates
 = 33 Kennzeichen nach Farbe, Streifen und Form, dann 31 mit einem zweiten Hinweis.
 Two clues
 = Zwei Hinweise
-License plates of the world: 33 plates by color, strips and shape, with Teach me
-= Kennzeichen der Welt: 33 Kennzeichen nach Farbe, Streifen und Form, mit Lernmodus
-31 pairs of a plate and a second clue, such as yellow and tropical for Colombia
-= 31 Paare aus Kennzeichen und zweitem Hinweis, etwa gelb und tropisch für Kolumbien
+33 license plates of the world, with Teach me
+= 33 Kennzeichen der Welt, mit Lernmodus
+31 pairs of a plate and a second clue
+= 31 Paare aus Kennzeichen und zweitem Hinweis
 Road lines and license plates are now together in one category
 = Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie
 road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector
@@ -1899,11 +1897,29 @@ Bollards
 = Leitpfosten
 48 bollards from the front and the back: easy, medium and hard.
 = 48 Leitpfosten von vorne und hinten: leicht, mittel und schwer.
-Bollards of the world: 48 posts from the front and the back, easy, medium and hard, with Teach me
-= Leitpfosten der Welt: 48 Pfosten von vorne und hinten, leicht, mittel und schwer, mit Lernmodus
+48 bollards of the world, with Teach me
+= 48 Leitpfosten der Welt, mit Lernmodus
 Easy
 = Leicht
 Medium
 = Mittel
 Hard
 = Schwer
+Start where one digit is enough, such as Thailand and Ireland, then the main roads of the USA and South Africa.
+= Fang dort an, wo eine Ziffer reicht, zum Beispiel Thailand und Irland. Dann die Hauptstraßen der USA und Südafrikas.
+First digit of road numbers
+= Erste Ziffer der Straßennummern
+4 areas: one digit gives you the part of the country.
+= 4 Gebiete: Eine Ziffer verrät den Landesteil.
+7 areas: one digit gives you the part of the country.
+= 7 Gebiete: Eine Ziffer verrät den Landesteil.
+9 areas: one digit gives you the part of the country.
+= 9 Gebiete: Eine Ziffer verrät den Landesteil.
+United Kingdom
+= Vereinigtes Königreich
+Finland
+= Finnland
+Road numbers: the first digit in 5 countries
+= Straßennummern: die erste Ziffer in 5 Ländern
+Road lines quiz: nothing jumps while a picture loads
+= Straßenlinien-Quiz: Nichts springt mehr, während ein Bild lädt

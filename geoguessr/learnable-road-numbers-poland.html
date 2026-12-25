@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Road Numbers Poland</title>
+<meta name="description" content="Learn which part of Poland a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.">
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-poland.html">
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=24"></script>
+<script src="learn/city-tips.js?v=1" data-cities="road-numbers-poland.js?v=870528"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=42">
+<link rel="stylesheet" href="learn/picker.css?v=29"><link rel="stylesheet" href="learn/history.css?v=3"><link rel="stylesheet" href="learn/teach.css?v=11">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=22"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/data/poland-roads.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"poland-roads", id:"plroads", country:"Poland", title:"Learnable Road Numbers Poland", placeholder:"e.g. 933 or Lublin", areaMap:"Digit map", search:"poland",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", rule:"The first digit decides.",
+    groups:{1:{n:"The northwest", h:350, s:66}, 2:{n:"The north, and a piece in the west", h:140, s:46}, 3:{n:"The southwest", h:46, s:84}, 4:{n:"From Poznań to Opole", h:214, s:72}, 5:{n:"From Toruń to Olsztyn", h:24, s:82}, 6:{n:"The northeast", h:276, s:50}, 7:{n:"The middle", h:184, s:56}, 8:{n:"The east", h:322, s:58}, 9:{n:"The south", h:92, s:50}},
+    hints:{2:"The piece in the west is around Zielona Góra: 27x to 29x."}
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Roads with <b>three digits</b> have black numbers on yellow. The first digit gives you the part of the country: <b>933</b> is in the south.</p>
+    <p>About 1 road in 12 leads into the area next to it.</p>
+    <p>One or two digits on red are national roads. They do not follow this pattern.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads, the longest ones of each digit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/poland", "Plonk It guide: Poland", "All other clues for the country."]],
+  about:`Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Neighboring countries, rivers and lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The northern half", ch:"1 2 5 6", keys:["1", "2", "5", "6"], html:`Left to right: 1, 2, 5, 6.`},
+    {layer:"1", t:"The southern half", ch:"3 4 7 8 9", keys:["3", "4", "7", "8", "9"], html:`Left to right: 3, 4, 7, 8. The 9 is below 7.`},
+    {layer:"1", t:"All digits", ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/poland-roads.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=3"></script><script src="learn/picker.js?v=30"></script><script src="learn/sync.js?v=2"></script><script src="learn/history.js?v=12"></script>
+<script src="learn/quiz.js?v=56"></script><script src="learn/places/poland-roads.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=30"></script>
+</body></html>

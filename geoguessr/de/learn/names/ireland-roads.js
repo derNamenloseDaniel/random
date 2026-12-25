@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/ireland-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"1":{"n":"Dublin und der Nordosten"},"2":{"n":"Der Nordwesten"},"3":{"n":"Der Westen"},"4":{"n":"Die Mitte, bis zur Küste von Clare"},"5":{"n":"Der Südwesten"},"6":{"n":"Der Süden"},"7":{"n":"Der Südosten"}}}},"base":{"names":{"0":{"0":"Nordirland"}}}}});

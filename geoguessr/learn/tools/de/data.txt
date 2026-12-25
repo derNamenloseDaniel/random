@@ -3329,3 +3329,120 @@ Geomastr: bollards
 = Geomastr: Leitpfosten
 Signlore: bollards
 = Signlore: Leitpfosten
+## road-numbers-ireland
+Dublin and the northeast
+= Dublin und der Nordosten
+The northwest
+= Der Nordwesten
+The west
+= Der Westen
+The middle, to the coast of Clare
+= Die Mitte, bis zur Küste von Clare
+The southwest
+= Der Südwesten
+The south
+= Der Süden
+The southeast
+= Der Südosten
+Northern Ireland
+= Nordirland
+## road-numbers-britain
+The northwest
+= Der Nordwesten
+The southwest
+= Der Südwesten
+The southeast
+= Der Südosten
+East of the A1
+= Östlich der A1
+Wales and the Midlands
+= Wales und die Midlands
+The Pennines and east of them
+= Die Pennines und östlich davon
+The south of Scotland
+= Der Süden von Schottland
+The west of Scotland
+= Der Westen von Schottland
+The east of Scotland
+= Der Osten von Schottland
+Ireland
+= Irland
+France
+= Frankreich
+## road-numbers-poland
+The northwest
+= Der Nordwesten
+The southwest
+= Der Südwesten
+The south
+= Der Süden
+The north, and a piece in the west
+= Der Norden und ein Stück im Westen
+From Poznań to Opole
+= Von Posen bis Oppeln
+From Toruń to Olsztyn
+= Von Thorn bis Allenstein
+The northeast
+= Der Nordosten
+The middle
+= Die Mitte
+The east
+= Der Osten
+Germany
+= Deutschland
+Czechia
+= Tschechien
+Slovakia
+= Slowakei
+Ukraine
+= Ukraine
+Belarus
+= Belarus
+Lithuania
+= Litauen
+## road-numbers-finland
+The southwest
+= Der Südwesten
+The southeast
+= Der Südosten
+The east
+= Der Osten
+The south coast
+= Die Südküste
+The south, inland
+= Der Süden im Landesinneren
+The middle, and a piece in the west
+= Die Mitte und ein Stück im Westen
+The west coast
+= Die Westküste
+Around Oulu
+= Rund um Oulu
+Lapland
+= Lappland
+Sweden
+= Schweden
+Norway
+= Norwegen
+Russia
+= Russland
+Estonia
+= Estland
+## road-numbers-thailand
+The south
+= Der Süden
+The northeast
+= Der Nordosten
+The north
+= Der Norden
+The middle, to both coasts
+= Die Mitte, bis zu beiden Küsten
+Myanmar
+= Myanmar
+Laos
+= Laos
+Cambodia
+= Kambodscha
+Malaysia
+= Malaysia
+Vietnam
+= Vietnam

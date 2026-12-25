@@ -4,13 +4,14 @@
 "use strict";
 (() => {
   const NOTES = [
-    {v:"1.31", at:"2026-12-25T23:21+01:00", list:[["new", "Leitpfosten der Welt: 48 Pfosten von vorne und hinten, leicht, mittel und schwer, mit Lernmodus"]]},
-    {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "Kennzeichen der Welt: 33 Kennzeichen nach Farbe, Streifen und Form, mit Lernmodus"], ["new", "31 Paare aus Kennzeichen und zweitem Hinweis, etwa gelb und tropisch für Kolumbien"], ["changed", "Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie"]]},
-    {v:"1.29", at:"2026-12-25T23:07+01:00", list:[["new", "Schrift auf Schildern: 16 Schriften, besondere Buchstaben von 32 Sprachen und 40 Wörter für Straße, mit Lernmodus"], ["new", "Ein Land zeigt Schrift, Buchstaben und das Wort für Straße zusammen"]]},
+    {v:"1.32", at:"2026-12-25T23:47+01:00", list:[["new", "Straßennummern: die erste Ziffer in 5 Ländern"], ["fixed", "Straßenlinien-Quiz: Nichts springt mehr, während ein Bild lädt"]]},
+    {v:"1.31", at:"2026-12-25T23:21+01:00", list:[["new", "48 Leitpfosten der Welt, mit Lernmodus"]]},
+    {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "33 Kennzeichen der Welt, mit Lernmodus"], ["new", "31 Paare aus Kennzeichen und zweitem Hinweis"], ["better", "Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie"]]},
+    {v:"1.29", at:"2026-12-25T23:07+01:00", list:[["new", "Schrift auf Schildern: Schriften, Buchstaben, Wörter für Straße"], ["new", "Ein Land zeigt Schrift, Buchstaben und das Wort für Straße zusammen"]]},
     {v:"1.28", at:"2026-12-25T22:57+01:00", list:[["new", "Straßenlinien der Welt: weiß oder gelb in 102 Ländern, 22 besondere Linien, mit Lernmodus"], ["new", "Es fragt nur Länder aus Street View ab, alle anderen sind eine Option"]]},
     {v:"1.27", at:"2026-12-25T22:40+01:00", list:[["fixed", "Lernmodus: Bis zu 30 Gebiete werden auf einmal abgefragt"]]},
-    {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["changed", "Lernmodus: Am Ende eines Kapitels steht, was als Nächstes kommt, und du kannst es gleich im Spiel anwenden"], ["fixed", "Lernmodus: „Zurück“ beendet zuerst die Übung"], ["fixed", "Grenzen zwischen den Nachbarländern auf allen Karten, China und Japan stehen in ihrer Mitte"]]},
-    {v:"1.25", at:"2026-12-25T22:17+01:00", list:[["new", "Russland: Kaliningrad (40 und 401) hat jetzt eine Nummer auf der Karte und eine eigene Zeile im Lernmodus"], ["changed", "Karten lassen sich in jede Richtung weiter verschieben"], ["fixed", "Deutsche Karten: alle Nachbarländer haben deutsche Namen"]]},
+    {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["better", "Lernmodus: Am Ende eines Kapitels steht, was als Nächstes kommt, und du kannst es gleich im Spiel anwenden"], ["fixed", "Lernmodus: „Zurück“ beendet zuerst die Übung"], ["fixed", "Grenzen zwischen den Nachbarländern auf allen Karten, China und Japan stehen in ihrer Mitte"]]},
+    {v:"1.25", at:"2026-12-25T22:17+01:00", list:[["new", "Russland: Kaliningrad (40 und 401) hat jetzt eine Nummer auf der Karte und eine eigene Zeile im Lernmodus"], ["better", "Karten lassen sich in jede Richtung weiter verschieben"], ["fixed", "Deutsche Karten: alle Nachbarländer haben deutsche Namen"]]},
     {v:"1.24", at:"2026-12-25T22:05+01:00", list:[["new", "Peru: 25 Departamentos und 196 Provinzen, mit Vorwahlen"], ["fixed", "Mehr Ortsnamen in deutschen Texten lassen sich antippen"]]},
     {v:"1.23", at:"2026-12-25T21:46+01:00", list:[["new", "Spanien: 17 Regionen und 50 Provinzen, mit Vorwahlen"], ["new", "Straßenbuchstaben in Spanien: von Regionen bis Städte, Schritt für Schritt"], ["better", "Highlight: Lange Vorwahl-Listen brauchen weniger Platz"], ["fixed", "Russland: Nach einer falschen Antwort springt nichts mehr"]]},
     {v:"1.22", at:"2026-12-25T21:18+01:00", list:[["new", "Quiz mit „Gefällt mir“ merken: Das Herz steht im Ergebnis"], ["new", "Profil: alle Quizze, die dir gefallen"]]},

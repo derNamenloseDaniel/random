@@ -7033,3 +7033,426 @@ In the game, look at a bollard from both sides before you guess.
 = Sieh dir im Spiel einen Leitpfosten von beiden Seiten an, bevor du rätst.
 Geomastr
 = Geomastr
+## road-numbers-ireland
+Learnable Road Numbers Ireland
+= Lernkarte: Straßennummern Irland
+Learn which part of Ireland a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
+= Lern, zu welchem Teil von Irland eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
+e.g. R639 or Cork
+= z. B. R639 oder Cork
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+area
+= Gebiet
+areas
+= Gebiete
+How to read a road number
+= So liest du eine Straßennummer
+Dublin and the northeast
+= Dublin und der Nordosten
+The northwest
+= Der Nordwesten
+The west
+= Der Westen
+The middle, to the coast of Clare
+= Die Mitte, bis zur Küste von Clare
+The southwest
+= Der Südwesten
+The south
+= Der Süden
+The southeast
+= Der Südosten
+Also the middle, up to Longford and Mullingar.
+= Auch die Mitte, bis Longford und Mullingar.
+Cork is right on the border with 5.
+= Cork liegt genau an der Grenze zur 5.
+An
+= Eine
+road has three digits. The first one gives you the part of the country:
+= -Straße hat drei Ziffern. Die erste verrät den Landesteil: Die
+is in the south.
+= liegt im Süden.
+About 1 road in 12 leads into the area next to it.
+= Etwa 1 von 12 Straßen führt ins Nachbargebiet.
+8 and 9 are newer roads anywhere, many around Dublin. N and M roads do not follow this pattern.
+= 8 und 9 sind neuere Straßen im ganzen Land, viele rund um Dublin. Für N- und M-Straßen gilt das Muster nicht.
+Counterclockwise from Dublin
+= Gegen den Uhrzeigersinn ab Dublin
+Start with 1 in Dublin, then go around the island.
+= Fang mit der 1 in Dublin an, dann einmal um die Insel.
+Ready for the quiz
+= Bereit fürs Quiz
+Plonk It guide: Ireland
+= Plonk-It-Leitfaden: Irland
+All other clues for the country.
+= Alle anderen Hinweise zum Land. Auf Englisch.
+Roads: &copy;
+= Straßen: &copy;
+OpenStreetMap contributors
+= OpenStreetMap-Mitwirkende
+(ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline:
+= (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes:
+geoBoundaries
+= geoBoundaries
+, simplified. Towns:
+= , vereinfacht. Orte:
+GeoNames
+= GeoNames
+(CC BY 4.0). Neighboring countries, rivers and lakes:
+= (CC BY 4.0). Nachbarländer, Flüsse und Seen:
+Natural Earth
+= Natural Earth
+Ireland
+= Irland
+## road-numbers-britain
+United Kingdom
+= Vereinigtes Königreich
+Learnable Road Numbers UK
+= Lernkarte: Straßennummern Vereinigtes Königreich
+Learn which part of the UK a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
+= Lern, zu welchem Teil des Vereinigten Königreichs eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
+e.g. A38, B3217 or Leeds
+= z. B. A38, B3217 oder Leeds
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+area
+= Gebiet
+areas
+= Gebiete
+How to read a road number
+= So liest du eine Straßennummer
+The northwest
+= Der Nordwesten
+The southwest
+= Der Südwesten
+The southeast
+= Der Südosten
+East of the A1
+= Östlich der A1
+Wales and the Midlands
+= Wales und die Midlands
+The Pennines and east of them
+= Die Pennines und östlich davon
+The south of Scotland
+= Der Süden von Schottland
+The west of Scotland
+= Der Westen von Schottland
+The east of Scotland
+= Der Osten von Schottland
+The A4 is its border in the south, the A5 in the north.
+= Im Süden ist die A4 die Grenze, im Norden die A5.
+Between the A5 and the A6.
+= Zwischen A5 und A6.
+Between the A6 and the A1.
+= Zwischen A6 und A1.
+About 1 road in 10 leads into the area next to it.
+= Etwa 1 von 10 Straßen führt ins Nachbargebiet.
+Look at the first digit of
+= Achte bei
+and
+= und
+roads.
+= auf die erste Ziffer.
+are both in the southwest.
+= liegen beide im Südwesten.
+Motorways (
+= Autobahnen (
+) mostly follow the same digits. In Northern Ireland the digit says nothing.
+= ) folgen meist denselben Ziffern. In Nordirland sagt die Ziffer nichts aus.
+England and Wales
+= England und Wales
+1 to 6
+= 1 bis 6
+Clockwise around London, from the east. The roads A1 to A6 separate the areas.
+= Im Uhrzeigersinn um London, von Osten an. Die Straßen A1 bis A6 trennen die Gebiete.
+Scotland
+= Schottland
+7 to 9
+= 7 bis 9
+7 is the south, 8 the west, 9 the east.
+= 7 ist der Süden, 8 der Westen, 9 der Osten.
+All digits
+= Alle Ziffern
+all
+= alle
+Ready for the quiz
+= Bereit fürs Quiz
+Plonk It guide: UK
+= Plonk-It-Leitfaden: Vereinigtes Königreich
+All other clues for the country.
+= Alle anderen Hinweise zum Land. Auf Englisch.
+Roads: &copy;
+= Straßen: &copy;
+OpenStreetMap contributors
+= OpenStreetMap-Mitwirkende
+(ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline:
+= (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes:
+geoBoundaries
+= geoBoundaries
+, simplified. Towns:
+= , vereinfacht. Orte:
+GeoNames
+= GeoNames
+(CC BY 4.0). Neighboring countries, rivers and lakes:
+= (CC BY 4.0). Nachbarländer, Flüsse und Seen:
+Natural Earth
+= Natural Earth
+## road-numbers-poland
+Poland
+= Polen
+Learnable Road Numbers Poland
+= Lernkarte: Straßennummern Polen
+Learn which part of Poland a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
+= Lern, zu welchem Teil von Polen eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
+e.g. 933 or Lublin
+= z. B. 933 oder Lublin
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+area
+= Gebiet
+areas
+= Gebiete
+How to read a road number
+= So liest du eine Straßennummer
+The northwest
+= Der Nordwesten
+The southwest
+= Der Südwesten
+The south
+= Der Süden
+The north, and a piece in the west
+= Der Norden und ein Stück im Westen
+From Poznań to Opole
+= Von Posen bis Oppeln
+From Toruń to Olsztyn
+= Von Thorn bis Allenstein
+The northeast
+= Der Nordosten
+The middle
+= Die Mitte
+The east
+= Der Osten
+The piece in the west is around Zielona Góra: 27x to 29x.
+= Das Stück im Westen liegt um Zielona Góra: 27x bis 29x.
+About 1 road in 12 leads into the area next to it.
+= Etwa 1 von 12 Straßen führt ins Nachbargebiet.
+Roads with
+= Straßen mit
+three digits
+= drei Ziffern
+have black numbers on yellow. The first digit gives you the part of the country:
+= haben schwarze Nummern auf Gelb. Die erste Ziffer verrät den Landesteil: Die
+is in the south.
+= liegt im Süden.
+One or two digits on red are national roads. They do not follow this pattern.
+= Eine oder zwei Ziffern auf Rot sind Landesstraßen. Für sie gilt das Muster nicht.
+All digits
+= Alle Ziffern
+all
+= alle
+The northern half
+= Die nördliche Hälfte
+Left to right: 1, 2, 5, 6.
+= Von links nach rechts: 1, 2, 5, 6.
+The southern half
+= Die südliche Hälfte
+Left to right: 3, 4, 7, 8. The 9 is below 7.
+= Von links nach rechts: 3, 4, 7, 8. Die 9 liegt unter der 7.
+Ready for the quiz
+= Bereit fürs Quiz
+Plonk It guide: Poland
+= Plonk-It-Leitfaden: Polen
+All other clues for the country.
+= Alle anderen Hinweise zum Land. Auf Englisch.
+Roads: &copy;
+= Straßen: &copy;
+OpenStreetMap contributors
+= OpenStreetMap-Mitwirkende
+(ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline:
+= (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes:
+geoBoundaries
+= geoBoundaries
+, simplified. Towns:
+= , vereinfacht. Orte:
+GeoNames
+= GeoNames
+(CC BY 4.0). Neighboring countries, rivers and lakes:
+= (CC BY 4.0). Nachbarländer, Flüsse und Seen:
+Natural Earth
+= Natural Earth
+## road-numbers-finland
+Finland
+= Finnland
+Learnable Road Numbers Finland
+= Lernkarte: Straßennummern Finnland
+Learn which part of Finland a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
+= Lern, zu welchem Teil von Finnland eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
+e.g. 9552 or Oulu
+= z. B. 9552 oder Oulu
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+area
+= Gebiet
+areas
+= Gebiete
+How to read a road number
+= So liest du eine Straßennummer
+The southwest
+= Der Südwesten
+The south
+= Der Süden
+The southeast
+= Der Südosten
+The east
+= Der Osten
+The south coast
+= Die Südküste
+The south, inland
+= Der Süden im Landesinneren
+The middle, and a piece in the west
+= Die Mitte und ein Stück im Westen
+The west coast
+= Die Westküste
+Around Oulu
+= Rund um Oulu
+Lapland
+= Lappland
+The least exact one: along its borders 1 and 4 are just as common.
+= Die ungenaueste: An den Grenzen sind 1 und 4 genauso häufig.
+The piece in the west is south of Seinäjoki.
+= Das Stück im Westen liegt südlich von Seinäjoki.
+About 1 road in 10 leads into the area next to it.
+= Etwa 1 von 10 Straßen führt ins Nachbargebiet.
+Look at roads with
+= Achte auf Straßen mit
+three or four digits
+= drei oder vier Ziffern
+. The first digit gives you the part of the country:
+= . Die erste verrät den Landesteil:
+and
+= und
+are both in Lapland.
+= liegen beide in Lappland.
+One or two digits are main roads. They do not follow this pattern.
+= Eine oder zwei Ziffern sind Hauptstraßen. Für sie gilt das Muster nicht.
+All digits
+= Alle Ziffern
+all
+= alle
+1 to 4
+= 1 bis 4
+The numbers grow from south to north.
+= Die Nummern steigen von Süden nach Norden.
+The middle and the north
+= Die Mitte und der Norden
+5 to 9
+= 5 bis 9
+5, 6, 7 from right to left. Then 8 and 9, up to the Arctic.
+= 5, 6, 7 von rechts nach links. Dann 8 und 9, bis in die Arktis.
+Ready for the quiz
+= Bereit fürs Quiz
+Plonk It guide: Finland
+= Plonk-It-Leitfaden: Finnland
+All other clues for the country.
+= Alle anderen Hinweise zum Land. Auf Englisch.
+Roads: &copy;
+= Straßen: &copy;
+OpenStreetMap contributors
+= OpenStreetMap-Mitwirkende
+(ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline:
+= (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes:
+geoBoundaries
+= geoBoundaries
+, simplified. Towns:
+= , vereinfacht. Orte:
+GeoNames
+= GeoNames
+(CC BY 4.0). Neighboring countries, rivers and lakes:
+= (CC BY 4.0). Nachbarländer, Flüsse und Seen:
+Natural Earth
+= Natural Earth
+## road-numbers-thailand
+Thailand
+= Thailand
+Learnable Road Numbers Thailand
+= Lernkarte: Straßennummern Thailand
+Learn which part of Thailand a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
+= Lern, zu welchem Teil von Thailand eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
+e.g. 1095 or Phuket
+= z. B. 1095 oder Phuket
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+area
+= Gebiet
+areas
+= Gebiete
+How to read a road number
+= So liest du eine Straßennummer
+The south
+= Der Süden
+The northeast
+= Der Nordosten
+The north
+= Der Norden
+The middle, to both coasts
+= Die Mitte, bis zu beiden Küsten
+Bangkok, the coast to Cambodia, and the west down to Hua Hin.
+= Bangkok, die Küste bis Kambodscha und der Westen bis Hua Hin.
+Look at roads with
+= Achte auf Straßen mit
+three or four digits
+= drei oder vier Ziffern
+. The first digit gives you the part of the country:
+= . Die erste verrät den Landesteil: Die
+is in the north.
+= liegt im Norden.
+This is very reliable: only 1 road in 50 leads into another area.
+= Darauf ist Verlass: Nur 1 von 50 Straßen führt in ein anderes Gebiet.
+One and two digits can cross the whole country. Numbers with Thai letters in front are local roads and do not follow this pattern.
+= Eine und zwei Ziffern können durchs ganze Land führen. Nummern mit thailändischen Buchstaben davor sind örtliche Straßen, für sie gilt das Muster nicht.
+North, northeast, middle, south
+= Norden, Nordosten, Mitte, Süden
+The highways 1, 2, 3 and 4 lead to their area.
+= Die Fernstraßen 1, 2, 3 und 4 führen in ihr Gebiet.
+Ready for the quiz
+= Bereit fürs Quiz
+Plonk It guide: Thailand
+= Plonk-It-Leitfaden: Thailand
+All other clues for the country.
+= Alle anderen Hinweise zum Land. Auf Englisch.
+Roads: &copy;
+= Straßen: &copy;
+OpenStreetMap contributors
+= OpenStreetMap-Mitwirkende
+(ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline:
+= (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes:
+geoBoundaries
+= geoBoundaries
+, simplified. Towns:
+= , vereinfacht. Orte:
+GeoNames
+= GeoNames
+(CC BY 4.0). Neighboring countries, rivers and lakes:
+= (CC BY 4.0). Nachbarländer, Flüsse und Seen:
+Natural Earth
+= Natural Earth

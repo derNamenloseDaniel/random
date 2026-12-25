@@ -260,6 +260,36 @@ Ica | sand dunes and the oasis Huacachina | Sanddünen und die Oase Huacachina |
 Huaraz | the snowy Cordillera Blanca right behind it | die verschneite Cordillera Blanca gleich dahinter | Huaraz | Cordillera Blanca
 Ayacucho | many old churches | viele alte Kirchen | Ayacucho | church
 
+## Ireland
+Dublin | the Spire and bridges over the Liffey | der Spire und Brücken über die Liffey | Dublin | Spire;Liffey
+Cork | an island in the river Lee with many bridges | eine Insel im Fluss Lee mit vielen Brücken | Cork (city) | island;bridges
+Galway | colorful pubs by the sea | bunte Pubs am Meer | Galway | pub;bay
+Cobh | the cathedral above rows of colorful houses | die Kathedrale über bunten Häuserreihen | Cobh | cathedral
+## United Kingdom
+London | red double-decker buses, the Thames | rote Doppeldeckerbusse, die Themse | London | double-decker;Thames
+Edinburgh | the castle on its rock | die Burg auf ihrem Felsen | Edinburgh | castle;rock
+Newcastle upon Tyne | the arch of the Tyne Bridge | der Bogen der Tyne Bridge | Tyne Bridge | arch
+Bristol | the Clifton Suspension Bridge | die Hängebrücke von Clifton | Clifton Suspension Bridge | Bristol
+Blackpool | the Tower by the sea | der Turm am Meer | Blackpool Tower | Blackpool
+Brighton | the pier and a pebble beach | der Pier und ein Kiesstrand | Brighton | pier;shingle
+Aberdeen | buildings of gray granite | Gebäude aus grauem Granit | Aberdeen | granite;grey
+## Poland
+Warsaw | the Palace of Culture and Science | der Kulturpalast | Palace of Culture and Science | Warsaw
+Kraków | the Main Square with St. Mary's Basilica | der Hauptmarkt mit der Marienkirche | Kraków | Main Square;Mary
+Gdańsk | shipyard cranes and narrow gabled houses | Werftkräne und schmale Giebelhäuser | Gdańsk | shipyard;crane
+Wrocław | hundreds of small bronze dwarfs | Hunderte kleine Zwerge aus Bronze | Wrocław's dwarfs | Wrocław
+Katowice | the Spodek, a hall like a flying saucer | der Spodek, eine Halle wie eine fliegende Untertasse | Spodek | Katowice;saucer
+## Finland
+Helsinki | the white cathedral with green domes | der weiße Dom mit grünen Kuppeln | Helsinki Cathedral | green;dome
+Tampere | red brick factories between two lakes | rote Backsteinfabriken zwischen zwei Seen | Tampere | lakes;brick
+Rovaniemi | the Santa Claus Village on the Arctic Circle | das Weihnachtsmanndorf am Polarkreis | Rovaniemi | Santa Claus Village;Arctic Circle
+## Thailand
+Bangkok | the Skytrain above the streets | der Skytrain über den Straßen | Bangkok | Skytrain
+Chiang Mai | the moat around the old town | der Wassergraben um die Altstadt | Chiang Mai | moat
+Kanchanaburi | the bridge over the River Kwai | die Brücke am Kwai | Kanchanaburi | bridge;Kwai
+Nakhon Pathom | the very tall orange stupa Phra Pathommachedi | die sehr hohe orange Stupa Phra Pathommachedi | Phra Pathommachedi | stupa;Nakhon Pathom
+Phuket | an island with long beaches | eine Insel mit langen Stränden | Phuket province | island;beach
+
 ## Spain
 Madrid | four very tall towers north of the center | vier sehr hohe Türme nördlich des Zentrums | Cuatro Torres Business Area | four;tall
 Barcelona | the towers of the Sagrada Família | die Türme der Sagrada Família | Sagrada Família | tower
