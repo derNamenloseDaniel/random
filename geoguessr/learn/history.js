@@ -29,7 +29,7 @@
       say = !before ? `Your first perfect round here. Can you still do it ${inDays(GAP[1])}?` : gone ? `Still perfect after ${plural(gone, "day")}! Next check ${inDays(GAP[e.lv])}.` : `Perfect again. It sticks best if you come back ${inDays(GAP[e.lv])}.`;
     } else {
       if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
-      say = before && gone ? `${r.missed} slipped away after ${plural(gone, "day")}. That is normal, and they come back faster than the first time.` : r.missed < 4 && r.n > 4 ? `So close: only ${r.missed} from a perfect round.` : was && e.best > was ? `Your best so far: ${e.best} of ${r.n} at the first try.` : `${r.n - r.missed} of ${r.n} at the first try. Every round makes it more.`;
+      say = before && gone ? `${r.missed} slipped away after ${plural(gone, "day")}. That is normal, and they come back faster than the first time.` : r.missed < 4 && r.n > 4 ? `So close: only ${r.missed} from a perfect round.` : was && e.best > was ? `Your best so far: ${e.best} of ${r.n} at the first try.` : `${r.n - r.missed} of ${r.n} at the first try. Every round adds a few more.`;
     }
     save("learn.sets", sets); return {say, kept:r.missed ? 0 : gone};
   }

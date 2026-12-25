@@ -603,7 +603,7 @@ So close: only {0} from a perfect round.
 = Ganz knapp: Nur {0} {=r.missed === 1 ? "fehlte" : "fehlten"} zur perfekten Runde.
 Your best so far: {0} of {1} at the first try.
 = Dein bisher bestes Ergebnis: {0} von {1} beim ersten Versuch.
-{0} of {1} at the first try. Every round makes it more.
+{0} of {1} at the first try. Every round adds a few more.
 = {0} von {1} beim ersten Versuch. Mit jeder Runde werden es mehr.
 right at the first try
 = beim ersten Versuch richtig
