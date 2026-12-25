@@ -13,6 +13,7 @@ const left = t => t.replace(NAMES, " ").replace(/"[^"]*"|„[^“]*“|\([^)]*\)
   async function open(url, w = 1440, h = 900, store) {
     const ctx = await br.createBrowserContext(), p = await ctx.newPage(), touch = w < 821; p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => m.type() === "error" && p.errs.push(m.text())); p.on("requestfailed", r => /ERR_ABORTED/.test(r.failure()?.errorText) || p.errs.push("failed " + r.url()));
     await p.setViewport({ width: w, height: h, isMobile: touch, hasTouch: touch }); await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    if (url.startsWith("de/")) store = { "learn.lang": "de", ...store }; // else it would open in the language of the browser
     if (store) await p.evaluateOnNewDocument(s => { if (sessionStorage.seeded) return; sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, s[k]); }, store); await p.goto(base + url); await sleep(300); p.end = () => ctx.close(); return p;
   }
 

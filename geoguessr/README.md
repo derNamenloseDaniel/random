@@ -4,7 +4,7 @@ Static pages without a build step. They also work when opened straight from disk
 
 | File | What it is |
 | --- | --- |
-| `learnable-overview.html` | Start page: search, reviews due, all maps by category |
+| `learnable-overview.html` | Start page: world map (default) or list, search, profile with reminders |
 | `learnable-<topic>-<country>.html` | One learnable map. Only texts and settings |
 | `vietnam-provinces.html` | Archived: first version, no longer linked. `learnable-provinces-vietnam.html` took over its data |
 | `learn/catalog.js` | The list of categories, maps and reference pages shown on the overview |
@@ -13,7 +13,9 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
 | `learn/picker.js`, `.css` | "Quiz me" on every map: how (find, name, towns), mixed or in order, and which part. Opens beside the map, which shows what a choice contains. Nothing starts before the button at the bottom. Both engines hand over what they can do in their call of `quizPicker` |
 | `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
-| `learn/overview.js`, `.css` | The overview. Its buttons: Review (something is due), Continue (the next part that is not all right yet, from `learn/parts.js`), Again (all perfect), Explore (never tried: only opens the map). They open "Choose a quiz", the clock starts with the button there |
+| `learn/overview.js`, `.css` | Progress, the list and the search of the start page. Its buttons: Review (something is due), Continue (the next part that is not all right yet, from `learn/parts.js`), Again (all perfect), Explore (never tried: only opens the map). They open "Choose a quiz", the clock starts with the button there |
+| `learn/atlas.js`, `learn/atlas-data.js` | The start page as a world map: a country belongs to every map with its `iso` in `catalog.js`, its color is the progress of all of them, a click lists them at its name. Outlines made by `tools/atlas.py` |
+| `learn/profile.js`, `learn/avatars.js` | Profile at the top right: pointing at it lists reminders (the number counts only these), a click opens statistics, perfect scores, last rounds and the pictures to choose from. Own drawings |
 | `learn/history.js`, `.css` | Finished rounds on every map: `learn.sets` (last perfect round, when to ask again: after 1, 3, 7, 16, 35, 90 days), `learn.rounds` (the last 40), the sentence after a round, and the pictures to share (drawn in the browser). No streaks, a break takes nothing away |
 | `learn/parts.js` | Names of the quiz parts for the overview. Made from the pages: `node learn/tools/parts.js` after a group was added or renamed |
 | | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map options" in the side panel; "Quiz options" shows where a quiz is chosen and while it runs. The digits to look at are always yellow. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |

@@ -11,7 +11,8 @@
   const root = document.documentElement, now = LANGS.find(l => l.id === root.lang) || LANGS[0], file = location.pathname.split("/").pop();
   const to = l => (now.id === "en" ? "" : "../") + (l.id === "en" ? "" : l.id + "/") + file + location.search + location.hash; // the same page with the same address
   let chosen = null; try { chosen = localStorage.getItem("learn.lang"); } catch {}
-  const want = LANGS.find(l => l.id === chosen); if (want && want !== now) { root.style.visibility = "hidden"; location.replace(to(want)); return; }
+  const want = LANGS.find(l => l.id === chosen) || (navigator.languages || [navigator.language || ""]).map(s => LANGS.find(l => l.id === s.slice(0, 2).toLowerCase())).find(Boolean); // nothing chosen yet: the first language of the browser that is there. A choice with the flag always wins
+  if (want && want !== now) { root.style.visibility = "hidden"; location.replace(to(want)); return; }
 
   const flag = l => `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${l.flag}</svg>`;
   function start() {

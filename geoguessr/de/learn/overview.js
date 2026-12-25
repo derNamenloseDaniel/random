@@ -35,52 +35,19 @@ function nextOf(m, o) {
 const setName = (m, mode, set) => m.quiz && (window.LEARN_PARTS || {})[m.key]?.parts[mode]?.find(p => p[0] === set)?.[1]; // in the language of the page, not of the round
 const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, e.type?.startsWith("name") && "benennen", e.type?.startsWith("flag") && "flags", e.type?.startsWith("shape") && "outlines", e.type?.startsWith("abbr") && "letters", /w$/.test(e.type || "") && "geschrieben", e.type === "towns" && "Orte", e.row && "der Reihe nach", e.road && "Straßenkarte"].filter(Boolean).join(", "); };
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
-let openH = load("learn.history", false);
-function today() {
-  const log = load("learn.log", {}), last = load("learn.last", null), t = new Date(), days = [...Array(7)].map((_, i) => { const d = new Date(t); d.setDate(d.getDate() - 6 + i); return [d, log[day(d)] || 0]; });
-  const all = CAT.maps.flatMap(m => m.modes.map(o => ({m, o, p:progress(m, o.id)}))), due = all.filter(x => x.p.due), n = due.reduce((s, x) => s + x.p.due, 0), tried = all.some(x => x.p.tried), proofs = HIST.due().filter(e => mapBy(e.store));
-  const cur = last && all.find(x => x.m.key === last.map && x.o.id === last.mode), open = x => !nextOf(x.m, x.o).over, next = cur && open(cur) ? cur : all.find(x => x.m.key === last?.map && open(x)) || all.find(x => x.p.tried && open(x)) || all.find(open);
-  const go = (x, cls) => { const q = nextOf(x.m, x.o); return `<a class="btn ${cls}" href="${q.url}">${q.word} ${esc(x.m.country)}, ${esc(q.part && q.part.length < 26 ? q.part : x.o.label)}</a>`; };
-  const before = Object.keys(log).filter(d => log[d] && d < day(t)).sort().at(-1), away = before && !log[day(t)] ? HIST.dayOf(Date.now()) - HIST.dayOf(new Date(before + "T12:00").getTime()) : 0, hello = away > 6 ? "Willkommen zurück! " : ""; // a break is nothing to be sorry about
-  let say, act;
-  if (!tried) { say = `<h2>Neu hier?</h2><p class="soft">Lern die Hinweise, die dir in GeoGuessr verraten, wo du bist. Eine Runde dauert ein paar Minuten.</p>`; act = CAT.start.map(mapOf).map((m, i) => `<a class="btn ${i ? "" : "main"}" href="${nextOf(m, m.modes[0]).url}">${esc(nameOf(m))}</a>`).join(""); }
-  else if (proofs.length) { // a perfect score that is old enough to be shown again
-    const e = proofs[0], p = partOf(e); say = `<h2>${hello}Kannst du es noch?</h2><p class="soft"><b>${esc(nameOf(mapBy(e.store)))}${p ? `, ${esc(p)}` : ""}</b>: ${HIST.ago(e.p)} perfekt. Eine Runde zeigt es.</p>`;
-    act = `<a class="btn main" href="${hrefOf(e)}">Beweis es</a>` + (proofs[1] ? `<a class="btn" href="${hrefOf(proofs[1])}">Oder ${esc(nameOf(mapBy(proofs[1].store)))}</a>` : due[0] ? `<a class="btn" href="${href(due[0].m, due[0].o.id, "&set=due&view=code&quiz")}">${esc(due[0].m.country)}, ${due[0].o.label} wiederholen (${due[0].p.due})</a>` : next ? go(next, "") : "");
-  }
-  else {
-    const soon = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due)[0], k = soon && soon.due - HIST.dayOf(Date.now());
-    say = n ? `<h2>${hello}${n} zu wiederholen</h2><p class="soft">Was du kurz vor dem Vergessen wiederholst, bleibt hängen.</p>` : `<h2>${hello}${next ? "Heute nichts zu wiederholen" : "Alles gelernt"}</h2><p class="soft">${soon ? `Alles frisch. Nächste Prüfung: ${esc(nameOf(mapBy(soon.store)))}, ${HIST.inDays(k)}.` : next ? "Ein guter Moment, um etwas Neues zu lernen." : "Hier steht, wenn etwas zu wiederholen ist."}</p>`;
-    act = due.slice(0, 2).map((x, i) => `<a class="btn ${i ? "" : "main"}" href="${href(x.m, x.o.id, "&set=due&view=code&quiz")}">${esc(x.m.country)}, ${x.o.label} wiederholen (${x.p.due})</a>`).join("") + (next && due.length < 2 ? go(next, n ? "" : "main") : "");
-  }
-  const max = Math.max(10, ...days.map(d => d[1])), sum = days.at(-1)[1];
-  $("#today").innerHTML = `<div class="say">${say}</div>${tried ? `<div role="img" aria-label="Antworten in den letzten 7 Tagen: ${days.map(d => d[1]).join(", ")}" title="${sum} ${sum === 1 ? "Antwort" : "Antworten"} heute"><div class="week">${days.map(([d, v]) => `<i class="${v ? "" : "no"}" style="height:${v ? Math.max(12, v / max * 100) : 9}%" title="${d.toLocaleDateString("de", {weekday:"long"})}: ${v}"></i>`).join("")}</div></div>` : ""}<div class="do">${act}${tried ? `<button class="btn" id="hopen" aria-expanded="${openH}" aria-controls="history">Verlauf</button>` : ""}</div>`;
-  if ($("#hopen")) $("#hopen").onclick = () => { openH = !openH; try { localStorage.setItem("learn.history", openH); } catch {} $("#hopen").setAttribute("aria-expanded", openH); history(); };
-  history();
-}
 
 /* ---- what was done so far. No streaks: a day off takes nothing away ---- */
-let allRows = false;
 const stats = () => {
   const log = load("learn.log", {}), sets = known(), learned = CAT.maps.reduce((s, m) => s + m.modes.reduce((s, o) => s + progress(m, o.id).done, 0), 0), days = Object.values(log).filter(Boolean).length, perfect = sets.reduce((s, e) => s + e.np, 0), keep = Math.max(0, ...sets.map(e => e.keep));
   return [[learned, "learned"], [perfect, perfect === 1 ? "perfekte Runde" : "perfekte Runden"], [days, days === 1 ? "Tag geübt" : "Tage geübt"], ...(keep ? [[HIST.plural(keep, "Tag"), "längstes Gedächtnis"]] : [])];
 };
-function history() {
-  const box = $("#history"); box.hidden = !openH || !$("#hopen"); if (box.hidden) return;
-  const t = HIST.dayOf(Date.now()), rows = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due || b.p - a.p), few = allRows ? rows : rows.slice(0, 5), last = HIST.rounds().filter(r => mapBy(r[1])).reverse().slice(0, 6);
-  box.innerHTML = `<div class="nums">${stats().map(([v, w]) => `<div><b>${v}</b>${w}</div>`).join("")}${HIST.button("hprofile", "Mein Profil teilen")}</div>
-    <div class="two"><div><h3>Perfekte Runden</h3>${rows.length ? `<ul>${few.map((e, i) => { const p = partOf(e), d = e.due - t; return `<li><span class="mem" role="img" aria-label="Gedächtnis: ${HIST.STAGE[e.lv]}, ${e.lv} von 6" title="${HIST.STAGE[e.lv]}: wächst mit jeder perfekten Runde nach einer Pause">${[1, 2, 3, 4, 5, 6].map(n => `<i class="${n <= e.lv ? "on" : ""}"></i>`).join("")}</span><span class="what"><b>${esc(nameOf(mapBy(e.store)))}</b>${p ? ` ${esc(p)}` : ""}<br><span class="small soft">Perfekt ${HIST.ago(e.p)}${d > 0 ? `, nächste Prüfung ${HIST.inDays(d)}` : ""}</span></span><button class="ic" data-share="${i}" aria-label="${esc(nameOf(mapBy(e.store)))} teilen" title="Teilen">${HIST.ICON}</button><a class="btn${d > 0 ? "" : " main"}" href="${hrefOf(e)}">${d > 0 ? "Noch mal" : "Beweis es"}</a></li>`; }).join("")}</ul>${rows.length > few.length ? `<button class="link" id="hall">Alle ${rows.length} zeigen</button>` : ""}` : `<p class="soft">Schaff ein Quiz ohne Fehler, dann steht es hier. Nach einer Weile wirst du gefragt, ob du es noch kannst.</p>`}</div>
-    ${last.length ? `<div><h3>Letzte Runden</h3><table>${last.map(([at, s, m, l, n, miss, ms]) => `<tr><td>${esc(nameOf(mapBy(s)))} <span class="soft">${esc(l)}</span></td><td>${miss ? `${n - miss} von ${n}` : `<i class="pstar">★</i> ${n} von ${n}`}</td><td class="soft">${ms ? HIST.time(ms) : ""}</td><td class="soft">${HIST.ago(at)}</td></tr>`).join("")}</table></div>` : ""}</div>`;
-  if ($("#hall")) $("#hall").onclick = () => { allRows = true; history(); };
-  $("#hprofile").onclick = shareProfile; box.querySelectorAll("[data-share]").forEach(b => b.onclick = () => shareScore(few[+b.dataset.share]));
-}
 const thumb = (m, full) => { const ix = index(m), lv = load(m.store + ".levels", {}); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
 function shareScore(e) {
   const m = mapBy(e.store), p = partOf(e); HIST.share(HIST.quizCard({title:nameOf(m), tags:[p || `Alle ${e.n}`], n:e.n, missed:0, ms:e.ms, kept:e.keep, map:thumb(m, true)}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfekte Runde, alle ${e.n} richtig${e.ms ? ` in ${HIST.time(e.ms)}` : ""}. Schaffst du das auch?`, hrefOf(e));
 }
-function shareProfile() {
+async function shareProfile() {
   const sets = known(), list = CAT.maps.filter(index).map(m => { const p = m.modes.map(o => progress(m, o.id)), n = p.reduce((s, x) => s + x.n, 0), d = p.reduce((s, x) => s + x.done, 0), q = p.reduce((s, x) => s + x.part, 0); return {m, d, n, v:(d + q / 3) / n, star:sets.some(e => e.p && e.store === m.store && e.set === "all")}; }).sort((a, b) => b.v - a.v || b.d - a.d).filter(x => x.v), s = stats();
-  HIST.share(HIST.profileCard({stats:s.map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:`${nameOf(x.m).slice(x.m.country.length + 1)}, ${x.d} von ${x.n}`, star:x.star}))}), `Mein Kartenwissen für GeoGuessr: ${s.map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
+  const face = await Profile.image(); HIST.share(HIST.profileCard({face, stats:s.map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:`${nameOf(x.m).slice(x.m.country.length + 1)}, ${x.d} von ${x.n}`, star:x.star}))}), `Mein Kartenwissen für GeoGuessr: ${s.map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
 }
 
 /* ---- categories and cards ---- */
@@ -114,7 +81,7 @@ $("#cats").addEventListener("change", e => { place = e.target.value; sections();
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
 const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.flatMap(o => (ix.items[o.id] || []).map(([k, n, a]) => ({mode:o.id, k, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
-const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), r});
+const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), iso:m.iso || x.k.slice(0, 2), r}); // iso: the country on the world map
 /* "phone", "cod", "phone vietnam", "vietnam phone": the maps of a category, of a country or continent in it. Every word has to be the beginning of a known one */
 const wordsOf = m => fold(`${CAT.categories.find(c => c.id === m.cat).words} ${m.topic}`).split(/\s+/).filter(w => w !== "and"), begins = (list, w, n) => w.length >= n && list.some(x => x.startsWith(w));
 function byTopic(t) {
@@ -148,25 +115,30 @@ function search(t, maps = CAT.maps) {
   }
   return out.sort((a, b) => (a.r || 0) - (b.r || 0)).slice(0, 8); // a complete code before one that only starts the same
 }
-let at = -1;
+let at = -1, res = null;
+const onMap = () => Atlas.mark((res || []).map(x => x.iso || x.m.iso).filter((k, i, a) => k && a.indexOf(k) === i), res?.[at] && (res[at].iso || res[at].m.iso));
 function hits() {
-  const r = find($("#q").value), ul = $("#hits"); at = r?.length ? 0 : -1; ul.hidden = !r; $("#q").setAttribute("aria-expanded", !!r); $("#q").removeAttribute("aria-activedescendant"); if (!r) return;
+  const r = find($("#q").value), ul = $("#hits"); at = r?.length ? 0 : -1; res = r; onMap(); ul.hidden = !r; $("#q").setAttribute("aria-expanded", !!r); $("#q").removeAttribute("aria-activedescendant"); if (!r) return;
   ul.innerHTML = r.length ? r.map((x, i) => `<li role="option" id="h${i}" aria-selected="${!i}"><a href="${x.url}" tabindex="-1"><span class="code">${x.code}</span><span>${esc(x.name)}${x.city && x.city !== x.name ? ` <span class="soft">${esc(x.city)}</span>` : ""}</span><span class="small soft">${esc(x.m.country)}</span></a></li>`).join("") : `<li><p class="soft">Nichts gefunden. Versuch es mit einem Bundesstaat, einer größeren Stadt, den ersten Ziffern einer Nummer oder einem Thema wie „Vorwahl“.</p></li>`;
   if (r.length) $("#q").setAttribute("aria-activedescendant", "h0");
 }
-$("#q").addEventListener("input", hits); $("#q").addEventListener("focus", hits);
+$("#q").addEventListener("input", hits); $("#atlas").addEventListener("pointerdown", () => { if (!$("#hits").hidden) { $("#hits").hidden = true; $("#q").setAttribute("aria-expanded", false); } }); // the countries that were found stay marked
+ $("#q").addEventListener("focus", hits);
 $("#q").addEventListener("keydown", e => {
   const li = [...document.querySelectorAll("#hits [role=option]")]; if (e.key === "Escape") { $("#hits").hidden = true; $("#q").setAttribute("aria-expanded", false); return; } if (!li.length || $("#hits").hidden) return;
   if (e.key === "Enter") { e.preventDefault(); li[at].querySelector("a").click(); return; } const d = {ArrowDown:1, ArrowUp:-1}[e.key]; if (!d) return; e.preventDefault(); choose((at + d + li.length) % li.length); li[at].scrollIntoView({block:"nearest"});
 });
-function choose(n) { at = n; document.querySelectorAll("#hits [role=option]").forEach((x, i) => x.setAttribute("aria-selected", i === at)); $("#q").setAttribute("aria-activedescendant", "h" + at); }
+function choose(n) { at = n; document.querySelectorAll("#hits [role=option]").forEach((x, i) => x.setAttribute("aria-selected", i === at)); $("#q").setAttribute("aria-activedescendant", "h" + at); onMap(); }
 let was = ""; $("#hits").addEventListener("pointermove", e => { const p = e.screenX + "," + e.screenY, li = e.target.closest("[role=option]"); if (e.pointerType === "touch" || p === was) return; was = p; if (li && +li.id.slice(1) !== at) choose(+li.id.slice(1)); }); // the mouse selects like the arrow keys, but only when it really moves
-addEventListener("click", e => { if (!e.target.closest(".search")) { $("#hits").hidden = true; $("#q").setAttribute("aria-expanded", false); } });
+addEventListener("click", e => { if (!e.target.closest(".search,#atlas")) { $("#hits").hidden = true; $("#q").setAttribute("aria-expanded", false); } });
 
-$("#reset").onclick = () => {
-  if (!confirm("Den ganzen Fortschritt, alle Bestzeiten und den Verlauf jeder Karte löschen? Das lässt sich nicht rückgängig machen.")) return;
-  try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best", "right"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); } catch {} HIST.clear(); render();
-};
-function render() { today(); sections(); }
-Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["india-clues","india-languages","indonesia-clues","indonesia-poles","japan-poles","south-africa-phone","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); }))).then(() => { render(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
+/* ---- the world map or the list. The choice is remembered, an address with a place in the list opens the list ---- */
+let view = location.hash ? "list" : load("learn.view", "map");
+function setView(v, kept) {
+  view = v; document.body.classList.toggle("list", v === "list"); for (const b of document.querySelectorAll("#views button")) b.setAttribute("aria-pressed", b.dataset.v === v);
+  $("#atlas").hidden = v === "list"; $("main").hidden = v !== "list"; if (kept) try { localStorage.setItem("learn.view", JSON.stringify(v)); } catch {}
+}
+$("#views").onclick = e => { const b = e.target.closest("button"); if (b) { setView(b.dataset.v, true); scrollTo(0, 0); } };
+function render() { Profile.draw(); Atlas.draw(); sections(); }
+Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["india-clues","india-languages","indonesia-clues","indonesia-poles","japan-poles","south-africa-phone","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
 addEventListener("pageshow", e => e.persisted && render()); addEventListener("storage", render);

@@ -1830,6 +1830,12 @@ First look for Assamese letters, then for signs of Bangladesh. Else the postal c
 = Such zuerst nach assamesischen Buchstaben, dann nach Zeichen für Bangladesch. Sonst entscheidet die Postleitzahl oder das Kennzeichen.
 
 # overview
+View
+= Ansicht
+World map
+= Weltkarte
+List
+= Liste
 Learnable maps for GeoGuessr
 = Lernkarten für GeoGuessr
 Learn phone codes, road signs, highways and states for GeoGuessr by clicking on a map, and see your progress.
@@ -1842,14 +1848,8 @@ Search: Texas, I-80, +84 236, phone Vietnam
 = Suche: Texas, I-80, +84 236, Vorwahl Vietnam
 Search results
 = Suchergebnisse
-Your next step
-= Dein nächster Schritt
-Your history
-= Dein Verlauf
 Categories
 = Kategorien
-Progress is saved in this browser only.
-= Der Fortschritt wird nur in diesem Browser gespeichert.
 Delete my progress
 = Meinen Fortschritt löschen
 
@@ -4788,6 +4788,10 @@ states
 = Bundesländer
 
 ## provinces-indonesia
+west
+= Westen
+east
+= Osten
 directions
 = Himmelsrichtungen
 middle

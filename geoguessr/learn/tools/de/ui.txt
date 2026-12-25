@@ -647,40 +647,16 @@ Next: all {0} together{1}
 = , bisher {0} richtig
 Welcome back!
 = Willkommen zurück!
-New here?
-= Neu hier?
-Learn the clues that tell you where you are in GeoGuessr. One round takes a few minutes.
-= Lern die Hinweise, die dir in GeoGuessr verraten, wo du bist. Eine Runde dauert ein paar Minuten.
-{0}Still got it?
-= {0}Kannst du es noch?
-: perfect {0}. One round will tell.
-= : {0} perfekt. Eine Runde zeigt es.
 Prove it
 = Beweis es
-Or {0}
-= Oder {0}
-Review {0}, {1} ({2})
-= {0}, {1} wiederholen ({2})
-{0}{1} due for review
-= {0}{1} zu wiederholen
-Repeating something just before you forget it makes it stick.
-= Was du kurz vor dem Vergessen wiederholst, bleibt hängen.
 Nothing to review today
 = Heute nichts zu wiederholen
-Everything learned
-= Alles gelernt
 All fresh. Next check: {0}, {1}.
 = Alles frisch. Nächste Prüfung: {0}, {1}.
-A good moment to learn something new.
-= Ein guter Moment, um etwas Neues zu lernen.
-Reviews show up here when something is due.
-= Hier steht, wenn etwas zu wiederholen ist.
 Answers in the last 7 days: {0}
 = Antworten in den letzten 7 Tagen: {0}
 {0} {1} today
 = {0} {=sum === 1 ? "Antwort" : "Antworten"} heute
-History
-= Verlauf
 Perfect scores
 = Perfekte Runden
 Share my profile
@@ -697,8 +673,6 @@ Share {0}
 = , nächste Prüfung {0}
 Show all {0}
 = Alle {0} zeigen
-Finish a quiz without a mistake and it shows up here. After a while you are asked whether you still know it.
-= Schaff ein Quiz ohne Fehler, dann steht es hier. Nach einer Weile wirst du gefragt, ob du es noch kannst.
 Last rounds
 = Letzte Runden
 {0}{1}: perfect round, all {2} right{3}. Can you do it too?
@@ -1147,3 +1121,67 @@ the capital
 = die Hauptstadt
 phone code areas
 = Vorwahlgebiete
+
+# atlas.js, avatars.js, profile.js
+No map of its own yet.
+= Noch keine eigene Karte.
+Show it in the world quiz
+= Im Welt-Quiz zeigen
+aria-label="{0}, {1} of {2} learned"
+= aria-label="{0}, {1} von {2} gelernt"
+World quiz
+= Welt-Quiz
+Countries, flags, capitals
+= Länder, Flaggen, Hauptstädte
+Not started
+= Nicht begonnen
+Started
+= Begonnen
+Learned
+= Gelernt
+Click a colored country to see what you can learn there.
+= Klick auf ein farbiges Land und sieh, was du dort lernen kannst.
+No picture
+= Kein Bild
+Explorer
+= Entdecker
+Tourist
+=
+Astronaut
+=
+Ninja
+=
+Pirate
+= Pirat
+Viking
+= Wikinger
+Pilot
+=
+Wizard
+= Zauberer
+Robot
+= Roboter
+Panda
+=
+Fox
+= Fuchs
+Still got it?
+= Kannst du es noch?
+{0}{1}: perfect {2}
+= {0}{1}: {2} perfekt
+New here? Try one of these
+= Neu hier? Probier eins davon
+Time to repeat
+= Zeit zum Wiederholen
+{0} more
+= {0} weitere
+Profile, {0} to repeat
+= Profil, {0} zu wiederholen
+Profile
+= Profil
+Your picture
+= Dein Bild
+Progress is saved in this browser only.{0}
+= Dein Fortschritt wird nur in diesem Browser gespeichert.{0}
+Last 7 days
+= Letzte 7 Tage

@@ -11,7 +11,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.j
 try { require("acorn"); } catch { process.env.NODE_PATH = [process.env.NODE_PATH, TESTS].filter(Boolean).join(path.delimiter); require("module").Module._initPaths(); }
 const T = require("./texts.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
 const SHARED = { quiz: [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
-const SCRIPTS = ["catalog", "history", "lesson", "map-quiz", "mentions", "overview", "picker", "quiz", "refs", "related", "teach", "towns"];
+const SCRIPTS = ["atlas", "avatars", "catalog", "history", "lesson", "map-quiz", "mentions", "overview", "picker", "profile", "quiz", "refs", "related", "teach", "towns"];
 const PAGES = fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f)), nameOf = f => f.slice(10, -5);
 const NOTE = (what, lang) => `made by learn/tools/translate.js from ${what} and learn/tools/${lang}/, do not edit`;
 
@@ -53,7 +53,7 @@ function build(lang) {
     const names = new Set(), walk = (v, k) => { if (typeof v === "string") { if (k !== "hint" && k !== "p" && v.length < 50) names.add(v); } else if (Array.isArray(v)) v.forEach(x => walk(x, k)); else if (v && typeof v === "object") for (const q in v) if (q !== "more") walk(v[q], q); }; if (name !== "world") { walk(w.LEARN_DATA, ""); walk(w.LEARN_GEO, ""); }
     let p = T.page(html, (kind, s) => {
       const say = t => { if (/^width=/.test(t.key)) return null; const v = look(t.key, ["pages", pg, name], ["pages", pg, "*"], ["data", dt, "*"], name === "world" ? ["data", dt, name] : ["data", {}, ""]) ?? (names.has(t.key) ? t.key : undefined); if (kind === "js" && t.prop.split(".").some(x => IDS.test(x))) return null; if (v === undefined) { if (kind === "html" || readable(t, names)) bad.push(`pages.txt: missing, ${name}: ${t.key.replace(/\n/g, "\\n")}`); return null; }
-        return kind === "js" && /^[a-z]+$/.test(t.key) && !readable(t, names) ? null : /\.lesson\.t$/.test(t.prop) && v !== t.key ? { raw: `${v}${t.quote}, en:${t.quote}${t.key}` } : grammar(v); }; // the English title of a step is the name its progress is saved under
+        return kind === "js" && /^[a-z]+$/.test(t.key) && !readable(t, names) && !(/(^|\.)(intro|html)$/.test(t.prop) && pg[name]?.[t.key]) ? null : /\.lesson\.t$/.test(t.prop) && v !== t.key ? { raw: `${v}${t.quote}, en:${t.quote}${t.key}` } : grammar(v); }; // the English title of a step is the name its progress is saved under
       if (kind === "js") return T.put(s, say);
       const L = T.htmlTexts(s).map(t => ({ ...t, v: say({ ...t, prop: "" }) })).filter(t => t.v).reverse(); for (const t of L) s = s.slice(0, t.from) + t.v + s.slice(t.from + t.key.length); return s;
     });

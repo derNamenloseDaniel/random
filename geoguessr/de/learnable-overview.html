@@ -7,9 +7,9 @@
 <title>Lernkarten für GeoGuessr</title>
 <meta name="description" content="Lern Vorwahlen, Straßenschilder, Highways und Bundesstaaten für GeoGuessr durch Klicken auf der Karte und sieh deinen Fortschritt.">
 <link rel="alternate" hreflang="en" href="../learnable-overview.html">
-<script src="../learn/lang.js?v=1"></script>
+<script src="../learn/lang.js?v=2"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/overview.css?v=4"><link rel="stylesheet" href="../learn/history.css?v=1">
+<link rel="stylesheet" href="../learn/theme.css?v=4"><link rel="stylesheet" href="../learn/overview.css?v=5"><link rel="stylesheet" href="../learn/history.css?v=1">
 </head>
 <body>
 <header class="top"><div>
@@ -18,17 +18,17 @@
     <input id="q" type="search" autocomplete="off" aria-label="Such einen Bundesstaat, eine Stadt, eine Vorwahl, ein Land oder ein Thema" placeholder="Suche: Texas, I-80, +84 236, Vorwahl Vietnam" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
     <ul id="hits" role="listbox" aria-label="Suchergebnisse" hidden></ul>
   </div>
+  <div id="views" role="group" aria-label="Ansicht"><button data-v="map" aria-pressed="true" title="Weltkarte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5.500 5-5.500 13 0 18M12 3c5.500 5 5.500 13 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Weltkarte</span></button><button data-v="list" aria-pressed="false" title="Liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg><span>Liste</span></button></div>
 </div></header>
-<main>
-  <section id="today" aria-label="Dein nächster Schritt"></section>
-  <section id="history" aria-label="Dein Verlauf" hidden></section>
+<section id="atlas" aria-label="Weltkarte"></section>
+<main hidden>
   <nav id="cats" aria-label="Kategorien" hidden></nav>
   <div id="sections"><noscript>Diese Seite braucht JavaScript.</noscript></div>
   <section id="refs"></section>
-  <footer class="small soft"><p>Der Fortschritt wird nur in diesem Browser gespeichert. <button class="link" id="reset">Meinen Fortschritt löschen</button></p></footer>
 </main>
-<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=7d88cc"></script>
-<script src="learn/parts.js?v=2d4bb1"></script><script src="learn/history.js?v=4f2dd1"></script>
-<script src="learn/overview.js?v=c51890"></script>
+<script src="learn/words.js?v=ddac99"></script><script src="learn/catalog.js?v=133942"></script>
+<script src="learn/parts.js?v=2d4bb1"></script><script src="learn/history.js?v=10a6ef"></script>
+<script src="../learn/atlas-data.js?v=1"></script><script src="learn/avatars.js?v=ab2e48"></script>
+<script src="learn/overview.js?v=70b66c"></script><script src="learn/atlas.js?v=06de6e"></script><script src="learn/profile.js?v=d0a5b4"></script>
 </body>
 </html>

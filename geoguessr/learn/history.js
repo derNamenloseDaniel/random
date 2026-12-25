@@ -74,7 +74,7 @@
   }
   /* everything. o: {stats:[[value, text]], maps:[{fit, shapes, name, star}], week:[numbers]} */
   function profileCard(o) {
-    const [cv, p] = sheet(); p.text("My map knowledge", 48, 94, 50, C.ink, {w:800}); p.text("Learnable maps for GeoGuessr", 48, 130, 23, C.soft); tiles(p, o.stats, 48, 166, W - 96);
+    const [cv, p] = sheet(); p.text("My map knowledge", 48, 94, 50, C.ink, {w:800}); p.text("Learnable maps for GeoGuessr", 48, 130, 23, C.soft); tiles(p, o.stats, 48, 166, W - 96); if (o.face) { p.g.save(); p.g.beginPath(); p.g.roundRect(W - 152, 38, 104, 104, 24); p.g.clip(); p.g.drawImage(o.face, W - 152, 38, 104, 104); p.g.restore(); }
     const l = o.maps.slice(0, 6), c = Math.max(4, l.length), q = (W - 96 - (c - 1) * 14) / c; l.forEach((m, i) => { const x = 48 + i * (q + 14); p.box(x, 296, q, 256, 16, C.card); p.map(m, x + 14, 310, q - 28, 158); if (m.star) p.star(x + q - 24, 322, 13, C.gold); p.text(m.name, x + q / 2, 500, 22, C.ink, {w:700, align:"center", max:q - 20}); p.text(m.sub, x + q / 2, 529, 17, C.soft, {align:"center", max:q - 20}); });
     foot(p); return cv;
   }

@@ -34,8 +34,9 @@ const _de = (() => {
 module.exports = { NOUNS, NAMES, words,
   scripts:{
     catalog:[["2-digit", "2-stellig"], ["3-digit", "3-stellig"]],
+    profile:[[`toLocaleDateString("en"`, `toLocaleDateString("de"`]],
     overview:[
-      [`toLocaleDateString("en"`, `toLocaleDateString("de"`], [`"written"`, `"geschrieben"`], [`"towns", e.row`, `"Orte", e.row`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
+      [`"written"`, `"geschrieben"`], [`"towns", e.row`, `"Orte", e.row`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[
       [`SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/"`, `SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/de/"`], [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],
@@ -75,5 +76,5 @@ module.exports = { NOUNS, NAMES, words,
     if (/^[NR]\d+ (north|south|east|west) of |^[NR]\d+ near /.test(v)) return v.replace(/(north|south|east|west) of/, (m, a) => ({ north:"nördlich", south:"südlich", east:"östlich", west:"westlich" })[a] + " von").replace(" near ", " bei ");
   },
   keep:(t, f) => f === "mentions" && t.key === "Official capital",
-  same:(k, f) => /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
+  same:(k, f) => /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
 };

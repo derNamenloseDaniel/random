@@ -55,7 +55,9 @@ for (const { f, t } of pages) {
 }
 if (!want.length) { // without a key: the overview has to know the same maps
   const box = { window: {} }; vm.createContext(box); vm.runInContext(read(path.join(L, "catalog.js")), box); const maps = box.window.LEARN_CATALOG.maps;
+  const atlas = { window: {} }; vm.createContext(atlas); vm.runInContext(read(path.join(L, "atlas-data.js")), atlas); // the world map of the overview
   for (const m of maps) {
+    if (m.key !== "world" && !atlas.window.LEARN_ATLAS.items[m.iso]) fail(m.key, "catalog: iso is no country of atlas-data.js");
     if (!fs.existsSync(path.join(G, m.page))) fail(m.key, "page missing: " + m.page); if (!m.quiz) continue; const p = cfgs[m.key]; if (!p) { fail(m.key, "no page with this key"); continue; }
     if (p.f !== m.page) fail(m.key, "catalog names another page"); if (p.C.id !== m.store) fail(m.key, "store differs from id"); if (p.C.country !== m.country) fail(m.key, "country differs");
     if (p.C.layers.map(l => l.id).join() !== m.modes.map(o => o.id).join()) fail(m.key, "modes differ from layers");
