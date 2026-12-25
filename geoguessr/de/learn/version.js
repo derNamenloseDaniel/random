@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.28", at:"2026-12-25T22:57+01:00", list:[["new", "Straßenlinien der Welt: weiß oder gelb in 102 Ländern, 22 besondere Linien, mit Lernmodus"], ["new", "Es fragt nur Länder aus Street View ab, alle anderen sind eine Option"]]},
     {v:"1.27", at:"2026-12-25T22:40+01:00", list:[["fixed", "Lernmodus: Bis zu 30 Gebiete werden auf einmal abgefragt"]]},
     {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["changed", "Lernmodus: Am Ende eines Kapitels steht, was als Nächstes kommt, und du kannst es gleich im Spiel anwenden"], ["fixed", "Lernmodus: „Zurück“ beendet zuerst die Übung"], ["fixed", "Grenzen zwischen den Nachbarländern auf allen Karten, China und Japan stehen in ihrer Mitte"]]},
     {v:"1.25", at:"2026-12-25T22:17+01:00", list:[["new", "Russland: Kaliningrad (40 und 401) hat jetzt eine Nummer auf der Karte und eine eigene Zeile im Lernmodus"], ["changed", "Karten lassen sich in jede Richtung weiter verschieben"], ["fixed", "Deutsche Karten: alle Nachbarländer haben deutsche Namen"]]},

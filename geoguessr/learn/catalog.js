@@ -8,6 +8,9 @@ window.LEARN_CATALOG = {
     {id:"road-signs", words:"road sign signs highway shield shields", title:"Road signs", what:"Tell the state from a highway sign",
       why:"State and provincial highways have their own signs. One of them by the road tells you the state right away.",
       steps:["Learn the states first if you do not know where they are.", "Look through the signs on the map.", "Practice one kind of sign at a time, then all of them."]},
+    {id:"road-lines", words:"road line lines marking markings paint center edge yellow white", title:"Road lines", what:"Tell the country from the lines on the road",
+      why:"The lines are in nearly every picture. Their color alone rules out half of the world.",
+      steps:["Learn where the line in the middle is yellow.", "Look at the edges next: yellow, dashed or none at all.", "Finish with the lines that only one country has."]},
     {id:"poles", words:"pole poles post posts utility electricity power", title:"Poles", what:"Tell the region from a utility pole",
       why:"Poles stand along almost every road, and power companies build them in their own way. Often one look up is enough.",
       steps:["Learn what to look at: the crossbar, the plate, the paint.", "Go through one kind at a time.", "Then all of them mixed. In the game check two or three poles."]},
@@ -24,7 +27,7 @@ window.LEARN_CATALOG = {
       steps:["Look at the map once.", "Play the quiz one region at a time.", "Finish with all of them."]}
   ],
   /* words of a category: what finds it in the search, next to the topics of its maps. A beginning is enough, a wrong letter is not. */
-  /* topic = name in "Related maps", store = prefix of the saved progress, modes = the levels of a map (lv = how hard: 1 beginner, 2 intermediate, 3 advanced, 4 pro, see QUIZ.md; same = asks the items of another level), first = the set a new learner starts with,
+  /* topic = name in "Related maps", store = prefix of the saved progress, modes = the levels of a map (lv = how hard: 1 beginner, 2 intermediate, 3 advanced, 4 pro, see QUIZ.md; same = asks the items of another level, quiet = its items are not found by the search, because another map has the same ones), first = the set a new learner starts with,
      colours = [hue, saturation] of each region in the small picture, the same as in the page. quiz = uses quiz.js, cc and trunk = for searching phone numbers */
   maps:[
     {key:"argentina-phone", cat:"phone-codes", topic:"Phone codes", country:"Argentina", iso:"AR", place:"South America", cc:"54", trunk:"0", page:"learnable-phone-codes-argentina.html", store:"arcodes",
@@ -71,6 +74,8 @@ window.LEARN_CATALOG = {
       colours:{house:[18, 74], road:[212, 70], pole:[276, 50], land:[134, 44], pair:[336, 62], north:[214, 34], west:[38, 46], middle:[12, 38], east:[326, 28], northeast:[158, 28], south:[272, 26], isles:[190, 28]}, note:"Roofs, rickshaws, bridges, poles and plants that only a few states have.", modes:[{id:"clue", lv:4, label:"Clues", first:"all"}]},
     {key:"world", quiz:true, cat:"regions", topic:"Countries, flags and capitals", country:"World", place:"World", page:"learnable-world.html", store:"world",
       colours:{africa:[36, 72], asia:[4, 60], europe:[214, 62], northam:[140, 42], southam:[94, 44], oceania:[276, 46]}, note:"197 countries by name, flag or place, their capitals and the side they drive on.", modes:[{id:"country", lv:2, label:"Countries", first:"all"}, {id:"capital", lv:3, label:"Capitals", first:"all"}, {id:"side", lv:1, label:"Driving side", first:"all", same:"country"}, {id:"view", lv:2, label:"Street View", first:"all", same:"country"}]},
+    {key:"world-lines", quiz:true, cat:"road-lines", topic:"Road lines", country:"World", place:"World", page:"learnable-road-lines-world.html", store:"wlines",
+      colours:{africa:[36, 72], asia:[4, 60], europe:[214, 62], northam:[140, 42], southam:[94, 44], oceania:[276, 46]}, note:"White or yellow in 102 countries, and 22 lines that only a few of them have.", modes:[{id:"mid", lv:2, label:"Color", first:"all", quiet:true}, {id:"special", lv:3, label:"Special", first:"all"}]},
     {key:"usa-states", quiz:true, cat:"regions", topic:"States, flags and capitals", country:"USA", iso:"US", place:"North America", page:"learnable-states-usa.html", store:"usstates",
       colours:{south:[2, 72], pacific:[200, 72], mountain:[28, 80], newengland:[322, 60], midatlantic:[256, 60], midwest:[150, 48], plains:[52, 72]}, note:"All 50 states by name, flag, outline or letters, and their capitals.", modes:[{id:"state", lv:2, label:"States", first:"all"}, {id:"capital", lv:3, label:"Capitals", first:"all"}]},
     {key:"canada-provinces", quiz:true, cat:"regions", topic:"Provinces", country:"Canada", iso:"CA", place:"North America", page:"learnable-provinces-canada.html", store:"caprov",

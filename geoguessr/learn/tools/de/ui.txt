@@ -1841,3 +1841,29 @@ Borders between the neighbors on all maps, China and Japan are written in their 
 = Grenzen zwischen den Nachbarländern auf allen Karten, China und Japan stehen in ihrer Mitte
 Teach me: up to 30 areas are asked in one go
 = Lernmodus: Bis zu 30 Gebiete werden auf einmal abgefragt
+road line lines marking markings paint center edge yellow white
+= straße straßenlinien linie linien markierung markierungen fahrbahn mitte rand mittellinie randlinie gelb weiß
+Road lines
+= Straßenlinien
+Tell the country from the lines on the road
+= Erkenn das Land an den Linien auf der Straße
+The lines are in nearly every picture. Their color alone rules out half of the world.
+= Die Linien sind auf fast jedem Bild. Schon ihre Farbe schließt die halbe Welt aus.
+Learn where the line in the middle is yellow.
+= Lern, wo die Linie in der Mitte gelb ist.
+Look at the edges next: yellow, dashed or none at all.
+= Schau dann auf den Rand: gelb, gestrichelt oder gar keine Linie.
+Finish with the lines that only one country has.
+= Zum Schluss die Linien, die nur ein Land hat.
+White or yellow in 102 countries, and 22 lines that only a few of them have.
+= Weiß oder gelb in 102 Ländern, dazu 22 Linien, die nur wenige haben.
+Color
+= Farbe
+Special
+= Besondere
+the world
+= die Welt
+Road lines of the world: white or yellow in 102 countries, 22 special lines, with Teach me
+= Straßenlinien der Welt: weiß oder gelb in 102 Ländern, 22 besondere Linien, mit Lernmodus
+It asks only countries in Street View, all others are an option
+= Es fragt nur Länder aus Street View ab, alle anderen sind eine Option

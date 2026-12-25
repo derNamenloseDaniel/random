@@ -176,3 +176,11 @@ Names to go by (big cities, states) are on at first. They never show in focus mo
 After a group was added or renamed: `node learn/tools/parts.js`, the overview needs the names.
 
 Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too.
+
+## Maps of the whole world
+
+- `learnable-world.html` is the main one. Others, such as the road lines, have `country:"World"` in `catalog.js` and stand below "World quiz" on the overview. The name of their page ends in `-world.html`, so the German names of the countries come from the section `world` of `data.txt`.
+- `sv:true` in `LEARN`: only countries in Street View at first, the whole world is an option (layer option `scope`). All others are gray, `tints[0]`. The index, and so the overview, counts only the countries in Street View.
+- `by`, `two`: a question with two or three answers beside the map. The arrow keys left, right and down answer. `picture:true`: the picture of a country (`img`) is shown in its panel.
+- Road lines: `python learn/tools/road_lines.py learn` after `world.py`. All facts and their sources are in that file, the drawings are made by it too. `none` is the text for a country without a clue.
+- Tests: `lines_test.js`, and `clue_test.js` for the special lines.

@@ -10,5 +10,5 @@ window.relatedHTML = key => {
   const own = C.maps.filter(m => m !== me && m.country === me.country).map(m => row(m, m.topic)), refs = C.references.filter(r => r.country === me.country).map(r => `<a href="${r.page}"><span>${r.title}</span><span class="small soft">→</span></a>`);
   const cat = C.categories.find(c => c.id === me.cat), same = C.maps.filter(m => m !== me && m.cat === me.cat && m.country !== me.country).map(m => row(m, m.cat === "regions" ? `${m.country}: ${m.topic}` : m.country));
   const part = (t, a) => a.length ? `<h4>${t}</h4>${a.join("")}` : "";
-  return own.length + refs.length + same.length ? `<details name="more" id="related"><summary>${own.length + refs.length ? `Mehr zu: ${me.country}` : "Verwandte Karten"}</summary><div class="rel">${part(me.country, [...own, ...refs])}${part(cat.title + " anderswo", same)}</div></details>` : "";
+  return own.length + refs.length + same.length ? `<details name="more" id="related"><summary>${own.length + refs.length ? `Mehr zu: ${me.country === "Welt" ? "die Welt" : me.country}` : "Verwandte Karten"}</summary><div class="rel">${part(me.country, [...own, ...refs])}${part(cat.title + " anderswo", same)}</div></details>` : "";
 };

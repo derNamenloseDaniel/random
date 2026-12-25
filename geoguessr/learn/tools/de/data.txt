@@ -2483,3 +2483,93 @@ Until 2019
 = Bis 2019
 Until 2022
 = Bis 2022
+
+## road-lines-world
+Two yellow lines
+= Zwei gelbe Linien
+One yellow line
+= Eine gelbe Linie
+Orange-yellow line
+= Orangegelbe Linie
+Yellow line beside white dashes
+= Gelbe Linie neben weißen Strichen
+White dashes between two yellow lines
+= Weiße Striche zwischen zwei gelben Linien
+All lines yellow
+= Alle Linien gelb
+Two white lines
+= Zwei weiße Linien
+Long dashes with reflectors
+= Lange Striche mit Reflektoren
+Dashes made of two shifted blocks
+= Striche aus zwei versetzten Blöcken
+Very short yellow dashes
+= Sehr kurze gelbe Striche
+Green line in the middle
+= Grüne Linie in der Mitte
+Three white lines
+= Drei weiße Linien
+Yellow lines at the edges
+= Gelbe Linien am Rand
+Yellow dashes at the edges
+= Gelbe Striche am Rand
+Long white dashes at the edges, no line in the middle
+= Lange weiße Striche am Rand, keine Linie in der Mitte
+Very long white dashes at the edges
+= Sehr lange weiße Striche am Rand
+Short white dashes at the edges
+= Kurze weiße Striche am Rand
+Small white squares at the edges
+= Kleine weiße Quadrate am Rand
+White lines at the edges only
+= Nur am Rand weiße Linien
+Red lines at the edges
+= Rote Linien am Rand
+White zigzag lines
+= Weiße Zickzacklinien
+Thick yellow bars across the road
+= Dicke gelbe Balken quer über die Straße
+The normal line in the middle here. White lines at the edges.
+= Hier die normale Linie in der Mitte. Weiße Linien am Rand.
+Solid or dashed. White lines at the edges.
+= Durchgezogen oder gestrichelt. Weiße Linien am Rand.
+The yellow has a clear touch of orange. On larger roads, small ones have no line in the middle.
+= Das Gelb geht deutlich ins Orange. Auf größeren Straßen, kleine haben keine Linie in der Mitte.
+One side may pass, the other may not.
+= Eine Seite darf überholen, die andere nicht.
+Three lines in the middle. In South America nobody else has them.
+= Drei Linien in der Mitte. In Südamerika hat sie sonst niemand.
+In the snowy south, in the mountains and in national parks. All other roads have only white lines.
+= Im verschneiten Süden, in den Bergen und in Nationalparks. Alle anderen Straßen haben nur weiße Linien.
+Very common here, rare in most other countries. White lines at the edges.
+= Hier sehr häufig, in den meisten anderen Ländern selten. Weiße Linien am Rand.
+Small reflectors sit in the gaps between the dashes.
+= In den Lücken zwischen den Strichen sitzen kleine Reflektoren.
+Not common, but found nowhere else.
+= Nicht häufig, aber nirgends sonst zu finden.
+Much shorter than dashes elsewhere. White and longer ones are found there, too.
+= Viel kürzer als Striche anderswo. Weiße und längere gibt es dort auch.
+Between two white lines. Not on every road, but found nowhere else.
+= Zwischen zwei weißen Linien. Nicht auf jeder Straße, aber nirgends sonst zu finden.
+Dashes between two solid lines, and yellow lines at the edges.
+= Striche zwischen zwei durchgezogenen Linien, dazu gelbe Linien am Rand.
+White in the middle. Found at the southern tip of Africa and in the Middle East.
+= In der Mitte weiß. An der Südspitze Afrikas und im Nahen Osten.
+White in the middle. Very common there.
+= In der Mitte weiß. Dort sehr häufig.
+Smaller roads. The dashes are clearly longer than those of the neighbors.
+= Kleinere Straßen. Die Striche sind deutlich länger als die der Nachbarländer.
+The longest ones in Europe, with wide gaps. White dashes in the middle.
+= Die längsten in Europa, mit großen Lücken. In der Mitte weiße Striche.
+Clearly shorter than a car. All lines are white.
+= Deutlich kürzer als ein Auto. Alle Linien sind weiß.
+Each piece is about as long as it is wide.
+= Jedes Stück ist etwa so lang wie breit.
+Nothing in the middle, on smaller roads.
+= In der Mitte nichts, auf kleineren Straßen.
+No stopping here. Mostly in cities.
+= Hier ist Halten verboten. Meist in Städten.
+In front of a crosswalk, mostly in cities.
+= Vor einem Zebrastreifen, meist in Städten.
+They tell drivers to slow down.
+= Sie sollen Autofahrer bremsen.

@@ -9,6 +9,9 @@ window.LEARN_CATALOG = {
     {id:"road-signs", words:"strassenschild strassenschilder schild schilder strasse strassen road sign signs highway shield", title:"Straßenschilder", what:"Den Bundesstaat an einem Straßenschild erkennen",
       why:"Die Straßen der Bundesstaaten und Provinzen haben eigene Schilder. Eines davon am Straßenrand verrät dir sofort, wo du bist.",
       steps:["Lern zuerst die Bundesstaaten, wenn du noch nicht weißt, wo sie liegen.", "Schau dir die Schilder auf der Karte an.", "Üb eine Art von Schild nach der anderen, dann alle."]},
+    {id:"road-lines", words:"straße straßenlinien linie linien markierung markierungen fahrbahn mitte rand mittellinie randlinie gelb weiß", title:"Straßenlinien", what:"Erkenn das Land an den Linien auf der Straße",
+      why:"Die Linien sind auf fast jedem Bild. Schon ihre Farbe schließt die halbe Welt aus.",
+      steps:["Lern, wo die Linie in der Mitte gelb ist.", "Schau dann auf den Rand: gelb, gestrichelt oder gar keine Linie.", "Zum Schluss die Linien, die nur ein Land hat."]},
     {id:"poles", words:"mast masten strommast strommasten strom pole poles", title:"Masten", what:"Die Region an einem Strommast erkennen",
       why:"Masten stehen an fast jeder Straße, und jeder Stromversorger baut sie auf seine Art. Oft reicht ein Blick nach oben.",
       steps:["Lern, worauf es ankommt: Querbalken, Schild, Farbe.", "Geh eine Art nach der anderen durch.", "Dann alle gemischt. Schau dir im Spiel zwei oder drei Masten an."]},
@@ -25,7 +28,7 @@ window.LEARN_CATALOG = {
       steps:["Schau dir die Karte einmal an.", "Spiel das Quiz Region für Region.", "Zum Schluss alle zusammen."]}
   ],
   /* words of a category: what finds it in the search, next to the topics of its maps. A beginning is enough, a wrong letter is not. */
-  /* topic = name in "Related maps", store = prefix of the saved progress, modes = the levels of a map (lv = how hard: 1 beginner, 2 intermediate, 3 advanced, 4 pro, see QUIZ.md; same = asks the items of another level), first = the set a new learner starts with,
+  /* topic = name in "Related maps", store = prefix of the saved progress, modes = the levels of a map (lv = how hard: 1 beginner, 2 intermediate, 3 advanced, 4 pro, see QUIZ.md; same = asks the items of another level, quiet = its items are not found by the search, because another map has the same ones), first = the set a new learner starts with,
      colours = [hue, saturation] of each region in the small picture, the same as in the page. quiz = uses quiz.js, cc and trunk = for searching phone numbers */
   maps:[
     {key:"argentina-phone", cat:"phone-codes", topic:"Vorwahlen", country:"Argentinien", iso:"AR", place:"Südamerika", cc:"54", trunk:"0", page:"learnable-phone-codes-argentina.html", store:"arcodes",
@@ -72,6 +75,8 @@ window.LEARN_CATALOG = {
       colours:{house:[18, 74], road:[212, 70], pole:[276, 50], land:[134, 44], pair:[336, 62], north:[214, 34], west:[38, 46], middle:[12, 38], east:[326, 28], northeast:[158, 28], south:[272, 26], isles:[190, 28]}, note:"Dächer, Rikschas, Brücken, Masten und Pflanzen, die es nur in wenigen Bundesstaaten gibt.", modes:[{id:"clue", lv:4, label:"Hinweise", first:"all"}]},
     {key:"world", quiz:true, cat:"regions", topic:"Länder, Flaggen und Hauptstädte", country:"Welt", place:"Welt", page:"learnable-world.html", store:"world",
       colours:{africa:[36, 72], asia:[4, 60], europe:[214, 62], northam:[140, 42], southam:[94, 44], oceania:[276, 46]}, note:"197 Länder nach Name, Flagge oder Lage, ihre Hauptstädte und die Straßenseite.", modes:[{id:"country", lv:2, label:"Länder", first:"all"}, {id:"capital", lv:3, label:"Hauptstädte", first:"all"}, {id:"side", lv:1, label:"Straßenseite", first:"all", same:"country"}, {id:"view", lv:2, label:"Street View", first:"all", same:"country"}]},
+    {key:"world-lines", quiz:true, cat:"road-lines", topic:"Straßenlinien", country:"Welt", place:"Welt", page:"learnable-road-lines-world.html", store:"wlines",
+      colours:{africa:[36, 72], asia:[4, 60], europe:[214, 62], northam:[140, 42], southam:[94, 44], oceania:[276, 46]}, note:"Weiß oder gelb in 102 Ländern, dazu 22 Linien, die nur wenige haben.", modes:[{id:"mid", lv:2, label:"Farbe", first:"all", quiet:true}, {id:"special", lv:3, label:"Besondere", first:"all"}]},
     {key:"usa-states", quiz:true, cat:"regions", topic:"Bundesstaaten, Flaggen und Hauptstädte", country:"USA", iso:"US", place:"Nordamerika", page:"learnable-states-usa.html", store:"usstates",
       colours:{south:[2, 72], pacific:[200, 72], mountain:[28, 80], newengland:[322, 60], midatlantic:[256, 60], midwest:[150, 48], plains:[52, 72]}, note:"Alle 50 Bundesstaaten nach Name, Flagge, Umriss oder Kürzel, und ihre Hauptstädte.", modes:[{id:"state", lv:2, label:"Bundesstaaten", first:"all"}, {id:"capital", lv:3, label:"Hauptstädte", first:"all"}]},
     {key:"canada-provinces", quiz:true, cat:"regions", topic:"Provinzen", country:"Kanada", iso:"CA", place:"Nordamerika", page:"learnable-provinces-canada.html", store:"caprov",

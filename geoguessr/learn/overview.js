@@ -84,7 +84,7 @@ $("#cats").addEventListener("change", e => { place = e.target.value; sections();
 
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
-const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.filter(o => !o.same).flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old]) => ({mode:o.id, k, old, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
+const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.filter(o => !o.same && !o.quiet).flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old]) => ({mode:o.id, k, old, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
 const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), iso:m.iso || x.k.slice(0, 2), r}); // iso: the country on the world map
 /* "phone", "cod", "phone vietnam", "vietnam phone": the maps of a category, of a country or continent in it. Every word has to be the beginning of a known one */
 const wordsOf = m => fold(`${CAT.categories.find(c => c.id === m.cat).words} ${m.topic}`).split(/\s+/).filter(w => w !== "and"), begins = (list, w, n) => w.length >= n && list.some(x => x.startsWith(w));

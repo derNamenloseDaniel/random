@@ -6383,3 +6383,175 @@ Patch notes
 = Versionshinweise
 ← All maps
 = ← Alle Karten
+
+## road-lines-world
+Learnable Road Lines
+= Lernkarte: Straßenlinien
+Learn which countries have white or yellow lines on the road, and which lines only one country has. For every country in GeoGuessr.
+= Lern, welche Länder weiße oder gelbe Linien auf der Straße haben und welche Linien nur ein Land hat. Für alle Länder in GeoGuessr.
+e.g. Norway or zigzag
+= z. B. Norwegen oder Zickzack
+Color
+= Farbe
+Nearly all white. Only Kenya and Rwanda are yellow, in Uganda both are common.
+= Fast alles weiß. Nur Kenia und Ruanda sind gelb, in Uganda ist beides üblich.
+Yellow in South Korea, Taiwan, Thailand, Cambodia and Lebanon. Both in Japan, Indonesia, the Philippines, Vietnam, India, Turkey, Qatar and the Emirates.
+= Gelb in Südkorea, Taiwan, Thailand, Kambodscha und dem Libanon. Beides in Japan, Indonesien, auf den Philippinen, in Vietnam, Indien, der Türkei, Katar und den Emiraten.
+White, except for Norway. In Finland both are common.
+= Weiß, außer in Norwegen. In Finnland ist beides üblich.
+All yellow.
+= Alles gelb.
+Yellow in the north, both in the south.
+= Im Norden gelb, im Süden beides.
+Australia is white. In New Zealand both are common.
+= Australien ist weiß. In Neuseeland ist beides üblich.
+White
+= Weiß
+Yellow
+= Gelb
+Both
+= Beides
+white and yellow, both are common
+= weiß und gelb, beides ist üblich
+Which color is the line in the middle of the road? The arrow keys work too.
+= Welche Farbe hat die Linie in der Mitte der Straße? Die Pfeiltasten gehen auch.
+In the middle
+= In der Mitte
+white or yellow
+= weiß oder gelb
+At the edges
+= Am Rand
+The line in the middle of the road
+= Die Linie in der Mitte der Straße
+Both are common
+= Beides üblich
+Not asked
+= Nicht abgefragt
+Special
+= Besondere
+line
+= Linie
+lines
+= Linien
+No special lines here.
+= Hier gibt es keine besonderen Linien.
+Color, number and shape of the lines between the lanes.
+= Farbe, Anzahl und Form der Linien zwischen den Fahrspuren.
+Yellow or white, solid or dashed. The length of the dashes counts.
+= Gelb oder weiß, durchgezogen oder gestrichelt. Die Länge der Striche zählt.
+Other lines
+= Andere Linien
+Painted by the road or across it.
+= Neben der Fahrbahn oder quer darüber.
+How to use the lines
+= So helfen dir die Linien
+Look at the middle of the road first. A yellow line rules out nearly all of Europe and most of Africa.
+= Schau zuerst auf die Mitte der Straße. Eine gelbe Linie schließt fast ganz Europa und den größten Teil Afrikas aus.
+Then look at the edges: yellow, dashed or missing lines often leave just a few countries.
+= Schau dann auf den Rand: Gelbe, gestrichelte oder fehlende Linien lassen oft nur wenige Länder übrig.
+Every country has exceptions, for example at road works, in cities or on old roads. Look at two or three places before you decide.
+= Jedes Land hat Ausnahmen, zum Beispiel an Baustellen, in Städten oder auf alten Straßen. Sieh dir zwei oder drei Stellen an, bevor du dich entscheidest.
+The quiz asks only for countries in Street View. You can switch to all countries in the quiz settings.
+= Das Quiz fragt nur Länder ab, die es in Street View gibt. In den Quiz-Einstellungen kannst du auf alle Länder umstellen.
+GeoHints: road lines
+= GeoHints: Straßenlinien
+Street View photos of the lines of every country.
+= Fotos der Linien aller Länder aus Street View.
+Geomastr: road lines
+= Geomastr: Straßenlinien
+A map with photos.
+= Eine Karte mit Fotos.
+Compared for every country:
+= Für jedes Land verglichen:
+"Colours of Centre Line"
+= „Colours of Centre Line“
+on Wikimedia Commons,
+= auf Wikimedia Commons,
+Geomastr
+=
+. Countries without Street View come from the first map alone. Where the sources disagree, a country is gray and not asked. The source is linked below every special line. All drawings are our own. Outlines:
+= . Länder ohne Street View stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Where the line is yellow
+= Wo die Linie gelb ist
+yellow lines
+= gelbe Linien
+Everywhere else in Street View it is white, or both are common.
+= Überall sonst in Street View ist sie weiß, oder beides ist üblich.
+North and Central America
+= Nord- und Mittelamerika
+All of them, without an exception.
+= Alle, ohne Ausnahme.
+Northern South America
+= Nördliches Südamerika
+From Colombia to Paraguay.
+= Von Kolumbien bis Paraguay.
+East and Southeast Asia
+= Ost- und Südostasien
+South Korea, Taiwan, Thailand and Cambodia.
+= Südkorea, Taiwan, Thailand und Kambodscha.
+Africa and the Middle East
+= Afrika und Naher Osten
+Only Kenya, Rwanda and Lebanon.
+= Nur Kenia, Ruanda und der Libanon.
+The only one in Europe. The yellow looks a bit orange.
+= Das einzige Land in Europa. Das Gelb wirkt etwas orange.
+Where both are common
+= Wo beides üblich ist
+both colors
+= beide Farben
+Here the color alone does not help. Yellow often means: no passing.
+= Hier hilft die Farbe allein nicht. Gelb heißt oft: Überholen verboten.
+Southern South America
+= Südliches Südamerika
+Chile, Argentina, Uruguay and Bolivia. In Chile a road has only one color.
+= Chile, Argentinien, Uruguay und Bolivien. In Chile hat eine Straße nur eine Farbe.
+Japan, the Philippines, Vietnam and Indonesia.
+= Japan, die Philippinen, Vietnam und Indonesien.
+Its neighbors are white.
+= Die Nachbarländer sind weiß.
+Turkey and the Gulf
+= Türkei und Golf
+Turkey, Qatar and the Emirates.
+= Die Türkei, Katar und die Emirate.
+Between white Tanzania and yellow Kenya.
+= Zwischen dem weißen Tansania und dem gelben Kenia.
+Yellow is slowly being replaced by white.
+= Gelb wird nach und nach durch Weiß ersetzt.
+White dashes, or two yellow lines.
+= Weiße Striche oder zwei gelbe Linien.
+Yellow at the edges
+= Gelb am Rand
+yellow edges
+= gelber Rand
+Yellow at the edges and white in the middle: southern Africa, a part of the Middle East, or Ireland.
+= Gelb am Rand und weiß in der Mitte: südliches Afrika, ein Teil des Nahen Ostens oder Irland.
+you can tell most countries by the color of their lines
+= du erkennst die meisten Länder an der Farbe ihrer Linien
+the number and the length of the lines are next
+= jetzt kommen Anzahl und Länge der Linien
+Lines of the Americas
+= Linien in Amerika
+Americas
+= Amerika
+Two yellow lines are normal in the USA and Brazil, one in Canada and Mexico.
+= Zwei gelbe Linien sind in den USA und Brasilien normal, eine in Kanada und Mexiko.
+Dashes at the edges
+= Striche am Rand
+dashed edges
+= Striche am Rand
+Compare the length of a dash with the gap behind it.
+= Vergleich die Länge eines Strichs mit der Lücke dahinter.
+The middle in Europe
+= Die Mitte in Europa
+The last ones
+= Die letzten
+other lines
+= andere Linien
+Start with \"Color\", one continent at a time.
+= Fang mit „Farbe“ an, einen Kontinent nach dem anderen.
+Then do \"Special\".
+= Mach dann „Besondere“.
+In the game, look at the middle first and at the edges second.
+= Schau im Spiel zuerst auf die Mitte und dann auf den Rand.

@@ -5,14 +5,14 @@
    value    values in the data that follow a rule
    same     strings of the scripts that look like a text but are none */
 const NOUNS = { // noun: gender, plural
-  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
+  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Linie:"f Linien", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
   Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte",
   Schild:"n Schilder", Abspannseil:"n Abspannseile", Mastspitze:"f Mastspitzen", Mast:"m Masten", Flagge:"f Flaggen", Kontinent:"m Kontinente", Teil:"m Teile", Ort:"m Orte", "Größte Stadt":"f größten Städte", Hauptort:"m Hauptorte", Form:"f Formen", Farbe:"f Farben", Sprache:"f Sprachen"
 };
 /* names in the texts that are written differently on the English pages. Together with data.txt: English name -> German name */
 const NAMES = {
   Tyrol:"Tirol", Carinthia:"Kärnten", Styria:"Steiermark", Vienna:"Wien", "Lower Austria":"Niederösterreich", "Upper Austria":"Oberösterreich", Bavaria:"Bayern", Hesse:"Hessen", Saxony:"Sachsen", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "North Rhine-Westphalia":"Nordrhein-Westfalen",
-  "Black Forest":"Schwarzwald", "Lake Constance":"Bodensee", "North Sea":"Nordsee", "Lake Lucerne":"Vierwaldstättersee", "Lake Zug":["Zugersee", "Zugersees"], Rhine:["Rhein", "Rheins"], Alps:"Alpen", Andes:"Anden", Patagonia:"Patagonien",
+  "Black Forest":"Schwarzwald", "Lake Constance":"Bodensee", "North Sea":"Nordsee", "Lake Lucerne":"Vierwaldstättersee", "Lake Zug":["Zugersee", "Zugersees"], Emirates:["Emirate", "Emiraten"], Rhine:["Rhein", "Rheins"], Alps:"Alpen", Andes:"Anden", Patagonia:"Patagonien",
   Atlantic:"Atlantik", "Atlantic provinces":"Atlantikprovinzen", Pacific:["Pazifik", "Pazifikseite"], "Pacific coast":"Pazifikküste", Caribbean:"Karibik", Gulf:["Golf", "Golfs"], "Gulf coast":"Golfküste", "Gulf of Mexico":["Golf von Mexiko", "Golfs von Mexiko"], "Indian Ocean":["Indischen Ozean", "Indischer Ozean"], "Caspian Sea":["Kaspischen Meer", "Kaspisches Meer"],
   "Isthmus of Tehuantepec":"Isthmus von Tehuantepec", "Baja California peninsula":"Halbinsel Baja California", US:["USA", "US"], Chinese:["chinesischen", "chinesische"], Cambodian:"Kambodscha", "Hạ Long Bay":"Hạ-Long-Bucht", "Mekong Delta":["Mekongdelta", "Mekongdeltas"], "Red River Delta":"Delta des Roten Flusses", "Red River delta":"Delta des Roten Flusses", "Central Highlands":"Zentrales Hochland",
   "Kruger Park":["Kruger-Park", "Kruger-Parks"], "Kruger park":["Kruger-Park", "Kruger-Parks"], Drakensberg:["Drakensberge", "Drakensbergen"], "Cape provinces":"Kap-Provinzen", "West Coast":["West-Coast-Straße", "Westküste"], "East Coast":"Ostküste", "Blyde River Canyon":"Blyde-River-Schlucht",
@@ -49,7 +49,8 @@ module.exports = { NOUNS, NAMES, words,
     round:[["</b>time</div>", "</b>Zeit</div>"]],
     towns:[[`Cape Town`, `Kapstadt`]],
     related:[["m.topic.toLowerCase()", "m.topic"], [`n + " learned "`, `n + " gelernt "`], [`cat.title + " elsewhere"`, `cat.title + " anderswo"`]],
-    quiz:[
+    teach:[[`" , wo es das gibt"`, `", wo es das gibt"`]],
+    quiz:[[`" , wo es das gibt"`, `", wo es das gibt"`],
       [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [`L.thing || "sign"`, `L.thing || "Schild"`], [`C.stateWord || "state"`, `C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")`], [`Cap(C.layers[0].unit[0]) + " map"`, `Cap(C.layers[0].unit[0]) + "karte"`], [`Cap(C.layers[0].clues[0]) + " map"`, `Cap(C.layers[0].clues[0]) + "karte"`], [`["1st", "2nd", "3rd"][n - 1] + " digit"`, `n + ". Ziffer"`],
       ["Quiz<i> me</i>", "Quiz"], ['["Von", v.from]', '["From", v.from]'], ['["Über", ', '["Via", '], ['["Nach", v.to]', '["To", v.to]'], // the names of the rows are ids, see mentions.js
       ["<td>${esc(a)}</td><td>${b.h ?", "<td>${esc(_de.label(a))}</td><td>${b.h ?"], ["`${name}: ${part}`", "`${_de.label(name)}: ${part}`"]

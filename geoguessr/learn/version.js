@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.28", at:"2026-12-25T22:57+01:00", list:[["new", "Road lines of the world: white or yellow in 102 countries, 22 special lines, with Teach me"], ["new", "It asks only countries in Street View, all others are an option"]]},
     {v:"1.27", at:"2026-12-25T22:40+01:00", list:[["fixed", "Teach me: up to 30 areas are asked in one go"]]},
     {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["changed", "Teach me: the end of a chapter shows what comes next and leads to the game"], ["fixed", "Teach me: Back during an exercise ends the exercise first"], ["fixed", "Borders between the neighbors on all maps, China and Japan are written in their middle"]]},
     {v:"1.25", at:"2026-12-25T22:17+01:00", list:[["new", "Russia: Kaliningrad (40 and 401) now has a label and its own row in Teach me"], ["changed", "Maps can be moved further to every side"], ["fixed", "German maps: all neighbors have German names"]]},
