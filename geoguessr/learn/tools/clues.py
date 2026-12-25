@@ -166,6 +166,14 @@ def thumb(im, w, h):  # the middle of a photo
     s = max(w / im.width, h / im.height); im = im.resize((max(w, round(im.width * s)), max(h, round(im.height * s))), Image.LANCZOS); x, y = (im.width - w) // 2, (im.height - h) // 2; return im.crop((x, y, x + w, y + h))
 
 
+def caveat(s, on, shapes, deg):
+    """exceptions of a clue: open from the start if they can cost the player a lot. A neighbor is less bad than a place far away.
+    level: some (a real chance of being wrong), rare, extreme (single cases). deg: units of the map per degree"""
+    if not s.get("but"): return {}
+    away = max([min(shapes[a].distance(shapes[o]) for o in on) * 111 / deg for a in s.get("at") or []] or [999])  # km between the regions
+    return dict(but=s["but"], **({"open": 1} if s["level"] == "some" and away > 100 or s["level"] == "rare" and away > 500 else {}))
+
+
 def build(key, table, pairs, areas, base, fit):
     """areas: dicts for quizlib with skip=1. Collects the photos, makes the small pictures and writes all files"""
     rows = [[c.strip() for c in l.split("|")] for l in table.strip().splitlines()]; ph = f"{LEARN}/img/{key}/photo"; th = f"{LEARN}/img/{key}/thumb"
@@ -185,6 +193,7 @@ def build(key, table, pairs, areas, base, fit):
             if a: photos[c] = a
     small = {}
     assert len(known) == len(areas) and len(ids) == len(rows) and not known & ids, known & ids  # areas and clues share one list
+    SRCS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clue_sources.json"), encoding="utf-8"))["ID" if key == "indonesia-clues" else "IN"]; shapes = {a["key"]: a["geom"] for a in areas}; deg = 40 if key == "indonesia-clues" else 24
     for c, g, n, on, also, hint in rows:
         on, also = on.split(), also.split(); assert set(on + also) <= known, (c, set(on + also) - known); assert len(hint) <= 110 and not set(on) & set(also), c
         if c in first: thumb(first[c], 144, 108).save(f"{th}/{c}.jpg", quality=76, optimize=True); small[c] = f"img/{key}/thumb/{c}.jpg"
@@ -192,7 +201,7 @@ def build(key, table, pairs, areas, base, fit):
         elif c in own:
             small[c] = f"img/{key}/draw/{c}.svg"; open(f"{dr}/{c}.svg", "w", encoding="utf-8", newline="\n").write(svg(own[c]()))
         else: none.append(c); continue
-        items.append(dict(key=c, g=g, n=n, on=on, img=small[c], hint=hint, **({"also": also} if also else {})))
+        items.append(dict(key=c, g=g, n=n, on=on, img=small[c], hint=hint, src=[SRCS[c]["by"], SRCS[c]["u"]], **({"also": also} if also else {}), **caveat(SRCS[c], on, shapes, deg)))
     name = {i["key"]: i["n"] for i in items}
     for s in pairs.split("|"):
         a, b, on = s.split()

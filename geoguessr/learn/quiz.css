@@ -117,6 +117,7 @@ summary::after{content:"";flex:none;width:7px;height:7px;margin:5px 4px 0;border
 .pic{display:grid;place-items:center;border-radius:11px;padding:14px 8px;margin:10px 0} .pic img{height:170px} .pic.many{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px} .pic.many .shot img{max-height:170px;max-width:100%;width:auto} .pic.many img{height:auto;max-height:120px;width:100%;max-width:150px}
 .x{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:22px;line-height:1} .x:hover{background:var(--bg);color:var(--ink)}
 table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;vertical-align:baseline} #info td:first-child{width:108px;color:var(--soft);font-size:13.5px;padding-right:10px} #info td+td{font-weight:600}
+.src{margin:12px 0 0;font-size:13px;color:var(--soft)} .but p{margin:6px 0 0}
 .hook{border-radius:9px;background:var(--bg);padding:9px 12px} aside .hook{margin:10px 0} #drill{width:100%;margin:12px 0 2px}
 label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 

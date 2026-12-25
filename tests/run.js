@@ -5,7 +5,7 @@ const { spawn } = require("child_process"), fs = require("fs"), os = require("os
 const SUITES = { // name: file, extra argument
   lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"],
   lessons_1: ["lessons_test.js", "districts-germany,states-germany,states-usa,states-mexico,states-brazil,provinces-vietnam,cantons-switzerland,states-austria,provinces-canada"],
-  lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa,phone-codes-vietnam-old"],
+  lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,highways-norway,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa,phone-codes-russia,phone-codes-vietnam-old"],
   lessons_3: ["lessons_test.js", "pole-plates-japan,poles-indonesia,poles-india,languages-india"],
   lessons_4: ["lessons_test.js", "provinces-indonesia,kabupaten-indonesia,provinces-philippines,clues-indonesia,clues-india,world"],
   clues: ["clue_test.js", "learnable-clues-indonesia.html", "learnable-clues-india.html"], write: ["write_test.js"], // clue maps; flags, written answers and several capitals
@@ -18,8 +18,8 @@ const SUITES = { // name: file, extra argument
   german_flag: ["lang_test.js", "flag"], german_1: ["lang_test.js", "overview,states,cantons,canada,districts"], german_2: ["lang_test.js", "phone,world"], german_3: ["lang_test.js", "clues,pole,languages"], german_4: ["lang_test.js", "highway,provinces-i,provinces-p,provinces-v,kabupaten"], // the pages in another language
   quiz_usa: ["quiz_test.js", "learnable-states-usa.html", "learnable-highway-signs-usa.html"], quiz_usa_roads: ["quiz_test.js", "learnable-highways-usa.html"],
   quiz_america: ["quiz_test.js", "learnable-provinces-canada.html", "learnable-highway-signs-canada.html", "learnable-states-mexico.html", "learnable-states-brazil.html", "learnable-provinces-vietnam.html"],
-  quiz_phone_1: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html"], quiz_phone_2: ["quiz_test.js", "learnable-phone-codes-south-africa.html", "learnable-phone-codes-vietnam-old.html"],
-  quiz_roads: ["quiz_test.js", "learnable-highways-south-africa.html"],
+  quiz_phone_1: ["quiz_test.js", "learnable-phone-codes-mexico.html", "learnable-phone-codes-brazil.html"], quiz_phone_2: ["quiz_test.js", "learnable-phone-codes-south-africa.html", "learnable-phone-codes-russia.html", "learnable-phone-codes-vietnam-old.html"],
+  quiz_roads: ["quiz_test.js", "learnable-highways-south-africa.html"], quiz_roads_no: ["quiz_test.js", "learnable-highways-norway.html"],
   quiz_asia: ["quiz_test.js", "learnable-pole-plates-japan.html", "learnable-poles-indonesia.html", "learnable-poles-india.html", "learnable-languages-india.html"],
   quiz_indonesia: ["quiz_test.js", "learnable-provinces-indonesia.html", "learnable-kabupaten-indonesia.html"], quiz_philippines: ["quiz_test.js", "learnable-provinces-philippines.html"], quiz_world: ["quiz_test.js", "learnable-world.html"],
   quiz_europe: ["quiz_test.js", "learnable-states-germany.html", "learnable-districts-germany.html", "learnable-states-austria.html", "learnable-cantons-switzerland.html"],

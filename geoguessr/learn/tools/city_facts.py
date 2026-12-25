@@ -10,7 +10,7 @@ from shapely.strtree import STRtree
 sys.stdout.reconfigure(encoding="utf-8")
 TOWNS, GN, WD, OUT = sys.argv[1:5]
 T = json.load(open(TOWNS, encoding="utf-8")); HERE = os.path.dirname(os.path.abspath(__file__))
-ISO = {"Argentina": "AR", "Brazil": "BR", "Mexico": "MX", "South Africa": "ZA", "Vietnam": "VN", "USA": "US", "Canada": "CA", "Germany": "DE", "Austria": "AT", "Switzerland": "CH", "Indonesia": "ID", "Philippines": "PH", "India": "IN", "Japan": "JP", "World": "*"}
+ISO = {"Argentina": "AR", "Brazil": "BR", "Mexico": "MX", "South Africa": "ZA", "Vietnam": "VN", "USA": "US", "Canada": "CA", "Germany": "DE", "Austria": "AT", "Switzerland": "CH", "Indonesia": "ID", "Philippines": "PH", "India": "IN", "Japan": "JP", "Russia": "RU", "Norway": "NO", "World": "*"}
 fold = lambda s: re.sub(r"[^a-z0-9]", "", "".join(c for c in unicodedata.normalize("NFD", s.lower().replace("đ", "d").replace("ß", "ss").replace("ø", "o")) if not unicodedata.combining(c)))
 short = lambda s: re.sub(r", [a-z]{2}$|^(kota|kabupaten|city of|thanh pho|ciudad de|stadt)\s+|\s+(city|kota)$", "", s.lower())
 
@@ -50,7 +50,7 @@ Mahikeng|North West|Nordwest
 Mbombela|Mpumalanga|Mpumalanga
 Polokwane|Limpopo|Limpopo"""}
 NATION = {"AR": ("Buenos Aires", "Argentina", "Argentinien"), "BR": ("Brasília", "Brazil", "Brasilien"), "MX": ("Mexico City", "Mexico", "Mexiko"), "VN": ("Hà Nội", "Vietnam", "Vietnam"), "US": ("Washington", "the USA", "USA"), "CA": ("Ottawa", "Canada", "Kanada"),
-          "DE": ("Berlin", "Germany", "Deutschland"), "AT": ("Wien", "Austria", "Österreich"), "CH": ("Bern", "Switzerland", "Schweiz"), "ID": ("Jakarta", "Indonesia", "Indonesien"), "PH": ("Manila", "the Philippines", "Philippinen"), "IN": ("New Delhi", "India", "Indien"), "JP": ("Tokyo", "Japan", "Japan")}
+          "DE": ("Berlin", "Germany", "Deutschland"), "AT": ("Wien", "Austria", "Österreich"), "CH": ("Bern", "Switzerland", "Schweiz"), "ID": ("Jakarta", "Indonesia", "Indonesien"), "PH": ("Manila", "the Philippines", "Philippinen"), "IN": ("New Delhi", "India", "Indien"), "JP": ("Tokyo", "Japan", "Japan"), "RU": ("Moscow", "Russia", "Russland"), "NO": ("Oslo", "Norway", "Norwegen")}
 
 # GeoNames
 gn = collections.defaultdict(list)

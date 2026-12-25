@@ -1,0 +1,3584 @@
+# German names of the Russian towns. Written by tools/russia_names.py
+
+## phone-codes-russia
+
+Abagaytuy
+= Abagaitui
+Abatskoye
+= Abatskoje
+Abaza
+= Abasa
+Achinsk
+= Atschinsk
+Achkhoy-Martan
+= Atschchoi-Martan
+Adamovka
+= Adamowka
+Aginskoye
+= Aginskoje
+Agirish
+= Agirisch
+Agryz
+= Agrys
+Ak-Dovurak
+= Ak-Dowurak
+Akhtubinsk
+= Achtubinsk
+Akhty
+= Achty
+Aksarka
+= Axarka
+Aksha
+= Akscha
+Aksubayevo
+= Axubajewo
+Aktash
+= Aktasch
+Akyar
+= Akjar
+Alapayevsk
+= Alapajewsk
+Aleksandro-Nevsky
+= Alexandro-Newski
+Aleksandrov
+= Alexandrow
+Aleksandrov Gay
+= Alexandrow Gai
+Aleksandrovka
+= Alexandrowka
+Aleksandrovsk-Sakhalinsky
+= Alexandrowsk-Sachalinski
+Aleksandrovskoye
+= Alexandrowskoje
+Aleksandrovsky Zavod
+= Alexandrowski Sawod
+Alekseyevka
+= Alexejewka
+Alekseyevskaya
+= Alexejewskaja
+Alekseyevskoye
+= Alexejewskoje
+Aleksin
+= Alexin
+Alexeyevka
+= Alexejewka
+Aleysk
+= Aleisk
+Algatuy
+= Algatui
+Alikovo
+= Alikowo
+Almazny
+= Almasny
+Almenevo
+= Almenewo
+Almetyevsk
+= Almetjewsk
+Alnashi
+= Alnaschi
+Alzamay
+= Alsamai
+Amazar
+= Amasar
+Amurzet
+= Amurset
+Antropovo
+= Antropowo
+Anzhero-Sudzhensk
+= Anschero-Sudschensk
+Apastovo
+= Apastowo
+Apsheronsk
+= Apscheronsk
+Aramashevo
+= Aramaschewo
+Arbazh
+= Arbasch
+Ardatov
+= Ardatow
+Argayash
+= Argajasch
+Arkhangelsk
+= Archangelsk
+Arkhangelskoye
+= Archangelskoje
+Arkhara
+= Archara
+Arkhipo-Osipovka
+= Archipo-Ossipowka
+Arkhyz
+= Archys
+Armavir
+= Armawir
+Armizonskoye
+= Armisonskoje
+Aromashevo
+= Aromaschewo
+Arsenyev
+= Arsenjew
+Arsenyevo
+= Arsenjewo
+Artezian
+= Artesian
+Artyom
+= Artjom
+Artyomovsky
+= Artjomowski
+Arzamas
+= Arsamas
+Arzgir
+= Arsgir
+Asha
+= Ascha
+Asino
+= Assino
+Askarovo
+= Askarowo
+Askiz
+= Askis
+Astrakhan
+= Astrachan
+Atagay
+= Atagai
+Atlasovo
+= Atlassowo
+Atyuryevo
+= Atjurjewo
+Ayan
+= Ajan
+Aykhal
+= Aichal
+Azanka
+= Asanka
+Aznakayevo
+= Asnakajewo
+Azovo
+= Asowo
+Babayevo
+= Babajewo
+Babushkin
+= Babuschkin
+Bagrationovsk
+= Bagrationowsk
+Bakchar
+= Baktschar
+Balakhta
+= Balachta
+Balakovo
+= Balakowo
+Balasheyka
+= Balascheika
+Balashikha
+= Balaschicha
+Balashov
+= Balaschow
+Baley
+= Balei
+Balezino
+= Balesino
+Balgazyn
+= Balgasyn
+Baltasi
+= Baltassi
+Baltiysk
+= Baltiisk
+Balykcha
+= Balyktscha
+Barabash
+= Barabasch
+Barguzin
+= Bargusin
+Baryatino
+= Barjatino
+Barysh
+= Barysch
+Bashmakovo
+= Baschmakowo
+Batagay
+= Batagai
+Batagay-Alyta
+= Batagai-Alyta
+Bataysk
+= Bataisk
+Batetsky
+= Batezki
+Batyrevo
+= Batyrewo
+Bay-Khaak
+= Bai-Chaak
+Bayan-Kol
+= Bajan-Kol
+Bayanday
+= Bajandai
+Bayangol
+= Bajangol
+Bayevo
+= Bajewo
+Baykalovo
+= Baikalowo
+Baykalsk
+= Baikalsk
+Baykit
+= Baikit
+Baymak
+= Baimak
+Bayunovskiye Klyuchi
+= Bajunowskije Kljutschi
+Bazarny Karabulak
+= Basarny Karabulak
+Bazarny Syzgan
+= Basarny Sysgan
+Bazarnyye Mataki
+= Basarnyje Mataki
+Bazoy
+= Basoi
+Belaya Gora
+= Belaja Gora
+Belaya Kalitva
+= Belaja Kalitwa
+Belaya Kholunitsa
+= Belaja Choluniza
+Belebey
+= Belebei
+Belinsky
+= Belinski
+Belogorsky
+= Belogorski
+Belogorye
+= Belogorje
+Belokurikha
+= Belokuricha
+Beloretsk
+= Belorezk
+Belovo
+= Belowo
+Beloyarsky
+= Belojarski
+Belozerskoye
+= Beloserskoje
+Belozyorsk
+= Belosjorsk
+Belushya Guba
+= Beluschja Guba
+Bely Yar
+= Bely Jar
+Belyashi
+= Beljaschi
+Belyayevka
+= Beljajewka
+Belyov
+= Beljow
+Berdigestyakh
+= Berdigestjach
+Berdyuzhye
+= Berdjuschje
+Berezniki
+= Beresniki
+Bereznyaki
+= Beresnjaki
+Beringovsky
+= Beringowski
+Bernovo
+= Bernowo
+Beryoznik
+= Berjosnik
+Beryozovka
+= Berjosowka
+Beryozovo
+= Berjosowo
+Beryozovsky
+= Berjosowski
+Beryozovsky Ryadok
+= Berjosowski Rjadok
+Beryozovy
+= Berjosowy
+Beshpagir
+= Beschpagir
+Besskorbnaya
+= Besskorbnaja
+Betlitsa
+= Betliza
+Beya
+= Beja
+Bezhetsk
+= Beschezk
+Bezopasnoye
+= Besopasnoje
+Bichura
+= Bitschura
+Bilyarsk
+= Biljarsk
+Birobidzhan
+= Birobidschan
+Biryulka
+= Birjulka
+Bisert
+= Bissert
+Biyka
+= Biika
+Biysk
+= Biisk
+Bizhbulyak
+= Bischbuljak
+Blagoveshchenka
+= Blagoweschtschenka
+Blagoveshchensk
+= Blagoweschtschensk
+Blagoyevo
+= Blagojewo
+Bobrov
+= Bobrow
+Bodaybo
+= Bodaibo
+Bogatyye Saby
+= Bogatyje Saby
+Bogoroditsk
+= Bogorodizk
+Bogorodskoye
+= Bogorodskoje
+Boguchany
+= Bogutschany
+Boguchar
+= Bogutschar
+Bokhan
+= Bochan
+Bokovskaya
+= Bokowskaja
+Bolkhov
+= Bolchow
+Bologoye
+= Bologoje
+Bolotnoye
+= Bolotnoje
+Bolshakovo
+= Bolschakowo
+Bolshaya Atnya
+= Bolschaja Atnja
+Bolshaya Chernigovka
+= Bolschaja Tschernigowka
+Bolshaya Glushitsa
+= Bolschaja Gluschiza
+Bolshaya Martynovka
+= Bolschaja Martynowka
+Bolshaya Murta
+= Bolschaja Murta
+Bolshaya Rechka
+= Bolschaja Retschka
+Bolshaya Ryazan
+= Bolschaja Rjasan
+Bolshaya Sosnova
+= Bolschaja Sosnowa
+Bolsheorlovsky
+= Bolscheorlowski
+Bolsherechye
+= Bolscheretschje
+Bolsheustikinskoye
+= Bolscheustjikinskoje
+Bolshiye Berezniki
+= Bolschije Beresniki
+Bolshiye Kaybitsy
+= Bolschije Kaibizy
+Bolshiye Uki
+= Bolschije Uki
+Bolshoy Tsaryn
+= Bolschoi Zaryn
+Bolshoy Uluy
+= Bolschoi Ului
+Bolshoye Boldino
+= Bolschoje Boldino
+Bolshoye Goloustnoye
+= Bolschoje Goloustnoje
+Bolshoye Murashkino
+= Bolschoje Muraschkino
+Bolshoye Selo
+= Bolschoje Selo
+Bolshoye Sorokino
+= Bolschoje Sorokino
+Borisoglebsk
+= Borissoglebsk
+Borisovka
+= Borissowka
+Borogontsy
+= Borogonzy
+Borovichi
+= Borowitschi
+Borovoy
+= Borowoi
+Borskoye
+= Borskoje
+Borzoy
+= Borsoi
+Borzya
+= Borsja
+Boshnyakovo
+= Boschnjakowo
+Breytovo
+= Breitowo
+Bryansk
+= Brjansk
+Budagovo
+= Budagowo
+Budyonnovsk
+= Budjonnowsk
+Buguldeyka
+= Buguldeika
+Bukachacha
+= Bukatschatscha
+Bulgunnyakhtakh
+= Bulgunnjachtach
+Burayevo
+= Burajewo
+Buren-Khem
+= Buren-Chem
+Burkhala
+= Burchala
+Burkhun
+= Burchun
+Buturlinovka
+= Buturlinowka
+Buy
+= Bui
+Buynaksk
+= Buinaxk
+Buzdyak
+= Busdjak
+Buzuluk
+= Busuluk
+Bykovo
+= Bykowo
+Chaa-Khol
+= Tschaa-Chol
+Chadan
+= Tschadan
+Chagda
+= Tschagda
+Chagoda
+= Tschagoda
+Chany
+= Tschany
+Chapayevsk
+= Tschapajewsk
+Chaplygin
+= Tschaplygin
+Charyshskoye
+= Tscharyschskoje
+Chastoozerye
+= Tschastooserje
+Chastyye
+= Tschastyje
+Chaykovsky
+= Tschaikowski
+Cheboksary
+= Tscheboksary
+Chegdomyn
+= Tschegdomyn
+Chekhov
+= Tschechow
+Chekmagush
+= Tschekmagusch
+Chelbasskaya
+= Tschelbasskaja
+Chelyabinsk
+= Tscheljabinsk
+Cherdakly
+= Tscherdakly
+Cherdyn
+= Tscherdyn
+Cheremkhovo
+= Tscheremchowo
+Cheremshan
+= Tscheremschan
+Cherepanovo
+= Tscherepanowo
+Cherepovets
+= Tscherepowez
+Cherga
+= Tscherga
+Cherkasskoye
+= Tscherkasskoje
+Cherkessk
+= Tscherkessk
+Cherlak
+= Tscherlak
+Chermoz
+= Tschermos
+Chern
+= Tschern
+Chernigovka
+= Tschernigowka
+Chernogolovka
+= Tschernogolowka
+Chernoyerkovskaya
+= Tschernojerkowskaja
+Chernushka
+= Tschernuschka
+Chernyakhovsk
+= Tschernjachowsk
+Chernyshevsk
+= Tschernyschewsk
+Chernyshevsky
+= Tschernyschewski
+Chernyshkovsky
+= Tschernyschkowski
+Chersky
+= Tscherski
+Chertkovo
+= Tschertkowo
+Cheryomukhovo
+= Tscherjomuchowo
+Cheryomushki
+= Tscherjomuschki
+Chesma
+= Tschesma
+Chikcha
+= Tschiktscha
+Chikoy
+= Tschikoi
+Chishmy
+= Tschischmy
+Chistogorsky
+= Tschistogorski
+Chistoozyornoye
+= Tschistoosjornoje
+Chistopol
+= Tschistopol
+Chistoye
+= Tschistoje
+Chita
+= Tschita
+Chkalovsk
+= Tschkalowsk
+Chkalovskoye
+= Tschkalowskoje
+Chokurdakh
+= Tschokurdach
+Choya
+= Tschoja
+Chuchkovo
+= Tschutschkowo
+Chudovo
+= Tschudowo
+Chuguyevka
+= Tschugujewka
+Chukhloma
+= Tschuchloma
+Chulman
+= Tschulman
+Chulym
+= Tschulym
+Chumikan
+= Tschumikan
+Chunoyar
+= Tschunojar
+Chunsky
+= Tschunski
+Chupa
+= Tschupa
+Churapcha
+= Tschuraptscha
+Churovichi
+= Tschurowitschi
+Chyornaya Kholunitsa
+= Tschornaja Choluniza
+Dalnerechensk
+= Dalneretschensk
+Danilov
+= Danilow
+Danilovka
+= Danilowka
+Dankov
+= Dankow
+Darovskoy
+= Darowskoi
+Dauriya
+= Daurija
+Davlekanovo
+= Dawlekanowo
+Dedovichi
+= Dedowitschi
+Degtyarsk
+= Degtjarsk
+Demidov
+= Demidow
+Demyanovo
+= Demjanowo
+Demyansk
+= Demjansk
+Deputatsky
+= Deputatski
+Dergachi
+= Dergatschi
+Desyatova
+= Dessjatowa
+Dikson
+= Dixon
+Dimitrovgrad
+= Dimitrowgrad
+Divnogorsk
+= Diwnogorsk
+Divnomorskoye
+= Diwnomorskoje
+Divnoye
+= Diwnoje
+Dmitriyev
+= Dmitrijew
+Dmitrov
+= Dmitrow
+Dmitrovsky Pogost
+= Dmitrowski Pogost
+Dobroye
+= Dobroje
+Dobryanka
+= Dobrjanka
+Dolzhanskaya
+= Dolschanskaja
+Dombarovsky
+= Dombarowski
+Domodedovo
+= Domodedowo
+Donskoye
+= Donskoje
+Dovolnoye
+= Dowolnoje
+Dubovka
+= Dubowka
+Dubovskoye
+= Dubowskoje
+Dubovy Umyot
+= Dubowy Umjot
+Dubyonki
+= Dubenki
+Duvan
+= Duwan
+Dyatkovo
+= Djatkowo
+Dyurtyuli
+= Djurtjuli
+Dzerzhinsk
+= Dserschinsk
+Dzerzhinskoye
+= Dserschinskoje
+Dzhalil
+= Dschalil
+Dzhayrakh
+= Dschairach
+Dzhebariki-Khaya
+= Dschebariki-Chaja
+Dzhida
+= Dschida
+Ekimchan
+= Ekimtschan
+Erzin
+= Ersin
+Essoyla
+= Essoila
+Evensk
+= Ewensk
+Falyonki
+= Faljonki
+Fatezh
+= Fatesch
+Fedorovsky
+= Fedorowski
+Fershampenuaz
+= Ferschampenuas
+Firovo
+= Firowo
+Frolishchi
+= Frolischtschi
+Frolovo
+= Frolowo
+Furmanov
+= Furmanow
+Fyodorovka
+= Fjodorowka
+Gadzhiyevo
+= Gadschijewo
+Galiakberovo
+= Galiakberowo
+Galich
+= Galitsch
+Gashey
+= Gaschei
+Gatchina
+= Gattschina
+Gavrilov Posad
+= Gawrilow Possad
+Gavrilov-Yam
+= Gawrilow-Jam
+Gay
+= Gai
+Gayny
+= Gainy
+Gazimursky Zavod
+= Gasimurski Sawod
+Gdov
+= Gdow
+Georgiyevsk
+= Georgijewsk
+Georgiyevskoye
+= Georgijewskoje
+Girvas
+= Girwas
+Glazov
+= Glasow
+Glazunovka
+= Glasunowka
+Glubokoye
+= Glubokoje
+Glyadyanskoye
+= Gljadjanskoje
+Gofitskoye
+= Gofizkoje
+Golyshmanovo
+= Golyschmanowo
+Gorkovskoye
+= Gorkowskoje
+Gorno-Altaysk
+= Gorno-Altaisk
+Gorno-Chuysky
+= Gorno-Tschuiski
+Gornopravdinsk
+= Gornoprawdinsk
+Gornozavodsk
+= Gornosawodsk
+Gorny Balykley
+= Gorny Balyklei
+Gornyak
+= Gornjak
+Gornyi
+= Gorny
+Gorodishche
+= Gorodischtsche
+Gorodoviki
+= Gorodowiki
+Gorokhovets
+= Gorochowez
+Gorshechnoye
+= Gorschetschnoje
+Goryachy Klyuch
+= Gorjatschi Kljutsch
+Gostilitsy
+= Gostilizy
+Grachovka
+= Gratschowka
+Grakhovo
+= Grachowo
+Grecheskoye
+= Gretscheskoje
+Gremyachinsk
+= Gremjatschinsk
+Grivenskaya
+= Griwenskaja
+Grozny
+= Grosny
+Gryazi
+= Grjasi
+Gryazovets
+= Grjasowez
+Gubakha
+= Gubacha
+Gubkinsky
+= Gubkinski
+Gukovo
+= Gukowo
+Guney
+= Gunei
+Gurskoye
+= Gurskoje
+Guryevsk
+= Gurjewsk
+Gus-Khrustalny
+= Gus-Chrustalny
+Gusinoozyorsk
+= Gussinoosjorsk
+Gvardeysk
+= Gwardeisk
+Idrinskoye
+= Idrinskoje
+Idritsa
+= Idriza
+Ikey
+= Ikei
+Ikovka
+= Ikowka
+Ikryanoye
+= Ikrjanoje
+Ileza
+= Ilesa
+Ilinka
+= Iljinka
+Ilinsko-Podomskoye
+= Iljinsko-Podomskoje
+Ilinskoye-Khovanskoye
+= Iljinskoje-Chowanskoje
+Ilinsky
+= Iljinski
+Ilovlya
+= Ilowlja
+Ilsky
+= Ilski
+Imeni Babushkina
+= Imeni Babuschkina
+Imeni Poliny Osipenko
+= Imeni Poliny Ossipenko
+Inya
+= Inja
+Inzhavino
+= Inschawino
+Iogach
+= Iogatsch
+Ipatovo
+= Ipatowo
+Irbeyskoye
+= Irbeiskoje
+Isakly
+= Issakly
+Isetskoye
+= Issetskoje
+Ishim
+= Ischim
+Isilkul
+= Issilkul
+Isyangulovo
+= Issjangulowo
+Itatsky
+= Itatski
+Ivangorod
+= Iwangorod
+Ivanovka
+= Iwanowka
+Ivanovo
+= Iwanowo
+Ivanteyevka
+= Iwantejewka
+Ivdel
+= Iwdel
+Izberbash
+= Isberbasch
+Izhevsk
+= Ischewsk
+Izhevskoye
+= Ischewskoje
+Izhma
+= Ischma
+Izmalkovo
+= Ismalkowo
+Izobilny
+= Isobilny
+Kachkanar
+= Katschkanar
+Kachug
+= Katschug
+Kadaya
+= Kadaja
+Kaduy
+= Kadui
+Kalach
+= Kalatsch
+Kalach-na-Donu
+= Kalatsch-na-Donu
+Kalachinsk
+= Kalatschinsk
+Kalanguy
+= Kalangui
+Kalevala
+= Kalewala
+Kalinovskaya
+= Kalinowskaja
+Kaltay
+= Kaltai
+Kamen-Rybolov
+= Kamen-Rybolow
+Kamennomostsky
+= Kamennomostski
+Kamensk-Shakhtinsky
+= Kamensk-Schachtinski
+Kamensk-Uralsky
+= Kamensk-Uralski
+Kamenskoye
+= Kamenskoje
+Kaminsky
+= Kaminski
+Kamskiye Polyany
+= Kamskije Poljany
+Kamyshin
+= Kamyschin
+Kamyshlov
+= Kamyschlow
+Kanash
+= Kanasch
+Kandalaksha
+= Kandalakscha
+Kanevskaya
+= Kanewskaja
+Kantemirovka
+= Kantemirowka
+Karabash
+= Karabasch
+Karachev
+= Karatschew
+Karagay
+= Karagai
+Karasuk
+= Karassuk
+Karatuzskoye
+= Karatusskoje
+Kardymovo
+= Kardymowo
+Kargapolye
+= Kargapolje
+Kargasok
+= Kargassok
+Karymskoye
+= Karymskoje
+Kashary
+= Kaschary
+Kashin
+= Kaschin
+Kashirskoye
+= Kaschirskoje
+Kasimov
+= Kassimow
+Kaspiysk
+= Kaspiisk
+Kastornoye
+= Kastornoje
+Kasumkent
+= Kassumkent
+Kataysk
+= Kataisk
+Kavalerovo
+= Kawalerowo
+Kayasula
+= Kajassula
+Kayyerkan
+= Kaierkan
+Kazachinskoye
+= Kasatschinskoje
+Kazan
+= Kasan
+Kazanskaya
+= Kasanskaja
+Kazanskoye
+= Kasanskoje
+Kedrovy
+= Kedrowy
+Kemerovo
+= Kemerowo
+Kemlya
+= Kemlja
+Kerchevsky
+= Kertschewski
+Kesova Gora
+= Kessowa Gora
+Ketchenery
+= Kettschenery
+Kez
+= Kes
+Khabarovsk
+= Chabarowsk
+Khabary
+= Chabary
+Khamamatyurt
+= Chamamatjurt
+Khandagayty
+= Chandagaity
+Khandyga
+= Chandyga
+Khani
+= Chani
+Khanty-Mansiysk
+= Chanty-Mansiisk
+Kharabali
+= Charabali
+Kharitonovo
+= Charitonowo
+Kharovsk
+= Charowsk
+Kharp
+= Charp
+Khasavyurt
+= Chassawjurt
+Khatanga
+= Chatanga
+Khiitola
+= Chiitola
+Khilok
+= Chilok
+Khimki
+= Chimki
+Khislavichi
+= Chislawitschi
+Khokholsky
+= Chocholski
+Kholm
+= Cholm
+Kholm-Zhirkovsky
+= Cholm-Schirkowski
+Kholmogory
+= Cholmogory
+Kholmsk
+= Cholmsk
+Khonkholoy
+= Choncholoi
+Khonuu
+= Chonuu
+Khor
+= Chor
+Khoreyver
+= Choreiwer
+Khorinsk
+= Chorinsk
+Khorintsy
+= Chorinzy
+Khorol
+= Chorol
+Khotynets
+= Chotynez
+Khovu-Aksy
+= Chowu-Axy
+Khristoforovo
+= Christoforowo
+Khryashchevka
+= Chrjaschtschewka
+Khudoyelanskoye
+= Chudojelanskoje
+Khulimsunt
+= Chulimsunt
+Khunzakh
+= Chunsach
+Khuzhir
+= Chuschir
+Khvalovo
+= Chwalowo
+Khvalynsk
+= Chwalynsk
+Khvastovichi
+= Chwastowitschi
+Khvorostyanka
+= Chworostjanka
+Khvoynaya
+= Chwoinaja
+Kichera
+= Kitschera
+Kichmengsky Gorodok
+= Kitschmengski Gorodok
+Kilmez
+= Kilmes
+Kineshma
+= Kineschma
+Kingisepp
+= Kingissepp
+Kirgiz-Miyaki
+= Kirgis-Mijaki
+Kirillov
+= Kirillow
+Kirishi
+= Kirischi
+Kirov
+= Kirow
+Kirovsk
+= Kirowsk
+Kirovsky
+= Kirowski
+Kirsanov
+= Kirsanow
+Kirya
+= Kirja
+Kirzhach
+= Kirschatsch
+Kislovodsk
+= Kislowodsk
+Kizel
+= Kisel
+Kizema
+= Kisema
+Kizhinga
+= Kischinga
+Kizlyar
+= Kisljar
+Kizner
+= Kisner
+Kletnya
+= Kletnja
+Kletskaya
+= Klezkaja
+Klichka
+= Klitschka
+Klintsy
+= Klinzy
+Klyavlino
+= Kljawlino
+Klyuchevsky
+= Kljutschewski
+Klyuchi
+= Kljutschi
+Koashva
+= Koaschwa
+Kochenyovo
+= Kotschenjowo
+Kochki
+= Kotschki
+Kokuy
+= Kokui
+Kolchugino
+= Koltschugino
+Kolenovo
+= Kolenowo
+Kologriv
+= Kologriw
+Kolosovka
+= Kolossowka
+Kolpashevo
+= Kolpaschewo
+Kolyshley
+= Kolyschlei
+Kolyvan
+= Kolywan
+Kommunistichesky
+= Kommunistitscheski
+Komsomolsk-on-Amur
+= Komsomolsk am Amur
+Komsomolsky
+= Komsomolski
+Konakovo
+= Konakowo
+Konchanskoye-Suvorovskoye
+= Kontschanskoje-Suworowskoje
+Kondinskoye
+= Kondinskoje
+Kondratyevo
+= Kondratjewo
+Kondrovo
+= Kondrowo
+Konosha
+= Konoscha
+Konstantinovka
+= Konstantinowka
+Konyovo
+= Konjowo
+Kopeysk
+= Kopeisk
+Kopyyovo
+= Kopjowo
+Korenovsk
+= Korenowsk
+Korfovsky
+= Korfowski
+Kormilovka
+= Kormilowka
+Korobitsyno
+= Korobizyno
+Korocha
+= Korotscha
+Korolyov
+= Koroljow
+Korsakov
+= Korsakow
+Korsakovo
+= Korsakowo
+Koryazhma
+= Korjaschma
+Kosa
+= Kossa
+Kosh-Agach
+= Kosch-Agatsch
+Koshki
+= Koschki
+Kosikha
+= Kossicha
+Kostomuksha
+= Kostomukscha
+Kotelnich
+= Kotelnitsch
+Kotelnikovo
+= Kotelnikowo
+Kotovo
+= Kotowo
+Kovdor
+= Kowdor
+Kovernino
+= Kowernino
+Kovrov
+= Kowrow
+Kovylkino
+= Kowylkino
+Koyelga
+= Kojelga
+Koygorodok
+= Koigorodok
+Kozelsk
+= Koselsk
+Kozhevnikovo
+= Koschewnikowo
+Kozinka
+= Kosinka
+Kozmodemyansk
+= Kosmodemjansk
+Kozulka
+= Kosulka
+Kozyrevsk
+= Kosyrewsk
+Krapivinsky
+= Krapiwinski
+Krapivna
+= Krapiwna
+Krasavino
+= Krassawino
+Krasnaya Glinka
+= Krasnaja Glinka
+Krasnaya Gora
+= Krasnaja Gora
+Krasnaya Gorbatka
+= Krasnaja Gorbatka
+Krasnaya Gorka
+= Krasnaja Gorka
+Krasnaya Polyana
+= Krasnaja Poljana
+Krasnoarmeysk
+= Krasnoarmeisk
+Krasnoarmeyskoye
+= Krasnoarmeiskoje
+Krasnobrodsky
+= Krasnobrodski
+Krasnogorskoye
+= Krasnogorskoje
+Krasnogorsky
+= Krasnogorski
+Krasnogvardeyskoye
+= Krasnogwardeiskoje
+Krasnogvardeysky
+= Krasnogwardeiski
+Krasnokholm
+= Krasnocholm
+Krasnokholmsky
+= Krasnocholmski
+Krasnoshchekovo
+= Krasnoschtschokowo
+Krasnoturinsk
+= Krasnoturjinsk
+Krasnousolsky
+= Krasnoussolski
+Krasnovishersk
+= Krasnowischersk
+Krasnoyarsk
+= Krasnojarsk
+Krasnoye
+= Krasnoje
+Krasnoye-na-Volge
+= Krasnoje-na-Wolge
+Krasnoznamensk
+= Krasnosnamensk
+Krasnozyorskoye
+= Krasnosjorskoje
+Krasny Chikoy
+= Krasny Tschikoi
+Krasny Kholm
+= Krasny Cholm
+Krasny Luch
+= Krasny Lutsch
+Krasny Yar
+= Krasny Jar
+Krasnye Baki
+= Krasnyje Baki
+Kresttsy
+= Krestzy
+Krivosheino
+= Kriwoscheino
+Krutaya Gorka
+= Krutaja Gorka
+Kshensky
+= Kschenski
+Kudinovo
+= Kudinowo
+Kukoboy
+= Kukoboi
+Kuloy
+= Kuloi
+Kultayevo
+= Kultajewo
+Kuminsky
+= Kuminski
+Kumylzhenskaya
+= Kumylschenskaja
+Kumyony
+= Kumjony
+Kunashak
+= Kunaschak
+Kunya
+= Kunja
+Kurchatov
+= Kurtschatow
+Kurmanayevka
+= Kurmanajewka
+Kurort-Darasun
+= Kurort-Darassun
+Kursavka
+= Kursawka
+Kurskaya
+= Kurskaja
+Kurtamysh
+= Kurtamysch
+Kurya
+= Kurja
+Kushchyovskaya
+= Kuschtschowskaja
+Kushnaryonkovo
+= Kuschnarjonkowo
+Kushva
+= Kuschwa
+Kutopyugan
+= Kutopjugan
+Kuvshinovo
+= Kuwschinowo
+Kuybyshev
+= Kuibyschew
+Kuybyshevsky Zaton
+= Kuibyschewski Saton
+Kuyeda
+= Kujeda
+Kuytun
+= Kuitun
+Kuznechikha
+= Kusnetschicha
+Kuznetsk
+= Kusnezk
+Kuzovatovo
+= Kusowatowo
+Kvarkeno
+= Kwarkeno
+Kvartsitny
+= Kwarzitny
+Kvashninskoye
+= Kwaschninskoje
+Kvitok
+= Kwitok
+Kyakhta
+= Kjachta
+Kyshtovka
+= Kyschtowka
+Kysyl-Syr
+= Kyssyl-Syr
+Kytmanovo
+= Kytmanowo
+Kyzyl
+= Kysyl
+Kyzyl-Khaya
+= Kysyl-Chaja
+LMS
+= Lms
+Laborovaya
+= Laborowaja
+Laishevo
+= Laischewo
+Lakhdenpokhya
+= Lachdenpochja
+Lazarev
+= Lasarew
+Lazo
+= Laso
+Lebedyan
+= Lebedjan
+Lebyazhye
+= Lebjaschje
+Ledmozero
+= Ledmosero
+Leningradskaya
+= Leningradskaja
+Leningradsky
+= Leningradski
+Leninsk-Kuznetsky
+= Leninsk-Kusnezki
+Leninskoye
+= Leninskoje
+Lermontovka
+= Lermontowka
+Leshukonskoye
+= Leschukonskoje
+Lesnoy
+= Lesnoi
+Lesnoye
+= Lesnoje
+Lesosibirsk
+= Lessossibirsk
+Lesozavodsk
+= Lessosawodsk
+Letnyaya Stavka
+= Letnjaja Stawka
+Levashi
+= Lewaschi
+Lgovsky
+= Lgowski
+Likhoslavl
+= Lichoslawl
+Linyovo
+= Linjowo
+Lipetsk
+= Lipezk
+Lipovtsy
+= Lipowzy
+Litovko
+= Litowko
+Livenka
+= Liwenka
+Livny
+= Liwny
+Lodeynoye Pole
+= Lodeinoje Pole
+Loknya
+= Loknja
+Lokosovo
+= Lokossowo
+Lotoshino
+= Lotoschino
+Loukhi
+= Louchi
+Lovozero
+= Lowosero
+Lubyany
+= Lubjany
+Luchegorsk
+= Lutschegorsk
+Lugovsky
+= Lugowski
+Lukoyanov
+= Lukojanow
+Luza
+= Lusa
+Lyantor
+= Ljantor
+Lykoshino
+= Lykoschino
+Lyskovo
+= Lyskowo
+Lysva
+= Lyswa
+Lyuban
+= Ljuban
+Lyubertsy
+= Ljuberzy
+Lyubim
+= Ljubim
+Lyubinsky
+= Ljubinski
+Lyubytino
+= Ljubytino
+Lyudinovo
+= Ljudinowo
+Madzhalis
+= Madschalis
+Magdagachi
+= Magdagatschi
+Makarov
+= Makarow
+Makaryev
+= Makarjew
+Makhachkala
+= Machatschkala
+Maksatikha
+= Maxaticha
+Makushino
+= Makuschino
+Malaya Serdoba
+= Malaja Serdoba
+Malaya Vishera
+= Malaja Wischera
+Malmyzh
+= Malmysch
+Maloyaz
+= Malojas
+Mamadysh
+= Mamadysch
+Mamontovo
+= Mamontowo
+Manturovo
+= Manturowo
+Manzurka
+= Mansurka
+Manzya
+= Mansja
+Mariinsky Posad
+= Mariinski Possad
+Mariyets
+= Marijez
+Markovo
+= Markowo
+Marks
+= Marx
+Maryovo
+= Marjowo
+Maslyanino
+= Masljanino
+Matveyev Kurgan
+= Matwejew Kurgan
+Maykop
+= Maikop
+Mayna
+= Maina
+Maysky
+= Maiski
+Mayya
+= Maija
+Medvezhyegorsk
+= Medweschjegorsk
+Mekhelta
+= Mechelta
+Meleuz
+= Meleus
+Melnikovo
+= Melnikowo
+Mendeleyevsk
+= Mendelejewsk
+Menzelinsk
+= Menselinsk
+Mesyagutovo
+= Messjagutowo
+Mezen
+= Mesen
+Mezgor'e
+= Meschgorje
+Mezhdurechensk
+= Meschduretschensk
+Mezhdurechensky
+= Meschduretschenski
+Miasskoye
+= Miasskoje
+Michurinsk
+= Mitschurinsk
+Mikhaylov
+= Michailow
+Mikhaylovka
+= Michailowka
+Mikhaylovsk
+= Michailowsk
+Mikhaylovskoye
+= Michailowskoje
+Mikhnyovo
+= Michnjowo
+Milkovo
+= Milkowo
+Millerovo
+= Millerowo
+Miloslavskoye
+= Miloslawskoje
+Milyutinskaya
+= Miljutinskaja
+Mirnaya
+= Mirnaja
+Mishelevka
+= Mischelewka
+Mishkino
+= Mischkino
+Mnogovershinny
+= Mnogowerschinny
+Mogocha
+= Mogotscha
+Mogoytuy
+= Mogoitui
+Mogzon
+= Mogson
+Mokrousovo
+= Mokroussowo
+Mokshan
+= Mokschan
+Molchanovo
+= Moltschanowo
+Molokovo
+= Molokowo
+Monastyrshchina
+= Monastyrschtschina
+Monchegorsk
+= Montschegorsk
+Morgaushi
+= Morgauschi
+Morozovsk
+= Morosowsk
+Morozovy-Borki
+= Morosowy-Borki
+Morshansk
+= Morschansk
+Mosalsk
+= Mossalsk
+Moscow
+= Moskau
+Moshenskoye
+= Moschenskoje
+Moshkovo
+= Moschkowo
+Moskalyonki
+= Moskaljonki
+Mozhaysk
+= Moschaisk
+Mozhga
+= Moschga
+Mrakovo
+= Mrakowo
+Mshinskaya
+= Mschinskaja
+Mtsensk
+= Mzensk
+Mugur-Aksy
+= Mugur-Axy
+Mukhanovo
+= Muchanowo
+Mukhen
+= Muchen
+Mukhorshibir
+= Muchorschibir
+Mukhtolovo
+= Muchtolowo
+Mundybash
+= Mundybasch
+Murashi
+= Muraschi
+Muravlenko
+= Murawlenko
+Murmashi
+= Murmaschi
+Muromtsevo
+= Muromzewo
+Muslyumovo
+= Musljumowo
+Muyezersky
+= Mujeserski
+Muzhi
+= Muschi
+Muzhichye
+= Muschitschje
+Myaksa
+= Mjaxa
+Myaundzha
+= Mjaundscha
+Myshkin
+= Myschkin
+Mytishchi
+= Mytischtschi
+Naberezhnye Chelny
+= Nabereschnyje Tschelny
+Nakhodka
+= Nachodka
+Nalchik
+= Naltschik
+Namtsy
+= Namzy
+Narimanov
+= Narimanow
+Naryan-Mar
+= Narjan-Mar
+Navlya
+= Nawlja
+Nazarovo
+= Nasarowo
+Nazran
+= Nasran
+Nazyvayevsk
+= Nasywajewsk
+Nebolchi
+= Neboltschi
+Nefteyugansk
+= Neftejugansk
+Nekhayevskaya
+= Nechajewskaja
+Nekrasovskoye
+= Nekrassowskoje
+Nelidovo
+= Nelidowo
+Nerchinsk
+= Nertschinsk
+Nerchinsky Zavod
+= Nertschinski Sawod
+Nerekhta
+= Nerechta
+Neryungri
+= Nerjungri
+Nesterov
+= Nesterow
+Nevel
+= Newel
+Nevelsk
+= Newelsk
+Neverkino
+= Newerkino
+Nevinnomyssk
+= Newinnomyssk
+Nevyansk
+= Newjansk
+Neya
+= Neja
+Neyvo-Shaytansky
+= Neiwo-Schaitanski
+Nezhdaninskoe
+= Neschdaninskoje
+Nezhino
+= Neschino
+Nikolayev
+= Nikolajew
+Nikolayevka
+= Nikolajewka
+Nikolayevsk-on-Amure
+= Nikolajewsk-na-Amure
+Nikolayevskaya
+= Nikolajewskaja
+Nikolskoye
+= Nikolskoje
+Nikolskoye-na-Cheremshane
+= Nikolskoje-na-Tscheremschane
+Nizhneivkino
+= Nischneiwkino
+Nizhnekamsk
+= Nischnekamsk
+Nizhnesortymsky
+= Nischnessortymski
+Nizhneudinsk
+= Nischneudinsk
+Nizhnevartovsk
+= Nischnewartowsk
+Nizhneyansk
+= Nischnejansk
+Nizhniye Sergi
+= Nischnije Sergi
+Nizhny Chir
+= Nischni Tschir
+Nizhny Ingash
+= Nischni Ingasch
+Nizhny Kislyay
+= Nischni Kisljai
+Nizhny Kuranakh
+= Nischni Kuranach
+Nizhny Lomov
+= Nischni Lomow
+Nizhny Novgorod
+= Nischni Nowgorod
+Nizhny Odes
+= Nischni Odes
+Nizhny Tagil
+= Nischni Tagil
+Nizhny Tsasuchey
+= Nischni Zassutschei
+Nizhnyaya Irga
+= Nischnjaja Irga
+Nizhnyaya Omka
+= Nischnjaja Omka
+Nizhnyaya Poyma
+= Nischnjaja Poima
+Nizhnyaya Tavda
+= Nischnjaja Tawda
+Nizhnyaya Tura
+= Nischnjaja Tura
+Novaya Bryan
+= Nowaja Brjan
+Novaya Chara
+= Nowaja Tschara
+Novaya Igirma
+= Nowaja Igirma
+Novaya Lyalya
+= Nowaja Ljalja
+Novaya Zaimka
+= Nowaja Saimka
+Novichikha
+= Nowitschicha
+Novikovo
+= Nowikowo
+Novoagansk
+= Nowoagansk
+Novoaleksandrovsk
+= Nowoalexandrowsk
+Novoanninsky
+= Nowoanninski
+Novobelokatay
+= Nowobelokatai
+Novobirilyussy
+= Nowobiriljussy
+Novobiryusinsky
+= Nowobirjussinski
+Novobureysky
+= Nowobureiski
+Novocheboksarsk
+= Nowotscheboksarsk
+Novocherkassk
+= Nowotscherkassk
+Novoderevyankovskaya
+= Nowoderewjankowskaja
+Novodvinsk
+= Nowodwinsk
+Novokhopyorsk
+= Nowochopjorsk
+Novokiyevsky Uval
+= Nowokijewski Uwal
+Novokizhinginsk
+= Nowokischinginsk
+Novokruchininsky
+= Nowokrutschininski
+Novokuybyshevsk
+= Nowokuibyschewsk
+Novokuznetsk
+= Nowokusnezk
+Novomalorossiyskaya
+= Nowomalorossiiskaja
+Novomichurinsk
+= Nowomitschurinsk
+Novomoskovsk
+= Nowomoskowsk
+Novomyshastovskaya
+= Nowomyschastowskaja
+Novonikolayevsky
+= Nowonikolajewski
+Novoorsk
+= Nowoorsk
+Novopokrovka
+= Nowopokrowka
+Novopokrovskaya
+= Nowopokrowskaja
+Novorossiysk
+= Noworossiisk
+Novorzhev
+= Noworschew
+Novoselitskoye
+= Nowosselizkoje
+Novosergiyevka
+= Nowossergijewka
+Novoshakhtinsk
+= Nowoschachtinsk
+Novosheshminsk
+= Nowoscheschminsk
+Novosibirsk
+= Nowosibirsk
+Novosmolinsky
+= Nowosmolinski
+Novosokolniki
+= Nowossokolniki
+Novospasskoye
+= Nowospasskoje
+Novosyolovo
+= Nowossjolowo
+Novouralsk
+= Nowouralsk
+Novoutkinsk
+= Nowoutkinsk
+Novouzensk
+= Nowousensk
+Novovoronezh
+= Nowoworonesch
+Novoyegoryevskoye
+= Nowojegorjewskoje
+Novozybkov
+= Nowosybkow
+Novy Chirkey
+= Nowy Tschirkei
+Novy Nekouz
+= Nowy Nekous
+Novy Oskol
+= Nowy Oskol
+Novy Rogachik
+= Nowy Rogatschik
+Novy Toryal
+= Nowy Torjal
+Novy Uoyan
+= Nowy Uojan
+Novy Urengoy
+= Nowy Urengoi
+Novy Urgal
+= Nowy Urgal
+Novy Vasyugan
+= Nowy Wassjugan
+Novyye Burasy
+= Nowyje Burassy
+Novyye Zori
+= Nowyje Sori
+Noyabrsk
+= Nojabrsk
+Nyagan
+= Njagan
+Nyandoma
+= Njandoma
+Nyazepetrovsk
+= Njasepetrowsk
+Nytva
+= Nytwa
+Nyuksenitsa
+= Njuxeniza
+Nyurba
+= Njurba
+Obluchye
+= Oblutschje
+Oboyan
+= Obojan
+Obsharovka
+= Obscharowka
+Odesskoye
+= Odesskoje
+Odintsovo
+= Odinzowo
+Okha
+= Ocha
+Okhansk
+= Ochansk
+Okhotsk
+= Ochotsk
+Okino-Klyuchi
+= Okino-Kljutschi
+Okoneshnikovo
+= Okoneschnikowo
+Oksovsky
+= Oxowski
+Oktyabrskoye
+= Oktjabrskoje
+Oktyabrsky
+= Oktjabrski
+Okulovka
+= Okulowka
+Olenyok
+= Olenjok
+Olginskaya
+= Olginskaja
+Olkhovka
+= Olchowka
+Olonets
+= Olonez
+Olyokminsk
+= Oljokminsk
+Omsukchan
+= Omsuktschan
+Omutinskoye
+= Omutinskoje
+Onguday
+= Ongudai
+Onokhoy
+= Onochoi
+Opochka
+= Opotschka
+Ordynskoye
+= Ordynskoje
+Ordzhonikidze
+= Ordschonikidse
+Orekhovo
+= Orechowo
+Orekhovo-Zuyevo
+= Orechowo-Sujewo
+Orlov
+= Orlow
+Orlovsky
+= Orlowski
+Orshanka
+= Orschanka
+Oryol
+= Orjol
+Osa
+= Ossa
+Ostashkov
+= Ostaschkow
+Ostrogozhsk
+= Ostrogoschsk
+Ostrov
+= Ostrow
+Ostrovnoy
+= Ostrownoi
+Ostrovskoye
+= Ostrowskoje
+Otradnaya
+= Otradnaja
+Otrado-Kubanskoye
+= Otrado-Kubanskoje
+Ovgort
+= Owgort
+Ovsyanka
+= Owsjanka
+Oymyakon
+= Oimjakon
+Oyyok
+= Ojok
+Ozernovsky
+= Osernowski
+Ozersk
+= Osjorsk
+Ozyorny
+= Osjorny
+Ozyorsk
+= Osjorsk
+Ozyory
+= Osjory
+Palekh
+= Palech
+Pallasovka
+= Pallassowka
+Pamyat Parizhskoy Kommuny
+= Pamjat Parischskoi Kommuny
+Pankrushikha
+= Pankruschicha
+Parfenyevo
+= Parfenjewo
+Parizh
+= Parisch
+Partizansk
+= Partisansk
+Partizanskoye
+= Partisanskoje
+Pasha
+= Pascha
+Pavda
+= Pawda
+Pavino
+= Pawino
+Pavlogradka
+= Pawlogradka
+Pavlovka
+= Pawlowka
+Pavlovo
+= Pawlowo
+Pavlovsk
+= Pawlowsk
+Pavlovskaya
+= Pawlowskaja
+Pavlovsky
+= Pawlowski
+Pechenga
+= Petschenga
+Pechora
+= Petschora
+Pechory
+= Petschory
+Peleduy
+= Peledui
+Penza
+= Pensa
+Perelyub
+= Pereljub
+Peremyshl
+= Peremyschl
+Pereslavl-Zalessky
+= Pereslawl-Salesski
+Perevolotsky
+= Perewolozki
+Perevoz
+= Perewos
+Persianovka
+= Persianowka
+Pervomaysk
+= Perwomaisk
+Pervomaysky
+= Perwomaiski
+Pervouralsk
+= Perwouralsk
+Peschanokopskoye
+= Pestschanokopskoje
+Peskovka
+= Peskowka
+Pestovo
+= Pestowo
+Pestravka
+= Pestrawka
+Pestretsy
+= Pestrezy
+Pestyaki
+= Pestjaki
+Peterhof
+= Peterchof
+Petrokamenskoye
+= Petrokamenskoje
+Petropavlovka
+= Petropawlowka
+Petropavlovsk-Kamchatsky
+= Petropawlowsk-Kamtschatski
+Petropavlovskoye
+= Petropawlowskoje
+Petrovsk
+= Petrowsk
+Petrovsk-Zabaykalsky
+= Petrowsk-Sabaikalski
+Petrozavodsk
+= Petrosawodsk
+Petukhovo
+= Petuchowo
+Petushki
+= Petuschki
+Pevek
+= Pewek
+Pichayevo
+= Pitschajewo
+Pikalyovo
+= Pikaljowo
+Pinyug
+= Pinjug
+Pionersky
+= Pionerski
+Pirovskoye
+= Pirowskoje
+Pistsovo
+= Piszowo
+Pitkyaranta
+= Pitkjaranta
+Pizhanka
+= Pischanka
+Plavsk
+= Plawsk
+Pleshanovo
+= Pleschanowo
+Plyussa
+= Pljussa
+Pochep
+= Potschep
+Pochinki
+= Potschinki
+Pochinok
+= Potschinok
+Poddorye
+= Poddorje
+Podgornoye
+= Podgornoje
+Podporozhye
+= Podporoschje
+Podsosnovo
+= Podsosnowo
+Podyuga
+= Podjuga
+Pogranichny
+= Pogranitschny
+Pokachi
+= Pokatschi
+Pokanayevka
+= Pokanajewka
+Pokosnoye
+= Pokosnoje
+Pokrovsk
+= Pokrowsk
+Pokrovskoye
+= Pokrowskoje
+Polevskoy
+= Polewskoi
+Polovinnoye
+= Polowinnoje
+Poltavka
+= Poltawka
+Polyarnyye Zori
+= Poljarnyje Sori
+Ponazyrevo
+= Ponasyrewo
+Ponomaryovka
+= Ponomarjowka
+Poretskoye
+= Porezkoje
+Porkhov
+= Porchow
+Poronaysk
+= Poronaisk
+Porosozero
+= Porossosero
+Port-Vladimir
+= Port-Wladimir
+Poshekhonye
+= Poschechonje
+Pospelikha
+= Pospelicha
+Povenets
+= Powenez
+Poyakonda
+= Pojakonda
+Poyarkovo
+= Pojarkowo
+Poykovsky
+= Poikowski
+Pozhva
+= Poschwa
+Pravohettinsky
+= Prawochettinski
+Predivinsk
+= Prediwinsk
+Pregradnaya
+= Pregradnaja
+Preobrazheniye
+= Preobraschenije
+Preobrazhenskaya
+= Preobraschenskaja
+Pribrezhny
+= Pribreschny
+Primorsko-Akhtarsk
+= Primorsko-Achtarsk
+Priobye
+= Priobje
+Priozyorsk
+= Priosjorsk
+Pritomsky
+= Pritomski
+Privolzhye
+= Priwolschje
+Priyutovo
+= Prijutowo
+Prokhladny
+= Prochladny
+Prokhorovka
+= Prochorowka
+Prokopyevsk
+= Prokopjewsk
+Proletary
+= Proletari
+Promyshlennaya
+= Promyschlennaja
+Pryazha
+= Prjascha
+Przhevalskoye
+= Prschewalskoje
+Psebay
+= Psebai
+Pskov
+= Pskow
+Puchezh
+= Putschesch
+Pudozh
+= Pudosch
+Pugachov
+= Pugatschow
+Puksoozero
+= Puxoosero
+Pushkino
+= Puschkino
+Pushkinskiye Gory
+= Puschkinskije Gory
+Pushtulim
+= Puschtulim
+Pustoshka
+= Pustoschka
+Pyaozersky
+= Pjaoserski
+Pyatigorsk
+= Pjatigorsk
+Pyshchug
+= Pyschtschug
+Pyshma
+= Pyschma
+Pyt-Yakh
+= Pyt-Jach
+Pytalovo
+= Pytalowo
+Raduzhny
+= Raduschny
+Rakitnoye
+= Rakitnoje
+Ramenskoye
+= Ramenskoje
+Rameshki
+= Rameschki
+Rasskazovo
+= Rasskasowo
+Rassvet
+= Rasswet
+Raychikhinsk
+= Raitschichinsk
+Razdolinsk
+= Rasdolinsk
+Rebrikha
+= Rebricha
+Remontnoye
+= Remontnoje
+Reutov
+= Reutow
+Revda
+= Rewda
+Rezh
+= Resch
+Rochegda
+= Rotschegda
+Romanovka
+= Romanowka
+Romanovo
+= Romanowo
+Romodanovo
+= Romodanowo
+Roslavl
+= Roslawl
+Rossosh
+= Rossosch
+Rostov Veliky
+= Rostow Weliki
+Rostov-on-Don
+= Rostow am Don
+Rostovka
+= Rostowka
+Rovenki
+= Rowenki
+Rovnoye
+= Rownoje
+Rtishchevo
+= Rtischtschewo
+Rubtsovsk
+= Rubzowsk
+Rudnichny
+= Rudnitschny
+Rudnya
+= Rudnja
+Rumyantsevo
+= Rumjanzewo
+Russkaya Polyana
+= Russkaja Poljana
+Russkinskiye
+= Russkinskije
+Ryazan
+= Rjasan
+Ryazhsk
+= Rjaschsk
+Rybachy
+= Rybatschi
+Rzhev
+= Rschew
+Sadovoye
+= Sadowoje
+Safakulevo
+= Safakulewo
+Safonovo
+= Safonowo
+Saint Petersburg
+= Sankt Petersburg
+Salavat
+= Salawat
+Salekhard
+= Salechard
+Samagaltay
+= Samagaltai
+Samarskoye
+= Samarskoje
+Sanchursk
+= Santschursk
+Sandovo
+= Sandowo
+Sapernoye
+= Sapernoje
+Saraktash
+= Saraktasch
+Sarasa
+= Sarassa
+Saratov
+= Saratow
+Sarayi
+= Sarai
+Sargatskoye
+= Sargatskoje
+Sarmakovo
+= Sarmakowo
+Sarmanovo
+= Sarmanowo
+Sarov
+= Sarow
+Saskylakh
+= Saskylach
+Sasovo
+= Sassowo
+Savino
+= Sawino
+Savinsky
+= Sawinski
+Sayanogorsk
+= Sajanogorsk
+Sayansk
+= Sajansk
+Sebezh
+= Sebesch
+Sechenovo
+= Setschenowo
+Sedelnikovo
+= Sedelnikowo
+Segezha
+= Segescha
+Selezyan
+= Selesjan
+Selikhino
+= Selichino
+Selizharovo
+= Selischarowo
+Semyonov
+= Semjonow
+Sengiley
+= Sengilei
+Sennoy
+= Sennoi
+Serafimovich
+= Serafimowitsch
+Serebryanyye Prudy
+= Serebrjanyje Prudy
+Sergach
+= Sergatsch
+Sergeyevka
+= Sergejewka
+Sergiyev Posad
+= Sergijew Possad
+Serov
+= Serow
+Serpukhov
+= Serpuchow
+Sertolovo
+= Sertolowo
+Seryodka
+= Serjodka
+Seshcha
+= Seschtscha
+Setovka
+= Setowka
+Severnoye
+= Sewernoje
+Severo-Yeniseysky
+= Sewero-Jenisseiski
+Severobaykalsk
+= Sewerobaikalsk
+Severodvinsk
+= Sewerodwinsk
+Severomorsk
+= Seweromorsk
+Severomuysk
+= Seweromuisk
+Severouralsk
+= Sewerouralsk
+Seversk
+= Sewersk
+Sevsk
+= Sewsk
+Seymchan
+= Seimtschan
+Shablykino
+= Schablykino
+Shadrinsk
+= Schadrinsk
+Shafranovo
+= Schafranowo
+Shagonar
+= Schagonar
+Shakhovskaya
+= Schachowskaja
+Shakhty
+= Schachty
+Shakhunya
+= Schachunja
+Shalakusha
+= Schalakuscha
+Shalinskoye
+= Schalinskoje
+Shalsky
+= Schalski
+Shalya
+= Schalja
+Shamanka
+= Schamanka
+Shamary
+= Schamary
+Sharan
+= Scharan
+Sharanga
+= Scharanga
+Sharkan
+= Scharkan
+Sharlyk
+= Scharlyk
+Sharya
+= Scharja
+Sharypovo
+= Scharypowo
+Shatki
+= Schatki
+Shatrovo
+= Schatrowo
+Shatsk
+= Schazk
+Shatura
+= Schatura
+Shchigry
+= Schtschigry
+Shchuchye
+= Schtschutschje
+Shchyolkovo
+= Schtscholkowo
+Shebalino
+= Schebalino
+Shebekino
+= Schebekino
+Sheksna
+= Schexna
+Shelabolikha
+= Schelabolicha
+Shelokhovskaya
+= Schelochowskaja
+Shelopugino
+= Schelopugino
+Sheltozero
+= Scheltosero
+Shemysheyka
+= Schemyscheika
+Shenkursk
+= Schenkursk
+Shentala
+= Schentala
+Sherbakul
+= Scherbakul
+Sherkaly
+= Scherkaly
+Shigony
+= Schigony
+Shikotan
+= Schikotan
+Shilda
+= Schilda
+Shilka
+= Schilka
+Shilovo
+= Schilowo
+Shimanovsk
+= Schimanowsk
+Shimsk
+= Schimsk
+Shipunovo
+= Schipunowo
+Shira
+= Schira
+Shiringushi
+= Schiringuschi
+Shiroky
+= Schiroki
+Shitkino
+= Schitkino
+Shonguy
+= Schongui
+Shugurovo
+= Schugurowo
+Shumerlya
+= Schumerlja
+Shumikha
+= Schumicha
+Shumyachi
+= Schumjatschi
+Shunga
+= Schunga
+Shushenskoye
+= Schuschenskoje
+Shuya
+= Schuja
+Shuyskoye
+= Schuiskoje
+Sibay
+= Sibai
+Sibirsky
+= Sibirski
+Sinegor'ye
+= Sinegorje
+Sinegorsky
+= Sinegorski
+Sinodskoye
+= Sinodskoje
+Siva
+= Siwa
+Siversky
+= Siwerski
+Skorodnoye
+= Skorodnoje
+Skovorodino
+= Skoworodino
+Sladkovo
+= Sladkowo
+Slantsy
+= Slanzy
+Slavgorod
+= Slawgorod
+Slavyanka
+= Slawjanka
+Slavyansk-na-Kubani
+= Slawjansk-na-Kubani
+Slobodskoy
+= Slobodskoi
+Slyudyanka
+= Sljudjanka
+Smidovich
+= Smidowitsch
+Smirnykh
+= Smirnych
+Smolenskoye
+= Smolenskoje
+Snezhinsk
+= Sneschinsk
+Snezhnogorsk
+= Sneschnogorsk
+Sobolevo
+= Sobolewo
+Sochi
+= Sotschi
+Sofiysk
+= Sofiisk
+Sokolovo
+= Sokolowo
+Sol-Iletsk
+= Sol-Ilezk
+Soligalich
+= Soligalitsch
+Solnechny
+= Solnetschny
+Solntsevo
+= Solnzewo
+Soloneshnoye
+= Soloneschnoje
+Solovetsky
+= Solowezki
+Solovjevsk
+= Solowjewsk
+Soltsy
+= Solzy
+Sonkovo
+= Sonkowo
+Sorochinsk
+= Sorotschinsk
+Sortavala
+= Sortawala
+Sosnovka
+= Sosnowka
+Sosnovo-Ozyorskoye
+= Sosnowo-Osjorskoje
+Sosnovoborsk
+= Sosnowoborsk
+Sosnovy Bor
+= Sosnowy Bor
+Sosva
+= Soswa
+Sovetsk
+= Sowezk
+Sovetskaya
+= Sowetskaja
+Sovetskaya Gavan
+= Sowetskaja Gawan
+Sovetsky
+= Sowetski
+Spassk-Dalny
+= Spassk-Dalni
+Spassk-Ryazansky
+= Spassk-Rjasanski
+Spasskoye
+= Spasskoje
+Spirovo
+= Spirowo
+Srednebelaya
+= Srednebelaja
+Srednyaya Yelyuzan
+= Srednjaja Jeljusan
+Staraya Kulatka
+= Staraja Kulatka
+Staraya Mayna
+= Staraja Maina
+Staraya Poltavka
+= Staraja Poltawka
+Staraya Russa
+= Staraja Russa
+Staraya Terizmorga
+= Staraja Terismorga
+Staraya Toropa
+= Staraja Toropa
+Staritsa
+= Stariza
+Starobaltachevo
+= Starobaltatschewo
+Starominskaya
+= Starominskaja
+Staromyshastovskaya
+= Staromyschastowskaja
+Staropavlovskaya
+= Staropawlowskaja
+Staroshcherbinovskaya
+= Staroschtscherbinowskaja
+Starosubkhangulovo
+= Starossubchangulowo
+Staroye Drozhzhanoye
+= Staroje Droschschanoje
+Staroyuryevo
+= Starojurjewo
+Staryye Ozinki
+= Staryje Osinki
+Stavropol
+= Stawropol
+Stepantsevo
+= Stepanzewo
+Stepnoye
+= Stepnoje
+Sterlibashevo
+= Sterlibaschewo
+Stodolishche
+= Stodolischtsche
+Stoyba
+= Stoiba
+Strezhevoy
+= Streschewoi
+Strizhi
+= Strischi
+Strugi-Krasnyye
+= Strugi-Krasnyje
+Sudislavl
+= Sudislawl
+Sudzha
+= Sudscha
+Sukhinichi
+= Suchinitschi
+Sukhobuzimskoye
+= Suchobusimskoje
+Sukhodol
+= Suchodol
+Sukhoy Log
+= Suchoi Log
+Sukkozero
+= Sukkosero
+Suksun
+= Suxun
+Suoyarvi
+= Suojarwi
+Surazh
+= Surasch
+Surovatikha
+= Surowaticha
+Surovikino
+= Surowikino
+Surskoye
+= Surskoje
+Susanino
+= Sussanino
+Suslovo
+= Suslowo
+Susuman
+= Sussuman
+Suvorov
+= Suworow
+Suvorovskaya
+= Suworowskaja
+Suzdal
+= Susdal
+Suzun
+= Susun
+Suzyomka
+= Susemka
+Svecha
+= Swetscha
+Svetlaya
+= Swetlaja
+Svetlogorsk
+= Swetlogorsk
+Svetlograd
+= Swetlograd
+Svetly
+= Swetly
+Svetly Yar
+= Swetly Jar
+Svetogorsk
+= Swetogorsk
+Svobodny
+= Swobodny
+Syamzha
+= Sjamscha
+Syasstroy
+= Sjasstroi
+Sychovka
+= Sytschowka
+Syktyvkar
+= Syktywkar
+Sylva
+= Sylwa
+Synya
+= Synja
+Sysert
+= Syssert
+Syumsi
+= Sjumsi
+Syzran
+= Sysran
+Tagirkent-Kazmalyar
+= Tagirkent-Kasmaljar
+Takhtamygda
+= Tachtamygda
+Taksimo
+= Taximo
+Talitsa
+= Taliza
+Talnakh
+= Talnach
+Talovaya
+= Talowaja
+Tambov
+= Tambow
+Tambovka
+= Tambowka
+Tankhoy
+= Tanchoi
+Tanzybey
+= Tansybei
+Tarbagatay
+= Tarbagatai
+Tarnogsky Gorodok
+= Tarnogski-Gorodok
+Tarusa
+= Tarussa
+Taseyevo
+= Tassejewo
+Tashanta
+= Taschanta
+Tashara
+= Taschara
+Tashla
+= Taschla
+Tashtagol
+= Taschtagol
+Tatsinskaya
+= Tazinskaja
+Tavda
+= Tawda
+Tavricheskoye
+= Tawritscheskoje
+Tayga
+= Taiga
+Tayshet
+= Taischet
+Tazovsky
+= Tasowski
+Temirgoyevskaya
+= Temirgojewskaja
+Temnikov
+= Temnikow
+Temryuk
+= Temrjuk
+Temyasovo
+= Temjassowo
+Teribyorka
+= Teriberka
+Terney
+= Ternei
+Tetyushi
+= Tetjuschi
+Tevriz
+= Tewris
+Teya
+= Teja
+Teykovo
+= Teikowo
+Tikhoretsk
+= Tichorezk
+Tikhvin
+= Tichwin
+Tiksi
+= Tixi
+Tilichiki
+= Tilitschiki
+Timashyovsk
+= Timaschowsk
+Timiryazevsky
+= Timirjasewski
+Tirlyansky
+= Tirljanski
+Tisul
+= Tissul
+Tlyarata
+= Tljarata
+Toguchin
+= Togutschin
+Tolbazy
+= Tolbasy
+Tolyatti
+= Toljatti
+Tonshayevo
+= Tonschajewo
+Toora-Khem
+= Toora-Chem
+Topchikha
+= Toptschicha
+Torbeyevo
+= Torbejewo
+Toropets
+= Toropez
+Torzhok
+= Torschok
+Totskoye
+= Tozkoje
+Troitsk
+= Troizk
+Troitsko-Pechorsk
+= Troizko-Petschorsk
+Troitskoye
+= Troizkoje
+Troyelga
+= Trojelga
+Trubchevsk
+= Trubtschewsk
+Tryokhgorny
+= Trjochgorny
+Tsagan Aman
+= Zagan Aman
+Tselinnoye
+= Zelinnoje
+Tsentoroy
+= Zentoroi
+Tsilna
+= Zilna
+Tsimmermanovka
+= Zimmermanowka
+Tsiolkovsky
+= Ziolkowski
+Tsivilsk
+= Ziwilsk
+Tsurib
+= Zurib
+Tuchkovo
+= Tutschkowo
+Tulyushka
+= Tuljuschka
+Turinskaya Sloboda
+= Turinskaja Sloboda
+Turochak
+= Turotschak
+Turukhansk
+= Turuchansk
+Turuntayevo
+= Turuntajewo
+Tutayev
+= Tutajew
+Tuzha
+= Tuscha
+Tver
+= Twer
+Tyazhinsky
+= Tjaschinski
+Tymovskoye
+= Tymowskoje
+Tyomkino
+= Tjomkino
+Tyoplaya Gora
+= Tjoplaja Gora
+Tyotkino
+= Tjotkino
+Tyrnyauz
+= Tyrnyaus
+Tyukalinsk
+= Tjukalinsk
+Tyukhtet
+= Tjuchtet
+Tyulgan
+= Tjulgan
+Tyumen
+= Tjumen
+Tyumentsevo
+= Tjumenzewo
+Tyungyulyu
+= Tjungjulju
+Ubinskoye
+= Ubinskoje
+Uchaly
+= Utschaly
+Uchkulan
+= Utschkulan
+Udachny
+= Udatschny
+Udimsky
+= Udimski
+Udomlya
+= Udomlja
+Uglich
+= Uglitsch
+Uglovskoye
+= Uglowskoje
+Uinskoye
+= Uinskoje
+Ukholovo
+= Ucholowo
+Ukhta
+= Uchta
+Ulakhan-An
+= Ulachan-An
+Ulety
+= Uljoty
+Ulyanovsk
+= Uljanowsk
+Unecha
+= Unetscha
+Upornaya
+= Upornaja
+Uporovo
+= Uporowo
+Uray
+= Urai
+Urengoy
+= Urengoi
+Urshelsky
+= Urschelski
+Urusha
+= Uruscha
+Uryupinsk
+= Urjupinsk
+Urzhum
+= Urschum
+Ushumun
+= Uschumun
+Usinsk
+= Ussinsk
+Usogorsk
+= Ussogorsk
+Usolye-Sibirskoye
+= Ussolje-Sibirskoje
+Uspenskaya
+= Uspenskaja
+Ussuriysk
+= Ussuriisk
+Ust-Bagaryak
+= Ust-Bagarjak
+Ust-Barguzin
+= Ust-Bargusin
+Ust-Bolsheretsk
+= Ust-Bolscherezk
+Ust-Charyshskaya Pristan
+= Ust-Tscharyschskaja Pristan
+Ust-Ishim
+= Ust-Ischim
+Ust-Kamchatsk
+= Ust-Kamtschatsk
+Ust-Koksa
+= Ust-Koxa
+Ust-Kuyga
+= Ust-Kuiga
+Ust-Maya
+= Ust-Maja
+Ust-Omchug
+= Ust-Omtschug
+Ust-Ordynsky
+= Ust-Ordynski
+Ust-Shonosha
+= Ust-Schonoscha
+Ust-Tsilma
+= Ust-Zilma
+Ust-Vym
+= Ust-Wym
+Ustye
+= Ustje
+Ustyuzhna
+= Ustjuschna
+Usvyaty
+= Uswjaty
+Uva
+= Uwa
+Uvarovka
+= Uwarowka
+Uvarovo
+= Uwarowo
+Uvat
+= Uwat
+Uyar
+= Ujar
+Uyskoye
+= Uiskoje
+Uzhur
+= Uschur
+Vacha
+= Watscha
+Vadinsk
+= Wadinsk
+Vagay
+= Wagai
+Vakhrushev
+= Wachruschew
+Vakhtan
+= Wachtan
+Val
+= Wal
+Valday
+= Waldai
+Valuyki
+= Waluiki
+Vanavara
+= Wanawara
+Vargashi
+= Wargaschi
+Varna
+= Warna
+Varnavino
+= Warnawino
+Vaskelovo
+= Waskelowo
+Vavozh
+= Wawosch
+Velikiye Luki
+= Welikije Luki
+Velikovechnoye
+= Welikowetschnoje
+Veliky Novgorod
+= Weliki Nowgorod
+Veliky Ustyug
+= Weliki Ustjug
+Velizh
+= Welisch
+Velsk
+= Welsk
+Vengerovo
+= Wengerowo
+Venyov
+= Wenjow
+Vereshchagino
+= Wereschtschagino
+Vereshchaki
+= Wereschtschaki
+Verkh-Suyetka
+= Werch-Sujetka
+Verkh-Usugli
+= Werch-Ussugli
+Verkhnechusovskiye Gorodki
+= Werchnetschussowskije Gorodki
+Verkhnetulomsky
+= Werchnetulomski
+Verkhneuralsk
+= Werchneuralsk
+Verkhnevilyuysk
+= Werchnewiljuisk
+Verkhneyarkeyevo
+= Werchnejarkejewo
+Verkhniye Kigi
+= Werchnije Kigi
+Verkhny Avzyan
+= Werchni Awsjan
+Verkhny Baskunchak
+= Werchni Baskuntschak
+Verkhny Mamon
+= Werchni Mamon
+Verkhny Ufaley
+= Werchni Ufalei
+Verkhnyaya Balkariya
+= Werchnjaja Balkarija
+Verkhnyaya Ivolga
+= Werchnjaja Iwolga
+Verkhnyaya Khava
+= Werchnjaja Chawa
+Verkhnyaya Salda
+= Werchnjaja Salda
+Verkhnyaya Toyma
+= Werchnjaja Toima
+Verkhoshizhemye
+= Werchoschischemje
+Verkhoturye
+= Werchoturje
+Verkhovazhye
+= Werchowaschje
+Verkhovye
+= Werchowje
+Verkhoyansk
+= Werchojansk
+Vershina Tei
+= Werschina Tjoi
+Vershino-Darasunsky
+= Werschino-Darassunski
+Vershino-Shakhtaminsky
+= Werschino-Schachtaminski
+Veshchevo
+= Weschtschewo
+Vesyegonsk
+= Wesjegonsk
+Vesyoly
+= Wessjoly
+Vetluga
+= Wetluga
+Vichuga
+= Witschuga
+Vidim
+= Widim
+Vidnoye
+= Widnoje
+Vidyayevo
+= Widjajewo
+Vikhorevka
+= Wichorewka
+Vikulovo
+= Wikulowo
+Vilyuysk
+= Wiljuisk
+Vinnitsy
+= Winnizy
+Vinzili
+= Winsili
+Visim
+= Wissim
+Vistino
+= Wistino
+Vitim
+= Witim
+Vitimsky
+= Witimski
+Vizinga
+= Wisinga
+Vladikavkaz
+= Wladikawkas
+Vladimir
+= Wladimir
+Vladivostok
+= Wladiwostok
+Vokhma
+= Wochma
+Vokhtoga
+= Wochtoga
+Volchikha
+= Woltschicha
+Volgodonsk
+= Wolgodonsk
+Volgograd
+= Wolgograd
+Volkhov
+= Wolchow
+Volochayevka Vtoraya
+= Wolotschajewka Wtoraja
+Volochayevsky
+= Wolotschajewski
+Vologda
+= Wologda
+Volokolamsk
+= Wolokolamsk
+Volokonovka
+= Wolokonowka
+Voloshka
+= Woloschka
+Volosovo
+= Wolossowo
+Volot
+= Wolot
+Volsk
+= Wolsk
+Volzhsky
+= Wolschski
+Vorkuta
+= Workuta
+Voronezh
+= Woronesch
+Vorotynets
+= Worotynez
+Voskresensk
+= Woskressensk
+Voskresenskoye
+= Woskressenskoje
+Vostochny
+= Wostotschny
+Vostok
+= Wostok
+Votkinsk
+= Wotkinsk
+Voyvozh
+= Woiwosch
+Vozhega
+= Woschega
+Voznesenskoye
+= Wosnessenskoje
+Voznesenye
+= Wosnessenje
+Vsevolozhsk
+= Wsewoloschsk
+Vuktyl
+= Wuktyl
+Vurnary
+= Wurnary
+Vyartsilya
+= Wjartsilja
+Vyatskiye Polyany
+= Wjatskije Poljany
+Vyazemsky
+= Wjasemski
+Vyazma
+= Wjasma
+Vyazniki
+= Wjasniki
+Vybor
+= Wybor
+Vyborg
+= Wyborg
+Vydrino
+= Wydrino
+Vyksa
+= Wyxa
+Vyoshenskaya
+= Wjoschenskaja
+Vysha
+= Wyscha
+Vyshneye Dolgoye
+= Wyschneje Dolgoje
+Vyshny Volochok
+= Wyschny Wolotschok
+Vysokinichi
+= Wyssokinitschi
+Vysokogorny
+= Wyssokogorny
+Vysoky Mys
+= Wyssoki Mys
+Vytegra
+= Wytegra
+Vzmorye
+= Wsmorje
+Yablonovo
+= Jablonowo
+Yadrin
+= Jadrin
+Yagodnoye
+= Jagodnoje
+Yakovlevka
+= Jakowlewka
+Yakovlevo
+= Jakowlewo
+Yakshur-Bodya
+= Jakschur-Bodja
+Yakutsk
+= Jakutsk
+Yalutorovsk
+= Jalutorowsk
+Yambirno
+= Jambirno
+Yanaul
+= Janaul
+Yanchukan
+= Jantschukan
+Yantal
+= Jantal
+Yar
+= Jar
+Yar-Sale
+= Jar-Sale
+Yaransk
+= Jaransk
+Yarensk
+= Jarensk
+Yarkovo
+= Jarkowo
+Yaroslavl
+= Jaroslawl
+Yartsevo
+= Jarzewo
+Yasenskaya
+= Jassenskaja
+Yashalta
+= Jaschalta
+Yashkul
+= Jaschkul
+Yasnogorsk
+= Jasnogorsk
+Yasny
+= Jasny
+Yavas
+= Jawas
+Yaya
+= Jaja
+Yayva
+= Jaiwa
+Yefimovsky
+= Jefimowski
+Yefremov
+= Jefremow
+Yegorlykskaya
+= Jegorlyxkaja
+Yegoryevsk
+= Jegorjewsk
+Yekaterinburg
+= Jekaterinburg
+Yekaterinoslavka
+= Jekaterinoslawka
+Yekaterinovka
+= Jekaterinowka
+Yelan
+= Jelan
+Yelan-Koleno
+= Jelan-Koleno
+Yelantsy
+= Jelanzy
+Yelets
+= Jelez
+Yeletsky
+= Jelezki
+Yelizovo
+= Jelisowo
+Yelkhovka
+= Jelchowka
+Yelnya
+= Jelnja
+Yelovo
+= Jelowo
+Yemetsk
+= Jemezk
+Yemva
+= Jemwa
+Yeniseysk
+= Jenisseisk
+Yepifan
+= Jepifan
+Yerbogachen
+= Jerbogatschen
+Yermakovskoye
+= Jermakowskoje
+Yermekeyevo
+= Jermekejewo
+Yermish
+= Jermisch
+Yermolayevo
+= Jermolajewo
+Yerofey Pavlovich
+= Jerofei Pawlowitsch
+Yershichi
+= Jerschitschi
+Yershov
+= Jerschow
+Yertarsky
+= Jertarski
+Yertsevo
+= Jerzewo
+Yessentuki
+= Jessentuki
+Yevdokimova
+= Jewdokimowa
+Yeysk
+= Jeisk
+Yoshkar-Ola
+= Joschkar-Ola
+Ytyk-Kyuyyol
+= Ytyk-Kjujol
+Yugorsk
+= Jugorsk
+Yukamenskoye
+= Jukamenskoje
+Yukhnov
+= Juchnow
+Yurgamysh
+= Jurgamysch
+Yurginskoye
+= Jurginskoje
+Yurla
+= Jurla
+Yurty
+= Jurty
+Yuryev-Polsky
+= Jurjew-Polski
+Yuryevets
+= Jurjewez
+Yushala
+= Juschala
+Yuzha
+= Juscha
+Yuzhno-Kurilsk
+= Juschno-Kurilsk
+Yuzhno-Sakhalinsk
+= Juschno-Sachalinsk
+Yuzhno-Sukhokumsk
+= Juschno-Suchokumsk
+Yuzhno-Yeniseysky
+= Juschno-Jenisseiski
+Yuzhnouralsk
+= Juschnouralsk
+Zabaykalsk
+= Sabaikalsk
+Zadonsk
+= Sadonsk
+Zainsk
+= Sainsk
+Zakamensk
+= Sakamensk
+Zalari
+= Salari
+Zalesovo
+= Salessowo
+Zaozyorsk
+= Saosjorsk
+Zapadnaya Dvina
+= Sapadnaja Dwina
+Zapolyarny
+= Sapoljarny
+Zaprudnya
+= Saprudnja
+Zarechye
+= Saretschje
+Zarinsk
+= Sarinsk
+Zarubino
+= Sarubino
+Zavetnoye
+= Sawetnoje
+Zavitinsk
+= Sawitinsk
+Zavodouspenskoye
+= Sawodouspenskoje
+Zavyalovo
+= Sawjalowo
+Zdvinsk
+= Sdwinsk
+Zelenchukskaya
+= Selentschuxkaja
+Zelenets
+= Selenez
+Zelenoborsk
+= Selenoborsk
+Zelenoborsky
+= Selenoborski
+Zelenodolsk
+= Selenodolsk
+Zelenogorsk
+= Selenogorsk
+Zelenograd
+= Selenograd
+Zelenogradsk
+= Selenogradsk
+Zelenokumsk
+= Selenokumsk
+Zemetchino
+= Semettschino
+Zemlyansk
+= Semljansk
+Zernograd
+= Sernograd
+Zeya
+= Seja
+Zharkovsky
+= Scharkowski
+Zheleznodorozhny
+= Schelesnodoroschny
+Zheleznogorsk
+= Schelesnogorsk
+Zheleznogorsk-Ilimsky
+= Schelesnogorsk-Ilimski
+Zherdevka
+= Scherdewka
+Zheshart
+= Scheschart
+Zhigalovo
+= Schigalowo
+Zhigansk
+= Schigansk
+Zhireken
+= Schireken
+Zhirnovsk
+= Schirnowsk
+Zhiryatino
+= Schirjatino
+Zhukovka
+= Schukowka
+Zhukovsky
+= Schukowski
+Zhuravlevo
+= Schurawlewo
+Zilair
+= Silair
+Zimovniki
+= Simowniki
+Zlatoust
+= Slatoust
+Zlatoustovsk
+= Slatoustowsk
+Zmeinogorsk
+= Smeinogorsk
+Znamenka
+= Snamenka
+Znamensk
+= Snamensk
+Znamenskoye
+= Snamenskoje
+Zolotinka
+= Solotinka
+Zolotkovo
+= Solotkowo
+Zolotukhino
+= Solotuchino
+Zubova Polyana
+= Subowa Poljana
+Zubovo
+= Subowo
+Zuyevka
+= Sujewka
+Zvenigovo
+= Swenigowo
+Zverinogolovskoye
+= Swerinogolowskoje
+Zvyozdny
+= Swesdny
+Zyryanka
+= Syrjanka
+Zyryanskoye
+= Syrjanskoje

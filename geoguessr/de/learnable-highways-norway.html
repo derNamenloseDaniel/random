@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-highways-norway.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Straßen in Norwegen</title>
+<meta name="description" content="Lern Norwegens nummerierte Straßen auf einer Karte: Tipp eine Nummer wie E6, 85 oder 8xx ein und sieh, wo sie verläuft. Danach kommt das Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-highways-norway.html">
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=0c7161"></script>
+<script src="learn/city-tips.js?v=4959d8" data-cities="highways-norway.js?v=247578"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=35">
+<link rel="stylesheet" href="../learn/picker.css?v=27"><link rel="stylesheet" href="../learn/history.css?v=2"><link rel="stylesheet" href="../learn/teach.css?v=10">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dc5858"></script><script src="learn/catalog.js?v=e70b7b"></script><script src="learn/related.js?v=ace0d7"></script>
+<script src="../learn/data/norway-highways.js?v=1"></script><script src="learn/names/norway-highways.js?v=8dc302"></script>
+<script>
+window.LEARN = {
+  key:"norway-highways", id:"nohwy", country:"Norwegen", title:"Lernkarte: Straßen in Norwegen", placeholder:"z. B. E6 oder 85",
+  search:"norway highways", filter:{examples:["E6", "85", "88x"]},
+  green:["2", "3", "4", "5", "7", "9", "13", "15", "19", "22", "25", "36", "41", "52", "70", "73", "77", "80", "83", "85", "92", "94", "110", "150", "159", "163", "350", "509", "555", "651", "658", "827"], // national roads, their signs are green like those of the E roads
+  layers:[{
+    id:"m", label:"E und 2 Ziffern", unit:["Straße", "Straßen"], ask:"shield", show:"shield", shield:"no", modes:["find", "name", "towns"],
+    groups:{
+      e:{n:"Europastraßen", h:152, s:44, k:"Die E6 ist das Rückgrat von Süd nach Nord. Die E39 folgt der Westküste, die E10 führt über die Lofoten."},
+      a:{n:"2 bis 17: die langen", h:28, s:80, k:"Alle lang. 3, 4 und 7 beginnen im Osten, 5, 13 und 15 im Westen, die 17 folgt im Norden der Küste."},
+      b:{n:"19 bis 35: der Osten", h:334, s:66, k:"Vom Oslofjord bis Røros."},
+      c:{n:"36 bis 47: der Süden", h:206, s:72, k:"Von Telemark an der Südküste entlang bis Haugesund."},
+      d:{n:"48 bis 65, 79: der Westen", h:46, s:84, k:"Die Fjorde, von Hardanger bis Kristiansund."},
+      f:{n:"70 bis 78: die Mitte", h:268, s:54, k:"Von Kristiansund bis Mosjøen."},
+      g:{n:"80 to 87: the north", h:190, s:70, k:"From Bodø up to Senja."},
+      h:{n:"91 bis 98: der hohe Norden", h:0, s:64, k:"Von Tromsø bis zur russischen Grenze."}
+    },
+    hints:{"E6": "Das Rückgrat: Oslo, Trondheim, Narvik, Alta, bis kurz vor Russland.", "E8": "Von Tromsø nach Finnland.", "E10": "Über die ganzen Lofoten, dann nach Schweden.", "E12": "Von Mo i Rana nach Schweden.", "E14": "Von Trondheim nach Schweden.", "E16": "Von Oslo durch die Berge nach Bergen.", "E18": "Die Südküste entlang, über Oslo nach Schweden.", "E39": "Die Westküste, mit vielen Fähren.", "E45": "Durch die leere Hochebene der Finnmark.", "E69": "Zum Nordkap.", "E75": "An der Küste der Varanger-Halbinsel entlang.", "E105": "Die Straße nach Russland.", "E134": "Quer durch Südnorwegen nach Haugesund.", "E136": "Aus den Bergen hinunter nach Ålesund.", "3": "Östlich der E6, der kurze Weg von Oslo nach Trondheim.", "7": "Über die Hochebene Hardangervidda.", "9": "Das Tal Setesdal hinauf.", "13": "Entlang der Fjorde: Odda, Voss, Vik.", "15": "Von der äußeren Küste ins Gudbrandsdalen.", "17": "Die Küstenstraße von Nordland, mit vielen Fähren.", "27": "An den Bergen von Rondane entlang.", "40": "Das Tal Numedal hinauf.", "44": "Die Küste zwischen Flekkefjord und Stavanger.", "51": "Über die Hochebene Valdresflye.", "52": "Über die Berge nach Hemsedal.", "55": "Über das Gebirge Sognefjellet.", "63": "Geiranger und die Serpentinen von Trollstigen.", "64": "Die Atlantikstraße, Brücken von Insel zu Insel.", "82": "Durch die ganzen Vesterålen.", "85": "Von Lødingen auf die Vesterålen.", "86": "Quer über Senja.", "92": "Über Karasjok nach Finnland. Ein kurzes zweites Stück liegt bei Neiden.", "98": "Der äußerste Nordosten: von Lakselv nach Tana Bru."}
+  }, {
+    id:"r3", label:"3 Ziffern", unit:["Provinzstraße", "Provinzstraßen"], ask:"shield", show:"shield", shield:"no", modes:["find", "name"],
+    groups:{
+      h1:{n:"1xx: rund um Oslo", h:334, s:66},
+      h2:{n:"2xx: Binnenland", h:28, s:80},
+      h3:{n:"3xx: Vestfold und Telemark", h:206, s:72},
+      h4:{n:"4xx: der Süden", h:46, s:84},
+      h5:{n:"5xx: Südwesten", h:268, s:54},
+      h6:{n:"6xx: die Fjorde", h:190, s:70},
+      h7:{n:"7xx: Trøndelag", h:142, s:50, k:"Auch 800 und 950 liegen hier."},
+      h8a:{n:"8xx: Nordland", h:310, s:56},
+      h8b:{n:"8xx: Lofoten bis Tromsø", h:228, s:66},
+      h9:{n:"88x, 89x: Finnmark", h:0, s:64}
+    }
+  }],
+  introTitle:"So funktionieren die Nummern",
+  intro:`<p><b>Grüne</b> Schilder sind Europa- und Nationalstraßen, <b>weiße</b> sind Provinzstraßen.</p><figure class="photo"><img src="../learn/img/no-road-sign.webp" width="448" height="182" loading="lazy" alt="Orangefarbenes Hinweisschild mit der weißen Nummer 306"><figcaption><mark>3</mark>06 <span>Vestfold, die Region der 3</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:306_hvarnes_nes.jpg" target="_blank" rel="noopener">Peter Fiskerstrand</a>, gemeinfrei, zugeschnitten</small></figure>
+    <p><b>Zwei Ziffern</b> zählen vom Südosten um die Küste herum bis in den hohen Norden: 20er im Osten, 40er im Süden, 60er im Westen, 80er und 90er im Norden.</p>
+    <p><b>Drei Ziffern</b> machen es mit der ersten Ziffer genauso:</p>
+    <table><tr><td><b>1</b></td><td>rund um Oslo</td></tr><tr><td><b>2</b></td><td>Binnenland, nördlich von Oslo</td></tr><tr><td><b>3,&nbsp;4</b></td><td>der Süden</td></tr><tr><td><b>5,&nbsp;6</b></td><td>der Westen</td></tr><tr><td><b>7</b></td><td>Trøndelag</td></tr><tr><td><b>8</b></td><td>der Norden</td></tr></table>`,
+  links:[["https://www.plonkit.net/norway", "Plonk-It-Guide: Norwegen", "Alle anderen Hinweise zum Land."]],
+  about:`Straßen: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Dezember 2026, vereinfacht. Dreistellige Straßen unter 20 km fehlen. Fähren sind Lücken in der Linie. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Küste und Nachbarländer: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"m", t:"Die großen", en:"The big ones", ch:"Europastraßen", keys:"E6 E18 E39 E16 E134 E10".split(" "), html:`An diesen sechs hängt alles andere.`},
+    {layer:"m", t:"Alle Europastraßen", en:"All E roads", ch:"Europastraßen", g:"e", html:`Die kurzen führen nach Schweden, Finnland, Russland und zum Nordkap.`, play:["du kennst alle Europastraßen", "die Nummern dazwischen laufen rund ums Land"]},
+    {layer:"m", t:"Wo welche Nummern liegen", en:"Where the numbers are", ch:"2 Ziffern", ask:"name", task:"Klick auf irgendeine Straße dieser Gruppe.", parts:{b:{n:"19 bis 35", t:"Der Osten", g:"b", h:334}, c:{n:"36 bis 47", t:"Der Süden", g:"c", h:206}, d:{n:"48 bis 65", t:"Der Westen", g:"d", h:46}, f:{n:"70 bis 78", t:"Die Mitte", g:"f", h:268}, g:{n:"80 to 87", t:"The north", g:"g", h:190}, h:{n:"91 bis 98", t:"Der hohe Norden", g:"h", h:0}}, html:`Die Nummern laufen einmal rund ums Land.`},
+    {layer:"m", g:"a", ch:"2 Ziffern"},
+    {layer:"m", t:"Straßen mit zwei Ziffern", en:"Roads with two digits", ch:"2 Ziffern", pick:["b", "c", "d", "f", "g", "h"], html:`Jetzt Teil für Teil.`},
+    {layer:"r3", t:"Straßen mit drei Ziffern", en:"Roads with three digits", ch:"3 Ziffern", ask:"name", task:"Klick auf irgendeine Straße dieser Gruppe.", parts:{o:{n:"1xx", t:"Rund um Oslo", g:"h1", h:334}, i:{n:"2xx", t:"Binnenland, nördlich von Oslo", g:"h2", h:28}, t:{n:"3xx, 4xx", t:"Der Süden", g:["h3", "h4"], h:206}, w:{n:"5xx, 6xx", t:"Der Westen", g:["h5", "h6"], h:46}, m:{n:"7xx", t:"Trøndelag", g:"h7", h:142}, n:{n:"8xx", t:"Der Norden", g:["h8a", "h8b", "h9"], h:228}}, html:`Zu viele, um sie einzeln zu lernen, aber die erste Ziffer verrät die Region.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/round.js?v=d2272c"></script><script src="learn/picker.js?v=aa2eb6"></script><script src="../learn/sync.js?v=1"></script><script src="learn/history.js?v=4f30af"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=3e129a"></script><script src="../learn/places/norway-highways.js?v=1"></script><script src="learn/mentions.js?v=467605"></script><script src="learn/teach.js?v=4a1944"></script>
+</body></html>

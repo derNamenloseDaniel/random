@@ -228,6 +228,26 @@ Naha | the red Shuri Castle | die rote Burg Shuri | Shuri Castle | Naha;red
 Sendai | zelkova-lined streets and Matsushima bay nearby | Zelkoven-Alleen und die Bucht Matsushima in der Nähe | Sendai | zelkova;Matsushima
 Fukuoka | the glass Fukuoka Tower by the sea | der gläserne Fukuoka Tower am Meer | Fukuoka Tower | mirror
 Takamatsu | the garden Ritsurin and the port to the Inland Sea | der Garten Ritsurin und der Hafen zur Inlandsee | Takamatsu, Kagawa | Ritsurin
+## Russia
+Moscow | seven pointed skyscrapers from Stalin's time | sieben spitze Hochhäuser aus Stalins Zeit | Seven Sisters (Moscow) | skyscrapers
+Saint Petersburg | canals and the golden dome of Saint Isaac's Cathedral | Kanäle und die goldene Kuppel der Isaakskathedrale | Saint Isaac's Cathedral | dome;gold
+Kazan | a white kremlin with a blue-domed mosque | ein weißer Kreml mit einer Moschee mit blauer Kuppel | Kazan Kremlin | white;mosque
+Volgograd | a giant statue of a woman with a sword | eine riesige Statue einer Frau mit Schwert | The Motherland Calls | statue;sword
+Vladivostok | huge cable-stayed bridges over the bays | riesige Schrägseilbrücken über den Buchten | Russky Bridge | cable-stayed
+Grozny | a group of skyscrapers beside a large mosque | eine Gruppe Hochhäuser neben einer großen Moschee | Grozny-City Towers | mosque
+Yakutsk | houses on stilts, because the ground is frozen | Häuser auf Stelzen, weil der Boden gefroren ist | Yakutsk | permafrost
+Kaliningrad | a red brick cathedral on an island | ein Dom aus rotem Backstein auf einer Insel | Königsberg Cathedral | brick;island
+Murmansk | a giant soldier statue above the harbor | eine riesige Soldatenstatue über dem Hafen | Alyosha Monument, Murmansk | soldier;statue
+Elista | Buddhist temples | buddhistische Tempel | Elista | Buddhist
+Khabarovsk | a very long bridge over the Amur | eine sehr lange Brücke über den Amur | Khabarovsk Bridge | Amur
+## Norway
+Oslo | a white opera house one can walk on | ein weißes Opernhaus, auf dem man laufen kann | Oslo Opera House | roof;white
+Bergen | colorful wooden houses at the harbor | bunte Holzhäuser am Hafen | Bryggen | wood;harbour
+Tromsø | a white triangular church beside a long bridge | eine weiße dreieckige Kirche neben einer langen Brücke | Arctic Cathedral | bridge
+Ålesund | Art Nouveau houses on narrow islands | Jugendstilhäuser auf schmalen Inseln | Ålesund (town) | Art Nouveau;island
+Trondheim | a huge stone cathedral | ein riesiger Dom aus Stein | Nidaros Cathedral | stone
+Røros | old dark wooden houses | alte dunkle Holzhäuser | Røros (town) | wooden
+Honningsvåg | the North Cape is on the same island | das Nordkap liegt auf derselben Insel | Honningsvåg | North Cape
 ## World
 Paris | the Eiffel Tower | der Eiffelturm | Paris | Eiffel Tower
 London | Big Ben and red double-decker buses | Big Ben und rote Doppeldeckerbusse | London | Big Ben;red

@@ -1,6 +1,6 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
-indonesia-provinces (also for indonesia-kabupaten), philippines-provinces
+indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
@@ -23,11 +23,12 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "mexico-states": (q.Proj(-117.2, 32.8, 26), "MEX", "MX", 3.6, 0, 0, None), "brazil-states": (q.Proj(-74.1, 5.4, 20), "BRA", "BR", 3.4, 0, 0, None),
        "germany-states": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .4, 60, (-2, 44, 23, 58)), "austria-states": (q.Proj(9.52, 49.03, 100), "AUT", "AT", 6, .4, 16, (4, 44, 22, 51.5)),
        "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14)),
-       "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27))}
+       "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27)),
+       "russia-phone": (q.Proj(18.8, 78.2, 11.6), "RUS", "RU", 4.5, .25, 45, (5, 28, 180, 80))}
 P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
 def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]
-D = js(f"data/{KEY}.js")[1]; ITEMS = (D["layers"].get("province") or next(iter(D["layers"].values())))["items"]
-INSET = {}
+D = js(f"data/{KEY}.js")[1]; ITEMS = (D["layers"].get("province") or D["layers"].get("3") or next(iter(D["layers"].values())))["items"]
+INSET = {}; FINE = min(1, P.s / 40)  # both carriageways are half a kilometer apart at most
 if KEY == "usa-states":
     from north_america_states import US_PLACE as INSET  # Alaska and Hawaii are drawn below the west
 
@@ -51,10 +52,10 @@ def towns(have):
     rows = []
     for l in open(GN, encoding="utf-8"):
         f = l.rstrip("\n").split("\t")
-        if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or sunk(f[1], float(f[5])) or f[1] in ("Budta", "Malingao", "Iligan City"): continue  # two villages with over a million people in GeoNames, one city twice
+        if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or CC == "RU" and re.search("[А-я]", f[1]) or sunk(f[1], float(f[5])) or f[1] in ("Budta", "Malingao", "Iligan City"): continue  # two villages with over a million people in GeoNames, one city twice
         lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get(f[10]); x, y = P(lon - 360 if put and lon > 0 else lon, lat)
         if put: s, dx, dy = put; x, y = round(x * s + dx, 1), round(y * s + dy, 1)
-        if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]), x, y, pop])
+        if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]) if CC != "RU" else q.ru_town(f[1]), x, y, pop])
     rows.sort(key=lambda r: (-r[3], len(r[0]))); big = []
     if have is None: # the biggest cities, two of them never at the same place. Capitals come with the areas
         have = big; cap = [v["city"] for v in ITEMS.values() if v.get("city")]
@@ -117,7 +118,7 @@ if FILES:
     for n, v in R.items(): # both carriageways as one line, see road_map.py
         out, used, u = [], set(), unary_union(v); u = linemerge(u) if hasattr(u, "geoms") else u
         for l in sorted(lines(u), key=lambda l: -l.length):
-            pts = [l.interpolate(i * .08) for i in range(int(l.length / .08) + 1)] + [l.interpolate(1, normalized=True)]; run, last = [], None; c = lambda p: (round(p.x / .18), round(p.y / .18))
+            pts = [l.interpolate(i * .08 * FINE) for i in range(int(l.length / .08 / FINE) + 1)] + [l.interpolate(1, normalized=True)]; run, last = [], None; c = lambda p: (round(p.x / .18 / FINE), round(p.y / .18 / FINE))
             for p in pts:
                 x, y = c(p)
                 if any((x + a, y + b) in used for a in (-1, 0, 1) for b in (-1, 0, 1)):
@@ -140,7 +141,7 @@ else:
 roads = []
 for n, v in R.items():
     if not v: continue
-    s = thin(MultiLineString(v), TOL); ls = [l for l in lines(s) if l.length > (.4 if FILES else 1.2)]
+    s = thin(MultiLineString(v), TOL); ls = [l for l in lines(s) if l.length > (.4 * FINE if FILES else 1.2)]
     if ls: s = MultiLineString(ls); roads.append([n, q.line_path(s), round(s.length)])
 roads = [r for r in roads if r[1]]; roads.sort(key=lambda r: (not r[0].startswith(("I-", "A")), -r[2])) # the numbers of freeways are written first
 

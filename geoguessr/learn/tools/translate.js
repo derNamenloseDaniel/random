@@ -4,7 +4,7 @@
    Needs acorn (npm ci in tests/). It stops with a list when a text has no translation or a translation is no longer used.
    tools/<lang>/ui.txt     texts of the scripts
                 pages.txt  texts of the pages, "## page" = only for that page
-                data.txt   names, clues and labels in learn/data/ (world_cities.txt: more cities, written by world_roads.py)
+                data.txt   names, clues and labels in learn/data/ (world_cities.txt, russia_cities.txt: more cities, written by world_roads.py and russia_names.py)
                 code.js    what is more than a text: grammar, words, exact places in the scripts
    What a page loads from learn/ comes from <lang>/learn/ if there is such a file, else from ../learn/. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "../.."), TESTS = path.join(G, "../tests/node_modules");
@@ -34,7 +34,7 @@ const readable = (t, names) => { const ps = t.prop.split("."), p = ps.at(-1), k 
 
 function build(lang) {
   const dir = path.join(__dirname, lang), ui = pairs(path.join(dir, "ui.txt")), pg = pairs(path.join(dir, "pages.txt")), dt = pairs(path.join(dir, "data.txt")), code = require(path.join(dir, "code.js"));
-  { const c = path.join(dir, "world_cities.txt"); if (fs.existsSync(c)) for (const [pg, o] of Object.entries(pairs(c))) dt[pg] = { ...o, ...dt[pg] }; } // cities of the road map, written by a tool: data.txt comes first
+  for (const f of ["world_cities.txt", "russia_cities.txt"]) { const c = path.join(dir, f); if (fs.existsSync(c)) for (const [pg, o] of Object.entries(pairs(c))) dt[pg] = { ...o, ...dt[pg] }; } // cities of the road maps, written by a tool: data.txt comes first
   const out = {}, bad = [], labels = {}, used = new Set(), hit = (src, sec, k) => { used.add(src + "\0" + sec + "\0" + k); return true; };
   const look = (k, ...ds) => { for (const [n, d, s] of ds) if (d[s] && Object.hasOwn(d[s], k)) { hit(n, s, k); return d[s][k]; } }; // the first dictionary that has it
   const grammar = s => s.replace(/\{([A-Za-z]+):(\d)\}/g, "{=_de.$1($$$2)}".replace("_de", "_" + lang));

@@ -2945,6 +2945,422 @@ It gives you the part of the country. 5 is only Mexico City and the towns around
 All 2-digit areas
 = Alle 2-stelligen Gebiete
 
+# phone-codes-russia
+Learnable Phone Codes Russia
+= Lernkarte: Vorwahlen in Russland
+Learn Russia's phone area codes on a map: the first two digits, all 87 areas from 301 to 879 and a click quiz for GeoGuessr.
+= Lern Russlands Vorwahlen auf einer Karte: die ersten zwei Ziffern, alle 87 Gebiete von 301 bis 879 und ein Klick-Quiz für GeoGuessr.
+The Urals
+= Der Ural
+Siberia
+= Sibirien
+Around Moscow
+= Rund um Moskau
+Far East
+= Ferner Osten
+Northwest
+= Nordwesten
+Volga
+= Wolga
+South
+= Süden
+The Urals and the north, then the south.
+= Der Ural und der Norden, dann der Süden.
+Left to right.
+= Von links nach rechts.
+South, west, then Moscow and the east.
+= Süden, Westen, dann Moskau und der Osten.
+The north, then the Pacific coast.
+= Der Norden, dann die Pazifikküste.
+Kaliningrad, on its own.
+= Kaliningrad, ganz allein.
+Down the Volga.
+= Die Wolga hinunter.
+From the plain to the Caucasus.
+= Von der Ebene zum Kaukasus.
+Moscow and east of it
+= Moskau und östlich davon
+491 to 494: straight up.
+= 491 bis 494: gerade nach oben.
+East of Moscow, bottom to top.
+= Östlich von Moskau, von unten nach oben.
+Moscow and the oblast around it.
+= Moskau und die Oblast drumherum.
+An arc at the top, a square below.
+= Oben ein Bogen, darunter ein Viereck.
+Smolensk, Tver, Yaroslavl: the arc.
+= Smolensk, Twer, Jaroslawl: der Bogen.
+Bryansk, Kaluga, Tula, Oryol: the square.
+= Brjansk, Kaluga, Tula, Orjol: das Viereck.
+South of Moscow
+= Südlich von Moskau
+A loop: right, then back up.
+= Eine Schleife: nach rechts, dann wieder hoch.
+From Kursk along Ukraine, then up.
+= Von Kursk an der Ukraine entlang, dann nach oben.
+811 to 815: straight up to Murmansk.
+= 811 bis 815: gerade hinauf nach Murmansk.
+Pskov up to Murmansk.
+= Von Pskow hinauf nach Murmansk.
+The second row: right, then up.
+= Die zweite Reihe: nach rechts, dann nach oben.
+North of the Volga
+= Nördlich der Wolga
+One line up to the right.
+= Eine Linie nach rechts oben.
+Mordovia up to Kirov.
+= Von Mordwinien hinauf nach Kirow.
+Up to Kazan, then down the Volga.
+= Hinauf nach Kasan, dann die Wolga hinunter.
+Penza up to Kazan, then the east of Tatarstan.
+= Von Pensa hinauf nach Kasan, dann der Osten von Tatarstan.
+Tolyatti down to the Caspian Sea.
+= Von Toljatti hinunter zum Kaspischen Meer.
+South and Caucasus
+= Süden und Kaukasus
+Two rows: the plain, then the mountains.
+= Zwei Reihen: die Ebene, dann die Berge.
+Rostov down to Sochi.
+= Von Rostow hinunter nach Sotschi.
+Stavropol, then the Caucasus from left to right.
+= Stawropol, dann der Kaukasus von links nach rechts.
+Over the Urals, then up to the north.
+= Über den Ural, dann hinauf in den Norden.
+Izhevsk, over the Urals, up to the Arctic.
+= Ischewsk, über den Ural, hinauf in die Arktis.
+The south, right to left.
+= Der Süden, von rechts nach links.
+Western Siberia
+= Westsibirien
+Left to right, then down.
+= Von links nach rechts, dann nach unten.
+Omsk to Kemerovo.
+= Von Omsk nach Kemerowo.
+Down to Mongolia.
+= Hinunter zur Mongolei.
+Middle Siberia
+= Mittelsibirien
+Left to right, around Lake Baikal.
+= Von links nach rechts, um den Baikalsee.
+Abakan to Chita.
+= Von Abakan nach Tschita.
+41x is the north, 42x the Pacific side.
+= 41x ist der Norden, 42x die Pazifikseite.
+Yakutia to Chukotka, then down to Kamchatka.
+= Von Jakutien nach Tschukotka, dann hinunter nach Kamtschatka.
+Next to China, west of Khabarovsk.
+= An China, westlich von Chabarowsk.
+Sakhalin, Khabarovsk, down to Vladivostok.
+= Sachalin, Chabarowsk, hinunter nach Wladiwostok.
+e.g. 8 (383) 223-45-67 or Kazan
+= z. B. 8 (383) 223-45-67 oder Kasan
+Buryatia, east of Lake Baikal.
+= Burjatien, östlich des Baikalsees.
+The largest city of the Urals.
+= Die größte Stadt im Ural.
+The largest city of Siberia.
+= Die größte Stadt Sibiriens.
+From the Arctic Ocean down to Tuva.
+= Vom Arktischen Ozean hinunter bis Tuwa.
+The west side of Lake Baikal.
+= Die Westseite des Baikalsees.
+The city. The oblast around it is 813.
+= Die Stadt. Die Oblast drumherum ist 813.
+Also Nenets, far to the right.
+= Auch die Nenzen, weit rechts.
+The west of Vologda Oblast.
+= Der Westen der Oblast Wologda.
+The part of Samara Oblast around Tolyatti.
+= Der Teil der Oblast Samara um Toljatti.
+The east of Tatarstan.
+= Der Osten von Tatarstan.
+Only Sochi and its coast.
+= Nur Sotschi und seine Küste.
+Inside 861.
+= Innerhalb von 861.
+The spa towns below Stavropol.
+= Die Kurorte unterhalb von Stawropol.
+Banner for apartments with the number 8 (3452) 94 01 95
+= Banner für Wohnungen mit der Nummer 8 (3452) 94 01 95
+RG72
+=
+Skip the
+= Lass die
+. The next three digits are the area, even when the brackets hold four or five.
+= weg. Die nächsten drei Ziffern sind das Gebiet, auch wenn vier oder fünf in der Klammer stehen.
+9xx is a mobile number, 800 is free of charge: no place. On old signs a 0 stands for the 4: (095) is Moscow, today 495.
+= 9xx ist eine Handynummer, 800 ist kostenlos: kein Ort. Auf alten Schildern steht statt der 4 eine 0: (095) ist Moskau, heute 495.
+Plonk It guide: Russia
+= Plonk It: Russland
+Borders: regions and districts of 2017, &copy;
+= Grenzen: Regionen und Kreise von 2017, &copy;
+(ODbL) via
+= (ODbL) über
+. Roads: OpenStreetMap. Neighbors, rivers and lakes:
+= . Straßen: OpenStreetMap. Nachbarländer, Flüsse und Seen:
+. Codes:
+= . Vorwahlen:
+numbering plan of 2022
+= Nummernplan von 2022
+. The occupied parts of Ukraine are not part of the quiz.
+= . Die besetzten Teile der Ukraine gehören nicht zum Quiz.
+3 is the Urals and Siberia, 8 the west. Only 4 is in two places.
+= 3 ist der Ural und Sibirien, 8 der Westen. Nur die 4 gibt es an zwei Stellen.
+The Urals and Siberia
+= Der Ural und Sibirien
+The Far East
+= Der Ferne Osten
+The rest of the west
+= Der Rest des Westens
+3x: the Urals and Siberia
+= 3x: der Ural und Sibirien
+4x: Moscow and the Far East
+= 4x: Moskau und der Ferne Osten
+8x: northwest, Volga, south
+= 8x: Nordwesten, Wolga, Süden
+All two digits
+= Alle zwei Ziffern
+xx
+=
+big
+= groß
+Two digits already give you the part of the country.
+= Schon zwei Ziffern verraten dir den Teil des Landes.
+you know the part of Russia from the first two digits
+= du erkennst den Teil Russlands an den ersten zwei Ziffern
+the third digit gives you the region
+= die dritte Ziffer verrät dir die Region
+The big cities
+= Die großen Städte
+The largest cities. You will see these codes most often.
+= Die größten Städte. Diese Vorwahlen siehst du am häufigsten.
+
+# highways-norway
+Learnable Highways Norway
+= Lernkarte: Straßen in Norwegen
+Learn the numbered roads of Norway on a map: type a number like E6, 85 or 8xx to see where it runs, then take the quiz for GeoGuessr.
+= Lern Norwegens nummerierte Straßen auf einer Karte: Tipp eine Nummer wie E6, 85 oder 8xx ein und sieh, wo sie verläuft. Danach kommt das Quiz für GeoGuessr.
+e.g. E6 or 85
+= z. B. E6 oder 85
+8xx
+=
+E and 2 digits
+= E und 2 Ziffern
+road
+= Straße
+roads
+= Straßen
+E roads
+= Europastraßen
+E6 is the backbone from south to north. E39 follows the west coast, E10 crosses Lofoten.
+= Die E6 ist das Rückgrat von Süd nach Nord. Die E39 folgt der Westküste, die E10 führt über die Lofoten.
+2 to 17: the long ones
+= 2 bis 17: die langen
+All long. 3, 4 and 7 start in the east, 5, 13 and 15 in the west, 17 follows the coast in the north.
+= Alle lang. 3, 4 und 7 beginnen im Osten, 5, 13 und 15 im Westen, die 17 folgt im Norden der Küste.
+19 to 35: the east
+= 19 bis 35: der Osten
+From the Oslofjord up to Røros.
+= Vom Oslofjord bis Røros.
+36 to 47: the south
+= 36 bis 47: der Süden
+From Telemark along the south coast to Haugesund.
+= Von Telemark an der Südküste entlang bis Haugesund.
+48 to 65, 79: the west
+= 48 bis 65, 79: der Westen
+The fjords, from Hardanger up to Kristiansund.
+= Die Fjorde, von Hardanger bis Kristiansund.
+70 to 78: the middle
+= 70 bis 78: die Mitte
+From Kristiansund up to Mosjøen.
+= Von Kristiansund bis Mosjøen.
+80 to 87: the north
+= 80 bis 87: der Norden
+From Bodø up to Senja.
+= Von Bodø bis Senja.
+91 to 98: the far north
+= 91 bis 98: der hohe Norden
+From Tromsø to the Russian border.
+= Von Tromsø bis zur russischen Grenze.
+The backbone: Oslo, Trondheim, Narvik, Alta, up to Russia.
+= Das Rückgrat: Oslo, Trondheim, Narvik, Alta, bis kurz vor Russland.
+From Tromsø to Finland.
+= Von Tromsø nach Finnland.
+All along Lofoten, then to Sweden.
+= Über die ganzen Lofoten, dann nach Schweden.
+From Mo i Rana to Sweden.
+= Von Mo i Rana nach Schweden.
+From Trondheim to Sweden.
+= Von Trondheim nach Schweden.
+Oslo to Bergen through the mountains.
+= Von Oslo durch die Berge nach Bergen.
+The south coast through Oslo to Sweden.
+= Die Südküste entlang, über Oslo nach Schweden.
+The west coast, with many ferries.
+= Die Westküste, mit vielen Fähren.
+Through the empty plateau of Finnmark.
+= Durch die leere Hochebene der Finnmark.
+To the North Cape.
+= Zum Nordkap.
+Around the coast of the Varanger peninsula.
+= An der Küste der Varanger-Halbinsel entlang.
+The road to Russia.
+= Die Straße nach Russland.
+Across southern Norway to Haugesund.
+= Quer durch Südnorwegen nach Haugesund.
+From the mountains down to Ålesund.
+= Aus den Bergen hinunter nach Ålesund.
+East of E6, the short way from Oslo to Trondheim.
+= Östlich der E6, der kurze Weg von Oslo nach Trondheim.
+Over the Hardangervidda plateau.
+= Über die Hochebene Hardangervidda.
+Up the Setesdal valley.
+= Das Tal Setesdal hinauf.
+Along the fjords: Odda, Voss, Vik.
+= Entlang der Fjorde: Odda, Voss, Vik.
+From the outer coast to Gudbrandsdalen.
+= Von der äußeren Küste ins Gudbrandsdalen.
+The coast road of Nordland, with many ferries.
+= Die Küstenstraße von Nordland, mit vielen Fähren.
+Along the mountains of Rondane.
+= An den Bergen von Rondane entlang.
+Up the Numedal valley.
+= Das Tal Numedal hinauf.
+The coast between Flekkefjord and Stavanger.
+= Die Küste zwischen Flekkefjord und Stavanger.
+Over the Valdresflye plateau.
+= Über die Hochebene Valdresflye.
+Over the mountains to Hemsedal.
+= Über die Berge nach Hemsedal.
+Over the Sognefjellet mountains.
+= Über das Gebirge Sognefjellet.
+Geiranger and the hairpins of Trollstigen.
+= Geiranger und die Serpentinen von Trollstigen.
+The Atlantic Road, bridges from island to island.
+= Die Atlantikstraße, Brücken von Insel zu Insel.
+The whole length of Vesterålen.
+= Durch die ganzen Vesterålen.
+From Lødingen to Vesterålen.
+= Von Lødingen auf die Vesterålen.
+Crosses Senja.
+= Quer über Senja.
+Through Karasjok to Finland. A short second part is at Neiden.
+= Über Karasjok nach Finnland. Ein kurzes zweites Stück liegt bei Neiden.
+The far northeast: Lakselv to Tana Bru.
+= Der äußerste Nordosten: von Lakselv nach Tana Bru.
+county road
+= Provinzstraße
+county roads
+= Provinzstraßen
+1xx: around Oslo
+= 1xx: rund um Oslo
+2xx: inland
+= 2xx: Binnenland
+3xx: Vestfold and Telemark
+= 3xx: Vestfold und Telemark
+4xx: the south
+= 4xx: der Süden
+5xx: southwest
+= 5xx: Südwesten
+6xx: the fjords
+= 6xx: die Fjorde
+7xx: Trøndelag
+=
+800 and 950 are here, too.
+= Auch 800 und 950 liegen hier.
+8xx: Nordland
+=
+8xx: Lofoten to Tromsø
+= 8xx: Lofoten bis Tromsø
+88x, 89x: Finnmark
+=
+Green
+= Grüne
+signs are E roads and national roads,
+= Schilder sind Europa- und Nationalstraßen,
+white
+= weiße
+ones are county roads.
+= sind Provinzstraßen.
+Orange sign about works with the white number plate 306
+= Orangefarbenes Hinweisschild mit der weißen Nummer 306
+Vestfold, the region of the 3
+= Vestfold, die Region der 3
+Peter Fiskerstrand
+=
+, public domain, cropped
+= , gemeinfrei, zugeschnitten
+Two digits
+= Zwei Ziffern
+count up from the southeast around the coast to the far north: 20s in the east, 40s in the south, 60s in the west, 80s and 90s in the north.
+= zählen vom Südosten um die Küste herum bis in den hohen Norden: 20er im Osten, 40er im Süden, 60er im Westen, 80er und 90er im Norden.
+Three digits
+= Drei Ziffern
+do the same with the first one:
+= machen es mit der ersten Ziffer genauso:
+around Oslo
+= rund um Oslo
+inland, north of Oslo
+= Binnenland, nördlich von Oslo
+Trøndelag
+=
+Plonk It guide: Norway
+= Plonk-It-Guide: Norwegen
+(ODbL), December 2026, simplified. Roads with three digits below 20 km are left out. Ferries are gaps in the line. Towns:
+= (ODbL), Dezember 2026, vereinfacht. Dreistellige Straßen unter 20 km fehlen. Fähren sind Lücken in der Linie. Orte:
+(CC BY). Coast and neighboring countries:
+= (CC BY). Küste und Nachbarländer:
+The big ones
+= Die großen
+Everything else hangs on these six.
+= An diesen sechs hängt alles andere.
+All E roads
+= Alle Europastraßen
+The short ones lead to Sweden, Finland, Russia and the North Cape.
+= Die kurzen führen nach Schweden, Finnland, Russland und zum Nordkap.
+you know all the E roads
+= du kennst alle Europastraßen
+the numbers between them go around the country
+= die Nummern dazwischen laufen rund ums Land
+Where the numbers are
+= Wo welche Nummern liegen
+19 to 35
+= 19 bis 35
+36 to 47
+= 36 bis 47
+48 to 65
+= 48 bis 65
+70 to 78
+= 70 bis 78
+80 to 87
+= 80 bis 87
+91 to 98
+= 91 bis 98
+The far north
+= Der hohe Norden
+The numbers go once around the country.
+= Die Nummern laufen einmal rund ums Land.
+Roads with two digits
+= Straßen mit zwei Ziffern
+Now part by part.
+= Jetzt Teil für Teil.
+Roads with three digits
+= Straßen mit drei Ziffern
+1xx
+=
+Around Oslo
+= Rund um Oslo
+2xx
+=
+Inland, north of Oslo
+= Binnenland, nördlich von Oslo
+3xx, 4xx
+=
+5xx, 6xx
+=
+7xx
+=
+
 # phone-codes-south-africa
 Learnable Phone Codes South Africa
 = Lernkarte: Vorwahlen in Südafrika

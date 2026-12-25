@@ -111,13 +111,14 @@ function shield(kind, t) { // road shield, 60 high, centered on 0,0
   const n = String(t).length, x = n > 2 ? 1.22 : 1, f = n > 3 ? 21 : n > 2 ? 25 : 28;
   if (kind === "zan") return `<path d="M0-29.500 30.500-8 20.500 28.500H-20.500L-30.500-8Z" fill="#fff" stroke="#1c2430" stroke-width="1.400" stroke-linejoin="round"/><path d="M0-25.500 26.800-6.600 18 25H-18L-26.800-6.600Z" fill="#0b57ad"/><text y="-13" font-size="12" fill="#ffd400">N</text><text y="8" font-size="${n > 2 ? 24 : 31}" fill="#ffd400">${esc(t)}</text>`; // South Africa: national route
   if (kind === "zar") return (n > 2 ? `<rect x="-36" y="-29" width="72" height="58" rx="7" fill="#fff" stroke="#1c2430" stroke-width="1.400"/><rect x="-32.500" y="-25.500" width="65" height="51" rx="4.500" fill="#00743a"/>` : `<path d="M0-31 39 0 0 31-39 0Z" fill="#fff" stroke="#1c2430" stroke-width="1.400" stroke-linejoin="round"/><path d="M0-27.200 34.200 0 0 27.200-34.200 0Z" fill="#00743a"/>`) + `<text y="-15" font-size="${n > 2 ? 13 : 10}" fill="#ffe000">R</text><text y="4" dy="${n > 2 ? 4 : 0}" font-size="${n > 3 ? 22 : n > 2 ? 29 : 28}" fill="#ffe000">${esc(t)}</text>`; // provincial route: a diamond, regional route with three digits: a rectangle
+  if (kind === "no") { const g = /^e/i.test(t) || C.green?.includes(String(t)), w = 31 * broad(String(t), kind); return `<rect x="${-w + .5}" y="-30.500" width="${2 * w - 1}" height="61" rx="8" fill="${g ? "#fff" : "#111"}"/><rect x="${-w + 3}" y="-28" width="${2 * w - 6}" height="56" rx="6" fill="${g ? "#00704a" : "#fff"}"/><text y="1" font-size="34" fill="${g ? "#fff" : "#111"}">${esc(t)}</text>`; } // Norway: E roads and national roads green, county roads white
   return kind === "us"
     ? `<g transform="scale(${x} 1) translate(-30 -30)"><path d="M30 5C24 9 15 8 10 3L3 11C7 17 6 22 4 29 0 42 9 51 20 53 25 54 28 55 30 58 32 55 35 54 40 53 51 51 60 42 56 29 54 22 53 17 57 11L50 3C45 8 36 9 30 5Z" fill="#fff" stroke="#111" stroke-width="3.500" stroke-linejoin="round"/></g><text y="1" font-size="${f}" fill="#111">${esc(t)}</text>`
     : `<g transform="scale(${x} 1) translate(-30 -30)"><path d="M9 1.500C15 6 23 6 30 2 37 6 45 6 51 1.500 57 9 60 18 59 28 57.500 43 45 53 30 59 15 53 2.500 43 1 28 0 18 3 9 9 1.500Z" fill="#fff" stroke="#1d2a44" stroke-width="1.200"/><path d="M5 18.500C4 21 3.800 25 4 28 5.500 41 16 50 30 55.600 44 50 54.500 41 56 28 56.200 25 56 21 55 18.500Z" fill="#1f4fa3"/><path d="M5.700 15.500C6.800 11.600 8.200 8.300 10 5.600 16.500 9 23.500 8.900 30 5.500 36.500 8.900 43.500 9 50 5.600 51.800 8.300 53.200 11.600 54.300 15.500Z" fill="#c4232f"/></g><text y="6" font-size="${f - 1}" fill="#fff">${esc(t)}</text>`;
 }
-const ROAD = {is:"Interstate ", us:"U.S. Route ", zan:"Route N", zar:"Route R"};
-const broad = (t, kind = L.shield) => t.length > 2 ? 1.22 : kind === "zar" ? 1.3 : 1; // width of a shield : its height
-const shieldIcon = (kind, t, h) => { const w = String(t).length > 2 ? 76 : kind === "zar" ? 80 : 63; return `<svg class="shield" viewBox="${-w / 2} -31 ${w} 62" width="${(h * w / 62).toFixed(1)}" height="${h}" role="img" aria-label="${ROAD[kind]}${esc(t)}">${shield(kind, t)}</svg>`; };
+const ROAD = {is:"Interstate ", us:"U.S. Route ", zan:"Route N", zar:"Route R", no:"Road "};
+const broad = (t, kind = L.shield) => kind === "no" ? .5 + t.length * .33 : t.length > 2 ? 1.22 : kind === "zar" ? 1.3 : 1; // width of a shield : its height
+const shieldIcon = (kind, t, h) => { const w = kind === "no" ? 62 * broad(String(t), kind) : String(t).length > 2 ? 76 : kind === "zar" ? 80 : 63; return `<svg class="shield" viewBox="${-w / 2} -31 ${w} 62" width="${(h * w / 62).toFixed(1)}" height="${h}" role="img" aria-label="${ROAD[kind]}${esc(t)}">${shield(kind, t)}</svg>`; };
 const aspect = {}; let pictures = 0; // width / height of the pictures, known once they are loaded; pictures counts them
 function loadPictures() { for (const k of KS) { const u = I[k].img; if (!u || aspect[u]) continue; const i = new Image(); i.onload = () => { aspect[u] = i.naturalWidth / i.naturalHeight || 1; pictures++; frame(); }; aspect[u] = 1; i.src = "learn/" + u; } }
 
@@ -384,12 +385,12 @@ const small = k => roads ? Math.max(I[k].b[2] - I[k].b[0], I[k].b[3] - I[k].b[1]
 /* ---- road filter: the matches of all layers are drawn on top of the faded map. A match is named by its full id, because it can belong to another layer ---- */
 let filt = null, fhov = null, kept = ""; // filt: {list: full ids, box, ways: path of each one}, fhov: the match that is pointed at, kept: text of the filter while a quiz runs
 const as = (f, fn) => { const a = [cur, I, L]; cur = kindOf(f); I = D.layers[cur].items; L = C.layers.find(l => l.id === cur) || L; try { return fn(keyOf(f)); } finally { [cur, I, L] = a; } }; // does something with an item as if its layer was open
-const SIGN = ["is", "us", "zan", "zar"], number = f => as(f, k => fold(digits(k)));
+const SIGN = ["is", "us", "zan", "zar", "no"], number = f => as(f, k => fold(digits(k)));
 function readFilter(t) { // "N1, R56x" -> [{raw, sign, num}]. null: this is not a list of roads but a name, []: only the letter is there so far
-  const q = fold(t).trim(), out = []; let i = 0; if (!q) return null; if (/^(interstate|is|i|u\.? ?s\.?|n|r|route|highway|hwy)[\s.-]*$/.test(q)) return [];
+  const q = fold(t).trim(), out = []; let i = 0; if (!q) return null; if (/^(interstate|is|i|u\.? ?s\.?|n|r|rv|fv|e|route|highway|hwy)[\s.-]*$/.test(q)) return [];
   while (i < q.length) {
-    const m = q.slice(i).match(/^[\s,;]*(?:(?:(interstate|is|i)|(u\.? ?s\.?)|(n)|(r))?[\s.-]*(?:(?:route|highway|hwy)[\s.-]*)?)([\dx]{1,4}[a-z]?)(?=[\s,;]|$)/); if (!m) return out.length && /^[\s,;]*[a-z]{0,2}[\s,;.-]*$/.test(q.slice(i)) ? out : null; // the last one is still being typed
-    const sign = SIGN[m.slice(1, 5).findIndex(Boolean)]; if (!sign && !/\d/.test(m[5]) && !/^xx/.test(m[5])) return null; i += m[0].length; out.push({raw:m[0].replace(/^[\s,;]+/, "").toUpperCase().replace(/X/g, "x"), sign, num:m[5]});
+    const m = q.slice(i).match(/^[\s,;]*(?:(?:(interstate|is|i)|(u\.? ?s\.?)|(n)|(r)|(rv|fv|riksvei|fylkesvei|(?=e\s?\d)))?[\s.-]*(?:(?:route|highway|hwy)[\s.-]*)?)((?:e\s?)?[\dx]{1,4}[a-z]?)(?=[\s,;]|$)/); if (!m) return out.length && /^[\s,;]*[a-z]{0,2}[\s,;.-]*$/.test(q.slice(i)) ? out : null; // the last one is still being typed
+    const sign = SIGN[m.slice(1, 6).findIndex(Boolean)]; if (!sign && !/\d/.test(m[6]) && !/^xx/.test(m[6])) return null; i += m[0].length; out.push({raw:m[0].replace(/^[\s,;]+/, "").toUpperCase().replace(/X/g, "x"), sign, num:m[6].replace(/\s/, "")});
   }
   return out;
 }
@@ -495,9 +496,9 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
   for (let f = 1; f > .45; f -= .02) { const o = []; for (let i = 0; i < 11; i++) for (let j = 0; j < 11; j++) o.push(v(S * f, i / 10, j / 10)); o.sort((a, b) => a.d - b.d); for (const t of o) if (!things.some(q => edges.some(([x, y]) => { const a = x * t.s + t.x, b = y * t.s + t.y; return a > q[0] && a < q[2] && b > q[1] && b < q[3]; }))) return t; }
   return v(S, .5, .5);
 }
+function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#vMap").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
 function whole() {
   const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h].join(); if (key === room.key) return room.v;
-  const st = map.getBoundingClientRect(), things = () => $$("#zoom button,#vMap").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]);
   const beside = () => place([pad, pad, w - pad, h - pad], things()); let v;
   v = beside();
   room = {key, v:{s:v.s, x:v.x, y:v.y}}; return room.v;
@@ -505,7 +506,10 @@ function whole() {
 function fitted(b) { // the view that shows box b in the free part of the map. Without a box: the whole country
   if (!b) return {...whole()};
   const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, max = fitted().s * (roads ? 16 : live() && marked(Q.type) ? 30 : 9) /* a tiny asked country has to be seen, too */, s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
-  return {s, x:(w - (b[0] + b[2]) * s) / 2, y:(h - (b[1] + b[3]) * s) / 2};
+  const at = (s, i, j) => ({s, x:pad + (w - 2 * pad - (b[2] - b[0]) * s) * i - b[0] * s, y:pad + (h - 2 * pad - (b[3] - b[1]) * s) * j - b[1] * s}); if (!lesson || !lesson.on.size) return at(s, .5, .5);
+  const q = things(), p = [...lesson.on].filter(k => I[k]).map(k => I[k].l[0]), free = t => !p.some(([x, y]) => { const a = x * t.s + t.x, c = y * t.s + t.y; return q.some(r => a > r[0] && a < r[2] && c > r[1] && c < r[3]); });
+  for (let f = 1; f > .5; f -= .05) for (const [i, j] of [[.5, .5], [1, .5], [.5, 0], [1, 0], [.5, 1], [0, .5]]) if (free(at(s * f, i, j))) return at(s * f, i, j); // an area of the lesson must not lie below a button
+  return at(s, .5, .5);
 }
 function closeUp(k) { // a small asked item is enlarged, but only so far that one still sees where it is
   const b = roads ? I[k].b : core(k), s0 = fitted().s, size = Math.max(b[2] - b[0], b[3] - b[1], .01) * s0, r = narrow() ? 60 : 110; if (size >= r) return undefined;
@@ -597,7 +601,7 @@ const clueRow = (k, a) => { const n = I[k].on.length, more = a && !I[k].on.inclu
 const duo = k => `<div class="duo">${I[k].two.map(q => { const p = photosOf(q); return p.length ? shot(another(q, p), Cap(THING())) : `<img src="${esc(pic(q))}" alt="${esc(Cap(THING()))}">`; }).join("<b>+</b>")}</div>`;
 function showClue(k, box) { // an open clue: what it looks like and where it is found. An area: its clues, the strongest first
   const v = I[k], hint = hintOf(k), also = L.also?.[k] || []; let html = `<div id="code"><strong>${esc(v.n)}</strong><button class="x" id="x" aria-label="Close" title="Close (Esc)">×</button></div>`;
-  if (v.on) html += `${v.two ? `<div class="clues">${v.two.map(q => clueRow(q)).join("")}</div><p>Both together: only in ${areaList(v.on)}.</p>` : `<div class="pic${photosOf(k).length > 1 ? " many" : ""}">${photosOf(k).slice(0, 4).map(p => shot(p, `Photo: ${v.n}`, true)).join("") || `<img src="${esc(pic(k))}" alt="${esc(v.n)}">`}</div><p>${also.length ? "Mostly in" : v.on.length === 1 ? "Only in" : "Found in"} ${areaList(v.on, 40)}${also.length ? `, sometimes in ${areaList(also)}` : ""}.</p>`}${hint ? `<p class="hook">${refs.text(hint, full(k))}</p>` : ""}`;
+  if (v.on) html += `${v.two ? `<div class="clues">${v.two.map(q => clueRow(q)).join("")}</div><p>Both together: only in ${areaList(v.on)}.</p>` : `<div class="pic${photosOf(k).length > 1 ? " many" : ""}">${photosOf(k).slice(0, 4).map(p => shot(p, `Photo: ${v.n}`, true)).join("") || `<img src="${esc(pic(k))}" alt="${esc(v.n)}">`}</div><p>${also.length ? "Mostly in" : v.but ? "Typical of" : v.on.length === 1 ? "Only in" : "Found in"} ${areaList(v.on, 40)}${also.length ? `, sometimes in ${areaList(also)}` : ""}.</p>`}${hint ? `<p class="hook">${refs.text(hint, full(k))}</p>` : ""}${v.but ? `<details class="but"${v.open ? " open" : ""}><summary>Exceptions</summary><p>${refs.text(v.but, full(k))}</p></details>` : ""}${v.src ? `<p class="src">Source: <a href="${esc(v.src[1])}" target="_blank" rel="noopener">${esc(v.src[0])}</a></p>` : ""}`;
   else { const c = cluesAt(k), two = Object.keys(I).filter(q => I[q].two && I[q].on.includes(k)); html += c.length ? `<div class="clues">${c.map(q => clueRow(q, k)).join("")}</div>${two.length ? `<p class="small soft">Together they leave only this one:</p><div class="clues">${two.map(q => `<button class="clue" data-clue="${q}"><img src="${esc(pic(q))}" alt="" loading="lazy"><span><strong>${esc(I[q].n)}</strong></span></button>`).join("")}</div>` : ""}` : `<p class="soft">No clue for this ${esc(AREA()[0])} yet.</p>`; }
   box.innerHTML = html; $("#x").onclick = () => { clearFind(); back(); };
   for (const e of box.querySelectorAll("[data-clue]")) { e.onpointerenter = e.onfocus = () => peek(e.dataset.clue); e.onpointerleave = e.onblur = () => peek(null); e.onclick = () => { peek(null); pin(e.dataset.clue); if (!inView(pinned)) fit(); }; }
@@ -642,13 +646,13 @@ if ($("#mfil")) {
 /* ---- search ---- */
 let found = [], at = 0;
 function search(t) { // [{f, l, r, why}], best first; the open layer before the other ones. why = the line in the panel that matched
-  const out = [], q = fold(t.trim()), num = t.replace(/\D/g, "").replace(/^0/, ""), road = q.match(/^(?:(interstate|is|i)|(u\.? ?s\.?(?: ?route| ?highway| ?hwy)?)|(n)|(r)|route|highway|hwy)?[\s.-]*(\d+\s?[a-z]?)$/), sign = road && ["is", "us", "zan", "zar"][road.slice(1, 5).findIndex(Boolean)]; if (!q) return out;
+  const out = [], q = fold(t.trim()), num = t.replace(/\D/g, "").replace(/^0/, ""), road = q.match(/^(?:(interstate|is|i)|(u\.? ?s\.?(?: ?route| ?highway| ?hwy)?)|(n)|(r)|(rv|fv|riksvei|fylkesvei)|route|highway|hwy)?[\s.-]*((?:e\s?)?\d+\s?[a-z]?)$/), sign = road && SIGN[road.slice(1, 6).findIndex(Boolean)]; if (!q) return out;
   const forms = [...new Set([q, q.replace(/([aou])e/g, "$1")])], rank = s => { s = fold(s || ""); return Math.min(...forms.map((f, i) => i / 2 + (s === f ? 1 : s.startsWith(f) ? 2 : s.split(/[\s(,/-]+/).some((w, j, a) => w && a.slice(j).join(" ").startsWith(f)) ? 3 : f.length > 2 && s.includes(f) ? 6 : 99))); };
   const lists = C.layers.filter(l => l === L || !l.quiet).map(l => [l, l.id, l === L ? 0 : 20]);
   for (const [l, data, off] of lists) {
     const items = D.layers[data].items, add = (k, r, why) => out.push({f:data + "/" + k, l, r:r + off, why});
     if (l.ask === "number" && /\d/.test(t)) { const d = C.parse(t); if (!d) continue; const hit = Object.keys(items).filter(k => d.startsWith(k)).sort((a, b) => b.length - a.length)[0]; if (hit) add(hit, 0); else for (const k in items) if (k.startsWith(d)) add(k, 1); continue; }
-    if (l.shield && road) { if (sign && l.shield !== sign) continue; const d = road[5].replace(/\s/g, ""); for (const k in items) { const c = fold(digits(k, items)); if (c === d) add(k, 0); else if (c.startsWith(d)) add(k, 1 + c.length / 100); } continue; }
+    if (l.shield && road) { if (sign && l.shield !== sign) continue; const d = road[6].replace(/\s/g, ""); for (const k in items) { const c = fold(digits(k, items)); if (c === d) add(k, 0); else if (c.startsWith(d)) add(k, 1 + c.length / 100); } continue; }
     for (const k in items) {
       const v = items[k], r = Math.min(fold(v.a || "") === q || fold(k) === q ? 0 : 99, rank(v.n), rank(v.city?.[0]) + 1, v.of ? rank(v.of) + 1 : 99, ...(v.alt || []).map(t => t.length > 3 || t === q ? rank(t) + .5 : 99), v.from ? Math.min(rank(v.from), rank(v.to), ...(v.via || []).map(rank)) + 2 : 99); if (r < 90) { add(k, r + v.n.length / 1000); continue; }
       let best = null; for (const [name, text] of v.more || []) for (const part of String(text).split(/\s*[,;]\s*|\s+and\s+/)) { const n = /^\+?[\d\s-]+$/.test(part) && part.replace(/\D/g, "").replace(/^0/, ""), r = n ? num && !/[a-z]/.test(q) && (n.startsWith(num) || n.length > 1 && num.startsWith(n)) ? 1 : 99 : rank(part); if (r < 90 && (!best || r < best[0])) best = [r, `${name}: ${part}`]; } if (best) add(k, best[0] + 2.5, best[1]);

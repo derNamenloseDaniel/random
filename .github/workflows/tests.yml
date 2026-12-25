@@ -30,7 +30,7 @@ jobs:
           - {group: pages, suites: page_ar page_vn overview world_map card steady result score zone eye bars four bubbles dots pointer}
           - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}
           - {group: quiz-1, suites: data codes fourth quiz_usa quiz_usa_roads quiz_phone_1 quiz_phone_2}
-          - {group: quiz-2, suites: quiz_america quiz_europe quiz_roads}
+          - {group: quiz-2, suites: quiz_america quiz_europe quiz_roads quiz_roads_no}
           - {group: quiz-3, suites: quiz_asia names_1 names_2 names_3}
           - {group: german, suites: german_flag german_1 german_2 german_3 german_4}
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}

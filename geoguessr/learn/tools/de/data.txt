@@ -291,6 +291,346 @@ Cape Town
 Cape Town to Velddrif, the West Coast road
 = Kapstadt bis Velddrif, die Straße an der Westküste
 
+## phone-codes-russia
+Region
+=
+Regions
+= Regionen
+On signs
+= Auf Schildern
+Buryatia
+= Burjatien
+Zabaykalsky Krai
+= Region Transbaikalien
+Udmurtia
+= Udmurtien
+Perm Krai
+= Region Perm
+Sverdlovsk Oblast
+= Oblast Swerdlowsk
+Tyumen Oblast
+= Oblast Tjumen
+Khanty-Mansi
+= Chanten und Mansen
+Bashkortostan
+= Baschkortostan
+Yamalo-Nenets
+= Jamal-Nenzen
+Chelyabinsk Oblast
+= Oblast Tscheljabinsk
+Kurgan Oblast
+= Oblast Kurgan
+Orenburg Oblast
+= Oblast Orenburg
+Omsk Oblast
+= Oblast Omsk
+Tomsk Oblast
+= Oblast Tomsk
+Novosibirsk Oblast
+= Oblast Nowosibirsk
+Kemerovo Oblast
+= Oblast Kemerowo
+Altai Krai
+= Region Altai
+Altai Republic
+= Republik Altai
+Khakassia
+= Chakassien
+Krasnoyarsk Krai
+= Region Krasnojarsk
+Tuva
+= Tuwa
+Irkutsk Oblast
+= Oblast Irkutsk
+Kaliningrad Oblast
+= Oblast Kaliningrad
+Yakutia (Sakha)
+= Jakutien (Sacha)
+Magadan Oblast
+= Oblast Magadan
+Kamchatka Krai
+= Region Kamtschatka
+Amur Oblast
+= Oblast Amur
+Khabarovsk Krai
+= Region Chabarowsk
+Primorsky Krai
+= Region Primorje
+Sakhalin Oblast
+= Oblast Sachalin
+Jewish Autonomous Oblast
+= Jüdische Autonome Oblast
+Chukotka
+= Tschukotka
+Kursk Oblast
+= Oblast Kursk
+Belgorod Oblast
+= Oblast Belgorod
+Voronezh Oblast
+= Oblast Woronesch
+Lipetsk Oblast
+= Oblast Lipezk
+Tambov Oblast
+= Oblast Tambow
+Smolensk Oblast
+= Oblast Smolensk
+Tver Oblast
+= Oblast Twer
+Bryansk Oblast
+= Oblast Brjansk
+Kaluga Oblast
+= Oblast Kaluga
+Yaroslavl Oblast
+= Oblast Jaroslawl
+Oryol Oblast
+= Oblast Orjol
+Tula Oblast
+= Oblast Tula
+Ryazan Oblast
+= Oblast Rjasan
+Vladimir Oblast
+= Oblast Wladimir
+Ivanovo Oblast
+= Oblast Iwanowo
+Kostroma Oblast
+= Oblast Kostroma
+Moscow Oblast
+= Oblast Moskau
+Pskov Oblast
+= Oblast Pskow
+Leningrad Oblast
+= Oblast Leningrad
+Karelia
+= Karelien
+Murmansk Oblast
+= Oblast Murmansk
+Novgorod Oblast
+= Oblast Nowgorod
+Vologda Oblast
+= Oblast Wologda
+Arkhangelsk Oblast, Nenets
+= Oblast Archangelsk, Nenzen
+Komi Republic
+= Republik Komi
+Nizhny Novgorod Oblast
+= Oblast Nischni Nowgorod
+Kirov Oblast
+= Oblast Kirow
+Mordovia
+= Mordwinien
+Chuvashia
+= Tschuwaschien
+Penza Oblast
+= Oblast Pensa
+Ulyanovsk Oblast
+= Oblast Uljanowsk
+Volgograd Oblast
+= Oblast Wolgograd
+Saratov Oblast
+= Oblast Saratow
+Samara Oblast
+= Oblast Samara
+Kalmykia
+= Kalmückien
+Astrakhan Oblast
+= Oblast Astrachan
+Krasnodar Krai
+= Region Krasnodar
+Rostov Oblast
+= Oblast Rostow
+Stavropol Krai
+= Region Stawropol
+Kabardino-Balkaria
+= Kabardino-Balkarien
+North Ossetia
+= Nordossetien
+Chechnya
+= Tschetschenien
+Dagestan
+=
+Ingushetia
+= Inguschetien
+Karachay-Cherkessia
+= Karatschai-Tscherkessien
+499. Suburbs use 495 too
+= 499. Auch Vororte haben 495
+498, close to Moscow
+= 498, nah an Moskau
+Chita
+= Tschita
+Izhevsk, Votkinsk
+= Ischewsk, Wotkinsk
+Perm, Berezniki
+= Perm, Beresniki
+Yekaterinburg, Nizhny Tagil, Kamensk-Uralsky
+= Jekaterinburg, Nischni Tagil, Kamensk-Uralski
+Tyumen, Tobolsk
+= Tjumen, Tobolsk
+Surgut, Nizhnevartovsk, Nefteyugansk
+= Surgut, Nischnewartowsk, Neftejugansk
+Ufa, Sterlitamak, Salavat
+= Ufa, Sterlitamak, Salawat
+Salekhard, Novy Urengoy, Noyabrsk
+= Salechard, Nowy Urengoi, Nojabrsk
+Chelyabinsk, Magnitogorsk, Zlatoust
+= Tscheljabinsk, Magnitogorsk, Slatoust
+Tomsk, Seversk
+= Tomsk, Sewersk
+Novosibirsk, Berdsk
+= Nowosibirsk, Berdsk
+Kemerovo, Novokuznetsk, Prokopyevsk
+= Kemerowo, Nowokusnezk, Prokopjewsk
+Barnaul, Biysk, Rubtsovsk
+= Barnaul, Biisk, Rubzowsk
+Gorno-Altaysk
+= Gorno-Altaisk
+Krasnoyarsk, Norilsk, Achinsk
+= Krasnojarsk, Norilsk, Atschinsk
+Kyzyl
+= Kysyl
+Yakutsk
+= Jakutsk
+Petropavlovsk-Kamchatsky
+= Petropawlowsk-Kamtschatski
+Blagoveshchensk
+= Blagoweschtschensk
+Khabarovsk, Komsomolsk-on-Amur
+= Chabarowsk, Komsomolsk am Amur
+Vladivostok, Ussuriysk, Nakhodka
+= Wladiwostok, Ussuriisk, Nachodka
+Yuzhno-Sakhalinsk
+= Juschno-Sachalinsk
+Birobidzhan
+= Birobidschan
+Kursk, Zheleznogorsk
+= Kursk, Schelesnogorsk
+Voronezh
+= Woronesch
+Lipetsk, Yelets
+= Lipezk, Jelez
+Tambov
+= Tambow
+Tver
+= Twer
+Bryansk
+= Brjansk
+Yaroslavl, Rybinsk
+= Jaroslawl, Rybinsk
+Oryol
+= Orjol
+Tula, Novomoskovsk
+= Tula, Nowomoskowsk
+Ryazan
+= Rjasan
+Vladimir, Kovrov, Murom
+= Wladimir, Kowrow, Murom
+Ivanovo
+= Iwanowo
+Moscow
+= Moskau
+Pskov
+= Pskow
+Saint Petersburg
+= Sankt Petersburg
+Gatchina
+= Gattschina
+Petrozavodsk
+= Petrosawodsk
+Veliky Novgorod
+= Weliki Nowgorod
+Vologda
+= Wologda
+Arkhangelsk, Severodvinsk, Naryan-Mar
+= Archangelsk, Sewerodwinsk, Narjan-Mar
+Cherepovets
+= Tscherepowez
+Syktyvkar
+= Syktywkar
+Nizhny Novgorod, Dzerzhinsk, Arzamas
+= Nischni Nowgorod, Dserschinsk, Arsamas
+Kirov
+= Kirow
+Cheboksary, Novocheboksarsk
+= Tscheboksary, Nowotscheboksarsk
+Yoshkar-Ola
+= Joschkar-Ola
+Penza
+= Pensa
+Ulyanovsk, Dimitrovgrad
+= Uljanowsk, Dimitrowgrad
+Kazan, Zelenodolsk
+= Kasan, Selenodolsk
+Volgograd, Volzhsky, Kamyshin
+= Wolgograd, Wolschski, Kamyschin
+Saratov, Engels, Balakovo
+= Saratow, Engels, Balakowo
+Samara, Syzran, Novokuybyshevsk
+= Samara, Sysran, Nowokuibyschewsk
+Tolyatti
+= Toljatti
+Astrakhan
+= Astrachan
+Naberezhnye Chelny, Nizhnekamsk, Almetyevsk
+= Nabereschnyje Tschelny, Nischnekamsk, Almetjewsk
+Krasnodar, Novorossiysk, Armavir
+= Krasnodar, Noworossiisk, Armawir
+Sochi
+= Sotschi
+Rostov-on-Don, Taganrog, Shakhty
+= Rostow am Don, Taganrog, Schachty
+Stavropol, Nevinnomyssk, Mikhaylovsk
+= Stawropol, Newinnomyssk, Michailowsk
+Nalchik
+= Naltschik
+Vladikavkaz
+= Wladikawkas
+Grozny
+= Grosny
+Makhachkala, Khasavyurt, Derbent
+= Machatschkala, Chassawjurt, Derbent
+Nazran, Magas
+= Nasran, Magas
+Maykop
+= Maikop
+Cherkessk
+= Tscherkessk
+Pyatigorsk, Kislovodsk, Yessentuki
+= Pjatigorsk, Kislowodsk, Jessentuki
+East of Lake Baikal
+= Östlich des Baikalsees
+The Urals and the north behind them
+= Der Ural und der Norden dahinter
+The southern Urals
+= Der südliche Ural
+Western Siberia
+= Westsibirien
+Middle Siberia, up to Lake Baikal
+= Mittelsibirien, bis zum Baikalsee
+Far East: Yakutia, Magadan, Kamchatka, Amur
+= Ferner Osten: Jakutien, Magadan, Kamtschatka, Amur
+Far East: the Pacific side
+= Ferner Osten: die Pazifikseite
+South of Moscow
+= Südlich von Moskau
+Around Moscow, mostly west
+= Rund um Moskau, vor allem westlich
+Moscow and the regions east of it
+= Moskau und die Regionen östlich davon
+The northwest
+= Der Nordwesten
+Komi and Cherepovets
+= Komi und Tscherepowez
+North of the Volga bend
+= Nördlich des Wolgabogens
+Along the Volga
+= An der Wolga
+Astrakhan and the east of Tatarstan
+= Astrachan und der Osten von Tatarstan
+The south, up to the Caucasus
+= Der Süden, bis zum Kaukasus
+The Caucasus
+= Der Kaukasus
+
 ## phone-codes-south-africa
 Cape Town
 = Kapstadt

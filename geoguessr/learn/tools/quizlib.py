@@ -72,6 +72,12 @@ def _shades(geoms):
 older = lambda v: [t for n, t in v.get("more") or [] if re.match(r"Older name|Until ", n) and not v.get("line")][:1]  # former names, for the search of the overview
 
 
+def ru_town(n):
+    """a Russian town of GeoNames the way English texts write it: Novosëlovo = Novosyolovo, Ust’-Kut = Ust-Kut, Mirnyy = Mirny"""
+    n = re.sub(r"(?<=sh|ch|zh)ë", "o", n.replace("’", "")).replace("ë", "yo").replace("Ë", "Yo")
+    return re.sub(r"(iy|yy)\b", "y", n)
+
+
 def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None, fits=None):
     """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, pics?, more?, from_?, to?, s? = short name for the map, p? = part of the country)
     or a clue: dict(key, n, g, img, on=[keys of the areas it is found in], two=[keys of two clues]?), see "Clue pages" in QUIZ.md
@@ -85,7 +91,7 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
         for i in items:
             k = str(i["key"]); assert re.fullmatch(r"[A-Za-z0-9]+", k), k
             if i.get("on"): # a clue without a shape of its own: the areas it is found in
-                assert all(a in G for a in i["on"]), k; o[k] = {a: i[a] for a in ("n", "g", "on", "also", "two", "img", "hint") if i.get(a)}; continue
+                assert all(a in G for a in i["on"]), k; o[k] = {a: i[a] for a in ("n", "g", "on", "also", "two", "img", "hint", "src", "but", "open") if i.get(a)}; continue
             g = G[i["key"]]; assert not g.is_empty, k
             r = dict(n=i["n"]);
             if i.get("a"): r["a"] = i["a"]

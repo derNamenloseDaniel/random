@@ -1747,3 +1747,29 @@ Memory
 = {0}Aktivität
 {0}Perfect scores
 = {0}Perfekte Runden
+The first two digits, then all area codes.
+= Erst die ersten zwei Ziffern, dann alle Vorwahlen.
+E roads and numbered roads
+= Europastraßen und nummerierte Straßen
+Two and three digits: the number tells the part of the country.
+= Zwei und drei Ziffern: Die Nummer verrät den Landesteil.
+E and 2 digits
+= E und 2 Ziffern
+Road
+= Straße
+Russia: phone codes with road map and lessons
+= Russland: Vorwahlen mit Straßenkarte und Lernmodus
+Norway: E roads and all numbered roads with 2 and 3 digits
+= Norwegen: Europastraßen und alle nummerierten Straßen mit 2 und 3 Ziffern
+World: facts for cities on the road map
+= Welt: Infos zu Städten auf der Straßenkarte
+Overview as a list: no more flash of the world map
+= Übersicht als Liste: Die Weltkarte blitzt nicht mehr auf
+Phones: areas in lessons are never below a button
+= Handy: Gebiete im Lernmodus liegen nie unter einem Knopf
+Typical of
+= Typisch für
+Exceptions
+= Ausnahmen
+Source:
+= Quelle:
