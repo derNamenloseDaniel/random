@@ -3104,8 +3104,8 @@ numbering plan of 2022
 = Nummernplan von 2022
 . The occupied parts of Ukraine are not part of the quiz.
 = . Die besetzten Teile der Ukraine gehören nicht zum Quiz.
-3 is the Urals and Siberia, 8 the west. Only 4 is in two places.
-= 3 ist der Ural und Sibirien, 8 der Westen. Nur die 4 gibt es an zwei Stellen.
+3 is the Urals and Siberia, 8 the west. Only 4 is in three places.
+= 3 ist der Ural und Sibirien, 8 der Westen. Nur die 4 gibt es an drei Stellen.
 The Urals and Siberia
 = Der Ural und Sibirien
 The Far East
@@ -3114,8 +3114,12 @@ The rest of the west
 = Der Rest des Westens
 3x: the Urals and Siberia
 = 3x: der Ural und Sibirien
-4x: Moscow and the Far East
-= 4x: Moskau und der Ferne Osten
+4x: Moscow, Kaliningrad, Far East
+= 4x: Moskau, Kaliningrad, Ferner Osten
+Kaliningrad, cut off from the rest
+= Kaliningrad, vom Rest abgetrennt
+Cut off from the rest, between Poland and Lithuania.
+= Vom Rest abgetrennt, zwischen Polen und Litauen.
 8x: northwest, Volga, south
 = 8x: Nordwesten, Wolga, Süden
 All two digits

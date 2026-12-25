@@ -4,7 +4,7 @@
 <title>Learnable Phone Codes Russia</title>
 <meta name="description" content="Learn Russia's phone area codes on a map: the first two digits, all 87 areas from 301 to 879 and a click quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-russia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=16"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=17"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-russia.js?v=433701"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=36">
@@ -55,9 +55,9 @@ window.LEARN = {
   key:"russia-phone", id:"rucodes", country:"Russia", title:"Learnable Phone Codes Russia",
   placeholder:"e.g. 8 (383) 223-45-67 or Kazan", search:"russia phone",
   layers:[
-    {id:"2", label:"2 digits", unit:["area", "areas"], ask:"number", show:"key", groups:ZONES},
-    {id:"3", label:"3 digits", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"key", groups:PARTS, hints:{
-      301:"Buryatia, east of Lake Baikal.", 343:"The largest city of the Urals.", 383:"The largest city of Siberia.", 391:"From the Arctic Ocean down to Tuva.", 395:"The west side of Lake Baikal.",
+    {id:"2", label:"2 digits", unit:["area", "areas"], ask:"number", show:"key", beside:["40"], groups:ZONES, hints:{40:"Cut off from the rest, between Poland and Lithuania."}},
+    {id:"3", label:"3 digits", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"key", beside:["401"], groups:PARTS, hints:{
+      401:"Cut off from the rest, between Poland and Lithuania.", 301:"Buryatia, east of Lake Baikal.", 343:"The largest city of the Urals.", 383:"The largest city of Siberia.", 391:"From the Arctic Ocean down to Tuva.", 395:"The west side of Lake Baikal.",
       812:"The city. The oblast around it is 813.", 818:"Also Nenets, far to the right.", 820:"The west of Vologda Oblast.", 848:"The part of Samara Oblast around Tolyatti.", 855:"The east of Tatarstan.", 862:"Only Sochi and its coast.", 877:"Inside 861.", 879:"The spa towns below Stavropol."
     }}
   ],
@@ -80,13 +80,13 @@ window.LEARN = {
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
-    {layer:"2", t:"The first digit", ch:"1st digit", html:"3 is the Urals and Siberia, 8 the west. Only 4 is in two places.", parts:{
-      3:{n:"3", t:"The Urals and Siberia", k:"34 35 38 39 30", h:28}, 47:{n:"47, 48, 49", t:"Around Moscow", k:"47 48 49", h:350}, 41:{n:"41, 42", t:"The Far East", k:"41 42", h:262}, 8:{n:"8", t:"The rest of the west", k:"81 82 83 84 85 86 87", h:214}}},
+    {layer:"2", t:"The first digit", ch:"1st digit", html:"3 is the Urals and Siberia, 8 the west. Only 4 is in three places.", parts:{
+      3:{n:"3", t:"The Urals and Siberia", k:"34 35 38 39 30", h:28}, 47:{n:"47, 48, 49", t:"Around Moscow", k:"47 48 49", h:350}, 40:{n:"40", t:"Kaliningrad, cut off from the rest", k:"40", h:150}, 41:{n:"41, 42", t:"The Far East", k:"41 42", h:262}, 8:{n:"8", t:"The rest of the west", k:"81 82 83 84 85 86 87", h:214}}},
     {layer:"2", t:"3x: the Urals and Siberia", ch:"3x", g:["ural", "sib"]},
-    {layer:"2", t:"4x: Moscow and the Far East", ch:"4x", g:["mid", "east"]},
-    {layer:"2", t:"8x: northwest, Volga, south", ch:"8x", g:["nw", "volga", "south"]},
+    {layer:"2", t:"4x: Moscow, Kaliningrad, Far East", ch:"4x", keys:["47", "48", "49", "40", "41", "42"]},
+    {layer:"2", t:"8x: northwest, Volga, south", ch:"8x", keys:["81", "82", "83", "84", "85", "86", "87"]},
     {layer:"2", t:"All two digits", ch:"xx", html:"Two digits already give you the part of the country.", play:["you know the part of Russia from the first two digits", "the third digit gives you the region"]},
-    {layer:"3", t:"The big cities", ch:"big", html:"The largest cities. You will see these codes most often.", keys:"495 812 383 343 843 391 831 351 846 347 863 861 381 473 342 844".split(" ")},
+    {layer:"3", t:"The big cities", ch:"big", html:"The largest cities. You will see these codes most often.", keys:"495 812 383 343 843 391 831 351 846 347 863 861 381 473 342 844 401".split(" ")},
     ...["49", "48", "47", "81", "83", "84", "86", "34", "38", "39", "41"].map(g => ({layer:"3", g, ch:g + "x"})),
     {layer:"3", t:"All area codes", html:"12 at a time. What you find is ticked off.", ch:"all"},
     {t:"Ready for the quiz", end:1}
@@ -95,5 +95,5 @@ window.LEARN = {
 }
 </script>
 <script src="learn/geo/russia-phone.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=3"></script><script src="learn/picker.js?v=29"></script><script src="learn/sync.js?v=2"></script><script src="learn/history.js?v=12"></script>
-<script src="learn/quiz.js?v=51"></script><script src="learn/places/russia-phone.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=28"></script>
+<script src="learn/quiz.js?v=52"></script><script src="learn/places/russia-phone.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=28"></script>
 </body></html>

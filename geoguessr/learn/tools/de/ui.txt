@@ -1833,3 +1833,9 @@ Peru: 25 departments and 196 provinces, with phone codes
 = Peru: 25 Departamentos und 196 Provinzen, mit Vorwahlen
 More place names in German texts can be pointed at
 = Mehr Ortsnamen in deutschen Texten lassen sich antippen
+Russia: Kaliningrad (40 and 401) now has a label and its own row in Teach me
+= Russland: Kaliningrad (40 und 401) hat jetzt eine Nummer auf der Karte und eine eigene Zeile im Lernmodus
+Maps can be moved further to every side
+= Karten lassen sich in jede Richtung weiter verschieben
+German maps: all neighbors have German names
+= Deutsche Karten: alle Nachbarländer haben deutsche Namen

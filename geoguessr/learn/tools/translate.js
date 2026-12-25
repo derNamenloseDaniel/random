@@ -29,6 +29,7 @@ const run = (code, w) => vm.runInContext(code, w), world = () => { const w = {};
 /* strings of a page that are no text: ids, search words, addresses */
 const IDS = /^(key|id|search|ask|show|shade|layer|keys|page|url|store|on|on2|modes|same|options\.items|items|pick|zones|shield|also|g|href|src|altStyle|task2|formats|near2|about2)$/;
 const isId = ps => ps.some((x, i) => IDS.test(x) && !/^(groups|parts)$/.test(ps[i - 1])); // a group may be called "g"
+const SAME = new Set("Belarus,Belize,Chile,Ecuador,Eswatini,Guatemala,Guyana,Lesotho,Malaysia,Namibia,Peru,Suriname,Taiwan,Ukraine,Uruguay".split(",")); // countries with the same name in German
 const readable = (t, names) => { const ps = t.prop.split("."), p = ps.at(-1), k = t.key;
   return !(isId(ps) || !t.prop && !/ /.test(k) || names.has(k) && !/^(North|South|East|West|Center|Middle|State|Capital)/.test(k) || /^(https?:|width=|learn\/)/.test(k) || /^([A-Z]{2}\d? ?)+$/.test(k) || !/\p{L}{2}/u.test(k.replace(/&\w+;/g, ""))
     || /^[a-z ]+$/.test(k) && (p === "k" || /^[a-z]+$/.test(k) && !/unit|clues|areas|thing|word|rel|stateWord/i.test(p) && !["about", "intro", "html", "lead", "ch", "play", "read"].includes(p))); };
@@ -62,7 +63,7 @@ function build(lang) {
     p = edit(p, code.pages?.[name], f);
     if (w.LEARN_DATA) { // the names and clues in the data: only what is different
       let own; // labels that are different on this page
-      const diff = (v, k, at) => { if (typeof v === "string") { const r = code.value?.(v, k, name) ?? look(v, ["data", dt, name], ["data", dt, "*"]); return r === undefined || r === v ? undefined : r; }
+      const diff = (v, k, at) => { if (typeof v === "string") { if (/^(cities|towns)$/.test(k) && /^(Argentina|Belgium|Colombia|Denmark|Mexico)$/.test(v)) return; /* towns with the name of a country */ const r = code.value?.(v, k, name) ?? look(v, ["data", dt, name], ["data", dt, "*"], k === "names" && !/usa/.test(name) ? ["data", dt, "world"] : ["data", {}, ""]) /* neighbors: the names of the world map. Georgia is a state in the USA */; if (k === "names" && r === undefined && v.length > 2 && !SAME.has(v)) bad.push(`data.txt: missing, neighbor in ${name}: ${v}`); return r === undefined || r === v ? undefined : r; }
         if (Array.isArray(v) && k === "more") { const o = {}; v.forEach(([a, b], i) => { const mine = look(a, ["data", dt, name]); if (mine) (own ||= {})[a] = mine; else (labels[a] = look(a, ["data", dt, "*"])) ?? bad.push(`data.txt: missing, label in ${name}: ${a}`); const r = diff(String(b), "more:" + a); if (r !== undefined) o[i] = { 1: r }; }); return Object.keys(o).length ? o : undefined; }
         if (!v || typeof v !== "object") return; const o = {}; for (const q in v) if (!/^(d|line|img|pics|g|a|b|l|on|also|two|k)$/.test(q)) { const r = diff(v[q], Array.isArray(v) ? k : q); if (r !== undefined) o[q] = r; }
         if (v.two) { const I = w.LEARN_DATA.layers.clue.items; o.n = v.two.map(q => look(I[q].n, ["data", dt, name]) ?? I[q].n).join(" + "); } // a pair is named after its two clues

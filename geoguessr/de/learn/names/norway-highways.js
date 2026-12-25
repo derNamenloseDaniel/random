@@ -1,2 +1,2 @@
 /* made by learn/tools/translate.js from learn/data/norway-highways.js and learn/tools/de/, do not edit */
-_de.names({"LEARN_DATA":{"base":{"names":{"3":{"0":"Dänemark"}}}},"also":{"Atlantic Road":"Atlantikstraße","Finland":["Finnland","Finnlands"],"North Cape":["Nordkap","Nordkaps"],"Russia":["Russland","Russlands"],"Russian border":"russischen Grenze","Sweden":["Schweden","Schwedens"]}});
+_de.names({"LEARN_DATA":{"base":{"names":{"0":{"0":"Schweden"},"1":{"0":"Finnland"},"2":{"0":"Russland"},"3":{"0":"Dänemark"}}}},"also":{"Atlantic Road":"Atlantikstraße","Finland":["Finnland","Finnlands"],"North Cape":["Nordkap","Nordkaps"],"Russia":["Russland","Russlands"],"Russian border":"russischen Grenze","Sweden":["Schweden","Schwedens"]}});

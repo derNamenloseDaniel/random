@@ -404,8 +404,8 @@ function fitted(b = D.fit, max = 14) { // the view that shows box b in the free 
 function fit(b, quick) { moveTo(fitted(b), quick); }
 const coast = Object.values(D.r2).flatMap(r => r.d.split("M").filter(Boolean).map(d => d.match(/[\d.-]+,[\d.-]+/g).map(v => v.split(",").map(Number))).filter(v => { const s = i => Math.max(...v.map(q => q[i])) - Math.min(...v.map(q => q[i])); return s(0) * s(1) > 60; }).flat()) // without small islands
   .filter(([x, y]) => x >= D.fit[0] && x <= D.fit[2] && y >= D.fit[1] && y <= D.fit[3]);
-function keep(v) { // never lose the country: all of it stays in view while it fits, and some land always does
-  const w = map.clientWidth, h = map.clientHeight, f = D.fit, edge = (pos, a, b, W) => { const S = (b - a) * v.s, m = W * .4 * Math.max(0, Math.min(1, (S / W - 1) * 2)), lo = Math.min(0, W - S) - m - a * v.s, hi = Math.max(0, W - S) + m - a * v.s; return Math.max(lo, Math.min(hi, pos)); };
+function keep(v) { // never lose the country: some land always stays in view. There is always room to move, so that nothing is stuck at the edge
+  const w = map.clientWidth, h = map.clientHeight, f = D.fit, edge = (pos, a, b, W) => { const S = (b - a) * v.s, m = W * (.2 + .2 * Math.max(0, Math.min(1, (S / W - 1) * 2))), lo = Math.min(0, W - S) - m - a * v.s, hi = Math.max(0, W - S) + m - a * v.s; return Math.max(lo, Math.min(hi, pos)); };
   v = {s:v.s, x:edge(v.x, f[0], f[2], w), y:edge(v.y, f[1], f[3], h)};
   const m = Math.min(80, w / 4, h / 4); let best = null;
   for (const [cx, cy] of coast) {
