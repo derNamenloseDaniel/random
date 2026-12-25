@@ -41,6 +41,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
+      - if: contains(matrix.suites, 'sync')
+        run: npx -y wrangler@4.177.0 --version
       - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suites }}
       - if: failure()
         uses: actions/upload-artifact@v7
