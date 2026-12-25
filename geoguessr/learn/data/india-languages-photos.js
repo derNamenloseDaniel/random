@@ -1,4 +1,4 @@
-// real photos with a free licence, made by tools/photos_build.py
+// real photos with a free license, made by tools/photos_build.py
 window.LEARN_PHOTOS = {
 "bn":{
   "asm":[{"f": "img/india-languages/photo/bn-asm-1.jpg", "by": "Deepjyoti05", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "url": "https://commons.wikimedia.org/wiki/File:Silapathar_police_Station.jpg"}],

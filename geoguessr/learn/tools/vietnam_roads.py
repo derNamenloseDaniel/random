@@ -1,5 +1,5 @@
 """The road map of learnable-provinces-vietnam.html: python vietnam_roads.py <learn dir>
-Takes roads, rivers, lakes, neighbour countries and towns from geo/vietnam-phone.js (geography.py, places.py) and moves them to the scale of data/vietnam-provinces.js.
+Takes roads, rivers, lakes, neighbor countries and towns from geo/vietnam-phone.js (geography.py, places.py) and moves them to the scale of data/vietnam-provinces.js.
 Writes geo/vietnam-provinces.js. `lines` = borders of the 34 provinces, as on today's maps, for both sets of provinces. Run it after vietnam_provinces.py."""
 import json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

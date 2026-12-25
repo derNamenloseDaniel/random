@@ -1,6 +1,6 @@
 /* "Teach me": a guided lesson. It starts as a dialog in the middle and then moves beside the map, which shows what the text is about.
    The slides are in LEARN.lesson of each page:
-   read:1 = how to read a number, first:[[digit, text, colour hue]] = small map of the first digit, keys = a group of 2-digit areas (near = cities just outside, to see where the border is),
+   read:1 = how to read a number, first:[[digit, text, color hue]] = small map of the first digit, keys = a group of 2-digit areas (near = cities just outside, to see where the border is),
    all:2 or all:3 = every 2-digit or 3-digit area (3 digits in short rounds), road:[[code, city]] = road map, about:code = how 3 digits work, shown with that area (rows [[word, text]]; once read, the chapter starts after it), zones:[codes] = patterns of the 3rd digit (families.steps: a scattered area in small steps, see TEACH.md), trail:[[code, text]] = one number step by step, end:1 = last slide.
    Uses the map of map-quiz.js, which asks `lesson` what to draw while a lesson is open. */
 if (C.lesson) (() => {
@@ -26,7 +26,7 @@ if (C.lesson) (() => {
   }
   function lit(fresh) { // also after every repaint, for example while zooming
     const p = panes[0], k = lesson.hov; view.querySelectorAll(".halo,.extra").forEach(e => e.remove()); view.querySelectorAll("[data-of]").forEach(e => e.classList.remove("up", "pop")); if (!k) return;
-    if (REG[mode][k]) p.gB.prepend(el("path", {d:REG[mode][k].d, class:"halo"})); // in front of the neighbours, behind all names
+    if (REG[mode][k]) p.gB.prepend(el("path", {d:REG[mode][k].d, class:"halo"})); // in front of the neighbors, behind all names
     const r = view.querySelector(`.r[data-k="${k}"]`); if (r) p.gB.querySelectorAll(".b-big.in").forEach(e => e.classList.toggle("up", r.isPointInFill(new DOMPoint(+e.getAttribute("x"), +e.getAttribute("y"))))); // province names
     view.querySelectorAll(`[data-of="${k}"]`).forEach(e => { e.classList.add("up"); if (!e.classList.contains("lab") || e.classList.contains("four")) return; e.style.setProperty("--g", Math.max(1.3, 19 / (e.getAttribute("font-size") * p.s))); p.gT.append(e); e.classList.toggle("pop", !!fresh); });
     if (!REG[mode][k] || lesson.test) return; const l = REG[mode][k].l, parts = REG[mode][k].d.split("M").filter(Boolean).map(d => new Path2D("M" + d)), at = [...view.querySelectorAll(`.lab[data-of="${k}"]:not(.four)`)].map(e => [+e.getAttribute("x"), +e.getAttribute("y")]); // every part of it shows the number
@@ -104,7 +104,7 @@ if (C.lesson) (() => {
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones && !biteNow());
   function slide(to, n = 0) {
     clearTimeout(timer); clean(false); hideLines(false); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); if (to !== i) { real = false; if (box.querySelector("#tt") && info(S[i])) see(S[i]); } if (!info(S[to]) || to === S.length - 1) see(S[to]); i = to; sub = n; const s = S[i]; document.body.classList.toggle("fixed", !!s.road); if (s.zones && !s.zones.includes(zone)) zone = openZone() || s.zones[0]; if (!s.zones) bitten = null; else if (bitten !== zone) { bitten = zone; bite = bitesOf(zone) ? firstBite(zone) : 0; if (bite) zoneOpen = false; }
-    scene(); // first: colours below depend on the mode
+    scene(); // first: colors below depend on the mode
     box.innerHTML = `<div class="ttop"><div class="tdots">${dots()}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
       <div class="tbody"><h2 id="tt" tabindex="-1">${s.t}</h2>${whyNow(s)}${body(s)}</div>
       <div class="tfoot">${biteNow() ? halfRow() : ""}<button class="btn" id="tb"${i || sub ? "" : " disabled"}>Back</button>${canTry(s) ? `<button class="btn try${fine() ? " fine" : ""}" id="ty">${s.all === 3 && left3().length ? "Next round" : "Try it"}</button>` : ""}${last() ? "" : `<button class="btn ${canTry(s) || biteNow() && bite && (bite === bitesOf(zone).length - 1 || halvesOf(zone).some((h, n) => bite === bitesFor(n))) ? "" : "main"}" id="tn">Next</button>`}</div>`;

@@ -38,7 +38,7 @@ CA_CUT = 70.8
 CA_P = q.Proj(-141, CA_TOP, 10)
 
 
-def simplify(src, where, metres, out):
+def simplify(src, where, meters, out):
     """in Web Mercator, so that the detail is the same everywhere on the map; shared borders stay together"""
     exe = os.environ.get("MAPSHAPER") or "mapshaper"; src, out = src.replace("\\", "/"), out.replace("\\", "/")
     subprocess.run([exe, "-i", src, "snap", "-filter", where, "-proj", "webmercator", "-simplify", f"interval={metres}", "weighted", "keep-shapes", "-clean", "-proj", "wgs84", "-o", out, "format=geojson"], check=True, shell=os.name == "nt")

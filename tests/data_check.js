@@ -9,17 +9,17 @@ for (const { f, t } of pages) {
   const cfg = [...t.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n"); for (const m of t.matchAll(/src="learn\/data\/([a-z-]+)\.js/g)) if (!m[1].endsWith("-photos")) { run(read(path.join(L, "data", m[1] + ".js")) || "", "data"); vm.runInContext("var LEARN_DATA = window.LEARN_DATA", box); } /* a page may build its settings from the data */ if (!run(cfg, "settings")) continue;
   const C = box.window.LEARN, k = C.key; if (want.length && !want.includes(k)) continue; seen.push(k); cfgs[k] = { C, f };
   const dt = read(path.join(L, "data", k + ".js")), it = read(path.join(L, "index", k + ".js")); if (!dt || !it) { fail(k, "data or index file is missing"); continue; }
-  if (!run(dt, "data") || !run(it, "index")) continue; const D = box.window.LEARN_DATA, I = (box.window.LEARN_INDEX || {})[k]; if (!I) { fail(k, "index has another key"); continue; }
+  if (!box.window.LEARN_DATA && !run(dt, "data") || !run(it, "index")) continue; /* not twice: a page may add to the data */ const D = box.window.LEARN_DATA, I = (box.window.LEARN_INDEX || {})[k]; if (!I) { fail(k, "index has another key"); continue; }
   for (const w of ["key", "id", "country", "title", "placeholder", "search", "layers", "about"]) if (!C[w]) fail(k, "setting missing: " + w);
   if (!t.includes(`learn/data/${k}.js`)) fail(k, "page loads other data"); if (!t.includes(`<title>${C.title}</title>`)) fail(k, "title differs from <title>");
   const kb = dt.length / 1024, [x0, y0, x1, y1] = D.fit; let n = 0; if (kb > (Object.values(D.layers).some(l => Object.keys(l.items).length > 300) ? 700 : 450)) fail(k, `data is ${kb | 0} KB`); if (it.length > 60000) fail(k, `index is ${it.length / 1024 | 0} KB`);
-  if (!(x1 > x0 && y1 > y0) || Math.max(x1 - x0, y1 - y0) < 150 || Math.max(x1 - x0, y1 - y0) > 1400) fail(k, "size of the map: " + D.fit);
-  const dir = path.join(L, "img", k, "photo"), files = new Set(fs.existsSync(dir) ? fs.readdirSync(dir) : []), pt = read(path.join(L, "data", k + "-photos.js")); // real photos: file, author, free licence, link to the source
+  if (!(x1 > x0 && y1 > y0) || Math.max(x1 - x0, y1 - y0) < 150 || Math.max(x1 - x0, y1 - y0) > (k === "world" ? 2600 : 2000)) fail(k, "size of the map: " + D.fit);
+  const dir = path.join(L, "img", k, "photo"), files = new Set(fs.existsSync(dir) ? fs.readdirSync(dir) : []), pt = read(path.join(L, "data", k + "-photos.js")); // real photos: file, author, free license, link to the source
   if (!!pt !== t.includes(`learn/data/${k}-photos.js`)) fail(k, "photos: page and data do not fit together");
   if (pt && run(pt, "photos")) for (const [l, o] of Object.entries(box.window.LEARN_PHOTOS)) for (const [q, a] of Object.entries(o)) {
     if (!D.layers[l]?.items[q] || D.layers[l].items[q].skip) fail(k, `photo of an unknown item: ${l}/${q}`); if (!a.length) fail(k, `no photo in ${l}/${q}`);
     for (const p of a) { const f = path.join(L, p.f), size = fs.existsSync(f) && fs.statSync(f).size; files.delete(path.basename(p.f)); if (!size || size > 130000 || fs.readFileSync(f).readUInt16BE(0) !== 0xffd8) fail(k, `photo ${p.f}: missing, no JPG or too big`);
-      if (!p.by || !/^(CC BY(-SA)? \d|CC0|Public domain)/.test(p.lic) || !/^https?:\/\//.test(p.lu) || !/^https:\/\//.test(p.url)) fail(k, `photo ${p.f}: author, licence or link`); }
+      if (!p.by || !/^(CC BY(-SA)? \d|CC0|Public domain)/.test(p.lic) || !/^https?:\/\//.test(p.lu) || !/^https:\/\//.test(p.url)) fail(k, `photo ${p.f}: author, license or link`); }
   }
   if (files.size) fail(k, "photos that nothing shows: " + [...files].join(" "));
   for (const l of C.layers) {
@@ -29,10 +29,17 @@ for (const { f, t } of pages) {
     for (const q of ks) {
       const v = S.items[q], w = `${l.id}/${q}`; if (!/^[A-Za-z0-9]+$/.test(q)) fail(k, w + " key"); if (!v.n) fail(k, w + " has no name");
       const own = l.ask === "name" ? v.n : q; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
-      if (!l.groups[v.g]) fail(k, w + " unknown group " + v.g); const p = v.d || v.line; if (!p || !/^M-?[\d.]+,-?[\d.]+L/.test(p) || /NaN|Inf/.test(p)) fail(k, w + " path");
+      if (!l.groups[v.g]) fail(k, w + " unknown group " + v.g); if (v.on && !l.clues) { // a second capital: asked at the same country as the first one, with what it is the capital of
+        const m = S.items[v.on[0]]; if (v.on.length !== 1 || !m || m.on || m.of !== v.of || !v.role || !m.role) fail(k, w + " second capital"); continue; }
+      if (v.on) { // a clue: known areas, and a pair fits only what both clues have in common
+        if (!l.clues || !v.on.length || new Set(v.on).size !== v.on.length || v.on.some(a => !S.items[a] || S.items[a].on)) fail(k, w + " areas"); if (!v.img || !fs.existsSync(path.join(L, v.img))) fail(k, w + " picture missing"); if ((l.also?.[q] || []).some(a => v.on.includes(a) || !S.items[a])) fail(k, w + " also");
+        if (v.two) { const [a, b] = v.two.map(c => S.items[c]?.on); if (v.two.length !== 2 || !a || !b) fail(k, w + " needs two clues"); else { const more = v.two.map((c, i) => [...[a, b][i], ...(l.also?.[c] || [])]), both = more[0].filter(x => more[1].includes(x)); if (a.length < 2 || b.length < 2) fail(k, w + ": one clue is enough"); if (v.on.length !== 1 || both.join() !== v.on.join()) fail(k, `${w}: both fit ${both}`); } }
+        continue; }
+      if (l.clues && !v.skip) fail(k, w + ": an area that is asked"); const p = v.d || v.line; if (!p || !/^M-?[\d.]+,-?[\d.]+L/.test(p) || /NaN|Inf/.test(p)) fail(k, w + " path");
       if (!v.l?.length || v.l.some(c => c[0] < v.b[0] - 1 || c[0] > v.b[2] + 1 || c[1] < v.b[1] - 1 || c[1] > v.b[3] + 1)) fail(k, w + " label outside");
-      if (v.b[0] < x0 - 60 || v.b[1] < y0 - 60 || v.b[2] > x1 + 60 || v.b[3] > y1 + 60) fail(k, w + " outside of the map");
+      const room = l.dots ? 280 : 60; /* the world map opens without the empty far north */ if (v.b[0] < x0 - room || v.b[1] < y0 - room || v.b[2] > x1 + room || v.b[3] > y1 + room || v.l[0][1] < y0 || v.l[0][1] > y1) fail(k, w + " outside of the map");
       if ((l.ask === "image" || l.show === "image") && (v.img || !v.skip)) { const s = v.img && read(path.join(L, v.img)); if (!s) fail(k, w + " picture missing"); else { if (/\.svg$/.test(v.img) && !/<svg/.test(s)) fail(k, w + " is no SVG"); if (/<script|onload=|href="http/i.test(s)) fail(k, w + " SVG has scripts or outside links"); if (s.length > 60000) fail(k, `${w} picture is ${s.length / 1024 | 0} KB`); } for (const u of v.pics || []) if (!/<svg/.test(read(path.join(L, u)) || "")) fail(k, `${w} picture missing: ${u}`); if (l.icons && !v.pics?.length) fail(k, w + " has only a small picture"); }
+      if (l.modes?.includes("flag") && !fs.existsSync(path.join(L, v.img || "-"))) fail(k, w + " flag missing");
       if (l.show === "abbr" && !v.a) fail(k, w + " has no abbreviation");
     }
     if (S.fit && !(S.fit[0] >= x0 - 1 && S.fit[1] >= y0 - 1 && S.fit[2] <= x1 + 1 && S.fit[3] <= y1 + 1)) fail(k, l.id + " shows more than the map");
@@ -53,7 +60,7 @@ if (!want.length) { // without a key: the overview has to know the same maps
     if (p.f !== m.page) fail(m.key, "catalog names another page"); if (p.C.id !== m.store) fail(m.key, "store differs from id"); if (p.C.country !== m.country) fail(m.key, "country differs");
     if (p.C.layers.map(l => l.id).join() !== m.modes.map(o => o.id).join()) fail(m.key, "modes differ from layers");
     const g = Object.assign({}, ...p.C.layers.map(l => l.groups)), t = Object.keys((() => { const b = { window: {} }; vm.createContext(b); vm.runInContext(read(path.join(L, "index", m.key + ".js")).replace("(window.LEARN_INDEX ||= {})", "window.I = {}; window.I"), b); return b.window.I[m.key].thumb; })());
-    for (const k of t) if (k && (!m.colours[k] || m.colours[k][0] !== g[k].h || m.colours[k][1] !== g[k].s)) fail(m.key, "colour of the overview picture differs: " + k);
+    for (const k of t) if (k && (!m.colours[k] || m.colours[k][0] !== g[k].h || m.colours[k][1] !== g[k].s)) fail(m.key, "color of the overview picture differs: " + k);
   }
   if (require(path.join(L, "tools", "parts.js")).build() !== read(path.join(L, "parts.js")).replace(/\r\n/g, "\n")) fail("parts.js", "out of date, run node learn/tools/parts.js");
   const ids = require(path.join(L, "tools", "mention_texts.js")); // places named in the texts, see "Names in texts" in QUIZ.md

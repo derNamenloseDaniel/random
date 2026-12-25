@@ -1,7 +1,7 @@
 /* All texts of the pages with quiz.js, for mentions.py and tests/mention_check.js: node mention_texts.js > texts.json
    {key of the page: [[layer, item, row, text], ...], "#": {key: id of its texts}}. item and row are empty for texts about a group, a lesson step or the whole page */
 const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "../.."), out = {};
-const NOROW = /^(Postal codes?|Postcode|Phone codes?|Since 2017|Plates|Other plates|Phone)$/; // numbers and letters, no places
+const NOROW = /^(Postal codes?|Postal code|Phone codes?|Since 2017|Plates|Other plates|Phone)$/; // numbers and letters, no places
 for (const f of fs.readdirSync(dir).filter(f => /^learnable-/.test(f))) {
   const h = fs.readFileSync(path.join(dir, f), "utf8"); if (!h.includes("learn/quiz.js")) continue; const w = {};
   for (const m of h.matchAll(/<script(?: src="([^"?]+)[^"]*")?>([\s\S]*?)<\/script>/g)) { if (m[1] ? !/learn\/data\//.test(m[1]) : !m[2].includes("LEARN")) continue; new Function("window", `with (window) {${m[1] ? fs.readFileSync(path.join(dir, m[1]), "utf8") : m[2]}}`)(w); }

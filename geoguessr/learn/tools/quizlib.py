@@ -58,7 +58,7 @@ def _labels(g):
 
 
 def _shades(geoms):
-    """0-3 so that neighbours differ (greedy, most neighbours first)"""
+    """0-3 so that neighbors differ (greedy, most neighbors first)"""
     ks = list(geoms); nb = {k: set() for k in ks}
     for i, a in enumerate(ks):
         for b in ks[i + 1:]:
@@ -70,16 +70,20 @@ def _shades(geoms):
 
 
 def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None, fits=None):
-    """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, pics?, more?, from_?, to?, s? = short name for the map)
+    """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, pics?, more?, from_?, to?, s? = short name for the map, p? = part of the country)
+    or a clue: dict(key, n, g, img, on=[keys of the areas it is found in], two=[keys of two clues]?), see "Clue pages" in QUIZ.md
     base = dict(land=geom?, lines=geom?, names=[(text, lon, lat)]?, cities=[(name, lon, lat, population in thousands)]?, states=[(name, short name, geom)]?)
     fits = {layer id: [x0, y0, x1, y1]}: a layer that shows only a part of the map
     thumb = layer id for the small picture on the overview (default: the first one with areas, or base["land"] for roads)"""
     place = place or {}; L = {}; IX = {}; allg = []; tg = {}
     for lid, items in layers.items():
-        G = {i["key"]: project(i["geom"], P, place.get(i["key"])) for i in items}; assert len(G) == len(items), "double keys in " + lid
+        G = {i["key"]: project(i["geom"], P, place.get(i["key"])) for i in items if not i.get("on")}; assert len({i["key"] for i in items}) == len(items), "double keys in " + lid
         area = {k: v for k, v in G.items() if "Polygon" in v.geom_type}; sh = _shades(area); o = {}
         for i in items:
-            k = str(i["key"]); g = G[i["key"]]; assert re.fullmatch(r"[A-Za-z0-9]+", k), k; assert not g.is_empty, k
+            k = str(i["key"]); assert re.fullmatch(r"[A-Za-z0-9]+", k), k
+            if i.get("on"): # a clue without a shape of its own: the areas it is found in
+                assert all(a in G for a in i["on"]), k; o[k] = {a: i[a] for a in ("n", "g", "on", "also", "two", "img", "hint") if i.get(a)}; continue
+            g = G[i["key"]]; assert not g.is_empty, k
             r = dict(n=i["n"]);
             if i.get("a"): r["a"] = i["a"]
             r["g"] = str(i["g"]); r["c"] = sh.get(i["key"], 0)
@@ -90,7 +94,7 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
             r["b"] = [round(v, 1) for v in g.bounds]; allg.append(r["b"])
             if i.get("city"):
                 c = i["city"]; x, y = P(c[1], c[2]); s, dx, dy = place.get(i["key"], (1, 0, 0)); r["city"] = [c[0], round(x * s + dx, 1), round(y * s + dy, 1)]
-            for a, b in (("img", "img"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via"), ("pics", "pics"), ("s", "s")):
+            for a, b in (("img", "img"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via"), ("pics", "pics"), ("s", "s"), ("p", "p")):
                 if i.get(a): r[b] = i[a]
             o[k] = r
         L[lid] = dict(items=o, **({"fit": [round(v, 1) for v in fits[lid]]} if fits and lid in fits else {})); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"]] for k, v in o.items() if not v.get("skip")]  # what is never asked does not count on the overview

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Provinces Indonesia</title>
+<meta name="description" content="Learn the 38 provinces and the main islands of Indonesia on a map, with a click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=3"><link rel="stylesheet" href="learn/quiz.css?v=22">
+<link rel="stylesheet" href="learn/picker.css?v=15"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=9"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/indonesia-provinces.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"indonesia-provinces", id:"idprov",
+  country:"Indonesia", title:"Learnable Provinces Indonesia",
+  placeholder:"e.g. Kalbar, Lombok or Makassar",
+  search:"indonesia",
+  layers:[{
+    id:"province", label:"Provinces", unit:["province", "provinces"], ask:"name", show:"abbr", beside:true,
+    groups:{
+      sumatra:{n:"Sumatra", h:140, s:46, k:"Ten provinces: eight on the island, two on the islands east of it."},
+      java:{n:"Java", h:24, s:78, k:"Six provinces, from Banten in the west to Jawa Timur in the east."},
+      nusa:{n:"Bali and Nusa Tenggara", h:326, s:58, k:"The island chain east of Java: Bali, then NTB, then NTT."},
+      kalimantan:{n:"Kalimantan", h:46, s:80, k:"The Indonesian part of Borneo. The five provinces are named after directions."},
+      sulawesi:{n:"Sulawesi", h:208, s:70, k:"Six provinces. Gorontalo is the only one without a direction in its name."},
+      maluku:{n:"Maluku", h:268, s:50, k:"The islands between Sulawesi and Papua."},
+      papua:{n:"Papua", h:184, s:48, k:"Six provinces since 2022. There is almost no Street View here, so learn it last."}
+    },
+    hints:{
+      AC:"The northern tip of Sumatra.", SU:"Around Lake Toba, with Nias in the west.", SB:"The west coast, with the Mentawai islands.", RI:"The flat east coast, across from Malaysia.", KR:"The islands around Batam, next to Singapore.",
+      JA:"The middle of the east coast.", BE:"A thin strip on the southwest coast.", SS:"The wide lowland around Palembang.", BB:"Two islands east of Palembang.", LA:"The southern tip of Sumatra.",
+      BT:"The western end of Java.", JK:"The capital, on the north coast.", JB:"Around Bandung.", JT:"The middle, from coast to coast.", YO:"Small, on the south coast.", JI:"The eastern end, with Madura.",
+      BA:"The first island east of Java.", NB:"Short: NTB. Two large islands: Lombok and Sumbawa.", NT:"Short: NTT. Flores, Sumba and the west of Timor.",
+      KB:"The west, around Pontianak.", KT:"The middle, down to the south coast.", KS:"Small, in the southeastern corner.", KI:"The east, with the new capital Nusantara.", KU:"The north, next to Malaysia.",
+      SA:"The far end of the northern arm.", GO:"The middle of the northern arm.", ST:"The largest: the center and the start of the northern arm.", SR:"A strip on the west coast.", SN:"The southwestern arm.", SG:"The southeastern arm, with Buton and Muna.",
+      MA:"The south: Ambon, Seram, Buru and many small islands.", MU:"The north: Halmahera, Ternate and Tidore.",
+      PD:"The western end, around Sorong.", PB:"Around Manokwari and the bay south of it.", PT:"Around Nabire.", PE:"The mountains around Wamena. The only one without a coast.", PA:"The northeast, around Jayapura.", PS:"The flat southeast, around Merauke."
+    }
+  },{
+    id:"island", label:"Islands", unit:["island", "islands"], ask:"name", show:"name", beside:true,
+    groups:{
+      big:{n:"The five big ones", h:140, s:44, k:"They have most of the Street View."},
+      west:{n:"Around Sumatra and Java", h:24, s:76, k:"West of Sumatra the islands are far from each other, east of it they lie close to the coast."},
+      nusa:{n:"From Bali to Timor", h:326, s:58, k:"From west to east: Bali, Lombok, Sumbawa, Flores, Lembata, Alor. Sumba and Timor lie south of that line."},
+      east:{n:"Sulawesi to Papua", h:262, s:52, k:"Halmahera has the same shape as Sulawesi, only smaller."}
+    },
+    hints:{}
+  }],
+  intro:`<p>Indonesian signs often have only the short form of a province. It is made of the first letters of both words.</p>
+    <ul><li><b>Jabar</b> = Jawa Barat</li><li><b>Kalteng</b> = Kalimantan Tengah</li><li><b>Sulsel</b> = Sulawesi Selatan</li></ul>
+    <p>So a few words are enough to place most provinces:</p>
+    <table><tr><td><b>Utara</b>, -ut, -tara</td><td>north</td></tr><tr><td><b>Selatan</b>, -sel</td><td>south</td></tr><tr><td><b>Barat</b>, -bar</td><td>west</td></tr><tr><td><b>Timur</b>, -tim</td><td>east</td></tr><tr><td><b>Tengah</b>, -teng</td><td>middle</td></tr><tr><td><b>Tenggara</b>, -tra</td><td>southeast</td></tr></table>`, introTitle:"How to read the names",
+  links:[["https://www.plonkit.net/indonesia", "Plonk It guide: Indonesia", "All other clues for the country."]],
+  about:`Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (BPS and OCHA, CC BY 3.0 IGO), simplified. Capitals: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0) and <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. As of 2026: 38 provinces.`,
+  lesson:[
+    {intro:1},
+    {t:"First the big parts", ch:"the parts", word:"part", parts:true, html:`Seven parts, from west to east. Most rounds are on Java, Sumatra and Sulawesi.`},
+    {t:"Directions in the names", ch:"directions", ask:"none", html:`Half of the provinces have a direction in their name. Point at a word to see them.`, words:[
+      ["Utara", /Utara/, "North"], ["Selatan", /Selatan/, "South"], ["Barat", /Barat(?! Daya)/, "West"], ["Timur", /Timur/, "East"], ["Tengah", /Tengah/, "Middle"], ["Tenggara", /Sulawesi Tenggara/, "Southeast"]]},
+    {g:"sumatra", ch:"Sumatra"}, {g:"java", ch:"Java"}, {g:"nusa", ch:"Bali and Nusa Tenggara"}, {g:"kalimantan", ch:"Kalimantan"}, {g:"sulawesi", ch:"Sulawesi"}, {g:"maluku", ch:"Maluku"}, {g:"papua", ch:"Papua"},
+    {t:"All provinces", ch:"all provinces", html:`Now all of them, 12 at a time.`, plain:1},
+    {layer:"island", g:"big", ch:"islands", t:"The big islands"}, {layer:"island", g:"nusa", t:"From Bali to Timor"}, {layer:"island", g:"west", t:"Around Sumatra and Java"}, {layer:"island", g:"east", t:"Sulawesi to Papua", play:["you know the provinces and the islands", "the kabupaten narrow it down to one valley"]},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=18"></script><script src="learn/history.js?v=3"></script>
+<script src="learn/quiz.js?v=32"></script><script src="learn/places/indonesia-provinces.js?v=1"></script><script src="learn/mentions.js?v=2"></script><script src="learn/teach.js?v=20"></script>
+</body></html>

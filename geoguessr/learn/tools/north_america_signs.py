@@ -1,7 +1,7 @@
 """Pictures and data for "Learnable Highway Signs USA" (usa-signs) and "Learnable Highway Signs Canada" (canada-signs).
 
 Reads one route marker per state or province from Wikimedia Commons, https://commons.wikimedia.org/wiki/File:<name in US or CA below>,
-all public domain (checked through the API, anything else stops the script; title, author and licence go to <work>/signs.json),
+all public domain (checked through the API, anything else stops the script; title, author and license go to <work>/signs.json),
 and the shapes of north_america_states.py, see there for the sources.
 Run: python north_america_signs.py <folder of north_america_states.py> <work folder>          needs shapely and mapshaper (env MAPSHAPER)
 The markers are kept in <work>/raw and only loaded once, slowly: Commons blocks fast clients.
@@ -23,7 +23,7 @@ US_LOOK = {"outline": "AL AZ AR FL GA ID LA MO NV ND OH OK SD", "square": "CT MA
 CA_LOOK = {"white": "BC AB MB ON NS", "colour": "SK QC NB PE NL YT NT"}
 US_MORE = {"VA": ("Smaller roads", "Plain circle, numbers from 600 up"), "TX": ("Smaller roads", "White shape of Texas with FARM ROAD or RANCH ROAD"), "TN": ("Smaller roads", "White triangle pointing down"),
            "MO": ("Smaller roads", "Square with one or two letters, no number"), "WI": ("County roads", "Square with one to three letters")}
-CA_MORE = {"ON": ("Smaller roads", "White trapezoid, wide at the bottom"), "QC": ("Motorways", "Blue shield with a red top"), "NB": ("Smaller roads", "The same in blue, the smallest in black"),
+CA_MORE = {"ON": ("Smaller roads", "White trapezoid, wide at the bottom"), "QC": ("Freeways", "Blue shield with a red top"), "NB": ("Smaller roads", "The same in blue, the smallest in black"),
            "NS": ("Other roads", "100 to 199: blue with the flag on top. 200 and up: brown rectangle"), "MB": ("Smaller roads", "Number in a black oval")}
 EXTRA = {"usa-signs": {"interstate": "I-90", "usroute": "US 20"}, "canada-signs": {"autoroute": "Quebec Autoroute 20"}}  # for the intro of the page
 US_LESS, CA_LESS = {"NE": 2}, {"ON": 2}  # fewer decimals for the long paths (wagon, crown)

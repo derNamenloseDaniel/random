@@ -1,12 +1,13 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
-key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons
+key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
+indonesia-provinces (also for indonesia-kabupaten)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
 cities500.txt: GeoNames (CC BY 4.0)
 roads: USA and Canada from Natural Earth, Mexico and Brazil from geo/<country>-phone.js, the others from OpenStreetMap (ODbL), files of the
 Overpass API: ways with highway=motorway|trunk and a ref in the country, "out tags geom"
-Writes geo/<key>.js: {roads:[[number, line, length]], rivers:[[name, line]], lakes, land (neighbour countries), lines (borders), cities, towns}, format as in places.py"""
+Writes geo/<key>.js: {roads:[[number, line, length]], rivers:[[name, line]], lakes, land (neighbor countries), lines (borders), cities, towns}, format as in places.py"""
 import sys, os, re, json, math, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
@@ -21,7 +22,7 @@ G, GN, OUT, KEY, *FILES = sys.argv[1:]
 SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 15, -58, 73)), "canada-provinces": (q.Proj(-141, 68.9, 10), "CAN", "CA", 4, .3, 40, (-170, 27, -30, 72)),
        "mexico-states": (q.Proj(-117.2, 32.8, 26), "MEX", "MX", 3.6, 0, 0, None), "brazil-states": (q.Proj(-74.1, 5.4, 20), "BRA", "BR", 3.4, 0, 0, None),
        "germany-states": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .4, 60, (-2, 44, 23, 58)), "austria-states": (q.Proj(9.52, 49.03, 100), "AUT", "AT", 6, .4, 16, (4, 44, 22, 51.5)),
-       "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5))}
+       "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14))}
 P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
 def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]
 D = js(f"data/{KEY}.js")[1]; ITEMS = next(iter(D["layers"].values()))["items"]
@@ -89,7 +90,7 @@ def flat(g): # to the map, with the insets
     for s, dx, dy in INSET.values(): o.append(affine_transform(o[0], [s, 0, 0, s, dx, dy]))
     return o
 AREA = {k: poly(ITEMS[k]["d"]).buffer(.6) for k in INSET}; KEEP = unary_union(list(AREA.values())).envelope if AREA else None
-cut = lambda g, pad=3: g.difference(unary_union([a.envelope.buffer(pad, join_style=2) for a in AREA.values()])) if AREA else g # the neighbour country ends where an inset begins
+cut = lambda g, pad=3: g.difference(unary_union([a.envelope.buffer(pad, join_style=2) for a in AREA.values()])) if AREA else g # the neighbor country ends where an inset begins
 
 
 def on_map(g, inside=False):
@@ -107,7 +108,8 @@ if FILES:
         for e in rd(f)["elements"]:
             if e["type"] != "way" or e["id"] in seen or len(e.get("geometry", [])) < 2: continue
             seen.add(e["id"]); l = LineString([exact(c["lon"], c["lat"]) for c in e["geometry"]])
-            r = re.split(r"\s*;\s*", e["tags"]["ref"])[0].replace(" ", "")
+            r = re.split(r"\s*;\s*", e["tags"].get("ref", ""))[0].replace(" ", "")  # Indonesia: most national roads outside Java have no number
+            if A3 == "IDN" and not r.isdigit(): r = ""  # AH2 is the Asian Highway, not on the signs
             if A3 == "CHE": r = ("A" if e["tags"]["highway"] == "motorway" else "") + r.lstrip("A")
             if l.length and (A3 != "AUT" or r[0] in "AS"): R[r].append(l)
     for n, v in R.items(): # both carriageways as one line, see road_map.py
@@ -138,9 +140,9 @@ for n, v in R.items():
     if not v: continue
     s = thin(MultiLineString(v), TOL); ls = [l for l in lines(s) if l.length > (.4 if FILES else 1.2)]
     if ls: s = MultiLineString(ls); roads.append([n, q.line_path(s), round(s.length)])
-roads = [r for r in roads if r[1]]; roads.sort(key=lambda r: (not r[0].startswith(("I-", "A")), -r[2])) # the numbers of motorways are written first
+roads = [r for r in roads if r[1]]; roads.sort(key=lambda r: (not r[0].startswith(("I-", "A")), -r[2])) # the numbers of freeways are written first
 
-# ---- rivers, lakes, neighbours
+# ---- rivers, lakes, neighbors
 RV = collections.defaultdict(list)
 for f in rd(os.path.join(G, "rivers.geojson"))["features"]:
     if f["geometry"] and f["geometry"]["coordinates"] and shape(f["geometry"]).intersects(world): RV[f["properties"]["name"] or ""] += on_map(shape(f["geometry"]).intersection(world))
@@ -151,7 +153,7 @@ for f in rd(os.path.join(G, "ne_10m_lakes.geojson"))["features"]:
         a, *rest = flat(make_valid(shape(f["geometry"])).intersection(world)); lk += [cut(a.buffer(0).intersection(view), .5), *(r.buffer(0).intersection(AREA[k]) for k, r in zip(AREA, rest))]
 lakes = q.area_path(unary_union([l.buffer(0) for l in lk]).simplify(.3), 3 if WORLD[2] < 0 else .8)
 O = dict(roads=roads, rivers=rivers, lakes=lakes, lines=borders())
-if KEY in ("usa-states", "canada-provinces"): # the data of these pages has no neighbours. A little under the own country, so that no gap shows
+if KEY in ("usa-states", "canada-provinces"): # the data of these pages has no neighbors. A little under the own country, so that no gap shows
     nb = [f for f in rd(os.path.join(G, "ne_10m_admin_0_countries.geojson"))["features"] if f["properties"]["ADM0_A3"] != A3 and shape(f["geometry"]).intersects(world)]
     land = unary_union([q.project(make_valid(shape(f["geometry"])).intersection(world), P).buffer(0) for f in nb]).intersection(view).buffer(.8).difference(own)
     O["land"] = q.area_path(cut(land).simplify(.35), 1.2)

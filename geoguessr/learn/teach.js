@@ -8,7 +8,7 @@ if (C.lesson) (() => {
   let i = 0, zone = null, area = null, now = null, before = null, timer = 0, rest = null; // rest: the area of the last click, the mouse is still on it, zone, area: the chosen group and region, now: what the slide shows
 
   /* ---- what a slide is about ---- */
-  const asked = () => KS.filter(k => !I[k].skip), inG = g => asked().filter(k => [].concat(g).includes(I[k].g)), regionsOf = g => Object.entries(C.regions || {}).filter(([, r]) => r.g === g);
+  const asked = () => Object.keys(I).filter(k => !I[k].skip && (L.clues || !I[k].on)), inG = g => asked().filter(k => [].concat(g).includes(I[k].g)), regionsOf = g => Object.entries(C.regions || {}).filter(([, r]) => r.g === g);
   function middle(ks) { // where the name of a part is written: the item closest to its middle
     let x = 0, y = 0, w = 0; for (const k of ks) { const [a, b, r] = I[k].l[0], q = (r || 1) ** 2; x += a * q; y += b * q; w += q; } x /= w; y /= w; return ks.map(k => I[k].l[0]).sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0].slice(0, 2);
   }
@@ -46,16 +46,17 @@ if (C.lesson) (() => {
   /* ---- the map ---- */
   const none = new Set();
   function look() { // after every change of what is shown
-    const t = lesson.test, on = new Set(t && now.words ? asked() : now.keys), hot = lesson.hot, real = !t && onRoad(); lesson.on = on; // real: the plain real map, an area comes when it is pointed at
-    lesson.labels = t ? new Set([...t.show, ...(t.walk || [])]) : real || now.parts || now.s.plain ? none : on; lesson.names = t ? t.names : !real && now.parts && now.s.names !== false ? now.parts : [];
+    const t = lesson.test, on = placesOf(t && (now.words || L.clues) ? asked() : now.keys), hot = lesson.hot, real = !t && onRoad(); lesson.on = on; // real: the plain real map, an area comes when it is pointed at
+    lesson.labels = t ? placesOf([...t.show, ...(t.walk || [])]) : real || now.parts || now.s.plain ? none : on; lesson.names = t ? t.names : !real && now.parts && now.s.names !== false ? now.parts : [];
     lesson.ring = t && t.reveal && (t.kind === "item" || t.right.length < 3) ? t.right : []; lesson.marks = !t ? [] : [...(t.good ? [[t.good, "good"]] : []), ...(t.reveal && t.kind !== "item" ? t.right.map(k => [k, "target"]) : []), ...(t.bad ? [[t.bad, "bad"]] : []), ...(t.reveal && t.kind === "item" ? t.right.map(k => [k, "target"]) : [])];
     lesson.cls = k => t ? t.reveal && t.right.includes(k) ? " target" : t.bad === k ? " bad" : t.good === k || t.flash?.has(k) ? " good" : t.got.has(k) ? " done" : on.has(k) ? "" : " dim" : real ? hot?.has(k) ? " target" : "" : !on.has(k) || hot && !hot.has(k) ? " off" : "";
     lesson.tint = k => { if (t || !on.has(k)) return ""; const p = now.parts && partOf(k); return p?.hue === undefined ? tint(k) : `hsl(${p.hue} 60% ${(dark.matches ? 56 : 62) + (I[k].c || 0) * 5}%)`; };
-    lesson.route = !now.ways || real ? [] : !t ? waysOf(now.s.g).filter(w => !hot || w.some(k => hot.has(k))) : t.walk ? waysOf(now.s.g).map(w => w.filter(k => t.walk.includes(k))) : []; // while practising it grows with every right answer
+    lesson.route = !now.ways || real ? [] : !t ? waysOf(now.s.g).filter(w => !hot || w.some(k => hot.has(k))) : t.walk ? waysOf(now.s.g).map(w => w.filter(k => t.walk.includes(k))) : []; // while practicing it grows with every right answer
     restyle(); lens.key = ""; frame();
   }
   function over(k, map) { // an item, or a whole part, is pointed at on the map or in the list
-    if (lesson.test) return; if (map && k !== rest) rest = null; const had = lesson.hot, p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
+    if (lesson.test) return; if (map && k !== rest) rest = null; const had = lesson.hot, p = k && now.parts && !now.words ? partOf(k) : null, on = k && lesson.on.has(k) ? k : null, id = on ? p ? "p:" + p.id : "i:" + k : I[k]?.on ? "i:" + k : null; if (id === lesson.at) return; lesson.at = id;
+    if (L.clues) { lesson.hot = !k ? null : I[k].on ? new Set(I[k].on) : on ? new Set([on]) : null; shown = null; let first = null; for (const e of box.querySelectorAll("[data-row]")) { const q = e.dataset.row.slice(2), v = !!k && (q === k || !!on && !!I[q]?.on?.includes(k)); e.classList.toggle("on", v); if (v) first ||= e; } if (map && !rest) first?.scrollIntoView({block:"nearest"}); return look(); } // a clue lights up its areas, an area all its clues
     lesson.hot = p && on ? new Set(p.keys) : null; shown = on && !p ? on : null; for (const e of box.querySelectorAll("[data-row]")) { const v = e.dataset.row === id; e.classList.toggle("on", v); if (v && map && !rest) e.scrollIntoView({block:"nearest"}); } if (now.parts || had) look(); else frame();
   }
   function overRow(id) { // "i:key", "p:part" or "w:word"
@@ -64,14 +65,15 @@ if (C.lesson) (() => {
   }
 
   /* ---- slides ---- */
-  const badge = k => isShield() ? shieldIcon(L.shield, codeOf(k), 34) : L.show === "image" ? `<img src="${esc(pic(k))}" alt="">` : codeOf(k) ? `<b style="background:${paper(k)};${inkOn(k) && "color:" + inkOn(k)}">${esc(codeOf(k))}</b>` : `<b class="dotc" style="background:${paper(k)}"></b>`;
-  const about = k => now.s.rows?.[k] || hintOf(k) || (I[k].from ? `${I[k].from} to ${I[k].to}.` : I[k].city && I[k].city[0] !== I[k].n && L.ask !== "number" ? `${cityWord()}: ${I[k].city[0]}.` : "");
-  const aboutHTML = k => { const w = full(k), t = about(k); return now.s.rows?.[k] || hintOf(k) ? refs.text(t, now.s.rows?.[k] ? undefined : w) : I[k].from ? `${refs.text(I[k].from, w + "/From")} to ${refs.text(I[k].to, w + "/To")}.` : t && `${cityWord()}: ${refs.town(I[k].city)}.`; }; // its places can be pointed at
+  const areaText = k => I[k].on.length > 5 ? `${I[k].on.length} ${AREA()[1]}.` : `${andList(I[k].on.map(q => I[q].n))}.`; // where a clue is found
+  const badge = k => isShield() ? shieldIcon(L.shield, codeOf(k), 34) : L.show === "image" || L.clues ? `<img src="${esc(pic(k))}" alt="">` : codeOf(k) ? `<b style="background:${paper(k)};${inkOn(k) && "color:" + inkOn(k)}">${esc(codeOf(k))}</b>` : `<b class="dotc" style="background:${paper(k)}"></b>`;
+  const about = k => now.s.rows?.[k] || hintOf(k) || I[k].on && areaText(k) || (I[k].from ? `${I[k].from} to ${I[k].to}.` : I[k].city && I[k].city[0] !== I[k].n && L.ask !== "number" ? `${cityWord()}: ${I[k].city[0]}.` : "");
+  const aboutHTML = k => { const w = full(k), t = about(k); if (I[k].on) return `${areaList(I[k].on, 5)}.${hintOf(k) ? ` ${refs.text(hintOf(k), w)}` : ""}`; return now.s.rows?.[k] || hintOf(k) ? refs.text(t, now.s.rows?.[k] ? undefined : w) : I[k].from ? `${refs.text(I[k].from, w + "/From")} to ${refs.text(I[k].to, w + "/To")}.` : t && `${cityWord()}: ${refs.town(I[k].city)}.`; }; // its places can be pointed at
   function rows() {
     if (now.words) return `<div class="trows thide">${now.words.map((w, n) => `<button class="trow" data-row="w:${n}"><b class="word">${esc(w.w)}</b><span>${refs.text(w.t)}</span></button>`).join("")}</div>`;
     if (now.parts) return `<div class="trows thide">${now.parts.length > 9 ? "" : now.parts.map(p => `<button class="trow" data-row="p:${esc(p.id)}"><b class="dotc" style="background:${p.hue === undefined ? paper(p.keys[0]) : `hsl(${p.hue} 60% 62%)`}"></b><span><strong>${esc(p.n)}</strong>${p.t ? `<br>${refs.text(p.t)}` : ""}</span></button>`).join("")}</div>`;
     if (now.ways) return `<div class="trows thide">${patBtn()}${now.ways.map((w, n) => `<div class="trow way" tabindex="0" data-row="y:${n}">${wayNums(w[0].split(" ").filter(k => I[k]), paper, (k, a) => `<button class="wn" data-row="i:${k}" ${a}>${esc(codeOf(k))}</button>`)}<span class="wt">${refs.text(w[1])}</span></div>`).join("")}</div>`;
-    if (!now.items) return ""; const tight = now.items.length > 14 || now.s.pick && !now.items.some(hintOf); return `<div class="trows thide${tight ? " tight" : ""}">${now.items.map(k => `<button class="trow" data-row="i:${esc(k)}">${badge(k)}<span>${tight ? esc(I[k].n) : `<strong>${esc(I[k].n)}</strong>${about(k) ? `<br>${aboutHTML(k)}` : ""}`}</span></button>`).join("")}</div>`;
+    if (!now.items) return ""; const tight = !L.clues && now.items.length > 14 || now.s.pick && !now.items.some(hintOf); return `<div class="trows thide${tight ? " tight" : ""}">${now.items.map(k => `<button class="trow" data-row="i:${esc(k)}">${badge(k)}<span>${tight ? esc(I[k].n) : `<strong>${esc(I[k].n)}</strong>${about(k) ? `<br>${aboutHTML(k)}` : ""}`}</span></button>`).join("")}</div>`;
   }
   let said = null; // the result of the part that was just finished
   const partNow = () => { const ks = now.pool.map(full); return said ? partNext(said) || 1 : rightOf(ks, true) === ks.length && rightOf(ks) < ks.length ? 2 : 1; }; // what "Try it" starts
@@ -113,7 +115,7 @@ if (C.lesson) (() => {
   function button() { const t = chapter()[1], e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${esc(t)})</small>`); }
 
   /* ---- exercise: a missed one comes back ---- */
-  const word = () => now.s.word || (now.s.split ? "region" : "group"), TASKS = {name:() => `Click this ${L.unit[0]} on the map.`, image:() => `Click the ${L.unit[0]} with this ${THING()}.`, shield:() => `Click this ${L.unit[0]} on the map.`, number:() => "Click the area this number is from."};
+  const word = () => now.s.word || (now.s.split ? "region" : "group"), TASKS = {name:() => L.areas ? `Click the ${L.areas[0]} with this ${L.unit[0]}.` : `Click this ${L.unit[0]} on the map.`, image:() => L.clues ? I[lesson.test.key].two ? `Which ${AREA()[0]} has both? Click it.` : `Where is this found? Click ${an(AREA()[0])}${lesson.test.right.length > 1 ? " that has it" : ""}.` : `Click the ${L.unit[0]} with this ${THING()}.`, shield:() => `Click this ${L.unit[0]} on the map.`, number:() => "Click the area this number is from."};
   function practise(stage = 1) { // stage: areas with lines have two parts, 1 = in order, 2 = mixed
     clearTimeout(timer); hideLines(false); const mix = shuffle(leftOf().slice()).slice(0, big() ? ROUND : 99), row = now.ways && stage === 1 ? waysOf(now.s.g).flat() : [], ks = row.length ? row : mix; if (!now.ways) stage = 0; lesson.real = false; shown = null; lesson.hot = lesson.at = null;
     lesson.test = {kind:now.ask, queue:[...ks], n:ks.length, stage, walk:row.length ? [] : null, done:0, missed:new Set(), key:null, right:[], got:new Set(), reveal:false, bad:null, good:null, show:[], names:[], at:0}; document.body.classList.add("quiz"); box.classList.add("asking"); $("#ty").hidden = true; $(".tbody").scrollTop = 0; ask1();
@@ -127,13 +129,14 @@ if (C.lesson) (() => {
     const t = lesson.test; clearTimeout(timer); t.good = t.flash = null;
     if (t.right.includes(k)) {
       if (t.walk && !t.walk.includes(k)) t.walk.push(k); if (!t.reveal) { if (t.kind === "item") record(full(t.key), true, t.stage === 1, t.missed.has(t.key)); t.done++; if (big() && !t.missed.has(t.key)) keep("found", [...new Set([...foundOf(), t.key])]); } else if (t.stage === 1) t.done++; /* it can be repeated as a whole */ else if (!t.queue.includes(t.key)) t.queue.splice(Math.min(2, t.queue.length), 0, t.key);
-      { const p = t.part, q = t.queue; if (!p) for (const g of [k, t.key]) q.includes(g) || t.got.add(g); else if (!q.includes(p.id) && !(t.kind === "part" && q.some(g => p.keys.includes(g)))) p.keys.forEach(g => t.got.add(g)); } // stays green, like in the quiz, once it does not come again
-      t.at = performance.now(); const p = t.part; ask1(t.kind === "name" ? `<b>${esc(p.n)}</b>` : t.kind === "part" ? `${esc(I[t.key].n)}: <b>${esc(p.n)}</b>` : `<b>${esc(label(k))}</b>${sameNote(k) ? `. <span class="small soft">${sameNote(k)}</span>` : ""}`);
+      { const p = t.part, q = t.queue; if (!p) for (const g of L.clues ? [] : [k, t.key]) q.includes(g) || t.got.add(g); else if (!q.includes(p.id) && !(t.kind === "part" && q.some(g => p.keys.includes(g)))) p.keys.forEach(g => t.got.add(g)); } // stays green, like in the quiz, once it does not come again
+      t.at = performance.now(); const p = t.part, c = !p && I[t.key]; ask1(c.on ? `<b>${esc(c.n)}</b>: ${areaList(c.on)}` : t.kind === "name" ? `<b>${esc(p.n)}</b>` : t.kind === "part" ? `${esc(I[t.key].n)}: <b>${esc(p.n)}</b>` : `<b>${esc(label(k))}</b>${sameNote(k) ? `. <span class="small soft">${sameNote(k)}</span>` : ""}`);
       if (lesson.test) { t.good = p ? null : k; t.flash = p && !roads ? new Set(p.keys) : null; if (roads) t.good = k; look(); timer = setTimeout(() => { t.good = t.flash = null; if (lesson?.test === t) look(); }, 700); } return;
     }
     if (!t.reveal && t.kind === "item" && alsoIn(t.key, k)) { $(".tmsg").innerHTML = alsoText(k); return; }
     if (!t.reveal) { t.missed.add(t.key); if (t.kind === "item") record(full(t.key), false, t.stage === 1); } t.reveal = true; t.bad = k; const q = t.part && partOf(k), tip = t.part ? "" : hintOf(t.key);
-    if (!t.part) compare(t.key); if (t.part) t.names = [q, t.part].filter(Boolean); else t.show = L.show === "image" && narrow() ? [k] : [k, t.key]; // on a phone the sign would cover the yellow state
+    if (!t.part) compare(t.key); if (t.part) t.names = [q, t.part].filter(Boolean); else if (L.clues) t.show = [k, ...t.right]; else t.show = L.show === "image" && narrow() ? [k] : [k, t.key]; // on a phone the sign would cover the yellow state
+    if (L.clues && !t.part) $(".tmsg").innerHTML = `<span class="no">${esc(I[k].n)} is not right. <b>${esc(I[t.key].n)}</b>: ${areaList(t.right)}, marked in yellow. Click ${t.right.length > 1 ? "one of them" : "it"} to go on.</span>${tip ? `<br><span class="small soft">${refs.text(tip, full(t.key))}</span>` : ""}`; else
     $(".tmsg").innerHTML = `<span class="no">${t.part ? `${q && q !== t.part ? `That is ${esc(q.n)}. ` : ""}${t.kind === "part" ? `It is in <b>${esc(t.part.n)}</b>` : `<b>${esc(t.part.n)}</b> is`}` : t.right.length > 1 ? `That is ${esc(I[k].n)}. This ${THING()} is ${REL()} <b>${esc(andList(t.right.map(r => I[r].n)))}</b>` : `That is ${esc(label(k))}. <b>${esc(label(t.key))}</b> is`}${t.part && t.kind === "part" || t.right.length > 1 && !t.part ? "," : ""} marked in yellow. Click it to go on.</span>${tip ? `<br><span class="small soft">${esc(tip)}</span>` : ""}`;
     look(); if (!t.right.some(inView)) fit(lesson.box());
   }

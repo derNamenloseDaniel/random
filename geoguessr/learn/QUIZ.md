@@ -48,7 +48,7 @@ window.LEARN = {
   formats(key, rnd) { return ["({}) 1234 5678"]; }, // only ask:"number": random numbers as seen on real signs, {} = the code, rnd(a, b) = random digit
   parse(text) { return digits; },              // only ask:"number": what a typed phone number starts with
   links:[["https://www.plonkit.net/...", "Plonk It guide: USA", "What it offers."]],
-  about:"Sources with links and licences."
+  about:"Sources with links and licenses."
 };
 </script>
 <script src="learn/quiz.js?v=1"></script>
@@ -59,16 +59,16 @@ window.LEARN = {
 
 | Setting | Where | What it does |
 | --- | --- | --- |
-| `shade:"digit"` | layer | Colour code of the phone maps: one hue per group, the shade is the last digit of the key, 1 darkest to 9 and then 0 lightest. A small scale is shown in the side panel, its title is "2nd digit" for keys of two digits or `shadeLabel`. Without it the shade is `c` of the item. |
-| `altStyle:true` | page | Option "Highlight state borders" (with `stateWord:"province"`: "province borders"; key A, remembered): `base.lines` and the outer border thick, the areas only coloured and without lines. Needs `base.lines` = the real province borders. In the quiz the areas keep a faint line. Goes well with `shade:"digit"`. |
+| `shade:"digit"` | layer | Color code of the phone maps: one hue per group, the shade is the last digit of the key, 1 darkest to 9 and then 0 lightest. A small scale is shown in the side panel, its title is "2nd digit" for keys of two digits or `shadeLabel`. Without it the shade is `c` of the item. |
+| `altStyle:true` | page | Option "Highlight state borders" (with `stateWord:"province"`: "province borders"; key A, remembered): `base.lines` and the outer border thick, the areas only colored and without lines. Needs `base.lines` = the real province borders. In the quiz the areas keep a faint line. Goes well with `shade:"digit"`. |
 | `same:[["DE","IA"], ...]` | layer, `ask:"image"` | Items with the same picture. Each of them is a right answer, and they are never asked one after the other. |
 | `beside:true` | layer | With `show:"name"`: a name without room in its area stands next to it, with a thin line (`nameBeside`). |
 | `modes:["find", "name", "towns"]` | layer | Types of quiz. Default `["find"]`, then no choice is shown. `find`: click the item. `name`: it is marked on the map, four answers to choose from (keys 1 to 4), the wrong ones are close by or of the same group. `towns`: the question is `from` – `via` – `to`, the road has to be clicked; roads without `via` are left out. The last choice is remembered. |
 | `filter:{examples:["N1", "R565", "R56x"]}` | page with roads | The search box becomes a road filter: `x` = any digit, with or without the letter, several with comma or space, over all layers. Matches are thick with their shields, the rest is faded, the panel lists them. One example should have an `x`, the help line explains it. Town names are still found. |
 | `mapFilter:[{id, label, options:[{id, label, icon, items}]}]` | layer | Section "Map filter" below the search box: buttons that keep some items and fade the others. One entry = one kind of filter (`{id:"shape", label:"Shape", ...}`), more of them stand below each other. One option at a time over all kinds, a second click or Esc clears it. `icon` = inside of an SVG with `viewBox="0 0 40 40"`, `items` = keys; an item may be in several options. The button below the options, "Quiz me: Round (7)", starts a quiz with the chosen one, its set is `<filter>:<option>`, also in the address and the best times, so never change the ids. Off while a quiz runs, out of sight while an item is open. |
-| `geo/<key>.js` | page, loaded before `quiz.js` | `window.LEARN_GEO` = roads, rivers and lakes, made by `tools/road_map.py` or `tools/state_roads.py`, there with `land` (neighbours), `lines` (borders), `cities` and `towns`. The page gets the switch "Road map" at the bottom left, the only button there besides zoom (key R, remembered, `?view=road`): a light map like in the game with cities, borders and names of the states. The areas can be hidden there (option "Show phone code areas") and are always hidden in the quiz. Needs `base.lines`, `base.states` and `base.cities`. Where the quiz is about the provinces themselves (`provinces-vietnam`, made by `tools/vietnam_roads.py`) the file has its own `lines` (borders of today) and `land`, and towns whose name would give the answer away are left out in the quiz. |
+| `geo/<key>.js` | page, loaded before `quiz.js` | `window.LEARN_GEO` = roads, rivers and lakes, made by `tools/road_map.py` or `tools/state_roads.py`, there with `land` (neighbors), `lines` (borders), `cities` and `towns`. The page gets the switch "Road map" at the bottom left, the only button there besides zoom (key R, remembered, `?view=road`): a light map like in the game with cities, borders and names of the states. The areas can be hidden there (option "Show phone code areas") and are always hidden in the quiz. Needs `base.lines`, `base.states` and `base.cities`. Where the quiz is about the provinces themselves (`provinces-vietnam`, made by `tools/vietnam_roads.py`) the file has its own `lines` (borders of today) and `land`, and towns whose name would give the answer away are left out in the quiz. |
 | `base.cities`, `base.states` | data | Quiz options "Show big cities" and "Show state names", both on at first. With small towns in `geo/<key>.js` (`tools/places.py`) the zoom decides: only the big cities while the whole country is in view, then every town that fits. A city whose name is an answer of the quiz is left out. The dot grows with the population; capitals listed in `learn/towns.js` (by the start of `key`) get a second ring. |
-| `data/<key>-photos.js` | page, loaded before `quiz.js` | Real photos (`window.LEARN_PHOTOS`), made by `tools/photos_build.py` from chosen pictures with a free licence. The quiz asks with them (option "Ask with real photos", on at first) and with the drawing where there is none; after a miss the drawing stands beside the photo. A layer with `mixPhotos:true` asks with photo and drawing by turns (for wide signs, where the drawings show more samples than the photos). Author and licence are always shown. |
+| `data/<key>-photos.js` | page, loaded before `quiz.js` | Real photos (`window.LEARN_PHOTOS`), made by `tools/photos_build.py` from chosen pictures with a free license. The quiz asks with them (option "Ask with real photos", on at first) and with the drawing where there is none; after a miss the drawing stands beside the photo. A layer with `mixPhotos:true` asks with photo and drawing by turns (for wide signs, where the drawings show more samples than the photos). Author and license are always shown. |
 | `ask:"image"` | layer | Pages with pictures get the quiz option "Show ... names on the map", off at first. |
 | `thing:"plate"`, `rel:"in"` | layer, `ask:"image"` | What the picture shows, for the texts ("Click the area with this plate", "This sign is in Tamil"). Default `"sign"` and `"from"`. |
 | `icons:true` | layer, `ask:"image"` | `img` is only the small picture on the map, the questions and the panel use `pics`. |
@@ -77,6 +77,21 @@ window.LEARN = {
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
+
+| `write:true` | layer | The types `name` and `flag` can also be answered in writing (`namew`, `flagw`, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
+| `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `areas:["country", "countries"]` | layer | The items belong to an area and are not the area itself: capitals. `of` is the name of the area. A second item of the same area has `on:["ZA"]` and no outline; `role` says what it is ("parliament"). The option "Ask for one capital per country only" leaves these out. |
+| `dots:true` | layer | Areas too small to see are dots of the same size until one zooms in. |
+
+`vb:[x0, y0, x1, y1]` in the data: what to show of an item when the map moves to it, for example Russia without Siberia.
+
+## Clue pages
+
+Layer with `clues:["province", "provinces"]`: the items are clues, seen in one or several areas. The areas are items too, with `skip`. Data: `tools/clues.py`, one line per clue: id, group, name, areas, sometimes in, how to recognize it. A click on any area that has the clue is right. `also` = seen there too, but less often: no mistake, the question stays.
+
+- Pairs (group `pair`): two clues that are each found in several areas and only together leave one. The script works out the common area and stops if it is not exactly one, counting "sometimes" as well.
+- A clue without a photo or drawing is left out and listed by the script.
+- After `clues.py`, write the page texts anew if clues were added, then `mentions.py` and `parts.js`.
 
 ## Choosing a quiz
 
@@ -94,7 +109,7 @@ Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>
 window.LEARN_DATA = {
   fit:[x0, y0, x1, y1],                        // the country, map units; y grows to the south
   layers:{ state:{ /* fit:[...] optional: this layer shows only a part of the map */ items:{
-    TX:{ n:"Texas", a:"TX", g:"west", c:0,     // name, abbreviation, group, shade 0-3 (neighbours differ)
+    TX:{ n:"Texas", a:"TX", g:"west", c:0,     // name, abbreviation, group, shade 0-3 (neighbors differ)
          d:"M..Z", l:[[x, y, r], ...], b:[x0, y0, x1, y1], // outline, label points (largest part first, r = free radius), bounds
          city:["Austin", x, y],                // capital or main city, optional
          img:"img/usa-signs/TX.svg",           // relative to learn/, only for pictures
@@ -105,7 +120,7 @@ window.LEARN_DATA = {
     "10":{ n:"Interstate 10", g:"ew", c:0, line:"M..L..", l:[[x, y], ...], b:[...], from:"Santa Monica", to:"Jacksonville",
          via:["Phoenix", "San Antonio"] }        // towns in between, in order; needed for the type "towns". Names as in base.cities, then they are shown after the answer
   }}},
-  base:{ land:"M..Z", lines:"M..", names:[["Mexico", x, y]], cities:[["Dallas", x, y, 1300]] } // all optional: neighbour land, thin border lines, names in the background, cities with population in thousands
+  base:{ land:"M..Z", lines:"M..", names:[["Mexico", x, y]], cities:[["Dallas", x, y, 1300]] } // all optional: neighbor land, thin border lines, names in the background, cities with population in thousands
 };
 ```
 
@@ -113,17 +128,17 @@ Keys: short, unique in a layer, letters and digits only. Progress is saved as `<
 
 ## Rules for texts
 
-English, short and precise. Only what helps to recognise a place in the game. No text at all beats an obvious one. A hint is about its own item only. Facts have to be right: directions and neighbours are checked against the shapes, everything else has a source.
+English, short and precise. Only what helps to recognize a place in the game. No text at all beats an obvious one. A hint is about its own item only. Facts have to be right: directions and neighbors are checked against the shapes, everything else has a source.
 
 ## Names in texts
 
-Every place named in a text can be pointed at (on a phone: tapped), and the map shows it: towns, areas, old provinces, roads, rivers, lakes, seas, mountains, neighbours. This works by itself for the table, the hint, the group, "Good to know" and "Teach me"; nothing is marked in the texts.
+Every place named in a text can be pointed at (on a phone: tapped), and the map shows it: towns, areas, old provinces, roads, rivers, lakes, seas, mountains, neighbors. This works by itself for the table, the hint, the group, "Good to know" and "Teach me"; nothing is marked in the texts.
 
 - `learn/mentions.js` finds the names and draws the place. `learn/places/<key>.js` (`window.LEARN_PLACES`) says where they are.
 - After a text was added or changed: `node learn/tools/mention_texts.js > texts.json`, then `python learn/tools/mentions.py texts.json <work dir> <learn dir> report <key>`. It lists names it cannot find: put them into `HAND` (with the place) or `SKIP` (no place). `data_check.js` fails while the places are older than the texts.
 - A name that lies outside the map stays plain text.
 - `tests/mention_test.js` points at every name of a page: `node tests/run.js names_1 names_2 names_3`.
-- The 3-digit maps (Argentina, Vietnam) do the same with `learn/refs.js`; only landscapes and neighbours come from `learn/places/`.
+- The 3-digit maps (Argentina, Vietnam) do the same with `learn/refs.js`; only landscapes and neighbors come from `learn/places/`.
 
 ## Size
 

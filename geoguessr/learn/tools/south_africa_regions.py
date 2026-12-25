@@ -6,13 +6,13 @@ Reads from workdir (download them there first, under these names):
   osm.tsv           OpenStreetMap, everything in South Africa with a phone or fax number (ODbL)
                     https://overpass-api.de/api/interpreter with the query OSM below
   s2013.xlsx,       Department of Basic Education, Master List of Schools, National: Ordinary Schools, June 2013 and June 2015 (CC BY, https://doi.org/10.25828/0xre-jc41)
-  s2015.xlsx        https://www.education.gov.za/Programmes/EMIS/EMISDownloads.aspx
+  s2015.xlsx        https://www.education.gov.za/Programs/EMIS/EMISDownloads.aspx
                     not the list of December 2016: phone numbers and schools are mixed up there
   adm1.geojson      provinces, Municipal Demarcation Board / OCHA via geoBoundaries (CC BY 3.0 IGO)
                     link gjDownloadURL in https://www.geoboundaries.org/api/current/gbOpen/ZAF/ADM1/
   cities5000.zip    GeoNames, cities with coordinates and population (CC BY)
                     https://download.geonames.org/export/dump/cities5000.zip
-  ne.geojson        Natural Earth 1:50m countries, for the neighbours (public domain)
+  ne.geojson        Natural Earth 1:50m countries, for the neighbors (public domain)
                     https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
 Codes in use: ICASA, Numbering Plan Regulations 2016 and their amendment of March 2022, table 3 (010 is the second code of the 011 area)
                     https://www.gov.za/sites/default/files/gcis_document/202203/46080gen900.pdf
@@ -71,7 +71,7 @@ P = {(c, lo, la) for c, lo, la in P if not (c == "13" and la > -24.1 and lo > 31
 cell = collections.defaultdict(collections.Counter)
 for c, lo, la in sorted(P): a, b = km(lo, la); cell[round(a / 2), round(b / 2)][c] += 1
 XY = np.array([(a * 2., b * 2.) for a, b in cell]); C = np.array([IX[v.most_common(1)[0][0]] for v in cell.values()]); N = np.array([v.most_common(1)[0][1] for v in cell.values()])
-tree = cKDTree(XY); nb = tree.query(XY, k=9)[1][:, 1:]; ok = (C[nb] == C[:, None]).sum(1) >= 3; ok |= np.array([(s := N[j][C[j] == C[i]].sum()) >= 2 and s >= .75 * N[j].sum() for i, j in enumerate(tree.query_ball_point(XY, 8))])  # or most numbers within 8 km: a lone town in the Karoo. Head office numbers and typing errors: hardly a neighbour has the same code
+tree = cKDTree(XY); nb = tree.query(XY, k=9)[1][:, 1:]; ok = (C[nb] == C[:, None]).sum(1) >= 3; ok |= np.array([(s := N[j][C[j] == C[i]].sum()) >= 2 and s >= .75 * N[j].sum() for i, j in enumerate(tree.query_ball_point(XY, 8))])  # or most numbers within 8 km: a lone town in the Karoo. Head office numbers and typing errors: hardly a neighbor has the same code
 print(n_osm, "places from OpenStreetMap,", len(P) - n_osm, "schools ->", len(XY), "cells,", (~ok).sum(), "outliers"); XY, C, N = XY[ok], C[ok], N[ok]
 
 
@@ -120,7 +120,7 @@ for pi, pn in enumerate(PN):
     ms(at("raw.json"), "-snap", "interval=0.0001", "-clean", "-simplify", "weighted", "interval=4500", "keep-shapes", "-clean", "-o", at("one.json"), "format=geojson", "precision=0.0001")
     for f in q.rd(at("one.json"))["features"]:
         for p in q._polys(q.shape(f["geometry"]).buffer(0).intersection(PR[pn])): pieces.append([f["properties"]["c"] if p.area * K * KY > 60 else None, pn, p])
-for x in [x for x in pieces if x[0] is None]:  # slivers go to the neighbour with the longest common border in the same province
+for x in [x for x in pieces if x[0] is None]:  # slivers go to the neighbor with the longest common border in the same province
     x[0] = max((y for y in pieces if y[0] and y[1] == x[1]), key=lambda y: y[2].buffer(1e-4).intersection(x[2]).area)[0]
 land = unary_union(list(PR.values()))
 join = lambda gs: q.MultiPolygon([p for p in q._polys(unary_union([g.buffer(3e-5, join_style=2) for g in gs]).buffer(-3e-5, join_style=2)) if p.area * K * KY > 8])

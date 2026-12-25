@@ -1,4 +1,4 @@
-// real photos with a free licence, made by tools/photos_build.py
+// real photos with a free license, made by tools/photos_build.py
 window.LEARN_PHOTOS = {
 "body":{
   "AP":[{"f": "img/india-poles/photo/body-AP-1.jpg", "by": "pradeep-b-v", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://kartaview.org/details/9024265/1859"}, {"f": "img/india-poles/photo/body-AP-2.jpg", "by": "pradeep-b-v", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://kartaview.org/details/3185426/587"}],

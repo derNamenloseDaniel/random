@@ -17,10 +17,10 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/history.js`, `.css` | Finished rounds on every map: `learn.sets` (last perfect round, when to ask again: after 1, 3, 7, 16, 35, 90 days), `learn.rounds` (the last 40), the sentence after a round, and the pictures to share (drawn in the browser). No streaks, a break takes nothing away |
 | `learn/parts.js` | Names of the quiz parts for the overview. Made from the pages: `node learn/tools/parts.js` after a group was added or renamed |
 | | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map options" in the side panel; "Quiz options" shows where a quiz is chosen and while it runs. The digits to look at are always yellow. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
-| | Highlight province borders (option, key A): thick province borders, code areas only as colours |
+| | Highlight province borders (option, key A): thick province borders, code areas only as colors |
 | `learn/refs.js` | 3-digit maps: places and codes named in the texts, lit up on the map |
 | `learn/mentions.js`, `learn/places/<key>.js` | The same for all other maps. Made by `learn/tools/mentions.py`, see "Names in texts" in `learn/QUIZ.md` |
-| `learn/theme.css` | Colours and buttons for all pages, light and dark |
+| `learn/theme.css` | Colors and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | The road map: roads, rivers, lakes. For Argentina and Vietnam also what each border follows |
 | `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
@@ -35,7 +35,7 @@ See [`learn/QUIZ.md`](learn/QUIZ.md). Then add it to `maps` in `learn/catalog.js
 ## Add a country with border tour and lesson (`map-quiz.js`)
 
 1. Create `data/`, `geo/` and `index/` files with the same shape as the existing ones.
-2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (colour, name, `ways` = how to walk through the area by the 3rd digit, `[["341 342", "Up the river"], ...]`, only where that helps: each line is a row in the panel, drawn on the map in changing colours and practised first in the lesson, at most three lines per area: neighbours get a line, an area far from the others stands alone (`["227", "On its own."]`), no line is mostly grey, see `learn/TEACH.md`; every code of the area is in one of them), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `lead` and `intro` (text around it), `anchors` (one or two big cities per 2-digit area), `marks` (one to five cities per 2-digit area that are easy to find on the game map, most important first), `short` (shorter names for tight spots), `near` (neighbour countries on the road map). `lesson` holds the slides of "Teach me" (types of slides: top of `learn/lesson.js`; without it there is no button). `id` is the prefix of the saved progress and must never change later.
+2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (color, name, `ways` = how to walk through the area by the 3rd digit, `[["341 342", "Up the river"], ...]`, only where that helps: each line is a row in the panel, drawn on the map in changing colors and practiced first in the lesson, at most three lines per area: neighbors get a line, an area far from the others stands alone (`["227", "On its own."]`), no line is mostly gray, see `learn/TEACH.md`; every code of the area is in one of them), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `lead` and `intro` (text around it), `anchors` (one or two big cities per 2-digit area), `marks` (one to five cities per 2-digit area that are easy to find on the game map, most important first), `short` (shorter names for tight spots), `near` (neighbor countries on the road map). `lesson` holds the slides of "Teach me" (types of slides: top of `learn/lesson.js`; without it there is no button). `id` is the prefix of the saved progress and must never change later.
 3. Add an entry to `maps` in `learn/catalog.js`.
 
 The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, `argentina_shapes.sh` (mapshaper: `s2.json`, `s3.json`, `s4.json`, `c2.json`), `argentina_3_data.py`, `geography.py`, `population.py`, `provinces.py` (province shapes for the hints), `places.py` (small towns). For Vietnam: `vietnam_phone.py`, `geography.py`, `population.py`, `places.py`.
@@ -48,13 +48,13 @@ The scripts read downloaded source files from a work folder; each one says at th
 
 `places.py` adds the small towns of a road map (`LEARN_GEO.towns`, also for Brazil, Mexico and South Africa after `road_map.py`). Each has a reach, the distance to the next more important place: it is written as soon as that is wide enough on the screen, so empty regions show villages early. While the whole country is in view only the big cities are written.
 
-**Argentina, are the areas right?** `extra_towns.json` in the work folder holds what other listings of area codes add (about 1,100 towns) and which towns at least two independent ones agree on. A detached piece with such a town stays a part of its own; before, small ones went to the neighbour. A hamlet far from every other place of its code is a namesake and left out. `node tests/codes_check.js` checks 730 towns and all 300 codes, no browser needed.
+**Argentina, are the areas right?** `extra_towns.json` in the work folder holds what other listings of area codes add (about 1,100 towns) and which towns at least two independent ones agree on. A detached piece with such a town stays a part of its own; before, small ones went to the neighbor. A hamlet far from every other place of its code is a namesake and left out. `node tests/codes_check.js` checks 730 towns and all 300 codes, no browser needed.
 
 The lesson has one slide `about` (how 3 digits work, with an example area) before the slide `zones`. Whoever went past it once starts at the areas, so explanations belong there and not above the practice. Pointing at a code in a text does exactly what pointing at its area does (`same_test.js`), and the town a solution names is always written on the map (`told_test.js`).
 
 An area whose codes lie too scattered for lines (29: ten codes in 21 pieces) has `steps` in `families`: `{t, clean:1, html, tip}` shows only the shades, `{t, keys, rows, tip}` a few codes at a time, `tip` is the "Picture it" line with borders and big cities. `halves:[["North", "291 292"], ["South", "296 297"]]` adds a practice for each half next to "All"; a half asks every separate piece once and does not count for the score. Test: `steps_test.js`.
 
-`fourth` says what the 4th digit tells for a split or large code: `348:[["2 3", "The north: Reconquista, Vera"], ["", "Any other digit: Escobar"]]`. Codes in `apart` have pieces hundreds of kilometres apart, their lines are always visible; the others open with "What the 4th digit tells you" and stay the way they were left. `node tests/fourth_check.js` compares every line with the towns: each code once, north is north. `weight` changes which town stands for a code (Zárate, not Escobar). Every area with at least two codes has its place in `zones`. On a phone a lesson map writes only the towns that have room, the big cities always.
+`fourth` says what the 4th digit tells for a split or large code: `348:[["2 3", "The north: Reconquista, Vera"], ["", "Any other digit: Escobar"]]`. Codes in `apart` have pieces hundreds of kilometers apart, their lines are always visible; the others open with "What the 4th digit tells you" and stay the way they were left. `node tests/fourth_check.js` compares every line with the towns: each code once, north is north. `weight` changes which town stands for a code (Zárate, not Escobar). Every area with at least two codes has its place in `zones`. On a phone a lesson map writes only the towns that have room, the big cities always.
 
 Without anything chosen the side panel lists the 2-digit areas. A click opens the same section as in the lesson (`zoneInfo`, `list2d` in `map-quiz.js`; test `area_test.js`).
 
@@ -66,12 +66,14 @@ Add it to `categories` in `learn/catalog.js` and give at least one map that `cat
 
 Every push to `main` is published by `.github/workflows/pages.yml`.
 
-`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in seven groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`). `tests/browser.js` picks a browser without windows, so nothing shows up in Alt+Tab.
+`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in eight groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`). `tests/browser.js` picks a browser without windows, so nothing shows up in Alt+Tab.
 
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 
 ## Sources
 
+- World: outlines from Natural Earth, capitals from Wikidata, flags from flagcdn.com (public domain). Borders as the United Nations see them; 193 members, Kosovo, Palestine, Taiwan and the Vatican.
+- Indonesia: provinces and kabupaten from OpenStreetMap. Regional clues of Indonesia and India: guides of the GeoGuessr community, checked against photos on Wikimedia Commons and KartaView; every photo names its author and license.
 - Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.
 - Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.
 - Road map: roads and Vietnamese towns © OpenStreetMap contributors (ODbL), rivers, lakes and countries from Natural Earth.

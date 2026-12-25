@@ -31,7 +31,7 @@ function nextOf(m, o) {
   const done = ok(all), perfect = known().some(e => e.p && !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (perfect && done === all.length) return {p, word:"Again", url:to("all"), text:"", over:true};
   return {p, word:"Continue", part:`all ${all.length}`, url:to("all"), text:`Next: all ${all.length} together${done && done < all.length ? `, ${done} right so far` : ""}`};
 }
-const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : e.l, e.type === "name" && "name it", e.type === "towns" && "towns", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
+const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : e.l, e.type?.startsWith("name") && "name it", e.type?.startsWith("flag") && "flags", /^(name|flag)w$/.test(e.type) && "written", e.type === "towns" && "towns", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
 let openH = load("learn.history", false);
 function today() {
@@ -61,7 +61,7 @@ function today() {
 let allRows = false;
 const stats = () => {
   const log = load("learn.log", {}), sets = known(), learned = CAT.maps.reduce((s, m) => s + m.modes.reduce((s, o) => s + progress(m, o.id).done, 0), 0), days = Object.values(log).filter(Boolean).length, perfect = sets.reduce((s, e) => s + e.np, 0), keep = Math.max(0, ...sets.map(e => e.keep));
-  return [[learned, "learned"], [perfect, perfect === 1 ? "perfect round" : "perfect rounds"], [days, days === 1 ? "day practised" : "days practised"], ...(keep ? [[HIST.plural(keep, "day"), "longest memory"]] : [])];
+  return [[learned, "learned"], [perfect, perfect === 1 ? "perfect round" : "perfect rounds"], [days, days === 1 ? "day practiced" : "days practiced"], ...(keep ? [[HIST.plural(keep, "day"), "longest memory"]] : [])];
 };
 function history() {
   const box = $("#history"); box.hidden = !openH || !$("#hopen"); if (box.hidden) return;
@@ -86,13 +86,13 @@ function shareOf(m, lv, g) { // 0 to 1: how much of region g is learned
   if (m.quiz) return Math.max(...m.modes.map(o => { const ks = keysOf(m, o.id, g); return ks.length ? ks.reduce((s, k) => s + Math.min(3, lv[k] || 0) / 3, 0) / ks.length : 0; }));
   const ks = new Set([g, ...keysOf(m, 3).filter(k => k.startsWith(g))]); let s = 0; ks.forEach(k => s += Math.min(3, lv[k] || 0) / 3); return Math.max(Math.min(3, lv[g] || 0) / 3 * .6, s / ks.size);
 }
-function picture(m) { // regions light up in colour as their codes are learned
+function picture(m) { // regions light up in color as their codes are learned
   const ix = index(m); if (!ix) return ""; const lv = load(m.store + ".levels", {});
   return `<svg viewBox="0 0 ${ix.w} ${ix.h}" aria-hidden="true">${Object.entries(ix.thumb).map(([g, d]) => { const v = shareOf(m, lv, g), c = m.colours[g] || [214, 60]; return `<path d="${d}"${v ? ` style="fill:color-mix(in srgb,hsl(${c[0]} ${c[1]}% 62%) ${Math.round(25 + v * 75)}%,var(--plain))"` : ""}/>`; }).join("")}</svg>`;
 }
-const when = (m, o) => { // last practised, last perfect
+const when = (m, o) => { // last practiced, last perfect
   const p = Math.max(0, ...known().filter(e => e.p && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all").map(e => e.p)), seen = load(m.store + ".seen", {}), at = Math.max(0, ...keysOf(m, o.id).map(k => seen[k] || 0));
-  return p ? `<span class="small soft"><i class="pstar">★</i> Perfect ${HIST.ago(p)}</span>` : at ? `<span class="small soft">Practised ${HIST.ago(at)}</span>` : "";
+  return p ? `<span class="small soft"><i class="pstar">★</i> Perfect ${HIST.ago(p)}</span>` : at ? `<span class="small soft">Practiced ${HIST.ago(at)}</span>` : "";
 };
 function card(m) {
   return `<article class="card" id="${m.key}"><a class="pic" href="${m.page}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${m.page}" title="${esc(m.note)}">${esc(m.country)}</a>${CAT.maps.some(x => x !== m && x.cat === m.cat && x.country === m.country) ? ` <span class="small soft">${esc(m.topic)}</span>` : ""}</h3>

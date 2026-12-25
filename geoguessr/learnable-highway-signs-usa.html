@@ -4,11 +4,11 @@
 <title>Learnable Highway Signs USA</title>
 <meta name="description" content="Learn the state highway signs of all 50 US states on a map, with what to look at on each sign and a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=21">
-<link rel="stylesheet" href="learn/picker.css?v=14"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
+<link rel="stylesheet" href="learn/theme.css?v=3"><link rel="stylesheet" href="learn/quiz.css?v=22">
+<link rel="stylesheet" href="learn/picker.css?v=15"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=8"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/catalog.js?v=9"></script><script src="learn/related.js?v=1"></script>
 <script src="learn/data/usa-signs.js?v=1"></script>
 <script>
 window.LEARN = {
@@ -21,7 +21,7 @@ window.LEARN = {
       round:{n:"Circle or diamond", h:52, s:72, k:"Five states share the plain circle. Small roads in Virginia use it too, with numbers from 600 up."},
       shape:{n:"Special shape", h:150, s:48, k:"Only the white shape matters: wide or narrow, at the top or at the bottom."},
       picture:{n:"Picture", h:322, s:60, k:"Something from the state, black and white."},
-      colour:{n:"In colour", h:2, s:72, k:"Colour alone gives these away. South Dakota is green too, but shows its outline."}
+      colour:{n:"In color", h:2, s:72, k:"Color alone gives these away. South Dakota is green too, but shows its outline."}
     },
     same:[["DE", "IA", "KY", "MS", "NJ"], ["MA", "ME"]],
     mapFilter:[{id:"shape", label:"Shape", options:[ // by the pictures. A state can be in two of them, every state is in one
@@ -31,7 +31,7 @@ window.LEARN = {
       {id:"pick", label:"Guitar pick", icon:`<path d="M20 4C27 4 32 5.200 34.500 6.500 36.500 7.600 37 9.500 36.700 12 35.500 22 29 32 22.500 36.500 20.800 37.600 19.200 37.600 17.500 36.500 11 32 4.500 22 3.300 12 3 9.500 3.500 7.600 5.500 6.500 8 5.200 13 4 20 4Z"/>`, items:["CA", "HI", "OR", "VA"]},
       {id:"outline", label:"State outline", icon:`<path d="M36.300 28.500 34.400 26.600 34.500 24.100 30.300 20.800 31.500 16.800 28.800 16.300 28.500 14.200 25.300 11.100 25 7 23.500 5.400 3.500 5.600 5.300 9.200 7.700 10.200 6.800 12.400 9.400 14.900 9.200 31.500 31.300 31.500 30.200 34.600 33.500 34.500 34.200 31.200Z"/>`, items:["AL", "AR", "AZ", "FL", "GA", "ID", "LA", "MO", "ND", "NV", "OH", "OK", "SD", "TN"]},
       {id:"special", label:"Special", icon:`<path d="M10.500 4H29.500V8.500H37L32 36H8L3 8.500H10.500Z"/>`, items:["NE", "NH", "NY", "PA", "UT", "WA", "WI"]},
-      {id:"colour", label:"In colour", icon:`<path d="M20 5H8.500A3.500 3.500 0 0 0 5 8.500V20H20Z" fill="#12845f"/><path d="M20 5H31.500A3.500 3.500 0 0 1 35 8.500V20H20Z" fill="#fdc50f"/><path d="M5 20V31.500A3.500 3.500 0 0 0 8.500 35H20V20Z" fill="#2f6fd0"/><path d="M35 20V31.500A3.500 3.500 0 0 1 31.500 35H20V20Z" fill="#e23b3b"/>`, items:["CA", "CO", "KS", "MN", "NM", "SC", "SD", "VT", "WY"]}
+      {id:"colour", label:"In color", icon:`<path d="M20 5H8.500A3.500 3.500 0 0 0 5 8.500V20H20Z" fill="#12845f"/><path d="M20 5H31.500A3.500 3.500 0 0 1 35 8.500V20H20Z" fill="#fdc50f"/><path d="M5 20V31.500A3.500 3.500 0 0 0 8.500 35H20V20Z" fill="#2f6fd0"/><path d="M35 20V31.500A3.500 3.500 0 0 1 31.500 35H20V20Z" fill="#e23b3b"/>`, items:["CA", "CO", "KS", "MN", "NM", "SC", "SD", "VT", "WY"]}
     ]}],
     hints:{
       AL:"Almost a rectangle, with a small foot at the bottom left.",
@@ -89,7 +89,7 @@ window.LEARN = {
       <tr><td style="width:70px;padding:6px 0"><img src="learn/img/usa-signs/interstate.svg" width="54" alt="Interstate sign"></td><td style="vertical-align:middle"><b>Interstate</b>: blue with a red top. The same everywhere, so it does not tell the state.</td></tr>
       <tr><td style="width:70px;padding:6px 0"><img src="learn/img/usa-signs/usroute.svg" width="54" alt="US route sign"></td><td style="vertical-align:middle"><b>US route</b>: white shield on black. Also the same everywhere.</td></tr>
       <tr><td style="width:70px;padding:6px 0"><img src="learn/img/usa-signs/UT.svg" width="54" alt="State highway sign"></td><td style="vertical-align:middle"><b>State highway</b>: every state has its own sign. This one gives you the state.</td></tr></table><figure class="photo"><img src="learn/img/us-state-sign.webp" width="426" height="235" loading="lazy" alt="Two state highway signs in the shape of a beehive, 266 and 71"><figcaption><mark>266</mark> <mark>71</mark> <span>the beehive is Utah</span></figcaption><small>Photo: <a href="https://kartaview.org/details/1048/100" target="_blank" rel="noopener">mvexel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
-    <p>Large signs on motorways are often simplified: Montana, Rhode Island and South Carolina can be a plain square there, Michigan a plain diamond.</p>`,
+    <p>Large signs on freeways are often simplified: Montana, Rhode Island and South Carolina can be a plain square there, Michigan a plain diamond.</p>`,
   links:[["https://www.plonkit.net/united-states", "Plonk It guide: USA", "All other clues for the country."]],
   about:`Road map: roads, rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, towns <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Signs: <a href="https://commons.wikimedia.org/wiki/Category:Diagrams_of_route_signs_of_the_United_States" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain), with a typical number each. Shapes: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a>, 2023, capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (both public domain). Alaska and Hawaii are not drawn to scale.`,
   /* "Teach me", see learn/TEACH.md */
@@ -106,6 +106,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=17"></script><script src="learn/history.js?v=2"></script>
-<script src="learn/quiz.js?v=31"></script><script src="learn/places/usa-signs.js?v=1"></script><script src="learn/mentions.js?v=1"></script><script src="learn/teach.js?v=19"></script>
+<script src="learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=18"></script><script src="learn/history.js?v=3"></script>
+<script src="learn/quiz.js?v=32"></script><script src="learn/places/usa-signs.js?v=2"></script><script src="learn/mentions.js?v=2"></script><script src="learn/teach.js?v=20"></script>
 </body></html>

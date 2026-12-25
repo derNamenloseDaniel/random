@@ -14,7 +14,7 @@ Reads from WORK/dl (download them there first, under these names):
   ne.geojson        Natural Earth 1:50m countries (public domain), https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
 
 The links with one number are joined to one line without double carriageways. A gap is closed along the other road if the road clearly goes on behind it,
-otherwise the road keeps separate pieces. Projection, provinces and neighbours are the same as in south_africa_regions.py."""
+otherwise the road keeps separate pieces. Projection, provinces and neighbors are the same as in south_africa_regions.py."""
 import collections, json, math, os, re, subprocess, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
@@ -278,7 +278,7 @@ def build(W, learn):
         if r[8] == "ZA": T[AKA.get(r[1], r[1])].append((float(r[5]), float(r[4]), int(r[14])))
     T["Middelburg"].sort(key=lambda t: t[1]); T["Calvinia"] = [(19.774, -31.467, 9000)]; print("no such town:", [c for c in CITIES.split("|") if not T[c]])  # the Middelburg in the Eastern Cape
     base = dict(land=land, lines=lines, names=names, cities=[(c, T[c][0][0], T[c][0][1], T[c][0][2] / 1000) for c in CITIES.split("|") if T[c]]); f = land.bounds; fit = [*P(f[0], f[3]), *P(f[2], f[1])]
-    q.write("south-africa-highways", learn, P, layers, base=base, fit=fit)  # the picture on the overview is the country alone, the map also has the neighbours
+    q.write("south-africa-highways", learn, P, layers, base=base, fit=fit)  # the picture on the overview is the country alone, the map also has the neighbors
     f = os.path.join(learn, "data", "south-africa-highways.js"); s = open(f, encoding="utf-8").read(); D = json.loads(s[s.index("{"):s.rindex("}") + 1]); D["base"]["land"] = q.area_path(q.project(every, P), .3); q.write_js(f, "window.LEARN_DATA", D)
     A = places(W); used = {}
     for lay in ("n", "r"):

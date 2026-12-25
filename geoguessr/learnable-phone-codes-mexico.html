@@ -6,12 +6,12 @@
 <title>Learnable Phone Codes Mexico</title>
 <meta name="description" content="Learn Mexico's phone area codes on a map: the 8 zones of the first digit and the areas of the first two digits, with a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=21">
-<link rel="stylesheet" href="learn/picker.css?v=14"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
+<link rel="stylesheet" href="learn/theme.css?v=3"><link rel="stylesheet" href="learn/quiz.css?v=22">
+<link rel="stylesheet" href="learn/picker.css?v=15"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=8"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/catalog.js?v=9"></script><script src="learn/related.js?v=1"></script>
 <script src="learn/data/mexico-phone.js?v=2"></script>
 <script>
 // third digits in use for the first two, most numbers first (Plan Nacional de Numeración). 33, 55 and 81 are complete with 2 digits
@@ -26,7 +26,7 @@ window.LEARN = {
     whole:true, id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"key",
     groups:{
       2:{n:"East", h:214, s:72}, 3:{n:"West", h:28, s:82}, 4:{n:"Centre-north", h:104, s:48}, 5:{n:"Mexico City", h:2, s:78},
-      6:{n:"North-west", h:256, s:62}, 7:{n:"South-west", h:46, s:84}, 8:{n:"North-east", h:322, s:62}, 9:{n:"South-east", h:176, s:52}
+      6:{n:"Northwest", h:256, s:62}, 7:{n:"Southwest", h:46, s:84}, 8:{n:"Northeast", h:322, s:62}, 9:{n:"Southeast", h:176, s:52}
     },
     hints:{
       2:"From Puebla to the Gulf coast.",
@@ -45,21 +45,21 @@ window.LEARN = {
       3:{n:"West", h:28, s:82, k:"33 is Guadalajara. 31 and 32 are mostly the Pacific side."},
       4:{n:"Centre-north", h:104, s:48, k:"44 is four state capitals. 48 is the east, 49 the north."},
       5:{n:"Mexico City", h:2, s:78, k:"55 is the city, 58 and 59 are the towns around it."},
-      6:{n:"North-west", h:256, s:62, k:"66 is big cities only: Tijuana, Hermosillo, Los Mochis, Culiacán, Mazatlán."},
-      7:{n:"South-west", h:46, s:84},
-      8:{n:"North-east", h:322, s:62, k:"81 is Monterrey, 82 lies around it. In Tamaulipas 83 is the south and 89 the north."},
-      9:{n:"South-east", h:176, s:52, k:"Mostly one region each: 92 southern Veracruz, 93 Tabasco, 95 Oaxaca, 96 Chiapas, 98 the Yucatán peninsula."}
+      6:{n:"Northwest", h:256, s:62, k:"66 is big cities only: Tijuana, Hermosillo, Los Mochis, Culiacán, Mazatlán."},
+      7:{n:"Southwest", h:46, s:84},
+      8:{n:"Northeast", h:322, s:62, k:"81 is Monterrey, 82 lies around it. In Tamaulipas 83 is the south and 89 the north."},
+      9:{n:"Southeast", h:176, s:52, k:"Mostly one region each: 92 southern Veracruz, 93 Tabasco, 95 Oaxaca, 96 Chiapas, 98 the Yucatán peninsula."}
     },
     hints:{
       22:"Three separate areas, each around a big city.", 23:"Two areas: around Tehuacán, and further north near the Gulf coast.", 24:"Three areas around the city of Puebla.", 29:"Three spots along the Gulf coast.",
       31:"Has the capitals of Nayarit and Colima.", 33:"Complete with 2 digits, so 8 digits follow.",
       42:"Scattered in several pieces.", 43:"Scattered in several pieces.", 44:"Four state capitals. The fourth is Morelia.", 45:"Scattered in several pieces.", 46:"Scattered in several pieces.",
-      48:"Most of San Luis Potosí, but not the capital.", 49:"The centre of Zacatecas, with the capital.",
-      55:"Complete with 2 digits, so 8 digits follow.", 58:"One small area north-west of Mexico City.", 59:"North and south-east of Mexico City.",
+      48:"Most of San Luis Potosí, but not the capital.", 49:"The center of Zacatecas, with the capital.",
+      55:"Complete with 2 digits, so 8 digits follow.", 58:"One small area northwest of Mexico City.", 59:"North and southeast of Mexico City.",
       61:"Three state capitals, far apart.", 62:"Also Los Cabos, the southern tip of the Baja California peninsula.", 64:"Ensenada and the land south of it, plus the south of Sonora and of Chihuahua.", 65:"Mostly along the US border.", 66:"Also Los Mochis and Mazatlán.", 67:"Most of Durango, but not the capital.", 69:"Sinaloa without its big cities.",
       76:"Scattered in several pieces.", 77:"Cuernavaca is a small island. The main area is Hidalgo.",
       81:"Complete with 2 digits, so 8 digits follow.", 82:"Around Monterrey.", 83:"The south of Tamaulipas.", 86:"Matamoros and Nuevo Laredo are small spots. The main area is Coahuila.", 87:"Torreón in the south, the other two far north on the US border.", 89:"Along the US border.",
-      92:"The south-eastern end of Veracruz.", 95:"Most of Oaxaca.", 96:"The centre and south of Chiapas.", 97:"The Isthmus of Tehuantepec, the narrowest part of Mexico.", 98:"Most of the Yucatán peninsula, but not Mérida and Cancún.", 99:"The three big cities, plus pieces of Oaxaca and Chiapas."
+      92:"The southeastern end of Veracruz.", 95:"Most of Oaxaca.", 96:"The center and south of Chiapas.", 97:"The Isthmus of Tehuantepec, the narrowest part of Mexico.", 98:"Most of the Yucatán peninsula, but not Mérida and Cancún.", 99:"The three big cities, plus pieces of Oaxaca and Chiapas."
     }
   }],
   introTitle:"How to read a number",
@@ -83,7 +83,7 @@ window.LEARN = {
     return d.replace(/^(01|044|045)/, "").replace(/^56/, "55");
   },
   links:[["https://www.plonkit.net/mexico", "Plonk It guide: Mexico", "All other clues for the country."]],
-  about:`Road map: federal roads, rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Zones: official list by municipality, <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5522390" target="_blank" rel="noopener">Diario Oficial, 11 May 2018</a>. Two digits: area codes of 7,400 places in the <a href="https://sns.ift.org.mx/sns-frontend/planes-numeracion/descarga-publica.xhtml" target="_blank" rel="noopener">Plan Nacional de Numeración</a> of the regulator IFT (edition of November 2020), gaps filled with the <a href="https://downloads.telmex.com/pdf/cvesLADANacional.pdf" target="_blank" rel="noopener">list of Telmex</a> and, where both have nothing, with the neighbouring code. <b>The lines are approximate:</b> each municipality has the code of most of its people, and very small islands are left out. Since 2025 new numbers are given out by zone, so on recent signs the second digit can be off. Borders and populations: <a href="https://www.inegi.org.mx/temas/mg/" target="_blank" rel="noopener">INEGI</a>, Marco Geoestadístico 2025 and Census 2020 (<a href="https://www.inegi.org.mx/contenidos/inegi/doc/terminos_info.pdf" target="_blank" rel="noopener">free use with attribution</a>), simplified and combined for this page. Neighbour countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).`,
+  about:`Road map: federal roads, rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Zones: official list by municipality, <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5522390" target="_blank" rel="noopener">Diario Oficial, 11 May 2018</a>. Two digits: area codes of 7,400 places in the <a href="https://sns.ift.org.mx/sns-frontend/planes-numeracion/descarga-publica.xhtml" target="_blank" rel="noopener">Plan Nacional de Numeración</a> of the regulator IFT (edition of November 2020), gaps filled with the <a href="https://downloads.telmex.com/pdf/cvesLADANacional.pdf" target="_blank" rel="noopener">list of Telmex</a> and, where both have nothing, with the neighboring code. <b>The lines are approximate:</b> each municipality has the code of most of its people, and very small islands are left out. Since 2025 new numbers are given out by zone, so on recent signs the second digit can be off. Borders and populations: <a href="https://www.inegi.org.mx/temas/mg/" target="_blank" rel="noopener">INEGI</a>, Marco Geoestadístico 2025 and Census 2020 (<a href="https://www.inegi.org.mx/contenidos/inegi/doc/terminos_info.pdf" target="_blank" rel="noopener">free use with attribution</a>), simplified and combined for this page. Neighbor countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
@@ -101,7 +101,7 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/geo/mexico-phone.js?v=2"></script><script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=17"></script><script src="learn/history.js?v=2"></script>
-<script src="learn/quiz.js?v=31"></script><script src="learn/places/mexico-phone.js?v=1"></script><script src="learn/mentions.js?v=1"></script><script src="learn/teach.js?v=19"></script>
+<script src="learn/geo/mexico-phone.js?v=2"></script><script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=18"></script><script src="learn/history.js?v=3"></script>
+<script src="learn/quiz.js?v=32"></script><script src="learn/places/mexico-phone.js?v=2"></script><script src="learn/mentions.js?v=2"></script><script src="learn/teach.js?v=20"></script>
 </body>
 </html>

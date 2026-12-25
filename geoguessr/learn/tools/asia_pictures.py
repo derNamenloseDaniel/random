@@ -59,8 +59,8 @@ def band(name, *b, own=None):  # the upper part of a thin black pole beside the 
     save(K, name, 120, 180, card(120, 180, own or rect(20, 0, 22, 180, POLE) + rect(72, 14, 20, 166, "#23272e") + "".join(rect(71, y, 22, h, c) for y, h, c in b)))
 
 
-LILAC, GREEN, PINK, GREY, YEL = "#a9b8f0", "#5fd038", "#ef7fb0", "#c2c7cd", "#f7cf1c"
-band("bandsgap", (44, 24, LILAC), (84, 24, GREEN)); band("bandstouch", (44, 26, "#b79aea"), (70, 26, GREEN)); band("bandspink", (44, 26, PINK), (70, 26, GREY))
+LILAC, GREEN, PINK, GRAY, YEL = "#a9b8f0", "#5fd038", "#ef7fb0", "#c2c7cd", "#f7cf1c"
+band("bandsgap", (44, 24, LILAC), (84, 24, GREEN)); band("bandstouch", (44, 26, "#b79aea"), (70, 26, GREEN)); band("bandspink", (44, 26, PINK), (70, 26, GRAY))
 band("yellow", (80, 24, YEL)); band("yellowtop", (14, 20, YEL), (80, 24, YEL))
 band("bluetext", own=rect(36, 0, 48, 180, POLE) + rect(36, 62, 48, 50, "#1d3f94") + "".join(T(t, 60, y, 15, fill="#fff", width=42) for t, y in (("KD 104", 84), ("PLN 27", 104))))
 

@@ -1,4 +1,4 @@
-// real photos with a free licence, made by tools/photos_build.py
+// real photos with a free license, made by tools/photos_build.py
 window.LEARN_PHOTOS = {
 "guy":{
   "chubu":[{"f": "img/japan-poles/photo/guy-chubu-1.jpg", "by": "Gryffindor", "lic": "CC BY-SA 3.0", "lu": "https://creativecommons.org/licenses/by-sa/3.0", "url": "https://commons.wikimedia.org/wiki/File:Shikemichi_Nagoya_(9).JPG"}, {"f": "img/japan-poles/photo/guy-chubu-2.jpg", "by": "下り専門", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://api.panoramax.xyz/#focus=pic&pic=941ba44d-70e2-470b-9a6c-3503328d59c9"}],

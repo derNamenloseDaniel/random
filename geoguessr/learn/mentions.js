@@ -51,7 +51,7 @@
     if (p.d || p.l) return {areas:p.d ? [p.d] : [], lines:p.l ? [p.l] : [], tags:[[t, p.x, p.y]], box:box(p.d || p.l)}; const [x, y, r = 0] = p; return {[r ? "round" : "town"]:p, tags:[[t, x, y]], box:[x - r, y - r, x + r, y + r]};
   }
   const rect = (v = V) => [-v.x / v.s, -v.y / v.s, (map.clientWidth - v.x) / v.s, (map.clientHeight - v.y) / v.s], within = (q, r, m) => q[0] > r[0] + m && q[0] < r[2] - m && q[1] > r[1] + m && q[1] < r[3] - m;
-  function near(b) { const f = VIEW, w = (f[2] - f[0]) * .06, h = (f[3] - f[1]) * .06, c = [Math.max(b[0], f[0] - w), Math.max(b[1], f[1] - h), Math.min(b[2], f[2] + w), Math.min(b[3], f[3] + h)]; return c[2] >= c[0] && c[3] >= c[1] ? c : null; } // an ocean or a neighbour: only the part beside the country
+  function near(b) { const f = VIEW, w = (f[2] - f[0]) * .06, h = (f[3] - f[1]) * .06, c = [Math.max(b[0], f[0] - w), Math.max(b[1], f[1] - h), Math.min(b[2], f[2] + w), Math.min(b[3], f[3] + h)]; return c[2] >= c[0] && c[3] >= c[1] ? c : null; } // an ocean or a neighbor: only the part beside the country
   function seen(t, v) {
     const r = rect(v), m = 24 / v.s, b = near(t.box); if (!b) return true; if (t.town) return within(b, r, m);
     if (t.lines?.length && !t.areas.length) { const q = t.lines.flatMap(pts); return q.filter(q => within(q, r, m)).length > Math.min(2, q.length - 1); }
@@ -88,7 +88,7 @@
     for (let [t, x, y] of on.tags) { if (lined && on.lines.length === 1) { const v = pts(on.lines[0]).filter(q => within(q, r, 40 / s)), q = v[v.length >> 1]; if (q) [x, y] = q; } put(...inside(x, y - (lined ? 17 / s : 0), t, f), t, f); }
   }
 
-  const PLACELESS = /^(Postal codes?|Postcode|Phone codes?|Phone|Since 2017|Plates|Other plates)$/, town = (c, t = c[0]) => tag("c", `c|${c[1]}|${c[2]}|${t}`, esc(t));
+  const PLACELESS = /^(Postal codes?|Postal code|Phone codes?|Phone|Since 2017|Plates|Other plates)$/, town = (c, t = c[0]) => tag("c", `c|${c[1]}|${c[2]}|${t}`, esc(t));
   Object.assign(refs, {link, moved, draw, town, text:(t, where) => link(esc(t), where), items:(fs, t) => tag(kind(fs[0]), items(fs), esc(t)), group:fs => ` data-ref="${esc(items(fs))}"`,
     row:(k, r, t) => PLACELESS.test(r) ? esc(t) : r === "Official capital" && I[k].city ? town(I[k].city, t) : link(esc(t), `${full(k)}/${r}`)});
   const read = $("#read"); if (read) for (const e of [...read.children]) if (e.tagName !== "SUMMARY") e.outerHTML = link(e.outerHTML, "/");

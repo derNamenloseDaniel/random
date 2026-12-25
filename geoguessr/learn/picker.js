@@ -1,7 +1,7 @@
 /* Choosing a quiz: how, in which order and what. Opens in the side panel, next to the map (phones: below it), so the map can show
    what a choice contains before it starts. Used by quiz.js and map-quiz.js, which hand over what they can do (see their calls of quizPicker). */
 /* The way from code to code. at(key) = its label points [x, y, r], largest first; via[key] = points chosen by hand, all of them are passed.
-   Without via an area in several parts gets the line through the part on the way. Returns the whole line and its steps: one colour per code. */
+   Without via an area in several parts gets the line through the part on the way. Returns the whole line and its steps: one color per code. */
 /* third entry of a line: where it passes, "372 288,108 286,137; 265 ~131,250 *". Several points per code, all are passed. ~ = only a bend, no number,
    + = a second start or end, several of them are one piece ("+264,243 +~262,253"), ^ = the same, but it forks off at the first point of the code itself, * = the own label point. at(key) as below. Returns {key: [[x, y, number stands here, second start]]} */
 window.wayVia = (ways, at) => Object.fromEntries((ways || []).flatMap(w => (w[2] || "").split(";").filter(Boolean)).map(v => { const [k, ...p] = v.trim().split(" "); return [k, p.map(q => q === "*" ? [...at(k)[0].slice(0, 2), true, false] : [...q.replace(/[~+^]/g, "").split(",").map(Number), !q.includes("~"), "+^".includes(q[0]), q[0] === "^"])]; }));
@@ -12,9 +12,9 @@ window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${
 window.patBtn = (on = true, own) => `<button type="button" class="pat" role="switch" aria-checked="${on}"${own ? " data-own" : ""}><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><path d="M2 11C6 1 10 1 13 7s7 5 11-4"/></svg>Show pattern<i></i></button>`;
 window.hideLines = v => { document.body.classList.toggle("nolines", !!v); for (const e of document.querySelectorAll(".pat:not([data-own])")) e.setAttribute("aria-checked", !v); };
 document.addEventListener("click", e => { if (e.target.closest?.(".pat:not([data-own])")) hideLines(!document.body.classList.contains("nolines")); });
-/* every code of a line, each with its colour of the line. tag(code, style) = html of one code */
+/* every code of a line, each with its color of the line. tag(code, style) = html of one code */
 window.wayNums = (ks, paint, tag) => `<span class="wnums">${ks.map((k, i) => tag(k, `style="--c:${paint(k)};--w:${ks.length > 1 ? wayColour(i, ks.length) : paint(k)}"`)).join("")}</span>`;
-/* A line and its coloured pieces. A piece has the colour of a code only above the area of this code (shape(key) = its path), a few pixels more are fine.
+/* A line and its colored pieces. A piece has the color of a code only above the area of this code (shape(key) = its path), a few pixels more are fine.
    Above other areas or the sea it is neutral (i = -1), so nobody learns a code where it is not. Only the two codes a piece joins count.
    Returns {d, steps: [[path, index in ks]]}, in map units. The way from code to code is walked in small steps, the result is kept. */
 const wayCtx = document.createElement("canvas").getContext("2d"), wayShape = {}, wayKept = {};
@@ -33,7 +33,7 @@ window.wayLine = (ks, at, via, shape) => {
   run(all, all.length); ks.forEach((k, i) => { const v = (via?.[k] || []).filter(v => v[3]).map(([x, y]) => [x, y, i]); if (v.length) via[k].some(v => v[4]) ? run([all.find(q => q[2] === i), ...v], v.length + 1) : i < ks.length - 1 ? run([...v, ...all.filter(q => q[2] > i)], v.length + 1) : run([all.filter(q => q[2] < i).at(-1), ...v], v.length + 1); }); // a second start joins at the next code, a second end leaves from the one before
   return wayKept[id] = {d:d.join(""), steps};
 };
-window.drawWay = (ks, at, via, shape, el, g, all = ks) => { // all: every code of the line, so the colours stay while it grows
+window.drawWay = (ks, at, via, shape, el, g, all = ks) => { // all: every code of the line, so the colors stay while it grows
   const w = wayLine(ks, at, via, shape); el("path", {d:w.d, class:"route back"}, g); for (const [d, i] of w.steps) el("path", {d, class:i < 0 ? "step not" : "step", ...i < 0 ? {} : {style:"stroke:" + wayColour(all.indexOf(ks[i]), all.length), "data-w":ks[i]}}, g); el("path", {d:w.d, class:"route"}, g);
 };
 window.quizPicker = api => {
@@ -42,11 +42,12 @@ window.quizPicker = api => {
   const TYPE = {
     find:["Find it", "You see the question and click the place.", svg('<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.200"/>')],
     name:["Name it", "A place is marked and you pick its name.", svg('<path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 17 2 2 4-4"/>')],
+    flag:["Flag", "You see a flag and find its country.", svg('<path d="M5 21V4M5 5c5-3 9 3 14 0v9c-5 3-9-3-14 0"/>')],
     towns:["Towns", "You see towns and click the road that links them.", svg('<circle cx="5" cy="17" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="14" r="2"/><path d="m6.300 15.400 4.400-5.700M13.800 9.400l3.500 3"/>')]};
-  const MIX = svg('<path d="M3 7h3.500c4 0 6 10 10 10H21M3 17h3.500c1.600 0 2.900-1.600 4-3.600M13.500 9.600C14.500 8 15.500 7 16.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>'), AREAS = svg('<path d="M4 5h7v6H4zM11 5h9v9h-9zM4 11h7v8H4zM11 14h9v5h-9z"/>'), ROADS = svg('<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.500v3M12 17v3"/>'), LINE = svg('<circle cx="4" cy="12" r="1.800"/><circle cx="11" cy="12" r="1.800"/><path d="M14.500 12H21M18 9l3 3-3 3"/>');
+  const MIX = svg('<path d="M3 7h3.500c4 0 6 10 10 10H21M3 17h3.500c1.600 0 2.900-1.600 4-3.600M13.500 9.600C14.500 8 15.500 7 16.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>'), AREAS = svg('<path d="M4 5h7v6H4zM11 5h9v9h-9zM4 11h7v8H4zM11 14h9v5h-9z"/>'), ROADS = svg('<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.500v3M12 17v3"/>'), CLICK = svg('<path d="m9 9 11 4-5 2-2 5z"/><path d="M5 5 3.500 3.500M9 4V2M4 9H2"/>'), WRITE = svg('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>'), LINE = svg('<circle cx="4" cy="12" r="1.800"/><circle cx="11" cy="12" r="1.800"/><path d="M14.500 12H21M18 9l3 3-3 3"/>');
   box.id = "pick"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Choose a quiz"); document.querySelector("#panel").prepend(box);
   const opts = document.querySelector("#qopts"), home = opts?.nextElementSibling; // the quiz options: here while choosing, in the side panel during a quiz
-  let sets = [], over = null, fresh = false;
+  let sets = [], over = null, fresh = false, writes = /^(name|flag)w$/.test(api.type?.() || ""); // writes: stays when another kind of question is chosen
   const now = () => sets.find(s => s.id === api.set()) || sets[0], row = id => box.querySelector(`[data-set="${CSS.escape(id)}"]`), show = e => e?.scrollIntoView({block:"nearest"});
   const ICON = {all:svg('<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'), due:svg('<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>'), short:svg('<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>'), top:svg('<path d="M4 20V10h5v10M9 20V5h6v15M15 20v-7h5v7M3 20h18"/>')};
   const bar = (done, n) => done ? `<i class="pbar" style="--w:${Math.max(3, Math.floor(done / n * 100))}%"></i>` : "";
@@ -54,7 +55,7 @@ window.quizPicker = api => {
   const behind = (types, rows, maps) => types.flatMap(t => (rows || (api.order(t) ? [false, true] : [false])).flatMap(r => maps.map(m => api.part(t, r, m)))).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
   const choice = (name, id, on, icon, t, [done, n]) => `<label title="${done} of ${n} right"><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span>${done === n ? `<small class="full" aria-hidden="true">✓</small>` : ""}<small class="vh">, ${done} of ${n} right</small>${bar(done, n)}</label>`;
   const p = {
-    on:false, keys:null, line:false, // keys: what the map shows in colour, line: draw the way from one to the next
+    on:false, keys:null, line:false, // keys: what the map shows in color, line: draw the way from one to the next
     open() {
       if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
     },
@@ -76,9 +77,10 @@ window.quizPicker = api => {
     $("#pgo").innerHTML = `Start <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
   function draw() {
-    sets = api.sets(); const types = api.types(), o = api.order(), at = $(".pbody")?.scrollTop || 0, ty = [api.type()], maps = api.maps() ? [false, true] : [false], row = [!!o && api.ordered()];
+    sets = api.sets(); const types = api.types(), kind = t => /^(name|flag)w$/.test(t) ? t.slice(0, -1) : t, kinds = types.filter(t => kind(t) === t), own = t => types.filter(q => kind(q) === t), me = kind(api.type()), o = api.order(), at = $(".pbody")?.scrollTop || 0, ty = [api.type()], maps = api.maps() ? [false, true] : [false], row = [!!o && api.ordered()];
     box.innerHTML = `<div class="phead"><h2>Choose a quiz</h2><button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><div class="pbody">
-      ${types.length > 1 ? `<fieldset class="pseg"><legend>How</legend><div>${types.map(t => choice("type", t, t === api.type(), TYPE[t][2], TYPE[t][0], behind([t], null, maps))).join("")}</div><p class="small soft">${TYPE[api.type()][1]}</p></fieldset>` : ""}
+      ${kinds.length > 1 ? `<fieldset class="pseg${kinds.length > 2 ? " three" : ""}"><legend>How</legend><div>${kinds.map(t => choice("type", t, t === me, TYPE[t][2], TYPE[t][0], behind(own(t), null, maps))).join("")}</div><p class="small soft">${TYPE[me][1]}</p></fieldset>` : ""}
+      ${types.some(t => kind(t) !== t) ? `<fieldset class="pseg"${own(me).length > 1 ? "" : " disabled"}><legend>Answer</legend><div>${choice("write", "", api.type() === me, CLICK, "Click", behind([me], null, maps))}${choice("write", "w", api.type() !== me, WRITE, "Write", own(me).length > 1 ? behind([me + "w"], null, maps) : [0, 1])}</div><p class="small soft">${own(me).length < 2 ? "Here you always click: the name is the question." : api.type() !== me ? "Harder. Small typos are fine. Has its own score." : me === "name" ? "Choose one of four names." : "Click it on the map."}</p></fieldset>` : ""}
       ${o ? `<fieldset class="pseg"><legend>Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed", behind(ty, [false], maps))}${choice("order", "1", api.ordered(), LINE, "In order", behind(ty, [true], maps))}</div><p class="small soft">${api.ordered() ? `${o} Has its own score.` : "Every question can be anywhere, like in the game."}</p></fieldset>` : ""}
       ${api.maps() ? `<fieldset class="pseg"><legend>Map</legend><div>${choice("map", "", !api.road(), AREAS, api.areaMap || "Code map", behind(ty, row, [false]))}${choice("map", "1", api.road(), ROADS, "Road map", behind(ty, row, [true]))}</div><p class="small soft">${api.road() ? "Harder, like in the game: only towns, borders and roads. Has its own score." : "The areas are drawn. Good to start with."}</p></fieldset>` : ""}
       <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
@@ -88,7 +90,7 @@ window.quizPicker = api => {
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {
     if (opts?.contains(e.target)) return; const {name, value} = e.target; if (name === "set") { fresh = true; api.setSet(value); return mark(); }
-    if (name === "type") api.setType(value); else if (name === "map") api.setRoad(!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
+    if (name === "type") api.setType(api.types().includes(value + "w") && writes ? value + "w" : value); else if (name === "write") { writes = !!value; api.setType(api.type().replace(/^(name|flag)w$/, "$1") + value); } else if (name === "map") api.setRoad(!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
   });
   box.addEventListener("submit", e => { e.preventDefault(); if (p.on) { p.close(true); api.start(); } });
   const at = e => e.target.closest?.("[data-set]")?.dataset.set || null;
@@ -103,7 +105,7 @@ window.quizPicker = api => {
 {
   /* halfway through a lesson: an invitation to use it in a real round. play: [what the learner can do now, what comes next] */
   window.playNote = (play, btn) => !play ? "" : `<div class="goplay"><p><b>Yay, ${play[0]}!</b> How about a real round before you go on? Come back afterwards: ${play[1]}.</p>${btn}</div>`;
-  /* the steps of a lesson. state: "ok" done without a mistake, "bad" the last try had mistakes, "todo" seen but not tried, "" not opened yet. The current one gets a ring, never a colour of its own */
+  /* the steps of a lesson. state: "ok" done without a mistake, "bad" the last try had mistakes, "todo" seen but not tried, "" not opened yet. The current one gets a ring, never a color of its own */
   const STATE = {ok:"done", bad:"last try had mistakes", todo:"not done yet", "":"not opened yet"};
   window.stepDots = (states, i, names) => states.map((s, n) => `<button data-go="${n}" class="${[s, n === i ? "is" : ""].filter(Boolean).join(" ")}"${n === i ? ' aria-current="step"' : ""} title="${names[n]} (${STATE[s]})" aria-label="Step ${n + 1} of ${states.length}: ${names[n]}, ${STATE[s]}"></button>`).join("");
   window.whyBad = (own, others) => `<p class="why thide">${own ? `Last time you missed <b>${listOf(own)}</b>. A try without mistakes turns this step green.` : `Still to repeat: <b>${listOf(others)}</b>.`}</p>`; // only on a red step

@@ -17,11 +17,11 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .r.hot{stroke-width:3;filter:brightness(1.07) saturate(1.25)}
 .r.sel{stroke-width:3.5;filter:saturate(1.45) brightness(.97)}
 .r.done{opacity:.45}
-/* one region is pointed at or open: it gets a strong outline, the others keep their colours. In the quiz they step back a little */
+/* one region is pointed at or open: it gets a strong outline, the others keep their colors. In the quiz they step back a little */
 .hl{fill:none;stroke:#141a22;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} .hl.back{stroke:#fff;stroke-width:5} .fam{transition:opacity .15s}
 body:not(.quiz,.teach,.picking) .r.dim{opacity:.65!important} /* border tour */
 body.pure .prov,body.pure #tip{display:none}
-/* alternative style: the province borders of the game map are the thick lines, the code areas are only colours (--f = own colour, closes the gaps between them) */
+/* alternative style: the province borders of the game map are the thick lines, the code areas are only colors (--f = own color, closes the gaps between them) */
 .coast{display:none;fill:none;stroke:var(--stroke);stroke-width:3.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} body.alt .coast{display:inline}
 body.alt .prov{display:inline;stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none;stroke-linejoin:round;stroke-linecap:round} body.alt .fam,body.alt .subs .edge{display:none} body.alt :is(.hot,.sel)+.subs .edge{display:inline}
 body.alt:not(.quiz) .r:not(.hot,.sel){stroke:var(--f);stroke-width:.9} body.alt:not(.quiz) .subs [data-c]{stroke:var(--f);stroke-width:.6} body.alt.pure:not(.quiz) .r:is(.hot,.sel){stroke:var(--f)} body.alt.pure:not(.quiz) .r+.subs .edge{display:none}
@@ -30,7 +30,7 @@ body.alt.quiz .r:not(.hot,.sel,.target,.good,.bad){stroke-width:.9;stroke-opacit
 body.folded:not(.teach) main{grid-template-columns:minmax(0,1fr)} body.folded:not(.teach) aside{display:none}
 #unfold{position:absolute;right:0;top:50%;z-index:2;transform:translateY(-50%);width:28px;height:60px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--panel);box-shadow:var(--shadow)}
 #unfold:hover{background:var(--bg)} #unfold svg{width:10px;height:16px} #unfold[aria-expanded=true] svg{transform:scaleX(-1)} .quiz #unfold,.teach #unfold{display:none}
-/* the quiz map has one colour: there the lines have to do the separating */
+/* the quiz map has one color: there the lines have to do the separating */
 body.quiz:not(.road) .r:not(.hot,.sel,.target,.good,.bad){stroke-width:1.3}
 body.pure:not(.quiz) .r:is(.hot,.sel){stroke-width:.8;filter:none}
 body.pure:not(.quiz) .r:is(.hot,.sel)+.subs{filter:none} body.pure:not(.quiz) .r:is(.hot,.sel)+.subs .edge{stroke-width:.8}
@@ -172,14 +172,14 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
   #unfold{order:3;position:static;transform:none;width:100%;height:40px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none} #unfold svg{transform:rotate(-90deg)} #unfold[aria-expanded=true] svg{transform:rotate(90deg)}
 }
 
-/* areas of the 4-digit codes inside a 3-digit region: same colour, slightly different shade */
+/* areas of the 4-digit codes inside a 3-digit region: same color, slightly different shade */
 .subs{pointer-events:none;transition:opacity .15s} .subs path{stroke:#0d1b2e33;stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .subs .edge{fill:none;stroke:var(--stroke);stroke-width:.8} :where(g:has(>.subs))>.r:not(.hot,.sel,.target){stroke-width:.8}
 .r.flat+.subs{display:none} body:not(.quiz) .r.flat.has{fill-opacity:1!important} body.road:not(.quiz) .r.flat.has{fill-opacity:.38!important} .r.away{opacity:.2} .r.away+.subs{opacity:.2}
 .ft{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:5px} .ft>button{border:0;border-radius:7px;margin:0 0 6px;padding:7px 0;background:var(--c);font:700 15px/1.2 ui-monospace,Consolas,Menlo,monospace;color:#141a22;cursor:pointer;transition:margin .15s,padding .15s} .ft>button:is(:hover,:focus-visible):not([aria-pressed=true]){box-shadow:0 0 0 2.5px var(--ink)} .ft>[aria-pressed=true]{margin-bottom:0;padding-bottom:13px;border-radius:9px 9px 0 0}
 .fz{grid-column:1/-1;margin:0 0 12px} .fz .zone{margin:0} .fz.l .zone{border-top-left-radius:0} .fz.r .zone{border-top-right-radius:0} .fz .hook{margin:10px 0 0} #drill2{width:100%;margin:10px 0 0}
 .sect .r.flat{opacity:.28}
-/* the introduction to 3 digits: one plain colour per code */
+/* the introduction to 3 digits: one plain color per code */
 body.flat3 .subs{display:none} body.flat3:not(.quiz,.road) .r.has{fill-opacity:1!important}
 .fams p{margin:8px 0 0;min-height:21px} .fams p b{color:var(--ink)} #near{width:100%;margin-top:8px;text-align:center} #near[aria-pressed=true]{background:var(--mark);color:var(--mark-ink);border-color:transparent}
 .quiz .subs,body.road.blind .subs{display:none} body:not(.quiz) .r.has{fill-opacity:0!important}

@@ -1,6 +1,6 @@
 /* Finished rounds: when something was last perfect, when it is time to try again, kind words about it, and pictures to share.
    Used by every map and the overview. Everything stays in this browser:
-   learn.sets    what was practised, one entry per quiz: "<store>|<mode>.<set>" as in the best times
+   learn.sets    what was practiced, one entry per quiz: "<store>|<mode>.<set>" as in the best times
    learn.rounds  the last 40 finished rounds */
 "use strict";
 (() => {
@@ -42,7 +42,7 @@
 
   /* ---- the picture: 1200 x 630, always the same look, made in the browser ---- */
   const W = 1200, H = 630, FONT = '"Segoe UI",system-ui,-apple-system,Roboto,sans-serif', C = {bg:"#141b25", card:"#1e2835", ink:"#f4f6f9", soft:"#a9b4c2", plain:"#3a4656", line:"#0d1219", good:"#46cf82", gold:"#ffd24a", bad:"#ff7377"};
-  function solid(css) { const p = document.createElement("i"); p.style.cssText = "display:none"; p.style.color = css; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; } // colours of the page may be written with variables
+  function solid(css) { const p = document.createElement("i"); p.style.cssText = "display:none"; p.style.color = css; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; } // colors of the page may be written with variables
   function closer(paths, fit) { // a round about a small part: the picture shows that part
     const v = [1e9, 1e9, -1e9, -1e9]; for (const p of paths) { const q = p.match(/-?[\d.]+/g).map(Number); for (let i = 0; i + 1 < q.length; i += 2) { v[0] = Math.min(v[0], q[i]); v[1] = Math.min(v[1], q[i + 1]); v[2] = Math.max(v[2], q[i]); v[3] = Math.max(v[3], q[i + 1]); } }
     const w = v[2] - v[0], h = v[3] - v[1], W = fit[2] - fit[0], H = fit[3] - fit[1]; if (w > W * .6 || h > H * .6) return fit; return [v[0] - w * .2, v[1] - h * .2, v[2] + w * .2, v[3] + h * .2];
@@ -52,7 +52,7 @@
       text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w || 400} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
       box(x, y, w, h, r, col) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = col; g.fill(); },
       star(x, y, r, col) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = col; g.fill(); },
-      /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, colour or "", missed]], lines:true for roads} */
+      /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads} */
       map(m, x, y, w, h) {
         const [a, b, c, d] = m.near ? closer(m.near, m.fit) : m.fit, s = Math.min(w / (c - a), h / (d - b)); g.save(); g.beginPath(); g.roundRect(x - 12, y - 12, w + 24, h + 24, 14); g.clip(); g.translate(x + (w - (c - a) * s) / 2 - a * s, y + (h - (d - b) * s) / 2 - b * s); g.scale(s, s); g.lineJoin = g.lineCap = "round";
         if (m.land) { const p = new Path2D(m.land); g.fillStyle = C.plain; g.fill(p, "evenodd"); }

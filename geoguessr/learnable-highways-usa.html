@@ -4,11 +4,11 @@
 <title>Learnable Highways USA</title>
 <meta name="description" content="Learn the US Interstates and US highways on a map: how the numbers work, where each road runs and a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=21">
-<link rel="stylesheet" href="learn/picker.css?v=14"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
+<link rel="stylesheet" href="learn/theme.css?v=3"><link rel="stylesheet" href="learn/quiz.css?v=22">
+<link rel="stylesheet" href="learn/picker.css?v=15"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=8"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/catalog.js?v=9"></script><script src="learn/related.js?v=1"></script>
 <script src="learn/data/usa-highways.js?v=1"></script>
 <script>
 window.LEARN = {
@@ -32,7 +32,7 @@ window.LEARN = {
       11:"Short, only around Las Vegas.",
       12:"The way past New Orleans, north of Lake Pontchartrain.",
       15:"Las Vegas, Salt Lake City, Idaho Falls, Great Falls.",
-      19:"Distances are signed in kilometres.",
+      19:"Distances are signed in kilometers.",
       20:"Dallas, Shreveport, Jackson, Birmingham, Atlanta, Columbia.",
       22:"From the edge of Memphis to Birmingham.",
       24:"Runs diagonally through Paducah and Nashville.",
@@ -89,7 +89,7 @@ window.LEARN = {
       nsm:{n:"North–south, 31 to 71", h:130, s:52, k:"41 goes from Miami to Lake Superior, 61 follows the Mississippi, 71 goes through Kansas City."},
       nsw:{n:"North–south, 75 to 101", h:22, s:80, k:"81 and 83 cross the Great Plains, 89 and 93 the Rockies. 101 is the Pacific coast."},
       ewn:{n:"East–west, 2 to 36", h:264, s:60, k:"2 follows the Canadian border. 20 and 30 go from Oregon to the East Coast."},
-      ewm:{n:"East–west, 40 to 64", h:178, s:58, k:"50 cuts the country in half. 54 and 62 climb to the north-east."},
+      ewm:{n:"East–west, 40 to 64", h:178, s:58, k:"50 cuts the country in half. 54 and 62 climb to the northeast."},
       ews:{n:"East–west, 68 to 98", h:212, s:74, k:"70 and 80 cross the South, 90 and 98 follow the Gulf."}
     },
     hints:{
@@ -181,7 +181,7 @@ window.LEARN = {
     <table><tr><th></th><th>Interstates</th><th>US highways</th></tr>
       <tr><td>North–south</td><td><b>5</b> in the west to <b>95</b> in the east</td><td><b>1</b> in the east to <b>101</b> in the west</td></tr>
       <tr><td>East–west</td><td><b>10</b> in the south to <b>90</b> in the north</td><td><b>2</b> in the north to <b>90</b> in the south</td></tr>
-      <tr><td>Main roads end in</td><td><b>0</b> or <b>5</b></td><td><b>0</b> or <b>1</b></td></tr></table><figure class="photo"><img src="learn/img/us-road-sign.webp" width="409" height="183" loading="lazy" alt="Motorway signs for Interstate 229 South and US 71 and 59 North"><figcaption><span>Interstate</span> <mark>229</mark> <span>US highways</span> <mark>71</mark> <mark>59</mark></figcaption><small>Photo: <a href="https://kartaview.org/details/43/136" target="_blank" rel="noopener">Zebadiah Steeby</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+      <tr><td>Main roads end in</td><td><b>0</b> or <b>5</b></td><td><b>0</b> or <b>1</b></td></tr></table><figure class="photo"><img src="learn/img/us-road-sign.webp" width="409" height="183" loading="lazy" alt="Freeway signs for Interstate 229 South and US 71 and 59 North"><figcaption><span>Interstate</span> <mark>229</mark> <span>US highways</span> <mark>71</mark> <mark>59</mark></figcaption><small>Photo: <a href="https://kartaview.org/details/43/136" target="_blank" rel="noopener">Zebadiah Steeby</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
     <p><b>3 digits</b> belong to the last two: I-405 to I-5, US 195 to US 95. On Interstates an even first digit is a loop around or through a city, an odd one a spur. US 101 is the exception, it is a main road.</p>`,
   links:[["https://www.plonkit.net/united-states", "Plonk It guide: USA", "All other clues for the country."]],
   about:`Roads: <a href="https://geodata.bts.gov/datasets/usdot::national-highway-planning-network/about" target="_blank" rel="noopener">National Highway Planning Network</a> and <a href="https://geodata.bts.gov/datasets/usdot::national-highway-system-nhs/about" target="_blank" rel="noopener">National Highway System</a>, US Department of Transportation (public domain), simplified. Lengths and ends compared with Wikipedia's lists of <a href="https://en.wikipedia.org/wiki/List_of_primary_Interstate_Highways" target="_blank" rel="noopener">Interstates</a> and <a href="https://en.wikipedia.org/wiki/List_of_United_States_Numbered_Highways" target="_blank" rel="noopener">US highways</a>. States and cities: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), some towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Not included: 3-digit roads except US 101, the short I-14, I-42 and I-97, and the short US 46, 48, 57, 73, 91, 92 and 96.`,
@@ -198,6 +198,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=17"></script><script src="learn/history.js?v=2"></script>
-<script src="learn/quiz.js?v=31"></script><script src="learn/places/usa-highways.js?v=1"></script><script src="learn/mentions.js?v=1"></script><script src="learn/teach.js?v=19"></script>
+<script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=18"></script><script src="learn/history.js?v=3"></script>
+<script src="learn/quiz.js?v=32"></script><script src="learn/places/usa-highways.js?v=2"></script><script src="learn/mentions.js?v=2"></script><script src="learn/teach.js?v=20"></script>
 </body></html>

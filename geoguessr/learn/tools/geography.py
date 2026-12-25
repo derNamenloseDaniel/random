@@ -1,7 +1,7 @@
 """Border guide + offline road map for one country.
 python geography.py <argentina|vietnam> <workdir> <geo dir> <learn dir>
 
-For every pair of neighbouring code regions it works out what the shared border follows (province border, river, nothing),
+For every pair of neighboring code regions it works out what the shared border follows (province border, river, nothing),
 which national roads cross it and between which towns the code changes, and which main towns lie close to it.
 workdir: the folder used for the region outlines (s2.json, s3.json ...). geo dir: Natural Earth 10m rivers, lakes, admin_0_countries, populated_places_simple
 and <ar|vn>_routes.json (OpenStreetMap ways of the national roads, {elements:[{tags:{ref}, geometry:[{lon, lat}]}]}), vn_towns.json (OSM places, same source).

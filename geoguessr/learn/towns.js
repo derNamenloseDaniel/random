@@ -14,7 +14,7 @@
     austria:"Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt",
     switzerland:"Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Basel|Liestal|Schaffhausen|Herisau|Appenzell|St. Gallen|Chur|Aarau|Frauenfeld|Bellinzona|Lausanne|Sion|Neuchâtel|Genève|Delémont",
     india:"Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|Shillong|Itanagar|Aizawl|Panaji|Gandhinagar|Amaravati|Hyderabad|Gangtok|Thiruvananthapuram|Shimla|Dehradun|Chennai|Patna|Port Blair",
-    indonesia:"Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang|Manado|Palu|Medan|Padang|Pontianak|Pangkal Pinang|Surabaya|Palangka Raya|Banjarmasin|Samarinda|Banda Aceh|Palembang|Bandar Lampung|Bengkulu|Jambi|Makassar|Mamuju|Kendari",
+    indonesia:"Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang|Manado|Palu|Medan|Padang|Pontianak|Pangkal Pinang|Surabaya|Palangka Raya|Banjarmasin|Samarinda|Banda Aceh|Palembang|Bandar Lampung|Bengkulu|Jambi|Makassar|Mamuju|Kendari|Yogyakarta|Banjarbaru|Tanjung Selor|Gorontalo|Ambon|Sofifi|Manokwari|Sorong|Jayapura|Nabire|Wamena|Merauke",
     japan:"Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha"
   };
   // the bigger ones on maps whose data has no numbers, only as exact as the dot needs: over 1.5 million, over 600,000, over 200,000

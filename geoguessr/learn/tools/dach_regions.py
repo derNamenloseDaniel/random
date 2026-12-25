@@ -12,7 +12,7 @@ SOURCES holds the unpacked downloads (file names are searched for, sub folders d
       https://data.geo.admin.ch/ch.swisstopo.swisstlmregio/swisstlmregio_2026/swisstlmregio_2026_2056.shp.zip
   STATISTIK_AUSTRIA_NUTS2_20210101.*       Statistik Austria, CC BY 4.0 (the NUTS 2 areas are the nine states)
       https://www.statistik.gv.at/gs-open/GEODATA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=GEODATA:STATISTIK_AUSTRIA_NUTS2_20210101&outputFormat=SHAPE-ZIP&format_options=CHARSET:UTF-8
-  ne.geojson, ne_lakes.geojson             Natural Earth 1:10m, public domain (neighbour countries, Neusiedler See)
+  ne.geojson, ne_lakes.geojson             Natural Earth 1:10m, public domain (neighbor countries, Neusiedler See)
       https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson and ne_10m_lakes_europe.geojson
   kfz_de.txt                               German Wikipedia, CC BY-SA 4.0 (plate codes by district key, main code first)
       https://de.wikipedia.org/w/index.php?title=Vorlage:Metadaten_Kfz-Kennzeichen_DE&action=raw
@@ -42,7 +42,7 @@ def lakes():
 
 
 def around(country, own, view, coast=.02):
-    """neighbour countries inside view, without the country itself and the lakes; closes the gap between the two sources along the border"""
+    """neighbor countries inside view, without the country itself and the lakes; closes the gap between the two sources along the border"""
     w, s, e, n = view; b = box(*view); own = own.buffer(0); water = q.unary_union([q.shape(f["geometry"]) for f in feats("lakes.geojson")]).simplify(.002).buffer(0)
     N = q.unary_union([q.shape(f["geometry"]).buffer(0).intersection(b) for f in q.rd(src("ne.geojson"))["features"] if f["properties"]["ADM0_A3"] != country]).simplify(coast * .5).buffer(0)
     holes = [q.Polygon(r) for p in (own.geoms if hasattr(own, "geoms") else [own]) for r in p.interiors]
@@ -51,7 +51,7 @@ def around(country, own, view, coast=.02):
 
 
 def shades(geoms):
-    """0-3 like quizlib._shades, but searched until (nearly) no two real neighbours share a shade: 401 districts are too many for one greedy pass"""
+    """0-3 like quizlib._shades, but searched until (nearly) no two real neighbors share a shade: 401 districts are too many for one greedy pass"""
     ks = list(geoms); tree = STRtree([geoms[k] for k in ks]); nb = {i: set() for i in range(len(ks))}; R = random.Random(1)
     for i, k in enumerate(ks):
         for j in tree.query(geoms[k].buffer(.1)):
@@ -62,7 +62,7 @@ def shades(geoms):
         bad = [i for i in nb if score(i, c[i])]
         if not bad: break
         i = R.choice(bad); s = [score(i, v) + R.random() * .9 for v in range(4)]; c[i] = R.randrange(4) if R.random() < .03 else s.index(min(s))
-    print("neighbours with the same shade:", len(bad)); return {k: c[i] for i, k in enumerate(ks)}
+    print("neighbors with the same shade:", len(bad)); return {k: c[i] for i, k in enumerate(ks)}
 
 
 # ---------------------------------------------------------------- Germany

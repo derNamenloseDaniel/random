@@ -74,7 +74,7 @@ def real(q, f):
     """a part of its own: a town of some size, or several towns, and two listings agree"""
     w = [n for c, h, n in SURE if c.startswith(q) and f.contains(h)]; return max(w, default=0) >= 1000 or len(w) > 2
 def clean(R, frac, amax):
-    """hand small detached fragments to the neighbour they share the longest border with, unless the main town of a code lies in them"""
+    """hand small detached fragments to the neighbor they share the longest border with, unless the main town of a code lies in them"""
     for _ in range(3):
         moved = 0
         for q in list(R):
@@ -108,7 +108,7 @@ for q, g in sorted(R3.items()):
         if pre(p["code"], 3) == q: grp[p["code"]].append(c)
     if len(grp) < 2: continue
     C = {c: unary_union(v).intersection(g) for c, v in grp.items()}
-    for x in polys(g.difference(unary_union(list(C.values())))):  # pieces taken over from a neighbour region
+    for x in polys(g.difference(unary_union(list(C.values())))):  # pieces taken over from a neighbor region
         c = min(C, key=lambda c: C[c].distance(x)); C[c] = unary_union([C[c], x.buffer(.001)])
     for c, h in sorted(clean(C, .35, 3000).items()):
         ps = polys(h)

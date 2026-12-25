@@ -1,4 +1,4 @@
-/* Shared look of the learning pages: colours, type, buttons. */
+/* Shared look of the learning pages: colors, type, buttons. */
 :root{
   --bg:#f3f1ea; --panel:#fff; --ink:#1c2430; --soft:#5d6675; --line:#dcd8cc; --sea:#e3ebf2; --stroke:#37404d; --prov:#ffffffcc;
   --accent:#1f5fbf; --accent-ink:#fff; --good:#1a8f4c; --bad:#cf2f36; --mark:#ffe27a; --mark-ink:#1c2430; --plain:#d9d6cb; --shadow:0 6px 22px #1c243026;

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Kabupaten Indonesia</title>
+<meta name="description" content="Learn all 514 kabupaten and kota of Indonesia on a map, province by province, with a click quiz for GeoGuessr.">
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=3"><link rel="stylesheet" href="learn/quiz.css?v=22">
+<link rel="stylesheet" href="learn/picker.css?v=15"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=9"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/indonesia-kabupaten.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"indonesia-kabupaten", id:"idkab",
+  country:"Indonesia", title:"Learnable Kabupaten Indonesia",
+  placeholder:"e.g. Wonosobo, Sleman or Rantepao",
+  search:"indonesia kabupaten",
+  layers:[{
+    id:"kabupaten", label:"Kabupaten", unit:["kabupaten", "kabupaten"], ask:"name", show:"name", cityLabel:"Seat",
+    groups:{ // hues by island
+      JB:{n:"Jawa Barat", h:24, s:78},
+      JT:{n:"Jawa Tengah", h:36, s:80},
+      YO:{n:"Yogyakarta", h:6, s:70},
+      JI:{n:"Jawa Timur", h:18, s:76},
+      BT:{n:"Banten", h:12, s:74},
+      JK:{n:"Jakarta", h:0, s:66},
+      BA:{n:"Bali", h:326, s:58},
+      NB:{n:"Nusa Tenggara Barat", h:340, s:56},
+      NT:{n:"Nusa Tenggara Timur", h:312, s:48},
+      LA:{n:"Lampung", h:156, s:42},
+      SS:{n:"Sumatera Selatan", h:126, s:46},
+      BB:{n:"Kepulauan Bangka Belitung", h:92, s:40},
+      BE:{n:"Bengkulu", h:148, s:40},
+      JA:{n:"Jambi", h:172, s:44},
+      SB:{n:"Sumatera Barat", h:160, s:46},
+      RI:{n:"Riau", h:100, s:44},
+      KR:{n:"Kepulauan Riau", h:84, s:46},
+      SU:{n:"Sumatera Utara", h:118, s:42},
+      AC:{n:"Aceh", h:140, s:46},
+      KB:{n:"Kalimantan Barat", h:46, s:80},
+      KT:{n:"Kalimantan Tengah", h:54, s:72},
+      KS:{n:"Kalimantan Selatan", h:40, s:82},
+      KI:{n:"Kalimantan Timur", h:50, s:78},
+      KU:{n:"Kalimantan Utara", h:58, s:66},
+      SN:{n:"Sulawesi Selatan", h:214, s:72},
+      SR:{n:"Sulawesi Barat", h:230, s:60},
+      ST:{n:"Sulawesi Tengah", h:208, s:70},
+      GO:{n:"Gorontalo", h:222, s:64},
+      SA:{n:"Sulawesi Utara", h:196, s:66},
+      SG:{n:"Sulawesi Tenggara", h:202, s:62},
+      MU:{n:"Maluku Utara", h:282, s:46},
+      MA:{n:"Maluku", h:268, s:50},
+      PD:{n:"Papua Barat Daya", h:192, s:46},
+      PB:{n:"Papua Barat", h:184, s:48},
+      PT:{n:"Papua Tengah", h:188, s:42},
+      PE:{n:"Papua Pegunungan", h:182, s:40},
+      PA:{n:"Papua", h:178, s:46},
+      PS:{n:"Papua Selatan", h:176, s:42}
+    },
+    hints:{}
+  }],
+  intro:`<p>Signs of schools, village offices and mosques often have the whole address. The kabupaten is the part you need.</p>
+    <ul><li><b>Desa</b> or <b>Kelurahan</b>: the village. Too small to know.</li><li><b>Kecamatan</b> or <b>Kec.</b>: the subdistrict. Also too small.</li><li><b>Kabupaten</b> or <b>Kab.</b>: find this one on the map.</li><li><b>Kota</b>: a city of its own, on the same level as a kabupaten.</li></ul>
+    <p>Some names are on the map twice: the city and the kabupaten around it, like <b>Kota Magelang</b> and <b>Kabupaten Magelang</b>.</p>
+    <p>There is almost no Street View in Papua, so its kabupaten come last.</p>`, introTitle:"Where to find the kabupaten",
+  links:[["https://www.plonkit.net/indonesia", "Plonk It guide: Indonesia", "All other clues for the country."]],
+  about:`Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (BPS and OCHA, CC BY 3.0 IGO), simplified. Seats: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0) and <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. All 416 kabupaten and 98 kota.`,
+  /* "Teach me", see learn/TEACH.md. k: the keys of a region */
+  regions:{
+    madiun:{g:"JI", n:"Around Madiun", t:"The west, next to Jawa Tengah", k:"pacitan ngawi magetan ponorogo kotamadiun madiun"},
+    kediri:{g:"JI", n:"Around Kediri", t:"The southwest, along the Brantas river", k:"trenggalek tulungagung nganjuk kotakediri kotablitar kediri blitar"},
+    surabaya:{g:"JI", n:"Around Surabaya", t:"The north", k:"tuban bojonegoro lamongan gresik kotasurabaya sidoarjo mojokerto kotamojokerto jombang"},
+    malang:{g:"JI", n:"Around Malang", t:"The middle, with the volcanoes Bromo and Semeru", k:"kotabatu kotamalang malang pasuruan kotapasuruan kotaprobolinggo probolinggo lumajang"},
+    jember:{g:"JI", n:"Around Jember", t:"The eastern end", k:"jember bondowoso situbondo banyuwangi"},
+    madura:{g:"JI", n:"Madura", t:"The island in the northeast", k:"bangkalan sampang pamekasan sumenep"},
+    tegal:{g:"JT", n:"Around Tegal and Pekalongan", t:"The north coast in the west", k:"brebes kotategal tegal pemalang pekalongan kotapekalongan batang"},
+    banyumas:{g:"JT", n:"Around Purwokerto", t:"The southwest", k:"cilacap banyumas purbalingga banjarnegara kebumen"},
+    magelang:{g:"JT", n:"Around Magelang", t:"The middle, northwest of Yogyakarta", k:"wonosobo purworejo temanggung magelang kotamagelang"},
+    semarang:{g:"JT", n:"Around Semarang", t:"The middle of the north coast", k:"kendal kotasemarang semarang kotasalatiga demak grobogan"},
+    pati:{g:"JT", n:"Around Pati", t:"The northeast", k:"jepara kudus pati rembang blora"},
+    solo:{g:"JT", n:"Around Surakarta", t:"The southeast. Surakarta is also called Solo", k:"boyolali klaten kotasurakarta sukoharjo wonogiri sragen karanganyar"},
+    medan:{g:"SU", n:"Around Medan", t:"The north", k:"langkat kotabinjai kotamedan deliserdang serdangbedagai kotatebingtinggi"},
+    asahan:{g:"SU", n:"The east coast", t:"Southeast of Medan", k:"batubara asahan kotatanjungbalai labuhanbatuutara labuhanbatu labuhanbatuselatan"},
+    laketoba:{g:"SU", n:"Around Lake Toba", t:"The highlands", k:"karo dairi pakpakbharat humbanghasundutan samosir toba tapanuliutara simalungun kotapematangsiantar"},
+    tapanuli:{g:"SU", n:"The south", t:"From Sibolga to Riau and Sumatera Barat", k:"kotasibolga tapanulitengah tapanuliselatan kotapadangsidimpuan mandailingnatal padanglawasutara padanglawas"},
+    niasisland:{g:"SU", n:"Nias", t:"The island in the west", k:"niasutara niasbarat kotagunungsitoli nias niasselatan"},
+    bogor:{g:"JB", n:"Around Bogor", t:"The west, south of Jakarta", k:"bogor kotabogor kotadepok sukabumi kotasukabumi cianjur"},
+    karawang:{g:"JB", n:"From Bekasi to Subang", t:"The flat north", k:"bekasi kotabekasi karawang purwakarta subang"},
+    bandung:{g:"JB", n:"Around Bandung", t:"The highlands in the middle", k:"bandungbarat kotacimahi bandung kotabandung sumedang"},
+    tasik:{g:"JB", n:"Around Tasikmalaya", t:"The southeast", k:"garut tasikmalaya kotatasikmalaya ciamis kotabanjar pangandaran"},
+    cirebon:{g:"JB", n:"Around Cirebon", t:"The northeast", k:"cirebon kotacirebon indramayu majalengka kuningan"},
+    makassar:{g:"SN", n:"The south", t:"Around Makassar, with the island Selayar", k:"kotamakassar takalar gowa maros jeneponto bantaeng bulukumba sinjai kepulauanselayar"},
+    parepare:{g:"SN", n:"The middle", t:"Around Parepare and Watampone", k:"pangkajenedankepulauan barru kotaparepare pinrang sidenrengrappang soppeng wajo bone"},
+    toraja:{g:"SN", n:"The north", t:"Toraja and Luwu", k:"tanatoraja torajautara enrekang kotapalopo luwu luwuutara luwutimur"},
+    banda:{g:"AC", n:"The north coast", t:"From Banda Aceh to Lhokseumawe", k:"kotabandaaceh kotasabang acehbesar pidie pidiejaya bireuen kotalhokseumawe acehutara"},
+    langsa:{g:"AC", n:"The east and the highlands", t:"From Langsa to Takengon", k:"acehtimur kotalangsa acehtamiang acehtengah benermeriah gayolues acehtenggara"},
+    meulaboh:{g:"AC", n:"The west coast", t:"From Calang to Singkil, with Simeulue", k:"acehjaya acehbarat naganraya acehbaratdaya acehselatan kotasubulussalam acehsingkil simeulue"},
+    flores:{g:"NT", n:"Flores to Alor", t:"The northern islands, from west to east", k:"manggaraibarat manggarai manggaraitimur ngada nagekeo ende sikka florestimur lembata alor"},
+    sumba:{g:"NT", n:"Sumba and Sabu", t:"The southwest", k:"sumbabaratdaya sumbabarat sumbatengah sumbatimur saburaijua"},
+    timor:{g:"NT", n:"Timor and Rote", t:"The southeast", k:"kupang kotakupang timortengahselatan timortengahutara belu malaka rotendao"},
+    padang:{g:"SB", n:"The coast", t:"Around Padang, with the Mentawai islands", k:"kepulauanmentawai pasamanbarat kotapariaman padangpariaman kotapadang pesisirselatan"},
+    bukit:{g:"SB", n:"The northern highlands", t:"Around Bukittinggi", k:"pasaman agam kotabukittinggi limapuluhkota kotapayakumbuh tanahdatar kotapadangpanjang"},
+    soloktown:{g:"SB", n:"The southeast", t:"Around Solok", k:"kotasolok solok kotasawahlunto sijunjung solokselatan dharmasraya"},
+    lahat:{g:"SS", n:"The west", t:"From Lubuklinggau to Pagar Alam", k:"kotalubuklinggau empatlawang musirawasutara musirawas kotapagaralam lahat"},
+    oku:{g:"SS", n:"The south", t:"From Prabumulih to Muaradua", k:"muaraenim penukalabablematangilir ogankomeringulu ogankomeringuluselatan kotaprabumulih ogankomeringulutimur"},
+    palembang:{g:"SS", n:"The east", t:"Around Palembang, down to the coast", k:"musibanyuasin banyuasin oganilir kotapalembang ogankomeringilir"},
+    kendari:{g:"SG", n:"The mainland", t:"Around Kendari and Kolaka", k:"kolakautara kolakatimur kolaka bombana konaweutara konawe konaweselatan kotakendari"},
+    butonisles:{g:"SG", n:"The islands", t:"Muna, Buton and those around them", k:"butontengah munabarat muna butonselatan kotabaubau buton butonutara konawekepulauan wakatobi"}
+  }, regionOf:k => window.LEARN.of[k],
+  lesson:[
+    {intro:1},
+    {t:"First the province: 38 of them", ch:"provinces", word:"province", parts:true, html:`Every kabupaten lies in one of the 38 provinces. Know them first, then you only search a small part of the map.`, play:["you know all the provinces", "the kabupaten take you down to a few valleys"]},
+    {t:"Names that give the place away", ch:"clue words", word:"province", html:`Many kabupaten are named after a river, a people or an old kingdom. That narrows it down before you know the kabupaten itself.`, words:[
+      ["Tapanuli, Labuhanbatu", /Tapanuli|Labuhanbatu/, "Sumatera Utara"],
+      ["Ogan, Musi", /Ogan |Musi /, "Rivers in Sumatera Selatan"],
+      ["Rokan, Indragiri", /Rokan|Indragiri/, "Rivers in Riau"],
+      ["Tulang Bawang", /Tulang Bawang/, "River in Lampung"],
+      ["Hulu Sungai", /Hulu Sungai/, "Kalimantan Selatan. It means upriver"],
+      ["Barito, Kotawaringin", /Barito (?!Kuala)|Kotawaringin/, "Kalimantan Tengah"],
+      ["Kutai", /Kutai/, "Kalimantan Timur"],
+      ["Bolaang, Minahasa", /Bolaang|Minahasa/, "Sulawesi Utara"],
+      ["Luwu, Toraja", /Luwu|Toraja/, "The north of Sulawesi Selatan"],
+      ["Konawe, Kolaka, Buton", /Konawe|Kolaka|Buton/, "Sulawesi Tenggara"],
+      ["Manggarai, Sumba, Timor", /Manggarai|Sumba |Timor /, "Nusa Tenggara Timur"],
+      ["Halmahera", /Halmahera/, "Maluku Utara"]]},
+    {t:"The regions of the large provinces", ch:"regions", split:true, ask:"name", pick:["JB", "JT", "JI", "SU", "AC", "SB", "SS", "SN", "SG", "NT"], html:`These provinces have many kabupaten. Split them into regions and learn one at a time.`},
+    {t:"Java", ch:"Java", pick:["JB", "JT", "YO", "JI", "BT", "JK"], html:`Choose a province, then a name in the list to see where it is. Java comes first, because most rounds are there.`},
+    {t:"Bali and Nusa Tenggara", ch:"Bali and Nusa Tenggara", pick:["BA", "NB", "NT"]},
+    {t:"Sumatra, the south", ch:"Sumatra, the south", pick:["LA", "SS", "BB", "BE", "JA"]},
+    {t:"Sumatra, the north", ch:"Sumatra, the north", pick:["SB", "RI", "KR", "SU", "AC"]},
+    {t:"Kalimantan", ch:"Kalimantan", pick:["KB", "KT", "KS", "KI", "KU"]},
+    {t:"Sulawesi", ch:"Sulawesi", pick:["SN", "SR", "ST", "GO", "SA", "SG"]},
+    {t:"Maluku", ch:"Maluku", pick:["MU", "MA"]},
+    {t:"Papua", ch:"Papua", pick:["PD", "PB", "PT", "PE", "PA", "PS"], html:`There is almost no Street View here. Learn it last, or not at all.`},
+    {t:"Now without help", ch:"all kabupaten", html:`All 514, 12 at a time. What you find is ticked off, so you can stop at any time.`, plain:1},
+    {t:"Ready for the quiz", end:1, steps:['Start with one province: "Quiz me" lets you choose it.', "Come back tomorrow. The quiz then offers what is due for review.", "In the game, look for Kab. or Kabupaten on the signs of schools and offices."]}
+  ]
+};
+window.LEARN.of = Object.fromEntries(Object.entries(window.LEARN.regions).flatMap(([id, r]) => r.k.split(" ").map(k => [k, id])));
+</script>
+<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=18"></script><script src="learn/history.js?v=3"></script>
+<script src="learn/quiz.js?v=32"></script><script src="learn/places/indonesia-kabupaten.js?v=1"></script><script src="learn/mentions.js?v=2"></script><script src="learn/teach.js?v=20"></script>
+</body></html>

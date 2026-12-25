@@ -12,7 +12,7 @@ if (GEO) {
   if (B.area) for (const n in B.area) AREA[n] = B.area[n];
   else for (const c of CODES) for (const n of new Set([name(c), D.towns[c][5]])) if (n && D.r3[c]) AREA[n] = (AREA[n] || "") + D.r3[c].d; // provinces made of 3-digit areas
   for (const n in C.regions || {}) AREA[n] = C.regions[n].map(p => AREA[p]).join("");
-  const SHAPE = window.LEARN_PLACES?.all || {}; for (const n in SHAPE) AREA[n] ||= SHAPE[n].d; // landscapes and neighbours, tools/mentions.py
+  const SHAPE = window.LEARN_PLACES?.all || {}; for (const n in SHAPE) AREA[n] ||= SHAPE[n].d; // landscapes and neighbors, tools/mentions.py
   for (const [n, d] of B.rivers) if (n) RIVER[n] = d;
   for (const [n, d] of B.roads) ROAD[n] = d;
   const ALIAS = Object.assign(Object.fromEntries(Object.entries(C.short || {}).map(([a, b]) => [b, a])), C.alias), real = n => ALIAS[n] || n;

@@ -1,4 +1,4 @@
-/* A learning step with the real map: R or the tile switches, nothing is coloured, pointing at an area shows it with its number,
+/* A learning step with the real map: R or the tile switches, nothing is colored, pointing at an area shows it with its number,
    the zoom stays, the next step starts with the code map. Returns what is wrong. press(selector) clicks or taps, shot(name) takes a picture */
 module.exports = async (p, press, shot, touch) => {
   const bad = [], z = ms => new Promise(r => setTimeout(r, ms)), see = () => p.evaluate(() => ({road:document.body.matches(".road.blind"), lines:view.querySelectorAll(".route").length, areas:[...view.querySelectorAll(".r")].filter(e => +getComputedStyle(e).fillOpacity > 0 && getComputedStyle(e).display !== "none").length, at:[V.x, V.y, V.s], tile:document.querySelector("#vMap").innerText.trim()}));

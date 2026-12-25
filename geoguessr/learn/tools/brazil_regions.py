@@ -11,7 +11,7 @@ Reads from workdir (download them there first, under these names):
                   https://apisidra.ibge.gov.br/values/t/4709/n6/all/v/93/p/2022
   seats.csv       coordinates of the municipal seats (MIT)
                   https://raw.githubusercontent.com/kelvins/municipios-brasileiros/main/csv/municipios.csv
-  ne.geojson      Natural Earth 1:50m countries, for the neighbours (public domain)
+  ne.geojson      Natural Earth 1:50m countries, for the neighbors (public domain)
                   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
 """
 import sys, os, io, csv, json, zipfile, subprocess, collections

@@ -11,10 +11,10 @@ Download folder:
                                 https://raw.githubusercontent.com/josepato/pnn_nacional/HEAD/pnn_Publico_20_11_2020.csv
   annex.html                    official list of the 8 zones by municipality, Diario Oficial 11 May 2018, Annex 1: https://dof.gob.mx/nota_detalle_popup.php?codigo=5522390
   telmex.pdf                    area codes of 18,000 places, for the municipalities missing above and as a check: https://downloads.telmex.com/pdf/cvesLADANacional.pdf
-  ne_10m_admin_0_countries.geojson   neighbour countries, Natural Earth: https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+  ne_10m_admin_0_countries.geojson   neighbor countries, Natural Earth: https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
 
 First digit of a municipality = the official zone. First two digits = the code of most of its people (places in the numbering plan, weighted by population),
-else the most frequent one in the Telmex list, else the one of the neighbour with the longest common border. Small islands of a code are given to the surrounding one."""
+else the most frequent one in the Telmex list, else the one of the neighbor with the longest common border. Small islands of a code are given to the surrounding one."""
 import collections as C, csv, html, io, json, os, re, subprocess, sys, unicodedata, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q

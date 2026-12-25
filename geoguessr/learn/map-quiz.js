@@ -7,7 +7,7 @@ document.body.innerHTML = `
 <header>
   <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${C.title}</h1></div>
   ${C.lesson ? '<button id="learn" title="A short guided lesson"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Teach me</button>' : ""}
-  <div class="seg" role="group" aria-label="Digits to learn"><button id="m2" title="The first two digits: big regions (2)">2-digit</button><button id="m3" title="Three digits: finer regions. Same colour means same first two digits (3)">3-digit</button>${window.LEARN.other ? `<a href="${window.LEARN.other.page}" title="${window.LEARN.other.title}"><span>${window.LEARN.other.label}</span><span>${window.LEARN.other.short}</span></a>` : ""}</div>
+  <div class="seg" role="group" aria-label="Digits to learn"><button id="m2" title="The first two digits: big regions (2)">2-digit</button><button id="m3" title="Three digits: finer regions. Same color means same first two digits (3)">3-digit</button>${window.LEARN.other ? `<a href="${window.LEARN.other.page}" title="${window.LEARN.other.title}"><span>${window.LEARN.other.label}</span><span>${window.LEARN.other.short}</span></a>` : ""}</div>
   <button class="btn main" id="go">Quiz me</button>
 </header>
 <main>
@@ -31,7 +31,7 @@ document.body.innerHTML = `
       <details name="more" id="read"><summary>How to read a number</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details name="more" id="opts"><summary><span>Map options</span></summary>
         <label class="ck" id="barerow" title="Only the phone code areas and their numbers (F)"><input type="checkbox" id="bare"> Focus mode: map only</label>
-        <label class="ck" id="altrow" title="Thick borders, codes only by colour (A)"><input type="checkbox" id="alt"> Highlight province borders</label>
+        <label class="ck" id="altrow" title="Thick borders, codes only by color (A)"><input type="checkbox" id="alt"> Highlight province borders</label>
         <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Show phone code areas</label>
         <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> Show 4-digit codes</label></details>
       <details id="qopts"><summary><span>Quiz options</span></summary>
@@ -73,12 +73,12 @@ function record(k, right, row, again) { // one answer: score, level, time, daily
   save("learn.last", {map:C.key, mode});
 }
 
-/* ---- colours: one hue per 2-digit family. The shade is the 3rd digit, 1 darkest to 9 and 0 lightest: 1 has the biggest cities.
+/* ---- colors: one hue per 2-digit family. The shade is the 3rd digit, 1 darkest to 9 and 0 lightest: 1 has the biggest cities.
    The 4th digit repeats the pattern in smaller steps around it. ---- */
 const step = d => (+d + 9) % 10, depth = k => k.length < 3 ? (mode === 3 && k in D.r3 ? 56 : 68) : 56 + 3.7 * step(k[2]) + (k[3] ? 1.15 * (step(k[3]) - 4.5) : 0);
 const dark = matchMedia("(prefers-color-scheme:dark)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
 const tint = k => { const f = FAM[fam(k)]; return `hsl(${f.h} ${f.s}% ${(depth(k) - (dark.matches ? 6 : 0)).toFixed(1)}%)`; };
-const fillOf = k => live() || window.lesson?.test ? "var(--plain)" : tint(k); // coloured for studying, neutral in the quiz: colours would give the answer away
+const fillOf = k => live() || window.lesson?.test ? "var(--plain)" : tint(k); // colored for studying, neutral in the quiz: colors would give the answer away
 
 /* ---- map: the main map and the zoom window are drawn the same way ---- */
 const map = $("#map"), view = $("#view");
@@ -171,7 +171,7 @@ function closeUp(f, stay) { // f: the area, null: back to where the map was. sta
   if (!stay) { if (f) fit(box2d(f)); else if (back2d) moveTo(keep(back2d)); } if (!f) back2d = null; if (shown) nearBtn(); else if (!live() && !lesson && !guide) show(null); paint();
 }
 function nearBtn() { const b = $("#near"); if (!b || !shown) return; const f = fam(shown), on = f === near2d; b.textContent = on ? "Back to the whole map" : `Zoom in on ${f}x`; b.setAttribute("aria-pressed", on); b.onclick = () => { closeUp(on ? null : f); if (narrow()) scrollTo(0, 0); }; } // on a phone the map is above
-/* a 2-digit area in its own colour: which provinces, which big cities */
+/* a 2-digit area in its own color: which provinces, which big cities */
 const bigOf = z => { const seen = new Set(); return CODES.filter(c => c.startsWith(z) && D.towns[c][3] >= 400).sort((a, b) => D.towns[b][3] - D.towns[a][3]).filter(c => !seen.has(city(c)) && seen.add(city(c))).slice(0, 5); };
 const zoneInfo = (z, zoneOpen) => {
   const f = FAM[z], ks = Object.keys(D.r3).filter(k => fam(k) === z), cs = CODES.filter(c => c.startsWith(z)), l = t => t.split(", ").map(refs.prov).join(", "), all = f.all ? l(f.all) : f.part ? "" : [...new Set(cs.map(c => D.towns[c][0]))].map(refs.prov).join(", ");
@@ -182,7 +182,7 @@ const shades = v => document.body.classList.toggle("clean", !!v); // only the sh
 function list2d() { // nothing is open: the 2-digit areas. A click opens one like in the lesson: its section, the map close up with its lines
   const fs = Object.keys(D.r2), per = Math.ceil(fs.length / 2), at = fs.indexOf(near2d), end = at < 0 ? -1 : Math.min(fs.length, (Math.floor(at / per) + 1) * per) - 1, n = near2d && Object.keys(D.r3).filter(k => fam(k) === near2d).length, line = near2d && linesOf(near2d).length;
   const say = f => f ? `<b>${f}</b> ${esc(FAM[f].n)}` : matchMedia("(hover:hover)").matches ? "Point at an area to see it on the map." : "Tap an area to zoom in on it.";
-  const card = near2d ? `<div class="fz${at % per ? "" : " l"}${at % per === per - 1 ? " r" : ""}">${zoneInfo(near2d, true)}${FAM[near2d].k ? `<div class="hook">${line ? patBtn() : ""}${wayRows(near2d)}</div>${list4(Object.keys(D.r3).filter(k => fam(k) === near2d))}` : ""}${n > 1 ? `<button class="btn main" id="drill2">Practise ${near2d}x (${n} codes)</button>` : ""}</div>` : "";
+  const card = near2d ? `<div class="fz${at % per ? "" : " l"}${at % per === per - 1 ? " r" : ""}">${zoneInfo(near2d, true)}${FAM[near2d].k ? `<div class="hook">${line ? patBtn() : ""}${wayRows(near2d)}</div>${list4(Object.keys(D.r3).filter(k => fam(k) === near2d))}` : ""}${n > 1 ? `<button class="btn main" id="drill2">Practice ${near2d}x (${n} codes)</button>` : ""}</div>` : "";
   return {html:`<div class="fams"><div class="ft" style="--n:${per}">${fs.map((f, i) => `<button data-f="${f}" style="--c:${tint(f)}" aria-pressed="${f === near2d}" aria-expanded="${f === near2d}" title="${f === near2d ? "Back to the whole map" : `Zoom in on ${f}x`}">${f}</button>${i === end ? card : ""}`).join("")}</div>${near2d ? "" : `<p class="small soft">${say()}</p>`}</div>`,
     wire(box) { const p = box.querySelector(".fams p"); box.querySelectorAll("[data-f]").forEach(b => { const f = b.dataset.f, on = v => { if (!p) return; hov2d = v ? f : null; p.innerHTML = say(v ? f : null); flat2d(); paint(); };
       b.onpointerenter = e => { if (e.pointerType !== "touch") on(true); }; b.onpointerleave = e => { if (e.pointerType !== "touch" && hov2d) on(false); }; b.onfocus = () => { if (b.matches(":focus-visible")) on(true); }; b.onblur = () => { if (hov2d) on(false); };
@@ -298,9 +298,9 @@ function paint() { // everything with a constant on-screen size
   for (const p of panes) {
     if (p === lens && !lens.on) continue;
     const s = p.s, main = p === panes[0], big = shown && !live() && !guide && !(pure && (src || !pinned)), put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
-    p.gB.textContent = p.gL.textContent = p.gX.textContent = p.gT.textContent = ""; const also = big ? refs.code() || (pinned && hov !== shown && hov) || null : null; /* a second area, pointed at on the map or by its code in the text */ for (const c of also ? ["hl back", "hl"] : []) el("path", {d:REG[mode][also].d, class:c}, p.gB); if (big) for (const c of ["hl back", "hl"]) el("path", {d:REG[mode][shown].d, class:c}, p.gB); for (const c of peek() ? ["hl back", "hl"] : []) el("path", {d:REG[3][peek()].d, class:c}, p.gB); if (hov2d && mode === 3 && !live() && !lesson) for (const c of ["hl back", "hl"]) el("path", {d:D.r2[hov2d].d, class:c}, p.gB); // a strong outline, the other areas keep their colours
+    p.gB.textContent = p.gL.textContent = p.gX.textContent = p.gT.textContent = ""; const also = big ? refs.code() || (pinned && hov !== shown && hov) || null : null; /* a second area, pointed at on the map or by its code in the text */ for (const c of also ? ["hl back", "hl"] : []) el("path", {d:REG[mode][also].d, class:c}, p.gB); if (big) for (const c of ["hl back", "hl"]) el("path", {d:REG[mode][shown].d, class:c}, p.gB); for (const c of peek() ? ["hl back", "hl"] : []) el("path", {d:REG[3][peek()].d, class:c}, p.gB); if (hov2d && mode === 3 && !live() && !lesson) for (const c of ["hl back", "hl"]) el("path", {d:D.r2[hov2d].d, class:c}, p.gB); // a strong outline, the other areas keep their colors
     if (main) for (const ks of route) if (ks.length > 1) drawWay(ks, k => REG[mode][k].l, VIA, k => REG[mode][k].d, el, p.gB, waysOf(fam(ks[0])).find(w => w.includes(ks[0]))); // the way through an area, one line after the other
-    let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labelled
+    let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labeled
     const solved = pure || p === lens ? null : lesson ? lesson.test && lesson.told : live() && Q.told; if (solved && main) { // the town the solution names is always on the map, before everything else
       const [, x, y] = D.towns[solved], t = city(solved); if (p.sees(x, y)) { free(x - 5 / s, y, 10, 10); nameTown(p, s, free, put, x, y, t, "town told", 13, true); drawDot(p.gX, x, y, s, {}, "dot told", t); named.add(t); } }
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
@@ -417,7 +417,7 @@ for (const p of panes) {
   let down = null; p.svg.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; }, true);
   p.svg.addEventListener("click", e => {
     if (p.svg === map && dragged) return;
-    if (e.pointerType === "touch" && down) { const [clientX, clientY] = down, o = document.elementFromPoint(clientX, clientY); e = {clientX, clientY, target:o && p.svg.contains(o) ? o : e.target, detail:e.detail, pointerType:"touch"}; } // phones move a tap a few pixels towards a neighbour: take the real place
+    if (e.pointerType === "touch" && down) { const [clientX, clientY] = down, o = document.elementFromPoint(clientX, clientY); e = {clientX, clientY, target:o && p.svg.contains(o) ? o : e.target, detail:e.detail, pointerType:"touch"}; } // phones move a tap a few pixels toward a neighbor: take the real place
     const k = e.target.dataset?.k; if (lesson) return lesson.click(k, e, p);
     if (live()) { if (again2(e)) return; const a = near(e, p) && (Q.reveal || closer(Q.key, k, e, p)) ? Q.key : k; if (a && (a === Q.key || !e.target.classList.contains("dim"))) answer(a); return; }
     if (picking()) return picker.take(k); if (isPure()) { if (pinned) { pinned = null; show(null); } return; } if (guide) endGuide(); pinned = k && k !== pinned ? k : null; src = p; curY = e.clientY; if (e.pointerType === "touch") hov = null; show(pinned); paint();
@@ -462,7 +462,7 @@ function show(k) {
     <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Now part of ${refs.prov(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? refs.link(esc(city(cs[0]))) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => refs.prov(n)))}</p>
     ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
     ${mode === 3 ? tip4(k) : ""}
-    ${fk.length > 1 ? `<button class="btn main" id="drill">Practise ${fam(k)}x (${fk.length} codes)</button>${mode === 3 ? '<button class="btn" id="near"></button>' : ""}` : ""}
+    ${fk.length > 1 ? `<button class="btn main" id="drill">Practice ${fam(k)}x (${fk.length} codes)</button>${mode === 3 ? '<button class="btn" id="near"></button>' : ""}` : ""}
     ${mode === 3 && linesOf(fam(k)).length ? `<div class="hook" id="fk">${patBtn(openP, true)}${openP ? wayRows(fam(k)) : ""}</div>` : mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>How ${fam(k)}x is split</summary>${wayRows(fam(k))}</details>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Where its borders run (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }
@@ -534,7 +534,7 @@ function chips(missed = []) {
 }
 $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!k) return; if (guide) endGuide(); src = null; pinned = k; show(k); if (!panes[0].sees(...REG[mode][k].l[0])) fit(); });
 
-/* ---- what to practise ---- */
+/* ---- what to practice ---- */
 const dueKeys = () => Object.keys(REG[mode]).filter(due);
 let setId = "all", ordered = store.get("order", false); // what the next quiz asks, and whether it counts up
 const rankOf = k => { const i = waysOf(fam(k)).flat().indexOf(k); return +fam(k) * 100 + (i < 0 ? +k.slice(2) : i); }, inOrder = ks => [...ks].sort((a, b) => mode === 3 ? rankOf(a) - rankOf(b) : a.localeCompare(b)), bestKey = (set, row) => mode + "." + set + (road ? ".road" : "") + (row ? ".order" : "");
@@ -633,7 +633,7 @@ function finish() {
   if (miss.length) $("#again").onclick = () => begin(miss, Q.row); if (!fin) $("#next").onclick = () => begin(undefined, Q.row); $("#other").onclick = () => picker.open(); $("#close").onclick = stop;
   chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
 }
-function shareRound(q, miss, ms, h, what) { // the map with everything of this round in colour, what was missed as an outline
+function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys), no = new Set(miss), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} of ${q.keys.length} right at the first try` : `perfect round, all ${q.keys.length} right`} in ${fmt(ms)}. Can you ${miss.length ? "beat it" : "do it too"}?`;
   return HIST.share(HIST.quizCard({title, tags:[`${mode}-digit`, what, q.row && "In order", q.road && "Road map"], n:q.keys.length, missed:miss.length, ms, kept:h.kept, map:{fit:D.fit, near:q.keys.map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
     location.pathname.split("/").pop() + HIST.link({mode, set:q.set, row:q.row, road:q.road}));

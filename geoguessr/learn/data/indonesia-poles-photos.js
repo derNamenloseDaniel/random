@@ -1,4 +1,4 @@
-// real photos with a free licence, made by tools/photos_build.py
+// real photos with a free license, made by tools/photos_build.py
 window.LEARN_PHOTOS = {
 "top":{
   "AC":[{"f": "img/indonesia-poles/photo/top-AC-1.jpg", "by": "muhammad-arridha", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://kartaview.org/details/2318386/779"}, {"f": "img/indonesia-poles/photo/top-AC-2.jpg", "by": "sahat-007", "lic": "CC BY-SA 4.0", "lu": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://kartaview.org/details/2293698/233"}],

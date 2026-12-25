@@ -4,15 +4,15 @@
 <title>Learnable Phone Codes Brazil</title>
 <meta name="description" content="Learn Brazil's phone area codes (DDD) on a map: the 9 zones of the first digit, all 67 two-digit codes and a click quiz for GeoGuessr.">
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=2"><link rel="stylesheet" href="learn/quiz.css?v=21">
-<link rel="stylesheet" href="learn/picker.css?v=14"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
+<link rel="stylesheet" href="learn/theme.css?v=3"><link rel="stylesheet" href="learn/quiz.css?v=22">
+<link rel="stylesheet" href="learn/picker.css?v=15"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=8"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/catalog.js?v=9"></script><script src="learn/related.js?v=1"></script>
 <script src="learn/data/brazil-phone.js?v=2"></script>
 <script>
 {
-const ZONES = { // both layers use the same colours. k = how the second digit is laid out
+const ZONES = { // both layers use the same colors. k = how the second digit is laid out
   1:{n:"São Paulo", h:214, s:72, k:"The coast first, then inland, then across the top.",
     ways:[["11 12 13", "The capital, then the coast from right to left."], ["14 15 16 17 18 19", "Inland: down, across the top, back to the capital."]]},
   2:{n:"Rio de Janeiro, Espírito Santo", h:350, s:70, k:"Rio de Janeiro right and left, Espírito Santo top and bottom.",
@@ -27,7 +27,7 @@ const ZONES = { // both layers use the same colours. k = how the second digit is
     ways:[["61 62 63 64", "The capital of Brazil, then Goiás, Tocantins above it and Goiás again."], ["65 66 67 68 69", "Mato Grosso, down to Mato Grosso do Sul, far left to Acre and Rondônia."]]},
   7:{n:"Bahia, Sergipe", h:186, s:58, k:"Bottom, top, right, left. 79 is Sergipe.",
     ways:[["71 73 74 75 77", "Bahia: the capital, bottom, top, right, left."], ["79", "All of Sergipe."]]},
-  8:{n:"North-east: Pernambuco to Piauí", h:256, s:58, k:"Around the coast, then back through the inland.",
+  8:{n:"Northeast: Pernambuco to Piauí", h:256, s:58, k:"Around the coast, then back through the inland.",
     ways:[["81 82 83 84 85 86", "Around the coast, one state each."], ["87 88 89", "Inland, the rest of Pernambuco, Ceará and Piauí.", "87 ~738,281 ~708,276 *"]]},
   9:{n:"North, Maranhão", h:322, s:60, k:"Two capitals, the middle, the top, then both edges.",
     ways:[["91 92 93 94", "The capitals: Belém right, Manaus left. Then Pará, left to right."], ["95 96 97 98 99", "The two tops, far left, then down the right edge."]]}
@@ -40,9 +40,9 @@ window.LEARN = {
   layers:[
     {id:"1", label:"1st digit", whole:true, unit:["zone", "zones"], ask:"number", show:"key", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
     {id:"2", label:"2 digits", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"key", groups:ZONES, hints:{
-      11:"The capital and its suburbs.", 12:"The coast north-east of the capital, and inland along the Rio de Janeiro border.", 13:"The south coast.", 14:"The middle of the state.", 15:"The south-west.",
-      16:"Across the north, going west: the first.", 17:"Across the north, going west: the second.", 18:"Across the north, going west: the last.", 19:"Just north-west of the capital.",
-      41:"The capital and the coast.", 42:"The middle of Paraná.", 43:"Counter-clockwise through Paraná: the north.", 44:"Counter-clockwise through Paraná: the north-west.", 45:"Counter-clockwise through Paraná: the west.", 46:"Counter-clockwise through Paraná: the south-west.",
+      11:"The capital and its suburbs.", 12:"The coast northeast of the capital, and inland along the Rio de Janeiro border.", 13:"The south coast.", 14:"The middle of the state.", 15:"The southwest.",
+      16:"Across the north, going west: the first.", 17:"Across the north, going west: the second.", 18:"Across the north, going west: the last.", 19:"Just northwest of the capital.",
+      41:"The capital and the coast.", 42:"The middle of Paraná.", 43:"Counter-clockwise through Paraná: the north.", 44:"Counter-clockwise through Paraná: the northwest.", 45:"Counter-clockwise through Paraná: the west.", 46:"Counter-clockwise through Paraná: the southwest.",
       47:"The north coast of Santa Catarina.", 48:"The south coast of Santa Catarina.", 49:"Inland Santa Catarina.",
       61:"Not only the capital: also the towns around it in Goiás.", 63:"The only code of Tocantins.", 67:"The only code of Mato Grosso do Sul.", 68:"The only code of Acre.", 69:"The only code of Rondônia.",
       74:"Juazeiro in Bahia, not Juazeiro do Norte.", 79:"The only code of Sergipe.",
@@ -66,7 +66,7 @@ window.LEARN = {
     return /^0\d{12,13}$/.test(d) ? d.slice(3) : d.replace(/^0/, "");
   },
   links:[["https://www.plonkit.net/brazil", "Plonk It guide: Brazil", "All other clues for the country."]],
-  about:`Road map: federal roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Codes per municipality: <a href="https://informacoes.anatel.gov.br/paineis/areas-tarifarias/pgcn" target="_blank" rel="noopener">Anatel, Plano Geral de Códigos Nacionais</a> (public domain), December 2026. Borders: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE</a>, population: <a href="https://sidra.ibge.gov.br/tabela/4709" target="_blank" rel="noopener">IBGE census 2022</a>, free use with attribution, borders simplified. City coordinates: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a> (MIT). Neighbouring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Small and far-away islands are left out.`,
+  about:`Road map: federal roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Codes per municipality: <a href="https://informacoes.anatel.gov.br/paineis/areas-tarifarias/pgcn" target="_blank" rel="noopener">Anatel, Plano Geral de Códigos Nacionais</a> (public domain), December 2026. Borders: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE</a>, population: <a href="https://sidra.ibge.gov.br/tabela/4709" target="_blank" rel="noopener">IBGE census 2022</a>, free use with attribution, borders simplified. City coordinates: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a> (MIT). Neighboring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Small and far-away islands are left out.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
@@ -87,6 +87,6 @@ window.LEARN = {
 };
 }
 </script>
-<script src="learn/geo/brazil-phone.js?v=4"></script><script src="learn/towns.js?v=1"></script><script src="learn/picker.js?v=17"></script><script src="learn/history.js?v=2"></script>
-<script src="learn/quiz.js?v=31"></script><script src="learn/places/brazil-phone.js?v=1"></script><script src="learn/mentions.js?v=1"></script><script src="learn/teach.js?v=19"></script>
+<script src="learn/geo/brazil-phone.js?v=4"></script><script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=18"></script><script src="learn/history.js?v=3"></script>
+<script src="learn/quiz.js?v=32"></script><script src="learn/places/brazil-phone.js?v=2"></script><script src="learn/mentions.js?v=2"></script><script src="learn/teach.js?v=20"></script>
 </body></html>
