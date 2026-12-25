@@ -248,6 +248,28 @@ Tromsø | a white triangular church beside a long bridge | eine weiße dreieckig
 Trondheim | a huge stone cathedral | ein riesiger Dom aus Stein | Nidaros Cathedral | stone
 Røros | old dark wooden houses | alte dunkle Holzhäuser | Røros (town) | wooden
 Honningsvåg | the North Cape is on the same island | das Nordkap liegt auf derselben Insel | Honningsvåg | North Cape
+## Spain
+Madrid | four very tall towers north of the center | vier sehr hohe Türme nördlich des Zentrums | Cuatro Torres Business Area | four;tall
+Barcelona | the towers of the Sagrada Família | die Türme der Sagrada Família | Sagrada Família | tower
+Valencia | futuristic white buildings in a dry river bed | futuristische weiße Bauten in einem trockenen Flussbett | City of Arts and Sciences | riverbed
+Sevilla | a huge cathedral with the Giralda tower | eine riesige Kathedrale mit dem Turm Giralda | Seville Cathedral | Giralda
+Zaragoza | a basilica with many domes on the Ebro | eine Basilika mit vielen Kuppeln am Ebro | Cathedral-Basilica of Our Lady of the Pillar | dome;Ebro
+Bilbao | the Guggenheim Museum of shiny titanium | das Guggenheim-Museum aus glänzendem Titan | Guggenheim Museum Bilbao | titanium
+Granada | the red walls of the Alhambra below the Sierra Nevada | die roten Mauern der Alhambra vor der Sierra Nevada | Alhambra | Sierra Nevada;red
+Córdoba | a mosque with a cathedral inside, beside a Roman bridge | eine Moschee mit einer Kathedrale darin, neben einer römischen Brücke | Mosque–Cathedral of Córdoba | mosque;cathedral
+Segovia | a high Roman aqueduct through the city | ein hoher römischer Aquädukt mitten durch die Stadt | Aqueduct of Segovia | Roman;aqueduct
+Ávila | complete medieval city walls | eine vollständige mittelalterliche Stadtmauer | Walls of Ávila | walls;medieval
+Toledo | an old town on a hill, almost surrounded by the Tajo | eine Altstadt auf einem Hügel, fast ganz vom Tajo umflossen | Toledo, Spain | hill;Tagus
+Cuenca | houses hanging over a gorge | Häuser, die über einer Schlucht hängen | Cuenca, Spain | gorge
+Benidorm | dozens of high-rises at the beach | Dutzende Hochhäuser am Strand | Benidorm | skyscraper;beach
+Santiago de Compostela | the cathedral at the end of the Way of St. James | die Kathedrale am Ende des Jakobswegs | Santiago de Compostela | Way of St
+A Coruña | an ancient Roman lighthouse that is still in use | ein antiker römischer Leuchtturm, der noch in Betrieb ist | Tower of Hercules | Roman;lighthouse
+Ronda | a high stone bridge over a deep gorge | eine hohe Steinbrücke über eine tiefe Schlucht | Puente Nuevo, Ronda | chasm;bridge
+Mérida | Roman ruins with a theater and a long bridge | römische Ruinen mit Theater und langer Brücke | Mérida, Spain | theatre;bridge
+Burgos | a white Gothic cathedral | eine weiße gotische Kathedrale | Burgos Cathedral | Gothic
+Palma | a large Gothic cathedral above the bay | eine große gotische Kathedrale über der Bucht | Palma Cathedral | Gothic
+Salamanca | two old cathedrals above a Roman bridge | zwei alte Kathedralen über einer römischen Brücke | Salamanca | Roman bridge;cathedral
+San Sebastián | a beach shaped like a shell | ein Strand in der Form einer Muschel | Beach of La Concha | shell
 ## World
 Paris | the Eiffel Tower | der Eiffelturm | Paris | Eiffel Tower
 London | Big Ben and red double-decker buses | Big Ben und rote Doppeldeckerbusse | London | Big Ben;red

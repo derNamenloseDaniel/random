@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.23", at:"2026-12-25T21:46+01:00", list:[["new", "Spain: 17 regions and 50 provinces, with phone codes"], ["new", "Road letters of Spain: from regions to cities, step by step"], ["better", "Highlight: long lists of codes need less room"], ["fixed", "Russia: nothing jumps after a wrong answer"]]},
     {v:"1.22", at:"2026-12-25T21:18+01:00", list:[["new", "Like a quiz: the heart is in the result"], ["new", "Profile: all quizzes you like"]]},
     {v:"1.21", at:"2026-12-25T21:16+01:00", list:[["new", "Clues: the source of every clue, with a link"], ["new", "Clues: exceptions, open right away if they are far off"], ["better", "Clues of Indonesia and India: many areas corrected with the guides"]]},
     {v:"1.20", at:"2026-12-25T21:11+01:00", list:[["new", "Russia: phone codes with road map and lessons"], ["new", "Norway: E roads and all numbered roads with 2 and 3 digits"], ["new", "World: facts for cities on the road map"], ["fixed", "Overview as a list: no more flash of the world map"], ["fixed", "Phones: areas in lessons are never below a button"]]},

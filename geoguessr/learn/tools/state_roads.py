@@ -1,6 +1,6 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
-indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone
+indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
@@ -24,6 +24,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "germany-states": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .4, 60, (-2, 44, 23, 58)), "austria-states": (q.Proj(9.52, 49.03, 100), "AUT", "AT", 6, .4, 16, (4, 44, 22, 51.5)),
        "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14)),
        "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27)),
+       "spain-provinces": (q.Proj(-9.4, 43.9, 60), "ESP", "ES", 5, .35, 60, (-25, 22, 14, 52)),
        "russia-phone": (q.Proj(18.8, 78.2, 11.6), "RUS", "RU", 4.5, .25, 45, (5, 28, 180, 80))}
 P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
 def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]
@@ -31,6 +32,7 @@ D = js(f"data/{KEY}.js")[1]; ITEMS = (D["layers"].get("province") or D["layers"]
 INSET = {}; FINE = min(1, P.s / 40)  # both carriageways are half a kilometer apart at most
 if KEY == "usa-states":
     from north_america_states import US_PLACE as INSET  # Alaska and Hawaii are drawn below the west
+if KEY == "spain-provinces": _x, _y = P(-18.2, 29.45); INSET = dict.fromkeys(("GC", "TF"), (.92, 556 - _x * .92, 508 - _y * .92))  # the Canaries, as in spain.py
 
 exact = lambda lo, la: ((lo - P.lon0) * P.s, (P.y0 - merc(la)) * P.s)  # not rounded: the two carriageways of a motorway would fall on each other and break into pieces
 lines = lambda g: [l for l in (g.geoms if hasattr(g, "geoms") else [g]) if l.geom_type == "LineString" and l.length]
@@ -53,7 +55,7 @@ def towns(have):
     for l in open(GN, encoding="utf-8"):
         f = l.rstrip("\n").split("\t")
         if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or CC == "RU" and re.search("[А-я]", f[1]) or sunk(f[1], float(f[5])) or f[1] in ("Budta", "Malingao", "Iligan City"): continue  # two villages with over a million people in GeoNames, one city twice
-        lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get(f[10]); x, y = P(lon - 360 if put and lon > 0 else lon, lat)
+        lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get("GC" if CC == "ES" and f[10] == "53" else f[10]); x, y = P(lon - 360 if put and lon > 0 and CC == "US" else lon, lat)
         if put: s, dx, dy = put; x, y = round(x * s + dx, 1), round(y * s + dy, 1)
         if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]) if CC != "RU" else q.ru_town(f[1]), x, y, pop])
     rows.sort(key=lambda r: (-r[3], len(r[0]))); big = []
@@ -110,6 +112,7 @@ if FILES:
         for e in rd(f)["elements"]:
             if e["type"] != "way" or e["id"] in seen or len(e.get("geometry", [])) < 2: continue
             seen.add(e["id"]); l = LineString([exact(c["lon"], c["lat"]) for c in e["geometry"]])
+            if A3 == "ESP" and e["geometry"][0]["lon"] < -12: s, dx, dy = INSET["GC"]; l = affine_transform(l, [s, 0, 0, s, dx, dy])
             r = re.split(r"\s*;\s*", e["tags"].get("ref", ""))[0].replace(" ", "")  # Indonesia: most national roads outside Java have no number
             if A3 == "PHL": r = r if re.fullmatch(r"E\d+|\d{1,2}", r) else ""  # three digits: too many, only the line is drawn
             if A3 == "IDN" and not r.isdigit(): r = ""  # AH2 is the Asian Highway, not on the signs

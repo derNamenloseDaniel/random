@@ -631,6 +631,330 @@ The south, up to the Caucasus
 The Caucasus
 = Der Kaukasus
 
+## provinces-spain
+English
+= Deutsch
+Navarre
+= Navarra
+Aragon
+= Aragonien
+Catalonia
+= Katalonien
+Andalusia
+= Andalusien
+Valencian Community
+= Valencianische Gemeinschaft
+Balearic Islands
+= Balearen
+Canary Islands
+= Kanaren
+Seville
+= Sevilla
+Basque Country
+= Baskenland
+Castile and León
+= Kastilien und León
+Galicia
+=
+Asturias
+=
+Cantabria
+=
+País Vasco
+=
+Navarra
+=
+La Rioja
+=
+Aragón
+=
+Catalunya
+=
+Comunitat Valenciana
+=
+Región de Murcia
+=
+Castilla y León
+=
+Madrid
+=
+Castilla-La Mancha
+=
+Extremadura
+=
+Andalucía
+=
+Illes Balears
+=
+Canarias
+=
+Region
+=
+Other name
+= Anderer Name
+
+## road-letters-spain
+Wikipedia: roads of Galicia
+= Wikipedia: Straßen in Galicia
+Wikipedia: roads of Asturias
+= Wikipedia: Straßen in Asturias
+CA, 3 digits
+= CA, 3 Ziffern
+Wikipedia: roads of Cantabria
+= Wikipedia: Straßen in Cantabria
+OpenStreetMap: road levels of Spain
+= OpenStreetMap: Straßenstufen in Spanien
+Wikipedia: roads of Navarra
+= Wikipedia: Straßen in Navarra
+Wikipedia: roads of La Rioja
+= Wikipedia: Straßen in La Rioja
+Wikipedia: roads of Castilla y León
+= Wikipedia: Straßen in Castilla y León
+Wikipedia: roads of Madrid
+= Wikipedia: Straßen in Madrid
+Wikipedia: roads of Castilla-La Mancha
+= Wikipedia: Straßen in Castilla-La Mancha
+Wikipedia: roads of Extremadura
+= Wikipedia: Straßen in Extremadura
+A-1xx orange, A-1xxx green
+= A-1xx orange, A-1xxx grün
+Wikipedia: roads of Aragón
+= Wikipedia: Straßen in Aragón
+A-3xx, A-4xx green
+= A-3xx, A-4xx grün
+Wikipedia: roads of Andalucía
+= Wikipedia: Straßen in Andalucía
+Wikipedia: roads of Catalunya
+= Wikipedia: Straßen in Catalunya
+Wikipedia: roads of Valencia
+= Wikipedia: Straßen in Valencia
+Wikipedia: roads of Murcia
+= Wikipedia: Straßen in Murcia
+GI, 4 digits
+= GI, 4 Ziffern
+A-6xx orange, A-2xxx green
+= A-6xx orange, A-2xxx grün
+HU, 3 digits, or HU-V
+= HU, 3 Ziffern, oder HU-V
+CA, 4 digits
+= CA, 4 Ziffern
+HU, 4 digits
+= HU, 4 Ziffern
+CV-3xx to CV-6xx
+= CV-3xx bis CV-6xx
+CV-7xx to CV-9xx
+= CV-7xx bis CV-9xx
+Official rule for city roads (BOE)
+= Amtliche Regel für Stadtstraßen (BOE)
+OpenStreetMap: roads of the Canaries
+= OpenStreetMap: Straßen der Kanaren
+Madrid → Burgos → Vitoria-Gasteiz
+=
+Madrid → Zaragoza → Barcelona
+=
+Madrid → Valencia
+=
+Madrid → Córdoba → Sevilla → Cádiz
+=
+Madrid → Mérida → Badajoz
+=
+Madrid → Lugo → A Coruña
+=
+Along the Mediterranean coast.
+= An der Mittelmeerküste entlang.
+Along the Mediterranean coast, former toll road.
+= An der Mittelmeerküste entlang, früher mit Maut.
+Along the north coast.
+= An der Nordküste entlang.
+Galicia from north to south: Ferrol → Santiago → Vigo
+= Galicia von Nord nach Süd: Ferrol → Santiago → Vigo
+Sagunto → Teruel → Zaragoza → Huesca
+=
+Alicante → Albacete
+=
+Jaén → Granada → Motril
+=
+Sevilla → Huelva → Portugal
+=
+Vigo → Ourense → Benavente
+=
+Burgos → Valladolid → Salamanca → Portugal
+=
+Gijón → León → Salamanca → Mérida → Sevilla
+=
+Bilbao → Logroño → Zaragoza
+=
+Logroño → Burgos → León → Vigo
+=
+Zaragoza → Soria → Valladolid → Zamora
+=
+Santander → Logroño → Zaragoza → Vinaròs
+=
+Tarragona → Lleida → Huesca, and Vitoria-Gasteiz → Bilbao
+= Tarragona → Lleida → Huesca, und Vitoria-Gasteiz → Bilbao
+Along the Pyrenees.
+= An den Pyrenäen entlang.
+Alicante → Teruel → Zaragoza → Huesca → France
+= Alicante → Teruel → Zaragoza → Huesca → Frankreich
+The coast from Cartagena to Valencia.
+= Die Küste von Cartagena bis Valencia.
+The coast from Cádiz to Barcelona.
+= Die Küste von Cádiz bis Barcelona.
+Córdoba → Cuenca → Teruel → Tarragona
+=
+Ávila → Toledo → Córdoba
+=
+Gijón → León → Salamanca → Cáceres → Sevilla
+=
+San Sebastián → Santander → Oviedo → Santiago
+=
+Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.
+= Autovía de Galicia. Auch eine Nummer mit Punkt, wie CG-1.5, ist Galicia.
+Cantabria. Always three digits.
+= Cantabria. Immer drei Ziffern.
+Bizkaia, the province around Bilbao.
+= Bizkaia, die Provinz um Bilbao.
+Navarra. Three digits orange, four digits yellow.
+= Navarra. Drei Ziffern orange, vier Ziffern gelb.
+Castilla y León. Always orange.
+= Castilla y León. Immer orange.
+Madrid. The M stands alone.
+= Madrid. Das M steht allein.
+Aragón. The number starts with 1 or 2.
+= Aragón. Die Nummer beginnt mit 1 oder 2.
+Andalucía. Three digits on green.
+= Andalucía. Drei Ziffern auf Grün.
+Andalucía. Only four roads there are orange: A-92, A-316, A-318 and A-381.
+= Andalucía. Nur vier Straßen sind dort orange: A-92, A-316, A-318 und A-381.
+Catalunya. Two digits: 1 runs north, 2 runs west to east, 3 follows the coast.
+= Catalunya. Zwei Ziffern: 1 führt nach Norden, 2 von West nach Ost, 3 folgt der Küste.
+Región de Murcia. With another letter, like RM-F21, it is a small local road.
+= Región de Murcia. Mit einem weiteren Buchstaben, wie RM-F21, ist es eine kleine Ortsstraße.
+Galicia
+=
+Asturias
+=
+Cantabria
+=
+País Vasco
+=
+Navarra
+=
+La Rioja
+=
+Aragón
+=
+Catalunya
+=
+Comunitat Valenciana
+=
+Región de Murcia
+=
+Castilla y León
+=
+Madrid
+=
+Castilla-La Mancha
+=
+Extremadura
+=
+Andalucía
+=
+Illes Balears
+=
+Canarias
+=
+Lugo. LU-P is a small road of the province.
+= Lugo. LU-P ist eine kleine Straße der Provinz.
+Ourense. Four digits are red on white.
+= Ourense. Vier Ziffern sind rot auf weiß.
+Deputación Provincial. That could be anywhere, but only A Coruña uses it.
+= Deputación Provincial. Das könnte überall sein, aber nur A Coruña benutzt es.
+Estrada Provincial. Only Pontevedra uses it.
+= Estrada Provincial. Nur Pontevedra benutzt es.
+Gipuzkoa. 2xxx is green, 3xxx is yellow.
+= Gipuzkoa. 2xxx ist grün, 3xxx ist gelb.
+Barcelona. The second letter, P or V, only means a smaller road.
+= Barcelona. Der zweite Buchstabe, P oder V, heißt nur: kleinere Straße.
+Girona. GI has three digits here.
+= Girona. GI hat hier drei Ziffern.
+Zaragoza. The signs with ZP have been put up since 2024.
+= Zaragoza. Die Schilder mit ZP werden seit 2024 aufgestellt.
+León. Four digits are violet.
+= León. Vier Ziffern sind violett.
+Palencia. A single letter.
+= Palencia. Ein einzelner Buchstabe.
+Burgos. The yellow ones have a V or P behind the line.
+= Burgos. Die gelben haben ein V oder P hinter dem Strich.
+Soria. SO-P is purple.
+= Soria. SO-P ist violett.
+Segovia. The yellow ones have a V or P behind the line.
+= Segovia. Die gelben haben ein V oder P hinter dem Strich.
+Palencia Provincial.
+=
+Valladolid Provincial, on dark blue.
+= Valladolid Provincial, auf Dunkelblau.
+Diputación de Salamanca.
+=
+Almería. The digits 1 to 8 follow the alphabet.
+= Almería. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Cádiz. The digits 1 to 8 follow the alphabet.
+= Cádiz. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Córdoba. The digits 1 to 8 follow the alphabet.
+= Córdoba. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Granada. The digits 1 to 8 follow the alphabet.
+= Granada. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Huelva. The digits 1 to 8 follow the alphabet.
+= Huelva. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Jaén. The digits 1 to 8 follow the alphabet.
+= Jaén. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Málaga. The digits 1 to 8 follow the alphabet.
+= Málaga. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Sevilla. The digits 1 to 8 follow the alphabet.
+= Sevilla. Die Ziffern 1 bis 8 folgen dem Alphabet.
+Castellón. The digits grow from north to south.
+= Castellón. Die Ziffern steigen von Nord nach Süd.
+Valencia. The digits grow from north to south.
+= Valencia. Die Ziffern steigen von Nord nach Süd.
+Alicante. The digits grow from north to south.
+= Alicante. Die Ziffern steigen von Nord nach Süd.
+Ferrol, in the province of A Coruña.
+= Ferrol, in der Provinz A Coruña.
+Santiago de Compostela, in the province of A Coruña.
+= Santiago de Compostela, in der Provinz A Coruña.
+Vigo, in the province of Pontevedra.
+= Vigo, in der Provinz Pontevedra.
+Avilés, in the province of Asturias.
+= Avilés, in der Provinz Asturias.
+Gijón, in the province of Asturias.
+= Gijón, in der Provinz Asturias.
+Oviedo.
+=
+Santander.
+=
+Bilbao.
+=
+San Sebastián.
+=
+Pamplona.
+=
+Logroño.
+=
+Puertollano, in the province of Ciudad Real.
+= Puertollano, in der Provinz Ciudad Real.
+Castelló de la Plana.
+=
+Elche, in the province of Alicante.
+= Elche, in der Provinz Alicante.
+Cartagena, in the province of Murcia.
+= Cartagena, in der Provinz Murcia.
+Mallorca. The a is small.
+= Mallorca. Das a ist klein.
+Eivissa, the Catalan name of Ibiza.
+= Eivissa, der katalanische Name von Ibiza.
+Palma de Mallorca, the old code of all these islands. Only Formentera still has it.
+= Palma de Mallorca, das alte Kürzel aller dieser Inseln. Nur Formentera hat es noch.
+
 ## phone-codes-south-africa
 Cape Town
 = Kapstadt

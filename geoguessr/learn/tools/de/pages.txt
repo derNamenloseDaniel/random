@@ -3361,6 +3361,408 @@ Inland, north of Oslo
 7xx
 =
 
+# provinces-spain
+Regions
+= Regionen
+region
+= Region
+(CC BY 4.0). Phone codes:
+= (CC BY 4.0). Vorwahlen:
+. Road map: roads &copy;
+= . Straßenkarte: Straßen &copy;
+Phone numbers
+= Telefonnummern
+phone numbers
+= Telefonnummern
+Click any province with this phone code.
+= Klicke auf eine Provinz mit dieser Vorwahl.
+Learnable Provinces Spain
+= Provinzen von Spanien lernen
+Learn the 17 regions and 50 provinces of Spain on a map, with a click quiz for GeoGuessr.
+= Lerne die 17 Regionen und 50 Provinzen Spaniens auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
+Spain
+= Spanien
+e.g. Aragón, Teruel or Sevilla
+= z. B. Aragón, Teruel oder Sevilla
+North coast and Ebro
+= Nordküste und Ebro
+From the Atlantic to La Rioja: six regions, most of them small.
+= Vom Atlantik bis La Rioja: sechs Regionen, die meisten klein.
+Aragón inland, the other three on the Mediterranean.
+= Aragón im Landesinneren, die anderen drei am Mittelmeer.
+Madrid with the two Castillas around it, and Extremadura at the border with Portugal.
+= Madrid mit den beiden Kastilien drumherum, dazu Extremadura an der Grenze zu Portugal.
+Only one region, from Portugal to the Mediterranean.
+= Nur eine Region, von Portugal bis zum Mittelmeer.
+The Canarias are far out in the Atlantic, off Africa. Here they are drawn in the corner.
+= Die Kanaren liegen weit draußen im Atlantik vor Afrika. Hier sind sie in der Ecke eingezeichnet.
+The northwest corner, north of Portugal.
+= Die Ecke im Nordwesten, nördlich von Portugal.
+The green coast around Oviedo and Gijón.
+= Die grüne Küste um Oviedo und Gijón.
+The coast around Santander.
+= Die Küste um Santander.
+Around Bilbao, up to France.
+= Rund um Bilbao, bis nach Frankreich.
+Around Pamplona, in the west of the Pyrenees.
+= Rund um Pamplona, im Westen der Pyrenäen.
+Small, inland on the Ebro. Famous for wine.
+= Klein, im Landesinneren am Ebro. Bekannt für Wein.
+From the Pyrenees to Teruel, around Zaragoza.
+= Von den Pyrenäen bis Teruel, rund um Zaragoza.
+The northeast corner, around Barcelona.
+= Die Ecke im Nordosten, rund um Barcelona.
+The coast around Valencia and Alicante.
+= Die Küste um Valencia und Alicante.
+The dry southeast, between Alicante and Almería.
+= Der trockene Südosten, zwischen Alicante und Almería.
+The largest region, north of Madrid.
+= Die größte Region, nördlich von Madrid.
+The capital and the area around it.
+= Die Hauptstadt und ihre Umgebung.
+The plain south and east of Madrid, the land of Don Quijote.
+= Die Ebene südlich und östlich von Madrid, das Land von Don Quijote.
+At the border with Portugal, around Cáceres and Badajoz.
+= An der Grenze zu Portugal, um Cáceres und Badajoz.
+The whole south, around Sevilla.
+= Der ganze Süden, rund um Sevilla.
+Mallorca, Menorca, Ibiza and Formentera.
+= Mallorca, Menorca, Ibiza und Formentera.
+Seven large volcanic islands off Africa.
+= Sieben große Vulkaninseln vor Afrika.
+Four in Galicia, three in País Vasco. Asturias, Cantabria, Navarra and La Rioja are a region and a province at once.
+= Vier in Galicia, drei im País Vasco. Asturias, Cantabria, Navarra und La Rioja sind Region und Provinz zugleich.
+Three on top of each other: Huesca, Zaragoza, Teruel.
+= Drei übereinander: Huesca, Zaragoza, Teruel.
+Three on the coast, Lleida inland.
+= Drei an der Küste, Lleida im Landesinneren.
+Valencia and Murcia
+= Valencia und Murcia
+Four along the coast, from north to south: Castellón, Valencia, Alicante, Murcia.
+= Vier an der Küste, von Nord nach Süd: Castellón, Valencia, Alicante, Murcia.
+Nine provinces. Valladolid is in the middle, the others form a ring around it.
+= Neun Provinzen. Valladolid liegt in der Mitte, die anderen bilden einen Ring darum.
+Madrid and the southwest
+= Madrid und der Südwesten
+Five provinces of Castilla-La Mancha around Madrid, two of Extremadura at the border.
+= Fünf Provinzen von Castilla-La Mancha um Madrid, zwei von Extremadura an der Grenze.
+Eight provinces. Sevilla, Córdoba and Jaén are along the river Guadalquivir.
+= Acht Provinzen. Sevilla, Córdoba und Jaén liegen am Fluss Guadalquivir.
+Three provinces: one in the Mediterranean, two in the Atlantic.
+= Drei Provinzen: eine im Mittelmeer, zwei im Atlantik.
+The northwest tip, with Santiago de Compostela.
+= Die Spitze im Nordwesten, mit Santiago de Compostela.
+From the north coast deep into the mountains.
+= Von der Nordküste bis tief in die Berge.
+The only one of Galicia without a coast.
+= Die einzige in Galicia ohne Küste.
+The southwest of Galicia, with Vigo.
+= Der Südwesten von Galicia, mit Vigo.
+The long coast with Oviedo and Gijón.
+= Die lange Küste mit Oviedo und Gijón.
+The coast around Santander, between Asturias and Bilbao.
+= Die Küste um Santander, zwischen Asturias und Bilbao.
+The coast around Bilbao.
+= Die Küste um Bilbao.
+The coast next to France, around San Sebastián.
+= Die Küste an der Grenze zu Frankreich, um San Sebastián.
+The one without a coast, around Vitoria-Gasteiz.
+= Die ohne Küste, um Vitoria-Gasteiz.
+The west of the Pyrenees, around Pamplona.
+= Der Westen der Pyrenäen, um Pamplona.
+Small, on the Ebro south of Navarra.
+= Klein, am Ebro südlich von Navarra.
+The north, in the Pyrenees.
+= Der Norden, in den Pyrenäen.
+The middle, on the Ebro.
+= Die Mitte, am Ebro.
+The south. Mountains and hardly any people.
+= Der Süden. Berge und kaum Menschen.
+Inland, from the plain to the high Pyrenees.
+= Im Landesinneren, von der Ebene bis in die hohen Pyrenäen.
+The corner next to France, with the Costa Brava.
+= Die Ecke an der Grenze zu Frankreich, mit der Costa Brava.
+The coast in the middle.
+= Die Küste in der Mitte.
+The south, with the delta of the Ebro.
+= Der Süden, mit dem Delta des Ebro.
+The north of the region.
+= Der Norden der Region.
+The middle.
+= Die Mitte.
+The south, with Benidorm and Elche.
+= Der Süden, mit Benidorm und Elche.
+South of Alicante, with Cartagena.
+= Südlich von Alicante, mit Cartagena.
+The northwest, next to Galicia and Asturias.
+= Der Nordwesten, neben Galicia und Asturias.
+Narrow, from the mountains of Cantabria to Valladolid.
+= Schmal, von den Bergen in Cantabria bis Valladolid.
+The northeast, next to La Rioja.
+= Der Nordosten, neben La Rioja.
+The east, next to Aragón. Hardly any people.
+= Der Osten, neben Aragón. Kaum Menschen.
+The west, at the northeast corner of Portugal.
+= Der Westen, an der Nordostecke von Portugal.
+North of Madrid, with a Roman aqueduct.
+= Nördlich von Madrid, mit einem römischen Aquädukt.
+West of Madrid, with the famous city walls.
+= Westlich von Madrid, mit der berühmten Stadtmauer.
+The southwest, next to Portugal.
+= Der Südwesten, neben Portugal.
+The triangle around the capital.
+= Das Dreieck um die Hauptstadt.
+Northeast of Madrid.
+= Nordöstlich von Madrid.
+East of Madrid, up to Valencia and Teruel.
+= Östlich von Madrid, bis Valencia und Teruel.
+South and west of Madrid.
+= Südlich und westlich von Madrid.
+The southwest of La Mancha, with the windmills.
+= Der Südwesten von La Mancha, mit den Windmühlen.
+The southeast, next to Murcia and Alicante.
+= Der Südosten, neben Murcia und Alicante.
+The north of Extremadura.
+= Der Norden von Extremadura.
+The south of Extremadura. The largest province of Spain.
+= Der Süden von Extremadura. Die größte Provinz Spaniens.
+The west, next to Portugal.
+= Der Westen, neben Portugal.
+In the west, along the lower Guadalquivir.
+= Im Westen, am unteren Guadalquivir.
+North of Málaga, between Sevilla and Jaén.
+= Nördlich von Málaga, zwischen Sevilla und Jaén.
+The north, full of olive trees.
+= Der Norden, voller Olivenbäume.
+The southern tip, with Gibraltar next to it.
+= Die Südspitze, mit Gibraltar daneben.
+The coast in the middle, with Marbella.
+= Die Küste in der Mitte, mit Marbella.
+The mountains of the Sierra Nevada, down to the sea.
+= Die Berge der Sierra Nevada, bis hinunter ans Meer.
+The dry east, with greenhouses on the coast.
+= Der trockene Osten, mit Gewächshäusern an der Küste.
+The eastern islands: Gran Canaria, Fuerteventura and Lanzarote.
+= Die östlichen Inseln: Gran Canaria, Fuerteventura und Lanzarote.
+The western islands: Tenerife, La Palma, La Gomera and El Hierro.
+= Die westlichen Inseln: Tenerife, La Palma, La Gomera und El Hierro.
+Regions and provinces
+= Regionen und Provinzen
+Spain has 17 regions, the "comunidades autónomas". They are made of 50 provinces. Seven regions have only one province: Asturias, Cantabria, Navarra, La Rioja, Madrid, Murcia and the Illes Balears.
+= Spanien hat 17 Regionen, die „comunidades autónomas“. Sie bestehen aus 50 Provinzen. Sieben Regionen haben nur eine Provinz: Asturias, Cantabria, Navarra, La Rioja, Madrid, Murcia und die Illes Balears.
+Most provinces have the name of their capital. So a city on a sign often gives the province as well.
+= Die meisten Provinzen heißen wie ihre Hauptstadt. Eine Stadt auf einem Schild verrät also oft auch die Provinz.
+The letters of the road numbers come from regions and provinces. They have a quiz of their own:
+= Die Buchstaben der Straßennummern kommen von Regionen und Provinzen. Dafür gibt es ein eigenes Quiz:
+Road letters of Spain
+= Straßenbuchstaben in Spanien
+Plonk It guide: Spain
+= Plonk It: Spanien
+(Instituto Nacional de Estadística, 2018), simplified. Towns:
+= (Instituto Nacional de Estadística, 2018), vereinfacht. Orte:
+. The cities of Ceuta and Melilla in Africa belong to no province and are not on the map.
+= . Die Städte Ceuta und Melilla in Afrika gehören zu keiner Provinz und sind nicht auf der Karte.
+South and islands
+= Süden und Inseln
+you know every region of Spain
+= du kennst alle Regionen Spaniens
+the provinces are next
+= als Nächstes kommen die Provinzen
+Provinces of the north
+= Provinzen im Norden
+Aragón and Catalunya
+= Aragón und Catalunya
+Landline numbers have nine digits and start with 9. The second digit already gives the part of the country. Numbers with 6 or 7 are cell phones and do not help.
+= Festnetznummern haben neun Ziffern und beginnen mit 9. Schon die zweite Ziffer verrät den Landesteil. Nummern mit 6 oder 7 sind Handys und helfen nicht.
+West of Madrid, Extremadura and the Canarias
+= Westlich von Madrid, Extremadura und die Kanaren
+País Vasco and its neighbors, and Guadalajara
+= País Vasco und seine Nachbarn, dazu Guadalajara
+Valencia, Murcia, Albacete and Cuenca
+= Valencia, Murcia, Albacete und Cuenca
+Aragón, Catalunya and Balears, also Soria and Palencia
+= Aragón, Catalunya und Balears, auch Soria und Palencia
+Galicia, Asturias, León, Zamora and Valladolid
+= Galicia, Asturias, León, Zamora und Valladolid
+
+# road-letters-spain
+Regions
+= Regionen
+region
+= Region
+Learnable Road Letters Spain
+= Straßenbuchstaben von Spanien lernen
+Learn what the letters and colors of Spanish road signs tell you: region, province or city, with a click quiz for GeoGuessr.
+= Lerne, was Buchstaben und Farben auf spanischen Straßenschildern verraten: Region, Provinz oder Stadt, mit einem Klick-Quiz für GeoGuessr.
+e.g. CL, Teruel or A-92
+= z. B. CL, Teruel oder A-92
+road sign
+= Straßenschild
+road signs
+= Straßenschilder
+Six regions, each with letters of its own.
+= Sechs Regionen, jede mit eigenen Buchstaben.
+CL and CM are the two Castillas, M alone is Madrid.
+= CL und CM sind die beiden Kastilien, M allein ist Madrid.
+Catalunya, Comunitat Valenciana and Región de Murcia.
+= Catalunya, Comunitat Valenciana und Región de Murcia.
+The letter A
+= Der Buchstabe A
+Blue is a national motorway. Orange and green belong to a region: look at the digits.
+= Blau ist eine nationale Autobahn. Orange und Grün gehören zu einer Region: Achte auf die Ziffern.
+Balearic Islands
+= Balearen
+Ma, Me and EI. The second letter is small on Mallorca and Menorca.
+= Ma, Me und EI. Der zweite Buchstabe ist auf Mallorca und Menorca klein.
+Canary Islands
+= Kanaren
+Every island has two letters of its own.
+= Jede Insel hat zwei eigene Buchstaben.
+National
+=
+Motorways from Madrid
+= Autobahnen ab Madrid
+A-1 to A-6, clockwise. A-1 goes north, A-6 to the northwest.
+= A-1 bis A-6, im Uhrzeigersinn. Die A-1 führt nach Norden, die A-6 nach Nordwesten.
+Other motorways
+= Andere Autobahnen
+A and AP on blue. AP was built as a toll road.
+= A und AP auf Blau. AP wurde als Mautstraße gebaut.
+Red N roads
+= Rote N-Straßen
+N on red. The first digit is the direction from Madrid, clockwise like the motorways.
+= N auf Rot. Die erste Ziffer ist die Richtung von Madrid aus, im Uhrzeigersinn wie bei den Autobahnen.
+AC, LU, OU and PO. DP and EP are roads of one province only.
+= AC, LU, OU und PO. DP und EP gibt es nur in je einer Provinz.
+2xxx is green and 3xxx yellow in all three provinces.
+= 2xxx ist grün und 3xxx gelb, in allen drei Provinzen.
+B, GI, L and T. A P or V behind it means a smaller road.
+= B, GI, L und T. Ein P oder V dahinter heißt: kleinere Straße.
+Green with three digits, the letters are the province.
+= Grün mit drei Ziffern, die Buchstaben sind die Provinz.
+HU, TE and Z. A V means a small local road.
+= HU, TE und Z. Ein V steht für eine kleine Ortsstraße.
+Castilla-La Mancha and Extremadura
+= Castilla-La Mancha und Extremadura
+Yellow, the letters are the province.
+= Gelb, die Buchstaben sind die Provinz.
+Andalucía: letters
+= Andalucía: Buchstaben
+Yellow with four digits, the letters are the province.
+= Gelb mit vier Ziffern, die Buchstaben sind die Provinz.
+Andalucía: A and four digits
+= Andalucía: A und vier Ziffern
+The first digit is the province, in the order of the alphabet.
+= Die erste Ziffer ist die Provinz, in der Reihenfolge des Alphabets.
+Valencia: CV and three digits
+= Valencia: CV und drei Ziffern
+1 and 2 in the north, 3 to 6 in the middle, 7 to 9 in the south.
+= 1 und 2 im Norden, 3 bis 6 in der Mitte, 7 bis 9 im Süden.
+Cities
+= Städte
+city road
+= Stadtstraße
+city roads
+= Stadtstraßen
+Cities in the north
+= Städte im Norden
+FE, SC, VG, AI and GJ are cities that are no capital of a province.
+= FE, SC, VG, AI und GJ sind Städte, die keine Provinzhauptstadt sind.
+Cities in the middle
+= Städte in der Mitte
+PT is Puertollano, all others are capitals of a province.
+= PT ist Puertollano, alle anderen sind Provinzhauptstädte.
+Cities in the east
+= Städte im Osten
+LL is Lleida, EL is Elche and CT is Cartagena.
+= LL ist Lleida, EL ist Elche und CT ist Cartagena.
+Cities in Andalucía
+= Städte in Andalucía
+H is Huelva and J is Jaén, with one letter only.
+= H ist Huelva und J ist Jaén, mit nur einem Buchstaben.
+How to read a Spanish road sign
+= So liest du ein spanisches Straßenschild
+color
+= Farbe
+, the
+= , die
+letters
+= Buchstaben
+and the
+= und die
+number of digits
+= Zahl der Ziffern
+National roads: found all over the country.
+= Nationalstraßen: gibt es im ganzen Land.
+CL-601
+=
+Orange or green: mostly a region.
+= Orange oder Grün: meist eine Region.
+Yellow: mostly a province.
+= Gelb: meist eine Provinz.
+Blue, two digits and letters: a city.
+= Blau, zwei Ziffern und Buchstaben: eine Stadt.
+A European number. It does not help.
+= Eine Europastraße. Sie hilft nicht.
+Start with the regions. They are easy to learn, and you see them all the time.
+= Beginne mit den Regionen. Sie sind leicht zu lernen, und du siehst sie ständig.
+Since July 2025, new signs are brown where they used to be green.
+= Seit Juli 2025 sind neue Schilder braun, wo sie früher grün waren.
+Street View photos of signs and kilometer markers.
+= Street-View-Bilder von Schildern und Kilometersteinen.
+Numbers of the roads: &copy;
+= Nummern der Straßen: &copy;
+(ODbL). The signs are drawings with numbers of real roads. A single road can have another color than here. For Menorca, Ibiza and Formentera we could not confirm the colors, so those signs are white. The source is linked below every sign. Borders:
+= (ODbL). Die Schilder sind gezeichnet, die Nummern gehören zu echten Straßen. Einzelne Straßen können eine andere Farbe haben als hier. Für Menorca, Ibiza und Formentera konnten wir die Farben nicht bestätigen, darum sind diese Schilder weiß. Die Quelle steht unter jedem Schild. Grenzen:
+. Not in the quiz: ML on Melilla, and the letters of single towns in Asturias.
+= . Nicht im Quiz: ML in Melilla und die Buchstaben einzelner Orte in Asturias.
+Regions of the north
+= Regionen im Norden
+Point at a sign to see where it is found.
+= Zeige auf ein Schild, um zu sehen, wo es vorkommt.
+Regions in the middle
+= Regionen in der Mitte
+Regions in the east
+= Regionen im Osten
+On blue, A is a national motorway. On orange or green it is one of these.
+= Auf Blau ist A eine nationale Autobahn. Auf Orange oder Grün ist es eine von diesen.
+you know the letters of every region
+= du kennst die Buchstaben aller Regionen
+the islands are next
+= als Nächstes kommen die Inseln
+Six motorways start in Madrid. The numbers run clockwise.
+= Sechs Autobahnen beginnen in Madrid. Die Nummern laufen im Uhrzeigersinn.
+Motorways in the north and west
+= Autobahnen im Norden und Westen
+Motorways in the east and south
+= Autobahnen im Osten und Süden
+N roads along the coast and the border
+= N-Straßen an der Küste und der Grenze
+N roads inland
+= N-Straßen im Landesinneren
+Valencia: count from north to south
+= Valencia: von Nord nach Süd zählen
+Castilla y León: north and east
+= Castilla y León: Norden und Osten
+Castilla y León: west and south
+= Castilla y León: Westen und Süden
+The provinces in the order of the alphabet have the digits 1 to 8.
+= Die Provinzen haben in der Reihenfolge des Alphabets die Ziffern 1 bis 8.
+Cities in Galicia and Asturias
+= Städte in Galicia und Asturias
+cities
+= Städte
+Letters and two digits: a road in or around a city.
+= Buchstaben und zwei Ziffern: eine Straße in einer Stadt oder um sie herum.
+Other cities in the north
+= Andere Städte im Norden
+Cities in Castilla y León
+= Städte in Castilla y León
+Start with the regions: \"Quiz me\" lets you choose them.
+= Beginne mit den Regionen: Unter „Quiz starten“ kannst du sie auswählen.
+Then take the provinces, one region at a time.
+= Nimm danach die Provinzen, eine Region nach der anderen.
+
 # phone-codes-south-africa
 Learnable Phone Codes South Africa
 = Lernkarte: Vorwahlen in Südafrika

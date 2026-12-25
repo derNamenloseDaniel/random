@@ -87,6 +87,7 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 ## Sources
 
 - World: outlines from Natural Earth, capitals from Wikidata, flags from flagcdn.com (public domain). Borders as the United Nations see them; 193 members, Kosovo, Palestine, Taiwan and the Vatican.
+- Spain: `learn/tools/spain.py` makes both maps. Provinces: Instituto Nacional de Estadística (2018), the Canaries as an inset. Road signs are drawn from the field `sign: [[color, text], ...]` (colors o g y b r w t v d), with numbers of real roads from OpenStreetMap; what the letters mean: Wikipedia and OpenStreetMap, linked on every sign. Phone codes: Wikipedia. The page copies the provinces for the layers `n` and `c` from `p` to save space.
 - Philippines: provinces from geoBoundaries (NAMRIA, PSA, OCHA), brought up to date in `learn/tools/philippines_regions.py` (Maguindanao split in 2022, Negros Island Region 2024, Sulu in Region IX since 2025). Phone codes: Wikipedia. Roads: OpenStreetMap.
 - Indonesia: provinces and kabupaten from OpenStreetMap. Regional clues of Indonesia and India: guides of the GeoGuessr community, checked against photos on Wikimedia Commons and KartaView; every photo names its author and license.
 - Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.

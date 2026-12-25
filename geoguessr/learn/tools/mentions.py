@@ -24,7 +24,7 @@ PAGES = {  # projection, countries for the towns, page with the outlines of the 
     "world": ((-168.6, 83.7, 2600 / 360), "", None),
     "switzerland-cantons": ((5.95, 47.81, 172), "CH", None), "germany-districts": ((5.86, 55.06, 62), "DE", "germany-states"), "germany-states": ((5.86, 55.06, 62), "DE", None), "austria-states": ((9.52, 49.03, 100), "AT", None),
     "canada-signs": (CA, "CA", "canada-provinces"), "canada-provinces": (CA, "CA", None), "usa-signs": ((-124.8, 49.5, 15), "US", None), "usa-states": ((-124.8, 49.5, 15), "US", None), "usa-highways": (US, "US", "usa-states"),
-    "south-africa-highways": (ZA, "ZA LS SZ BW NA MZ ZW", None), "south-africa-phone": (ZA, "ZA", None), "norway-highways": ((4.0, 71.4, 46), "NO SE FI RU", None), "russia-phone": ((18.8, 78.2, 11.6), "RU", None), "brazil-phone": (BR, "BR", "brazil-states"), "brazil-states": (BR, "BR", None), "mexico-phone": (MX, "MX", "mexico-states"), "mexico-states": (MX, "MX", None),
+    "south-africa-highways": (ZA, "ZA LS SZ BW NA MZ ZW", None), "south-africa-phone": (ZA, "ZA", None), "norway-highways": ((4.0, 71.4, 46), "NO SE FI RU", None), "russia-phone": ((18.8, 78.2, 11.6), "RU", None), "spain-provinces": ((-9.4, 43.9, 60), "ES PT FR", None), "spain-roads": ((-9.4, 43.9, 60), "ES PT FR", "spain-provinces"), "brazil-phone": (BR, "BR", "brazil-states"), "brazil-states": (BR, "BR", None), "mexico-phone": (MX, "MX", "mexico-states"), "mexico-states": (MX, "MX", None),
     "vietnam-phone-old": (VN, "VN", "vietnam-provinces"), "vietnam-provinces": (VN, "VN", None), "india-languages": ((68, 37.2, 24), "IN", "IN"), "india-poles": ((68, 37.2, 24), "IN", "IN"), "indonesia-poles": ((95, 6, 24), "ID", None), "indonesia-provinces": ((95, 6.1, 40), "ID", None), "indonesia-kabupaten": ((95, 6.1, 40), "ID", "indonesia-provinces"), "indonesia-clues": ((95, 6.1, 40), "ID", None), "india-clues": ((68, 37.2, 24), "IN", "IN"), "philippines-provinces": ((116.7, 21.2, 60), "PH", None), "japan-poles": ((128.4, 45.7, 42), "JP", "JP")}
 
 # ---------------------------------------------------------------- sources
@@ -51,7 +51,7 @@ for l in open(os.path.join(W, "gn_dl/c500/cities500.txt"), encoding="utf-8"):
 SMALL = {} # every place and gate of a country, only for names the list above does not have
 def small(c):
     if c not in SMALL:
-        SMALL[c] = o = collections.defaultdict(list); fn = os.path.join(W, {"ZA": "gn_dl/za/ZA_small.txt", "US": "gn_dl/us/US_small.txt", "NO": "gn_dl/no/NO_small.txt"}.get(c, "-"))
+        SMALL[c] = o = collections.defaultdict(list); fn = os.path.join(W, {"ZA": "gn_dl/za/ZA_small.txt", "US": "gn_dl/us/US_small.txt", "NO": "gn_dl/no/NO_small.txt", "ES": "gn_dl/es/ES_small.txt"}.get(c, "-"))
         for l in open(fn, encoding="utf-8") if os.path.exists(fn) else []:
             f = l.rstrip("\n").split("\t")
             for i, n in enumerate(dict.fromkeys(fold(x) for x in [f[1], f[2], *f[3].split(",")])):
@@ -127,6 +127,12 @@ def russia(): # the names of the regions lead to their codes, the Russian spelli
             elif a == "On signs": h[b] = False
     return {n: v and item(" ".join(v)) for n, v in h.items()}
 HAND["russia-phone"] = {**russia(), **HAND["russia-phone"]}
+_ES = {**{w: False for w in "Spain Point Before European Orange Green Blue Yellow Landline Phone Castillas Provincial Deputación Estrada Diputación Autovía Roman LU-P SO-P HU-V CL-601 AS-228 TE-V-1001 SE-30 GI-627 GI-631 GI-636 GI-638 CG-1.5 RM-F21 CA-223 Ma Me EI So Here Famous Hardly Northeast Street\ View Catalan".replace("\\ ", "~").split()},
+    "Pyrenees": reg("PYRENEES"), "Mediterranean": mar("Mediterranean Sea"), "Mediterranean coast": mar("Mediterranean Sea"), "Atlantic": mar("North Atlantic Ocean"), "Portugal": land("Portugal"), "France": land("France"), "Ebro": riv("Ebro"), "Guadalquivir": riv("Guadalquivir"), "Sierra Nevada": spot(-3.2, 37.07, 40), "Costa Brava": spot(3.1, 41.85, 35), "La Mancha": spot(-3.0, 39.2, 75), "Gibraltar": spot(-5.35, 36.14),
+    "Santiago": spot(-8.54, 42.88), "Álava": item("province/VI"), "Balears": item("province/PM"), "Castillas": item("region/CL region/CM")}
+def _isle(k): return lambda p: p.outline(poly(js("data/spain-roads.js")["layers"]["i"]["items"][k]["d"]))
+HAND["spain-provinces"] = {**_ES, **{n: _isle(k) for n, k in {"Mallorca": "MLL", "Menorca": "MEN", "Ibiza": "IBI", "Formentera": "FOR", "Gran Canaria": "GCA", "Fuerteventura": "FUE", "Lanzarote": "LAN", "Tenerife": "TEN", "La Palma": "LPA", "La Gomera": "GOM", "El Hierro": "HIE"}.items()}, "Vizcaya": item("province/BI"), "Guipúzcoa": item("province/SS"), "Canarias": item("region/CN"), "Seven": False, "Don Quijote": False, "Africa": False}
+HAND["spain-roads"] = {**_ES, "Álava": item("p/VI"), "Balears": item("p/PM"), "Castillas": item("r/CL r/CM"), "Canarias": item("r/CN"), "Canaries": item("r/CN"), "Balearic Islands": item("r/IB"), "Canary Islands": item("r/CN"), "Eivissa": item("i/IBI"), "Palma de Mallorca": spot(2.65, 39.57), "Africa": False}
 HAND["south-africa-phone"] = {**HAND["south-africa-highways"], "Vaal": riv("Vaal"), "Drakensberg": reg("DRAKENSBERG"), "Wild Coast": spot(29.3, -31.8, 75), "Namaqualand": spot(17.9, -29.8, 95), "Goldfields": spot(26.8, -28.0, 35), "Kruger park": spot(31.5, -23.9, 95), "Africa": False, "Sutherland": spot(20.66, -32.39), "Nxuba": spot(25.62, -32.17), "Robert Sobukwe": spot(24.54, -32.25)}
 MISSISSIPPI = ("follows the Mississippi", "along the mississippi", "mouth of the mississippi")
 
@@ -148,6 +154,7 @@ def setup(key):
     p = Page(); (lon0, lat0, s), cc, back = PAGES[key] if key in PAGES else (MORE[key][0], "", None); p.key, p.cc, P = key, cc.split(), q.Proj(lon0, lat0, s); D = p.D = js(f"data/{key}.js"); p.s = s; F = D["fit"]; w, h = F[2] - F[0], F[3] - F[1]; m = .3 * max(w, h)
     p.view = box(F[0] - m * .5, F[1] - m * .5, F[2] + m * .5, F[3] + m * .5); p.fit = F; inset = {}
     if key in ("usa-states", "usa-signs"): from north_america_states import US_PLACE as inset
+    if key.startswith("spain"): _x, _y = P(-18.2, 29.45); inset = {"53": (.92, 556 - _x * .92, 508 - _y * .92)}  # the Canaries, as in spain.py
     p.xy = lambda lo, la: ((lo - lon0) * s, (merc(lat0) - merc(la)) * s)
     def flat(g):
         g = q.project(g if g.is_valid else make_valid(g), P); return g if g.is_valid else make_valid(g)
@@ -209,7 +216,7 @@ def setup(key):
             for real, lon, lat, pop, a1, part, alt in GN[c].get(fold(n), []) + (small(c).get(fold(n), []) if ctx or st else []):
                 if st and a1 != st: continue
                 x, y = p.xy(lon, lat)
-                if a1 in inset and "US" in p.cc: k, dx, dy = inset[a1]; lo = lon - 360 if lon > 0 else lon; x, y = p.xy(lo, lat); x, y = x * k + dx, y * k + dy
+                if a1 in inset and c in ("US", "ES"): k, dx, dy = inset[a1]; lo = lon - 360 if lon > 0 and c == "US" else lon; x, y = p.xy(lo, lat); x, y = x * k + dx, y * k + dy
                 if not (F[0] - 9 < x < F[2] + 9 and F[1] - 9 < y < F[3] + 9): continue
                 g = near(ctx) if ctx else None; d = g.distance(Point(x, y)) / s if g is not None and not g.is_empty else 0 # degrees
                 o.append((round(math.log10(pop + 30) - (1.5 if part else 0) - (.8 if alt else 0) - min(d, 12) * (3 if ctx and "d" else 0), 2), x, y, real, a1, round(d, 2), pop))

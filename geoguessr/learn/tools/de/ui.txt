@@ -1797,3 +1797,27 @@ Like a quiz: the heart is in the result
 = Quiz mit „Gefällt mir“ merken: Das Herz steht im Ergebnis
 Profile: all quizzes you like
 = Profil: alle Quizze, die dir gefallen
+Regions and provinces
+= Regionen und Provinzen
+Spain
+= Spanien
+17 regions, then all 50 provinces.
+= Erst 17 Regionen, dann alle 50 Provinzen.
+Road letters
+= Straßenbuchstaben
+What letters and colors on road signs tell you: region, province or city.
+= Was Buchstaben und Farben auf Straßenschildern verraten: Region, Provinz oder Stadt.
+National
+=
+Cities
+= Städte
+its {0}s
+= seine Schilder
+Spain: 17 regions and 50 provinces, with phone codes
+= Spanien: 17 Regionen und 50 Provinzen, mit Vorwahlen
+Road letters of Spain: from regions to cities, step by step
+= Straßenbuchstaben in Spanien: von Regionen bis Städte, Schritt für Schritt
+Highlight: long lists of codes need less room
+= Highlight: Lange Vorwahl-Listen brauchen weniger Platz
+Russia: nothing jumps after a wrong answer
+= Russland: Nach einer falschen Antwort springt nichts mehr

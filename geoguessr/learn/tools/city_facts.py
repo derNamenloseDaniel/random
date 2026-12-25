@@ -10,12 +10,12 @@ from shapely.strtree import STRtree
 sys.stdout.reconfigure(encoding="utf-8")
 TOWNS, GN, WD, OUT = sys.argv[1:5]
 T = json.load(open(TOWNS, encoding="utf-8")); HERE = os.path.dirname(os.path.abspath(__file__))
-ISO = {"Argentina": "AR", "Brazil": "BR", "Mexico": "MX", "South Africa": "ZA", "Vietnam": "VN", "USA": "US", "Canada": "CA", "Germany": "DE", "Austria": "AT", "Switzerland": "CH", "Indonesia": "ID", "Philippines": "PH", "India": "IN", "Japan": "JP", "Russia": "RU", "Norway": "NO", "World": "*"}
+ISO = {"Argentina": "AR", "Brazil": "BR", "Mexico": "MX", "South Africa": "ZA", "Vietnam": "VN", "USA": "US", "Canada": "CA", "Germany": "DE", "Austria": "AT", "Switzerland": "CH", "Indonesia": "ID", "Philippines": "PH", "India": "IN", "Japan": "JP", "Russia": "RU", "Norway": "NO", "Spain": "ES", "World": "*"}
 fold = lambda s: re.sub(r"[^a-z0-9]", "", "".join(c for c in unicodedata.normalize("NFD", s.lower().replace("đ", "d").replace("ß", "ss").replace("ø", "o")) if not unicodedata.combining(c)))
 short = lambda s: re.sub(r", [a-z]{2}$|^(kota|kabupaten|city of|thanh pho|ciudad de|stadt)\s+|\s+(city|kota)$", "", s.lower())
 
 # our own list of capitals where no map has them: town | English | German
-CAPS = {"AR": """La Plata|Buenos Aires|Buenos Aires
+CAPS = {"ES": "Santa Cruz de Tenerife|Canarias|Canarias", "AR": """La Plata|Buenos Aires|Buenos Aires
 San Fernando del Valle de Catamarca|Catamarca|Catamarca
 Resistencia|Chaco|Chaco
 Rawson|Chubut|Chubut
@@ -50,14 +50,14 @@ Mahikeng|North West|Nordwest
 Mbombela|Mpumalanga|Mpumalanga
 Polokwane|Limpopo|Limpopo"""}
 NATION = {"AR": ("Buenos Aires", "Argentina", "Argentinien"), "BR": ("Brasília", "Brazil", "Brasilien"), "MX": ("Mexico City", "Mexico", "Mexiko"), "VN": ("Hà Nội", "Vietnam", "Vietnam"), "US": ("Washington", "the USA", "USA"), "CA": ("Ottawa", "Canada", "Kanada"),
-          "DE": ("Berlin", "Germany", "Deutschland"), "AT": ("Wien", "Austria", "Österreich"), "CH": ("Bern", "Switzerland", "Schweiz"), "ID": ("Jakarta", "Indonesia", "Indonesien"), "PH": ("Manila", "the Philippines", "Philippinen"), "IN": ("New Delhi", "India", "Indien"), "JP": ("Tokyo", "Japan", "Japan"), "RU": ("Moscow", "Russia", "Russland"), "NO": ("Oslo", "Norway", "Norwegen")}
+          "DE": ("Berlin", "Germany", "Deutschland"), "AT": ("Wien", "Austria", "Österreich"), "CH": ("Bern", "Switzerland", "Schweiz"), "ID": ("Jakarta", "Indonesia", "Indonesien"), "PH": ("Manila", "the Philippines", "Philippinen"), "IN": ("New Delhi", "India", "Indien"), "JP": ("Tokyo", "Japan", "Japan"), "ES": ("Madrid", "Spain", "Spanien"), "RU": ("Moscow", "Russia", "Russland"), "NO": ("Oslo", "Norway", "Norwegen")}
 
 # GeoNames
 gn = collections.defaultdict(list)
 for l in open(GN, encoding="utf-8"):
     f = l.rstrip("\n").split("\t")
     if f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW"): continue
-    gn[f[8]].append((f[1], {fold(short(n)) for n in [f[1], f[2]] + f[3].split(",") if n}, float(f[5]), float(f[4]), int(f[14]), f[0], f[7]))
+    gn[f[8]].append((f[1], {fold(short(n)) for n in [f[1], f[2]] + f[3].split(",") if n}, float(f[5]), float(f[4]), int(f[14]), f[0], f[7], f[11]))
 rows_of = lambda p: [[x.strip('"') for x in l.split("\t")] for l in open(p, encoding="utf-8").read().split("\n")[1:] if l]
 LEN = {"US": (3, 3), "CA": (3, 3), "DE": (2, 5), "AT": (1, 4), "CH": (2, 2), "ID": (2, 3), "PH": (1, 2), "JP": (1, 4), "IN": (2, 4)}
 CC = {"US": "1", "CA": "1", "DE": "49", "AT": "43", "CH": "41", "ID": "62", "PH": "63", "JP": "81", "IN": "91"}
@@ -76,6 +76,7 @@ for cc in ("BR", "MX", "PH", "ID", "US", "CA", "VN"):
     for i, n, xy, v in rows_of(os.path.join(WD, f"p_{cc}.tsv")):
         m = re.search(r"\((-?[\d.]+) (-?[\d.]+)", xy)
         if m: people[cc][fold(short(re.sub(r'"(@\w+)?$', "", n)))].append((float(m[1]), float(m[2]), float(v)))
+ESP = {k: v for k, v in re.findall(r'(\w+)="([\d, ]+)"', re.search(r"PHONE = dict\((.*?)\)", open(os.path.join(HERE, "spain.py"), encoding="utf-8").read(), re.S)[1])}  # Spain: one code for each province
 SURE = {("AR", "Córdoba"): 1505250, ("ZA", "Johannesburg"): 4803262}  # GeoNames counts the whole region (censuses of 2022)
 MORE = {("JP", "Tokyo"): "03"}  # Wikidata has it for its wards only
 
@@ -192,10 +193,12 @@ for g in groups:
         if cc == "*":
             i = [a for a in T["world"]["en"]["caps"] if a[1] == n and math.dist(a[2:4], (x, y)) < 6]; iso = i[0][0].split("/")[1][:2] if i else ""
             l = [q for q in gn.get(iso, []) if key in q[1]] or [q for q in gn.get(iso, []) if q[6] == "PPLC"]; b = max(l, key=lambda q: q[4]) if l else None
-            cd = "+" + min(call[iso], key=len).lstrip("+") if call.get(iso) else ""
+            cd = "+" + ("90" if iso == "TR" else min(sorted(call[iso]), key=len).lstrip("+")) if call.get(iso) else ""  # Wikidata has a wrong second code for Turkey
         else:
             l = [q for q in fit.by.get(key, []) if math.dist(fit(q[2], q[3]), (x, y)) < 9] if fit else [q for q in gn[cc] if key in q[1]]; b = max(l, key=lambda q: q[4]) if l else None
-            if phone:
+            if cc == "ES" and not b and x > 540 and y > 490: l = [q for q in gn[cc] if key in q[1] and q[2] < -12]; b = max(l, key=lambda q: q[4]) if l else None  # the Canaries are drawn as an inset
+            if cc == "ES": cd = ESP.get(b[7], "") if b else ""
+            elif phone:
                 xy = (x, y) if phone in g["pages"] else pf(b[2], b[3]) if b and pf else None; o = T[phone]["en"]["code"]
                 me = [q[0] for q in o["own"] if q[1] == n and phone in g["pages"] and math.dist(q[2:4], (x, y)) < 8] if isinstance(o, dict) else []
                 cd = me[0] if me else own[phone](*xy) if xy else ""

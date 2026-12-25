@@ -18,7 +18,8 @@ const NAMES = {
   "Kruger Park":["Kruger-Park", "Kruger-Parks"], "Kruger park":["Kruger-Park", "Kruger-Parks"], Drakensberg:["Drakensberge", "Drakensbergen"], "Cape provinces":"Kap-Provinzen", "West Coast":["West-Coast-Straße", "Westküste"], "East Coast":"Ostküste", "Blyde River Canyon":"Blyde-River-Schlucht",
   Appalachians:"Appalachen", Rockies:"Rocky Mountains", Cascades:"Kaskadenkette", "New England":["Neuengland", "Neuenglands"], "Delmarva Peninsula":"Delmarva-Halbinsel", California:"Kalifornien", Florida:["Florida", "Floridas"],
   Basels:"Basel", Appenzells:"Appenzell", Vatican:"Vatikan", Bengal:"Bengalen", Bengali:["Bengalisch", "Bengalisches", "bengalische", "bengalischer"], "Lake Toba":["Tobasee", "Tobasees"], Singapore:"Singapur", "Maluku islands":"Molukken", "North and West Sumatra":"Nord- und Westsumatra", "Fuji river":"Fluss Fuji",
-  "Central America":"Mittelamerika", "Congo basin":"Kongobecken", "Baltic states":["baltischen Staaten", "Baltikum"], "East Jerusalem":"Ostjerusalem", Karachi:"Karatschi", "Dar es Salaam":"Daressalam", Benelux:"Benelux-Staaten"
+  "Central America":"Mittelamerika", "Congo basin":"Kongobecken", "Baltic states":["baltischen Staaten", "Baltikum"], "East Jerusalem":"Ostjerusalem", Karachi:"Karatschi", "Dar es Salaam":"Daressalam", Benelux:"Benelux-Staaten",
+  Mediterranean:["Mittelmeer", "Mittelmeers"], "Mediterranean coast":"Mittelmeerküste", Pyrenees:"Pyrenäen", Castillas:"Kastilien", Canarias:["Canarias", "Kanaren"]
 };
 const words = `
 const _de = (() => {
