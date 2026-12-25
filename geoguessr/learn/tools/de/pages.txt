@@ -5048,6 +5048,9 @@ All provinces
 = Alle Provinzen
 all provinces
 = alle Provinzen
+Now all of them.
+= Jetzt alle.
+
 Now all of them, 12 at a time.
 = Jetzt alle, je 12 auf einmal.
 The big islands

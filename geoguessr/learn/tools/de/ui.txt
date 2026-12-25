@@ -1839,3 +1839,5 @@ Teach me: Back during an exercise ends the exercise first
 = Lernmodus: „Zurück“ beendet zuerst die Übung
 Borders between the neighbors on all maps, China and Japan are written in their middle
 = Grenzen zwischen den Nachbarländern auf allen Karten, China und Japan stehen in ihrer Mitte
+Teach me: up to 30 areas are asked in one go
+= Lernmodus: Bis zu 30 Gebiete werden auf einmal abgefragt

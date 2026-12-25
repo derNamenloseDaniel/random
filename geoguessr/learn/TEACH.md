@@ -30,7 +30,7 @@ For every slide: `t` title, `html` text, `layer` (default: the first one), `ch` 
 - `whole:true` in a layer: its areas cover several states. Their outline is bold, the state borders inside are thin and dashed.
 - Every slide with an exercise is a chapter of its own. Its end first names the next chapter, then offers the game, and a break only as the last, quiet choice (`chapterEnd` in `picker.js`). No text tells anybody to stop. During an exercise "Back" only ends the exercise, the slide before comes with the next click. The list at the top shows what is done, the button goes on at the next one.
 - The button remembers the chapter ("Teach me (states)"). `?teach` in the address opens the lesson.
-- More than 16 items are asked in rounds of 12, what was found without a mistake is ticked off (`lesson` in the storage of the page).
+- Up to 30 items are asked in one go. More than 30 are asked in rounds of 12, what was found without a mistake is ticked off (`lesson` in the storage of the page).
 - `regions:{id:{g, n, t}}` and `regionOf(key)` split large groups, see `learnable-districts-germany.html`.
 - No lesson for Austria and the provinces of Canada: with 9 and 13 areas the quiz itself is the shortest way.
 - Test: `node tests/run.js lessons_1 lessons_2 lessons_3`. Argentina and Vietnam (phone codes) have their own lesson in `lesson.js`.
