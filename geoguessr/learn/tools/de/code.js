@@ -19,7 +19,7 @@ const NAMES = {
   Appalachians:"Appalachen", Rockies:"Rocky Mountains", Cascades:"Kaskadenkette", "New England":["Neuengland", "Neuenglands"], "Delmarva Peninsula":"Delmarva-Halbinsel", California:"Kalifornien", Florida:["Florida", "Floridas"],
   Basels:"Basel", Appenzells:"Appenzell", Vatican:"Vatikan", Bengal:"Bengalen", Bengali:["Bengalisch", "Bengalisches", "bengalische", "bengalischer"], "Lake Toba":["Tobasee", "Tobasees"], Singapore:"Singapur", "Maluku islands":"Molukken", "North and West Sumatra":"Nord- und Westsumatra", "Fuji river":"Fluss Fuji",
   "Central America":"Mittelamerika", "Congo basin":"Kongobecken", "Baltic states":["baltischen Staaten", "Baltikum"], "East Jerusalem":"Ostjerusalem", Karachi:"Karatschi", "Dar es Salaam":"Daressalam", Benelux:"Benelux-Staaten",
-  Mediterranean:["Mittelmeer", "Mittelmeers"], "Mediterranean coast":"Mittelmeerküste", Pyrenees:"Pyrenäen", "Lake Titicaca":["Titicacasee", "Titicacasees"], Brazil:"Brasilien", Colombia:"Kolumbien", Bolivia:"Bolivien", Castillas:"Kastilien",
+  Mediterranean:["Mittelmeer", "Mittelmeers"], "Mediterranean coast":"Mittelmeerküste", "Black Sea":["Schwarze Meer", "Schwarzen Meer", "Schwarzes Meer"], "Sea of Marmara":["Marmarameer", "Marmarameers"], "Adriatic coast":"Adriaküste", Adriatic:"Adria", Brittany:"Bretagne", Normandy:"Normandie", Pyrenees:"Pyrenäen", "Lake Titicaca":["Titicacasee", "Titicacasees"], Brazil:"Brasilien", Colombia:"Kolumbien", Bolivia:"Bolivien", Castillas:"Kastilien",
   Urals:"Ural", Volga:"Wolga", Caucasus:"Kaukasus", Arctic:["Arktis", "arktischen"], "Arctic Ocean":["Arktischen Ozean", "Arktischer Ozean"], Mongolia:"Mongolei", Siberia:["Sibirien", "Sibiriens"], "Lake Baikal":["Baikalsee", "Baikalsees"], Izhevsk:"Ischewsk", Yakutia:["Jakutien", "Jakutiens"], Chukotka:"Tschukotka", Kamchatka:"Kamtschatka", Sakhalin:"Sachalin", Khabarovsk:"Chabarowsk", Vladivostok:"Wladiwostok", Kazan:"Kasan", Rostov:"Rostow", Sochi:"Sotschi", Stavropol:"Stawropol", Buryatia:"Burjatien", Tuva:"Tuwa", Nenets:["Nenzen"],
   Scandinavia:"Skandinavien", "Northern Ireland":["Nordirland", "Nordirlands"], Scotland:["Schottland", "Schottlands"], England:"England", Wales:"Wales", "United Kingdom":["Vereinigtes Königreich", "Vereinigte Königreich", "Vereinigten Königreich"], Finland:["Finnland", "Finnlands"], Sweden:["Schweden", "Schwedens"], Russia:["Russland", "Russlands"], "Russian border":"russischen Grenze", "North Cape":["Nordkap", "Nordkaps"], "Atlantic Road":"Atlantikstraße", Canarias:["Canarias", "Kanaren"]
 };
@@ -34,7 +34,12 @@ const _de = (() => {
     also:null, places(P) { const add = o => { for (const [a, bs] of Object.entries(_de.also || {})) for (const b of [].concat(bs)) if (o[a] && !o[b]) o[b] = o[a]; }; add(P.all); for (const k in P.at) add(P.at[k]); return P; }}; // places are found by their German names too
 })();`;
 
-module.exports = { NOUNS, NAMES, words,
+const PLACES = { // towns and regions with a name of their own in German
+  italy:{"Genoa":"Genua", "Milan":"Mailand", "Venice":"Venedig", "Florence":"Florenz", "Rome":"Rom", "Naples":"Neapel", "Trieste":"Triest", "Trento":"Trient", "Bolzano":"Bozen", "Merano":"Meran", "Bressanone":"Brixen", "Mantua":"Mantua", "Padua":"Padua", "Siracusa":"Syrakus", "Taranto":"Tarent", "Sicily":"Sizilien", "Calabria":"Kalabrien", "Sardinia":"Sardinien", "Lombardy":"Lombardei", "Lazio":"Latium", "Liguria":"Ligurien", "Piedmont":"Piemont", "Aosta Valley":"Aostatal", "Tuscany":"Toskana", "Friuli Venezia Giulia":"Friaul-Julisch Venetien", "Veneto":"Venetien", "Trentino-South Tyrol":"Trentino-Südtirol", "Marche":"Marken", "Umbria":"Umbrien", "Apulia":"Apulien", "Campania":"Kampanien", "Abruzzo":"Abruzzen"},
+  france:{"Strasbourg":"Straßburg", "Nice":"Nizza", "Mulhouse":"Mülhausen", "Corsica":"Korsika"},
+  germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
+};
+module.exports = { NOUNS, NAMES, PLACES, words,
   scripts:{
     catalog:[[/topic:"Bundesstaaten"(?=, country:"(?:Deutschland|Österreich)")/g, `topic:"Bundesländer"`], ["2-digit", "2-stellig"], ["3-digit", "3-stellig"]],
     profile:[[`toLocaleDateString("en"`, `toLocaleDateString("de"`]],
@@ -75,6 +80,7 @@ module.exports = { NOUNS, NAMES, words,
     "provinces-vietnam":[[/m\[0\] === "[^"]*"/, 'm[0] === "Now in"'], ['.join(" and ")', '.join(" und ")']] // the names of the rows are ids
   },
   value(v, k, page) {
+    const names = PLACES[/^phone-codes-(\w+)$/.exec(page)?.[1]]; if (names && !/\d/.test(v)) { const l = v.split(", "); if (l.some(n => names[n]) && l.every(n => names[n] || !/ (and|with|up) |^(and|with|up) /.test(n))) return l.map(n => names[n] || n).join(", "); } // lists of towns and regions
     const more = k.startsWith("more:"); if (!more && !/^(from|to|via)$/.test(k)) return;
     let m; if (m = /^(.*) at the start$/.exec(v)) return "beginnt mit " + m[1].replace(/ to /g, " bis ");
     if (more && (/^\d+ to \d+$/.test(v) || k === "more:Also" && / to /.test(v) && !/,.*(road|code)/.test(v) && /^highways/.test(page))) return v.replace(/ to /g, " bis ").replace(/Cape Town/g, "Kapstadt");

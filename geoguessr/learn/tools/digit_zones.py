@@ -18,8 +18,8 @@ from shapely.ops import unary_union
 def ms(*a): subprocess.run([os.environ.get("MAPSHAPER") or "mapshaper", *a], check=True, shell=os.name == "nt")
 
 
-def zones(points, land, step=4, near=14, crumb=.12, smooth=2.2, cell=None):
-    """step = km of the grid, crumb = pieces smaller than this share of the whole digit disappear, smooth = simplification in steps, cell = km of a voting cell"""
+def zones(points, land, step=4, near=14, crumb=.12, smooth=2.2, cell=None, fixed=None):
+    """step = km of the grid, crumb = pieces smaller than this share of the whole digit disappear, smooth = simplification in steps, cell = km of a voting cell, fixed = {digit: geometry} that is known"""
     x0, y0, x1, y1 = land.bounds; K, KY = math.cos(math.radians((y0 + y1) / 2)) * 111.32, 110.9; cell = cell or step * 1.5
     V = collections.defaultdict(collections.Counter)
     for d, lo, la in points: V[round(lo * K / cell), round(la * KY / cell)][d] += 1
@@ -36,17 +36,19 @@ def zones(points, land, step=4, near=14, crumb=.12, smooth=2.2, cell=None):
                 if (m & I).sum() >= max(crumb * whole, 25): keep |= m
         if not (~keep & I).any(): break
         src = np.argwhere(keep); bad = np.argwhere(~keep); f = cKDTree(src).query(bad)[1]; A[tuple(bad.T)] = A[tuple(src[f].T)]
+    for d, g in (fixed or {}).items(): A[shapely.contains_xy(g, xy[:, 0] / K, xy[:, 1] / KY).reshape(X.shape)] = D.index(d)
+    EX, EY = [[round((g[0] + (i - .5) * step) / k, 7) for i in range(len(g) + 2)] for g, k in ((gx, K), (gy, KY))]  # the same numbers for both sides of a line, or the areas do not touch
     feats = []
     for k in range(len(D)):
         runs = []
         for j in range(len(gy)):
             row = np.flatnonzero(np.diff(np.r_[0, A[j] == k, 0].astype(int)))
-            runs += [box((gx[a] - step / 2) / K, (gy[j] - step / 2) / KY, (gx[0] + (b - .5) * step) / K, (gy[j] + step / 2) / KY) for a, b in zip(row[::2], row[1::2])]
+            runs += [box(EX[a], EY[j], EX[b], EY[j + 1]) for a, b in zip(row[::2], row[1::2])]
         if runs: feats.append(dict(type="Feature", properties=dict(k=k), geometry=q.mapping(unary_union(runs))))
     with tempfile.TemporaryDirectory() as t:
         a, b = (os.path.join(t, n).replace("\\", "/") for n in ("a.json", "b.json")); json.dump(dict(type="FeatureCollection", features=feats), open(a, "w"))
         ms(a, "-snap", "interval=0.0001", "-clean", "-simplify", "weighted", f"interval={smooth * step * 1000:.0f}", "keep-shapes", "-clean", "-o", b, "format=geojson", "precision=0.0001"); fs = q.rd(b)["features"]
-    raw = {D[f["properties"]["k"]]: q.shape(f["geometry"]).buffer(0) for f in fs}; Z = {d: q.MultiPolygon([p for p in q._polys(g.intersection(land)) if p.area * K * KY > 3]) for d, g in raw.items()}
+    raw = {D[f["properties"]["k"]]: shapely.make_valid(q.shape(f["geometry"])) for f in fs}; Z = {d: q.MultiPolygon([p for p in q._polys(g.intersection(land)) if p.area * K * KY > 3]) for d, g in raw.items()}
     hit = {}
     P = np.array([(lo, la) for _, lo, la in points]); E = np.array([d for d, _, _ in points])
     for d, g in Z.items(): m = shapely.contains_xy(g, P[:, 0], P[:, 1]); hit[d] = (E[m] == d).mean() if m.any() else 0

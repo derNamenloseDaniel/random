@@ -47,7 +47,7 @@ document.body.innerHTML = `
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").replace(/ı/g, "i").toLowerCase();
 const fam = k => k.slice(0, 2), pre = (c, m) => c.slice(0, m);
 /* town = [name, x, y, weight, main city?, current province?] */
 for (const c in C.weight || {}) D.towns[c][3] = C.weight[c];

@@ -42,7 +42,7 @@ if (C.lesson) (() => {
   }
   const STEPS = S.map((s, n) => mid(s) ? -1 : n).filter(n => n >= 0), doneN = () => STEPS.filter(n => doneOf(S[n])).length, svgList = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 1.500 1.500L7 5M3 12.500 4.500 14 7 11.500M3 19l1.500 1.500L7 18M11 6.500h10M11 13h10M11 19.500h10"/></svg>';
   const sizeOf = s => { const l = layerOf(s), is = D.layers[l.id].items, n = s.keys ? s.keys.length : s.g ? Object.values(is).filter(v => [].concat(s.g).includes(v.g) && !v.skip).length : 0; return n ? `${n} ${l.unit[n > 1 ? 1 : 0]}` : ""; };
-  const partOf = k => now.parts?.find(p => p.keys.includes(k)), titleOf = s => s.t || (s.intro ? C.introTitle : s.g ? (g => { const l = layerOf(s), is = D.layers[l.id].items, k = Object.keys(is).filter(k => is[k].g === g).map(k => codeOf(k, is)); return (l.ask === "number" ? (k.some(c => c.startsWith(g)) ? g : k[0].slice(0, -1)) + "x: " : "") + l.groups[g].n; })([].concat(s.g)[0]) : "");
+  const partOf = k => now.parts?.find(p => p.keys.includes(k)), titleOf = s => s.t || (s.intro ? C.introTitle : s.g ? (g => { const l = layerOf(s), is = D.layers[l.id].items, k = Object.keys(is).filter(k => is[k].g === g).map(k => codeOf(k, is)); return (l.ask === "number" ? (k.some(c => c.startsWith(g)) ? g + "x: " : (p => /[1-9]/.test(p) ? p + "x: " : "")(k.find(c => c.length === k.at(-1).length).slice(0, -1))) : "") + l.groups[g].n; })([].concat(s.g)[0]) : "");
 
   /* ---- the map ---- */
   const none = new Set();

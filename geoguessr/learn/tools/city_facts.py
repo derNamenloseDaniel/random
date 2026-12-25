@@ -10,7 +10,7 @@ from shapely.strtree import STRtree
 sys.stdout.reconfigure(encoding="utf-8")
 TOWNS, GN, WD, OUT = sys.argv[1:5]
 T = json.load(open(TOWNS, encoding="utf-8")); HERE = os.path.dirname(os.path.abspath(__file__))
-ISO = {"Argentina": "AR", "Brazil": "BR", "Mexico": "MX", "South Africa": "ZA", "Vietnam": "VN", "USA": "US", "Canada": "CA", "Germany": "DE", "Austria": "AT", "Switzerland": "CH", "Indonesia": "ID", "Philippines": "PH", "India": "IN", "Japan": "JP", "Russia": "RU", "Norway": "NO", "Spain": "ES", "Peru": "PE", "Ireland": "IE", "United Kingdom": "GB", "Poland": "PL", "Finland": "FI", "Thailand": "TH", "World": "*"}
+ISO = {"Argentina": "AR", "Brazil": "BR", "Mexico": "MX", "South Africa": "ZA", "Vietnam": "VN", "USA": "US", "Canada": "CA", "Germany": "DE", "Austria": "AT", "Switzerland": "CH", "Indonesia": "ID", "Philippines": "PH", "India": "IN", "Japan": "JP", "Russia": "RU", "Norway": "NO", "Spain": "ES", "Peru": "PE", "Ireland": "IE", "United Kingdom": "GB", "Poland": "PL", "Finland": "FI", "Thailand": "TH", "Turkey": "TR", "France": "FR", "Italy": "IT", "World": "*"}
 fold = lambda s: re.sub(r"[^a-z0-9]", "", "".join(c for c in unicodedata.normalize("NFD", s.lower().replace("đ", "d").replace("ß", "ss").replace("ø", "o")) if not unicodedata.combining(c)))
 short = lambda s: re.sub(r", [a-z]{2}$|^(kota|kabupaten|city of|thanh pho|ciudad de|stadt)\s+|\s+(city|kota)$", "", s.lower())
 
@@ -50,7 +50,7 @@ Mahikeng|North West|Nordwest
 Mbombela|Mpumalanga|Mpumalanga
 Polokwane|Limpopo|Limpopo"""}
 NATION = {"PE": ("Lima", "Peru", "Peru"), "AR": ("Buenos Aires", "Argentina", "Argentinien"), "BR": ("Brasília", "Brazil", "Brasilien"), "MX": ("Mexico City", "Mexico", "Mexiko"), "VN": ("Hà Nội", "Vietnam", "Vietnam"), "US": ("Washington", "the USA", "USA"), "CA": ("Ottawa", "Canada", "Kanada"),
-          "DE": ("Berlin", "Germany", "Deutschland"), "AT": ("Wien", "Austria", "Österreich"), "CH": ("Bern", "Switzerland", "Schweiz"), "ID": ("Jakarta", "Indonesia", "Indonesien"), "PH": ("Manila", "the Philippines", "Philippinen"), "IN": ("New Delhi", "India", "Indien"), "JP": ("Tokyo", "Japan", "Japan"), "ES": ("Madrid", "Spain", "Spanien"), "RU": ("Moscow", "Russia", "Russland"), "NO": ("Oslo", "Norway", "Norwegen"), "IE": ("Dublin", "Ireland", "Irland"), "GB": ("London", "the UK", "Vereinigtes Königreich"), "PL": ("Warsaw", "Poland", "Polen"), "FI": ("Helsinki", "Finland", "Finnland"), "TH": ("Bangkok", "Thailand", "Thailand")}
+          "DE": ("Berlin", "Germany", "Deutschland"), "AT": ("Wien", "Austria", "Österreich"), "CH": ("Bern", "Switzerland", "Schweiz"), "ID": ("Jakarta", "Indonesia", "Indonesien"), "PH": ("Manila", "the Philippines", "Philippinen"), "IN": ("New Delhi", "India", "Indien"), "JP": ("Tokyo", "Japan", "Japan"), "ES": ("Madrid", "Spain", "Spanien"), "RU": ("Moscow", "Russia", "Russland"), "NO": ("Oslo", "Norway", "Norwegen"), "IE": ("Dublin", "Ireland", "Irland"), "GB": ("London", "the UK", "Vereinigtes Königreich"), "PL": ("Warsaw", "Poland", "Polen"), "FI": ("Helsinki", "Finland", "Finnland"), "TH": ("Bangkok", "Thailand", "Thailand"), "TR": ("Ankara", "Turkey", "Türkei"), "FR": ("Paris", "France", "Frankreich"), "IT": ("Rome", "Italy", "Italien")}
 
 # GeoNames
 gn = collections.defaultdict(list)
@@ -114,7 +114,7 @@ def area_codes(v):  # -> f(x, y): the code of our own checked phone map at this 
     ids = [k for k in ks if ks[k]]; sh = [shape(ks[k]) for k in ids]; tree = STRtree(sh)
 
     def f(x, y):
-        p = Point(x, y); i = [j for j in tree.query(p) if sh[j].covers(p)]; j = i[0] if i else tree.nearest(p)
+        p = Point(x, y); i = [j for j in tree.query(p) if sh[j].covers(p)]; j = min(i, key=lambda j: sh[j].area) if i else tree.nearest(p)  # the smallest: Berlin lies in a hole of 033
         return ids[j] if sh[j].distance(p) < 6 else ""
     return f
 

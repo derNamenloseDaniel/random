@@ -290,6 +290,38 @@ Kanchanaburi | the bridge over the River Kwai | die Brücke am Kwai | Kanchanabu
 Nakhon Pathom | the very tall orange stupa Phra Pathommachedi | die sehr hohe orange Stupa Phra Pathommachedi | Phra Pathommachedi | stupa;Nakhon Pathom
 Phuket | an island with long beaches | eine Insel mit langen Stränden | Phuket province | island;beach
 
+## Turkey
+Istanbul | mosques with tall minarets above the Bosporus | Moscheen mit hohen Minaretten über dem Bosporus | Istanbul | Bosporus;mosque
+Ankara | Atatürk's Mausoleum on a hill | das Mausoleum von Atatürk auf einem Hügel | Anıtkabir | Ankara;hill
+İzmir | the clock tower on Konak Square | der Uhrturm am Konak-Platz | İzmir Clock Tower | Konak
+Bursa | the green slopes of Mount Uludağ | die grünen Hänge des Uludağ | Bursa | Uludağ
+Antalya | cliffs above the old harbor | Klippen über dem alten Hafen | Antalya | harbor;cliff
+Konya | the turquoise tower of the Mevlana Museum | der türkise Turm des Mevlana-Museums | Mevlana Museum | Konya;turquoise
+Nevşehir | the rock towers of Cappadocia close by | die Felstürme von Kappadokien in der Nähe | Nevşehir | Cappadocia
+Mardin | old stone houses on a hill above the plain | alte Steinhäuser auf einem Hügel über der Ebene | Mardin | hill;stone
+## France
+Paris | the Eiffel Tower | der Eiffelturm | Eiffel Tower | Paris
+Marseille | the church Notre-Dame de la Garde above the old port | die Kirche Notre-Dame de la Garde über dem alten Hafen | Notre-Dame de la Garde | Marseille
+Lyon | the white church on Fourvière hill | die weiße Kirche auf dem Hügel Fourvière | Lyon | Fourvière
+Strasbourg | the cathedral with only one tower | das Münster mit nur einem Turm | Strasbourg Cathedral | Strasbourg
+Toulouse | houses of pink brick | Häuser aus rosa Backstein | Toulouse | brick;pink
+Nice | the long beach promenade | die lange Strandpromenade | Promenade des Anglais | Nice
+Bordeaux | light stone houses along the river | helle Steinhäuser am Fluss | Bordeaux | Garonne
+Reims | the cathedral of the French kings | die Kathedrale der französischen Könige | Reims Cathedral | kings
+Carcassonne | the walled old town with many towers | die ummauerte Altstadt mit vielen Türmen | Carcassonne | walls;citadel
+## Italy
+Rome | the Colosseum | das Kolosseum | Colosseum | Rome
+Milan | the white cathedral with many spires | der weiße Dom mit vielen Türmchen | Milan Cathedral | Milan
+Naples | the volcano Vesuvius across the bay | der Vulkan Vesuv auf der anderen Seite der Bucht | Naples | Vesuvius
+Turin | the pointed tower of the Mole Antonelliana | der spitze Turm der Mole Antonelliana | Mole Antonelliana | Turin
+Venice | canals instead of streets | Kanäle statt Straßen | Venice | canal
+Florence | the red dome of the cathedral | die rote Kuppel des Doms | Florence Cathedral | dome
+Pisa | the Leaning Tower | der Schiefe Turm | Leaning Tower of Pisa | Pisa
+Bologna | two leaning towers and long arcades | zwei schiefe Türme und lange Arkaden | Two Towers, Bologna | Bologna
+Verona | the Roman arena | die römische Arena | Verona Arena | Verona
+Catania | the volcano Etna behind the city | der Vulkan Ätna hinter der Stadt | Catania | Etna
+Genoa | the old lighthouse at the port | der alte Leuchtturm am Hafen | Torre della Lanterna | Genoa
+Matera | houses carved into the rock | in den Fels gehauene Häuser | Matera | Sassi
 ## Spain
 Madrid | four very tall towers north of the center | vier sehr hohe Türme nördlich des Zentrums | Cuatro Torres Business Area | four;tall
 Barcelona | the towers of the Sagrada Família | die Türme der Sagrada Família | Sagrada Família | tower

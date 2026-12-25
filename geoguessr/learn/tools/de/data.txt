@@ -2,6 +2,20 @@
 # "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages
 
 ## *
+Region
+= Region
+Regions
+= Regionen
+Codes
+= Vorwahlen
+Main city
+= Größte Stadt
+Myanmar
+= Myanmar
+Vietnam
+= Vietnam
+Iran
+= Iran
 
 # rows of the side panel
 French
@@ -3446,3 +3460,72 @@ Malaysia
 = Malaysia
 Vietnam
 = Vietnam
+## phone-codes-turkey
+The west
+= Der Westen
+The middle
+= Die Mitte
+The east
+= Der Osten
+Istanbul, European side
+= Istanbul, europäische Seite
+Istanbul, Asian side
+= Istanbul, asiatische Seite
+## phone-codes-thailand
+The northeast
+= Der Nordosten
+The north
+= Der Norden
+The south
+= Der Süden
+Bangkok and around it
+= Bangkok und Umgebung
+The middle and the east coast
+= Die Mitte und die Ostküste
+## phone-codes-germany
+The east
+= Der Osten
+The north
+= Der Norden
+The west: Rhine and Ruhr
+= Der Westen: Rhein und Ruhr
+Hannover and around it
+= Hannover und Umgebung
+Frankfurt to Saarland
+= Frankfurt bis Saarland
+The southwest: Stuttgart
+= Der Südwesten: Stuttgart
+The south: München
+= Der Süden: München
+The north of Bavaria
+= Der Norden von Bayern
+## phone-codes-france
+Paris and around it
+= Paris und Umgebung
+The northwest
+= Der Nordwesten
+The northeast
+= Der Nordosten
+The southeast, with Corsica
+= Der Südosten, mit Korsika
+The southwest
+= Der Südwesten
+## phone-codes-italy
+The northwest
+= Der Nordwesten
+The northeast
+= Der Nordosten
+Milan
+= Mailand
+Rome
+= Rom
+Around Milan, up to Novara and Mantua
+= Rund um Mailand, bis Novara und Mantua
+Bologna, Florence and around them
+= Bologna, Florenz und Umgebung
+The middle and Sardinia
+= Die Mitte und Sardinien
+From Pescara to Naples and Bari
+= Von Pescara bis Neapel und Bari
+Sicily, Calabria, Taranto
+= Sizilien, Kalabrien, Tarent

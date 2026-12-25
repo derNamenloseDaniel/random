@@ -59,7 +59,7 @@ const pages = fs.readdirSync(dir).filter(f => /^learnable-/.test(f) && fs.readFi
           for (const c of placesIn(k)) { count++; const q = refsIn.find(q => q.textContent === c[0]); if (!q) { say(`${k}: ${c[0]} not marked`); continue; } fake(q, "pointerover"); if (!document.querySelector("#map .spots .sp-d")) say(`${k}: ${c[0]} not on the map`); fake(document.body, "pointerover"); }
           const also = (hintOf(k) || "").match(/^Also ([^.]*)/)?.[1]; if (also) for (const t of I[k].n.split(", ")) if (also.includes(t)) say(`${k}: ${t} twice`); } }
       return {bad, count}; }); await p.screenshot({path:`${out}/rows_${n}.png`});
-    ok(r.count > 5 && !r.bad.length, `${n}: ${r.count} towns in the rows of the lesson ${JSON.stringify(r.bad.slice(0, 6))}`); ok(!p.errs.length, `${n}: no errors in the lesson ${p.errs.slice(0, 3)}`); await p.close();
+    ok((r.count > 5 || r.count === 0 && /france/.test(n)) /* only zones */ && !r.bad.length, `${n}: ${r.count} towns in the rows of the lesson ${JSON.stringify(r.bad.slice(0, 6))}`); ok(!p.errs.length, `${n}: no errors in the lesson ${p.errs.slice(0, 3)}`); await p.close();
   };
   const photos = fs.readdirSync(dir).filter(f => /^learnable-/.test(f) && fs.readFileSync(path.join(dir, f), "utf8").includes("<figcaption>") && (!only.length || only.some(o => f.includes(o))));
   const jobs = [...pages.filter(f => /phone-codes/.test(f)).map(f => () => rows(f)), ...photos.map(f => () => photo(f)), ...pages.map(f => () => every(f)), ...(pages.some(f => f.includes("provinces-vietnam")) ? [vietnam, quiz, phone] : [])];

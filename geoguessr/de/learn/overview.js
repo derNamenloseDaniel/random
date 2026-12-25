@@ -3,7 +3,7 @@
 "use strict";
 const CAT = window.LEARN_CATALOG, $ = s => document.querySelector(s), DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").replace(/ı/g, "i").toLowerCase();
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const day = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const index = m => (window.LEARN_INDEX || {})[m.key];
@@ -146,5 +146,5 @@ function setView(v, kept) {
 $("#views").onclick = e => { const b = e.target.closest("button"); if (b) { setView(b.dataset.v, true); scrollTo(0, 0); } };
 function render() { Profile.draw(); Atlas.draw(); sections(); }
 addEventListener("synced", () => { if (document.body.classList.contains("ready") || $("#cats")?.children.length) render(); }); Sync.on(() => Profile.draw()); // progress came from another device
-Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["britain-roads","finland-roads","india-clues","india-languages","indonesia-clues","indonesia-poles","ireland-roads","japan-poles","poland-roads","russia-phone","south-africa-phone","spain-roads","thailand-roads","world-bollards","world-lines","world-plates","world-writing","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
+Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["britain-roads","finland-roads","france-phone","germany-phone","india-clues","india-languages","indonesia-clues","indonesia-poles","ireland-roads","italy-phone","japan-poles","poland-roads","russia-phone","south-africa-phone","spain-roads","thailand-phone","thailand-roads","turkey-phone","world-bollards","world-lines","world-plates","world-writing","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
 addEventListener("pageshow", e => e.persisted && render()); addEventListener("storage", render);

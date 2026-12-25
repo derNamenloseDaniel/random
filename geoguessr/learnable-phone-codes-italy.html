@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Phone Codes Italy</title>
+<meta name="description" content="Learn which part of Italy a phone number is from. Map, lesson and quiz for GeoGuessr.">
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-italy.html">
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=25"></script>
+<script src="learn/city-tips.js?v=1" data-cities="phone-codes-italy.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=42">
+<link rel="stylesheet" href="learn/picker.css?v=29"><link rel="stylesheet" href="learn/history.css?v=3"><link rel="stylesheet" href="learn/teach.css?v=11">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=23"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/data/italy-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"italy-phone", id:"itcodes", country:"Italy", title:"Learnable Phone Codes Italy", placeholder:"e.g. 055 123456 or Bari", search:"italy phone",
+  layers:[{
+    id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr",
+    groups:{
+      1:{n:"The northwest", h:350, s:66},
+      2:{n:"Milan", h:140, s:46},
+      3:{n:"Around Milan, up to Novara and Mantua", h:46, s:84},
+      4:{n:"The northeast", h:214, s:72},
+      5:{n:"Bologna, Florence and around them", h:24, s:82},
+      6:{n:"Rome", h:276, s:50},
+      7:{n:"The middle and Sardinia", h:184, s:56},
+      8:{n:"From Pescara to Naples and Bari", h:322, s:58},
+      9:{n:"Sicily, Calabria, Taranto", h:92, s:50}
+    }
+  }, {
+    id:"2", label:"2 digits", shade:"digit", unit:["area", "areas"], ask:"number", show:"abbr",
+    groups:{
+      1:{n:"The northwest", h:350, s:66, k:"010 is Genoa, 011 Turin. 018 and 019 are the coast on both sides of Genoa."},
+      3:{n:"Milan and around it", h:46, s:84, k:"02 is Milan. 030 is Brescia, 035 Bergamo, 031 Como. 037 and 038 are the south."},
+      4:{n:"The northeast", h:214, s:72, k:"041 is Venice, 045 Verona, 040 Trieste. 046 and 047 are Trento and Bolzano."},
+      5:{n:"Bologna, Florence and around them", h:24, s:82, k:"051 is Bologna, 055 Florence, 050 Pisa. 052 to 054 and 059 are Emilia-Romagna, 056 to 058 Tuscany."},
+      7:{n:"Rome, the middle, Sardinia", h:184, s:56, k:"06 is Rome, 075 Perugia. 071 to 073 are the Adriatic coast. 070, 078 and 079 are Sardinia."},
+      8:{n:"From Pescara to Naples and Bari", h:322, s:58, k:"081 is Naples, 080 Bari. 085 to 087 are the north, 083 is the heel."},
+      9:{n:"Sicily, Calabria, Taranto", h:92, s:50, k:"090 to 095 are Sicily, 096 and 098 Calabria. 099 is Taranto."}
+    }, hints:{2:"Complete with 1 digit. Everything after it is the number.", 6:"Complete with 1 digit. Everything after it is the number.", 18:"The coast on both sides, but not Genoa and Savona.", 78:"Most of Sardinia, but not Cagliari and Sassari.", 92:"Two parts: the west of Sicily, and around Cefalù.", 47:"Signs in German and Italian.", 90:"The corner next to the mainland."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>Landline numbers start with 0, also after +39. The area code has 2 to 4 digits: <b>055</b> is Florence, <b>018</b>5 lies east of Genoa.</p>
+    <p>Two are very short: <b>02</b> is Milan, <b>06</b> is Rome.</p>
+    <p>Mobile phones start with 3, without a 0. 800 and 199 say nothing about the place.</p>`,
+  // as on real signs, with real codes. {} = the digits that are asked
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join("");
+    const r = LEARN_DATA.codes[key]?.split(" ") || [""], end = () => { const e = r[rnd(0, r.length - 1)]; return e === "-" ? "" : e; };
+    const e = end(key), c = "0{}" + e, n = (key + e).length, a = d(n < 2 ? 4 : 3), b = d(n < 2 ? 4 : 3), k = d(2);
+    return [`${c} ${a}${b}`, `${c} ${a}${b}`, `${c}.${a}${b}`, `${c}/${a}${b}`, `${c}-${a}${b}`, `Tel. ${c} ${a}${b}`, `Tel. ${c} ${a} ${b}`, `Tel. ${c}.${a}.${b}`, `+39 ${c} ${a}${b}`, `+39 ${c} ${a} ${b}`];
+  },
+  parse(text) { // without +39 and the 0, digits only
+    const d = text.replace(/^\D*(\+|00)\s*39/, "").replace(/\D/g, ""); if (/^(3\d{3}|8\d{4}|199)/.test(d)) return ""; return d.replace(/^0/, "");
+  },
+  links:[["https://www.plonkit.net/italy", "Plonk It guide: Italy", "All other clues for the country."]],
+  about:`The areas are estimated: every place has the first two digits that most towns and villages around it have, from about 15,000 places in <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. Close to a line the real code can differ. Regions and outline: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Neighboring countries, rivers and lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The first digit", ch:"1st digit", keys:["1", "2", "3", "4", "5", "6", "7", "8", "9"], html:`The digit after the 0 gives you the part of the country. The numbers grow from north to south.`, play:["you already know the part of the country from the first digit", "the second digit gets you much closer"]},
+    {layer:"2", t:"The biggest cities", ch:"Big cities", keys:["6", "2", "81", "11", "91", "10", "51", "55", "80"], html:`Rome, Milan, Naples, Turin, Palermo, Genoa, Bologna, Florence and Bari. You will see these most often.`},
+    {layer:"2", g:"1", ch:"01x"},
+    {layer:"2", g:"3", ch:"02, 03x"},
+    {layer:"2", g:"4", ch:"04x"},
+    {layer:"2", g:"5", ch:"05x"},
+    {layer:"2", g:"7", ch:"06, 07x"},
+    {layer:"2", g:"8", ch:"08x"},
+    {layer:"2", g:"9", ch:"09x"},
+    {layer:"2", t:"All areas", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/italy-phone.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=3"></script><script src="learn/picker.js?v=31"></script><script src="learn/sync.js?v=2"></script><script src="learn/history.js?v=12"></script>
+<script src="learn/quiz.js?v=57"></script><script src="learn/places/italy-phone.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=31"></script>
+</body></html>

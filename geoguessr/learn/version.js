@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.33", at:"2026-12-26T00:25+01:00", list:[["new", "Phone codes: Turkey, Thailand, Germany, France and Italy, each with map, Teach me and quiz"], ["fixed", "Bollards, plates and writing: solved countries stay green"], ["fixed", "Numbers are back after hiding the areas on the road map"]]},
     {v:"1.32", at:"2026-12-25T23:47+01:00", list:[["new", "Road numbers: the first digit in 5 countries"], ["fixed", "Road lines quiz: nothing jumps while a picture loads"]]},
     {v:"1.31", at:"2026-12-25T23:21+01:00", list:[["new", "48 bollards of the world, with Teach me"]]},
     {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "33 license plates of the world, with Teach me"], ["new", "31 pairs of a plate and a second clue"], ["better", "Road lines and license plates are now together in one category"]]},

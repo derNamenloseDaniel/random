@@ -1,6 +1,7 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
 ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads,
+turkey-phone, thailand-phone, germany-phone, france-phone, italy-phone,
 indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
@@ -32,6 +33,11 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "poland-roads": (q.Proj(14.0, 54.95, 75), "POL", "PL", 5, .35, 45, (1, 43, 37, 60)),
        "finland-roads": (q.Proj(19.0, 70.15, 32), "FIN", "FI", 5, .35, 45, (-8, 54, 60, 74)),
        "thailand-roads": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
+       "turkey-phone": (q.Proj(25.5, 42.3, 42), "TUR", "TR", 5, .35, 45, (8, 26, 62, 50)),
+       "thailand-phone": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
+       "germany-phone": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .35, 45, (-9, 42, 30, 60)),
+       "france-phone": (q.Proj(-5.3, 51.2, 52), "FRA", "FR", 5, .35, 45, (-20, 36, 24, 56)),
+       "italy-phone": (q.Proj(6.5, 47.2, 50), "ITA", "IT", 5, .35, 45, (-9, 30, 34, 52)),
        "russia-phone": (q.Proj(18.8, 78.2, 11.6), "RUS", "RU", 4.5, .25, 45, (5, 28, 180, 80))}
 P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
 def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]
@@ -71,7 +77,7 @@ def towns(have):
         for n, x, y, w in rows:
             if len(big) < BIG and all(math.hypot(a - x, b - y) > LEAST * 1.6 for _, a, b, _ in big): big.append([n, x, y, round(w)])
         for n, x, y in cap:
-            near = [r for r in rows if math.hypot(r[1] - x, r[2] - y) < 5]; w = max([r[3] for r in near if fold(r[0]) == fold(n)] or [r[3] for r in near[:1]] or [1])
+            near = [r for r in rows if math.hypot(r[1] - x, r[2] - y) < 5 and (fold(r[0]) == fold(n) or fold(r[0]) not in {fold(c[0]) for c in cap})]; w = max([r[3] for r in near if fold(r[0]) == fold(n)] or [r[3] for r in near[:1]] or [1])
             big[:] = [b for b in big if math.hypot(b[1] - x, b[2] - y) > LEAST or b[3] > w * 3 and fold(b[0]) != fold(n)] + [[n, x, y, max(1, round(w))]]
         big.sort(key=lambda r: -r[3])
     seen, keep, names = [(c[1], c[2]) for c in have], [], {(fold(c[0])): (c[1], c[2]) for c in have}

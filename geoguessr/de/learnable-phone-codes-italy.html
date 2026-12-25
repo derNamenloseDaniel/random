@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-phone-codes-italy.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Vorwahlen Italien</title>
+<meta name="description" content="Lern, aus welchem Teil von Italien eine Telefonnummer kommt. Karte, Lernmodus und Quiz für GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-phone-codes-italy.html">
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=2caeb0"></script>
+<script src="learn/city-tips.js?v=4959d8" data-cities="phone-codes-italy.js?v=1"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=42">
+<link rel="stylesheet" href="../learn/picker.css?v=29"><link rel="stylesheet" href="../learn/history.css?v=3"><link rel="stylesheet" href="../learn/teach.css?v=11">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=2d539e"></script><script src="learn/catalog.js?v=dcfecd"></script><script src="learn/related.js?v=d68015"></script>
+<script src="../learn/data/italy-phone.js?v=1"></script><script src="learn/names/italy-phone.js?v=2cc030"></script>
+<script>
+window.LEARN = {
+  key:"italy-phone", id:"itcodes", country:"Italien", title:"Lernkarte: Vorwahlen Italien", placeholder:"z. B. 055 123456 oder Bari", search:"italy phone",
+  layers:[{
+    id:"1", label:"1. Ziffer", unit:["Zone", "Zonen"], ask:"number", show:"abbr",
+    groups:{
+      1:{n:"Der Nordwesten", h:350, s:66},
+      2:{n:"Mailand", h:140, s:46},
+      3:{n:"Rund um Mailand, bis Novara und Mantua", h:46, s:84},
+      4:{n:"Der Nordosten", h:214, s:72},
+      5:{n:"Bologna, Florenz und Umgebung", h:24, s:82},
+      6:{n:"Rom", h:276, s:50},
+      7:{n:"Die Mitte und Sardinien", h:184, s:56},
+      8:{n:"Von Pescara bis Neapel und Bari", h:322, s:58},
+      9:{n:"Sizilien, Kalabrien, Tarent", h:92, s:50}
+    }
+  }, {
+    id:"2", label:"2 Ziffern", shade:"digit", unit:["Gebiet", "Gebiete"], ask:"number", show:"abbr",
+    groups:{
+      1:{n:"Der Nordwesten", h:350, s:66, k:"010 ist Genua, 011 Turin. 018 und 019 sind die Küste auf beiden Seiten von Genua."},
+      3:{n:"Mailand und Umgebung", h:46, s:84, k:"02 ist Mailand. 030 ist Brescia, 035 Bergamo, 031 Como. 037 und 038 sind der Süden."},
+      4:{n:"Der Nordosten", h:214, s:72, k:"041 ist Venedig, 045 Verona, 040 Triest. 046 und 047 sind Trient und Bozen."},
+      5:{n:"Bologna, Florenz und Umgebung", h:24, s:82, k:"051 ist Bologna, 055 Florenz, 050 Pisa. 052 bis 054 und 059 sind die Emilia-Romagna, 056 bis 058 die Toskana."},
+      7:{n:"Rom, die Mitte, Sardinien", h:184, s:56, k:"06 ist Rom, 075 Perugia. 071 bis 073 sind die Adriaküste. 070, 078 und 079 sind Sardinien."},
+      8:{n:"Von Pescara bis Neapel und Bari", h:322, s:58, k:"081 ist Neapel, 080 Bari. 085 bis 087 sind der Norden, 083 ist der Absatz des Stiefels."},
+      9:{n:"Sizilien, Kalabrien, Tarent", h:92, s:50, k:"090 bis 095 sind Sizilien, 096 und 098 Kalabrien. 099 ist Tarent."}
+    }, hints:{2:"Mit 1 Ziffer vollständig. Danach kommt schon die Nummer.", 6:"Mit 1 Ziffer vollständig. Danach kommt schon die Nummer.", 18:"Die Küste auf beiden Seiten, aber nicht Genua und Savona.", 78:"Fast ganz Sardinien, aber nicht Cagliari und Sassari.", 92:"Zwei Teile: der Westen von Sizilien und um Cefalù.", 47:"Schilder auf Deutsch und Italienisch.", 90:"Die Ecke neben dem Festland."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Festnetznummern beginnen mit 0, auch nach +39. Die Vorwahl hat 2 bis 4 Ziffern: <b>055</b> ist Florenz, <b>018</b>5 liegt östlich von Genua.</p>
+    <p>Zwei sind sehr kurz: <b>02</b> ist Mailand, <b>06</b> ist Rom.</p>
+    <p>Handynummern beginnen mit 3, ohne 0. 800 und 199 sagen nichts über den Ort.</p>`,
+  // as on real signs, with real codes. {} = the digits that are asked
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join("");
+    const r = LEARN_DATA.codes[key]?.split(" ") || [""], end = () => { const e = r[rnd(0, r.length - 1)]; return e === "-" ? "" : e; };
+    const e = end(key), c = "0{}" + e, n = (key + e).length, a = d(n < 2 ? 4 : 3), b = d(n < 2 ? 4 : 3), k = d(2);
+    return [`${c} ${a}${b}`, `${c} ${a}${b}`, `${c}.${a}${b}`, `${c}/${a}${b}`, `${c}-${a}${b}`, `Tel. ${c} ${a}${b}`, `Tel. ${c} ${a} ${b}`, `Tel. ${c}.${a}.${b}`, `+39 ${c} ${a}${b}`, `+39 ${c} ${a} ${b}`];
+  },
+  parse(text) { // without +39 and the 0, digits only
+    const d = text.replace(/^\D*(\+|00)\s*39/, "").replace(/\D/g, ""); if (/^(3\d{3}|8\d{4}|199)/.test(d)) return ""; return d.replace(/^0/, "");
+  },
+  links:[["https://www.plonkit.net/italy", "Guide von Plonk It: Italien", "Alle anderen Hinweise zum Land."]],
+  about:`Die Gebiete sind geschätzt: Jede Stelle hat die ersten zwei Ziffern, die die meisten Orte ringsum haben, aus rund 15.000 Orten in <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. Nahe an einer Linie kann die Vorwahl abweichen. Regionen und Umriss: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, vereinfacht. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Straßen: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Nachbarländer, Flüsse und Seen: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Die erste Ziffer", en:"The first digit", ch:"1. Ziffer", keys:["1", "2", "3", "4", "5", "6", "7", "8", "9"], html:`Die Ziffer nach der 0 verrät den Teil des Landes. Die Zahlen steigen von Norden nach Süden.`, play:["den Teil des Landes kennst du schon an der ersten Ziffer", "die zweite Ziffer bringt dich viel näher heran"]},
+    {layer:"2", t:"Die größten Städte", en:"The biggest cities", ch:"Große Städte", keys:["6", "2", "81", "11", "91", "10", "51", "55", "80"], html:`Rom, Mailand, Neapel, Turin, Palermo, Genua, Bologna, Florenz und Bari. Diese siehst du am häufigsten.`},
+    {layer:"2", g:"1", ch:"01x"},
+    {layer:"2", g:"3", ch:"02, 03x"},
+    {layer:"2", g:"4", ch:"04x"},
+    {layer:"2", g:"5", ch:"05x"},
+    {layer:"2", g:"7", ch:"06, 07x"},
+    {layer:"2", g:"8", ch:"08x"},
+    {layer:"2", g:"9", ch:"09x"},
+    {layer:"2", t:"Alle Gebiete", en:"All areas", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/italy-phone.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/round.js?v=e18888"></script><script src="learn/picker.js?v=0207d7"></script><script src="../learn/sync.js?v=2"></script><script src="learn/history.js?v=8b2638"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=a1f594"></script><script src="../learn/places/italy-phone.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=18bd19"></script>
+</body></html>
