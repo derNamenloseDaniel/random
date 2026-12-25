@@ -560,7 +560,7 @@ Part {0} of 2
 Try again
 = Noch mal versuchen
 You missed {0}. Look at {1} on the map, then try again{2} or {3}.
-= Falsch waren {0}. Schau auf der Karte nach und versuch es noch mal{2} oder {3}.
+= Falsch {=o.miss.length === 1 ? "war" : "waren"} {0}. Schau auf der Karte nach und versuch es noch mal{2} oder {3}.
 , go on to mixed
 = , mach gemischt weiter
 Both parts without a mistake. You know this area now!
@@ -752,15 +752,23 @@ Any order now{0}.
 {0}: every piece comes up once.
 = {0}: Jedes Stück kommt einmal dran.
 You missed {0}. Look at {1} on the map, then try again or go on.
-= Falsch waren {0}. Schau auf der Karte nach, dann versuch es noch mal oder mach weiter.
+= Falsch {=m === 1 ? "war" : "waren"} {0}. Schau auf der Karte nach, dann versuch es noch mal oder mach weiter.
 Nicely done, no mistakes! {0}
 = Gut gemacht, keine Fehler! {0}
 Now everything together.
 = Jetzt alles zusammen.
-Next: all
-= Weiter: alle
-Next:
-= Weiter:
+Next: all {0}
+= Weiter: alle {0}
+Next: {0}
+= Weiter: {0}
+Next: mixed
+= Weiter: Gemischt
+{0} again
+= {0} noch mal
+{0} codes
+= {0} Vorwahlen
+, only 3 digits
+= , nur 3 Ziffern
 pick another area
 = wähle ein anderes Gebiet
 Next area: {0}
@@ -1099,8 +1107,8 @@ province border
 = Provinzgrenze
 open country
 = offenes Land
-is {0}{1}
-= ist {0}{1}
+is {0}{1}{2}
+= ist {0}{1}{2}
 3rd digit
 = 3. Ziffer
 all {0}
@@ -1347,3 +1355,19 @@ Difficulty {0} of 10 {1}
 = Schwierigkeit {0} von 10 {1}
 Quiz buttons in lessons: the border shows what is done
 = Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist
+({0} digits)
+= ({0} Ziffern)
+Part {0}
+= Teil {0}
+Confetti for a perfect round
+= Konfetti für eine perfekte Runde
+Mixed is always a new order, never in order by chance
+= Gemischt ist immer eine neue Reihenfolge, nie zufällig der Reihe nach
+After a perfect round in order, one click to mixed
+= Nach einer perfekten Runde der Reihe nach mit einem Klick zu gemischt
+Areas that come up again get a green border once right
+= Gebiete, die noch mal drankommen, haben nach dem ersten Treffer einen grünen Rand
+Argentina: 29 in three groups, with a switch for the lines
+= Argentinien: 29 in drei Gruppen, mit Schalter für die Linien
+Towns with a 3-digit code say so
+= Städte mit nur 3 Ziffern in der Vorwahl sind so gekennzeichnet

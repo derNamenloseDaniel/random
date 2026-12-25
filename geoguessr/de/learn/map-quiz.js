@@ -143,9 +143,10 @@ const paths = k => document.querySelectorAll(`.r[data-k="${k}"]`);
 const cls = (k, c, on = true) => paths(k).forEach(p => p.classList.toggle(c, on));
 const clearCls = (...c) => document.querySelectorAll(".r").forEach(p => p.classList.remove(...c));
 /* ways: how to walk through an area, [["341 342", "text"], ...]. Every line is a row in the panel and drawn on the map */
-const linesOf = f => FAM[f]?.steps || FAM[f]?.plain || !waysOf(f).some(w => w.length > 1) ? [] : waysOf(f); // an area taught in steps has no lines, its codes are too scattered for them. Neither has one where every code stands alone, or where a line would say nothing (plain: two neighbors)
+const quiet = f => !!FAM[f]?.steps; // an area taught in steps is scattered: its lines are off until somebody wants them, the words are always there
+const linesOf = f => FAM[f]?.plain || !waysOf(f).some(w => w.length > 1) ? [] : waysOf(f); // no line where every code stands alone, or where it would say nothing (plain: two neighbors)
 const VIA = wayVia(Object.values(FAM).flatMap(f => f.ways || []), k => D.r3[k].l); // where a line passes and its numbers stand, map units
-const waysOf = f => (FAM[f]?.ways || []).map(w => w[0].split(" ")), wayName = (w, to = "–") => { const c = w[0].split(" "); return c.length > 2 && c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c[0] + to + c.at(-1) : c.join(" "); }, wayRows = f => FAM[f].ways ? `<ul class="ways">${FAM[f].ways.map(w => `<li>${wayNums(w[0].split(" "), tint, (k, a, b = FAM[f].steps || FAM[f].plain ? `style="--c:${tint(k)};--w:transparent"` : a) => `<span class="ref ref-k wn" data-ref="k|${k}" ${b}>${k}</span>`)}<span class="wt">${refs.link(esc(w[1]))}</span></li>`).join("")}</ul>` : `<p>${refs.link(esc(FAM[f].k))}</p>`;
+const waysOf = f => (FAM[f]?.ways || []).map(w => w[0].split(" ")), wayName = (w, to = "–") => { const c = w[0].split(" "); return c.length > 2 && c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c[0] + to + c.at(-1) : c.join(" "); }, wayRows = f => FAM[f].ways ? `<ul class="ways${quiet(f) ? " say" : ""}">${FAM[f].ways.map(w => `<li>${wayNums(w[0].split(" "), tint, (k, a, b = FAM[f].plain ? `style="--c:${tint(k)};--w:transparent"` : a) => `<span class="ref ref-k wn" data-ref="k|${k}" ${b}>${k}</span>`)}<span class="wt">${refs.link(esc(w[1]))}</span></li>`).join("")}</ul>` : `<p>${refs.link(esc(FAM[f].k))}</p>`;
 for (const f in FAM) if (FAM[f].ways) FAM[f].k = FAM[f].ways.map(w => `${wayName(w, " to ")}: ${w[1]}`).join(" ");
 const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.setProperty("--f", p.style.fill = fillOf(p.dataset.k))); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.setProperty("--f", p.style.fill = tint(p.dataset.c))); scale(); };
 const live = () => Q && !Q.over;
@@ -162,7 +163,7 @@ document.addEventListener("toggle", e => { if (!e.target.matches?.(".d4") || ope
 const tipFor = k => C.hints?.[k] || ""; // one hint about this code only
 let openF = store.get("family", true); // the explanation of the whole family in the panel: open until it is closed by hand
 let openP = store.get("pattern", false); // "Show pattern" for the open code: the lines of its family and the words about them
-const withText = f => linesOf(f).length ? openP : openF, pattern = () => openP && mode === 3 && !!pinned && pinned === shown && !live() && !lesson && !guide && !picking() && !isPure();
+const withText = f => quiet(f) || (linesOf(f).length ? openP : openF), pattern = () => openP && mode === 3 && !!pinned && pinned === shown && !live() && !lesson && !guide && !picking() && !isPure();
 const told3 = k => tipFor(k) + (withText(fam(k)) && fam(k) !== k ? " " + (FAM[fam(k)].k || "") : "") + (mode === 3 && FOUR[k] && (far4(k) || open4) ? " " + say4(k) : ""); // all that is written in the panel right now
 const townOf = {}; for (const k in D.r3) for (const c of byKey[3][k]) townOf[D.towns[c].slice(1, 3)] = k; // place -> 3-digit area
 /* 3-digit map, one 2-digit area by itself. near2d: seen from close up, until it is left again. hov2d: pointed at in the list of the side panel */
@@ -173,7 +174,7 @@ const box2d = f => Object.keys(D.r3).filter(k => fam(k) === f).map(core).reduce(
 const leave2d = () => { near2d = hov2d = back2d = null; flat2d(); simpleView(false); hideLines(false); };
 function flat2d() { for (const k in REG[mode]) { cls(k, "flat", mode === 3 && !!near2d && fam(k) !== near2d); cls(k, "away", mode === 3 && !!hov2d && fam(k) !== hov2d); } }
 function closeUp(f, stay) { // f: the area, null: back to where the map was. stay: the map is moved by something else
-  if (f === near2d) return; if (f && !near2d) back2d = {...(goal || V)}; near2d = f; hov2d = null; flat2d(); simpleView(false); hideLines(false);
+  if (f === near2d) return; if (f && !near2d) back2d = {...(goal || V)}; near2d = f; hov2d = null; flat2d(); simpleView(false); hideLines(quiet(f));
   if (!stay) { if (f) fit(box2d(f)); else if (back2d) moveTo(keep(back2d)); } if (!f) back2d = null; if (shown) nearBtn(); else if (!live() && !lesson && !guide) show(null); paint();
 }
 function nearBtn() { const b = $("#near"); if (!b || !shown) return; const f = fam(shown), on = f === near2d; b.textContent = on ? "Zurück zur ganzen Karte" : `${f}x vergrößern`; b.setAttribute("aria-pressed", on); b.onclick = () => { closeUp(on ? null : f); if (narrow()) scrollTo(0, 0); }; } // on a phone the map is above
@@ -305,6 +306,7 @@ function paint() { // everything with a constant on-screen size
     const s = p.s, main = p === panes[0], big = shown && !live() && !guide && !(pure && (src || !pinned)), put = (g, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
     p.gB.textContent = p.gL.textContent = p.gX.textContent = p.gT.textContent = ""; const also = big ? refs.code() || (pinned && hov !== shown && hov) || null : null; /* a second area, pointed at on the map or by its code in the text */ for (const c of also ? ["hl back", "hl"] : []) el("path", {d:REG[mode][also].d, class:c}, p.gB); if (big) for (const c of ["hl back", "hl"]) el("path", {d:REG[mode][shown].d, class:c}, p.gB); for (const c of peek() ? ["hl back", "hl"] : []) el("path", {d:REG[3][peek()].d, class:c}, p.gB); if (hov2d && mode === 3 && !live() && !lesson) for (const c of ["hl back", "hl"]) el("path", {d:D.r2[hov2d].d, class:c}, p.gB); // a strong outline, the other areas keep their colors
     if (main) for (const ks of route) if (ks.length > 1) drawWay(ks, k => REG[mode][k].l, VIA, k => REG[mode][k].d, el, p.gB, waysOf(fam(ks[0])).find(w => w.includes(ks[0]))); // the way through an area, one line after the other
+    for (const k of lesson?.test?.once || []) if (REG[mode][k]) el("path", {d:REG[mode][k].d, class:"once"}, p.gB);
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labeled
     const solved = pure || p === lens ? null : lesson ? lesson.test && lesson.told : live() && Q.told; if (solved && main) { // the town the solution names is always on the map, before everything else
       const [, x, y] = D.towns[solved], t = city(solved); if (p.sees(x, y)) { free(x - 5 / s, y, 10, 10); nameTown(p, s, free, put, x, y, t, "town told", 13, true); drawDot(p.gX, x, y, s, {}, "dot told", t); named.add(t); } }
@@ -457,7 +459,7 @@ const hideTip = () => { if (!$("#tip").hidden) { $("#tip").hidden = true; save("
 if (!load("learn.tip", 0)) { $("#tip").textContent = matchMedia("(hover:hover)").matches ? "Zeig auf ein Gebiet, um seine Städte zu sehen. Ein Klick hält es offen." : "Tipp auf ein Gebiet, um seine Städte zu sehen."; $("#tip").hidden = false; }
 const pct = s => s > .985 ? "" : ` ${Math.round(s * 100)}%`, badge = k => `<span style="background:${tint(k)}">${k}</span>`;
 function show(k) {
-  if (k === shown && k) return; if (shown) cls(shown, "sel", false); if (k && hov2d) { hov2d = null; flat2d(); }
+  if (k === shown && k) return; if (shown) { cls(shown, "sel", false); if (!k && near2d) hideLines(quiet(near2d)); } if (k && hov2d) { hov2d = null; flat2d(); }
   shown = k; if (k) { cls(k, "sel"); if (near2d) { simpleView(false); hideLines(false); } } paint();
   const box = $("#info"); panel();
   if (!k) {
@@ -472,7 +474,7 @@ function show(k) {
     ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
     ${mode === 3 ? tip4(k, tog4([k])) : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">${fam(k)}x üben (${fk.length} Vorwahlen)</button>${mode === 3 ? '<button class="btn" id="near"></button>' : ""}` : ""}
-    ${mode === 3 && linesOf(fam(k)).length ? `<div class="hook" id="fk">${patBtn(openP, true)}${openP ? wayRows(fam(k)) : ""}</div>` : mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>So ist ${fam(k)}x geteilt</summary>${wayRows(fam(k))}</details>` : ""}
+    ${mode === 3 && linesOf(fam(k)).length ? `<div class="hook" id="fk">${patBtn(openP, true)}${openP || quiet(fam(k)) ? wayRows(fam(k)) : ""}</div>` : mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>So ist ${fam(k)}x geteilt</summary>${wayRows(fam(k))}</details>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Wo die Grenzen verlaufen (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }
   $("#x").onclick = () => { pinned = null; src = null; $("#find").value = $("#found").textContent = ""; show(null); };
@@ -578,7 +580,7 @@ function begin(only, row) { // only: just these, row: in order
   picker?.close(true); row = !!row; leave2d();
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = pinned = null; $("#panel").scrollTop = 0;
   const set = setId, keys = only || keysFor(set); if (!keys.length) return; Q = null; show(null);
-  Q = {set:only ? "retry" : set, label:only ? `${keys.length} ${keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}` : set === "all" ? `Alle ${keys.length} Vorwahlen` : `${set === "due" ? "Wiederholen" : setList().find(o => o[0] === set)[1]} (${keys.length})`, row, keys, queue:row ? inOrder(keys) : shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
+  Q = {set:only ? "retry" : set, label:only ? `${keys.length} ${keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}` : set === "all" ? `Alle ${keys.length} Vorwahlen` : `${set === "due" ? "Wiederholen" : setList().find(o => o[0] === set)[1]} (${keys.length})`, row, keys, queue:row ? inOrder(keys) : mixUp(keys, inOrder(keys), mode + set), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
   document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Beenden"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
   $("#hud").innerHTML = `<p id="which">${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
     <div id="num"></div><div class="row"><button class="btn" id="hint" title="H">Tipp</button><button class="btn" id="skip" title="S">Zeigen</button></div><p id="msg" aria-live="polite"></p>`;
@@ -599,7 +601,7 @@ function ask(done) {
   $("#hint").disabled = $("#skip").disabled = false; score(); paint();
 }
 function score() { $("#score").textContent = `${Q.solved.size} / ${Q.keys.length}${Q.streak > 2 ? ` · ${Q.streak} in Folge` : ""}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
-const isTown = c => `ist ${esc(name(c))}${city(c) !== name(c) ? ` (${esc(city(c))})` : ""}`, describe = () => `<b>0${Q.code}</b> ${isTown(Q.code)}`; // the town in brackets is the one on the map
+const LONG = CODES.some(c => c.length > 3), isTown = c => `ist ${esc(name(c))}${city(c) !== name(c) ? ` (${esc(city(c))})` : ""}${LONG && mode === 3 && c.length === 3 ? `<span class="small soft">, nur 3 Ziffern</span>` : ""}`, describe = () => `<b>0${Q.code}</b> ${isTown(Q.code)}`; // the town in brackets is the one on the map
 function hint() {
   if (!live() || Q.reveal || Q.hinted) return; Q.hinted = true; $("#hint").disabled = true;
   if (mode === 3 && !(Q.set in FAM)) { for (const k in D.r3) cls(k, "dim", fam(k) !== fam(Q.key)); $("#msg").innerHTML = `Tipp: Es liegt im Gebiet <b>${fam(Q.key)}</b> . ${esc(FAM[fam(Q.key)].n)}.`; }
@@ -641,7 +643,7 @@ function finish() {
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0);
   $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { src = null; pinned = e.dataset.m; show(pinned); });
   if (miss.length) $("#again").onclick = () => begin(miss, Q.row); if (!fin) $("#next").onclick = () => begin(undefined, Q.row); $("#other").onclick = () => picker.open(); $("#close").onclick = stop;
-  chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; fit();
+  chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; fit(); if (!miss.length && Q.set !== "retry") confetti();
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys), no = new Set(miss), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms)}. Schwierigkeit ${q.hard} von 10 ${HIST.meterText(q.hard)} ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;

@@ -1936,12 +1936,14 @@ Neuquén, Río Negro, Santa Cruz, Tierra del Fuego
 =
 Chubut, La Pampa, Buenos Aires
 =
-Bahía Blanca, then around it, then further west.
-= Bahía Blanca, dann drumherum, dann weiter westlich.
-Neuquén, then General Roca next to it. 298 is also at Tres Arroyos.
-= Neuquén, dann General Roca daneben. 298 liegt auch bei Tres Arroyos.
-Santa Rosa, then along the Andes with Bariloche.
-= Santa Rosa, dann entlang der Anden mit Bariloche.
+From Bahía Blanca to the west: around it, further west, then along the Andes with Bariloche.
+= Von Bahía Blanca nach Westen: drumherum, weiter westlich, dann entlang der Anden mit Bariloche.
+From Santa Rosa to the southwest: General Roca, then Neuquén. 298 is also at Tres Arroyos.
+= Von Santa Rosa nach Südwesten: General Roca, dann Neuquén. 298 liegt auch bei Tres Arroyos.
+Bahía Blanca to Bariloche
+= Von Bahía Blanca bis Bariloche
+Santa Rosa to Neuquén
+= Von Santa Rosa bis Neuquén
 From Comodoro Rivadavia down to Ushuaia. 297 is also at San Martín de los Andes.
 = Von Comodoro Rivadavia hinunter nach Ushuaia. 297 liegt auch bei San Martín de los Andes.
 First look
@@ -1956,22 +1958,18 @@ All around it, from Coronel Suárez down to Viedma.
 = Rundherum, von Coronel Suárez bis hinunter nach Viedma.
 Further west, from Río Colorado to San Antonio Oeste. Small spots: Punta Alta, Carhué.
 = Weiter westlich, von Río Colorado bis San Antonio Oeste. Kleine Flecken: Punta Alta, Carhué.
-292 ends in the west close to the straight border of [La Pampa]. 293 ends in the south close to the straight border of [Chubut].
-= 292 endet im Westen nahe der geraden Grenze von [La Pampa]. 293 endet im Süden nahe der geraden Grenze von [Chubut].
+292 ends in the west close to the straight border of [La Pampa]. 293 ends in the south close to the straight border of [Chubut]. 294 follows the Andes, along the border with Chile.
+= 292 endet im Westen nahe der geraden Grenze von [La Pampa]. 293 endet im Süden nahe der geraden Grenze von [Chubut]. 294 folgt den Anden, entlang der Grenze zu Chile.
 The city of Neuquén and the land around it.
 = Die Stadt Neuquén und das Land drumherum.
-Next to it: General Roca. And again on the coast, at Tres Arroyos.
-= Daneben: General Roca. Und noch einmal an der Küste, bei Tres Arroyos.
-The city of Neuquén sits right on a province border. 299 is mostly in [Neuquén], 298 on the [Río Negro] side.
-= Die Stadt Neuquén liegt genau auf einer Provinzgrenze. 299 liegt meist in [Neuquén], 298 auf der Seite von [Río Negro].
-Santa Rosa and Bariloche
-= Santa Rosa und Bariloche
+General Roca, next to Neuquén. And again on the coast, at Tres Arroyos.
+= General Roca, neben Neuquén. Und noch einmal an der Küste, bei Tres Arroyos.
+295 ends where [La Pampa] ends in the south. The city of Neuquén sits right on a province border: 299 is mostly in [Neuquén], 298 on the [Río Negro] side.
+= 295 endet dort, wo [La Pampa] im Süden endet. Die Stadt Neuquén liegt genau auf einer Provinzgrenze: 299 liegt meist in [Neuquén], 298 auf der Seite von [Río Negro].
 Santa Rosa and General Acha.
 = Santa Rosa und General Acha.
 A long strip: Zapala, Bariloche, Esquel. And a small piece at Choele Choel.
 = Ein langer Streifen: Zapala, Bariloche, Esquel. Und ein kleines Stück bei Choele Choel.
-295 ends where [La Pampa] ends in the south. 294 follows the Andes, along the border with Chile.
-= 295 endet dort, wo [La Pampa] im Süden endet. 294 folgt den Anden, entlang der Grenze zu Chile.
 Comodoro Rivadavia on the coast. And a small piece far north: San Martín de los Andes.
 = Comodoro Rivadavia an der Küste. Und ein kleines Stück weit im Norden: San Martín de los Andes.
 Río Gallegos, and Río Grande on the island.

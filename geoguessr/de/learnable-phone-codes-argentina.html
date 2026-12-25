@@ -7,11 +7,11 @@
 <title>Lernkarte: Vorwahlen in Argentinien</title>
 <meta name="description" content="Lern Argentiniens Vorwahlen auf einer Karte: Gebiete mit 2 und 3 Ziffern, wo die Grenzen verlaufen, eine Straßenkarte ohne Grenzen und ein Klick-Quiz auf Zeit für GeoGuessr.">
 <link rel="alternate" hreflang="en" href="../learnable-phone-codes-argentina.html">
-<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=10d894"></script>
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=416cca"></script>
 <script src="learn/city-tips.js?v=4959d8" data-cities="phone-codes-argentina.js?v=39273"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/map-quiz.css?v=47">
-<link rel="stylesheet" href="../learn/picker.css?v=20"><link rel="stylesheet" href="../learn/history.css?v=1">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/map-quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=21"><link rel="stylesheet" href="../learn/history.css?v=1">
 </head>
 <body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
@@ -38,12 +38,11 @@ window.LEARN = {
     24:{h:322,s:62,n:"Pergamino und Tandil",part:"Buenos Aires, Santa Fe",ways:[["247", "Pergamino und die Orte drumherum, im Norden."], ["249", "Tandil, weiter südlich."]]},
     26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",all:"Mendoza, San Juan, San Luis",ways:[["260 261 262 263 264", "Eine Schnecke in [Mendoza], dann hinauf nach [San Juan].", "260 94,321; 261 104,253; 262 93,283 128,316 135,275; 263 117,264; 264 107,215"], ["265 266", "[San Luis]: 265 ist ein gespiegeltes C um 266.", "265 ~133,247 ~157,244 ~175,261 ~172,284 159,313; 266 149,284"]]},
     28:{h:28,s:82,n:"Nördliches Chubut",part:"Chubut"},
-    29:{h:256,s:62,n:"Patagonien und Bahía Blanca",all:"Neuquén, Río Negro, Santa Cruz, Tierra del Fuego",part:"Chubut, La Pampa, Buenos Aires",ways:[["291 292 293", "Bahía Blanca, dann drumherum, dann weiter westlich."], ["299 298", "Neuquén, dann General Roca daneben. 298 liegt auch bei Tres Arroyos."], ["295 294", "Santa Rosa, dann entlang der Anden mit Bariloche."], ["297 296 290", "Von Comodoro Rivadavia hinunter nach Ushuaia. 297 liegt auch bei San Martín de los Andes."]],
-      halves:[["Norden", "291 292 293 294 295 298 299"], ["Süden", "296 297 290"]], steps:[ // too scattered for lines: one small group after the other, see learn/TEACH.md
+    29:{h:256,s:62,n:"Patagonien und Bahía Blanca",all:"Neuquén, Río Negro, Santa Cruz, Tierra del Fuego",part:"Chubut, La Pampa, Buenos Aires",ways:[["291 292 293 294", "Von Bahía Blanca nach Westen: drumherum, weiter westlich, dann entlang der Anden mit Bariloche.", "291 *; 292 *; 293 *; 294 68,514 +168,419"], ["295 298 299", "Von Santa Rosa nach Südwesten: General Roca, dann Neuquén. 298 liegt auch bei Tres Arroyos."], ["297 296 290", "Von Comodoro Rivadavia hinunter nach Ushuaia. 297 liegt auch bei San Martín de los Andes."]],
+      halves:[["Norden", "291 292 293 294 295 298 299"], ["Süden", "296 297 290"]], steps:[ // scattered: one group after the other, its lines are off at first, see learn/TEACH.md
         {t:"Erster Blick", clean:1, html:"1 bis 5, 8 und 9 sind der Norden. 6, 7 und 0 sind der Süden.", tip:"Zwei reichen hinüber: 297 hat ein kleines Stück im Norden, 294 reicht hinunter bis Esquel."},
-        {t:"Bahía Blanca", keys:["291", "292", "293"], rows:["Die Stadt Bahía Blanca.", "Rundherum, von Coronel Suárez bis hinunter nach Viedma.", "Weiter westlich, von Río Colorado bis San Antonio Oeste. Kleine Flecken: Punta Alta, Carhué."], tip:"292 endet im Westen nahe der geraden Grenze von [La Pampa]. 293 endet im Süden nahe der geraden Grenze von [Chubut]."},
-        {t:"Neuquén", keys:["299", "298"], rows:["Die Stadt Neuquén und das Land drumherum.", "Daneben: General Roca. Und noch einmal an der Küste, bei Tres Arroyos."], tip:"Die Stadt Neuquén liegt genau auf einer Provinzgrenze. 299 liegt meist in [Neuquén], 298 auf der Seite von [Río Negro]."},
-        {t:"Santa Rosa und Bariloche", keys:["295", "294"], rows:["Santa Rosa und General Acha.", "Ein langer Streifen: Zapala, Bariloche, Esquel. Und ein kleines Stück bei Choele Choel."], tip:"295 endet dort, wo [La Pampa] im Süden endet. 294 folgt den Anden, entlang der Grenze zu Chile."},
+        {t:"Von Bahía Blanca bis Bariloche", keys:["291", "292", "293", "294"], rows:["Die Stadt Bahía Blanca.", "Rundherum, von Coronel Suárez bis hinunter nach Viedma.", "Weiter westlich, von Río Colorado bis San Antonio Oeste. Kleine Flecken: Punta Alta, Carhué.", "Ein langer Streifen: Zapala, Bariloche, Esquel. Und ein kleines Stück bei Choele Choel."], tip:"292 endet im Westen nahe der geraden Grenze von [La Pampa]. 293 endet im Süden nahe der geraden Grenze von [Chubut]. 294 folgt den Anden, entlang der Grenze zu Chile."},
+        {t:"Von Santa Rosa bis Neuquén", keys:["295", "298", "299"], rows:["Santa Rosa und General Acha.", "General Roca, neben Neuquén. Und noch einmal an der Küste, bei Tres Arroyos.", "Die Stadt Neuquén und das Land drumherum."], tip:"295 endet dort, wo [La Pampa] im Süden endet. Die Stadt Neuquén liegt genau auf einer Provinzgrenze: 299 liegt meist in [Neuquén], 298 auf der Seite von [Río Negro]."},
         {t:"Der Süden", keys:["297", "296", "290"], rows:["Comodoro Rivadavia an der Küste. Und ein kleines Stück weit im Norden: San Martín de los Andes.", "Río Gallegos und Río Grande auf der Insel.", "Drei Stücke: Río Mayo, Río Turbio, Ushuaia."], tip:"297 liegt auf beiden Seiten der Grenze zwischen [Chubut] und [Santa Cruz]. 296 ist der größte Teil von [Santa Cruz]. 290 ist, was an den Rändern übrig bleibt."},
         {t:"Alles von 29"}]},
     33:{h:104,s:48,plain:1,n:"Wo sich drei Provinzen treffen",part:"Buenos Aires, Córdoba, Santa Fe",ways:[["332 336", "Nachbarn am Fluss Paraná, bei San Nicolás."], ["338", "Für sich allein, wo sich drei Provinzen treffen."]]},
@@ -180,9 +179,9 @@ window.LEARN = {
   about:`Die Vorwahlen stammen von der Behörde <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 Vorwahlen). Eine offizielle Karte der Grenzen gibt es nicht. Sie sind aus rund 4.000 Orten mit bekannter Vorwahl geschätzt, nahe an einer Linie kann die echte Vorwahl also abweichen. Provinzgrenzen und Koordinaten: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/picker.js?v=844c7c"></script><script src="learn/history.js?v=57a9ab"></script>
-<script>_de.names()</script><script src="learn/map-quiz.js?v=a4f002"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/picker.js?v=1aad5a"></script><script src="learn/history.js?v=57a9ab"></script>
+<script>_de.names()</script><script src="learn/map-quiz.js?v=e102cf"></script>
 <script src="../learn/places/argentina-phone.js?v=1"></script><script src="learn/refs.js?v=bf6049"></script>
-<script src="learn/lesson.js?v=a2c20a"></script>
+<script src="learn/lesson.js?v=5ad8be"></script>
 </body>
 </html>

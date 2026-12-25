@@ -8,12 +8,30 @@
 window.wayVia = (ways, at) => Object.fromEntries((ways || []).flatMap(w => (w[2] || "").split(";").filter(Boolean)).map(v => { const [k, ...p] = v.trim().split(" "); return [k, p.map(q => q === "*" ? [...at(k)[0].slice(0, 2), true, false] : [...q.replace(/[~+^]/g, "").split(",").map(Number), !q.includes("~"), "+^".includes(q[0]), q[0] === "^"])]; }));
 window.wayPoints = (ks, at, via = {}) => ks.flatMap((k, i) => { if (via[k]) return via[k].filter(v => !v[3]).map(([x, y]) => [x, y, i]); const l = at(k), near = [ks[i - 1], ks[i + 1]].filter(Boolean).map(q => (via[q] || at(q))[0]), far = p => near.reduce((s, q) => s + Math.hypot(p[0] - q[0], p[1] - q[1]), 0), p = l.filter(p => p[2] > l[0][2] * .5).sort((a, b) => far(a) - far(b))[0] || l[0]; return [[p[0], p[1], i]]; });
 window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${(56 - 62 * t).toFixed(0)} 100% ${(88 - 38 * t).toFixed(0)}%)`; }; // pale yellow at the start, red at the end
+/* Mixed order: never the order of the quiz "In order" (row) and never plain number order by chance, and not the same as last time (id) if there is another one.
+   Two items have only one order that is not "in order", so that one wins over "not the same again" */
+const lastMix = {};
+window.mixUp = (list, row, id) => {
+  const key = a => a.join("|"), n = new Intl.Collator("en", {numeric:true}), bad = [[key(row), 4], [key([...list].sort(n.compare)), 2], [lastMix[id], 1]]; let best = null, least = 9;
+  for (let i = 0; i < 40 && least; i++) { const a = shuffle([...list]), k = key(a), v = bad.reduce((s, [q, w]) => s + (q === k ? w : 0), 0); if (v < least) { least = v; best = a; } }
+  lastMix[id] = key(best || []); return best || [];
+};
+/* Confetti over the whole screen for a perfect round: one canvas for about two seconds, it takes no clicks. Not for people who switched animations off */
+window.confetti = () => {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; document.querySelector("#confetti")?.remove();
+  const cv = document.createElement("canvas"), g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, END = 2300, HUE = [354, 28, 48, 145, 205, 280, 325], n = Math.round(Math.min(170, 70 + W / 13)), up = Math.sqrt(2 * 1.7 * H * H); cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
+  const bits = Array.from({length:n}, (_, i) => { const left = i % 2, v = .45 + Math.random() * .6; return {x:left ? -8 : W + 8, y:H * (.72 + Math.random() * .2), vx:(left ? 1 : -1) * W * (.12 + Math.random() * .95), vy:-up * v * .82, s:6 + Math.random() * 6, r:Math.random() * 6, w:(Math.random() - .5) * 14, c:`hsl(${HUE[i % HUE.length]} 88% 60%)`, round:i % 5 === 0}; });
+  let t0 = 0; const end = () => cv.remove(); setTimeout(end, END + 700); // also when the tab is in the background
+  const draw = now => { t0 ||= now; const t = (now - t0) / 1000; if (!cv.isConnected) return; if (now - t0 > END) return end(); g.clearRect(0, 0, W, H); g.globalAlpha = Math.min(1, (END - (now - t0)) / 500);
+    for (const b of bits) { const drag = (1 - Math.exp(-1.5 * t)) / 1.5, x = b.x + b.vx * drag, y = b.y + b.vy * drag + H * .62 * t * t * .5; if (y > H + 20) continue; const a = b.r + b.w * t; g.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a) * Math.cos(a * 1.7), Math.cos(a) * Math.cos(a * 1.7), x, y); g.fillStyle = b.c; if (b.round) { g.beginPath(); g.arc(0, 0, b.s / 2, 0, 7); g.fill(); } else g.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); }
+    g.setTransform(1, 0, 0, 1, 0, 0); requestAnimationFrame(draw); }; requestAnimationFrame(draw);
+};
 /* "Show pattern": the lines of an area and the words about them, switched together. In a lesson and in the list of areas it is on, and off only for a moment: the lines are back with another area or step, before and after an exercise and when the lesson closes.
    data-own: the switch of one open code in the side panel, off at first and remembered (map-quiz.js) */
 const swPat = (on, own) => `<button type="button" class="pat" role="switch" aria-checked="${on}" aria-label="Muster zeigen" title="Muster zeigen"${own ? " data-own" : ""}><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><path d="M2 11C6 1 10 1 13 7s7 5 11-4"/></svg><i></i></button>`;
 const swSim = () => `<button type="button" class="sim" role="switch" aria-checked="${document.body.classList.contains("clean")}" title="Nur die Farben und ihre Nummern"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 3 8 1l1 7-7 5z"/><path d="m9.500 1 9 2-2 5-6 0z"/><path d="m3 14 6.500-5h7l1 6z"/></svg>Einfach<i></i></button>`;
 window.patBtn = (on = true, own) => `<div class="sws">${swPat(on, own)}</div>`; // the pattern alone
-window.viewBtns = line => `<div class="sws">${line ? swPat(true) : ""}${swSim()}</div>`; // with "Simple view": only the shades of the areas and their numbers. Off at first, and off again with another area or step like the pattern
+window.viewBtns = line => `<div class="sws">${line ? swPat(!document.body.matches(".nolines,.clean")) : ""}${swSim()}</div>`; // with "Simple view": only the shades of the areas and their numbers. Off at first, and off again with another area or step like the pattern
 const swNow = () => { const c = document.body.classList; document.querySelectorAll(".sim").forEach(e => e.setAttribute("aria-checked", c.contains("clean"))); document.querySelectorAll(".pat:not([data-own])").forEach(e => e.setAttribute("aria-checked", !c.contains("nolines") && !c.contains("clean"))); };
 window.hideLines = v => { document.body.classList.toggle("nolines", !!v); swNow(); };
 window.simpleView = v => { const c = document.body.classList, was = c.contains("clean"); c.toggle("clean", !!v); swNow(); if (was !== !!v) window.paint?.(); }; // the numbers get the room of the towns and lines
@@ -122,9 +140,9 @@ window.quizPicker = api => {
   window.partList = (best, n, now) => now === undefined && !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}" class="${!r ? "new" : r === n ? "full" : "some"}${now === i + 1 ? " go" : ""}"><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Starten" : r === n ? `✓ ${r} von ${n}` : `${r} von ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. The border: blue = not started, yellow = not all right yet, green = all right. A click repeats that part. now: the part to do next, it stands out
   /* after a part the slide is back, so the lines can be looked at again, with one sentence below the scores.
      o: part, n, miss (keys), other (right in the other part so far), name(key) (html), more (what else to do), note. partNext(o) = the part to do now, 0 = move on */
-  window.saidBtns = (miss, next) => `<div class="row">${next ? `<button class="btn${miss ? "" : " main"}" id="tgo">${next}</button>` : ""}<button class="btn${miss ? " main" : ""}" id="tre">Noch mal versuchen</button></div>`; // below the sentence: the same part once more. The better choice stands out
+  window.saidBtns = (miss, next, part) => `<div class="row">${next ? `<button class="btn${miss ? "" : " main"}" id="tgo">${next}</button>` : ""}<button class="btn${miss ? " main" : ""}" id="tre">${part ? `${PARTS[part - 1]} noch mal` : "Noch mal versuchen"}</button></div>`; // part: which of the two is repeated // below the sentence: the same part once more. The better choice stands out
   window.partNext = o => o.miss.length ? o.part : o.part === 1 && o.other < o.n ? 2 : 0;
-  window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `Falsch waren ${listOf(o.miss.map(o.name))}. Schau auf der Karte nach und versuch es noch mal${o.part === 1 && !both ? ", mach gemischt weiter" : ""} oder ${o.more}.`
+  window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `Falsch ${o.miss.length === 1 ? "war" : "waren"} ${listOf(o.miss.map(o.name))}. Schau auf der Karte nach und versuch es noch mal${o.part === 1 && !both ? ", mach gemischt weiter" : ""} oder ${o.more}.`
     : both ? "Beide Teile ohne Fehler. Dieses Gebiet kannst du jetzt!" : o.part === 2 ? "Gut gemacht! Dieses Gebiet kannst du jetzt." : o.other ? `Gut gemacht! Gemischt sind es bisher ${o.other} von ${o.n}, hol dir den Rest auch noch.` : "Gut gemacht! Versuch es jetzt gemischt, das ist schwerer."}</p>${o.note || ""}</div>`; };
 }
 /* Focus mode: the button in the map options, and an icon in the header that is only there while it is on */

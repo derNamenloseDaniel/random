@@ -1,0 +1,39 @@
+// Mixed order is never "in order", confetti for a perfect round, what a lesson says after a part. node mix_test.js <puppeteer> <base url> <outdir>
+const pp = require(process.argv[2]), base = process.argv[3], z = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
+(async () => {
+  const br = await pp.launch(require("./browser.js"));
+  const open = async (f, still) => { const p = await (await br.createBrowserContext()).newPage(); p.er = []; p.on("pageerror", e => p.er.push(e.message)); await p.evaluateOnNewDocument(s => { const m = matchMedia; window.matchMedia = q => /reduced-motion/.test(q) ? {matches:s, addEventListener() {}} : m(q); }, !!still); await p.setViewport({width:1366, height:900}); await p.goto(base + f); await z(400); return p; };
+  const party = p => p.evaluate(() => { const c = document.querySelector("#confetti"); return c ? getComputedStyle(c).pointerEvents + " " + (c.getBoundingClientRect().width >= document.documentElement.clientWidth) : ""; });
+  const quiz = (p, miss) => p.evaluate(miss => { if (miss) answer(null); let n = 0; while (live() && n++ < 900) { answer(Q.key); if (live() && (Q.reveal || Q.ok)) { clearTimeout(wait); ask(); } } }, miss);
+  await Promise.all([
+    (async () => {
+      const p = await open("learnable-phone-codes-argentina.html?mode=3"), r = await p.evaluate(() => {
+        const o = [], key = a => a.join(), last = {};
+        for (const n of [2, 3, 4]) for (let i = 0; i < 300; i++) { const l = ["1", "2", "3", "4"].slice(0, n), row = n === 4 ? ["3", "1", "4", "2"] : l, k = key(mixUp(l, row, "t" + n)); if (k === key(row) || k === key(l)) o.push(n + " in order"); if (n > 2 && k === last[n]) o.push(n + " the same again"); if (k.split(",").sort().join() !== key(l)) o.push(n + " lost one"); last[n] = k; }
+        return [o.slice(0, 5).join(), mixUp(["9"], ["9"], "x").join(), mixUp([], [], "y").length].join("|"); });
+      ok(r === "|9|0", "mixed: never in order, not twice the same, nothing lost: " + r);
+      ok(await p.evaluate(() => { fillSets("24"); const o = []; for (let i = 0; i < 12; i++) { begin(); o.push([Q.key, ...Q.queue].join() !== inOrder(Q.keys).join()); } return o.every(Boolean); }), "a quiz with two codes is never in order");
+      await p.evaluate(() => { fillSets("35"); begin(); }); await quiz(p); ok(await party(p) === "none true", "perfect round: confetti over the whole screen, clicks go through"); await z(3200); ok(await party(p) === "", "it is gone after a moment");
+      await p.evaluate(() => begin()); await quiz(p, true); ok(await party(p) === "", "none after a mistake"); ok(!p.er.length, "no errors " + p.er);
+    })(),
+    (async () => {
+      const p = await open("learnable-states-usa.html"); await p.evaluate(() => begin()); await quiz(p); ok(await party(p) === "none true", "USA: confetti, too");
+      const q = await open("learnable-states-usa.html", true); await q.evaluate(() => begin()); await quiz(q); ok(await party(q) === "", "none if animations are switched off"); ok(!p.er.length && !q.er.length, "no errors " + p.er + q.er);
+    })(),
+    (async () => {
+      const p = await open("learnable-phone-codes-argentina.html?mode=3"), hit = () => p.evaluate(() => lesson.click(lesson.test.key, {target:view.querySelector(`.r[data-k="${lesson.test.key}"]`), detail:1, clientX:0, clientY:0, pointerType:"mouse"}, panes[0]));
+      const all = async () => { for (let i = 0; i < 60 && await p.evaluate(() => !!lesson.test); i++) await hit(); await z(120); }, seen = () => p.evaluate(() => [...view.querySelectorAll(".route.back")].filter(e => getComputedStyle(e).visibility === "visible").length);
+      await p.evaluate(() => { document.querySelector("#learn").click(); document.querySelectorAll("#teach [data-go]")[C.lesson.findIndex(s => s.zones)].click(); document.querySelector("[data-zone='29']").click(); }); await z(200);
+      for (let n = 0; n < await p.evaluate(() => FAM[29].steps.length); n++) {
+        await p.evaluate(n => document.querySelector(`[data-bite="${n}"]`).click(), n); await z(80); const a = await p.evaluate(() => [document.querySelector("#teach .pat")?.getAttribute("aria-checked"), !!document.querySelector("#teach .sim"), document.querySelector("#teach .say .wt")?.checkVisibility() ?? true].join()), off = await seen();
+        await p.evaluate(() => document.querySelector("#teach .pat").click()); await z(60); const on = await seen(); ok(a === "false,true,true" && !off && on > 0, `29, step ${n + 1}: both switches, the lines are off at first: ${a} ${off} ${on}`); }
+      await p.evaluate(() => document.querySelector("[data-half='0']").click()); let marks = 0, wrong = 0;
+      for (let i = 0; i < 60 && await p.evaluate(() => !!lesson.test); i++) { await hit(); const s = await p.evaluate(() => { const t = lesson.test; if (!t) return null; const left = [t.ask, ...t.queue].map(q => q.replace(/^=(...).*/, "$1")); return [t.once.size, view.querySelectorAll(".once").length, [...t.once].every(k => left.includes(k))]; }); if (s) { marks = Math.max(marks, s[0]); if (s[0] !== s[1] || !s[2]) wrong++; } }
+      ok(marks > 0 && !wrong, `right once and asked again: a green border, up to ${marks}`); await z(100);
+      await p.evaluate(() => document.querySelector("[data-half='2']").click()); await all(); const say = await p.evaluate(() => [document.querySelector("#tgo")?.innerText, document.querySelector("#tre").innerText, document.activeElement.id, document.querySelector("#teach .twice .go") ? "two" : "one"].join("|"));
+      ok(say === "Next: mixed|In order again|tgo|one", "after a perfect first part: " + say); await p.evaluate(() => document.querySelector("#tgo").click()); ok(await p.evaluate(() => lesson.test.stage) === 2, "the button starts the mixed part"); await all();
+      ok(await p.evaluate(() => [...document.querySelectorAll(".twice small")].every(e => /10 of 10/.test(e.innerText))), "both parts count"); ok(!p.er.length, "no errors " + p.er);
+    })(),
+  ]);
+  await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
+})();
