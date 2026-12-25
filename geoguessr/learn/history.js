@@ -1,7 +1,8 @@
 /* Finished rounds: when something was last perfect, when it is time to try again, kind words about it, and pictures to share.
    Used by every map and the overview. Everything stays in this browser:
    learn.sets    what was practiced, one entry per quiz: "<store>|<mode>.<set>" as in the best times
-   learn.rounds  the last 40 finished rounds */
+   learn.rounds  the last 40 finished rounds
+   learn.likes   {store: {"<mode>.<type>": [first result seen, liked 0 or 1, changed]}}, only what was played since there are likes */
 "use strict";
 (() => {
   const $e = s => document.querySelector(s), KEEP = 40, SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
@@ -46,6 +47,15 @@
     const w = worth(store, mode); if (!w) return ""; const say = !w.p ? `${w.name}: ${pts(w.max)} for a perfect round with everything` : w.left > 0 ? `${w.name}: ${pts(w.max)} earned. Full value for ${plural(w.left, "day")} more` : `${w.name}: now worth ${num(w.now)} of ${num(w.max)} points. Another perfect round brings them back`;
     return `<span class="lvb l${w.lv}${w.p ? " got" : ""}${w.p && w.left <= 0 ? " low" : ""}" role="img" title="${say}" aria-label="${say}">${rank(w.lv)}<b>${w.max}</b></span>`;
   }
+
+  /* ---- likes. Each map can be played in several ways (3 digits, Name it, ...), each has a like of its own. The heart of the map is as strong as the part of them that is liked. What was never played does not count ---- */
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5.500 15.800 2.800 12.400 2.800 8.900a4.900 4.900 0 0 1 9.200-2.400 4.900 4.900 0 0 1 9.200 2.400c0 3.500-2.700 6.900-9.200 11.600z"/></svg>', likes = () => load("learn.likes", {});
+  function like(store, way, on) { const all = likes(), m = all[store] ||= {}, now = Date.now(), e = m[way]; if (e && on === undefined) return; m[way] = [e?.[0] || now, on ? 1 : 0, now]; save("learn.likes", all); }
+  const liked = store => { const a = Object.values(likes()[store] || {}), n = a.filter(e => e[1]).length; return {n, of:a.length, share:n ? n / a.length : 0}; };
+  function heart(store) { const {n, of, share} = liked(store); if (!n) return ""; const say = n === of ? "You like this" : `You like ${n} of the ${of} ways you played it`; return `<span class="heart" role="img" title="${say}" aria-label="${say}" style="--l:${share.toFixed(2)}">${HEART}</span>`; }
+  const likeButton = (store, way) => { const on = !!likes()[store]?.[way]?.[1]; return `<button class="like" data-like="${esc(store)}|${esc(way)}" aria-pressed="${on}" aria-label="Like" title="${on ? "Remove the like" : "Like this quiz"}">${HEART}</button>`; };
+  const wayOf = (mode, type) => `${mode}.${type || "find"}`, rate = (store, mode, type) => { const w = wayOf(mode, type); like(store, w); return likeButton(store, w); }; // for the result: from now on this way counts as played
+  document.addEventListener("click", e => { const b = e.target.closest?.("[data-like]"); if (!b) return; const i = b.dataset.like.indexOf("|"), on = b.getAttribute("aria-pressed") !== "true"; like(b.dataset.like.slice(0, i), b.dataset.like.slice(i + 1), on); b.setAttribute("aria-pressed", on); b.title = on ? "Remove the like" : "Like this quiz"; if (on) b.classList.add("pop"); document.dispatchEvent(new Event("liked")); });
 
   const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
   /* what is worth showing again. The whole map comes before its parts, never two of the same map */
@@ -130,5 +140,5 @@
   window.scoresOf = (saved, lv, id, keysOf) => { const s = saved || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1])), order:{}};
     if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return s; };
   window.scoreAt = (row, road) => (row ? "order" : "mixed") + (road ? ".road" : "");
-  window.HIST = {LEVELS, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); } catch {} }};
+  window.HIST = {likes, heart, likeButton, rate, LEVELS, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); } catch {} }};
 })();

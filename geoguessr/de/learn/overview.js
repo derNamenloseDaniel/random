@@ -68,7 +68,7 @@ const when = (m, o) => { // last practiced, last perfect
   return p ? `<span class="small soft"><i class="pstar">★</i> Perfekt ${HIST.ago(p)}</span>` : at ? `<span class="small soft">Geübt ${HIST.ago(at)}</span>` : "";
 };
 function card(m) {
-  return `<article class="card" id="${m.key}"><a class="pic" href="${m.page}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${m.page}" title="${esc(m.note)}">${esc(m.country)}</a>${CAT.maps.some(x => x !== m && x.cat === m.cat && x.country === m.country) ? ` <span class="small soft">${esc(m.topic)}</span>` : ""}</h3>
+  return `<article class="card" id="${m.key}"><a class="pic" href="${m.page}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${m.page}" title="${esc(m.note)}">${esc(m.country)}</a>${CAT.maps.some(x => x !== m && x.cat === m.cat && x.country === m.country) ? ` <span class="small soft">${esc(m.topic)}</span>` : ""}${HIST.heart(m.store)}</h3>
     ${m.modes.filter(o => !level || o.lv === level).map(o => { const q = nextOf(m, o), {p, word:w} = q; return `<div class="lvl"><span>${HIST.badge(m.store, o.id)} ${m.modes.length > 1 ? `<b>${o.label}</b> ` : ""}<span class="small soft" title="${p.done} von ${p.n} gelernt">${p.done} von ${p.n}</span></span><a class="btn" href="${q.url}" aria-label="${w} ${esc(m.country)}, ${o.label}${q.part ? `, ${esc(q.part)}` : ""}">${w}</a><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span>${q.text ? `<span class="small soft">${esc(q.text)}</span>` : when(m, o)}</div>`; }).join("")}</div></article>`;
 }
 let place = "", level = 0; // what the list shows

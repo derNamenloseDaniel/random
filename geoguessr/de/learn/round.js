@@ -41,7 +41,7 @@ window.Round = (() => {
   function result(o) {
     const {Q} = o, log = Q.log || [], n = Q.keys.length, right = n - o.miss, late = log.filter(l => l[2] === "late").length, f = o.times, w = f.slow;
     const R = rays(log), step = Math.min(28, 900 / Math.max(1, n));
-    return `<div class="rtop"><h2>Ergebnis</h2><button class="btn" id="close" title="Schließen (Esc)">Schließen</button></div><div class="which">${o.tags}</div>
+    return `<div class="rtop"><h2>Ergebnis</h2>${o.like || ""}<button class="btn" id="close" title="Schließen (Esc)">Schließen</button></div><div class="which">${o.tags}</div>
       <div class="rsum${o.miss ? "" : " best"}"><div class="wheel"><svg viewBox="-102 -102 204 204" role="img" aria-label="${right} von ${n} beim ersten Versuch">${log.map((l, i) => `<path class="${l[2]}" d="${ray(R[i])}" data-i="${i}" ${o.ref(l[0])} style="--d:${Math.round(i * step)}ms"/>`).join("")}</svg><div class="hub"><b>${right}</b><small>von ${n}</small></div></div>
       <div class="rsay"><strong>${o.miss ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>
       <div class="stats"><div><b>${time(o.ms)}</b>Zeit</div><div title="Durchschnittliche Zeit pro Frage"><b>${secs(f.avg)}</b>Durchschnitt</div><div title="Die Hälfte der Fragen ging schneller. Eine Pause ändert daran nichts"><b>${secs(f.med)}</b>Median</div></div>

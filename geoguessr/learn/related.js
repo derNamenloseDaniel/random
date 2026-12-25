@@ -5,7 +5,7 @@ window.linksHTML = links => (links || []).map(([u, t, d]) => { const out = /^htt
 window.relatedHTML = key => {
   const C = window.LEARN_CATALOG, me = C?.maps.find(m => m.key === key); if (!me) return "";
   const learned = m => { try { return Object.entries(JSON.parse(localStorage.getItem(m.store + ".levels")) || {}).filter(([k, v]) => v >= 3 && !k.includes(":")).length; } catch { return 0; } };
-  const row = (m, t) => { const n = learned(m); return `<a href="${m.page}"><span>${t}</span><span class="small soft">${n ? n + " learned " : ""}→</span></a>`; };
+  const row = (m, t) => { const n = learned(m); return `<a href="${m.page}"><span>${t}${window.HIST?.heart(m.store) || ""}</span><span class="small soft">${n ? n + " learned " : ""}→</span></a>`; };
   const own = C.maps.filter(m => m !== me && m.country === me.country).map(m => row(m, m.topic)), refs = C.references.filter(r => r.country === me.country).map(r => `<a href="${r.page}"><span>${r.title}</span><span class="small soft">→</span></a>`);
   const cat = C.categories.find(c => c.id === me.cat), same = C.maps.filter(m => m !== me && m.cat === me.cat && m.country !== me.country).map(m => row(m, m.cat === "regions" ? `${m.country}: ${m.topic.toLowerCase()}` : m.country));
   const part = (t, a) => a.length ? `<h4>${t}</h4>${a.join("")}` : "";

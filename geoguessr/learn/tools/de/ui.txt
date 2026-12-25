@@ -1781,3 +1781,19 @@ Clues: exceptions, open right away if they are far off
 = Hinweise: Ausnahmen, gleich aufgeklappt, wenn sie weit weg liegen
 Clues of Indonesia and India: many areas corrected with the guides
 = Hinweise zu Indonesien und Indien: viele Gebiete mit den Guides berichtigt
+You like this
+= Gefällt dir
+You like {0} of the {1} ways you played it
+= Dir gefallen {0} von {1} Spielarten, die du gespielt hast
+Remove the like
+= Gefällt mir nicht mehr
+Like this quiz
+= Gefällt mir
+Like
+= Gefällt mir
+Liked
+= Gefällt mir
+Like a quiz: the heart is in the result
+= Quiz mit „Gefällt mir“ merken: Das Herz steht im Ergebnis
+Profile: all quizzes you like
+= Profil: alle Quizze, die dir gefallen
