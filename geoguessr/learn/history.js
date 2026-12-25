@@ -42,7 +42,7 @@
 
   /* ---- how hard a quiz is, 1 to 10: everything that can be chosen counts. A code map in mixed order is a 3 ----
      o: {type, row, road, n, off (helps on the map that are switched off), on (extra helps)} */
-  const TYPE = {name:-1, shape:1, towns:1}, hardness = o => { const t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
+  const TYPE = {name:-1, shape:1, towns:1, split:1}, hardness = o => { const t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
     return Math.max(1, Math.min(10, 3 + (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) - (o.row ? 1 : 0) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) - (o.on || 0))); };
   const heat = i => `hsl(${Math.round(145 - i * 15.5)} 68% 45%)`, meter = (n, word) => `<span class="diff" title="Difficulty ${n} of 10">${word ? "<i>Difficulty</i>" : ""}<b>${n}</b><svg viewBox="0 0 58 16" width="58" height="16" aria-hidden="true">${Array.from({length:10}, (_, i) => `<rect x="${i * 6}" y="${11 - i}" width="4" height="${5 + i}" rx="1"${i < n ? ` fill="${heat(i)}"` : ""}/>`).join("")}</svg></span>`;
   const meterText = n => "🟩🟩🟩🟨🟨🟨🟧🟧🟥🟥".match(/./gu).map((c, i) => i < n ? c : "⬛").join(""); // the same in a message

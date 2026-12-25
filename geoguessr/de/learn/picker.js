@@ -16,6 +16,24 @@ window.mixUp = (list, row, id) => {
   for (let i = 0; i < 40 && least; i++) { const a = shuffle([...list]), k = key(a), v = bad.reduce((s, [q, w]) => s + (q === k ? w : 0), 0); if (v < least) { least = v; best = a; } }
   lastMix[id] = key(best || []); return best || [];
 };
+/* "Highlight": all numbers of the round, always visible. One block for each group, the last digit decides the column, so every number keeps its place.
+   list: [{k, code, g (group), c (color)}]. mark() shows the state, key() takes typed digits and gives back the number they stand for */
+window.codeList = (box, list) => {
+  const few = list.length < 13, col = c => +c.at(-1) || 10, by = new Map(), bare = c => c.replace(/^0/, ""), esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let typed = "";
+  for (const x of list) by.set(few ? "" : x.g, [...(by.get(few ? "" : x.g) || []), x]);
+  if (!few && matchMedia("(max-width:820px)").matches) { let to = null; for (const [g, l] of [...by]) if (l.length < 4) { by.delete(g); if (!to || to.length + l.length > 10) by.set("+" + g, to = []); to.push(...l); } } // phones: small blocks share a row, so the map keeps its room
+  const pen = document.createElement("canvas").getContext("2d"), ink = c => { pen.fillStyle = "#fff"; pen.fillStyle = c; const [r, g, b] = pen.fillStyle.match(/[\da-f]{2}/gi).map(v => parseInt(v, 16)); return r * .3 + g * .59 + b * .11 < 118 ? ";color:#fff" : ""; };
+  box.className = "codes" + (few ? " few" : ""); box.innerHTML = [...by.values()].map(l => { const own = !few && new Set(l.map(x => col(x.code))).size === l.length && new Set(l.map(x => x.code.length)).size === 1; return `<div>${l.map(x => `<button type="button" data-p="${esc(x.k)}" style="--c:${x.c}${ink(x.c)}${own ? `;grid-column:${col(x.code)};grid-row:1` : ""}">${esc(x.code)}</button>`).join("")}</div>`; }).join("");
+  const btns = [...box.querySelectorAll("button")], pre = () => { for (const b of btns) b.classList.toggle("pre", !!typed && bare(b.textContent).startsWith(typed)); };
+  return {
+    mark(o = {}) { typed = ""; for (const b of btns) { const k = b.dataset.p; b.className = o.right === k ? "right" : o.wrong === k ? "wrong" : o.done?.has(k) ? "done" : o.off?.(k) ? "off" : ""; } },
+    key(k) { // several digits one after the other, Backspace takes one back
+      const find = () => list.filter(x => bare(x.code).startsWith(typed)); if (k === "backspace") typed = typed.slice(0, -1); else if (k !== "enter") { if (!typed && k === "0") return null; typed += k; if (!find().length) typed = find((typed = k)).length ? k : ""; }
+      const l = typed ? find() : [], hit = l.find(x => bare(x.code) === typed); pre(); if (hit && (l.length === 1 || k === "enter")) { typed = ""; pre(); return hit.k; } return null;
+    },
+    get typed() { return typed; }
+  };
+};
 /* Confetti over the whole screen for a perfect round: one canvas for about two seconds, it takes no clicks. Not for people who switched animations off */
 window.confetti = () => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; document.querySelector("#confetti")?.remove();
@@ -35,7 +53,7 @@ window.viewBtns = line => `<div class="sws">${line ? swPat(!document.body.matche
 const swNow = () => { const c = document.body.classList; document.querySelectorAll(".sim").forEach(e => e.setAttribute("aria-checked", c.contains("clean"))); document.querySelectorAll(".pat:not([data-own])").forEach(e => e.setAttribute("aria-checked", !c.contains("nolines") && !c.contains("clean"))); };
 window.hideLines = v => { document.body.classList.toggle("nolines", !!v); swNow(); };
 window.simpleView = v => { const c = document.body.classList, was = c.contains("clean"); c.toggle("clean", !!v); swNow(); if (was !== !!v) window.paint?.(); }; // the numbers get the room of the towns and lines
-document.addEventListener("click", e => { const b = e.target.closest?.(".pat:not([data-own]),.sim"), c = document.body.classList; if (!b) return; if (b.matches(".sim")) simpleView(!c.contains("clean")); else if (c.contains("clean")) { simpleView(false); hideLines(false); } else hideLines(!c.contains("nolines")); }); // the pattern cannot be seen in the simple view: asking for it leaves that view
+document.addEventListener("click", e => { const b = e.target.closest?.(".pat:not([data-own]),.sim"), c = document.body.classList; if (!b) return; if (b.matches(".sim")) simpleView(!c.contains("clean")); else if (c.contains("clean")) { simpleView(false); hideLines(false); } else { hideLines(!c.contains("nolines")); window.paint?.(); } }); // the pattern cannot be seen in the simple view: asking for it leaves that view
 /* every code of a line, each with its color of the line. tag(code, style) = html of one code */
 window.wayNums = (ks, paint, tag) => `<span class="wnums">${ks.map((k, i) => tag(k, `style="--c:${paint(k)};--w:${ks.length > 1 ? wayColour(i, ks.length) : paint(k)}"`)).join("")}</span>`;
 /* A line and its colored pieces. A piece has the color of a code only above the area of this code (shape(key) = its path), a few pixels more are fine.
@@ -69,6 +87,8 @@ window.quizPicker = api => {
     flag:["Flagge", "Du siehst eine Flagge und findest, wohin sie gehört.", svg('<path d="M5 21V4M5 5c5-3 9 3 14 0v9c-5 3-9-3-14 0"/>')],
     shape:["Umriss", "Du siehst einen Umriss und wählst den Namen.", svg('<path d="M4 5h9l2 2 5-1-1 6 1 4-6 3-3-2-7 1z"/>')],
     abbr:["Kürzel", "Du siehst das Kürzel und findest den Ort dazu.", svg('<path d="M3 7h8M7 7v11M14 7l7 11M21 7l-7 11"/>')],
+    high:["Highlight", "Ein Gebiet leuchtet auf und du wählst seine Nummer.", svg('<path d="M4 6l7-3 9 4-2 11-8 3-6-5z" fill="currentColor" fill-opacity=".35"/><path d="M10 13h4M12 11v4"/>')],
+    split:["Split", "Schwerer: Jedes einzelne Stück eines Gebiets kommt für sich dran.", svg('<path d="M4 5l7-2 2 7-7 4z" fill="currentColor" fill-opacity=".35"/><path d="M16 9l4 1-1 5-4-1zM9 17l5 0 1 4-5 0z"/>')],
     towns:["Orte", "Du siehst Orte und klickst die Straße an, die sie verbindet.", svg('<circle cx="5" cy="17" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="14" r="2"/><path d="m6.300 15.400 4.400-5.700M13.800 9.400l3.500 3"/>')]};
   const MIX = svg('<path d="M3 7h3.500c4 0 6 10 10 10H21M3 17h3.500c1.600 0 2.900-1.600 4-3.600M13.500 9.600C14.500 8 15.500 7 16.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>'), AREAS = svg('<path d="M4 5h7v6H4zM11 5h9v9h-9zM4 11h7v8H4zM11 14h9v5h-9z"/>'), ROADS = svg('<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.500v3M12 17v3"/>'), CLICK = svg('<path d="m9 9 11 4-5 2-2 5z"/><path d="M5 5 3.500 3.500M9 4V2M4 9H2"/>'), WRITE = svg('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>'), LINE = svg('<circle cx="4" cy="12" r="1.800"/><circle cx="11" cy="12" r="1.800"/><path d="M14.500 12H21M18 9l3 3-3 3"/>');
   box.id = "pick"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Wähle ein Quiz"); document.querySelector("#panel").prepend(box);

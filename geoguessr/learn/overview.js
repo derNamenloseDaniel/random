@@ -32,7 +32,7 @@ function nextOf(m, o) {
   return {p, word:"Continue", part:`all ${all.length}`, url:to("all"), text:`Next: all ${all.length} together${done && done < all.length ? `, ${done} right so far` : ""}`};
 }
 const setName = (m, mode, set) => m.quiz && (window.LEARN_PARTS || {})[m.key]?.parts[mode]?.find(p => p[0] === set)?.[1]; // in the language of the page, not of the round
-const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, e.type?.startsWith("name") && "name it", e.type?.startsWith("flag") && "flags", e.type?.startsWith("shape") && "outlines", e.type?.startsWith("abbr") && "letters", /w$/.test(e.type || "") && "written", e.type === "towns" && "towns", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
+const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, e.type?.startsWith("name") && "name it", e.type?.startsWith("flag") && "flags", e.type?.startsWith("shape") && "outlines", e.type?.startsWith("abbr") && "letters", /w$/.test(e.type || "") && "written", e.type === "towns" && "towns", e.type === "high" && "highlight", e.type === "split" && "split", e.row && "in order", e.road && "road map"].filter(Boolean).join(", "); };
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
 
 /* ---- what was done so far. No streaks: a day off takes nothing away ---- */

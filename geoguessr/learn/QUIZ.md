@@ -84,6 +84,7 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
 | `modes:["abbr"]` | layer | The short form `a` is the question, the place is clicked. |
+| `high` (automatic) | layer with `ask:"number"` | "Highlight": an area lights up, its number is picked from the list of all numbers (`codeList` in `picker.js`) or typed. The list always shows every number of the quiz, also when only the missed ones are asked again. `map-quiz.js` has it too, and there `split`: every separate piece of an area on its own (`293#2` is the third piece of 293), offered only where at least five areas are in pieces. |
 | `areas:["country", "countries"]` | layer | The items belong to an area and are not the area itself: capitals. `of` is the name of the area. A second item of the same area has `on:["ZA"]` and no outline; `role` says what it is ("parliament"). The option "Ask for one capital per country only" leaves these out. |
 | `dots:true` | layer | Areas too small to see are dots of the same size until one zooms in. |
 
@@ -128,7 +129,7 @@ window.LEARN_DATA = {
 };
 ```
 
-Keys: short, unique in a layer, letters and digits only. Progress is saved as `<layer>/<key>`, for the other types of quiz as `name:<layer>/<key>` and `towns:<layer>/<key>`.
+Keys: short, unique in a layer, letters and digits only. Progress is saved as `<layer>/<key>`, for the other types of quiz as `name:<layer>/<key>` `towns:<layer>/<key>` and `high:<layer>/<key>`.
 
 ## Rules for texts
 

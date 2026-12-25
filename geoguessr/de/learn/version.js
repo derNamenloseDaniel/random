@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.13", at:"2026-12-25T13:22+01:00", list:[["new", "Vorwahlen: Highlight. Ein Gebiet leuchtet auf, du wählst seine Nummer"], ["new", "Argentinien: Split. Jedes einzelne Stück kommt für sich dran"], ["better", "Bewegte Linien brauchen viel weniger Leistung, gut für Tablets"]]},
     {v:"1.12", at:"2026-12-25T12:58+01:00", list:[["new", "Konfetti für eine perfekte Runde"], ["better", "Gemischt ist immer eine neue Reihenfolge, nie zufällig der Reihe nach"], ["better", "Nach einer perfekten Runde der Reihe nach mit einem Klick zu gemischt"], ["better", "Gebiete, die noch mal drankommen, haben nach dem ersten Treffer einen grünen Rand"], ["better", "Argentinien: 29 in drei Gruppen, mit Schalter für die Linien"], ["better", "Städte mit nur 3 Ziffern in der Vorwahl sind so gekennzeichnet"]]},
     {v:"1.11", at:"2026-12-25T04:40+01:00", list:[["better", "Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist"]]},
     {v:"1.10", at:"2026-12-25T04:35+01:00", list:[["new", "Zeig auf einen Ort: Einwohner, Vorwahl, wofür er bekannt ist"], ["new", "Versionshinweise, genau hier"], ["new", "Jedes Quiz zeigt seine Schwierigkeit, 1 bis 10"], ["better", "Ein geteilter Link öffnet dasselbe Quiz"], ["better", "Fokusmodus: ein Knopf, und ein Symbol zum Beenden"], ["better", "Schonender für Tablets: Auf den Karten bewegt sich nichts mehr endlos"], ["better", "Argentinien: 23 in drei Gruppen statt vier"], ["fixed", "Argentinien: die Hinweise zu 230 und 233"]]},

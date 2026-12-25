@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.13", at:"2026-12-25T13:22+01:00", list:[["new", "Phone codes: Highlight. An area lights up, you pick its number"], ["new", "Argentina: Split. Every separate piece comes up on its own"], ["better", "Moving lines need far less power, good for tablets"]]},
     {v:"1.12", at:"2026-12-25T12:58+01:00", list:[["new", "Confetti for a perfect round"], ["better", "Mixed is always a new order, never in order by chance"], ["better", "After a perfect round in order, one click to mixed"], ["better", "Areas that come up again get a green border once right"], ["better", "Argentina: 29 in three groups, with a switch for the lines"], ["better", "Towns with a 3-digit code say so"]]},
     {v:"1.11", at:"2026-12-25T04:40+01:00", list:[["better", "Quiz buttons in lessons: the border shows what is done"]]},
     {v:"1.10", at:"2026-12-25T04:35+01:00", list:[["new", "Point at a town: people, phone code, what it is known for"], ["new", "Patch notes, right here"], ["new", "Every quiz shows how hard it is, 1 to 10"], ["better", "A shared link opens the same quiz"], ["better", "Focus mode: a button, and an icon to end it"], ["better", "Easier on tablets: nothing on the maps moves forever"], ["better", "Argentina: 23 in three groups instead of four"], ["fixed", "Argentina: the hints for 230 and 233"]]},

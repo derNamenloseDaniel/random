@@ -909,8 +909,10 @@ Hint: {0}.
 = Tipp: {0}.
 , marked in yellow, to go on.
 = , gelb markiert, um weiterzumachen.
-{0}{1}. Click the place marked in yellow to go on.{2}
-= {0}{1}. Klick auf den gelb markierten Ort, um weiterzumachen.{2}
+{0}. Click the place marked in yellow to go on.
+= {0}. Klick auf den gelb markierten Ort, um weiterzumachen.
+: {0}. Click {1} to go on.
+= : {0}. Klick auf die {1}, um weiterzumachen.
 {0} phone codes
 = Vorwahlen: {0}
 {0}-digit codes
@@ -1371,3 +1373,23 @@ Argentina: 29 in three groups, with a switch for the lines
 = Argentinien: 29 in drei Gruppen, mit Schalter für die Linien
 Towns with a 3-digit code say so
 = Städte mit nur 3 Ziffern in der Vorwahl sind so gekennzeichnet
+Highlight
+=
+Split
+=
+An area lights up and you pick its number.
+= Ein Gebiet leuchtet auf und du wählst seine Nummer.
+Harder: every separate piece of an area comes up on its own.
+= Schwerer: Jedes einzelne Stück eines Gebiets kommt für sich dran.
+Which number does the marked area have? Click or type it.
+= Welche Nummer hat das markierte Gebiet? Klick sie an oder tipp sie ein.
+All {0} pieces
+= Alle {0} Stücke
+{0} pieces
+= {0} Stücke
+Phone codes: Highlight. An area lights up, you pick its number
+= Vorwahlen: Highlight. Ein Gebiet leuchtet auf, du wählst seine Nummer
+Argentina: Split. Every separate piece comes up on its own
+= Argentinien: Split. Jedes einzelne Stück kommt für sich dran
+Moving lines need far less power, good for tablets
+= Bewegte Linien brauchen viel weniger Leistung, gut für Tablets
