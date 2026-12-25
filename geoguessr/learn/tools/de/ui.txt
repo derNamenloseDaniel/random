@@ -1871,16 +1871,10 @@ Writing on signs: 16 scripts, special letters of 32 languages and 40 words for s
 = Schrift auf Schildern: 16 Schriften, besondere Buchstaben von 32 Sprachen und 40 Wörter für Straße, mit Lernmodus
 A country shows its script, its letters and its word for street together
 = Ein Land zeigt Schrift, Buchstaben und das Wort für Straße zusammen
-road line lines marking markings paint center edge yellow white plate plates license licence number car cars
-= straße linie linien markierung markierungen farbe mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos road line lines plate plates
 On the road
 = Auf der Straße
-Tell the country from road lines and license plates
-= Das Land an Straßenlinien und Kennzeichen erkennen
 Road lines are in nearly every picture, and cars in most. Their colors alone rule out half of the world.
 = Straßenlinien sind auf fast jedem Bild, Autos auf den meisten. Schon ihre Farben schließen die halbe Welt aus.
-Then the license plates that are yellow, black or red.
-= Dann die Kennzeichen, die gelb, schwarz oder rot sind.
 Finish with two clues together: that is how a real round works.
 = Zum Schluss zwei Hinweise zusammen: So läuft eine echte Runde.
 License plates
@@ -1895,3 +1889,21 @@ License plates of the world: 33 plates by color, strips and shape, with Teach me
 = 31 Paare aus Kennzeichen und zweitem Hinweis, etwa gelb und tropisch für Kolumbien
 Road lines and license plates are now together in one category
 = Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie
+road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector
+= straße linie linien markierung markierungen farbe mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos leitpfosten pfosten poller reflektor road line lines plate plates bollard bollards
+Tell the country from lines, posts and license plates
+= Das Land an Linien, Leitpfosten und Kennzeichen erkennen
+Then the easy bollards, and the license plates that are yellow, black or red.
+= Dann die leichten Leitpfosten und die Kennzeichen, die gelb, schwarz oder rot sind.
+Bollards
+= Leitpfosten
+48 bollards from the front and the back: easy, medium and hard.
+= 48 Leitpfosten von vorne und hinten: leicht, mittel und schwer.
+Bollards of the world: 48 posts from the front and the back, easy, medium and hard, with Teach me
+= Leitpfosten der Welt: 48 Pfosten von vorne und hinten, leicht, mittel und schwer, mit Lernmodus
+Easy
+= Leicht
+Medium
+= Mittel
+Hard
+= Schwer

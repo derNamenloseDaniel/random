@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable Bollards</title>
+<meta name="description" content="Learn to tell the country from bollards, the posts beside the road: easy ones such as Australia first, then the hard ones such as Norway and Sweden. For every country in GeoGuessr.">
+<link rel="alternate" hreflang="de" href="de/learnable-bollards-world.html">
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=23"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=41">
+<link rel="stylesheet" href="learn/picker.css?v=29"><link rel="stylesheet" href="learn/history.css?v=3"><link rel="stylesheet" href="learn/teach.css?v=11">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=21"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/data/world-bollards.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"world-bollards", id:"wbollards", country:"World", title:"Learnable Bollards", placeholder:"e.g. Australia or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"easy", label:"Easy", unit:["bollard", "bollards"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"bollard", none:"No easy one here.",
+    groups:{
+      red:{n:"White and red", h:350, s:66, k:"Where is the red, and does it go all the way around?"},
+      own:{n:"Shape of its own", h:46, s:84, k:"Seen once, never forgotten."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"middle", label:"Medium", unit:["bollard", "bollards"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"bollard", none:"None of medium difficulty here.",
+    groups:{
+      europe2:{n:"In Europe", h:24, s:80, k:"Color and shape of the reflector are enough."},
+      stone:{n:"Made of concrete", h:36, s:50, k:"Short and thick, painted by hand."},
+      far:{n:"Rest of the world", h:276, s:46, k:"Reflectors and boards on thin posts, and two with black."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"hard", label:"Hard", unit:["bollard", "bollards"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"bollard", none:"No hard one here.",
+    groups:{
+      north:{n:"Nordic and Baltic", h:200, s:66, k:"Look at the height of the black band and at the back."},
+      light:{n:"White or yellow reflector", h:46, s:84, k:"All four have two dots at the back."},
+      red2:{n:"Red reflector", h:350, s:66, k:"Is the whole top black, or is there white above it?"},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }],
+  introTitle:"How to use bollards",
+  intro:`<p>Bollards are the posts beside the road. In the pictures, the front is on the left and the back on the right.</p>
+    <p>Look at the reflector first: its color, its shape and what is at the back. Then at the black part.</p>
+    <p>Cars see the front of the posts on their own side. Look back along the road to see the other side of the same post.</p>
+    <p>Towns have other posts. Only trust the ones on country roads.</p>`,
+  links:[["https://geomastr.com/bollards", "Geomastr: bollards", "The bollards of 97 countries, from the front and the back."], ["https://signlore.org/en/bollards", "Signlore: bollards", "3D models that you can turn."]],
+  about:`Compared: <a href="https://geomastr.com/bollards" target="_blank" rel="noopener">Geomastr</a>, <a href="https://signlore.org/en/bollards" target="_blank" rel="noopener">Signlore</a>, <a href="https://metaspotter.com/en/bollards" target="_blank" rel="noopener">MetaSpotter</a>, <a href="https://geometas.com/metas/categories/bollards" target="_blank" rel="noopener">Geometas</a> and <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. The source is linked below every entry. All pictures are our own drawings. Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Australia, Turkey and New Zealand", ch:"easy ones", keys:["au", "tr", "nz"], html:`The side they drive on tells Australia from Turkey. Australia also has gum trees and is mostly flat.`},
+    {t:"Red bands", keys:["fr", "pl", "ec", "mn"], html:`Straight, slanted, two rings or a bowling pin.`},
+    {t:"Yellow or round", keys:["is", "jp", "tw"]},
+    {t:"Short and thick", keys:["gb", "mx", "lk"], play:["you know the easy ones now", "the medium ones are next"]},
+    {layer:"middle", t:"Europe: no black at all, or orange", ch:"medium ones", keys:["czsk", "nl", "be"]},
+    {layer:"middle", t:"Southern Europe", keys:["it", "gr", "pt"]},
+    {layer:"middle", t:"Concrete in Asia", keys:["thla", "vn", "bd", "kg"]},
+    {layer:"middle", t:"Concrete in South America", keys:["pe", "uy"]},
+    {layer:"middle", t:"Asia: thin posts and boards", keys:["kz", "kr", "my"]},
+    {layer:"middle", t:"America and southern Africa", keys:["us", "gt", "za"], play:["you know the medium ones now", "the hard ones are next"]},
+    {layer:"hard", t:"The three Scandinavian countries", ch:"hard ones", keys:["dk", "no", "se"], html:`Denmark has orange and no black. In Norway the black starts at the very top, in Sweden there is white above it.`},
+    {layer:"hard", t:"Finland and the Baltic states", keys:["fi", "ee", "lv", "lt"], html:`Finland is tall and slim. Lithuania is the only one without dots at the back.`},
+    {layer:"hard", t:"Germany and its neighbors", keys:["de", "lu", "ch", "es"], html:`Count the screws, and look at the color.`},
+    {layer:"hard", t:"The top is black", keys:["at", "sime", "rs"], html:`Dark red in Austria, bright red in Slovenia, off the middle in Serbia.`},
+    {layer:"hard", t:"Red with white above it", keys:["hr", "hu", "cy"]},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Easy\". These alone are worth many points.", "Then do \"Medium\". Leave \"Hard\" for later.", "In the game, look at a bollard from both sides before you guess."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D[C.layers[0].id].items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=3"></script><script src="learn/picker.js?v=30"></script><script src="learn/sync.js?v=2"></script><script src="learn/history.js?v=12"></script>
+<script src="learn/quiz.js?v=55"></script><script src="learn/places/world-bollards.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=30"></script>
+</body></html>

@@ -3103,3 +3103,229 @@ Geometas: license plates
 = Geometas: Kennzeichen
 GeoGuess: license plates
 = GeoGuess: Kennzeichen
+
+## bollards-world
+White, red in front, gray at the back
+= Weiß, vorne rot, hinten grau
+Flat, no black at all. The red ones are mostly on the left, the side they drive on.
+= Flach, ganz ohne Schwarz. Die roten stehen meist links, auf der Fahrseite.
+Turkey has a similar one, but there they drive on the right.
+= Die Türkei hat einen ähnlichen, aber dort ist Rechtsverkehr.
+White and flat, only red in front
+= Weiß und flach, nur vorne rot
+No black, nothing at the back. The red ones are on the right, the side they drive on.
+= Kein Schwarz, hinten nichts. Die roten stehen rechts, auf der Fahrseite.
+In Australia they drive on the left, and the back is gray.
+= In Australien ist Linksverkehr und die Rückseite ist grau.
+Red strip around the post
+= Roter Streifen um den Pfosten
+In Australia the red stops at the edge.
+= In Australien hört das Rot an der Kante auf.
+Some are green or black.
+= Manche sind grün oder schwarz.
+Round, red band below the top
+= Rund, rotes Band unter der Spitze
+White with a small tip.
+= Weiß mit kleiner Spitze.
+Also gray instead of red.
+= Auch grau statt rot.
+Slanted red band
+= Schräges rotes Band
+A dark red reflector inside the band, often a number below.
+= Ein dunkelroter Reflektor im Band, darunter oft eine Nummer.
+In Ukraine only in the far west.
+= In der Ukraine nur ganz im Westen.
+Round, two red rings
+= Rund, zwei rote Ringe
+Very common there.
+= Dort sehr häufig.
+Often only one ring.
+= Oft nur ein Ring.
+Like a bowling pin
+= Wie ein Bowling-Pin
+Two red bands and a wide foot.
+= Zwei rote Bänder und ein breiter Fuß.
+Yellow, slanted white reflector
+= Gelb, schräger weißer Reflektor
+On nearly every road in the country.
+= An fast jeder Straße im Land.
+On the Faroe Islands the one in front is orange.
+= Auf den Färöern ist der vordere orange.
+Black top, white middle, black foot
+= Oben schwarz, Mitte weiß, unten schwarz
+Round, with a large red reflector.
+= Rund, mit großem rotem Reflektor.
+In Indonesia mostly on Borneo.
+= In Indonesien meist auf Borneo.
+Short and round, black foot
+= Kurz und rund, unten schwarz
+White, often with a light ring near the top.
+= Weiß, oft mit hellem Ring nahe der Spitze.
+Thin, round reflector on top
+= Dünn, runder Reflektor oben
+White on one side, orange on the other.
+= Auf einer Seite weiß, auf der anderen orange.
+Short, wide block with a black foot
+= Kurzer, breiter Block, unten schwarz
+Stone, with a white top.
+= Aus Stein, oben weiß.
+Yellow and black, round reflectors
+= Gelb-schwarz, runde Reflektoren
+Two or three on a black plate: orange on one side, red on the other.
+= Zwei oder drei auf schwarzer Platte: auf einer Seite orange, auf der anderen rot.
+Two orange reflectors, one above the other
+= Zwei orange Reflektoren übereinander
+One white reflector at the back.
+= Hinten ein weißer Reflektor.
+In winter some are blue.
+= Im Winter sind manche blau.
+Black top with a red reflector in it
+= Schwarze Spitze mit rotem Reflektor
+Slanted at the top, white at the back.
+= Oben schräg, hinten weiß.
+Albania also has gray at the back.
+= Albanien hat hinten auch Grau.
+Red reflector, no black
+= Roter Reflektor, kein Schwarz
+Light gray or white, with a flat dome.
+= Hellgrau oder weiß, oben leicht rund.
+Orange reflector, no black
+= Oranger Reflektor, kein Schwarz
+White at the back.
+= Hinten weiß.
+Others are dark brown with two red stripes.
+= Andere sind dunkelbraun mit zwei roten Streifen.
+Round, wide orange reflector
+= Rund, breiter oranger Reflektor
+The black band is slanted, the back is plain.
+= Das schwarze Band ist schräg, hinten ist kein Reflektor.
+Near Spain also the Spanish one.
+= Nahe Spanien auch der spanische.
+Almost square red reflector
+= Fast quadratischer roter Reflektor
+High up, in a slanted black band.
+= Weit oben, in einem schrägen schwarzen Band.
+Square, black and white bands
+= Eckig, schwarze und weiße Bänder
+Concrete with a pointed top.
+= Aus Beton mit Spitze.
+Small, square, red top
+= Klein, eckig, oben rot
+Concrete, on almost every road.
+= Aus Beton, an fast jeder Straße.
+Thick, red and white
+= Dick, rot und weiß
+Concrete, round or square, in many stripes.
+= Aus Beton, rund oder eckig, mit vielen Streifen.
+One thin black stripe, no reflector
+= Ein dünner schwarzer Streifen, kein Reflektor
+White, the stripe is slanted and near the top.
+= Weiß, der Streifen ist schräg und weit oben.
+Yellow top
+= Oben gelb
+Concrete, sometimes with a red top instead.
+= Aus Beton, manchmal oben rot.
+Square, one side is yellow
+= Eckig, eine Seite ist gelb
+White in front, tall and made of concrete.
+= Vorne weiß, hoch und aus Beton.
+Two boards at a right angle
+= Zwei Bretter im rechten Winkel
+Red on one side, white on the other, in black.
+= Auf einer Seite rot, auf der anderen weiß, in Schwarz.
+Round reflector on black
+= Runder Reflektor auf Schwarz
+White on one side, yellow on the other.
+= Auf einer Seite weiß, auf der anderen gelb.
+Thin, black bands on the lower half
+= Dünn, unten schwarze Bänder
+White with a red reflector near the top.
+= Weiß mit rotem Reflektor nahe der Spitze.
+Reflector on a thin metal post
+= Reflektor an dünner Metallstange
+The shape can show the state.
+= Die Form kann den Bundesstaat verraten.
+Board with red and white arrows
+= Tafel mit roten und weißen Pfeilen
+On a thin post, along bends.
+= An einer dünnen Stange, in Kurven.
+Round, two thin black rings
+= Rund, zwei dünne schwarze Ringe
+White with a small tip. Bollards are rare there.
+= Weiß mit kleiner Spitze. Leitpfosten sind dort selten.
+In Canada only in Alberta, with a black top.
+= In Kanada nur in Alberta, oben schwarz.
+Orange stripe above a yellow reflector
+= Oranger Streifen über gelbem Reflektor
+The only one in Scandinavia without black.
+= Der einzige in Skandinavien ohne Schwarz.
+Flat and bent, black right at the top
+= Flach und gebogen, ganz oben schwarz
+The white reflector is inside the slanted black field. Two dots at the back.
+= Der weiße Reflektor sitzt im schrägen schwarzen Feld. Hinten zwei Punkte.
+White top, black band further down
+= Oben weiß, schwarzes Band weiter unten
+A narrow gray reflector, orange at junctions. Many shapes: slanted, round or flat.
+= Ein schmaler grauer Reflektor, an Kreuzungen orange. Viele Formen: schräg, rund oder flach.
+In the south like Germany.
+= Im Süden wie in Deutschland.
+Tall and slim, tall white reflector
+= Hoch und schlank, hoher weißer Reflektor
+The black band is slanted. Round or bent, two dots at the back.
+= Das schwarze Band ist schräg. Rund oder gebogen, hinten zwei Punkte.
+Round like a baton, straight band
+= Rund wie ein Stab, gerades Band
+One reflector in front, two dots at the back, white or orange.
+= Vorne ein Reflektor, hinten zwei Punkte, weiß oder orange.
+Thin and bent, number below
+= Dünn und gebogen, darunter eine Nummer
+Orange in front, white rectangle at the back
+= Vorne orange, hinten weißes Rechteck
+Slanted at the top. The other two Baltic states have dots at the back.
+= Oben schräg. Die anderen beiden baltischen Staaten haben hinten Punkte.
+White reflector with two screws
+= Weißer Reflektor mit zwei Schrauben
+Slanted black band, two dots at the back.
+= Schräges schwarzes Band, hinten zwei Punkte.
+White reflector with three screws
+= Weißer Reflektor mit drei Schrauben
+Otherwise like in Germany.
+= Sonst wie in Deutschland.
+Yellow reflector, two dots at the back
+= Gelber Reflektor, hinten zwei Punkte
+Slanted black band, sometimes with a colored top.
+= Schräges schwarzes Band, manchmal mit farbiger Spitze.
+Round with a dome, straight band
+= Rund mit Kuppe, gerades Band
+A light reflector, two dots at the back.
+= Ein heller Reflektor, hinten zwei Punkte.
+In Switzerland also like in Germany.
+= In der Schweiz auch wie in Deutschland.
+Black top, dark red reflector
+= Schwarze Spitze, dunkelroter Reflektor
+Dark gray at the back. Many have a small knob on top.
+= Hinten dunkelgrau. Viele haben oben einen kleinen Knopf.
+Black top, bright red reflector
+= Schwarze Spitze, hellroter Reflektor
+Montenegro also has one with a slanted band.
+= Montenegro hat auch einen mit schrägem Band.
+Red reflector, sharp top
+= Roter Reflektor, scharfe Spitze
+The black band is high up, little white above it.
+= Das schwarze Band sitzt weit oben, darüber ist wenig Weiß.
+Red reflector, rounded top
+= Roter Reflektor, runde Spitze
+The black band is lower, more white above it.
+= Das schwarze Band sitzt tiefer, darüber ist mehr Weiß.
+Red reflector off the middle
+= Roter Reflektor neben der Mitte
+Flat, often with a black top. White at the back.
+= Flach, oft mit schwarzer Spitze. Hinten weiß.
+Small red reflector, slanted top
+= Kleiner roter Reflektor, schräge Spitze
+No black, white at the back. In Turkey the post is flat.
+= Kein Schwarz, hinten weiß. In der Türkei ist der Pfosten flach.
+Geomastr: bollards
+= Geomastr: Leitpfosten
+Signlore: bollards
+= Signlore: Leitpfosten

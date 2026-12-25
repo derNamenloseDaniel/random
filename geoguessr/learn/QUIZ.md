@@ -184,5 +184,6 @@ Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was r
 - `by`, `two`: a question with two or three answers beside the map. The arrow keys left, right and down answer. `picture:true`: the picture of a country (`img`) is shown in its panel.
 - Writing on signs: `FONTS=... python learn/tools/world_writing.py learn` after `world.py`. The tables of clues with their sources are in that file, `world_clues.py` makes the data of such a page. `together:true` in `LEARN`: the panel of a country also shows its clues from the other layers.
 - License plates: `FONTS=... python learn/tools/world_plates.py learn` after `world.py`. The second layer shows a plate together with a second clue (land, script, driving side), so only one country is left.
+- Bollards: `python learn/tools/world_bollards.py learn` after `world.py`. `POST` describes each post, front and back; three layers by difficulty.
 - Road lines: `python learn/tools/road_lines.py learn` after `world.py`. All facts and their sources are in that file, the drawings are made by it too. `none` is the text for a country without a clue.
 - Tests: `lines_test.js`, and `clue_test.js` for the special lines.

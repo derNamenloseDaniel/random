@@ -6883,3 +6883,153 @@ GeoGuess
 = GeoGuess
 GeoGuessr Note
 = GeoGuessr Note
+
+## bollards-world
+Learnable Bollards
+= Lernkarte: Leitpfosten
+Learn to tell the country from bollards, the posts beside the road: easy ones such as Australia first, then the hard ones such as Norway and Sweden. For every country in GeoGuessr.
+= Lern, das Land an den Leitpfosten neben der Straße zu erkennen: zuerst leichte wie Australien, dann schwere wie Norwegen und Schweden. Für alle Länder in GeoGuessr.
+e.g. Australia or yellow
+= z. B. Australien oder gelb
+Easy
+= Leicht
+bollard
+= Leitpfosten
+bollards
+= Leitpfosten
+No easy one here.
+= Hier gibt es keinen leichten.
+White and red
+= Weiß und rot
+Where is the red, and does it go all the way around?
+= Wo ist das Rot, und geht es ganz herum?
+Shape of its own
+= Eigene Form
+Seen once, never forgotten.
+= Einmal gesehen, nie vergessen.
+Medium
+= Mittel
+None of medium difficulty here.
+= Hier gibt es keinen mittelschweren.
+In Europe
+= In Europa
+Color and shape of the reflector are enough.
+= Farbe und Form des Reflektors reichen.
+Made of concrete
+= Aus Beton
+Short and thick, painted by hand.
+= Kurz und dick, von Hand bemalt.
+Rest of the world
+= Rest der Welt
+Reflectors and boards on thin posts, and two with black.
+= Reflektoren und Tafeln an dünnen Pfosten, dazu zwei mit Schwarz.
+Hard
+= Schwer
+No hard one here.
+= Hier gibt es keinen schweren.
+Nordic and Baltic
+= Norden und Baltikum
+Look at the height of the black band and at the back.
+= Achte auf die Höhe des schwarzen Bands und auf die Rückseite.
+White or yellow reflector
+= Weißer oder gelber Reflektor
+All four have two dots at the back.
+= Alle vier haben hinten zwei Punkte.
+Red reflector
+= Roter Reflektor
+Is the whole top black, or is there white above it?
+= Ist die ganze Spitze schwarz, oder ist darüber noch Weiß?
+How to use bollards
+= So helfen dir Leitpfosten
+Bollards are the posts beside the road. In the pictures, the front is on the left and the back on the right.
+= Leitpfosten stehen am Straßenrand. Auf den Bildern ist links die Vorderseite und rechts die Rückseite.
+Look at the reflector first: its color, its shape and what is at the back. Then at the black part.
+= Achte zuerst auf den Reflektor: Farbe, Form und was hinten ist. Dann auf den schwarzen Teil.
+Cars see the front of the posts on their own side. Look back along the road to see the other side of the same post.
+= Autos sehen die Vorderseite der Pfosten auf ihrer Seite. Schau auf der Straße zurück, dann siehst du die andere Seite desselben Pfostens.
+Towns have other posts. Only trust the ones on country roads.
+= In Orten stehen andere Pfosten. Verlass dich nur auf die an Landstraßen.
+Geomastr: bollards
+= Geomastr: Leitpfosten
+The bollards of 97 countries, from the front and the back.
+= Die Leitpfosten von 97 Ländern, von vorne und hinten. Auf Englisch.
+Signlore: bollards
+= Signlore: Leitpfosten
+3D models that you can turn.
+= 3D-Modelle zum Drehen. Auf Englisch.
+Compared:
+= Verglichen:
+Signlore
+= Signlore
+MetaSpotter
+= MetaSpotter
+Geometas
+= Geometas
+. The source is linked below every entry. All pictures are our own drawings. Outlines:
+= . Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind selbst gezeichnet. Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Australia, Turkey and New Zealand
+= Australien, Türkei und Neuseeland
+easy ones
+= leichte
+The side they drive on tells Australia from Turkey. Australia also has gum trees and is mostly flat.
+= Die Straßenseite unterscheidet Australien von der Türkei. Australien hat außerdem Eukalyptusbäume und ist meist flach.
+Red bands
+= Rote Bänder
+Straight, slanted, two rings or a bowling pin.
+= Gerade, schräg, zwei Ringe oder ein Kegel.
+Yellow or round
+= Gelb oder rund
+Short and thick
+= Kurz und dick
+you know the easy ones now
+= du kennst jetzt die leichten
+the medium ones are next
+= als Nächstes kommen die mittleren
+Europe: no black at all, or orange
+= Europa: ganz ohne Schwarz oder mit Orange
+medium ones
+= mittlere
+Southern Europe
+= Südeuropa
+Concrete in Asia
+= Beton in Asien
+Concrete in South America
+= Beton in Südamerika
+Asia: thin posts and boards
+= Asien: dünne Pfosten und Tafeln
+America and southern Africa
+= Amerika und südliches Afrika
+you know the medium ones now
+= du kennst jetzt die mittleren
+the hard ones are next
+= als Nächstes kommen die schweren
+The three Scandinavian countries
+= Die drei skandinavischen Länder
+hard ones
+= schwere
+Denmark has orange and no black. In Norway the black starts at the very top, in Sweden there is white above it.
+= Dänemark hat Orange und kein Schwarz. In Norwegen beginnt das Schwarz ganz oben, in Schweden ist darüber noch Weiß.
+Finland and the Baltic states
+= Finnland und das Baltikum
+Finland is tall and slim. Lithuania is the only one without dots at the back.
+= Finnland ist hoch und schlank. Litauen ist das einzige ohne Punkte hinten.
+Germany and its neighbors
+= Deutschland und Nachbarn, dazu Spanien
+Count the screws, and look at the color.
+= Zähl die Schrauben und achte auf die Farbe.
+The top is black
+= Die Spitze ist schwarz
+Dark red in Austria, bright red in Slovenia, off the middle in Serbia.
+= Dunkelrot in Österreich, hellrot in Slowenien, neben der Mitte in Serbien.
+Red with white above it
+= Rot mit Weiß darüber
+Start with \"Easy\". These alone are worth many points.
+= Fang mit „Leicht“ an. Schon die bringen viele Punkte.
+Then do \"Medium\". Leave \"Hard\" for later.
+= Mach dann „Mittel“. Heb dir „Schwer“ für später auf.
+In the game, look at a bollard from both sides before you guess.
+= Sieh dir im Spiel einen Leitpfosten von beiden Seiten an, bevor du rätst.
+Geomastr
+= Geomastr
