@@ -1,0 +1,65 @@
+"""Borders between the neighbors of a country: `borders` next to `land` in data/<key>.js (base) or geo/<key>.js. Without them all neighbors look like one country.
+
+    python borders.py <workdir> <learn dir> [key ...]          after the script of the map (and road_map.py / state_roads.py)
+
+Reads geo_dl/ne_10m_admin_0_countries.geojson from workdir: Natural Earth, public domain. A border = a piece of outline that two countries share.
+The borders of the country itself are left out, its areas show them. Projections: MAPS, the same as in the script of each map."""
+import sys, os, json, re, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import quizlib as q
+from maplib import merc, write_js
+from shapely.geometry import LineString, MultiLineString, Point, Polygon
+from shapely.ops import linemerge, unary_union, nearest_points
+sys.stdout.reconfigure(encoding="utf-8")
+W, OUT = sys.argv[1:3]
+DE, MX, BR, ZA, ID = (5.86, 55.06, 62), (-117.2, 32.8, 26), (-74.1, 5.4, 20), (16.4, -22.0, 48), (95, 6.1, 40)
+MAPS = {"russia-phone": ((18.8, 78.2, 11.6), "RUS"), "brazil-phone": (BR, "BRA"), "brazil-states": (BR, "BRA"), "mexico-phone": (MX, "MEX"), "mexico-states": (MX, "MEX"), "peru-provinces": ((-81.4, 0.1, 50), "PER"),
+        "south-africa-phone": (ZA, "ZAF"), "south-africa-highways": (ZA, "ZAF"), "germany-states": (DE, "DEU"), "germany-districts": (DE, "DEU"), "austria-states": ((9.52, 49.03, 100), "AUT"), "switzerland-cantons": ((5.95, 47.81, 172), "CHE"),
+        "norway-highways": ((4.0, 71.4, 46), "NOR"), "indonesia-provinces": (ID, "IDN"), "indonesia-kabupaten": (ID, "IDN"), "indonesia-clues": (ID, "IDN"),
+        "philippines-provinces": ((116.7, 21.2, 60), "PHL")}
+SKIP = {"KAB", "USG", "CNM", "KAS"}  # leases and strips that no map of ours shows as a country
+
+own = collections.defaultdict(list)  # piece of outline -> countries
+for f in q.rd(os.path.join(W, "geo_dl/ne_10m_admin_0_countries.geojson"))["features"]:
+    a = f["properties"]["ADM0_A3"]
+    if a in SKIP: continue
+    for p in q._polys(q.shape(f["geometry"])):
+        for r in [p.exterior, *p.interiors]:
+            c = list(r.coords)
+            for s, e in zip(c, c[1:]): own[(s, e) if s < e else (e, s)].append(a)
+own = {k: v for k, v in own.items() if len(set(v)) > 1}
+
+
+def rings(d): return [[tuple(map(float, x.split(","))) for x in re.findall(r"-?[\d.]+,-?[\d.]+", m)] for m in d.split("M") if m]
+def solid(d): # the polygons of a path, holes stay holes
+    g = Polygon()
+    for r in sorted((Polygon(r).buffer(0) for r in rings(d) if len(r) > 2), key=lambda p: -p.area): g = g.symmetric_difference(r)
+    return g
+def read(p): t = open(p, encoding="utf-8").read(); return t[:t.index(" = ")], json.loads(t[t.index("{"):t.rindex("}") + 1])
+
+
+for key in sys.argv[3:] or MAPS:
+    (lon, lat, s), me = MAPS[key]; at = {k: os.path.join(OUT, k, key + ".js") for k in ("data", "geo")}; F = {k: read(p) for k, p in at.items() if os.path.exists(p)}; D = F["data"][1]
+    base = D["base"] if D.get("base", {}).get("land") else None; where = "data" if base else "geo"; base = base if base else F["geo"][1]
+    xy = lambda lo, la: ((lo - lon) * s, (merc(lat) - merc(la)) * s); land = solid(base["land"]); x0, y0, x1, y1 = land.bounds
+    items = {k: v for l in D["layers"].values() for k, v in l["items"].items() if v.get("d")}; first = next(iter(D["layers"].values()))["items"].values(); areas = unary_union([solid(v["d"]) for v in first if v.get("d")]).buffer(.6)
+    ends = collections.Counter(); keep = []; mine = set()
+    for (a, b), v in own.items():
+        if not (-180 < a[0] and abs(a[1]) < 84): continue
+        p, r = xy(*a), xy(*b)
+        if s < 13 and p[0] < x0 - 50: p, r = (p[0] + 360 * s, p[1]), (r[0] + 360 * s, r[1])  # beyond 180 degrees
+        if max(p[0], r[0]) < x0 or min(p[0], r[0]) > x1 or max(p[1], r[1]) < y0 or min(p[1], r[1]) > y1: continue
+        if me in v: mine |= {p, r}
+        else: keep.append((p, r))
+    m = linemerge(MultiLineString(keep)) if keep else MultiLineString(); lines = []
+    for l in q._lines(m):
+        c = list(l.simplify(.35).coords)
+        for i, j in ((0, 0), (-1, len(c))): # where three countries meet the line goes on to the area that is drawn: its outline is simpler than ours
+            if not areas.is_empty and c[i] in mine:
+                n = nearest_points(areas, Point(c[i]))[0]
+                if 0 < n.distance(Point(c[i])) < 9: c.insert(j, (n.x, n.y)) if i == 0 else c.append((n.x, n.y))
+        lines.append(LineString(c))
+    g = unary_union(lines).intersection(land.buffer(.5)).difference(areas) if lines else MultiLineString(); g = linemerge(g) if g.geom_type == "MultiLineString" and not g.is_empty else g
+    g = MultiLineString([l for l in q._lines(g) if l.length > 1.5]); base.pop("borders", None)
+    if not g.is_empty: base["borders"] = q.line_path(g)
+    write_js(at[where], F[where][0], F[where][1]); print(key, where, len(g.geoms), "borders", round(g.length))

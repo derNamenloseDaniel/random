@@ -14,6 +14,7 @@ for (const { f, t } of pages) {
   if (!t.includes(`learn/data/${k}.js`)) fail(k, "page loads other data"); if (!t.includes(`<title>${C.title}</title>`)) fail(k, "title differs from <title>");
   const kb = dt.length / 1024, [x0, y0, x1, y1] = D.fit; let n = 0; if (kb > (Object.values(D.layers).some(l => Object.keys(l.items).length > 300) ? 700 : C.layers[0].dots ? 560 : 450)) fail(k, `data is ${kb | 0} KB`); if (it.length > 60000) fail(k, `index is ${it.length / 1024 | 0} KB`);
   if (!(x1 > x0 && y1 > y0) || Math.max(x1 - x0, y1 - y0) < 150 || Math.max(x1 - x0, y1 - y0) > (k === "world" ? 2600 : 2000)) fail(k, "size of the map: " + D.fit);
+  if (D.base?.land && D.base.names?.length > 1 && !D.base.borders && !/^usa/.test(k)) fail(k, "no borders between the neighbors, run tools/borders.py");
   const dir = path.join(L, "img", k, "photo"), files = new Set(fs.existsSync(dir) ? fs.readdirSync(dir) : []), pt = read(path.join(L, "data", k + "-photos.js")); // real photos: file, author, free license, link to the source
   if (!!pt !== t.includes(`learn/data/${k}-photos.js`)) fail(k, "photos: page and data do not fit together");
   if (pt && run(pt, "photos")) for (const [l, o] of Object.entries(box.window.LEARN_PHOTOS)) for (const [q, a] of Object.entries(o)) {

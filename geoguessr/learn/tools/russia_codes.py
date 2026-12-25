@@ -78,7 +78,7 @@ two = [dict(key=k, n=n, g=z, geom=G2[k], city=(BIG[k], *spot(BIG[k]))) for k, (n
 # 3. the background: all other land
 near = unary_union([east(q.shape(f["geometry"])).intersection(box(-30, -12, 230, 82)) for f in q.rd(at("geo_dl/ne_10m_admin_0_countries.geojson"))["features"] if f["properties"]["ADM0_A3"] != "GRL"])
 near = near.intersection(unary_union([box(-30, -12, 62, 60), box(60, -12, 230, 56), box(-30, 50, 32, 82), box(186, 50, 230, 82)])); back = q.project(near, P).buffer(0).simplify(1.8).buffer(0).difference(land.buffer(.1)); back = q.MultiPolygon([p for p in q._polys(back) if p.area > 60 and p.buffer(-.7).area > 0])
-names = [("Finland", 25.8, 63.5), ("Ukraine", 31.5, 49.2), ("Kazakhstan", 67, 48.3), ("Mongolia", 103, 46.8), ("China", 122, 46.5), ("Belarus", 27.9, 53.4), ("Georgia", 43.4, 42.1), ("Japan", 143.0, 43.4)]
+names = [("Finland", 25.8, 63.5), ("Ukraine", 31.5, 49.2), ("Kazakhstan", 67, 48.3), ("Mongolia", 103, 46.8), ("China", 104, 36.5), ("Belarus", 27.9, 53.4), ("Georgia", 43.4, 42.1), ("Japan", 138.0, 36.4)]
 print("cities", len(C), "land parts", len(back.geoms))
 cities = [(n, *spot(n), v[2] / 1000) for n, v in C.items() if v[2]]
 names = [(n, *P(x, y)) for n, x, y in names]

@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
+          - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card steady result score zone eye bars four bubbles dots pointer move}
           - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}

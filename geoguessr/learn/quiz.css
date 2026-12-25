@@ -16,7 +16,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #map.hand{cursor:pointer} #map.drag{cursor:grabbing}
 #view path,#lens path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;fill-rule:evenodd}
-.land{fill:var(--land);stroke:var(--land-line);stroke-width:1;pointer-events:none}
+.land{fill:var(--land);stroke:var(--land-line);stroke-width:1;pointer-events:none} .nb{fill:none;stroke:var(--land-line);stroke:color-mix(in srgb,var(--land-line) 72%,var(--ink));stroke-width:1.2;stroke-linejoin:round;pointer-events:none} /* borders between the neighbors */
 .lines{fill:none;stroke:var(--land-line);stroke-width:1.2;pointer-events:none} .lines.top{stroke:var(--prov);stroke-width:1.3;stroke-dasharray:4 4} .many .lines.top{stroke:var(--stroke);stroke-width:1.3;stroke-dasharray:none}
 /* alternative style: only the real borders, thick. The areas have a line in their own color, so that no gaps show; in the quiz, where all have one color, a faint one */
 .coast{fill:none;stroke:var(--stroke);stroke-width:1.7;pointer-events:none} body:not(.alt) .coast{display:none} .alt .lines.top,.quiz.many.alt .lines.top{stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
@@ -41,8 +41,8 @@ body.road .areas .r.tiny:not(.asked,.target,.good,.bad){stroke-width:1;stroke-op
 .lab.on{fill:#000;stroke:#fff;stroke-width:4px}
 .quiz.states .lines.top{stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
 /* road map: always light, like the map in the game */
-.base{display:none;pointer-events:none} body.road .base{display:block} body.road #stage{background:#8fd8ea} body.road .land,body.road .lines.top,body.road .coast{display:none}
-.b-out{fill:#f1ede3;stroke:#77797f;stroke-width:1} .b-in{fill:#f8f5ec;stroke:none} .b-lake{fill:#8fd8ea} .b-riv{fill:none;stroke:#7cc9de;stroke-width:1.6} .wide .b-riv{stroke-width:1.1}
+.base{display:none;pointer-events:none} body.road .base{display:block} body.road #stage{background:#8fd8ea} body.road .land,body.road .nb,body.road .lines.top,body.road .coast{display:none}
+.b-out{fill:#f1ede3;stroke:#77797f;stroke-width:1} .b-nb{fill:none;stroke:#77797f;stroke-width:1} .b-in{fill:#f8f5ec;stroke:none} .b-lake{fill:#8fd8ea} .b-riv{fill:none;stroke:#7cc9de;stroke-width:1.6} .wide .b-riv{stroke-width:1.1}
 .b-prov{fill:none;stroke:#7b7f88;stroke-width:1.1;stroke-dasharray:3 3} .b-case{fill:none;stroke:#9ba8bb;stroke-width:3.2} .b-road{fill:none;stroke:#e6ebf2;stroke-width:1.8} .wide .b-case{display:none} .wide .b-road{stroke:#b3bfce;stroke-width:1}
 .b-sh{fill:#fff;stroke:#5b6470;stroke-width:1} .b-shn{fill:#333a44;font-weight:700;text-anchor:middle;dominant-baseline:central}
 body.road .areas .r{fill-opacity:.3;stroke:#5a2ca0;stroke-width:2;filter:none} body.road.blind .areas .r:not(.good,.bad,.target,.done){fill-opacity:0;stroke:none} body.road .areas :is(.good,.bad,.target){fill-opacity:.5;stroke-width:3} body.road.blind .areas .r.done{fill-opacity:.3;stroke-width:1.2} body.road .hl.front{stroke:#5a2ca0;stroke-width:3.5}
@@ -55,7 +55,7 @@ body.road #map .town{fill:#3b3f46;stroke:#fffd} body.road #map .dot{fill:#fff;st
 #map .town.told.told{fill:#0b5c31!important;stroke:#fff!important;font-weight:800} #map .dot.told{fill:#0b5c31!important;stroke:#fff} .town{fill:#141a22;stroke:#ffffffd9;stroke-width:3.5px;font-weight:600;paint-order:stroke;stroke-linejoin:round} .dot{fill:#141a22;stroke:#fff;stroke-width:1.5} .cap{fill:#fff;stroke:#141a22;stroke-width:1.4} .dot.in{stroke:none} body.road #map .cap{stroke:#4a4f57} body.road #map .dot.in{fill:#4a4f57;stroke:none}
 .ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4} .ring.back{fill:none;stroke:#141a22;stroke-width:8}
 .over .sh text,.shield text{text-anchor:middle;dominant-baseline:central;font-weight:800;font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;font-stretch:condensed}
-body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.roads) .land,body.pure #tip{display:none}
+body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.roads) .land,body.pure:not(.roads) .nb,body.pure #tip{display:none}
 
 /* zoom window next to a tiny area; the mouse passes through it */
 #lens{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:var(--sea);border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}

@@ -186,7 +186,7 @@ const GEO = window.LEARN_GEO; let street = !!GEO && (url.has("view") ? url.get("
 let hard = !!GEO && store.get("lessonroad", false); const onRoad = () => !roads && (lesson ? lesson.test ? hard : lesson.real : street); // hard: the exercises of the lesson use the real map, lesson.real: a slide shows it
 const AREAMAP = C.layers[0].clues ? Cap(C.layers[0].clues[0]) + "karte" : C.layers[0].ask === "name" ? Cap(C.layers[0].unit[0]) + "karte" : C.layers[0].ask === "image" ? "Schilderkarte" : "Lernkarte";
 function roadMap(g, small) { // what is under the areas
-  const add = (d, c) => d && el("path", {d, class:c}, g), all = GEO.roads.map(r => r[1]).join(""); add((GEO.land || "") + (B.land || ""), "b-out"); add(Object.values(D.layers[C.layers[0].id].items).map(v => v.d).join(""), "b-in"); add(GEO.lakes, "b-lake"); add(GEO.rivers.map(r => r[1]).join(""), "b-riv"); add(GEO.lines || B.lines, "b-prov"); if (!small) add(all, "b-case"); add(all, "b-road");
+  const add = (d, c) => d && el("path", {d, class:c}, g), all = GEO.roads.map(r => r[1]).join(""); add((GEO.land || "") + (B.land || ""), "b-out"); add(B.borders, "b-nb"); add(Object.values(D.layers[C.layers[0].id].items).map(v => v.d).join(""), "b-in"); add(GEO.lakes, "b-lake"); add(GEO.rivers.map(r => r[1]).join(""), "b-riv"); add(GEO.lines || B.lines, "b-prov"); if (!small) add(all, "b-case"); add(all, "b-road");
 }
 let alt = !!C.altStyle && store.get("borders", true), bare = store.get("bare", false), folded = bare && !url.has("find"), hl = [], marks = null, landPath = null; // folded: the side panel is closed in focus mode
 
@@ -197,7 +197,7 @@ function use(l) { // draws the data of a layer
   solid = KS.flatMap(k => rings(k).flat()).filter(([x, y], i) => i % 3 === 0 && x >= VIEW[0] && x <= VIEW[2] && y >= VIEW[1] && y <= VIEW[3]);
   view.textContent = main.gL.textContent = main.gT.textContent = lens.gL.textContent = lens.gT.textContent = ""; main.pool.clear(); lens.pool.clear(); main.sig = lens.sig = lens.drawn = main.top = lens.top = ""; E = {}; Z = {};
   document.body.classList.toggle("roads", roads); document.body.classList.toggle("many", KS.length > 150);
-  { const d = B.land || GEO?.land; landPath = d ? el("path", {d, class:"land"}, view) : null; } if (roads && B.lines) el("path", {d:B.lines, class:"lines"}, view);
+  { const d = B.land || GEO?.land; landPath = d ? el("path", {d, class:"land"}, view) : null; } if (B.borders) el("path", {d:B.borders, class:"nb"}, view); if (roads && B.lines) el("path", {d:B.lines, class:"lines"}, view);
   base = GEO && !roads ? el("g", {class:"base"}, view) : null; if (!roads) { const g = el("g", {class:"zones"}, view); for (const k of KS) if (I[k].z) Z[k] = el("path", {d:I[k].z, "data-k":k}, g); } /* the sea around small islands belongs to them */ const g = el("g", {class:roads ? "net" : "areas"}, view); if (roads) el("path", {d:KS.map(k => I[k].line).join(""), class:"case"}, g);
   for (const k of [...KS].sort((a, b) => size(b) - size(a))) E[k] = el("path", {d:I[k].d || I[k].line, class:"r", "data-k":k}, g); // small ones on top
   tiny = {}; atolls = {}; if (L.dots) for (const k of KS) if (I[k].i?.length > 1) atolls[k] = I[k].i.slice(1).map(([cx, cy]) => el("circle", {cx, cy, class:"r tiny", "data-k":k}, g)); if (L.dots) for (const k of KS) tiny[k] = el("circle", {cx:I[k].l[0][0], cy:I[k].l[0][1], class:"r tiny", "data-k":k}, g); tinyAt = 0; // layer option `dots`: what is too small to see is a dot of the same size at every zoom
@@ -481,7 +481,7 @@ function openLens() {
 }
 function fillLens() { // the shapes in the zoom window look like those on the map
   const sig = [lens.key, looks].join(); if (sig === lens.sig) return true; lens.sig = sig; const {x, y, s} = lens.t, g = lens.view, b = [-x / s, -y / s, (lens.w - x) / s, (lens.h - y) / s];
-  g.textContent = ""; g.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); if (B.land) el("path", {d:B.land, class:"land"}, g);
+  g.textContent = ""; g.setAttribute("transform", `translate(${x} ${y}) scale(${s})`); if (B.land) el("path", {d:B.land, class:"land"}, g); if (B.borders) el("path", {d:B.borders, class:"nb"}, g);
   for (const e of view.querySelectorAll(".areas .r:not(.tiny)")) if (hits(b, I[e.dataset.k].b)) { const c = e.cloneNode(); c.classList.remove("hot"); g.append(c); } for (const k of KS) for (const [x, y, r] of I[k].i || []) if (r * s < 4 && x > b[0] && x < b[2] && y > b[1] && y < b[3]) el("circle", {cx:x, cy:y, r:4 / s, class:E[k].getAttribute("class").replace(" hot", "") + " tiny", style:`fill:${E[k].style.fill}`}, g); if (alt) for (const e of view.querySelectorAll(".lines.top,.coast")) g.append(e.cloneNode()); if (!live()) for (const c of ["back", "front"]) el("path", {d:I[lens.k].d, class:"hl " + c}, g);
   return true;
 }

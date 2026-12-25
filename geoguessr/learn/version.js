@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.26", at:"2026-12-25T22:29+01:00", list:[["changed", "Teach me: the end of a chapter shows what comes next and leads to the game"], ["fixed", "Teach me: Back during an exercise ends the exercise first"], ["fixed", "Borders between the neighbors on all maps, China and Japan are written in their middle"]]},
     {v:"1.25", at:"2026-12-25T22:17+01:00", list:[["new", "Russia: Kaliningrad (40 and 401) now has a label and its own row in Teach me"], ["changed", "Maps can be moved further to every side"], ["fixed", "German maps: all neighbors have German names"]]},
     {v:"1.24", at:"2026-12-25T22:05+01:00", list:[["new", "Peru: 25 departments and 196 provinces, with phone codes"], ["fixed", "More place names in German texts can be pointed at"]]},
     {v:"1.23", at:"2026-12-25T21:46+01:00", list:[["new", "Spain: 17 regions and 50 provinces, with phone codes"], ["new", "Road letters of Spain: from regions to cities, step by step"], ["better", "Highlight: long lists of codes need less room"], ["fixed", "Russia: nothing jumps after a wrong answer"]]},

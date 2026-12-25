@@ -530,8 +530,8 @@ Now without help
 = Jetzt ohne Hilfe
 all districts
 = alle Landkreise
-All districts, 12 at a time. What you find is ticked off, so you can stop at any time.
-= Alle Landkreise, je 12 auf einmal. Was du findest, wird abgehakt, du kannst also jederzeit aufhören.
+All districts, 12 at a time. What you find is ticked off, also during a break.
+= Alle Landkreise, je 12 auf einmal. Was du findest, bleibt abgehakt, auch wenn du mal Pause machst.
 Learn the states you meet most often first: "Quiz me" lets you choose one.
 = Lern zuerst die Bundesländer, die dir am häufigsten begegnen: Über „Quiz“ kannst du eines wählen.
 In the game, look for the yellow town sign and read its last line.
@@ -1674,8 +1674,8 @@ There is almost no Street View here. Learn it last, or not at all.
 = Hier gibt es fast kein Street View. Lern es zuletzt oder gar nicht.
 all kabupaten
 = alle Kabupaten
-All 514, 12 at a time. What you find is ticked off, so you can stop at any time.
-= Alle 514, je 12 auf einmal. Was du findest, wird abgehakt, du kannst also jederzeit aufhören.
+All 514, 12 at a time. What you find is ticked off, also during a break.
+= Alle 514, je 12 auf einmal. Was du findest, bleibt abgehakt, auch wenn du mal Pause machst.
 Start with one province: "Quiz me" lets you choose it.
 = Fang mit einer Provinz an: Über „Quiz“ kannst du sie wählen.
 In the game, look for Kab. or Kabupaten on the signs of schools and offices.
@@ -3926,8 +3926,8 @@ Provinces of the south
 = Provinzen des Südens
 Provinces of the jungle
 = Provinzen des Dschungels
-All 196, 12 at a time. What you find is ticked off, so you can stop at any time.
-= Alle 196, immer 12 auf einmal. Was du findest, wird abgehakt, du kannst also jederzeit aufhören.
+All 196, 12 at a time. What you find is ticked off, also during a break.
+= Alle 196, immer 12 auf einmal. Was du findest, bleibt abgehakt, auch wenn du mal Pause machst.
 
 # phone-codes-south-africa
 Learnable Phone Codes South Africa

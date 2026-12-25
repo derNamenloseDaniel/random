@@ -427,8 +427,8 @@ Next
 = Weiter
 Chapters
 = Kapitel
-Stop after any of them, your progress is saved.
-= Du kannst nach jedem aufhören, dein Fortschritt wird gespeichert.
+Every chapter helps in the next round. Your progress is saved, also during a break.
+= Jedes Kapitel hilft dir in der nächsten Runde. Dein Fortschritt bleibt gespeichert, auch wenn du mal Pause machst.
 Click the area this number is from.
 = Klick auf das Gebiet, aus dem diese Nummer kommt.
 {0} Click the area this number is from.
@@ -449,12 +449,6 @@ That is {0}. This {1} is {2}
 = Das ist {0}. Gesucht ist
 go on to the next chapter
 = weiter zum nächsten Kapitel
-stop here
-= hier aufhören
-{0} A good place to
-= {0} Hier kannst du gut
-stop
-= aufhören
 Your progress is saved.
 = Dein Fortschritt ist gespeichert.
 Chapter saved, {0} of {1} done.
@@ -471,12 +465,12 @@ No mistakes!
 = Keine Fehler!
 All correct!
 = Alles richtig!
-Chapter saved, {0} of {1} done.{2}
-= Kapitel gespeichert, {0} von {1} geschafft.{2}
-A good place to stop.
-= Hier kannst du gut aufhören.
-Stop here
-= Hier aufhören
+Keep it up! Next:
+= Weiter so! Als Nächstes:
+Try it in GeoGuessr
+= In GeoGuessr anwenden
+Take a break
+= Pause machen
 Show pattern
 = Muster zeigen
 DOMContentLoaded
@@ -725,8 +719,8 @@ Step {0}: {1}
 = Schritt {0}: {1}
 Start the 2-digit quiz
 = Quiz mit 2 Ziffern starten
-Stop whenever you like, your progress is saved.
-= Hör auf, wann du willst, dein Fortschritt wird gespeichert.
+Keep it up! Your progress is saved, also during a break.
+= Weiter so! Dein Fortschritt bleibt gespeichert, auch wenn du mal Pause machst.
 Picture it
 = Stell es dir vor
 Show 4-digit codes
@@ -1839,3 +1833,9 @@ Maps can be moved further to every side
 = Karten lassen sich in jede Richtung weiter verschieben
 German maps: all neighbors have German names
 = Deutsche Karten: alle Nachbarländer haben deutsche Namen
+Teach me: the end of a chapter shows what comes next and leads to the game
+= Lernmodus: Am Ende eines Kapitels steht, was als Nächstes kommt, und du kannst es gleich im Spiel anwenden
+Teach me: Back during an exercise ends the exercise first
+= Lernmodus: „Zurück“ beendet zuerst die Übung
+Borders between the neighbors on all maps, China and Japan are written in their middle
+= Grenzen zwischen den Nachbarländern auf allen Karten, China und Japan stehen in ihrer Mitte

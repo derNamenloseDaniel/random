@@ -28,7 +28,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
 | `learn/img/<key>/` | Pictures: road signs, and own drawings of poles, plates and writing |
 | `notes/` | Own notes (German): short rules to learn first, explanation and source below |
-| `learn/tools/` | Python scripts that made the files above (shapely, scipy) |
+| `learn/tools/` | Python scripts that made the files above (shapely, scipy). `borders.py` comes last for a new or changed map: it adds the borders between the neighbors |
 
 ## Add a map with `quiz.js`
 
