@@ -1931,9 +1931,9 @@ Turkey
 = 5 Zonen: Eine Ziffer reicht.
 9 zones, then the first two digits.
 = 9 Zonen, dann die ersten zwei Ziffern.
-Phone codes: Turkey, Thailand, Germany, France and Italy, each with map, Teach me and quiz
-= Vorwahlen: Türkei, Thailand, Deutschland, Frankreich und Italien, jeweils mit Karte, Lernmodus und Quiz
 Bollards, plates and writing: solved countries stay green
 = Leitpfosten, Kennzeichen und Schrift: Gelöste Länder bleiben grün
 Numbers are back after hiding the areas on the road map
 = Nummern sind wieder da, wenn man auf der Straßenkarte die Gebiete ausgeblendet hatte
+Phone codes: Turkey, Thailand, Germany, France and Italy
+= Vorwahlen: Türkei, Thailand, Deutschland, Frankreich und Italien

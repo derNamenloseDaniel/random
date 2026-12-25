@@ -4,7 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
-    {v:"1.33", at:"2026-12-26T00:25+01:00", list:[["new", "Vorwahlen: Türkei, Thailand, Deutschland, Frankreich und Italien, jeweils mit Karte, Lernmodus und Quiz"], ["fixed", "Leitpfosten, Kennzeichen und Schrift: Gelöste Länder bleiben grün"], ["fixed", "Nummern sind wieder da, wenn man auf der Straßenkarte die Gebiete ausgeblendet hatte"]]},
+    {v:"1.33", at:"2026-12-26T00:26+01:00", list:[["new", "Vorwahlen: Türkei, Thailand, Deutschland, Frankreich und Italien"], ["fixed", "Leitpfosten, Kennzeichen und Schrift: Gelöste Länder bleiben grün"], ["fixed", "Nummern sind wieder da, wenn man auf der Straßenkarte die Gebiete ausgeblendet hatte"]]},
     {v:"1.32", at:"2026-12-25T23:47+01:00", list:[["new", "Straßennummern: die erste Ziffer in 5 Ländern"], ["fixed", "Straßenlinien-Quiz: Nichts springt mehr, während ein Bild lädt"]]},
     {v:"1.31", at:"2026-12-25T23:21+01:00", list:[["new", "48 Leitpfosten der Welt, mit Lernmodus"]]},
     {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "33 Kennzeichen der Welt, mit Lernmodus"], ["new", "31 Paare aus Kennzeichen und zweitem Hinweis"], ["better", "Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie"]]},
