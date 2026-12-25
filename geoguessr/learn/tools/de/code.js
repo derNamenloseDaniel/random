@@ -48,7 +48,7 @@ module.exports = { NOUNS, NAMES, words,
     quiz:[
       [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [`L.thing || "sign"`, `L.thing || "Schild"`], [`C.stateWord || "state"`, `C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")`], [`Cap(C.layers[0].unit[0]) + " map"`, `Cap(C.layers[0].unit[0]) + "karte"`], ["</b>time</div>", "</b>Zeit</div>"], [`Cap(C.layers[0].clues[0]) + " map"`, `Cap(C.layers[0].clues[0]) + "karte"`], [`["1st", "2nd", "3rd"][n - 1] + " digit"`, `n + ". Ziffer"`],
       ["Quiz<i> me</i>", "Quiz"], ['["Von", v.from]', '["From", v.from]'], ['["Über", ', '["Via", '], ['["Nach", v.to]', '["To", v.to]'], // the names of the rows are ids, see mentions.js
-      ["<td>${esc(a)}</td><td>${b === v.city", "<td>${esc(_de.label(a))}</td><td>${b === v.city"], ["`${name}: ${part}`", "`${_de.label(name)}: ${part}`"]
+      ["<td>${esc(a)}</td><td>${b.h ?", "<td>${esc(_de.label(a))}</td><td>${b.h ?"], ["`${name}: ${part}`", "`${_de.label(name)}: ${part}`"]
     ],
     mentions:[
       ["const P = window.LEARN_PLACES || {all:{}, at:{}}", "const P = _de.places(window.LEARN_PLACES || {all:{}, at:{}})"], ["(?: to ", "(?: bis "],

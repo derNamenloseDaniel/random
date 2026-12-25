@@ -793,6 +793,98 @@ English
 = Deutsch
 
 ## world
+Greenland
+= Grönland
+Faroe Islands
+= Färöer
+Åland
+=
+Svalbard
+= Spitzbergen
+Isle of Man
+=
+Jersey
+=
+Guernsey
+=
+Gibraltar
+=
+Bermuda
+=
+Cayman Islands
+= Kaimaninseln
+Turks and Caicos Islands
+= Turks- und Caicosinseln
+British Virgin Islands
+= Britische Jungferninseln
+Anguilla
+=
+Montserrat
+=
+Falkland Islands
+= Falklandinseln
+South Georgia and the South Sandwich Islands
+= Südgeorgien und die Südlichen Sandwichinseln
+Saint Helena, Ascension and Tristan da Cunha
+= St. Helena, Ascension und Tristan da Cunha
+Pitcairn Islands
+= Pitcairninseln
+Saint Pierre and Miquelon
+= St. Pierre und Miquelon
+Guadeloupe
+=
+Martinique
+=
+Saint Barthélemy
+= Saint-Barthélemy
+Saint Martin
+= Saint-Martin
+French Guiana
+= Französisch-Guayana
+Réunion
+=
+Mayotte
+=
+New Caledonia
+= Neukaledonien
+French Polynesia
+= Französisch-Polynesien
+Wallis and Futuna
+= Wallis und Futuna
+Aruba
+=
+Curaçao
+=
+Sint Maarten
+=
+Bonaire, Sint Eustatius and Saba
+= Bonaire, Sint Eustatius und Saba
+Puerto Rico
+=
+U.S. Virgin Islands
+= Amerikanische Jungferninseln
+Guam
+=
+Northern Mariana Islands
+= Nördliche Marianen
+American Samoa
+= Amerikanisch-Samoa
+Cook Islands
+= Cookinseln
+Niue
+=
+Tokelau
+=
+Norfolk Island
+= Norfolkinsel
+Christmas Island
+= Weihnachtsinsel
+Cocos (Keeling) Islands
+= Kokosinseln
+Hong Kong
+= Hongkong
+Macau
+=
 The star and crescent are in a white disc.
 = Stern und Halbmond liegen in einer weißen Scheibe.
 Golden eagle in the middle.
@@ -937,52 +1029,188 @@ Four red stars, no large one.
 = Vier rote Sterne, kein großer.
 Yellow disc on light blue.
 = Gelbe Scheibe auf Hellblau.
-Not Casablanca.
-= Nicht Casablanca.
-Until 1991 it was Lagos.
-= Bis 1991 war es Lagos.
-Not Douala.
-= Nicht Douala.
-Until 2026 it was Malabo, on the island in the north.
-= Bis 2026 war es Malabo, auf der Insel im Norden.
-Until 1996 it was Dar es Salaam.
-= Bis 1996 war es Daressalam.
-Not Istanbul.
-= Nicht Istanbul.
-Many countries have their embassy in Tel Aviv instead.
-= Viele Länder haben ihre Botschaft stattdessen in Tel Aviv.
+The largest city is Casablanca, but it is not the capital.
+= Die größte Stadt ist Casablanca, sie ist aber nicht die Hauptstadt.
+Until 1991 the capital was Lagos.
+= Bis 1991 war Lagos die Hauptstadt.
+Douala is large too, but not the capital.
+= Douala ist auch groß, aber nicht die Hauptstadt.
+Burma (until 1989)
+= Birma (bis 1989)
+Swaziland (until 2018)
+= Swasiland (bis 2018)
+Macedonia (until 2019)
+= Mazedonien (bis 2019)
+Czech Republic
+= Tschechische Republik
+Holland
+=
+Côte d'Ivoire
+=
+Cabo Verde
+=
+Timor-Leste
+=
+Türkiye
+=
+Congo-Kinshasa
+= Kongo-Kinshasa
+Zaire (1971 to 1997)
+= Zaire (1971 bis 1997)
+Congo-Brazzaville
+= Kongo-Brazzaville
+Ceylon (until 1972)
+= Ceylon (bis 1972)
+Persia (until 1935)
+= Persien (bis 1935)
+Siam (until 1939)
+= Siam (bis 1939)
+Gold Coast (until 1957)
+= Goldküste (bis 1957)
+Dahomey (until 1975)
+= Dahomey (bis 1975)
+Upper Volta (until 1984)
+= Obervolta (bis 1984)
+Rhodesia (until 1980)
+= Rhodesien (bis 1980)
+Northern Rhodesia (until 1964)
+= Nordrhodesien (bis 1964)
+Nyasaland (until 1964)
+= Njassaland (bis 1964)
+Bechuanaland (until 1966)
+= Betschuanaland (bis 1966)
+Basutoland (until 1966)
+= Basutoland (bis 1966)
+South West Africa (until 1990)
+= Südwestafrika (bis 1990)
+East Pakistan (until 1971)
+= Ostpakistan (bis 1971)
+British Honduras (until 1973)
+= Britisch-Honduras (bis 1973)
+British Guiana (until 1966)
+= Britisch-Guayana (bis 1966)
+Dutch East Indies (until 1945)
+= Niederländisch-Indien (bis 1945)
+Western Samoa (until 1997)
+= Westsamoa (bis 1997)
+Gilbert Islands (until 1979)
+= Gilbertinseln (bis 1979)
+New Hebrides (until 1980)
+= Neue Hebriden (bis 1980)
+Byelorussia
+= Weißrussland
+Republic of China
+= Republik China
+Formosa
+=
+Republic of Korea
+= Republik Korea
+DPRK
+= DVRK
+UK, Great Britain
+= UK, Großbritannien
+USA
+=
+UAE
+= VAE
+Holy See
+= Heiliger Stuhl
+Malvinas
+= Malwinen
+Peking
+= Beijing
+Peiping (1928 to 1949)
+= Peiping (1928 bis 1949)
+Nur-Sultan (2019 to 2022), Akmola (1992 to 1998)
+= Nur-Sultan (2019 bis 2022), Akmola (1992 bis 1998)
+Kiev
+= Kyjiw
+Tiflis (until 1936)
+= Tiflis (bis 1936)
+Kristiania (until 1925)
+= Kristiania (bis 1925)
+Batavia (until 1942)
+= Batavia (bis 1942)
+Salisbury (until 1982)
+= Salisbury (bis 1982)
+Lourenço Marques (until 1976)
+= Lourenço Marques (bis 1976)
+Léopoldville (until 1966)
+= Léopoldville (bis 1966)
+Fort-Lamy (until 1973)
+= Fort-Lamy (bis 1973)
+Urga (until 1924)
+= Urga (bis 1924)
+Frunze (1926 to 1991)
+= Frunze (1926 bis 1991)
+Stalinabad (1929 to 1961)
+= Stalinabad (1929 bis 1961)
+Titograd (1946 to 1992)
+= Titograd (1946 bis 1992)
+Angora (until 1930)
+= Angora (bis 1930)
+Ciudad Trujillo (1936 to 1961)
+= Ciudad Trujillo (1936 bis 1961)
+Bathurst (until 1973)
+= Bathurst (bis 1973)
+Edo (until 1868)
+= Edo (bis 1868)
+Reval (until 1918)
+= Reval (bis 1918)
+Pressburg (until 1919)
+= Pressburg (bis 1919)
+Helsingfors
+=
+Brunei Town (until 1970)
+= Brunei-Stadt (bis 1970)
+Krung Thep
+=
+Dacca (until 1982)
+= Dacca (bis 1982)
+Tshwane
+=
+Usumbura (until 1962)
+= Usumbura (bis 1962)
+Until 2026 the capital was Malabo, on the island in the north.
+= Bis 2026 war Malabo die Hauptstadt, auf der Insel im Norden.
+Until 1996 the capital was Dar es Salaam.
+= Bis 1996 war Daressalam die Hauptstadt.
+The largest city is Istanbul, but it is not the capital.
+= Die größte Stadt ist Istanbul, sie ist aber nicht die Hauptstadt.
+Many countries have their embassy in Tel Aviv, not here.
+= Viele Länder haben ihre Botschaft in Tel Aviv, nicht hier.
 Seat of the government. East Jerusalem is claimed as the capital.
 = Sitz der Regierung. Ostjerusalem wird als Hauptstadt beansprucht.
-Until 1997 it was Almaty.
-= Bis 1997 war es Almaty.
-Not Karachi.
-= Nicht Karatschi.
+Until 1997 the capital was Almaty.
+= Bis 1997 war Almaty die Hauptstadt.
+The largest city is Karachi, but it is not the capital.
+= Die größte Stadt ist Karatschi, sie ist aber nicht die Hauptstadt.
 Part of the large city of Delhi.
 = Teil der Millionenstadt Delhi.
-Not Shanghai.
-= Nicht Shanghai.
-Until 2006 it was Yangon.
-= Bis 2006 war es Yangon.
+The largest city is Shanghai, but it is not the capital.
+= Die größte Stadt ist Shanghai, sie ist aber nicht die Hauptstadt.
+Until 2006 the capital was Yangon.
+= Bis 2006 war Yangon die Hauptstadt.
 In the north. The largest city is in the south.
 = Im Norden. Die größte Stadt liegt im Süden.
-Nusantara on Borneo is being built as the next one.
-= Nusantara auf Borneo wird als nächste gebaut.
-By law only the seat of the government.
-= Per Gesetz nur der Sitz der Regierung.
-Not Toronto, not Montreal.
-= Nicht Toronto, nicht Montreal.
-Not in a state, but in a district of its own.
-= Nicht in einem Bundesstaat, sondern in einem eigenen Distrikt.
-Not Belize City.
-= Nicht Belize City.
-Not Guayaquil.
-= Nicht Guayaquil.
-Built for this in the late 1950s. Not Rio, not São Paulo.
-= Ende der 1950er dafür gebaut. Nicht Rio, nicht São Paulo.
-Between Sydney and Melbourne, neither of the two.
-= Zwischen Sydney und Melbourne, keine der beiden.
-Not Auckland.
-= Nicht Auckland.
+The future capital Nusantara is being built on Borneo.
+= Die künftige Hauptstadt Nusantara wird gerade auf Borneo gebaut.
+By law it is only the seat of the government. There is no official capital.
+= Per Gesetz nur der Sitz der Regierung. Eine offizielle Hauptstadt gibt es nicht.
+Toronto and Montreal are larger, but not the capital.
+= Toronto und Montreal sind größer, aber nicht die Hauptstadt.
+Not to be confused with Washington state. A district between Maryland and Virginia that belongs to no state.
+= Nicht zu verwechseln mit dem Bundesstaat Washington. Ein eigener Distrikt zwischen Maryland und Virginia, der zu keinem Bundesstaat gehört.
+The largest city is Belize City, but it is not the capital.
+= Die größte Stadt ist Belize City, sie ist aber nicht die Hauptstadt.
+Guayaquil is large too, but not the capital.
+= Guayaquil ist auch groß, aber nicht die Hauptstadt.
+Built as the new capital in the late 1950s. Before, it was Rio.
+= Ende der 1950er eigens als neue Hauptstadt gebaut. Vorher war es Rio.
+It lies between Sydney and Melbourne, which are both larger.
+= Sie liegt zwischen Sydney und Melbourne, die beide größer sind.
+The largest city is Auckland, but it is not the capital.
+= Die größte Stadt ist Auckland, sie ist aber nicht die Hauptstadt.
 Not an official capital, but the parliament is there.
 = Keine offizielle Hauptstadt, aber das Parlament ist dort.
 by law

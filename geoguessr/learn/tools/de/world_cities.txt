@@ -1,0 +1,5440 @@
+# German names of the cities on the road map of the world and of the islands, from Natural Earth and Wikidata. Written by tools/world_roads.py
+
+## world
+
+A Coruña
+=
+Aba
+=
+Abadan
+=
+Abbottabad
+=
+Abd al Kuri
+= Abd al-Kuri
+Abeløya
+=
+Abeokuta
+=
+Abu al Abyad
+=
+Abéché
+=
+Acapulco de Juárez
+= Acapulco
+Acarigua
+=
+Achill Island
+=
+Acklins
+=
+Adak Island
+=
+Adama
+=
+Adana
+=
+Adapazarı
+=
+Adelaide
+=
+Admiralty Island
+=
+Ado Ekiti
+=
+Adonara Island
+= Adonara
+Aegina
+= Ägina
+Afognak
+= Afognak Island
+Agadez
+=
+Agadir
+=
+Agra
+=
+Agrihan
+= Agrigan
+Aguascalientes City
+= Aguascalientes
+Ahmedabad
+=
+Ahmednagar
+=
+Ahvaz
+=
+Air Force Island
+=
+Aitutaki
+=
+Aizawl
+=
+Ajmer
+=
+Akimiski Island
+=
+Akita
+=
+Akola
+=
+Akpatok Island
+= Akpatok
+Akron
+=
+Aksu
+=
+Aktobe
+= Aqtöbe
+Akun Island
+=
+Akure
+=
+Akutan Island
+=
+Al Ain
+= Al-Ain
+Al Amarah
+= Amara
+Al Diwaniyah
+= Diwaniyya
+Al Hillah
+=
+Al Hudaydah
+= Al-Hudaida
+Al-Fashir
+= Al-Faschir
+Al-Kharj governorate
+= al-Chardsch
+Al-Ubayyid
+=
+Alabat Island
+= Alabat-Insel
+Alajuela
+=
+Alamagan
+=
+Albany
+=
+Albuquerque
+=
+Aldabra
+=
+Alderney
+=
+Aleppo
+=
+Alexander Archipelago
+= Alexanderarchipel
+Alexandria
+=
+Alicante
+=
+Alice Springs
+=
+Alifushi
+= Alifushi-Atoll
+Aligarh
+=
+Allahabad
+= Prayagraj
+Allentown
+=
+Almaty
+=
+Alor
+=
+Alor Setar
+=
+Alphonse Atoll
+= Alphonse-Atoll
+Als
+=
+Alwar
+=
+Amager
+=
+Amami Ōshima
+= Amami-Ōshima
+Amaravati
+=
+Amatuku
+=
+Ambalau Island
+= Ambelau
+Ambato
+=
+Ambergris Caye
+=
+Ambon
+=
+Ambon Island
+= Ambon
+Ambrym
+=
+Americana
+=
+Ammassalik Island
+= Ammassalik Ø
+Amorgos
+=
+Amravati
+=
+Amritsar
+=
+Amsterdamøya
+=
+Anaa
+=
+Anatahan
+=
+Anatom
+= Aneityum
+Anchorage
+=
+Andaman Islands
+= Andamanen
+Andijan
+= Andijon
+Andros
+=
+Anegada
+=
+Angeles
+=
+Anglesey
+=
+Anjouan
+=
+Ankang
+=
+Anmyeondo
+=
+Ann Arbor
+=
+Annaba
+=
+Annenkov Island
+=
+Annette Island
+=
+Anqing
+=
+Ansan
+=
+Anshan
+=
+Anshun
+=
+Antalya
+=
+Anticosti Island
+= Anticosti
+Antigua
+=
+Antofagasta
+=
+Antsirabe
+=
+Antwerp
+= Antwerpen
+Anyang
+=
+Anzersky Island
+= Anserski
+Anápolis
+=
+Aoba Island
+= Ambae
+Aomori
+=
+Aore Island
+= Aore
+Aracaju
+=
+Aracena Island
+= Isla Capitán Aracena
+Arak
+=
+Arakamchechen Island
+= Arakamtschetschen
+Aranuka
+=
+Arapaoa Island
+=
+Ardabil
+=
+Arequipa
+=
+Aride Island
+= Aride
+Aristazabal Island
+=
+Arkhangelsk
+= Archangelsk
+Arkticheskiy Institut Islands
+= Inseln des Arktischen Instituts
+Arlington
+=
+Armenia
+=
+Arnøya
+=
+Arorae
+=
+Arthur Island
+= Arthur-Insel
+Aru Islands
+= Aru-Inseln
+Arua
+=
+Arusha
+=
+Asahikawa
+=
+Asansol
+=
+Ascension Island
+= Ascension Insel
+Assumption Island
+= Assomption
+Astrakhan
+= Astrachan
+Astypalaia
+= Astypalea
+Asuncion Island
+= Asuncion
+Aswan
+= Assuan
+Asyut
+=
+Atafu
+=
+Atar
+=
+Atauro
+=
+Atiu
+=
+Atka Island
+=
+Atlanta
+=
+Atlasov Island
+= Atlassow-Insel
+Auckland
+=
+Auckland Islands
+= Aucklandinseln
+Augsburg
+=
+Augusta
+=
+Aurangabad
+=
+Aurora
+=
+Austin
+=
+Awaji Island
+= Awaji-shima
+Awka
+=
+Axel Heiberg Island
+=
+Ayon Island
+= Aion
+Az Zubayr
+= Zubair
+Azores
+= Azoren
+Babeldaob
+=
+Babuyan Island
+= Babuyan-Insel
+Bacan Island
+= Bacan
+Bacolod
+=
+Badu Island
+=
+Baffin Island
+= Baffininsel
+Bafoussam
+=
+Bago
+=
+Baguio
+= Baguio City
+Bahama Islands
+= Bahamas
+Bahawalpur
+=
+Bahía Blanca
+=
+Baicheng
+=
+Baillie-Hamilton Island
+=
+Baishan
+=
+Baker Island
+= Bakerinsel
+Bakersfield
+=
+Balabac Island
+= Balabac-Insel
+Balambangan Island
+= Pulau Balambangan
+Balearic Islands
+= Balearische Inseln
+Bali
+=
+Balikpapan
+=
+Baltimore
+=
+Balıkesir
+=
+Bamenda
+=
+Banaba Island
+= Banaba
+Banda Aceh
+=
+Bandar Abbas
+=
+Bandar Lampung
+=
+Bandung
+=
+Banggai Island
+= Banggai
+Banggi Island
+= Pulau Banggi
+Bangka Island
+= Bangka
+Banjarmasin
+=
+Banks Island
+= Banksinsel
+Bannu
+=
+Bantayan
+=
+Baoding
+=
+Baoji
+=
+Baoshan
+=
+Baotou
+=
+Baqubah
+= Baquba
+Baranof Island
+=
+Barbuda
+=
+Barcelona
+=
+Bardhaman
+=
+Bareilly
+=
+Bari
+=
+Barinas
+=
+Barnaul
+=
+Barquisimeto
+=
+Barra
+=
+Barranquilla
+=
+Barrow Island
+=
+Bartlett
+=
+Basel
+=
+Basilan
+=
+Basra
+=
+Basse-Terre Island
+= Basse-Terre
+Batam Island
+= Batam
+Batangas City
+=
+Batanta Island
+= Batanta
+Bathurst Island
+=
+Batman
+=
+Batna
+=
+Baton Rouge
+=
+Batu Islands
+= Batu-Inseln
+Bauchi
+=
+Bauru
+=
+Bawean Island
+= Bawean
+Bazaruto Island
+= Bazaruto
+Bear Island
+= Bäreninsel
+Beaver Island
+=
+Becker Island
+= Becker-Insel
+Beef Island
+=
+Beihai
+=
+Beira
+=
+Bejaïa
+= Bejaia
+Belcher Islands
+= Belcherinseln
+Belfast
+=
+Belgaum
+=
+Belgorod
+=
+Belkovsky Island
+= Belkowski-Insel
+Bellary
+=
+Belle Isle
+=
+Belle Île
+= Belle-Île
+Bellona Island
+= Bellona
+Belo Horizonte
+=
+Bely Island
+= Bely
+Belém
+=
+Benbecula
+=
+Bengaluru
+=
+Bengbu
+=
+Benghazi
+= Bengasi
+Bengkalis Island
+= Bengkalis Insel
+Bengkulu
+=
+Beni
+=
+Beni Suef
+= Bani Suwaif
+Benin City
+=
+Bennett Island
+= Bennett-Insel
+Benoni
+=
+Benxi
+=
+Beqa
+=
+Bequia
+=
+Bergen
+=
+Berhampur
+=
+Bering Island
+= Beringinsel
+Berkeley
+=
+Beru
+=
+Bhagalpur
+=
+Bhatpara
+=
+Bhavnagar
+=
+Bhilai
+=
+Bhilwara
+=
+Bhola Island
+=
+Bhopal
+=
+Bhubaneswar
+=
+Bhuj
+=
+Biak
+=
+Białystok
+=
+Bidar
+=
+Bielefeld
+=
+Big Island
+=
+Bijagós Islands
+= Bissagos-Archipel
+Bikaner
+=
+Bilaspur
+=
+Bilbao
+=
+Billiton
+= Belitung
+Bintan Island
+= Bintan
+Bioko
+=
+Bird Island
+=
+Birjand
+= Birdschand
+Birmingham
+=
+Bismarck
+=
+Bismarck Archipelago
+= Bismarck-Archipel
+Biên Hòa
+=
+Blackpool
+=
+Blantyre
+=
+Blida
+=
+Blumenau
+=
+Boa Vista
+=
+Bobo Dioulasso
+= Bobo-Dioulasso
+Bogor
+=
+Bohol
+=
+Boise
+=
+Bolama Island
+= Bolama
+Bologna
+=
+Bolshevik Island
+= Bolschewik-Insel
+Bolshoy Begichev Island
+= Bolschoi Begitschew
+Bolshoy Lyakhovsky Island
+= Ljachow-Inseln
+Bolshoy Shantar
+= Große Schantar-Insel
+Bonaparte Archipelago
+= Bonaparte-Archipel
+Bonn
+=
+Bonny Island
+=
+Bora Bora
+=
+Bordeaux
+=
+Borneo
+=
+Bornholm
+=
+Borujerd
+= Borudscherd
+Borðoy
+=
+Boston
+=
+Bouaké
+=
+Bougainville Island
+= Bougainville
+Bournemouth
+=
+Braga
+=
+Bratsk
+=
+Brava
+=
+Bray Island
+=
+Brač
+=
+Brașov
+=
+Bremangerlandet
+=
+Bremen
+=
+Brest
+=
+Brevoort Island
+=
+Bridgeport
+=
+Brighton
+=
+Brisbane
+=
+Bristol
+=
+Bristol Island
+=
+British Isles
+= Britische Inseln
+Brno
+= Brünn
+Brock Island
+=
+Bruce Island
+= Bruce-Insel
+Bruny Island
+=
+Bryansk
+= Brjansk
+Buano Island
+= Boano
+Bubiyan Island
+= Bubiyan
+Bucaramanga
+=
+Buenaventura
+=
+Buffalo
+=
+Buka Island
+= Buka
+Bukavu
+=
+Bukhara
+= Buchara
+Bukittinggi
+=
+Bulawayo
+=
+Bumba
+=
+Buraidah
+= Buraida
+Burias
+=
+Bursa
+=
+Buru
+=
+Busan
+=
+Busuanga Island
+= Busuanga
+Butaritari
+=
+Butembo
+=
+Buôn Ma Thuột
+=
+Byam Martin Island
+=
+Bydgoszcz
+=
+Bylot Island
+= Bylot-Insel
+Bytom
+=
+Cabimas
+=
+Cabo Frio
+=
+Cadiz
+=
+Cagayan de Oro
+=
+Cagliari
+=
+Calabar
+=
+Calamian Islands
+= Calamian-Inseln
+Calgary
+=
+Cali
+=
+Camagüey
+=
+Cameron Island
+=
+Campana Island
+= Isla Campana
+Campina Grande
+=
+Campinas
+=
+Campo Grande
+=
+Campos dos Goytacazes
+=
+Canadian Arctic Archipelago
+= Kanadisch-arktischer Archipel
+Canary Islands
+= Kanarische Inseln
+Cancun
+= Cancún
+Candlemas Island
+=
+Cangzhou
+=
+Canouan
+=
+Canton
+=
+Cap-Haïtien
+=
+Cape Barren Island
+=
+Cape Breton Island
+= Kap-Breton-Insel
+Car Nicobar Island
+= Car Nicobar
+Caravela
+=
+Carcass Island
+=
+Cardiff
+=
+Caroline Islands
+= Karolinen
+Carriacou Island
+= Carriacou
+Cartagena
+=
+Casablanca
+=
+Cascavel
+=
+Caserta
+=
+Cat Island
+=
+Catanduanes
+=
+Catania
+=
+Caxias
+=
+Caxias do Sul
+=
+Cayenne
+=
+Cayman Brac
+=
+Cayo Coco
+=
+Cebu
+=
+Cebu City
+=
+Cedros Island
+= Isla de Cedros
+Celaya
+=
+Cephalonia
+= Kefalonia
+Chagos Archipelago
+= Chagos-Archipel
+Champ Island
+= Champ-Insel
+Chandigarh
+=
+Chandrapur
+=
+Changchun
+=
+Changde
+=
+Changhua
+=
+Changping
+=
+Changsha
+=
+Changwon
+=
+Changzhi
+=
+Changzhou
+=
+Channel Islands of California
+= Kanalinseln
+Chaoyang
+=
+Chaozhou
+=
+Charleroi
+=
+Charles Alexander Island
+= Karl-Alexander-Insel
+Charleston
+=
+Charlotte
+=
+Charlottetown
+=
+Charlton Island
+=
+Chatham Islands
+= Chathaminseln
+Chattanooga
+=
+Chattogram
+= Chittagong
+Cheboksary
+= Tscheboksary
+Chechen
+= Tschetschen
+Chelyabinsk
+= Tscheljabinsk
+Chemnitz
+=
+Chengde
+=
+Chengdu
+=
+Chennai
+=
+Chenzhou
+=
+Cheongju
+=
+Cherepovets
+= Tscherepowez
+Chergui
+=
+Cherkasy
+= Tscherkassy
+Chernihiv
+= Tschernihiw
+Chernivtsi
+= Czernowitz
+Cheyenne
+=
+Chiang Mai
+=
+Chiayi City
+= Chiayi
+Chicago
+=
+Chichagof Island
+=
+Chiclayo
+=
+Chifeng
+=
+Chihuahua City
+= Chihuahua
+Chiloé Island
+= Chiloé
+Chimbote
+=
+Chimoio
+=
+Chios
+=
+Chirala
+=
+Chirikof Island
+= Tschirikow-Insel
+Chita
+= Tschita
+Chitungwiza
+=
+Chlef
+= Ech Cheliff
+Choiseul Island
+= Choiseul
+Chongjin
+= Ch’ŏngjin
+Chongqing
+=
+Christchurch
+=
+Chuuk
+=
+Chuxiong City
+= Chuxiong
+Cilacap
+=
+Cincinnati
+=
+Cirebon
+=
+Ciudad Bolívar
+=
+Ciudad Guayana
+=
+Ciudad Juárez
+=
+Ciudad Madero Tamaulipas
+= Tampico
+Ciudad Obregon
+= Ciudad Obregón
+Ciudad Victoria
+=
+Clarence Island
+= Isla Clarence
+Clarion Island
+= Clarión
+Clarke Island
+=
+Clavering Island
+= Clavering Ø
+Cleveland
+=
+Cluj-Napoca
+= Klausenburg
+Coats Island
+=
+Coatzacoalcos
+=
+Coburg Island
+=
+Cochabamba
+=
+Coiba
+= Nationalpark Coiba
+Coimbatore
+=
+Coll
+=
+Cologne
+= Köln
+Colorado Springs
+=
+Columbia
+=
+Columbus
+=
+Comino
+=
+Commander Islands
+= Kommandeurinseln
+Como
+=
+Comodoro Rivadavia
+=
+Concepción
+=
+Constantine
+=
+Constanța
+= Konstanza
+Conway Reef
+= Ceva-i-Ra
+Coral Springs
+=
+Corfu
+= Korfu
+Cornwallis Island
+=
+Corpus Christi
+=
+Corrientes
+=
+Corsica
+= Korsika
+Cotabato City
+=
+Cousine Island
+= Cousine
+Coventry
+=
+Cozumel Island
+= Cozumel
+Coëtivy Island
+= Coëtivy
+Craiova
+= Krajowa
+Cranbourne
+=
+Crato
+=
+Cres
+=
+Crete
+= Kreta
+Crooked Island
+=
+Crozet Islands
+= Crozetinseln
+Cruzeiro do Sul
+=
+Cuenca
+=
+Cuernavaca
+=
+Cuiabá
+=
+Culebra
+=
+Culiacán
+=
+Cumaná
+=
+Cumilla
+= Kumilla
+Curitiba
+=
+Cusco
+=
+Cuttack
+=
+Cyclades
+= Kykladen
+Cà Mau
+=
+Cádiz
+=
+Cát Bà Island
+= Cat Ba
+Córdoba
+=
+Cúcuta
+=
+Cần Thơ
+=
+D'Entrecasteaux Islands
+= D’Entrecasteaux-Inseln
+D'Urville Island
+= Rangitoto ki te Tonga/D’Urville Island
+Da Lat
+= Đà Lạt
+Da Nang
+= Đà Nẵng
+Daegu
+=
+Daejeon
+=
+Dahlak Archipelago
+= Dahlak-Archipel
+Dahlak Kebir
+=
+Daitō Islands
+= Daitō-Inseln
+Dalian
+=
+Dall Island
+=
+Dallas
+=
+Daloa
+=
+Damanhur
+=
+Damar Island
+= Damar
+Damaturu
+=
+Damietta
+= Damiette
+Dammam
+=
+Dandong
+=
+Danes Island
+= Danskøya
+Daqing
+=
+Dar es Salaam
+= Daressalam
+Darwin
+=
+Datong
+=
+Davangere
+= Davanagere
+Davao City
+=
+Davenport
+=
+Dayton
+=
+Dehradun
+=
+Deir ez-Zor
+=
+Denizli
+=
+Denpasar
+=
+Denver
+=
+Des Moines
+=
+Desventuradas Islands
+= Desventuradas-Inseln
+Detroit
+=
+Devon Island
+=
+Dezful
+=
+Dezhou
+=
+Dhanbad
+=
+Dhiddhoo
+=
+Dhule
+=
+Diego de Almagro Island
+=
+Dinagat Island
+= Dinagat-Insel
+Dire Dawa
+=
+Dirk Hartog Island
+=
+Diyarbakır
+=
+Djenné
+=
+Djerba
+=
+Dnipro
+=
+Dog Island
+=
+Dolgy Island
+= Dolgi
+Donetsk
+= Donezk
+Dongguan
+=
+Dongola
+= Dunqula
+Donostia-San Sebastián
+= Donostia/San Sebastián
+Dortmund
+=
+Douala
+= Duala
+Dresden
+=
+Dubai
+=
+Dugi otok
+= Dugi Otok
+Duhok
+= Dohuk
+Duisburg
+=
+Dunes of Texel National Park
+= Nationalpark Dünen von Texel
+Durango
+= Victoria de Durango
+Durban
+=
+Durham
+=
+Dzerzhinsk
+= Dserschinsk
+Düsseldorf
+=
+Dōgojima
+= Dogo
+East Caicos
+=
+East Falkland
+= Ostfalkland
+East London
+=
+Ebeye Island
+= Ebeye
+Edgell Island
+= Edgell-Insel
+Edgeøya
+=
+Edinburgh
+=
+Edmonton
+=
+Efate
+=
+Eglinton Island
+=
+Eiao
+=
+Eindhoven
+=
+El Hierro
+=
+El Mansura
+= al-Mansura
+Elazığ
+=
+Elba
+=
+Eldoret
+=
+Eleuthera
+=
+Elgin
+=
+Ella Island
+= Ella-Insel
+Ellesmere Island
+=
+Emerald Isle
+=
+Encarnación
+=
+Enderbury Island
+= Enderbury
+Enewetak
+= Eniwetok
+Engeløya
+=
+Enggano Island
+= Enggano
+Ensenada
+=
+Enugu
+=
+Epi
+= Épi
+Erbil
+=
+Erdenet
+=
+Erromango
+=
+Erzurum
+=
+Eskişehir
+=
+Espiritu Santo
+=
+Essen
+=
+Etawah
+=
+Etolin Island
+=
+Euboea
+= Euböa
+Eva-Liv Island
+= Eva-Liv-Insel
+Evanston
+=
+Everett
+=
+Eydhafushi
+=
+Eysturoy
+=
+Faial Island
+= Ilha do Faial
+Fairbanks
+=
+Fais Island
+= Fais
+Faisalabad
+=
+Faiyum
+= al-Fayyūm
+Fanna
+=
+Fanø
+=
+Farallon de Pajaros
+=
+Farasan Island
+=
+Fargona
+= Fargʻona
+Faridabad
+=
+Fasta Åland
+=
+Fatu Hiva
+=
+Fefan
+=
+Feira de Santana
+=
+Feklistov Island
+= Feklistowa-Insel
+Felicite Island
+= Félicité
+Felidhoo
+=
+Fergusson Island
+= Fergusson-Insel
+Fetlar
+=
+Fez
+= Fès
+Firozabad
+=
+Flaherty Island
+=
+Flakstadøya
+= Flakstadøy
+Flinders Island
+=
+Flint
+=
+Floreana Island
+= Floreana
+Florence
+= Florenz
+Flores
+=
+Florianópolis
+=
+Foa
+=
+Fogo
+=
+Fogo Island
+=
+Foley Island
+=
+Fonadhoo
+=
+Formosa
+=
+Fort Lauderdale
+=
+Fort Wayne
+=
+Fort Worth
+=
+Fort-de-France
+=
+Fortaleza
+=
+Foshan
+=
+Foz do Iguaçu
+=
+Franca
+=
+Frankfurt
+=
+Franklin Island
+= Franklin-Insel
+Franz Josef Land
+= Franz-Josef-Land
+Fraser Island
+=
+Freiburg im Breisgau
+=
+French Island
+=
+Fresno
+=
+Frisian Islands
+= Friesische Inseln
+Frégate Island
+= Frégate
+Fuerteventura
+=
+Fuga Island
+= Fuga-Insel
+Fukue Island
+= Fukue-jima
+Fukuoka
+=
+Fukushima
+=
+Fularji
+= Hulan Ergi
+Funadhoo
+=
+Funen
+= Fünen
+Fushun
+=
+Futuna
+=
+Fuvahmulah
+=
+Fuxin
+=
+Fuyang
+=
+Fuzhou
+=
+Fårö
+=
+Föhr
+=
+Galang Island
+= Galang
+Galapagos Islands
+= Galapagosinseln
+Galați
+= Galatz
+Gambier Islands
+= Gambierinseln
+Gan
+=
+Ganghwa Island
+= Ganghwa
+Ganja
+= Gəncə
+Ganzhou
+=
+Gardner Pinnacles
+=
+Garoua
+=
+Gary
+=
+Gau Island
+= Gau
+Gaua
+=
+Gaya
+=
+Gaza City
+= Gaza
+Gaziantep
+=
+Gdańsk
+= Danzig
+Gdynia
+=
+General Santos
+=
+Geneva
+= Genf
+Genoa
+= Genua
+Geographical Society Island
+= Geographical Society Ø
+Geojedo
+=
+George Island
+=
+George Land
+= Georg-Land
+George Town
+=
+Ghardaia
+=
+Ghaziabad
+=
+Ghent
+= Gent
+Ghizo Island
+= Ghizo
+Gifu
+=
+Gijón
+=
+Gimsøya
+= Gimsøy
+Glasgow
+=
+Gliwice
+= Gleiwitz
+Goiânia
+=
+Gold Coast
+=
+Gombe
+=
+Gondar
+= Gonder
+Gonâve Island
+= Île de la Gonâve
+Goodenough Island
+= Goodenough-Insel
+Gorakhpur
+=
+Gordon Island
+=
+Gorgan
+=
+Gorontalo
+= Kota Gorontalo
+Gothenburg
+= Göteborg
+Gotland
+=
+Gough Island
+= Gough-Insel
+Governador Valadares
+=
+Goyang
+=
+Gozo
+=
+Graciosa Island
+= Graciosa
+Graham Bell Island
+= Graham-Bell-Insel
+Graham Island
+=
+Gran Canaria
+=
+Granada
+=
+Grand Bahama
+=
+Grand Cayman
+=
+Grand Manan Island
+=
+Grand Rapids
+=
+Grand Turk
+=
+Grande Comore
+=
+Grande Terre
+=
+Grande-Terre
+=
+Gravina Island
+=
+Graz
+=
+Great Barrier Island
+= Great-Barrier-Insel
+Great Britain
+= Großbritannien
+Great Harbour Cay
+=
+Great Nicobar Island
+= Groß Nikobar
+Greater Antilles
+= Große Antillen
+Greater Sunda Islands
+= Große Sundainseln
+Greely Island
+= Greely-Insel
+Greensboro
+=
+Greenville
+=
+Grenoble
+=
+Grodno
+= Hrodna
+Groote Eylandt
+=
+Grootfontein
+=
+Grytøya
+=
+Gräsö
+=
+Guadalajara
+=
+Guadalcanal
+=
+Guadalupe Island
+= Guadalupe
+Guafo Island
+=
+Guangyuan
+=
+Guangzhou
+=
+Guantánamo
+=
+Guayaquil
+=
+Guguan
+=
+Guilin
+=
+Guiyang
+=
+Gujranwala
+=
+Gujrat
+=
+Gulangyu
+=
+Guntur
+=
+Guwahati
+=
+Gwalior
+=
+Gwangju
+=
+Haarlem
+=
+Hachiōji
+=
+Hadseløya
+=
+Hagemeister Island
+=
+Haida Gwaii
+=
+Haifa
+=
+Haikou
+=
+Hail
+= Ha'il
+Hainan Island
+= Insel Hainan
+Haiphong
+= Hải Phòng
+Hakodate
+=
+Halifax
+=
+Hall Island
+= Hall-Insel
+Halmahera Island
+= Halmahera
+Hama
+=
+Hamadan
+=
+Hamamatsu
+=
+Hamburg
+=
+Hamhung
+= Hamhŭng
+Hami
+= Yizhou
+Hamilton
+=
+Hampton
+=
+Handan
+=
+Hangu
+= Lunan
+Hangzhou
+=
+Hanimaadhoo
+=
+Hanover
+= Hannover
+Hanover Island
+= Hanover
+Harbin
+=
+Hareidlandet
+=
+Hargeisa
+= Hargeysa
+Harrisburg
+=
+Hartford
+=
+Haruku Island
+= Haruku
+Hat Yai
+=
+Hatia Island
+=
+Hawaii
+= Hawaiʻi
+Haʻano
+=
+Heard Island
+= Heard
+Hebron
+=
+Hechi
+=
+Hefei
+=
+Hegang
+=
+Heidelberg
+=
+Helena
+=
+Helena Island
+=
+Henderson Island
+= Henderson
+Hendrik Island
+= Hendrik Ø
+Hengshui
+=
+Hengyang
+=
+Herat
+=
+Herdla
+=
+Herm
+=
+Hermosillo
+=
+Herschel Island
+=
+Heyuan
+=
+Heze
+=
+Hiiumaa
+=
+Hillah
+= Hilla
+Hinchinbrook Island
+=
+Hirado Island
+=
+Hiroshima
+=
+Hisar
+=
+Hispaniola
+=
+Hitra
+=
+Hiva-Oa
+= Hiva Oa
+Hiw Island
+= Hiu
+Ho Chi Minh City
+= Ho-Chi-Minh-Stadt
+Hobart
+=
+Hofmann Island
+= Hoffmann-Insel
+Hofuf
+=
+Hohenlohe Island
+= Hohenlohe-Insel
+Hohhot
+=
+Hokkaidō
+=
+Holguín
+=
+Homonhon
+=
+Homs
+=
+Homyel
+= Homel
+Hong Kong
+= Hongkong
+Honolulu
+=
+Honshu
+= Honshū
+Hooker Island
+= Hooker-Insel
+Hopen
+=
+Horlivka
+= Horliwka
+Hospet
+=
+Hoste Island
+= Hoste
+Hotan
+=
+Houston
+=
+Hoy
+=
+Hsinchu
+=
+Huahine
+=
+Huai'an
+= Huai’an
+Huaibei
+=
+Huainan
+=
+Hualien City
+= Hualien
+Huambo
+=
+Huancayo
+=
+Huangshi
+=
+Hubli
+= Hubli-Dharwad
+Huizhou
+=
+Hulhulé Island
+= Hulhulé
+Huludao
+= Lianshan
+Huzhou
+=
+Huế
+=
+Hvar
+=
+Hyderabad
+=
+Iași
+=
+Ibadan
+=
+Ibagué
+=
+Ibiza
+=
+Ica
+=
+Icaria
+= Ikaria
+Ife
+= Ile-Ife
+Ikare
+=
+Iki Island
+= Iki
+Iksan
+=
+Ilha Grande
+=
+Ilha Grande do Gurupá
+=
+Ilhéu Raso
+=
+Iligan
+=
+Iloilo City
+=
+Ilorin
+=
+Imbros
+= Gökçeada
+Imphal
+=
+Inagua
+=
+Incheon
+=
+Indianapolis
+=
+Indore
+=
+Ingarö
+=
+Ionian Islands
+= Ionische Inseln
+Ios
+=
+Ipatinga
+=
+Ipoh
+=
+Iquique
+=
+Iquitos
+=
+Irapuato
+=
+Irbid
+=
+Iriomote Island
+= Iriomote
+Irkutsk
+=
+Irvine
+=
+Isabela Island
+= Isabela
+Isfahan
+=
+Ishigaki Island
+= Ishigaki-jima
+Isla Espíritu Santo
+=
+Isla Salas y Gómez
+= Salas y Gómez
+Isla de Mona
+= Mona
+Isla de la Juventud
+=
+Isla de los Estados
+=
+Isla del Rey
+=
+Isla Ángel de la Guarda
+=
+Islay
+=
+Isle of Arran
+=
+Isle of Mull
+=
+Isle of Noirmoutier
+= Insel Noirmoutier
+Isle of Oléron
+= île d'Oléron
+Isle of Pines
+= Pinieninsel
+Isle of Ré
+= Insel Ré
+Isle of Skye
+= Insel Skye
+Isle of Wight
+= Insel Wight
+Ismailia
+=
+Istanbul
+=
+Itajaí
+=
+Itaparica Island
+= Itaparica
+Ithaca
+= Ithaka
+Itu
+=
+Iturup
+=
+Iturup Island
+= Iturup
+Ivanovo
+= Iwanowo
+Iwaki
+=
+Iwo
+=
+Iwo Jima
+= Iwojima
+Izhevsk
+= Ischewsk
+Izu Islands
+= Izu-Inseln
+Jabalpur
+=
+Jackson
+=
+Jackson Island
+= Jackson-Insel
+Jacksonville
+=
+Jacques Cousteau Island
+= Jacques-Cousteau-Insel
+Jaffna
+=
+Jaipur
+=
+Jalalabad
+= Dschalalabad
+Jalandhar
+=
+Jambi
+=
+Jammu
+=
+Jamshedpur
+=
+Jan Mayen
+=
+Java
+=
+Jeddah
+= Dschidda
+Jeju
+= Jeju-si
+Jeju Island
+= Jejudo
+Jember
+=
+Jeonju
+=
+Jhang
+=
+Jhansi
+=
+Ji'an
+= Ji’an
+Ji-Paraná
+=
+Jiamusi
+=
+Jiangmen
+=
+Jiaojiang
+=
+Jiaozuo
+=
+Jiaxing
+=
+Jiayuguan City
+= Jiayuguan
+Jilin City
+= Jilin
+Jinan
+=
+Jincheng
+=
+Jindo
+=
+Jingdezhen
+=
+Jingmen City
+= Jingmen
+Jingzhou
+=
+Jinhua
+=
+Jining
+=
+Jinja
+=
+Jinshi
+=
+Jinzhou
+=
+Jiujiang
+=
+Jixi
+=
+Jodhpur
+=
+Johannesburg
+=
+Johnston Atoll
+= Johnston-Atoll
+Johor Bahru
+=
+Joinville
+=
+Joliet
+=
+Jolo
+=
+Jos
+=
+Jost Van Dyke
+=
+João Pessoa
+=
+Juan Fernández Islands
+= Juan-Fernández-Inseln
+Juiz de Fora
+=
+Jundiaí
+=
+Juneau
+=
+Jura
+=
+Kaashidhoo
+=
+Kabaena Island
+= Kabaena
+Kabara
+=
+Kadavu Island
+= Kadavu
+Kaduna
+=
+Kaesong
+= Kaesŏng
+Kagoshima
+=
+Kahoolawe
+= Kahoʻolawe
+Kahramanmaraş
+=
+Kaifeng
+=
+Kakinada
+=
+Kalaburagi
+= Gulbarga
+Kaliningrad
+=
+Kalsoy
+=
+Kaluga
+=
+Kalyan
+=
+Kalymnos
+=
+Kamaran
+=
+Kananga
+=
+Kanazawa
+=
+Kandahar
+=
+Kangaroo Island
+= Känguru-Insel
+Kanggye
+=
+Kano
+=
+Kanpur
+=
+Kansas City
+=
+Kaohsiung
+=
+Kaolack
+=
+Kapuiviit
+=
+Karachi
+= Karatschi
+Karaganda
+= Qaraghandy
+Karaginsky Island
+= Karaginski
+Karaj
+= Karadsch
+Karakelang Island
+= Karakelong
+Karamay
+=
+Karbala
+= Kerbela
+Karimnagar
+=
+Karimun Island
+= Karimun
+Karkar
+=
+Karlsruhe
+=
+Karmøy
+=
+Karpathos
+=
+Kashan
+= Kaschan
+Kashgar City
+= Kaxgar
+Kasos
+=
+Kassala
+=
+Kassel
+=
+Kasur
+=
+Katchall Island
+= Katchal
+Katowice
+=
+Katsina
+=
+Kauai
+= Kauaʻi
+Kauaʻi
+=
+Kaunas
+=
+Kawagoe
+=
+Kayak Island
+=
+Kayoa Island
+= Kayoa
+Kayseri
+=
+Kazan
+= Kasan
+Kea
+=
+Keelung
+=
+Kemerovo
+= Kemerowo
+Kenitra
+=
+Keppel Island
+=
+Kerguelen Islands
+= Kerguelen
+Kermadec Islands
+= Kermadecinseln
+Kerman
+=
+Kermanshah
+= Kermānschāh
+Ketoy
+= Ketoi
+Key Largo
+=
+Khabarovsk
+= Chabarowsk
+Khammam
+=
+Kharimkotan
+= Charimkotan
+Kharkiv
+= Charkiw
+Kherson
+= Cherson
+Khmelnytskyi
+= Chmelnyzkyj
+Khomeyni Shahr
+= Chomeinischahr
+Khon Kaen
+=
+Khorramabad
+= Chorramabad
+Khujand
+= Chudschand
+Khulna
+=
+Kiel
+=
+Kikwit
+=
+Kildin Island
+= Kildin
+Killiniq Island
+=
+Kindu
+=
+King Christian Island
+=
+King Island
+=
+King William Island
+=
+Kingston upon Hull
+=
+Kioa
+=
+Kiritimati
+=
+Kiriwina
+=
+Kirkuk
+=
+Kirov
+= Kirow
+Kisangani
+=
+Kish Island
+= Kisch
+Kisumu
+=
+Kitakyūshū
+=
+Kitchener
+=
+Kitwe
+=
+Klang
+=
+Klein Bonaire
+=
+Knoxville
+=
+Ko Chang
+=
+Ko Kut
+=
+Ko Pha-ngan
+=
+Ko Samui
+=
+Ko Tarutao
+=
+Koblenz
+=
+Kobroor Island
+= Kobroor
+Koch Island
+= Koch-Insel
+Kochi
+=
+Kodiak Island
+= Kodiak-Insel
+Kofiau Island
+= Kofiau
+Koh Kong
+=
+Kohat
+=
+Kolchak Island
+= Koltschak-Insel
+Kolguyev Island
+= Kolgujew
+Kolhapur
+=
+Kolkata
+= Kalkutta
+Kollam
+=
+Kolwezi
+=
+Kom Ombo
+=
+Komodo Island
+= Komodo
+Komolom Island
+= Komoran
+Komsomolets Island
+= Komsomolez-Insel
+Komsomolsk-on-Amur
+= Komsomolsk am Amur
+Kongsøya
+=
+Konibodom
+=
+Konya
+=
+Korla
+=
+Koror Island
+= Koror
+Korčula
+=
+Kos
+=
+Kosciusko Island
+=
+Kosrae
+=
+Kosti
+= Kusti
+Kostroma
+=
+Kota
+=
+Kota Bharu
+=
+Kota Kinabalu
+=
+Kotelny
+= Kotelny-Insel
+Kozhikode
+=
+Kraków
+= Krakau
+Krasnodar
+=
+Krasnoyarsk
+= Krasnojarsk
+Kruzof Island
+=
+Kryvyi Rih
+= Krywyj Rih
+Ksar el-Kebir
+= Ksar-el-Kebir
+Kuala Terengganu
+=
+Kuantan
+=
+Kuching
+=
+Kudahuvadhoo
+=
+Kuiu Island
+=
+Kulhudhuffushi
+=
+Kumamoto
+=
+Kumasi
+=
+Kunashir Island
+= Kunaschir
+Kundur Island
+= Kundur
+Kunduz
+= Kundus
+Kunming
+=
+Kunoy
+=
+Kupang
+=
+Kuqa County
+= Kuqa
+Kurgan
+=
+Kuril Islands
+= Kurilen
+Kurnool
+=
+Kursk
+=
+Kut
+=
+Kvaløya, Finnmark
+= Kvaløy
+Kvaløya, Troms
+= Kvaløya
+Kvitøya
+=
+Kyoto
+= Kyōto
+Kythira
+=
+Kythnos
+=
+Kyushu
+= Kyūshū
+Kyzylorda
+= Qysylorda
+Kōbe
+=
+Kōchi
+=
+Kōriyama
+=
+La Digue
+=
+La Désirade
+=
+La Palma
+=
+La Plata
+=
+La Roncière Island
+= La-Ronciere-Insel
+La Tortuga Island
+= La Tortuga
+Lagos
+=
+Lahore
+=
+Laiyang
+=
+Lakeba
+=
+Lakeville
+=
+Lakshadweep
+=
+Lamma Island
+=
+Lanai
+= Lānaʻi
+Langeland
+=
+Langfang
+=
+Langøya
+=
+Lansing
+=
+Lantau Island
+=
+Lanzarote
+=
+Lanzhou
+=
+Laredo
+=
+Larkana
+=
+Las Palmas de Gran Canaria
+=
+Las Vegas
+=
+Latakia
+=
+Latur
+=
+Lau Group
+= Lau-Inseln
+Lausanne
+=
+Leeds
+=
+Lefkada
+=
+Legazpi
+= Legazpi City
+Leicester
+=
+Leipzig
+=
+Lembata Island
+= Lembata
+Lemnos
+= Limnos
+Lesbos
+=
+Leshan
+=
+Lesser Antilles
+= Kleine Antillen
+Lesser Sunda Islands
+= Kleine Sundainseln
+Leticia
+=
+Lewis and Harris
+=
+Lexington
+=
+Leyte
+=
+León de Los Aldama
+= León
+Lhasa
+=
+Lianyungang
+=
+Liaoyang
+=
+Liaoyuan
+=
+Lib Island
+= Lib
+Lifou Island
+=
+Lifuka
+=
+Lihir Island
+= Niolam
+Likasi
+=
+Likoma Island
+= Likoma
+Lille
+=
+Limeira
+=
+Line Islands
+=
+Linfen
+=
+Lingga Island
+= Lingga
+Lingyuan
+=
+Linhai
+=
+Linxia City
+= Linxia
+Linyi
+=
+Linz
+=
+Lipetsk
+= Lipezk
+Lisianski Island
+= Lisianski
+Little Andaman
+=
+Little Cayman
+=
+Little Cornwallis Island
+=
+Little Nicobar Island
+= Klein Nikobar
+Little Rock
+=
+Liupanshui
+=
+Liuzhou
+=
+Lively Island
+=
+Liverpool
+=
+Liège
+= Lüttich
+Ljusterö
+=
+Lofoten
+=
+Loks Land
+=
+Lolland
+=
+Lombok
+=
+London
+=
+Londonderry Island
+=
+Londrina
+=
+Long Beach
+=
+Long Island
+=
+Long Xuyên
+=
+Longxi
+=
+Longyan
+=
+Lopez Island
+=
+Los Angeles
+=
+Lougheed Island
+=
+Louisiade Archipelago
+= Louisiade-Archipel
+Louisville
+=
+Lowell
+=
+Loyalty Islands
+= Loyalitätsinseln
+Lošinj
+=
+Lu'an
+= Lu’an
+Lubang Island
+= Lubang-Insel
+Lublin
+=
+Lubumbashi
+=
+Lucerne
+= Luzern
+Lucknow
+=
+Ludhiana
+=
+Luhansk
+=
+Luigi Island
+= Luigi-Insel
+Luohe
+=
+Luoyang
+=
+Luxor
+=
+Luzhou
+=
+Luzon
+=
+Lviv
+= Lwiw
+Lyon
+=
+Lågøya
+=
+Læsø
+=
+Ma'anshan
+= Ma’anshan
+Maafushi
+=
+Macapá
+=
+Maceió
+=
+Madeira Island
+= Madeira
+Madison
+=
+Madre de Dios Island
+= Isla Madre de Dios
+Madura Island
+= Madura
+Madurai
+=
+Maebashi
+=
+Maewo
+= Maéwo
+Mafia Island
+= Mafia
+Magadan
+=
+Magdalena Island
+= Isla Magdalena
+Magerøya
+=
+Magnitogorsk
+=
+Mago Island
+= Mago
+Mahibadhoo
+=
+Mahilyow
+= Mahiljou
+Mahé
+=
+Maiana
+=
+Maiao
+=
+Maiduguri
+=
+Mainland
+=
+Maio
+=
+Majene
+=
+Makassar
+=
+Makatea
+=
+Makhachkala
+= Machatschkala
+Makira
+=
+Makkah
+= Mekka
+Makurdi
+=
+Malabo
+=
+Malacca
+= Malakka
+Malaita
+=
+Malakula
+=
+Malakula Island
+= Malakula
+Malang
+=
+Malatya
+=
+Malay Archipelago
+= Malaiischer Archipel
+Malden Island
+= Malden
+Maldive Islands
+= Malediven
+Malegaon
+=
+Mallorca
+=
+Malmö
+=
+Malo Island
+= Malo
+Maly Lyakhovsky
+= Kleine Ljachow-Insel
+Maly Lyakhovsky Island
+= Ljachow-Inseln
+Maly Taymyr Island
+= Kleine Taimyr-Insel
+Manadhoo
+=
+Manado
+=
+Manaung Island
+= Cheduba
+Manaus
+=
+Manchester
+=
+Mandalay
+=
+Mandya
+=
+Mangaia
+=
+Mangalore
+= Mangaluru
+Mangareva
+=
+Mangoli Island
+= Mangole
+Mangrove Cay
+=
+Manihiki
+=
+Manizales
+=
+Mannar Island
+= Mannar
+Mannheim
+=
+Manra Island
+= Manra
+Mansel Island
+=
+Manuae
+=
+Manukau City
+= Manukau
+Manus Island
+= Manus
+Maoming
+=
+Mar del Plata
+=
+Marabá
+=
+Maracaibo
+=
+Maracay
+=
+Marajó
+=
+Marakei
+=
+Marchena Island
+= Marchena
+Mardan
+=
+Margarita Island
+= Isla Margarita
+Maria Island
+=
+Mariana Islands
+= Marianen
+Marie-Galante
+=
+Maringá
+=
+Mariupol
+=
+Marmara Island
+= Marmara-Insel
+Maroua
+=
+Marquesas Islands
+= Marquesas
+Marrakesh
+= Marrakesch
+Marseille
+=
+Martha's Vineyard
+= Martha’s Vineyard
+Maré Island
+= Maré
+Masbate
+=
+Mascarene Islands
+= Maskarenen
+Mashhad
+= Maschhad
+Masirah Island
+= Masira
+Massey Island
+=
+Matadi
+=
+Mataiva
+=
+Matamoros
+= Heroica Matamoros
+Mataram
+=
+Mathura
+=
+Matsuyama
+=
+Matty Island
+=
+Matua
+=
+Matuku Island
+= Matuku
+Matureivavao
+=
+Maturín
+=
+Maui
+=
+Mauke
+=
+Maupiti
+=
+Mawlamyine
+= Mawlamyaing
+Mayaguana
+=
+Mayagüez
+=
+Mazar-i-Sharif
+= Masar-e Scharif
+Mazatlán
+=
+Mazatán
+= Mazatlán
+Mbale
+=
+Mbandaka
+=
+Mbeya
+=
+Mbombela
+=
+Mbuji-Mayi
+=
+McClintock Island
+= McClintock-Insel
+Medan
+=
+Medellin
+= Medellín
+Medina
+=
+Medny Island
+= Medny
+Meerut
+=
+Meizhou
+=
+Meknes
+= Meknès
+Melanesia
+= Melanesien
+Melbourne
+=
+Melville Island
+=
+Memphis
+=
+Mendefera
+=
+Mendoza
+=
+Mengzi City
+= Mengzi
+Menorca
+=
+Mergui Archipelago
+= Mergui-Archipel
+Mersin
+=
+Mesa
+=
+Messina
+=
+Metoma
+=
+Metz
+=
+Mexicali
+=
+Mezhdusharsky Island
+= Meschduscharski
+Miami
+=
+Mianyang
+=
+Middle Andaman
+= Middle Andaman Island
+Middle Caicos
+=
+Middlesbrough
+=
+Midway Islands
+= Midwayinseln
+Milan
+= Mailand
+Milos
+=
+Milwaukee
+=
+Mindanao
+=
+Mindoro
+=
+Minna
+=
+Minneapolis
+=
+Minya
+= Al-Minya
+Miquelon Island
+=
+Mirpur Khas
+=
+Misima Island
+= Misima
+Misool Island
+= Misool
+Misrata
+=
+Mitiaro
+=
+Mitkof Island
+=
+Mito
+=
+Miyako Island
+= Miyako-jima
+Miyazaki
+=
+Moa Island
+=
+Moala Island
+= Moala
+Mobile
+=
+Modesto
+=
+Mohéli
+=
+Mokpo
+=
+Molokaʻi
+=
+Moluccas
+= Molukken
+Mombasa
+=
+Montagu Island
+=
+Montague Island
+=
+Monterrey
+=
+Montería
+=
+Montes Claros
+=
+Montpellier
+=
+Montreal
+=
+Moore's Island
+= Moore’s Island
+Moorea
+=
+Morelia
+=
+Moresby Island
+=
+Moreton Island
+= Moretoninsel
+Morioka
+=
+Mornington Island
+=
+Morogoro
+=
+Morotai
+=
+Morzhovets
+= Morschowez-Insel
+Moshi
+=
+Moskenesøya
+= Moskenesøy
+Mosul
+= Mossul
+Mota Lava
+=
+Moyo Island
+= Moyo
+Mudanjiang
+=
+Muharraq Island
+= Al-Muharraq
+Muhu
+=
+Mukalla
+= Al-Mukalla
+Mulah
+=
+Multan
+=
+Mumbai
+=
+Muna Island
+= Muna
+Munich
+= München
+Muradabad
+= Moradabad
+Murcia
+=
+Murmansk
+=
+Mussau Island
+= Mussau
+Mustique
+=
+Muzaffarnagar
+=
+Muzaffarpur
+=
+Mwanza
+=
+Myeik
+= Mergui
+Mykines
+=
+Mykolaiv
+= Mykolajiw
+Mykonos
+=
+Mymensingh
+= Maimansingh
+Mysore
+= Mysuru
+Málaga
+=
+Mérida
+=
+Münster
+=
+Naberezhnye Chelny
+= Nabereschnyje Tschelny
+Nacala
+=
+Naga
+=
+Nagano
+=
+Nagasaki
+=
+Nagjuttuuq
+=
+Nagoya
+=
+Nagpur
+=
+Naha
+=
+Naifaru
+=
+Najaf
+= Nadschaf
+Najran
+= Nadschran
+Nakhon Ratchasima
+=
+Nakuru
+=
+Nalchik
+= Naltschik
+Namangan
+=
+Namhaedo
+=
+Nampho
+= Namp'o
+Nampula
+=
+Nampö-Shotö
+= Nampō-shotō
+Nanchang
+=
+Nanchong
+=
+Nancowry Island
+= Nancowry
+Nancy
+=
+Nanded
+=
+Nanjing
+=
+Nanning
+=
+Nansen Island
+= Nansen-Insel
+Nantes
+=
+Nantong
+=
+Nantucket
+=
+Nanyang
+=
+Naples
+= Neapel
+Nashik
+=
+Nashville
+=
+Nasiriya
+=
+Natal
+=
+Natuna Besar
+=
+Navarino Island
+= Navarino
+Naxos Island
+= Naxos
+Ndola
+=
+Negros
+=
+Neijiang
+=
+Neiva
+=
+Nellore
+=
+Nendo Island
+= Nendo
+Nevis
+=
+New Britain
+= Neubritannien
+New Georgia
+=
+New Guinea
+= Neuguinea
+New Hanover Island
+= Lavongai
+New Haven
+=
+New Ireland
+= Neuirland
+New Island
+=
+New Orleans
+=
+New Providence
+=
+New Siberia
+= Neusibirien
+New Siberian Islands
+= Neusibirische Inseln
+New York City
+=
+Newark
+=
+Newcastle
+=
+Newcastle upon Tyne
+=
+Newfoundland
+= Neufundland
+Nha Trang
+=
+Nias
+=
+Niau
+=
+Nicobar Islands
+= Nikobaren
+Nihoa
+=
+Niigata
+=
+Nikumaroro
+=
+Nikunau
+=
+Ninde
+= Jiaocheng
+Ningbo
+=
+Niuafoʻou
+=
+Niutao
+=
+Nizamabad
+=
+Nizhny Novgorod
+= Nischni Nowgorod
+Nizhny Tagil
+= Nischni Tagil
+Niš
+=
+Niʻihau
+=
+Nootka Island
+=
+Nora
+=
+Nordaustlandet
+= Nordostland
+Norfolk
+=
+Normanby Island
+= Normanby
+North Andaman Island
+=
+North Caicos
+=
+North Island
+= Nordinsel
+North Kent Island
+=
+North Uist
+=
+Northbrook
+= Northbrook-Insel
+Northern Cook Islands
+= NORTHERN COOK ISLANDS
+Nosy Boraha
+= Sainte Marie
+Nottingham
+=
+Nottingham Island
+=
+Nova Iguaçu
+=
+Novaya Zemlya
+= Nowaja Semlja
+Novo Hamburgo
+=
+Novokuznetsk
+= Nowokusnezk
+Novosibirsk
+= Nowosibirsk
+Nuhu Yuthu Island
+= Kei Besar
+Nuku Hiva
+=
+Nukufetau
+=
+Nukuoro
+=
+Numfor Island
+= Numfor
+Nunivak Island
+= Nunivak
+Nuremberg
+= Nürnberg
+Nusapenida Island
+= Nusa Penida
+Nyala
+=
+Oahu
+= Oʻahu
+Oaxaca de Juárez
+=
+Obimayor Island
+= Obira
+Oceanside
+=
+October Revolution Island
+= Oktoberrevolutions-Insel
+Odessa
+=
+Oeno Island
+= Oeno
+Ogbomosho
+=
+Ogden
+=
+Ogurja Ada
+=
+Okayama
+=
+Oki Islands
+= Oki-Inseln
+Okinawa
+= Okinawa Hontō
+Okinawa Island
+= Okinawa Hontō
+Okinoerabujima
+= Okinoerabu-jima
+Oklahoma City
+=
+Okushiri Island
+= Okushiri
+Oleniy Island
+= Oleni
+Olongapo
+= Olongapo City
+Omaha
+=
+Omsk
+=
+Ondo City
+= Ondo
+Onekotan
+=
+Oran
+=
+Orcas Island
+=
+Orenburg
+=
+Orizaba
+=
+Orkney Islands
+= Orkney
+Orlando
+=
+Ornö
+=
+Oroluk Island
+= Oroluk
+Orona
+=
+Oryol
+= Orjol
+Osaka
+= Ōsaka
+Osh
+= Osch
+Oshawa
+=
+Oskemen
+= Öskemen
+Osogbo
+= Oshogbo
+Ostrava
+=
+Otterøya
+=
+Oujda
+=
+Outer Hebrides
+= Äußere Hebriden
+Ouvéa Island
+= Ouvéa
+Ovalau
+=
+Owo
+=
+Oyo
+=
+Paama
+=
+Pachuca
+= Pachuca de Soto
+Padang
+=
+Padang Sidempuan
+=
+Padre Island
+=
+Pag
+=
+Pagai Utara Island
+= Nordpagai
+Pagan
+=
+Palawan Island
+= Palawan
+Palembang
+=
+Palermo
+=
+Palm Springs
+=
+Palma de Mallorca
+= Palma
+Palmerston Island
+= Palmerston
+Palu
+=
+Pamanzi
+=
+Pamplona
+=
+Panaitan Island
+= Panaitan
+Panaon
+=
+Panay
+=
+Panipat
+=
+Pantar Island
+= Pantar
+Pantelleria Island
+= Pantelleria
+Panzhihua
+=
+Paracel Islands
+= Paracel-Inseln
+Paramushir
+= Paramuschir
+Paraná
+=
+Parbhani
+=
+Paros
+=
+Parry Islands
+= Parry-Inseln
+Pasadena
+=
+Pasuruan
+=
+Pate Island
+= Pate
+Pathankot
+=
+Patiala
+=
+Patna
+=
+Pavlodar
+= Pawlodar
+Payer Island
+= Payer-Insel
+Pebble Island
+=
+Pekalongan
+=
+Pekanbaru
+=
+Peleliu
+=
+Pelotas
+=
+Pematangsiantar
+= Pematang Siantar
+Pemba Island
+= Pemba
+Penang Island
+= Penang
+Penrhyn
+=
+Pentecost Island
+= Pentecost-Insel
+Penza
+= Pensa
+Pereira
+=
+Perm
+=
+Perth
+=
+Pescara
+=
+Peshawar
+= Peschawar
+Petrolina
+=
+Petropavlovsk-Kamchatsky
+= Petropawlowsk-Kamtschatski
+Petrozavodsk
+= Petrosawodsk
+Petrópolis
+=
+Phan Thiết
+=
+Philadelphia
+=
+Phillip Island
+=
+Phippsøya
+=
+Phoenix
+=
+Phoenix Islands
+= Phoenixinseln
+Phuket
+= Ko Phuket
+Phú Quốc
+=
+Pico Island
+= Pico
+Pietermaritzburg
+=
+Pig Beach
+= pig beach
+Pine Cay
+=
+Pingdingshan
+=
+Pingtan Island
+= Haitan
+Pingtung City
+= Pingtung
+Pingxiang
+=
+Piracicaba
+=
+Pitt Island
+=
+Pittsburgh
+=
+Piura
+=
+Plovdiv
+= Plowdiw
+Podolsk
+=
+Pohang
+=
+Pohnpei
+=
+Pointe-Noire
+=
+Polillo
+=
+Poltava
+= Poltawa
+Ponta Grossa
+=
+Pontianak
+=
+Popayán
+=
+Porcher Island
+=
+Port Elizabeth
+= Gqeberha
+Port Harcourt
+=
+Port Said
+=
+Port Sudan
+= Bur Sudan
+Port-Gentil
+=
+Portland
+=
+Porto
+=
+Porto Alegre
+=
+Porto Velho
+=
+Portsmouth
+=
+Poza Rica
+= Poza Rica de Hidalgo
+Poznań
+= Posen
+Praslin
+=
+Prescott Island
+=
+Pribilof Islands
+=
+Prince Charles Island
+=
+Prince Edward Island
+= Prinz-Edward-Insel
+Prince Edward Islands
+= Prinz-Edward-Inseln
+Prince Patrick Island
+=
+Prince of Wales Island
+= Prince-of-Wales-Insel
+Princess Royal Island
+=
+Prins Karls Forland
+= Prinz-Karl-Vorland
+Prokopyevsk
+= Prokopjewsk
+Providence
+=
+Providenciales
+=
+Provo
+=
+Príncipe
+=
+Pucallpa
+=
+Puebla City
+= Puebla
+Puerto Montt
+=
+Pukapuka
+=
+Pulusuk
+= Houk
+Pune
+=
+Punta Arenas
+=
+Puná Island
+= Puná
+Putian
+=
+Puyang
+=
+Qarshi
+=
+Qazvin
+=
+Qena
+= Qina
+Qeqertarsuaq
+= Diskoinsel
+Qeshm Island
+= Qeschm
+Qikiqtaaluk
+=
+Qikiqtaryuaq
+=
+Qingdao
+=
+Qingyuan
+=
+Qinhuangdao
+=
+Qiqihar
+=
+Qitaihe
+=
+Qom
+= Ghom
+Qoqon
+= Qoʻqon
+Quanzhou
+=
+Quebec City
+= Québec
+Queen Elizabeth Islands
+= Königin-Elisabeth-Inseln
+Quetta
+=
+Quetzaltenango
+=
+Qui Nhơn
+= Quy Nhơn
+Quinchao Island
+= Quinchao
+Qurghonteppa
+=
+Quzhou
+=
+Quảng Ngãi
+=
+Rab
+=
+Rabi Island
+= Rabi
+Ragged Island
+=
+Rahim Yar Khan
+= Rahimyar Khan
+Raiatea
+=
+Raichur
+=
+Rainer Island
+= Rainer-Insel
+Raipur
+=
+Raivavae
+=
+Rajamahendravaram
+= Rajahmundry
+Rajapalayam
+=
+Rajkot
+=
+Rajshahi
+=
+Raleigh
+=
+Ralik Chain
+= Ralik-Kette
+Ramadi
+=
+Rampur
+=
+Ranchi
+=
+Rangpur
+=
+Ranongga
+=
+Rapa Iti
+=
+Rarotonga
+=
+Rasdhoo
+=
+Rasht
+=
+Rasshua
+= Rasschua
+Ratak Chain
+= Ratak-Kette
+Ratlam
+=
+Reading
+=
+Rebun Island
+= Rebun
+Recife
+=
+Redonda
+=
+Regina
+=
+Reinøya
+=
+Rempang Island
+= Rempang
+Rendova Island
+= Rendova
+Rennell Island
+= Rennell
+Reno
+=
+Replot
+=
+Resistencia
+=
+Resolution Island
+=
+Revillagigedo Island
+=
+Revillagigedo Islands
+= Revillagigedo-Inseln
+Reynosa
+=
+Rhodes
+= Rhodos
+Riau Islands
+= Riau-Inseln
+Ribeirão Preto
+=
+Riberalta
+=
+Richmond
+=
+Rinca Island
+= Rinca
+Rio Branco
+=
+Rio de Janeiro
+=
+Riverside
+=
+Rivne
+= Riwne
+Rize
+=
+Rizhao
+=
+Roatán
+=
+Rochester
+=
+Rockford
+=
+Rodrigues
+=
+Rohtak
+=
+Rolla
+=
+Romang Island
+= Romang
+Rosario
+=
+Rossel Island
+= Rossel
+Rostov-on-Don
+= Rostow am Don
+Rota
+=
+Rote Island
+= Roti
+Rotterdam
+=
+Rouen
+=
+Rourkela
+=
+Rousay
+=
+Rowley Island
+=
+Rowley Shoals
+=
+Roxa
+= Canhabaque
+Rudolf Island
+= Rudolf-Insel
+Rum Cay
+=
+Rurutu
+=
+Russell Island
+=
+Russky Island
+= Russki
+Rutland Island
+=
+Ryazan
+= Rjasan
+Ryukyu Islands
+= Ryūkyū-Inseln
+Río Gallegos
+=
+Rùm
+=
+Rügen
+=
+Rạch Giá
+= Rach Gia
+Saarbrücken
+=
+Saaremaa
+=
+Saba
+=
+Sabha
+=
+Sable Island
+=
+Sabu Island
+= Sawu
+Sacramento
+=
+Sado Island
+= Sado
+Safi
+=
+Sagar
+=
+Saharanpur
+=
+Saidu Sharif
+=
+Saint Croix
+=
+Saint Helena
+= St. Helena
+Saint John
+=
+Saint Kitts
+= St. Kitts
+Saint Petersburg
+= Sankt Petersburg
+Saint Pierre Island
+=
+Saint Thomas
+=
+Saint Vincent
+= St. Vincent
+Saint-Étienne
+=
+Saipan
+=
+Sakhalin
+= Sachalin
+Sakishima Islands
+= Sakishima-Inseln
+Sal
+=
+Salawati Island
+= Salawati
+Salem
+=
+Salerno
+=
+Salisbury Island
+= Salisbury-Insel
+Salm Island
+= Salm-Insel
+Salt Cay
+=
+Salt Lake City
+=
+Salta
+=
+Saltillo
+=
+Saltspring Island
+=
+Salvador
+= Salvador da Bahía
+Samana Cay
+=
+Samar
+=
+Samara
+=
+Samarinda
+=
+Samarkand
+= Samarqand
+Sambalpur
+=
+Samos
+=
+Samothrace
+= Samothraki
+Samsun
+=
+Samsø
+=
+Samut Prakan
+=
+San Antonio
+=
+San Bernardino
+=
+San Clemente Island
+=
+San Cristóbal
+=
+San Cristóbal Island
+= San Cristóbal
+San Diego
+=
+San Francisco
+=
+San Félix Island
+= San Félix
+San Jorge Island
+= San Jorge
+San Jose
+= San José
+San Juan
+=
+San Juan Island
+=
+San Juan de Pasto
+= Pasto
+San Luis
+=
+San Luis Potosí
+=
+San Mateo
+=
+San Miguel de Tucumán
+=
+San Pedro Sula
+=
+San Salvador Island
+= San Salvador
+San Salvador de Jujuy
+=
+Sanak Island
+=
+Sanandaj
+= Sanandadsch
+Sandakan
+=
+Sanday
+=
+Sandoy
+=
+Sandwip
+=
+Sanford
+=
+Sangihe Island
+= Sangihe Besar
+Sangihe Islands
+= Sangihe-Inseln
+Sangli
+=
+Santa Catalina Island
+=
+Santa Catarina Island
+= Santa Catarina
+Santa Clara
+=
+Santa Cruz Island
+= Santa Cruz
+Santa Cruz Islands
+= Santa-Cruz-Inseln
+Santa Cruz de Tenerife
+=
+Santa Cruz de la Sierra
+=
+Santa Fe
+=
+Santa Inés Island
+= Santa Inés
+Santa Isabel Island
+= Santa Isabel
+Santa Luzia
+=
+Santa Maria Island
+= Santa Maria
+Santa Marta
+=
+Santa Rosa Island
+=
+Santarém
+=
+Santiago
+=
+Santiago Island
+= San Salvador
+Santiago de Cuba
+=
+Santiago de Querétaro
+=
+Santiago de los Caballeros
+=
+Santiago del Estero
+=
+Santo Antão
+=
+Santorini
+= Santorin
+Santos
+=
+Sanya
+=
+Saona Island
+= Isla Saona
+Saparua Island
+= Saparua
+Sapele
+=
+Sapporo
+=
+Saransk
+=
+Sarasota
+=
+Saratov
+= Saratow
+Sardinia
+= Sardinien
+Sargodha
+=
+Sari
+= Sāri
+Sarigan
+=
+Sark
+=
+Saskatoon
+=
+Saunders Island
+=
+Savai'i
+= Savaiʻi
+Savaiʻi
+=
+Savo Island
+=
+Schmidt Island
+= Schmidt-Insel
+Schouwen-Duiveland
+=
+Scrub Island
+=
+Scyros
+= Skyros
+Seal Island
+=
+Seattle
+=
+Sebatik Island
+= Pulau Sebatik
+Sedanka Island
+=
+Seiland
+=
+Sekondi-Takoradi
+=
+Selaru Island
+= Selaru
+Selayar Island
+= Selayar
+Semarang
+=
+Semau Island
+= Semau
+Semey
+= Semei
+Sendai
+=
+Senja
+=
+Seongnam
+=
+Seram Island
+= Seram
+Seremban
+=
+Serifos
+=
+Serrano Island
+= Isla Little Wellington
+Sevastopol
+= Sewastopol
+Severnaya Zemlya
+= Sewernaja Semlja
+Seville
+= Sevilla
+Sfax
+=
+Shahjahanpur
+=
+Shahrisabz
+=
+Shangchuan Island
+= Shangchuan Dao
+Shanghai
+=
+Shangqiu
+=
+Shangrao
+=
+Shannon Island
+= Shannon
+Shantar Islands
+= Schantar-Inseln
+Shantou
+=
+Shaoguan
+=
+Shaoxing
+=
+Sharjah
+= Schardscha
+Sheffield
+=
+Sheikhupura
+=
+Shenyang
+=
+Shenzhen
+=
+Shetland Islands
+= Shetland
+Shiashkotan
+= Schiaschkotan
+Shihezi
+=
+Shijiazhuang
+=
+Shikoku
+=
+Shikotan
+= Schikotan
+Shillong
+=
+Shiraz
+= Schiras
+Shivamogga
+=
+Shiyan
+=
+Shizuoka
+=
+Shokalsky Island
+= Schokalski-Insel
+Shortland Island
+= Alu
+Shuangyashan
+=
+Shumshu
+= Schumschu
+Shuozhou
+=
+Shuyang
+=
+Shymkent
+= Schymkent
+Shōdo Island
+= Shōdoshima
+Sialkot
+=
+Siargao
+=
+Siau Island
+= Siau
+Siberut
+=
+Sibiryakov Island
+= Sibirjakow-Insel
+Sibuyan
+=
+Sicily
+= Sizilien
+Sifnos
+=
+Sikar
+=
+Silhouette Island
+= Silhouette Insel
+Siliguri
+= Shiliguri
+Simeulue
+= Simeuluë
+Simferopol
+=
+Simushir
+= Simuschir
+Sincelejo
+=
+Singkep Island
+= Singkep
+Sint Eustatius
+=
+Siping
+=
+Sipora Island
+= Sipora
+Sir Bani Yas
+=
+Sitkalidak Island
+=
+Sitra
+=
+Sivas
+=
+Skopelos
+=
+Smolensk
+=
+Sochi
+= Sotschi
+Society Islands
+= Gesellschaftsinseln
+Socorro Island
+= Socorro
+Socotra
+= Sokotra
+Sohag
+=
+Sokoto
+=
+Solapur
+=
+Solor Island
+= Solor
+Solovetsky Island
+= Solowezki
+Sombrero
+=
+Somerset Island
+=
+Songyuan
+=
+Sonipat
+=
+Sorocaba
+=
+Sotra
+=
+Sousse
+=
+South Andaman Island
+=
+South Georgia
+= Südgeorgien
+South Island
+= Südinsel
+South Pagai
+= Südpagai
+South Ronaldsay
+=
+South Sandwich Islands
+= Südliche Sandwichinseln
+South Uist
+=
+Southampton
+=
+Southampton Island
+=
+Southend-on-Sea
+=
+Southern Cook Islands
+= SOUTHERN COOK ISLANDS
+Speedwell Island
+=
+Spitsbergen
+= Spitzbergen
+Spokane
+=
+Spratly Islands
+= Spratly-Inseln
+Springfield
+=
+Spruce Island
+=
+Srinagar
+=
+St. Charles
+= Saint Charles
+St. David's Island
+= Saint David’s Island
+St. John's
+= St. John’s
+St. Lawrence Island
+= Sankt-Lorenz-Insel
+St. Louis
+=
+St. Matthew Island
+= St.-Matthew-Insel
+St. Petersburg
+=
+Stamford
+=
+Starbuck Island
+= Starbuck
+Starokadomsky Island
+= Starokadomski-Insel
+Stavropol
+= Stawropol
+Sterlitamak
+=
+Stewart Island / Rakiura
+= Stewart Island
+Stjernøya
+=
+Stockton
+=
+Stoke-on-Trent
+=
+Stolbovoy Island
+= Stolbowoi
+Store Koldewey
+=
+Strasbourg
+= Straßburg
+Streymoy
+=
+Stuttgart
+=
+Suez
+= Sues
+Suihua
+=
+Suining
+=
+Sukabumi
+=
+Sukkur
+=
+Sulabesi Island
+= Sanana
+Sulawesi
+=
+Sulaymaniyah
+= Sulaimaniyya
+Sulu Archipelago
+= Sulu-Archipel
+Sumatra
+=
+Sumba
+=
+Sumbawa
+=
+Sumqayit
+= Sumqayıt
+Sumy
+=
+Sunchon
+= Sunch’ŏn
+Sunderland
+=
+Sungai Petani
+=
+Surabaya
+=
+Surakarta
+=
+Surat
+=
+Surgut
+=
+Suwarrow
+=
+Suwon
+=
+Suzhou
+=
+Suðuroy
+=
+Svenskøya
+=
+Sverdrup Island
+= Sverdrup-Insel
+Svínoy
+=
+Swains Island
+=
+Swansea
+=
+Swaraj Dweep
+= Havelock Island
+Sydney
+=
+Sylt
+=
+Symi
+=
+Syracuse
+=
+Syros
+=
+Szczecin
+= Stettin
+São Jorge Island
+= São Jorge
+São José do Rio Preto
+=
+São José dos Campos
+=
+São José dos Pinhais
+=
+São Luís
+=
+São Miguel Island
+= São Miguel
+São Nicolau
+=
+São Paulo
+=
+São Tomé Island
+= São Tomé
+São Vicente
+=
+Sétif
+=
+Sóc Trăng
+=
+Sørøya
+=
+Ta'if
+=
+Ta'izz
+= Taizz
+Tablas
+=
+Tabriz
+= Täbris
+Tabuk
+=
+Tacloban
+=
+Tacna
+=
+Tacoma
+=
+Taganrog
+=
+Tahaa
+=
+Tahiti
+=
+Tahuata
+=
+Tai'an
+=
+Taichung
+=
+Tainan
+=
+Taipa
+=
+Taiyuan
+=
+Taizhou
+=
+Takamatsu
+=
+Takapoto
+=
+Takutea
+=
+Talaud Islands
+= Talaudinseln
+Taliabu
+=
+Tamale
+=
+Tamana
+=
+Tamanrasset
+=
+Tambov
+= Tambow
+Tampa
+=
+Tampere
+=
+Tanegashima
+=
+Tangier
+= Tanger
+Tangshan
+=
+Tanimbar Islands
+= Tanimbar-Inseln
+Tanna
+=
+Tanta
+=
+Tarakan
+=
+Tarakan Island
+= Tarakan
+Tarawa
+=
+Taraz
+= Taras
+Tarsus
+=
+Tasikmalaya
+=
+Tasmania
+= Tasmanien
+Tatakoto
+=
+Taubaté
+=
+Taveuni
+=
+Tawau
+=
+Tawi-Tawi Island
+=
+Taymyr Island
+= Taimyr-Insel
+Taʻū
+=
+Tebing Tinggi
+=
+Tebing Tinggi Island
+= Rantau
+Tel Aviv
+= Tel Aviv-Jaffa
+Tematangi
+=
+Temuco
+=
+Tenararo
+=
+Tenarunga
+=
+Tendra Spit
+= Tendra
+Tenerife
+= Teneriffa
+Tepic
+=
+Teraina
+=
+Terangan Island
+= Trangan
+Terceira Island
+= Terceira
+Teresina
+=
+Terschelling
+=
+Tetepare Island
+= Tetepare
+Thasos
+=
+Thessaloniki
+=
+Thiruvananthapuram
+=
+Thiès
+=
+Thoddoo
+= Thoddoo-Atoll
+Thohoyandou
+=
+Thule Island
+= Morrell-Insel
+Thunder Bay
+=
+Thursday Island
+=
+Thái Nguyên
+=
+Tianjin
+=
+Tianshui
+=
+Tiburón Island
+= Isla Tiburón
+Ticao Island
+= Ticao-Insel
+Tidore Island
+= Tidore
+Tidra
+=
+Tieling
+=
+Tierra del Fuego
+= Feuerland
+Tijuana
+=
+Tikopia
+=
+Tilos
+=
+Timbuktu
+=
+Timișoara
+= Timisoara
+Timor
+=
+Tinian
+=
+Tinos
+=
+Tioman Island
+= Pulau Tioman
+Tiree
+=
+Tiruchirappalli
+=
+Tirunelveli
+=
+Tirupathi
+= Tirumala Tirupati
+Tirupur
+= Tiruppur
+Tjeldøya
+=
+Tlaxcala
+=
+Tobago
+=
+Tobi
+=
+Tobruk
+=
+Tofua
+=
+Toga
+=
+Tokunoshima
+=
+Tokushima
+=
+Tol
+=
+Toledo
+=
+Toluca
+=
+Tolyatti
+= Toljatti
+Tomsk
+=
+Tongatapu
+=
+Tongchuan
+=
+Tongliao
+=
+Tongling
+=
+Tongoa
+=
+Toronto
+=
+Torreón
+=
+Tortola
+=
+Tortuga
+= Île de la Tortue
+Toulon
+=
+Toulouse
+=
+Townsville
+=
+Toyama
+=
+Trabzon
+=
+Trenton
+=
+Trinidad
+=
+Tripoli
+=
+Tromsø
+=
+Trondheim
+=
+Trujillo
+=
+Tshikapa
+=
+Tsu
+=
+Tsushima Island
+= Tsushima
+Tuamotu Islands
+= Tuamotu-Inseln
+Tubuai
+=
+Tubuai Islands
+= Tabuai
+Tucson
+=
+Tula
+=
+Tulagi
+=
+Tulsa
+=
+Tumkur
+=
+Turin
+=
+Turpan
+=
+Tustna
+=
+Tuticorin
+= Thoothukudi
+Tutuila
+=
+Tuxtla Gutiérrez
+=
+Tver
+= Twer
+Tysnesøy
+=
+Tyumen
+= Tjumen
+Ua Huka
+=
+Ua Pu
+= Ua Pou
+Uberaba
+=
+Uberlândia
+=
+Ubon Ratchathani
+=
+Udaipur
+=
+Ufa
+=
+Ujjain
+=
+Ulan-Ude
+=
+Ulsan
+=
+Ulyanovsk
+= Uljanowsk
+Umboi Island
+= Umboi
+Umm an Nasan
+= Umm Nasan
+Umnak
+=
+Umuahia
+=
+Unalaska Island
+= Unalaska
+Unga Island
+=
+Ungoofaaru
+=
+Unimak Island
+=
+Union Island
+=
+Uno
+=
+Unst
+=
+Upernivik Island
+= Upernivik
+Upolu
+=
+Ureparapara
+=
+Urmia
+=
+Uruapan
+=
+Urup
+=
+Ushakov Island
+= Uschakow-Insel
+Utirik
+=
+Utrecht
+=
+Utsunomiya
+=
+Utupua
+=
+Uyo
+=
+Vadodara
+=
+Vahanga
+=
+Valdivia
+=
+Valencia
+=
+Valladolid
+=
+Valledupar
+=
+Van
+=
+Vanatinai
+=
+Vancouver
+=
+Vancouver Island
+=
+Vangunu
+=
+Vanikoro
+=
+Vanna
+=
+Vanua Balavu
+=
+Vanua Lava
+=
+Vanua Levu
+=
+Varanasi
+=
+Varna
+= Warna
+Vatoa
+=
+Vaygach Island
+= Waigatsch
+Vella Lavella
+=
+Venice
+= Venedig
+Veracruz
+=
+Vereeniging
+=
+Verona
+=
+Vesterålen
+=
+Vestvågøya
+=
+Veymandoo
+=
+Victoria
+=
+Victoria Island
+= Victoria-Insel
+Vieques
+=
+Vigo
+=
+Vijayapura
+= Bijapur
+Vila Velha
+=
+Vilhena
+=
+Vilkitsky Island
+= Wilkizki-Insel
+Villahermosa
+=
+Villavicencio
+=
+Vinh
+=
+Vinnytsia
+= Winnyzja
+Virgin Gorda
+=
+Virgin Islands
+= Jungferninseln
+Virginia Beach
+=
+Vis
+=
+Visakhapatnam
+=
+Visokoi Island
+=
+Vitebsk
+= Witebsk
+Viti Levu
+=
+Vitoria
+= Vitória
+Vitória da Conquista
+=
+Vize Island
+= Wiese-Insel
+Việt Trì
+=
+Vladikavkaz
+= Wladikawkas
+Vladimir
+= Wladimir
+Vladivostok
+= Wladiwostok
+Volgograd
+= Wolgograd
+Vologda
+= Wologda
+Volta Redonda
+=
+Volzhsky
+= Wolschski
+Vormsi
+=
+Voronezh
+= Woronesch
+Vostok Island
+= Vostok
+Vágar
+=
+Wad Madani
+=
+Wafangdian
+=
+Waigeo Island
+= Waigeo
+Waiheke Island
+=
+Wakayama
+=
+Wales Island
+=
+Wallis
+= Uvea
+Wanzhou
+=
+Warangal
+= Varangal
+Warri
+=
+Wau
+=
+Wawonii Island
+= Wawonii
+Weddell Island
+=
+Weh Island
+= Weh
+Weifang
+=
+Weihai
+=
+Welkom
+=
+Wellington Island
+= Wellington
+Weno
+=
+Wenzhou
+=
+West Falkland
+= Westfalkland
+West Indies
+= Westindische Inseln
+West Island
+=
+West Palm Beach
+=
+Westray
+=
+Wetar
+=
+Whidbey Island
+=
+Whitehorse
+=
+Whitsunday Island
+=
+Wichita
+=
+Wiener Neustadt Island
+= Wiener-Neustadt-Insel
+Wiesbaden
+=
+Wilczek Island
+= Wilczek-Insel
+Wilhelmøya
+=
+Winnipeg
+=
+Winston-Salem
+=
+Wollongong
+=
+Wonsan
+= Wŏnsan
+Woodlark Island
+= Woodlark-Insel
+Worcester
+=
+Wrangel Island
+= Wrangelinsel
+Wrocław
+= Breslau
+Wuhan
+=
+Wuhu
+=
+Wuppertal
+=
+Wuwei
+=
+Wuxi
+=
+Wuzhou
+=
+Xalapa
+= Xalapa-Enríquez
+Xi'an
+= Xi’an
+Xiamen
+=
+Xiangtan
+=
+Xiangyang
+=
+Xiantao City
+= Xiantao
+Xianyang
+=
+Xichang
+=
+Xingtai
+=
+Xingyi
+=
+Xining
+=
+Xinxiang
+=
+Xinyang
+=
+Xinyi
+=
+Xinyu
+=
+Xinzhou
+=
+Xuancheng
+=
+Xuanhua
+=
+Xuchang
+=
+Xuzhou
+=
+Ya'an
+= Ya’an
+Yakushima
+=
+Yakutsk
+= Jakutsk
+Yamagata
+=
+Yamdena Island
+= Yamdena
+Yanbu governorate
+= Yanbu’ al-Bahr
+Yancheng
+=
+Yangjiang
+=
+Yangon
+= Rangun
+Yangquan
+=
+Yanji
+=
+Yantai
+=
+Yap
+= Yap-Inseln
+Yarkant
+=
+Yarok Island
+= Jarok
+Yaroslavl
+= Jaroslawl
+Yazd
+=
+Yekaterinburg
+= Jekaterinburg
+Yell
+=
+Yeongjongdo
+=
+Yeosu
+=
+Yerui Island
+=
+Yibin
+=
+Yichang
+=
+Yichun
+=
+Yinchuan
+=
+Yingkou
+=
+Yining City
+= Gulja
+Yiyang
+=
+Ymer Island
+= Ymer-Insel
+Yogyakarta City
+= Yogyakarta
+Yokohama
+=
+Yongzhou
+=
+Yos Sudarso I.
+= Yos-Sudarso-Insel
+Yoshkar-Ola
+= Joschkar-Ola
+Youngstown
+=
+Yttygran Island
+= Yttygran
+Yuci
+=
+Yueyang
+=
+Yulin
+=
+Yumen City
+= Yumen
+Yuxi
+=
+Zagazig
+=
+Zahedan
+=
+Zakynthos
+=
+Zamboanga City
+=
+Zanjan
+= Zandschan
+Zanzibar Archipelago
+= Sansibar-Archipel
+Zanzibar City
+= Sansibar
+Zaozhuang
+=
+Zaporizhzhia
+= Saporischschja
+Zaragoza
+= Saragossa
+Zarembo Island
+=
+Zaria
+=
+Zarqa
+=
+Zavodovski Island
+=
+Zavyalov Island
+=
+Zealand
+= Seeland
+Zhanbay Island
+=
+Zhangjiakou
+=
+Zhangzhou
+=
+Zhanjiang
+=
+Zhanyi
+=
+Zhaoqing
+=
+Zhaotong
+=
+Zhengzhou
+=
+Zhenjiang
+=
+Zhokhov Island
+= Schochow-Insel
+Zhongli
+=
+Zhoukou
+=
+Zhoushan Island
+= Zhoushan
+Zhuanghe
+=
+Zhucheng
+=
+Zhuhai
+=
+Zhuozhou
+=
+Zhuzhou
+=
+Zhytomyr
+= Schytomyr
+Zibo
+=
+Ziegler Island
+= Ziegler-Insel
+Zigong
+=
+Zinder
+=
+Zumpango
+= Municipio Zumpango
+Zunyi
+=
+Zuqar Island
+= Zuqar
+Zürich
+=
+Ærø
+=
+Ìsola di Sant'Antìoco
+= Sant’Antioco
+Île Platte
+= Platte
+Île Vanier
+=
+Öland
+=
+Ürümqi
+=
+İskenderun
+=
+İzmir
+= Izmir
+İzmit
+=
+Łódź
+=
+Ōita
+=
+Ōsumi Islands
+= Ōsumi-Inseln
+Şanlıurfa
+=
+Šolta
+=
+ʻAta
+=
+ʻEua
+=

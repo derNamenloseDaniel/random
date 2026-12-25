@@ -4522,8 +4522,120 @@ North America
 = 23 Länder: drei große, sieben in Mittelamerika, dreizehn in der Karibik.
 South America
 = Südamerika
-Only twelve. French Guiana is a part of France.
-= Nur zwölf. Französisch-Guayana ist ein Teil von Frankreich.
+Driving side
+= Straßenseite
+Drives
+= Man fährt
+on the left
+= links
+on the right
+= rechts
+Left
+= Links
+Right
+= Rechts
+Left: 54 countries
+= Links: 54 Länder
+Right: 143 countries
+= Rechts: 143 Länder
+On which side of the road do they drive here? The arrow keys work too.
+= Auf welcher Straßenseite fährt man hier? Die Pfeiltasten gehen auch.
+Street View
+=
+Yes
+= Ja
+in Street View
+=
+No
+= Nein
+not in Street View
+= nicht in Street View
+Is this country in Street View?
+= Gibt es dieses Land in Street View?
+yes
+= ja
+none
+= nein
+only a few places, not asked in the quiz
+= nur wenige Orte, kommt im Quiz nicht vor
+102 countries
+= 102 Länder
+and 17 territories are officially in Street View.
+= und 17 Gebiete gibt es offiziell in Street View.
+Last new country: Kosovo, July 2026
+= Letztes neues Land: Kosovo, Juli 2026
+Official
+= Offiziell
+Only a few places
+= Nur wenige Orte
+None
+= Gar nicht
+Who drives on the left
+= Wer links fährt
+driving side
+= Straßenseite
+A bit more than a quarter of all countries. Most were British once, or copied a neighbor. Everybody else drives on the right.
+= Etwas mehr als ein Viertel aller Länder. Die meisten waren einmal britisch oder richten sich nach einem Nachbarn. Alle anderen fahren rechts.
+Islands in Europe
+= Inseln in Europa
+The British Isles, Malta and Cyprus.
+= Die Britischen Inseln, Malta und Zypern.
+South and east of Africa
+= Süden und Osten von Afrika
+One block from Kenya and Uganda down to the Cape, with Mauritius and the Seychelles.
+= Ein Block von Kenia und Uganda bis zum Kap, dazu Mauritius und die Seychellen.
+India and its neighbors
+= Indien und seine Nachbarn
+Not Afghanistan and not Myanmar.
+= Nicht Afghanistan und nicht Myanmar.
+From Thailand to Timor-Leste. Not Vietnam, Laos, Cambodia or the Philippines.
+= Von Thailand bis Osttimor. Nicht Vietnam, Laos, Kambodscha oder die Philippinen.
+Also Hong Kong and Macau, but not the rest of China.
+= Auch Hongkong und Macau, aber nicht das übrige China.
+Australia and the Pacific
+= Australien und der Pazifik
+Not Vanuatu, Palau, Micronesia and the Marshall Islands.
+= Nicht Vanuatu, Palau, Mikronesien und die Marshallinseln.
+Not Cuba, Haiti and the Dominican Republic.
+= Nicht Kuba, Haiti und die Dominikanische Republik.
+Guyana and Suriname
+= Guyana und Suriname
+The only two in South America.
+= Die einzigen zwei in Südamerika.
+Easy to get wrong
+= Leicht zu verwechseln
+Left, but it was never British.
+= Links, war aber nie britisch.
+Left, but it was never a colony.
+= Links, war aber nie eine Kolonie.
+Left, it was Dutch.
+= Links, war niederländisch.
+Left like all its neighbors, it was Portuguese.
+= Links wie alle Nachbarn, war portugiesisch.
+Right since 1970, but it was British.
+= Rechts seit 1970, war aber britisch.
+Right, unlike the islands to the south.
+= Rechts, anders als die Inseln im Süden.
+Left since 2009, before that it was right.
+= Links seit 2009, vorher rechts.
+Being British once is a good guess, but not always right. The U.S. Virgin Islands are the only part of the USA on the left.
+= Früher britisch heißt oft links, aber nicht immer. Die Amerikanischen Jungferninseln sind der einzige Teil der USA mit Linksverkehr.
+Where the game can take you
+= Wohin dich das Spiel führen kann
+Green countries are officially in Street View, 102 in all. Yellow ones have only a few places, for example a museum or a temple. If a country is gray, you can rule it out.
+= Grüne Länder gibt es offiziell in Street View, insgesamt 102. Bei gelben sind es nur wenige Orte, zum Beispiel ein Museum oder ein Tempel. Ist ein Land grau, kannst du es ausschließen.
+Tiny countries are dots until you zoom in. The sea around their islands counts too.
+= Winzige Länder sind Punkte, bis du hineinzoomst. Das Meer um ihre Inseln zählt mit.
+Territories such as Greenland belong to a country: a click on one counts for that country. An option in the quiz settings asks for them as well.
+= Gebiete wie Grönland gehören zu einem Land: Ein Klick darauf zählt für dieses Land. Mit einer Option in den Quiz-Einstellungen werden sie auch selbst abgefragt.
+, from Wikimedia Commons (public domain). Roads, rivers and cities: Natural Earth. Street View:
+= , von Wikimedia Commons (gemeinfrei). Straßen, Flüsse und Städte: Natural Earth. Street View:
+GeoHints
+=
+. As of December 2026.
+= . Stand: Dezember 2026.
+Only twelve. French Guiana belongs to France.
+= Nur zwölf. Französisch-Guayana gehört zu Frankreich.
 Oceania
 = Ozeanien
 14 countries, most of them tiny islands.
@@ -4536,8 +4648,6 @@ capitals
 = Hauptstädte
 197 countries: the 193 members of the United Nations, and Kosovo, Palestine, Taiwan and the Vatican.
 = 197 Länder: die 193 Mitglieder der Vereinten Nationen und Kosovo, Palästina, Taiwan und der Vatikan.
-Tiny countries are dots until you zoom in.
-= Winzige Länder sind Punkte, bis du sie vergrößerst.
 Twelve countries have more than one capital, for example South Africa with three. The quiz tells you which one it asks for. An option in the quiz settings limits it to one per country.
 = Zwölf Länder haben mehr als eine Hauptstadt, Südafrika zum Beispiel drei. Das Quiz sagt dir, welche gesucht ist. In den Quizoptionen kannst du es auf eine pro Land beschränken.
 When you write a name, accents and small typos do not matter. Other common names count too, like Holland or Burma.
@@ -4550,8 +4660,6 @@ What counts as a country
 = (CC0). Flaggen:
 Flagcdn
 =
-, from Wikimedia Commons (public domain). As of 2026.
-= , von Wikimedia Commons (gemeinfrei). Stand 2026.
 North Africa
 = Nordafrika
 From Morocco to Egypt, down to Sudan.

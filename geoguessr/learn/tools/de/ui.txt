@@ -1061,8 +1061,8 @@ Roofs, rickshaws, bridges, poles and plants that only a few states have.
 = Dächer, Rikschas, Brücken, Masten und Pflanzen, die es nur in wenigen Bundesstaaten gibt.
 Countries, flags and capitals
 = Länder, Flaggen und Hauptstädte
-197 countries by name, flag or place, and their capitals.
-= 197 Länder nach Name, Flagge oder Lage und ihre Hauptstädte.
+197 countries by name, flag or place, their capitals and the side they drive on.
+= 197 Länder nach Name, Flagge oder Lage, ihre Hauptstädte und die Straßenseite.
 10 provinces and 3 territories.
 = 10 Provinzen und 3 Territorien.
 All 32 states.
@@ -1577,3 +1577,59 @@ A rescue link or a file, in case the browser data gets deleted
 = Rettungslink oder Datei, falls die Browserdaten gelöscht werden
 World: the zoom window of small island states such as Jamaica and Singapore was empty
 = Welt: Die Lupe für kleine Inselstaaten wie Jamaika und Singapur war leer
+
+# world map: territories, Street View
+One of two
+= Eins von zwei
+Also territories such as Greenland or Puerto Rico
+= Auch Gebiete wie Grönland oder Puerto Rico
+Belongs to
+= Gehört zu
+Territories
+= Gebiete
+Territory
+= Gebiet
+Also called
+= Auch genannt
+Former names
+= Frühere Namen
+In Street View
+=
+with territories
+= mit Gebieten
+Only what you can really get in the game.
+= Nur was im Spiel wirklich vorkommen kann.
+Every country, also those without Street View.
+= Jedes Land, auch die ohne Street View.
+All {0} territories
+= Alle {0} Gebiete
+That was {0}. It belongs to {1}, so it is a correct answer.
+= Das war {0}. Es gehört zu {1}, also ist die Antwort richtig.
+{0}. Click the green answer to go on.
+= {0}. Klick auf die grüne Antwort, um weiterzumachen.
+Animate right answers
+= Richtige Antworten animieren
+World: which side they drive on
+= Welt: Auf welcher Seite man fährt
+World: only countries in Street View
+= Welt: Nur Länder in Street View
+World: road map
+= Welt: Straßenkarte
+World: the sea around small islands counts too
+= Welt: Das Meer um kleine Inseln zählt mit
+World: Greenland counts for Denmark, the same for all territories
+= Welt: Grönland zählt für Dänemark, ebenso alle anderen Gebiete
+World: map of the countries in Street View, with the last new one
+= Welt: Karte der Länder in Street View, mit dem letzten Neuzugang
+World: former and other names of countries and capitals
+= Welt: Frühere und andere Namen von Ländern und Hauptstädten
+All quizzes: right answers are animated, with a green +1. The quiz options switch it off
+= Alle Quizze: Richtige Antworten sind animiert, mit einer grünen +1. In den Quiz-Optionen lässt sich das ausschalten
+Dark mode: marked areas have a bright border
+= Dunkler Modus: Markierte Gebiete haben einen hellen Rand
+World: all capitals of a country are on the map, such as Colombo
+= Welt: Alle Hauptstädte eines Landes stehen auf der Karte, zum Beispiel Colombo
+After a lesson the map stays on what you learned
+= Nach dem Lernen bleibt die Karte bei dem, was du gelernt hast
+World: names of islands such as Tobago, in a color of their own
+= Welt: Namen von Inseln wie Tobago, in eigener Farbe

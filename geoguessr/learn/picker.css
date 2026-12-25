@@ -69,3 +69,8 @@ body:not(.quiz,.picking) #qopts,#opts:not(:has(label:not([hidden]))){display:non
 /* the map is moved as a finished picture on phones and tablets, see Glide in picker.js. A part beyond the edge is drawn, too, for zooming out */
 :where(#pane){height:100%} #pane{position:relative;overflow:hidden;width:100%} #pane.moving~#lens{visibility:hidden} #pane{touch-action:none} #film{width:100%;height:100%;transform-origin:0 0}
 @media (pointer:coarse){#film{will-change:transform} #film>#map{overflow:visible;clip-path:inset(-30%)}}
+
+/* a right answer comes in with a small movement, a green +1 rises beside the score */
+.yes{display:inline-block;animation:yes .45s cubic-bezier(.2,1.5,.5,1)} @keyframes yes{0%{opacity:0;transform:translateY(10px) scale(.92)}100%{opacity:1;transform:none}}
+.plus1{position:absolute;z-index:3;font:800 17px/1.1 "Segoe UI",system-ui,sans-serif;color:var(--good);pointer-events:none;animation:plus1 1s ease-out forwards} @keyframes plus1{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1;transform:translateY(-1px) scale(1.35)}45%{transform:translateY(-3px) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.still .yes{animation:none} @media (prefers-reduced-motion:reduce){.yes{animation:none} .plus1{display:none}}
