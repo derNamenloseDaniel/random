@@ -11,8 +11,8 @@ window.Atlas = (() => {
 
   /* ---- progress of a country: everything that can be learned there ---- */
   const mine = k => CAT.maps.filter(m => m.iso === k), withMaps = [...new Set(CAT.maps.map(m => m.iso).filter(Boolean))].filter(k => E[k]);
-  const sum = ms => { const p = ms.flatMap(m => m.modes.map(o => progress(m, o.id))), t = f => p.reduce((s, x) => s + x[f], 0); return {n:t("n"), done:t("geschafft"), part:t("part"), tried:t("tried")}; };
-  const state = p => !p.tried ? "new" : p.done === p.n ? "geschafft" : "some", percent = p => Math.min(p.done === p.n ? 100 : 99, Math.max(p.tried ? 1 : 0, Math.round((p.done + p.part / 3) / p.n * 100)));
+  const sum = ms => { const p = ms.flatMap(m => m.modes.map(o => progress(m, o.id))), t = f => p.reduce((s, x) => s + x[f], 0); return {n:t("n"), done:t("done"), part:t("part"), tried:t("tried")}; };
+  const state = p => !p.tried ? "new" : p.done === p.n ? "done" : "some", percent = p => Math.min(p.done === p.n ? 100 : 99, Math.max(p.tried ? 1 : 0, Math.round((p.done + p.part / 3) / p.n * 100)));
   const nameIn = k => mine(k)[0]?.country || (window.LEARN_INDEX?.world?.items.country || []).find(x => x[0] === k)?.[1] || k;
   const color = p => state(p) === "some" ? `color-mix(in oklab,var(--full) ${percent(p)}%,var(--some))` : "";
 
@@ -62,7 +62,7 @@ window.Atlas = (() => {
     const shown = [...new Set([...withMaps, ...found, ...open ? [open] : []])], tried = CAT.maps.some(m => sum([m]).tried);
     for (const k in E) { const own = withMaps.includes(k), p = own && sum(mine(k)); E[k].setAttribute("class", [own ? "own " + state(p) : "", found.includes(k) && "found", k === now && "now", k === open && "open", k === hover && "hot"].filter(Boolean).join(" ")); E[k].style.fill = own && !found.includes(k) ? color(p) : ""; }
     svg.classList.toggle("seek", !!found.length); const had = document.activeElement?.parentNode === labels && document.activeElement.dataset.k;
-    labels.innerHTML = shown.map(k => { const own = withMaps.includes(k), p = own && sum(mine(k)), st = p ? state(p) : "", n = nameIn(k); return `<button data-k="${k}" class="${[st, found.includes(k) && "found", k === open && "open", found.length && !found.includes(k) && "off"].filter(Boolean).join(" ")}" aria-expanded="${k === open}"${own ? ` aria-label="${esc(n)}, ${p.done} von ${p.n} gelernt"` : ""}>${esc(n)}${st === "some" ? `<small>${percent(p)}%</small>` : st === "geschafft" ? "<small>✓</small>" : ""}</button>`; }).join("");
+    labels.innerHTML = shown.map(k => { const own = withMaps.includes(k), p = own && sum(mine(k)), st = p ? state(p) : "", n = nameIn(k); return `<button data-k="${k}" class="${[st, found.includes(k) && "found", k === open && "open", found.length && !found.includes(k) && "off"].filter(Boolean).join(" ")}" aria-expanded="${k === open}"${own ? ` aria-label="${esc(n)}, ${p.done} von ${p.n} gelernt"` : ""}>${esc(n)}${st === "some" ? `<small>${percent(p)}%</small>` : st === "done" ? "<small>✓</small>" : ""}</button>`; }).join("");
     tags = Object.fromEntries([...labels.children].map(e => [e.dataset.k, e])); if (had) tags[had]?.focus({preventScroll:true});
     const w = sum([mapOf("world")].filter(Boolean)); $("#wquiz").innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19M2.500 12h19M12 2.500c-6 5.500-6 13.500 0 19M12 2.500c6 5.500 6 13.500 0 19" fill="none" stroke="currentColor" stroke-width="1.800"/></svg><span><b>Welt-Quiz</b><span class="small">${w.tried ? `${w.done} von ${w.n} gelernt` : "Länder, Flaggen, Hauptstädte"}</span></span><i class="bar"><i style="width:${w.done / w.n * 100}%"></i><i class="part" style="width:${w.part / w.n * 100}%"></i></i>`;
     $("#akey").innerHTML = tried ? `<span class="new">Nicht begonnen</span><span class="some">Begonnen</span><span class="done">Gelernt</span>` : "Klick auf ein farbiges Land und sieh, was du dort lernen kannst.";

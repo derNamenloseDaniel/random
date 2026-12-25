@@ -547,8 +547,6 @@ not done yet
 = noch nicht gemacht
 not opened yet
 = noch nicht geöffnet
-done
-= geschafft
 Step {0} of {1}: {2}, {3}
 = Schritt {0} von {1}: {2}, {3}
 Last time you missed

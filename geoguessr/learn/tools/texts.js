@@ -44,7 +44,7 @@ function find(code, base = 0) {
   function add(ps, node, parent, quote, prop) {
     let i = 0; const a = ps[0], z = ps.at(-1), from = a.x ? a.x.start - 2 : a.at, to = z.x ? z.x.end + 1 : z.at + z.t.length, xs = [];
     const key = ps.map(p => p.x ? (xs.push(p.x), `{${i++}}`) : p.t).join(""), lead = /^\s*/.exec(key)[0], tail = /\s*$/.exec(key)[0];
-    out.push({ key: key.trim(), from: from + base, to: to + base, lead, tail: key.trim() ? tail : "", xs: xs.map(x => [x.start, x.end]), quote, prop });
+    out.push({ key: key.trim(), from: from + base, to: to + base, lead, tail: key.trim() ? tail : "", xs: xs.map(x => [x.start, x.end]), quote, prop, whole: node.type === "Literal" && code.slice(node.start + 1, node.end - 1).trim() === key.trim() });
   }
   return out;
 }

@@ -16,7 +16,7 @@ if (C.lesson) (() => {
   function look(m, ks, o = {}) { // mode, highlighted codes (null = all), options: road, towns, fit, pick
     lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = real && !o.road;
     if (m !== mode) setMode(m); if (road !== (real || !!o.road)) setRoad(real || !!o.road); else looks();
-    point(null); clearCls("good", "bad", "target", "geschafft"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
+    point(null); clearCls("good", "bad", "target", "done"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
     document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick")); if (o.pick) document.querySelectorAll(`.subs [data-c="${o.pick}"]`).forEach(e => e.classList.add("pick"));
     recolour(); lesson.refit();
   }
@@ -144,7 +144,7 @@ if (C.lesson) (() => {
   }
   function tap(k) {
     const t = lesson.test; if (!t || !k || !t.key) return; clearTimeout(timer); wipe();
-    if (k === t.key) { if (!t.reveal && !S[i].first && !t.ask?.startsWith("=")) record(k, true, t.stage === 1, t.missed.has(k)); if (t.walk && !t.walk.includes(k)) t.walk.push(k); if (!t.missed.has(k) || !t.reveal || t.stage === 1) { t.done++; if (S[i].all === 3) store.set("all3", pool3().filter(o => o !== k)); } const w = `0${t.code} ${isTown(t.code)}`; ask1(w); if (lesson.test) { if (t.key !== k && !t.queue.some(q => q.replace(/^=(...).*/, "$1") === k)) mark(k, "geschafft"); /* stays green, like in the quiz, once it does not come again */ mark(k, "good"); timer = setTimeout(wipe, 700); } return; }
+    if (k === t.key) { if (!t.reveal && !S[i].first && !t.ask?.startsWith("=")) record(k, true, t.stage === 1, t.missed.has(k)); if (t.walk && !t.walk.includes(k)) t.walk.push(k); if (!t.missed.has(k) || !t.reveal || t.stage === 1) { t.done++; if (S[i].all === 3) store.set("all3", pool3().filter(o => o !== k)); } const w = `0${t.code} ${isTown(t.code)}`; ask1(w); if (lesson.test) { if (t.key !== k && !t.queue.some(q => q.replace(/^=(...).*/, "$1") === k)) mark(k, "done"); /* stays green, like in the quiz, once it does not come again */ mark(k, "good"); timer = setTimeout(wipe, 700); } return; }
     if (!t.reveal) { t.missed.add(t.key); if (!S[i].first && t.ask[0] !== "=") record(t.key, false, t.stage === 1); if (t.stage !== 1) t.queue.splice(Math.min(2, t.queue.length), 0, t.ask); } t.reveal = true; lesson.told = null; box.querySelectorAll("#tmap .told").forEach(e => e.remove()); mark(k, "bad"); mark(t.key, "target"); lesson.labels = [...new Set([k, t.key, ...t.walk || []])];
     $(".tmsg").innerHTML = `<span class="no">Das ist ${k}. Klick auf <b>${t.key}</b>, gelb markiert.</span>`; if (!S[i].first) { if (!panes[0].sees(...REG[mode][t.key].l[0])) lesson.refit(); paint(); } // the answer has to be in view
   }
@@ -184,7 +184,7 @@ if (C.lesson) (() => {
     document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; box.classList.add("in"); zone = null; slide(chapter()[0]);
   }
   function close() {
-    clearTimeout(timer); clean(); hideLines(false); point(null); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "clean", "flat3", "docked", "quiz", "fixed"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "geschafft", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
+    clearTimeout(timer); clean(); hideLines(false); point(null); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "clean", "flat3", "docked", "quiz", "fixed"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "done", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
     blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); chips(); fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) lesson.resize(); });

@@ -95,7 +95,7 @@ body.road .r.sel{stroke-width:3.5}
 
 #side-r{display:none}
 #hud{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)} #hud:not([hidden])~#do .gg{display:none} /* the result has this button already */
-#hud .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums}
+.result #hud{border-bottom:0} #hud .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums}
 #which{margin:0 0 4px;color:var(--soft);font-size:13.5px;line-height:1.35} #clock{font-size:22px;font-weight:700;color:var(--ink)}
 #num{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;margin:12px 0 10px;padding:14px 6px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);white-space:nowrap}
 #num mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px}
@@ -120,7 +120,7 @@ body.road .r.sel{stroke-width:3.5}
 #vMap span{position:absolute;left:3px;right:3px;bottom:3px;padding:12px 0 4px;font-size:12px;line-height:1.1;color:#fff;background:linear-gradient(#0000,#000b);border-radius:0 0 8px 8px}
 aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:18px}
 aside section{margin:0 0 18px} aside section:empty{display:none}
-body.detail :is(#prog,#do,#more),body.detail #panel>#hud,body.hold #info,body.quiz :is(#prog,#do,#related,#about){display:none}
+body.detail :is(#prog,#do,#more),body.result #panel>:not(#hud),body.quiz :is(#prog,#do,#related,#about){display:none}
 aside #find{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808a98' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px 50%/16px no-repeat;padding-left:36px!important}
 #found{margin:6px 0 0} #found:empty{display:none}
 .prow{display:flex;justify-content:space-between;align-items:baseline}

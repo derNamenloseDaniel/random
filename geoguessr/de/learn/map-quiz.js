@@ -445,14 +445,12 @@ $("#zi").onclick = () => zoomAt(1.6, undefined, undefined, true); $("#zo").oncli
 
 /* ---- study panel ---- */
 let shown = null, pinned = null, openB = false, openG = false;
-/* one thing at a time below the search: what is open or pointed at, or else the result of a round and the rest of the panel */
-let fresh = 0, wants = false, scrolled = 0; // fresh: timer, a new result stays for a moment although the mouse is still on the map
+/* one thing at a time in the panel: what is open or pointed at, or else the rest of it. The result of a round stands alone: it stays until it is closed, the map only lights up */
+let scrolled = 0;
 function details(on) {
-  wants = on; const b = document.body.classList, p = $("#panel"); if (on && (pinned || guide)) { clearTimeout(fresh); fresh = 0; }
-  b.toggle("hold", on && !!fresh); const v = on && !fresh, was = b.contains("detail"); if (v && !was) scrolled = p.scrollTop;
+  const b = document.body.classList, p = $("#panel"), alone = !!Q?.over, v = on && !alone, was = b.contains("detail"); b.toggle("result", alone); if (v && !was) scrolled = p.scrollTop;
   b.toggle("detail", v); if (v) p.scrollTop = 0; else if (was) p.scrollTop = scrolled;
 }
-function keepResult(ms) { clearTimeout(fresh); fresh = ms ? setTimeout(() => { fresh = 0; details(wants); }, ms) : 0; }
 const panel = () => details(!live() && !!(shown || guide));
 const hideTip = () => { if (!$("#tip").hidden) { $("#tip").hidden = true; save("learn.tip", 1); } };
 if (!load("learn.tip", 0)) { $("#tip").textContent = matchMedia("(hover:hover)").matches ? "Zeig auf ein Gebiet, um seine Städte zu sehen. Ein Klick hält es offen." : "Tipp auf ein Gebiet, um seine Städte zu sehen."; $("#tip").hidden = false; }
@@ -577,8 +575,8 @@ function seat() { // the question never covers the map: in the side panel, on ph
 const nowText = () => [`${mode}-stellig`, Q.label, Q.row && "der Reihe nach", road && "Straßenkarte"].filter(Boolean).map(esc).join(" · "); // above the clock: which quiz is running
 function begin(only, row) { // only: just these, row: in order
   picker?.close(true); row = !!row; leave2d();
-  clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "geschafft", "dim", "sel", "hot"); guide = tour = null; keepResult(0); show(null); pinned = null; $("#panel").scrollTop = 0;
-  const set = setId, keys = only || keysFor(set); if (!keys.length) return;
+  clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot"); guide = tour = pinned = null; $("#panel").scrollTop = 0;
+  const set = setId, keys = only || keysFor(set); if (!keys.length) return; Q = null; show(null);
   Q = {set:only ? "retry" : set, label:only ? `${keys.length} ${keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}` : set === "all" ? `Alle ${keys.length} Vorwahlen` : `${set === "due" ? "Wiederholen" : setList().find(o => o[0] === set)[1]} (${keys.length})`, row, keys, queue:row ? inOrder(keys) : shuffle(keys.slice()), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, t0:performance.now()};
   document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Beenden"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
   $("#hud").innerHTML = `<p id="which">${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
@@ -617,7 +615,7 @@ function answer(k) {
   Q.asked++; $("#hint").disabled = $("#skip").disabled = true; if (!(Q.set in FAM)) clearCls("dim");
   if (k === Q.key) {
     Q.right++; Q.streak++; Q.solved.add(k); record(k, Q.hinted ? null : true, Q.row, Q.missed.has(k));
-    if (opt.keep) cls(k, "geschafft"); goOn(k); if (live()) chips(); return;
+    if (opt.keep) cls(k, "done"); goOn(k); if (live()) chips(); return;
   }
   Q.reveal = true; Q.told = Q.code; Q.streak = 0; Q.wrong = k; Q.missed.add(Q.key); record(Q.key, false, Q.row);
   Q.queue.splice(Q.row ? Q.queue.length : Math.min(3, Q.queue.length), 0, Q.key); // in order: again at the end
@@ -639,9 +637,9 @@ function finish() {
     ${miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${miss.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : ""}
     <div class="row">${miss.length ? `<button class="btn main" id="again">Fehler wiederholen</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">Alle Karten</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">${again}</button>`}<button class="btn" id="other">Anderes Quiz</button><button class="btn" id="close">Schließen</button></div><div class="after">${h ? HIST.button("hshare") : ""}${playBtn}</div>`;
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0);
-  $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { if (guide) endGuide(); src = null; pinned = e.dataset.m; show(pinned); if (!narrow()) $("#x").focus({preventScroll:true}); });
+  $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { src = null; pinned = e.dataset.m; show(pinned); });
   if (miss.length) $("#again").onclick = () => begin(miss, Q.row); if (!fin) $("#next").onclick = () => begin(undefined, Q.row); $("#other").onclick = () => picker.open(); $("#close").onclick = stop;
-  chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
+  chips(miss); shown = null; show(null); $("#panel").scrollTop = 0; fit();
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys), no = new Set(miss), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms)}. ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;
@@ -649,12 +647,12 @@ function shareRound(q, miss, ms, h, what) { // the map with everything of this r
     location.pathname.split("/").pop() + HIST.link({mode, set:q.set, row:q.row, road:q.road}));
 }
 const goText = () => { const p = picking(); $("#go").textContent = p ? "Abbrechen" : "Quiz"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
-function idle() { clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "geschafft", "dim", "hot"); looks(); }
-function stop() { Q = null; keepResult(0); idle(); shown = null; show(null); chips(); fit(); }
+function idle() { clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
+function stop() { Q = null; idle(); shown = pinned = null; show(null); chips(); fit(); }
 $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 let lifted = false; // the side panel was closed (focus mode)
 picker = quizPicker({
-  opened() { lifted = folded; folded = false; if (guide) endGuide(); leave2d(); hov = pinned = null; clearCls("hot"); keepResult(0); show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
+  opened() { lifted = folded; folded = false; if (guide) endGuide(); leave2d(); hov = pinned = null; clearCls("hot"); if (Q?.over) { Q = null; $("#hud").hidden = true; } show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); clearCls("dim"); looks(); shown = undefined; show(null); foldSide(); fit(); },
   show(chosen) { for (const k in REG[mode]) cls(k, "dim", !picker.keys.has(k)); paint(); if (chosen && narrow()) fit(FAM[setId] ? D.r2[setId].b : undefined); },
   maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:() => ["find"], type:() => "find", setType() {}, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]); return [rightOf(ks, row, onRoad), ks.length]; }, order:() => mode === 3 ? "Entlang der Linien." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); },
@@ -700,10 +698,10 @@ function setAlt(v) { alt = v; store.set("borders", alt); $("#alt").checked = alt
 $("#alt").onclick = () => setAlt(!alt);
 dark.addEventListener("change", recolour);
 document.body.classList.toggle("states", opt.states);
-for (const [id, k] of [["oKeep", "keep"], ["oStates", "states"], ["oFour", "four"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); if (k === "four") document.querySelectorAll("[data-four]").forEach(e => { e.checked = opt.four; }); provs(); document.body.classList.toggle("states", opt.states); if (live()) Q.solved.forEach(s => cls(s, "geschafft", opt.keep)); paint(); }; }
+for (const [id, k] of [["oKeep", "keep"], ["oStates", "states"], ["oFour", "four"]]) { $("#" + id).checked = opt[k]; $("#" + id).onchange = e => { opt[k] = e.target.checked; store.set("opt", opt); if (k === "four") document.querySelectorAll("[data-four]").forEach(e => { e.checked = opt.four; }); provs(); document.body.classList.toggle("states", opt.states); if (live()) Q.solved.forEach(s => cls(s, "done", opt.keep)); paint(); }; }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k); if (picking() && k !== "r" && k !== "0" && k !== "2" && k !== "3") { if (k === "enter" && e.target === document.body) $("#pgo").click(); return; }
-  if (k === "escape") { if (Q && !(Q.over && (pinned || guide))) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } else closeUp(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") $("#zr").click();
+  if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } else closeUp(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") $("#zr").click();
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }

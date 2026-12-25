@@ -200,7 +200,7 @@ const waysOf = g => (L.groups[g]?.ways || []).map(w => w[0].split(" ").filter(k 
 const only = () => live() ? null : picking() ? picker.keys : sel ? sel.keys : shown && I[shown]?.on ? new Set(I[shown].on) : null, faint = k => !!only() && !only().has(k); // not one of the chosen items: map filter, or choosing a quiz
 const dim = k => lesson ? lesson.out(k) : live() && !L.clues && !!(Q.group && I[k].g !== Q.group || Q.narrow && I[k].g !== Q.narrow);
 function restyle() { // colors: full in the study view, neutral in the quiz, because they would give the answer away
-  const q = asking(), right = q && !lesson && Q.reveal ? Q.right.map(spotOf) : [], asked = q && !lesson && marked(Q.type) && !Q.reveal ? spotOf(Q.key) : null, cls = k => lesson ? lesson.cls(k) : !q ? faint(k) ? " off" : "" : k === asked ? " asked" : right.includes(k) ? " target" : spotOf(Q.wrong) === k ? " bad" : spotOf(Q.flash) === k ? " good" : opt.keep && Q.solved.has(full(k)) ? " geschafft" : dim(k) && !onRoad() ? " dim" : ""; looks++; styles();
+  const q = asking(), right = q && !lesson && Q.reveal ? Q.right.map(spotOf) : [], asked = q && !lesson && marked(Q.type) && !Q.reveal ? spotOf(Q.key) : null, cls = k => lesson ? lesson.cls(k) : !q ? faint(k) ? " off" : "" : k === asked ? " asked" : right.includes(k) ? " target" : spotOf(Q.wrong) === k ? " bad" : spotOf(Q.flash) === k ? " good" : opt.keep && Q.solved.has(full(k)) ? " done" : dim(k) && !onRoad() ? " dim" : ""; looks++; styles();
   for (const k of KS) { E[k].setAttribute("class", "r" + cls(k) + (q && !roads && !onRoad() && hov === k ? " hot" : "")); const c = lesson ? lesson.tint(k) : q || faint(k) ? "" : tint(k); E[k].style[roads ? "stroke" : "fill"] = c; if (!roads) E[k].style.stroke = edged() ? c : ""; if (tiny[k]) { tiny[k].setAttribute("class", E[k].getAttribute("class") + " tiny"); tiny[k].style.fill = c; } }
   paintFilter(); marks.textContent = ""; for (const ks of lesson ? lesson.route || [] : picking() && picker.line ? waysOf(setId) : []) if (ks.length > 1) drawWay(ks, k => I[k].l, wayVia(L.groups[I[ks[0]].g].ways, k => I[k].l), k => I[k].d, el, marks, waysOf(I[ks[0]].g).find(w => w.includes(ks[0]))); // the way through a group, one line after the other
   if (q && roads) for (const [k, c] of lesson ? lesson.marks : [[Q.flash, "good"], [Q.wrong, "bad"], ...right.map(k => [k, "target"]), [asked, "asked"]]) if (k && I[k]) { el("path", {d:I[k].line, class:"edge"}, marks); el("path", {d:I[k].line, class:"mark " + c}, marks); }
@@ -565,14 +565,12 @@ $("#lens").onclick = e => { // the click has to hit the area, a few pixels besid
 let shown = null, pinned = null, openG = store.get("group", true); // shown: pointed at or open, pinned: stays open; openG: the sentence about the group is open until it is closed by hand
 const hideTip = () => { if (!$("#tip").hidden) { $("#tip").hidden = true; save("learn.tip", 1); } };
 const cityWord = () => L.cityLabel || (L.ask === "number" ? "Größte Stadt" : "Hauptstadt"), swatch = g => `<i class="sw" style="background:hsl(${g.h} ${g.s}% ${roads ? 48 : 62}%)"></i>`;
-/* one thing at a time below the search: what is open or pointed at, or else the result of a round and the rest of the panel */
-let fresh = 0, wants = false, scrolled = 0; // fresh: timer, a new result stays for a moment although the mouse is still on the map
+/* one thing at a time in the panel: what is open or pointed at, or else the rest of it. The result of a round stands alone: it stays until it is closed, the map only lights up */
+let scrolled = 0;
 function details(on) {
-  wants = on; const b = document.body.classList, p = $("#panel"); if (on && (pinned || filt)) { clearTimeout(fresh); fresh = 0; }
-  b.toggle("hold", on && !!fresh); const v = on && !fresh, was = b.contains("detail"); if (v && !was) scrolled = p.scrollTop;
+  const b = document.body.classList, p = $("#panel"), alone = !!Q?.over, v = on && !alone, was = b.contains("detail"); b.toggle("result", alone); if (v && !was) scrolled = p.scrollTop;
   b.toggle("detail", v); if (v) p.scrollTop = 0; else if (was) p.scrollTop = scrolled;
 }
-function keepResult(ms) { clearTimeout(fresh); fresh = ms ? setTimeout(() => { fresh = 0; details(wants); }, ms) : 0; }
 function pin(k) { pinned = k || null; show(pinned); }
 const open = f => { if (kindOf(f) !== cur) { shown = pinned = null; use(kindOf(f)); } pin(keyOf(f)); }; // shows an item by its full id, also one of the extra set
 const clueRow = (k, a) => { const n = I[k].on.length, more = a && !I[k].on.includes(a) ? "manchmal hier" : n === 1 ? a ? L.also?.[k] ? "fast nur hier" : "nur hier" : I[I[k].on[0]].n : a ? `hier und in ${n - 1} ${n > 2 ? "anderen" : "anderem"}` : n > 4 ? `${n} ${AREA()[1]}` : andList(I[k].on.map(q => I[q].n)); return `<button class="clue" data-clue="${k}"><img src="${esc(pic(k))}" alt="" loading="lazy"><span><strong>${esc(I[k].n)}</strong><br><span class="soft">${esc(more)}</span></span></button>`; };
@@ -740,7 +738,7 @@ function layAside() { // filters make room for a quiz and come back after it
 function putBack() { if (kept) { const t = kept; $("#find").value = t; runFilter(t); } if (laid) select(laid); }
 const nowText = () => [C.layers.length > 1 && L.label, Q.label, typesOf(L).length > 1 && TYPES[Q.type], Q.row && "der Reihe nach", onRoad() && "Straßenkarte"].filter(Boolean).map(esc).join(" · "); // above the clock: which quiz is running
 function begin(only, row) { // only: just these, row: in order
-  const set = setId, keys = only || keysFor(set); if (!keys.length) return; least = null; row = !!row && !!ORDER(); picker?.close(true); clearTimeout(wait); clearInterval(tick); layAside(); pinned = hov = Q = null; folded = false; keepResult(0); show(null); $("#panel").scrollTop = 0;
+  const set = setId, keys = only || keysFor(set); if (!keys.length) return; least = null; row = !!row && !!ORDER(); picker?.close(true); clearTimeout(wait); clearInterval(tick); layAside(); pinned = hov = Q = null; folded = false; show(null); $("#panel").scrollTop = 0;
   const text = set === "all" ? allText() : (set === "due" ? "Wiederholen" : set === "short" ? SHORT : (L.groups[set] || {n:optionOf(set)?.label}).n) + (set === "short" ? "" : ` (${keys.length})`); Q = {type, row, set:only ? "retry" : set, label:only ? `${keys.length} Fehler` : text, group:!only && L.groups[set] ? set : null, keys, queue:row ? inOrder(keys) : shuffle([...keys]), solved:new Set(), missed:new Set(), asked:0, good:0, streak:0, right:[], t0:performance.now()}; // solved, missed, queue: full ids; key, right, wrong: keys on the map
   document.body.classList.add("quiz"); $("#info").innerHTML = ""; hideTip(); $("#go").textContent = "Beenden"; $("#go").classList.remove("main"); $("#lookup").hidden = true; const h = $("#hud"); h.hidden = false; seat(); $("#panel").scrollTop = 0;
   h.innerHTML = `<p id="which">${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>
@@ -820,8 +818,8 @@ function finish() {
     ${miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${miss.map(f => `<button class="btn${plain ? "" : " hue"}" data-m="${f}"${refs.group([f])}${plain ? "" : ` style="--c:${paper(keyOf(f))};--i:${inkOn(keyOf(f)) || "#141a22"}"`}>${name(f)}</button>`).join("")}</div>` : ""}
     <div class="row">${miss.length ? `<button class="btn main" id="again">Fehler wiederholen</button>` : ""}${fin ? `<a class="btn ${miss.length ? "" : "main"}" href="learnable-overview.html">Alle Karten</a>` : `<button class="btn ${miss.length ? "" : "main"}" id="next">Noch mal</button>`}<button class="btn" id="other">Anderes Quiz</button><button class="btn" id="close">Schließen</button></div><div class="after">${h ? HIST.button("hshare") : ""}${playBtn}</div>`;
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0);
-  $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); if (!narrow()) $("#x").focus({preventScroll:true}); }); if (miss.length) $("#again").onclick = () => begin(miss, Q.row); if (!fin) $("#next").onclick = () => begin(undefined, Q.row); $("#other").onclick = () => picker.open(); $("#close").onclick = stop;
-  progress(miss); shown = null; show(null); $("#panel").scrollTop = 0; keepResult(2500); fit();
+  $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); }); if (miss.length) $("#again").onclick = () => begin(miss, Q.row); if (!fin) $("#next").onclick = () => begin(undefined, Q.row); $("#other").onclick = () => picker.open(); $("#close").onclick = stop;
+  progress(miss); shown = null; show(null); $("#panel").scrollTop = 0; fit();
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys.filter(f => kindOf(f) === mode).map(keyOf)), no = new Set(miss.filter(f => kindOf(f) === mode).map(keyOf)), items = D.layers[mode].items, pathOf = k => items[k].d || items[k].line, ks = Object.keys(items).filter(k => pathOf(k) && !items[k].on), at = ks => new Set([...ks].flatMap(k => items[k].on || [k])), asked = at(mine), wrong = at(no), title = HIST.nameOf(HIST.mapBy(C.id));
@@ -831,13 +829,13 @@ function shareRound(q, miss, ms, h, what) { // the map with everything of this r
 }
 const goText = () => { const p = picking(); $("#go").innerHTML = p ? "Abbrechen" : "Quiz"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
 function idle() { clearTimeout(wait); clearInterval(tick); hov = null; document.body.classList.remove("quiz"); $("#opts").open = !!C.openOptions; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); restyle(); foldSide(); }
-function stop() { Q = null; keepResult(0); idle(); shown = pinned = null; show(null); fillSets(setId); progress(); fit(); putBack(); }
+function stop() { Q = null; idle(); shown = pinned = null; show(null); fillSets(setId); progress(); fit(); putBack(); }
 $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 const nearBy = ks => { // phones: a small part comes closer, with some land around it
   if (ks.size >= KS.length * .6) return undefined; const b = boxOf([...ks].flatMap(k => { const c = roads ? I[k].b : core(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .3, y = (b[3] - b[1]) * .3, f = VIEW; return b[2] - b[0] > (f[2] - f[0]) * .6 || b[3] - b[1] > (f[3] - f[1]) * .6 ? undefined : [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; };
 let lifted = false; // the side panel was closed (focus mode)
 picker = quizPicker({
-  opened() { lifted = folded; folded = false; hov = pinned = null; keepResult(0); layAside(); show(null); hideTip(); goText(); foldSide(); if (narrow()) scrollTo(0, 0); fit(); },
+  opened() { lifted = folded; folded = false; hov = pinned = null; if (Q?.over) { Q = null; $("#hud").hidden = true; } layAside(); show(null); hideTip(); goText(); foldSide(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); shown = undefined; show(null); restyle(); foldSide(); fit(); putBack(); },
   show(chosen) { restyle(); frame(); if (chosen && narrow()) fit(nearBy(picker.keys)); },
   maps:() => !!GEO, areaMap:AREAMAP, road:() => onRoad(), setRoad(v) { setRoad(v); }, types:() => typesOf(L), type:() => type, setType, part(t, row, road) { const fs = idsOf(mode, t); return [rightOf(fs, row, road, t), fs.length]; }, order:ORDER, ordered:() => ordered && !!ORDER(), setOrdered(v) { ordered = v; store.set("order", v); },
@@ -891,7 +889,7 @@ for (const [b, k] of [["oKeep", "keep"], ["oNames", "names"], ["oPhotos", "photo
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.id === "find" || e.target.id === "wr" && e.key !== "Escape" || e.target.tagName === "SELECT") return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k); if (picking() && k !== "r" && k !== "0") { if (k === "enter" && e.target === document.body) $("#pgo").click(); return; }
   if (live() && picked(Q.type) && Q.options[k - 1]) { if (!e.repeat) answer(Q.options[k - 1]); return; }
-  if (k === "escape") { if (Q && !(Q.over && pinned)) stop(); else if (pinned) { clearFind(); back(); } else if (filt) noFilter(); else if (sel) select(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "f" && !onRoad()) setBare(!bare); else if (k === "a" && C.altStyle && !onRoad()) setAlt(!alt); else if (k === "r" && GEO) setRoad(!street); else if (k === "0") fit(); else if (!Q && C.layers.length > 1 && C.layers[k - 1]) setLayer(C.layers[k - 1].id);
+  if (k === "escape") { if (Q) stop(); else if (pinned) { clearFind(); back(); } else if (filt) noFilter(); else if (sel) select(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "f" && !onRoad()) setBare(!bare); else if (k === "a" && C.altStyle && !onRoad()) setAlt(!alt); else if (k === "r" && GEO) setRoad(!street); else if (k === "0") fit(); else if (!Q && C.layers.length > 1 && C.layers[k - 1]) setLayer(C.layers[k - 1].id);
 });
 setLayer([url.get("mode"), store.get("mode", ""), C.layers[0].id].find(m => C.layers.some(l => l.id === m))); if (!load("learn.tip", 0) && !bare) $("#tip").hidden = false; setBare(bare, !folded); refit();
 addEventListener("resize", seat); let rs = 0; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(refit, 80); }).observe(map);

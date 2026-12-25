@@ -61,7 +61,7 @@ module.exports = { NOUNS, NAMES, words,
       // the borders of the data are named "A and B"
       ['.join(" and ")', '.join(" und ")'], ['by = " and "', 'by = " und "'], ["`Meist zwischen ${b.p[0][0]}`", '`Meist zwischen ${b.p[0][0].replace(" and ", " und ")}`']
     ],
-    picker:[[`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [". A try without mistakes turns this step green.", ". Ein Versuch ohne Fehler macht diesen Schritt grün."]]
+    picker:[[`{ok:"done"`, `{ok:"geschafft"`], [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [". A try without mistakes turns this step green.", ". Ein Versuch ohne Fehler macht diesen Schritt grün."]]
   },
   labels:{From:"Von", Via:"Über", To:"Nach"},
   pages:{

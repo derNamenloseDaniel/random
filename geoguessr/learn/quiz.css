@@ -61,7 +61,7 @@ body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.road
 /* on top of the map */
 #side-r{display:none}
 #hud{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)} #hud:not([hidden])~#do .gg{display:none} /* the result has this button already */
-#hud .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums}
+.result #hud{border-bottom:0} #hud .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums}
 #which{margin:0 0 4px;color:var(--soft);font-size:13.5px;line-height:1.35} #clock{font-size:22px;font-weight:700;color:var(--ink)}
 #num{display:grid;place-items:center;gap:7px;margin:12px 0 10px;padding:14px 8px;min-height:62px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-weight:700;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
 #num.number{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap;padding:14px 6px} #num mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px} 
@@ -92,7 +92,7 @@ body.folded main{grid-template-columns:minmax(0,1fr)}
 /* side panel */
 aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:18px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent} aside:hover{scrollbar-color:var(--soft) transparent}
 aside section{margin:0 0 18px} aside section:empty{display:none} aside p{margin:0 0 8px} aside h2{font-size:15px;margin:0 0 8px}
-body.detail :is(#prog,#do,#more,#mfil),body.detail #panel>#hud,body.hold #info,body.quiz :is(#prog,#do,#related,#about){display:none}
+body.detail :is(#prog,#do,#more,#mfil),body.result #panel>:not(#hud),body.quiz :is(#prog,#do,#related,#about){display:none}
 #find{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px 9px 36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808a98' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px 50%/16px no-repeat}
 #fbox{position:relative} #lookup label{display:block;font-weight:600;margin:0 0 6px} #fx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:21px;line-height:1} #fx:hover{color:var(--ink)} #fx[hidden]{display:none} #fbox:has(#fx) #find{padding-right:38px} #fbox:has(#fx) #find::-webkit-search-cancel-button{display:none}
 #fhelp{margin:7px 0 6px} #fhelp b{color:var(--ink)} #fex{display:flex;flex-wrap:wrap;gap:6px} #fex button{padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:600;font-size:13.5px} #fex button:hover{border-color:var(--soft)}

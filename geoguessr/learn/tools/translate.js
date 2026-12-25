@@ -41,7 +41,7 @@ function build(lang) {
 
   /* scripts */
   for (const f of SCRIPTS) {
-    let s = T.put(read(`learn/${f}.js`), t => { const v = /^[a-z-]+$/.test(t.key) ? look(t.key, ["ui", ui, "*"]) : look(t.key, ["ui", ui, "*"], ["pages", pg, "*"], ["data", dt, "*"]); if (v === undefined) { if (!code.same(t.key, f)) bad.push(`ui.txt: missing, ${f}.js: ${t.key.replace(/\n/g, "\\n")}`); return null; } return code.keep?.(t, f) ? null : grammar(v); });
+    let s = T.put(read(`learn/${f}.js`), t => { if (t.whole && /^[a-z-]+$/.test(t.key)) return null; /* one small word that is a whole string can be a class or a key ("done"): if it is a text, its place stands in code.js */ const v = /^[a-z-]+$/.test(t.key) ? look(t.key, ["ui", ui, "*"]) : look(t.key, ["ui", ui, "*"], ["pages", pg, "*"], ["data", dt, "*"]); if (v === undefined) { if (!code.same(t.key, f)) bad.push(`ui.txt: missing, ${f}.js: ${t.key.replace(/\n/g, "\\n")}`); return null; } return code.keep?.(t, f) ? null : grammar(v); });
     out[`learn/${f}.js`] = edit(edit(s, code.scripts[f], f + ".js"), SHARED[f]);
   }
   out["learn/words.js"] = code.words.trim() + "\n";
