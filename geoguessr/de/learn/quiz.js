@@ -425,7 +425,8 @@ const back = () => { const f = pinned && full(pinned); pin(null); if (filt) { co
 const noFilter = () => { if (C.filter) runFilter("", false); clearFind(true); };
 
 let raf = 0; const frame = () => { raf ||= requestAnimationFrame(() => { raf = 0; paint(); }); }; // at most one repaint per frame
-const paint = () => glide.hold(repaint), slide = () => { if (!ptr.size || !glide.move(V)) frame(); }; // slide: the map only moves, nothing else has changed
+function paint() { glide.hold(repaint); } // a real function: picker.js calls window.paint
+const slide = () => { if (!ptr.size || !glide.move(V)) frame(); }; // slide: the map only moves, nothing else has changed
 function repaint() {
   glide.drawn(V); main.t = V; main.w = map.clientWidth; main.h = map.clientHeight; view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`); dots(); document.body.classList.toggle("pure", bare);
   const q = live(); outline(!q ? shown : roads ? hov : null); $("#stage").classList.toggle("focus", q && !roads && KS.length <= 120 && !!hov && !dim(hov)); placeLens();

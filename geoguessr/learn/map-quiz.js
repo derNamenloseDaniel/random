@@ -306,7 +306,7 @@ function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names 
 }
 let picker = null; const picking = () => !!picker?.on; // choosing a quiz (picker.js): the map shows what a choice contains
 const isPure = () => bare && !road && !guide && !lesson && !picking(); // focus mode: pointing and clicking do nothing, a search still shows the place
-const paint = () => glide.hold(repaint);
+function paint() { glide.hold(repaint); } // a real function: picker.js calls window.paint
 function repaint() { // everything with a constant on-screen size
   glide.drawn(V); view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`);
   const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4 || live(); $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
