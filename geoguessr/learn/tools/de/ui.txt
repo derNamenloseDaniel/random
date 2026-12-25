@@ -659,16 +659,10 @@ All fresh. Next check: {0}, {1}.
 = Alles frisch. Nächste Prüfung: {0}, {1}.
 Answers in the last 7 days: {0}
 = Antworten in den letzten 7 Tagen: {0}
-{0} {1} today
-= {0} {=sum === 1 ? "Antwort" : "Antworten"} heute
-Perfect scores
-= Perfekte Runden
 Share my profile
 = Mein Profil teilen
 Memory: {0}, {1} of 6
 = Gedächtnis: {0}, {1} von 6
-{0}: grows with every perfect round after a break
-= {0}: wächst mit jeder perfekten Runde nach einer Pause
 Perfect {0}{1}
 = Perfekt {0}{1}
 Share {0}
@@ -677,14 +671,10 @@ Share {0}
 = , nächste Prüfung {0}
 Show all {0}
 = Alle {0} zeigen
-Last rounds
-= Letzte Runden
 {0}{1}: perfect round, all {2} right{3}.{4} Can you do it too?
 = {0}{1}: perfekte Runde, alle {2} richtig{3}.{4} Schaffst du das auch?
 {0}, {1} of {2}
 = {0}, {1} von {2}
-My map knowledge for GeoGuessr: {0}.
-= Mein Kartenwissen für GeoGuessr: {0}.
 Perfect {0}
 = Perfekt {0}
 Practiced {0}
@@ -1195,10 +1185,6 @@ Profile
 = Profil
 Your picture
 = Dein Bild
-Progress is saved in this browser only.
-= Dein Fortschritt wird nur in diesem Browser gespeichert.
-Last 7 days
-= Letzte 7 Tage
 Regions, provinces and islands
 = Regionen, Provinzen und Inseln
 The 18 regions, the 82 provinces with Metro Manila, and the 37 main islands and island groups.
@@ -1639,12 +1625,8 @@ Result
 = {0} von {1} beim ersten Versuch
 of {0}
 = von {0}
-per question
-= pro Frage
 too slow
 = zu langsam
-in a row
-= in Folge
 {0} per question
 = {0} pro Frage
 {0} s per question
@@ -1669,3 +1651,99 @@ The result: every question is a ray, long ones took long
 = Das Ergebnis: Jede Frage ist ein Strahl, lange haben lang gedauert
 Time limit and rays are in the picture, text and link to share
 = Zeitlimit und Strahlen sind im Bild, Text und Link zum Teilen
+Beginner
+= Einsteiger
+Intermediate
+= Fortgeschritten
+Advanced
+= Könner
+Pro
+= Profi
+1 point
+= 1 Punkt
+{0} points
+= {0} Punkte
+{0}: {1} for a perfect round with everything
+= {0}: {1} für eine perfekte Runde mit allem
+{0}: {1} earned. Full value for {2} more
+= {0}: {1} verdient. Voller Wert noch für {2}
+{0}: now worth {1} of {2} points. Another perfect round brings them back
+= {0}: Jetzt noch {1} von {2} Punkten wert. Eine perfekte Runde holt sie zurück
+My map knowledge for GeoGuessr: {0}, {1}.
+= Mein Kartenwissen für GeoGuessr: {0}, {1}.
+How hard
+= Wie schwer
+No quiz of this kind here yet.
+= Hier gibt es noch kein solches Quiz.
+{0} min
+= {0} min
+No rush
+= Gemütlich
+Steady
+= Solide
+Quick
+= Flott
+Fast
+= Schnell
+Lightning
+= Blitzschnell
+{0}: from the median time per question. Only for the statistics
+= {0}: nach dem Median der Zeit pro Frage. Nur für die Statistik
+Average time per question
+= Durchschnittliche Zeit pro Frage
+average
+= Durchschnitt
+median
+= Median
+Half of the questions were faster than this. A break does not change it
+= Die Hälfte der Fragen ging schneller. Eine Pause ändert daran nichts
+Longest:
+= Am längsten:
+{0} too slow
+= {0} zu langsam
+median per question
+= Median pro Frage
+Every quiz has a level and points: 1, 3, 5 or 15
+= Jedes Quiz hat eine Stufe und Punkte: 1, 3, 5 oder 15
+Filter the list by level
+= Die Liste nach Stufe filtern
+Points lose value if you do not repeat a quiz in time
+= Punkte verlieren an Wert, wenn du ein Quiz nicht rechtzeitig wiederholst
+The result shows your slowest question, average, median and pace
+= Das Ergebnis zeigt deine langsamste Frage, Durchschnitt, Median und Tempo
+A completely new profile
+= Ein ganz neues Profil
+Repeat it to win back {0}
+= Wiederhole es und hol dir {0} zurück
+Points to win back
+= Punkte zum Zurückholen
+{0} of {1} completed, {2} started. {3} each
+= {0} von {1} geschafft, {2} angefangen. Je {3}
+Speed {0} of 5, {1} s per question
+= Tempo {0} von 5, {1} s pro Frage
+Speed {0} of 5
+= Tempo {0} von 5
+What your points are worth today. They fade until you repeat the quiz, hard ones sooner
+= So viel sind deine Punkte heute wert. Sie verblassen, bis du das Quiz wiederholst, schwere früher
+Effective score
+= Aktuelle Punkte
+Every quiz you completed, at full value
+= Jedes geschaffte Quiz mit vollem Wert
+Total score
+= Punkte gesamt
+A perfect round with everything earns points, hard quizzes more
+= Eine perfekte Runde mit allem bringt Punkte, schwere Quizze mehr
+Points
+= Punkte
+Perfect
+= Perfekt
+Days
+= Tage
+Memory
+= Gedächtnis
+{0}Still got it?
+= {0}Kannst du es noch?
+{0}Activity
+= {0}Aktivität
+{0}Perfect scores
+= {0}Perfekte Runden

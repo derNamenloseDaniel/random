@@ -28,16 +28,24 @@ window.Round = (() => {
     return log.map((l, i) => { const r = IN + 8 + 46 * Math.sqrt(Math.min(1, l[1] / max)), a = (i + gap / 2) / n * 2 * Math.PI - Math.PI / 2, b = (i + 1 - gap / 2) / n * 2 * Math.PI - Math.PI / 2; return [a, b, IN, r, l[2]]; });
   }
   const ray = ([a, b, r, R]) => { const p = (t, d) => `${(Math.cos(t) * d).toFixed(2)} ${(Math.sin(t) * d).toFixed(2)}`, big = b - a > Math.PI ? 1 : 0; return `M${p(a, r)}L${p(a, R)}A${R.toFixed(2)} ${R.toFixed(2)} 0 ${big} 1 ${p(b, R)}L${p(b, r)}A${r} ${r} 0 ${big} 0 ${p(a, r)}Z`; };
-  const secs = ms => say(Math.max(.1, ms / 1000 > 10 ? Math.round(ms / 1000) : ms / 1000)), time = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
+  const secs = ms => { const s = ms / 1000; return s < 100 ? say(Math.max(.1, s > 10 ? Math.round(s) : s)) : s < 5400 ? `${Math.round(s / 60)} min` : `${Math.round(s / 3600)} h`; }, time = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
 
-  /* o: {Q, ms, miss: number missed, tags: html, words: what is said about it, best: a line about the best time, again: html of the missed ones, buttons, after, name(id), ref(id): attributes that light it up on the map} */
+  /* ---- the times of a round. The median counts for the rating: somebody who takes a break in between is not slow. Only for the statistics, no points ---- */
+  const PACE = ["", "Gemütlich", "Solide", "Flott", "Schnell", "Blitzschnell"], bolt = '<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M7.500 0L1 9h4l-1 7 7-10H6.500z"/></svg>', pace = r => `<span class="pace" title="${PACE[r]}: nach dem Median der Zeit pro Frage. Nur für die Statistik"><i>${[1, 2, 3, 4, 5].map(i => i <= r ? bolt : bolt.replace("<svg", '<svg class="no"')).join("")}</i> <b>${PACE[r]}</b></span>`;
+  function facts(Q, kind) { // kind as in choices(): what is fast depends on the quiz
+    const t = Q.log.map(l => l[1]), s = [...t].sort((a, b) => a - b), h = s.length >> 1, med = s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2 || 0, [a, b, c] = choices(kind).map(x => x * 1000);
+    return {avg:t.reduce((x, y) => x + y, 0) / (t.length || 1), med, slow:Q.log.find(l => l[1] === s.at(-1)), rate:med <= a / 2 ? 5 : med <= a ? 4 : med <= b ? 3 : med <= c ? 2 : 1};
+  }
+
+  /* o: {Q, ms, times: facts(), miss: number missed, tags: html, words: what is said about it, gain: points, best: a line about the best time, again: html of the missed ones, buttons, after, name(id), ref(id): attributes that light it up on the map} */
   function result(o) {
-    const {Q} = o, log = Q.log || [], n = Q.keys.length, right = n - o.miss, late = log.filter(l => l[2] === "late").length, avg = log.length ? log.reduce((s, l) => s + l[1], 0) / log.length : 0; let run = 0, top = 0; for (const l of log) top = Math.max(top, run = l[2] === "ok" || l[2] === "hint" ? run + 1 : 0);
+    const {Q} = o, log = Q.log || [], n = Q.keys.length, right = n - o.miss, late = log.filter(l => l[2] === "late").length, f = o.times, w = f.slow;
     const R = rays(log), step = Math.min(28, 900 / Math.max(1, n));
     return `<div class="rtop"><h2>Ergebnis</h2><button class="btn" id="close" title="Schließen (Esc)">Schließen</button></div><div class="which">${o.tags}</div>
       <div class="rsum${o.miss ? "" : " best"}"><div class="wheel"><svg viewBox="-102 -102 204 204" role="img" aria-label="${right} von ${n} beim ersten Versuch">${log.map((l, i) => `<path class="${l[2]}" d="${ray(R[i])}" data-i="${i}" ${o.ref(l[0])} style="--d:${Math.round(i * step)}ms"/>`).join("")}</svg><div class="hub"><b>${right}</b><small>von ${n}</small></div></div>
-      <div class="rsay"><strong>${o.miss ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}</div></div>
-      <div class="stats"><div><b>${time(o.ms)}</b>Zeit</div><div><b>${secs(avg)}</b>pro Frage</div><div><b>${Q.rush ? late : top}</b>${Q.rush ? "zu langsam" : "in Folge"}</div></div>
+      <div class="rsay"><strong>${o.miss ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>
+      <div class="stats"><div><b>${time(o.ms)}</b>Zeit</div><div title="Durchschnittliche Zeit pro Frage"><b>${secs(f.avg)}</b>Durchschnitt</div><div title="Die Hälfte der Fragen ging schneller. Eine Pause ändert daran nichts"><b>${secs(f.med)}</b>Median</div></div>
+      ${w && n > 1 ? `<p class="slow small">Am längsten: <button class="link" ${o.ref(w[0])}>${esc(o.name(w[0]))}</button> ${secs(w[1])}${late ? `<span class="late">${late} zu langsam</span>` : ""}</p>` : ""}
       ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
   }
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
@@ -51,7 +59,7 @@ window.Round = (() => {
     ks.forEach((k, i) => { for (const e of document.querySelectorAll(`#map .r[data-k="${CSS.escape(k)}"]`)) e.animate?.([{opacity:.12}, {opacity:1}], {duration:320, delay:150 + i * step, fill:"backwards", easing:"ease-out"}); });
   }
   return {
-    choices, level, ask, stop, note, result, wire, replay, rays, say,
+    choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
     get rush() { return cur; }, set rush(v) { cur = clean(v); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
     bar:Q => Q.rush ? '<div id="rush" aria-hidden="true"></div>' : "", key:s => s ? ".r" + s : "", tag:s => s ? `${say(s)} pro Frage` : ""
   };

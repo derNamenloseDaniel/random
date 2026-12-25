@@ -25,7 +25,7 @@ for (const { f, t } of pages) {
   for (const l of C.layers) {
     const S = D.layers[l.id]; if (!S) { fail(k, "no data for layer " + l.id); continue; } const ks = Object.keys(S.items), names = new Set(); n += ks.length;
     if (!/^(name|image|number|shield)$/.test(l.ask)) fail(k, "ask: " + l.ask); if (!/^(abbr|name|key|image|shield)$/.test(l.show)) fail(k, "show: " + l.show); if (l.unit?.length !== 2) fail(k, "unit");
-    if (!l.quiet && I.items[l.id]?.length !== ks.filter(q => !S.items[q].skip).length) fail(k, "index has another number of items: " + l.id);
+    if ((l.quiet ? I.items.country.length - (I.skip?.[l.id]?.length || 0) : I.items[l.id]?.length) !== ks.filter(q => !S.items[q].skip).length) fail(k, "index has another number of items: " + l.id);
     for (const q of ks) {
       const v = S.items[q], w = `${l.id}/${q}`; if (!/^[A-Za-z0-9]+$/.test(q)) fail(k, w + " key"); if (!v.n) fail(k, w + " has no name");
       const own = l.ask === "name" ? v.n : q; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
@@ -60,7 +60,7 @@ if (!want.length) { // without a key: the overview has to know the same maps
     if (m.key !== "world" && !atlas.window.LEARN_ATLAS.items[m.iso]) fail(m.key, "catalog: iso is no country of atlas-data.js");
     if (!fs.existsSync(path.join(G, m.page))) fail(m.key, "page missing: " + m.page); if (!m.quiz) continue; const p = cfgs[m.key]; if (!p) { fail(m.key, "no page with this key"); continue; }
     if (p.f !== m.page) fail(m.key, "catalog names another page"); if (p.C.id !== m.store) fail(m.key, "store differs from id"); if (p.C.country !== m.country) fail(m.key, "country differs");
-    if (p.C.layers.filter(l => !l.quiet).map(l => l.id).join() !== m.modes.map(o => o.id).join()) fail(m.key, "modes differ from layers");
+    if (p.C.layers.map(l => l.id).join() !== m.modes.map(o => o.id).join()) fail(m.key, "modes differ from layers"); if (m.modes.some(o => !(o.lv >= 1 && o.lv <= 4))) fail(m.key, "a level says not how hard it is (lv)");
     const g = Object.assign({}, ...p.C.layers.map(l => l.groups)), t = Object.keys((() => { const b = { window: {} }; vm.createContext(b); vm.runInContext(read(path.join(L, "index", m.key + ".js")).replace("(window.LEARN_INDEX ||= {})", "window.I = {}; window.I"), b); return b.window.I[m.key].thumb; })());
     for (const k of t) if (k && (!m.colours[k] || m.colours[k][0] !== g[k].h || m.colours[k][1] !== g[k].s)) fail(m.key, "color of the overview picture differs: " + k);
   }

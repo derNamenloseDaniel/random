@@ -34,7 +34,7 @@ jobs:
           - {group: quiz-3, suites: quiz_asia names_1 names_2 names_3}
           - {group: german, suites: german_flag german_1 german_2 german_3 german_4}
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
-          - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write sync world rush}
+          - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write sync world rush level}
     defaults:
       run:
         working-directory: tests

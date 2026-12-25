@@ -14,11 +14,11 @@
   const inDays = n => n < 1 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`;
   const time = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
 
-  /* r: {store, mode, set, type, row, road, label, n, missed, ms}. "due" and "short" ask something else each time, they are only kept in the list of rounds. Gives back {say, kept} */
+  /* r: {store, mode, set, type, row, road, label, n, missed, ms, med: median ms per question, rate: 1 to 5, see round.js}. "due" and "short" ask something else each time, they are only kept in the list of rounds. Gives back {say, kept, gain: points} */
   function add(r) {
-    const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set]); save("learn.rounds", rounds.slice(-KEEP));
-    if (r.set === "due" || r.set === "short") return {say:r.missed ? "Good that you checked. What you missed comes back soon." : "All right! Repeating is what makes it stick.", kept:0};
-    const sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
+    const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0]); save("learn.rounds", rounds.slice(-KEEP));
+    if (r.set === "due" || r.set === "short") return {say:r.missed ? "Good that you checked. What you missed comes back soon." : "All right! Repeating is what makes it stick.", kept:0, med:r.med};
+    const had = worth(r.store, r.mode)?.now || 0, sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
     Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
     const gone = before ? today - dayOf(before) : 0; let say;
     if (!r.missed) {
@@ -31,7 +31,20 @@
       if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
       say = before && gone ? `${r.missed} slipped away after ${plural(gone, "day")}. That is normal, and they come back faster than the first time.` : r.missed < 4 && r.n > 4 ? `So close: only ${r.missed} from a perfect round.` : was && e.best > was ? `Your best so far: ${e.best} of ${r.n} at the first try.` : `${r.n - r.missed} of ${r.n} at the first try. Every round adds a few more.`;
     }
-    save("learn.sets", sets); window.Sync?.touch(true); return {say, kept:r.missed ? 0 : gone};
+    save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:(w?.now || 0) - had, med:r.med};
+  }
+
+  /* ---- points: a perfect round with everything (not in order, not only a part) earns them. Without another one they lose value, the harder the sooner. [name, points, what is left of them, days] ---- */
+  const LEVELS = [null, ["Beginner", 1, .5, 7], ["Intermediate", 3, 1.5, 5], ["Advanced", 5, 2.5, 4], ["Pro", 15, 5, 2]], num = n => n.toLocaleString(document.documentElement.lang || "en");
+  function worth(store, mode, sets = load("learn.sets", {})) {
+    const lv = mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv; if (!lv) return null; const [name, max, low, days] = LEVELS[lv], own = Object.entries(sets).filter(([k, e]) => e.store === store && String(e.mode) === String(mode) && e.set === "all" && !e.row && !/\.sv(\.|$)/.test(k));
+    const p = Math.max(0, ...own.map(([, e]) => e.p || 0)), left = days - (Date.now() - p) / 864e5; return {lv, name, max, days, p, total:p ? max : 0, now:!p ? 0 : left > 0 ? max : low, left:Math.ceil(left)};
+  }
+  const RANK = ['<path d="M5 15l7-6 7 6"/>', '<path d="M5 11l7-6 7 6M5 19l7-6 7 6"/>', '<path d="M5 9l7-5.500 7 5.500M5 15l7-5.500 7 5.500M5 21l7-5.500 7 5.500"/>', '<path class="f" d="M3 7l4.500 4L12 4l4.500 7L21 7l-2 12H5z"/>'], rank = lv => `<svg viewBox="0 0 24 24" aria-hidden="true">${RANK[lv - 1]}</svg>`;
+  const pts = n => n === 1 ? "1 point" : `${num(n)} points`;
+  function badge(store, mode) { // the label of a quiz: how hard, how many points, whether they are earned. The words are in the tooltip
+    const w = worth(store, mode); if (!w) return ""; const say = !w.p ? `${w.name}: ${pts(w.max)} for a perfect round with everything` : w.left > 0 ? `${w.name}: ${pts(w.max)} earned. Full value for ${plural(w.left, "day")} more` : `${w.name}: now worth ${num(w.now)} of ${num(w.max)} points. Another perfect round brings them back`;
+    return `<span class="lvb l${w.lv}${w.p ? " got" : ""}${w.p && w.left <= 0 ? " low" : ""}" role="img" title="${say}" aria-label="${say}">${rank(w.lv)}<b>${w.max}</b></span>`;
   }
 
   const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
@@ -82,7 +95,7 @@
     p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); p.text(o.tags.filter(Boolean).join("  ·  "), x, 130, 23, C.soft, {max:w});
     if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfect round", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
     if (!best) p.text("right at the first try", x, 288, 24, C.soft); if (o.log?.length) wheel(p, x + w - 82, 224, 80, o.log);
-    tiles(p, [[`${o.n - o.missed} of ${o.n}`, "at the first try"], ...(o.ms ? [[time(o.ms), "time"]] : []), ...(o.kept ? [[plural(o.kept, "day"), "remembered"]] : [])], x, 318, w);
+    tiles(p, [[`${o.n - o.missed} of ${o.n}`, "at the first try"], ...(o.ms ? [[time(o.ms), "time"]] : []), ...(o.med ? [[window.Round.secs(o.med), "median per question"]] : []), ...(o.kept ? [[plural(o.kept, "day"), "remembered"]] : [])], x, 318, w);
     if (o.hard) { const X = x, Y = 486; p.text("Difficulty", X, Y - 24, 19, C.soft); p.text(String(o.hard), X, Y + 22, 44, C.ink, {w:800}); const w0 = o.hard > 9 ? 66 : 42; for (let i = 0; i < 10; i++) p.box(X + w0 + i * 17, Y + 22 - 14 - i * 2.4, 12, 14 + i * 2.4, 3, i < o.hard ? heat(i) : C.plain); }
     p.text(o.note || (best ? "Can you do it too?" : "Can you beat it?"), o.hard ? x + 290 : x, o.hard ? 500 : 486, 27, C.ink, {w:600, max:o.hard ? w - 290 : w}); foot(p); return cv;
   }
@@ -117,5 +130,5 @@
   window.scoresOf = (saved, lv, id, keysOf) => { const s = saved || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1])), order:{}};
     if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return s; };
   window.scoreAt = (row, road) => (row ? "order" : "mixed") + (road ? ".road" : "");
-  window.HIST = {shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); } catch {} }};
+  window.HIST = {LEVELS, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); } catch {} }};
 })();

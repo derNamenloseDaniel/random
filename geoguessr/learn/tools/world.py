@@ -283,6 +283,7 @@ for k, z in zones(): ALL[k]["z"] = q.area_path(z.simplify(.35), 0)
 print("zones:", sum("z" in v for v in ALL.values()), "without:", [k for k in ISLES if "z" not in ALL[k]])
 for v in B.values(): [v.pop(x, None) for x in "dlbc"]  # the same shapes as the countries, the page puts them in
 q.write_js(f"{LEARN}/data/{KEY}.js", "window.LEARN_DATA", D); print(f"{len(countries)} countries and territories, {len(capitals)} capitals, {os.path.getsize(f'{LEARN}/data/{KEY}.js') // 1024} KB")
+f = f"{LEARN}/index/{KEY}.js"; js = open(f, encoding="utf-8").read(); cut = js.index(" = ") + 3; IX = json.loads(js[cut:].rstrip().rstrip(";")); IX["skip"] = {"view": [k for k, v in ALL.items() if v["sv"] == 1 and not v.get("t")]}; q.write_js(f, js[:cut - 3], IX)  # not asked in the Street View quiz
 if "flags" in sys.argv:
     import io; from PIL import Image; d = f"{LEARN}/img/{KEY}"; os.makedirs(d, exist_ok=True)
     for k in [*OF, *(k for k in TERR if k not in NOFLAG)]:

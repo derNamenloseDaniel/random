@@ -1,49 +1,95 @@
-/* The profile at the top right: the picture opens the profile, pointing at it lists what is worth doing now. Uses the functions of overview.js. */
+/* The profile at the top right: the picture opens the profile, pointing at it lists what is worth doing now. Uses the functions of overview.js.
+   From top to bottom: the picture with the points around it, the four levels, what to repeat, perfect scores or activity, the buttons. Words are in the tooltips where a picture says it. */
 "use strict";
 window.Profile = (() => {
   const box = document.createElement("div"); box.className = "me"; $(".search").after(box);
-  box.innerHTML = `<button id="me" aria-haspopup="dialog"></button><div id="notes" hidden></div>`; const icon = $("#me"), hang = $("#notes");
-  const mine = () => load("learn.avatar", "none"), part = x => x.m.modes.length > 1 ? `, ${esc(x.o.label)}` : "", plus = p => p ? `, ${esc(p)}` : "";
+  box.innerHTML = `<button id="me" aria-haspopup="dialog"></button><div id="notes" hidden></div>`; const icon = $("#me"), hang = $("#notes"), num = HIST.num;
+  const mine = () => load("learn.avatar", "none"), modeOf = x => x.m.modes.length > 1 ? x.o.label : "", plus = p => p ? `, ${esc(p)}` : "";
+  const line = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, STAR = "M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6-4.400-4.200 6-.8z", BACK = "M4.500 14a8 8 0 1 0 1.700-7.200M5 3v4.500h4.500", PEN = "M5 19l1-4L16.500 4.500l3 3L9 18z", PULSE = "M3 12h4l3-7 4 14 3-7h4", BIN = "M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7M10.500 10.500v5.500M13.500 10.500v5.500", DOWN = "M6 9l6 6 6-6";
+  /* a small map in its colors. A quiz about one region shows only that one */
+  function pic(m, set) {
+    const ix = index(m); if (!ix) return ""; const gs = Object.keys(ix.thumb), own = gs.includes(String(set)), c = thumb(m, true).shapes;
+    return `<svg class="pmap" viewBox="0 0 ${ix.w} ${ix.h}" aria-hidden="true">${gs.map((g, i) => `<path d="${c[i][0]}"${!own || g === String(set) ? ` style="fill:${c[i][1]}"` : ""}/>`).join("")}</svg>`;
+  }
 
   /* ---- what is worth doing: perfect scores to prove, codes to repeat. Only these count at the icon ---- */
   function notes() {
     const all = CAT.maps.flatMap(m => m.modes.map(o => ({m, o, p:progress(m, o.id)}))), last = load("learn.last", null), open = x => !nextOf(x.m, x.o).over, cur = last && all.find(x => x.m.key === last.map && x.o.id === last.mode), tried = all.some(x => x.p.tried);
-    const list = [...HIST.due().filter(e => mapBy(e.store)).map(e => ({url:hrefOf(e), go:"Prove it", text:`<b>Still got it?</b> ${esc(nameOf(mapBy(e.store)))}${plus(partOf(e))}: perfect ${HIST.ago(e.p)}`})),
-      ...all.filter(x => x.p.due).map(x => ({url:href(x.m, x.o.id, "&set=due&view=code&quiz"), go:"Review", text:`<b>${x.p.due} due for review</b> ${esc(nameOf(x.m))}${part(x)}`}))];
+    const list = [...HIST.due().filter(e => mapBy(e.store)).map(e => ({m:mapBy(e.store), e, sub:partOf(e), url:hrefOf(e), go:"Prove it", tip:`Perfect ${HIST.ago(e.p)}`, text:`<b>Still got it?</b> ${esc(nameOf(mapBy(e.store)))}${plus(partOf(e))}: perfect ${HIST.ago(e.p)}`})),
+      ...all.filter(x => x.p.due).map(x => ({m:x.m, sub:modeOf(x), url:href(x.m, x.o.id, "&set=due&view=code&quiz"), go:"Review", due:x.p.due, tip:`${x.p.due} due for review`, text:`<b>${x.p.due} due for review</b> ${esc(nameOf(x.m))}${plus(modeOf(x))}`}))];
     const next = cur && open(cur) ? cur : all.find(x => x.m.key === last?.map && open(x)) || all.find(x => x.p.tried && open(x)), q = next && nextOf(next.m, next.o);
     const log = load("learn.log", {}), before = Object.keys(log).filter(d => log[d] && d < day(new Date())).sort().at(-1), away = before && !log[day(new Date())] ? HIST.dayOf(Date.now()) - HIST.dayOf(new Date(before + "T12:00").getTime()) : 0; // a break is nothing to be sorry about
-    const soon = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due)[0], more = !tried ? CAT.start.map(mapOf).map(m => ({url:nextOf(m, m.modes[0]).url, go:"Explore", text:`<b>${esc(m.country)}</b> ${esc(m.topic)}`})) : q && !next.p.due ? [{url:q.url, go:q.word, text:`<b>${esc(nameOf(next.m))}</b>${part(next)}${q.text ? `. ${esc(q.text)}` : ""}`}] : [];
+    const soon = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due)[0], more = !tried ? CAT.start.map(mapOf).map(m => ({m, sub:"", url:nextOf(m, m.modes[0]).url, go:"Explore", text:`<b>${esc(m.country)}</b> ${esc(m.topic)}`})) : q && !next.p.due ? [{m:next.m, sub:modeOf(next), url:q.url, go:q.word, tip:q.text, text:`<b>${esc(nameOf(next.m))}</b>${plus(modeOf(next))}${q.text ? `. ${esc(q.text)}` : ""}`}] : [];
     return {list, more, title:!tried ? "New here? Try one of these" : away > 6 ? "Welcome back!" : list.length ? "Time to repeat" : "Nothing to review today", say:tried && !list.length && soon ? `All fresh. Next check: ${esc(nameOf(mapBy(soon.store)))}, ${HIST.inDays(soon.due - HIST.dayOf(Date.now()))}.` : ""};
   }
-  const rows = l => l.map(x => `<li><a href="${x.url}"><span>${x.text}</span><span class="go">${x.go}</span></a></li>`).join("");
-  const block = (n, max) => `<h2>${n.title}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${rows(n.list.slice(0, max))}${rows(n.more)}</ul>${n.list.length > max ? `<button class="link" data-more>${n.list.length - max} more</button>` : ""}`;
+  /* the same for the profile, with the quizzes that lost points first. Each quiz is there once */
+  function tasks(n, s) {
+    const low = s.low.map(({m, o, w}) => ({m, sub:modeOf({m, o}), url:href(m, o.id, "&set=all&view=code&quiz"), lv:w.lv, gain:w.max - w.now, tip:`Repeat it to win back ${HIST.pts(w.max - w.now)}`})), has = e => e?.set === "all" && !e.row && s.low.some(x => x.m.store === e.store && String(x.o.id) === String(e.mode));
+    return [...low, ...n.list.filter(x => !has(x.e)), ...n.more.filter(x => !low.some(l => l.m === x.m && l.sub === x.sub))];
+  }
+  const rows = l => l.map(x => `<li><a href="${x.url}"><span class="th">${pic(x.m, x.e?.set)}</span><span>${x.text}</span><span class="go">${x.go}</span></a></li>`).join("");
   function draw() {
-    const n = notes(), c = n.list.length; icon.innerHTML = `${AVATARS.svg(mine())}${c ? `<i>${c > 9 ? "9+" : c}</i>` : ""}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : "Profile"); hang.innerHTML = block(n, 4); if (dialog?.open) fill();
+    const n = notes(), c = n.list.length, s = score(); icon.innerHTML = `${AVATARS.svg(mine())}${c ? `<i>${c > 9 ? "9+" : c}</i>` : ""}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : "Profile");
+    hang.innerHTML = `${s.total ? `<div class="mini">${ring(s)}<span><b>${num(s.now)}</b> / ${num(s.total)}</span>${lost(s)}</div>` : ""}<h2>${n.title}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${rows(n.list.slice(0, 4))}${rows(n.more)}</ul>${c > 4 ? `<button class="link" data-more>${c - 4} more</button>` : ""}`; if (dialog?.open) fill();
   }
 
-  /* ---- hanging on the picture while the pointer is there. A tap opens the profile, which begins with the same list ---- */
+  /* ---- hanging on the picture while the pointer is there. A tap opens the profile, which has the same list ---- */
   let wait; const show = on => { clearTimeout(wait); hang.hidden = !on; box.classList.toggle("open", on); }, later = (on, ms) => { clearTimeout(wait); wait = setTimeout(show, ms, on); };
   box.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") later(true, 60); }); box.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") later(false, 220); });
   icon.addEventListener("focus", () => { if (icon.matches(":focus-visible")) show(true); }); box.addEventListener("focusout", e => { if (!box.contains(e.relatedTarget) && !box.matches(":hover")) show(false); });
   box.addEventListener("keydown", e => { if (e.key === "Escape" && !hang.hidden) { show(false); icon.focus(); show(false); } }); icon.onclick = () => { show(false); profile(); }; hang.onclick = e => { if (e.target.closest("[data-more]")) { show(false); profile(); } };
 
+  /* ---- the parts of the profile ---- */
+  const lost = s => s.total > s.now ? `<span class="lost" title="Points to win back">${line(BACK)}+${num(s.total - s.now)}</span>` : "";
+  function ring(s) { // one arc per level, as long as its points. What faded is pale
+    let at = 0; const live = s.levels.filter(l => l.total), gap = live.length > 1 ? 1.4 : 0, arc = (l, from, n, c) => n > gap ? `<circle class="arc${c} l${l}" cx="50" cy="50" r="45" pathLength="100" style="stroke-dasharray:${(n - gap).toFixed(2)} 100" transform="rotate(${(from * 3.6 - 90).toFixed(1)} 50 50)"/>` : "";
+    return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/>${live.map(l => { const from = at, n = l.total / s.total * 100; at += n; return arc(l.l, from, n, " pale") + arc(l.l, from, n * l.now / l.total, ""); }).join("")}</svg>`;
+  }
+  const face = () => `${AVATARS.svg(mine())}<i>${line(PEN)}</i>`, tint = () => /fill="(#\w+)"/.exec(AVATARS.svg(mine()))[1]; // the top of the profile has the color of the picture
+  function medal(l) {
+    const [name, max] = HIST.LEVELS[l.l], say = `${l.done} of ${l.n} completed, ${l.open} started. ${HIST.pts(max)} each`;
+    return `<button class="lev l${l.l}${l.done ? " got" : ""}" data-level="${l.l}" title="${say}" aria-label="${name}: ${say}"><span class="medal">${HIST.rank(l.l)}</span><span class="cnt"><b>${l.done}</b>/${l.n}</span><span class="name">${name}</span><span class="seg">${Array.from({length:l.n}, (_, i) => `<i class="${i < l.done ? "on" : i < l.done + l.open ? "part" : ""}"></i>`).join("")}</span></button>`;
+  }
+  const about = (m, sub) => sub && m.modes.length > 1 && /,| (and|und) /.test(m.topic) ? esc(sub) : esc(m.topic) + plus(sub); // "Capitals" says it without "States, flags and capitals"
+  const chip = x => x.gain ? `<span class="chip l${x.lv}">${HIST.rank(x.lv)}+${num(x.gain)}</span>` : x.due ? `<span class="chip">${line(BACK)}${x.due}</span>` : `<span class="go">${x.go}</span>`;
+  const task = x => `<li><a class="task${x.gain ? " fade" : ""}" href="${x.url}"${x.tip ? ` title="${esc(x.tip)}"` : ""}><span class="th">${pic(x.m, x.e?.set)}</span><span class="what"><b>${esc(x.m.country)}</b><small>${about(x.m, x.sub)}</small></span>${chip(x)}</a></li>`;
+  const bars = (n, of, say) => `<span class="mem" role="img" aria-label="${say}" title="${say}">${Array.from({length:of}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+  function trophy(e, i) {
+    const m = mapBy(e.store), d = e.due - HIST.dayOf(Date.now()), w = full(e);
+    return `<li${w ? ` class="l${w.lv}${w.left > 0 ? "" : " fade"}"` : ""}><a href="${hrefOf(e)}" title="Perfect ${HIST.ago(e.p)}${d > 0 ? `, next check ${HIST.inDays(d)}` : ""}"><span class="th">${pic(m, e.set)}</span><b>${esc(m.country)}</b><small>${about(m, partOf(e))}</small></a><span class="tag">${w ? HIST.rank(w.lv) : line(STAR)}</span>${bars(e.lv, 6, `Memory: ${HIST.STAGE[e.lv]}, ${e.lv} of 6`)}<button class="ic" data-share="${i}" aria-label="Share ${esc(nameOf(m))}" title="Share">${HIST.ICON}</button></li>`;
+  }
+  const round = ([at, s, , l, n, miss, ms, , med, rate]) => `<tr><td><b>${esc(nameOf(mapBy(s)))}</b><small>${esc(l)}</small></td><td class="hit"><span>${miss ? "" : '<i class="pstar">★</i> '}${n - miss}/${n}</span><i class="bar"><i style="width:${(n - miss) / n * 100}%"></i></i></td><td>${ms ? HIST.time(ms) : ""}${rate ? bars(rate, 5, med ? `Speed ${rate} of 5, ${num(Math.round(med / 100) / 10)} s per question` : `Speed ${rate} of 5`) : ""}</td><td class="soft">${HIST.ago(at)}</td></tr>`;
+
   /* ---- the profile ---- */
-  let dialog = null, allRows = false;
-  function profile() { dialog?.remove(); dialog = document.createElement("dialog"); dialog.id = "profile"; dialog.setAttribute("aria-label", "Profile"); document.body.append(dialog); allRows = false; fill(); dialog.showModal(); dialog.onclick = e => { if (e.target === dialog) dialog.close(); }; dialog.onclose = () => { dialog.remove(); icon.focus({preventScroll:true}); show(false); }; }
+  let dialog = null, seen = {}; // seen: what is unfolded, the open tab
+  const full = e => e.set === "all" && !e.row && HIST.worth(e.store, e.mode), value = e => { const w = full(e); return w ? w.left > 0 ? w.max : w.now / 99 : 0; }, trophies = () => HIST.good().filter(e => mapBy(e.store)).sort((a, b) => value(b) - value(a) || b.lv - a.lv || b.p - a.p), // the best ones first, faded ones after them
+    folded = (l, k, max, draw) => { const few = seen[k] || l.length <= max ? l : l.slice(0, max - 1), n = l.length - few.length; return `<ul class="${k}">${few.map(draw).join("")}${n ? `<li class="rest"><button data-all="${k}" aria-label="Show all ${l.length}" title="Show all ${l.length}">+${n}${line(DOWN)}</button></li>` : ""}</ul>`; };
+  function profile() {
+    dialog?.remove(); dialog = document.createElement("dialog"); dialog.id = "profile"; dialog.setAttribute("aria-label", "Profile"); document.body.append(dialog); seen = {}; fill(); dialog.classList.add("in"); dialog.showModal(); dialog.onclick = press; dialog.onclose = () => { dialog.remove(); icon.focus({preventScroll:true}); show(false); };
+    dialog.onchange = e => { try { localStorage.setItem("learn.avatar", JSON.stringify(e.target.value)); } catch {} Sync.touch(true); $("#profile .big").innerHTML = face(); $("#profile .hero").style.setProperty("--me", tint()); icon.querySelector("svg").outerHTML = AVATARS.svg(mine()); };
+  }
   function fill() {
-    const top = dialog.scrollTop, n = notes(), t = HIST.dayOf(Date.now()), all = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due || b.p - a.p), few = allRows ? all : all.slice(0, 5), last = HIST.rounds().filter(r => mapBy(r[1])).reverse().slice(0, 6), log = load("learn.log", {});
-    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d, log[day(d)] || 0]; }), max = Math.max(10, ...days.map(d => d[1])), tried = stats()[0][0] || Object.keys(log).length, sum = days.at(-1)[1];
-    dialog.innerHTML = `<div class="ptop"><span class="big">${AVATARS.svg(mine())}</span><div class="nums">${stats().map(([v, w]) => `<div><b>${v}</b>${w}</div>`).join("")}</div><button class="x" data-x aria-label="Close">×</button></div>
-      <div class="faces" role="radiogroup" aria-label="Your picture">${AVATARS.list.map(a => `<label title="${a.name}"><input type="radio" name="face" value="${a.id}" aria-label="${a.name}"${a.id === mine() ? " checked" : ""}><span>${AVATARS.svg(a.id)}</span></label>`).join("")}</div>
-      <section class="synced">${Connect.line()}</section>
-      <section class="todo">${block(n, 99)}</section>
-      ${all.length ? `<section><h2>Perfect scores</h2><ul class="best">${few.map((e, i) => { const p = partOf(e), d = e.due - t; return `<li><span class="mem" role="img" aria-label="Memory: ${HIST.STAGE[e.lv]}, ${e.lv} of 6" title="${HIST.STAGE[e.lv]}: grows with every perfect round after a break">${[1, 2, 3, 4, 5, 6].map(n => `<i class="${n <= e.lv ? "on" : ""}"></i>`).join("")}</span><span class="what"><b>${esc(nameOf(mapBy(e.store)))}</b>${p ? ` ${esc(p)}` : ""}<br><span class="small soft">Perfect ${HIST.ago(e.p)}${d > 0 ? `, next check ${HIST.inDays(d)}` : ""}</span></span><button class="ic" data-share="${i}" aria-label="Share ${esc(nameOf(mapBy(e.store)))}" title="Share">${HIST.ICON}</button><a class="btn" href="${hrefOf(e)}">${d > 0 ? "Again" : "Prove it"}</a></li>`; }).join("")}</ul>${all.length > few.length ? `<button class="link" data-all>Show all ${all.length}</button>` : ""}</section>` : ""}
-      ${last.length ? `<section><h2>Last rounds</h2><table>${last.map(([at, s, m, l, n, miss, ms]) => `<tr><td>${esc(nameOf(mapBy(s)))} <span class="soft">${esc(l)}</span></td><td>${miss ? `${n - miss} of ${n}` : `<i class="pstar">★</i> ${n} of ${n}`}</td><td class="soft">${ms ? HIST.time(ms) : ""}</td><td class="soft">${HIST.ago(at)}</td></tr>`).join("")}</table></section>` : ""}
-      ${tried ? `<section class="weekly"><h2>Last 7 days</h2><div class="week" role="img" aria-label="Answers in the last 7 days: ${days.map(d => d[1]).join(", ")}" title="${sum} ${sum === 1 ? "answer" : "answers"} today">${days.map(([d, v]) => `<div title="${d.toLocaleDateString("en", {weekday:"long"})}: ${v}"><i class="${v ? "" : "no"}" style="height:${v ? Math.max(12, v / max * 100) : 6}%"></i><small>${d.toLocaleDateString("en", {weekday:"narrow"})}</small></div>`).join("")}</div></section>` : ""}
-      <footer class="small soft">${tried ? HIST.button("hprofile", "Share my profile") : ""}<p>${Sync.me() ? "" : "Progress is saved in this browser only."}${tried ? ' <button class="link" id="reset">Delete my progress</button>' : ""}</p></footer>`;
-    const q = s => dialog.querySelector(s); q("[data-x]").onclick = () => dialog.close(); q("[data-connect]").onclick = () => Connect.show(); if (q("[data-all]")) q("[data-all]").onclick = () => { allRows = true; fill(); }; dialog.querySelectorAll("[data-share]").forEach(b => b.onclick = () => shareScore(few[+b.dataset.share]));
-    if (q("#hprofile")) q("#hprofile").onclick = shareProfile; if (q("#reset")) q("#reset").onclick = forget;
-    q(".faces").onchange = e => { try { localStorage.setItem("learn.avatar", JSON.stringify(e.target.value)); } catch {} Sync.touch(true); q(".big").innerHTML = AVATARS.svg(mine()); icon.querySelector("svg").outerHTML = AVATARS.svg(mine()); }; dialog.scrollTop = top;
+    const top = dialog.scrollTop, ways = () => [...dialog.querySelectorAll("a,button,input")], at = ways().indexOf(document.activeElement), n = notes(), s = score(), todo = tasks(n, s), best = trophies(), last = HIST.rounds().filter(r => mapBy(r[1])).reverse().slice(0, 6), log = load("learn.log", {}), phone = matchMedia("(max-width:820px)").matches;
+    const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d, log[day(d)] || 0]; }), max = Math.max(10, ...days.map(d => d[1])), st = stats(), tried = st[0][0] || Object.keys(log).length, tab = best.length ? seen.tab || "best" : "log", ask = s.low.length + n.list.length, hi = n.title === "Welcome back!";
+    dialog.innerHTML = `<button class="x" data-x="1" aria-label="Close">×</button><div class="hero" style="--me:${tint()}">
+      <div class="gauge">${ring(s)}<button class="big" data-faces="1" aria-expanded="${!!seen.faces}" aria-label="Your picture" title="Your picture">${face()}</button></div>
+      <div class="pts">${s.total ? `<div title="What your points are worth today. They fade until you repeat the quiz, hard ones sooner"><b>${num(s.now)}</b><span>Effective score</span></div><div title="Every quiz you completed, at full value"><b>${num(s.total)}</b><span>Total score</span></div>` : `<div title="A perfect round with everything earns points, hard quizzes more"><b>0</b><span>Points</span></div>`}</div>
+      ${tried ? `<div class="nums">${st.map(([v, w], i) => `<div title="${i > 2 ? w : `${num(v)} ${w}`}"><b>${i > 2 ? v : num(v)}</b><span>${["Learned", "Perfect", "Days", "Memory"][i]}</span></div>`).join("")}</div>` : ""}</div>
+      <div class="faces" role="radiogroup" aria-label="Your picture"${seen.faces ? "" : " hidden"}>${AVATARS.list.map(a => `<label title="${a.name}"><input type="radio" name="face" value="${a.id}" aria-label="${a.name}"${a.id === mine() ? " checked" : ""}><span>${AVATARS.svg(a.id)}</span></label>`).join("")}</div>
+      <div class="levs">${s.levels.map(medal).join("")}</div>
+      <section class="todo"><h2>${ask ? `${hi ? "Welcome back! " : ""}Still got it?` : n.title}${lost(s)}</h2>${n.say && !ask ? `<p class="soft small">${n.say}</p>` : ""}${folded(todo, "tasks", phone ? 4 : 6, task)}</section>
+      ${best.length || last.length || days.some(d => d[1]) ? `<section class="shelf"><div class="tabs">${best.length ? `<button data-tab="best" aria-pressed="${tab === "best"}">${line(STAR)}Perfect scores <em>${best.length}</em></button>` : ""}<button data-tab="log" aria-pressed="${tab === "log"}">${line(PULSE)}Activity</button></div>
+        ${tab === "best" ? folded(best, "best", phone ? 4 : 6, trophy) : `<div class="log"><div class="week" role="img" aria-label="Answers in the last 7 days: ${days.map(d => d[1]).join(", ")}">${days.map(([d, v]) => `<div title="${d.toLocaleDateString("en", {weekday:"long"})}: ${v}"><i class="${v ? "" : "no"}" style="height:${v ? Math.max(10, v / max * 100) : 5}%"></i><small>${d.toLocaleDateString("en", {weekday:"narrow"})}</small></div>`).join("")}</div>${last.length ? `<table>${last.map(round).join("")}</table>` : ""}</div>`}</section>` : ""}
+      <footer>${tried ? HIST.button("hprofile", "Share my profile") : ""}<div class="synced">${Connect.line()}</div>${tried ? `<button class="ic" id="reset" aria-label="Delete my progress" title="Delete my progress">${line(BIN)}</button>` : ""}</footer>`;
+    dialog.classList.remove("in"); const c = dialog.querySelector(".synced small"); if (c && !Sync.problem) { c.closest("button").title = c.textContent; c.remove(); } // only a problem is said aloud
+    dialog.scrollTop = top; ways()[at]?.focus({preventScroll:true});
+  }
+  function press(e) {
+    if (e.target === dialog) return dialog.close(); const b = e.target.closest("button"), d = b?.dataset; if (!b) return;
+    if (d.x) dialog.close(); else if (d.share) shareScore(trophies()[d.share]); else if (d.tab) { seen.tab = d.tab; fill(); } else if (b.id === "hprofile") shareProfile(); else if (b.id === "reset") forget(); else if ("connect" in d) Connect.show();
+    else if (d.faces) { seen.faces = !seen.faces; dialog.querySelector(".faces").hidden = !seen.faces; b.setAttribute("aria-expanded", seen.faces); }
+    else if (d.all) { const i = b.parentNode.parentNode.children.length; seen[d.all] = 1; fill(); dialog.querySelector(`.${d.all} li:nth-child(${i}) a`)?.focus({preventScroll:true}); }
+    else if (d.level) { level = +d.level; setView("list"); sections(); dialog.close(); scrollTo(0, 0); } // the quizzes of this level, in the list
   }
   function forget() {
     if (!confirm(Sync.me() ? "Delete all progress, best times and the history of every map, on all connected devices? This cannot be undone." : "Delete all progress, best times and the history of every map? This cannot be undone.")) return;

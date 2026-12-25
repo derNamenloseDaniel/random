@@ -46,7 +46,7 @@ window.Atlas = (() => {
   }
   function row(m) {
     const p = sum([m]), qs = m.modes.map(o => nextOf(m, o)), q = qs.find(q => q.p.due) || qs.find(q => q.p.tried && !q.over) || (p.tried ? qs.find(q => !q.over) || qs[0] : null);
-    return `<li><a class="amain" href="${m.page}"><b>${esc(m.topic)}</b><span class="small soft">${p.done} of ${p.n} learned</span><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span></a>${q ? `<a class="btn" href="${q.url}" title="${esc(q.text)}" aria-label="${q.word} ${esc(m.topic)}${q.text ? `, ${esc(q.text)}` : ""}">${q.word}</a>` : ""}</li>`;
+    return `<li><a class="amain" href="${m.page}"><b>${esc(m.topic)}</b><span class="lvbs">${m.modes.map(o => HIST.badge(m.store, o.id)).join("")}</span><span class="small soft">${p.done} of ${p.n} learned</span><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span></a>${q ? `<a class="btn" href="${q.url}" title="${esc(q.text)}" aria-label="${q.word} ${esc(m.topic)}${q.text ? `, ${esc(q.text)}` : ""}">${q.word}</a>` : ""}</li>`;
   }
   function show(k, focus) {
     const old = open; open = k; card.hidden = !k; if (old && old !== k) { E[old].classList.remove("open"); } if (!k) { draw(); return; }

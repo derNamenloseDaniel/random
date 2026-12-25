@@ -8,7 +8,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const day = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const index = m => (window.LEARN_INDEX || {})[m.key];
 /* keys of the saved progress: phone maps of map-quiz.js save "351", quiz.js saves "<layer>/<key>" */
-const keysOf = (m, mode, g) => m.quiz ? (index(m)?.items[mode] || []).filter(x => !g || x[3] === g).map(x => mode + "/" + x[0]) : [...new Set((index(m)?.codes || []).map(c => c[0].slice(0, mode)))];
+const keysOf = (m, mode, g) => m.quiz ? (index(m)?.items[m.modes.find(o => o.id === mode)?.same || mode] || []).filter(x => (!g || x[3] === g) && !index(m).skip?.[mode]?.includes(x[0])).map(x => mode + "/" + x[0]) : [...new Set((index(m)?.codes || []).map(c => c[0].slice(0, mode)))];
 
 function progress(m, mode) {
   const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), ks = keysOf(m, mode), now = Date.now();
@@ -36,6 +36,10 @@ const setName = (m, mode, set) => m.quiz && (window.LEARN_PARTS || {})[m.key]?.p
 const partOf = e => { const m = mapBy(e.store), o = m.modes.find(o => String(o.id) === String(e.mode)); return [m.modes.length > 1 && o?.label, e.set === "all" ? "" : setName(m, e.mode, e.set) || e.l, e.type?.startsWith("name") && "benennen", e.type?.startsWith("flag") && "flags", e.type?.startsWith("shape") && "outlines", e.type?.startsWith("abbr") && "letters", e.rush && `${e.rush} s pro Frage`, /w$/.test(e.type || "") && "geschrieben", e.type === "towns" && "Orte", e.type === "high" && "highlight", e.type === "split" && "split", e.row && "der Reihe nach", e.road && "Straßenkarte"].filter(Boolean).join(", "); };
 const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), hrefOf = e => mapBy(e.store).page + HIST.link(e);
 
+/* points of all quizzes: earned in all (total), worth today (now), quizzes that lost value (low), and per level how many are there (n), completed (done), started (open) */
+const score = () => { const sets = HIST.sets(), all = CAT.maps.flatMap(m => m.modes.map(o => { const w = HIST.worth(m.store, o.id, sets); return {m, o, w, tried:!!progress(m, o.id).tried || Object.values(sets).some(e => e.store === m.store && String(e.mode) === String(o.id))}; })), sum = (l, k) => l.reduce((s, x) => s + x.w[k], 0);
+  return {total:sum(all, "total"), now:sum(all, "now"), low:all.filter(x => x.w.p && x.w.left <= 0).sort((a, b) => b.w.max - b.w.now - a.w.max + a.w.now), levels:[1, 2, 3, 4].map(l => { const q = all.filter(x => x.w.lv === l); return {l, n:q.length, done:q.filter(x => x.w.p).length, open:q.filter(x => !x.w.p && x.tried).length, total:sum(q, "total"), now:sum(q, "now")}; })}; };
+
 /* ---- what was done so far. No streaks: a day off takes nothing away ---- */
 const stats = () => {
   const log = load("learn.log", {}), sets = known(), learned = CAT.maps.reduce((s, m) => s + m.modes.reduce((s, o) => s + progress(m, o.id).done, 0), 0), days = Object.values(log).filter(Boolean).length, perfect = sets.reduce((s, e) => s + e.np, 0), keep = Math.max(0, ...sets.map(e => e.keep));
@@ -47,7 +51,7 @@ function shareScore(e) {
 }
 async function shareProfile() {
   const sets = known(), list = CAT.maps.filter(index).map(m => { const p = m.modes.map(o => progress(m, o.id)), n = p.reduce((s, x) => s + x.n, 0), d = p.reduce((s, x) => s + x.done, 0), q = p.reduce((s, x) => s + x.part, 0); return {m, d, n, v:(d + q / 3) / n, star:sets.some(e => e.p && e.store === m.store && e.set === "all")}; }).sort((a, b) => b.v - a.v || b.d - a.d).filter(x => x.v), s = stats();
-  const face = await Profile.image(); HIST.share(HIST.profileCard({face, stats:s.map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:`${nameOf(x.m).slice(x.m.country.length + 1)}, ${x.d} von ${x.n}`, star:x.star}))}), `Mein Kartenwissen für GeoGuessr: ${s.map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
+  const face = await Profile.image(); HIST.share(HIST.profileCard({face, stats:[[HIST.num(score().total), "points"], ...s.filter(x => !/^days? practiced$/.test(x[1]))].map(([v, w]) => [String(v), w]), maps:list.map(x => ({...thumb(x.m), name:x.m.country, sub:`${nameOf(x.m).slice(x.m.country.length + 1)}, ${x.d} von ${x.n}`, star:x.star}))}), `Mein Kartenwissen für GeoGuessr: ${HIST.pts(score().total)}, ${s.map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
 }
 
 /* ---- categories and cards ---- */
@@ -65,22 +69,23 @@ const when = (m, o) => { // last practiced, last perfect
 };
 function card(m) {
   return `<article class="card" id="${m.key}"><a class="pic" href="${m.page}" tabindex="-1" aria-hidden="true">${picture(m)}</a><div class="txt"><h3><a href="${m.page}" title="${esc(m.note)}">${esc(m.country)}</a>${CAT.maps.some(x => x !== m && x.cat === m.cat && x.country === m.country) ? ` <span class="small soft">${esc(m.topic)}</span>` : ""}</h3>
-    ${m.modes.map(o => { const q = nextOf(m, o), {p, word:w} = q; return `<div class="lvl"><span>${m.modes.length > 1 ? `<b>${o.label}</b> ` : ""}<span class="small soft">${p.done} von ${p.n} gelernt</span></span><a class="btn" href="${q.url}" aria-label="${w} ${esc(m.country)}, ${o.label}${q.part ? `, ${esc(q.part)}` : ""}">${w}</a><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span>${q.text ? `<span class="small soft">${esc(q.text)}</span>` : when(m, o)}</div>`; }).join("")}</div></article>`;
+    ${m.modes.filter(o => !level || o.lv === level).map(o => { const q = nextOf(m, o), {p, word:w} = q; return `<div class="lvl"><span>${HIST.badge(m.store, o.id)} ${m.modes.length > 1 ? `<b>${o.label}</b> ` : ""}<span class="small soft" title="${p.done} von ${p.n} gelernt">${p.done} von ${p.n}</span></span><a class="btn" href="${q.url}" aria-label="${w} ${esc(m.country)}, ${o.label}${q.part ? `, ${esc(q.part)}` : ""}">${w}</a><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span>${q.text ? `<span class="small soft">${esc(q.text)}</span>` : when(m, o)}</div>`; }).join("")}</div></article>`;
 }
-let place = "";
+let place = "", level = 0; // what the list shows
+const fits = m => (!place || m.place === place) && (!level || m.modes.some(o => o.lv === level));
 function sections() {
-  const cats = CAT.categories.filter(c => CAT.maps.some(m => m.cat === c.id)), places = [...new Set(CAT.maps.map(m => m.place))].sort(), filter = CAT.maps.length > 8 && places.length > 1;
-  $("#cats").hidden = cats.length < 2 && !filter;
-  $("#cats").innerHTML = (cats.length > 1 ? cats.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join("") : "") + (filter ? `<select id="place" aria-label="Teil der Welt">${["", ...places].map(p => `<option value="${esc(p)}"${p === place ? " selected" : ""}>${esc(p || "Überall")}</option>`).join("")}</select>` : "");
-  $("#sections").innerHTML = cats.map(c => { const ms = CAT.maps.filter(m => m.cat === c.id && (!place || m.place === place)); return ms.length ? `<section class="cat" id="${c.id}"><h2>${esc(c.title)} <span class="what">${esc(c.what)}</span></h2>
-    <details class="about"><summary>So lernst du das</summary><p>${esc(c.why)}</p><ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details><div class="cards">${ms.map(card).join("")}</div></section>` : ""; }).join("");
+  const cats = CAT.categories.filter(c => CAT.maps.some(m => m.cat === c.id && fits(m))), places = [...new Set(CAT.maps.map(m => m.place))].sort(), filter = CAT.maps.length > 8 && places.length > 1;
+  $("#cats").hidden = false; $("#cats").innerHTML = `<span class="lvf" role="group" aria-label="Wie schwer">${[1, 2, 3, 4].map(l => `<button class="l${l}" data-lv="${l}" aria-pressed="${l === level}" title="${HIST.LEVELS[l][0]}" aria-label="${HIST.LEVELS[l][0]}">${HIST.rank(l)}</button>`).join("")}</span>` + (cats.length > 1 ? cats.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join("") : "") + (filter ? `<select id="place" aria-label="Teil der Welt">${["", ...places].map(p => `<option value="${esc(p)}"${p === place ? " selected" : ""}>${esc(p || "Überall")}</option>`).join("")}</select>` : "");
+  $("#sections").innerHTML = cats.map(c => { const ms = CAT.maps.filter(m => m.cat === c.id && fits(m)); return ms.length ? `<section class="cat" id="${c.id}"><h2>${esc(c.title)} <span class="what">${esc(c.what)}</span></h2>
+    <details class="about"><summary>So lernst du das</summary><p>${esc(c.why)}</p><ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details><div class="cards">${ms.map(card).join("")}</div></section>` : ""; }).join("") || `<p class="soft">Hier gibt es noch kein solches Quiz.</p>`;
   $("#refs").innerHTML = CAT.references.length ? `<h2>Zum Nachschlagen</h2><ul>${CAT.references.map(r => `<li><a href="${r.page}">${esc(r.title)}</a><br><span class="soft">${esc(r.text)}</span></li>`).join("")}</ul>` : "";
 }
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; level = +b.dataset.lv === level ? 0 : +b.dataset.lv; sections(); $(`[data-lv="${b.dataset.lv}"]`).focus({preventScroll:true}); });
 $("#cats").addEventListener("change", e => { place = e.target.value; sections(); $("#place").focus({preventScroll:true}); });
 
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
-const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old]) => ({mode:o.id, k, old, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
+const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.filter(o => !o.same).flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old]) => ({mode:o.id, k, old, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
 const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), iso:m.iso || x.k.slice(0, 2), r}); // iso: the country on the world map
 /* "phone", "cod", "phone vietnam", "vietnam phone": the maps of a category, of a country or continent in it. Every word has to be the beginning of a known one */
 const wordsOf = m => fold(`${CAT.categories.find(c => c.id === m.cat).words} ${m.topic}`).split(/\s+/).filter(w => w !== "and"), begins = (list, w, n) => w.length >= n && list.some(x => x.startsWith(w));
