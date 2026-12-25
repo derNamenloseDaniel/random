@@ -1345,3 +1345,5 @@ Focus mode: a button, and an icon to end it
 = Fokusmodus: ein Knopf, und ein Symbol zum Beenden
 Difficulty {0} of 10 {1}
 = Schwierigkeit {0} von 10 {1}
+Quiz buttons in lessons: the border shows what is done
+= Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist
