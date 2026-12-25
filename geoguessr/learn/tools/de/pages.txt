@@ -4884,3 +4884,401 @@ Start with \"Find it\".
 = Fang mit „Finden“ an.
 Then outlines, letters and flags.
 = Dann Umrisse, Kürzel und Flaggen.
+
+## provinces-philippines
+Learnable Provinces Philippines
+= Lernkarte: Provinzen der Philippinen
+Learn the regions, provinces and islands of the Philippines on a map, with a click quiz for GeoGuessr.
+= Lern die Regionen, Provinzen und Inseln der Philippinen auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
+e.g. Bicol, Cebu or Tacloban
+= z. B. Bicol, Cebu oder Tacloban
+Regions
+= Regionen
+region
+= Region
+The north: eight regions, one of them only islands.
+= Der Norden: acht Regionen, eine davon nur aus Inseln.
+Visayas
+=
+The islands in the middle: four regions.
+= Die Inseln in der Mitte: vier Regionen.
+The south: six regions.
+= Der Süden: sechs Regionen.
+The northwest coast.
+= Die Nordwestküste.
+The mountains around Baguio. The only region without a coast.
+= Die Berge um Baguio. Die einzige Region ohne Küste.
+The northeast, with the islands of Batanes.
+= Der Nordosten, mit den Inseln von Batanes.
+The plain north of Manila.
+= Die Ebene nördlich von Manila.
+The capital and the cities around it.
+= Die Hauptstadt und die Städte darum herum.
+Around Manila. Named after Cavite, Laguna, Batangas, Rizal and Quezon.
+= Um Manila. Benannt nach Cavite, Laguna, Batangas, Rizal und Quezon.
+The islands. Named after Mindoro, Marinduque, Romblon and Palawan.
+= Die Inseln. Benannt nach Mindoro, Marinduque, Romblon und Palawan.
+The southeastern end of Luzon, with Catanduanes and Masbate.
+= Das südöstliche Ende von Luzon, mit Catanduanes und Masbate.
+Panay and Guimaras.
+= Panay und Guimaras.
+Negros and Siquijor. A region of its own since 2024.
+= Negros und Siquijor. Seit 2024 eine eigene Region.
+Cebu and Bohol.
+= Cebu und Bohol.
+Samar, Leyte and Biliran.
+= Samar, Leyte und Biliran.
+The long arm in the west. Since 2025 with Sulu.
+= Der lange Arm im Westen. Seit 2025 mit Sulu.
+The north coast and Bukidnon, with Camiguin.
+= Die Nordküste und Bukidnon, mit Camiguin.
+The southeast, around Davao City.
+= Der Südosten, um Davao City.
+The south. Named after South Cotabato, Cotabato, Sultan Kudarat, Sarangani and General Santos.
+= Der Süden. Benannt nach South Cotabato, Cotabato, Sultan Kudarat, Sarangani und General Santos.
+The northeast, around Butuan, with Siargao and Dinagat.
+= Der Nordosten, um Butuan, mit Siargao und Dinagat.
+Around Marawi and Cotabato City, with Basilan and Tawi-Tawi.
+= Um Marawi und Cotabato City, mit Basilan und Tawi-Tawi.
+Four provinces along the northwest coast.
+= Vier Provinzen an der Nordwestküste.
+Six provinces in the mountains, none of them on the coast.
+= Sechs Provinzen in den Bergen, keine davon an der Küste.
+Four provinces in the northeast and the islands of Batanes.
+= Vier Provinzen im Nordosten und die Inseln von Batanes.
+Seven provinces north of Manila.
+= Sieben Provinzen nördlich von Manila.
+Manila and CALABARZON
+= Manila und CALABARZON
+Five provinces around Metro Manila.
+= Fünf Provinzen um Metro Manila.
+Five provinces, all of them islands.
+= Fünf Provinzen, alle auf Inseln.
+Four provinces at the end of Luzon and two islands.
+= Vier Provinzen am Ende von Luzon und zwei Inseln.
+Four provinces on Panay and the island of Guimaras.
+= Vier Provinzen auf Panay und die Insel Guimaras.
+Negros is split in two. Siquijor is the small island next to it.
+= Negros ist zweigeteilt. Siquijor ist die kleine Insel daneben.
+Two islands, two provinces.
+= Zwei Inseln, zwei Provinzen.
+Three provinces on Samar, two on Leyte, and Biliran.
+= Drei Provinzen auf Samar, zwei auf Leyte und dazu Biliran.
+Three provinces on the arm in the west, and Sulu.
+= Drei Provinzen auf dem Arm im Westen und dazu Sulu.
+Four provinces and the island of Camiguin.
+= Vier Provinzen und die Insel Camiguin.
+Five provinces, all of them with Davao in the name.
+= Fünf Provinzen, alle mit Davao im Namen.
+Four provinces in the south.
+= Vier Provinzen im Süden.
+Agusan and Surigao, each with a north and a south, and the Dinagat Islands.
+= Agusan und Surigao, jeweils mit Norden und Süden, und die Dinagat Islands.
+Three provinces on Mindanao and two groups of islands.
+= Drei Provinzen auf Mindanao und zwei Inselgruppen.
+The northwestern corner of Luzon.
+= Die nordwestliche Ecke von Luzon.
+A long strip on the coast, around Vigan.
+= Ein langer Streifen an der Küste, um Vigan.
+Small, on the coast west of Baguio.
+= Klein, an der Küste westlich von Baguio.
+Around Lingayen and Dagupan.
+= Um Lingayen und Dagupan.
+The west, next to Ilocos Sur.
+= Der Westen, neben Ilocos Sur.
+The northern end.
+= Das nördliche Ende.
+The south, around Baguio.
+= Der Süden, um Baguio.
+The southeast, with the rice terraces of Banaue.
+= Der Südosten, mit den Reisterrassen von Banaue.
+Between Apayao and Mountain Province.
+= Zwischen Apayao und Mountain Province.
+Between Kalinga and Ifugao.
+= Zwischen Kalinga und Ifugao.
+Small islands at the northern end of the country.
+= Kleine Inseln am nördlichen Ende des Landes.
+The northeastern corner of Luzon.
+= Die nordöstliche Ecke von Luzon.
+The wide valley in the middle, up to the east coast.
+= Das weite Tal in der Mitte, bis zur Ostküste.
+The mountains in the southwest.
+= Die Berge im Südwesten.
+Small, east of Nueva Vizcaya.
+= Klein, östlich von Nueva Vizcaya.
+The long east coast.
+= Die lange Ostküste.
+The peninsula west of Manila Bay.
+= Die Halbinsel westlich der Manila Bay.
+Next to Metro Manila, in the north.
+= Neben Metro Manila, im Norden.
+The rice plain around Cabanatuan.
+= Die Reisebene um Cabanatuan.
+The middle, around Angeles City.
+= Die Mitte, um Angeles City.
+Between Pampanga and Pangasinan.
+= Zwischen Pampanga und Pangasinan.
+The west coast, north of Bataan.
+= Die Westküste, nördlich von Bataan.
+The capital region, on Manila Bay.
+= Die Hauptstadtregion an der Manila Bay.
+The southwestern corner, with Taal Lake.
+= Die südwestliche Ecke, mit dem Taal Lake.
+South of Manila Bay.
+= Südlich der Manila Bay.
+South of the large lake next to Manila.
+= Südlich des großen Sees neben Manila.
+The long east coast, up to Bicol.
+= Die lange Ostküste, bis nach Bicol.
+East of Metro Manila.
+= Östlich von Metro Manila.
+The round island south of Quezon.
+= Die runde Insel südlich von Quezon.
+The western half of Mindoro.
+= Die westliche Hälfte von Mindoro.
+The eastern half of Mindoro.
+= Die östliche Hälfte von Mindoro.
+The long island in the southwest.
+= Die lange Insel im Südwesten.
+The islands between Mindoro and Masbate.
+= Die Inseln zwischen Mindoro und Masbate.
+Around Legazpi and the volcano Mayon.
+= Um Legazpi und den Vulkan Mayon.
+The north coast, around Daet.
+= Die Nordküste, um Daet.
+The largest, around Naga.
+= Die größte, um Naga.
+The island in the east.
+= Die Insel im Osten.
+The island in the south, with Burias and Ticao.
+= Die Insel im Süden, mit Burias und Ticao.
+The southern end of Luzon.
+= Das südliche Ende von Luzon.
+The north, with Boracay.
+= Der Norden, mit Boracay.
+The long west coast.
+= Die lange Westküste.
+The northeast, around Roxas City.
+= Der Nordosten, um Roxas City.
+The island between Panay and Negros.
+= Die Insel zwischen Panay und Negros.
+The southeast, across from Guimaras.
+= Der Südosten, gegenüber von Guimaras.
+The north and west, around Bacolod.
+= Der Norden und Westen, um Bacolod.
+The southeast, around Dumaguete.
+= Der Südosten, um Dumaguete.
+The small island east of Dumaguete.
+= Die kleine Insel östlich von Dumaguete.
+The round island between Cebu and Leyte.
+= Die runde Insel zwischen Cebu und Leyte.
+The long, narrow island.
+= Die lange, schmale Insel.
+The small island north of Leyte.
+= Die kleine Insel nördlich von Leyte.
+The east coast of Samar.
+= Die Ostküste von Samar.
+Around Tacloban and Ormoc.
+= Um Tacloban und Ormoc.
+The north of Samar, around Catarman.
+= Der Norden von Samar, um Catarman.
+The west coast, around Catbalogan.
+= Die Westküste, um Catbalogan.
+The south of Leyte, around Maasin.
+= Der Süden von Leyte, um Maasin.
+The islands around Jolo.
+= Die Inseln um Jolo.
+The north coast, around Dipolog.
+= Die Nordküste, um Dipolog.
+The east, around Pagadian, and the tip with the city of Zamboanga.
+= Der Osten, um Pagadian, und die Spitze mit der Stadt Zamboanga.
+The south coast in the middle, around Ipil.
+= Die Südküste in der Mitte, um Ipil.
+The highlands around Malaybalay.
+= Das Hochland um Malaybalay.
+The small island in the north.
+= Die kleine Insel im Norden.
+Around Iligan.
+= Um Iligan.
+The west, around Oroquieta.
+= Der Westen, um Oroquieta.
+The north coast, around Cagayan de Oro.
+= Die Nordküste, um Cagayan de Oro.
+In the middle, around Nabunturan.
+= In der Mitte, um Nabunturan.
+The north, around Tagum, with the island of Samal.
+= Der Norden, um Tagum, mit der Insel Samal.
+West of the gulf, around Davao City and Digos.
+= Westlich des Golfs, um Davao City und Digos.
+The southern tip of Mindanao, around Malita.
+= Die Südspitze von Mindanao, um Malita.
+The east coast, around Mati.
+= Die Ostküste, um Mati.
+The north, around Kidapawan.
+= Der Norden, um Kidapawan.
+The south coast, on both sides of General Santos.
+= Die Südküste, auf beiden Seiten von General Santos.
+Around Koronadal and General Santos.
+= Um Koronadal und General Santos.
+The west, up to the coast.
+= Der Westen, bis zur Küste.
+Around Butuan.
+= Um Butuan.
+Inland, south of Butuan.
+= Im Landesinneren, südlich von Butuan.
+The islands north of Surigao City.
+= Die Inseln nördlich von Surigao City.
+The northern tip, with Siargao.
+= Die Nordspitze, mit Siargao.
+The east coast, around Tandag.
+= Die Ostküste, um Tandag.
+The island next to the city of Zamboanga.
+= Die Insel neben der Stadt Zamboanga.
+Around Marawi and Lake Lanao.
+= Um Marawi und den Lake Lanao.
+The north, around Cotabato City.
+= Der Norden, um Cotabato City.
+The south, around Buluan.
+= Der Süden, um Buluan.
+The last islands before Malaysia.
+= Die letzten Inseln vor Malaysia.
+The large ones
+= Die großen
+Eleven islands. Luzon and Mindanao are much larger than the others.
+= Elf Inseln. Luzon und Mindanao sind viel größer als die anderen.
+Around Luzon
+= Um Luzon
+From Batanes in the north to Balabac, the last one before Malaysia.
+= Von Batanes im Norden bis Balabac, der letzten vor Malaysia.
+In the Visayas
+= In den Visayas
+Small islands between the large ones.
+= Kleine Inseln zwischen den großen.
+Around Mindanao
+= Um Mindanao
+Siargao, Dinagat and Camiguin in the north. Basilan, Jolo and Tawi-Tawi form a chain to Malaysia.
+= Siargao, Dinagat und Camiguin im Norden. Basilan, Jolo und Tawi-Tawi bilden eine Kette bis Malaysia.
+Signs in the Philippines often name the province, but the map in the game does not show province names. So it pays to know them.
+= Schilder auf den Philippinen nennen oft die Provinz, aber die Karte im Spiel zeigt keine Provinznamen. Es lohnt sich also, sie zu kennen.
+Three regions are named after their provinces and cities:
+= Drei Regionen sind nach ihren Provinzen und Städten benannt:
+Plonk It guide: Philippines
+= Guide von Plonk It: Philippinen
+(NAMRIA, PSA and OCHA, CC BY 3.0 IGO), simplified. Towns:
+= (NAMRIA, PSA und OCHA, CC BY 3.0 IGO), vereinfacht. Orte:
+(CC BY 4.0). Phone codes:
+= (CC BY 4.0). Vorwahlen:
+. Road map: roads &copy;
+= . Straßenkarte: Straßen &copy;
+. As of 2026: 18 regions and 82 provinces. Metro Manila is a region without provinces.
+= . Stand 2026: 18 Regionen und 82 Provinzen. Metro Manila ist eine Region ohne Provinzen.
+Three island groups
+= Drei Inselgruppen
+island groups
+= Inselgruppen
+island group
+= Inselgruppe
+Luzon in the north, the Visayas in the middle, Mindanao in the south.
+= Luzon im Norden, die Visayas in der Mitte, Mindanao im Süden.
+Regions of Luzon
+= Regionen von Luzon
+Regions of the Visayas
+= Regionen der Visayas
+Regions of Mindanao
+= Regionen von Mindanao
+Many provinces have a direction in their name, mostly in Spanish. Point at a word to see them.
+= Viele Provinzen haben eine Himmelsrichtung im Namen, meist auf Spanisch. Zeig auf ein Wort, um sie zu sehen.
+Norte
+=
+Sur
+=
+Occidental
+=
+Oriental
+=
+Phone numbers
+= Telefonnummern
+phone numbers
+= Telefonnummern
+Click any province with this phone code.
+= Klick auf irgendeine Provinz mit dieser Vorwahl.
+Landline numbers on signs start with a 0 and the area code. The first digit after the 0 already gives the part of the country. Cell phone numbers start with 09 and do not help.
+= Festnetznummern auf Schildern beginnen mit einer 0 und der Vorwahl. Schon die erste Ziffer nach der 0 verrät den Teil des Landes. Handynummern beginnen mit 09 und helfen nicht.
+Metro Manila and Rizal
+= Metro Manila und Rizal
+Western and central Visayas
+= Westliche und mittlere Visayas
+Central and southern Luzon, Mindoro and Palawan
+= Mitte und Süden von Luzon, Mindoro und Palawan
+Bicol, Samar and Leyte
+= Bicol, Samar und Leyte
+Western Mindanao
+= Westen von Mindanao
+Northern Luzon
+= Norden von Luzon
+Northern and eastern Mindanao
+= Norden und Osten von Mindanao
+Provinces of Luzon
+= Provinzen von Luzon
+you know every province of Luzon
+= du kennst alle Provinzen von Luzon
+the Visayas and Mindanao are next
+= als Nächstes kommen die Visayas und Mindanao
+Provinces of the Visayas
+= Provinzen der Visayas
+Provinces of Mindanao
+= Provinzen von Mindanao
+The large islands
+= Die großen Inseln
+Ca
+=
+vite,
+=
+La
+=
+guna,
+=
+Ba
+=
+tangas,
+=
+izal, Que
+=
+zon
+=
+Mi
+=
+ndoro,
+=
+Ma
+=
+rinduque,
+=
+Ro
+=
+mblon,
+=
+Pa
+=
+lawan
+=
+So
+=
+uth
+=
+otabato,
+=
+ultan
+=
+udarat,
+=
+Sar
+=
+angani,
+=
+Gen
+=
+eral Santos
+=
+directions
+= Himmelsrichtungen

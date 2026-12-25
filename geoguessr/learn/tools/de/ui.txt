@@ -1185,3 +1185,9 @@ Progress is saved in this browser only.{0}
 = Dein Fortschritt wird nur in diesem Browser gespeichert.{0}
 Last 7 days
 = Letzte 7 Tage
+Regions, provinces and islands
+= Regionen, Provinzen und Inseln
+The 18 regions, the 82 provinces with Metro Manila, and the 37 main islands and island groups.
+= Die 18 Regionen, die 82 Provinzen mit Metro Manila und die 37 wichtigsten Inseln und Inselgruppen.
+Regions
+= Regionen

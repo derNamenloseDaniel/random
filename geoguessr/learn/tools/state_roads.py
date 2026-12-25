@@ -1,6 +1,6 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
-indonesia-provinces (also for indonesia-kabupaten)
+indonesia-provinces (also for indonesia-kabupaten), philippines-provinces
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
@@ -22,10 +22,11 @@ G, GN, OUT, KEY, *FILES = sys.argv[1:]
 SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 15, -58, 73)), "canada-provinces": (q.Proj(-141, 68.9, 10), "CAN", "CA", 4, .3, 40, (-170, 27, -30, 72)),
        "mexico-states": (q.Proj(-117.2, 32.8, 26), "MEX", "MX", 3.6, 0, 0, None), "brazil-states": (q.Proj(-74.1, 5.4, 20), "BRA", "BR", 3.4, 0, 0, None),
        "germany-states": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .4, 60, (-2, 44, 23, 58)), "austria-states": (q.Proj(9.52, 49.03, 100), "AUT", "AT", 6, .4, 16, (4, 44, 22, 51.5)),
-       "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14))}
+       "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14)),
+       "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27))}
 P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
 def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]
-D = js(f"data/{KEY}.js")[1]; ITEMS = next(iter(D["layers"].values()))["items"]
+D = js(f"data/{KEY}.js")[1]; ITEMS = (D["layers"].get("province") or next(iter(D["layers"].values())))["items"]
 INSET = {}
 if KEY == "usa-states":
     from north_america_states import US_PLACE as INSET  # Alaska and Hawaii are drawn below the west
@@ -50,7 +51,7 @@ def towns(have):
     rows = []
     for l in open(GN, encoding="utf-8"):
         f = l.rstrip("\n").split("\t")
-        if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or sunk(f[1], float(f[5])): continue
+        if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or sunk(f[1], float(f[5])) or f[1] in ("Budta", "Malingao", "Iligan City"): continue  # two villages with over a million people in GeoNames, one city twice
         lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get(f[10]); x, y = P(lon - 360 if put and lon > 0 else lon, lat)
         if put: s, dx, dy = put; x, y = round(x * s + dx, 1), round(y * s + dy, 1)
         if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]), x, y, pop])
@@ -74,7 +75,7 @@ def towns(have):
 
 
 NAMES = {"New York City": "New York", "Montréal": "Montreal", "Québec": "Quebec", "Munich": "München", "Nuremberg": "Nürnberg", "Cologne": "Köln", "Hanover": "Hannover", "Vienna": "Wien", "Geneva": "Genève", "Lucerne": "Luzern", "Zurich": "Zürich",
-         "Frankfurt am Main": "Frankfurt", "Brunswick": "Braunschweig", "Hamelin": "Hameln", "Constance": "Konstanz", "Sankt Pölten": "St. Pölten", "Biel/Bienne": "Biel"}
+         "Frankfurt am Main": "Frankfurt", "Brunswick": "Braunschweig", "Hamelin": "Hameln", "Constance": "Konstanz", "Sankt Pölten": "St. Pölten", "Biel/Bienne": "Biel", "Paranaque City": "Parañaque", "Legaspi": "Legazpi", "Magugpo Poblacion": "Tagum", "Davao": "Davao City", "NIA Valencia": "Valencia", "Bago City": "Bago", "Cabanatuan City": "Cabanatuan"}
 
 
 def write(key, O): q.write_js(os.path.join(OUT, "geo", key + ".js"), "window.LEARN_GEO", O); print(key, {k: len(json.dumps(v, ensure_ascii=False)) // 1024 for k, v in O.items()}, "KB,", len(O["roads"]), "roads:", [r[0] for r in O["roads"][:10]], len(O["towns"]), "towns; big:", [c[0] for c in O.get("cities", [])[:9]])
@@ -109,6 +110,7 @@ if FILES:
             if e["type"] != "way" or e["id"] in seen or len(e.get("geometry", [])) < 2: continue
             seen.add(e["id"]); l = LineString([exact(c["lon"], c["lat"]) for c in e["geometry"]])
             r = re.split(r"\s*;\s*", e["tags"].get("ref", ""))[0].replace(" ", "")  # Indonesia: most national roads outside Java have no number
+            if A3 == "PHL": r = r if re.fullmatch(r"E\d+|\d{1,2}", r) else ""  # three digits: too many, only the line is drawn
             if A3 == "IDN" and not r.isdigit(): r = ""  # AH2 is the Asian Highway, not on the signs
             if A3 == "CHE": r = ("A" if e["tags"]["highway"] == "motorway" else "") + r.lstrip("A")
             if l.length and (A3 != "AUT" or r[0] in "AS"): R[r].append(l)

@@ -6,7 +6,7 @@
    same     strings of the scripts that look like a text but are none */
 const NOUNS = { // noun: gender, plural
   Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
-  Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte",
+  Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte",
   Schild:"n Schilder", Abspannseil:"n Abspannseile", Mastspitze:"f Mastspitzen", Mast:"m Masten", Flagge:"f Flaggen", Kontinent:"m Kontinente", Teil:"m Teile", Ort:"m Orte", "Größte Stadt":"f größten Städte", Hauptort:"m Hauptorte", Form:"f Formen", Farbe:"f Farben", Sprache:"f Sprachen"
 };
 /* names in the texts that are written differently on the English pages. Together with data.txt: English name -> German name */

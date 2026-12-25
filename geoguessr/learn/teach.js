@@ -17,7 +17,7 @@ if (C.lesson) (() => {
   function read(s) { // keys: what stays strong on the map, parts: pieces that light up together, ask: what the exercise wants
     const o = {s, keys:asked(), parts:null, words:null, items:null, ask:s.ask, chips:"", hook:""};
     if (s.words) { o.words = s.words.map(([w, re, t]) => ({w, t, keys:asked().filter(k => re.test(I[k].n))})); o.keys = [...new Set(o.words.flatMap(w => w.keys))]; o.parts = groups(); o.ask ||= "part"; }
-    else if (s.parts) { o.parts = s.parts === true ? groups(s.rows) : Object.entries(s.parts).map(([id, p]) => part(id, p.n, p.t || "", inG(p.g), p.h)); o.keys = o.parts.flatMap(p => p.keys); o.ask ??= "name"; }
+    else if (s.parts) { o.parts = s.parts === true ? groups(s.rows) : Object.entries(s.parts).map(([id, p]) => part(id, p.n, p.t || "", p.more ? asked().filter(k => I[k].more?.some(r => p.more.test(r[1]))) : inG(p.g), p.h)); o.keys = o.parts.flatMap(p => p.keys); o.ask ??= "name"; }
     else if (s.pick) {
       const list = s.pick === true ? Object.keys(L.groups).filter(g => inG(g).length > 1) : s.pick; if (!list.includes(zone)) { zone = list[0]; area = null; } const rs = regionsOf(zone), chip = (id, n, on, at) => `<button data-${at}="${esc(id)}" aria-pressed="${on}" class="${did(at === "zone" && !s.split && regionsOf(id).length ? null : at === "zone" ? id : zone + "/" + id) ? "did" : ""}">${esc(n)}</button>`;
       o.chips = `<div class="tchips thide">${list.map(g => chip(g, L.groups[g].n, g === zone, "zone")).join("")}</div>`; o.hook = s.about?.[zone] || L.groups[zone].k || "";

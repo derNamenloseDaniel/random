@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `{intro:1}` | `intro` of the page, in the middle. A photo in it gets its own column | none |
 | `{parts:true}` | all groups with their names on the map | click the group with this name |
-| `{parts:{id:{n, t, g, h}}}` | own parts: name, text, group or groups, hue | the same |
+| `{parts:{id:{n, t, g, h}}}` | own parts: name, text, group or groups, hue. `more:/^03/` instead of `g`: the items with such a value in their table | the same |
 | `{words:[[word, pattern, text]]}` | items whose name fits the pattern | which group is it in? |
 | `{g:"group"}` | one group with its items and hints. The text is `k` of the group | click the item |
 | `{keys:[...]}` | these items | the same |

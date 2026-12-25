@@ -85,6 +85,7 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 ## Sources
 
 - World: outlines from Natural Earth, capitals from Wikidata, flags from flagcdn.com (public domain). Borders as the United Nations see them; 193 members, Kosovo, Palestine, Taiwan and the Vatican.
+- Philippines: provinces from geoBoundaries (NAMRIA, PSA, OCHA), brought up to date in `learn/tools/philippines_regions.py` (Maguindanao split in 2022, Negros Island Region 2024, Sulu in Region IX since 2025). Phone codes: Wikipedia. Roads: OpenStreetMap.
 - Indonesia: provinces and kabupaten from OpenStreetMap. Regional clues of Indonesia and India: guides of the GeoGuessr community, checked against photos on Wikimedia Commons and KartaView; every photo names its author and license.
 - Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.
 - Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.

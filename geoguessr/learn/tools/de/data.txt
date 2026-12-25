@@ -1451,3 +1451,13 @@ The biggest city of the state is Seattle.
 = Die größte Stadt des Bundesstaats ist Seattle.
 The biggest city of the state is Milwaukee.
 = Die größte Stadt des Bundesstaats ist Milwaukee.
+
+## provinces-philippines
+Offices
+= Verwaltung
+Also called
+= Auch genannt
+Until 2019
+= Bis 2019
+Until 2022
+= Bis 2022
