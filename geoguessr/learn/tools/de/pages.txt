@@ -6727,3 +6727,159 @@ Geomastr
 = Geomastr
 GeoGuessr Note
 = GeoGuessr Note
+
+## plates-world
+Learnable License Plates
+= Lernkarte: Kennzeichen
+Learn to tell the country from license plates: colors, strips and shapes, and what to look for when several countries have the same one. For every country in GeoGuessr.
+= Lern, das Land am Kennzeichen zu erkennen: an Farbe, Streifen und Form, und worauf du achten musst, wenn mehrere Länder das gleiche haben. Für alle Länder in GeoGuessr.
+e.g. Norway or yellow
+= z. B. Norwegen oder gelb
+Plates
+= Kennzeichen
+plate
+= Kennzeichen
+plates
+= Kennzeichen
+Nothing special here: most are white.
+= Hier gibt es nichts Besonderes: Die meisten sind weiß.
+Yellow and orange
+= Gelb und Orange
+Look at both ends of the car, and at vans and taxis.
+= Achte auf vorne und hinten, und auf Lieferwagen und Taxis.
+Other colors
+= Andere Farben
+Each of these colors is used by only a few countries.
+= Jede dieser Farben gibt es nur in wenigen Ländern.
+Strips and bars
+= Streifen und Balken
+A blue strip on the left is normal in Europe. Look for what is different.
+= Ein blauer Streifen links ist in Europa normal. Achte auf das, was anders ist.
+Shape
+= Form
+Long in Europe, short in America, small in Japan.
+= Lang in Europa, kurz in Amerika, klein in Japan.
+Two clues
+= Zwei Hinweise
+pair
+= Paar
+pairs
+= Paare
+No pair for this country.
+= Für dieses Land gibt es kein Paar.
+Yellow
+= Gelb
+Seven countries have yellow at both ends. The land around decides.
+= Sieben Länder haben vorne und hinten Gelb. Die Landschaft entscheidet.
+Yellow at the back
+= Hinten gelb
+Four countries that look very different.
+= Vier Länder, die sehr verschieden aussehen.
+White, with or without strips
+= Weiß, mit oder ohne Streifen
+The side they drive on, or one word on a sign.
+= Die Straßenseite oder ein Wort auf einem Schild.
+Vans, taxis, bars, red and black.
+= Lieferwagen, Taxis, Balken, Rot und Schwarz.
+How to use license plates
+= So helfen dir Kennzeichen
+The numbers are blurred, but color, strips and shape stay visible. That is why ours are blurred here, too.
+= Die Nummern sind unscharf, aber Farbe, Streifen und Form bleiben sichtbar. Darum sind sie auch hier unscharf.
+Look at several cars, in front and at the back. Vans, taxis and trucks often have their own color.
+= Sieh dir mehrere Autos an, vorne und hinten. Lieferwagen, Taxis und Lkw haben oft eine eigene Farbe.
+One plate can fit several countries. Together with the land around, the script or the side they drive on, it is only one.
+= Ein Kennzeichen passt oft zu mehreren Ländern. Zusammen mit Landschaft, Schrift oder Straßenseite bleibt nur eines.
+Cars cross borders. Near a border or in a small country, many plates are from the neighbors.
+= Autos fahren über Grenzen. Nahe einer Grenze oder in einem kleinen Land sind viele Kennzeichen von den Nachbarn.
+Signlore: license plates
+= Signlore: Kennzeichen
+Drawings of 268 plates, and the regions behind the letters and numbers.
+= Zeichnungen von 268 Kennzeichen und die Regionen hinter den Buchstaben und Zahlen. Auf Englisch.
+MetaSpotter: license plates
+= MetaSpotter: Kennzeichen
+Photos and short notes for many countries.
+= Fotos und kurze Hinweise zu vielen Ländern. Auf Englisch.
+Compared:
+= Verglichen:
+. The source is linked below every entry. All pictures are our own drawings. Font:
+= . Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind selbst gezeichnet. Schriftart:
+(SIL Open Font License). Outlines:
+= (SIL Open Font License). Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Yellow at both ends
+= Vorne und hinten gelb
+the plates
+= die Kennzeichen
+The blue strip makes the difference.
+= Der blaue Streifen macht den Unterschied.
+Yellow at the back only
+= Nur hinten gelb
+The quickest way to tell the United Kingdom from Ireland: Ireland is white at both ends.
+= So trennst du das Vereinigte Königreich am schnellsten von Irland: Irland ist vorne und hinten weiß.
+Yellow and orange on vans, taxis and trucks
+= Gelb und Orange an Lieferwagen, Taxis und Lkw
+Colors of very few countries
+= Farben mit ganz wenigen Ländern
+Green, turquoise and blue are enough for an answer.
+= Grün, Türkis und Blau reichen für eine Antwort.
+Black
+= Schwarz
+Count the light blocks: three in Indonesia, two in Malaysia.
+= Zähl die hellen Blöcke: drei in Indonesien, zwei in Malaysia.
+Bars on top
+= Balken oben
+Both are in Latin America.
+= Beide gibt es in Lateinamerika.
+Strips at both ends
+= Streifen an beiden Enden
+Other strips, or none
+= Andere Streifen oder keiner
+Small signs of red and green
+= Kleine Merkmale in Rot und Grün
+Only visible on cars close to you.
+= Nur an nahen Autos zu sehen.
+you know the important plates now
+= du kennst jetzt die wichtigen Kennzeichen
+two clues together are next
+= als Nächstes kommen zwei Hinweise zusammen
+Yellow in Europe and Israel
+= Gelb in Europa und Israel
+two clues
+= zwei Hinweise
+The same plate, three kinds of land.
+= Das gleiche Kennzeichen, drei Landschaften.
+Yellow in the rest of the world
+= Gelb im Rest der Welt
+Yellow at the back: which country?
+= Hinten gelb: Welches Land?
+White, but driving on the left
+= Weiß, aber Linksverkehr
+Only four countries in Europe drive on the left. The United Kingdom is the one with yellow.
+= Nur vier Länder in Europa haben Linksverkehr. Das Vereinigte Königreich ist das mit Gelb.
+Two strips: read one word
+= Zwei Streifen: Lies ein Wort
+White without a blue strip
+= Weiß ohne blauen Streifen
+Vans and taxis
+= Lieferwagen und Taxis
+Blue bar: Portuguese or Spanish?
+= Blauer Balken: Portugiesisch oder Spanisch?
+Red and black
+= Rot und Schwarz
+Start with \"Plates\", first the group \"Yellow and orange\".
+= Fang mit „Kennzeichen“ an, zuerst mit der Gruppe „Gelb und Orange“.
+Then do \"Two clues\". That is how it works in the game.
+= Mach dann „Zwei Hinweise“. So läuft es auch im Spiel.
+In the game, look for a parked car first. You often see both ends of it.
+= Such im Spiel zuerst ein geparktes Auto. Daran siehst du oft beide Enden.
+Signlore
+= Signlore
+MetaSpotter
+= MetaSpotter
+Geometas
+= Geometas
+GeoGuess
+= GeoGuess
+GeoGuessr Note
+= GeoGuessr Note

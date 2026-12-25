@@ -36,7 +36,7 @@ jobs:
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
           - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write sync world rush level likes}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
-          - {group: world, suites: road_lines writing lessons_6}
+          - {group: world, suites: road_lines writing plates lessons_6}
     defaults:
       run:
         working-directory: tests

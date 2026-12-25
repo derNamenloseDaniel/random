@@ -1829,20 +1829,10 @@ Borders between the neighbors on all maps, China and Japan are written in their 
 = Grenzen zwischen den Nachbarländern auf allen Karten, China und Japan stehen in ihrer Mitte
 Teach me: up to 30 areas are asked in one go
 = Lernmodus: Bis zu 30 Gebiete werden auf einmal abgefragt
-road line lines marking markings paint center edge yellow white
-= straße straßenlinien linie linien markierung markierungen fahrbahn mitte rand mittellinie randlinie gelb weiß
 Road lines
 = Straßenlinien
-Tell the country from the lines on the road
-= Erkenn das Land an den Linien auf der Straße
-The lines are in nearly every picture. Their color alone rules out half of the world.
-= Die Linien sind auf fast jedem Bild. Schon ihre Farbe schließt die halbe Welt aus.
 Learn where the line in the middle is yellow.
 = Lern, wo die Linie in der Mitte gelb ist.
-Look at the edges next: yellow, dashed or none at all.
-= Schau dann auf den Rand: gelb, gestrichelt oder gar keine Linie.
-Finish with the lines that only one country has.
-= Zum Schluss die Linien, die nur ein Land hat.
 White or yellow in 102 countries, and 22 lines that only a few of them have.
 = Weiß oder gelb in 102 Ländern, dazu 22 Linien, die nur wenige haben.
 Color
@@ -1881,3 +1871,27 @@ Writing on signs: 16 scripts, special letters of 32 languages and 40 words for s
 = Schrift auf Schildern: 16 Schriften, besondere Buchstaben von 32 Sprachen und 40 Wörter für Straße, mit Lernmodus
 A country shows its script, its letters and its word for street together
 = Ein Land zeigt Schrift, Buchstaben und das Wort für Straße zusammen
+road line lines marking markings paint center edge yellow white plate plates license licence number car cars
+= straße linie linien markierung markierungen farbe mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos road line lines plate plates
+On the road
+= Auf der Straße
+Tell the country from road lines and license plates
+= Das Land an Straßenlinien und Kennzeichen erkennen
+Road lines are in nearly every picture, and cars in most. Their colors alone rule out half of the world.
+= Straßenlinien sind auf fast jedem Bild, Autos auf den meisten. Schon ihre Farben schließen die halbe Welt aus.
+Then the license plates that are yellow, black or red.
+= Dann die Kennzeichen, die gelb, schwarz oder rot sind.
+Finish with two clues together: that is how a real round works.
+= Zum Schluss zwei Hinweise zusammen: So läuft eine echte Runde.
+License plates
+= Kennzeichen
+33 plates by color, strips and shape, then 31 of them with a second clue.
+= 33 Kennzeichen nach Farbe, Streifen und Form, dann 31 mit einem zweiten Hinweis.
+Two clues
+= Zwei Hinweise
+License plates of the world: 33 plates by color, strips and shape, with Teach me
+= Kennzeichen der Welt: 33 Kennzeichen nach Farbe, Streifen und Form, mit Lernmodus
+31 pairs of a plate and a second clue, such as yellow and tropical for Colombia
+= 31 Paare aus Kennzeichen und zweitem Hinweis, etwa gelb und tropisch für Kolumbien
+Road lines and license plates are now together in one category
+= Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie

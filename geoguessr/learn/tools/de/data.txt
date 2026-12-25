@@ -2813,3 +2813,293 @@ Behind the name, short Mw.
 = Hinter dem Namen, kurz Mw.
 The start tells the part of Kigali.
 = Der Anfang verrät den Teil von Kigali.
+
+## plates-world
+Yellow with a blue strip
+= Gelb mit blauem Streifen
+At both ends of the car.
+= Vorne und hinten am Auto.
+Yellow without a strip
+= Gelb ohne Streifen
+At both ends of the car. The first two are short, in Namibia they are long.
+= Vorne und hinten am Auto. Meist kurz, in Namibia lang.
+In Peru and Australia only a part of the cars.
+= In Peru und Australien nur ein Teil der Autos.
+White in front, yellow at the back
+= Vorne weiß, hinten gelb
+Always look at both ends of a car.
+= Sieh dir ein Auto immer von vorne und hinten an.
+In Cyprus and France only on old cars.
+= In Zypern und Frankreich nur an alten Autos.
+Yellow at the back and nearly square
+= Hinten gelb und fast quadratisch
+The one in front is long and white.
+= Das vordere ist lang und weiß.
+Yellow only on vans
+= Gelb nur an Lieferwagen
+Normal cars are white with a blue strip.
+= Normale Autos haben Weiß mit blauem Streifen.
+In many other countries taxis and trucks have their own color, too.
+= Auch in vielen anderen Ländern haben Taxis und Lkw eine eigene Farbe.
+Pale yellow, white at the bottom
+= Blassgelb, unten weiß
+Short, and only at the back.
+= Kurz und nur hinten.
+New Jersey has a similar one.
+= New Jersey hat ein ähnliches.
+Orange on taxis, buses and trucks
+= Orange an Taxis, Bussen und Lkw
+Normal cars are white.
+= Normale Autos haben Weiß.
+Green on vans
+= Grün an Lieferwagen
+In India it is for electric cars.
+= In Indien ist es für Elektroautos.
+Turquoise
+= Türkis
+Often together with white and black ones.
+= Oft zusammen mit weißen und schwarzen.
+Red
+= Rot
+In Nepal painted by hand, often in two lines.
+= In Nepal von Hand gemalt, oft in zwei Zeilen.
+New ones in Nepal are white.
+= Neue sind in Nepal weiß.
+Blue
+= Blau
+Long, with white characters.
+= Lang, mit weißen Zeichen.
+New ones are white with a blue strip.
+= Neue sind weiß mit blauem Streifen.
+Black with three white blocks
+= Schwarz mit drei weißen Blöcken
+Motorcycles have one in front as well.
+= Auch Motorräder haben vorne eines.
+Since 2022 new ones are white.
+= Neue sind seit 2022 weiß.
+Black with two white blocks
+= Schwarz mit zwei weißen Blöcken
+Long or in two lines, without any strip.
+= Lang oder in zwei Zeilen, ohne Streifen.
+Black
+= Schwarz
+Long in Tunisia, small in Liechtenstein.
+= In Tunesien lang, in Liechtenstein klein.
+White with a black dot in the middle
+= Weiß mit schwarzem Punkt in der Mitte
+A black plate with a white edge. The blur leaves only the dot.
+= Ein schwarzes Kennzeichen mit weißem Rand. Unscharf bleibt nur der Punkt.
+New ones have a blue bar on top.
+= Neue haben oben einen blauen Balken.
+Reddish characters
+= Rötliche Zeichen
+White with a blue strip, the number looks pink.
+= Weiß mit blauem Streifen, die Nummer wirkt rosa.
+Blue bar on top
+= Blauer Balken oben
+White, a bit shorter than in Europe.
+= Weiß, etwas kürzer als in Europa.
+Many old plates have no bar.
+= Viele alte Kennzeichen haben keinen Balken.
+Turquoise bar on top, none in front
+= Türkiser Balken oben, vorne keines
+Short, and only at the back of the car.
+= Kurz und nur hinten am Auto.
+Rarely the bar has another color.
+= Selten hat der Balken eine andere Farbe.
+Blue strips at both ends
+= Blaue Streifen an beiden Enden
+In France the one on the right is smaller.
+= In Frankreich ist der rechte kleiner.
+Two blue strips, short in front
+= Zwei blaue Streifen, vorne kurz
+The one at the back is as long as anywhere in Europe.
+= Das hintere ist so lang wie überall in Europa.
+Red strip on the left
+= Roter Streifen links
+White otherwise.
+= Sonst weiß.
+Most in Albania have two blue strips.
+= Die meisten in Albanien haben zwei blaue Streifen.
+Yellow strip on the right
+= Gelber Streifen rechts
+Blue on the left, yellow on the right.
+= Links blau, rechts gelb.
+New ones since 2020 have no yellow.
+= Neue haben seit 2020 kein Gelb mehr.
+Blue and yellow strip
+= Blau-gelber Streifen
+Blue on top, yellow below.
+= Oben blau, unten gelb.
+New ones have a blue strip with a small flag.
+= Neue haben einen blauen Streifen mit kleiner Flagge.
+Dark red, jagged strip
+= Dunkelroter Streifen mit Zacken
+White, long or short.
+= Weiß, lang oder kurz.
+Long and white, no strip
+= Lang und weiß, kein Streifen
+Rare in Europe. In Switzerland the one in front is short.
+= Selten in Europa. In der Schweiz ist das vordere kurz.
+In Croatia only old cars.
+= In Kroatien nur alte Autos.
+Small red block after the first letters
+= Kleiner roter Block nach den ersten Buchstaben
+White, some with a blue strip.
+= Weiß, manche mit blauem Streifen.
+Red circle in the middle
+= Roter Kreis in der Mitte
+White with a blue strip.
+= Weiß mit blauem Streifen.
+Red lines above and below
+= Rote Linien oben und unten
+Red frame
+= Roter Rahmen
+White, the blue strip is often missing.
+= Weiß, der blaue Streifen fehlt oft.
+Green frame
+= Grüner Rahmen
+Short, with many designs
+= Kurz, mit vielen Mustern
+Every state has its own colors.
+= Jeder Bundesstaat hat eigene Farben.
+Small, white or yellow
+= Klein, weiß oder gelb
+Two lines. Yellow is for very small cars.
+= Zwei Zeilen. Gelb ist für sehr kleine Autos.
+None in front
+= Vorne keines
+In the USA it depends on the state.
+= In den USA hängt es vom Bundesstaat ab.
+Yellow + flat land
+= Gelb + flaches Land
+Canals and bricks. Luxembourg has hills.
+= Kanäle und Backstein. Luxemburg hat Hügel.
+Yellow + hills
+= Gelb + Hügel
+Fields and forests on rolling hills. The Netherlands are flat.
+= Felder und Wälder auf sanften Hügeln. Die Niederlande sind flach.
+Yellow + dry land
+= Gelb + trockenes Land
+With a blue strip, but it does not look like Europe.
+= Mit blauem Streifen, aber es sieht nicht nach Europa aus.
+Yellow + tropical
+= Gelb + tropisch
+Short and without a strip.
+= Kurz und ohne Streifen.
+Yellow + Lao script
+= Gelb + laotische Schrift
+Short and without a strip, in Asia.
+= Kurz und ohne Streifen, in Asien.
+Yellow + dry, driving on the left
+= Gelb + trocken, Linksverkehr
+Long and without a strip.
+= Lang und ohne Streifen.
+Yellow + Arabic
+= Gelb + Arabisch
+Without a strip. In other Arab countries most are white.
+= Ohne Streifen. In anderen arabischen Ländern sind die meisten weiß.
+Yellow at the back + brick houses
+= Hinten gelb + Backsteinhäuser
+Ireland is white at both ends.
+= Irland ist vorne und hinten weiß.
+Yellow at the back + round letters
+= Hinten gelb + runde Schrift
+Nobody else in South Asia has this for normal cars.
+= Niemand sonst in Südasien hat das an normalen Autos.
+Yellow at the back + savanna
+= Hinten gelb + Savanne
+In Kenya it is nearly square.
+= In Kenia ist es fast quadratisch.
+Yellow at the back + driving on the right
+= Hinten gelb + Rechtsverkehr
+All others with these plates drive on the left.
+= Alle anderen mit diesen Kennzeichen haben Linksverkehr.
+White + green, driving on the left
+= Weiß + grün, Linksverkehr
+A blue strip, and white at both ends. The United Kingdom is yellow at the back.
+= Mit blauem Streifen, vorne und hinten weiß. Das Vereinigte Königreich ist hinten gelb.
+White + dry, driving on the left
+= Weiß + trocken, Linksverkehr
+A blue strip and houses of yellow stone.
+= Mit blauem Streifen, dazu Häuser aus gelbem Stein.
+White + Greek, driving on the left
+= Weiß + Griechisch, Linksverkehr
+A blue strip. Greece drives on the right.
+= Mit blauem Streifen. Griechenland hat Rechtsverkehr.
+Two strips + rue
+= Zwei Streifen + rue
+Two strips + via
+= Zwei Streifen + via
+Two strips + rruga
+= Zwei Streifen + rruga
+The word tells more than the strips.
+= Das Wort verrät mehr als die Streifen.
+Red strip + Cyrillic
+= Roter Streifen + Kyrillisch
+Albania also has a red strip, but our letters.
+= Albanien hat auch einen roten Streifen, aber unsere Buchstaben.
+No strip + Alps
+= Kein Streifen + Alpen
+Austria, Italy and France have strips. Liechtenstein is black.
+= Österreich, Italien und Frankreich haben Streifen. Liechtenstein ist schwarz.
+No strip + Cyrillic
+= Kein Streifen + Kyrillisch
+Ukraine has blue and yellow on the left.
+= Die Ukraine hat links Blau und Gelb.
+No strip + no trees
+= Kein Streifen + keine Bäume
+Wide land with moss and dark rock.
+= Weites Land mit Moos und dunklem Gestein.
+Yellow vans + ø
+= Gelb an Lieferwagen + ø
+Norway also has the ø, but green vans.
+= Norwegen hat auch das ø, aber Grün an Lieferwagen.
+Yellow vans + ő
+= Gelb an Lieferwagen + ő
+Cars are white with a blue strip.
+= Autos haben Weiß mit blauem Streifen.
+Orange taxis + green mountains
+= Orange an Taxis + grüne Berge
+On or near the equator.
+= Am Äquator oder nahe daran.
+Orange taxis + dry mountains
+= Orange an Taxis + trockene Berge
+A long and narrow country west of the Andes.
+= Ein langes, schmales Land westlich der Anden.
+Blue bar + rua
+= Blauer Balken + rua
+Portuguese. All neighbors with this bar write calle.
+= Portugiesisch. Alle Nachbarn mit diesem Balken schreiben calle.
+Blue bar + calle
+= Blauer Balken + calle
+Spanish. Brazil writes rua.
+= Spanisch. Brasilien schreibt rua.
+Red + Devanagari
+= Rot + Devanagari
+The line on top of the letters. Bhutan has other letters.
+= Der Strich oben an den Buchstaben. Bhutan hat andere.
+Red + Dzongkha
+= Rot + Dzongkha
+Letters with long tails below.
+= Buchstaben mit langen Strichen nach unten.
+Black + Arabic
+= Schwarz + Arabisch
+Long and narrow.
+= Lang und schmal.
+Black + Alps
+= Schwarz + Alpen
+Switzerland is white.
+= Die Schweiz ist weiß.
+Black + driving on the right
+= Schwarz + Rechtsverkehr
+Malaysia, Singapore and Indonesia drive on the left.
+= Malaysia, Singapur und Indonesien haben Linksverkehr.
+Signlore: license plates
+= Signlore: Kennzeichen
+MetaSpotter: license plates
+= MetaSpotter: Kennzeichen
+Geometas: license plates
+= Geometas: Kennzeichen
+GeoGuess: license plates
+= GeoGuess: Kennzeichen

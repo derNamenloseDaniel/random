@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable License Plates</title>
+<meta name="description" content="Learn to tell the country from license plates: colors, strips and shapes, and what to look for when several countries have the same one. For every country in GeoGuessr.">
+<link rel="alternate" hreflang="de" href="de/learnable-plates-world.html">
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=22"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/quiz.css?v=40">
+<link rel="stylesheet" href="learn/picker.css?v=29"><link rel="stylesheet" href="learn/history.css?v=3"><link rel="stylesheet" href="learn/teach.css?v=11">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=20"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/data/world-plates.js?v=1"></script>
+<script>
+window.LEARN = {
+  key:"world-plates", id:"wplates", country:"World", title:"Learnable License Plates", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"plate", label:"Plates", unit:["plate", "plates"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"plate", none:"Nothing special here: most are white.",
+    groups:{
+      yellow:{n:"Yellow and orange", h:46, s:88, k:"Look at both ends of the car, and at vans and taxis."},
+      color:{n:"Other colors", h:350, s:62, k:"Each of these colors is used by only a few countries."},
+      bar:{n:"Strips and bars", h:214, s:72, k:"A blue strip on the left is normal in Europe. Look for what is different."},
+      shape:{n:"Shape", h:262, s:56, k:"Long in Europe, short in America, small in Japan."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"both", label:"Two clues", unit:["pair", "pairs"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"pair", none:"No pair for this country.",
+    groups:{
+      yellow:{n:"Yellow", h:46, s:88, k:"Seven countries have yellow at both ends. The land around decides."},
+      rear:{n:"Yellow at the back", h:24, s:80, k:"Four countries that look very different."},
+      strip:{n:"White, with or without strips", h:214, s:72, k:"The side they drive on, or one word on a sign."},
+      other:{n:"Other colors", h:350, s:62, k:"Vans, taxis, bars, red and black."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }],
+  introTitle:"How to use license plates",
+  intro:`<p>The numbers are blurred, but color, strips and shape stay visible. That is why ours are blurred here, too.</p>
+    <p>Look at several cars, in front and at the back. Vans, taxis and trucks often have their own color.</p>
+    <p>One plate can fit several countries. Together with the land around, the script or the side they drive on, it is only one.</p>
+    <p>Cars cross borders. Near a border or in a small country, many plates are from the neighbors.</p>`,
+  links:[["https://signlore.org/en/licence-plates", "Signlore: license plates", "Drawings of 268 plates, and the regions behind the letters and numbers."], ["https://metaspotter.com/en/license-plates", "MetaSpotter: license plates", "Photos and short notes for many countries."]],
+  about:`Compared: <a href="https://signlore.org/en/licence-plates" target="_blank" rel="noopener">Signlore</a>, <a href="https://metaspotter.com/en/license-plates" target="_blank" rel="noopener">MetaSpotter</a>, <a href="https://geometas.com/metas/categories/license_plate" target="_blank" rel="noopener">Geometas</a>, <a href="https://geoguess.com/guides/licence-plates-by-country" target="_blank" rel="noopener">GeoGuess</a>, <a href="https://dingyiyi0226.github.io/geoguessr-note/docs/license-plate" target="_blank" rel="noopener">GeoGuessr Note</a> and <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. The source is linked below every entry. All pictures are our own drawings. Font: <a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Noto</a> (SIL Open Font License). Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Yellow at both ends", ch:"the plates", keys:["yellowstrip", "yellow"], html:`The blue strip makes the difference.`},
+    {t:"Yellow at the back only", keys:["rear", "square"], html:`The quickest way to tell the United Kingdom from Ireland: Ireland is white at both ends.`},
+    {t:"Yellow and orange on vans, taxis and trucks", keys:["van", "orange", "fade"]},
+    {t:"Colors of very few countries", keys:["green", "turquoise", "red", "blue"], html:`Green, turquoise and blue are enough for an answer.`},
+    {t:"Black", keys:["blocks3", "blocks2", "black", "dot"], html:`Count the light blocks: three in Indonesia, two in Malaysia.`},
+    {t:"Bars on top", keys:["bluebar", "turqbar"], html:`Both are in Latin America.`},
+    {t:"Strips at both ends", keys:["twostrips", "shortfront", "yellowright"]},
+    {t:"Other strips, or none", keys:["redstrip", "uastrip", "maroon", "nostrip"]},
+    {t:"Small signs of red and green", keys:["redfont", "redblock", "reddot", "redlines", "redframe", "greenframe"], html:`Only visible on cars close to you.`},
+    {t:"Shape", keys:["small", "japan", "nofront"], play:["you know the important plates now", "two clues together are next"]},
+    {layer:"both", t:"Yellow in Europe and Israel", ch:"two clues", keys:["nl", "lu", "il"], html:`The same plate, three kinds of land.`},
+    {layer:"both", t:"Yellow in the rest of the world", keys:["co", "la", "na", "om"]},
+    {layer:"both", t:"Yellow at the back: which country?", keys:["gb", "lk", "ke", "rw"]},
+    {layer:"both", t:"White, but driving on the left", keys:["ie", "mt", "cy"], html:`Only four countries in Europe drive on the left. The United Kingdom is the one with yellow.`},
+    {layer:"both", t:"Two strips: read one word", keys:["fr", "it", "al"]},
+    {layer:"both", t:"White without a blue strip", keys:["ch", "ru", "is", "kg"]},
+    {layer:"both", t:"Vans and taxis", keys:["dk", "hu", "ec", "cl"]},
+    {layer:"both", t:"Blue bar: Portuguese or Spanish?", keys:["br", "aruy"]},
+    {layer:"both", t:"Red and black", keys:["np", "bt", "tn", "li"]},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Plates\", first the group \"Yellow and orange\".", "Then do \"Two clues\". That is how it works in the game.", "In the game, look for a parked car first. You often see both ends of it."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D[C.layers[0].id].items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/round.js?v=3"></script><script src="learn/picker.js?v=30"></script><script src="learn/sync.js?v=2"></script><script src="learn/history.js?v=12"></script>
+<script src="learn/quiz.js?v=55"></script><script src="learn/places/world-plates.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=30"></script>
+</body></html>

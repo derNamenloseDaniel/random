@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-plates-world.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernkarte: Kennzeichen</title>
+<meta name="description" content="Lern, das Land am Kennzeichen zu erkennen: an Farbe, Streifen und Form, und worauf du achten musst, wenn mehrere Länder das gleiche haben. Für alle Länder in GeoGuessr.">
+<link rel="alternate" hreflang="en" href="../learnable-plates-world.html">
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=d3f448"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/quiz.css?v=40">
+<link rel="stylesheet" href="../learn/picker.css?v=29"><link rel="stylesheet" href="../learn/history.css?v=3"><link rel="stylesheet" href="../learn/teach.css?v=11">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=8c2e32"></script><script src="learn/catalog.js?v=0f18d6"></script><script src="learn/related.js?v=d68015"></script>
+<script src="../learn/data/world-plates.js?v=1"></script><script src="learn/names/world-plates.js?v=cf945a"></script>
+<script>
+window.LEARN = {
+  key:"world-plates", id:"wplates", country:"Welt", title:"Lernkarte: Kennzeichen", placeholder:"z. B. Norwegen oder gelb", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"plate", label:"Kennzeichen", unit:["Kennzeichen", "Kennzeichen"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Kennzeichen", none:"Hier gibt es nichts Besonderes: Die meisten sind weiß.",
+    groups:{
+      yellow:{n:"Gelb und Orange", h:46, s:88, k:"Achte auf vorne und hinten, und auf Lieferwagen und Taxis."},
+      color:{n:"Andere Farben", h:350, s:62, k:"Jede dieser Farben gibt es nur in wenigen Ländern."},
+      bar:{n:"Streifen und Balken", h:214, s:72, k:"Ein blauer Streifen links ist in Europa normal. Achte auf das, was anders ist."},
+      shape:{n:"Form", h:262, s:56, k:"Lang in Europa, kurz in Amerika, klein in Japan."},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }, {
+    id:"both", label:"Zwei Hinweise", unit:["Paar", "Paare"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Paar", none:"Für dieses Land gibt es kein Paar.",
+    groups:{
+      yellow:{n:"Gelb", h:46, s:88, k:"Sieben Länder haben vorne und hinten Gelb. Die Landschaft entscheidet."},
+      rear:{n:"Hinten gelb", h:24, s:80, k:"Vier Länder, die sehr verschieden aussehen."},
+      strip:{n:"Weiß, mit oder ohne Streifen", h:214, s:72, k:"Die Straßenseite oder ein Wort auf einem Schild."},
+      other:{n:"Andere Farben", h:350, s:62, k:"Lieferwagen, Taxis, Balken, Rot und Schwarz."},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }],
+  introTitle:"So helfen dir Kennzeichen",
+  intro:`<p>Die Nummern sind unscharf, aber Farbe, Streifen und Form bleiben sichtbar. Darum sind sie auch hier unscharf.</p>
+    <p>Sieh dir mehrere Autos an, vorne und hinten. Lieferwagen, Taxis und Lkw haben oft eine eigene Farbe.</p>
+    <p>Ein Kennzeichen passt oft zu mehreren Ländern. Zusammen mit Landschaft, Schrift oder Straßenseite bleibt nur eines.</p>
+    <p>Autos fahren über Grenzen. Nahe einer Grenze oder in einem kleinen Land sind viele Kennzeichen von den Nachbarn.</p>`,
+  links:[["https://signlore.org/en/licence-plates", "Signlore: Kennzeichen", "Zeichnungen von 268 Kennzeichen und die Regionen hinter den Buchstaben und Zahlen. Auf Englisch."], ["https://metaspotter.com/en/license-plates", "MetaSpotter: Kennzeichen", "Fotos und kurze Hinweise zu vielen Ländern. Auf Englisch."]],
+  about:`Verglichen: <a href="https://signlore.org/en/licence-plates" target="_blank" rel="noopener">Signlore</a>, <a href="https://metaspotter.com/en/license-plates" target="_blank" rel="noopener">MetaSpotter</a>, <a href="https://geometas.com/metas/categories/license_plate" target="_blank" rel="noopener">Geometas</a>, <a href="https://geoguess.com/guides/licence-plates-by-country" target="_blank" rel="noopener">GeoGuess</a>, <a href="https://dingyiyi0226.github.io/geoguessr-note/docs/license-plate" target="_blank" rel="noopener">GeoGuessr Note</a> und <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind selbst gezeichnet. Schriftart: <a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Noto</a> (SIL Open Font License). Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Vorne und hinten gelb", en:"Yellow at both ends", ch:"die Kennzeichen", keys:["yellowstrip", "yellow"], html:`Der blaue Streifen macht den Unterschied.`},
+    {t:"Nur hinten gelb", en:"Yellow at the back only", keys:["rear", "square"], html:`So trennst du das Vereinigte Königreich am schnellsten von Irland: Irland ist vorne und hinten weiß.`},
+    {t:"Gelb und Orange an Lieferwagen, Taxis und Lkw", en:"Yellow and orange on vans, taxis and trucks", keys:["van", "orange", "fade"]},
+    {t:"Farben mit ganz wenigen Ländern", en:"Colors of very few countries", keys:["green", "turquoise", "red", "blue"], html:`Grün, Türkis und Blau reichen für eine Antwort.`},
+    {t:"Schwarz", en:"Black", keys:["blocks3", "blocks2", "black", "dot"], html:`Zähl die hellen Blöcke: drei in Indonesien, zwei in Malaysia.`},
+    {t:"Balken oben", en:"Bars on top", keys:["bluebar", "turqbar"], html:`Beide gibt es in Lateinamerika.`},
+    {t:"Streifen an beiden Enden", en:"Strips at both ends", keys:["twostrips", "shortfront", "yellowright"]},
+    {t:"Andere Streifen oder keiner", en:"Other strips, or none", keys:["redstrip", "uastrip", "maroon", "nostrip"]},
+    {t:"Kleine Merkmale in Rot und Grün", en:"Small signs of red and green", keys:["redfont", "redblock", "reddot", "redlines", "redframe", "greenframe"], html:`Nur an nahen Autos zu sehen.`},
+    {t:"Form", en:"Shape", keys:["small", "japan", "nofront"], play:["du kennst jetzt die wichtigen Kennzeichen", "als Nächstes kommen zwei Hinweise zusammen"]},
+    {layer:"both", t:"Gelb in Europa und Israel", en:"Yellow in Europe and Israel", ch:"zwei Hinweise", keys:["nl", "lu", "il"], html:`Das gleiche Kennzeichen, drei Landschaften.`},
+    {layer:"both", t:"Gelb im Rest der Welt", en:"Yellow in the rest of the world", keys:["co", "la", "na", "om"]},
+    {layer:"both", t:"Hinten gelb: Welches Land?", en:"Yellow at the back: which country?", keys:["gb", "lk", "ke", "rw"]},
+    {layer:"both", t:"Weiß, aber Linksverkehr", en:"White, but driving on the left", keys:["ie", "mt", "cy"], html:`Nur vier Länder in Europa haben Linksverkehr. Das Vereinigte Königreich ist das mit Gelb.`},
+    {layer:"both", t:"Zwei Streifen: Lies ein Wort", en:"Two strips: read one word", keys:["fr", "it", "al"]},
+    {layer:"both", t:"Weiß ohne blauen Streifen", en:"White without a blue strip", keys:["ch", "ru", "is", "kg"]},
+    {layer:"both", t:"Lieferwagen und Taxis", en:"Vans and taxis", keys:["dk", "hu", "ec", "cl"]},
+    {layer:"both", t:"Blauer Balken: Portugiesisch oder Spanisch?", en:"Blue bar: Portuguese or Spanish?", keys:["br", "aruy"]},
+    {layer:"both", t:"Rot und Schwarz", en:"Red and black", keys:["np", "bt", "tn", "li"]},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit „Kennzeichen“ an, zuerst mit der Gruppe „Gelb und Orange“.", "Mach dann „Zwei Hinweise“. So läuft es auch im Spiel.", "Such im Spiel zuerst ein geparktes Auto. Daran siehst du oft beide Enden."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D[C.layers[0].id].items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/round.js?v=e18888"></script><script src="learn/picker.js?v=67fbba"></script><script src="../learn/sync.js?v=2"></script><script src="learn/history.js?v=8b2638"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=5d0b87"></script><script src="../learn/places/world-plates.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=c686a9"></script>
+</body></html>

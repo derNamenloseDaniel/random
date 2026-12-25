@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "License plates of the world: 33 plates by color, strips and shape, with Teach me"], ["new", "31 pairs of a plate and a second clue, such as yellow and tropical for Colombia"], ["changed", "Road lines and license plates are now together in one category"]]},
     {v:"1.29", at:"2026-12-25T23:07+01:00", list:[["new", "Writing on signs: 16 scripts, special letters of 32 languages and 40 words for street, with Teach me"], ["new", "A country shows its script, its letters and its word for street together"]]},
     {v:"1.28", at:"2026-12-25T22:57+01:00", list:[["new", "Road lines of the world: white or yellow in 102 countries, 22 special lines, with Teach me"], ["new", "It asks only countries in Street View, all others are an option"]]},
     {v:"1.27", at:"2026-12-25T22:40+01:00", list:[["fixed", "Teach me: up to 30 areas are asked in one go"]]},

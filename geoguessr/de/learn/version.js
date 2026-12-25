@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.30", at:"2026-12-25T23:15+01:00", list:[["new", "Kennzeichen der Welt: 33 Kennzeichen nach Farbe, Streifen und Form, mit Lernmodus"], ["new", "31 Paare aus Kennzeichen und zweitem Hinweis, etwa gelb und tropisch für Kolumbien"], ["changed", "Straßenlinien und Kennzeichen stehen jetzt zusammen in einer Kategorie"]]},
     {v:"1.29", at:"2026-12-25T23:07+01:00", list:[["new", "Schrift auf Schildern: 16 Schriften, besondere Buchstaben von 32 Sprachen und 40 Wörter für Straße, mit Lernmodus"], ["new", "Ein Land zeigt Schrift, Buchstaben und das Wort für Straße zusammen"]]},
     {v:"1.28", at:"2026-12-25T22:57+01:00", list:[["new", "Straßenlinien der Welt: weiß oder gelb in 102 Ländern, 22 besondere Linien, mit Lernmodus"], ["new", "Es fragt nur Länder aus Street View ab, alle anderen sind eine Option"]]},
     {v:"1.27", at:"2026-12-25T22:40+01:00", list:[["fixed", "Lernmodus: Bis zu 30 Gebiete werden auf einmal abgefragt"]]},

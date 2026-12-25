@@ -5,7 +5,7 @@
    value    values in the data that follow a rule
    same     strings of the scripts that look like a text but are none */
 const NOUNS = { // noun: gender, plural
-  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
+  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Kennzeichen:"n Kennzeichen", Paar:"n Paare", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
   Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte",
   Schild:"n Schilder", Abspannseil:"n Abspannseile", Mastspitze:"f Mastspitzen", Mast:"m Masten", Flagge:"f Flaggen", Kontinent:"m Kontinente", Teil:"m Teile", Ort:"m Orte", "Größte Stadt":"f größten Städte", Hauptort:"m Hauptorte", Form:"f Formen", Farbe:"f Farben", Sprache:"f Sprachen"
 };
@@ -21,7 +21,7 @@ const NAMES = {
   "Central America":"Mittelamerika", "Congo basin":"Kongobecken", "Baltic states":["baltischen Staaten", "Baltikum"], "East Jerusalem":"Ostjerusalem", Karachi:"Karatschi", "Dar es Salaam":"Daressalam", Benelux:"Benelux-Staaten",
   Mediterranean:["Mittelmeer", "Mittelmeers"], "Mediterranean coast":"Mittelmeerküste", Pyrenees:"Pyrenäen", "Lake Titicaca":["Titicacasee", "Titicacasees"], Brazil:"Brasilien", Colombia:"Kolumbien", Bolivia:"Bolivien", Castillas:"Kastilien",
   Urals:"Ural", Volga:"Wolga", Caucasus:"Kaukasus", Arctic:["Arktis", "arktischen"], "Arctic Ocean":["Arktischen Ozean", "Arktischer Ozean"], Mongolia:"Mongolei", Siberia:["Sibirien", "Sibiriens"], "Lake Baikal":["Baikalsee", "Baikalsees"], Izhevsk:"Ischewsk", Yakutia:["Jakutien", "Jakutiens"], Chukotka:"Tschukotka", Kamchatka:"Kamtschatka", Sakhalin:"Sachalin", Khabarovsk:"Chabarowsk", Vladivostok:"Wladiwostok", Kazan:"Kasan", Rostov:"Rostow", Sochi:"Sotschi", Stavropol:"Stawropol", Buryatia:"Burjatien", Tuva:"Tuwa", Nenets:["Nenzen"],
-  Finland:["Finnland", "Finnlands"], Sweden:["Schweden", "Schwedens"], Russia:["Russland", "Russlands"], "Russian border":"russischen Grenze", "North Cape":["Nordkap", "Nordkaps"], "Atlantic Road":"Atlantikstraße", Canarias:["Canarias", "Kanaren"]
+  "United Kingdom":["Vereinigtes Königreich", "Vereinigte Königreich", "Vereinigten Königreich"], Finland:["Finnland", "Finnlands"], Sweden:["Schweden", "Schwedens"], Russia:["Russland", "Russlands"], "Russian border":"russischen Grenze", "North Cape":["Nordkap", "Nordkaps"], "Atlantic Road":"Atlantikstraße", Canarias:["Canarias", "Kanaren"]
 };
 const words = `
 const _de = (() => {
