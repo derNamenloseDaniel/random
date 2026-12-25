@@ -17,7 +17,8 @@ if (GEO) {
   for (const [n, d] of B.roads) ROAD[n] = d;
   const ALIAS = Object.assign(Object.fromEntries(Object.entries(C.short || {}).map(([a, b]) => [b, a])), C.alias), real = n => ALIAS[n] || n;
   const names = [...new Set([...Object.keys(CITY), ...Object.keys(AREA), ...Object.keys(RIVER), ...Object.keys(ALIAS)])].sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  const RX = new RegExp(`<[^>]*>|\\[([^\\]]+)\\]|\\b(?:${HWY}) ?(\\d+\\w?)\\b|(?<![\\d.,+]|\\d )(\\d{2,4})(?: to (\\d{3}))?(?![\\d%]|,\\d| \\d)|(?<![\\p{L}\\p{N}])(${names})( province| river)?(?![\\p{L}\\p{N}])`, "gu");
+  const rx = s => { try { return new RegExp(s, "gu"); } catch { return /(?!)/g; } }; // Safari before 16.4 cannot read it: plain text there
+  const RX = rx(`<[^>]*>|\\[([^\\]]+)\\]|\\b(?:${HWY}) ?(\\d+\\w?)\\b|(?<![\\d.,+]|\\d )(\\d{2,4})(?: to (\\d{3}))?(?![\\d%]|,\\d| \\d)|(?<![\\p{L}\\p{N}])(${names})( province| river)?(?![\\p{L}\\p{N}])`);
   const isCode = c => !!(D.r2[c] || D.r3[c] || D.r4?.[c.slice(0, 3)]?.some(r => r[0] === c));
   const codePath = c => (D.r2[c] || D.r3[c])?.d || D.r4[c.slice(0, 3)].find(r => r[0] === c)[1];
 

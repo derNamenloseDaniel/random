@@ -7,10 +7,11 @@
 <title>Lernkarte: Vorwahlen in Argentinien</title>
 <meta name="description" content="Lern Argentiniens Vorwahlen auf einer Karte: Gebiete mit 2 und 3 Ziffern, wo die Grenzen verlaufen, eine Straßenkarte ohne Grenzen und ein Klick-Quiz auf Zeit für GeoGuessr.">
 <link rel="alternate" hreflang="en" href="../learnable-phone-codes-argentina.html">
-<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=1"></script>
+<script src="../learn/lang.js?v=2"></script><script src="../learn/tips.js?v=2"></script><script src="learn/version.js?v=8572c6"></script>
+<script src="learn/city-tips.js?v=4959d8" data-cities="phone-codes-argentina.js?v=232053"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=5"><link rel="stylesheet" href="../learn/map-quiz.css?v=46">
-<link rel="stylesheet" href="../learn/picker.css?v=18"><link rel="stylesheet" href="../learn/history.css?v=1">
+<link rel="stylesheet" href="../learn/theme.css?v=6"><link rel="stylesheet" href="../learn/map-quiz.css?v=47">
+<link rel="stylesheet" href="../learn/picker.css?v=19"><link rel="stylesheet" href="../learn/history.css?v=1">
 </head>
 <body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
@@ -33,7 +34,7 @@ window.LEARN = {
   families:{ // ways = how the 3rd digit is laid out, only where there is a pattern; all, part = provinces it covers (nearly) whole or in part
     11:{h:2,s:78,n:"Buenos Aires"},
     22:{h:214,s:72,n:"Küste von Buenos Aires",part:"Buenos Aires",ways:[["220 221 222", "Nebeneinander, direkt südlich von Buenos Aires.", "220 300,306; 221 322,311; 222 332,326"], ["223 224 225 226", "Eine Schleife: von Mar del Plata ins Landesinnere und hinauf, an der Küste zurück, hinunter nach Necochea.", "223 328,379; 224 ~315,373 ~306,357 312,336; 225 ~328,331 342,353; 226 ~338,364 ~322,370 305,391"], ["227", "Vier Flecken um Lobos, der kleinste neben Buenos Aires: Carlos Spegazzini."], ["228 229", "Im Landesinneren, ab Olavarría. 229 gabelt sich: nach Norden und nach Miramar.", "228 275,361; 229 284,377 296,352 ^~302,380 ^318,393"]]},
-    23:{h:62,s:58,n:"Westlich von Buenos Aires, La Pampa",part:"Buenos Aires, La Pampa",ways:[["232 237", "Neben der Hauptstadt: Luján, dann Moreno. Pilar daneben ist 230.", "232 292,298; 237 303.5,300.3"], ["234 235 236", "Von Bragado hinauf und herum nach Junín. 235 liegt auf beiden Seiten davon.", "234 276,314; 235 272,302; 236 261,300"], ["231 239", "9 de Julio und Bolívar, dann nach Westen bis Pehuajó und Trenque Lauquen.", "231 256,343; 239 230,336"], ["230 233", "General Pico, dann nach Westen durch [La Pampa].", "230 204,325; 233 ~186,340 146,354"]]},
+    23:{h:62,s:58,n:"Westlich von Buenos Aires, La Pampa",part:"Buenos Aires, La Pampa",ways:[["230 232 237", "Neben der Hauptstadt: Pilar, Luján, Moreno. Der Ausreißer: 230 hat noch eine große Insel weit im Westen, rund um General Pico.", "230 301.5,296.8; 232 292.8,298.5; 237 303.5,300.3"], ["234 235 236", "Von Bragado hinauf und herum nach Junín. 235 liegt auf beiden Seiten davon.", "234 276,314; 235 272,302; 236 261,300"], ["231 239 233", "Nach Westen: Bolívar, Trenque Lauquen, América. 233 geht im Westen von [La Pampa] weiter.", "231 255,344; 239 230,336; 233 218.2,326.3"]]},
     24:{h:322,s:62,n:"Pergamino und Tandil",part:"Buenos Aires, Santa Fe",ways:[["247", "Pergamino und die Orte drumherum, im Norden."], ["249", "Tandil, weiter südlich."]]},
     26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",all:"Mendoza, San Juan, San Luis",ways:[["260 261 262 263 264", "Eine Schnecke in [Mendoza], dann hinauf nach [San Juan].", "260 94,321; 261 104,253; 262 93,283 128,316 135,275; 263 117,264; 264 107,215"], ["265 266", "[San Luis]: 265 ist ein gespiegeltes C um 266.", "265 ~133,247 ~157,244 ~175,261 ~172,284 159,313; 266 149,284"]]},
     28:{h:28,s:82,n:"Nördliches Chubut",part:"Chubut"},
@@ -106,7 +107,7 @@ window.LEARN = {
     227:[["1", "Monte"], ["2", "Navarro"], ["3", "Carmen de Areco, am weitesten nördlich"], ["4", "Carlos Spegazzini, neben Buenos Aires"]],
     228:[["1 3 4", "Der Norden: Azul, Olavarría"], ["5 6", "Der Süden: Laprida, General Lamadrid"]],
     229:[["1", "Miramar, an der Küste"], ["2", "Benito Juárez, der Südwesten"], ["6 7", "Der Norden: Ayacucho, Rauch"]],
-    230:[["2", "General Pico, weit draußen in [La Pampa]"], ["", "Jede andere Ziffer: Pilar, neben der Hauptstadt"]],
+    230:[["2", "Der Ausreißer: die große Insel rund um General Pico, in [La Pampa]"], ["", "Jede andere Ziffer: Pilar, neben der Hauptstadt"]],
     231:[["4 6", "Der Süden: Bolívar, Daireaux"], ["7", "Der Norden: 9 de Julio"]],
     233:[["8", "Victorica, der Westen"], ["1 3 4 5 6", "Die Mitte: Realicó, Eduardo Castex"], ["7", "América, das Stück im Osten"]],
     234:[["2 6", "Der Norden: Bragado, Chivilcoy"], ["3 4 5", "Der Süden: Saladillo, 25 de Mayo"]],
@@ -151,7 +152,7 @@ window.LEARN = {
   // 3-digit panel: one short hint about this code only. `k` in families explains the whole family
   hints:{
     220:"Direkt neben der Hauptstadt Buenos Aires.", 221:"Die erste die Küste hinunter.", 222:"Die Küste hinunter: nach 221.", 223:"Aus der Reihe: an der Küste zwischen 225 und 226.", 224:"Die Küste hinunter: nach 222.", 225:"Die Küste hinunter: nach 224.", 226:"Die letzte die Küste hinunter.", 227:"Kleine Flecken im Landesinneren, einer direkt neben Buenos Aires.", 228:"Meist im Landesinneren.", 229:"Meist im Landesinneren, erreicht aber bei Miramar die Küste.",
-    230:"General Pico und ein kleiner Fleck bei Pilar neben Buenos Aires.", 231:"Von 9 de Julio hinunter nach Bolívar.", 232:"Luján und das Land westlich der Vororte.", 233:"Der Norden von [La Pampa], rund um General Pico.", 234:"Von Chivilcoy hinunter nach Saladillo.", 235:"Auf beiden Seiten von Junín: Chacabuco und Lincoln.", 236:"Die Stadt Junín.", 237:"Moreno, ein Vorort von Buenos Aires.", 239:"Pehuajó und Trenque Lauquen, an der RN 5 nach Westen.",
+    230:"Pilar, neben Buenos Aires. Der Ausreißer: eine große Insel rund um General Pico.", 231:"Von 9 de Julio hinunter nach Bolívar.", 232:"Luján und das Land westlich der Vororte.", 233:"Der Norden von [La Pampa], auf beiden Seiten von General Pico.", 234:"Von Chivilcoy hinunter nach Saladillo.", 235:"Auf beiden Seiten von Junín: Chacabuco und Lincoln.", 236:"Die Stadt Junín.", 237:"Moreno, ein Vorort von Buenos Aires.", 239:"Pehuajó und Trenque Lauquen, an der RN 5 nach Westen.",
     247:"Pergamino und die Orte drumherum.", 249:"Die Stadt Tandil.",
     260:"260 bis 263 sind alle [Mendoza].", 261:"260 bis 263 sind alle [Mendoza].", 262:"260 bis 263 sind alle [Mendoza].", 263:"260 bis 263 sind alle [Mendoza].", 264:"Die einzige Vorwahl von [San Juan].", 265:"265 und 266 sind [San Luis].", 266:"265 und 266 sind [San Luis].",
     290:"Drei Stücke an den Rändern des Südens: Río Mayo, Río Turbio und Ushuaia.", 291:"Die Stadt Bahía Blanca.", 292:"Rund um Bahía Blanca, von Coronel Suárez bis hinunter nach Viedma.", 293:"Von Río Colorado bis San Antonio Oeste, mit kleinen Flecken bei Bahía Blanca.", 294:"Entlang der Anden und ein kleines Stück bei Choele Choel.", 295:"Santa Rosa und der Südosten von [La Pampa].", 296:"Der größte Teil von [Santa Cruz] und Río Grande auf der Insel.", 297:"Um Comodoro Rivadavia und ein kleines Stück in den Anden.", 298:"General Roca, neben Neuquén. Ein zweites Stück liegt bei Tres Arroyos.", 299:"Die Stadt Neuquén und das Land drumherum.",
@@ -179,9 +180,9 @@ window.LEARN = {
   about:`Die Vorwahlen stammen von der Behörde <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 Vorwahlen). Eine offizielle Karte der Grenzen gibt es nicht. Sie sind aus rund 4.000 Orten mit bekannter Vorwahl geschätzt, nahe an einer Linie kann die echte Vorwahl also abweichen. Provinzgrenzen und Koordinaten: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/picker.js?v=5f456f"></script><script src="learn/history.js?v=10a6ef"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/picker.js?v=bce9dd"></script><script src="learn/history.js?v=10a6ef"></script>
 <script>_de.names()</script><script src="learn/map-quiz.js?v=87ace8"></script>
-<script src="../learn/places/argentina-phone.js?v=1"></script><script src="learn/refs.js?v=fbb022"></script>
+<script src="../learn/places/argentina-phone.js?v=1"></script><script src="learn/refs.js?v=bf6049"></script>
 <script src="learn/lesson.js?v=65733f"></script>
 </body>
 </html>

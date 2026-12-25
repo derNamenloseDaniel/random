@@ -1,0 +1,35 @@
+/* made by learn/tools/translate.js from learn/version.js and learn/tools/de/, do not edit */
+/* Version and patch notes: a small icon in a corner of every page. Pointing at it: version, date and what changed in the last 24 hours. A click opens patch-notes.html in a new tab.
+   Every publish that people can see gets an entry at the top: {v, at, list:[[kind, text], ...]}, kind: new, better or fixed. Short texts, the most important one first. German: tools/de/ui.txt */
+"use strict";
+(() => {
+  const NOTES = [
+    {v:"1.10", at:"2026-12-25T06:00+01:00", list:[["new", "Zeig auf einen Ort: Einwohner, Vorwahl, wofür er bekannt ist"], ["new", "Versionshinweise, genau hier"], ["better", "Schonender für Tablets: Auf den Karten bewegt sich nichts mehr endlos"], ["better", "Argentinien: 23 in drei Gruppen statt vier"], ["fixed", "Argentinien: die Hinweise zu 230 und 233"]]},
+    {v:"1.9", at:"2026-12-25T03:55+01:00", list:[["new", "Argentinien: 4-stellige Vorwahlen im geöffneten Gebiet"], ["new", "Argentinien: Schalter für eine einfache Ansicht"], ["better", "Das Ergebnis eines Quiz hat einen eigenen Bildschirm"], ["better", "Tooltips verdecken weder Text noch Knöpfe"], ["better", "Vorwahlen und Orte unter Fotos zeigen sich auf der Karte"], ["better", "Südafrika: neue Ortsnamen, die älteren zum Nachschlagen"], ["fixed", "Richtige Antworten bleiben auch auf Deutsch grün"], ["fixed", "Südafrika: Mpumalanga stand an der falschen Stelle"]]},
+    {v:"1.8", at:"2026-12-25T02:52+01:00", list:[["new", "Die Startseite ist eine Weltkarte"], ["new", "Deutsch, mit einer Flagge zum Umschalten"], ["new", "Welt-Quiz: Länder, Flaggen und Hauptstädte"], ["new", "Indonesien: Provinzen und alle Kabupaten"], ["new", "Regionale Hinweise für Indonesien und Indien"], ["new", "USA: Bundesstaaten nach Flagge, Umriss und Kürzel, und Hauptstädte"], ["new", "Philippinen: Regionen, Provinzen und Inseln"], ["new", "Profil mit Avataren und Erinnerungen"]]},
+    {v:"1.7", at:"2026-12-24T17:32+01:00", list:[["new", "Straßenkarten für Bundesstaaten, Provinzen und Landkreise"], ["new", "Vietnam: Provinzen und Vorwahlen von vor den Reformen"], ["new", "Die Suche findet Kategorien: Vorwahl Vietnam"], ["new", "Argentinien: was die 4. Ziffer verrät"], ["better", "Jeder Ort in einem Text zeigt sich auf der Karte"], ["better", "Der Zoom entscheidet, welche Orte erscheinen"]]},
+    {v:"1.6", at:"2026-12-24T02:44+01:00", list:[["fixed", "Argentinien: Gebiete mit anderen Verzeichnissen abgeglichen"], ["better", "Argentinien: 29 in kleinen Schritten"], ["better", "Jeder Quiz-Knopf zeigt seinen Fortschritt"], ["better", "Mehr Orte auf den Straßenkarten"], ["new", "Argentinien: 4-stellige Vorwahlen auf der Karte"]]},
+    {v:"1.5", at:"2026-12-23T23:05+01:00", list:[["new", "Verlauf, Erinnerungen und Ergebnisse zum Teilen"], ["new", "Die Straßenkarte bei jedem Schritt einer Lektion"], ["better", "Linien folgen den echten Gebieten"], ["better", "Eine Wertung für Quiz und Lektion"]]},
+    {v:"1.4", at:"2026-12-23T19:50+01:00", list:[["new", "Quiz der Reihe nach, entlang einer Linie"], ["new", "Lektionen in Kapiteln"], ["better", "Quiz neben der Karte auswählen"], ["better", "Echte Fotos von Schildern und Masten"]]},
+    {v:"1.3", at:"2026-12-23T16:09+01:00", list:[["new", "Masten in Japan, Indonesien und Indien"], ["new", "Sprachen in Indien"], ["new", "Lektionen auf 14 weiteren Karten"], ["new", "USA: Highways nach der Form des Schilds filtern"], ["better", "Die Frage verdeckt nie die Karte"]]},
+    {v:"1.2", at:"2026-12-22T23:49+01:00", list:[["new", "Bundesstaaten, Highways und Vorwahlen von zehn Ländern"], ["new", "Highway-Schilder der USA und Kanadas"], ["better", "Jede Vorwahl hat einen eigenen Hinweis"]]},
+    {v:"1.1", at:"2026-12-22T18:43+01:00", list:[["new", "Vorwahlen von Argentinien und Vietnam"], ["new", "Lektionen, die eine Karte Schritt für Schritt beibringen"], ["new", "Übersicht aller Karten"], ["new", "Straßenkarte zum Umschalten"]]},
+    {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: Karte der Provinzen mit Suche"]]}
+  ];
+  const KINDS = [["new", "M8 2v12M2 8h12", "Neu"], ["better", "M8 14V3M3 8l5-5 5 5", "Besser"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Behoben"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
+  const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
+  const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;
+  const rows = list => `<ul class="nlist">${list.map(([k, t]) => `<li>${icon(k)}${t}</li>`).join("")}</ul>`;
+  function short() { // the bubble: only the last 24 hours, the first ones of every version
+    const now = Date.now(), vs = NOTES.filter(n => now - new Date(n.at) < 864e5), list = vs.flatMap(n => n.list), top = []; for (let i = 0; top.length < Math.min(5, list.length); i++) for (const n of vs) if (n.list[i] && top.length < 5) top.push(n.list[i]);
+    return `<b>Version ${NOTES[0].v}</b><span class="nday">Letztes Update: ${day(NOTES[0].at)}</span>${list.length ? `<span class="nday">Die letzten 24 Stunden:</span>${bars(list)}${rows(top)}${list.length > top.length ? `<span class="nday">und ${list.length - top.length} weitere, zum Lesen klicken</span>` : ""}` : `<span class="nday">Nichts Neues in den letzten 24 Stunden</span>`}`;
+  }
+  function start() {
+    const page = document.querySelector("#patches"); if (page) { page.innerHTML = NOTES.map((n, i) => `<section><h2>${`Version ${n.v}`}${i ? "" : ` <em>aktuell</em>`}</h2><time datetime="${n.at}">${day(n.at)}</time>${bars(n.list)}${rows(n.list)}</section>`).join(""); return; }
+    const at = document.querySelector("#stage") || document.body, a = document.createElement("a"); a.id = "ver"; a.href = all; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", `Version ${NOTES[0].v}, Versionshinweise`); if (at === document.body) a.className = "left";
+    a.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 11.800 8.200 17.500 10l-5.700 1.800L10 17.500 8.200 11.800 2.500 10l5.700-1.800z"/></svg>`; at.append(a);
+    let wait = 0; const show = () => { clearTimeout(wait); wait = setTimeout(() => LEARN_TIP.show(a.getBoundingClientRect(), short(), "notes"), 150); }, hide = () => { clearTimeout(wait); LEARN_TIP.hide(); };
+    a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); }); a.addEventListener("pointerleave", hide); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) show(); }); a.addEventListener("blur", hide);
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start); // the pages build themselves first
+})();

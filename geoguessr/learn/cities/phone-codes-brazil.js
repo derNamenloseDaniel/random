@@ -1,0 +1,3313 @@
+window.LEARN_CITIES = `Duque de Caxias|615.8|576.4|870000|21
+São Bernardo do Campo|550.7|596.2|840000|11
+Serra|675.8|519.3|520000|27
+Jardim Presidente Dutra|553.5|590.4|460000|11
+Jundiaí|544.3|585.1|440000|11
+Barra da Tijuca|614.7|581|420000|21
+Santos|555.3|602|420000|13
+Caruaru|762.5|274.4|400000|81
+Carapicuíba|545.3|592.4|390000|11
+Betim|598|515.9|380000|31
+Ribeirão das Neves|600.3|511.6|350000|31
+Mogi das Cruzes|558.2|592.4|450000|11
+Taubaté|570.9|581.6|320000|12
+Camaçari|715.5|364.2|320000|71
+Anápolis|502.9|439.2|320000|62
+Petrópolis|618.4|570.3|300000|24
+Itajaí|508.8|667.3|300000|47
+Limeira|534|571.6|290000|19
+Ceilândia|519.4|428.4|290000|61
+São Gonçalo|620.9|577.3|900000|21
+Sumaré|536.7|577.2|280000|19
+São Carlos|524.2|559.8|270000|16
+Gravataí|462.1|736.3|260000|51
+Macaé|646.3|567.7|260000|22
+Dourados|385.9|564.2|260000|67
+São José de Ribamar|600.8|159.3|260000|98
+Indaiatuba|537.8|583|260000|19
+Novo Hamburgo|459.4|730.2|250000|51
+Maracanaú|709.5|185.8|250000|85
+Magé|621.2|573.5|240000|21
+Arapiraca|748.8|304.2|240000|82
+Itaboraí|624.8|575.5|240000|21
+Sete Lagoas|597.1|505.2|240000|31
+Cabo Frio|641.5|578.6|240000|22
+Marília|483.1|564|240000|14
+Ipatinga|631.3|505.2|240000|31
+Criciúma|494.6|707.3|230000|48
+Sinop|371.9|347.2|220000|66
+Luziânia|523|437.7|220000|61
+Valparaíso de Goiás|522.4|433.8|220000|61
+Cabo de Santo Agostinho|781.4|274.5|220000|81
+Sobral|675|181.9|220000|88
+Passo Fundo|433.9|697.8|220000|54
+Maricá|625.6|579.3|210000|21
+Araçatuba|473.3|542.4|210000|18
+Lauro de Freitas|715.5|368.3|200000|71
+Rio Claro|530.8|568.3|200000|19
+São José|498.7|696.7|200000|48
+Jaraguá do Sul|500.7|657.8|200000|47
+Rio Grande|440|785.1|200000|53
+Castanhal|523.5|134|190000|91
+Nova Friburgo|631.4|565.5|190000|22
+Guarapuava|452.7|633.5|190000|42
+Planaltina|529|424.5|190000|61
+Ilhéus|701.4|407.5|190000|73
+Linhares|680.6|503.6|180000|27
+Araguaína|517.9|252.4|180000|63
+Porto Seguro|700.7|441.8|180000|73||the place where the Portuguese first landed~der Ort, an dem die Portugiesen zuerst landeten
+Angra dos Reis|595.6|581.2|180000|24
+Bragança Paulista|551.1|580|180000|11
+Teresópolis|622.4|568.4|180000|21
+Itu|536|586.8|180000|11
+Senador Canedo|500.1|447.2|180000|62
+Lages|475.5|687.7|170000|49
+Barreiras|582.2|353.1|170000|77
+Parnaíba|646.5|166.3|170000|86
+Araraquara|518.5|555|250000|16
+Rio das Ostras|643.1|570.8|170000|22
+Francisco Morato|547.1|587.2|160000|11
+Itapetininga|520.9|593.9|160000|15
+Caxias|614.9|205.5|160000|99
+Itapecerica da Serra|545|596.7|160000|11
+Araucária|493.8|637.9|160000|41
+Pouso Alegre|563.3|564.4|160000|35
+Alagoinhas|713.6|352.7|160000|75
+Toledo|407.1|618.5|160000|45
+Mogi Guaçu|543.1|567.3|160000|19
+Patos de Minas|551.6|486.4|160000|34
+Atibaia|551|583.6|160000|11
+Abaetetuba|504.3|142.5|160000|91
+Brusque|503.7|671.5|160000|47
+Garanhuns|752|286.5|150000|87
+Paranaguá|511.5|636.2|150000|41
+Queimados|610.9|574.9|150000|21
+Teixeira de Freitas|687.2|464.5|140000|73
+Botucatu|513.1|578.6|140000|14
+Campo Largo|491.4|635|140000|41
+Três Lagoas|447.9|533.3|140000|67
+Teófilo Otoni|651.9|471.2|140000|33
+Trindade|492.2|445.9|140000|62
+Ji Paraná|243|327.2|140000|69
+Itapipoca|690.4|178.1|140000|88
+Conselheiro Lafaiete|606.3|530.6|140000|31
+Altamira|437.9|172.3|140000|93
+Vespasiano|603.5|510|140000|31
+Santa Cruz do Sul|433.5|731.1|140000|51
+Araruama|635.1|578.3|140000|22
+Resende|593.1|569.5|140000|24
+Varginha|573.4|549.7|140000|35
+Guarapari|672|530.9|140000|27
+Araras|534.3|567.1|140000|19
+Itaituba|362.3|193.8|140000|93
+Apucarana|452.8|593|140000|43
+São Mateus|684.8|489.4|130000|27
+Cametá|492.1|153.1|130000|91
+Vitória de Santo Antão|776.2|271.1|130000|81
+Jaú|510.8|565.8|130000|14
+Bragança|546.7|129.2|130000|91
+São Félix do Xingu|442.1|241.4|130000|94
+Colatina|669.4|506.8|130000|27
+Tatuí|524.9|588.8|130000|15
+Bento Gonçalves|451.6|718.6|130000|54
+Jequié|680.3|388.1|130000|73
+Barretos|510.6|528.4|130000|17
+Sertãozinho|522.2|540.8|130000|16
+Barbacena|606.5|542.7|120000|32
+Sorriso|367.8|361.1|120000|66
+Itaguaí|606.5|577.8|120000|21
+Caraguatatuba|573.7|594.5|120000|12
+Umuarama|415.5|597.7|120000|44
+Igarassu|783.9|265.3|120000|81
+Itatiba|545.2|581.2|120000|11
+Bagé|399.9|768.6|120000|53
+Eunápolis|690.4|440.3|120000|73
+Uruguaiana|340.2|732|120000|55
+Marituba|515.2|135.3|120000|91
+Paulo Afonso|717.7|297.1|120000|75
+Catanduva|502.5|540.8|120000|17
+Araxá|543.2|507.9|120000|34
+Piraquara|500.6|634.6|120000|41
+Itabira|617.5|508.4|120000|31
+Guaratinguetá|578.1|577.1|120000|12
+Araguari|518.3|487.9|120000|34
+Passos|549.8|531.9|120000|35
+Tubarão|501.9|702.5|120000|48
+Breves|472.4|141.8|120000|91
+Formosa|535.3|422.8|120000|61
+Tucuruí|488.4|183.5|120000|94
+Nova Serrana|582.3|513.9|120000|37
+Tangará da Serra|332.3|403.8|120000|65
+Catalão|523.1|477.7|110000|64
+Codó|604.3|197.4|110000|99
+Itacoatiara|313.1|171.1|110000|92
+Itumbiara|497.7|483.1|110000|64
+Itanhaém|546.2|606.9|110000|13
+Manacapuru|269.6|174.2|110000|92
+Lavras|582|543.2|110000|35
+Açailândia|531.9|207.2|110000|99
+Santo Antônio de Jesus|696.8|369.8|110000|75
+Vilhena|279.1|365.1|110000|69
+Muriaé|634.7|540.7|110000|32
+Luis Eduardo Magalhães|566.3|351.8|110000|77
+Bacabal|586.4|192.9|110000|99
+Ubá|623.1|540.5|110000|32
+Itaperuna|644.2|542.3|110000|22
+Ituiutaba|492.8|494.8|110000|34
+Balsas|561.3|259.2|110000|99
+Jataí|447.6|471.7|110000|64
+Paragominas|534.9|168.1|110000|91
+Assis|473.8|573.7|100000|18
+Santa Cruz do Capibaribe|757.9|267.8|100000|81
+Campo Mourão|434.4|603.8|100000|44
+Ourinhos|484.6|580.6|100000|14
+Itabaiana|733.5|323.1|100000|79
+Parintins|347.3|160.7|100000|92
+Lagarto|729|327.8|100000|79
+Leme|534.2|563.4|100000|19
+São Cristóvão|737.9|329.8|100000|79
+Barra do Piraí|605.5|569.5|100000|24
+Votuporanga|482.5|525.6|100000|17
+Caçapava|567.9|583.2|100000|12
+Corumbá|328.9|495.5|99000|67
+Caldas Novas|509.4|468.9|99000|64
+São Sebastião|526.5|430.4|99000|61
+Ponta Porã|367.5|571|99000|67
+Iguatu|696|235.6|98000|88
+Valença|700.5|378|98000|75
+Itaúna|590.5|518.1|98000|37
+Rio Largo|764.9|298.6|97000|82
+Pará de Minas|589.8|513.6|97000|37
+Ariquemes|221.2|307.4|97000|69
+Erechim|436.5|683.6|96000|54
+Paranavaí|432.7|582.6|96000|44
+Aracruz|676.5|512.7|95000|27
+São João del Rei|596.8|540.8|94000|32
+Paracatu|544.5|457.9|94000|38
+Lajeado|442.8|725.3|94000|51
+Itajubá|572.9|568.6|93000|35
+Avaré|503.5|583.2|93000|14
+Patos|736.4|249|93000|83
+Gravatá|770.7|272.7|92000|81
+Lucas do Rio Verde|363.7|371.9|92000|65
+Serra Talhada|716|268.5|92000|87
+Manhuaçu|641.3|522|92000|33
+Ubatuba|580.6|590.5|92000|12
+São João da Boa Vista|546|558.7|92000|19
+Patrocínio|542.1|494.1|91000|34
+Caratinga|639.2|512.1|91000|33
+Araripina|672|260.1|91000|87
+Itapeva|504.5|602.5|90000|15
+Cáceres|328.4|433.9|90000|65
+Cruzeiro do Sul|28.4|261.2|89000|68
+Barra do Corda|577.1|218.4|88000|99
+Quixadá|701.7|207.7|88000|88
+Gurupi|500.6|344.4|88000|63
+Coari|219.2|189.9|86000|97
+Cacoal|253.1|338.5|86000|69
+Esmeraldas|595.7|511.5|86000|31
+Redenção|481.4|269.3|86000|94
+Goiana|781.9|259.8|85000|81
+Santa Inês|574.4|181.5|85000|98
+Unaí|543.9|439.8|85000|38
+Guanambi|626.4|395.6|85000|77
+Ijuí|403.7|700.7|85000|55
+Pato Branco|428.6|652.1|85000|46
+Belo Jardim|753.5|275.5|84000|81
+Cianorte|429.9|595.5|84000|44
+Pinheiro|580.3|158.6|84000|98
+João Monlevade|618.5|512.5|83000|31
+São Bento do Sul|494.4|652.6|83000|47
+Carpina|776.9|265.7|83000|81
+Moju|506.6|145.8|83000|91
+Sobradinho II|525.3|424.8|83000|61
+Jacobina|671.7|333.2|83000|74
+Cruzeiro|582.6|571.8|83000|12
+Arcoverde|740.9|277.1|82000|87
+Quixeramobim|696.1|212.3|82000|88
+Três Rios|617.8|561.9|82000|24
+Curvelo|593.4|490.2|81000|38
+Água Rasa|578.7|525.8|80000|37
+Serrinha|701.8|343.1|80000|75
+Chapadinha|614.8|183|80000|98
+Cachoeira do Sul|424.1|738.5|80000|51
+Três Corações|576.9|552.9|80000|35
+Telêmaco Borba|469.7|609.9|80000|42
+São Roque|539.3|592.6|79000|11
+Senhor do Bonfim|678.2|318.6|79000|74
+Caçador|461.7|664.3|79000|49
+Ceará-Mirim|773.5|221|79000|84
+Matão|514.7|550.8|79000|16
+Alfenas|563.1|547.1|79000|35
+Russas|722.5|207.1|79000|88
+Lins|487.1|552.5|79000|14
+Ouro Preto|611.9|525|78000|31||baroque churches on steep hills~Barockkirchen auf steilen Hügeln
+Jaboticabal|515.6|543.4|78000|16
+Santo Ângelo|396.7|698.7|78000|55
+Santa Rosa|392.4|689|78000|55
+Canindé|695.8|195.4|77000|85
+Pirassununga|533.5|559.3|77000|19
+Valença|608|564.7|77000|24
+Itapetinga|677|416.8|77000|77
+Tianguá|662.2|182.9|77000|88
+Viçosa|624.4|532.6|76000|31
+Bebedouro|512.4|536.8|76000|17
+Sant'Ana do Livramento|371.3|758.3|76000|55
+Esteio|458.4|734.4|76000|51
+Itapema|509.8|671.4|76000|47
+Santo Antônio do Descoberto|516.9|431.1|76000|61
+Rolândia|454.6|587.8|76000|43
+Concórdia|441.4|674.6|75000|49
+Crateús|668.6|211.9|75000|88
+Irecê|644.9|335.7|75000|74
+Eusébio|713|186|74000|85
+Oriximiná|364.7|143.5|74000|93
+Goianésia|499.6|418.2|74000|62
+Cosmópolis|538.1|573.4|73000|19
+Viana|672.1|524.9|73000|27
+Pacajus|712.8|191.7|73000|85
+Alegrete|366.2|732.6|73000|55
+Tailândia|502.9|167.1|72000|91
+Candeias|711|363.6|72000|71
+Cascavel|717.2|190.9|72000|85
+Casa Nova|662.5|292.4|72000|74
+Rio do Sul|489.1|674.1|72000|47
+Araranguá|492.1|713.2|72000|48
+Santa Isabel do Pará|518.8|134.1|72000|91
+Castro|481.8|620.2|72000|42
+São Sebastião do Paraíso|542.2|536.1|72000|35
+Fernandópolis|477.1|522.6|71000|17
+Tamoios|641.4|574.9|71000|22
+Janaúba|615.8|428.3|71000|38
+Capanema|538.4|132.1|70000|91
+Farroupilha|455|719.8|70000|54
+Brumado|648.7|395.2|70000|77
+Mineiros|431|465.2|70000|64
+Grajaú|559.2|224.7|70000|99
+Lençóis Paulista|506|572.3|69000|14
+Venâncio Aires|438.2|728.5|69000|51
+Itapecuru Mirim|594.8|176|69000|98
+Ouricuri|680.4|266.3|68000|87
+Peruíbe|542|609.9|68000|13
+Icó|704.8|236.4|68000|88
+Formiga|573.5|526.4|68000|37
+Amparo|546.7|574.5|68000|19
+Conceição do Coité|696.3|341|68000|75
+Mococa|541.9|547.9|68000|19
+Tomé-Açu|519|156.6|68000|91
+Breu Branco|491.9|188.2|67000|94
+Sousa|717.4|243.7|67000|83
+Tabatinga|83.2|192.9|67000|97
+Camaquã|445.8|757.4|66000|51
+Cataguases|628.1|546.2|66000|32
+Salgueiro|699.6|270.2|66000|87
+União dos Palmares|761.4|292.2|66000|82
+Ipixuna do Pará|532.1|159.3|66000|91
+Barreirinhas|625.5|163.3|66000|98
+Tupã|471.7|558|66000|14
+Bom Jesus da Lapa|613.6|375.7|66000|77
+Coroatá|599.5|190.8|66000|99
+Januária|594.7|421.6|65000|38
+Estância|733.2|335|65000|79
+Maués|327.6|175.9|65000|92
+Bezerros|766.1|273.4|65000|81
+Igarapé Miri|502.8|147.7|65000|91
+Bertioga|559.2|599.7|65000|13
+Itaberaba|675.9|360.7|65000|75
+Itamaraju|691.4|454.1|64000|73
+Montenegro|452.8|730.4|64000|51
+Vacaria|463.3|703.5|64000|54
+Surubim|766.9|265.3|64000|81
+Camocim|665.2|166.2|64000|88
+Piripiri|646.5|193.7|64000|86
+Capão da Canoa|481.8|731.8|64000|51
+Cajazeiras|710.9|246.3|63000|83
+Acaraú|679.6|165.9|63000|88
+Portel|465.6|146.9|63000|91
+Pesqueira|748.1|275.9|63000|87
+Dom Eliseu|531.9|193.9|62000|94
+Carazinho|426.3|698.3|62000|54
+Escada|777.5|275.9|62000|81
+Boituva|528.6|587.2|62000|15
+Floriano|621.5|243.8|62000|89
+São Miguel dos Campos|760.1|304.7|62000|82
+Morada Nova|714.5|210.4|62000|88
+Penápolis|480.4|546.9|62000|18
+Euclides da Cunha|701.7|319.5|61000|75
+Viçosa do Ceará|660.2|179.5|61000|88
+Caicó|740|237.6|61000|84
+Barra do Garças|436.9|430.1|61000|66
+Ibitinga|505.4|554.2|61000|16
+Novo Repartimento|486.1|194.9|60000|94
+Cruz das Almas|700|363.7|60000|75
+Cristalina|529.7|448.4|60000|61
+Penedo|750.3|315.1|60000|82
+Santo Amaro|707.8|361.1|60000|75
+São Borja|361.9|706.9|60000|55
+Limoeiro do Norte|720|211.2|60000|88
+Jacundá|499.7|197.2|60000|94
+São Miguel do Guamá|532.3|140.7|60000|91
+Ipirá|687.3|353.2|59000|75
+Tutóia|636.5|163.4|59000|98
+Cachoeiras de Macacu|628.9|569.4|59000|21
+Irati|469|635.2|59000|42
+Rio Bonito|629.8|574.7|59000|21
+Tauá|676.1|228.4|59000|88
+Acará|518.1|147.4|59000|91
+Juruti|360.2|151.2|59000|93
+Cruz Alta|409.9|706.5|59000|55
+Jaguariúna|542.3|574.6|59000|19
+Viseu|559.2|132.1|59000|91
+Frutal|503.2|517.1|59000|34
+São Gabriel|395.6|745.4|58000|55
+Batatais|530.3|535.6|58000|16
+Monte Alegre|400.4|148.2|58000|93
+União da Vitória|460.3|652.1|58000|42
+Ponte Nova|623.8|525.4|58000|31
+Moreno|780.2|271.1|58000|81
+Mongaguá|549.6|604.9|58000|13
+Santa Luzia|568.8|187.5|58000|98
+Taquara|466.4|729.6|58000|51
+Guarabira|772.2|245.6|57000|83
+Manicoré|256|224.5|57000|97
+Taquaritinga|511.9|546.6|57000|16
+Coruripe|758.5|311.7|57000|82
+Andradas|550.6|560.9|57000|35
+Andradina|454.4|535.7|57000|18
+Vargem Grande|603.7|179.1|57000|98
+Alenquer|387.2|147|57000|93
+Três Pontas|571.7|545.8|57000|35
+Pirapora|583.2|460.5|57000|38
+Mafra|485.9|649.5|57000|47
+Limoeiro|773|266.2|57000|81
+Capitão Poço|540.8|143.1|57000|91
+Açu|743.8|219.9|56000|84
+São Francisco|584.7|431.3|56000|38
+Palmares|770.2|282.5|56000|81
+Rolim de Moura|245.9|345.9|56000|69
+Registro|525.1|613.5|56000|13
+Canguçu|428.5|770.1|56000|53
+Trairi|696.6|173.8|56000|85
+Humaitá|221.4|258.9|56000|97
+Naviraí|398.2|582.4|56000|67
+Piedade|533.4|596.5|56000|15
+Buriticupu|552.9|194.7|55000|98
+Videira|459|669.5|55000|49
+Olímpia|503.7|532.3|55000|17
+São José do Rio Pardo|544.2|550.7|55000|19
+Canoinhas|474.2|650.9|55000|47
+Granja|665.5|170.6|55000|88
+Jaguaquara|682.6|381.3|55000|73
+Boa Viagem|687.4|210.8|55000|88
+Acopiara|692.9|230.3|54000|88
+Bom Despacho|577|510.9|54000|37
+Campo Belo|576.5|535.7|54000|35
+Ribeira do Pombal|711.3|326.2|54000|75
+Lagoa da Prata|571.1|517|54000|37
+Barra|619.2|331.3|54000|74
+Marechal Cândido Rondon|400.9|615|53000|45
+Buíque|738.9|281.3|53000|87
+Extrema|555.6|577.9|53000|35
+Itabirito|606|521.9|53000|31
+Itupiranga|495.5|211|53000|94
+Porto Nacional|513.7|323.6|53000|63
+Santa Isabel|557.6|587.9|53000|11
+Itapagé|690.3|181.9|53000|85
+Congonhas|604.8|527.3|53000|31
+Delmiro Gouveia|722|296.8|53000|82
+Rondon do Pará|520.7|203.8|53000|94
+São Francisco do Sul|509.2|652.4|53000|47
+Tramandaí|479.3|737.3|53000|51
+Imbituba|508.6|697.3|53000|48
+Campos do Jordão|570.2|575.4|52000|12
+Paraíso do Tocantins|504.7|312.8|52000|63
+Óbidos|371.6|146.5|52000|93
+Santo Estêvão|697|358.7|52000|75
+Inhumas|492.1|439.9|52000|62
+Guaxupé|547.7|544.4|52000|35
+Caetité|632.5|392.4|52000|77
+São Gabriel da Cachoeira|140.3|110.5|52000|97
+Palmas|442.2|657.8|52000|46
+Xanxerê|433.9|666.6|52000|49
+Tijucas|509.3|674.8|52000|48
+Rurópolis|383.8|190.1|52000|93
+Viana|581.9|172.6|51000|98
+Morrinhos|500|468.6|51000|64
+Brejo da Madre de Deus|754.6|271.6|51000|81
+Sapé|777.3|250.5|51000|83
+Tobias Barreto|722|333.3|51000|79
+Vigia|519.2|125.3|51000|91
+Jaru|232.7|318.1|51000|69
+Nova Venécia|674|489.2|50000|27
+Macaúbas|628|370.8|50000|77
+Capivari|531.8|580.9|50000|19
+Brejo Santo|702.3|258.5|50000|88
+Coelho Neto|621.7|193.4|50000|98
+São Bento do Una|753.1|279.2|49000|81
+Prudentópolis|462.4|629.5|49000|42
+Iranduba|278.3|173.9|49000|92
+Santiago|384.7|719|49000|55
+São Gonçalo do Amarante|702.6|180.4|49000|85
+Jales|471.1|522.3|49000|17
+Tucano|706.2|328.7|49000|75
+Nova Andradina|415.1|564.4|49000|67
+Aquidauana|366.3|526.6|49000|67
+São Joaquim da Barra|524.9|528.9|49000|16
+Baião|488.6|164|48000|91
+Pacajá|469.2|185|48000|91
+Araci|702.7|336.3|48000|75
+Catu|714.4|357.2|48000|71
+Bocaiúva|605.7|455.5|48000|38
+Maracaju|378.6|551.1|48000|67
+Conceição do Araguaia|496.6|274|48000|94
+Barras|636.1|193.1|48000|86
+Cornélio Procópio|469.1|585|48000|43
+Monte Santo|695.3|318.1|48000|75
+Diamantina|609.9|479.4|48000|38
+Monte Carmelo|532|489.5|48000|34
+São Benedito|664.7|189.2|48000|88
+Altos|632.8|209.1|47000|86
+Santana do Ipanema|737.1|296.6|47000|82
+Osório|476.6|735|47000|51
+São Francisco de Itabapoana|662.8|544.4|47000|22
+Atalaia|761.5|299.1|47000|82
+São José de Mipibu|777.2|229.9|47000|84
+Mata de São João|716|360.8|47000|71
+Sidrolândia|382.8|536.4|47000|67
+Cabreúva|539.3|587.7|47000|11
+Campo Maior|638.6|204.8|47000|86
+Lábrea|186.1|253.8|47000|97
+Poções|674.7|401.9|47000|77
+Nova Mutum|360.4|387.5|47000|65
+João Pinheiro|558.5|468.8|47000|38
+São Mateus do Sul|474.3|644.2|47000|42
+Medianeira|400.1|631.3|47000|45
+Guajará Mirim|175.3|325.1|47000|69
+Sena Madureira|108.6|290.2|47000|68
+Santa Cruz do Rio Pardo|489.3|578.8|46000|14
+Capão Bonito|515|603|46000|15
+Bom Conselho|748.4|292.3|46000|87
+São Lourenço|580.9|561.9|46000|35
+Timbaúba|775.6|258.7|46000|81
+União|624.7|200|46000|86
+Casimiro de Abreu|637.9|569.8|46000|22
+Timbó|496.6|665.4|46000|47
+Dracena|451.3|548.2|46000|18
+Pontes e Lacerda|295.3|416.3|46000|65
+Campo Verde|378.6|423|46000|66
+Porangatu|499|379.5|46000|62
+São Bento|585.6|162.1|46000|98
+Mauriti|706.5|256.4|46000|88
+Canela|465.7|722.8|45000|54
+Barra Velha|508.3|661.1|45000|47
+Jaraguá|495.3|427.3|45000|62
+Mangaratiba|601.2|580.2|45000|21
+Presidente Dutra|592.2|214.1|45000|99
+Mamanguape|779.5|245.3|45000|83
+Xinguara|483.1|250.5|45000|94
+Lapa|487.7|641.9|45000|41
+Currais Novos|751.6|233.6|45000|84
+Dois Vizinhos|420.9|641.1|45000|46
+Marau|438|702.1|45000|54
+Pederneiras|506.5|567|45000|14
+Maragogipe|703.6|365.9|45000|75
+Salinópolis|534.9|120.6|45000|91
+Xique-Xique|627.4|325.9|45000|74
+Itararé|495.4|605.3|44000|15
+Lago da Pedra|579.4|199.5|44000|99
+Santo Antônio da Platina|480.5|587.5|44000|43
+São Miguel d'Oeste|411.6|663.2|44000|49
+Aracati|726.6|199.5|44000|88
+Seabra|646.6|358.5|44000|75
+Rio Grande da Serra|554|597.3|44000|11
+Panambi|412|698.5|44000|55
+Benjamin Constant|81.4|195.8|44000|97
+Serrana|530.1|542.4|44000|16
+Livramento de Nossa Senhora|645.1|383.6|44000|77
+Amontada|685.4|175.4|44000|88
+Águas Belas|739.5|291.2|44000|87
+Nova Viçosa|694.6|472|44000|73
+Santa Quitéria|678.9|194.9|44000|88
+Santo Antônio de Pádua|638.4|549.5|44000|22
+Paracambi|607.8|572.5|44000|21
+Arcos|571.2|522.5|44000|37
+Itaberaí|485.8|432.8|44000|62
+Uruará|407.3|182.6|44000|93
+São Lourenço do Sul|442.4|769.4|44000|53
+Pedra Branca|687.7|217.4|43000|88
+Tarauacá|66.7|271.9|43000|68
+Rosário|597|167|43000|98
+Santo Antônio da Patrulha|471.6|733.4|43000|51
+Laguna|506.4|702.8|43000|48
+Santa Maria da Boa Vista|685.5|285|43000|87
+Simão Dias|725.8|324.2|43000|79
+Barra de São Francisco|664.2|490.1|42000|27
+Santa Helena|576|152.8|42000|98
+Afogados da Ingazeira|729.2|263.7|42000|87
+Santos Dumont|610.9|547.7|42000|32
+Paranaíba|458.2|509.7|42000|67
+Mucuri|691|476|42000|73
+Itarema|683.7|166.6|42000|88
+Garça|488.9|563.9|42000|14
+Barreiros|778.3|285.2|42000|81
+Lajedo|755.6|282.1|42000|87
+Eldorado do Sul|449.7|739.6|42000|51
+Porto de Moz|437.2|143.1|42000|93
+Torres|487.5|722.3|42000|51
+Borba|290.2|196.1|42000|92
+Amarante do Maranhão|547.2|219.7|42000|99
+Santa Maria de Jetibá|667.1|517.1|42000|27
+Socorro|551.4|572.2|41000|19
+Colinas|597|228.9|41000|99
+Curuçá|525|122.7|41000|91
+São Fidélis|647.1|551.8|41000|22
+Paraguaçu Paulista|470.5|568.3|41000|18
+Juína|306.9|338.1|41000|66
+Ipu|667.8|194.7|41000|88
+Goianésia do Pará|500.1|185.1|41000|94
+Rio Real|723.3|339.4|41000|75
+Esperantina|637.3|186.3|41000|86
+São Gotardo|561|501.9|41000|34
+Muaná|497.7|138.7|41000|91
+Várzea Alegre|696.1|244.3|41000|88
+Machadinho d'Oeste|242.4|297.9|41000|69
+Sirinhaém|779.7|280.6|41000|81
+Uruaçu|499.2|401.8|41000|62
+Zé Doca|568.8|173.7|41000|98
+Ipiaú|687.2|393.8|41000|73
+Itabaianinha|726.2|335.1|41000|79
+Santa Rita do Sapucaí|567.9|564.8|41000|35
+Remanso|640.4|301.5|41000|74
+Oliveira|585.5|531.4|41000|37
+Jacarezinho|482.6|584.5|40000|43
+Almenara|668.1|436.2|40000|33
+Buritis|205.4|313.5|40000|69
+Inhambupe|714.9|345.5|40000|75
+Autazes|299.4|179.8|40000|92
+Salinas|636.2|435.9|40000|38
+Tucumã|458.8|243.4|40000|94
+Vargem Grande do Sul|544.1|555.8|40000|19
+São Paulo de Olivença|104.5|175.8|40000|97
+Curitibanos|470.3|675.7|40000|49
+Colniza|301.5|297.2|40000|66
+Boa Esperança|570.7|539.8|40000|35
+Espírito Santo do Pinhal|547|563.6|40000|19
+Santa Maria da Vitória|598|378.4|40000|77
+Capelinha|631.7|467.7|40000|33
+Custódia|729.1|270.5|40000|87
+Afuá|474.3|111.3|40000|91
+São Gonçalo dos Campos|703|358.8|40000|75
+Presidente Epitácio|439.7|554.3|40000|18
+Itápolis|505.7|550.7|39000|16
+José de Freitas|630.5|203.4|39000|86
+Amambai|377.5|583.3|39000|67
+Rosário do Sul|383.7|743.6|39000|55
+Guaíra|515.8|523.3|39000|17
+Bonito|767.4|278.2|39000|81
+Teotônio Vilela|754.9|307.4|39000|82
+Paracuru|701.4|176.4|39000|85
+São Raimundo Nonato|628|289.2|39000|89
+Brumadinho|598|519.6|39000|31
+Marataizes|665.5|538.8|39000|28
+São Mateus do Maranhão|592.5|189.1|39000|99
+Caeté|608.6|514|39000|31
+São João da Barra|661|551.6|39000|22
+São João Batista|505|675.5|39000|48
+Santa Helena de Goiás|470.1|470.3|38000|64
+Novo Horizonte|497.6|547.9|38000|17
+Iturama|478.1|510.8|38000|34
+São Pedro|523.7|571.2|38000|19
+Rio Brilhante|391.1|555.1|38000|67
+Sento Sé|644.3|304|38000|74
+Canaã dos Carajás|485|238.9|38000|94
+Entre Rios|720.3|348.7|38000|75
+Nova Olinda do Norte|300.1|186.1|38000|92
+Ulianópolis|532.1|183.1|38000|91
+Rolim de Moura do Guaporé|236.5|372.1|38000|69
+Pedro II|652.8|196.7|38000|86
+Mateus Leme|593.4|516.3|38000|31
+Santaluz|694.5|334.7|38000|75
+Pentecoste|696.6|184.1|38000|85
+Mombaça|689.4|223.2|38000|88
+Machado|563.6|552.4|38000|35
+Agudos|502.2|569.5|38000|14
+Tietê|527.7|583.3|38000|15
+Jaíba|608.5|418.7|38000|38
+Jeremoabo|715.1|310.7|38000|75
+Matozinhos|600.4|507.1|38000|31
+Esplanada|723.1|345.8|38000|75
+Ituverava|526.4|523.8|38000|16
+Turiaçu|574.6|141.4|37000|98
+Cansanção|692|322.7|37000|75
+Porteirinha|621.4|427.1|37000|38
+Posse|554.6|392.9|37000|62
+Nossa Senhora da Glória|733.6|313.6|37000|79
+Santa Cruz|761.5|233|37000|84
+São Manuel|510.6|575.2|37000|14
+Presidente Figueiredo|281.5|148.9|37000|92
+Bom Jesus do Itabapoana|648.4|540.8|37000|22
+São Caitano|759.1|275.3|37000|81
+Oeiras|639.4|249|37000|89
+Pedreiras|590.2|199.6|37000|99
+Santa Rita|595.5|171|37000|98
+Dom Pedrito|388.5|760.4|37000|53
+Campos Novos|457.5|678.4|37000|49
+Castelo|658.3|529.4|37000|28
+Pimenta Bueno|258.1|343.2|37000|69
+Missão Velha|699.1|253.5|37000|88
+Ipueiras|667.6|199.1|37000|88
+Araçuaí|640.6|450.1|37000|33
+Itambé|779.7|256.8|37000|81
+Brejo|627|181.9|37000|98
+José Bonifácio|488.2|539|37000|17
+Fraiburgo|463.6|669.9|37000|49
+Amargosa|689.9|371|37000|75
+Bodocó|683.2|264.2|36000|87
+Campo Novo do Parecis|324.2|384.3|36000|65
+Petrolândia|717.6|288.5|36000|87
+Girau do Ponciano|745.4|306.8|36000|82
+Apodi|726|221.6|36000|84
+Piumhi|562.8|526.5|36000|37
+Colinas do Tocantins|512.5|269.9|36000|63
+Vassouras|608.7|568.1|36000|24
+Igarapé-Açu|529.6|130.7|36000|91
+Itaqui|350.9|717.5|36000|55
+Eirunepé|84.5|241.7|36000|97
+Iporá|459.6|441.6|36000|64
+Adamantina|460.5|552.6|36000|18
+Riacho de Santana|623.2|382.9|36000|77
+Ilhabela|574.8|598|36000|12
+Feijó|74.9|272|35000|68
+Camamu|699.9|389.9|35000|73
+Pilão Arcado|632.4|309.2|35000|74
+Conceição do Jacuípe|706.7|356.4|35000|75
+Matinhos|511.2|643.3|35000|41
+Baturité|704.3|194.8|35000|85
+Presidente Venceslau|445.1|556.7|35000|18
+Promissão|484.8|549.4|35000|14
+Poço Redondo|728.3|305.2|35000|79
+Juara|331.6|334.7|35000|66
+Laranjal do Jari|431.9|124.7|35000|96
+Ouro Preto do Oeste|237.7|324.4|35000|69
+Nanuque|674.9|470.9|35000|33
+Jaguariaíva|487.8|608.2|35000|43
+Parnarama|620.1|222|35000|99
+Prado|697.6|460.4|35000|73
+Curralinho|486.1|144.4|35000|91
+Padre Bernardo|516.3|415.1|35000|61
+Niquelândia|512.8|400.8|35000|62
+São José do Belmonte|706.8|265.9|35000|87
+Santa Fé do Sul|463.5|521|35000|17
+Rio Pardo|434.4|737.4|35000|51
+Boca do Acre|134|283.9|35000|97
+Mandaguari|448.4|592.4|35000|44
+Capela|740.9|319.4|35000|79
+Bela Vista de Goiás|502.9|452.7|34000|62
+São Domingos do Maranhão|594.3|219.9|34000|99
+Mãe do Rio|531|149.1|34000|91
+Barra Bonita|510.8|570.1|34000|14
+Sertânia|736.7|270.2|34000|87
+Nova Cruz|773.3|238|34000|84
+São Desidério|582.5|357.4|34000|77
+Serra do Ramalho|610.4|381.6|34000|77
+Goiatuba|494.9|474.5|34000|64
+Curaçá|683.8|288.7|34000|74
+São Luís de Montes Belos|474.6|443.3|34000|64
+Palmeira|481.9|634.3|34000|42
+Rio Preto da Eva|288|162.1|34000|92
+Almeirim|430.4|138.6|34000|93
+Itaíba|733.5|287.8|34000|87
+Matões|618|218.7|34000|99
+Eldorado dos Carajás|494.9|230.5|34000|94
+Itiúba|684.9|323.2|34000|74
+Concórdia do Pará|523|148.2|34000|91
+Gurupá|449.2|136.3|34000|91
+Jaguarari|678.1|314.5|34000|74
+Várzea da Palma|587.3|465.8|34000|38
+Jaguaribe|709.6|226.2|34000|88
+Barreirinha|340.6|164|34000|92
+Pitangueiras|517.6|538.1|34000|16
+Araçoiaba da Serra|529.7|592|34000|15
+Colíder|373|325.8|34000|66
+Peixoto de Azevedo|382.4|313.7|34000|66
+Morro do Chapéu|658.8|340.7|34000|74
+Caçapava do Sul|412.3|749.5|34000|55
+Ribeirão|774.4|279.1|34000|81
+Urbano Santos|613.9|172.3|33000|98
+Exu|687.5|258.8|33000|87
+Monteiro|739.6|266.5|33000|83
+Riachão do Jacuípe|694.3|346|33000|75
+Assis Chateaubriand|411.6|612.1|33000|44
+Poconé|349.5|437.7|33000|65
+Guaíra|397.1|604.6|33000|44
+Estreito|533.2|239.6|33000|99
+São Luiz Gonzaga|382.8|701.1|33000|55
+João Câmara|765.6|219.1|33000|84
+Cravinhos|527.4|545.2|33000|16
+Capim Grosso|681.7|337.3|33000|74
+Maragogi|777.5|289.2|33000|82
+Palmeira das Missões|415.7|689.6|33000|55
+Araguatins|519.8|221.4|33000|63
+Bom Jardim|569.8|179.1|33000|98
+Taiobeiras|637.3|428.4|33000|38
+Touros|772.8|212.3|33000|84
+Itamarandiba|624.8|471.2|33000|38
+Imbituva|469.9|629.9|33000|42
+Aguaí|542.4|560.7|33000|19
+Vitória do Mearim|584.6|177.4|33000|98
+Oeiras do Pará|484.9|148.2|33000|91
+Pombal|726|243.9|33000|83
+Bela Cruz|678.6|169.2|33000|88
+São Sebastião|750.9|307.8|33000|82
+Canavieiras|703.1|425.6|33000|73
+Santana do Acaraú|677.8|177.4|33000|88
+Rorainópolis|273.6|89.2|33000|95
+Cícero Dantas|714.3|321.4|33000|75
+Pinhão|448.8|640.2|33000|42
+Rio Branco do Sul|495.7|629|33000|41
+Penalva|578.5|174.1|33000|98
+Correntina|589.3|377.5|32000|77
+Careiro|274.6|183.6|32000|92
+Santana do Araguaia|475|295.7|32000|94
+Nova Russas|670.7|202.4|32000|88
+Pires do Rio|516.4|459.5|32000|64
+Itapicuru|717.3|336|32000|75
+Trindade|676.6|263.9|32000|87
+São Gabriel da Palha|671.3|495.7|32000|27
+Guanhães|623.3|490.6|32000|33
+São Bento|727|234.1|32000|83
+Gandu|692.3|385.7|32000|73
+Coxim|386.8|484.9|32000|67
+Laranjeiras do Sul|433.7|633.8|32000|42
+São Domingos do Capim|526.6|141.6|32000|91
+Palotina|405.2|609.1|32000|44
+Ouro Fino|554.6|565.5|32000|35
+Barrinha|518.7|542|32000|16
+Macau|749.3|210.6|32000|84
+São Miguel Arcanjo|522.1|600.2|32000|15
+Brasília de Minas|593.3|436.7|32000|38
+Medicilândia|424.2|177.1|32000|93
+Alto Alegre do Pindaré|565.1|181.6|32000|98
+Ivaiporã|448.3|608.3|32000|43
+Palmeiras de Goiás|483.5|449.2|32000|64
+São Luís do Quitunde|770.8|295.4|32000|82
+Cabrobó|695.8|279.1|32000|87
+Descalvado|529.6|557.3|32000|19
+Jaguaruana|726.4|205|32000|88
+Placas|397.6|185.6|32000|93
+Ibaiti|478.2|599.5|32000|43
+Floresta|710.6|280.8|32000|87
+Bariri|507.2|561|32000|14
+Cururupu|584.6|144.7|32000|98
+Ponta de Pedras|504.6|136|32000|91
+Vitorino Freire|577.1|194|32000|98
+Confresa|450.6|322.3|32000|66
+Sapezal|305.6|381.6|31000|65
+Frederico Westphalen|414.1|677.4|31000|55
+Lavras da Mangabeira|702.7|243.5|31000|88
+Mandaguaçu|440.1|588.6|31000|44
+Parambu|668.1|232.6|31000|88
+Nova Mamoré|175.5|317.4|31000|69
+Guarantã do Norte|383.8|308.2|31000|66
+Bagre|477.8|146.2|31000|91
+Bandeirantes|474.6|583.4|31000|43
+Osvaldo Cruz|464.4|555|31000|18
+Carangola|641.4|532.2|31000|32
+Guararema|561.3|590.1|31000|11
+Esperança|764.9|249.2|31000|83
+Barra do Choça|670.4|409.2|31000|77
+Pompéu|583.3|500.1|31000|37
+Guararapes|469.1|543.5|31000|18
+São José do Egito|736.5|258.2|31000|87
+Chapadão do Sul|429.5|491|31000|67
+Iguape|530.9|618.4|31000|13
+Ruy Barbosa|672.1|355.7|31000|75
+Careiro da Várzea|285.5|172.1|31000|92
+Buriti|623.5|187.1|31000|98
+Barão de Cocais|612.3|515.4|31000|31
+Quedas do Iguaçu|423.9|634.8|31000|46
+Além Paraíba|627.9|557|31000|32
+Afonso Cláudio|659.5|518.1|31000|27
+Baixo Guandu|661.7|506.3|31000|27
+Campo Alegre de Lourdes|621.8|299.4|31000|74
+Caarapó|385.6|573.1|31000|67
+São José da Tapera|734.4|300.2|31000|82
+Vera Cruz|661.3|362.9|31000|75
+Pau dos Ferros|717.9|230.6|30000|84
+Espinosa|625.6|410.1|30000|38
+Ipixuna|48.1|249.5|30000|97
+Pontal do Paraná|511.8|639.7|30000|41
+Nerópolis|497.6|440.9|30000|62
+Cláudio|586.7|526|30000|37
+Joaçaba|451.9|673.3|30000|49
+Pitanga|446.8|619.5|30000|42
+Sombrio|489.7|717.2|30000|48
+Soledade|431.8|710.5|30000|54
+Anchieta|669.1|533.7|30000|28
+Triunfo|447.6|736.3|30000|51
+Prainha|412.4|144.2|30000|93
+Bom Jardim|633.6|562.7|30000|22
+Anajás|483.2|127.9|30000|91
+Canguaretama|779.4|236|30000|84
+Paty do Alferes|613.6|568.6|30000|24
+São Gabriel do Oeste|390.7|503.7|30000|67
+Barra do Bugres|338.4|413.1|30000|65
+Cambuí|560.8|572.6|30000|35
+Santa Vitória do Palmar|414.6|820.4|29000|53
+Piraju|494.3|585.2|29000|14
+Bujaru|521.1|138.5|29000|91
+Espigão dOeste|261.7|340.2|29000|69
+Guaçuí|648.4|533.1|29000|28
+Iúna|651.3|523.9|29000|28
+Limoeiro do Ajuru|494.4|146.1|29000|91
+Paratinga|618.3|364.1|29000|77
+Santa Cruz Cabrália|701.5|438.2|29000|73
+Timbiras|603.2|193.3|29000|99
+Tabira|731.2|260.4|29000|87
+Codajás|240.9|185|29000|97
+Piraí|604|573|29000|24
+Carmo do Paranaíba|555.7|495.3|29000|34
+Humberto de Campos|612.8|160.1|29000|98
+Jaguaré|680.5|493.3|29000|27
+Candelária|426.2|730|29000|51
+Três Marias|577.2|478.6|29000|38
+Coromandel|538|484.2|29000|34
+Piracuruca|647.8|186.8|29000|86
+Carinhanha|606.7|397.3|29000|77
+Santa Cruz das Palmeiras|537|555.7|29000|19
+Ibimirim|728.2|279.6|29000|87
+Valente|692.8|337.9|29000|75
+Minaçu|517.6|381.4|29000|62
+Ituberá|699|385.5|29000|73
+Porto da Folha|736.4|307.5|29000|79
+Itacaré|702.1|396.7|29000|73
+Santo Antônio do Sudoeste|407.5|648.6|29000|46
+Anapu|458|177.6|29000|91
+Bom Jesus das Selvas|544.9|197.9|29000|98
+Nazaré|701.7|371.1|29000|75
+Rancharia|464.1|564.3|29000|18
+Cajati|519.5|619|29000|13
+Carauari|144.1|205.9|29000|97
+Goioerê|421.4|606.9|28000|44
+Conceição das Alagoas|514.2|514.7|28000|34
+Prata|503.5|501.8|28000|34
+Passira|770.4|268.6|28000|81
+Rio Pardo de Minas|631.2|424.3|28000|38
+Miranda|354.4|521.7|28000|67
+Cocal|650.8|177.6|28000|86
+Itabela|690.9|444.4|28000|73
+Tupanatinga|735.2|283.9|28000|87
+Conchal|538.5|566.5|28000|19
+Casa Branca|540.3|554.5|28000|19
+Irará|706.7|351|28000|75
+Mirandópolis|460|540.8|28000|18
+Morro Agudo|520.8|532.1|28000|16
+Melgaço|467.8|144.3|28000|91
+Traipu|741.9|308.6|28000|82
+Jaciara|382.6|431.7|28000|66
+Monção|577|178|28000|98
+Presidente Tancredo Neves|693.6|379.7|28000|73
+Aparecida do Taboado|460.1|518.4|28000|67
+Lucas|363.3|439.3|28000|65
+Lagoa Vermelha|451.5|696.6|28000|54
+Nova Prata|449.8|709.7|28000|54
+Barcelos|223.5|127.6|28000|97
+Mutum|653.2|512.3|28000|33
+Quijingue|697.8|324.5|28000|75
+Pilar do Sul|527.7|598.8|28000|15
+Água Azul do Norte|472.7|244.3|28000|94
+Novo Oriente|666.5|219|28000|88
+Lambari d'Oeste|321.9|418.3|28000|65
+Mirassol d'Oeste|320.2|425.7|28000|65
+Inajá|725.5|286.9|27000|87
+Oiapoque|445.3|31.2|27000|96
+Campos Sales|674.5|250|27000|88
+Conceição da Barra|687.4|486.7|27000|27
+Jardim|696.3|260.2|27000|88
+Juquitiba|540.6|601.4|27000|11
+Santa Rita de Cássia|591.6|329.7|27000|77
+Mandirituba|495.5|642.1|27000|41
+Santo Antônio do Monte|576.1|518.4|27000|37
+Corrente|578.8|318.2|27000|89
+Santo Amaro da Imperatriz|506.4|684.8|27000|48
+Icatu|600.7|163.7|27000|98
+Ubatã|691.5|395.3|27000|73
+Redenção|707.4|192.8|27000|85
+Mocajuba|491.9|159.9|27000|91
+Ipameri|518.8|468.4|27000|64
+São Joaquim|483.4|698.5|27000|49
+Manari|729.4|288.2|27000|87
+Alexânia|511.9|434.1|27000|62
+Ibotirama|617.6|353.7|27000|77
+Nova Soure|712.3|334.3|27000|75
+Novo Cruzeiro|644.5|463.1|27000|33
+São Sebastião da Boa Vista|491.4|142.5|27000|91
+Mundo Novo|672.5|347|27000|74
+Iguaí|680.2|406.6|27000|73
+São Bernardo|633.6|175.4|27000|98
+Baraúna|729.7|209.9|27000|84
+Canindé de São Francisco|726.2|302.3|27000|79
+Reserva|465|617.1|27000|42
+Ilha Solteira|455.1|525.8|27000|18
+Santa Helena|395.3|621.7|27000|45
+Brasiléia|107|329.9|27000|68
+Pitangui|584.2|509.8|27000|37
+Sacramento|533.2|513.7|27000|34
+Propriá|745.2|313.5|27000|79
+Nova Esperança|437.9|585|27000|44
+Veranópolis|451|713.2|27000|54
+Sooretama|680|499.5|27000|27
+Jaguarão|414.5|797.7|26000|53
+Planalto|672.6|404.8|26000|77
+Canarana|646.6|343.5|26000|74
+Batalha|640.5|188.7|26000|86
+Tamboril|675.6|204.9|26000|88
+Igarapava|527.1|517.4|26000|16
+Astorga|448.7|586.1|26000|44
+Água Boa|438.8|392|26000|66
+Maravilha|418.5|664|26000|49
+Craíbas|746.6|301.4|26000|82
+Itapuranga|483|423.3|26000|62
+Garrafão do Norte|540.9|146.9|26000|91
+Campos Gerais|566.8|542.9|26000|35
+Camanducaia|559.1|575.7|26000|35
+Alagoa Grande|769.5|249.3|26000|83
+Novo Aripuanã|274.4|210.7|26000|97
+Costa Rica|419.4|485.7|26000|67
+Conde|729.8|346.1|26000|75
+Piracaia|554.8|582.2|26000|11
+São João dos Patos|608|238.3|26000|99
+Maracanã|533|123.6|26000|91
+Encruzilhada do Sul|431.6|750.2|26000|51
+Milagres|703.1|254.8|26000|88
+Miguel Calmon|670.1|338.3|26000|74
+Santa Isabel do Rio Negro|181.6|116.4|26000|97
+Formosa do Rio Preto|578.1|330.5|26000|77
+Canarana|436.6|381.8|26000|66
+Novo Progresso|374.4|251.5|26000|93
+Santa Quitéria do Maranhão|630.8|178.1|26000|98
+Guaraí|511.8|285.5|26000|63
+Piraí do Sul|483|614.4|26000|42
+Urucurituba|318.9|170.8|26000|92
+Soure|511.5|122.5|26000|91
+São João Nepomuceno|621.8|549.5|26000|32
+Jacutinga|549.8|565.6|26000|35
+Arame|561.9|206|26000|99
+Tupaciguara|507.9|486.7|25000|34
+Senador Pompeu|694.6|220.1|25000|88
+Três Passos|403.4|679.6|25000|55
+Queimadas|689.5|329.1|25000|75
+Bom Jesus|594.8|290.4|25000|89
+Coração de Jesus|594.7|446.7|25000|38
+Ituporanga|489.9|678.7|25000|47
+Pirapozinho|452|565.3|25000|18
+Anajatuba|589.6|173.5|25000|98
+Guaporé|444.2|711.1|25000|54
+Tanabi|489|529.9|25000|17
+Cândido Sales|657.2|422.1|25000|77
+Mata Grande|727.4|291.3|25000|82
+Taquari|444.7|733|25000|51
+Itaí|500.2|590.1|25000|14
+Canhotinho|758.2|286.5|25000|87
+Pirenópolis|502.8|429.3|25000|62
+Nepomuceno|577.3|542.9|25000|35
+Santa Maria do Pará|530.5|135.2|25000|91
+Lagoa Grande|676.6|288.8|25000|87
+Três de Maio|397.2|686.8|25000|55
+Jucás|691.4|238.9|25000|88
+Apiaí|505.1|614|25000|15
+Piracanjuba|501.7|459.6|25000|64
+Martinópolis|458.6|562.5|25000|18
+João Dourado|648.7|336.6|25000|74
+Santa Rita do Passa Quatro|532.4|553.1|25000|19
+Itaporanga|719|254.6|25000|83
+São Lourenço do Oeste|425|655|25000|49
+Sarandi|423.5|690.6|25000|54
+Santana|601|370.1|25000|77
+Ubiratã|422.2|614.8|25000|44
+Brasil Novo|431.2|174.3|25000|93
+Castro Alves|693.4|365.6|25000|75
+São Geraldo do Araguaia|510.9|236.4|25000|94
+Boquim|729.6|332.5|25000|79
+Agrestina|763.1|277.9|25000|81
+Iaçu|677.8|365.6|25000|75
+Poxoréu|394.2|429|25000|66
+Tapejara|441.7|693.4|25000|54
+Porto Calvo|774|289.8|25000|82
+Angatuba|513.7|591.7|25000|15
+Dois Córregos|514.4|567.3|25000|14
+Ocara|710.1|198.1|24000|85
+Mimoso do Sul|654.7|539.3|24000|28
+Viçosa|757.2|296.4|24000|82
+Itabaiana|775.3|255.1|24000|83
+Pedra Azul|656.1|432.5|24000|33
+Minas Novas|630.2|457.8|24000|33
+Pão de Açúcar|733.3|304.1|24000|82
+Taquarituba|497.1|592.6|24000|14
+Matriz de Camaragibe|771.3|292|24000|82
+Pedro do Rosário|575|167.6|24000|98
+Santa Luzia do Paruá|566.5|159.1|24000|98
+Irauçuba|686.3|183.1|24000|88
+Santa Terezinha de Itaipu|394|634.6|24000|45
+Valparaíso|464.6|542.8|24000|18
+Estrela|463.2|693.3|24000|54
+Carolina|532.8|255.3|24000|99
+Colorado|442.5|577.5|24000|44
+Uauá|692.4|306|24000|74
+Paraopeba|593.9|501.1|24000|31
+Pereira Barreto|459.8|530.2|24000|18
+Areia Branca|739.3|207.4|24000|84
+Porto Franco|534|235.2|24000|99
+Cachoeira do Arari|502.7|128.4|24000|91
+Alto Alegre do Maranhão|593.1|192.5|24000|99
+Jacareacanga|326.9|232.8|24000|93
+Laje|693.5|374.2|24000|75
+Buritis|553.5|424.5|24000|38
+Independência|675.8|216.2|24000|88
+Jequitinhonha|661.9|441.4|24000|33
+Jardim|359.2|548.2|24000|67
+São Gonçalo do Sapucaí|570.1|557.1|24000|35
+Bom Jesus de Goiás|487.4|478.9|24000|64
+Chaves|482.2|111.4|24000|91
+São João da Ponte|601.8|430.9|24000|38
+Belo Oriente|632.3|500|24000|31
+Umbaúba|728.8|337.3|24000|79
+Pinheiros|677.7|482|24000|27
+São João do Paraíso|641.7|418.1|24000|38
+Brotas|519.5|565.5|24000|14
+Iraquara|649.6|355|24000|75
+Poço Verde|718.3|323.6|24000|75
+Miranda do Norte|590.4|179.5|24000|98
+Cruzeiro do Oeste|420.5|598.1|24000|44
+Cajuru|535.9|543.8|24000|16
+Carandaí|605.9|536.9|24000|32
+Aurora|702.6|247.4|24000|88
+Orleans|496.2|700|24000|48
+Bonito|352.4|540.5|24000|67
+Itaocara|640.5|552.3|24000|22
+Garopaba|509.7|692.4|24000|48
+Princesa Isabel|722.1|263.4|24000|83
+Bambuí|562.5|516.7|24000|37
+São Miguel|712.1|232.6|24000|84
+Corinto|592.9|482.2|24000|38
+Mojuí dos Campos|389.1|161.8|24000|93
+Assaré|684.5|246|23000|88
+Francisco Sá|612.2|442.3|23000|38
+Raul Soares|632.9|518.7|23000|33
+Itapaci|491|410.6|23000|62
+Santa Rosa de Viterbo|534.7|548|23000|16
+Panelas|761.9|282.1|23000|81
+Capinzal|449.8|677.1|23000|49
+Nova Petrópolis|459.7|723.3|23000|54
+Aldeias Altas|612.6|200.8|23000|99
+São João de Pirabas|538.5|123.7|23000|91
+Loanda|419.3|579.4|23000|44
+Coreaú|668.9|179.2|23000|88
+Senador Guiomard|127.3|312.2|23000|68
+Sobradinho|666|298.5|23000|74
+Conceição do Mato Dentro|613.5|496.1|23000|31
+Ribas do Rio Pardo|406.8|526|23000|67
+Governador Nunes Freire|564.3|150.7|23000|98
+Quissamã|652.6|561.7|23000|22
+Dom Pedro|593.3|209.1|23000|99
+Bataguassu|433.6|553.2|23000|67
+Encantado|444.6|720|23000|51
+Santa Luzia|537.7|261.5|23000|99
+Paranatinga|401|399.9|23000|66
+Santa Teresa|670|515.2|23000|27
+Campo Verde|400.7|525.4|23000|67
+São José do Vale do Rio Preto|623.5|562.7|23000|24
+Barro|706.4|252.1|23000|88
+Itambé|669.5|416.7|23000|77
+Morrinhos|679.5|172.8|23000|88
+Medeiros Neto|677.6|461.1|23000|73
+Aripuanã|293|312.8|23000|66
+Inhapim|639.6|507|23000|33
+Abaeté|573.1|498.7|23000|37
+Quaraí|353|746.6|23000|55
+Camacan|692.1|420.3|23000|73
+Alcobaça|698.1|464.1|22000|73
+Diamantino|353.1|399.4|22000|65
+Caculé|637.6|401.4|22000|77
+Buriti Bravo|605.3|225.1|22000|99
+Porto Grande|453.7|93.9|22000|96
+Pirajuí|492.9|559.4|22000|14
+Dianópolis|545.6|342.3|22000|63
+Orobó|770|263.5|22000|81
+Goiás|479.2|431|22000|62
+Apuí|284.2|252.5|22000|97
+Cumaru do Norte|466.5|265.1|22000|94
+São Vicente Ferrer|584.4|166.1|22000|98
+Cedro|700.8|240.6|22000|88
+Quirinópolis|473|483.7|22000|64
+Riachão das Neves|583.8|344.7|22000|77
+Candeias do Jamari|208.1|285.1|22000|69
+Silvânia|509.7|446.3|22000|62
+Carira|728|316.5|22000|79
+Ibiá|551.2|505.5|22000|34
+Santo Antônio|772.4|234.6|22000|84
+Teodoro Sampaio|438.6|570.9|22000|18
+Posto da Mata|684.8|471.8|22000|73
+Hidrolândia|497.4|452.5|22000|62
+Cantanhede|594.5|180.9|22000|98
+Cunha|582.8|582.7|22000|12
+Acreúna|474.5|461.5|22000|64
+Mazagão|456.2|110.5|22000|96
+Itaiópolis|483.9|654.5|22000|47
+Ceres|490|418|22000|62
+Silva Jardim|634.2|573.5|22000|22
+Ecoporanga|665.4|482.1|22000|27
+Pinhalzinho|422.2|665.9|22000|49
+Ortigueira|463|607.4|22000|42
+Vertentes|762.2|266.7|22000|81
+Serro|614.4|487|22000|38
+São Miguel do Araguaia|478.7|376.1|22000|62
+São Francisco de Paula|470.3|724.9|22000|54
+Muzambinho|551.5|546|22000|35
+Pio XII|578.9|184.9|22000|98
+Santa Maria das Barreiras|487.7|286.3|22000|94
+Nova Alvorada do Sul|394.3|547.9|22000|67
+Oliveira dos Brejinhos|624.1|356.4|22000|77
+Palmas de Monte Alto|618.8|396.5|22000|77
+Conceição de Macabu|644.6|561.2|22000|22
+Paraguaçu|567.2|549.6|22000|35
+Paramirim|637.2|379.5|22000|77
+Aquidabã|741.6|314.9|22000|79
+Uruçuí|590.9|253.1|22000|89
+São Miguel do Guaporé|227.8|343.7|22000|69
+Bela Vista|351.3|561.7|22000|67
+Anagé|659.3|403.6|22000|77
+Macarani|673.5|423.4|22000|77
+Ibirubá|420.2|706.1|22000|54
+Pedro Canário|679|474.9|22000|27
+Boca da Mata|757.6|301.9|22000|82
+Bastos|467.3|557.7|22000|14
+Parelhas|748.8|242.2|21000|84
+Boquira|627.4|366.8|21000|77
+Alta Floresta d'Oeste|242.9|349.3|21000|69
+Cerqueira César|498.7|581.8|21000|14
+Rolante|470.5|729.6|21000|51
+Nhamundá|347.7|151.9|21000|92
+Icapuí|734.9|202.5|21000|88
+São João do Piauí|637.1|275.9|21000|89
+Perdões|580.2|539.8|21000|35
+Ibicaraí|690.2|408.9|21000|73
+Igreja Nova|748.8|311.7|21000|82
+Bequimão|586.3|157.2|21000|98
+Buritirama|609.4|323.6|21000|77
+Bananeiras|769.3|243.5|21000|83
+Taperoá|700|381.5|21000|75
+Siqueira Campos|485.3|596|21000|43
+Santo Antônio do Içá|123.2|170.2|21000|97
+Crisópolis|719|339.9|21000|75
+Alto Alegre|252|50.2|21000|95
+São Domingos do Araguaia|507.3|219.1|21000|94
+São Marcos|460.6|714|21000|54
+Caxambu|583.3|558.9|21000|35
+Itambacuri|648.3|474.9|21000|33
+Mirador|594.7|235.8|21000|99
+Cassilândia|447.3|497.7|21000|67
+São Simão|471.1|495.1|21000|64
+Santa Vitória|479.6|491.9|21000|34
+Caracaraí|259.4|71.8|21000|95
+Carmo do Rio Claro|559.6|537.3|21000|35
+Butiá|442.8|740.4|21000|51
+Santa Bárbara|702.5|349.1|21000|75
+Nova Xavantina|434.8|404.7|21000|66
+Valença do Piauí|647.1|236.6|21000|89
+Urussanga|495.6|703.6|21000|48
+Monte Santo de Minas|542.4|542|21000|35
+Catarina|684.4|231|21000|88
+Lajinha|649.5|519.8|21000|33
+Conselheiro Pena|652.6|499|21000|33
+Divino|639|529.6|21000|32
+Campestre|557.1|553.2|21000|35
+Cachoeirinha|757.3|278.5|21000|81
+Maraú|701.7|393.1|21000|73
+Fátima do Sul|391.7|567.5|21000|67
+Tibagi|473.7|614|21000|42
+Coronel Vivida|430.6|646.5|21000|46
+Paulistana|659|271.6|21000|89
+Floresta do Araguaia|487.7|259.7|21000|94
+Itapiúna|703.6|199.5|21000|88
+Cocalzinho de Goiás|506.5|428.1|21000|62
+Peritoró|595.3|195.9|20000|99
+Nova Esperança do Piriá|542.6|153.5|20000|91
+Paraisópolis|566.4|571.4|20000|35
+Itatira|689.6|198.8|20000|88
+Lambari|575|558.9|20000|35
+Uruçuca|696.3|403.2|20000|73
+Jaboticatubas|607.1|506.2|20000|31
+Tanhaçu|657|391.4|20000|77
+Maracás|673.4|379.5|20000|73
+Barra da Estiva|655.5|383.3|20000|77
+Itororó|680.6|414.1|20000|77
+Jaguaruna|501.5|706|20000|48
+Abaré|699.7|283.2|20000|87
+Cuité|758.9|238.1|20000|83
+Riachão|549.7|255.8|20000|99
+São José de Piranhas|712|250.9|20000|83
+Monte Azul|624.5|414.9|20000|38
+São Felipe|700.2|367.3|20000|75
+Ervália|628.9|534.5|20000|32
+Buri|510.1|598.4|20000|15
+Quiterianópolis|668|225.2|20000|88
+Pompéia|478.6|561.7|20000|14
+Monte Alegre de Minas|504.4|492.6|20000|34
+Medina|652.5|437|20000|33
+Belmonte|704.4|429.5|20000|73
+Pindobaçu|674.8|324.3|20000|74
+Beruri|254.5|186.2|20000|97
+Jijoca de Jericoacoara|673|166.1|20000|88
+Barroso|602.5|541.9|20000|32
+Hidrolândia|673.9|196.4|20000|88
+Salgado|732.5|330.2|20000|79
+Presidente Getúlio|489.5|670.5|20000|47
+Tupanciretã|405.3|716.5|20000|55
+Cantagalo|634.6|559|20000|22
+Vazante|543.8|474|20000|34
+Rubiataba|485.9|415.1|20000|62
+Araçoiaba|780.2|264.4|20000|81
+Cândido Mendes|567.4|137.2|20000|98
+Novo Airão|263.1|160.6|20000|92
+Ubaíra|688.7|375.9|20000|75
+Madalena|690.5|205.4|20000|88
+Itarantim|680.7|425.3|20000|73
+Santa Luzia do Pará|544|138.6|20000|91
+Vila Rica|459.7|309.4|20000|66
+Rio Verde de Mato Grosso|385.1|493.6|20000|67
+Itaparica|708.4|368.1|20000|71
+Ibicoara|656.3|378.9|20000|77
+Araripe|679.3|252.8|20000|88
+Caraúbas|730.9|224.2|20000|84
+Castelo do Piauí|650.9|214.8|20000|86
+Rafael Jambeiro|692|358.3|20000|75
+Buriti dos Lopes|644.7|171.7|20000|86
+Miracatu|532.8|609|20000|13
+Cachoeira do Piriá|551.1|143.4|20000|91
+Ampére|412.5|645.1|20000|46
+Palmital|477.6|576.5|20000|18
+Engenheiro Coelho|537.8|570|20000|19
+Vargem Alta|661.9|530.9|20000|28
+Caraí|648.1|457.2|20000|33
+Pauini|142.5|262.9|20000|97
+Ipanema|647.7|512.3|20000|33
+Miguelópolis|521.4|520.4|19000|16
+Itaquiraí|398.3|591.4|19000|67
+Taquarana|752.1|302|19000|82
+Nova Granada|495.7|527.9|19000|17
+Afrânio|661.9|279.1|19000|87
+Umburanas|655.5|324.1|19000|74
+Paranapanema|507.5|589.4|19000|14
+Horizontina|395.8|683.4|19000|55
+Wenceslau Braz|485.9|600.1|19000|43
+Chapada dos Guimarães|367|421.2|19000|65
+Canto do Buriti|623.1|270.9|19000|89
+Presidente Médici|244|333.1|19000|69
+Pacaraima|259.1|19.4|19000|95
+Marechal Thaumaturgo|26.2|287.7|19000|68
+Mâncio Lima|24.1|260.9|19000|68
+Rio Bananal|675.3|500.9|19000|27
+Utinga|660.1|351.6|19000|75
+Ourolândia|660.4|328.9|19000|74
+Pariquera-Açu|524.4|618.5|19000|13
+Jaicós|659.2|255.8|19000|89
+Itaobim|651.9|444.1|19000|33
+Papanduva|479.1|655.2|19000|47
+Capanema|405.8|639.7|19000|46
+Caiapônia|445.8|452.4|19000|64
+Encruzilhada|663.8|422.7|19000|77
+Itatinga|509.7|583.2|19000|14
+Guaratinga|686.4|444.5|19000|73
+Cesário Lange|522.9|586|19000|15
+Conceição|711.8|259.8|19000|83
+São Raimundo das Mangabeiras|572.4|249|19000|99
+Parnamirim|690.4|270.5|19000|87
+Antonina|507.8|634.3|19000|41
+Terra Santa|352.3|150.3|19000|93
+Lagoa Formosa|553.8|490.6|19000|34
+Montanha|674.7|476.9|19000|27
+Tonantins|126|165.6|19000|97
+Pancas|665|500.1|19000|27
+Manga|603.4|406.6|19000|38
+Capoeiras|749.5|283.5|19000|87
+Varzelândia|601.4|426.2|19000|38
+Porto Acre|131.3|300.8|19000|68
+Cocos|591.3|394.8|19000|77
+Pastos Bons|600.5|240.5|19000|99
+Presidente Olegário|553.6|483|19000|34
+Serrita|696.1|267.3|19000|87
+Marechal Floriano|668.3|525.3|19000|27
+Altônia|404|600.1|19000|44
+Cruz Machado|455.1|647.4|19000|42
+Pedra Preta|392.5|445.4|19000|66
+Picuí|755.1|238.7|19000|83
+São Benedito do Rio Preto|611.4|174.9|19000|98
+Pocinhos|760.8|250.1|19000|83
+Aroeiras|767.8|259.5|19000|83
+Cantá|270|55.9|19000|95
+Bacuri|579.2|142.7|19000|98
+Ribeirão Branco|506.7|607.7|19000|15
+Seara|435.8|672.7|19000|49
+Carlos Chagas|666.7|468|19000|33
+Mairi|679|344|19000|74
+Matipó|635.2|522.6|19000|31
+Garuva|504.9|647.6|19000|47
+Una|700.5|417.7|19000|73
+Cafarnaum|652.6|343.7|19000|74
+Anicuns|482.8|442|19000|64
+Potirendaba|494.5|538.8|18000|17
+Colina|511.2|531.8|18000|17
+Mirangaba|670.5|328.6|18000|74
+Alcântara|593.7|156.3|18000|98
+Comodoro|286.3|384|18000|65
+Cafelândia|415.6|616.4|18000|45
+Águas Formosas|663.3|455|18000|33
+Governador Edison Lobão|534.7|223.3|18000|99
+Formoso do Araguaia|491.4|345.8|18000|63
+Quitandinha|492|644.1|18000|41
+Reriutaba|670.4|191.1|18000|88
+Jussara|464.6|429.6|18000|62
+Solonópole|701.8|223|18000|88
+Batalha|739.5|302.6|18000|82
+Ibipeba|641.8|342.6|18000|74
+Esperantinópolis|584.4|205.8|18000|99
+Taió|482|671.9|18000|47
+Alpinópolis|554.2|535|18000|35
+Sapucaia|623.7|559.3|18000|24
+Paraibano|602.3|237.1|18000|99
+Buerarema|696|410.8|18000|73
+Maraã|170.5|145.2|18000|97
+Xapuri|111.9|322.4|18000|68
+Júlio de Castilhos|408.4|719.8|18000|55
+Baixa Grande|678.6|349.1|18000|74
+Farias Brito|690.6|247.1|18000|88
+São Francisco de Assis|379.4|727.3|18000|55
+Rio Maria|481|254.8|18000|94
+Barreiro do Jaíba|610.2|424.4|18000|38
+Muniz Freire|653.7|526.4|18000|28
+São Luís Gonzaga do Maranhão|588.6|195.8|18000|99
+Indiaroba|731.8|340.1|18000|79
+Jaguaretama|706.7|220.6|18000|88
+Croatá|663.9|196.6|18000|88
+Terra Roxa|400.1|606.3|18000|44
+Campos Belos|546.6|371.2|18000|62
+Mucajaí|263.8|59.3|18000|95
+São João do Rio do Peixe|713|243.1|18000|83
+Fundão|673.9|515.1|18000|27
+Campina Verde|492.2|506.7|18000|34
+Serra Preta|695.4|353.2|18000|75
+Itaberá|499.3|599.8|18000|15
+Regeneração|628.3|233|18000|86
+Santo Anastácio|449|558.9|18000|18
+Ourém|539.7|139.2|18000|91
+Rio Claro|599.3|575|18000|24
+Querência|438|362.2|18000|66
+Miracema do Tocantins|514.2|300.4|18000|63
+Anori|249.1|183.7|18000|97
+Olho d’Água das Cunhãs|579.6|191|18000|98
+Ituaçu|656.1|387.1|18000|77
+Não-Me-Toque|425.6|702.3|18000|54
+Filadélfia|679.4|324.3|18000|74
+Luz|568.3|512.3|18000|37
+Pontalina|493.1|464.3|18000|64
+Dormentes|666.6|277.7|18000|87
+Curionópolis|490|230.4|18000|94
+Belterra|383.3|160.9|18000|93
+Major Isidoro|742.3|299.7|18000|82
+Cerro Azul|496.8|620.9|18000|41
+Porciúncula|641.2|537.1|18000|22
+Itanhém|675.4|456.7|18000|73
+Jucurutu|741.6|229.1|18000|84
+Aporá|720.4|343|18000|75
+Tartarugalzinho|463.8|78|18000|96
+Formosa da Serra Negra|558.2|237.3|18000|99
+Pirapemas|597.5|182.7|18000|98
+Santana do Cariri|687.3|252.3|18000|88
+Ingá|769.9|254.2|18000|83
+Paraibuna|568.8|589.4|18000|12
+Correntes|755.4|291.5|18000|87
+Alto Araguaia|417.7|459.8|18000|66
+Terenos|384.8|526|18000|67
+Estreito|617|224|18000|99
+São Miguel do Tapuio|655.5|218.4|18000|86
+Cariré|672.5|187.2|18000|88
+Tijucas do Sul|498.4|645.4|18000|41
+Pio IX|669.7|245.2|18000|89
+Iati|745.1|289.8|18000|87
+Boqueirão|759.4|258.2|18000|83
+Ubaitaba|695.5|397.4|18000|73
+Água Branca|629.3|226.2|18000|86
+Arroio Grande|420.3|789.9|18000|53
+Apicum-Açu|580.4|138.7|18000|98
+Malacacheta|640.5|470.9|18000|33
+Presidente Sarney|574.7|160|18000|98
+Piratini|419.9|771.3|18000|53
+Brasnorte|321.9|352.4|17000|66
+Urucuia|567.2|435.2|17000|38
+Peçanha|630.9|485.8|17000|33
+Rio Pomba|618.4|543.8|17000|32
+Rosana|420.8|571.9|17000|18
+Borda da Mata|558.7|565.3|17000|35
+Abelardo Luz|435.4|659.6|17000|49
+São Domingos do Prata|622.6|513.7|17000|31
+Joaquim Gomes|767|291.6|17000|82
+Vila Bela da Santíssima Trindade|283|411.8|17000|65
+Padre Paraíso|652.3|454.8|17000|33
+Otacílio Costa|479.6|680.2|17000|49
+Santo Antônio do Amparo|583.6|536.7|17000|35
+Arinos|559.9|430.7|17000|38
+Venturosa|744.5|280.3|17000|87
+Resplendor|656.9|502.2|17000|33
+Lima Duarte|606.1|556|17000|32
+Passagem Franca|606.3|232|17000|99
+Buritama|479.1|539.3|17000|18
+Itacarambi|600.2|413.8|17000|38
+Terra Boa|433.1|597.8|17000|44
+Banabuiú|703.6|214.5|17000|88
+Araruna|767.2|239.6|17000|83
+Condeúba|642.6|409.5|17000|77
+Tanque Novo|632.2|381.6|17000|77
+Altinópolis|534.5|538.4|17000|16
+Cássia|543.6|529|17000|35
+Juquiá|529.3|609.9|17000|13
+Tejuçuoca|690.4|188|17000|85
+Perdizes|536.1|502.8|17000|34
+Bom Sucesso|586.8|538.6|17000|35
+Monsenhor Tabosa|680.7|204.1|17000|88
+Adustina|720|320|17000|75
+Pouso Redondo|483.3|675.1|17000|47
+Bom Jesus do Tocantins|509.8|209.3|17000|94
+Corbélia|415.9|620.4|17000|45
+Belo Campo|656.8|412.4|17000|77
+Caconde|549.1|549.3|17000|19
+Mata Roma|619.8|180.7|17000|98
+Piquet Carneiro|693.6|224.4|17000|88
+Pradópolis|520.7|545.6|17000|16
+Jenipapo dos Vieiras|569.3|215.7|17000|99
+Sítio Novo|548|225.9|17000|99
+Guapiara|511.3|606.9|17000|15
+Cidreira|477.9|741.8|17000|51
+Pedra Branca do Amapari|443.1|92.6|17000|96
+Serra Dourada|603|365.5|17000|77
+Crixás|482.6|402.3|17000|62
+Indiara|482.2|456.1|17000|64
+Paulino Neves|631.3|162.6|17000|98
+Sumé|744.4|262.1|17000|83
+São Sepé|410.7|741.3|17000|55
+Piranga|616|531.1|17000|31
+Tapauá|218.3|220.9|17000|97
+Manaquiri|272.8|176.8|17000|92
+Itajobi|500.9|544.7|17000|17
+Piatã|646.5|373.5|17000|77
+Tapiramutá|666.2|346.8|17000|74
+Realeza|411.3|641.8|17000|46
+Tibau do Sul|780.2|232.1|17000|84
+Terra Rica|429.6|575.1|17000|44
+São João do Soter|605.8|210.6|17000|99
+Boa Vista do Tupim|669.9|363.5|17000|75
+Nova Ipixuna|500.5|206.7|17000|94
+Santo Antônio do Leverger|360.5|429.6|17000|65
+São Paulo do Potengi|766.7|226.3|17000|84
+Pitimbu|785.8|258|17000|83
+Água Clara|424.4|526.1|17000|67
+São Vicente Férrer|772.2|260.4|17000|81
+Alvarães|185.9|172.6|17000|97
+Cafelândia|489.8|555.1|17000|14
+Mangueirinha|438.5|645.7|17000|46
+Fartura|491.8|589.5|17000|14
+Itapiranga|407.8|673.1|17000|49
+Salitre|672.9|254.2|17000|88
+Getúlio Vargas|437.4|689.4|17000|54
+Plácido de Castro|138.3|316|17000|68
+Coaraci|691|404.2|17000|73
+Bonito|535.9|135.4|17000|91
+Clevelândia|435|656|16000|46
+Piancó|723.4|252.5|16000|83
+Sertanópolis|461.3|582.3|16000|43
+Aveiro|375.4|180.3|16000|93
+Ibitiara|637.6|363.3|16000|77
+Bituruna|450.9|650.6|16000|42
+Faxinal|455.6|602.9|16000|43
+Nova Resende|553.6|540.6|16000|35
+Jussara|642.6|330.4|16000|74
+Demerval Lobão|628.5|215.5|16000|86
+Central|639.7|332.3|16000|74
+Tapejara|424.5|597|16000|44
+Jataúba|752.1|268.5|16000|81
+Sananduva|445.9|690.7|16000|54
+Alto Paraíso|215.8|303.6|16000|69
+Nova Olímpia|336.2|407.5|16000|65
+São Francisco do Guaporé|210.6|351|16000|69
+Pindaí|628.3|401.2|16000|77
+Centro Novo do Maranhão|559.5|151|16000|98
+Piaçabuçu|753.3|317.4|16000|82
+Itirapina|525.5|564.8|16000|19
+Urucará|326.8|158.9|16000|92
+Itaeté|662.5|370.1|16000|75
+Canudos|701.5|307.1|16000|75
+Fonte Boa|160.2|158.5|16000|97
+Agudo|417.2|729.4|16000|55
+Giruá|395|692.5|16000|55
+Sátiro Dias|710.3|341.8|16000|75
+Monte Negro|215.5|315.2|16000|69
+Balneário Rincão|497.3|710.8|16000|48
+Colônia Leopoldina|767.5|287.2|16000|82
+Mirante do Paranapanema|443.9|565.7|16000|18
+Cerejeiras|265.8|374.3|16000|69
+Mozarlândia|470.6|406.4|16000|62
+Bonito|656.7|349.3|16000|75
+Canutama|194.3|239.1|16000|97
+Lagoa Real|639.2|391.7|16000|77
+Nobres|355.4|405.9|16000|65
+Iporã|407.9|602.9|16000|44
+Santa Juliana|531.5|501.9|16000|34
+Correia Pinto|474.8|682.5|16000|49
+Orizona|516.1|453.9|16000|64
+Maruim|740.4|324.2|16000|79
+Coronel João Sá|723.5|315|16000|75
+Campinápolis|426.1|402.2|16000|66
+Estrela de Alagoas|746.8|296.8|16000|82
+Sumidouro|628.5|560.5|16000|22
+Colorado do Oeste|271.2|372.8|16000|69
+Igaporã|627.7|386.3|16000|77
+Palmitos|418.8|670.8|16000|49
+Vitória do Xingu|441.8|165.8|16000|93
+Espumoso|425|708.4|16000|54
+São Pedro do Sul|398.4|728.9|16000|55
+Lagoa Nova|752.6|230.3|16000|84
+Fortuna|598.8|223|16000|99
+Santa Cecília|473.5|668.5|16000|49
+Itariri|538.5|609.2|16000|13
+Pedregulho|532.5|522|16000|16
+Passa Quatro|582.7|567.8|16000|35
+Nova Timboteua|534.1|132.3|16000|91
+Barra de Santa Rosa|760.8|242.9|15000|83
+Dom Feliciano|439.8|753.9|15000|51
+Rio do Antônio|640.5|399.5|15000|77
+Coremas|723.1|248.8|15000|83
+Santa Luzia|743.6|245.9|15000|83
+Turaru|693.3|180.2|15000|85
+Cruzília|585.8|555.9|15000|35
+Urandi|628.9|406.9|15000|77
+Rio Azul|466.1|641|15000|42
+Santo Cristo|388.7|687.9|15000|55
+Inhuma|647.8|241.8|15000|89
+São João Evangelista|626.7|485.8|15000|33
+Guamaré|755.6|210.4|15000|84
+Uarini|179.8|168|15000|97
+Pereiro|712.8|229.2|15000|88
+Tapurah|351.7|365|15000|66
+Corupá|497.1|656.5|15000|47
+Trairão|363.1|199.7|15000|93
+Conchas|521.8|581.4|15000|14
+Pinhalzinho|550.2|576.2|15000|11
+Salto do Lontra|415.8|642.2|15000|46
+Salesópolis|565|592.6|15000|11
+Meruoca|672.9|179|15000|88
+Biritinga|706|342.1|15000|75
+América Dourada|653.3|338.8|15000|74
+Paraty|587.7|585.8|15000|24
+Juruá|160.6|177.8|15000|97
+Soledade|754.7|249.7|15000|83
+Cambuci|643.8|550.2|15000|22
+Alvinópolis|621|518.8|15000|31
+Tamarana|460.1|596.8|15000|43
+Brasilândia de Minas|561.8|453.5|15000|38
+Guareí|518.3|589.1|15000|15
+Andorinha|685.3|316.2|15000|74
+Dionísio Cerqueira|409.2|652.7|15000|49
+São João do Triunfo|476.1|639.9|15000|42
+Candói|441|637.4|15000|42
+Panorama|444.8|545.5|15000|18
+Ibipitanga|632.3|368|15000|77
+Restinga Sêca|414.5|733.3|15000|55
+Uiraúna|713.8|238.8|15000|83
+Joselândia|588.1|208|15000|99
+Conceição do Lago-Açu|584.1|184.9|15000|98
+São Francisco do Pará|526.1|131.6|15000|91
+Tarumã|470.5|575.5|15000|18
+Pacaembu|456.8|550|15000|18
+Cujubim|230.3|296.3|15000|69
+Araputanga|314.9|421.4|15000|65
+Jacaraci|633.3|408.5|15000|77
+Botelhos|554.1|551.5|15000|35
+Cândido de Abreu|455.3|615.3|15000|43
+Cidelândia|526.4|211.8|15000|99
+Lago Verde|583.3|189.1|15000|99
+Entre Rios de Minas|600.7|530.8|15000|31
+Pedro Afonso|518.5|288.2|15000|63
+Tarumirim|641.9|501.3|15000|33
+Senador La Rocque|536.2|217.2|15000|99
+Tapes|454.1|753.2|15000|51
+São José do Rio Claro|347.6|379.6|15000|65
+Capinópolis|490.6|488.6|15000|34
+Simões|665.6|260.6|15000|89
+Capitão Leônidas Marques|409.7|635.4|15000|45
+Teixeira|736.9|253|15000|83
+Ribeira do Amparo|713.3|330.5|15000|75
+Caetanos|663.8|398|15000|77
+Mirandiba|707.4|271.1|15000|87
+Nova Ponte|528.5|498.5|15000|34
+Palmeirais|620.7|227.9|15000|86
+Barroquinha|659.3|168.6|15000|88
+Fronteira|498|522.2|15000|34
+Itatim|688|364.5|15000|75
+Bom Jesus do Galho|635.7|512.9|15000|33
+Rio Paranaíba|557.1|499.4|15000|34
+Frei Paulo|731.3|320.4|15000|79
+Pôrto Barra do Ivinheima|408.7|580.3|15000|67
+Santo Antônio dos Lopes|594.7|205.6|15000|99
+Italva|648.2|546.9|15000|22
+Sonora|386.8|465.3|15000|67
+Água Fria|706.7|347.2|14000|75
+Tenente Portela|406.8|677.7|14000|55
+Jatobá|716.6|292.6|14000|87
+Ipuã|521.8|525.9|14000|16
+Itagibá|685.1|396.8|14000|73
+Jacaraú|776.1|240.7|14000|83
+Boninal|645.4|364.3|14000|75
+Ladainha|647.2|466.5|14000|33
+Candiba|624.7|399.5|14000|77
+Carlópolis|487.6|590.3|14000|43
+Alto Longá|637.8|213.3|14000|86
+São Pedro da Água Branca|513.4|210|14000|94
+Monte Alegre de Sergipe|730.8|309.7|14000|79
+São Félix do Araguaia|468.6|342.1|14000|66
+Iracema|715.9|224.6|14000|88
+Carapebus|648.8|563.4|14000|22
+Turvo|451.4|625.8|14000|42
+Nova Olinda do Maranhão|567.9|164.4|14000|98
+Imbaú|466.8|612.6|14000|42
+Sabinópolis|620.3|488.3|14000|33
+Manoel Ribas|448.6|614.2|14000|43
+Borborema|500.5|551.2|14000|16
+Sobradinho|421.4|724.3|14000|51
+Caldas|554.3|557.7|14000|35
+Guapó|491.4|449.7|14000|62
+Antas|715.4|317.6|14000|75
+Brejo do Cruz|732|235.4|14000|83
+São José do Cedro|412.1|657.1|14000|49
+Nova Bandeirantes|325.8|306.1|14000|66
+Quatis|596.8|568.2|14000|24
+Alto Santo|716.6|218.7|14000|88
+Coribe|592.9|387.5|14000|77
+Ipiranga|470.3|625.4|14000|42
+Astolfo Dutra|624.8|544.7|14000|32
+Frecheirinha|665.7|183.4|14000|88
+Gurinhém|773.5|251|14000|83
+Saloá|748.2|288.4|14000|87
+Milhã|698.1|221.8|14000|88
+Curuá|379.7|145.9|14000|93
+Capitão Enéas|607.8|439.2|14000|38
+Itaporanga|492.2|596.5|14000|15
+São João d'Aliança|531.5|405.6|14000|62
+Iaciara|549.4|393|14000|62
+Aiuaba|679.5|239.9|14000|88
+Taperoá|745.5|252.7|14000|83
+Santa Brígida|719.4|303.8|14000|75
+Montalvânia|594.7|399.7|14000|38
+São João do Araguaia|506.2|215.5|14000|94
+Campina da Lagoa|426|615.8|14000|44
+Águas Vermelhas|652.8|427.1|14000|33
+Paraíso do Norte|430|587.1|14000|44
+Acrelândia|144.3|305.7|14000|68
+Santa Adélia|505.9|543.1|14000|17
+Martinho Campos|577.3|502.3|14000|37
+Cristópolis|593.7|354.8|14000|77
+Normandia|289.5|30.5|14000|95
+Engenheiro Beltrão|436.6|598.4|14000|44
+Bicas|620.8|553.5|14000|32
+Mirinzal|586.3|149.5|14000|98
+Felixlândia|584|490.2|14000|38
+Ivaí|464.8|625.1|14000|42
+Pedro Alexandre|724.1|309.4|14000|75
+Governador Eugênio Barros|597.1|214.8|14000|99
+Amajari|254.6|35.1|14000|95
+Bonfim|285.3|40.9|14000|95
+Papagaios|587|504.8|14000|37
+Alterosa|559.1|543.2|14000|35
+Grão Mogol|624.1|444.2|14000|38
+Miraíma|682.6|179.6|14000|88
+Joaíma|661.4|446|14000|33
+Joaquim Pires|638|178.4|14000|86
+Auriflama|470.9|531.2|14000|17
+Saboeiro|683.9|239.3|14000|88
+Santo Augusto|406.5|688.5|14000|55
+Itaguara|592.2|524.9|14000|31
+Alfredo Chaves|667|530.1|14000|27
+Barra do Mendes|640.8|346.1|14000|74
+Iguatemi|390.8|595.9|14000|67
+Assaí|465.2|589.2|14000|43
+Caçu|459.4|486|14000|64
+Guapé|563.6|532.8|14000|35
+Feliz|455.9|725|14000|51
+Serra Branca|748.7|258.3|14000|83
+Uiramutã|278.6|16.2|14000|95
+Uruoca|670.9|174.5|14000|88
+Itinga|646.7|445.2|14000|33
+Urupês|496.2|542.2|14000|17
+Flores de Goiás|541.2|400.4|14000|62
+Jaguapitã|451.4|583.5|14000|43
+Ataléia|659.8|475.1|14000|33
+Mansidão|601.3|323.7|14000|77
+Angical|588.1|350.1|14000|77
+Ibateguara|763.2|288.3|14000|82
+Uruana|488.3|422.1|14000|62
+Nonoai|426.6|677.5|14000|54
+Mascote|695.9|423.3|14000|73
+Ipaussu|489.5|582.3|14000|14
+Taguatinga|553.3|358.2|14000|63
+Alto Garças|411.4|452.1|14000|66
+Cerro Largo|387.2|695.2|14000|55
+Quatipuru|541.9|126.1|14000|91
+Presidente Kennedy|661.1|540|14000|28
+Boa Nova|677.8|398.5|14000|77
+Itapagipe|494.4|514.6|14000|34
+General Carneiro|455.7|656.5|14000|42
+Lagoa da Confusão|489.5|325.3|14000|63
+Montividiu|458.5|462.6|14000|64
+Poté|646.3|470.2|14000|33
+Deodápolis|398.7|565.3|14000|67
+Mirabela|598.7|437.9|14000|38
+Curiúva|472.8|603.6|14000|43
+Alexandria|721.7|236.7|14000|84
+Miraí|629.7|542.1|14000|32
+Orocó|690|281.1|14000|87
+Boa Esperança|676.1|485.6|14000|27
+Elesbão Veloso|639.2|232.4|14000|86
+Itaguaçu|664.9|512.3|14000|27
+Camapuã|401.1|506.6|14000|67
+Paraú|740|223.8|14000|84
+Upanema|736.8|221.2|14000|84
+Miranorte|510.2|299.6|13000|63
+Mamborê|431.4|609.8|13000|44
+Serrolândia|676|338|13000|74
+São Simão|531|548.2|13000|16
+Uibaí|639.3|336.4|13000|74
+Sítio do Mato|612.7|372.2|13000|77
+Balsa Nova|489.3|637.7|13000|41
+Vera|375.7|356.2|13000|66
+Várzea Nova|663.1|334.7|13000|74
+Ibaretama|705.5|204.7|13000|88
+Cantagalo|439.5|633.1|13000|42
+Caapiranga|257.8|174.7|13000|92
+Tangará|766|232.4|13000|84
+Baixa Grande do Ribeiro|577.7|265.7|13000|89
+Crissiumal|400|680.6|13000|55
+Pé de Serra|689.8|346.5|13000|75
+Santa Rita|604.8|185.5|13000|98
+Nioaque|365.4|540.8|13000|67
+Lucena|784.6|246.5|13000|83
+Santa Tereza do Oeste|409.7|626|13000|45
+Nordestina|693.5|325.9|13000|75
+Quatá|468|564.7|13000|18
+Andaraí|655.4|366.5|13000|75
+Bocaiúva do Sul|499.7|629.4|13000|41
+Alvorada d'Oeste|236.3|336.5|13000|69
+Santa Leopoldina|671.4|518.7|13000|27
+Serra do Mel|741.4|211.7|13000|84
+Manoel Vitorino|677.2|394|13000|73
+Caldeirão Grande|675.9|329.9|13000|74
+Eldorado|519.8|614.3|13000|13
+Cotegipe|596.8|350.5|13000|77
+Aracatu|652.8|399.8|13000|77
+Antônio Prado|456.3|711.4|13000|54
+Turvo|488.4|713|13000|48
+Brejetuba|656.2|519.7|13000|27
+Campos Altos|558.6|510.1|13000|37
+Boa Esperança do Sul|514.2|559.2|13000|16
+Wanderley|604.2|352.4|13000|77
+Itatiaiuçu|593.6|520.7|13000|31
+Palmital|437.9|622.5|13000|42
+Ribeirão do Pinhal|474.9|589.9|13000|43
+Nova Crixás|475.5|393|13000|62
+Brejões|686.1|372.6|13000|75
+Costa Rica|389|590.1|13000|67
+Nova Londrina|422.3|576|13000|44
+Paranhos|373.4|600.5|13000|67
+Buritirama|541.6|220.2|13000|99
+Bujari|123|305.7|13000|68
+Piên|493.4|649.2|13000|41
+Chapadão do Céu|428.5|482.4|13000|64
+Porto Murtinho|324.3|552.9|13000|67
+Mostardas|463.7|763.3|13000|51
+São Miguel|774.7|217.7|13000|84
+Piçarra|504.6|237.2|13000|94
+Cidade Gaúcha|423.1|589.3|13000|44
+Rio Casca|629|521.4|13000|31
+Santa Maria do Suaçuí|633.7|478.2|13000|33
+Mantenópolis|659.5|492.4|13000|27
+Lagoa Dourada|600.4|536.1|13000|32
+Campinorte|499|397.4|13000|62
+Simplício Mendes|643.8|265.7|13000|89
+Ilicínea|565.3|536.5|13000|35
+Nova Prata do Iguaçu|415.1|638.8|13000|46
+Carnaubeira da Penha|707.1|275.1|13000|87
+Maracaí|468.7|572.6|13000|18
+Bom Repouso|559.1|569.6|13000|35
+Rio Vermelho|621.8|480.4|13000|33
+Fortaleza dos Nogueiras|558.5|247.8|13000|99
+Dores do Indaiá|570|505.1|13000|37
+Ibicuitinga|709.2|207.8|13000|88
+Santana|646|400.6|13000|77
+Costa Marques|197.5|359|13000|69
+Água Boa|634.2|474.2|13000|33
+Conceição do Rio Verde|580.3|556.8|13000|35
+Itiruçu|679|381.3|13000|73
+Porto Alegre do Norte|449.3|327|13000|66
+Itiquira|399|457.6|13000|65
+Pacatuba|749|318.4|13000|79
+Piquete|578.5|572.7|12000|12
+Ipaumirim|707.6|244.3|12000|88
+Alto do Rodrigues|746.8|214.1|12000|84
+Santana do Matos|748.9|227.5|12000|84
+Jequeri|628.7|526.3|12000|31
+Bom Lugar|581.3|195.7|12000|99
+Poço Branco|768.7|220.8|12000|84
+Choró|699.2|205.1|12000|88
+Santa Filomena|669.7|272|12000|87
+Chapada Gaúcha|569.6|418|12000|38
+Itapejara d’Oeste|425.7|646.2|12000|46
+Bom Jardim|552.3|248.8|12000|99
+Centro do Guilherme|561.2|157.2|12000|98
+Duartina|493.9|568.3|12000|14
+Itaguaçu da Bahia|634|329.8|12000|74
+Campestre do Maranhão|534.7|231.8|12000|99
+Cananéia|523.5|625.2|12000|13
+Luís Antônio|527.9|549.8|12000|16
+Paramoti|697.2|190.2|12000|85
+São João do Carú|556.9|179.3|12000|98
+Itagi|681.9|394.3|12000|73
+Porto Walter|27.1|274.1|12000|68
+Querência do Norte|412.3|582.9|12000|44
+Barra do Ribeiro|456|744.4|12000|51
+São Francisco do Maranhão|624.6|233.4|12000|99
+Guaraniaçu|424.4|627.1|12000|45
+Loreto|579.2|250.2|12000|99
+Cristais|571.6|535.2|12000|35
+Presidente Jânio Quadros|648.4|405.2|12000|77
+Sobrado|665.6|294.9|12000|74
+Água Doce do Maranhão|639.8|165|12000|98
+Pimenteiras|653.6|233.3|12000|89
+Mucugê|654.6|370.6|12000|75
+Nova Ubiratã|376.9|371.1|12000|66
+Poranga|663.5|203.2|12000|88
+Porto|627.8|186.1|12000|86
+Mortugaba|634.6|412.1|12000|77
+Água Doce do Norte|662.4|485.8|12000|27
+Mato Verde|624.7|419.9|12000|38
+Bonito de Santa Fé|711.7|254.8|12000|83
+Joaquim Távora|483.5|591.9|12000|43
+Capixaba|128.5|320.8|12000|68
+Guimarães|590|150.8|12000|98
+Jataizinho|462.4|586.6|12000|43
+Paranaíta|352.5|302.4|12000|66
+Betânia|721.3|274.2|12000|87
+Banzaê|709.7|320.9|12000|75
+Castelo dos Sonhos|380|275.1|12000|93
+Governador Dix-Sept Rosado|731.6|217.5|12000|84
+Conceição do Castelo|657.1|524.4|12000|28
+Andrelândia|595.8|553.8|12000|35
+Nova Olinda|513.5|261.2|12000|63
+São Gonçalo do Rio Abaixo|614.8|512.8|12000|31
+Imaculada|731.8|256.4|12000|83
+Paulista|729.5|240.3|12000|83
+Licínio de Almeida|631.8|405.1|12000|77
+Céu Azul|405|628.1|12000|45
+Virgem da Lapa|635.1|449.2|12000|33
+Serra do Salitre|548.2|497.7|12000|34
+Nova Canaã do Norte|367.8|322.1|12000|66
+Edéia|483.4|460.3|12000|64
+Wanderlândia|522.7|245.5|12000|63
+Piranhas|445.6|441.3|12000|64
+Ubaí|586.4|438.3|12000|38
+Luiz Alves|503.3|663.1|12000|47
+Rio do Pires|636.2|373|12000|77
+Fronteiras|669.7|250.3|12000|89
+Nossa Senhora do Livramento|355.1|427.7|12000|65
+Angicos|750|221.7|12000|84
+Porecatu|454.4|575.7|12000|43
+Capela do Alto Alegre|685.2|343.2|12000|75
+Ielmo Marinho|770.9|224.8|12000|84
+Ipaporanga|666.8|206.3|12000|88
+Brasilândia|441.3|543.4|12000|67
+Jerônimo Monteiro|654.1|533.4|12000|28
+Alto Taquari|416.4|470.8|12000|66
+Santa Cruz da Baixa Verde|718.9|265.1|12000|87
+Araçás|717.9|354.3|12000|75
+Itainópolis|652.4|257.5|12000|89
+Carmo da Cachoeira|577.5|547.8|12000|35
+Ouro Branco|734.9|292.3|12000|82
+Cachoeira Alta|463.2|490.3|12000|64
+Lençóis|654.2|361.5|11000|75
+Jaguaribara|712.7|217.5|11000|88
+Itaipulândia|396|627.9|11000|45
+Senador José Porfírio|442.9|160|11000|91
+Alto Alegre dos Parecis|245|352.6|11000|69
+Palestina|493.3|524.9|11000|17
+Lebon Régis|468.1|667.7|11000|49
+Marcelândia|393|331.3|11000|66
+Amaturá|118|175.7|11000|97
+Sales Oliveira|525.2|533|11000|16
+Lagoa Grande do Maranhão|574.3|208.1|11000|99
+Eldorado|396.3|598.2|11000|67
+Santa Fé|445.9|581.9|11000|44
+Vale do Anari|238.5|306.3|11000|69
+Cardoso|483.7|518.3|11000|17
+Sítio Novo do Tocantins|529.2|220.3|11000|63
+Gouveia|607.2|483.8|11000|38
+Palmares do Sul|471.8|743.6|11000|51
+Tabapuã|501.4|537.1|11000|17
+Pérola|408.3|598.6|11000|44
+Terra de Areia|480.6|728.1|11000|51
+Calçoene|463|58.2|11000|96
+Curimatá|595.9|309.9|11000|89
+Presidente Vargas|601.5|176.3|11000|98
+Bocaina|511.6|562.3|11000|14
+Gentio do Ouro|631.9|338.3|11000|74
+Roncador|436.5|615.9|11000|44
+Quebrangulo|752.6|295.4|11000|82
+São João do Manhuaçu|639|524.9|11000|33
+Aratuba|701.1|196.6|11000|85
+Goianápolis|501.5|443|11000|62
+Antônio Carlos|506.6|681|11000|48
+Cajapió|588.5|165.8|11000|98
+Pinheiro Machado|414.4|774.4|11000|53
+Bom Jesus|473.7|707.1|11000|54
+Chorrochó|700.1|288.5|11000|75
+São Tiago|591.8|536|11000|32
+Seringueiras|221.4|345.8|11000|69
+Terra Nova|668.7|357.4|11000|75
+Gilbués|575.1|305.8|11000|89
+Três Barras do Paraná|418.3|634.1|11000|45
+Cacequi|385.5|734.9|11000|55
+Planura|508|519.5|11000|34
+Primeiro de Maio|461.4|577.8|11000|43
+Itanhomi|644.7|499|11000|33
+Três Cachoeiras|483.5|725.1|11000|51
+Alto Parnaíba|563.4|291.1|11000|99
+Capitão de Campos|643.1|197.4|11000|86
+Dois Irmãos do Buriti|376.1|531|11000|67
+Laranja da Terra|660.9|514.4|11000|27
+Pirapetinga|224.7|249.2|11000|97
+Rio Novo do Sul|663.3|534.9|11000|28
+Jacinto|676.1|435.4|11000|33
+Itaueira|621.5|260.7|11000|89
+Quilombo|427.6|663.2|11000|49
+Iuiu|610.9|399.5|11000|77
+Patu|729.3|230.6|11000|84
+Recreio|632.6|549.2|11000|32
+Sete Quedas|381.3|602.2|11000|67
+Agrolândia|485.5|678.6|11000|47
+Ribeirão Bonito|518.5|560.8|11000|16
+Paraúna|473|452.2|11000|64
+Fernando Falcão|584|231.4|11000|99
+Matias Olímpio|630.9|182.5|11000|86
+Ibiraci|539.6|526.4|11000|35
+Bueno Brandão|555|568.9|11000|35
+Milagres|684.8|367.8|11000|75
+Alto Rio Doce|613.8|538.4|11000|32
+Pirangi|508.8|539.9|11000|17
+Coroaci|636.3|487.3|11000|33
+Ponto dos Volantes|651.9|448.1|11000|33
+Avelino Lopes|603|312|11000|89
+Tenente Ananias|718.4|237.8|11000|84
+Afonso Bezerra|751.9|218.3|11000|84
+Urubici|490.2|692.2|11000|49
+São Jerônimo da Serra|467.2|596.6|11000|43
+Dário Meira|683.8|400|11000|73
+Tacuru|381.7|594.8|11000|67
+Jitaúna|684|391.3|11000|73
+Eugenópolis|638.3|540|11000|32
+Belém de Maria|765.4|281.3|11000|81
+Barbosa Ferraz|441.8|603.5|11000|44
+Centenário do Sul|450.1|577.2|11000|43
+Pedralva|572.7|564.6|11000|35
+Aral Moreira|369.3|579.6|11000|67
+Arenápolis|345.1|400.3|11000|65
+Vera Cruz|773.4|229.3|11000|84
+Urupá|234.6|332.1|11000|69
+Mara Rosa|498.5|391.3|11000|62
+Mulungu do Morro|649.2|349.2|11000|74
+São João do Ivaí|445.6|602.7|11000|43
+Ananás|520.5|235.7|11000|63
+Caroebe|288.1|90.5|11000|95
+Buriti do Tocantins|517.4|214.6|11000|63
+Trajano de Morais|640.7|560.8|11000|22
+Ponte Serrada|441.7|666.5|11000|49
+Ribeirão Claro|486.8|585.3|11000|43
+Terra Nova do Norte|377.4|319.7|11000|66
+Espírito Santo|775.8|235.1|11000|84
+Canápolis|497.9|489.5|11000|34
+Acari|749.2|237.1|11000|84
+Ninheira|646.9|418.3|11000|38
+Jaguari|388.2|726|11000|55
+Riolândia|488.4|516.1|11000|17
+Lagoa do Mato|611.5|229.3|11000|99
+Porto Firme|620.3|530.9|11000|31
+Santana do Maranhão|633.8|170.5|11000|98
+Catanduvas|448.8|670.9|11000|49
+Feliz Natal|383.6|357.8|11000|66
+Varre-Sai|644.6|536.4|11000|22
+Moreilândia|691|261.2|11000|87
+Arraias|543.2|369|11000|63
+Guiratinga|406.8|439.6|11000|66
+Florânia|745.6|230.9|11000|84
+Cristino Castro|597.5|285.2|11000|89
+Poção|747.9|272.4|10000|87
+Buriti Alegre|501.2|477.2|10000|64
+Santa Maria de Itabira|619.8|504.8|10000|31
+Alfredo Wagner|495.3|685.1|10000|48
+Itaipé|648.6|461.7|10000|33
+Bofete|516.8|583.3|10000|14
+Macajuba|674.8|352.7|10000|74
+Fervedouro|636.4|532|10000|32
+Muquém do São Francisco|611|351.3|10000|77
+Paranã|524.3|362.5|10000|63
+Iacanga|501.5|557|10000|14
+Ribeirão Cascalheira|445.5|369.2|10000|66
+Arvorezinha|438.5|711.7|10000|51
+Planalto|420.8|676.7|10000|55
+Terra Alta|523.8|129|10000|91
+Cotriguaçu|310.6|307.2|10000|66
+Coronel Freitas|427.9|667.3|10000|49
+Constantina|422.2|685.9|10000|54
+Senhora dos Remédios|610.3|538.5|10000|32
+Capitólio|561|529.7|10000|37
+Catunda|678|201.2|10000|88
+Cristina|576.7|564|10000|35
+Mercês|615.2|542.1|10000|32
+Sarapuí|525.5|595|10000|15
+Itabirinha|657.3|486.2|10000|33
+Guaraci|503.1|527.2|10000|17
+São Luís do Paraitinga|575.8|585.9|10000|12
+Matina|625|389.1|10000|77
+Santo Antônio do Jacinto|678.5|443.5|10000|33
+Carlinda|365.4|308.3|10000|66
+Anamã|253.9|179.8|10000|97
+Caracol|615.4|294.5|10000|89
+São Romão|580.6|440.1|10000|38
+Virginópolis|627.9|491.6|10000|33
+General Salgado|474.8|530.4|10000|17
+Alto Paraíso de Goiás|531.6|393.8|10000|62
+Jordânia|678.4|430.3|10000|33
+Maurilândia|475.2|473.6|10000|64
+Santo Antônio das Missões|377.5|703.5|10000|55
+Rubim|671.2|440.2|10000|33
+Ouroeste|474.6|516.6|10000|17
+Irineópolis|466|652.3|10000|47
+São Geraldo|625.3|536.3|10000|32
+Itapitanga|690.7|399.7|10000|73
+Novo Oriente de Minas|657.7|462|10000|33
+Rio Acima|606.2|518.4|10000|31
+Monsenhor Gil|629.8|219.6|10000|86
+Getulina|483.4|555|10000|14
+Igarapé Grande|584.9|201.5|10000|99
+Canápolis|598|371.9|10000|77
+São Miguel do Gostoso|769.3|210.8|10000|84
+Divisópolis|662|426.7|10000|33
+Pantano Grande|434.5|742|10000|51
+Cabeceiras do Piauí|635.8|197.8|10000|86
+Senador Alexandre Costa|600.9|213.4|10000|99
+Bonito de Minas|586.9|418.3|10000|38
+Salto do Jacuí|417.7|716.7|10000|55
+Irani|444|669.9|10000|49
+Arataca|693.7|417.1|10000|73
+São João|427.5|643.2|10000|46
+Catanduvas|418.9|629.3|10000|45
+Porto Esperidião|312.8|429.3|10000|65
+Juruena|314.8|315.6|10000|66
+Brotas de Macaúbas|629.5|349.9|10000|77
+Parnaguá|589.2|313.8|10000|89
+Iretama|439.9|612.1|10000|44
+São Sebastião do Maranhão|630.6|476|10000|33
+Umarizal|725.7|228.2|10000|84
+Mondaí|414|671.6|10000|49
+Iracema|261.2|64.5|10000|95
+São Tomé|760.5|227.8|10000|84
+Bananal|595.5|574.2|10000|12
+Envira|81.5|257.3|10000|97
+Caraíbas|656.8|406|9900|77
+Porto Xavier|379.2|689.7|9900|55
+Ipupiara|629.7|346.3|9900|77
+Santa Maria do Oeste|444.6|623.5|9900|42
+Beneditinos|634.7|217.3|9900|86
+Setubinha|638.7|465.9|9900|33
+Tabaporã|345.6|335.8|9900|66
+São João do Paraíso|540.8|237.7|9900|99
+Triunfo|710|239.8|9900|83
+Lajes|757.1|222.3|9900|84
+Nhandeara|481.2|531.3|9900|17
+Mariluz|419.1|602.9|9800|44
+Berilo|632.7|452.3|9800|33
+Apiúna|494.2|670.1|9800|47
+Ronda Alta|426|686.6|9800|54
+Guajará|328.7|167.5|9800|92
+Ribeirão do Largo|667.2|421.2|9700|77
+Redentora|409.2|684.3|9700|55
+Campo Grande|735.8|225.6|9700|84
+Bom Jesus da Serra|671.9|398.7|9700|77
+Alto Piquiri|413.2|603.5|9700|44
+São Domingos|555.6|378.6|9700|62
+Águia Branca|667.2|495|9700|27
+Candiota|408.5|773.9|9700|53
+Neves Paulista|489.4|534.6|9700|17
+Ventania|477.1|608.2|9700|42
+Palhano|722.8|203.2|9700|88
+Inácio Martins|460.4|637.5|9700|42
+Jucuruçu|678.8|450|9700|73
+Jequiá da Praia|761.5|309.4|9600|82
+Campo Erê|420.4|655.8|9600|49
+Campos de Júlio|299|388.9|9600|65
+Ferros|621.5|500.2|9600|31
+Cavalcante|532.8|386.8|9600|62
+Manoel Urbano|96.8|285.6|9600|68
+São Felipe|654.1|408.3|9600|77
+Petrolina de Goiás|495.2|434.4|9600|62
+Paranacity|439|579.5|9600|44
+Fontoura Xavier|435.1|714.2|9600|54
+Teixeira Soares|472.8|633|9500|42
+Chapada|420.6|693.1|9500|54
+Ibitirama|648.7|528.1|9500|28
+Wagner|658.6|355.8|9500|75
+Casca|442.4|704.6|9500|54
+Praia Norte|525.8|216.2|9500|63
+Sigefredo Pacheco|647.4|206.6|9500|86
+Rodelas|706.7|285.8|9400|75
+Peixe|511.2|350.4|9400|63
+Cláudia|384.2|340|9400|66
+Carneirinho|468.2|510.1|9400|34
+Anísio de Abreu|621.1|292.7|9400|89
+Japurá|150|144.7|9400|97
+Pureza|770.9|217.7|9400|84
+Sebastião Laranjeiras|623.2|402.8|9400|77
+Chupinguaia|264|361.2|9300|69
+Nova Europa|510.8|554.6|9300|16
+Antônio João|363|563.5|9300|67
+Barros Cassal|430.3|716.8|9300|54
+Jandaíra|726.3|341|9300|75
+Jaborandi|592.6|383.2|9300|77
+Marcionílio Souza|671.4|370.5|9300|75
+Rinópolis|467.6|553.5|9300|18
+Mirante da Serra|228.5|330.1|9200|69
+Juru|725.6|259.3|9200|83
+Silves|317.8|165|9200|92
+Itapiranga|321.6|163.2|9200|92
+São Domingos|431.4|659.4|9200|49
+Baía da Traição|783.3|242.2|9200|83
+Jordão|44.3|297.7|9200|68
+Brejo de Areia|570.3|194.9|9200|98
+Araújos|578.7|515.4|9200|37
+Gaúcha do Norte|420.4|375.4|9200|66
+Cerro Grande do Sul|447|751.5|9200|51
+Itapebi|691.3|431.8|9200|73
+Verdejante|702.6|267.2|9200|87
+Corumbaíba|510.8|477.2|9200|64
+Douradina|416.2|589.3|9200|44
+Queluz|586.5|571|9200|12
+Dom Inocêncio|642.5|289|9200|89
+Colméia|506.7|283.4|9200|63
+Piripá|647.6|410.4|9200|77
+Buenópolis|598.4|471.6|9200|38
+Japurá|430.9|591.3|9100|44
+Ipuiúna|558.2|561.5|9100|35
+Cajobi|505.8|535.3|9100|17
+Antônio Dias|624.6|509.2|9100|31
+Monte-Carlo|462.4|674.3|9100|49
+Mata Verde|667.2|425.9|9100|33
+Cachoeira de Pajeú|652.1|431.7|9100|33
+Brejolândia|602.8|359.9|9100|77
+Montes Altos|540.7|225|9100|99
+Rincão|520.6|550.5|9100|16
+Rondon|426.8|590|9100|44
+Alvorada|499.5|359.8|9100|63
+Palmeiras|650.8|360.8|9100|75
+Morada Nova de Minas|574.9|487|9100|37
+Boa Saúde|770|231.6|9100|84
+São Francisco do Brejão|534.3|210.8|9100|99
+Ibiassucê|636.9|396.3|9000|77
+Icaraíma|409.7|589.6|9000|44
+Santana do Manhuaçu|643.5|518.8|9000|33
+Lagoa Grande|551.7|470.8|9000|34
+Miradouro|635.1|535.5|9000|32
+Campos Lindos|544.6|268.6|9000|63
+Deputado Irapuan Pinheiro|696.6|226.7|8900|88
+Terra Nova|694.5|273.3|8900|87
+Vila Pavão|669.8|487.2|8900|27
+Palmeira d'Oeste|466.8|525.4|8900|17
+Ibirapuã|679.8|467.7|8900|73
+Tasso Fragoso|567.1|278.3|8900|99
+São João da Baliza|283.8|89.2|8900|95
+Campo Novo de Rondônia|209.8|321.3|8800|69
+São Sebastião do Oeste|581.9|522.4|8800|37
+Lontra|595.9|430.4|8800|38
+Treze Tílias|453.9|669.4|8800|49
+Vicentinópolis|485.9|468.7|8800|64
+Riacho dos Machados|621|432.5|8800|38
+Montes Claros de Goiás|454.1|432.6|8800|62
+Queimada Nova|653.6|280.4|8700|89
+Cosmorama|486.4|526.7|8700|17
+São José do Cerrito|470.4|684.3|8700|49
+Apiacás|333|299.9|8700|66
+Limeira do Oeste|470.4|507|8700|34
+São Miguel dos Milagres|774.5|294.3|8700|82
+Marilândia do Sul|455.8|597.3|8700|43
+Catuípe|401.8|697.6|8700|55
+Belo Vale|601.5|525.2|8600|31
+Sinimbu|431.6|727|8600|51
+Bodoquena|347.7|528|8600|67
+Itapuã do Oeste|218.3|292.7|8500|69
+Marcolândia|668.8|257.4|8500|87
+Carbonita|621.7|464.3|8500|38
+Guimarânia|546.1|492|8500|34
+Passa Tempo|592.1|530.4|8500|37
+Campo Florido|510.6|511.4|8500|34
+Santa Bárbara do Leste|639.1|516.1|8500|33
+Nova Monte Verde|331.3|308.8|8500|66
+Alvorada do Norte|552.2|400.9|8400|62
+Guatambú|426.3|672.3|8400|49
+Bom Retiro|492.2|687.3|8400|49
+Ipiranga do Norte|358.9|354.9|8400|66
+Pratápolis|544.8|532.4|8400|35
+Inocência|443.4|510.7|8400|67
+Alto Jequitibá|642.7|525.7|8400|33
+Redenção do Gurguéia|590.4|298.8|8400|89
+Delfinópolis|544.9|523.9|8400|35
+Santo Antônio do Aracanguá|472.1|536.5|8400|18
+Pocrane|649.3|508.5|8400|33
+Congonhinhas|470.9|593|8300|43
+Nova Glória|490.6|414.6|8300|62
+Aruanã|460.3|410|8300|66
+Anita Garibaldi|459.4|684.9|8300|49
+Arealva|503.8|560|8300|14
+Araguaçu|485.5|369|8300|63
+Praia Grande|483|719.1|8300|48
+Lagoa Alegre|629.5|198.6|8300|86
+Francisco Santos|659.2|248.4|8200|89
+Frei Inocêncio|643.7|486.1|8200|33
+Coronel Murta|638.4|445.3|8200|33
+Iramaia|663|376.3|8200|77
+Nazareno|589.8|542.5|8200|35
+Coluna|625.2|479.2|8200|33
+Mambaí|559.7|401.1|8100|62
+Santa Bárbara do Sul|417.1|700|8100|55
+Barra de São Miguel|763.8|305.9|8100|82
+Theobroma|234.8|314|8100|69
+Assis Brasil|90.7|328.3|8100|68
+São Vicente do Sul|388.4|730.5|8100|55
+Cezarina|486.5|452.7|8100|64
+Tupãssi|411.8|615.7|8100|44
+Jauru|304.7|418.7|8100|65
+Desterro|740.1|254.4|8100|83
+Santa Terezinha|481.8|664.4|8100|47
+Figueira|473.9|599.5|8100|43
+Araponga|631.6|530.8|8000|31
+Feira Nova do Maranhão|548.3|247.7|8000|99
+Pavão|662|462.2|8000|33
+Serranópolis|442.8|480.7|8000|64
+Planaltino|674.6|375.7|8000|73
+Iaras|498.7|578.2|8000|14
+Itapirapuã|469.7|428.7|8000|62
+Governador Jorge Teixeira|229.1|319.9|8000|69
+Tapiraí|531.9|602|8000|15
+Morpará|616.4|340.9|8000|77
+São Domingos do Azeitão|589.1|244.7|8000|99
+Paverama|447.4|727.3|8000|51
+Nova Fátima|689.4|341.9|8000|75
+Cajueiro da Praia|655.3|166.8|8000|86
+Formoso|557.4|410.5|7900|38
+Amapá|466.2|67.3|7900|96
+Bandeirantes|394.7|514.8|7900|67
+Boa Vista da Aparecida|413.8|634.5|7900|45
+Euclides da Cunha Paulista|430.2|571.4|7900|18
+Sanclerlândia|475.7|436.5|7900|64
+Pirambu|744.9|324.2|7900|79
+Terra Roxa|515.4|533.4|7900|17
+Marcelino Vieira|718.7|234.3|7900|84
+Tiros|562.7|495.4|7900|34
+Jati|701.9|262.4|7900|88
+Guamiranga|465.9|629.1|7900|42
+Ponte Alta do Tocantins|531.3|324.3|7800|63
+Bom Jardim de Goiás|438.6|436.8|7800|64
+Ipumirim|439.3|671.1|7800|49
+Itamarati|116.9|236.9|7800|97
+São José da Barra|555.8|531.9|7800|35
+Cachoeira Dourada|492.5|484.6|7800|64
+Nova Itarana|680.6|371|7800|73
+Babaçulândia|526.9|252.6|7800|63
+Isaías Coelho|648.5|263.4|7800|89
+Candeal|699.6|346|7800|75
+Juranda|425.1|612.1|7800|44
+Itauçu|489.8|436.6|7700|62
+Borrazópolis|450.2|601.6|7700|43
+Bom Jesus do Araguaia|451.8|353.5|7700|66
+Santa Terezinha|471.7|318.7|7700|66
+Angelândia|636.5|468.5|7700|33
+Senador Firmino|620.1|536|7700|32
+São Rafael|744.3|224.4|7700|84
+Novo Horizonte do Oeste|242|344|7700|69
+Reginópolis|497.5|557|7700|14
+Glorinha|466.3|734.9|7700|51
+Anaurilândia|427.6|563.4|7700|67
+Formosa do Oeste|415.7|609.3|7600|44
+Barro Alto|503.7|411|7600|62
+São José da Bela Vista|529.2|529.2|7600|16
+Iepê|460.5|573.7|7600|18
+Palma Sola|416.4|654.7|7600|49
+Portalegre|722.2|228.9|7600|84
+Serra Negra do Norte|734.1|241.8|7600|84
+Cubati|755|245.8|7600|83
+Boa Vista do Gurupi|555.9|143.9|7600|98
+Cabeceiras|543.5|428.3|7600|61
+Moema|573.8|513.2|7500|37
+Cordisburgo|595.6|498|7500|31
+Nova Redenção|660.6|366.7|7500|75
+Tarrafas|686.8|242.2|7500|88
+Corumbiara|264.3|369.6|7500|69
+Jericó|725.8|239.5|7500|83
+Jacuí|547.2|538.2|7500|35
+Esperantina|511.8|215.2|7500|63
+Baldim|602.9|501.4|7500|31
+Santa Fé do Araguaia|507.9|251.7|7500|63
+Pedro Osório|425.5|781.1|7500|53
+Iraí|417|673.7|7500|55
+São Mamede|740.1|247|7500|83
+Castanheira|309.9|332.2|7500|66
+Assunção do Piauí|661|225.6|7500|86
+Munhoz|554.8|572.6|7500|35
+Jangada|352.2|416.5|7400|65
+Santa Cruz do Arari|498.5|121.4|7400|91
+Lavras do Sul|404.1|756.5|7400|55
+Bonfim|597.2|523.5|7400|31
+Alto Rio Novo|661.7|496.5|7400|27
+Buriti dos Montes|660.1|214.6|7400|86
+Guaraqueçaba|515.4|631.6|7400|41
+Arneiroz|678.8|234.9|7400|88
+Major Vieira|475.4|655.2|7400|47
+Campo Alegre de Goiás|526.4|466.5|7400|64
+Ribamar Fiquene|534.3|227|7400|99
+Guarani das Missões|390.8|695.1|7400|55
+Curral de Dentro|645.1|431.1|7400|33
+Jussiape|650.1|381|7400|77
+Pium|498.4|318.2|7400|63
+São Gonçalo do Abaeté|565.3|481.4|7400|38
+Cristalândia do Piauí|578.3|322.4|7400|89
+Sud Mennucci|463.5|531.3|7400|18
+Sericita|632.4|526.6|7300|31
+Timbó Grande|468.5|660.7|7300|49
+Bilac|472.6|546.5|7300|18
+São José de Ubá|643.1|545.6|7300|22
+Cristal|441|760.8|7300|51
+Divinópolis do Tocantins|497.7|305.1|7300|63
+Campo Belo do Sul|466.8|689.6|7300|49
+Macururé|700.8|292.3|7300|75
+Cônego Marinho|593.6|417.7|7200|38
+São Pedro do Turvo|487.2|575.5|7200|14
+Nazarezinho|715.5|246.8|7200|83
+Paraí|446.2|705.4|7200|54
+Jóia|399.6|706.6|7200|55
+Iraí de Minas|532.8|495|7200|34
+Amapá do Maranhão|561.7|141.7|7200|98
+Claro dos Poções|597.8|454.9|7200|38
+Luís Domingues|564|134.7|7200|98
+Novo São Joaquim|421.6|409.7|7200|66
+Joviânia|489.7|470.2|7200|64
+Araguapaz|469.4|413.5|7200|62
+Ferreira Gomes|458.4|91|7100|96
+Jaraguari|394|519.6|7100|67
+São Roque de Minas|554.7|521.8|7100|37
+Lassance|590.4|471.8|7100|38
+Palmeirópolis|514|371.3|7100|63
+Pintópolis|578.9|433.6|7100|38
+Faina|474.8|420.9|7100|62
+Abadiânia|507.9|436.7|7100|62
+Campo do Tenente|488.3|646.5|7100|41
+Lajeado Novo|541.3|232.2|7100|99
+São Miguel das Missões|390.9|704.7|7100|55
+Dirceu Arcoverde|633.3|295.8|7100|89
+Itamari|688.3|386.4|7100|73
+Governador Luiz Rocha|600.5|217.7|7000|99
+Catuji|651.7|459.5|7000|33
+Santana de Pirapama|601.1|495.5|7000|31
+Marajá do Sena|573|200.7|7000|98
+Santana da Boa Vista|419.7|757.8|7000|53
+Antônio Olinto|478.1|646.7|7000|42
+Natividade da Serra|573.2|589.2|7000|12
+Clementina|473|549.9|7000|18
+Maetinga|652.2|404.7|7000|77
+Itacajá|526.6|276.6|7000|63
+Varjão de Minas|561.4|482.2|7000|38
+Boa Vista do Buricá|399.8|684.4|7000|55
+Nova Lacerda|289.8|400.8|7000|65
+Doverlândia|435.6|447.4|7000|64
+Pedro Gomes|391|476.3|6900|67
+Pau d'Arco|481.1|265.3|6900|94
+Potiraguá|684.5|424|6900|73
+São Thomé das Letras|582.3|553.4|6900|35
+Boa Hora|639.5|196.4|6900|86
+Casserengue|765.6|244.1|6900|83
+Montezuma|632.1|415.2|6900|38
+Palestina do Pará|515.7|223.2|6900|94
+Dores do Rio Preto|645.1|531.2|6900|28
+Salvador do Sul|451.8|724.7|6900|51
+Livramento|743.1|256.1|6900|83
+Taquarivaí|508.1|601.2|6900|15
+Barra do Turvo|511.9|619.5|6900|15
+Riachinho|562.2|437.2|6900|38
+Floresta|440.4|594.3|6900|44
+Dionísio|626.4|513.2|6800|31
+Estrela do Sul|528.1|489.9|6800|34
+Santa Filomena do Maranhão|590.8|218.3|6800|99
+São José do Ouro|450.1|686.7|6800|54
+Iguatama|567.8|520.3|6800|37
+Alagoinha do Piauí|663.2|248.7|6800|89
+Careaçu|568|560.3|6800|35
+Denise|340.9|406.3|6800|65
+Manoel Viana|372.3|728.2|6800|55
+Laguna Carapã|379|571.2|6800|67
+Junco do Seridó|747.7|248.4|6800|83
+Nova Cantu|430.6|617.6|6800|44
+Erval Seco|411.9|681.7|6800|55
+Ouro Verde do Oeste|403.9|619.8|6800|45
+Bom Jardim de Minas|598.2|558.3|6800|32
+Altaneira|687.2|248.5|6800|88
+Ibiraiaras|449.3|700.3|6800|54
+Santo Antônio da Alegria|539|539.8|6800|16
+São Tomás de Aquino|540|533.3|6700|35
+Juti|389.9|578|6700|67
+Ajuricaba|406.6|697.3|6700|55
+Faxinal do Soturno|413.1|727.8|6700|55
+Sapopema|470.4|600.9|6700|43
+Monte Alegre de Goiás|544.2|375.8|6700|62
+Luiziana|436.5|609.1|6700|44
+Nazaré do Piauí|628.6|248|6700|89
+Comercinho|646.1|438.6|6700|33
+Rodeio Bonito|418.6|679.9|6700|55
+Monte Alegre|756|226.2|6600|84
+Lagamar|545.8|478|6600|34
+Santo Antônio do Retiro|629.6|418.7|6600|38
+Cabeceira Grande|540.2|433|6600|38
+Espírito Santo do Dourado|563|560.4|6600|35
+Chuí|412.9|824.5|6600|53
+São José do Piauí|652.5|245.9|6600|89
+Guairaçá|428.3|579.6|6600|44
+Bom Sucesso|446.7|596.5|6600|43
+Antônio Martins|723.9|232.7|6600|84
+Roque Gonzales|381.5|694.9|6600|55
+Santana dos Garrotes|722.3|256.2|6600|83
+Goioxim|442.1|629.1|6600|42
+Jandaíra|759.4|215.4|6600|84
+Periquito|637.2|498.6|6600|33
+Reserva do Iguaçu|441.5|643.4|6600|42
+Taiúva|513|540.5|6500|16
+Almas|538.6|341.2|6500|63
+Milton Brandão|653|202.3|6500|86
+Guarda-Mor|540|469.4|6500|38
+Ponto Belo|671.2|476.8|6500|27
+Felisburgo|666.8|445.7|6500|33
+Machacalis|667.7|454.9|6500|33
+Jequitaí|593.1|458.2|6500|38
+Aratiba|436|678.2|6500|54
+Vale do Paraíso|239.3|318.3|6500|69
+Ministro Andreazza|251.7|331|6500|69
+Rio do Campo|479.2|668.2|6500|47
+Altamira do Maranhão|572.7|191.6|6400|98
+Novo Mundo|378|308.2|6400|66
+Sales|492|545.2|6400|17
+Cocalinho|462.1|399.2|6400|62
+Formigueiro|412|737.6|6400|55
+Dois Irmãos do Tocantins|500.7|294.1|6400|63
+Santa Albertina|467.4|517.2|6400|17
+Cocal dos Alves|653.1|180.2|6400|86
+Padre Marcos|663.9|255.7|6400|89
+São Francisco de Goiás|496.8|431|6400|62
+Boa Ventura de São Roque|451.1|622.2|6400|42
+Boa Vista|757.2|253.7|6400|83
+Mariópolis|430.8|654.9|6400|46
+Cambará do Sul|479.1|715.7|6400|54
+Engenheiro Navarro|603|459.1|6400|38
+Indaiabira|638.1|421.8|6300|38
+Paulo Frontin|465.3|647.9|6300|42
+Santa Maria do Herval|462.1|726.1|6300|51
+Dom Expedito Lopes|649.2|247.7|6300|89
+Palmópolis|673.6|447.7|6300|33
+Caiçara do Norte|761|209.5|6300|84
+Ibiaí|583.7|450.4|6300|38
+Jandaia|479.1|454.3|6300|64
+Abadia dos Dourados|533.9|484.5|6300|34
+Taciba|456.3|567.8|6300|18
+Adrianópolis|502.2|617.3|6300|15
+General Carneiro|426.9|426.4|6200|66
+Boqueirão do Leão|433.4|721.6|6200|51
+Aiuruoca|589.9|558.9|6200|35
+Galiléia|651.2|495.3|6200|33
+Pérola d'Oeste|407.2|643.1|6200|46
+Betânia do Piauí|666.1|271.7|6200|89
+Tunas do Paraná|500.3|624.3|6200|41
+Luislândia|590.2|434.8|6200|38
+Caatiba|673.8|411.2|6200|77
+Echaporã|478|568.7|6200|18
+São José do Jacuri|628.6|480|6200|33
+Herval|414.1|784.8|6200|53
+Mundo Novo|476.4|386.4|6200|62
+Vidal Ramos|494.9|678.1|6200|47
+Santo Inácio|446.1|574.5|6200|44
+Extrema|154.9|304.5|6200|69
+Pacujá|668|187.8|6200|88
+Indianópolis|523.7|496.1|6200|34
+Central de Minas|655.9|490.3|6200|33
+São José do Xingu|427.1|325.5|6200|66
+Ribeiro Gonçalves|577.2|259.8|6200|89
+Mendonça|490.4|541.9|6200|17
+Colônia do Gurguéia|606.2|272.4|6200|89
+Santa Bárbara de Goiás|488|444.4|6100|62
+Afonso Cunha|615.5|190.9|6100|98
+Potiretama|718.9|222.8|6100|88
+Alecrim|386.7|684.1|6100|55
+São João da Serra|644|218.6|6100|86
+Salto da Divisa|683.1|432.5|6100|33
+Saudade do Iguaçu|429.6|640.2|6100|46
+Itarumã|455|490.4|6100|64
+Irajuba|680.3|375.6|6100|73
+Jenipapo de Minas|636.8|455|6100|33
+Novo Oriente do Piauí|643.4|237.4|6100|89
+Camalaú|745.5|266.4|6100|83
+Alto Horizonte|495.2|395|6100|62
+Olho d'Água|727|253.1|6100|83
+Darcinópolis|527|242.6|6100|63
+Malta|731.6|246.6|6000|83
+Morro Redondo|429.4|774.6|6000|53
+Araguacema|490.9|284.9|6000|63
+Itaju do Colônia|687.5|414.6|6000|73
+Águas de Chapecó|422.3|670.9|6000|49
+Orindiúva|495|520.4|6000|17
+Vereda|680.3|457.9|6000|73
+Enéas Marques|418.7|645.7|6000|46
+Hulha Negra|404.6|770.3|6000|53
+Américo de Campos|487.4|522.9|6000|17
+Anta Gorda|441.9|714|6000|51
+São João do Sabugi|738|242.8|6000|84
+Inaciolândia|482.3|484.5|6000|64
+Porto Rico do Maranhão|590.3|145.4|6000|98
+Anchieta|415.4|658.9|5900|49
+São Bento do Tocantins|524|228.8|5900|63
+Itanagra|721.2|355.3|5900|75
+Bonfim do Piauí|624.5|292.3|5900|89
+Nova União|610.3|509.9|5900|31
+Barra de São Miguel|755.6|263.7|5900|83
+Bossoroca|384|708.5|5900|55
+Barão do Triunfo|447.3|746.6|5900|51
+Campina das Missões|385.2|691.7|5900|55
+Fazenda Nova|466.4|436.2|5900|62
+Alto Boa Vista|454.4|343.3|5900|66
+Janiópolis|426.4|606|5900|44
+Maria Helena|417.9|594.5|5900|44
+Jutaí|104|212|5900|97
+São João do Jaguaribe|716.5|213.7|5900|88
+Divisa Nova|558.1|548.9|5900|35
+Sapucaia|488.4|247.4|5800|94
+Gracho Cardoso|738|313.8|5800|79
+Nova Olímpia|420.2|591.3|5800|44
+Santa Cruz do Piauí|646.6|252.2|5800|89
+Vila Propício|504.2|421.1|5800|62
+Rio Grande do Piauí|619.3|264.2|5800|89
+Botumirim|621.8|450.4|5800|38
+Juvenília|598.8|396.4|5800|77
+São Pedro do Iguaçu|404.9|623.4|5800|45
+São Pedro dos Crentes|551.4|245|5800|99
+Vargem Alegre|636|508.2|5800|33
+Itirapuã|537.6|530.2|5800|16
+Nova Maringá|340.5|371|5800|66
+Boa Esperança do Norte|379|380.9|5800|66
+Piratuba|446.6|678.8|5800|49
+Anhembi|519.5|576.5|5800|14
+Machadinho|448.6|682.1|5700|54
+Pato Bragado|397.5|616.6|5700|45
+Monte do Carmo|519.8|324.7|5700|63
+Palma|635.7|545.9|5700|32
+Doutor Ulysses|493.6|615.3|5700|41
+Britânia|458.8|416.6|5700|62
+Porto dos Gaúchos|333.7|340.4|5700|66
+Rubelita|636.7|440.9|5700|38
+Pinhão|727.5|320.7|5700|79
+Santa Carmem|376.4|349.4|5700|66
+Barra Longa|621.2|522.6|5700|31
+Gaurama|440.1|682.5|5700|54
+São Raimundo do Doca Bezerra|580.5|210.4|5600|99
+Coronel Domingos Soares|441.4|652.1|5600|46
+Itaverava|609.8|531|5600|31
+Grandes Rios|451.9|606.1|5600|43
+Barbosa|483|543.6|5600|18
+Frei Gaspar|653.4|475.6|5600|33
+Bom Princípio do Piauí|649.1|172|5600|86
+Caraúbas do Piauí|645.1|177.7|5600|86
+Sertaneja|465.7|581.8|5600|43
+Laranjal|432.6|622.3|5600|42
+Itaubal|466|93.9|5600|96
+Poloni|485.5|533.3|5600|17
+Luminárias|583.9|548.9|5600|35
+São João do Caiuá|435.3|577.8|5600|44
+Alcantil|760.9|263.5|5600|83
+Douradina|389.7|560.3|5600|67
+São Francisco de Assis do Piauí|648.3|273.5|5600|89
+Sambaíba|575.1|251.3|5600|99
+Bertolínia|603|261.4|5600|89
+Arapoema|500.7|261.8|5600|63
+Pai Pedro|620.7|422.4|5600|38
+Pirajuba|508|514.6|5500|34
+Bonfinópolis de Minas|562.3|444.2|5500|38
+São João da Fronteira|656.8|187.3|5500|86
+Paraíso das Águas|421.8|495.7|5500|67
+Severiano Melo|722.8|223.9|5500|84
+Rosário do Ivaí|457|608.4|5400|43
+Jacuípe|772.8|285.7|5400|82
+Rio Espera|612.5|534.8|5400|31
+Patos do Piauí|657.1|262.2|5400|89
+Coroados|476.4|545.4|5400|18
+São Francisco do Piauí|631.1|253.6|5400|89
+Júlio Borges|597.2|315.8|5400|89
+Timbé do Sul|485.1|710.8|5400|48
+Olhos d'Água|610.5|461.6|5400|38
+Vitor Meireles|485.3|666.7|5400|47
+Aroazes|646.1|230.8|5400|89
+Botuverá|500.5|673.8|5400|47
+Aragominas|511.4|251.7|5400|63
+Angelina|502.3|682.1|5400|48
+Cabixi|270.9|380.6|5400|69
+Bocaina de Minas|594.1|563|5300|32
+Lagoão|426.1|720|5300|51
+Figueirópolis|498.5|352.6|5300|63
+Alvorada do Gurguéia|604.7|277.7|5300|89
+Santana do Riacho|607.7|498.9|5300|31
+Amaral Ferrador|436.8|758|5300|51
+Sentinela do Sul|450.4|751.8|5300|51
+Campinas do Sul|429.4|685.5|5300|54
+Fartura do Piauí|626.2|298.7|5300|89
+Americano do Brasil|482.3|437.7|5300|64
+São Felipe d'Oeste|252|347.9|5300|69
+Silvanópolis|518.6|332.5|5300|63
+Santa Maria da Serra|518.8|571.6|5200|19
+Gonzaga|632.4|491.6|5200|33
+Nossa Senhora de Nazaré|638.6|200.9|5200|86
+Aliança do Tocantins|503.3|335.8|5200|63
+Juazeiro do Piauí|647.8|211.8|5200|86
+Landri Sales|603.4|253.9|5200|89
+Tavares|460.1|767.5|5200|51
+Manoel Emídio|604.6|268.9|5200|89
+Rochedo|384.1|515.5|5200|67
+Ibertioga|602.7|547.1|5200|32
+Gurinhatã|486.3|499.8|5200|34
+Salto do Itararé|489.5|594.1|5200|43
+Madre de Deus de Minas|595.4|548.2|5200|32
+Veredinha|627.3|461.6|5200|38
+Barra do Chapéu|501.5|613.2|5200|15
+Lindoeste|410.5|630.6|5200|45
+São Jorge do Ivaí|436.1|590.5|5200|44
+Itaúba|377.2|329.7|5200|66
+Junco do Maranhão|560.6|145.7|5100|98
+Diamante do Norte|424.8|573.6|5100|44
+Rio Preto|605.4|561.3|5100|32
+Felício dos Santos|617.1|475.9|5100|38
+Ubirajara|488.7|570.8|5100|14
+São Nicolau|376.7|696|5100|55
+Japi|763.1|237.7|5100|84
+Lagoinha|578.2|583|5100|12
+Aparecida do Rio Negro|522.6|308.2|5100|63
+Padre Carvalho|631.7|440|5100|38
+Pequizeiro|503.3|280.7|5000|63
+Caracol|341.5|559.7|5000|67
+Dores de Guanhães|623.4|496.6|5000|33
+Nova Colinas|556.8|250.9|5000|99
+Santana de Mangueira|715.4|259.7|5000|83
+Caseara|482.9|294.5|5000|63
+Aguiar|718.6|250.4|5000|83
+Sucupira do Riachão|611.1|236.7|5000|99
+Curvelândia|323.5|424.1|5000|65
+Itaguari|489.9|430.7|5000|62
+Água Fria de Goiás|526.4|411.2|5000|62
+Santa Fé de Goiás|459.9|427.6|5000|62
+Honório Serpa|434.3|650.1|4900|46
+Campinas do Piauí|644.4|261.8|4900|89
+Congo|748.8|264.6|4900|83
+Erval Grande|430.6|678.1|4900|54
+Tunápolis|409.2|668.6|4900|49
+Barrolândia|507.5|305.8|4900|63
+Ouro Branco|743.1|242.5|4900|84
+Palmeirante|523.5|265.9|4900|63
+Dom Joaquim|616.9|494.6|4900|31
+Combinado|551.2|366.2|4900|63
+Campos Novos Paulista|481.9|572.4|4900|14
+São Pedro da União|549.7|540.6|4900|35
+Firmino Alves|683.5|411.3|4900|73
+Nova Esperança do Sul|385.4|724|4900|55
+Braganey|419.6|620.8|4900|45
+Rio Negro|382.3|504.8|4800|67
+Goianorte|503.4|284.4|4800|63
+Patis|600.4|434|4800|38
+São Luiz do Norte|495.4|408.8|4800|62
+Barracão|452.8|684.5|4800|54
+Congonhas do Norte|608.4|491.2|4800|31
+Morros|556|298|4800|99
+São João da Lagoa|595|450.2|4800|38
+Salmourão|464.8|551.3|4800|18
+Parazinho|765.2|212.8|4800|84
+Rio Sono|524|295.9|4800|63
+Brejinho de Nazaré|510.7|329.5|4800|63
+Gameleiras|619.5|413.3|4800|38
+Santa Rosa do Tocantins|519.6|338.7|4800|63
+Liberato Salzano|420.5|682.8|4800|55
+Marianópolis do Tocantins|488.9|305|4800|63
+Amaporã|426.2|583.1|4800|44
+Santa Maria do Salto|679|437.6|4800|33
+Santa Rita de Jacutinga|600.1|562.6|4800|32
+Guaraci|449|580.5|4700|43
+Janduís|733.8|228.7|4700|84
+Bandeira|670.8|430|4700|33
+Rosário da Limeira|631.8|537.4|4700|32
+Novo Horizonte do Sul|404.8|573.9|4700|67
+Aricanduva|630.9|471.4|4700|33
+Três Palmeiras|425.1|683.2|4700|54
+São Bento Abade|580.6|550.4|4700|35
+Laje|662.8|312.9|4700|74
+Caibaté|389.2|698.4|4700|55
+Luiziânia|475.5|552.4|4700|18
+Mata|392.8|727.6|4700|55
+Analândia|528.7|562.1|4700|19
+Ribeirão do Sul|483.3|576.4|4700|14
+Mirassolândia|492.7|529.7|4700|17
+Nazaré|528.7|235.9|4700|63
+Formoso|504.4|383.9|4700|62
+Claraval|536.3|525.1|4700|34
+Santa Rosa do Piauí|636.4|244.4|4600|89
+Fruta de Leite|631.4|434.8|4600|38
+Barra do Ouro|528.3|262.4|4600|63
+Rio do Prado|670.6|445.1|4600|33
+Campo Alegre do Fidalgo|645.3|276.3|4600|89
+Nova Independência|452.2|540.1|4600|18
+Pindorama do Tocantins|530.4|332.3|4600|63
+Nova Guarita|373.8|315.5|4600|66
+Marabá Paulista|442.7|561.7|4600|18
+São José do Seridó|744.4|237.4|4600|84
+Diamante d’Oeste|399.9|623.6|4600|45
+Alfredo Marcondes|453.7|558.4|4600|18
+Valério|517.3|342.4|4500|63
+Augusto de Lima|596.7|476.5|4500|38
+Alcinópolis|407.9|481.1|4500|67
+Arraial|631.4|241.6|4500|89
+Lagoa do Sítio|650.3|238.7|4500|89
+Avaí|495.3|562.6|4500|14
+Várzea Grande|637.1|239.3|4500|89
+Marquinho|436.9|627.3|4500|42
+Francisco Dumont|597.3|459.9|4500|38
+Jerumenha|611.8|250.3|4500|89
+Jatobá do Piauí|645.6|203.7|4500|86
+Catingueira|729.8|251|4500|83
+Itaguajé|442.7|572.7|4500|44
+Turvânia|479.3|445.2|4500|64
+Canabrava do Norte|445.4|330.6|4500|66
+Fortaleza dos Valos|417.5|710|4500|55
+Nova Nazaré|446|390.8|4500|66
+Cutias|466|88.4|4500|96
+Morro Cabeça no Tempo|603.8|303.6|4500|89
+Volta Grande|631.2|554.4|4400|32
+Braúnas|627.7|496.5|4400|33
+Maçambara|360.7|717.9|4400|55
+Cravolândia|685.7|377.8|4400|73
+Flores do Piauí|623.5|264.5|4400|89
+Curralinhos|625.4|220.7|4400|86
+São Lourenço do Piauí|631.2|292.4|4400|89
+São Félix de Balsas|585.7|250.2|4400|99
+Serranópolis de Minas|624.6|428.5|4400|38
+Planalto|483.4|538.6|4400|18
+São João da Varjota|644.7|246.8|4400|89
+Monte Formoso|656.9|450.5|4400|33
+Itajá|451.1|496.8|4400|64
+Gavião|686.3|339.1|4400|74
+Fronteira dos Vales|663.5|451|4300|33
+Leme do Prado|628.1|455|4300|33
+Araguanã|509.1|240.1|4300|63
+Contendas do Sincorá|661.2|386.1|4300|77
+Ocauçu|483.5|568.9|4300|14
+Aporé|443.5|494.6|4300|64
+Dueré|496.6|336.5|4300|63
+David Canabarro|445.1|700.7|4300|54
+Bernardo Sayão|504.2|266.1|4300|63
+Itapirapuã Paulista|498.6|615.4|4300|15
+Ponte Alta do Bom Jesus|552.4|351.8|4300|63
+Guaribas|608.1|296.9|4300|89
+Paraíso|408.6|660.7|4300|49
+Santo Antônio da Barra|469.3|465|4300|64
+São João do Tigre|745|270.3|4300|83
+Nova Palmeira|753.6|242|4300|83
+Teixeirópolis|237|327.8|4300|69
+Júlio Mesquita|486.3|559.6|4300|14
+Itacambira|615.8|454.6|4300|38
+Coronel José Dias|632.4|285.4|4200|89
+Couto de Magalhães de Minas|612.5|475.8|4200|38
+Barra do Quaraí|330.9|742.4|4200|55
+Torixoreu|430.9|436.6|4200|66
+Marilac|640.3|484.9|4200|33
+Paineiras|571.3|493.2|4200|37
+Monte Castelo|450.6|544.3|4200|18
+Ramilândia|401.5|627.5|4200|45
+Vila Boa|540.8|412.4|4200|61
+Santo Antônio do Leste|409.8|407.5|4200|66
+Santa Bárbara do Tugúrio|610.8|543.2|4200|32
+Berizal|647.1|424.4|4200|38
+Divino das Laranjeiras|652.4|490.6|4200|33
+São José dos Ausentes|480.7|708.9|4200|54
+Aceguá|398.7|781.1|4200|53
+Riacho Frio|582.9|311.7|4200|89
+Espírito Santo do Turvo|493.4|574.4|4200|14
+Pequi|588.8|508.7|4200|37
+Cacaulândia|224.1|316.1|4200|69
+Nova Santa Rita|641|270.2|4100|89
+Cariri do Tocantins|498.8|347.7|4100|63
+Socorro do Piauí|631.9|265.9|4100|89
+Monteiro Lobato|565.2|580.1|4100|12
+Passagem Franca do Piauí|633.2|225.5|4100|86
+Populina|471.2|515.1|4100|17
+Pontalinda|471.5|525.9|4100|17
+Parecis|250|353.9|4100|69
+Tapira|545.5|514.9|4100|34
+Arambaré|452|758.8|4100|51
+Pedra do Indaiá|577.8|522|4100|37
+Novo Acordo|528.5|308.4|4100|63
+Porto Amazonas|484.2|636.9|4100|42
+Paes Landim|636.9|264.2|4100|89
+Pau d'Arco|494.6|259.4|4100|63
+Guarani de Goiás|552.4|389.7|4100|62
+São José de Espinharas|735.5|245.4|4100|83
+Salgado Filho|414.8|650.8|4100|46
+Domingos Mourão|656.6|193.3|4100|86
+Porteirão|478.7|470.3|4100|64
+Ouro Verde de Goiás|498.1|437|4100|62
+Ribeira do Piauí|627.7|262.5|4100|89
+Goianá|618|549.4|4100|32
+Rifaina|533.6|518.3|4000|16
+Carrancas|589.1|548.4|4000|35
+Iporanga|510.1|615.7|4000|15
+Matrinchã|467.1|420.8|4000|62
+Bugre|637.1|504.3|4000|33
+Feliz Deserto|755.9|315.1|4000|82
+Bannach|474.1|255.5|4000|94
+Bom Jardim da Serra|489.5|699.5|4000|49
+Campos Verdes|488.8|396.3|4000|62
+Edealina|488.7|462.1|4000|64
+Miravânia|593.9|406.3|4000|38
+Rianápolis|491.8|420.9|4000|62
+Itapura|451.8|530.3|4000|18
+Alvarenga|647.4|504.2|4000|33
+São João do Pacuí|591.7|443.7|4000|38
+Marques de Souza|440.1|722.1|4000|51
+Materlândia|620.8|484.2|4000|33
+Conceição do Tocantins|536|354.4|4000|63
+Caraúbas|752.1|263|3900|83
+Campina do Simão|445.8|627.2|3900|42
+Prata|740.4|262.4|3900|83
+Chiapetta|403.2|690.1|3900|55
+Santa Cruz de Salinas|647.1|434.4|3900|38
+Medeiros|557.5|516.4|3900|37
+União do Sul|394.9|340.4|3900|66
+Cromínia|494.4|459.3|3900|64
+Alto Alegre|478.7|550.4|3900|18
+Pau d’Arco do Piauí|634.2|213.4|3900|86
+Sandolândia|483.5|360.9|3900|63
+Vila Nova do Sul|404.3|745.6|3900|55
+Nova Brasilândia|382.7|410.8|3900|66
+São José do Barreiro|590.4|573.3|3900|12
+Palminópolis|478.7|449|3900|64
+Lajedão|675.1|466.1|3800|73
+União de Minas|475.3|506.5|3800|34
+São José da Safira|639.1|481.1|3800|33
+Pinhal Grande|415.9|722.6|3800|55
+Pracuúba|466.2|73.3|3800|96
+Araçu|488.4|439.8|3800|62
+Jaboticaba|416.5|683.5|3800|55
+Montividiu do Norte|508.2|377.6|3800|62
+Ipiaçu|483.1|488.8|3800|34
+Juramento|610.3|450.1|3800|38
+Campestre de Goiás|488.1|448.3|3800|62
+Ponto Chique|580.7|445.5|3700|38
+Santana do Deserto|618.7|558.3|3700|32
+Pejuçara|408.9|701.5|3700|55
+Minduri|589.9|552.5|3700|35
+Ibirapuitã|431.8|706.1|3700|54
+Novo Planalto|491.9|375.4|3700|62
+Campo Azul|585.8|442.9|3700|38
+Campinaçu|510.6|386.7|3700|62
+Brasilândia do Sul|411.5|607.2|3700|44
+Dom Bosco|556.6|446|3700|38
+Cachoeira da Prata|592.9|506.4|3700|31
+Jaquirana|474.8|712|3700|54
+Tunas|422.9|717|3700|51
+Itapiratins|519.8|276.4|3700|63
+Salto do Céu|319.5|414.3|3700|65
+Fortaleza do Tabocão|511.6|290.1|3700|63
+Nova Módica|652|483.4|3700|33
+Santo Inácio do Piauí|643.7|257.1|3600|89
+Sandovalina|446.7|569.2|3600|18
+Doutor Pedrinho|492.3|662.9|3600|47
+Saltinho|420.9|660.6|3600|49
+Josenópolis|631.7|443.8|3600|38
+Paim Filho|446.8|685.3|3600|54
+Pavussu|617.5|268|3600|89
+Taquarussu|415|569.9|3600|67
+Campos Borges|422|712|3600|54
+Lagoa do Tocantins|531|316.9|3600|63
+Altamira do Paraná|427.7|620.4|3600|44
+Jateí|395.9|569.8|3600|67
+Novo Cabrais|423|731.5|3600|51
+Mutunópolis|496.5|385.5|3600|62
+Pratinha|554.4|511.2|3600|34
+Bom Sucesso de Itararé|499.1|609.8|3600|15
+Urutaí|518|463|3600|64
+Diogo de Vasconcelos|618|526.9|3500|31
+Hidrolina|492.7|405.9|3500|62
+Figueirão|409.2|488.5|3500|67
+Santa Isabel|493.5|417.8|3500|62
+Bandeirantes do Tocantins|510.3|263.8|3500|63
+Lajedinho|663.9|357.2|3500|75
+Novo Brasil|467.8|433.1|3500|62
+Rondolândia|252.8|326.3|3500|66
+Santa Fé de Minas|573.7|446.9|3500|38
+Fátima|503.8|324.6|3500|63
+Lajeado|514.8|304.1|3500|63
+Natalândia|552.1|442.9|3500|38
+Bocaina do Sul|483.1|686.1|3500|49
+Araguaiana|445.4|426.9|3500|66
+Cristianópolis|507.9|457.4|3500|64
+Fortaleza de Minas|547.6|534.7|3500|35
+Rio Crespo|224|303.2|3500|69
+Recursolândia|537.1|283.4|3500|63
+Santa Rita do Trivelato|376.5|387.2|3500|65
+Conselheiro Mairinck|478.6|594.8|3500|43
+Gameleira de Goiás|509.1|442.6|3500|62
+Calmon|460.1|660.4|3400|49
+Santa Cruz dos Milagres|642.8|224.4|3400|89
+São Miguel do Aleixo|734.4|317.1|3400|79
+Turuçu|438.4|770.7|3400|53
+Canavieira|607.6|262.4|3400|89
+Veríssimo|515.8|509.4|3400|34
+Suzanápolis|461.5|527.2|3400|18
+Severiano de Almeida|439.7|679.1|3400|54
+São Martinho|502.4|695.6|3400|48
+Nova Rosalândia|503.7|320.7|3400|63
+Jaú do Tocantins|510.1|363.3|3400|63
+Pongaí|494.7|553.7|3400|14
+Santa Amélia|473.5|586.8|3400|43
+Santa Rosa da Serra|562.7|506.5|3400|34
+Carrasco Bonito|521.3|214.8|3400|63
+Bias Fortes|606.9|550.9|3400|32
+Santa Mônica|419.8|583.4|3400|44
+Heitoraí|485.4|426.6|3400|62
+Jari|397.5|721.3|3300|55
+Lagoa dos Patos|590.4|452.9|3300|38
+São Geraldo da Piedade|636.2|491.9|3300|33
+Bonópolis|485.8|383.5|3300|62
+São José do Peixe|630.7|258.5|3300|89
+Pontão|428.4|693.2|3300|54
+Planalto da Serra|386.5|404.7|3300|66
+Aurilândia|472.7|446.6|3300|64
+Uruana de Minas|556.9|433.7|3300|38
+Portelândia|428.4|460.7|3300|64
+São Sebastião do Umbuzeiro|741.8|271.8|3300|83
+Caiçara do Rio do Vento|762|223.6|3300|84
+Mato Rico|439.1|618.3|3300|42
+Anitápolis|499.4|689.7|3300|48
+São Valentim|431.5|681.9|3300|54
+Gastão Vidigal|478.3|533.6|3300|17
+Belmiro Braga|613.7|558.3|3200|32
+Gurjão|752.1|253.5|3200|83
+Campestre da Serra|460.1|709.9|3200|54
+Ângulo|443.7|585.3|3200|44
+Castanheiras|243.2|338|3200|69
+Major Gercino|503|678.7|3200|48
+Ponte Alta do Norte|472.7|672.9|3200|49
+Estrela do Norte|500.5|388.3|3200|62
+Sebastião Barros|585.3|325.8|3200|89
+Marmelópolis|578.7|569.1|3200|35
+Novo Machado|391.9|682.2|3200|55
+Esmeralda|458.2|693.1|3200|54
+Porto Rico|416.7|576.1|3200|44
+Chapada da Natividade|527|342|3200|63
+Porto Estrela|337.4|418.4|3200|65
+Monte Alegre dos Campos|466.3|707.4|3200|54
+Diamante do Sul|428.4|625.8|3200|45
+Antônio Almeida|598|252.9|3200|89
+Vale Verde|438.3|732.6|3200|51
+São Francisco|720.1|240.8|3100|83
+Morro do Pilar|614.5|499.9|3100|31
+Palestina de Goiás|451.3|447.7|3100|64
+Mira Estrela|479.3|516.1|3100|17
+Novo Itacolomi|451.9|597.7|3100|43
+Trombas|507.2|380.9|3100|62
+Capão do Cipó|390.9|713.1|3100|55
+Nova Roma|544.4|385.7|3100|62
+Primavera de Rondônia|255.5|346.2|3100|69
+Senhora do Porto|620.3|493|3100|33
+Presidente Kennedy|511.9|279.6|3100|63
+Prata do Piauí|637.9|221.7|3000|86
+Amorinópolis|460.1|445.3|3000|64
+Santa Cruz de Goiás|512.4|459.9|3000|64
+Fordlândia|372.1|184.8|3000|93
+Itacurubi|377.3|710|3000|55
+Lizarda|548.5|300.9|3000|63
+Tesouro|410.9|434|3000|66
+Godoy Moreira|443.5|607.1|3000|43
+João Costa|633.7|278.6|3000|89
+Perolândia|440.7|464.3|3000|64
+Córrego Danta|563.9|512.8|3000|37
+Algodão de Jandaíra|761.8|246.6|3000|83
+Chapadão do Lageado|490.9|682.6|3000|47
+Tamboril do Piauí|623.7|276.8|2900|89
+São Gonçalo do Gurguéia|575.9|309.8|2900|89
+Arenópolis|450.8|440.4|2900|64
+São Bonifácio|503.4|689.6|2900|48
+Cumari|519|479.8|2900|64
+Jaupaci|462.9|436.1|2900|64
+Campanário|647.5|479.2|2900|33
+Três Ranchos|526.3|481.7|2900|64
+Anahy|419.3|617|2900|45
+Angico|524.7|236.2|2900|63
+Vale de São Domingos|300.7|417.8|2900|65
+Aparecida do Rio Doce|459.1|480.5|2900|64
+Glória d’Oeste|315.8|427.6|2900|65
+Mateiros|553.6|320.3|2900|63
+Muitos Capões|458.4|699|2900|54
+São Martinho da Serra|404.9|726.9|2900|55
+São Félix do Piauí|639.7|227|2800|86
+Camacho|578.9|529.9|2800|37
+Santa Cruz Do Xingu|434.1|312.3|2800|66
+Rio dos Bois|511.3|295.9|2800|63
+São Miguel do Fidalgo|634.6|260.3|2800|89
+Novo Santo Antônio|643.3|214.1|2800|86
+Barra do Jacaré|478.4|583.5|2800|43
+Pedrinhas Paulista|466.2|577|2800|18
+Uirapuru|483.6|396.9|2800|62
+São José do Povo|396.9|442.1|2800|66
+Boa Vista do Sul|448.5|722.7|2800|54
+Comendador Gomes|500.4|510.1|2800|34
+Estrela do Indaiá|566.2|506.4|2800|37
+Marzagão|509.2|473.8|2800|64
+São José do Mantimento|647.1|516.7|2800|33
+Alagoa|589.2|563.1|2700|35
+Santa Maria do Tocantins|526.1|284.8|2700|63
+Centenário|442|686.5|2700|54
+Santo Hipólito|597.5|480.5|2700|38
+Cascalho Rico|524.5|486.4|2700|34
+Teresina de Goiás|536.7|386.4|2700|62
+Ribeirãozinho|428.1|442.6|2700|66
+Ivolândia|466.1|444.9|2700|64
+Aroeiras do Itaim|650.7|254.1|2700|89
+Santa Rita do Novo Destino|499.6|414.4|2700|62
+Argirita|625.3|551|2700|32
+Garruchos|369.2|696|2700|55
+Umburatiba|670.5|458.6|2700|33
+Abreulândia|499|301.5|2700|63
+Coxilha|436.1|694.8|2700|54
+Lutécia|474.2|566.7|2700|18
+Urupema|484.5|690.8|2700|49
+Vargem|462.5|680.3|2600|49
+Capão Alto|471.8|690.5|2600|49
+Carmésia|619.2|497.2|2600|31
+Arroio do Padre|433.5|771.2|2600|53
+Santa Margarida do Sul|400.4|745.5|2600|55
+Caravelas|697|468.2|2600|73
+Pracinha|460.3|556.2|2600|18
+Herveiras|428.9|724|2600|51
+Toropi|397.4|725.6|2600|55
+Mato Castelhano|438.2|698.2|2600|54
+Inajá|438|575.6|2500|44
+Pedro Laurentino|636.3|270.1|2500|89
+Óleo|495.2|579.8|2500|14
+Talismã|500.1|366.2|2500|63
+Quevedos|400.6|722.7|2500|55
+Armação|511.9|686.2|2500|48
+Brunópolis|465.2|676.3|2500|49
+Itaporã do Tocantins|508.2|280.2|2500|63
+Santa Tereza do Tocantins|525.8|314.9|2500|63
+Nacip Raydan|637|483.9|2500|33
+Morro Agudo de Goiás|480.9|418.3|2500|62
+Córrego do Ouro|471|438.5|2500|64
+Pedra Preta|759.9|220|2400|84
+Sem-Peixe|625.2|518.9|2400|31
+Timbaúba dos Batistas|736.5|237.7|2400|84
+Morro da Garça|589.9|485.8|2400|38
+São Salvador do Tocantins|517.3|365.2|2400|63
+Porto Alegre do Piauí|598|247.9|2400|89
+Nova Pádua|455.9|715.3|2300|54
+Nova América|484.1|412.1|2300|62
+Juarina|500.7|271.1|2300|63
+Adelândia|478.7|441|2300|64
+Piraquê|516.1|243.9|2300|63
+Novo Jardim|549.5|346.3|2300|63
+Pinhal da Serra|458.6|689.1|2200|54
+Carmolândia|514.1|249.2|2200|63
+Mirador|426.5|586.6|2200|44
+Boa Vista do Cadeado|405.7|705|2200|55
+Painel|479.9|690.3|2200|49
+Casa Grande|603.4|533.5|2200|31
+São Valentim do Sul|446.6|715.8|2200|54
+Indiavaí|310.5|421.9|2200|65
+Nova Ramada|408.1|693.4|2200|55
+Guarinos|488|406.1|2200|62
+São Patrício|485.6|418.9|2100|62
+Itambé do Mato Dentro|615.6|504.1|2100|31
+Santo Antônio dos Milagres|627.8|229.3|2100|86
+Santana do Garambéu|599.9|550.8|2100|32
+Centenário|535.3|287.9|2100|63
+Nova Aurora|516.9|475.4|2100|64
+Taipas do Tocantins|542.2|353.8|2100|63
+Ponte Branca|425.3|448.3|2700|66
+Irati|424.2|661.6|2100|49
+Diorama|456.9|437.3|2100|64
+Reserva do Cabaçal|314.3|414.2|2100|65
+Pedras Altas|410.2|777.6|2100|53
+Arco-Íris|472.7|554.5|2000|14
+Novo Santo Antônio|462.6|355.9|2000|66
+Gramado dos Loureiros|423.6|679.3|2000|54
+Ibiam|457.3|673.4|2000|49
+Atins|627.2|159.6|2000|98
+Unistalda|379|715.7|2000|55
+Almirante Tamandaré do Sul|423.8|694.5|2000|54
+Sério|436.6|723.4|1900|51
+Paial|432|675|1900|49
+Davinópolis|530.8|477.5|1900|64
+Quem-Quem|611.3|432.5|1900|38
+São Félix do Tocantins|548.8|312.6|1900|63
+Douradoquara|529.8|483.3|1800|34
+Rio da Conceição|544.3|337.7|1800|63
+Relvado|440.6|717.2|1800|51
+Flor do Sertão|415|664.3|1800|49
+Ipiranga do Sul|433.5|690.4|1700|54
+São José do Brejo do Cruz|735|232.7|1700|83
+Presidente Castelo Branco|445.9|674.3|1700|49
+Ipueiras|512.7|334.4|1600|63
+Sucupira|502.6|349.8|1600|63
+Chapada de Areia|498.4|312.1|1600|63
+Zabelê|767.2|215.8|1500|84
+Flora Rica|454.3|552.4|1500|18
+Doresópolis|563.9|522.7|1500|37
+Lagoa Santa|454|499.2|1400|64
+Tupanci do Sul|451.3|690.2|1400|54
+André da Rocha|450.6|706.2|1100|54
+Cedro do Abaeté|567.8|498.5|1100|37
+Araguainha|421.3|450.3|1000|66
+Praia do Baixio|728.1|352.1|750|75
+Residência Fuck|476.2|662.8|710|47
+Furo das Marinhas|515.3|131.6|690|91
+Jutaí|146.6|163.1||97
+Damião|763.9|241.1|5000|83
+Itapoá|509.7|648.5|21000|47
+Luciara|468.7|334||66
+Angélica|406.6|562.8||67
+Purupuru|287.7|175.9||92
+Guadalupe|610.6|244.3||89
+Itanhangá|349.1|354.8||66
+Santa Cruz|675.4|273.5||87
+Acrelândia|140.9|310.7|14000|68
+Turvolândia|566.3|556.7||35
+Pedro Canário|682.9|480.5|22000|27
+Nova Alvorada|438.7|707.3||54
+Alta Floresta|360.3|306.7||66
+Gonçalves Dias|596|211.4||99
+Colinas do Sul|520.5|394.2||62
+Colônia do Piauí|638.4|253.1||89
+Coronel Sapucaia|371.4|587||67
+Vila Santa Maria|342.2|155.8||92
+Jacobina do Piauí|657.8|267.4||89
+Caridade do Piauí|662.2|263.3||89
+São José do Divino|645.3|184.4||86
+Itaipava do Grajaú|566.2|211.2||99
+São Roque do Canaã|668.8|511||27
+Primavera do Leste|396|423.1||66
+Murici dos Portelas|640.2|174.7||86
+Santa Rita do Pardo|425.4|544.4||67
+Crixás do Tocantins|503.6|331.7||63
+Santa Rosa do Purus|72.2|297.8||68
+Presidente Juscelino|600.8|487.7||38
+São João das Missões|600.3|409.2||38
+Pimenteiras do Oeste|261.1|380.3||69
+Presidente Kubitschek|610.8|487.2||38
+Balneário Barra do Sul|509.7|657.3||47
+Santo Amaro do Maranhão|617|158.3||98
+Novo Horizonte do Norte|335.7|337.5|3300|66
+São Domingos do Guaporé|201.5|351.5||69
+Morro do Chapéu do Piauí|635.8|183.1||86
+Monte Santo do Tocantins|502.2|309.3||63
+Santa Terezinha de Goiás|487.9|400||62
+São Paulo|549.2|592.6|12400000|11|São Paulo~São Paulo|a sea of high-rises~ein Meer aus Hochhäusern
+Rio de Janeiro|618|579.1|6700000|21|Rio de Janeiro~Rio de Janeiro|the Christ statue and Sugarloaf Mountain~die Christusstatue und der Zuckerhut
+Belo Horizonte|603.5|514.6|2700000|31|Minas Gerais~Minas Gerais|the Pampulha lake with buildings by Niemeyer~der Pampulha-See mit Bauten von Niemeyer
+Curitiba|496.7|634.1|1900000|41|Paraná~Paraná|tube-shaped bus stops~röhrenförmige Bushaltestellen
+Porto Alegre|457.9|738.4|1500000|51|Rio Grande do Sul~Rio Grande do Sul
+Brasília|523.4|427.8|3000000|61|Brazil, Distrito Federal~Brasilien, Distrito Federal|white modernist buildings by Oscar Niemeyer~weiße moderne Bauten von Oscar Niemeyer
+Salvador|712|369.8|2700000|71|Bahia~Bahia|colorful colonial houses and the Lacerda Elevator~bunte Kolonialhäuser und der Aufzug Elevador Lacerda
+Fortaleza|711.2|182.5|2400000|85|Ceará~Ceará
+Manaus|281.6|170.6|2200000|92|Amazonas~Amazonas|the pink opera house in the rainforest~das rosa Opernhaus im Regenwald
+São José dos Campos|564.3|585.2|730000|12
+Bauru|500.3|566.4|390000|14
+Sorocaba|533.1|591.9|760000|15
+Ribeirão Preto|525.8|541.5|700000|16
+São José do Rio Preto|494.5|533.9|480000|17
+Presidente Prudente|454.1|562|230000|18
+Campinas|540.7|579|1000000|19
+Campos dos Goytacazes|655.6|554.3|480000|22
+Vitória|675.7|523.3|310000|27|Espírito Santo~Espírito Santo
+Cachoeiro de Itapemirim|659.6|534.6|200000|28
+Juiz de Fora|615.2|554.2|540000|32
+Governador Valadares|642.9|492.2|270000|33
+Uberlândia|516.5|493.5|750000|34
+Poços de Caldas|550.6|554.6|170000|35
+Divinópolis|584.2|519.6|230000|37
+Montes Claros|604.8|447.6|440000|38
+Ponta Grossa|478.7|626.8|290000|42
+Londrina|458.6|587.6|580000|43
+Maringá|443.3|590.2|410000|44
+Cascavel|412.8|623.9|370000|45
+Francisco Beltrão|420.9|648.8|100000|46
+Joinville|505|653.8|660000|47
+Florianópolis|511|682.7|510000|48|Santa Catarina~Santa Catarina|the Hercílio Luz suspension bridge~die Hängebrücke Hercílio Luz
+Chapecó|429.7|671.6|280000|49
+Pelotas|435.3|778.8|340000|53
+Caxias do Sul|458.4|718.4|480000|54
+Santa Maria|405.7|730.4|270000|55
+Goiânia|496.7|446.7|1500000|62|Goiás~Goiás
+Palmas|514.9|314.1|310000|63|Tocantins~Tocantins
+Rio Verde|463.6|469.9|240000|64
+Cuiabá|360.1|424.1|620000|65|Mato Grosso~Mato Grosso
+Rondonópolis|389.3|442.1|260000|66
+Campo Grande|389.4|526.1|910000|67|Mato Grosso do Sul~Mato Grosso do Sul
+Rio Branco|125.5|308.7|420000|68|Acre~Acre
+Porto Velho|204|284.1|550000|69|Rondônia~Rondônia
+Itabuna|696.4|407.3|200000|73
+Juazeiro|671.9|297.3|260000|74
+Feira de Santana|702.7|355.4|620000|75
+Vitória da Conquista|665.1|408.8|400000|77
+Aracaju|740.6|327.7|660000|79|Sergipe~Sergipe
+Recife|784.5|269.6|1700000|81|Pernambuco~Pernambuco|bridges over many canals and a reef along the beach~Brücken über viele Kanäle und ein Riff am Strand
+Maceió|767.3|302.4|1000000|82|Alagoas~Alagoas
+João Pessoa|784.7|250.8|820000|83|Paraíba~Paraíba
+Natal|778|224.2|900000|84|Rio Grande do Norte~Rio Grande do Norte|high sand dunes~hohe Sanddünen
+Teresina|625.9|210.1|870000|86|Piauí~Piauí
+Petrolina|671.9|296.8|420000|87
+Juazeiro do Norte|695.8|252.5|310000|88
+Picos|652.7|250.1|83000|89
+Belém|512.2|137.3|1500000|91|Pará~Pará
+Santarém|388|156.9|360000|93
+Parauapebas|483.9|229.7|310000|94
+Boa Vista|268.5|51.7|420000|95|Roraima~Roraima
+Macapá|460.6|107.5|510000|96|Amapá~Amapá
+Tefé|187.6|175.6|79000|97
+São Luís|596.3|159|920000|98|Maranhão~Maranhão
+Imperatriz|532.4|218.7|270000|99
+Blumenau|500.6|667.4|360000|47||half-timbered houses and an Oktoberfest~Fachwerkhäuser und ein Oktoberfest
+Campina Grande|764.5|253|440000|83
+Foz do Iguaçu|390.3|636.8|300000|45||the Iguaçu Falls and the Itaipu Dam~die Iguaçu-Fälle und der Itaipu-Staudamm
+Franca|533.9|528|370000|16
+Marabá|499.3|215.9|280000|94
+Mossoró|735.1|212|260000|84
+Uberaba|523.2|511.2|360000|34
+Volta Redonda|600|570.6|280000|24`;

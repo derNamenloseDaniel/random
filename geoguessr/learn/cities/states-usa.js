@@ -1,0 +1,3464 @@
+window.LEARN_CITIES = `New York|761.9|187.3|8800000|212, 347, 646 …||the Empire State Building and the Statue of Liberty~das Empire State Building und die Freiheitsstatue
+Los Angeles|98.3|313.2|3800000|213, 310, 323 …||the Hollywood Sign and rows of palms~der Hollywood-Schriftzug und Palmenreihen
+Chicago|557.2|164.6|2700000|312, 773, 872||the black Willis Tower by Lake Michigan~der schwarze Willis Tower am Michigansee
+Houston|441.6|389|2300000|281, 346, 621 …||the space center~das Raumfahrtzentrum
+Phoenix|190.9|322.4|1600000|480, 520, 602, 623|Arizona~Arizona|cacti and Camelback Mountain~Kakteen und der Camelback Mountain
+Philadelphia|744.5|202.3|1600000|215, 267||the Liberty Bell and City Hall with its tall tower~die Freiheitsglocke und das Rathaus mit hohem Turm
+San Antonio|394.6|394.9|1500000|210||the Alamo and the River Walk~das Alamo und der River Walk
+San Diego|114.5|337.2|1400000|619, 858
+Dallas|419.9|336|1300000|214, 469, 972||Reunion Tower, a glowing ball on a stalk~der Reunion Tower, eine leuchtende Kugel auf einem Stiel
+Jacksonville|647.2|379.2|1000000|904
+Fort Worth|412.2|337|1000000|682, 817
+San Jose|43.6|252.5|1000000|408, 669
+Austin|405.8|380.3|970000|512|Texas~Texas
+Columbus|627.1|201.7|910000|614|Ohio~Ohio
+Charlotte|659.4|291.8|910000
+Indianapolis|579.4|206.2|890000|317, 486|Indiana~Indiana
+San Francisco|35.7|244.2|830000|415, 628||the red Golden Gate Bridge and steep streets~die rote Golden Gate Bridge und steile Straßen
+Seattle|37|42.9|780000|206, 564||the Space Needle, with Mount Rainier behind it~die Space Needle, dahinter der Mount Rainier
+Denver|297.2|206.4|730000||Colorado~Colorado|the wall of the Rocky Mountains in the west~die Wand der Rocky Mountains im Westen
+Washington|716.5|222.8|690000|202|the USA~USA|the white Washington Monument and the Capitol dome~das weiße Washington Monument und die Kuppel des Kapitols
+Nashville|570.3|274.3|690000|615|Tennessee~Tennessee|country music and the "Batman Building"~Country-Musik und das „Batman-Gebäude“
+Oklahoma City|409.2|287.3|680000|405|Oklahoma~Oklahoma
+El Paso|274.7|354.2|680000|915
+Boston|805.9|154.9|650000|617|Massachusetts~Massachusetts|red brick houses and the Freedom Trail~rote Backsteinhäuser und der Freedom Trail
+Portland|31.9|88.4|650000|503, 971||snowy Mount Hood on the horizon~der schneebedeckte Mount Hood am Horizont
+Detroit|626.3|154.9|650000|313||car factories and the round Renaissance Center towers~Autofabriken und die runden Türme des Renaissance Center
+Las Vegas|144.9|274.3|640000|702||casino hotels in the desert~Casinohotels in der Wüste
+Memphis|521.3|293.2|630000|901||a steel pyramid at the Mississippi~eine Stahlpyramide am Mississippi
+Louisville|585.6|235.1|250000|502
+Baltimore|722.8|215.2|590000|410, 443, 667
+Albuquerque|272.2|294.4|560000|505||the Sandia Mountains and hot air balloons~die Sandia-Berge und Heißluftballons
+Milwaukee|553.4|140.4|560000|414
+Tucson|208.1|346|540000|520||saguaro cacti on both sides of the city~Saguaro-Kakteen auf beiden Seiten der Stadt
+Fresno|75.4|263.6|540000|559
+Sacramento|49.9|228.9|520000|916|California~California
+Atlanta|606|317.2|510000|404, 678, 770|Georgia~Georgia
+Miami|669.1|456.7|490000|305, 786||art deco hotels by the beach and high-rises~Art-déco-Hotels am Strand und Hochhäuser
+Omaha|432.9|176.5|490000|402
+Raleigh|692.3|280.9|480000|919, 984|North Carolina~North Carolina
+Kansas City|453.3|218.9|480000|816, 913
+Long Beach|99.2|318.4|470000
+Colorado Springs|299.7|224|460000|719||Pikes Peak and red rocks~der Pikes Peak und rote Felsen
+Virginia Beach|732.3|261.6|460000|757
+Tampa|635.1|420.1|420000|813
+Tulsa|432.1|274.7|410000|539, 918
+St. Paul|475.7|100.7|410000|651|Minnesota~Minnesota
+Wichita|411.9|245.8|400000|316
+Bakersfield|86.7|289.1|370000|661
+Cleveland|646.6|171.6|360000|216
+New Orleans|520.9|385.7|360000|504, 985||iron balconies in the French Quarter~Eisenbalkone im French Quarter
+Honolulu|207.4|422.5|350000||Hawaii~Hawaii|the crater Diamond Head behind Waikiki beach~der Krater Diamond Head hinter dem Strand von Waikiki
+Orlando|651.3|410.1|340000|321, 407||Walt Disney World and other theme parks~Walt Disney World und andere Freizeitparks
+Lexington|604.8|240.2|320000|859
+Riverside|111.1|315|320000|951
+Corpus Christi|411.1|422.6|320000|361
+Cincinnati|604.3|218.3|310000|513||the blue suspension bridge over the Ohio~die blaue Hängebrücke über den Ohio
+Stockton|52.6|240.8|310000|209
+Pittsburgh|672.1|192.7|300000|412, 724, 878||yellow bridges over three rivers~gelbe Brücken über drei Flüsse
+Lincoln|421.8|185.2|300000|402, 531|Nebraska~Nebraska
+Anchorage|86.6|431.1|290000|||the Chugach Mountains and moose in town~die Chugach-Berge und Elche in der Stadt
+Meads|631.4|232.1|290000
+Greensboro|675.1|276.2|280000|336
+St. Louis|519|228|280000|314||the Gateway Arch~der Gateway Arch
+Madison|531|139.7|280000|608|Wisconsin~Wisconsin
+Klein|439|384.1|280000
+Toledo|618.7|168.3|270000|419
+Reno|74.8|210.5|260000|775
+Chandler|194.4|326.6|260000|480
+Fort Wayne|595.1|179|260000|260
+Buffalo|688.8|143.6|260000|716||Niagara Falls nearby~die Niagarafälle in der Nähe
+Durham|688.5|277.6|260000|919
+Irvine|104.7|320.1|260000
+Laredo|379.4|427.6|260000|956
+Lubbock|344.2|321.8|250000|806
+Tri-Cities|84.1|72.8|240000|509
+Winston-Salem|668.3|275.7|240000|336
+Boise|128.6|128.7|240000|208|Idaho~Idaho
+Spokane|110.6|41.7|230000|509
+Baton Rouge|504.9|377|230000|225|Louisiana~Louisiana
+Richmond|710.2|248.4|230000|804|Virginia~Virginia
+Tacoma|35.3|50.8|220000|253
+Salt Lake City|193|186|220000|385, 801|Utah~Utah|the Mormon temple below the Wasatch mountains~der Mormonentempel unter den Wasatch-Bergen
+Huntsville|573.2|300.9|220000|256
+Des Moines|467.7|170|210000|515|Iowa~Iowa
+Modesto|57|246.8|210000|209
+Rochester|707.8|138.1|210000|585
+Oxnard|84.3|310.6|210000|805
+Columbus|597.2|341.7|210000|706, 762
+Worcester|795|156.3|210000
+Little Rock|487|300.8|200000|501|Arkansas~Arkansas
+Tallahassee|607.8|377.1|200000|850|Florida~Florida
+Fayetteville|688.8|295|200000|910
+Aurora|547.2|166.4|200000
+Amarillo|344.5|291.9|200000|806
+Akron|649.2|180|200000|234, 330
+Birmingham|570|322.8|200000|205
+Montgomery|577.8|343.5|200000|334|Alabama~Alabama
+Grand Rapids|587|142|200000|616
+Providence|800.7|165.1|190000|401|Rhode Island~Rhode Island
+Knoxville|613.2|278.2|190000|865
+Shreveport|465.7|340.6|190000|318
+Brownsville|409.5|454.5|190000|956
+Newport News|725.6|259.2|190000|757
+Mobile|551.4|372.8|180000|251
+Fort Lauderdale|669.8|450.9|180000
+Santa Clarita|93.9|307|180000|661
+Chattanooga|592.4|295.1|180000|423
+Santa Rosa|31.3|231.5|180000|707
+Eugene|25.7|119.5|180000|458, 541
+Salem|26.6|101.1|180000|503, 971|Oregon~Oregon
+Oceanside|111.3|328.6|180000|760
+Cape Coral|642.8|443.5|180000|239
+Sioux Falls|421.1|130|170000|605
+Fort Collins|295.7|189.8|170000|970
+Springfield|472.5|254.8|170000|417
+Clarksville|561.6|267.7|170000|931
+Murfreesboro|576.1|280.4|160000|615, 629
+Port Saint Lucie|666.7|431.2|160000
+McKinney|422.8|328.6|160000|214, 469, 972
+Lancaster|99.9|301.5|160000|661
+Hayward|40.8|246.2|160000
+Salinas|47.2|264.9|160000|831
+Jackson|519.2|344.6|150000||Mississippi~Mississippi
+Springfield|783.2|159.5|150000|413
+Pomona|105.7|313.1|150000|909
+Rockford|535.6|156.1|150000|815
+Joliet|550.7|171.1|150000|815
+Savannah|655.5|348.4|150000|912
+Bridgeport|774.2|178|150000|203
+Gainesville|637.1|390.9|140000|352
+Syracuse|729.8|140.2|140000|315
+Columbia|658.5|313.4|140000|803|South Carolina~South Carolina
+Killeen|406.1|365.5|140000|254
+McAllen|398.5|449.5|140000|956
+Dayton|609.1|206|140000|937
+Olathe|449.7|223.1|130000|913
+Charleston|673|336.1|130000|843
+Midland|340.8|350|130000|432
+Waco|414.8|357.9|130000|254
+Sterling Heights|626.5|149.8|130000|586
+Denton|415|328.3|130000|940
+Cedar Rapids|497.3|161.4|130000|319
+Visalia|82.6|271.4|130000|559
+Thousand Oaks|89.4|311.1|130000|805
+Columbia|487|221.7|130000|573
+Stamford|768.9|180.5|130000|203, 475
+Concord|41.5|240.4|130000|925
+Athens|621.3|314.8|130000|706
+Topeka|437|219.8|130000|785|Kansas~Kansas
+Abilene|376|342|120000|325
+Victorville|112.6|304.4|120000
+Hartford|781.8|166.2|120000|860, 959|Connecticut~Connecticut
+Lafayette|491.7|381|120000|337
+Chico|44.4|206.6|120000|530
+West Palm Beach|671.2|440.9|120000
+Allentown|739.6|189.4|120000
+Evansville|558.7|240.4|120000|812, 930
+Palm Bay|663.2|418.6|120000
+Fargo|420.2|59|120000|701
+Clearwater|630|419.8|120000|727
+Billings|244.5|82.8|120000|406
+Ann Arbor|615.9|156|120000|734
+Wilmington|702.8|309.9|120000|910
+Beaumont|460.5|383.4|120000|409
+Provo|197.1|196.8|120000|385, 801
+Peoria|528.2|187.7|120000|309, 861
+Springfield|527.2|204.9|110000|217, 447|Illinois~Illinois
+Odessa|336.5|352.6|110000|432
+Lansing|603.8|146.7|110000|517|Michigan~Michigan
+Fairfield|41.4|235.2|110000
+Rochester|485|120.1|110000|507
+Elgin|547.8|160.8|110000
+Tuscaloosa|558.5|328.4|110000|205
+Lowell|802.3|148.7|110000|978
+Temecula|114.8|323.3|110000|951
+Pueblo|302.9|235.1|110000|719
+Waterbury|776.2|170.5|110000|203
+Greeley|301.4|193|110000|970
+Everett|39|34.6|110000|509
+College Station|427|374|110000|979
+South Fulton|601.9|321.5|110000
+Boulder|292.9|201|110000
+Green Bay|551.7|109.7|100000|715
+Santa Maria|65.5|296.8|100000|805
+Wichita Falls|394.6|315.7|100000|940
+Lakeland|642.8|418.5|100000|863
+Tyler|442.5|343.7|100000
+Davenport|513.3|171.2|100000|563
+Edison|755.8|191.1|100000
+Las Cruces|270.3|344.4|100000|575
+South Bend|578.2|168|100000|574
+Albany|764.7|148|100000|518|New York~New York
+New Bedford|808.1|168.9|100000
+Roanoke|672.9|253.8|100000|540
+San Angelo|365.4|359.4|100000|325
+Kenosha|554.7|149.7|100000|262
+Erie|670.7|159|99000|814
+Spring Hill|634.1|411.1|99000|352
+League City|445.6|393.4|98000
+Flint|616.7|141|98000|810
+Lawton|396.1|303.1|97000|580
+Yuma|152.6|337|96000|928
+Brockton|806.7|159.9|95000
+Asheville|633.7|284.9|95000|828
+Lawrence|443.5|221.3|94000|785
+Yakima|64.4|65.1|94000|509
+Santa Barbara|76.5|306.5|92000|805
+Redding|36.1|189.8|92000|530
+Macon|617.5|335|160000|478
+Greenville|711.5|284.7|91000|252
+Trenton|750.8|197.1|90000|609|New Jersey~New Jersey
+Nampa|123.5|130.1|90000|208
+Toms River|759|202.2|89000|732, 848
+Santa Fe|282.9|283.3|88000|505|New Mexico~New Mexico
+Deltona|653|403.9|88000
+Fort Smith|456|288.9|88000|479
+Suffolk|723.2|263.9|88000|757
+Reading|733.1|194.7|88000
+Concord|663.3|288.4|88000
+Indio|128.7|319.2|88000|760
+Bend|52.3|119.3|87000|541
+Germantown|712.9|217.4|86000|240, 301
+Duluth|490.4|61.1|86000|218||the Aerial Lift Bridge at Lake Superior~die Hubbrücke am Oberen See
+Champaign|548.3|199.1|86000|217
+Ogden|192.4|177.2|85000|385, 801
+Bellingham|34.7|17|85000|360, 564
+O'Fallon|511.5|224.4|85000|636
+Danbury|770.2|173.7|85000|203, 475
+Bloomington|574.1|217.6|84000|812
+Hemet|117.4|318.7|84000|951
+Palm Coast|653.9|392.1|83000|386
+Fayetteville|459.6|276.4|83000|479
+Sioux City|426|151.5|83000|712
+Merced|64.8|253.2|82000|209
+Longview|450.9|341|82000|903
+Westland|621|155|82000|734
+San Tan Valley|199.1|328.7|81000|480
+Homestead|664.8|461.7|81000|305
+Lynchburg|684.9|251.1|80000|434
+Medford|28.9|155|80000|458, 541
+Brooklyn Park|471.7|97.5|79000|763
+Bloomington|537.1|191.8|78000|309
+Hammond|559.5|170|78000|219
+Scranton|737|173.5|77000|272, 570
+Saint Joseph|449.3|205.9|77000|816
+Lake Charles|473.9|381.2|76000|337
+Kalamazoo|588.2|155.7|76000|269
+Waterford|620.8|147.5|76000
+Bismarck|360.3|60.5|75000|701|North Dakota~North Dakota
+Albany|609.7|357.4|75000|229
+Gastonia|654.2|291.1|75000
+Iowa City|499|168.4|74000|319
+Appleton|545.8|115.1|74000|920
+Jonesboro|511.4|280.4|74000|870
+Rapid City|323.5|118.9|74000|605||Mount Rushmore nearby~der Mount Rushmore in der Nähe
+Decatur|537.7|204.5|73000|217
+Saint George|168.2|256.9|73000|435
+Daytona Beach|656.7|398.5|73000|386
+Temple|411.9|365.8|72000|254
+Canton|651.3|185.6|72000
+Gulfport|535.6|378.5|72000|228
+Rock Hill|656.6|297.3|72000|803
+Centreville|710.6|223.9|71000
+Lafayette|568.9|193.2|71000|765
+Missoula|162.1|59.1|71000|406
+Wilmington|738.8|206.3|71000|302
+New Braunfels|400.1|390.1|71000|830
+Flagstaff|197.2|292.3|70000|928
+Muncie|591.2|197.5|70000|765
+Frederick|710.8|212.8|69000|240, 301
+Dothan|591.1|363.6|69000|334
+Waterloo|486.9|151.6|68000|319
+Framingham|800.8|155.9|68000
+Eau Claire|499.5|103.5|68000|715
+Waldorf|717.9|228|68000|301
+Victoria|416.9|405.5|68000|361
+Jacksonville|710.5|300.4|67000|910
+Jackson|539.8|284.6|67000|731
+Yuba City|47.7|218.1|67000|530
+Portland|818.1|127.7|67000|207
+Oshkosh|543.9|120|67000|920
+Johnson City|636.7|271.7|66000|423
+Saint Cloud|459.6|87.6|66000|320
+Harlingen|406.6|449.7|66000|956
+San Clemente|107.8|324.5|66000|949
+Cheyenne|299.7|178.8|65000|307|Wyoming~Wyoming
+Middletown|760.2|193.6|65000|732
+Ames|467.7|160.9|65000|515
+Conway|485.4|294.3|65000|501
+Youngstown|662.3|179.6|65000|330
+Greenville|636.1|298.6|65000|864
+Santa Cruz|41.5|259.3|64000|831
+Madera|71.1|259.6|64000|559
+Janesville|536.7|147.7|64000|608
+Georgetown|406.8|373.9|64000
+Lorain|639.3|172.6|64000|440
+Bowling Green|575.3|259|64000|270, 364
+Eden Prairie|469.9|102.6|63000|952
+Rogers|460.2|271.3|63000|479
+Hamilton|603.6|213|62000|513
+North Port|638.5|435.4|62000|941
+Auburn|589.8|339.1|62000|334
+Rocklin|53.5|224.8|61000|916
+Utica|743.5|139.2|61000|315
+Terre Haute|560.8|211.7|61000|812, 930
+Vineland|746.6|211.4|61000|856
+Brentwood|773.3|186|61000
+Lakeville|473.4|106.9|61000|952
+Grand Junction|243.7|219.5|60000|970
+Casper|277.3|144|60000|307
+Springfield|614.9|202.8|60000|937
+Great Falls|202.5|45.3|60000|406
+Carson City|75.5|217.6|59000|775|Nevada~Nevada
+Lancaster|727.4|200.6|59000|717
+Idaho Falls|191.5|131.6|59000|208
+Noblesville|581.9|200.4|59000|317
+Owensboro|565.3|244.2|59000|270, 364
+Brentwood|46.6|241.2|59000|925
+Dubuque|512|151.4|59000|563
+Des Plaines|553.7|160.9|59000
+Ocala|639.9|398.9|58000|352
+Kokomo|580|191.8|58000|765
+Wayne|757.9|183.1|58000
+Grand Forks|416.5|35.8|57000|701
+Olympia|28.5|55.5|56000|360|Washington~Washington
+Manhattan|423.4|217.2|56000|785
+Porterville|86.7|276.3|56000
+Rocky Mount|705.1|278.7|56000|252
+Corvallis|23.1|108.7|56000|541
+Valdosta|622.8|370.4|56000|229
+Hanford|77.3|271.4|56000|559
+Castle Rock|299.2|213.6|56000
+Hempstead|767.7|187.4|56000|516
+Novato|33.5|237.9|56000|415
+Decatur|567.2|303.1|55000|256
+Sarasota|634|430.5|55000|941
+Jackson|749.1|205.7|55000
+Pocatello|185.3|143.9|54000|208
+East Pensacola Heights|564.3|377.5|54000
+Lake Havasu City|157.2|305.4|54000|928
+Yucaipa|116.4|313.5|53000|909
+Gilroy|48.5|258.7|53000|408
+Poinciana|650.1|416.8|53000
+Kingsport|633.6|267.3|53000|423
+Delano|83.3|281.8|53000|661
+Harrisonburg|689|231.4|53000|540
+Burlington|680.4|275.7|52000|336
+La Crosse|503.4|124.7|52000|608
+Joplin|454.3|257.3|52000|417
+Enid|403.8|270.2|52000|580
+Battle Creek|594.3|155.2|52000|269
+Casa Grande|195.6|334.3|51000|520
+The Villages|642.6|403.3|51000
+Grand Island|396.9|183.1|51000|308
+Buckeye|183.2|325.5|51000
+Harrisburg|718.7|196|50000|223, 717|Pennsylvania~Pennsylvania
+Logan|194.5|166.9|50000|435
+Galveston|450|397|50000|409
+Monroe|490.2|340.9|50000|318
+Minot|352.6|28.9|49000|701
+Saginaw|612.7|132.6|49000|989
+Coeur d'Alene|120.3|41.3|49000|208
+Stillwater|416.1|275.4|49000|405
+Niagara Falls|686.1|139.3|49000|607
+Collierville|527|295.2|49000|901
+Summerville|669.4|331.8|49000|843
+Sheboygan|556.3|125.7|49000|920
+Maricopa|191.3|331.1|49000|520
+Roswell|304.1|325.1|49000|575
+Newark|636|200.2|48000|740
+Alexandria|485.3|362.1|48000|318
+Barnstable|817.5|167.6|48000
+Salina|407.8|223.9|48000|785
+Bel Air South|727.2|211|48000
+Charleston|647.5|233.3|47000||West Virginia~West Virginia
+Twin Falls|155.1|150.2|47000|208
+Palm Springs|123.8|317.2|47000|442, 760
+San Luis Obispo|62.1|290.8|47000|805
+Mentor|651.9|168.3|47000|440
+Mansfield|634.3|186.4|47000
+Hattiesburg|532.6|361.8|47000|601
+Draper|194|191|47000
+Columbus|583.2|216.9|47000|812, 930
+Charlottesville|694.8|239.4|47000|434
+Binghamton|733.2|159.6|46000|607
+Titusville|659.9|408.8|45000|321
+Altoona|696.1|191.1|45000|814
+Pine Bluff|492|310|45000|870
+Concord|798.9|137|44000|603|New Hampshire~New Hampshire
+Blacksburg|665.8|254.5|44000|540
+Lompoc|65.1|302.5|44000|805
+Wesley Chapel|637.1|415.1|44000|813
+York|721.1|202.1|44000|610
+El Centro|138.6|335.8|44000|760
+Cleveland|598.9|293|44000|423
+Jefferson City|489.4|228.9|43000|573|Missouri~Missouri
+Augusta|642.4|323.7|43000
+Bozeman|206.4|85|43000|406
+Sierra Vista|217.4|357.8|43000|520
+Pittsfield|773.3|152.5|43000|413
+Hilo|263.4|456.7|43000
+DeKalb|540.7|163|43000|309
+Fond du Lac|545.4|125.2|43000|920
+Farmington|248.7|264|43000|505
+Rockwall|425.1|333.4|43000|972
+Burlington|773.8|110.6|42000|802
+Midland|608.3|128.5|42000|989
+Prescott Valley|187.3|303.1|42000|928
+State College|704.1|185.7|42000|814
+Danville|681.1|266.6|42000|434
+Hutchinson|403.1|238.8|42000|620
+Leominster|795.6|150.9|42000
+Annapolis|724.6|221.2|41000|410, 443|Maryland~Maryland
+Marana|203.6|342.2|41000|520
+Beverly|808.8|150.3|41000
+Findlay|617.3|180.7|41000
+Mankato|461.9|117.2|41000|507
+Huntsville|438.7|372.3|41000
+Sumter|666.9|315.6|41000|803
+Quincy|500.9|202.6|41000|217
+Sherman|422.9|320.7|41000|903
+Hilton Head Island|660.9|346.5|41000|843
+Hagerstown|706.2|208.3|40000|240, 301
+Hickory|651.9|282.5|40000|828
+Florence|556.8|299.6|40000|256
+Norwich|790.9|171.1|40000|860
+Amherst|784.2|154.1|40000
+Lancaster|633|206.9|40000|740
+Meridian|541.4|343.5|40000|601
+Dover|739.1|217.7|39000|302|Delaware~Delaware
+Clovis|323.9|306.8|39000|575
+Cape Girardeau|529.2|253.1|39000|573
+Bullhead City|153.5|293.2|39000|928
+Atlantic City|755.7|213.7|39000|609
+Wausau|527.5|100.4|39000
+Gainesville|614.6|308.7|39000|770
+Muskogee|441.5|282.2|38000|918
+Hobbs|325|337.4|38000|575
+Muskegon|578.3|136.4|38000|231
+Panama City|587.1|382.2|38000|850
+Florence|675.6|310.6|38000|843
+Delaware|626|195.5|38000
+Lima|610.4|186.7|38000
+Spartanburg|643|296.9|38000|864
+Brighton|299.7|201.6|38000
+Milton|607.5|311.7|38000
+Los Banos|59.3|257.8|37000|209
+Texarkana|461.3|324.5|37000|870, 903
+Grants Pass|22|152.7|37000|458, 541
+Longview|27.9|75.1|37000|360
+Columbia|566.5|284.6|37000|931
+Bartlesville|432.3|263.6|37000
+Pahrump|132.2|273.6|36000|775
+Marion|625.1|189.8|36000|740
+Lufkin|451.1|361.6|36000|936
+Rome|594.5|309.5|36000|706
+Lewiston|818.8|118.5|36000|207
+Del Rio|358.5|395.9|36000
+Gadsden|581.9|313.9|36000|256
+West Torrington|774.8|165.2|36000|860, 959
+Leavenworth|448.2|214.8|36000|913
+Richmond|598.6|204.7|36000|765
+Goldsboro|702.1|288.9|36000
+Kyle|403.8|385.1|36000|512
+Tupelo|541.4|309.5|36000|662
+Hot Springs|476.2|305|36000|501
+Rosenberg|434.9|392.6|36000
+Braunschweig|644.4|176.9|35000
+Monroe|663.8|296.2|35000
+Derry Village|802.3|143.5|35000|603
+Gallatin|575.3|270.3|34000|615
+Houma|511.2|391.9|34000|985
+Butte|184|78|34000|406
+Mount Vernon|37|24.6|34000|360
+Salisbury|664.9|283.6|34000
+McMinnville|24|95.1|34000|503, 971
+Dalton|597.4|300.1|34000|706
+Holland|580.4|145.6|34000
+Wenatchee|67.3|47|34000|509
+New City|762.2|178.7|34000|845
+Richmond|607.6|244.7|34000|859
+Hinesville|648.1|352.6|33000|912
+Waxahachie|419.3|343.1|33000|972
+Tooele|187.5|190.9|33000|435
+Jackson|606|156.6|33000|517
+Kearney|385.8|187.6|33000|308
+Manitowoc|557.1|118.7|33000|608, 920
+Goshen|584.5|170|33000|574
+Salisbury|738|233.1|33000
+Pullman|114.3|62.2|33000|509
+Alabaster|569.8|327.8|33000|205
+Gillette|289.5|114.5|33000|307
+Valparaiso|566.1|172.2|33000|219
+Lewiston|116.7|69.1|33000|208
+Juneau|134.2|448.9|32000||Alaska~Alaska
+Helena|191.5|65.3|32000|406|Montana~Montana
+Petersburg|711|254.6|32000|804
+Santa Rosa Beach|578.6|378|32000
+Bangor|840.4|103.8|32000|207
+Clermont|645.4|409.9|32000|352
+Fairbanks|93.3|406.5|32000
+Walla Walla|96.9|76.7|32000|509
+Hopkinsville|559.6|261.4|32000|270
+Laramie|288.1|175.4|32000|307
+Greenville|506.1|324.8|32000|662
+Cookeville|589.5|274.5|32000|931
+Danville|557.5|198.9|32000|217
+West Bend|549.2|132.5|32000|262
+Michigan City|568.6|167.5|31000|219
+Shawnee|418.1|289.9|31000|405
+Galesburg|516.4|182.6|31000|309
+Bowling Green|617.2|174.1|31000|419
+Myrtle Beach|688.7|319.8|31000|843
+Parkersburg|648.6|215.6|31000|304
+Dover|808.9|137.2|31000|603
+South Kingstown|799.1|172.7|31000|401
+Ithaca|724.6|152.7|31000|607
+Alamogordo|282.6|333.9|31000|575
+Statesboro|645.3|342|31000|912
+Morgantown|672.7|208.6|31000|304, 681
+Eldersburg|717.7|213|31000
+Lawrenceville|612.2|314.9|30000
+Poughkeepsie|763.2|167.6|30000|845
+Cedar City|176.1|246.1|30000|435
+Jamestown|683.5|159.6|30000|716
+New Bern|716.3|294|30000|252
+Cleburne|411.2|343.8|30000|817
+East Hill-Meridian|39.4|47.3|30000
+Laplace|514.8|383.8|30000|985
+Elizabethtown|584.1|245.8|30000|270, 364
+LaGrange|596.5|331.4|30000|706
+North Chicago|554.4|155|29000|847
+Morristown|622.6|273.5|29000|423
+Branford|779.8|176|29000|203, 860
+Port Huron|635.6|141.8|29000|810
+Glenville|761.2|142.7|29000|518
+Oak Ridge|608|277.3|29000|865
+Upper Alton|519.7|222.5|29000
+Williamsport|717|176.8|29000|570
+Russellville|475|290.8|29000|479
+Sanford|684.3|287.1|29000|919
+Marion|587.1|190.4|29000|765
+Carlsbad|308.6|342.5|29000|575
+Kingman|161.2|292.5|29000|928
+Big Spring|349.8|345.5|29000|432
+Ridgecrest|106.9|284.5|29000|760
+Eagle Pass|364.5|407.1|29000|830
+Weatherford|405|336.4|29000|817
+Frankfort|598.9|236.1|28000|502|Kentucky~Kentucky
+Elmira|719.9|159.8|28000|607
+Stockbridge|608.5|322.4|28000|770
+Fredericksburg|710.1|234.2|28000|540
+Aberdeen|394.7|89.6|28000|605
+Cranberry Township|670.4|187.9|28000
+Enterprise|584.2|362|28000|334
+Slidell|525.3|380.1|28000|985
+Dodge City|371.7|244.6|28000|225
+Paragould|514.5|276.4|28000|870
+Shirley|779|185.6|28000
+Middletown|755.7|172.7|28000|845
+Saratoga Springs|765.2|139.5|28000|518
+Queensbury|767.8|133.5|28000|518
+Rexburg|195.2|124.2|28000|208
+Wheeling|661.2|200.1|28000|304
+Marshalltown|478.4|160.6|28000|641
+Lake Jackson|440.5|401.6|28000|979
+Mason City|474|138.1|27000|641
+Anderson|632.2|305|27000|864
+Winchester|699.6|217.2|27000|540
+Paso Robles|61.6|284.4|27000|805
+Winona|497.4|119.5|27000|507
+Eureka|9.5|185.5|27000|707
+Garden City|358.9|240.5|27000|620
+Auburn|723.5|142.6|27000|315
+Williston|317.7|30.8|27000|701
+Back Mountain|732.1|174.9|27000
+Watertown|733.3|121.1|27000|315
+Wooster|643|185.5|27000|330
+Kankakee|554.1|179.2|27000
+Bristol|639.2|266.4|27000|276, 423
+McHenry|548|154.8|27000|815
+Stevens Point|528.4|109.6|27000|715
+Greenville|430.3|329.7|27000|430, 903
+Fremont|424.5|173|26000|402
+Mansfield City|788.5|166.3|26000|860
+Carbondale|533.7|245.1|26000|618
+Kahului|235.5|431.7|26000
+Kingsville|404.2|427.4|26000|361
+Statesville|658.7|281.5|26000|704
+Carrollton|595.9|321.7|26000
+Asheboro|674.8|282.9|26000|336
+Clinton|519.2|164.7|26000|563
+Mount Pleasant|600.5|128.9|26000|989
+Twentynine Palms|131.2|311.7|26000|760
+Key West|645.3|476.9|26000|305
+Owatonna|473.6|118.8|26000|507
+Troy|609|200.6|26000|937
+Cabot|491.8|296.4|26000|501
+Reedley|80.2|266.4|26000|559
+Lebanon|725.8|194.6|26000|717
+Zanesville|641.8|202.5|25000|740
+Burlington|505.3|185.4|25000|319
+Starkville|539.7|324.1|25000|662
+Galt|52.5|235.1|25000|209
+Sandusky|631.4|172.7|25000
+Ardmore|414.8|311|25000|580
+Woodburn|29.2|96.5|25000|503, 971
+Athens|640.5|214.4|25000|740
+Soledad|52.1|269.6|25000|831
+Hastings|396.2|189.8|25000|402
+Paducah|543|257.3|25000|270, 364
+Hazleton|732.4|182.4|25000|570
+Paris|438.7|320.3|25000|903
+Ponca City|415.7|264.3|25000|580
+Emporia|429.3|232.2|25000|620
+Fort Dodge|459.5|151.5|25000|515
+Ottumwa|485.8|181.2|25000|641
+Franklin|581.2|211.5|25000|317
+Austin|477.4|127.5|25000|507
+Freeport|527.7|155.6|24000
+Forest Grove|25.3|88.4|24000|503, 971
+Staunton|685.9|237.1|24000|540
+Norfolk|410.7|161|24000|402
+Scaggsville|718.5|218|24000
+Barstow Heights|116.2|298.3|24000
+Searcy|496|291.3|24000|501
+North Platte|360.5|179.1|24000|308
+Immokalee|650.7|445.9|24000|239
+Muscatine|506.4|173.1|24000|563
+Elk River|468.5|93.1|24000|763
+Rock Springs|234|169.9|24000|307
+Golden Gate|646.6|449.8|24000|239
+Corsicana|425|348.2|24000
+Fountain Hills|196.2|321.1|24000|480
+Marshall|456.5|340.2|24000|903
+Watertown|541.1|137.2|24000|920
+Dickinson|330.2|59|24000|701
+Brookings|420|114|24000|605
+Crestview|573.4|371.7|23000|850
+Keene|787.8|142.6|23000|603
+Greenwood|639.6|310.6|23000|864
+Gallup|240.9|286.2|23000|505
+Duncan|402.6|305|23000|580
+Griffin|608|327.7|23000|770
+Columbus|545.6|323.2|23000|662
+Kerrville|384.9|384.1|23000|830
+Vicksburg|508.8|343.7|23000|601, 769
+Wright|572.4|377|23000|850
+Vero Beach South|665.8|425.7|23000|772
+Columbus|411.5|173|23000|402
+Oak Harbor|32.4|27.5|23000|360
+Hastings|479.2|105|23000|651
+Wahiawā-Whitmore|203.9|418.3|22000
+Anniston|584.5|320.3|22000|256
+Ruston|482.4|340.6|22000|318
+Oxford|529.2|307.5|22000|662
+Acworth|601.8|312.9|22000
+Pascagoula|543.7|378.6|22000|228
+Roseburg|21.9|136.8|22000|541
+Moses Lake|82.8|53.5|22000|509
+Watertown|415.3|101.7|22000|605
+Kalispell|157.3|29.7|22000|406
+Chillicothe|627.3|214.3|22000|740
+South Lake Tahoe|72.2|222.1|22000|530, 775
+Lumberton|686.8|302.9|22000|910
+Yucca Valley|125.5|312.1|22000|760
+Sedalia|473.6|226.5|22000|660
+Greenfield|585.5|205.5|21000|317
+Albertville|578.9|309.3|21000|256
+Klamath Falls|45.3|157|21000|541
+Green Valley|207.1|352.5|21000|520
+Kinston|708.3|291.1|21000|252
+Shelbyville|575.1|287.1|21000|931
+Marquette|561.1|66.3|21000|906
+Conda|199|146.8|21000
+Charleston|549.4|211.2|21000|217
+Hays|382.1|223.1|21000|785
+Plainview|346.4|310.8|21000|806
+Sanford|810.4|132.2|21000|207
+Liberal|358.2|258|21000|620
+Adrian|611.4|163.6|21000|517
+Chambersburg|707.1|202.6|21000
+Lockport|691.6|137.7|21000|716
+Lebanon|609|212.3|21000|513
+Hammond|515.1|376.2|20000|985
+Pittsburg|451.4|251.1|20000|620
+Portsmouth|627|225.9|20000|740
+Raymore|455.2|224.6|20000|816
+Middletown|736.3|212.1|20000|302
+Ramona|119|331.4|20000|760
+Elko|135.6|184.9|20000|775
+Nogales|208|361.5|20000|520
+Shelby|649|290.6|20000|704
+Lexington|653.5|314.5|20000|803
+Cumberland|690.6|208.1|20000
+Stephenville|399|346|20000|254
+Monroe|621|163.3|20000|734
+Rolla|495.4|240.9|20000|573
+New Caney|443.8|382.2|20000
+Johnstown|688.2|194.9|20000|215
+Warrensburg|466|225.3|20000|660
+Plattsburgh|770.2|105.9|20000|518
+Sparta|752.4|180.9|20000
+Willmar|446.3|96.9|20000|320
+Forest Lake|477.2|93.6|20000|651
+Madisonville|559.5|252.7|20000|270
+Selma|566.7|342.7|20000|334
+Augusta|825.3|114.1|19000|207|Maine~Maine
+Weirton Heights|663.9|193.3|19000
+Port Angeles|20.5|31.5|19000|360
+Fernley|83.2|209|19000|775
+Alice|401|423.4|19000|361
+Battle Ground|34|82.8|19000|360
+Dixon|44.7|231.4|19000|707
+Orange|466|383.3|19000|409
+Newton|411.8|239.1|19000|316
+Altus|382|302.6|19000|580
+Blythe|153.1|321.2|19000|760
+Silverdale|31.6|42.1|19000|360
+Jacksonville|518.6|206.5|19000|217
+Montrose|253.9|230.8|19000|970
+Brownwood|387.1|355|19000|325
+Southbridge|791.5|160.1|19000
+Ellensburg|63.8|56.4|19000|509
+Claremore|437.8|271.7|19000
+Murray|547.3|266.2|19000|270, 364
+Arlington|40.1|29.7|19000|360
+Milledgeville|623.5|330.7|19000|478
+Cortland|729.3|149.4|19000|607
+Troy|582.5|353.3|19000|334
+Laurel|535|355.3|19000|601
+Brigham City|191.8|171.4|19000|435
+Thomasville|612.3|370.4|19000|229
+Marshfield|519.4|106.5|19000
+Macomb|511.9|192.3|19000|309
+El Reno|402.7|286.2|19000|405
+El Dorado|482|328.4|18000|870
+Ashtabula|660.2|164.3|18000|440
+Natchitoches|475.7|354.1|18000|318
+Ottawa|539.4|174.7|18000
+Amesbury|808|144.1|18000
+McAlester|435.5|297.2|18000
+Palestine|437.5|354.1|18000|903
+Belle Glade|662|441.4|18000|561
+Farmington|515.7|244.1|18000|573
+Pampa|357.6|286.1|18000|806
+Boone|646.9|273.5|18000|910
+Limerick|739.2|196.8|18000
+Vincennes|559.1|227|18000|812
+Durango|253.8|253.7|18000|970
+Elizabeth City|728.2|272|18000|252
+St. Marys|648.8|372.2|18000|912
+Sheridan|267.7|103.8|18000|307
+Logansport|576.6|186.5|18000|574
+Oswego|724.3|131.9|18000|315
+Martinsburg|702.5|211.9|18000|304
+Tiffin|624.3|179.3|18000
+Albert Lea|471.5|127.9|18000|507
+New Castle|591.4|202.7|18000|765
+Bay City|432.5|402.4|18000|979
+Culpeper|702.1|230.9|18000|540
+Kirksville|483.3|197.5|18000|660
+Mesquite|161|262.5|17000|702, 725
+New Philadelphia|650.3|191.7|17000|330
+Ada|421.8|300.1|17000|580
+Durant|426.4|314.2|17000|580
+Killingly Center|794|164.8|17000|860
+Poplar Bluff|516.1|263.4|17000|573
+Foley|556.7|377.9|17000|251
+Hermiston|82.7|81.6|17000|541
+Huntington|589.5|183.9|17000|260
+Beckley|654.2|244.2|17000|304, 681
+Pendleton|90.2|85.2|17000|458, 541
+Clarksdale|513.4|310.5|17000|662
+Springfield|568.7|268|17000|615
+Dyersburg|531.2|276.9|17000|731
+Defiance|606.7|175.9|17000|419
+Centralia|27.7|62.6|17000|360
+Mount Vernon|634.7|193.6|17000|740
+Tifton|619.4|359.6|17000|229
+Morganton|646.7|282.2|17000|828
+Danville|600.4|246.7|17000|859
+Easton|730.9|225.1|17000
+Tahlequah|447.5|279.1|17000
+Douglas|228.8|361.5|17000|520
+Opelousas|490.8|375.7|17000|337
+Brenham|426|382|17000|979
+Coalinga|66.6|274.9|17000|559
+Beaver Dam|539.4|131.8|17000|920
+Sevierville|618.6|280|16000|865
+Chickasha|403|295|16000|405
+Uvalde|375.2|398.6|16000|830
+Red Wing|484|108.8|16000|651
+Sikeston|528.2|261.2|16000|573
+Cañon City|293.4|231.5|16000|719
+Sunnyside|71.9|71.1|16000|509
+Lebanon|28.4|109.3|16000|541
+Menomonie|493.2|102.2|16000
+Truckee|69.3|214.4|16000
+Gainesville|415|320.9|16000|940
+Aberdeen|14.8|56.9|16000|360
+Waterville|827.5|109|16000|207
+Oroville|48.6|210.8|16000|530
+Laconia|799.9|130.4|16000|603
+Hibbing|477.9|46.9|16000|218
+Dublin|628.4|340.3|16000|478
+Coos Bay|8.7|133.7|16000|458, 541
+Braunschweig|649.6|364.9|16000
+Clarksburg|666.8|215.4|16000
+Sulphur Springs|438|329.7|16000|903
+Siloam Springs|453.9|274|16000|479
+Frankfort|574.3|195.9|16000|765
+Mount Pleasant|447.5|329.3|16000|903
+Americus|608.5|348.6|16000|229
+Buffalo|463.9|95.9|16000|763
+Crawfordsville|568.9|200.5|16000|765
+Albemarle|669|289.5|16000
+Cherry Hill|713|229.1|16000
+Ukiah|23.9|217.9|16000|707
+Aurora|651.8|175.3|16000|330
+Rutland|777.4|128.6|16000|802
+Pinehurst|680|292.4|16000|910
+Gatesville|405.8|359.9|16000|254
+Great Bend|390.5|233|16000|620
+Talladega|580.4|324.3|16000|256
+Mitchell|401.6|126.6|16000|605
+Boulder City|149.5|277.9|16000|702, 725
+Laurinburg|680.1|300.1|16000|910
+Hernando|522.1|299.2|16000|662
+Perry|616|341.8|15000|478
+Jasper|568|232.5|15000|812
+Greenwood|519.3|322.9|15000|662
+Jamestown|391.4|58.3|15000|701
+Eden|675.5|268.4|15000
+Dickson|561.2|276.1|15000|615
+Cullman|569.3|311|15000|256
+Payson|202.1|310|15000|928
+Roanoke Rapids|707.2|268.9|15000|252
+The Dalles|54.3|86.8|15000|458, 541
+Los Lunas|271|299.5|15000|505
+Dixon|529.8|164.8|15000|815
+Henderson|696|271.4|15000|252
+Shelbyville|593.6|235.9|15000|502
+Susanville|62.2|193.2|15000|530
+Traverse City|587.7|104.5|15000
+Clearlake|32.6|221.6|15000|707
+Braunschweig|822.5|122.3|15000
+Natchez|501|357.7|15000|601
+Newton|476.3|167.6|15000|641
+Greeneville|629.5|274.5|15000|423
+Mount Vernon|538.5|233.9|15000|618
+Front Royal|699.1|222.4|15000|540
+Fort Leonard Wood|489.6|245.5|15000
+Duxbury|811.9|160.7|15000
+Williamsburg|721.4|253.8|15000|757
+Gloversville|756.8|140.2|15000|518
+Hereford|336|299.3|15000|806
+Batavia|699.2|141.3|15000|585
+Dumas|342.4|280|15000|806
+New River|190|315.7|15000|623
+Jacksonville|442.9|350.6|15000
+Corinth|544.2|297.1|15000|662
+Scottsbluff|317|164.3|15000|308
+Scottsboro|581.5|301.9|15000|256
+Alexander City|582.7|333.1|15000|256
+Owosso|609.4|141.3|15000|989
+Blytheville|523.2|278.9|15000|870
+Whitewater|541|144.6|15000|262
+Lebanon|482|246|15000|417
+Forrest City|510.2|295.8|15000
+Bemidji|448.8|45.9|15000|218
+Bloomsburg|725.2|181.5|15000
+Yankton|411|143.9|15000|605
+Deming|255.6|345.2|15000|575
+Pierre|366.7|112.9|14000|605|South Dakota~South Dakota
+Greensburg|678.9|195.4|14000|724
+Warsaw|584.2|176.9|14000|574
+Glasgow|583.3|258.9|14000|270
+Rio Grande City|389.7|446.5|14000|956
+Moultrie|615.2|364.4|14000|229
+Morris|545.7|174.5|14000
+Canton|521.5|190.4|14000|309
+Grand Bayou Mobile Home Park|510.3|386.5|14000
+Fort Payne|586.2|306.1|14000|256
+Red Bluff|38.5|197.8|14000|530
+Sterling|323.9|189|14000|970
+Indiana|684.7|189.1|14000
+Jasper|562.8|317.2|14000|205
+Waycross|636.7|363.8|14000|912
+Washington|506.8|229.3|14000|636
+Mount Washington|588.8|239|14000|502
+Washington Court House|620.4|210.4|14000|740
+Lincoln|531.5|198.4|14000|217
+Moberly|485.4|212.7|14000|660
+Covington|614.1|321.4|14000
+Levelland|336.3|321.6|14000|806
+Hutchinson|456.5|101.9|14000|320
+King City|55.1|273.6|14000|831
+Olean|695.6|160|14000
+Oneonta|746|152.4|14000|518, 607
+Circleville|627.8|209.1|14000
+Sault Ste. Marie|606.8|67.4|14000|906
+Andrews|333.8|344.3|14000|432
+Hendersonville|635.1|290.1|14000|828
+Pottsville|729.1|187.8|14000|570
+Homosassa Springs|633.4|405.5|14000|352
+McMinnville|585.5|283.4|14000|931
+Mountain Home|136.6|138.5|14000|208
+Athens|603.1|287.8|14000|423
+Canton|521.4|339|14000|601
+Boerne|391|388.5|14000
+Marshall|435.2|111.2|14000|507
+Miami|448.8|261.2|14000
+Hampton Bays|784.2|184.2|14000
+Lebanon|788.2|128|14000|603
+Henderson|450|347.2|14000
+Washington|668.3|197.9|13000|724
+Orangeburg|659.2|323.3|13000|803
+Las Vegas|293.6|285|13000|505
+Grain Valley|459|220.5|13000|816
+Brainerd|459|70.4|13000|218
+Bedford|574.7|223.5|13000|812
+New Ulm|455.1|114|13000|507
+Huron|398.8|113|13000|605
+Fergus Falls|430.8|72|13000|218
+Beeville|405.8|412.4|13000|361
+California City|102.2|293.6|13000|760
+North Adams|775.4|147.4|13000|413
+Red Hill|683.1|314.1|13000
+Carriere|527.2|374.2|13000
+Snoqualmie|44.6|44.6|13000|425
+Coatesville|734.6|201.7|13000|610
+Crowley|486.4|381.2|13000|337
+McPherson|407|232.9|13000|620
+Harrison|475.4|273.2|13000|870
+Bellefontaine|615.6|194.2|13000|937
+Worthington|438.1|128.5|13000|507
+La Grande|100.7|92.6|13000|458, 541
+Saint Marys|693.6|173.1|13000
+Genève|717.3|143.9|13000|315
+Meadville|669.7|168.8|13000|814
+Marshall|474|218.4|13000|660
+Tehachapi|95.3|293.5|13000|661
+Connersville|594.9|208.3|13000|765
+Middleburg|644.1|383.7|13000|904
+Greenville|602.5|199.3|13000|937
+Woodward|381.1|269.5|13000|580
+Claremont|786.8|133.5|13000|603
+Saint Augustine|652.3|386.7|13000|904
+Borger|351|283.7|13000|806
+Grass Valley|56.1|216.5|13000
+Fulton|492.8|223.7|13000|573
+El Dorado|419.1|243.4|13000|316
+Wawarsing|756.6|166.4|13000|845
+Grenada|524.9|318.3|13000|662
+Athens|434.2|346.3|13000
+Elk City|380.9|288.4|13000|580
+Minden|472.7|339|13000|318
+McComb|515.2|363.2|13000|601, 769
+Sylacauga|578.2|329|13000|256
+Half Moon Bay|35.6|250.1|13000|650
+Centralia|535|229.9|13000|618
+Effingham|543.8|218.5|13000|217
+Eufaula|594.8|351.8|13000|334
+Saddlebrooke|208.5|340.3|13000
+Platteville|514.8|146.7|13000|608
+Kewanee|523.1|176.7|13000|309
+Bainbridge|603.4|369.2|13000|229
+Wilmington|614.6|212.2|12000|927
+North Madison|591.1|225.3|12000
+Steamboat Springs|269.5|191.8|12000|970
+Port Lavaca|422.6|408.7|12000|361
+Brookhaven|515.4|357.3|12000|601
+Beatrice|420.8|196.1|12000|402
+Ottawa|443|228.2|12000|785
+Agate Beach|11.1|106.4|12000|541
+Escanaba|566|83.6|12000|906
+Mountain Home|486.2|271.3|12000|870
+Cleveland|511.1|318.8|12000|662
+Big Bear City|119.3|309.4|12000|909
+West Plains|494.2|264|12000|417
+Okmulgee|432.6|284.5|12000|539, 918
+Winfield|417.1|254.3|12000|620
+Lake City|632.4|381.6|12000|386
+Baraboo|525.8|131.5|12000|608
+Evanston|207.6|176.3|12000|307
+Weatherford|391.4|286.3|12000|580
+Dunkirk|682|151.9|12000|716
+Washington|564.4|227.3|12000|812
+Cloquet|485.1|62.4|12000|218
+Festus|516.1|235.7|12000|636
+Artesia|306|334.9|12000|575
+Smithfield|696.9|286.6|12000|919
+Los Alamos|277.4|279.6|12000|505
+Salem|659.1|183.6|12000
+Kailua-Kona|245.1|458.7|12000
+Guymon|349.8|264.8|12000|580
+Maryville|448.9|194.5|12000|660
+California|724.4|234.2|12000
+Alexandria|441.3|80.6|12000|320
+Morgan City|503.9|390.1|12000|985
+Greensburg|589.7|214.3|12000|812
+Cottonwood|191.9|300.7|12000|928
+Lovington|321.8|333.1|12000|575
+Pontiac|542.6|184|12000|815
+Snyder|358.2|337.2|12000|325
+Blackfoot|186.8|137.3|12000|208
+Douglas|629.3|358.6|12000|912
+Ocean Pines|744.7|232.4|12000
+Martinsville|575.6|212.5|12000|765
+Magnolia|473.4|327.3|12000|870
+Mexico|493.8|217.5|12000|573
+Enumclaw|42.1|51.8|12000|360
+Oskaloosa|482.3|175.7|12000|641
+El Campo|428|398.8|12000|979
+Troy|507.3|221.2|12000|636
+Hobe Sound|670|435.1|12000|772
+Excelsior Springs|458.6|214.2|11000|816
+Somerset|602.9|257.1|11000|606
+Branson|473.7|265.5|11000|417
+Mendota|66.3|263.5|11000|559
+Crossville|596.6|278.5|11000|931
+Ionia|595.9|141.5|11000|616
+Camden|479.5|321.6|11000|870
+Fort Morgan|315|196.4|11000|970
+Spearfish|314.1|110.3|11000|605
+Guthrie|410.6|279.8|11000|405
+Yazoo City|515.9|334.7|11000|662
+Campbellsville|591.9|252.4|11000
+Browns Mills|753.3|201.9|11000
+Shiloh|697.6|180.8|11000
+Spencer|444.8|138.3|11000|712
+Vernal|229.1|192.4|11000|435
+Raymondville|405.3|444.8|11000|956
+Oneida|737.2|139.3|11000|315
+Grand Rapids|469|51.1|11000|218
+Coshocton|644.1|196|11000|740
+Helena-West Helena|513.1|304.5|11000|870
+Fredericksburg|388.9|380.1|11000|830
+Diamond Springs|59.8|226.7|11000|530
+Ontario|117.6|120|11000|541
+Martin|539.2|271.1|11000|731
+Cordele|615.3|350.6|11000|229
+Natrona Heights|676.1|189.1|11000
+Storm Lake|443.9|148.6|11000|712
+Newman|56.7|252.9|11000|209
+Sturgis|590.7|165.6|11000
+DeRidder|472.7|370.2|11000|337
+Ogdensburg|739.7|106|11000|393
+Riverton|246.3|140.7|11000|307
+Taylorville|532.6|210.1|11000|217
+Show Low|221.6|309.5|11000|928
+Coldwater|597|162.8|11000|517
+Sweetwater|365.9|341.6|11000|325
+Marinette|557.5|97.4|11000
+Van Wert|603.2|184.2|11000|419
+Monroe|527.4|149.4|11000|605, 608
+Crestline|112.7|309.8|11000|909
+Sussex|548.7|138.5|11000
+Arkadelphia|476.2|312|11000|870
+Vermillion|418.1|145.8|11000|605
+Middlesboro|616.3|266.2|11000|606
+Bolivar|470.8|247.3|11000|417
+Bastrop|493.3|336.1|11000|318
+Atchison|445.2|209.9|11000|913
+Kapa‘a|177.8|405.9|11000
+Vidalia|635.8|346.1|11000|912
+Gonzales|508.2|380.8|11000|225
+Batesville|497.4|281.8|11000|870
+Kennett|521.2|273.1|11000|573
+Burlington|547.9|147.8|11000|262
+Sandy|38.1|91.1|11000|503
+Massena|748.6|101|11000|315
+Old Saybrook|786.4|175.8|11000|860
+Keokuk|501.2|193.5|11000|319
+Eureka|512.6|230.3|11000
+Vernon|383|311.3|11000|940
+Santaquin|195.2|201.8|11000|385, 801
+Lawrenceburg|562|291.5|11000|931
+Jackson|210.6|131.4|11000|307
+Manchester|580.7|287.1|11000|931
+Sebring|650.4|427.8|10000|863
+Rockport|416.2|418.9|10000|361
+Burley|165.1|150.7|10000|208
+Key Largo|665.3|468.1|10000|305
+Cambridge|648.2|200.7|10000|740
+Greencastle|569|208.3|10000|765
+Big Rapids|589.7|126.8|10000|231
+Palatka|647.4|391|10000|386
+Celina|603.4|190.5|10000|419
+Wabash|584.7|185.6|10000|260
+Cadillac|591|115.3|10000|231
+Mount Airy|662.9|268.2|10000|336
+Newberry|647.7|309.2|10000|803
+Bluefield|653.7|253.8|10000|276
+Edwards|273.1|208.3|10000|970
+Milford|740.6|222.5|10000|302
+Fairmont|455.1|127.8|10000|507
+North Branch|477.3|88.6|10000|651
+Alpena|620.5|98.2|10000|989
+Paris|547.1|271.9|10000|731
+East Stroudsburg|744.3|181.6|10000
+Oil City|676.4|173|10000
+Parsons|443.1|252.4|10000|620
+Mayfield|542.4|263.7|10000
+Bonham|429.3|321.8|10000
+Lexington|375.9|186|10000|308
+Waverly|484.9|146.8|10000|319
+London|620.3|203.6|10000|740
+Atmore|559.6|367.1|10000|251
+Troy|523.8|226|10000|618
+Plymouth|577.4|174.8|10000|574
+Bluffton|594.4|186.8|10000|260
+Silver City|247.8|336.2|10000|575
+Uniontown|676.3|203.3|10000|724
+Pearsall|385.6|404|10000|830
+Benton Harbor|575.2|159.2|10000|269
+Cottage Grove|26.1|124.8|10000|541
+Carroll|449|160.3|10000|712
+Indianola|512.2|324|9900|662
+Covington|520.5|376.7|9900|985
+Kendallville|593|172.8|9900|260
+Glenwood Springs|262.1|210.1|9900|970
+Warrenton|705.1|226.3|9900|540
+Fairfield|492.6|181.4|9900|641
+Hope|468.1|320.2|9900|870
+Brownsville|533.1|285|9900|731
+Paris|608.2|235.9|9900|859
+Russellville|556.1|304.9|9800|256
+Cameron|458.4|206.4|9800
+Havre|226.7|21.7|9800|406
+Pleasanton|394.8|402.7|9800
+Monticello|495.1|320.8|9800|870
+Alamosa|283.9|250|9800|719
+Waynesville|627.2|287|9800|828
+Cody|236.2|109.5|9800|307
+Le Mars|429.5|145.5|9800|712
+Baker City|104.5|104.3|9800|541
+Brownfield|337.9|328.9|9700|806
+Dunn|692.9|290.3|9700|910
+Potsdam|747.3|106.5|9700|315
+Safford|226.4|335.1|9700|928
+Sparta|509.8|121.7|9700|608
+Coffeyville|437.8|258.2|9700|620
+Sunbury|720.1|184.3|9700
+Jesup|643.7|356.8|9600|912
+Astoria|14.5|74.1|9600|503, 971
+Danville|574.1|206|9600|317
+Lock Haven|710.3|178.9|9600
+Winslow|211.5|295.5|9600|928
+Rifle|255.3|210.4|9600|970
+Coweta|437.2|278.4|9600
+Prineville|59.5|114.3|9500|541
+Howell|613.1|149.3|9500|517
+Pecos|319.6|360.1|9500|432
+Taft|80.2|293.3|9500|661
+Chillicothe|468.7|205.3|9500|660
+Villas|747.9|220.2|9500
+Lowell|560.7|175.8|9400|219
+Clarksville|470|287.3|9400|479
+Lamesa|342.7|336.8|9400|806
+Anaconda|177.9|75.3|9400
+Granbury|405.1|342.1|9400|817
+Berlin|804.2|110.7|9400|603
+Morehead City|721.1|301|9300|252
+Warren|684.8|164.7|9300|814
+Chanute|440.1|246|9300|620
+Perryton|360|270.1|9300|806
+Grants|254.2|293.2|9200|505
+Smithville|453.3|213.3|9200|816
+Purcellville|706.3|218.1|9200|540
+Rockingham|675.4|297|9200|910
+Waimea|251.7|450.5|9200
+Heber City|200.8|191.4|9200|435
+Harvard|542.8|153|9200
+Presque Isle|851.8|63.3|9200|207
+Laurens|641.8|305.1|9200|864
+Shawano|542.9|104.1|9100
+Hondo|384.9|396.2|9100|830
+Marianna|593.6|371.5|9100|850
+Atoka|525.3|287.8|9100|901
+Andalusia|574.8|362.1|9100|334
+Georgetown|682.6|325.4|9100|843
+Stuttgart|498.7|305.1|9100|870
+Charlotte|599.5|150.2|9100|517
+Rawlins|263.4|165.8|9000|307
+Elgin|411.4|378.8|9000
+Liberty|450.1|383.9|9000|936
+Evergreen|292.2|208.5|9000|303
+Thomaston|607.1|334.1|9000|706
+Fitzgerald|623.2|354.9|9000|229
+Olney|550.7|226|9000|618
+Detroit Lakes|434.3|60.3|9000|218
+Monett|463.1|260.2|9000|417
+Little River|692.8|316.4|9000
+Lancaster|660.4|301|9000|803
+Sturgeon Bay|561.3|103|9000|920
+Clinton|465.3|232.9|8900|660
+Harrisburg|543.9|244.9|8900|618
+Pulaski|660.3|258|8900|540
+Graham|393.2|330.2|8900|940
+Sitka|131.4|456.1|8900
+Columbia City|589.7|178.5|8900|260
+Fort Irwin|121.7|291.1|8800
+Craig|258.8|191.2|8800|970
+Clanton|572.6|335|8800|205
+Milford|797.3|144.6|8800|603
+New Albany|536.9|305.2|8800|662
+New Richmond|484|96.9|8800
+Maysville|615.8|227.7|8800|606
+Booneville|543.5|302.2|8800|662
+Cloverdale|26.7|224.5|8800|707
+Miles City|284.4|69.3|8800|406
+Delta|251|225.7|8800|970
+Lapeer|622.2|140.2|8800|810
+Franklin|573.3|264.1|8800
+Clinton|697.2|296|8800|910
+Thief River Falls|429.3|31.5|8800|218
+Marathon|655.6|474.2|8800|305
+Woodmoor|299.3|218.8|8700|719
+Poteau|452.6|295|8700|918
+Socorro|268.6|313.1|8700|575
+Cortez|243.2|252.3|8700|970
+Florence|10.5|120.9|8600|458, 541
+Little Falls|456.6|78.6|8600|320
+Fort Stockton|328.8|369.4|8600|432
+Angola|597|168.9|8600|260
+Princeton|558.5|233.2|8600
+Tuba City|203.4|275|8600|928
+Sallisaw|450.2|287.5|8600
+Chester|524.7|241.6|8600|618
+Virginia|484|44.8|8600|218
+Winchester|580.3|292.5|8500|931
+Lincoln City|11.7|100.4|8500|458, 541
+Alliance|328.9|159.5|8500|308
+Franklin|718.2|264.9|8500|757
+North Elba|762.7|115.5|8500
+Fallon|90.3|211.6|8500|775
+Elwood|584.4|195.9|8500|765
+Mount Pleasant|498.6|182.3|8400|319
+Paris|556.6|208.9|8400|217
+Birch Bay|30.8|13.4|8400|360
+Boonville|480.9|221.3|8400|660
+Bedminster|744.3|193|8400
+Siler City|680.1|282.6|8400|919
+Rice Lake|495.9|88.7|8400
+Price|209.8|209.2|8400|435
+Dalhart|334.3|276.4|8400|806
+Brockport|702.9|136.8|8400
+Hornell|707.1|154.9|8300|607
+Roxboro|687.3|270.2|8300|336
+Denison|441.7|161.2|8300|712
+Hillsboro|415|349.7|8300|254
+Shiprock|241.7|262.9|8300
+Toccoa|622|303.7|8300|706
+Seneca|627.7|301.7|8300|864
+Lewistown|708.4|189.6|8300
+Athol|788.6|149.5|8300
+Fabens|279.6|358.7|8300|915
+Nevada|456.7|243|8300|417
+Albion|600.7|156.7|8200|517
+Kenton|617.9|188.6|8200
+Ketchikan|142.7|465.6|8200
+Grove City|670.7|178.5|8200
+Geneseo|704.7|145.4|8200|585
+Farmville|696.1|253.2|8200|434
+Hillsdale|602.5|163.2|8200|517
+Trinidad|304.5|255.7|8200|719
+Hailey|157.3|130.5|8100|208
+London|610.8|256.4|8100|606
+Oakdale|765.3|156.5|8100
+Perry|460.4|164.8|8100|515
+West Livingston|447|372.8|8100
+West Frankfort|538|241.9|8100|618
+Ludington|575.2|121.5|8100|231
+Montpelier|783.4|115.1|8100|802|Vermont~Vermont
+Boston|690.9|148.8|8000|716
+Ephrata|78.7|49.3|8000|509
+Union|647.6|301.1|8000|864
+Ashland|508.7|65.3|8000
+Dexter|522.6|262.7|8000
+Oak Grove|570.7|252.4|8000
+Wellington|411.4|253.9|8000|620
+South Boston|688.5|264.5|8000|434
+Blair|430.1|170.7|8000|402
+Houghton|543.5|53.6|8000|906
+Mammoth Lakes|87.4|246.6|7900
+Decorah|495.2|135|7900|563
+Holly Springs|522.3|362|7900
+Wahpeton|422.9|72.4|7900|701
+Winnemucca|106|182.1|7900|775
+Antigo|534.7|96.5|7900
+Cushing|420.5|277.8|7900
+Saint Johns|603.6|141.2|7900
+York|408.1|184.2|7900|402
+Ellsworth|845.7|109.2|7900|207
+Creston|456.6|180.4|7900|641
+Arcadia|644.1|432.5|7900|863
+Kalifornsky|82.3|436.2|7800
+Greenville|572.7|352.9|7800|334
+Fort Scott|451.4|243|7800|620
+Sandpoint|123.7|27.9|7800|208
+Quincy|603.3|374.7|7800|850
+Hartsville|670.9|307.4|7800|843
+Lexington|546.1|284|7800|731
+Webster City|464.8|152.1|7800|515
+Milan|540.6|279|7800|731
+Othello|84.4|60.2|7800|509
+Crookston|422.9|39.2|7800|218
+Newport|502.8|284.8|7800|870
+Ruidoso|286.9|326.2|7700|575
+Oakdale|482.1|370.7|7700|318
+Ripon|539.5|123.8|7700|920
+Monahans|328.6|357.1|7700
+Lampasas|399.3|366.4|7700|512
+Lander|241|144.7|7700|307
+Galliano|517.5|394.6|7700
+Duvall|42.2|39.9|7700|425
+Robinson|555.9|220.7|7600|618
+Hood River|49.2|84.5|7600|458, 541
+Morehead|564.4|253.8|7600
+Jasper|462.1|368.9|7600|409
+Holly Springs|530.3|300.2|7600|662
+Gettysburg|713.5|204.6|7600
+Yreka|32.5|166.9|7600|530
+DuBois|690.6|179.2|7600
+Princeton|530|174.3|7600|815
+Richfield|190.7|225.2|7600|435
+Seaford|737.8|227.7|7600|302
+New Prague|468.4|109.2|7600|952
+McCook|362.6|197.4|7600|308
+St Johnsbury|791.8|111.7|7600|802
+Lamar|332.7|238.3|7600|719
+Orland|39.1|206.3|7600|530
+Gonzales|410.2|393.5|7500|830
+Rhinelander|530.8|85.9|7500
+Oak Island|699.6|315.6|7500|910
+Iron Mountain|551|82|7500|906
+Crystal City|374.6|407.7|7500|830
+Page|200.2|260.5|7500|928
+Monessen|673.7|198.4|7500
+Navasota|430.7|378.2|7500
+Swainsboro|637|339.3|7500|478
+Sioux Center|429.4|139.6|7500|712
+LaFollette|610.2|270.4|7500|423
+Charles City|481.9|139.9|7500|641
+Seminole|332.3|337.1|7400|432
+Nantucket|820.5|176|7400
+Calipatria|139.3|329.9|7400|760
+Mount Horeb|525.9|141.1|7400
+Washington|496.6|175.7|7400|319
+Mexia|424.8|355.6|7400|254
+Globe|210.2|325.1|7400|928
+Philadelphia|535.2|336.2|7400|601
+Batesville|522.8|308.5|7400|662
+Dayton|596.8|286.9|7400|423
+Sandwich|542.7|168.7|7400
+Devils Lake|389|31.6|7400|701
+Nebraska City|434.1|188|7300|402
+Floresville|399.7|399.9|7300|830
+Wauseon|609.9|170.6|7300|419
+Livingston|213.6|85.4|7300|406
+Fort Bragg|14.9|212.1|7300|707
+Hastings|592.6|148.5|7300|269
+Forest City|644|289.8|7300|828
+Piñon Hills|107.3|306.3|7300|760
+Lexington|680.4|244.1|7300|540
+Madison|415.3|120.4|7300|605
+Tell City|570.5|240.9|7300|812
+Knoxville|475.4|175.2|7200|641
+Rockland|835.4|118.4|7200|207
+Elkins|674.3|222.2|7200
+Mount Sterling|612.9|238.9|7200|859
+Mendota|535.2|170.7|7200
+Kosciusko|528.2|331.1|7200|662
+New London|540.9|112.3|7200|920
+Great Barrington|771.6|157.6|7200|413
+Seward|415.5|183.5|7200|402
+Kaufman|427.4|339.5|7200|972
+Heber Springs|491.5|286.9|7200|501
+Demopolis|554.5|340.7|7100|334
+Marshfield|478.4|252.5|7100|417
+Sullivan|504.6|236|7100|573
+Fayetteville|573.4|293.2|7100|931
+Cuero|412.7|400.5|7100|361
+Vandalia|535.6|221.5|7100|618
+Camden|662.9|309.7|7100|803
+Amory|544.7|314.4|7100|662
+Kill Devil Hills|736.9|276.9|7100|252
+Russellville|568.7|261.8|7100|270
+Perry|618.3|382.9|7100|448, 850
+Clinton|537.5|198.3|7000|217
+Alta Sierra|93.7|282.5|7000
+Morehead|620.5|236.4|7000|606
+Crete|417.6|189|7000|402
+Huntingdon|701.8|191.8|7000
+Savannah|548.3|291.8|7000|731
+Pikeville|634.2|249.8|7000|606
+Idabel|449.6|316|7000|580
+Ione|58|233.2|7000|209
+Roosevelt|222.2|195.5|7000|435
+Norwich|739.1|150.8|7000|607
+Scappoose|28.8|83.4|7000|503
+La Junta|318.8|240.2|7000|719
+Sidney|327.3|178.8|6900|308
+Live Oak|627.2|379.8|6900|386
+Moapa Valley|154.9|266.7|6900|702
+Gypsum|267.7|208.2|6900|970
+Saint Albans|775.8|103.5|6900|802
+Galax|658.1|265.2|6900|276
+Litchfield|527.2|217.4|6900
+Aspen|269.7|217.1|6900|970
+Leitchfield|577.6|249.8|6900|270
+Ephraim|198.2|213.8|6900|435
+Pratt|390.9|246.7|6800|620
+Carthage|456.9|347.1|6800|903
+Atlantic|446.8|173.6|6800|712
+Sidney|309.7|40.5|6800|406
+Sequim|25.5|32.3|6800|360
+Wickenburg|181.1|314.7|6800|928
+Lake City|675.7|316.5|6800|843
+Crescent City|9|166.5|6800|707
+Hamilton|552.2|311.6|6800|205
+Grove|450.5|266.5|6800
+Watford City|322.8|38.6|6700|701
+De Queen|456.9|313.5|6700|870
+Thomson|634.4|323.7|6700|706
+Sturgis|319.4|112|6700|605
+Belfast|836.9|111.6|6700|207
+Dillon|681.4|306.6|6700|843
+Scottsburg|585.4|226.8|6700|812
+Torrington|309.2|160.3|6700|307
+Valley City|402|58|6700|701
+Noble|411.1|293.4|6700|405
+Greenville|530.8|222.9|6700|618
+Madras|55.1|107.3|6700|541
+Litchfield|454.1|96.8|6700|320
+Pea Ridge|637.2|232|6600
+North Vernon|587.6|220.7|6600|812
+Oneonta|574.9|315.1|6600|205
+Emmett|124.5|123.2|6600|208
+Springs|789.6|181.3|6600
+Middlebury (village)|774.5|120.2|6600|802
+Bedford|679.2|252.6|6600|540
+Abilene|413.8|222.4|6600|785
+Hillsboro|617.8|216.9|6600|937
+Crockett|440.2|361.9|6600|936
+Mount Vernon|553.6|241.2|6600|812
+Geneseo|519.7|172.7|6500|309
+Douglas|291.3|146.2|6500|307
+Upper Sandusky|622.8|185|6500
+Decatur|408.2|327.9|6500|940
+Monticello|751.7|168.5|6500
+Washington|747.3|186.4|6500
+Macclenny|640.2|380|6500|904
+Brookings|7.7|160.5|6500
+Powell|240.6|104.7|6500|307
+Bethel|50.1|433.8|6500
+Pocahontas|507.4|272.7|6400|870
+Kermit|325.6|352.4|6400|432
+Corry|677.4|163.2|6400
+Sealy|429.6|388.7|6400
+Prairie View|432.2|383.3|6400|936
+Leesville|473.1|365|6300|337
+Louisville|536.2|329.9|6300|662
+Willis|439.8|377.5|6300|936
+Zuni Pueblo|239.2|294.6|6300
+Marble Falls|397.9|374.9|6300|830
+Estes Park|289.2|193.9|6300|970
+Kodiak|78.9|451.9|6300
+Jackson|632.5|219.8|6200|740
+Salem|580.5|228.4|6200|812
+Raton|305.4|260.7|6200|575
+Portland|597.3|192.8|6200|260
+Princeton|553.8|256.8|6200
+International Falls|470.8|20.6|6200|218
+Oelwein|493.3|147.9|6200|319
+Pauls Valley|413.7|300.7|6200|405
+Monroeville|562.1|358.2|6100|251
+Childress|368.9|306.4|6100|940
+Ulysses|351.7|247.9|6100|620
+Monticello|599.3|262|6100|606
+Littlefield|337.1|315.6|6100|806
+Clarion|681.2|177.3|6100|814
+Manistee|577.1|115.4|6100|231
+Truth or Consequences|263.2|329.8|6100|575
+Gunnison|268.1|229.5|6100|970
+Rochester|578.8|180.3|6100|574
+Willard|631.1|180.6|6100
+Cambria|55.8|285.6|6000|805
+Somerset|685.8|201.2|6000
+Berthoud|295.8|195.3|6000
+Waupaca|535.7|113.1|6000
+Whitestown|576.8|201.4|6000|317
+Estherville|449.5|133|6000|712
+Roanoke|591.4|329.4|6000|334
+Maquoketa|512|160.2|6000|563
+Gun Barrel City|429.7|344|6000
+Fort Meade|645|423.4|6000|863
+Kekaha-Waimea|170.3|408.1|6000
+Marion|649.3|262|6000|276
+Alpine|317.1|378.7|6000|432
+Du Quoin|533.5|239.7|5900|618
+Colusa|41.9|216.6|5900|530
+Caruthersville|527.2|273.9|5900|573
+Rensselaer|564.7|182.9|5900|219
+Trenton|467.8|199.8|5900|660
+Lewistown|230.6|55|5900|406
+Chesapeake Beach|724|226.8|5900|301
+Richmond|630.7|145.1|5900|586
+Dowagiac|580.4|161.9|5900|269
+High Springs|633|387.9|5800|386
+Greenville|666.1|173.5|5800
+DeFuniak Springs|580.3|372.4|5800|850
+Edna|422.3|402.5|5800|361
+Tellico Village|608.2|283.4|5800
+Chadron|327|144.7|5800|308
+Prairie du Chien|504.9|140.2|5800|608
+Malone|757.6|102.7|5800
+Sandersville|629.8|332.5|5800|478
+Holdenville|426|294.5|5800|405
+Bay Harbor|595.8|91.8|5700
+Taos|288.4|269.9|5700|575
+McRae|628.5|348.7|5700|229
+Beardstown|515.6|201|5700|217
+Augusta|692.4|215.1|5700|304
+Waynesboro|641.8|330.5|5700|706
+Ocean Shores|9.7|56.9|5700|360
+Forest|529.9|343.5|5700|601
+Bright|599.2|216.6|5700|812
+Marlin|418.5|362.1|5700|254
+Richland|731.3|129.5|5700|315
+Covington|672.1|243.9|5700|540
+Buckhannon|668.5|220.9|5700
+Mena|458.4|303.5|5700|479
+Morristown|782.6|108.9|5700|802
+Vinita|444.7|265.6|5600|539
+Bath|712.2|154.8|5600|607
+Lakeview|734|152.8|5600
+Big Stone Gap|630.8|261.1|5600|276
+Rockdale|417|373.5|5600|512
+Okeechobee|659.6|432|5600|863
+Atlanta|459.5|330.1|5600|903
+Breckenridge|388.5|336.5|5600|254
+Whiteville|691.5|308|5600|910
+Three Points|202.3|348.6|5600|520
+Wayne|416.7|156.9|5600|402
+Holdrege|381.5|192.7|5600|308
+Nephi|194.5|207|5600|435
+Brady|382|365.1|5500|325
+Eastham|822.4|165|5500
+Marksville|491|365.3|5500|318
+Paola|448.8|229|5500|913
+Jeanerette|497|386.5|5500|337
+Monticello|543.4|200.8|5500|217
+Williamston|716.2|280.2|5500|252
+Richlands|645.1|257.1|5500|276
+Glendive|301.3|54|5500|406
+Red Oak|443.6|181.4|5500|712
+Algona|458.5|139.8|5500|515
+Anamosa|502.7|159.4|5500|319
+Salida|282|229.7|5500|719
+Connell|89.1|63.7|5400|509
+Macon|484.9|206.4|5400|660
+Brewton|565.9|365.7|5400|251
+Rockwood|601.7|280|5400|865
+Clarinda|446.4|186.8|5400|712
+Colby|356.2|213.1|5400|785
+Manchester|718.7|208|5400
+Bowling Green|504.1|214.2|5400|573
+Worland|252.7|120.2|5400|307
+Centerville|478.9|186.9|5400|641
+Berryville|468.5|270.7|5400|870
+Morris|433.3|87|5400|320
+Post|351.3|328.7|5300|806
+Hazard|624.1|254.2|5300|606
+Monticello|570.5|186.7|5300|574
+Adel|620.6|365.1|5300|229
+Mount Carmel|551.9|286.8|5300
+Williamsburg|609.6|263.7|5300|606
+Linton|564.5|220.1|5300|812
+Walterboro|662|333.8|5300|843
+Glenwood|435.9|180.7|5300|712
+Keyser|687.4|212.2|5200|304
+Folkston|641.8|370.5|5200|912
+De Witt|513.9|165.1|5200|563
+Moab|228.8|229|5200|435
+Paulden|185|298|5200|928
+Hugo|439.4|313.9|5200|580
+Crossett|492.6|329.8|5200|870
+Hoopeston|557|192.2|5200|217
+Concordia|407.1|209.7|5200|785
+New Martinsville|659.1|208.3|5200|304
+Montevideo|436.2|100.6|5200|320
+Preston|193.9|159.6|5200|208
+Center|459.3|353.5|5200|936
+Bisbee|223.1|359.6|5200|520
+Iowa Falls|473.2|151|5200|641
+Kayenta|218.2|264|5200|928
+Gilmer|447.9|337|5200|903
+Muleshoe|331.1|310|5200|806
+Alva|392|262.5|5200|580
+Winterset|461.8|175|5200|515
+Vinton|491.6|158.2|5100|319
+Grafton|671.7|214.2|5100|304
+Bowie|404.3|322.1|5100|940
+Carmi|549.6|238.2|5100|618
+Dunlap|591.1|289.1|5100|423
+Sulphur|417.5|304.9|5100|580
+Springhill|470|332|5100|318
+Bolivar|537.2|291.2|5100|731
+Chestertown|731|216.7|5100
+Zapata|382.9|437.7|5100
+Camilla|608.8|363.5|5100|229
+Sheldon|434.2|137.5|5100|712
+Glennville|643.1|351|5100|912
+Boiling Springs|650.5|329.7|5100
+Paris|814.5|115.1|5100
+Manchester|500.2|151.8|5100|563
+Allegan|584.2|150.9|5100
+Watseka|556|186.1|5100|815
+Giddings|418|381.7|5100|979
+Redwood Falls|445.2|109.3|5100|507
+Shanor-Northvue|673.3|183.4|5100
+Gretna|428.4|178.8|5000|402
+Fairfield|546.6|232.7|5000|618
+Mathis|404.6|417.6|5000|361
+Cherokee|438.7|146.4|5000|712
+Tucumcari|316.1|292.8|5000|575
+Shenandoah|441.4|186.3|5000|712
+Holbrook|219.6|297.7|5000
+Port Isabel|413.9|451.7|5000|956
+Richland Center|516.2|134.4|5000|608
+Harlan|442.1|168.6|5000|712
+Houlton|854.4|75.4|5000|207
+Ironwood|519.4|68.3|5000|906
+Mendham|753|186.1|5000
+Tillamook|14.3|89.8|5000|503
+Salem|499|246.7|5000|573
+Lafayette|581.6|267.8|5000|615
+Jay|818.8|110|5000|207
+Needles|152.8|298.7|5000
+Placitas|275.6|290.3|5000
+Waynesboro|542.3|355.7|5000|601
+Osceola|465.5|180.9|5000|641
+Jackson|553.6|358.6|5000|334
+Zebulon|697.3|280.8|5000|919
+Falfurrias|399.8|432.3|5000|361
+Yosemite Lakes|75.4|255.3|5000
+Firthcliffe|761.3|172.9|4900
+Mansfield|466.5|349.2|4900|318
+Flora|544.7|227.2|4900|618
+Crystal Springs|516.6|350.1|4900|601
+Ahoskie|717.2|272.2|4900|252
+Carthage|529|336.9|4900|601
+Brent|564.5|333.2|4900|205
+Breckenridge|281.4|211.4|4900|970
+Benson|217.6|350.5|4900|520
+Blakely|598|360.9|4900|229
+Eagar|232.6|312.1|4900|928
+Kingfisher|403|280.1|4900|405
+Denver City|329.6|332.8|4900|806||the wall of the Rocky Mountains in the west~die Wand der Rocky Mountains im Westen
+Willits|21.7|212.8|4900|707
+Raeford|683.6|296.3|4900|910
+Omak|79.1|24.9|4900|509
+Wellington|638.7|178.2|4900
+Edenton|722.9|276.4|4800|252
+Colorado City|177.4|259|4800|928
+Luray|695.1|227.2|4800|540
+Sonora|66.3|240.2|4800|209
+Sheridan|486|308.6|4800|870
+Rocky Mount|673.6|258.9|4800|540
+Little Falls|749.1|140.3|4800|315
+Tallassee|583.6|340.4|4800|334
+Winchester|597.3|198|4800|765
+Winnsboro|496.2|347|4800|318
+Tulia|345.6|304.4|4800|806
+Edgefield|643.1|317.9|4800|803
+LaBelle|650.4|440.1|4800|863
+Cheboygan|604.9|85.7|4700|231
+New Lexington|638.9|206.9|4700|740
+Colville|103.4|21.8|4700|509
+Monticello|501.1|339.3|4700
+Piedmont|587.8|315.5|4700|256
+Polson|159.6|41|4700|406
+New Roads|500.5|372.7|4700|225
+New Boston|455.8|323.9|4700|903
+Mountain Grove|488|256.4|4700|417
+Princeton|468.3|87.4|4700|763
+Luverne|428.8|127.7|4700|507
+Higginsville|466.2|219.4|4700|660
+Ossipee|805.2|127.1|4700|603
+Newton Falls|657.3|177.9|4700|330
+Dodgeville|520|142.1|4700|608
+Raymond|814.9|122.6|4600|207
+Flemington|749.1|191.3|4600
+Smithville|584.8|278.2|4600|615
+Madisonville|433.3|368.4|4600|936
+Palacios|428.7|407.2|4600|361
+Eldon|483.3|233.3|4600
+Buffalo|271.5|113.3|4600|307
+Mineola|439.7|338.1|4600|903
+Saint James|452.6|120.9|4600
+Cherokee Village|499.3|272|4600|870
+Hamilton|159.6|72.8|4600|406
+Shelbyville|540.1|212.9|4600|217
+Jonesboro|481.3|345.6|4600
+Ogallala|346.2|179.1|4600|308
+Cobleskill|754.7|147.8|4600|518
+Winnfield|482.4|351.2|4600|318
+Hebbronville|391.8|431|4600|361
+Windom|445.2|123.3|4600|507
+Wiggins|535|370|4600|601
+Mattawa|73.5|62.1|4500|509
+Russell|389.1|222.8|4500|785
+Wellsville|702.8|159.1|4500
+Haverhill|791|119.8|4500|603
+South Hill|700.1|264|4500|434
+Chinle|228.7|274.6|4500|928
+Ridge Manor|639.4|410.6|4500|352
+Breese|529.1|228.3|4500|618
+Aurora|401.9|184.2|4500|402
+Unalaska|35.4|473.4|4500
+Fayette|554.5|319.8|4500|205
+Pittsfield|509.9|209|4500|217
+Haskell|482.5|305|4500|501
+Nashville|464.3|315.1|4500|870
+Oconto|554|101.9|4500|920
+Millinocket|841.4|85.5|4500|207
+Goodland|346.3|214|4500|785
+Hearne|423.1|369.6|4500|979
+Plymouth|796.7|125.6|4500|603
+Elberton|629|312.1|4500|706
+Tuscola|547.8|205.3|4400|217
+Newport|788.9|100.9|4400|802
+Baxley|636.8|353.8|4400|912
+Winona|526.1|323.5|4400|662
+Hawaiian Ocean View|249.8|470.9|4400
+Jacksboro|399.6|328.2|4400|940
+Santa Ynez|70.8|303|4400|805
+Jefferson|622.3|324.1|4400
+Ottawa|611.3|181.2|4400|419
+California|483.5|227.9|4400|573
+Kanab|184.1|258|4400|435
+River Road|717.1|286.6|4400
+Coleman|380.6|353|4400|325
+Utqiagvik|65.4|353|4400
+Rogersville|626.9|269.9|4400|423
+Mauston|520.8|124.8|4400|608
+Magee|526|352.1|4400|601
+Cochran|621.7|343.1|4400|478
+Viroqua|508.7|129.8|4400|608
+Lamar|457.9|249.5|4400|417
+South Haven|577.9|153.4|4400|269
+Brookfield|475.9|205.6|4400
+Paxton|550.6|192.3|4400|217
+Sauk Centre|447.7|83.8|4400|320
+Dawson|605.3|353.9|4400|229
+Medford|516.9|96.6|4300
+Dumas|499.6|316.2|4300|870
+Anna|533.3|250.2|4300|618
+American Falls|179.2|145.6|4300|208
+Deerfield|797.7|115.7|4300
+Edgartown|814.3|173.9|4300
+Clay Center|420.4|249.1|4300
+West Wendover|160.9|186.8|4300|775
+Caldwell|421.6|375.7|4300|979
+Hawaiian Beaches|267.1|460.7|4300
+Point Pleasant|639.9|223.8|4300|304
+Paintsville|629.9|243.5|4200|606
+Bristow|426.1|280.7|4200
+Grafton|410.8|24.9|4200|701
+Freeburg|523.3|231.8|4200
+Honesdale|743.1|170.1|4200
+North Wilkesboro|654.8|274.6|4200|336
+Rumford|813.7|109|4200|207
+Cotulla|383.5|411.8|4200|830
+Chariton|472.4|181.3|4200
+Dillon|182.4|94.9|4200|406
+Jefferson|456.3|161.3|4200|515
+Dyersville|505.2|151.8|4200|563
+Falls City|438|200.1|4200|402
+Comanche|392.9|351.7|4200|325
+Wadena|445|68.5|4200|218
+Hamilton|738.8|144.8|4200|315
+Clay Center|415.1|213.5|4200|785
+Pipestone|427.2|120.5|4100|507
+Ely|148.7|216|4100|775
+Pocomoke City|738.5|238.5|4100
+Barnesville|654.4|201.6|4100
+Colorado City|359|343|4100|325
+Reedsport|10.5|126.7|4100|541
+Whiteriver|222.5|317.1|4100|928
+Burgaw|703.1|304.1|4100|910
+Caro|621|131.1|4100|989
+Butler|457|235|4100|660
+Waverly|555.1|276|4100|931
+Haleyville|557.7|310|4100|205
+Dwight|545.6|179.7|4100|815
+Chelan|71.8|37.7|4100|509
+LaVerkin|173|255.1|4100|435
+Algonac|634|149|4100
+Thomasville|556|351.4|4100|334
+Morgan|196.8|180.9|4000|435
+Waynesburg|669.3|203.4|4000
+San Carlos|215.2|325.9|4000|928
+Fremont|582.9|131.6|4000|231
+Fordyce|485.8|317.5|4000|870
+Westport|657.3|286.7|4000
+Forest City|467.4|135.8|4000|641
+Stilwell|452.6|280.9|4000|918
+Forsyth|612.9|331.5|4000|478
+Le Sueur|463.3|110.9|4000|507
+Ridgeland|657.3|341.4|4000|843
+Montpelier|602.9|169.9|4000|419
+Washington|630.9|318.9|4000|706, 762
+Larned|385.5|236.5|4000|620
+Hugoton|351.8|255.6|4000|620
+Lewisburg|665.3|243.7|3900|304
+Park Rapids|446.1|58|3900|218
+Williamstown|603.6|227.7|3900|859
+Deer Park|109.8|35.2|3900|509
+Franklin|621.3|292.6|3900|828
+Marshall|536|137.8|3900
+Huntingdon|545.6|277.5|3900|731
+Madill|420.4|312.5|3900|580
+Union Springs|586.3|347.4|3900|334
+Presidio|306.4|392.5|3900|432
+Chilton|549.6|120|3900|920
+Beach Haven West|758.5|207.8|3900
+Crane|336.7|360.5|3900|432
+Friona|331.1|302.5|3900|806
+Booneville|463.2|293.4|3900|479
+Citronelle|548.6|365.9|3900|251
+Camdenton|480.8|239.8|3900|573
+Valdez|97.5|431.7|3900
+Strafford|804.2|134.5|3900|603
+Farmerville|485.9|336.2|3900
+Arnold|66.7|235.1|3800|209
+Ravenswood|645.6|221.8|3800|304
+Scott City|358.4|230.7|3800|620
+Cresco|490.3|133.4|3800|563
+Albia|479.9|181.1|3800|641
+Eastland|389.7|342.8|3800|254
+Emmetsburg|451.8|138.9|3800|712
+Nome|38.9|409|3800
+Bishop|96.1|252|3800|760
+Edgewood|279.1|294.8|3800|505
+Hardin|257.8|83.9|3800|406
+Avalon|97.1|326|3800|310
+Gouverneur|740.1|113.5|3800|315
+Beloit|400.4|211.9|3800|785
+Blanding|229.8|247.1|3800|435
+Franklinton|519.7|370.2|3800|985
+Evergreen|567.6|359.9|3800|251
+Cleveland|615.6|303.3|3800|706
+Ballinger|372.8|354.5|3800|325
+Salton City|132.7|326.8|3800
+Jasper|605.6|305.7|3800|706
+Canton|434.1|340|3800|903
+Waialua|229.7|427.1|3800
+Fairbury|414.3|198.6|3800|402
+Forks|6.2|35.2|3700|360
+Nowata|437.4|264.5|3700
+Calcutta|663.4|188.1|3700
+Owego|728.1|159.5|3700|607
+Saint Charles|491|121.2|3700|507
+Lyons|399|233.4|3700|620
+Burlington|338|214.9|3700|719
+Oneida|604.3|268.2|3700|423
+Dell Rapids|421.4|124.2|3700|605
+Odenville|576.1|320|3700|205
+Frederick|386.7|307|3700|580
+Clifton|232.6|331.2|3700|928
+Norwood Young America|463.2|104.3|3700|952
+Cuthbert|600.2|354|3700|229
+Hohenwald|558.7|285.9|3700|931
+Rayville|495.7|341.4|3700|318
+Gaylord|601.9|98.9|3700|989
+Mount Orab|613.2|220.2|3700
+Wheatland|297.7|160.5|3700|307
+Northern Cambria|690.3|188.4|3700
+O'Neill|392.3|152.3|3700|402
+Carrollton|469.6|213.8|3600|660
+Battle Mountain|118|188.7|3600|775
+Paoli|575|229.3|3600|812
+Columbus|423.9|390|3600|979
+Vivian|462.2|334.4|3600|318
+Quartzsite|158.6|320.2|3600|928
+Cedar Springs|588.7|136.6|3600|616
+Fort Defiance|235.9|282.2|3600|928
+Hobart|385.6|295.4|3600|580
+Kane|689.8|168.4|3600
+Pawhuska|426.9|265.1|3600
+Weaverville|27.9|186.9|3600|530
+Yuma|331.1|198.9|3600|970
+Ozark|464.6|287|3600|479
+Elizabethtown|692.9|302.7|3600|910
+Colonial Beach|717.5|235.1|3600|804
+Two Harbors|496.9|55.8|3600|218
+Tupper Lake|755|115.9|3600|518
+Stanley|507.9|100.4|3600
+Aledo|510.8|177.6|3600|309
+El Dorado Springs|461.7|242.3|3600|417
+Black River Falls|509.2|114.4|3600
+Willcox|224.5|345.4|3600|520
+Broken Bow|377.4|173.6|3600|308
+Houston|537|316|3500|662
+Limington|811.3|126.1|3500|207
+Newcastle|308.9|123.6|3500|307
+Hot Springs|319.9|132.4|3500|605
+Bloomer|499.7|97.4|3500
+Gothenburg|369.6|183|3500|308
+Gooding|151.3|142.5|3500|208
+Polkton|669|295.8|3500|704
+Blackstone|702|257.3|3500|434
+Delta|183.3|214|3500|435
+Saint Johns|231.6|305|3500
+Summersville|659.2|234.6|3500|304
+Altavista|682.7|256.8|3500|434
+Mobridge|365.6|88.1|3500|605
+Mora|472.6|80.8|3500|320
+Hicksville|600.6|175.8|3500
+New Hampton|487.2|140|3500|641
+Marion|562.2|338.7|3400|334
+Port Saint Joe|592.5|388.2|3400|850
+Waldron|460.6|297.8|3400|479
+Goldendale|59.7|82|3400|509
+Mansfield|715.8|165.5|3400|570
+Hoosick Falls|771.7|143.3|3400
+Borrego Springs|126.4|327.5|3400|760
+Houghton Lake|600.5|114|3400
+Kaunakakai|224.4|427.4|3400
+Kenedy|404.3|405.3|3400|830
+Jena|490|355.5|3400|318
+Lowville|739.6|125|3400|315
+Lynchburg|513.8|342.1|3400
+Glasgow|272.4|29.7|3400|406
+Livingston|549.2|339.5|3400|205
+Palmyra|713.5|139.9|3400|315
+Ely|494|36.3|3400|218
+Virden|525.5|211.1|3400|217
+Beulah|345.3|50.5|3400|701
+Skidway Lake|611.5|116.7|3400
+Rio Dell|10.4|191.5|3400|707
+Ticonderoga|770.6|123.7|3400|518
+Spearman|354.1|273.8|3400|806
+West Point|421.4|164.8|3400|402
+Zumbrota|482|114.4|3400|507
+Clifton|408.3|353.8|3400|254
+Boardman|76.5|81.6|3400|541
+Winnsboro|655.7|307.2|3400|803
+Long Prairie|449|78.7|3300|320
+Montura|655.5|442.2|3300|863
+Lebanon|640.8|260.7|3300|276
+Llano|391.9|371.7|3300|325
+Winnsboro|442.6|332.9|3300|903
+Auburn|434.4|193.6|3300|402
+Moulton|562.6|305.4|3300|256
+West Point|720.1|248.8|3300|804
+Canton|423.1|135.1|3300|605
+West Liberty|623.1|241.4|3300|606
+Peaceful Valley|39.8|12.9|3300|360
+Marysville|422.3|204.4|3300|785
+Denmark|654.9|326.3|3300|803
+Big Lake|350.1|364.2|3300|325
+Pine Ridge|333.7|140.7|3300|605
+Ajo|179.1|343.3|3300|520
+Mount Shasta|37.3|175.4|3300|530
+Perham|438.4|65.2|3300|218
+Kotzebue|47.5|391|3300
+Cadiz|657|196|3300|740
+Hemlock Farms|746.5|175.1|3300
+Hawthorne|92.6|229.9|3300|775
+Shelby|194.1|22.7|3300|406
+Holton|436|211.8|3300|785
+Checotah|439.2|287.3|3300
+Garnett|443.4|234.6|3300|785
+Winnie|456.2|388|3300|409
+Okemah|427.4|288|3200
+Hinton|396.7|287.3|3200|405
+Benson|438|92.8|3200|320
+Gunnison|194.7|217.8|3200|435
+Blue Earth|460.5|128.1|3200|507
+Jackson|447.2|128.4|3200|507
+Welsh|479.7|380.8|3200|337
+Haskell|376|329.3|3200|940
+Ozona|354|372.6|3200|325
+Tomahawk|526.1|89.5|3200
+Cleveland|425|271.7|3200
+Oakridge|35.1|125.8|3200|458, 541
+Tipton|505.1|166.2|3200|563
+Warrior|569.9|317.5|3200|205
+Williamsburg|491.9|168.4|3200|319
+Milbank|422.5|94.9|3200|605
+Boscobel|511.4|138.5|3200|608
+Montezuma|611.6|344.5|3200|478
+Ladysmith|505.4|89.7|3200
+Clarksville|446.2|321.2|3200|903
+Olney|390.7|325.5|3200|940
+Chimayo|282.8|277.4|3200
+Chandler|418.8|283|3200|405
+Corning|513.3|269.9|3200|870
+DeQuincy|470.5|377.1|3200|337
+Grangeville|130.2|79.7|3200|208
+Burney|47.1|183.9|3200
+Pittsfield|831.2|104.1|3200|207
+Bethany|461.6|196.1|3100|660
+Columbus|449.3|255.7|3100|620
+Corydon|580.2|235.9|3100|812
+Carrollton|655.7|190.1|3100|330
+Marienville|685.2|172.3|3100
+Nashville|531.3|233.4|3100|618
+Red Bay|549.9|306.2|3100|256
+Williams|189.1|291.4|3100|928
+Attica|563.3|195.6|3100|765
+Bandon|5.9|138.8|3100|541
+Licking|494.1|249.4|3100|573
+South Pittsburg|586.4|295.7|3100|423
+Esparto|41.7|226.7|3100
+McCall|130.5|101.4|3100|208
+Lanai City|226.3|433|3100
+Somerville|531.7|291.5|3100|901
+Hansville|33.7|35.9|3100|360
+Kingman|400.3|246.7|3100|620
+Pine City|477.5|81.9|3100|320
+Boothbay|827.5|123.1|3100|207
+Havana|521.1|195.4|3100|309
+Atoka|430.1|307.1|3100|580
+Yerington|84.6|221.1|3100|775
+Ellsworth|398.6|226|3100|785
+Springfield|593.7|245.9|3100|859
+Orofino|128.2|67.7|3100|208
+Parker|157.7|311.4|3000|928
+Salmon|163.6|95.8|3000|208
+Elma|20.9|56.3|3000|360
+San Saba|391.2|364.1|3000|325
+Pannill Fork|671.8|264.3|3000
+Yountville|36.6|232.3|3000|707
+Anza|121.9|322.2|3000|951
+Riverview|476|234.7|3000
+Three Rivers|50|124.3|3000|458, 541
+Canadian|366.3|279.1|3000|806
+Bad Axe|627|124.7|3000|989
+Lucedale|543.1|368.8|3000|601
+New Madrid|529.1|266.6|3000|573
+Lewes|744.9|225.1|3000|302
+Watonga|395.8|280.4|3000|580
+Beaver|182.4|234.7|3000|435
+Williamson|637.8|246.1|3000|304
+Cut Bank|187.1|19.8|3000|406
+Iuka|549.1|299.4|3000|662
+Marion|550.8|252.6|3000|270
+Manistique|578.3|79|3000|906
+Calais|862.9|95.6|3000|207
+Thermopolis|248.8|127.9|3000|307
+Madawaska|847.2|48.5|3000|207
+Deer Lodge|181|69.5|3000|406
+Kingwood|676.7|211.6|3000|304
+Brownstown|581.4|223.1|3000|812
+Petersburg|138.7|457.5|2900
+Kilmanagh|621.6|125.6|2900
+Hamilton|400.1|355.1|2900|254
+Wellton|159.8|338|2900|928
+Stanton|345.2|347.6|2900|915
+Ava|482.1|259.8|2900|417
+Walton|745.1|158.2|2900|607
+Madison|644.7|238.7|2900|304
+Yadkinville|662.1|275|2900|336
+Millen|642.8|335.6|2900|478
+Schulenburg|418.5|390.4|2900|979
+Mangum|379.4|298.3|2900|580
+Iron River|542.4|76.1|2900|906
+Shady Cove|29.8|149.2|2900|541
+Eatonville|38|59.2|2900|360
+Walsenburg|300.3|247.1|2900|719
+Cordell|387.2|290.6|2900|580
+Fayetteville|655.4|238.9|2900|304
+Brinkley|504.1|298|2900|870
+Springfield|652.3|343.3|2900|912
+Staples|450.1|70.4|2900|218
+Lincoln|844.4|91.8|2900|207
+Onawa|430.5|161|2900|712
+Madison|620.8|376.8|2900|850
+Savanna|519.6|159.7|2900|815
+Gladwin|604.7|121|2900|989
+Kewaunee|559.5|111|2900|920
+Lytle|390.1|398.1|2900|830
+Hillsboro|413.9|233.2|2900|620
+Sonora|362.3|375.1|2900|325
+Rising Sun|731.1|207.2|2900|410
+Kent|769.8|167.1|2900|860
+Refugio|412.9|414|2900|361
+Wolf Point|287.4|32.1|2800|406
+Rugby|372.1|25.8|2800|701
+Osage City|434.6|227.8|2800|785
+Norton|373.6|204.6|2800|785
+Mountain View|490.2|280|2800|870
+Valentine|363.7|143.8|2800|402
+David City|415|176.6|2800|402
+Ithaca|602.9|135.2|2800|989
+Lindsay|408|299|2800|405
+Winner|374.1|133.5|2800|605
+Heber-Overgaard|213.5|306.6|2800|928
+Tama|483.3|162.3|2800|641
+Raymond|16|63.2|2800|360
+Newton|549.6|221|2800|618
+Towanda|725.4|166.3|2800
+El Paso|536.8|186.8|2800|309
+McLeansboro|544|238.2|2800|618
+Many|469.7|357.5|2800|318
+Seward|88|438.1|2800
+Caledonia|499.5|128.2|2800|507
+Eden|374.3|363.7|2800|325
+Healdton|409.7|309.9|2800|580
+Floydada|351.9|314.4|2800|806
+Clayton|324.2|269.1|2800|575
+Sandstone|479|75.3|2800|320
+Clarion|466|146.7|2800|515
+Eutaw|553.7|335|2800|205
+Stigler|445.2|291.3|2800
+England|492.5|304.3|2800|501
+Buena Vista|280|223.8|2800|719
+Burns|86.2|129.2|2800|541
+Moose Lake|480.6|68.3|2700|218
+East Tawas|619.6|114.7|2700|989
+Dulce|267|260.1|2700
+Bedford|694.4|201|2700|814
+Santa Teresa|271.8|274.7|2700
+West Brattleboro|783|144.2|2700
+Kemmerer|213.9|165.8|2700|307
+Montgomery City|499.4|221.2|2700|573
+Freer|392.7|421.2|2700|361
+Carrabelle|602|387.5|2700|850
+Bonifay|586.8|371.1|2700|850
+Cactus|381.1|420.8|2700
+Stanley|336.1|27|2700|701
+Dermott|500.5|322.7|2700|870
+Roseau|435.6|15|2700|218
+Oak Harbor|624.8|171.5|2700
+Grundy Center|480.5|154.3|2700|319
+Rogers City|614.7|90.6|2700|989
+Electra|388.2|313.6|2700|940
+Rome|524.9|115.9|2700
+Middlefield|655.9|172.4|2700
+Frazier Park|87.8|299.2|2700
+Dodge Center|479.2|120|2700|507
+Campo|125|339.2|2700|619
+Wilburton|442.4|297.4|2700
+Pearisburg|660.9|252.7|2700|540
+Santa Rosa|301.8|297.1|2700|575
+Donalsonville|598.8|366.8|2700|229
+Mountain View|496.4|258.9|2700|417
+Durham|759.4|153.5|2700|518
+Saint Helen|605.8|113|2700
+Hampton|655.1|334.3|2700|843
+Fairview|394.8|272.5|2700|580
+Mondovi|496.9|108.7|2700
+Seymour|383.1|321.5|2700|940
+Albany|453.5|86.1|2600|320
+Libby|138.7|25.4|2600|406
+Leadville|277.6|215.9|2600|970
+Provincetown|819.2|160.5|2600|508
+Potosi|510.2|241.2|2600|573
+Cordes Lakes|190.4|308.6|2600|928
+George West|400.2|413.6|2600|361
+Madison|823.8|103.8|2600|207
+Owensville|499.5|233.4|14000|636
+Saint Marys|430.9|217|2600|785
+Abbeville|593.2|357.5|2600|334
+Bloomfield|485.8|186.5|2600|641
+Macon|543.6|330.2|2600|662
+Monticello|616.8|326.7|2600|706
+Burlington|435.9|236.2|2600|620
+Chewelah|106.3|27.9|2600|509
+Glenrock|283.9|144.1|2600|307
+Northumberland|798.6|108.8|2600|603
+Sandusky|629.6|132.6|2600|810
+Alturas|63.8|171.9|2600|530
+Conrad|192.8|30.3|2600|406
+Loris|688.6|313.1|2600|843
+Alden|694.6|143.3|2600|716
+Spooner|493.7|82|2600
+McCormick|637.6|315.7|2600|864
+Barnesville|425.7|64|2600|218
+Volcano|260.6|462.9|2600
+Tahoka|345.1|329.1|2600|806
+Glenwood|441.2|85.7|2600|320
+Homedale|118|128.5|2600|208
+Bonners Ferry|127.3|18.5|2500|208
+Rockville|563.6|206|2500|765
+Hollandale|509.2|329.1|2500|662
+Clinton|485.1|285.1|2500|501
+Millersburg|717.6|190.7|2500
+Lordsburg|241.4|343.7|2500|575
+Dover-Foxcroft|833.6|95.6|2500|207
+Dayton|102.4|71.1|2500|509
+Phillipsburg|382.1|206.1|2500|785
+New Town|334.6|34.6|2500|701
+Casselton|413.8|58.5|2500|701
+Petersburg|685.1|220.9|2500|304
+Russell Springs|595.7|257.8|2500
+Montpelier|202.5|155.1|2500|208
+Marked Tree|515.7|286.1|2500|870
+Mount Vernon|606.9|252.2|2500|606
+Blountstown|596.3|377.2|2500|850
+Sells|193.8|351.5|2500|520
+Poynette|531|133.2|2500
+Fillmore|187.1|221.4|2500|435
+East Quincy|58.5|202.6|2500
+Bennett|305.6|206.1|2500
+Jefferson|830.2|116.2|2500|207
+Coudersport|701.7|166.1|2500|814
+Homerville|630.8|366.9|2500
+Silver Lake|533.6|119.4|2500
+Tonopah|113.5|238.7|2500|775
+Woodville|455.8|371.4|2500|409
+Mountain City|644.9|268.7|2500|423
+Sisters|48.8|114.5|2500|541
+Granville|773.1|132.8|2500|518
+Nixon|405.5|397.6|2500|830
+Pelican Rapids|430.8|65.7|2500|218
+Bridgeport|76.9|33.9|2500|509
+Louisa|633|237.8|2500|606
+Saint Ignace|601.1|81|2500
+Wabasha|491.5|112.5|2500|651
+Eureka|427.7|243.3|2400|620
+Sisseton|416.3|85.3|2400|605
+Monroe City|496|208.1|2400|573
+Pembroke|647.6|347.5|2400|912
+Junction|375.4|376.4|2400|325
+Quanah|375.9|308.7|2400|940
+Paynesville|451.3|91.4|2400|320
+Carrollton|515.9|214.9|2400|217
+Lovell|246.2|103|2400|307
+Spring Valley|486.2|127.1|2400|507
+Lost Hills|76.6|284.6|2400|661
+Monticello|613.9|375.4|2400|850
+West Union|494.9|142|2400|563
+Neillsville|513.1|108.8|2400
+North Browning|176.9|21.3|2400
+Kimball|317.1|176.9|2400|308
+Darlington|520.2|147.7|2400|608
+Dillingham|60.2|444.6|2400
+Winamac|573|180.6|2400|574
+Saint Maries|123.6|49.4|2400|208
+Telluride|254.8|241.1|2400|970
+Lake Katrine|762.2|161.9|2400
+Herington|417.9|227.1|2400|785
+Tappahannock|719.1|241.4|2400|804
+Chamberlain|382|124.5|2400|605
+Rangely|239.9|199.6|2400|970
+Aliceville|549.7|329.8|2400|205
+Redfield|394.2|102.2|2400|605
+Wray|338.7|199.9|2400|970
+Huntsville|465.9|275.9|2400|479
+Lamoni|463|189.1|2400|641
+Hermann|500.4|226.5|2400|573
+Hayfork|24.3|190.4|2400
+Grand Forks Air Force Base|411.2|35.1|2400
+Meeker|253.3|200.6|2400|970
+Louisville|635.8|332.1|2400|478
+Neodesha|436.8|251|2400|620
+Olivia|447.2|104.3|2400|320
+Maynardville|615|272.9|2400|865
+Winfield|643.6|229.8|2400|304
+Danville|471.1|294.9|2400|479
+Breezy Point|458.7|65.3|2400|218
+North Conway|805.1|119.4|2300
+Bottineau|365.3|15.4|2300|701
+Panhandle|351.3|289.6|2300|806
+Huelo|240.5|431.3|2300
+Kentwood|514.4|368.6|2300|985
+Friday Harbor|26.7|22.1|2300|360
+Colstrip|272.6|80.6|2300|406
+Anson|373.6|336.5|2300|325
+Park Falls|515.4|79.5|2300
+Hardinsburg|575.1|244.1|2300
+Henry|531.7|179.4|2300|309
+Terre Haute|473.5|192.7|2300
+Lineville|585.7|326.6|2300|256
+Big Sky|201.5|93.5|2300|406
+Carlin|130.4|187.3|2300|775
+Hayward|499.7|77.8|2300
+Lakeview|66.8|157.8|2300|541
+Chase City|695.1|262.6|2300|434
+Towamensing Trails|738.2|181.5|2300
+Saint Paul|395.1|177.3|2300
+Tompkinsville|586.6|264.4|2300
+Munising|572.3|69.2|2300|906
+Shingletown|43.7|191.7|2300
+Gold Beach|5.7|153.3|2300|541
+Carthage|582.7|272.8|2300|615
+Crownpoint|249.7|283.5|2300
+Williston Highlands|633.9|396.3|2300|352
+Fowler|562.2|189.2|2300|765
+Cimarron|366.8|243.6|2300|620
+Belgium|554.2|130.9|2300|262
+Boron|107.3|295.9|2300
+Holyoke|337.5|189.8|2300|970
+Deltana|101|413.4|2300
+Wells|466.1|125.8|2200|507
+Andover|794.6|132.2|2200
+Manatee Road|628.3|393.3|2200|352
+Clayton|621|298.2|2200|706
+Anthony|401.5|256|2200|620
+Las Animas|323.7|238.7|2200|719
+Lumberton|530.2|367.5|2200|601
+Red Lodge|233.3|95.6|2200|406
+Royal City|77.5|58.5|2200|509
+Quitman|541.1|349.2|2200|601
+Buena Vista|604.2|344.3|2200|229
+Rising Sun|599.2|221.8|2200|812
+Center|280.4|244.6|2200|719
+Lakin|353.2|241.1|2200|620
+Camden|735.8|134.4|2200|315
+Hickman|534.2|266.9|2200|270
+Spencer|651.7|224.6|2200|304
+Surf City|708.8|306.4|2200|910
+Colorado City|299.5|241|2200|719
+Carlisle|495.8|299.9|2200|870
+Three Rivers|88.4|269.4|2200|559
+Star City|494.3|315.2|2200|870
+Mason City|526.5|197.4|2200|217
+Hawley|427.2|59|2200|218
+Bellevue|515.7|156.4|2200|563
+Wellington|368.8|298.6|2200|806
+Prudhoe Bay|91.4|362.7|2200
+Mariposa|72.5|249.7|2200|209
+Rouses Point|771.5|99.7|2200
+Pawnee|419.9|271.2|2200
+Liberty|597.9|252.9|2200|606
+Cheney|405.3|247|2200|316
+Jackson|621.2|248.4|2200|606
+Piketon|626.8|219.5|2100
+Lisbon|406.8|68.5|2100|701
+Chester|53.5|195.3|2100
+Sac City|447.2|153|2100|712
+Vernonia|24.1|81.2|2100|503, 971
+Manchester|611.4|158.5|2100
+Buna|462.6|377.4|2100|409
+Glenwood|468.7|308.2|2100|870
+Rockwell City|452.5|153.6|2100|712
+Mason|383.5|371.9|2100|325
+Memphis|364|301|2100|806
+Olton|340|310.8|2100|806
+Newport|116.4|30.1|2100|509
+Spruce Pine|641|279.1|2100|828
+Saint Croix Falls|482.4|90.8|2100
+Genève|408.1|191|2100
+Waldport|11|111.6|2100|541
+Ida Grove|439.9|154.6|2100|712
+Manchester Center|776.1|137.6|2100
+Tracy|437.7|115.7|2100|507
+Gold Bar|46.5|37.3|2100|360
+Eupora|533|322.4|2100|662
+Willamina|19.7|97.9|2100|503
+Jenkins|632.5|255.6|2100|606
+Eudora|503.1|330.2|2100|870
+Versailles|593.2|219.4|2100|812
+Hart|576.5|126.8|2100|231
+Shelburne|781.7|149.6|2100|413
+Spirit Lake|119|34.9|2100|208
+Council Grove|424.6|227.3|2100|620
+Saint George|663.4|328.8|2100
+Kountze|457.3|378.5|2100|409
+Belcourt|375.8|15.2|2100|701
+Lyman|217.6|175.1|2100|307
+Waverly|715.6|258.2|2100|804
+Stratford|340.9|271.3|2100|806
+Carrington|385.1|46.4|2100|701
+Belzoni|514.7|328.8|2100|662
+Kellogg|130.2|44.4|2100|208
+Monticello|231.9|242.4|2100|435
+Springfield|447.4|115.6|2100|507
+Cape Carteret|716.1|301.6|2100
+Ord|388.1|169.6|2100|308
+Imperial|347.4|191.2|2100|308
+Aitkin|466.3|66.6|2100|218
+Slayton|435.7|120.8|2100|507
+Lame Deer|272|86.2|2100|406
+Augusta|501.5|290.8|2100|870
+Sandy Valley|137.5|280.9|2100|702
+Malad City|188.2|157.7|2000|208
+Charleston|521.1|314|2000|662
+Oakley|359|218.2|2000|785
+Elkhart|343.6|258.7|2000|620
+Columbus|233.2|85.9|2000|406
+Wapello|504.2|178|2000|319
+Boonville|742|131.3|2000|315
+Kearny|208.3|331.1|2000|520
+Kalkaska|594.4|105.2|2000|231
+Mount Holly Springs|714.2|199|2000
+Lone Pine|101|266.2|2000|760
+Seneca|431|204.6|2000|785
+Dolan Springs|157.9|285.1|2000|928
+Gila Bend|181.2|333.1|2000|928
+Kahoka|496.2|193.1|2000|660
+Gouldsboro|851.4|110.5|2000|207
+Audubon|448|167.3|2000|712
+Albany|382.5|337.1|2000|325
+Albany|595|264.6|2000|606
+Prophetstown|523|168.2|2000|815
+Baker|307.7|70.2|2000|406
+Sigourney|488.9|175|2000|641
+Hoyt Lakes|489.9|44.8|2000|218
+Huntington|207.5|214.5|2000|435
+Minneapolis|406.4|218.4|2000|785
+Leavenworth|62.1|43.1|2000|509
+Deering|794.3|139.7|2000|603
+Baraga|544.7|61.2|2000
+Hooker|353.8|261.5|2000|580
+Wewahitchka|594|383|2000|448, 850
+Doniphan|509.6|266|2000|573
+Shamrock|368.3|292|2000|806
+Waurika|402|311.1|2000|580
+Medicine Lodge|393.3|253.6|2000|620
+Goliad|411.2|407.8|2000|361
+Arcade|695.7|150.8|2000
+Piedmont|511.6|255.9|2000|573
+Beresford|420.4|139.6|2000|605
+Randolph|782|122.1|2000|802
+Welch|648.2|250.7|2000|304
+Florala|577.1|367.4|2000|334
+Afton|208|146.9|2000|307
+Lac du Flambeau|523.6|78.8|2000
+Mount Sterling|510.5|201.6|2000|217
+Hollis|373.3|301.6|2000|580
+Scotland Neck|710.7|275.1|2000|252
+Malta|253.9|26|2000|406
+Allyn|29.6|47.8|2000|360
+Bylas|220.2|329.7|2000|928
+Victor|205.3|128.8|2000|208
+Townsend|199.2|71.2|2000|406
+Johnson City|395.8|380.1|2000|830
+Indian River|602.8|90.7|2000
+Clayton|730.7|115.6|2000|315
+North Eagle Butte|353.5|99.4|2000|605
+Springfield|403.5|144.2|2000|605
+Custer|318|125.4|2000|605
+Deer Isle|841.8|115.9|2000|207
+Jamestown|598|269.6|1900|931
+Taylor|578.5|350.3|1900
+Clarendon|358.7|297.1|1900|806
+Van Buren|853|52.9|1900|207
+Emporium|698.5|171.4|1900
+Cave Junction|17.3|158.3|1900|458, 541
+Camden|562.6|350.1|1900|334
+Bonneau Beach|672|326.4|1900
+Van Horn|299.5|366.8|1900|432
+Three Forks|198.7|80.4|1900|406
+Pinedale|224.1|144|1900|307
+Plentywood|303.6|16.6|1900|406
+Stevensville|160.6|67.1|1900|406
+Gwinn|560.4|72|1900
+Limon|316.6|215.7|1900|719
+Canyonville|22.8|142.7|1900|541
+Tunica Resorts|516.8|298.9|1900
+Bruce|531.8|314.3|1900|662
+Yale|630|138.6|1900|810
+Portola|65|205|1900|530
+Cle Elum|57.9|52|1900|509
+Ralls|351.2|320|1900|806
+Plainville|382.5|216.2|1900|785
+Adams|524.7|121.5|1900|608, 920
+Enterprise|112.8|90.4|1900|458, 541
+Morton|330.6|319.1|1900|806
+Forsyth|271.8|72.4|1900|406
+Buffalo|431.1|359.4|1900|903
+Butler|608.4|340|1900|478
+Superior|400.9|200.9|1900|402
+Greenfield|455.1|175.5|1900|641
+Greybull|251.2|110.3|1900|307
+Lovelock|94.9|197.8|1900|775
+Granby|282.9|199.7|1900|970
+Bagdad|173.9|303.6|1900|928
+Mill City|34.8|104.7|1900|503, 971
+Greensboro|734.9|221.3|1900|410
+Duchesne|216|198.1|1900|435
+Thoreau|248.6|288.5|1900
+Crandon|538.5|87.3|1900
+Wright|289.6|125.7|1900|307
+Evart|593.1|122.6|1900|231
+Guttenberg|505.5|145.6|1900|563
+Goldthwaite|393.4|359.6|1900|325
+Saint Marys|653.9|213.2|1900|304
+Watkins Glen|718.9|153.9|1900
+Coushatta|471.9|349.7|1900|318
+Waterville|468.5|116|1800|507
+Lake Butler|636.9|384.5|1800|384
+Grayling|601.3|106.7|1800|989
+Seabrook Island|669.4|339.7|1800|843
+Roundup|243.9|68.5|1800|406
+Memphis|489.4|192.3|1800|660
+Mayville|412.1|45.3|1800|701
+Mio|610.1|106.9|1800|906
+Basile|483.1|376.5|1800|337
+Silver Bay|503.1|49.8|1800|218
+WaKeeney|373.8|220.3|1800|785
+Eldorado|363|370|1800|325
+Susquehanna|738|162.7|1800
+Webster|409.2|92.5|1800|605
+Warroad|442.3|13.7|1800|218
+Enterprise|166.2|248|1800|435
+Butler|548.7|348.3|1800|205
+Oakes|400.6|75.1|1800|701
+Decatur|535.4|342.1|1800|601
+Sparta|475.8|258.8|1800|417
+Stockton|521.9|154.5|1800
+Cooperstown|748.1|147.4|1800|607
+McConnelsville|644.2|208.2|1800|740
+Jemez Pueblo|271.1|284.6|1800|575
+Langdon|396.5|17|1800|701
+Trion|592.3|304.3|1800
+Harvey|373|39.3|1800|701
+Elkland|712.3|161.9|1800
+Hughes Springs|452.5|332.2|1800|903
+Pierson|650|398|1800|386
+Lewisburg|603.9|204.3|1800
+Peebles|620.9|221.8|1800
+Oberlin|364.1|204.9|1800|785
+Port Sulphur|526.6|393.9|1800
+Pagosa Springs|266.9|253.8|1800|970
+Questa|288.1|264.4|1800
+Andrews|614.6|292.2|1800|828
+Fort Hancock|284.3|362.3|1800|915
+Bowman|321.1|74.2|1700|701
+Gallatin|462.6|203|1700|660
+Pocahontas|452|146.6|1700|712
+Bay Springs|532.7|350.3|1700|601
+Kapaau|249.1|445.9|1700
+Cairo|534.4|258.8|1700|618
+Marfa|311.7|379.5|1700|432
+Elgin|103.2|87.5|1700|541
+Red Lake|446.7|36.9|1700
+Princeville|525.6|183|1700
+Akron|323.8|198.2|1700|970
+Haines|131|443.4|1700
+Cibecue|214.7|313.3|1700|928
+Rushford|495.7|124.5|1700|507
+Willow Creek|17.5|182.8|1700|530
+Canby|427.9|105.7|1700|507
+Osseo|503.6|108.6|1700
+Cannon Beach|12.6|80.5|1700|503
+Lukachukai|233.6|269.8|1700|928
+Carnegie|392.9|294|1700|580
+Steelville|501.7|240.6|1700|573
+Choteau|189.2|38.3|1700|406
+Biscoe|675.3|289.3|1700|910
+Caldwell|649.3|206.3|1700|740
+Gordo|553.5|326.4|1700|205
+Valley View|723.9|188.6|1700
+John Day|87.7|111.9|1700|458, 541
+Oroville|80.5|12.9|1700|509
+Saratoga|269.9|172.5|1700|307
+Davenport|99.8|41.9|1700|509
+Mayville|679.4|156.4|1700
+Rose Hill|701.7|299.1|1700|910
+Ritzville|96.3|53.5|1700|509
+Syracuse|345.7|240.3|1700|620
+Seeley Lake|169.7|52.4|1700|406
+Valle Vista|164.1|288.4|1700|928
+Ada|424.3|49.7|1700|218
+Brackettville|365.7|396.8|1700|830
+Mallory|644.4|245.1|1700
+Big Timber|222.7|81.7|1600|406
+Wien|538.5|251|1600
+Wolcott|719.8|136.7|1600|315
+Tioga|327.9|25.2|1600|701
+Munfordville|583.6|253.7|1600
+Harlan|622.2|261.8|1600|606
+Harbor Beach|632.2|123.8|1600|989
+Lusk|305.2|146.1|1600|307
+Tecumseh|429.1|194.1|1600|402
+Ainsworth|374.1|150.4|1600|402
+Columbus|257.4|353|1600
+Garden City|459.1|229.2|1600|816
+Meade|366.9|253.5|1600|620
+Louisa|701.9|239.5|1600|540
+Hartley|439.8|137.5|1600|712
+Smith Center|390.2|205.7|1600|785
+Thurmond|658.1|270.7|1600
+Lexington|521.2|330.1|1600|662
+Belhaven|722.7|286|1600|252
+Hatch|264.7|338.1|1600
+Estancia|281.2|300.4|1600
+Smethport|695.3|165.4|1600
+Albion|401.9|167.8|1600|402
+Wagner|397.6|139.6|1600|605
+Corydon|472.2|186.4|1600|641
+Rosebud|359.2|136.5|1600|605
+Crested Butte|267.2|223.3|1600
+Clinton|506.8|369.9|1600
+Fayette|506.1|355|1600|601
+Ocean Park|11.2|67.5|1600|360
+Warren|420.4|29.7|1600|218
+Ferron|205|219|1600|435
+Salisbury|480|212.6|1600|660
+Sebree|559.1|247.4|1600|270
+First Mesa|216.3|280.5|1600|928
+Hancock|699.3|207.2|1600
+Grand Canyon Village|189.7|276.7|1600|928
+Star Valley Ranch|207.7|141.8|1500|307
+Anna|609.4|193.6|1500
+Hebron|408.2|198.1|1500|402
+Glenville|659.4|222|1500|304
+Corrigan|449.6|367.6|1500|936
+Garrison|350.8|41.9|1500|701
+Corning|450.9|181.8|1500|641
+Gordon|339|145.2|1500|308
+Salome|167.8|318.1|1500|928
+Clio|587.8|355.1|1500|334
+Neligh|401.6|159|1500|402
+Colfax|481.4|358.4|1500|318
+Kaibito|205.9|266.4|1500|928
+Bridgeport|325.5|168.3|1500|308
+Guthrie Center|454.5|168.1|1500|641
+Groton|400.5|90|1500|605
+Oakland|441|175.5|1500|712
+Hartington|413|149|1500|402
+Topaz Ranch Estates|79.5|225.9|1500
+Fosston|435.7|43.6|1500|218
+Stevenson|43.7|84.7|1500|509
+Parkston|402.2|133|1500|605
+Mammoth|212.4|337.1|1500|520
+Leoti|351.6|230.8|1500|620
+Baird|381.1|342.9|1500|325
+Foresthill|59.7|220.4|1500|530
+Marble Hill|522.4|253.1|1500|573
+Rainelle|660.5|240.5|1500
+Panguitch|185.5|243.3|1500
+Milam|464.3|359.9|1500
+Tarkio|441.3|192.7|1500|660
+Greenbush|842.2|97.8|1500|207
+Albion|666.5|163.8|1500|814
+Hill City|374.4|213.7|1500|785
+Logan|435.2|168.8|1500|712
+Jonesport|858|109.4|1500|207
+Edgar|522.5|101.1|1500
+Madison|429.1|99.3|1500|320
+Fort Benton|212|38.2|1500|406
+Dover|554.4|268.4|1500|931
+Kremmling|276.2|200.2|1500|970
+Montello|532.2|124.9|1500|608
+Newberry|589.4|70.4|1500
+Beaver|364.2|262.3|1500|580
+Chesterfield|670.7|300.8|1500|843
+Akron|423.6|144.7|1400|712
+New Beaver|666.4|184.1|1400
+Vanceburg|622.2|228.5|1400|606
+Exmore|734.7|248.8|1400|757
+Rotan|365|334.8|1400|325
+Cornell|504.8|96|1400
+Kettleman City|72.6|277.4|1400|559
+Miller|387.2|109.7|1400|605
+Kilmarnock|726.3|245.4|1400|804
+Ringgold|472.8|344.1|1400|318
+Perryville|480|295.9|1400|501
+Apache|396.5|297.9|1400|580
+Linn|494.2|230.7|1400|573
+Helena|397.9|267.4|1400|580
+Tonto Basin|202.6|317.2|1400|928
+Kinsley|380.9|241.4|1400|620
+Kingsford Heights|571.6|172|1400|219
+Menard|375.2|368.9|1400|325
+Brooklyn|485.3|166.9|1400|641
+Hillsboro|516.8|127.8|1400|608
+Bedford|451.2|188.2|1400|712
+Stanton|595.8|135.2|1400|989
+Crosby|322.6|13.4|1400|701
+Ness City|373.4|231.3|1400|785
+Locust Grove|444.5|273.8|1400
+Red Lake Falls|427.9|36.8|1400|218
+Paonia|258.1|223.3|1400|970
+Grand Isle|522.2|398.1|1400|985
+Kingsley|432.5|149.7|1400|712
+Springfield|332.8|251.2|1400|719
+Bagley|441|44.8|1400|218
+Colebrook|799.6|101.8|1400|603
+Lewiston|607.4|102|1400
+New Rockford|384.9|41.3|1400|701
+Pomeroy|108|67.8|1400|509
+Phillips|516|84.7|1400
+Shattuck|373.8|272.4|1400|580
+Sublette|359.3|249.8|1400|620
+Shell Knob|467.5|265.7|1400
+Branchport|714.7|149.4|1400
+Darrington|48|28.4|1400|360
+Ravenna|388.3|181.1|1400|308
+Awendaw|677.8|331.5|1400|843
+Hubbard|420|352.6|1400|254
+Osborne|391.6|212.3|1400|785
+Laverne|373.6|264.3|1400|580
+Eagle River|533.3|79.9|1400
+Wheaton|424.5|82.3|1400|320
+Richford|781.9|99.6|1400|802
+Pāhala|255.6|468|1400
+Gillett|547.4|101.9|1400|920
+Pine Plains|767.2|162|1400|845
+Crane|468.4|260.6|1400|417
+Blair|503.5|114.4|1400|608
+East Machias|861.2|105|1400|207
+Shorewood-Tower Hills-Harbert|572.8|164|1300
+Munday|377.7|324.1|1300|940
+Woodville|487.6|100.5|1300
+West Yellowstone|205.4|106.7|1300|406
+Sutherland|355.1|178.5|1300|308
+Thompson Falls|141.9|43.2|1300|406
+Milford|176.8|232.4|1300|435
+Yates Center|436|242.2|1300|620
+Saint Francis|345|205.8|1300
+Johnson|345.7|248.1|1300|620
+Grand Marais|517|39.7|1300|218
+Salem|411.2|126.3|1300|605
+Young Harris|614.3|297.2|1300|706
+Ontonagon|532.3|59.2|1300
+Clara City|441.5|100.5|1300|320
+Central Garage|715|244.8|1300
+Benavides|395.9|426|1300|361
+Greenfield|464.4|251|1300|417
+Point Roberts|25.8|11.8|1300|360
+Winona|502.1|258.7|1300|573
+Strong|818.7|103.6|1300|207
+Washburn|356.6|50|1300|701
+Sea Ranch|20.2|226.3|1300
+Marshall|482.5|279.2|1300|870
+Ellendale|394.1|78.1|1300|701
+Saint John|390.6|239.9|1300|620
+Sparta|627.4|327.2|1300|706
+Fort Belknap Agency|240.5|23.3|1300
+Iraan|343.5|369|1300|432
+Freeman|410.4|134|1300|605
+Heppner|78.6|92|1300|458, 541
+Blue Ridge|607.1|298.4|1300|706
+Frankfort|578.5|107.3|1300
+Fort Thompson|380.4|119.1|1300|605
+Hampton|485|322.5|1300|870
+Molino|562.3|372.3|1300|850
+Weber City|697.7|244.6|1300
+Lincoln|399.8|220|1300|785
+Buxton|738.9|291|1300
+Kamiah|131.6|73.2|1300|208
+Clear Lake|421.8|104.9|1300|605
+Sundance|306.4|112.1|1300|307
+Pinconning|612.5|123.6|1300|989
+East Carbon City|215.8|210.2|1300|435
+Mineville|769.2|118.6|1300
+Platte|389.3|133.3|1300|605
+Eastport|867.2|101.5|1300|207
+Fullerton|402.5|174.4|1300|308
+Parshall|340|35.2|1300|701
+La Crosse|382.4|229.8|1300|785
+Wells|147.5|179.4|1300|775
+Fairview|200.4|208.6|1300|435
+Velva|358.1|32.9|1300|701
+Susitna North|86.7|425|1300
+Tok|107.8|417.1|1300
+Hettinger|332.4|78.1|1300|701
+Greenville|828.1|89.7|1300|207
+Terrebonne|54.3|113.2|1300|458, 541
+Covelo|23.3|205.4|1300|707
+Gregory|380.5|136.5|1300|605
+Killdeer|330.7|48.1|1300|701
+Emory|435.5|334.4|1300|903
+Basye|690.1|224.5|1300
+Dauphin Island|550.4|380.5|1300|251
+Goodman|456|263.7|1200|417
+Cavalier|407.7|16.2|1200|701
+Britton|405.7|82.6|1200|605
+Laguna|261.3|295.3|1200|505
+Atkinson|387.3|150.8|1200|402
+Mayo|624.4|384|1200|386
+Chatom|548.2|359.3|1200|251
+Julesburg|338|181.8|1200|970
+Hana|245.2|434.5|1200
+Lemmon|339.6|79.4|1200
+Rogersville|562.5|299.1|1200|256
+Renovo|705.7|175.1|1200
+Glenns Ferry|142.5|142.2|1200|208
+Chinook|233.5|20.8|1200|406
+Redway|14.6|199|1200|707
+Meadview|161|277.5|1200|928
+Alto|445.9|356.1|1200|936
+Mahnomen|432.5|49.4|1200|218
+Cornersville|569.4|289.3|1200|931
+Plainview|405.1|154.5|1200|402
+Livingston Manor|749.6|163.6|1200
+Edinburg|760.4|136.7|1200
+Mapleton|435.1|158.2|1200|712
+Ardmore|569.3|296.1|1200|256, 931
+Ganado|228.9|282.9|1200|928
+Boulder|190.2|73|1200|406
+Spur|359.2|323.6|1200|806
+Fort Davis|313.6|374.7|1200|432
+La Harpe|507.5|189.9|1200|217
+Jackpot|151.9|161.9|1200|775
+Guernsey|300.9|156.1|1200|307
+Keenesburg|304.2|199.2|1200|303
+Banks Springs|490.6|348.5|1200
+Happy Camp|21.3|165.8|1200
+Atwood|356.4|205.1|1200|785
+Clendenin|651.8|230.6|1200|304
+Hooper Bay|36.8|429.1|1200
+Dilkon|217.2|288.9|1200|928
+Stanberry|453.9|197.1|1200|660
+Lewisville|468.3|325.7|1200|870
+Paris|492|211.5|1200|660
+Hoxie|365.4|213.9|1200|785
+Pleasanton|451.3|236.6|1200|913
+Fairfax|451.2|109.5|1200|507
+Gettysburg|372.7|99.3|1200|605
+Shawneetown|549.2|245.4|1200|618
+Bowling Green|711.8|239|1200|804
+Baldwin|584.2|122.6|1200|231
+Hamilton|598.9|336.5|1200|706
+Patten|845.3|78.2|1200|207
+Cripple Creek|294.3|225.7|1200|719
+Franklin Springs|624.8|309|1200|706
+Rosharon|440.1|396.1|1200
+Chatsworth|547.6|186.5|1200
+Fowler|311.7|237.5|1100|719
+Laupāhoehoe|260.6|451.1|1100
+Alma|381.6|199.4|1100|308
+Port Orford|4.5|146.4|1100|541
+Pine Bluffs|311|178|1100|307
+Elbow Lake|432.3|78.3|1100|218
+Athena|94.6|82.2|1100|541
+Sheffield|473.8|143.4|1100
+Lake Park|442.2|131.9|1100|712
+Martinsville|553.8|214.3|1100|217
+Grant|346.1|184.7|1100|308
+Princeton|468.3|193.5|1100|660
+Ellicott|306.2|223.9|1100
+Morton|37.9|66|1100|360
+Boise City|334.3|263.9|1100|580
+Galeton|707.4|167|1100
+Death Valley|119.8|273.1|1100
+Cando|383.9|23.2|1100|701
+Paducah|367.5|313.9|1100|806
+Brookneal|687.8|257.9|1100|434
+Rocksprings|368.9|384.6|1100|830
+Beach|311.9|58.1|1100|701
+Bevent|531.2|104.4|1100
+Tyler|430|114.7|1100|507
+Upton|302.6|118.5|1100|307
+Caliente|154.3|247.3|1100|775
+Edina|489.4|198.1|1100|660
+Lovington|542.5|206.9|1100
+Saint Ansgar|478.2|133.5|1100
+Parkin|513.4|291.1|1100|870
+Frederic|485|85.5|1100
+Little Valley|689.9|156.5|1100
+Whitehall|190.5|80.9|1100|406
+Erick|374|292|1100|580
+Lumpkin|600|349|1100|229
+Coulee Dam|87.4|34.9|1100|509
+Marbleton|220.4|150.4|1100|307
+Peach Springs|170.6|286.2|1100|928
+Alamo|259.3|306.5|1100
+Washington|416.2|204.9|1100|785
+Kenmare|340.8|18.9|1100|701
+Alamo|144.5|252|1100
+Bodega Bay|26.3|233.6|1100|707
+Nellysford|688.9|242|1100
+Limestone|854.6|58.3|1100|207
+Obion|534.1|272.7|1100|731
+Eureka|146.2|14.2|1100|406
+Newellton|503.4|348.6|1100|318
+De Smet|408.7|112.5|1100|605
+Republic|90.9|19.5|1100|509
+Stamford|752.8|153.3|1100|607
+Batesville|377.7|403|1100
+Richton|537.9|361.4|1100|601
+Bellaire|593.8|99.9|1100|231
+Shelton|391|186|1100|308
+Sand Point|54|465.6|1100
+Baudette|453|18|1100|218
+Porcupine|337|136.3|1100
+Moorcroft|297.7|115.1|1100|307
+Martin|346|137.7|1100|605
+Nahunta|642.3|363.9|1100|912
+Mound City|443.5|198.8|1100|660
+Lake Nebagamon|496.5|67|1100
+De Kalb|542.2|336.3|1100|601
+Weeping Water|429.9|184.2|1100|402
+Belfield|324|58.9|1100|701
+Yoncalla|22.7|128.9|1100|541
+Pender|421.4|159.3|1100|402
+Ashton|200.3|119.1|1100|208
+Plains|148.8|46.2|1100|406
+Cambridge|369.5|195.8|1100|308
+Clark|406|102.1|1000|605
+Jeffersonville|621.8|337.7|1000|478
+Georgetown|286.5|207.1|1000|303
+Sterling City|357.2|352.8|1000|325
+McConnellsburg|702|202.7|1000
+Steinhatchee|621.2|390.6|1000|850
+New Shoreham|798.6|178.2|1000|401
+Colfax|542.8|190.2|1000
+Denmark|809.9|121.2|1000|207
+Challis|158.5|110|1000|208
+Saint Jo|409.2|319.7|1000
+Sedan|429.2|256.5|1000|620
+Linton|368.5|72.4|1000|701
+Pacific City|12.6|95.2|1000|503
+Yosemite Valley|78.3|244.9|1000|209
+Scobey|290.7|16.2|1000|406
+Turtle Lake|489.9|91.1|1000
+Caldwell|407.9|258.2|1000|620
+Marlinton|670.6|235.7|1000|304
+Houck|233.9|290.7|1000|928
+Healy|89.4|413.5|1000
+Robert Lee|364.7|351.8|1000|325
+Cape Charles|731.8|253.8|1000|540
+Tonasket|80.4|18.2|1000|509
+Lincoln|181.8|57.3|1000
+Bude|509.2|359.4|1000|601
+Loup City|387.5|176.1|1000|308
+Beatty|120.6|260.6|1000|775
+Highland|443|204.1|1000
+King Cove|48.4|467.1|1000
+Webster Springs|665.8|230.8|1000
+Parkers Prairie|442.1|74.8|1000|218
+Chama|273.3|260.7|1000
+Pioche|155.2|241.3|1000
+Prentiss|524|357|1000|601
+Hubbard Lake|618.8|104.6|1000
+Vineland|465.6|74.6|1000
+Big Sur|44.9|272.5|1000
+Bouse|161.9|315.4|1000|928
+Woodville|502.5|365.7|1000|601
+Tulelake|49.8|162.5|990|530
+Indian Springs|136.9|266.9|990|702
+Dighton|365|230.7|990|620
+Wishek|378.6|72.6|990|701
+Dubois|227.5|130.2|990|307
+Muldraugh|582.1|241.1|980|502
+Sutton|661.4|227.2|980|304
+Park City|238.2|86|980
+Milledgeville|525.4|162.3|980
+Roseville|512|186.9|980
+Harlowton|224.5|68.7|980|406
+Grundy|640.5|253.6|980|276
+Bloomfield|407.3|149.4|980|402
+Crawford|320.8|147.7|970|308
+Collinwood|555.9|292.7|970|931
+Beavertown|714.5|186.5|970
+Grandfield|391.7|310|970|580
+Cross Plains|384.5|347.7|970|254
+Texhoma|345.3|268.1|970|580
+New London|501|209.4|970|573
+Logan|320.8|289.2|970
+Waynoka|388.8|266.7|970|580
+Manassa|282.9|255.6|970|719
+Crivitz|551.9|94.6|960
+Summerton|666.7|321.2|960|803
+Red Cloud|394.2|199.6|960|402
+West Point|500.2|187.2|960
+Green River|219.6|220.9|960|435
+Ipswich|386.6|90.1|960|605
+Mosses|571.9|346.8|960|334
+Owyhee|130.5|162.6|950|775
+Hallock|417.8|16.6|950|218
+Leupp|206.9|290.5|950|928
+Walhalla|403.2|13.2|950|701
+Quinter|368.5|219.4|950|785
+Ocracoke|732.3|293.8|950|252
+Keosauqua|492.6|187|950|319
+Cooperstown|400.1|46.5|940|701
+Gore|445.2|286.2|940
+Springer|303.1|270.8|940|575
+New Braintree|790.1|155.2|940
+Twisp|70.2|26|940|509
+Carrizozo|283.8|320.6|940|575
+Lansing|503.8|133.8|940|563
+Cascade|131.4|109.7|940|208
+Huntington|778.9|156.8|940|413
+Fort Sumner|308.3|305.6|930
+Owen|513.5|100.6|930
+Haxtun|332.6|188.7|930|970
+Walker|453.2|54.1|930|218
+Northwood|408.5|40.1|930|701
+Lynnville|562.5|236.2|920|812
+Franklin|387.7|199.5|920|308
+Randolph|411.6|153.9|920|402
+Chamberino|271.7|349.2|920
+Wessington Springs|393.5|118.9|920|605
+Fair Bluff|686.4|308.5|920|910
+Osceola|466.4|239.1|920
+Greeley Hill|70.1|244.8|920|209
+LaMoure|397.6|70.4|910|701
+Gayle Mill|653.4|301.4|910
+Cimarron|298.3|268|910
+Old Fort|639.3|284.4|910|828
+Magdalena|263.3|312|910
+Sister Bay|565.2|95.5|910
+White Sulphur Springs|208.5|66.2|910|406
+Hankinson|418.5|76.6|910|701
+Dorris|43.2|162.2|910|530
+Pinon|218.6|275.6|900|928
+Cameron|663.5|204.7|900|304
+Vega|335.6|291.5|900|806
+Berlin|645.1|190.3|17000|330
+Lobelville|555.2|281.7|900|931
+Curtis|364.3|188.9|900|402
+New Salem|350.8|59.7|900|701
+Buffalo Center|462.8|133.3|900
+Tilden|526.8|235.9|890
+Armstrong|454.8|133.1|890|712
+Marion|152.1|31.8|890
+Cameron|200.8|279.8|880|928
+Oriental|721.6|295.4|880|252
+Ennis|196.1|92.1|880|406
+Philipsburg|172.6|70.9|880|406
+Chester|207.5|22.6|880|406
+Arlington|415|112.9|880|605
+Mountain Village|44.1|425.5|900
+Seiling|388.1|274.8|880|580
+Troy|120.5|62.1|880|208
+Battle Lake|436.3|72.1|880|218
+Mountainair|278.4|304.7|880|505
+Troy|133.7|23.7|880|406
+Wall|338.4|120.7|880
+Alton|501|264.6|880|417
+Bandera|385.9|389.6|880|830
+Gardiner|211.4|98.8|880
+Cannon Ball|363.1|69.7|880|701
+Cottonwood Falls|423.9|232.8|870|620
+Poplar|294|31.6|870|406
+Odessa|91.6|49|870|509
+Wilhoit|183.2|306.4|870|928
+Aspermont|368.6|329.7|870|940
+Stephenson|557.9|90.7|870|906
+Crowell|376.1|314.4|870|940
+Pond Creek|405|265.1|870|580
+Neah Bay|2.7|25.9|860
+Goochland|703.7|245.9|860
+Au Gres|616.6|119.5|860|989
+Selawik|55.5|393.3|900
+Farwell|599|124|860
+Arco|172.5|128.1|860|208
+Tatum|322.2|327.5|860|575
+Crenshaw|519|305|860|662
+Jetmore|373.6|238.3|850|620
+Osceola|408.8|178|850|402
+Wilbur|91.4|39.5|850|509
+Emmonak|41.6|420.9|800
+Braymer|465.1|209.4|850|660
+Cedar Hill|253.6|260|850
+Wheatfield|566.2|177.8|840|219
+Eureka|377.7|83.1|840|605
+Rankin|342.9|363.6|840|432
+Hays|241.6|34.4|840
+Hopedale|530.8|193.1|840|309
+Togiak|54.4|444.4|800
+Saint Ignatius|160.6|49.3|840|406
+Onaway|608.6|91.9|840|989
+Fertile|427.8|44.5|840|218
+Mankato|398.8|205.5|840|785
+Taholah|7.6|48.7|840|360
+Parksley|737.2|244.1|840|757
+Benkelman|349|200.4|840|308
+Superior|148.6|52.1|840|406
+Belfast|700.3|154.6|840|585
+Sanderson|336.1|382.4|840|432
+Cheyenne Wells|336.7|224.2|840|719
+Washington|568|91.1|830
+Schroon Lake|765.6|123.9|830
+Valle|189.9|283.9|830|928
+Columbia|728.2|279|830|252
+West Union|660.3|215|830|304
+Braunschweig|475|212.6|800
+Oshkosh|336.8|173.5|830|308
+Campbellsburg|594|229.9|830|502
+Pawnee City|429.7|199.2|830|402
+Hungry Horse|161.1|25.4|830
+Ashland|277.9|86.8|820|406
+Cheyenne|376.9|284.7|820|580
+Luthersville|600.8|328.4|820|770
+Milford Center|620.5|197.8|820
+Parker|676.8|179.7|820|724
+Wagener|651.6|320.4|820|803
+Island Pond|793.8|103.4|820
+Scotland|406.2|138.2|820|605
+Sonoita|212.1|355.6|820|520
+White Cone|221|284.8|820|928
+Panacea|606.2|384.3|820
+Ashland|375.5|255.3|820|620
+Culbertson|304.2|30.9|820|406
+Hanna|273.6|164.2|810|307
+Grant City|455.8|191.8|810|660
+Walnut Springs|405.8|348.9|810|254
+Afton|739.1|157|810|607
+Riceville|483.7|133.8|810
+Star Lake|746.5|117.2|810
+Mohall|349.3|16.9|810|701
+El Rito|279.2|271.1|810
+Council|125.4|105.2|810|208
+Tohatchi|240.6|280.1|810
+Roy|33.9|56.2|810|253
+Coldwater|382.1|253.8|810|620
+Brantley|578.1|357.3|800|334
+Lyndonville|696.2|134.5|800
+Linn|400.2|443.5|800
+Hemingford|325.9|155.1|800
+Duncan|235.4|337.1|800|928
+Dayton|461|156.3|800|515
+Aguila|174.4|315.2|800|928
+Greensburg|382.6|247.5|800|620
+McLean|363|291.7|800|806
+McCammon|189.1|148.4|800|208
+Throckmorton|384.3|328.9|800|940
+Dugway|180.8|197|800|453
+Clayton|441.7|303.4|800
+Ludlow|781.5|133.1|790|802
+Bucklin|377.5|248.5|790|620
+Mott|337.1|70.1|790|701
+Tribune|345.7|231|790|620
+White Swan|61|69.8|790|509
+Tekoa|115.9|51.4|790|509
+Humphrey|409.7|167.8|790|402
+Howard|409.1|120.3|790|605
+Oakley|163.8|156.7|790|208
+Escalante|198|244.3|790|435
+McKee|612|250.7|790|606
+Thatcher|187.6|167.7|790
+Napoleon|375.4|67.1|790|701
+Drayton|414.3|21.3|780|701
+Shoals|570.1|227.2|780|812
+Diamond City|478.2|268.9|780|870
+Plain|521.3|135.5|780|608
+Klamath|11.4|171.1|780|707
+Highmore|380.4|109.6|780|605
+Blackduck|453.8|40.1|780|218
+Sioux Rapids|444.7|143.4|780
+Kimball|457.5|92.9|770
+Milo|470.4|175.8|770
+Kinmundy|539.3|225.1|770|618
+Grantsville|684.7|207.3|760|301
+Walnut|538.5|296.9|760|662
+Oxford|377.5|196.5|760
+Lake Pleasant|755.8|131.5|760|518
+Sharon Springs|345.7|222.7|760|785
+Holly|340.2|239|760|719
+Gainesville|485.6|266.3|760|417
+Bingham|823.8|98.3|760|207
+Mertzon|359.7|362.9|760|325
+Old Forge|747.4|126.6|760
+Philip|347|119.7|750|605
+Kiowa|305|214.1|2500
+Jackman|818.2|86.2|750|207
+Dennehotso|224.3|261.7|750|928
+Iberia|487.6|238.2|740|573
+Glen Ullin|344.6|60.4|740|701
+Addison|564.3|310.5|740|256
+Faulkton|385.1|98.8|740|605
+Edgemont|314.6|135|740
+Baker|130.9|291.1|740|760
+Karlstad|424.2|21.1|730|218
+Greenbush|429.3|18.3|730|218
+Fairfield|192.3|42.7|730|406
+Elkton|424.8|115.6|730|605
+Clay Center|401.2|191.1|730|402
+Teec Nos Pos|235.7|260.3|730|928
+Bridger|238.3|93.2|730|406
+Kindred|416.7|64|730|701
+Toledo|29.3|68.6|730|360
+Vici|382.5|274.7|730|580
+Ashley|381.4|77.4|730|701
+Wanblee|347.1|129.5|720|605
+Chiloquin|44|149.9|720|541
+Southwest Harbor|847.1|114.7|720|207
+Etna|28.6|172.5|720|530
+Concrete|45.8|22|720|360
+Zavalla|455.6|364.7|720|936
+Plankinton|394.7|126.5|710|605
+Bethel Springs|542.9|291.7|710|731
+Eustis|814.8|94.9|710|207
+Steele|373.3|59.5|710|701
+Ashland|845.9|64.4|710|207
+Peña Blanca|276.9|285.4|710
+Unalakleet|53.1|413.4|700
+Minneola|371.8|250.5|710|620
+Saxton|698.3|197.1|710
+Quinhagak|49.6|440.3|700
+Buckley|586.8|110|700
+Keiser|520.5|283.5|700|870
+Cedar Key|626.5|399.8|700|352
+Nucla|243.8|234.8|700|970
+Collbran|252.6|216.1|700|970
+Patton Village|69.7|198.6|700|530
+Gambell|19.4|414.1|700
+Camp Wood|371.8|390.6|700|830
+Point Hope|34.8|379.3|700
+Mellen|512.1|71.1|700
+Boswell|434|313.6|700|580
+Onaga|429.4|211.3|700|785
+Dove Creek|238.4|244.4|700|970
+Cascade|196.5|50.4|700|406
+Arivaca|202|357.4|700|520
+Liberty|509.8|364.7|690|601
+Hermanville|509.4|350.6|690
+Neopit|539.5|99.9|690
+Weiner|508.5|284.5|690|870
+Kimball|387.6|125.8|690|605
+Pray|211.8|91.4|680
+Condon|69.2|94.5|680|458, 541
+McLaughlin|359.8|82.1|680|605
+Franklin|682|227.7|680|304
+Sheridan|189|89.8|680|406
+Mullan|135|45.9|680|208
+Hollister|703|272.8|670
+Oljato-Monument Valley|218.2|258.3|670|928
+Silverton|352.4|305.5|670|806
+New Underwood|329.5|118.6|670|605
+Paul Smiths|758.2|111.4|670
+Powers|10.9|143.6|670|541
+Blairstown|490.7|163.4|670|319
+Hillman|613.5|98.3|670|989
+Young|207.5|312.3|670|928
+Eureka|190.2|202.2|670|435
+Yakutat|117.9|441.5|700
+Viburnum|505|245.4|660|573
+Woods Bay|161.2|34.1|660
+Stratton|332.9|214.9|660|719
+New England|329|66.4|660|701
+Davis|680|218.3|660
+Onida|371.1|105.7|660|605
+Schurz|89.8|221.7|660|775
+Mora|292|278|660|575
+Stephen|418.9|24|660|218
+Danforth|854|85.4|650|207
+Madison|430|237.4|650
+Milnor|410.2|72.5|650|701
+Shoshoni|250.3|136.4|650|307
+Oxford|493.1|273.4|650|870
+Lakota|397|33.2|650|701
+Rossiter|688|183.7|650
+Melrose|317.5|306.3|640
+Strawn|394.5|340.1|640|254
+Port Austin|627.1|119.6|640
+Kipnuk|43.1|439.1|600
+Bridgewater|854.3|68.8|640|207
+Selby|371.5|88.7|630|605
+Pe Ell|22.5|65.7|630|360
+Shaver Lake|82.2|256.9|630
+Elgin|344.3|69.4|630|701
+Clarkson|415.2|167.1|630|402
+Simla|310.7|218|630|719
+Golconda|544.7|251.9|630|618
+Santa Rosa|191.4|344.2|630|520
+Clarence|702.9|180.7|630
+Eagle Lake|843.2|55.5|620|207
+Interlaken|721.1|149.1|620
+Littlefork|468.7|25.2|620|218
+Howard|428|250|620|620
+Monroe|22.5|114|620|458, 541
+Jarratt|710|262.3|620|434
+Mountainburg|459.5|284.3|620|479
+Pryor|244|90.4|620|406
+San Luis|290.6|255.1|620|719
+Green City|477.7|196.1|620|660
+Skokomish|24.6|49|620|360
+Circle|288.1|47.1|610|406
+Deer Trail|311.3|208.9|610
+Eureka|132.6|210.8|610|775
+Eads|330.3|230.8|610|719
+Hoytsville|201.3|184.1|610
+Dubois|188.5|116.9|610|208
+Pelsor|476.4|281.3|600
+Carey|162.8|134.9|600|208
+Algoma|536.5|310.9|600|662
+Hill City|468|56.5|600
+Saint Francis|838.7|52.6|600
+Wien|492.8|236.4|600
+Terry|292.3|60.9|600|406
+Belt|208.1|47.8|600|406
+Adams|424.3|192.3|600
+Mandaree|331.9|40.2|600
+Newell|320.7|105.6|600|605
+Corsica|395.9|132.5|600|605
+Cactus Forest|202.2|332.8|590
+Big Sandy|220.3|30.1|590|406
+Sidell|554.7|203.1|590
+Milford|418.3|217.5|590|785
+Shonto|212.1|266.5|590|928
+Silver Cliff|290.3|237.4|590|719
+Turtle Lake|358.6|44.8|590|701
+Leary|604.3|359|590|229
+Miami|362.4|283.2|590|806
+Loa|197.4|232.3|590|435
+Walden|277.7|186.9|580|970
+Arlington|69|84.2|580|541
+Heart Butte|179.4|27.8|580
+Matador|359.7|313.9|580|806
+Arnold|369.1|173.2|580
+Shishmaref|36.8|396|600
+Wainwright|55.4|359.2|600
+White Earth|434.3|54.2|580
+Garden City|201.1|162.7|580|435
+Plum City|489.1|107.4|580
+Worden|249.6|79|580
+Margaretville|752.3|158.6|580|845
+Graford|398.3|333.2|580|940
+Bridgeport|83.5|235.1|580
+White River|360.8|129.5|580
+Prairie du Rocher|520.6|238.4|570|618
+Rosman|629.7|293.3|570|828
+Roberts|190.1|126.4|570|208
+Stebbins|48.5|415.8|600
+Coulee City|82.6|42.8|570|509
+Republic|552.4|69.3|570
+Fort Yukon|100.8|393.6|600
+Cook|481.7|37.4|570|218
+Augusta|507.7|196.8|570
+Pembina|413.3|12.3|560|701
+Center|352.5|53.8|560|701
+Towner|365.9|26.3|560|701
+Richardton|337.3|58.9|560|701
+Hot Springs|629.5|279.5|560|828
+Trenton|356.8|197.9|560
+Vesper|522.5|110.5|560
+Au Sable Forks|766.9|111.3|560
+Strong|487|330.2|560|870
+Flagler|326|215.1|560|719
+Trout Lake|49.1|78.2|560
+Dansville|607.5|150.3|560
+Mathews|727.2|250.6|560
+Meshoppen|731.3|169.3|560
+Graceville|425.5|87.4|560|320
+La Barge|219.1|156.3|550|307
+Sierra Blanca|291.6|364.4|550|915
+Edgeley|391.3|70.3|550|701
+Verdigre|401.5|149.5|550
+Valparaiso|419.5|180|550|402
+Saxtons River|784.4|138.4|550
+Greeley|394|170.7|550
+Tonalea|207.5|271.5|550|928
+Long Lake|755.7|121.1|550
+Hay Springs|331.7|147.7|550
+Holly Grove|504|303.3|550|870
+Sunbright|602|273|540|423
+Kelly|697.1|305.7|540|910
+La Harpe|442.5|241.5|540|620
+Atlantic|726.9|298|540
+Cokeville|207.7|159.9|540|307
+Clark Fork|129.4|30.9|540|208
+Searchlight|148.2|287.4|540|702
+Veblen|412.7|81.1|540
+Zearing|472.5|158.3|540|641
+Saint John|108.3|54.3|540
+DeRuyter|733.7|146.2|540|315
+Winchester|443|214.5|540|913
+Cathlamet|21.3|73.7|530|360
+Northport|587.7|96.7|530
+Frenchburg|617.6|240.9|530|606
+Lewistown|494.8|199.6|530|573
+Aniak|57|428.8|500
+Dupree|348|98.5|530|605
+Shelbyville|491.4|205.1|530|573
+South Toledo Bend|467.9|364.8|520
+Balmorhea|315.8|367.8|520|432
+Circleville|187.9|236.7|520|435
+Amboy|459.7|122.9|520|507
+Floodwood|478.2|57.9|520|218
+Walsh|337.8|251.6|520|719
+New Cuyama|76.7|296.9|520
+Noatak|46.4|385.7|500
+Cedarville|69.4|171.1|510|530
+Tropic|190.8|247.1|510|435
+Eskridge|430.4|223.5|510|785
+Cambridge|829.9|99|510|207
+Billings|410.3|267.7|510|580
+Sargent|381.4|168.8|510|308
+Paragonah|180.4|242.1|510|435
+Valier|188.3|27.2|510|406
+Sicily Island|497.2|352.6|510
+Minong|494.6|76|500
+Wilmot|419.1|90.8|500|605
+Presho|371.1|122.4|500|605
+Bowdle|377.2|89.9|500|605
+Aneth|234.2|254.8|500
+George|74.2|54.6|500|509
+Berthold|345.9|27.1|500|701
+Jayton|363.4|327.7|500|806
+Mullen|356.4|160.7|500|308
+Broadus|290.8|90.1|490|406
+Timber Lake|355.9|90.4|480|605
+Saguache|279.9|238.3|480|719
+Idaho City|134.5|124.1|470|208
+Fessenden|377.6|42|470|701
+Randolph|204.3|168.3|460|435
+Murdo|361.3|122.9|460|605
+Hermitage|472.3|241.1|460|417
+Fossil|68.8|99.6|450|458, 541
+Leola|387.9|84.1|440|605
+Floyd|667.2|260.5|440|540
+Cameron|472.1|388.4|410
+Creede|268.1|242.8|400|970
+Jordan|268.3|49.3|400|406
+Fairfield|150.1|134.1|390|208
+Hayti|413.9|106.8|380|605
+Stanford|218.7|52.9|380|406
+Stanardsville|695.4|234.3|380|434
+McClusky|365.4|45.6|380|701
+Lake City|262.3|239.4|370|970
+Channing|337|283.4|360|806
+Ekalaka|303.7|80.5|340|406
+Buffalo|318.8|87.1|340|605
+Bison|335.1|88.4|340
+Garden City|349.8|352.3|330
+Manila|226.2|181.8|330|435
+Swanquarter|727.1|288.5|320|252
+Moro|61|89.2|310|541
+Butte|389.3|143.1|310
+Laporte|724.6|173.2|310
+Hysham|263.5|71.8|300|406
+Downieville|59.6|209.9|280|530
+Reserve|240.6|319.3|270
+Goldfield|113.5|245.5|270|775
+Tilden|393.8|411.4|260
+Sarita|405.2|432.4|240|361
+Harrison|313.8|147.6|240|308
+Ryegate|233.1|71.7|240|406
+Springview|375.8|144.8|240|402
+Gail|350.3|336.2|230|806
+Minnewaukan|383.2|32.5|220|701
+Hayes Center|356.7|191.3|210
+Thedford|363.4|162|200|308
+Hyannis|345.6|161.6|190|308
+Fort Yates|362.5|76.2|190|701
+Centerville|507.6|250.7|190|573
+Danbury|668.9|269.9|190|336
+Winnett|246.7|56.3|180|406
+McIntosh|351.8|79.8|180|605
+Guthrie|367.2|321|160|806
+Tryon|357.6|170.6|160
+New Castle|670.3|249.4|150|540
+Monterey|678.3|232.1|140|540
+Charles City|715.9|252.4|130
+Warm Springs|675.1|239.1|120
+Arthur|346.6|170.2|120|308
+Bartlett|393.7|163.9|110|308
+Harrisburg|315.9|170.5|100|308
+Murphy|123.7|136.8|97
+Mosquero|312.7|281.6|93
+Eagle River|547.6|47.2|71
+Amidon|322.2|67.7|21|701
+Mentone|318|355.1|19|432
+Brewster|374|162.8|18|308
+Biloxi|538.7|378|46000|228
+Huntington|635.3|231.9|49000|304
+Jersey City|760.8|187|260000
+Manchester|800.2|141.3|110000|603
+Minneapolis|473|100|410000|612
+Nashua|800|146|88000|603
+New Haven|778.1|175.5|130000|203, 475
+New York City|761.9|187.3|8800000|212, 347, 646 …||the Empire State Building and the Statue of Liberty~das Empire State Building und die Freiheitsstatue
+Newark|759.4|186.9|280000|862, 973
+Newport|802.3|171.8|24000|401
+Norfolk|727.7|261.7|240000|757
+St. George|168.2|256.9|73000|435
+Manchester|710.1|248.4|230000|804
+C|152.1|337.1|4200|928`;

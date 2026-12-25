@@ -1906,14 +1906,12 @@ West of Buenos Aires, La Pampa
 = Westlich von Buenos Aires, La Pampa
 Buenos Aires, La Pampa
 =
-Next to the capital: Luján, then Moreno. Pilar beside them is 230.
-= Neben der Hauptstadt: Luján, dann Moreno. Pilar daneben ist 230.
+Next to the capital: Pilar, Luján, Moreno. The outlier: 230 also has a big island far west, around General Pico.
+= Neben der Hauptstadt: Pilar, Luján, Moreno. Der Ausreißer: 230 hat noch eine große Insel weit im Westen, rund um General Pico.
 From Bragado up and around to Junín. 235 lies on both sides of it.
 = Von Bragado hinauf und herum nach Junín. 235 liegt auf beiden Seiten davon.
-9 de Julio and Bolívar, then west to Pehuajó and Trenque Lauquen.
-= 9 de Julio und Bolívar, dann nach Westen bis Pehuajó und Trenque Lauquen.
-General Pico, then west through [La Pampa].
-= General Pico, dann nach Westen durch [La Pampa].
+To the west: Bolívar, Trenque Lauquen, América. 233 goes on in the west of [La Pampa].
+= Nach Westen: Bolívar, Trenque Lauquen, América. 233 geht im Westen von [La Pampa] weiter.
 Pergamino and Tandil
 = Pergamino und Tandil
 Buenos Aires, Santa Fe
@@ -2224,8 +2222,8 @@ Benito Juárez, the southwest
 = Benito Juárez, der Südwesten
 The north: Ayacucho, Rauch
 = Der Norden: Ayacucho, Rauch
-General Pico, far out in [La Pampa]
-= General Pico, weit draußen in [La Pampa]
+The outlier: the big island around General Pico, in [La Pampa]
+= Der Ausreißer: die große Insel rund um General Pico, in [La Pampa]
 Any other digit: Pilar, next to the capital
 = Jede andere Ziffer: Pilar, neben der Hauptstadt
 The south: Bolívar, Daireaux
@@ -2456,14 +2454,14 @@ Mostly inland.
 = Meist im Landesinneren.
 Mostly inland, but it reaches the coast at Miramar.
 = Meist im Landesinneren, erreicht aber bei Miramar die Küste.
-General Pico, and a small spot at Pilar next to Buenos Aires.
-= General Pico und ein kleiner Fleck bei Pilar neben Buenos Aires.
+Pilar, next to Buenos Aires. The outlier: a big island around General Pico.
+= Pilar, neben Buenos Aires. Der Ausreißer: eine große Insel rund um General Pico.
 From 9 de Julio down to Bolívar.
 = Von 9 de Julio hinunter nach Bolívar.
 Luján and the land west of the suburbs.
 = Luján und das Land westlich der Vororte.
-The north of [La Pampa], around General Pico.
-= Der Norden von [La Pampa], rund um General Pico.
+The north of [La Pampa], on both sides of General Pico.
+= Der Norden von [La Pampa], auf beiden Seiten von General Pico.
 From Chivilcoy down to Saladillo.
 = Von Chivilcoy hinunter nach Saladillo.
 On both sides of Junín: Chacabuco and Lincoln.
@@ -5282,3 +5280,13 @@ eral Santos
 =
 directions
 = Himmelsrichtungen
+
+## patch-notes
+Patch notes: learnable maps
+= Versionshinweise: Lernkarten
+What is new, better and fixed on the learnable maps for GeoGuessr.
+= Was auf den Lernkarten für GeoGuessr neu, besser und behoben ist.
+Patch notes
+= Versionshinweise
+← All maps
+= ← Alle Karten

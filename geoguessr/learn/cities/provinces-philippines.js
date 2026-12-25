@@ -1,0 +1,1351 @@
+window.LEARN_CITIES = `Quezon City|261.1|413.4|3100000|02
+Davao City|534.8|876.6|1800000|082||Mount Apo, the highest mountain, on the horizon~der Mount Apo, der höchste Berg, am Horizont
+Manila|256.9|416.2|1600000|02|the Philippines, Metro Manila~Philippinen, Metro Manila|the walled old town Intramuros and the bay~die ummauerte Altstadt Intramuros und die Bucht
+Zamboanga|322.4|886.4|1000000|062||colorful vinta sails and a Spanish creole~bunte Vinta-Segel und eine spanische Kreolsprache
+Cebu City|431.4|679.7|960000|032|Cebu~Cebu|Magellan's Cross and the oldest Spanish fort~das Magellan-Kreuz und das älteste spanische Fort
+Antipolo|265.4|414.8|910000||Rizal~Rizal
+Cagayan de Oro|476.8|791.3|740000|088|Misamis Oriental~Misamis Oriental
+Valenzuela|256|410.2|720000
+General Santos|508.3|934.6|720000|083
+Parañaque|259|423.8|700000
+Calamba|267.9|440.5|580000|049
+Angeles City|233|382.3|480000
+Imus|254.2|427|480000||Cavite~Cavite
+Iloilo City|351.9|656.5|470000|033|Iloilo~Iloilo
+Bacolod|375|658.3|460000|034|Negros Occidental~Negros Occidental
+Dasmariñas|254.2|433.2|740000|046
+Tarlac City|233.9|361.7|400000|045|Tarlac~Tarlac
+Datu Odin Sinsuat|450.6|870.7|380000||Maguindanao del Norte~Maguindanao del Norte
+San Jose del Monte|260.7|403.2|360000
+Cabanatuan|256|361.4|340000|044
+Iligan|452.6|806.6|340000|063
+Butuan|530.6|762.9|310000|085
+San Pablo|277.5|449.3|300000|049
+Biñan|262.8|432.4|580000|049
+Malolos|246.6|401.3|270000|044|Bulacan~Bulacan
+Marawi|455|820.3|260000|063|Lanao del Sur~Lanao del Sur
+Tacloban|498.3|623.1|260000|053|Leyte~Leyte|the long curved San Juanico Bridge~die lange geschwungene San-Juanico-Brücke
+San Fernando|239.1|389.5|380000|045|Pampanga~Pampanga
+Ormoc|474.4|637.6|240000|053
+Batangas City|261.5|468.6|360000|043|Batangas~Batangas
+Tagum|546.5|853.9|230000|084|Davao del Norte~Davao del Norte
+Lucena|295|457.8|230000||Quezon~Quezon
+Valencia|503.7|826.2|220000|088
+Puerto Princesa|122.1|714.9|320000|048|Palawan~Palawan|an underground river~ein unterirdischer Fluss
+Olongapo|215|402.2|220000|047
+Binangonan|269.6|424.8|220000
+Lipa City|267.8|457.2|390000|043
+Panabo|539.1|862.4|210000|084
+Kabankalan|366.9|700|210000|034
+Toledo|416.3|676|210000|032
+Pagadian|404.2|831.1|210000|062|Zamboanga del Sur~Zamboanga del Sur
+Koronadal|488.8|911|200000|083|South Cotabato~South Cotabato
+Bago|368|666.5|190000|034
+Sorsogon City|437.6|516.9|190000|056|Sorsogon~Sorsogon
+Roxas City|363.1|602.2|180000|036|Capiz~Capiz
+Legazpi|422|506.7|180000||Albay~Albay|the perfect cone of the volcano Mayon~der perfekte Kegel des Vulkans Mayon
+Concepcion|237.4|371.4|180000|045
+Naga|388.9|477.1|180000
+Dagupan|218|326.6|170000
+Tuguegarao|301.4|228.1|170000|078|Cagayan~Cagayan
+Ilagan|311.4|257.4|160000||Isabela~Isabela
+Pandi|255.4|400|160000|044
+Mariveles|227.1|426.7|160000|047
+Urdaneta|232.3|330.8|150000|075
+La Trinidad|233.3|300.9|140000|074|Benguet~Benguet
+San Jose|262.1|555.1|140000|043
+Norzagaray|261|397.1|140000|044
+Gingoog|504|770.3|140000|088
+Naga|423.5|686.3|140000
+Candelaria|283.4|457.8|140000|042
+Baliuag|251.8|394.4|140000|044
+Rodriguez|270|406.5|130000
+Talisay|429|684.1|260000|032
+Gapan|254.8|372.5|130000|044
+Bayambang|225.3|341|130000
+Cadiz|395.3|641.2|130000|034
+Rosario|271.2|476.3|130000
+Bayawan|366.2|737.6|130000|035
+Tabuk|284.5|240.7|120000|074|Kalinga~Kalinga
+Calumpit|243.9|396.8|120000|044
+Silang|256.3|440.2|310000|046
+Malita|534.7|916.4|120000|082|Davao Occidental~Davao Occidental
+Manolo Fortich|489.9|798.1|120000|088
+Midsayap|469.8|869.5|120000|064
+Himamaylan|370.2|693|120000
+Los Baños|272.5|443|120000|049
+Tacurong|478.6|899.6|120000|064
+Digos|519.4|896.1|190000|082|Davao del Sur~Davao del Sur
+Tayabas|293.6|452|120000|042
+Iriga City|402.7|488.6|120000|054
+Quezon|503.9|836.8|120000|088
+Dumaguete|396.5|741.2|110000||Negros Oriental~Negros Oriental
+Laoag|233.7|191.4|110000|077|Ilocos Norte~Ilocos Norte
+Bayugan|544|774.6|110000|085
+Maramag|498.3|834.8|110000|088
+Santa Cruz|283|436.2|110000|049|Laguna~Laguna
+Catbalogan|491.2|590.5|110000|055|Samar~Samar
+Santiago|290.9|286.3|150000|078
+Mati|571|883.7|150000|087|Davao Oriental~Davao Oriental
+Paniqui|232.8|350|110000|045
+Jolo|258.1|938.2|150000|068|Sulu~Sulu
+Isulan|474.3|903.4|100000|064|Sultan Kudarat~Sultan Kudarat
+Bislig|577|807.4|100000|086
+Catarman|476.3|546.1|98000|055|Northern Samar~Northern Samar
+Escalante|408|647.7|97000|034
+Monkayo|561.3|831.7|96000|087
+Daanbantayan|438.9|622.9|95000|032
+Dipolog|398.1|786.1|140000|065|Zamboanga del Norte~Zamboanga del Norte
+Kalibo|339.9|594.6|93000|036|Aklan~Aklan
+Ozamiz City|428.4|811.5|140000|088
+Banga|484.6|915.8|92000|083
+Sablayan|244.1|525.5|91000
+Alabel|515.4|935.3|90000|083|Sarangani~Sarangani
+Prosperidad|551.8|785.3|90000|085|Agusan del Sur~Agusan del Sur
+Polangui|407.1|497.3|89000|052
+Calabanga|390.5|471.7|89000|054
+Surigao City|527.7|711.8|88000|086|Surigao del Norte~Surigao del Norte
+Bais|385.4|723.9|88000|035
+Arayat|244.2|382.2|88000|045
+Tagaytay|254|447.7|88000|046||the view down to the Taal volcano in its lake~der Blick auf den Vulkan Taal in seinem See
+Dapitan|403.4|780.7|88000|065
+Maco|549.3|859.1|88000|087
+Bantayan|421.3|627.7|87000|032
+Victorias|382.2|644|87000|034
+Tagbilaran|429.1|720|86000|038|Bohol~Bohol|the Chocolate Hills on the same island~die Schokoladenhügel auf derselben Insel
+Muñoz|252.2|347|85000|044
+Binonga|376.9|651.9|84000
+San Fernando|217|290.8|83000|072|La Union~La Union
+Bulacan|250.7|404.5|83000
+Malapatan|515.4|943.3|83000|083
+Pagbilao|299.9|455.6|82000
+Limay|233.9|418.8|82000|047
+Lambayong|500.7|910|81000
+Kidapawan|503.4|880.5|80000|064|Cotabato~Cotabato
+Tupi|495.2|921.2|79000|083
+Daet|375.3|446.6|78000|054|Camarines Norte~Camarines Norte
+Bamban|232|374.6|78000|045
+Bauang|218|296.2|78000|072
+Brookes Point|68.2|773.7|77000|048
+Virac|452.2|479.2|75000|052|Catanduanes~Catanduanes
+Alicia|299.8|280.6|75000|078
+Sipalay|342.3|714.1|74000|034
+Don Carlos|498.3|839.9|74000|088
+Balanga|230.2|411.7|73000|047|Bataan~Bataan
+Sagay|403.5|641.3|72000|034
+La Paz|241.7|364.2|72000|045
+Borongan|523.9|600.8|71000||Eastern Samar~Eastern Samar
+Oroquieta|426.3|791|71000|088|Misamis Occidental~Misamis Occidental
+Buenavista|522.5|761.2|71000|085
+Danao|439.6|667.2|70000|032
+Mauban|301.9|441.8|70000
+Indang|250.6|441.5|70000|046
+Bongabon|266.7|352.3|69000|044
+Calauag|335.3|456.2|69000
+Magalang|237.6|378.2|69000|045
+Lupon|558.6|887.2|69000|087
+Tanauan|267|448.2|68000|043
+Aparri|296.4|181.3|68000
+Calbayog City|473.8|572.6|68000|055
+La Carlota|373.3|673.1|68000|034
+Rosales|236|335.9|68000|075
+City of Isabela|316.3|898.9|67000|062
+Dinalupihan|225.1|399.2|67000|047
+Santa Cruz|192.6|344|67000|047
+Calapan|268.8|489.9|66000|043|Oriental Mindoro~Oriental Mindoro
+San Ildefonso|254.5|386.6|66000|044
+Talavera|253.2|355|65000|044
+Enrique B. Magalona|376.6|645.4|64000
+Polomolok|501.8|928|64000|083
+Nasugbu|235.9|449.4|63000|043
+Malaybalay|505.7|810.9|62000|088|Bukidnon~Bukidnon
+Tinongan|380.1|685.9|62000
+Buluan|486.1|897.9|61000|064|Maguindanao del Sur~Maguindanao del Sur
+Gubat|445.4|520.2|61000|056
+Ualog|401.6|664|61000
+Bambang|264.4|305.2|60000|078
+Tanay|275.1|422.8|60000
+Itogon|238.6|306.6|60000|074
+Manaoag|227.2|326.6|59000|075
+Jose Rizal|48.2|767.3|59000
+Magsaysay|509|895.1|58000|082
+Tabaco|422|493.2|58000|052
+Lingayen|211.9|328|57000|075|Pangasinan~Pangasinan
+Batac City|231.9|200.3|57000|077
+Masinloc|195|358.2|57000|047
+Impasugong|498.1|801.7|56000|088
+Lubao|234.1|395.3|56000|045
+Naic|244|433.9|55000|046
+Estancia|387.1|610.1|55000|033
+Burauen|491.6|639.5|55000|053
+Sibonga|415|698|55000|032
+Kalamansig|441.1|908.1|52000|064
+Maluñgun|514.9|924.6|52000|083
+Victoria|274.7|504.4|52000|043
+El Nido|161.7|626.6|51000
+Siocon|326.1|838.3|51000|065
+Bunawan|557.4|810.4|51000|085
+Tubod|425.4|817.1|50000|063|Lanao del Norte~Lanao del Norte
+Balayan|241.9|457.5|50000|043
+Cabiao|249.3|376.1|50000|044
+Vigan|221.2|230.6|49000|077|Ilocos Sur~Ilocos Sur|Spanish stone houses and cobbled streets~spanische Steinhäuser und Kopfsteinpflaster
+Liloan|438|674.7|49000|032
+Inabanga|442|697.1|49000|038
+Bangued|236.3|228.5|48000|074|Abra~Abra
+Bayombong|267|299.3|48000|078|Nueva Vizcaya~Nueva Vizcaya
+Norala|477.6|909.9|48000|083
+Masbate City|415.5|553.9|47000|056|Masbate~Masbate
+Bugo|483.6|789.7|46000
+Sariaya|289.6|455.9|45000
+Parang|454.2|858.6|45000|064
+Orani|230.2|404|45000|047
+Canlaon|391.4|675.4|45000|035
+Hinatuan|578.1|797.9|44000|086
+Samal|540.5|876.5|44000|084
+Pinamalayan|285.7|512.4|44000|043
+Passi|356.5|631.4|43000|033
+Recodo|315.8|883.9|43000
+Compostela|563.3|840.3|43000|087
+Tagbina|568.3|793.1|41000|086
+Carcar|416.4|692.5|41000|032
+Taal|253.4|461|40000|043
+Camiling|222.8|348.9|40000|045
+Hinigaran|369|682.5|40000|034
+Sultan sa Barongis|476.2|893.1|39000|064
+San Antonio|203.2|394.9|39000
+Pandan|324|592.4|37000|036
+Ramon|290.1|280.3|36000|078
+Tagudin|224.7|270.8|36000|077
+San Jose|411|493.7|36000
+Jalajala|277.4|431.7|35000
+Teresa|271.2|418.8|35000
+Aliaga|248.6|360.5|34000|044
+Jetafe|447.2|690|33000|038
+San Luis|245.3|389.1|33000|045
+General Tinio|260.9|369.8|33000|044
+Jagna|460.2|720.1|33000|038
+Guimba|244.1|350.5|32000|044
+Kabacan|487.8|874.6|32000|064
+Cabadbaran|530.1|752.4|31000|085|Agusan del Norte~Agusan del Norte
+Maluso|310.5|908.6|31000|062
+General Salipada K. Pendatun|481.3|891.5|31000|064
+Pagaluñgan|460.8|872.4|31000
+Lucban|291.3|446.5|31000|042
+Aglipay|296.7|298.8|31000|078
+Paraiso|399.8|645|30000
+Buhi|409|488.6|30000|054
+Aringay|219.3|304.7|30000|072
+Tandag|569.9|755.1|29000|086|Surigao del Sur~Surigao del Sur
+Atimonan|313.2|453.4|29000|042
+Mapun|108.9|882.5|29000|068
+Agoo|204|324.1|29000
+Bulan|430.5|535.5|29000|056
+Majayjay|286.4|444.5|29000
+Narra|102.3|743.5|28000|048
+Iba|196.7|371.2|27000|047|Zambales~Zambales
+San Jose|532.1|688|27000||Dinagat Islands~Dinagat Islands
+Bongao|184.4|999.9|27000|068|Tawi-Tawi~Tawi-Tawi
+Castillejos|209.9|395.7|27000|047
+Paete|287|431|27000|049
+Catanauan|337.3|478.7|27000
+Sanchez-Mira|271.9|168.4|26000|078
+Rizal|264.4|347.3|26000|044
+Maao|377.4|669.1|26000
+Cabagan|304.2|239.9|25000|078
+Talisay|259.3|447.9|25000|043
+Palayan|263.1|357.9|24000|044|Nueva Ecija~Nueva Ecija
+Mamburao|233.8|501.5|24000|043|Occidental Mindoro~Occidental Mindoro
+Victoria|277.8|439.5|24000|049
+La Castellana|379.3|679.2|24000|034
+Pio|229.1|388.7|24000
+Glan|510.2|952|24000|083
+Al-Barka|328.5|912.1|24000|062
+Bogo|438.3|634.8|24000|032
+Asia|349|726.4|24000
+Bontoc|256.6|261.3|23000|074|Mountain Province~Mountain Province
+Culion|199.3|583.5|23000|048
+Pinamungahan|413|682.5|23000|032
+Mansalay|284.3|544.8|23000
+Guihulñgan|394.4|691.7|23000|034
+Gumaca|324|458.5|22000
+Bignay Uno|287.3|462|22000
+Balamban|420.9|668.3|22000|032
+Guiset East|239|325.2|22000
+Malanday|265.8|409.8|22000
+Lake Sebu|480.6|927.8|22000|083
+Cuenca|261.1|459.6|22000|043
+Inopacan|482.4|668.5|21000|053
+Jose Pañganiban|359.5|435.6|21000|054
+Dupax del Sur|263.4|311.6|21000|078
+Molave|407.5|815.4|21000|062
+Goa|407.4|472.2|21000|054
+Irosin|439.9|533.7|21000|056
+New Corella|547.4|845.5|21000|084
+Manay|590.4|868|20000|087
+Danao|423.4|726.1|20000|038
+Sampaloc|279.6|420.1|20000
+Pacol|367|671.6|20000
+Talitay|480|879|20000
+San Francisco|248.4|369.5|20000
+Lagawe|265.2|279.3|19000|074|Ifugao~Ifugao
+Ipil|353.2|833.5|19000|062|Zamboanga Sibugay~Zamboanga Sibugay
+Nunungan|435.9|831.2|19000|063
+San Mariano|558|850.8|19000
+Maasin|488.4|690.9|18000|053|Southern Leyte~Southern Leyte
+Veruela|555.3|816.1|18000|085
+Labo|367.8|444.1|18000|054
+Wao|478|839.7|18000|063
+Laguilayan|469.5|900.8|18000
+Baybay|486|657.6|18000|053
+Palo|497.4|628.3|18000|053
+Esperanza|440.5|592.9|18000|056
+Nabunturan|556|844.2|17000|087|Davao de Oro~Davao de Oro
+Carigara|478.7|619.7|17000|053
+Murcia|380.5|662.1|17000|034
+Maganoy|464.5|889.2|17000
+Sitangkai|161.8|1022.1|17000|068
+Bato|400.1|493.5|17000|054
+Tiwi|418.8|487|17000|052
+Santa Maria|526.2|908|17000|082
+Laoang|498.8|541.7|17000|055
+Roxas|295.2|259.3|17000|078
+Cabayangan|542|856.4|17000
+Jasaan|483.3|780.8|16000|088
+Loboc|440.1|721|16000
+Zumarraga|488.5|598.9|16000|055
+San Mateo|293.2|274.2|16000|078
+Aurora|349.2|493.9|16000|042
+Morong|214|411.5|16000
+Calatagan|235.9|463.9|16000
+Trento|561.8|817.7|16000|085
+Mankayan|245|275.3|16000|074
+Abuyog|498.6|653.4|16000|053
+Talacogon|545.1|792.8|16000|085
+Diadi|279.5|283.9|16000|078
+Romblon|334.2|541.4|15000|042|Romblon~Romblon
+Roxas|158.7|679.4|15000|048
+Poblacion, San Felipe|202.2|387.7|15000
+Guiljungan|358.5|700.2|15000
+New Visayas|535.4|849.4|15000
+Lalig|277.6|454.7|15000
+Sangali|330.1|876.8|15000
+Santa Elena|340.9|443|15000|054
+Margosatubig|387.9|846.1|15000|062
+Kansipati|272.1|941.3|15000
+Kalilangan|482.9|835.9|14000|088
+Belison|315.6|647.8|14000|036
+Oton|346.4|656.7|14000|033
+Roxas|289.1|540.9|14000|043
+Dalipuga|453.3|801.3|14000
+Bacacay|425.5|497.2|14000|052
+Dalican|462|883|14000
+Bansud|285.4|523.6|14000|043
+Maranding|424.3|825|14000
+Nibaliw Central|222.2|321.4|14000
+Lianga|563.7|782.1|14000|086
+Pagsañgahan|350.6|502|14000
+Pio Duran|404.7|513.5|13000|052
+Tucuran|412.5|829.4|13000|062
+Lutayan|490.9|904|13000|064
+Toboso|409|655.4|13000|034
+Labuan|312.3|875|13000
+Sipocot|376.6|467.9|13000|054
+Janiuay|348.4|641.1|13000|033
+Agutaya|254.5|628.9|13000|048
+Urbiztondo|217.8|340.4|13000
+Tigbauan|340.7|657.8|13000|033
+Caburan|536.5|946.3|13000
+Magsaysay|108.8|736.4|13000
+Siasi|246.9|968.8|13000|068
+South Upi|447|891.1|13000|064
+Naval|461.8|603.7|12000|053|Biliran~Biliran
+San Mariano|318.8|267.8|12000|078
+Mabitac|283.7|427.2|12000|049
+Balabag|313.2|578.6|12000
+Buluangan|398.3|675.4|12000
+Palompon|461.1|634.9|12000|053
+Biao|529.3|871.1|12000
+Bulalacao|278.6|556.8|12000|043
+Pamplona|385.2|731.1|12000|035
+Baculongan|248|279.3|12000
+Medellin|435.7|630.1|12000|032
+Barotac Nuevo|360.3|644.4|12000|033
+Manukan|384|788.2|12000|065
+Calintaan|254|541.9|11000|043
+Padada|518.7|902.7|11000|082
+Pigcawayan|463.5|864.2|11000|064
+Tibigan|435.7|701.9|11000|038
+Candon|225.1|254.5|11000|077
+Magapit|298.2|195.2|11000
+Talibon|457.5|689.9|11000|038
+San Narciso|352|480.3|11000|042
+Tuyum|351.5|700.4|11000
+Bulog|222.1|331.8|11000
+Guiuan|541.4|636.1|11000|055
+Carranglan|261.8|331.7|11000|044
+Lupao|251.9|336.9|11000|044
+Kiamba|475.5|942|11000|083
+Suyo|229.5|268.2|11000|077
+President Roxas|501.3|871.7|11000|064
+Halapitan|517.8|825.5|11000
+Pambujan|493.7|542.1|11000|055
+Dao|359.1|613.9|11000|036
+Astorga|525.3|886.6|11000
+Katipunan|367.8|845.8|11000
+Claveria|263|165.5|11000|078
+Pasacao|380.6|483.7|11000
+Basco|316.2|48.2|10000||Batanes~Batanes
+Siquijor|408.9|746.8|10000|035|Siquijor~Siquijor
+Mambajao|480.9|744.6|10000|088|Camiguin~Camiguin
+Alaminos|196.9|319.6|10000|075
+Placer|534.1|719.8|10000|086
+Tantangan|482.9|904.3|10000|083
+Tinambac|397.6|464.9|10000|054
+Ligao|409.2|501.9|10000|052
+Pototan|356.1|641.4|10000|033
+Dulag|499.9|640.9|10000|053
+Montevista|557.3|839.1|10000|087
+Pasil|266|242.7|10000|074
+Baganga|591.6|846.3|10000|087
+Inayauan|344|705.1|10000
+Pilar|377.8|608.2|10000|036
+Bato|485.5|679|10000|05
+Initao|456.2|790.2|9900|088
+Barobo|565.3|788|9900|086
+Balabac|20.9|821.5|9900|048
+San Manuel|296.1|265.3|9900|078
+Santa Cruz|319.7|486|9900|042
+Santa Cruz|241.4|510.7|9800|043
+Aguilar|212.3|336.3|9800|075
+Cavinti|288.5|438.4|9800|049
+Maddela|299.1|308|9800|078
+Socorro|556|722.2|9700|086
+Balingasag|484.6|775.4|9700|088
+Batobato|563.1|891.6|9700|087
+Parang|252.3|946.6|9700|068
+Nalundan|382|714.2|9700
+Vitali|335.3|858.6|9700
+Santo Niño|535.5|843.3|9600
+Tulunan|490.6|891|9600|064
+Lu-uk|276.7|943.3|9600|068
+San Nicolas|238.6|355.3|9500
+Calatrava|407|662.7|9500|034
+Quezon|294.4|247.1|9500|078
+Loon|425.6|711.2|9500|038
+Ibaan|266|464.8|9400|043
+Dalumangcob|456|867.9|9400
+Cantilan|556.7|739.5|9400|086
+Nasipit|515.7|761.7|9400|085
+Magsaysay|267|556.3|9400|043
+Upi|448|879.4|9400|064
+Cabaritan East|287.3|177.5|9300
+Manalongon|371.2|746.4|9300
+Dolores|526.9|574.5|9300|055
+Sison|228.9|318.5|9300|075
+Medina|499.5|765.2|9200|088
+Bonawon|373.2|751.7|9200
+General Luna|328.3|472.9|9200|042
+Real|294.2|412.5|9200|042
+Aurora|413|823.5|9200|062
+Payao|373.4|688.1|9100
+Gamay|515.9|553.1|9100|055
+San Isidro|431|704.1|9100
+Andop|543.2|828.9|9100
+Bangkirohan|422.8|511.9|9000
+Oras|524.4|568.1|9000|055
+Bogo|411.9|707.7|9000
+Ragay|365.5|464.8|9000|054
+San Francisco|460.9|659.6|9000|032
+Rio Tuba|43.9|789.8|8900
+Tungao|532.1|773.3|8900
+Concepcion|381.6|656.8|8900
+Languyan|202.8|985.9|8900|068
+Miagao|332.1|659.7|8900|033
+New Batu Batu|191|997.7|8900
+Hungduan|258.3|277.1|8900|074
+Dapa|561.1|713.8|8800|086
+Damulog|494.6|851.8|8800|088
+Carmen|485.5|868.6|8800|064
+Mercedes|326.9|883.5|8700
+Coron|210.3|576.8|8700|048
+Ajuy|379.2|627.4|8700|033
+Balete|263.7|452.3|8700|043
+Santa Lucia|227.2|368.7|8600
+Bialong|491.3|882.2|8600
+Santa Barbara|350.1|648.8|8600
+Barotac Viejo|369.1|635.4|8600|033
+Casiguran|438.5|523.1|8600|056
+Tuy|241.8|452.4|8600|043
+Isabel|464|642.4|8600|053
+Cuyapo|237.9|342.9|8600|044
+Pilar|418.3|520|8600|056
+Naguilian|308.2|265.3|8600|078
+Buug|381.6|836.9|8600|062
+Alfonso Castañeda|276.3|341.8|8500|078
+Conel|509.2|929.2|8500
+Kalawit|349|816.5|8500
+Maitum|467.9|939|8500|083
+Malangas|379.9|842.9|8500|062
+Naga|363|834.4|8500|062
+Ligaya|251.5|536.2|8400
+Palapag|504.9|543.2|8300|055
+Bolo|256.9|466.6|8300
+Tampakan|185.6|1006.3|8300
+Sogod|496.9|675.5|8300|053
+Tamugan|520.6|867.1|8300
+Paracale|365.3|436.2|8300|054
+Gupitan|536.4|834.1|8200
+Sibul|261.7|381.1|8200
+Carmen|449.8|709.8|8200|038
+Tuburan|334.4|902.5|8200|062
+Datu Piang|468.1|879.3|8200|064
+Bauan|298.8|221.3|8200
+Dalaguete|410.1|713.5|8100|032
+Laminusa|252.8|968.2|8100
+Alangalang|488.8|625.4|8100|053
+Molugan|471.7|787.9|8000
+Pagsanghan|481.3|578.8|8000|055
+Talagutong|538.1|925.4|8000|082
+Sigaboy|562.4|901.9|8000|087
+Manticao|455.2|796|8000|088
+Kibungan|237.3|285.9|7900|074
+Alabat|318.8|447.3|7900
+Llorente|530.7|612.8|7900|055
+Lumbia|473.6|796.5|7900
+Quezon|79.9|745.2|7900|048
+Talakag|474|806.3|7900|088
+Camingawan|369.7|705.3|7800
+Pitogo|323.4|466.9|7800|042
+Catmon|438|655.3|7800|032
+Cataingan|437.5|576.6|7800|056
+Claveria|491.7|783.5|7800|088
+Minuyan|384.3|667.7|7800
+Taytay|167.9|649.1|7700|048
+Mamungan|451.1|813.4|7700|063
+Tagkawayan Sabang|349.8|454.1|7700
+Colipapa|351.7|731.1|7700
+Kananya|471.6|626.6|7600|053
+Magnaga|551.6|870.8|7600
+Mulanay|342.3|483.1|7600
+San Jacinto|422|541.9|7600|056
+Dolores|282.6|452.2|7600|042
+Barili|408.6|692|7600|032
+Cuyo|258.5|647|7500|048
+Malinao Ilaya|308.1|453.8|7500
+Sarangani|525.8|977.4|7500|082
+Bacuyangan|346.3|721.1|7500
+Laiya|282|473.3|7500
+Allen|455.1|546|7500|055
+Guinticgan|385.4|603.5|7500
+Taligaman|537.3|765.6|7400
+Camias|256.4|381.2|7400
+Agupit|397.5|489.2|7400
+Zaragoza|194.7|305.1|7400
+Lurugan|496|819.5|7300
+Siaton|380|755.9|7300|035
+Dingalan|281.6|367.4|7300|042
+Kalayaan|292|431.9|7300|049
+Alimodian|343.9|648.9|7300|033
+Karungdong|273.8|948.4|7300
+Gabaldon|278.3|363.5|7300|044
+Panitian|83.2|754|7300
+President Roxas|373.7|611.6|7200|036
+Maigo|435.5|810.7|7200|063
+Suyan|521.1|937.8|7200
+Gonzaga|317.7|187.5|7200|078
+Leyte|466.9|615.5|7200
+Kitcharao|532.4|732.2|7200|085
+Cabacungan|386|679.3|7200
+Matanao|513.3|900.4|7200|082
+Lugus|247.2|959.3|7200|068
+Olutanga|368.8|862.2|7100|062
+Quilo-quilo|271.3|462|7100
+Balimbing|195.9|996.7|7100|068
+Dinahican|301|409.2|7100
+Cabarroguis|289.3|297.4|7000|078|Quirino~Quirino
+Boac|308.4|487.8|6600||Marinduque~Marinduque
+Kadingilan|492.5|844.6|7000|088
+Gibong|320.4|585.1|6900
+Patnanungan|329|405.1|6900|042
+Taytayan|588.1|836.6|6900
+Minapasoc|398.9|656.4|6900
+Cagayancillo|270.4|724.7|6900|048
+Cabugao|225.5|216.9|6900|077
+Kumalarang|386.7|835.8|6900|062
+Dingras|239.8|197.3|6900|077
+Pantao|397.6|503.3|6900
+Kauswagan|443.1|808.9|6900|063
+Moalboal|402|702.4|6800|032
+Lipayran|416.1|634.3|6800
+Maria Aurora|286.4|342|6800|042
+Quezon|329|453.2|6800|042
+Licab|243.8|357.8|6800|044
+Curuan|332|868.6|6800
+Salug|365|813.5|6800|065
+Concepcion|384.4|624.8|6800|033
+Sampaloc|296.4|443.5|6700
+Calamba|416.5|786.6|6700|088
+Matnog|443.3|540.6|6700|056
+Binubusan|236.1|455.5|6700
+Balogo|480.6|644.9|6700
+Minante Segundo|303.7|272.9|6700
+Bau|477|856.5|6700
+Jimenez|428.3|800.1|6700|088
+Bulusan|445.3|530.7|6600|056
+Ponot|379.3|793.1|6600|065
+Burgos|300.2|261.2|6600|078
+Bone South|257.7|314.1|6600
+Biao|376.6|692.4|6600
+Rancheria Payau|387.6|829.3|6500|062
+Dumingag|399|810.2|6500|062
+Mayabon|388.4|754|6500
+Managok|509.3|818.7|6500
+Caibiran|472.9|603|6500|053
+Cambuga|345|477.3|6400
+Salay|485.4|768.4|6400|088
+Lamba|487.2|920.3|6400
+Lingig|582.7|818.1|6400|086
+Madridejos|398.8|711.7|6400|032
+Loacan|238|295|6400
+San Luis|498|791.2|6400
+Lasam|294|199.7|6400|078
+Mambulo|381|471.1|6300
+Santa Ana|326.9|174.2|6300|078
+Talugtug|246.7|343.2|6300|044
+San Ignacio|587.3|873.8|6300
+Tongouson|206|1000.4|6300
+Babatngon|488.7|612|6200|053
+Culaba|470.6|597.7|6200|053
+Amas|497|877.6|6200
+San Fernando|423.7|547.1|6200|056
+Esperanza|536.8|779.4|6200|085
+Candoni|354.3|710.1|6200|034
+Claveria|392.7|521.2|6200|056
+Bayang|449.5|833|6200|063
+Batarasa|55.7|779.7|6200|048
+Barlig|264.2|264.4|6200|074
+Camp Flora|357.8|493.7|6100
+Tabu|360.6|705.6|6100
+Enrique Villanueva|416.8|743|6100|035
+Odiongan|317.5|552.1|6100|042
+Mantalongon|405.7|710.5|6100|032
+Lamitan|325.8|902.1|6100|062|Basilan~Basilan
+Butig|456|837.2|6000|063
+Milagros|408.6|563.4|6000|056
+Sultan Naga Dimaporo|420.9|832.9|6000|063
+Mabini|469.3|707.2|6000
+Calabugao|507.5|792.8|6000
+Talipaw|263.7|946.8|6000
+Pitogo|396.7|853.5|6000|062
+Placer|433.1|584.8|6000|056
+Tinaan|423|621.7|6000
+Piat|286.7|217.1|6000|078
+Pantabangan|266.7|341.1|6000|044
+Cabcaben|233.5|425.5|5900
+San Pascual|376.6|507.3|5900|056
+Claver|542|725|5900|086
+Mambusao|353.9|611.4|5900|036
+Maasim|498.4|950|5800|083
+Natividad|245.9|326.6|5800|075
+Santa Ines West|225.9|357|5800
+Cabano|360|663.2|5800
+Alegria|457.6|552.3|5800
+Baliton|512.2|956.9|5800
+Tabango|460.4|619.1|5800|053
+Lloren|224|308.5|5800
+Lunas|423.1|659.9|5800|032
+Talusan|366.6|855.2|5800|062
+Baligang|416.6|505.8|5800
+Magatos|541.6|847.4|5800
+Pasuquin|235.1|182.8|5800|077
+Gulod|271.1|432.2|5800
+Lubang|205.4|462.3|5800|043
+Banisilan|481.5|851.3|5700|064
+New Washington|343.9|598.1|5700|036
+Loreto|549.2|809.2|5700|085
+Sindangan|377.8|806.1|5700|065
+Tamayong|520.8|873|5700
+Libona|482.1|799.9|5700|088
+Nagtipunan|294|315.8|5700|078
+La Libertad|392|697.4|5600|035
+Balangiga|521.2|631.3|5600|055
+Nato|410.1|477.6|5600
+Simbahan|233|923.1|5600|068
+Rosario|334.4|462|5600
+Rogongon|458|806.4|5500
+Masaya Sur|302.8|298.1|5500
+Mainit|529.4|727.3|5500|086
+Columbio|494.2|899.4|5500|064
+Mabinay|372.1|715.6|5500|035
+Polillo|314.9|409.2|5500|042
+Lambunao|346.6|634.6|5500|033
+Maydolong|527.9|607.4|5500|055
+Tigpalay|338.7|851.1|5500
+Semirara|281.9|572.5|5500
+Nagbukel|229.5|238.7|5500|077
+Santa Catalina Norte|279.4|461.6|5400
+Puro|401|547|5400
+Cabanglasan|517.6|813.1|5400|088
+Soyung|297.9|285.6|5400
+Loreto|532.4|676.8|5400|086
+Tabuan|369|728.5|5400
+Monamon|251|274.1|5400
+Bulalacao|208.3|592.5|5400
+Litayan|440.1|860.7|5300
+Liwan|295.9|234.1|5300|074
+Tabuc Pontevedra|367|608.4|5300
+Eraan|60.1|756|5300
+Sampao|473.7|888.5|5300
+Esperanza|456.9|656.3|5300
+Aga|246.1|447.6|5200
+Hibaiyo|397.3|682.4|5200
+Cumadcad|425.4|516.5|5200
+Mondragon|483.1|545.1|5200|055
+Moog|465.9|784|5200
+Pantijan No 2|246|439.2|5200
+Talisay|355.4|504.2|5100
+Puloypuloy|443.8|903.1|5100
+Llanera|259.1|350.3|5100|044
+Aras-asan|576.7|766.6|5100
+Umiray|282.7|377.9|5100
+Pandan|448.2|450.8|5100|052
+Bayanga|453.1|849.5|5100
+Kibawe|497.3|846.6|5100|088
+Quezon|274|298.1|5100|078
+Ipilan|72.2|769.4|5100
+Tabina|402.5|852.8|5100|062
+Simod|518.4|852.2|5100
+San Miguel|483.2|818.7|5100
+Ivisan|359.4|606.1|5000|036
+San Juan|201.9|373.6|5000
+Arteche|522.3|560.5|5000|055
+Antipolo|387.7|482.7|5000
+Bato|526.4|878.4|5000
+Calolbon|443.9|478.5|5000
+Manlucahoc|347.9|714.8|5000
+Maayon|365.2|614.3|5000|036
+Alamada|471.3|858.3|5000|064
+Manuk Mangkaw|189|1013.7|5000
+Malino|238.5|383.7|5000
+Bintawan|269.3|293.3|5000
+Sergio Osmeña Sr|408|810.4|5000
+Pagudpud|245.2|168.4|4900|077
+Sagbayan|443.5|704.2|4900|038
+Maayong Tubig|392.8|749.7|4900
+Sabang|434|531.7|4900
+Santo Niño|292.1|211|4900|078
+Garchitorena|419.7|461|4900|054
+Siayan|384|804.3|4900|065
+Dalwangan|500.4|808.3|4900
+San Joaquin|326.4|663.1|4900|033
+Ramon Magsaysay|408.6|820.4|4900|062
+Pamplona|382.9|478.8|4900|054
+Wawa|242.6|486.7|4900
+Osmeña|193.5|667.2|4900
+Sibagat|539.9|770.6|4900|085
+San Isidro|459.1|613.1|4900|053
+Palimbang|449.3|928.7|4900|064
+Port Barton|152.8|670|4800
+San Teodoro|259.2|488.3|4800|043
+Kisante|507.3|885.7|4800
+San Agustin|257.4|551|4800
+Villa Aglipay|225.2|362.6|4800
+Umingan|245.9|335.6|4800|075
+Limanancong|159.6|638.6|4800
+Perez|313.6|441.5|4800|042
+Liloy|357.6|813.6|4800|065
+Taclobo|353.2|557.9|4800
+San Mariano|284.3|537.3|4800
+Maslog|512|567.5|4800|055
+Kibureau|511.9|838.8|4800
+Unisan|316.5|463.4|4800
+Monreal|417.9|537.2|4800|056
+Capul|448.9|550.7|4800|055
+Catubig|501.3|551.6|4700|055
+San Gabriel|222.2|287.1|4700|072
+Wright|499.3|590.8|4700
+Palali|347.1|434.6|4700
+Borbon|439.8|647.9|4700|032
+Biliran|466.4|609.4|4700|053
+Guindulman|467.3|713.4|4700
+Concepcion|323.6|552.3|4700
+Sulat|525.3|588.4|4700|055
+Bantuanon|502.2|819.6|4700
+Alcala|297.4|210|4700|078
+Talaga|233.4|367.7|4700
+Colongulo|481.3|921|4700
+Rapu-Rapu|445.5|503.8|4600|052
+Santa Praxedes|258|168|4600|078
+Capitan Ramon|384.9|652.6|4600
+Talisayan|490.9|759.8|4600|088
+Manay|532.5|860.3|4600
+Salaza|195.3|363.4|4600
+Pinagsabangan|274.1|498.9|4600
+Alegria|558.7|789.8|4600
+Magsingal|223.5|223.7|4600|077
+Kinangan|533.1|923.2|4600
+Tinambacan|468.1|571|4600
+Paluan|225.7|489.6|4500|043
+Burdeos|316.1|401.3|4500|042
+Calatugas|91.4|749.6|4500
+San Jose|310.3|210.6|4500
+Balagunan|529.3|851.2|4500
+Paatan|493.4|873.8|4500
+Bobon|577.7|889|4500
+Cordon|285.9|287.2|4500|078
+San Joaquin|463.8|566.5|4500
+Batan|347.8|602.1|4500|036
+Parabcan|422.7|471.6|4500|054
+General MacArthur|530.4|622.9|4500|055
+Cabacao|237.5|494.6|4500
+Aranas Sur|341.4|603.5|4500
+Sapad|428|829.6|4500|063
+Prosperidad|396.5|667.5|4500
+Estrella|260|344.9|4500
+San Miguel|353.4|662.6|4500
+Malisbeng|459.3|934.2|4500
+Balatan|392|495.5|4500|054
+Maquiling|401.6|651.4|4400
+Paddaya|302.3|183.4|4400
+Taft|523.1|582.8|4400|055
+Alicia|464.5|705.4|4400|038
+Caraga|592|861.1|4400|087
+Tayabo|259.9|339.7|4400
+Uson|425|562.9|4400|056
+Monching|370|837.7|4400
+Buhangin|530.8|911.8|4400
+Dagami|492.2|634.2|4400|053
+Culasi|321.4|611.8|4400|036
+Calauag|172.2|658.2|4400
+Payapa|251.5|453.7|4400
+Malabang|442.2|845.3|4400|063
+Kalbay|527.9|958.1|4300
+Santa Rita|494.5|610.4|4300|055
+Lapinigan|556.9|795|4300
+Badoc|226.6|208.5|4300|077
+Basay|356.4|735|4300|035
+Pasian|562|824.9|4300
+Bayog|382|828.6|4300|062
+Del Carmen, Surigao del Norte|556.2|706.9|4300|086
+Jaena|342|612.5|4300
+San Agustin|325.9|541.8|4300|042
+Paracelis|286|250|4200|074
+Santa Cecilia|330.1|447.1|4200
+Labasan|286.2|529|4200
+Ragan Norte|304.5|246.5|4200
+Plaridel|319.2|456.3|4200|042
+Flora|283.1|190.2|4200|074
+Kapaya|471.8|908.6|4200
+Katubao|487.8|948.1|4200
+Tignoan|295.1|418.6|4200
+Tagburos|121.9|709.4|4100
+La Paz|495.3|644.5|4100|053
+Siraway|326.4|845.6|4100|065
+Culasi|376.9|633.1|4100
+Tabuating|254.5|367.2|4100
+Caruray|138.8|680.1|4100
+Guinsadan|250.1|269|4100
+Larap|162.3|1016|4100
+Pindangan Centro|231.1|338|4100
+Viga|456.5|461.5|4100|052
+Lamut|271.5|288.8|4100|074
+Bungsuan|359.9|623.3|4100
+Del Gallego|353.7|458.4|4100|054
+Midsalip|394|820.5|4100|062
+Antagan Segunda|310.3|249|4100
+Sara|378.8|622.2|4100|033
+San Ramon|240.5|240.8|4100
+Los Angeles|534.5|759.1|4100
+Guipos|397.3|837.7|4000|062
+Uling|420.6|681.9|4000|032
+Puncan|257.4|335.1|4000
+La Paz|298.1|272.4|4000
+Legrada|396.3|842.7|4000
+Algeciras|247|612.6|4000
+Dulangan|264.8|496.5|4000
+Muladbucad|414.3|500.6|4000
+Tabuelan|430.1|648.9|4000|032
+Gandara|486.7|575.9|4000|055
+Bacungan|120.1|704.4|4000
+Bagac|221.6|416.7|4000|047
+Banocboc|353|435|4000
+Calituban|455.5|684.4|4000
+Jovellar|414|511|3900|052
+San Guillermo|306.6|284|3900|078
+Siempre Viva|296|252.4|3900
+Dalupaon|374.7|481.3|3900
+Dasol|191|329.9|3900|075
+Cabul-an|440.6|689.4|3800
+Bagtic|378.7|718.1|3800
+Marihatag|575.8|771.6|3800|086
+Lapuan|540|932.7|3800
+Leuteboro|280.5|511.5|3800
+Ubay|466.4|695.6|3800|038
+Hipadpad|512.2|559.2|3800|055
+Marogong|447|840.7|3800|063
+Basak|447.1|897.5|3800
+Sangay|440.7|914.5|3800
+Jugno|390.2|731.4|3800
+Bunga|473.5|608.4|3800
+Leon Postigo|373.9|811.1|3800
+Tampocon|386|708.1|3800
+Villareal|493.7|603.3|3800|055
+Balatero|253.5|484.3|3700
+Daraitan|283.9|416.2|3700
+Baleno|407.9|547.6|3700|056
+Sumisip|316.3|916.1|3700|062
+Burgos|261|324.8|3700
+Oslob|403.9|728.1|3700|032
+Tibiao|320.1|620.1|3700|036
+Balingasay|189.4|307|3700
+Sebaste|323.7|601.9|3700|036
+Sinisian|248.6|458.8|3700
+Banog Sur|191.9|319|3700
+Macalaya|424.3|522.1|3700
+Isugod|85.2|739.1|3700
+Bingawan|352|623.7|3700|033
+Santa Maria|226.8|243.7|3700|077
+Samboan|396.4|727.8|3600|032
+Allacapan|291.4|189.6|3600|078
+Logon|444.9|617.8|3600|032
+La Paz|546|804.1|3600|085
+Dumanjog|404.2|695.5|3600|032
+Salcedo|537.9|629|3600|055
+Jayubó|341|634.9|3600
+Buyo|430|508.2|3600
+Tampilisan|359|819.5|3600|065
+Maasim|259.8|391.9|3600
+Mapanas|513.4|547.6|3600|055
+Merida|470.3|643.5|3600|053
+Espiritu|237.4|205|3600|077
+Liloan|505.1|689.4|3500|053
+Ransang|53|762.2|3500
+Balanacan|310.1|482.7|3500
+Ilihan|262.3|476.4|3500
+Landang Laum|333|882.9|3500
+Barcelona|584.1|810.8|3500
+Mandaon|395.1|562.9|3500|056
+General Nakar|296.1|406.3|3500
+Siari|377.3|800.8|3500
+Langatian|391.9|788.9|3500
+Burgos|569.3|743.6|3500
+Dicabisagan|342.9|261.6|3500
+San Rafael|367.6|627.1|3500|033
+Umabay|418.8|557.7|3500
+Gamut|572.5|788.3|3500
+Lapining|419.3|825.2|3500
+Caramoan|429.8|467.7|3500|054
+Quinapundan|529.3|628.3|3500|055
+San Isidro|332.6|476.3|3500
+Cabitan|398.5|558.7|3500
+Imelda|371|451.5|3500
+Davila|232.6|174|3500
+Bangan-Oda|187.8|322.5|3500
+Maan|482.1|945.4|3400
+Lazi|416.1|752|3400|035
+Bulasa|415.1|703.1|3400|032
+La Paz|239.2|224.4|3400|074
+Hilantagaan|426.8|626.1|3400|032
+Sibutao|407.2|784.6|3400|065
+Daguit|361.6|441.9|3400
+Looc|317.6|560.7|3400|042
+Ticala-an|475.2|818.4|3400
+San Alfonso|583.2|833.8|3400
+Guadalupe|540.5|785.2|3400
+Adtugan|489.3|831.9|3400
+Uacon|194.4|349.4|3400
+Malinta|411.5|557.6|3400
+Danao|450|721.3|3400
+Nangan|565.5|912.9|3400
+Maltana|494.2|915.9|3400
+Mapalad|263|363.5|3400
+San Pablo|405.6|841.3|3300|062
+Sibuco|321.9|863.4|3300|065
+Alemanguan|157.6|661.7|3300
+Bangad|402.1|566.8|3300
+Boljoon|406.7|721.6|3300|032
+Balogo|388.2|692|3300
+Alicia|373.8|849.9|3300|062
+Pinit|402.8|480.2|3300
+Casambalangan|325.6|180.1|3300
+Talangnan|398.1|721.3|3300
+Tiniguiban|168.3|616.1|3300
+Villaba|461.5|624.9|3300|053
+Tumarbong|165.5|676|3300
+Gigmoto|461.4|467.2|3300|052
+Sagay|481.5|753.4|3300|088
+Ilihan|436.2|643.7|3200|032
+Jabonga|528.9|739|3200|085
+Tombongon|554.9|876.2|3200
+Lemery|373.6|624.2|3200|033
+Kalbugan|477.6|883.4|3200
+Osias|487|844.7|3200
+Pattao|306.9|188.3|3200
+San Juan|271.8|450|3200
+Lintangan|315.1|868|3200
+Lourdes|463.9|788.7|3200
+Tambo|381.3|705.4|3200
+Malinaw|509.6|770.5|3200
+Butubut Norte|224.1|279.1|3200
+Limbuhan|441|583.9|3200|056
+Agbannawag|290.9|243.1|3200
+Santa Teresa|264.8|561.3|3200
+Igmaya-an|391.2|665.5|3200
+Anda|195|311.3|3200|075
+Patabog|345.3|488|3100
+Comillas Norte|242.8|269.3|3100
+Taguisa|440.1|899.2|3100
+Tudela|428.5|805.5|3100|088
+Mataya|460.3|852.5|3100
+Itbayat|308.5|26.5|3100
+Caditaan|429|527.3|3100
+Hagdan|432|617.6|3100|032
+Tigbaw|413.5|567.6|3100
+Chambrey|388.1|639.4|3100
+Tarusan|48.6|780.8|3100
+Lantangan|397.5|602|3100
+Looc|235.8|443.4|3100
+Cabangan|201.4|381.8|3100|047
+Concordia|351|668|3100
+Malibago|319.4|498.1|3100
+Masipi West|308.3|242.9|3100
+Lonoy|351.2|606.6|3100
+Manika|334.8|614.2|3100
+Solo|252.1|469.2|3100
+Liliongan|485.6|859.1|3000
+Dumalag|355.4|619.1|3000|036
+Sulangan|547.6|641.9|3000
+Binanwanaan|396|472.1|3000
+Eguia|191.1|335.2|3000
+Agcogon|315.5|573|3000|042
+Mangili|539|941.2|3000
+Tiguion|309.7|494.7|3000
+Dimasalang|429.6|564.9|3000|056
+Tunggol|267.3|950.8|3000
+Bao|367.9|475.7|3000
+Cabodiongan|500.7|535.9|3000
+Guadalupe|402.1|715.8|3000
+San Miguel|554.7|761.7|3000|086
+Tipo-Tipo|328.8|906.3|3000|062
+San Isidro|271.8|467.9|3000
+Sierra Bullones|455.5|710.7|3000|038
+Naro|418.4|583.1|3000
+Kiupo|517.2|951|3000
+Nabangig|435|570.7|3000
+Panalingaan|43.4|772.9|3000
+Plaridel|420.6|782.8|3000|088
+San Miguel|190.2|607.8|3000|048
+Baculin|593.1|853.6|3000
+Culacling|370.6|467.1|3000
+Tagusao|66.8|748.1|3000
+Calog Norte|281.1|180.9|3000
+Palagao Norte|301.1|201.1|3000
+Bugho|494.2|650.7|2900|053
+Apurawan|98.9|723.4|2900
+Tunga|483.1|623|2900|053
+Balilihan|436.4|713.8|2900|038
+Buan|200.6|992|2900
+Calbiga|499|599.7|2900|055
+Manamrag|444.4|469.9|2900
+Osmeña|397.9|531.8|2900
+Gocoton|479.5|871.6|2900
+Gadu|294.6|227.2|2900
+Kapatan|512.2|947.4|2900
+Libacao|336.3|608.6|2900|036
+Tobias Fornier|314.8|667.6|2900|036
+Boston|579.9|828.3|2900|087
+Capissayan Sur|307.1|200.6|2900
+Panikian|559.5|880.4|2900
+Binucayan|541|805.3|2900
+Santo Niño|465|581.3|2900|055
+Mabini|194.3|325|2900
+Conversion|265.7|335.7|2900
+Lapi|311.9|221.7|2800
+Bitanjuan|484|662.7|2800
+Tampayan|350|546.4|2800
+Sinolon|486.9|926.7|2800
+Panukulan|307|395.7|2800|042
+Guiddam|286|182.7|2800
+Inabaan Sur|226.7|312.9|2800
+Mayo|577.9|880.9|2800
+Bugasong|321.9|635.2|2800
+Santa Cruz|225.1|261.4|2800|077
+Macrohon|494.6|694.1|2800|053
+Malamig|280|518.4|2800
+Ambuclao|243|299.1|2800
+Mahayag|535.2|867.9|2800
+San Roque|499|634.9|2800
+San Jose de Buan|499.5|573.5|2800|055
+Calomboyan|216.2|332.7|2800
+Carmen|559|746.1|2800|086
+Tigbinan|346.2|442|2800
+Sabang Indan|372.9|440|2800
+Bolisong|387.1|717.8|2800
+Malitbog|498|689.2|2800|053
+Alibunan|345.5|629|2800
+Iraray|81.1|760.2|2800
+Kaligutan|546.8|838.5|2800
+Hinlayagan Ilaud|458.1|697.1|2800|038
+Canan Norte|226.7|335|2800
+Tuod|459.3|799.7|2800
+Pamantingan|460.9|898.3|2800
+Cagmanaba|395.8|511.9|2800
+Castilla|430.9|518.4|2800|056
+Pinamopoan|472.4|618.7|2800
+Tairan Camp|308.4|902.8|2800|062
+Quipot|281.8|467.2|2800
+Kibonsod|510.6|759.4|2800
+Panguiranan|397.1|572.5|2700
+Buenavista|314.5|499.6|2700|042
+Dagohoy|455|705.1|2700|038
+Kaliliog|395.6|459.5|2700
+Osiao|436.9|509.6|2700
+Guinayangan, Fourth District of Quezon|344.9|459.7|2700|042
+Polahongon|496.2|666.7|2700
+Silvino Lobos|488|558.3|2700|055
+Pangal Sur|298.2|291.8|2700
+Siclong|271.4|355.5|2700
+Hinundayan|513|677.5|2700|053
+Panique|318.9|547.3|2700
+Casian|180.8|635.8|2700
+Cagdianao|538.2|703.8|2700|086
+San Francisco|507.6|695.3|2700|053
+Kalugmanan|489.6|803.7|2700
+Esmeralda|240.9|337.6|2700
+Danlugan|400.3|827|2700
+Estaca|454.3|717.7|2700|038
+Ibajay|327.7|587.8|2700|036
+Polañge|475.9|552.4|2600
+Tingloy|250.3|474.5|2600
+Pitogo|263.4|545.6|2600
+Dalorong|506|845.6|2600
+Anahawan|490.7|678.1|2600
+Santo Domingo|303.1|256.7|2600
+Taganak|96.7|937|2600
+Kabulohan|514.6|817.9|2600
+Araal|380.6|673.4|2600
+Looc|213|470.9|2600|043
+España|347.9|553.2|2600
+Simanu Sur|308.1|236.3|2600
+Bacsay|218.6|353|2600
+Nuing|524.1|963.5|2600
+Uyaan|440.5|828.8|2600
+Dinagat|533.6|701.7|2600|086
+Biri|459.8|534.8|2600|055
+Panlaitan|188.9|569.4|2600
+Cardona|233.4|356|2600
+Gabi|435.7|683|2600
+Calape|499.3|580.3|2600
+Alibug|271.7|562.7|2600
+Sapa|217.4|992.4|2600
+Lawigan|320.7|669.4|2600
+Dimayon|447|816.5|2600
+Buluang|190.5|562.4|2600
+Karligan|320.6|393.1|2600
+Pagangan|473.7|874.1|2600
+Lukatan|583.3|880.4|2600
+Bocos|261.4|271.4|2600
+Santa Maria|567.7|818.5|2600
+Adlay|551.8|734.9|2500
+Minuri|309.3|296.1|2500
+Santander Poblacion|398.3|734|2500|032
+Camalobalo|375|682.3|2500
+Lope de Vega|475.4|558.4|2500|055
+Pambuhan|383|455.2|2500
+Caramay|152.2|687.9|2500
+Batuan|423.8|552.3|2500|056
+Tambong|287.1|517.5|2500
+Salinas|259.1|306.2|2500
+Guirang|505|616.6|2500
+Platagata|387.4|619.4|2500
+Tugaya|448.4|827.6|2500|063
+Tagbita|39|777.2|2500
+Gappal|307.3|277|2500
+Sugbongkogon|485.5|762.4|2500|088
+Aguining|473.7|693.7|2500|038
+San Vicente|444|560.1|2500|055
+Patria|319|592.7|2500
+Capandanan|239.7|331.9|2500
+Macabuboni|184.8|317.4|2500
+Jaguimitan|361.4|629.4|2500
+Basak|489.8|818|2500
+Sablan|227.7|298.5|2500|074
+Gadung|439.2|892.9|2500
+Tubli|446.9|457.8|2500
+Tomas Oppus|497|683.7|2400|053
+East Valencia|360.6|658.2|2400
+Cansuje|407.8|703.7|2400
+Tucdao|466.3|595.1|2400
+Malangabang|390.4|623.5|2400
+Lingasan|402|790.4|2400
+Sigay|234|261.5|2400|077
+Magdalena|316.5|673.2|2400
+Mabilbila Sur|224.5|234.9|2400
+Amlimay|248.2|286|2400
+Balinsacayao|495.6|657.5|2400
+Cogon|427.7|655.5|2400|032
+Buang|416.5|496.1|2400
+Conner|277.6|216.7|2400|074
+Malilinao|468.1|631.4|2400
+Tamparan|458|827.8|2400|063
+Pilar|564|707.2|2400|086
+Tambo|540|871.5|2400
+Quibal|306.7|221.8|2400
+Taungoh|167.6|1019.3|2400
+Tugdan|323.1|557.5|2400
+Makir|456.3|879.1|2400
+Dicamay|318.2|282.1|2400
+San Nicolas|349.1|618.3|2400
+Salvacion|194|568.6|2400
+Santa Fe|317.6|567.1|2400|042
+Amulung|301.4|214.2|2400|078
+Tilik|210|465|2400
+Amio|374.5|738.1|2300
+Himensulan|454.9|662.6|2300|032
+Salingogan|389.5|488.6|2300
+San Benito|558.4|701.6|2300|086
+Balangonan|519.2|967.1|2300
+Mabahin|568.2|748.5|2300
+Kagay|252.4|940.9|2300
+Rosario|336.1|602.3|2300
+La Paz|573.8|760.8|2300
+Tabiauan|311.6|939.7|2300
+Kanluran|249|427.8|2300
+Muti|334.8|864.3|2300
+Dagupan|288.3|222.7|2300
+Panayacan|331.4|591.4|2300
+Balud|389.6|574.5|2300|056
+Santa Cruz|276.6|171.2|2300
+Tigbao|398.3|542.7|2300
+Malbug|416.8|573.3|2300
+Bacong|472.1|714.8|2300|038
+Union|311.8|591.4|2300
+Sabang|412.7|470.8|2300
+Mantiquil|381|749.7|2300
+Silago|507.7|666.7|2300|053
+Casuguran|340.5|409.2|2300
+Lampitak|501.1|915.3|2300
+Pancol|162.9|645.8|2300
+Tumbagaan|216.8|979.7|2300
+Cantapoy|524.2|730|2300
+Baheli|124.4|698.2|2300
+Marao|307.4|458.9|2200
+Besao|249.5|260.8|2200|074
+Viriato|459.2|558.9|2200
+Malitubog|476.3|861.9|2200
+Capuluan|348.9|464.9|2200
+Los Arcos|557.1|782.1|2200
+Belance|273|317.9|2200
+Tapikan|457.4|890|2200
+Sogod|357.8|553.6|2200
+Butigui|284|259.5|2200
+Santa Fe|484.3|684.5|2200
+Lamak|482.3|674.6|2200
+Talisay|534.9|710|2200
+Quezon|435|539.9|2200
+Balbalan|270.1|239|2200|074
+Adams|252|174.4|2200|077
+Talalora|488.2|605.6|2200|055
+Mananum|495|769.9|2200
+Tiep|189.7|314.5|2200
+Sagrada Familia|401.9|498.7|2200
+Busdi|513.1|803.8|2200
+Dangcalan|413|520.4|2200
+Malusac|235.3|400.4|2200
+Hernani|535.2|618|4500|055
+Jagupit|531.5|745.1|2200
+Palomoc|353|825.6|2100
+San Remigio|544.5|885.7|2100
+Pondaguitan|568.7|919.6|2100
+San Fernando|393|609.9|2100
+Alugan|526.8|563.3|2100
+Mabini|508|612.5|2100
+Dalipey|241|279.3|2100
+Ilioilio|183.9|331.7|2100
+Munai|441.8|822|2100|063
+Sebaste|357.4|668.7|2100
+Borbon|551.6|791.1|2100
+Jarigue|284.4|585|2100
+Canhandugan|484.8|629.7|2100
+Pangabuan|419.7|817|2100
+Salvacion|570.5|777.3|2100
+Masarayao|475.1|632.5|2100
+Da-an Sur|343.2|622|2100
+Taguing|303.3|207.2|2100
+Getulio|358|653.4|2100
+Kabugao|268.9|202.8|2300|074|Apayao~Apayao
+Bunga|485.1|651.8|2000
+La Paz|349|673.8|2000
+Daguioman|252.9|238.4|2000|074
+Agsungot|432.4|672.5|2000|032
+Bucay|241.1|232.8|1800|074
+Sabtang|310.3|55.5|1700
+Inagauan|116.8|726.5|1600
+Carasi|250.1|191.3|1600|077
+Maoyon|131.8|698.7|1300
+Collago|241.6|219.4|1200
+Cabasakan|450.7|693.8|1200
+Galonogon|279.2|268.9|1200
+Baler|291.6|344.4||042|Aurora~Aurora
+Pili|394.7|481.4||054|Camarines Sur~Camarines Sur
+San Jose|314.4|653.5||036|Antique~Antique
+Villaviciosa|235.6|239.2|910|074
+Bangaan|267|272.3|780
+Labaan|247.6|238.9|560
+Itbud|315.6|53.4|530
+Tuba|231|309.5||074
+Pola|284.5|506.4||043
+Luba|239.7|246.8||074
+Pilar|472|649.8||032
+Bilar|444.4|716.8||038
+Baras|460.2|474.7||052
+Tudela|466.4|660.1||032
+Sugpon|228.9|276.6||077
+Siruma|393|453.6||054
+Kayapa|251.2|306.9||078
+Kasibu|275.8|309.5||078
+Diffun|288.3|292.5||078
+Caluya|290.9|581||036
+Anilao|363.1|639.3||033
+Tayasan|388.2|703.6||035
+Tanudan|272.3|248.2||074
+Patikul|264.3|936||068
+Salcedo|230.4|257||077
+Sadanga|259|256.4||074
+Rosario|463.5|544.7||055
+Quirino|238.2|257||077
+Natonin|274.6|259.9||074
+Libagon|501.3|680.7||053
+Lawa-an|516.1|629.4||055
+Lawa-an|320|628.8||036
+Kawayan|459.4|596.4||053
+Gutalac|342.3|821.6||065
+Dumaran|184|667||048
+Almagro|455.1|582.2||055
+Paranas|504.9|585.9||055
+Tubungan|337.1|652.4||033
+Santiago|224.7|248.3||077
+Santa Fe|254.3|319.4||078
+San Juan|508.5|682.7||053
+Pinukpuk|282|228||074
+Pintuyan|513|702.4||053
+Maripipi|459|590.3||053
+Malimono|522.1|722.2||086
+Currimao|227.3|202.7||077
+Corcuera|320.9|528.6||042
+Buruanga|311.3|586.3||036
+Basilisa|528|699||086
+Catigbian|438|708.1||038
+Calanogas|444|835.6||063
+Calanasan|260.1|187.7||074
+Tagapul-an|447|573.7||055
+San Emilio|234.7|252.6||077
+San Remigio|323.3|648.2||036
+San Quintin|229.2|232.7||074
+Prieto Diaz|449.6|512.7||056
+Padre Burgos|499.2|696.7||053
+Buadiposo-Buntong|461|822.5||063
+Jordan|353.8|658.8|8300|033|Guimaras~Guimaras
+Baguio|233.6|303.3|270000|||cool air and pine trees in the mountains~kühle Luft und Kiefern in den Bergen
+Banaue|261.7|272.2|2500|074
+Cotabato City|452.8|867.5|380000|064`;

@@ -482,7 +482,7 @@ Show pattern
 DOMContentLoaded
 =
 Simple view
-= Einfache Ansicht
+= Einfach
 Only the colors and their numbers
 = Nur die Farben und ihre Nummern
 You see the question and click the place.
@@ -517,8 +517,8 @@ Write
 = Schreiben
 Here you always click: the name is the question.
 = Hier klickst du immer: Der Name ist die Frage.
-Harder. Small typos are fine. Has its own score.
-= Schwerer. Kleine Tippfehler sind okay. Eigene Wertung.
+Harder. Small typos are fine.
+= Schwerer. Kleine Tippfehler sind okay.
 Choose one of four names.
 = Wähle einen von vier Namen.
 Click it on the map.
@@ -527,14 +527,14 @@ Order
 = Reihenfolge
 Mixed
 = Gemischt
-{0} Has its own score.
-= {0} Eigene Wertung.
+{0} Good for learning.
+= {0} Gut zum Lernen.
 Every question can be anywhere, like in the game.
 = Jede Frage kann überall liegen, wie im Spiel.
 Map
 = Karte
-Harder, like in the game: only towns, borders and roads. Has its own score.
-= Schwerer, wie im Spiel: nur Orte, Grenzen und Straßen. Eigene Wertung.
+Harder, like in the game: only towns, borders and roads.
+= Schwerer, wie im Spiel: nur Orte, Grenzen und Straßen.
 The areas are drawn. Good to start with.
 = Die Gebiete sind eingezeichnet. Gut für den Anfang.
 Yay, {0}!
@@ -1197,3 +1197,137 @@ Regions
 = Regionen
 {0}/Name
 =
+{0} people
+= {0} Einwohner
+Country code {0}
+= Ländervorwahl {0}
+Phone code {0}
+= Vorwahl {0}
+Capital of {0}
+= Hauptstadt: {0}
+Known for: {0}
+= Bekannt für: {0}
+Point at a town: people, phone code, what it is known for
+= Zeig auf einen Ort: Einwohner, Vorwahl, wofür er bekannt ist
+Patch notes, right here
+= Versionshinweise, genau hier
+Easier on tablets: nothing on the maps moves forever
+= Schonender für Tablets: Auf den Karten bewegt sich nichts mehr endlos
+Argentina: 23 in three groups instead of four
+= Argentinien: 23 in drei Gruppen statt vier
+Argentina: the hints for 230 and 233
+= Argentinien: die Hinweise zu 230 und 233
+Argentina: 4-digit codes in an open area
+= Argentinien: 4-stellige Vorwahlen im geöffneten Gebiet
+Argentina: switch for a simple view
+= Argentinien: Schalter für eine einfache Ansicht
+The result of a quiz has its own screen
+= Das Ergebnis eines Quiz hat einen eigenen Bildschirm
+Tooltips never cover text or buttons
+= Tooltips verdecken weder Text noch Knöpfe
+Codes and towns below photos show on the map
+= Vorwahlen und Orte unter Fotos zeigen sich auf der Karte
+South Africa: new town names, the older ones for reference
+= Südafrika: neue Ortsnamen, die älteren zum Nachschlagen
+Right answers stay green in German, too
+= Richtige Antworten bleiben auch auf Deutsch grün
+South Africa: Mpumalanga was written in the wrong place
+= Südafrika: Mpumalanga stand an der falschen Stelle
+Start page is a world map
+= Die Startseite ist eine Weltkarte
+German, with a flag to switch
+= Deutsch, mit einer Flagge zum Umschalten
+World quiz: countries, flags and capitals
+= Welt-Quiz: Länder, Flaggen und Hauptstädte
+Indonesia: provinces and all kabupaten
+= Indonesien: Provinzen und alle Kabupaten
+Regional clues for Indonesia and India
+= Regionale Hinweise für Indonesien und Indien
+USA: states by flag, outline and letters, and capitals
+= USA: Bundesstaaten nach Flagge, Umriss und Kürzel, und Hauptstädte
+Philippines: regions, provinces and islands
+= Philippinen: Regionen, Provinzen und Inseln
+Profile with avatars and reminders
+= Profil mit Avataren und Erinnerungen
+Road maps for states, provinces and districts
+= Straßenkarten für Bundesstaaten, Provinzen und Landkreise
+Vietnam: provinces and phone codes from before the reforms
+= Vietnam: Provinzen und Vorwahlen von vor den Reformen
+The search finds categories: phone Vietnam
+= Die Suche findet Kategorien: Vorwahl Vietnam
+Argentina: what the 4th digit tells
+= Argentinien: was die 4. Ziffer verrät
+Every place in a text shows on the map
+= Jeder Ort in einem Text zeigt sich auf der Karte
+The zoom decides which towns appear
+= Der Zoom entscheidet, welche Orte erscheinen
+Argentina: areas checked against other listings
+= Argentinien: Gebiete mit anderen Verzeichnissen abgeglichen
+Argentina: 29 in small steps
+= Argentinien: 29 in kleinen Schritten
+Every quiz button shows its progress
+= Jeder Quiz-Knopf zeigt seinen Fortschritt
+More towns on the road maps
+= Mehr Orte auf den Straßenkarten
+Argentina: 4-digit codes on the map
+= Argentinien: 4-stellige Vorwahlen auf der Karte
+History, reminders and results to share
+= Verlauf, Erinnerungen und Ergebnisse zum Teilen
+The road map on every step of a lesson
+= Die Straßenkarte bei jedem Schritt einer Lektion
+Lines follow the real areas
+= Linien folgen den echten Gebieten
+One score for quiz and lesson
+= Eine Wertung für Quiz und Lektion
+Quizzes in order, along a line
+= Quiz der Reihe nach, entlang einer Linie
+Lessons in chapters
+= Lektionen in Kapiteln
+Choose a quiz beside the map
+= Quiz neben der Karte auswählen
+Real photos of signs and poles
+= Echte Fotos von Schildern und Masten
+Poles of Japan, Indonesia and India
+= Masten in Japan, Indonesien und Indien
+Languages of India
+= Sprachen in Indien
+Lessons on 14 more maps
+= Lektionen auf 14 weiteren Karten
+USA: filter highways by the shape of the sign
+= USA: Highways nach der Form des Schilds filtern
+The question never covers the map
+= Die Frage verdeckt nie die Karte
+States, highways and phone codes of ten countries
+= Bundesstaaten, Highways und Vorwahlen von zehn Ländern
+Highway signs of the USA and Canada
+= Highway-Schilder der USA und Kanadas
+Every code has a hint of its own
+= Jede Vorwahl hat einen eigenen Hinweis
+Phone codes of Argentina and Vietnam
+= Vorwahlen von Argentinien und Vietnam
+Lessons that teach a map step by step
+= Lektionen, die eine Karte Schritt für Schritt beibringen
+Overview of all maps
+= Übersicht aller Karten
+Road map to switch to
+= Straßenkarte zum Umschalten
+Vietnam: map of the provinces with a search
+= Vietnam: Karte der Provinzen mit Suche
+Better
+= Besser
+Fixed
+= Behoben
+Version {0}
+= Version {0}
+Version {0}, patch notes
+= Version {0}, Versionshinweise
+Last update: {0}
+= Letztes Update: {0}
+The last 24 hours:
+= Die letzten 24 Stunden:
+and {0} more, click to read
+= und {0} weitere, zum Lesen klicken
+Nothing new in the last 24 hours
+= Nichts Neues in den letzten 24 Stunden
+current
+= aktuell

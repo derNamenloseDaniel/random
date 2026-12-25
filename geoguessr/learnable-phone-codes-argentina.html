@@ -6,10 +6,11 @@
 <title>Learnable Phone Codes Argentina</title>
 <meta name="description" content="Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-argentina.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=1"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=1"></script>
+<script src="learn/city-tips.js?v=1" data-cities="phone-codes-argentina.js?v=232053"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=5"><link rel="stylesheet" href="learn/map-quiz.css?v=46">
-<link rel="stylesheet" href="learn/picker.css?v=18"><link rel="stylesheet" href="learn/history.css?v=1">
+<link rel="stylesheet" href="learn/theme.css?v=6"><link rel="stylesheet" href="learn/map-quiz.css?v=47">
+<link rel="stylesheet" href="learn/picker.css?v=19"><link rel="stylesheet" href="learn/history.css?v=1">
 </head>
 <body>
 <noscript>This page needs JavaScript.</noscript>
@@ -32,7 +33,7 @@ window.LEARN = {
   families:{ // ways = how the 3rd digit is laid out, only where there is a pattern; all, part = provinces it covers (nearly) whole or in part
     11:{h:2,s:78,n:"Buenos Aires"},
     22:{h:214,s:72,n:"Buenos Aires coast",part:"Buenos Aires",ways:[["220 221 222", "Side by side, just south of Buenos Aires.", "220 300,306; 221 322,311; 222 332,326"], ["223 224 225 226", "A loop: from Mar del Plata inland and up, back along the coast, down to Necochea.", "223 328,379; 224 ~315,373 ~306,357 312,336; 225 ~328,331 342,353; 226 ~338,364 ~322,370 305,391"], ["227", "Four spots around Lobos, the smallest next to Buenos Aires: Carlos Spegazzini."], ["228 229", "Inland, from Olavarría. 229 forks: north and to Miramar.", "228 275,361; 229 284,377 296,352 ^~302,380 ^318,393"]]},
-    23:{h:62,s:58,n:"West of Buenos Aires, La Pampa",part:"Buenos Aires, La Pampa",ways:[["232 237", "Next to the capital: Luján, then Moreno. Pilar beside them is 230.", "232 292,298; 237 303.5,300.3"], ["234 235 236", "From Bragado up and around to Junín. 235 lies on both sides of it.", "234 276,314; 235 272,302; 236 261,300"], ["231 239", "9 de Julio and Bolívar, then west to Pehuajó and Trenque Lauquen.", "231 256,343; 239 230,336"], ["230 233", "General Pico, then west through [La Pampa].", "230 204,325; 233 ~186,340 146,354"]]},
+    23:{h:62,s:58,n:"West of Buenos Aires, La Pampa",part:"Buenos Aires, La Pampa",ways:[["230 232 237", "Next to the capital: Pilar, Luján, Moreno. The outlier: 230 also has a big island far west, around General Pico.", "230 301.5,296.8; 232 292.8,298.5; 237 303.5,300.3"], ["234 235 236", "From Bragado up and around to Junín. 235 lies on both sides of it.", "234 276,314; 235 272,302; 236 261,300"], ["231 239 233", "To the west: Bolívar, Trenque Lauquen, América. 233 goes on in the west of [La Pampa].", "231 255,344; 239 230,336; 233 218.2,326.3"]]},
     24:{h:322,s:62,n:"Pergamino and Tandil",part:"Buenos Aires, Santa Fe",ways:[["247", "Pergamino and the towns around it, in the north."], ["249", "Tandil, further south."]]},
     26:{h:176,s:52,n:"Cuyo: Mendoza, San Juan, San Luis",all:"Mendoza, San Juan, San Luis",ways:[["260 261 262 263 264", "A snail in [Mendoza], then up to [San Juan].", "260 94,321; 261 104,253; 262 93,283 128,316 135,275; 263 117,264; 264 107,215"], ["265 266", "[San Luis]: 265 is a mirrored C around 266.", "265 ~133,247 ~157,244 ~175,261 ~172,284 159,313; 266 149,284"]]},
     28:{h:28,s:82,n:"Northern Chubut",part:"Chubut"},
@@ -105,7 +106,7 @@ window.LEARN = {
     227:[["1", "Monte"], ["2", "Navarro"], ["3", "Carmen de Areco, the furthest north"], ["4", "Carlos Spegazzini, next to Buenos Aires"]],
     228:[["1 3 4", "The north: Azul, Olavarría"], ["5 6", "The south: Laprida, General Lamadrid"]],
     229:[["1", "Miramar, on the coast"], ["2", "Benito Juárez, the southwest"], ["6 7", "The north: Ayacucho, Rauch"]],
-    230:[["2", "General Pico, far out in [La Pampa]"], ["", "Any other digit: Pilar, next to the capital"]],
+    230:[["2", "The outlier: the big island around General Pico, in [La Pampa]"], ["", "Any other digit: Pilar, next to the capital"]],
     231:[["4 6", "The south: Bolívar, Daireaux"], ["7", "The north: 9 de Julio"]],
     233:[["8", "Victorica, the west"], ["1 3 4 5 6", "The middle: Realicó, Eduardo Castex"], ["7", "América, the piece in the east"]],
     234:[["2 6", "The north: Bragado, Chivilcoy"], ["3 4 5", "The south: Saladillo, 25 de Mayo"]],
@@ -150,7 +151,7 @@ window.LEARN = {
   // 3-digit panel: one short hint about this code only. `k` in families explains the whole family
   hints:{
     220:"Right next to the capital, Buenos Aires.", 221:"First going down the coast.", 222:"Going down the coast: after 221.", 223:"Out of line: on the coast between 225 and 226.", 224:"Going down the coast: after 222.", 225:"Going down the coast: after 224.", 226:"The last going down the coast.", 227:"Small spots inland, one right next to Buenos Aires.", 228:"Mostly inland.", 229:"Mostly inland, but it reaches the coast at Miramar.",
-    230:"General Pico, and a small spot at Pilar next to Buenos Aires.", 231:"From 9 de Julio down to Bolívar.", 232:"Luján and the land west of the suburbs.", 233:"The north of [La Pampa], around General Pico.", 234:"From Chivilcoy down to Saladillo.", 235:"On both sides of Junín: Chacabuco and Lincoln.", 236:"The city of Junín.", 237:"Moreno, a suburb of Buenos Aires.", 239:"Pehuajó and Trenque Lauquen, on RN 5 to the west.",
+    230:"Pilar, next to Buenos Aires. The outlier: a big island around General Pico.", 231:"From 9 de Julio down to Bolívar.", 232:"Luján and the land west of the suburbs.", 233:"The north of [La Pampa], on both sides of General Pico.", 234:"From Chivilcoy down to Saladillo.", 235:"On both sides of Junín: Chacabuco and Lincoln.", 236:"The city of Junín.", 237:"Moreno, a suburb of Buenos Aires.", 239:"Pehuajó and Trenque Lauquen, on RN 5 to the west.",
     247:"Pergamino and the towns around it.", 249:"The city of Tandil.",
     260:"260 to 263 are all [Mendoza].", 261:"260 to 263 are all [Mendoza].", 262:"260 to 263 are all [Mendoza].", 263:"260 to 263 are all [Mendoza].", 264:"The only code of [San Juan].", 265:"265 and 266 are [San Luis].", 266:"265 and 266 are [San Luis].",
     290:"Three pieces at the edges of the south: Río Mayo, Río Turbio and Ushuaia.", 291:"The city of Bahía Blanca.", 292:"All around Bahía Blanca, from Coronel Suárez down to Viedma.", 293:"From Río Colorado to San Antonio Oeste, with small spots near Bahía Blanca.", 294:"Along the Andes, and a small piece at Choele Choel.", 295:"Santa Rosa and the southeast of [La Pampa].", 296:"Most of [Santa Cruz], and Río Grande on the island.", 297:"Around Comodoro Rivadavia, and a small piece in the Andes.", 298:"General Roca, next to Neuquén. A second piece lies at Tres Arroyos.", 299:"The city of Neuquén and the land around it.",
@@ -178,9 +179,9 @@ window.LEARN = {
   about:`Codes come from the regulator <a href="https://www.enacom.gob.ar/indicativos-interurbanos_p143" target="_blank" rel="noopener">ENACOM</a> (300 area codes). There is no official map of the borders. They are estimated from about 4,000 towns with a known code, so close to a line the real code can differ. Province borders and coordinates: <a href="https://datosgobar.github.io/georef-ar-api/" target="_blank" rel="noopener">Georef Argentina</a>.`
 };
 </script>
-<script src="learn/towns.js?v=3"></script><script src="learn/picker.js?v=20"></script><script src="learn/history.js?v=6"></script>
+<script src="learn/towns.js?v=3"></script><script src="learn/picker.js?v=21"></script><script src="learn/history.js?v=6"></script>
 <script src="learn/map-quiz.js?v=53"></script>
-<script src="learn/places/argentina-phone.js?v=1"></script><script src="learn/refs.js?v=8"></script>
+<script src="learn/places/argentina-phone.js?v=1"></script><script src="learn/refs.js?v=9"></script>
 <script src="learn/lesson.js?v=29"></script>
 </body>
 </html>

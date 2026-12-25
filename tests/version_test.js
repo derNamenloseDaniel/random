@@ -1,0 +1,22 @@
+// Version icon and patch notes: on every page, free of other buttons, the last 24 hours in the bubble, a click opens the notes in a new tab. node version_test.js <puppeteer> <base url> <outdir>
+const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], z = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
+(async () => {
+  const br = await pp.launch(require("./browser.js"));
+  const page = async (f, lang, w, h, now) => {
+    const c = await br.createBrowserContext(), p = await c.newPage(); p.ctx = c; p.er = []; p.on("pageerror", e => p.er.push(e.message));
+    await p.evaluateOnNewDocument((l, now) => { Object.defineProperty(navigator, "languages", {get:() => [l]}); if (now) Date.now = () => new Date(now).getTime(); }, lang, now); await p.setViewport({width:w, height:h, hasTouch:w < 500, isMobile:w < 500}); await p.goto(base + (lang === "de" ? "de/" : "") + f + ".html"); await z(700); return p;
+  };
+  const bubble = p => p.evaluate(() => { const e = document.querySelector("#bubble.notes"); if (!e?.matches(":popover-open") || e.style.visibility) return null; const r = e.getBoundingClientRect(); return {t:e.innerText.replace(/\s*\n\s*/g, " / "), rows:e.querySelectorAll("li").length, bars:e.querySelectorAll(".nbars>span").length, in:r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, w:r.width, h:r.height}; });
+  const D = "2026-12-25T07:00+01:00", LATE = "2027-03-01T07:00+01:00";
+  await Promise.all([["learnable-phone-codes-argentina", "en"], ["learnable-states-usa", "de"], ["learnable-overview", "de"], ["learnable-overview", "en"]].map(async ([f, l]) => {
+    const n = `${f} ${l}`; for (const [w, h] of [[1366, 768], [390, 780]]) {
+      const p = await page(f, l, w, h, D), s = await p.evaluate(() => { const a = document.querySelector("#ver"); if (!a) return null; a.scrollIntoView({block:"nearest"}); const r = a.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), hit = [...document.querySelectorAll("button,a,input")].filter(b => b !== a && b.checkVisibility() && (q => q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top)(b.getBoundingClientRect())).map(b => b.id || b.className); return {seen:!!e && a.contains(e), hit, target:a.target, href:a.getAttribute("href")}; });
+      ok(s && s.seen && !s.hit.length && s.target === "_blank" && s.href === "patch-notes.html", `${n} ${w}: icon in a free corner ${JSON.stringify(s)}`);
+      if (w > 500) { await p.hover("#ver"); await z(500); const b = await bubble(p); ok(b && b.in && b.rows > 0 && b.rows <= 5 && b.bars > 1 && b.w < 330 && b.h < 330 && (l === "de" ? /Letztes Update: 25\. Dez\. 2026/ : /Last update: Dec 25, 2026/).test(b.t), `${n}: bubble ${b?.t}`); await p.screenshot({path:`${out}/version_${f.slice(10, 16)}_${l}.png`}); await p.mouse.move(w / 2, 300); await z(150); ok(!await bubble(p), n + ": gone when the mouse leaves");
+        const [t] = await Promise.all([new Promise(r => { p.ctx.once("targetcreated", r); setTimeout(r, 4000); }), p.click("#ver")]); ok(t && t.url().endsWith((l === "de" ? "de/" : "geoguessr/") + "patch-notes.html"), `${n}: a click opens the notes in a new tab ${t?.url().split("/").slice(-2).join("/")}`); }
+      ok(!p.er.length, `${n} ${w}: no errors ${p.er}`); await p.ctx.close(); }
+  }));
+  { const p = await page("learnable-overview", "en", 1366, 768, LATE); await p.hover("#ver"); await z(500); const b = await bubble(p); ok(b && !b.rows && /Nothing new in the last 24 hours/.test(b.t), `long after: ${b?.t}`); await p.ctx.close(); }
+  for (const [l, w] of [["en", 1366], ["de", 390]]) { const p = await page("patch-notes", l, w, 800); const s = await p.evaluate(() => ({n:document.querySelectorAll("#patches section").length, rows:document.querySelectorAll("#patches li").length, wide:document.documentElement.scrollWidth - innerWidth, order:[...document.querySelectorAll("#patches time")].map(e => +new Date(e.dateTime)).every((t, i, a) => !i || t < a[i - 1])})); ok(s.n > 9 && s.rows > 40 && s.wide <= 0 && s.order && !p.er.length, `patch notes ${l} ${w}: ${JSON.stringify(s)} ${p.er}`); await p.screenshot({path:`${out}/notes_${l}.png`}); await p.ctx.close(); }
+  await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
+})();

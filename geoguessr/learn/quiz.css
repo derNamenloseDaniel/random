@@ -26,10 +26,10 @@ body.alt:not(.quiz) .areas .r,body.alt:not(.quiz) #lens .r{stroke-width:1} .alt.
 .areas .r.dim{opacity:.25} .quiz .areas .r.hot{stroke:var(--stroke);stroke-width:3;filter:brightness(1.07)} #stage.focus .r:not(.hot,.good,.bad,.target,.done,.dim){opacity:.68} body:not(.many) .areas .r{transition:opacity .15s}
 .areas .r.done,#lens .r.done{fill:color-mix(in srgb,var(--good) 45%,var(--plain))} .areas .r.good,#lens .r.good{fill:var(--good)} .areas .r.bad,#lens .r.bad{fill:var(--bad)}
 .quiz .areas .r.asked{fill:var(--accent);stroke:var(--stroke);stroke-width:3}
-.quiz .areas .r.target,.quiz #lens .r.target{fill:var(--mark);stroke:var(--stroke);stroke-width:3;animation:pulse .8s ease-in-out infinite alternate} @keyframes pulse{to{fill:#ff9d2e}}
+.quiz .areas .r.target,.quiz #lens .r.target{fill:var(--mark);stroke:var(--stroke);stroke-width:3;animation:pulse .8s ease-in-out 6 alternate} @keyframes pulse{to{fill:#ff9d2e}}
 .net path,.edge,.mark{fill:none;pointer-events:none} .net .case{stroke:var(--casing);stroke-width:5.5} .net .r{stroke:var(--net);stroke-width:3.2}
 .net .r.dim{opacity:.18} .net .r.done{stroke:var(--good)}
-.edge{stroke:#141a22;stroke-width:10} .mark{stroke-width:6} .mark.asked{stroke:var(--accent);stroke-width:7} .edge:has(+.asked){stroke:#fff;stroke-width:12} .mark.good{stroke:var(--good)} .mark.bad{stroke:var(--bad)} .mark.target{stroke:var(--mark);animation:line .8s ease-in-out infinite alternate} @keyframes line{to{stroke:#ff9d2e}}
+.edge{stroke:#141a22;stroke-width:10} .mark{stroke-width:6} .mark.asked{stroke:var(--accent);stroke-width:7} .edge:has(+.asked){stroke:#fff;stroke-width:12} .mark.good{stroke:var(--good)} .mark.bad{stroke:var(--bad)} .mark.target{stroke:var(--mark);animation:line .8s ease-in-out 6 alternate} @keyframes line{to{stroke:#ff9d2e}}
 /* the item that is pointed at or open: a strong outline, the others keep their colors */
 .hl{fill:none;pointer-events:none} .hl.back{stroke:#fff;stroke-width:5} .hl.front{stroke:#141a22;stroke-width:2.2} .hl.core{display:none}
 .roads .hl.back{stroke-width:12} .roads .hl.front{stroke-width:8.5} .roads .hl.core{display:block;stroke:#fff;stroke-width:4}

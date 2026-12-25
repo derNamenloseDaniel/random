@@ -1,0 +1,306 @@
+# What a city is known for, best something that can be seen from far away. Checked by city_facts.py against the English Wikipedia: the words after the last | stand in that article.
+# City | English | German | Wikipedia article | words that must be in it (; = all of them)
+## Argentina
+Buenos Aires | the white Obelisk on the very wide Avenida 9 de Julio | der weiße Obelisk auf der sehr breiten Avenida 9 de Julio | Obelisco de Buenos Aires | 9 de Julio
+Rosario | the National Flag Memorial tower and the long cable-stayed bridge to Victoria | der Turm des Flaggendenkmals und die lange Schrägseilbrücke nach Victoria | Rosario, Santa Fe | Flag Memorial;Victoria
+Mendoza | wine at the foot of the Andes | Wein am Fuß der Anden | Mendoza, Argentina | wine;Andes
+Mar del Plata | long city beaches with high-rises | lange Stadtstrände mit Hochhäusern | Mar del Plata | beach
+Salta | colonial churches and the cable car up San Bernardo hill | Kolonialkirchen und die Seilbahn auf den Hügel San Bernardo | Salta | San Bernardo;colonial
+La Plata | the large brick cathedral and diagonal avenues | die große Backsteinkathedrale und diagonale Alleen | La Plata | cathedral;diagonal
+San Carlos de Bariloche | lakes, snowy peaks and alpine wooden houses | Seen, Schneeberge und alpine Holzhäuser | Bariloche | alpine;lake
+Ushuaia | the southernmost city, between sharp peaks and the Beagle Channel | die südlichste Stadt, zwischen schroffen Bergen und dem Beagle-Kanal | Ushuaia | southernmost;Beagle Channel
+El Calafate | the gateway to the Perito Moreno Glacier | das Tor zum Perito-Moreno-Gletscher | El Calafate | Perito Moreno Glacier
+Puerto Madryn | whales off the coast, next to the Valdés Peninsula | Wale vor der Küste, neben der Halbinsel Valdés | Puerto Madryn | whale;Vald
+Puerto Iguazú | the Iguazú Falls | die Iguazú-Wasserfälle | Puerto Iguazú | Iguazu
+Villa Carlos Paz | a giant cuckoo clock and a lake | eine riesige Kuckucksuhr und ein See | Villa Carlos Paz | cuckoo clock;lake
+Tandil | low rocky hills and a balancing stone | niedrige Felshügel und ein Wackelstein | Tandil | Piedra Movediza
+Luján | the neo-Gothic basilica with two tall towers | die neugotische Basilika mit zwei hohen Türmen | Luján, Buenos Aires | towers
+Chascomús | its large lagoon | seine große Lagune | Chascomús | lagoon
+Comodoro Rivadavia | oil pumps and wind turbines | Ölpumpen und Windräder | Comodoro Rivadavia | oil;wind
+## Brazil
+Rio de Janeiro | the Christ statue and Sugarloaf Mountain | die Christusstatue und der Zuckerhut | Rio de Janeiro | Christ the Redeemer;Sugarloaf
+São Paulo | a sea of high-rises | ein Meer aus Hochhäusern | São Paulo | skyscrapers
+Brasília | white modernist buildings by Oscar Niemeyer | weiße moderne Bauten von Oscar Niemeyer | Brasília | Niemeyer
+Salvador | colorful colonial houses and the Lacerda Elevator | bunte Kolonialhäuser und der Aufzug Elevador Lacerda | Salvador, Bahia | Lacerda;colonial
+Recife | bridges over many canals and a reef along the beach | Brücken über viele Kanäle und ein Riff am Strand | Recife | bridges;reef
+Olinda | colonial churches on a hill | Kolonialkirchen auf einem Hügel | Olinda | colonial;church
+Manaus | the pink opera house in the rainforest | das rosa Opernhaus im Regenwald | Amazon Theatre | opera house;rainforest
+Curitiba | tube-shaped bus stops | röhrenförmige Bushaltestellen | Rede Integrada de Transporte | tube
+Florianópolis | the Hercílio Luz suspension bridge | die Hängebrücke Hercílio Luz | Florianópolis | Hercílio Luz
+Natal | high sand dunes | hohe Sanddünen | Natal, Rio Grande do Norte | dunes
+Foz do Iguaçu | the Iguaçu Falls and the Itaipu Dam | die Iguaçu-Fälle und der Itaipu-Staudamm | Foz do Iguaçu | Itaipu;Falls
+Blumenau | half-timbered houses and an Oktoberfest | Fachwerkhäuser und ein Oktoberfest | Blumenau | Oktoberfest;German
+Ouro Preto | baroque churches on steep hills | Barockkirchen auf steilen Hügeln | Ouro Preto | Baroque
+Belo Horizonte | the Pampulha lake with buildings by Niemeyer | der Pampulha-See mit Bauten von Niemeyer | Belo Horizonte | Pampulha;Niemeyer
+Porto Seguro | the place where the Portuguese first landed | der Ort, an dem die Portugiesen zuerst landeten | Porto Seguro | Portuguese
+## Mexico
+Mexico City | the golden Angel of Independence | der goldene Engel der Unabhängigkeit | Mexico City | Angel of Independence
+Monterrey | the saddle-shaped mountain Cerro de la Silla | der sattelförmige Berg Cerro de la Silla | Monterrey | Cerro de la Silla
+Guadalajara | mariachi music and the cathedral with two yellow spires | Mariachi-Musik und die Kathedrale mit zwei gelben Türmen | Guadalajara Cathedral | yellow
+Puebla | tiled facades and the volcano Popocatépetl | gekachelte Fassaden und der Vulkan Popocatépetl | Puebla (city) | Popocat;tile
+Cancún | hotel towers on a narrow strip of beach | Hoteltürme auf einem schmalen Strandstreifen | Cancún | hotel
+Acapulco | a bay full of hotels and the cliff divers | eine Bucht voller Hotels und die Klippenspringer | Acapulco | La Quebrada;bay
+Guanajuato | colorful houses on hillsides and road tunnels | bunte Häuser am Hang und Straßentunnel | Guanajuato City | tunnels
+San Miguel de Allende | the pink Gothic-style parish church | die rosa Pfarrkirche im gotischen Stil | San Miguel de Allende | Parroquia;pink
+Cabo San Lucas | the rock arch at the southern tip of Baja California | der Felsbogen an der Südspitze von Baja California | Cabo San Lucas | arch
+Campeche | city walls and pastel houses | Stadtmauern und pastellfarbene Häuser | Campeche City | walls
+Oaxaca | green stone buildings and the ruins of Monte Albán | Bauten aus grünem Stein und die Ruinen von Monte Albán | Oaxaca City | Monte Alb;green
+Querétaro | a long stone aqueduct | ein langes steinernes Aquädukt | Santiago de Querétaro | aqueduct
+Mérida | Mayan ruins nearby and white houses | Maya-Ruinen in der Nähe und weiße Häuser | Mérida, Yucatán | Maya;white
+Tijuana | the busy border crossing to San Diego | der belebte Grenzübergang nach San Diego | Tijuana | San Diego;border
+Zacatecas | pink stone buildings and a cable car | Bauten aus rosa Stein und eine Seilbahn | Zacatecas City | pink;cable car
+Morelia | pink stone buildings and an aqueduct | Bauten aus rosa Stein und ein Aquädukt | Morelia | pink;aqueduct
+## South Africa
+Cape Town | the flat top of Table Mountain | der flache Tafelberg | Cape Town | Table Mountain
+Johannesburg | the Hillbrow and Ponte City towers | die Türme von Hillbrow und Ponte City | Johannesburg | Hillbrow Tower;Ponte
+Pretoria | purple jacaranda trees and the Union Buildings | violette Jacaranda-Bäume und die Union Buildings | Pretoria | jacaranda;Union Buildings
+Durban | the beachfront and the stadium with a high arch | die Strandpromenade und das Stadion mit hohem Bogen | Durban | Moses Mabhida
+Soweto | the two painted Orlando cooling towers | die zwei bemalten Orlando-Kühltürme | Orlando Power Station | cooling towers;Soweto
+Kimberley | the Big Hole of the diamond mine | das große Loch der Diamantenmine | Kimberley, Northern Cape | Big Hole
+Knysna | a lagoon between two sandstone cliffs | eine Lagune zwischen zwei Sandsteinklippen | Knysna | lagoon;Heads
+Stellenbosch | vineyards, oak streets and white Cape Dutch houses | Weinberge, Eichenalleen und weiße kapholländische Häuser | Stellenbosch | oak;Cape Dutch;wine
+Oudtshoorn | ostrich farms and the Cango Caves | Straußenfarmen und die Cango-Höhlen | Oudtshoorn | ostrich;Cango
+Hermanus | whales close to the shore | Wale dicht an der Küste | Hermanus | whale
+Paarl | large round granite rocks | große runde Granitfelsen | Paarl | granite
+Springbok | wildflowers in spring | Wildblumen im Frühling | Springbok, Northern Cape | flower
+## Vietnam
+Hà Nội | the Turtle Tower in Hoàn Kiếm Lake | der Schildkrötenturm im Hoàn-Kiếm-See | Hoàn Kiếm Lake | Turtle Tower
+Hồ Chí Minh City | Landmark 81, the tallest building in the country | der Landmark 81, das höchste Gebäude des Landes | Landmark 81 | tallest;Ho Chi Minh City
+Sài Gòn | Landmark 81, the tallest building in the country | der Landmark 81, das höchste Gebäude des Landes | Landmark 81 | tallest;Ho Chi Minh City
+Đà Nẵng | the Dragon Bridge and Mỹ Khê beach | die Drachenbrücke und der Strand Mỹ Khê | Da Nang | Dragon Bridge;beach
+Huế | the walled Imperial City | die ummauerte Kaiserstadt | Huế | Imperial City
+Hạ Long | thousands of limestone islands | Tausende Kalkinseln | Hạ Long Bay | limestone;islands
+Hội An | yellow old houses and lanterns | gelbe alte Häuser und Laternen | Hoi An | lantern
+Đà Lạt | pine forests and French villas in the cool highlands | Kiefernwälder und französische Villen im kühlen Hochland | Da Lat | pine;French
+Nha Trang | a long city beach | ein langer Stadtstrand | Nha Trang | beach
+Cần Thơ | floating markets and a large cable-stayed bridge | schwimmende Märkte und eine große Schrägseilbrücke | Cần Thơ | floating market;bridge
+Vũng Tàu | a large Christ statue on a hill by the sea | eine große Christusstatue auf einem Hügel am Meer | Vũng Tàu | Christ
+Sa Pa | rice terraces below the highest mountain, Fansipan | Reisterrassen unter dem höchsten Berg, dem Fansipan | Sa Pa | Fansipan;terrace
+Ninh Bình | limestone towers between rice fields | Kalkfelsen zwischen Reisfeldern | Ninh Bình province | limestone
+Tây Ninh | the colorful Cao Đài temple | der bunte Cao-Đài-Tempel | Tây Ninh | Cao
+Phan Thiết | red and white sand dunes at Mũi Né | rote und weiße Sanddünen bei Mũi Né | Mũi Né | dunes
+## USA
+New York | the Empire State Building and the Statue of Liberty | das Empire State Building und die Freiheitsstatue | New York City | Empire State Building;Statue of Liberty
+Los Angeles | the Hollywood Sign and rows of palms | der Hollywood-Schriftzug und Palmenreihen | Los Angeles | Hollywood Sign;palm
+Chicago | the black Willis Tower by Lake Michigan | der schwarze Willis Tower am Michigansee | Willis Tower | black;Chicago
+San Francisco | the red Golden Gate Bridge and steep streets | die rote Golden Gate Bridge und steile Straßen | San Francisco | Golden Gate Bridge;steep
+Seattle | the Space Needle, with Mount Rainier behind it | die Space Needle, dahinter der Mount Rainier | Seattle | Space Needle;Mount Rainier
+St. Louis | the Gateway Arch | der Gateway Arch | St. Louis | Gateway Arch
+Las Vegas | casino hotels in the desert | Casinohotels in der Wüste | Las Vegas | casino;desert
+Washington | the white Washington Monument and the Capitol dome | das weiße Washington Monument und die Kuppel des Kapitols | Washington, D.C. | Washington Monument;Capitol
+Philadelphia | the Liberty Bell and City Hall with its tall tower | die Freiheitsglocke und das Rathaus mit hohem Turm | Philadelphia | Liberty Bell;City Hall
+Boston | red brick houses and the Freedom Trail | rote Backsteinhäuser und der Freedom Trail | Boston | brick;Freedom Trail
+Denver | the wall of the Rocky Mountains in the west | die Wand der Rocky Mountains im Westen | Denver | Rocky Mountains
+San Antonio | the Alamo and the River Walk | das Alamo und der River Walk | San Antonio | Alamo;River Walk
+Dallas | Reunion Tower, a glowing ball on a stalk | der Reunion Tower, eine leuchtende Kugel auf einem Stiel | Reunion Tower | Dallas;ball
+Houston | the space center | das Raumfahrtzentrum | Houston | Space Center
+Miami | art deco hotels by the beach and high-rises | Art-déco-Hotels am Strand und Hochhäuser | Miami | Art Deco;beach
+New Orleans | iron balconies in the French Quarter | Eisenbalkone im French Quarter | French Quarter | balconies;iron
+Nashville | country music and the "Batman Building" | Country-Musik und das „Batman-Gebäude“ | Nashville, Tennessee | country music;Batman
+Memphis | a steel pyramid at the Mississippi | eine Stahlpyramide am Mississippi | Memphis Pyramid | Mississippi;Memphis
+Phoenix | cacti and Camelback Mountain | Kakteen und der Camelback Mountain | Phoenix, Arizona | Camelback Mountain;cact
+Tucson | saguaro cacti on both sides of the city | Saguaro-Kakteen auf beiden Seiten der Stadt | Saguaro National Park | Tucson;saguaro
+Salt Lake City | the Mormon temple below the Wasatch mountains | der Mormonentempel unter den Wasatch-Bergen | Salt Lake City | Temple;Wasatch
+Honolulu | the crater Diamond Head behind Waikiki beach | der Krater Diamond Head hinter dem Strand von Waikiki | Honolulu | Diamond Head;Waikiki
+Pittsburgh | yellow bridges over three rivers | gelbe Brücken über drei Flüsse | Pittsburgh | bridges;three rivers
+Detroit | car factories and the round Renaissance Center towers | Autofabriken und die runden Türme des Renaissance Center | Renaissance Center | Detroit;cylindrical
+Buffalo | Niagara Falls nearby | die Niagarafälle in der Nähe | Buffalo, New York | Niagara Falls
+Rapid City | Mount Rushmore nearby | der Mount Rushmore in der Nähe | Rapid City, South Dakota | Mount Rushmore
+Portland | snowy Mount Hood on the horizon | der schneebedeckte Mount Hood am Horizont | Portland, Oregon | Mount Hood
+Albuquerque | the Sandia Mountains and hot air balloons | die Sandia-Berge und Heißluftballons | Albuquerque, New Mexico | Sandia;balloon
+Anchorage | the Chugach Mountains and moose in town | die Chugach-Berge und Elche in der Stadt | Anchorage, Alaska | Chugach;moose
+Orlando | Walt Disney World and other theme parks | Walt Disney World und andere Freizeitparks | Orlando, Florida | Walt Disney World
+Colorado Springs | Pikes Peak and red rocks | der Pikes Peak und rote Felsen | Colorado Springs, Colorado | Pikes Peak;Garden of the Gods
+Duluth | the Aerial Lift Bridge at Lake Superior | die Hubbrücke am Oberen See | Duluth, Minnesota | Aerial Lift Bridge
+Cincinnati | the blue suspension bridge over the Ohio | die blaue Hängebrücke über den Ohio | John A. Roebling Suspension Bridge | Cincinnati;blue
+## Canada
+Toronto | the CN Tower | der CN Tower | Toronto | CN Tower
+Montreal | the wooded hill Mount Royal with a cross | der bewaldete Hügel Mont Royal mit einem Kreuz | Montreal | Mount Royal;cross
+Vancouver | glass towers between the sea and mountains | Glastürme zwischen Meer und Bergen | Vancouver | mountains;skyline
+Calgary | the Calgary Tower and a big rodeo | der Calgary Tower und ein großes Rodeo | Calgary | Calgary Tower;Stampede
+Ottawa | Parliament Hill with the Peace Tower | der Parliament Hill mit dem Peace Tower | Parliament Hill | Peace Tower;Ottawa
+Quebec | the castle hotel Château Frontenac and city walls | das Schlosshotel Château Frontenac und Stadtmauern | Quebec City | Château Frontenac;walls
+Edmonton | a huge mall and a deep green river valley | ein riesiges Einkaufszentrum und ein tiefes grünes Flusstal | Edmonton | West Edmonton Mall;river valley
+Niagara Falls | the waterfalls | die Wasserfälle | Niagara Falls, Ontario | Horseshoe Falls
+St. John's | rows of colorful wooden houses | Reihen bunter Holzhäuser | St. John's, Newfoundland and Labrador | coloured
+Halifax | the star-shaped citadel on the hill and the old clock | die sternförmige Zitadelle auf dem Hügel und die alte Uhr | Citadel Hill (Fort George) | Town Clock;star
+Victoria | the Parliament Buildings with green domes at the harbor | das Parlament mit grünen Kuppeln am Hafen | British Columbia Parliament Buildings | dome;Victoria
+Churchill | polar bears | Eisbären | Churchill, Manitoba | polar bear
+Greater Sudbury | the giant nickel coin | die riesige Nickelmünze | Greater Sudbury | Big Nickel
+Banff | turquoise lakes in the Rocky Mountains | türkise Seen in den Rocky Mountains | Banff, Alberta | Rocky Mountains
+## Germany
+Berlin | the TV tower and the Brandenburg Gate | der Fernsehturm und das Brandenburger Tor | Berlin | Fernsehturm;Brandenburg Gate
+Hamburg | harbor cranes and the Elbphilharmonie | Hafenkräne und die Elbphilharmonie | Hamburg | Elbphilharmonie;port
+München | the two onion-domed towers of the Frauenkirche | die zwei Zwiebeltürme der Frauenkirche | Munich Frauenkirche | domes;towers
+Köln | the cathedral with two dark spires | der Dom mit zwei dunklen Türmen | Cologne Cathedral | spires
+Frankfurt | the only big skyscraper skyline in Germany | die einzige große Hochhaus-Skyline Deutschlands | Frankfurt | skyscrapers;skyline
+Dresden | the stone dome of the Frauenkirche | die Steinkuppel der Frauenkirche | Dresden | Frauenkirche
+Ulm | the tall minster tower, 161.5 m | der hohe Münsterturm, 161,5 m | Ulm Minster | 161
+Stuttgart | the first TV tower made of concrete and car makers | der erste Fernsehturm aus Beton und Autobauer | Fernsehturm Stuttgart | concrete;first
+Düsseldorf | the Rhine Tower and the crooked Gehry buildings | der Rheinturm und die schiefen Gehry-Bauten | Düsseldorf | Rheinturm;Gehry
+Leipzig | the massive Monument to the Battle of the Nations | das wuchtige Völkerschlachtdenkmal | Leipzig | Battle of the Nations
+Wuppertal | the suspended railway | die Schwebebahn | Wuppertal | Schwebebahn
+Bremen | the town hall, Roland and the Town Musicians | das Rathaus, der Roland und die Stadtmusikanten | Bremen | Roland;Town Musicians
+Heidelberg | the ruined red castle above the Neckar | die rote Schlossruine über dem Neckar | Heidelberg Castle | ruin;Neckar
+Nürnberg | the castle above the old town and its walls | die Burg über der Altstadt und die Stadtmauer | Nuremberg | castle;walls
+Lübeck | the Holstentor gate and brick church spires | das Holstentor und Kirchtürme aus Backstein | Lübeck | Holstentor;brick
+Rostock | the port and cruise ships at Warnemünde | der Hafen und Kreuzfahrtschiffe in Warnemünde | Rostock | Warnem;port
+Wolfsburg | the Volkswagen plant with four chimneys | das Volkswagenwerk mit vier Schornsteinen | Wolfsburg Volkswagen Plant | Wolfsburg
+Potsdam | Sanssouci palace | Schloss Sanssouci | Potsdam | Sanssouci
+Erfurt | the cathedral and St. Severus side by side on a hill | Dom und Severikirche nebeneinander auf einem Hügel | Erfurt | Severi;Cathedral
+Trier | the Roman gate Porta Nigra | das römische Tor Porta Nigra | Trier | Porta Nigra
+Freiburg | the minster and the Black Forest behind it | das Münster und dahinter der Schwarzwald | Freiburg im Breisgau | Minster;Black Forest
+Kassel | the Hercules monument above the city | der Herkules über der Stadt | Hercules monument (Kassel) | Hercules
+Schwerin | the castle on an island in the lake | das Schloss auf einer Insel im See | Schwerin Palace | island;lake
+Stralsund | brick churches and the bridge to Rügen | Backsteinkirchen und die Brücke nach Rügen | Stralsund | brick;Rügen
+Aachen | the domed cathedral of Charlemagne | der Kuppeldom Karls des Großen | Aachen Cathedral | Charlemagne;dome
+## Austria
+Wien | the Giant Ferris Wheel and St. Stephen's Cathedral | das Riesenrad und der Stephansdom | Vienna | Riesenrad;St. Stephen
+Salzburg | the white fortress above the old town | die weiße Festung über der Altstadt | Hohensalzburg Fortress | Salzburg;Festungsberg
+Graz | the clock tower on the Schlossberg | der Uhrturm auf dem Schlossberg | Graz | Schlossberg;clock tower
+Innsbruck | the ski jump and the steep Nordkette mountains | die Sprungschanze und die steile Nordkette | Innsbruck | Bergisel;Nordkette
+Linz | steelworks on the Danube | Stahlwerke an der Donau | Linz | steel;Danube
+Bregenz | the floating stage on Lake Constance | die Seebühne auf dem Bodensee | Bregenz | floating;Lake Constance
+Klagenfurt | the Lindworm dragon fountain, by Lake Wörth | der Lindwurmbrunnen, am Wörthersee | Klagenfurt | Lindw;Wörthersee
+Hallstatt | houses squeezed between a lake and a steep mountain | Häuser zwischen See und steilem Berg | Hallstatt | lake;mountain
+## Switzerland
+Zürich | the twin towers of the Grossmünster and Lake Zurich | die Doppeltürme des Grossmünsters und der Zürichsee | Grossmünster | twin towers;Zürich
+Genève | the Jet d'Eau, a very tall water jet in the lake | der Jet d'Eau, eine sehr hohe Fontäne im See | Jet d'Eau | Geneva
+Bern | the old town in a loop of the Aare, with arcades | die Altstadt in einer Aareschleife, mit Lauben | Old City (Bern) | Aare;arcades
+Luzern | the covered wooden Chapel Bridge with a water tower | die überdachte Kapellbrücke aus Holz mit Wasserturm | Kapellbrücke | covered;tower
+Basel | the two white Roche Towers | die zwei weißen Roche-Türme | Roche Tower | Basel;tallest
+Lausanne | the cathedral on steep slopes above Lake Geneva | die Kathedrale auf steilen Hängen über dem Genfersee | Lausanne | cathedral;Lake Geneva
+Zermatt | the pyramid of the Matterhorn | die Pyramide des Matterhorns | Zermatt | Matterhorn
+Montreux | palms at Lake Geneva and Chillon Castle | Palmen am Genfersee und Schloss Chillon | Montreux | Chillon
+Lugano | palms by a lake between steep mountains | Palmen an einem See zwischen steilen Bergen | Lugano | lake;mountains
+Bellinzona | three castles above the town | drei Burgen über der Stadt | Bellinzona | three castles
+Sion | two castle hills in the Rhône valley | zwei Burghügel im Rhonetal | Sion, Switzerland | Valère;Tourbillon
+## Indonesia
+Jakarta | the National Monument with a golden flame | das Nationaldenkmal mit goldener Flamme | National Monument (Indonesia) | flame;gold
+Surabaya | the shark and crocodile statue and a long bridge to Madura | die Statue von Hai und Krokodil und eine lange Brücke nach Madura | Surabaya | crocodile;Madura
+Yogyakarta | the volcano Merapi and the temple Borobudur nearby | der Vulkan Merapi und der Tempel Borobudur in der Nähe | Yogyakarta | Merapi;Borobudur
+Bandung | tea hills and volcanoes around a cool city | Teehügel und Vulkane um eine kühle Stadt | Bandung | tea;volcan
+Palembang | the red Ampera Bridge over the Musi | die rote Ampera-Brücke über den Musi | Ampera Bridge | Musi;Palembang
+Banda Aceh | the white grand mosque with black domes | die weiße Große Moschee mit schwarzen Kuppeln | Baiturrahman Grand Mosque | black;dome
+Pontianak | the monument on the equator | das Denkmal am Äquator | Pontianak | Equator
+Bukittinggi | a clock tower with a Minangkabau roof | ein Uhrturm mit Minangkabau-Dach | Bukittinggi | Jam Gadang
+Medan | the grand mosque and Lake Toba to the south | die Große Moschee und der Tobasee im Süden | Medan | Great Mosque;Toba
+Denpasar | Balinese temple gates | balinesische Tempeltore | Denpasar | temple
+Manado | the volcano island Manado Tua off the coast | die Vulkaninsel Manado Tua vor der Küste | Manado | Manado Tua
+Ternate | a volcano that fills the whole island | ein Vulkan, der die ganze Insel ausfüllt | Ternate | volcan;island
+Batam | the Barelang bridges and ferries to Singapore | die Barelang-Brücken und Fähren nach Singapur | Batam | Barelang;Singapore
+Banjarmasin | floating markets and houses on stilts | schwimmende Märkte und Häuser auf Stelzen | Banjarmasin | floating market
+Makassar | wooden sailing ships in the old harbor | hölzerne Segelschiffe im alten Hafen | Makassar | Paotere
+Semarang | the colonial building Lawang Sewu with its many doors | das Kolonialgebäude Lawang Sewu mit seinen vielen Türen | Semarang | Lawang Sewu
+Samarinda | a huge mosque on the Mahakam river | eine riesige Moschee am Fluss Mahakam | Samarinda | Mahakam;Mosque
+## Philippines
+Manila | the walled old town Intramuros and the bay | die ummauerte Altstadt Intramuros und die Bucht | Manila | Intramuros;Manila Bay
+Cebu City | Magellan's Cross and the oldest Spanish fort | das Magellan-Kreuz und das älteste spanische Fort | Cebu City | Magellan's Cross;Fort San Pedro
+Davao City | Mount Apo, the highest mountain, on the horizon | der Mount Apo, der höchste Berg, am Horizont | Davao City | Mount Apo
+Legazpi | the perfect cone of the volcano Mayon | der perfekte Kegel des Vulkans Mayon | Legazpi, Albay | Mayon
+Baguio | cool air and pine trees in the mountains | kühle Luft und Kiefern in den Bergen | Baguio | pine
+Vigan | Spanish stone houses and cobbled streets | spanische Steinhäuser und Kopfsteinpflaster | Vigan | Spanish;cobble
+Zamboanga City | colorful vinta sails and a Spanish creole | bunte Vinta-Segel und eine spanische Kreolsprache | Zamboanga City | vinta;Chavacano
+Puerto Princesa | an underground river | ein unterirdischer Fluss | Puerto Princesa | Underground River
+Tagbilaran | the Chocolate Hills on the same island | die Schokoladenhügel auf derselben Insel | Bohol | Chocolate Hills;Tagbilaran
+Tagaytay | the view down to the Taal volcano in its lake | der Blick auf den Vulkan Taal in seinem See | Tagaytay | Taal
+Tacloban | the long curved San Juanico Bridge | die lange geschwungene San-Juanico-Brücke | Tacloban | San Juanico Bridge
+## India
+Mumbai | the Gateway of India and the cable-stayed Sea Link | das Gateway of India und die Schrägseilbrücke Sea Link | Mumbai | Gateway of India;Sea Link
+Delhi | the Red Fort, India Gate and Qutb Minar | das Rote Fort, das India Gate und der Qutb Minar | Delhi | Red Fort;Qutb
+New Delhi | the India Gate and wide avenues | das India Gate und breite Alleen | New Delhi | India Gate
+Kolkata | the steel Howrah Bridge and yellow taxis | die stählerne Howrah-Brücke und gelbe Taxis | Kolkata | Howrah Bridge;yellow
+Chennai | Marina Beach and a colorful temple tower | der Strand Marina Beach und ein bunter Tempelturm | Chennai | Marina Beach;Kapaleeshwarar
+Bengaluru | IT companies and gardens | IT-Firmen und Gärten | Bengaluru | garden;information technology
+Hyderabad | the Charminar with four minarets | das Charminar mit vier Minaretten | Charminar | minaret;Hyderabad
+Jaipur | pink houses and the palace Hawa Mahal | rosa Häuser und der Palast Hawa Mahal | Jaipur | pink;Hawa Mahal
+Amritsar | the Golden Temple | der Goldene Tempel | Amritsar | Golden Temple
+Panaji | white Portuguese churches | weiße portugiesische Kirchen | Panaji | Portuguese;church
+Shimla | houses on steep hills and a toy train | Häuser an steilen Hängen und eine Schmalspurbahn | Shimla | railway;hills
+Leh | a palace above the town in a high desert | ein Palast über der Stadt in einer Hochwüste | Leh | Palace;desert
+## Japan
+Sapporo | the TV tower and lots of snow | der Fernsehturm und viel Schnee | Sapporo | TV Tower;snow
+Tokyo | the orange Tokyo Tower and the very tall Skytree | der orange Tokyo Tower und der sehr hohe Skytree | Tokyo Tower | orange;Skytree
+Osaka | the castle and neon signs at Dōtonbori | die Burg und Neonschilder in Dōtonbori | Osaka | Osaka Castle;Dōtonbori
+Hiroshima | the ruin of the A-bomb Dome | die Ruine der Atombombenkuppel | Hiroshima | Dome
+Nagoya | the castle with golden dolphins on the roof | die Burg mit goldenen Fischen auf dem Dach | Nagoya Castle | golden
+Naha | the red Shuri Castle | die rote Burg Shuri | Shuri Castle | Naha;red
+Sendai | zelkova-lined streets and Matsushima bay nearby | Zelkoven-Alleen und die Bucht Matsushima in der Nähe | Sendai | zelkova;Matsushima
+Fukuoka | the glass Fukuoka Tower by the sea | der gläserne Fukuoka Tower am Meer | Fukuoka Tower | mirror
+Takamatsu | the garden Ritsurin and the port to the Inland Sea | der Garten Ritsurin und der Hafen zur Inlandsee | Takamatsu, Kagawa | Ritsurin
+## World
+Paris | the Eiffel Tower | der Eiffelturm | Paris | Eiffel Tower
+London | Big Ben and red double-decker buses | Big Ben und rote Doppeldeckerbusse | London | Big Ben;red
+Rome | the Colosseum and the dome of St. Peter's | das Kolosseum und die Kuppel des Petersdoms | Rome | Colosseum;St. Peter's
+Athens | the Acropolis on its rock | die Akropolis auf ihrem Felsen | Athens | Acropolis
+Berlin | the TV tower and the Brandenburg Gate | der Fernsehturm und das Brandenburger Tor | Berlin | Fernsehturm;Brandenburg Gate
+Vienna | the Giant Ferris Wheel and St. Stephen's Cathedral | das Riesenrad und der Stephansdom | Vienna | Riesenrad;St. Stephen
+Bern | the old town in a loop of the Aare, with arcades | die Altstadt in einer Aareschleife, mit Lauben | Old City (Bern) | Aare;arcades
+Lisbon | yellow trams on steep hills and a red suspension bridge | gelbe Straßenbahnen an steilen Hügeln und eine rote Hängebrücke | Lisbon | hills;25 de Abril
+Brussels | the Atomium | das Atomium | Brussels | Atomium
+Amsterdam | canals and narrow gabled houses | Grachten und schmale Giebelhäuser | Amsterdam | canal;gable
+Copenhagen | the Little Mermaid and colorful houses at Nyhavn | die Kleine Meerjungfrau und bunte Häuser in Nyhavn | Copenhagen | Little Mermaid;Nyhavn
+Stockholm | an old town on islands | eine Altstadt auf Inseln | Stockholm | islands;Gamla stan
+Oslo | the white opera house and the ski jump | das weiße Opernhaus und die Sprungschanze | Oslo | Opera;Holmenkollen
+Helsinki | the white cathedral with green domes | der weiße Dom mit grünen Kuppeln | Helsinki Cathedral | green;dome
+Reykjavík | the church Hallgrímskirkja and colorful metal roofs | die Hallgrímskirkja und bunte Metalldächer | Hallgrímskirkja | Reykjav
+Prague | the castle and the Charles Bridge | die Burg und die Karlsbrücke | Prague | Prague Castle;Charles Bridge
+Budapest | the Parliament on the Danube and the Chain Bridge | das Parlament an der Donau und die Kettenbrücke | Budapest | Parliament;Chain Bridge
+Warsaw | the Palace of Culture, a tower in Stalinist style | der Kulturpalast, ein Turm im stalinistischen Stil | Palace of Culture and Science | Warsaw;Stalin
+Moscow | St. Basil's with its colorful onion domes | die Basilius-Kathedrale mit bunten Zwiebeltürmen | Saint Basil's Cathedral | Moscow;domes
+Kyiv | golden domes and the giant Motherland statue | goldene Kuppeln und die riesige Mutter-Heimat-Statue | Kyiv | Pechersk Lavra;Mother
+Sofia | the Alexander Nevsky Cathedral with a gold dome | die Alexander-Newski-Kathedrale mit goldener Kuppel | Alexander Nevsky Cathedral, Sofia | gold;dome
+Bucharest | the gigantic Palace of the Parliament | der gigantische Parlamentspalast | Bucharest | Palace of the Parliament
+Belgrade | the huge white Church of Saint Sava | der riesige weiße Dom des Heiligen Sava | Church of Saint Sava | Belgrade;white
+Tallinn | medieval walls with red-roofed towers | mittelalterliche Mauern mit rot gedeckten Türmen | Tallinn | Old Town;wall
+Ankara | Atatürk's mausoleum on a hill | das Atatürk-Mausoleum auf einem Hügel | Ankara | Anıtkabir
+Cairo | the pyramids at the edge of the city | die Pyramiden am Stadtrand | Cairo | Giza
+Nairobi | a wildlife park next to the skyline | ein Wildpark neben der Skyline | Nairobi | Nairobi National Park
+Dakar | the giant African Renaissance Monument | das riesige Denkmal der afrikanischen Renaissance | African Renaissance Monument | Dakar
+Pretoria | purple jacaranda trees and the Union Buildings | violette Jacaranda-Bäume und die Union Buildings | Pretoria | jacaranda;Union Buildings
+Rabat | the Hassan Tower | der Hassan-Turm | Hassan Tower | Rabat
+Tunis | the old medina, next to the ruins of Carthage | die alte Medina, neben den Ruinen von Karthago | Tunis | medina;Carthage
+Jerusalem | the golden Dome of the Rock | der goldene Felsendom | Jerusalem | Dome of the Rock
+Amman | light stone houses on many hills and a Roman theater | helle Steinhäuser auf vielen Hügeln und ein römisches Theater | Amman | hills;Roman Theat
+Abu Dhabi | the white Sheikh Zayed Grand Mosque | die weiße Scheich-Zayid-Moschee | Sheikh Zayed Grand Mosque | Abu Dhabi;white
+Doha | a skyline at the bay | eine Skyline an der Bucht | Doha | Corniche;skyscraper
+Tehran | the Azadi Tower and the snowy Alborz mountains | der Azadi-Turm und das verschneite Elburs-Gebirge | Tehran | Azadi Tower;Alborz
+Astana | futuristic buildings such as the Baiterek tower | futuristische Bauten wie der Baiterek-Turm | Astana | Bayterek
+Bishkek | snowy mountains south of a green grid city | Schneeberge südlich einer grünen Schachbrettstadt | Bishkek | grid;mountain
+Ulaanbaatar | round felt tents (ger) around the city | runde Filzzelte (Ger) um die Stadt | Ulaanbaatar | ger
+New Delhi | the India Gate and wide avenues | das India Gate und breite Alleen | New Delhi | India Gate
+Kathmandu | temples and stupas below the Himalayas | Tempel und Stupas unter dem Himalaya | Kathmandu | stupa;Himalaya
+Bangkok | gold temple spires and long-tail boats | goldene Tempelspitzen und Langboote | Bangkok | temple;boat
+Vientiane | the golden stupa Pha That Luang | der goldene Stupa Pha That Luang | Vientiane | Pha That Luang
+Phnom Penh | the Royal Palace where two great rivers meet | der Königspalast, wo zwei große Flüsse zusammenfließen | Phnom Penh | Royal Palace;Mekong
+Hanoi | the Turtle Tower in Hoàn Kiếm Lake | der Schildkrötenturm im Hoàn-Kiếm-See | Hoàn Kiếm Lake | Turtle Tower
+Kuala Lumpur | the Petronas Twin Towers | die Petronas Towers | Kuala Lumpur | Petronas
+Singapore | the Marina Bay Sands hotel with a ship on three towers | das Hotel Marina Bay Sands mit einem Schiff auf drei Türmen | Marina Bay Sands | three;Singapore
+Jakarta | the National Monument with a golden flame | das Nationaldenkmal mit goldener Flamme | National Monument (Indonesia) | flame;gold
+Manila | the walled old town Intramuros and the bay | die ummauerte Altstadt Intramuros und die Bucht | Manila | Intramuros;Manila Bay
+Taipei | the skyscraper Taipei 101, shaped like bamboo | der Wolkenkratzer Taipei 101, geformt wie Bambus | Taipei 101 | bamboo
+Seoul | the N Seoul Tower on a hill | der N Seoul Tower auf einem Hügel | Seoul | N Seoul Tower
+Tokyo | the orange Tokyo Tower and the very tall Skytree | der orange Tokyo Tower und der sehr hohe Skytree | Tokyo Tower | orange;Skytree
+Beijing | the Forbidden City | die Verbotene Stadt | Beijing | Forbidden City
+Canberra | Parliament House with a giant flagpole | das Parlament mit einem riesigen Fahnenmast | Parliament House, Canberra | flag
+Wellington | the red cable car and a windy harbor | die rote Standseilbahn und ein windiger Hafen | Wellington | cable car;wind
+Washington, D.C. | the white Washington Monument and the Capitol dome | das weiße Washington Monument und die Kuppel des Kapitols | Washington, D.C. | Washington Monument;Capitol
+Ottawa | Parliament Hill with the Peace Tower | der Parliament Hill mit dem Peace Tower | Parliament Hill | Peace Tower;Ottawa
+Mexico City | the golden Angel of Independence | der goldene Engel der Unabhängigkeit | Mexico City | Angel of Independence
+Havana | old American cars and the sea wall Malecón | alte amerikanische Autos und die Ufermauer Malecón | Havana | Malec;cars
+Bogotá | the church on Monserrate, a mountain above the city | die Kirche auf dem Monserrate, einem Berg über der Stadt | Bogotá | Monserrate
+Quito | the winged Virgin statue on El Panecillo hill | die geflügelte Marienstatue auf dem Hügel El Panecillo | Quito | Panecillo
+Lima | cliffs above the Pacific | Steilküste über dem Pazifik | Lima | cliffs
+Santiago | the Gran Torre in front of the Andes | die Gran Torre vor den Anden | Santiago | Gran Torre;Andes
+Buenos Aires | the white Obelisk on the very wide Avenida 9 de Julio | der weiße Obelisk auf der sehr breiten Avenida 9 de Julio | Obelisco de Buenos Aires | 9 de Julio
+Montevideo | the long waterfront Rambla | die lange Uferpromenade Rambla | Montevideo | Rambla
+La Paz | cable cars above the city and the snowy Illimani | Seilbahnen über der Stadt und der verschneite Illimani | La Paz | Illimani;cable car
+Brasília | white modernist buildings by Oscar Niemeyer | weiße moderne Bauten von Oscar Niemeyer | Brasília | Niemeyer
+Panama City | a skyline at the entrance of the canal | eine Skyline an der Einfahrt des Kanals | Panama City | skyscrapers;Canal
+Thimphu | traffic police instead of traffic lights | Verkehrspolizisten statt Ampeln | Thimphu | traffic lights
+Colombo | the Lotus Tower, shaped like a flower | der Lotus Tower, geformt wie eine Blüte | Lotus Tower | Colombo;lotus
+Dublin | the Spire and bridges over the Liffey | der Spire und Brücken über die Liffey | Dublin | Spire;Liffey
+Valletta | honey-colored bastions around the harbor | honigfarbene Bastionen rund um den Hafen | Valletta | bastion;harbour
+Luxembourg | a gorge with high bridges and fortress walls | eine Schlucht mit hohen Brücken und Festungsmauern | Luxembourg City | gorge;bridge
+Monaco | high-rises squeezed between the sea and the mountain | Hochhäuser zwischen Meer und Berg | Monaco | high-rise
+San Marino | three towers on the peaks of Monte Titano | drei Türme auf den Gipfeln des Monte Titano | Three Towers of San Marino | Monte Titano

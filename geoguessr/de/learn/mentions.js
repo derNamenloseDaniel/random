@@ -7,7 +7,8 @@
   const has = f => !!D.layers[kindOf(f)]?.items[keyOf(f)], safe = n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), NO = new Set((P.no || []).map(esc));
   const list = [...new Set([...Object.keys(P.all), ...Object.values(P.at).flatMap(Object.keys), ...(P.no || [])])].sort((a, b) => b.length - a.length).map(safe).join("|") || "(?!)";
   const PLAIN = "(?! (?:Ziffern?|auf einmal|Bundesstaaten|Bundesländer|Provinzen|Vorwahlen|Länder|Gebiete|zusammen|Teile|weitere|Minuten)\\b)(?!%|[.,]?\\d| \\d|–)";
-  const RX = new RegExp(`<a\\b[\\s\\S]*?</a>|<figure class="shot"[\\s\\S]*?</figure>|<svg[\\s\\S]*?</svg>|<[^>]*>|&[a-z]+;|(?<![\\p{L}\\p{N}-])(I-|US |N|R)(\\d{1,3})(?: bis \\1?(\\d{1,3}))?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}.,+%–-]|\\d |Route )(\\d{1,4})(x?)(?: bis (\\d{1,4}))?${PLAIN}(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])(${list})(?: \\(0\\d+\\))?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])([NR])<mark>(\\d)</mark>(\\d\\d?)(?!\\d)`, "gu"); // the last one: R565 with the first digit marked
+  const rx = s => { try { return new RegExp(s, "gu"); } catch { return /(?!)/g; } }; // Safari before 16.4 cannot read it: plain text there
+  const RX = rx(`<a\\b[\\s\\S]*?</a>|<figure class="shot"[\\s\\S]*?</figure>|<svg[\\s\\S]*?</svg>|<[^>]*>|&[a-z]+;|(?<![\\p{L}\\p{N}-])(I-|US |N|R)(\\d{1,3})(?: bis \\1?(\\d{1,3}))?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}.,+%–-]|\\d |Route )(\\d{1,4})(x?)(?: bis (\\d{1,4}))?${PLAIN}(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])(${list})(?: \\(0\\d+\\))?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])([NR])<mark>(\\d)</mark>(\\d\\d?)(?!\\d)`); // the last one: R565 with the first digit marked
 
   /* ---- text -> marked text ---- */
   const tag = (kind, ref, html, style = "") => `<span class="ref ref-${kind}" data-ref="${esc(ref)}"${style}>${html}</span>`;

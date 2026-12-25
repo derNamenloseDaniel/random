@@ -1,0 +1,823 @@
+window.LEARN_CITIES = `Soweto|550|224.5|1700000|011||the two painted Orlando cooling towers~die zwei bemalten Orlando-Kühltürme
+Soshanguve|561.6|182.1|870000|012
+Evaton|549.6|238.8|720000|016
+Benoni|572.2|220.3|600000|011
+Thembisa|567.7|210|510000|011
+Krugersdorp|546|214.8|380000|011
+Randburg|556.9|215.3|340000|011
+Botshabelo|495.6|387.3|310000|051
+Kariega|432|640.1|290000|041
+Paarl|123.6|638.8|240000|021||large round granite rocks~große runde Granitfelsen
+Centurion|565.7|202.7|240000|012
+Somerset West|116.2|659.1|220000|021
+Mdantsane|546.1|592.9|210000|043
+Middelburg|627.1|198.2|200000|013
+Carletonville|527.9|229.5|180000|018
+Westonaria|539.9|227.3|160000|011
+Etwatwa|578.6|216.9|150000|011
+Pinetown|695.4|417.8|140000|031
+Nigel|579.7|233.3|140000|011
+Motherwell|440.9|642.3|140000|041
+Mpumalanga|683.4|417.4|140000|031
+Sasolburg|548|253.8|140000|016
+Randfontein|542.5|220.1|130000|011
+Virginia|502.4|323.6|120000|057
+Brits|546.3|190.8|120000|012
+Somaroboro|596.8|175.4|110000|013
+Hammanskraal|570.6|178.7|110000|012
+Orkney|493.1|262.8|110000|018
+Tokoza|563|229.5|110000|011
+Kutloanong|496.8|308.9|95000|057
+Delmas|589.6|218.1|92000|013
+Ga-Rankuwa|556.5|189.8|91000|012
+Bela Bela|570.4|150.9|90000|014
+Louis Trichardt|648.2|54.2|87000|015
+Heidelberg|574|237.2|86000|016
+Dundee|664|327.1|84000|034
+Piet Retief|691.8|264.2|84000|017
+Atlantis|100|629.2|83000|021
+Bethal|627.1|234.7|73000|017
+Thaba Nchu|501.1|384.1|73000|051
+Bothaville|490.4|284.8|72000|056
+Schweizer-Reneke|428.6|274|70000|053
+Saldanha|74.1|597.3|68000|022
+Barberton|703.4|198.9|68000|013
+Tongaat|706.3|404.2|65000|032
+Fochville|532.5|236.4|62000|018
+Fort Beaufort|491.2|583.8|58000|046
+Ekangala|591.8|192.5|58000|013
+Kraaifontein|111.2|645.4|58000|021
+Viljoenskroon|506.3|275.1|55000|056
+Mondlo|687.2|317.1|54000|034
+Nkowakowa|666.6|98.4|51000|015
+Letlhabile|549.1|182.6|50000|012
+Lydenburg|674.1|162.1|50000|013
+Mankweng|638.7|98.2|49000|015
+Ficksburg|550.8|365.6|49000|051
+Wolmaransstad|460|274.5|49000|018
+Edenvale|564.1|217.8|49000|011
+eSikhaleni|744|365.5|49000|035
+Matsulu|717.9|184.8|47000|013
+Balfour|585.1|245.8|46000|017
+Siyabuswa|606.9|163|44000|013
+Volksrust|647.1|283.6|43000|017
+Mkhuhlu|712.2|156.4|43000|013
+Wesselsbron|478.4|310.1|43000|057
+Lebowakgomo|628.8|120.8|42000|015
+Ceres|139.7|617.8|42000|023
+Bronkhorstspruit|592.4|200.1|41000|013
+Senekal|538.6|335.4|40000|058
+Leslie|600.9|229.9|40000|017
+Plettenberg Bay|334.6|657.3|38000|044
+Mandeni|720.7|380.7|38000|032
+Grabouw|125.5|663|37000|021
+Lukwatini|692.3|213.2|37000|017
+Giyani|687.3|67.7|37000|015
+Muizenberg|99.8|659.9|37000|021
+Stutterheim|529.2|572.2|36000|043
+Dwarsloop|705.7|146.2|35000|013
+Humansdorp|401.7|655.9|35000|042
+Theunissen|494.5|340.4|35000|057
+Thabazimbi|528.6|135.5|35000|014
+Margate|670.6|475.8|34000|039
+Cullinan|581.9|192.7|34000|012
+Whittlesea|500.4|549.7|34000|040
+Acornhoek|705.3|135.3|34000|013
+Bloemhof|441.9|298.8|33000|053
+Robertson|167.3|642.9|33000|023
+Mtubatuba|757.7|340.7|33000|035
+Heilbron|555.4|279|33000|058
+Howick|663.9|398.9|32000|033
+Richmond|665.9|420.7|32000|033
+Allanridge|491.7|304.6|32000|057
+Hartbeestfontein-A|533.3|180.5|32000|012
+Marapong|538.8|86.2|31000|014
+Frankfort|580.7|278.9|31000|058
+Ladybrand|530.8|383.3|31000|051
+Postmasburg|319.9|336.2|30000|053
+Mookgophong|591.2|131.5|30000|014
+Driefontein|673.7|262|28000|017
+Bultfontein|468|333.6|28000|051
+Shakaskraal|711.1|397.3|27000|032
+Hendrina|639.1|218.7|27000|013
+Hartbeespoort|550.6|195.8|27000|012
+Praktiseer|668|135.1|27000|013
+Ventersdorp|500.3|227|26000|018
+Dimbaza|519.2|587.2|26000|040
+White River|701.4|174.6|26000|013
+Amandelbult|523|147.4|26000|014
+Kamaqhekeza|742.2|192.6|25000|013
+Lady Frere|520|523|25000|047
+Christiana|420.5|313.3|25000|053
+Phomolong|512.8|318.7|25000|057
+Duiwelskloof|659.5|88.2|25000|015
+Reitz|577.3|307.2|24000|058
+Scottburgh|689|443.7|24000|039
+Itsoseng|455.1|214.6|24000|018
+Gonubie|557.5|593.5|24000|043
+Marikana|531.6|194.2|23000|014
+Koster|503.9|202.9|23000|014
+Deneysville|561.5|258|23000|016
+Schoemansdal|725.3|194.7|23000|013
+Redhill|692.4|224.2|23000|017
+Greytown|681.3|376.1|23000|033
+Hartbeesfontein|481|251.3|22000|018
+Moloto South|588|181.6|22000|013
+Ottosdal|461.1|253.6|22000|018
+Mooi River|652.5|384|22000|033
+Pampierstad|397.8|306.2|22000|053
+Verena|606.1|182.7|21000|013
+Vrede|612.8|286.8|21000|058
+Hlohlolwane|536.1|368|21000|051
+Villiers|585.6|265.5|21000|058
+Coligny|476.2|228|21000|018
+Komatipoort|746.6|180|21000|013
+Carolina|658.3|213.9|20000|017
+Belfast|654.5|193.7|20000|013
+Franschhoek|130.6|649.1|20000|021
+Vaalwater|562.3|119.9|20000|014
+Ncotshane|728.6|282.3|20000|034
+Vaalbank|597.9|165.1|20000|013
+Riversdale|233.1|659.7|19000|028
+Hoopstad|456.4|308.9|19000|053
+Burgersdorp|476.6|483.3|19000|051
+Zeerust|464.4|185.5|19000|018
+Sabie|690.2|162.3|19000|013
+Zastron|512.8|444.5|19000|051
+Bredasdorp|174.7|685.1|19000|028
+Marquard|529.5|354.2|19000|051
+Clydesdale|649.8|444.3|18000|039
+Kinross|609|232.5|18000|017
+Kriel|617.3|223.6|18000|017
+Montagu|178.6|641.9|18000|023
+Groot-Brakrivier|279.6|656.8|18000|044
+Warrenton|405.5|324.2|18000|053
+Tekwane|707.8|182.4|18000|013
+Tshiame|604.4|336|18000|058
+Eshowe|723.4|366.4|18000|035
+Vredefort|526.3|264.3|18000|056
+Tzaneen|660.6|95.5|17000|015
+Khowa|549.6|502.1|17000|045
+Breyten|652.2|226.4|17000|017
+Winburg|509.2|346.2|17000|051
+Caledon|145.3|667.6|17000|028
+Koppies|536.4|276.9|17000|056
+Frischgewaagd|698.6|284.9|16000|034
+Ugie|568|494.6|16000|045
+Bagale|539.9|213.7|16000|011
+Leeudoringstad|472.1|276.7|16000|018
+Makwassie|460.6|280.9|16000|018
+Gansbaai|141.6|688.1|16000|028
+Tlokoeng|581.1|466.3|16000|039
+Daggakraal|651.7|271|16000|017
+Cala|542.2|512.9|16000|047
+Fernie|690.6|231.1|16000|017
+Malamulele|685.1|50.4|16000|015
+Northam|521.5|154.8|16000|014
+Fouriesburg|566.9|351.8|16000|058
+Winnie Mandela|482.8|356.2|15000|051
+Mamafubedu|563.1|299.9|15000|058
+Moorreesburg|108.5|605.5|15000|022
+Dysselsdorp|290.1|629.7|15000|044
+Matatiele|595.8|446.8|15000|039
+Ixopo|656.8|436.1|15000|039
+Piketberg|113.1|591.1|15000|022
+Amersfoort|646.4|264.4|15000|017
+Adelaide|475|580|15000|046
+Lindley|552.6|311.4|14000|058
+Ekuvukeni|660.2|343.5|14000|034
+Hankey|407.2|644.6|14000|042
+Molteno|478.2|505.7|14000|045
+eManzimtoti|695.3|430.6|14000|031
+Saint Helena Bay|78.4|583.3|14000|022
+Melkbosstrand|98.1|638.4|14000|021
+Jan Kempdorp|404.7|313.8|13000|053
+Thulamahashe|711|142.5|13000|013
+Hopewell|671.8|416.2|13000|033
+Dutywa|571.4|545.2|13000|047
+Velddrif|85.4|584.4|13000|022
+Sannieshof|451.6|238.6|13000|018
+Warden|603.1|310.1|13000|058
+Prince Albert|270.1|609.6|13000|023
+Paulpietersburg|692|286.8|13000|034
+Mogwase|521.6|166.9|13000|014
+Nomathamasanqa|446.9|626.7|13000|042
+Ilinge|510.8|538.4|13000|047
+Delareyville|434.8|247|13000|053
+De Doorns|156.8|624.1|13000|023
+Swartruggens|493.9|191.6|13000|014
+Ka-Mhinga|696|39.3|13000|015
+Maclear|573.7|487.4|13000|045
+Darling|95|618.4|12000|022
+Koffiefontein|412.9|395|12000|053
+Colesberg|417.5|467.8|12000|051
+Dordrecht|511.1|504.3|12000|045
+Flagstaff|628.6|488|12000|039
+Alexandria|480.6|634.2|12000|046
+Bochum|611.5|66.9|12000|015
+Villiersdorp|138.8|653.7|12000|028
+Barkly East|537.4|481.7|12000|045
+Mount Frere|604.4|478|12000|039
+Ngcobo|556.6|521.4|12000|047
+Barkly West|389.8|347.2|12000|053
+Kgwaripe|765.5|338.1|12000|035
+Devon|594.2|229.3|11000|017
+Wepener|510.6|412.7|11000|051
+Harding|647.2|459.8|11000|039
+Dewetsdorp|492.7|404.7|11000|051
+Emtfuntini|731.4|193.4|11000|013
+Hertzogville|437|324.9|11000|053
+Prieska|304.4|409.4|11000|053
+Sebayeng|636.8|91.6|11000|015
+Steynsrus|535.9|315.4|11000|056
+Bonnievale|177.6|650.3|11000|023
+Tulbagh|131.6|613.1|11000|023
+Machadodorp|664.8|192.6|11000|013
+Cofimvaba|536.7|539.8|11000|047
+Bedford|465|578.3|11000|046
+Jacobsdal|401.9|379.6|10000|053
+Dannhauser|655.5|318.8|10000|034
+Boshof|424.3|347.4|10000|053
+Kirkwood|434.1|619.5|10000|042
+Daniëlskuil|342.7|328.3|10000|053
+Petrusburg|432.7|379|10000|053
+Motetema|627|162.1|10000|013
+Sedgefield|307.5|655.5|10000|044
+Inanda|697.4|406.4|10000|032
+Maile|522.3|180.5|10000|014
+Ritchie|393.7|374.7|10000|053
+Langebaan|78.3|602.3|9900|022
+Kestell|590.6|334.9|9900|058
+Heidelberg|218.7|659.5|9900|028
+Touwsrivier|174.3|616.1|9700|023
+Komga|551.6|572.5|9700|043
+Hluvukani|717.2|138.3|9600|013
+Bizana|645.8|475.6|9600|039
+Kakamas|202.3|360.2|9500|054
+Indwe|524.8|509.7|9500|045
+Mmametlhake|583.3|163|9400|012
+Saron|125.2|607|9400|023
+Melmoth|719.9|350|9400|035
+Klapmuts|118.3|643.3|9200|021
+Kathu|319.2|301.5|9200|053
+Willowmore|340.3|613.5|9200|044
+Clanwilliam|119.6|550.1|9200|027
+Morgenzon|634.5|249.7|9200|017
+Nongoma|731.9|313.1|9100|035
+Cathcart|515.7|556.7|8800|045
+Kamalamule|715.8|150.5|8800|013
+Rouxville|501|451|8800|051
+Marite|706.2|155.5|8700|013
+Steynsburg|452.3|500|8600|048
+Citrusdal|125.5|573.4|8600|022
+Sterkstroom|487.4|514.8|8600|045
+Aberdeen|367.9|566.8|8600|049
+Memel|632|300.7|8600|058
+Ladismith|233.6|625|8500|028
+Utrecht|668.2|299.5|8500|034
+Porterville|124.5|597.7|8500|022
+Lady Grey|519.2|467.3|8400|051
+Nthrowane|592.8|250.3|8300|017
+eManzana|679.8|207.8|8300|017
+Victoria West|322.3|506.1|8300|053
+Lehurutshe|459.1|182.6|8300|018
+Wakkerstroom|659.7|283|8200|017
+Weenen|656.5|364.3|8200|036
+eMvelo|684.6|243.7|8100|017
+Stilbaai|240.4|675.7|8000|028
+Walkerville|554.5|232.8|8000|011
+Kleinmond|126.4|673.9|7900|028
+Bethulie|459.6|455.5|7800|051
+Tweeling|581.6|293.8|7700|058
+Edenburg|457.7|413.2|7700|051
+Colenso|644.4|358.3|7700|036
+Clarens|577|346.1|7600|058
+Albertina|248.6|666.1|7600|028
+Elandskraal|624.4|142.3|7600|013
+Excelsior|511.7|369.4|7600|051
+Edenville|541.3|293.7|7500|056
+Vanrhynsdorp|112.3|517.7|7500|027
+Joubertina|357.9|644.1|7500|042
+Klawer|106.8|527.1|7500|027
+Hopefield|93.6|600.3|7500|022
+Lusikisiki|632.3|503.8|7400|039
+Paul Roux|554.4|334.2|7400|058
+Lamberts Bay|91.6|545.2|7300|027
+Lothair|673.7|231.1|7300|017
+Tarkastad|473.2|540.3|7300|045
+Winterton|630.8|362.3|7200|036
+Mathibela|619.8|120.7|6900|015
+Tweespruit|510.3|382.8|6900|051
+Trust Feed|678.9|394.6|6900|033
+Port Edward|663.7|486.3|6900|039
+Jagersfontein|433.3|414.5|6900|051
+Tsolo|593.1|500.7|6900|047
+Cookhouse|451.2|582|6800|042
+Laingsburg|214|607.8|6800|023
+Genadendal|151.8|656.4|6800|028
+Itekeng|456.3|229.4|6700|018
+Jansenville|397.1|593.4|6700|049
+Nondweni|692.1|328.4|6700|034
+Paterson|459.6|622|6700|042
+Botrivier|134.6|667.3|6600|028
+Amalia|415|277.3|6600|053
+Nqutu|685.2|329.5|6500|034
+Dealesville|449.6|354.8|6500|051
+Grootvlei|580|251.1|6500|017
+Mount Ayliff|622.4|472.7|6400|039
+Trompsburg|450.3|429.6|6400|051
+Riviersonderend|168.7|662.9|6300|028
+Lutzville|93.3|514.9|6300|027
+Dullstroom|657.9|179.2|6300|013
+Oranjeville|566.9|263.5|6200|016
+Perdekop|634.7|272.8|6100|017
+Murraysburg|353.4|537.5|6100|049
+Doornkop|625.5|189.3|6000|013
+Venterstad|451.2|470.9|6000|051
+Kareedouw|378.7|651.5|6000|042
+Nthabalala|652.4|63.4|6000|015
+Port Saint John’s|630.9|518.5|5900|047
+Qumbu|598.6|492.6|5900|047
+Magabeni|689.6|437.3|5900|039
+Reddersburg|468.9|408.6|5900|051
+Tshandama|677.2|38.7|5800|015
+Carnarvon|275.2|481.7|5800|053
+Louterwater|348.7|642.7|5800|042
+Stanford|146.7|679.7|5700|028
+Smithfield|486.3|439.6|5700|051
+Riebeek-Kasteel|120|618.7|5700|022
+Stella|406.4|239.8|5600|053
+James Calata|499.5|490.3|5600|051
+Ngema Tribal Trust|678.8|267.8|5600|017
+Zoar|242.1|625.1|5600|028
+Peddie|514.3|608.2|5600|040
+Manguzi|784.8|263.4|5500|035
+Oakglen|385.6|486.3|5500|053
+Libode|605.6|514|5500|047
+Uniondale|322.7|634.5|5400|044
+Lidgetton|657.6|396.8|5400|033
+Ekulindeni|701.9|212.7|5400|017
+Pearston|419.4|572.8|5400|042
+Nababeep|66.5|405.2|5400|027
+Senwamokgope|660.5|73.3|5300|015
+Struisbaai|175.4|701|5300|028
+eMkhuze|750.4|297.4|5300|035
+Cedarville|606.8|449.1|5300|039
+GaSekhaolelo|604|101.9|5200|015
+Calitzdorp|253.3|627|5100|044
+Napier|167.9|681.8|5000|028
+Boipelo|373.7|294.4|5000|053
+Babirwa|586|74.4|5000|015
+Thornhill|419.5|648.2|5000|041
+Barrydale|207.6|648.8|5000|028
+Rosendal|553.6|345.5|5000|058
+Louwsburg|714.7|295.1|4900|034
+Dendron|620.3|71.1|4800|015
+Kenhardt|228.4|391.6|4800|054
+Kurland|340.5|651|4800|044
+Steytlerville|381.4|615.8|4800|049
+Masakhane|620.7|207.7|4800|013
+Chrissiesmeer|663.1|225.2|4800|017
+Graskop|693.2|153.4|4800|013
+Hobhouse|515.7|401.6|4800|051
+Rheenendal|314.4|651.3|4700|044
+Arlington|549.8|319.5|4700|058
+Motlamogale|700.8|141|4700|013
+Alicedale|465.2|615|4600|042
+Hluhluwe|761.6|319|4600|035
+KwaDela|636.8|235.1|4500|017
+Hlobane|700.9|302.6|4500|034
+Saselamani|692.8|44.5|4500|015
+Springfontein|446.6|442.4|4400|051
+Luckhoff|402.6|413.9|4400|053
+Hofmeyr|451.4|520.2|4400|048
+Philippolis|426|442.5|4400|051
+Rietkuil|643.8|206.7|4400|013
+Madikwe|486.2|175.8|4300|014
+De Rust|294.5|624.8|4300|044
+Ogies|607.9|212.8|4300|013
+Nkandla|705.2|351.8|4300|035
+Migdol|434.5|258.7|4200|053
+Malelane|725.2|183.3|4200|013
+Ngodwana|685.4|187.3|4200|013
+Derby|510.8|205.4|4200|014
+Pullens Hope|633.4|211.3|4100|013
+Sanddrif|364.6|653.3|4100|042
+Groot-Marico|480.8|188.7|4100|014
+Noupoort|410.4|494|3900|049
+Ntabankulu|619.3|481.2|3900|039
+Ikgomotseng|466|358.1|3900|051
+Hoedspruit|698.6|122.8|3800|015
+McGregor|164.6|651.2|3700|023
+Rawsonville|139.9|636.1|3700|023
+Hectorspruit|733.6|180.5|3700|013
+Ntabozuko|536.7|590|3600|040
+Augrabies|189.6|352.5|3600|054
+Alldays|609.3|34.5|3600|015
+Klipplaat|381.2|597.8|3600|049
+Ibisikululwa|647.6|450.6|3600|039
+Cornelia|597.7|276.4|3600|058
+Luphisi|714.2|178.6|3500|013
+KwaMbonambi|753.1|350.6|3400|035
+Warburton|675.7|222.5|3400|017
+Iswepe|678.5|255.3|3400|017
+Victor Verster|124.7|645|3400|021
+Penge|666.6|124.7|3400|013
+Williston|216.7|502.6|3400|053
+Philipstown|387.5|452|3400|053
+Raaswater|229.9|350.3|3400|054
+Vuwani|673|59|3300|015
+Pofadder|143.8|379.6|3300|054
+Keiskammahoek|516|578.5|3300|040
+Sheepmoor|667.2|248.7|3300|017
+Leeu-Gamka|267.8|583.8|3300|023
+Underberg|628.5|416.2|3200|033
+Marble Hall|618.8|155.3|3200|013
+Nthabiseng|648.7|77.2|3200|015
+Tutuka|621.7|251.9|3200|017
+Balfour|493.4|570.4|3200|040
+Mqanduli|593.4|529.5|3200|047
+Grootdrink|256.6|348.7|3200|054
+Ngqeleni|606.4|521.3|3200|047
+Roossenekal|649.2|167.3|3100|013
+Ka-Xihosana|680.7|60.5|3000|015
+Fraserburg|245.4|535|3000|023
+Willowvale|581.1|554.8|3000|047
+Springs|579.4|224|3000|011
+Hlabisa|742.9|325.9|3000|035
+Dirkiesdorp|672.2|273.3|2900|017
+Kalbaskraal|107.9|629.6|2900|022
+Brandvlei|196.2|453.6|2900|054
+Haarlem|333.2|638.8|2800|044
+Glaudina|443.1|265.8|2800|018
+Rooiberg|544|145.3|2800|014
+Klipheuwel|110.3|637|2700|021
+Emaqeleni|734.7|368.6|2700|035
+Clarendon Marine|430.4|655|2700|041
+Elliotdale|589.6|537.7|2700|047
+Graafwater|105.8|548.5|2700|027
+Thabo Mbeki|557.5|69.8|2700|014
+Suurbraak|204.2|654.5|2700|028
+Laersdrift|645.9|176.4|2700|013
+Botha’s Hill|688|412.2|2600|031
+Wegdraai|262.8|363.9|2600|054
+Middledrift|508.2|586.3|2600|040
+Verkeerdevlei|498.1|363.4|2600|051
+Tsomo|548.2|541.8|2500|047
+Camperdown|678.8|412.7|2500|031
+Colchester|452.3|636.4|2500|041
+Frankfort|531.2|581.2|2400|040
+Kei Mouth|574.9|578.5|2400|043
+Franklin|626.5|445.3|2400|039
+Cibelichle|642.7|407.5|2400|033
+Paternoster|71.6|585.8|2400|022
+Pomfret|342|200.4|2300|053
+Hibberdene|680.3|459.5|2300|039
+Pienaarsrivier|571.3|167.9|2300|012
+Babanango|704.9|338.5|2300|035
+Woodlands|373|654.4|2300|042
+Komati|626.9|215.3|2200|013
+Thembisile|599.4|189.1|2200|013
+Mpungamhlophe|712.9|332.5|2200|035
+Ha-Mavhunga|658.4|48|2100|015
+Witpoort|466.9|273.1|2100|018
+Glen Mill|707.5|388.7|2100|032
+Van Stadensrus|509.6|427.1|2100|051
+Cintsa Mouth West|562.4|587.8|2100|043
+Orania|384.6|417.4|2100|053
+Nelspoort|317.1|545|2000|023
+Coldstream|351.1|652.2|2000|042
+Piet Plessis|384.6|219|2000|053
+Mkukwini|529.6|538.1|2000|047
+Wesley|525.1|615|2000|040
+Solomon Linda|673.3|348.2|1900|034
+Merweville|245.5|577.7|1900|023
+Teko Springs|571.4|561.1|1900|047
+Gariep Dam|436.6|461.2|1900|051
+Ngqamakhwe|553.8|550.9|1900|047
+Nieu-Bethesda|391.4|532.2|1800|049
+Moshate|645|96.8|1800|015
+Op-die-Berg|139.7|597.7|1800|023
+Eendekuil|119.2|578.8|1800|022
+Elandsbaai|93.3|557.6|1800|022
+Kranskop|694.4|370.8|1800|033
+Brandwag|271.8|658|1800|044
+Centane|572|568.5|1700|047
+Alexander Bay|4.1|350.5|1700|027
+Van Wyksvlei|260.4|447.2|1700|053
+Bergnek|620.9|114.1|1700|015
+Elim|161.2|688.5|1700|028
+Waterval|665.6|306.2|1700|034
+Leerkrans|245.9|340.1|1700|054
+Geysdorp|427.3|239|1600|018
+Bray|350.3|181.5|1600|053
+Hamburg|531.6|613.3|1600|040
+Sun Village|513.7|176.1|1600|014
+Wasbank|657.9|335|1600|034
+Ingwavuma|748.7|271|1600|035
+Tyusha|524.1|583.2|1500|040
+Murchison|686|99.2|1500|015
+Nottingham Road|652|391.8|1500|033
+Arniston|183.9|693|1500|028
+Doringbaai|88.2|529.4|1500|027
+Tesselaarsdal|150.4|673.6|1500|028
+Glenmore|502.8|604.3|1500|040
+Friemersheim|275.6|651.6|1500|044
+Kameelkraal|582.4|204.9|1500|012
+Koringberg|109.3|597.7|1500|022
+Mtititi|696|56.8|1400|015
+Sezela|685.5|450.3|1400|039
+Rietbron|324|591.1|1400|044
+Mamello|569|257|1400|016
+Bergville|621.7|357.9|1400|036
+Yzerfontein|84.6|616.4|1400|022
+Louieville|715.5|193|1400|013
+Bosoord|668.7|169.4|1400|013
+Louis Trichardt Airforce Base|638.6|59.9|1300|015
+KwaGingindlovu|728.7|374.1|1300|035
+Steelpoort|662.7|142.8|1300|013
+Thusang|606.7|137|1300|015
+Philandersbron|177.4|253.7|1300|054
+Bulwer|641.6|417|1300|039
+Hlalanathi|757.6|290.4|1300|035
+Kragbron|551.4|258.9|1300|016
+KaNdengeza|671.8|65.7|1300|015
+Pearly Beach|148.6|692.8|1200|028
+Sabi-Sand Game Reserve|724.7|146.4|1200|013
+Hogsback|505.9|573.6|1200|045
+Leeupoort|543.9|152.6|1200|014
+Marloth Park|738.5|176.4|1200|013
+Charl Cilliers|613.7|245.6|770|017
+Camden|657.1|242.4|670|017
+Apel|640.8|126.1||015
+Taung|402.6|292.5||053
+Mutale|694.8|24.4||015
+Jozini|752|287.1||035
+Garies|76.3|459||027
+Ganyesa|373.3|242.1||053
+Douglas|354|375.6||053
+Meyerton|557.7|240.2||016
+Hopetown|368.9|407||053
+Creighton|645.1|429.3||039
+Jane Furse|646.6|144.4||013
+Petrusville|396.4|432.3||053
+Makapanstad|562.9|170||012
+Izingolweni|658.7|471.4||039
+Tugela Ferry|674.5|358.7||033
+Groblershoop|268|366.9||054
+Port Nolloth|22.5|386.4||027
+Johannesburg|558.9|221|4800000|011|Gauteng~Gauteng|the Hillbrow and Ponte City towers~die Türme von Hillbrow und Ponte City
+Cape Town|97.1|649.9|4800000|021|Western Cape and South Africa (parliament)~Westkap und Südafrika (Parlament)|the flat top of Table Mountain~der flache Tafelberg
+Durban|702.2|419.9|3300000|031||the beachfront and the stadium with a high arch~die Strandpromenade und das Stadion mit hohem Bogen
+Gqeberha|442.3|652|1100000|041
+Bloemfontein|471.1|379.2|560000|051|Free State and South Africa (courts)~Freistaat und Südafrika (Gerichte)
+Pretoria|565.8|196.6|2100000|012|South Africa (government)~Südafrika (Regierung)|purple jacaranda trees and the Union Buildings~violette Jacaranda-Bäume und die Union Buildings
+Emalahleni|616|203.4|370000|013
+Rustenburg|520.4|192.5|370000|014
+Polokwane|627.3|99.3|270000|015|Limpopo~Limpopo
+Vereeniging|553.3|246.3|470000|016
+Ermelo|652|238.8|100000|017
+Klerksdorp|492.8|255.9|230000|018
+Vredenburg|76.3|591.4|46000|022
+Worcester|146.3|633.8|130000|023
+Vredendal|100.9|521|22000|027
+Hermanus|136.1|678.5|56000|028||whales close to the shore~Wale dicht an der Küste
+KwaDukuza|714.7|390.6|160000|032
+Pietermaritzburg|671.7|406.6|840000|033|KwaZulu-Natal~KwaZulu-Natal
+Newcastle|649.5|304.8|400000|034
+Richards Bay|750.6|360.7|250000|035
+Ladysmith|642.2|348.4|140000|036
+Port Shepstone|674.6|469|53000|039
+Bhisho|530|587.9|140000|040|Eastern Cape~Ostkap
+Jeffreys Bay|409|656.9|32000|042
+KuGompo City|552.6|597.5|480000|043
+George|291|652.1|190000|044
+Komani|502.8|534||045
+Makhanda|486.4|614.1|92000|046
+Mthatha|594.5|516.5|160000|047
+Nxuba|442.5|549.1||048
+Robert Sobukwe|390.3|554.1|63000|049
+Kimberley|401.4|357.9|140000|053|Northern Cape~Nordkap|the Big Hole of the diamond mine~das große Loch der Diamantenmine
+Upington|233.1|342.4|71000|054
+Kroonstad|520.1|299|120000|056
+Welkom|496.1|316.8|430000|057
+Bethlehem|571.5|330.5|91000|058
+Alice|500.9|584.6|18000|040
+Aliwal North|494.9|466.3|44000|051
+Ballito|711.1|402.1||032
+Beaufort West|296.8|560|45000|023
+Butterworth|564|558.5|53000|047
+Cradock|442.5|549.1|44000|048
+East London|552.6|597.5|480000|043
+Empangeni|743.7|359.6|33000|035
+Estcourt|646.4|373.3|26000|036
+Graaff-Reinet|390.3|554.1|63000|049
+Grahamstown|486.4|614.1|92000|046
+Kokstad|625.2|458.2|62000|039
+Mahikeng|443.7|203|77000|018|North West~Nordwest
+Malmesbury|111.7|623.1|43000|022
+Mbombela|699.3|182.3|110000|013|Mpumalanga~Mpumalanga
+Middelburg|413.1|511.1|22000|049
+Modimolle|576|141.2|50000|014
+Nelspruit|699.3|182.3|110000|013
+Nylstroom|576|141.2|50000|014
+Oudtshoorn|278.4|631.2|74000|044||ostrich farms and the Cango Caves~Straußenfarmen und die Cango-Höhlen
+Parys|530.7|258.7|71000|056
+Phuthaditjhaba|596|346.6|84000|058
+Pietersburg|627.3|99.3|270000|015
+Port Alfred|503.2|630.3|31000|046
+Port Elizabeth|442.3|652|1100000|041
+Potchefstroom|513.6|248.6|180000|018
+Queenstown|502.8|534|120000|045
+Secunda|613|238.1|20000|017
+Somerset East|441|580.8|23000|042
+Springbok|71.4|409.2|10000|027||wildflowers in spring~Wildblumen im Frühling
+Stanger|714.7|390.6|160000|032
+Stellenbosch|118.4|650.5|96000|021||vineyards, oak streets and white Cape Dutch houses~Weinberge, Eichenalleen und weiße kapholländische Häuser
+Sutherland|204.5|561.9||023
+Swellendam|194|655.5|21000|028
+Thohoyandou|676.1|49.1|110000|015
+Uitenhage|432|640.1|290000|041
+Umtata|594.5|516.5|160000|047
+Vanderbijlpark|549|248.4|250000|016
+Vryburg|399.8|261.5|56000|053
+Vryheid|690.8|305.5|150000|034
+Witbank|616|203.4|370000|013
+Addo|445.9|628.2|7500|042
+Albertinia|248.6|666.1|7600|028
+Alberton|562.7|224.6|120000|011
+Amsterdam|684.6|243.7|8100|017
+Ashton|175.5|644.5|16000|023
+Augrabies Falls|189.1|350.2||054
+Balmoral|603.6|202.8||013
+Bandelierkop|643.4|68.6||015
+Bapsfontein|577.3|210.3||011
+Beitbridge|652.8|11.2||015
+Bela-Bela|570.4|150.9|90000|014
+Bellville|107|648.5||021
+Biesiesvlei|455.9|231.2||018
+Bitterfontein|89.5|485.5||027
+Blyde River Canyon|691.6|134||013
+Bodiam|529|610.9||040
+Boksburg|569.3|221.6|450000|011
+Bolotwa|518.4|538.8||047
+Brackenfell|110.4|647.5||021
+Britstown|341|460.4||053
+Bulembu|706.9|207.8||017
+Burgersfort|668.6|139.9|7600|013
+Bushbuckridge|704.1|148.2|2100|013
+Calvinia|162|509.7|8100|027
+Cango Caves|279.2|619.6||044
+Cape St Francis|404.8|666.3||042
+Champagne Castle|624.8|375.3||036
+Chuenespoort|627.4|117.4||015
+Clocolan|536.1|368|21000|051
+Coega|445|642.4||041
+Coffee Bay|611.9|538.9||047
+Crocodile Bridge|743.5|176.1||013
+De Aar|365.4|463.9|32000|053
+Die Dam|157.5|699.1||028
+Diepsloot|557.4|206.7||011
+Durbanville|107.9|644.4|54000|021
+Elands Bay|93.3|557.6|1800|022
+Elliot|549.6|502.1|17000|045
+Ennerdale|549|232.1||011
+Fourways|557.2|211.4||011
+Gillitts|691.2|416.5||031
+Gingindlovu|728.7|374.1|1300|035
+Goudini|139.7|634||023
+Gouritsmond|263|674||044
+Gravelotte|682.5|101.8|1300|015
+Greylingstad|592.8|250.3|8300|017
+Griekwastad|328.9|364.5||053
+Groblersbrug|554.2|52||014
+Groblersdal|623.7|165.9|4900|013
+Haenertsburg|649.9|101.3||015
+Harrismith|611|332.8|33000|058
+Hartebeespoort|549.9|199||012
+Hazyview|706.9|159.4|5100|013
+Herolds Bay|287.9|657|1300|044
+Holpan|394.4|336.4||053
+Hotazel|314.7|274.6||053
+Jeppe's Reef|723.8|195.2|13000|013
+Kaapmuiden|716.7|185.4||013
+Keimoes|219.6|356.7||054
+Kempton Park|568|215.4||011
+Kentani|572|568.5|1700|047
+Kenton-on-Sea|493|635.7||046
+Khuma|502.4|255.8||018
+Kidd's Beach|542.3|605.4||043
+Kingsburgh|694.4|432.4||031
+Klaarstroom|294.5|615.7||023
+Kleinzee|32.2|409.9||027
+Knysna|319.1|656.3|69000|044||a lagoon between two sandstone cliffs~eine Lagune zwischen zwei Sandsteinklippen
+Kopfontein|466.7|142.6||018
+Kosi Bay|788.6|258.5||035
+Kosmos|549.7|196.3||012
+Kuruman|337.7|288.9|9100|053
+KwaNobuhle|431.4|643.7||041
+Kyalami|560.5|209.7||011
+L'Agulhas|173.6|702.1||028
+Lambert's Bay|91.7|544.9|7300|027
+Lanseria|553.4|207.1||011
+Laudium|561.8|198.9||012
+Leandra|600.7|230.1|2000|017
+Lenasia|548.9|227.4||011
+Lephalale|544.5|86.8|21000|014
+Lichtenburg|468.5|218.4|66000|018
+Lochiel|690.4|217.7|3400|017
+Loxton|285.7|510.3||053
+Magaliesburg|535.5|209.9|7600|014
+Mahamba|703.9|269.8||017
+Malalane|725.6|186.2||013
+Mananga|745.6|207.6||013
+Manyeding|349.6|290.7||053
+Marken|575.2|83||014
+Maseru Bridge|530.9|389.1||051
+Mata Mata|172.8|198||054
+Matjiesfontein|200.8|609.9||023
+Matlabas|531.9|118||014
+Mbazwana|776.9|290||035
+McCarthy's Rest|298.6|220.9||053
+Midrand|562.5|208.9|87000|011
+Mitchells Plain|106.7|657.3||021
+Mkuze|750.4|297.4|5300|035
+Modderspruit|540.3|195.4||012
+Mokopane|605.3|114.5|100000|015
+Mopane|646|32||015
+Morokweng|353.9|216.9||053
+Mossel Bay|275.8|664.8|79000|044
+Mpolweni|676.4|396.2||033
+Muldersdrift|549.7|212.2||011
+Musina|654.8|18.1|51000|015
+Naas|741.3|191.6||013
+Nakop|172.8|322.9||054
+Nerston|690.4|241.1||017
+Nieuwoudtville|130.2|504.6||027
+Numbi Gate|710.4|165.5||013
+Nuwerus|94|491.8||027
+Odendaalsrus|494|311.1|76000|057
+Ofcolaco|671.8|108.6||015
+Ohrigstad|679.9|143.6||013
+Olifantshoek|304.1|314.9||053
+Onseepkans|139.3|358.8||054
+Orpen Gate|719.5|129.6||013
+Oshoek|699.9|221.6||017
+Ottoshoop|459.2|196.8||018
+Pafuri Gate|702.7|20.7||015
+Paleisheuwel|111.4|567||022
+Park Rynie|688.3|445.4||039
+Patensie|403.9|640.4|6300|042
+Paul Kruger Gate|724.3|156||013
+Petrus Steyn|563.1|299.9|15000|058
+Phalaborwa|707.6|101.3|110000|015
+Pilgrim's Rest|689|152|2100|013
+Pongola|730.4|284.2|1700|034
+Pontdrif|611.6|11.3||015
+Port Beaufort|212.2|677.3||028
+Potsdam|540.8|592.6||043
+Pretoria North|565.2|193.3||012
+Prince Albert Road|253.7|595.8||023
+Prince Alfred Pass|324.5|641.5||044
+Pudimoe|398.9|284.9||053
+Punda Maria Gate|701.3|38.4||015
+Qonce|527.7|589.9|93000|040
+Ramatlabama|440.4|191.5||018
+Rayton|582.4|196.3|4800|012
+Reivilo|373.5|294.4||053
+Richmond|362.2|506.7||053
+Rietfontein|174.1|250.2||054
+Romansrivier|135.1|623.6||023
+Roodepoort|550.7|218.9|330000|011
+Sandton|559.4|215.8||011
+Setlagole|394.8|199.8||018
+Settlers|582.4|154.4||014
+Seymour|497.5|571.3|3000|040
+Skilpadshek|446.9|171.9||018
+Southbroom|668.5|478.7|1900|039
+St. Lucia|768.6|338.5|1300|035
+Standerton|616.4|260.3|100000|017
+Steinkopf|64|387.1||027
+Sterkspruit|526.4|457||051
+Stockpoort|525.3|74||014
+Stoffberg|644.7|179.3||013
+Stormsrivier|359.2|652.5|2000|042
+Sun City|513.5|175.1|1600|014
+The Oaks|682.5|122.3||015
+Thornville|671.3|413.1||033
+Touws River|174.3|616.1|9700|023
+Tshipise|661.1|31.5||015
+Ulundi|720.8|336.2|32000|035
+Vandyksdrif|620.4|215.4||013
+Ventersburg|515.4|322.6|13000|057
+Vergeleë|374.4|198.4||053
+Viljoensdrif|553.1|249.4||016
+Vioolsdrif|58.8|360||027
+Vivo|618.2|54.3||015
+Waterval Boven|669|191||013
+Wellington|125.3|633.4|56000|021
+Wemmershoek|126.9|646.9|1200|021
+Windsorton Road|404.3|336.8||053
+Witsand|213.4|677.2||028
+Wolwefontein|404.5|613.5||049
+Zanzibar|579.2|29.8||015`;
