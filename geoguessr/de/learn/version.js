@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.16", at:"2026-12-25T18:13+01:00", list:[["new", "Profil: derselbe Fortschritt auf Handy, Tablet und PC"], ["new", "Verbundene Geräte: alle sehen, jedes entfernen"], ["new", "Rettungslink oder Datei, falls die Browserdaten gelöscht werden"], ["fixed", "Welt: Die Lupe für kleine Inselstaaten wie Jamaika und Singapur war leer"]]},
     {v:"1.15", at:"2026-12-25T16:33+01:00", list:[["fixed", "Welt: Kiribati ist auf beiden Seiten der Karte markiert, mit allen Inseln"], ["fixed", "Welt: Inselstaaten zeigen jede Inselgruppe, nicht nur die größte Insel"], ["fixed", "Welt: Fehlende Inseln sind wieder da, zum Beispiel die Azoren"]]},
     {v:"1.14", at:"2026-12-25T14:17+01:00", list:[["fixed", "Handy und Tablet: Zoomen und Verschieben geht jetzt viel schneller, auf jeder Karte"], ["fixed", "„Bundesländer“ statt „Bundesstaaten“ bei Deutschland und Österreich"]]},
     {v:"1.13", at:"2026-12-25T13:22+01:00", list:[["new", "Vorwahlen: Highlight. Ein Gebiet leuchtet auf, du wählst seine Nummer"], ["new", "Argentinien: Split. Jedes einzelne Stück kommt für sich dran"], ["better", "Bewegte Linien brauchen viel weniger Leistung, gut für Tablets"], ["fixed", "Lange Lösungstexte verschieben in niedrigen Fenstern nichts mehr"]]},

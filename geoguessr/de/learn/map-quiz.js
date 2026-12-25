@@ -39,7 +39,7 @@ document.body.innerHTML = `
       <details id="qopts"><summary><span>Quizoptionen</span></summary>
         <label class="ck"><input type="checkbox" id="oKeep"> Gelöste Vorwahlen auf der Karte lassen</label>
         <label class="ck"><input type="checkbox" id="oStates"> Namen der Provinzen zeigen</label></details>
-      <details name="more" id="about"><summary>Über diese Karte</summary><p class="small soft">${C.about} Straßenkarte: Straßen von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Flüsse und Länder von Natural Earth, Stadtgrößen von <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. Die Nummern im Quiz sind zufällig. Dein Fortschritt wird nur in diesem Browser gespeichert.</p></details>
+      <details name="more" id="about"><summary>Über diese Karte</summary><p class="small soft">${C.about} Straßenkarte: Straßen von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Flüsse und Länder von Natural Earth, Stadtgrößen von <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.</p></details>
     </section>
   </aside>
 </main>`;
@@ -57,7 +57,7 @@ for (const m of [2, 3]) { for (const c of CODES) (byKey[m][pre(c, m)] ||= []).pu
 const weight = (k, m) => byKey[m][k].reduce((s, c) => s + D.towns[c][3], 0);
 
 /* ---- saved state ---- */
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} window.Sync?.touch(); };
 const store = { get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id + "." + k, v) };
 const url = new URLSearchParams(location.search);
 let mode = +(url.get("mode") || store.get("mode", 2)) === 3 ? 3 : 2, road = url.has("view") ? url.get("view") === "road" : store.get("road", false), blind = false, bare = store.get("bare", false), alt = store.get("borders", true), folded = bare && !url.has("find"); // bare: focus mode, the code map with nothing but areas and codes. folded: its side panel is closed. alt: thick province borders, code areas without lines
@@ -66,7 +66,7 @@ const opt = Object.assign({keep:true, prov:true, states:true, four:true}, savedO
 const lv = k => LV[k] || 0, DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until a code is due again, by level
 for (const k in LV) SEEN[k] ||= Date.now();
 const due = k => lv(k) > 0 && Date.now() - (SEEN[k] || 0) >= GAP[Math.min(5, lv(k))] * DAY;
-const RIGHT = scoresOf(store.get("right", null), LV, C.id, e => e.type ? [] : Object.keys(D["r" + e.mode] || {}).filter(k => e.set === "all" || k.startsWith(e.set))); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
+const scoresNow = () => scoresOf(store.get("right", null), LV, C.id, e => e.type ? [] : Object.keys(D["r" + e.mode] || {}).filter(k => e.set === "all" || k.startsWith(e.set))), RIGHT = scoresNow(); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
 /* kinds of quiz. find: click the area of a number. high: an area lights up, its number is picked from the list. split: the same with every separate piece of an area, "293#2" is the third piece of 293 */
 const TYPES = {find:"Finden", high:"Highlight", split:"Split"}, areaOf = id => id.split("#")[0], nthOf = id => +(id.split("#")[1] || 0), kinds = () => mode === 3 && Object.values(D.r3).filter(r => r.l.length > 1).length > 4 ? ["find", "high", "split"] : ["find", "high"]; // split: only where many areas are in pieces
 let wanted = url.get("type") || (url.has("set") ? "find" : store.get("type", "find")); const kind = () => kinds().includes(wanted) ? wanted : wanted === "split" ? "high" : "find";
@@ -554,6 +554,7 @@ $("#find").addEventListener("input", e => {
 });
 
 /* ---- progress ---- */
+addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!Q && !lesson) chips(); }); // progress came from another device (sync.js)
 function chips(missed = []) {
   const ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
   $("#ptext").textContent = `${done} von ${ks.length} gelernt`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; $("#csum").textContent = `Alle ${ks.length} Vorwahlen`;

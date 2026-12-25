@@ -5,7 +5,7 @@
 "use strict";
 (() => {
   const $e = s => document.querySelector(s), KEEP = 40, SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
-  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} window.Sync?.touch(); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
   /* a perfect round after a break makes the next break longer. Days are calendar days: evening and next morning are one day apart */
   const GAP = [0, 1, 3, 7, 16, 35, 90], STAGE = ["", "New", "Growing", "Settled", "Solid", "Long-term", "For good"];
@@ -31,7 +31,7 @@
       if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
       say = before && gone ? `${r.missed} slipped away after ${plural(gone, "day")}. That is normal, and they come back faster than the first time.` : r.missed < 4 && r.n > 4 ? `So close: only ${r.missed} from a perfect round.` : was && e.best > was ? `Your best so far: ${e.best} of ${r.n} at the first try.` : `${r.n - r.missed} of ${r.n} at the first try. Every round adds a few more.`;
     }
-    save("learn.sets", sets); return {say, kept:r.missed ? 0 : gone};
+    save("learn.sets", sets); window.Sync?.touch(true); return {say, kept:r.missed ? 0 : gone};
   }
 
   const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own

@@ -1,0 +1,33 @@
+# Sync of the learnable maps
+
+The same progress on several devices, without an account. `worker.js` is a small store at Cloudflare (Worker with Durable Objects, stored in the EU, free plan). The rest happens in the browser: `geoguessr/learn/sync.js` (encrypting, merging, when to sync) and `geoguessr/learn/connect.js` (the window in the profile).
+
+## What the store knows
+
+- Only encrypted progress, and when it was last changed. No names, no addresses. The key is in the browsers, the QR code and the links, always behind the `#` of an address, which browsers never send.
+- One user = one room. Its address, its password and the key for the progress are all derived from one random key of 256 bits.
+- A room that nobody uses for two years is deleted. So is a room when its last device leaves.
+- For wrong codes: a hash of the IP address, for 15 minutes.
+
+## Connecting a device
+
+A window is open for 30 minutes and for one device. Then it is closed, the next device needs a new one.
+
+- **QR code or link:** `#join=<code>.<ticket>`. The ticket (128 bits) opens a box with the key, once.
+- **Six digits:** too short to protect a key. The new device sends its public key, the first one asks "Allow this device?" and then hands over the key, encrypted for the new device alone (ECDH P-256). Five wrong codes from one address: a break of 15 minutes.
+- **Rescue link:** `#key=<key>`, valid until a device is removed.
+- **Removing a device:** the progress moves to a new room with a new key. The old room keeps one box per remaining device with the new key in it. The removed one finds none.
+
+## Merging
+
+`learn.base` is the progress as it was at the last sync. What only one side changed since then counts, deleting too. If both changed the same thing: the higher level, the better time, the sum of the answers of a day, the last 40 rounds of both. How a map looks (road map, options) is not synced.
+
+Every change has an id, sent along with it (`w`) and listed in the encrypted progress. If the answer gets lost, the browser finds its id there and knows that the change has arrived, so nothing is counted twice (`learn.sent`).
+
+## Work on it
+
+    npx wrangler dev --var LOCAL:1      on this computer
+    npx wrangler deploy                 publish worker.js
+    node tests/run.js sync              several devices in one browser, starts the store by itself
+
+Limits of the free plan: https://developers.cloudflare.com/durable-objects/platform/pricing/

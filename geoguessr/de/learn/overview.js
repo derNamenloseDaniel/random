@@ -39,7 +39,7 @@ const known = () => Object.values(HIST.sets()).filter(e => mapBy(e.store)), href
 /* ---- what was done so far. No streaks: a day off takes nothing away ---- */
 const stats = () => {
   const log = load("learn.log", {}), sets = known(), learned = CAT.maps.reduce((s, m) => s + m.modes.reduce((s, o) => s + progress(m, o.id).done, 0), 0), days = Object.values(log).filter(Boolean).length, perfect = sets.reduce((s, e) => s + e.np, 0), keep = Math.max(0, ...sets.map(e => e.keep));
-  return [[learned, "learned"], [perfect, perfect === 1 ? "perfekte Runde" : "perfekte Runden"], [days, days === 1 ? "Tag geübt" : "Tage geübt"], ...(keep ? [[HIST.plural(keep, "Tag"), "längstes Gedächtnis"]] : [])];
+  return [[learned, "gelernt"], [perfect, perfect === 1 ? "perfekte Runde" : "perfekte Runden"], [days, days === 1 ? "Tag geübt" : "Tage geübt"], ...(keep ? [[HIST.plural(keep, "Tag"), "längstes Gedächtnis"]] : [])];
 };
 const thumb = (m, full) => { const ix = index(m), lv = load(m.store + ".levels", {}); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
 function shareScore(e) {
@@ -140,5 +140,6 @@ function setView(v, kept) {
 }
 $("#views").onclick = e => { const b = e.target.closest("button"); if (b) { setView(b.dataset.v, true); scrollTo(0, 0); } };
 function render() { Profile.draw(); Atlas.draw(); sections(); }
+addEventListener("synced", () => { if (document.body.classList.contains("ready") || $("#cats")?.children.length) render(); }); Sync.on(() => Profile.draw()); // progress came from another device
 Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["india-clues","india-languages","indonesia-clues","indonesia-poles","japan-poles","south-africa-phone","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
 addEventListener("pageshow", e => e.persisted && render()); addEventListener("storage", render);

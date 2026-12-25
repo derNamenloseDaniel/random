@@ -54,7 +54,7 @@ document.body.innerHTML = `
         <label class="ck" id="staterow" hidden><input type="checkbox" id="oStates"> Show ${C.stateWord || "state"} names</label>
         <label class="ck" id="onerow" hidden><input type="checkbox" id="oOne"> Ask for one capital per country only</label>
         <label class="ck"><input type="checkbox" id="oKeep"> Keep solved ones on the map</label></details>
-      <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "The quiz numbers are random. " : ""}Progress is saved in this browser only.</p></details>
+      <details name="more" id="about"><summary>About this map</summary><p class="small soft">${C.about} ${C.layers.some(l => l.ask === "number") ? "The quiz numbers are random. " : ""}Progress is saved in this browser. To have it on other devices too, open the profile on the start page.</p></details>
     </section>
   </aside>
 </main>`;
@@ -73,14 +73,14 @@ const idsOf = (l, t = type) => { const o = D.layers[l].items; return Object.keys
 const ofGroup = g => all().filter(f => itemOf(f).g === g), units = () => L.unit, hintOf = k => byFlag(Q?.type) ? I[k].fh : L.hints?.[k];
 
 /* ---- saved state: the same as in the other maps ---- */
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} window.Sync?.touch(); };
 const store = {get:(k, d) => load(C.id + "." + k, d), set:(k, v) => save(C.id + "." + k, v)};
 const url = new URLSearchParams(location.search), LV = store.get("levels", {}), SEEN = store.get("seen", {}), BEST = store.get("best", {}), opt = Object.assign({keep:true, names:false, photos:true, cities:true, states:true, one:false}, savedOptions(store.get("opt", {})), HIST.shownBy(["keep", "names", "photos", "cities", "states", "one"]));
 const DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35]; // days until an item is due again, by level
 const own = f => type === "find" ? f : type + ":" + f; // every type has its own progress: "n/N1", "name:n/N1"
 const lv = f => LV[own(f)] || 0, due = f => lv(f) > 0 && Date.now() - (SEEN[own(f)] || 0) >= GAP[Math.min(5, lv(f))] * DAY;
 for (const f in LV) SEEN[f] ||= Date.now();
-const RIGHT = scoresOf(store.get("right", null), LV, C.id, e => { const o = D.layers[e.mode]?.items || {}; return Object.keys(o).filter(k => e.set === "all" || o[k].g === e.set).map(k => (e.type && e.type !== "find" ? e.type + ":" : "") + e.mode + "/" + k); }); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
+const scoresNow = () => scoresOf(store.get("right", null), LV, C.id, e => { const o = D.layers[e.mode]?.items || {}; return Object.keys(o).filter(k => e.set === "all" || o[k].g === e.set).map(k => (e.type && e.type !== "find" ? e.type + ":" : "") + e.mode + "/" + k); }), RIGHT = scoresNow(); // what was right at the first try when it was last asked: in order and mixed, code map and road map, each on its own. The quiz and "Teach me" share it
 const rightOf = (fs, row, road, t = type) => fs.filter(f => RIGHT[scoreAt(row, road)][t === "find" ? f : t + ":" + f]).length;
 function record(f, right, row, again) { // one answer: score, level, time, daily log. null = right, but with a hint. row: asked in order, which says nothing about the level. again: it was missed before in this round
   for (const r of lesson ? [false, true] : [onRoad()]) if (!r || onRoad()) { const s = RIGHT[scoreAt(row, r)]; if (right === false) delete s[own(f)]; else if (right && !again) s[own(f)] = 1; } store.set("right", RIGHT); // a lesson has one score, on the real map it counts for that one too
@@ -368,7 +368,10 @@ function flocks(ps, gap) { // boxes around the points that are closer together t
   const o = []; for (const [x, y] of ps) { let b = [x, y, x, y], ps = [[x, y]]; const near = o.filter(g => g.ps.some(p => Math.hypot(p[0] - x, p[1] - y) < gap)); for (const g of near) { b = [Math.min(b[0], g.b[0]), Math.min(b[1], g.b[1]), Math.max(b[2], g.b[2]), Math.max(b[3], g.b[3])]; ps = ps.concat(g.ps); } const i = near.length ? o.indexOf(near[0]) : o.length; o[i] = {b, ps}; for (const g of near.slice(1)) o.splice(o.indexOf(g), 1); }
   return o.map(g => g.b);
 }
-const near = k => I[k].i ? flocks(I[k].i, 40)[0] : core(k); // Kiribati is spread over both edges of the map: only the islands around its capital
+const near = memo(k => { // Kiribati is spread over both edges of the map: only the islands around its capital, with their outlines
+  const f = I[k].i ? flocks(I[k].i, 40) : []; if (f.length < 2) return core(k); const q = f[0];
+  return boxOf([[q[0], q[1]], [q[2], q[3]], ...rings(k).filter(r => { const b = boxOf(r); return b[2] > q[0] - 9 && b[0] < q[2] + 9 && b[3] > q[1] - 9 && b[1] < q[3] + 9; }).flat()]);
+});
 const small = k => roads ? Math.max(I[k].b[2] - I[k].b[0], I[k].b[3] - I[k].b[1]) * V.s < 34 : I[k].l[0][2] * V.s < 16; // hard to see: it gets a ring in the quiz
 
 /* ---- road filter: the matches of all layers are drawn on top of the faded map. A match is named by its full id, because it can belong to another layer ---- */
@@ -672,6 +675,7 @@ $("#hits").addEventListener("click", e => { const li = e.target.closest("[role=o
 /* ---- progress ---- */
 const allText = () => `All ${idsOf(mode).length} ${L.unit[1]}`;
 const chip = f => { const k = keyOf(f), items = itemsOf(f), t = isShield() || L.ask === "number" || (L.show === "abbr" || L.show === "image") && items[k].a ? codeOf(k, items) : ""; return t ? `<span class="code">${esc(t)}</span>` : esc(items[k].n); };
+addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!live() && !lesson && !Q) progress(); }); // progress came from another device (sync.js)
 function progress(missed = []) {
   const fs = all(), done = fs => fs.filter(f => lv(f) >= 3).length, row = fs => fs.map(f => `<button data-c="${f}" class="${missed.includes(f) ? "miss" : ""}" style="--lv:${Math.min(3, lv(f))}" aria-label="${esc(itemOf(f).n)}, ${Math.min(3, lv(f))} of 3">${chip(f)}</button>`).join("");
   $("#ptext").textContent = `${done(fs)} of ${fs.length} learned${typesOf(L).length > 1 ? ` (${TYPES[type]})` : ""}`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; $("#csum").textContent = allText();

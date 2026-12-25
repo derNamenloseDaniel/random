@@ -35,7 +35,7 @@ module.exports = { NOUNS, NAMES, words,
   scripts:{
     catalog:[[/topic:"Bundesstaaten"(?=, country:"(?:Deutschland|Österreich)")/g, `topic:"Bundesländer"`], ["2-digit", "2-stellig"], ["3-digit", "3-stellig"]],
     profile:[[`toLocaleDateString("en"`, `toLocaleDateString("de"`]],
-    overview:[
+    overview:[[`[learned, "learned"]`, `[learned, "gelernt"]`], 
       [`"written"`, `"geschrieben"`], [`e.type === "towns" && "towns"`, `e.type === "towns" && "Orte"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[
@@ -57,7 +57,7 @@ module.exports = { NOUNS, NAMES, words,
     refs:[["window.LEARN_PLACES?.all", "(window.LEARN_PLACES && _de.places(LEARN_PLACES).all)"], ["(?: to ", "(?: bis "]],
     "map-quiz":[
       [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [">2-digit<", ">2-stellig<"], [">3-digit<", ">3-stellig<"], ["${mode}-digit", "${mode}-stellig"], ["</b>time</div>", "</b>Zeit</div>"], ["</b>correct</div>", "</b>richtig</div>"], ["</b>missed</div>", "</b>falsch</div>"], [`["r", "river"]`, `["r", "Fluss"]`], [`"code" : "codes"`, `"Vorwahl" : "Vorwahlen"`],
-      [". The quiz numbers are random. Progress is saved in this browser only.", ". Die Nummern im Quiz sind zufällig. Dein Fortschritt wird nur in diesem Browser gespeichert."],
+      [". The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.", ". Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite."],
       // the borders of the data are named "A and B"
       ['.join(" and ")', '.join(" und ")'], ['by = " and "', 'by = " und "'], ["`Meist zwischen ${b.p[0][0]}`", '`Meist zwischen ${b.p[0][0].replace(" and ", " und ")}`']
     ],

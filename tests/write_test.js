@@ -41,6 +41,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
       await p.evaluate(() => { fillSets("all"); begin(); }); await sleep(200); await ask("ZA"); const g = (await at()).good; say(!/government|parliament/.test(await p.$eval("#num", e => e.innerText)), "no role is asked"); await write(r[1]); await sleep(700); say((await at()).good === g + 1, "any capital of the country is right");
     });
     await part("isles", w, "?mode=country&type=find&set=all&start", async ({ p, say }) => {
+      { const no = await p.evaluate(() => KS.filter(k => { const q = near(k); return !(q[2] - q[0] > 0 && q[3] - q[1] > 0); })); say(!no.length, "every country has a size for the zoom window " + no.join(" ")); }
       const r = await p.evaluate(async () => { const o = {}; for (const k of ["KI", "CV", "MH", "FM", "SC", "TV", "MV", "FJ", "TO", "PW", "BS", "VC"]) {
         Q.key = k; Q.right = [k]; Q.reveal = false; Q.wrong = null; answer("GH"); fit(home(), true); await new Promise(r => setTimeout(r, 150)); const R = [...document.querySelectorAll(".ring:not(.back)")].map(e => ["cx", "cy", "r"].map(a => +e.getAttribute(a)));
         o[k] = {rings:R.length, out:I[k].i.filter(([x, y]) => !R.some(c => Math.hypot(x * V.s + V.x - c[0], y * V.s + V.y - c[1]) <= c[2] + 1)).length, cut:R.some(c => c[0] - c[2] < 0 || c[0] + c[2] > main.w), lens:document.querySelectorAll("#lens .tiny.target").length, drawn:rings(k).length}; } return o; });

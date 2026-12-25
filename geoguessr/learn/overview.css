@@ -73,3 +73,12 @@ body:not(.list){display:flex;flex-direction:column;height:100dvh;overflow:hidden
 }
 @media (hover:none){#notes{display:none}}
 @media (prefers-color-scheme:dark){#atlas{--some:#e0a526;--full:#2f9e5a;--new:#4a7ecb}}
+/* connecting devices: the line in the profile and its window */
+.synced .btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:10px 14px} .synced svg{flex:none;width:30px;height:26px;color:var(--accent)} .synced small{display:block;font-weight:400;font-size:13.5px}
+#connect{width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:18px 22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)} #connect::backdrop{background:#0009} #connect:focus{outline:none}
+#connect header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px} #connect h2{margin:0;font-size:20px} #connect .x{border:0;background:none;font-size:26px;line-height:1;padding:6px 8px;margin:-6px -8px -6px 0;border-radius:8px} #connect p{margin:0 0 10px} .cnote{padding:9px 12px;border-radius:9px;background:var(--bg);font-weight:600}
+.cshow{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:center} #connect .cscan p{margin:8px 0 0;font-size:13.5px;text-align:center} .cqr svg{display:block;width:100%;border-radius:10px;border:1px solid var(--line)} #connect .ccode{font:700 34px/1.1 ui-monospace,Consolas,Menlo,monospace;letter-spacing:1px;margin:0 0 4px;white-space:nowrap}
+.crow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px} #cform{margin:16px 0 14px;padding-top:14px;border-top:1px solid var(--line)} #cform label{display:block;font-weight:600;margin-bottom:6px} #cin{width:130px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:700 18px ui-monospace,Consolas,Menlo,monospace}
+.csafe{border-top:1px solid var(--line);padding-top:10px} .csafe summary{cursor:pointer;font-weight:600;padding:3px 0 8px} .csafe input{position:absolute;opacity:0;width:1px;height:1px} .csafe label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.cdev{list-style:none;margin:0 0 10px;padding:0} .cdev li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)} .cdev li:first-child{border:0} .cdev small{display:block;font-size:13.5px}
+@media (max-width:520px){#connect{padding:16px} .cshow{grid-template-columns:1fr;gap:14px;text-align:center} .cscan{order:1} .cqr{max-width:200px;margin:0 auto;width:100%}}

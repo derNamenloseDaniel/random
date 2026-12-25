@@ -139,5 +139,6 @@ function setView(v, kept) {
 }
 $("#views").onclick = e => { const b = e.target.closest("button"); if (b) { setView(b.dataset.v, true); scrollTo(0, 0); } };
 function render() { Profile.draw(); Atlas.draw(); sections(); }
+addEventListener("synced", () => { if (document.body.classList.contains("ready") || $("#cats")?.children.length) render(); }); Sync.on(() => Profile.draw()); // progress came from another device
 Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
 addEventListener("pageshow", e => e.persisted && render()); addEventListener("storage", render);

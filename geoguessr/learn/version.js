@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.16", at:"2026-12-25T18:13+01:00", list:[["new", "Profile: the same progress on phone, tablet and PC"], ["new", "Connected devices: see them all, remove any"], ["new", "A rescue link or a file, in case the browser data gets deleted"], ["fixed", "World: the zoom window of small island states such as Jamaica and Singapore was empty"]]},
     {v:"1.15", at:"2026-12-25T16:33+01:00", list:[["fixed", "World: Kiribati is marked on both sides of the map, with all its islands"], ["fixed", "World: island countries show every group of islands, not only the largest island"], ["fixed", "World: islands that were missing are back, like the Azores"]]},
     {v:"1.14", at:"2026-12-25T14:17+01:00", list:[["fixed", "Phones and tablets: zooming and moving the map is much faster now, on every map"], ["fixed", "German version: Bundesländer for Germany and Austria"]]},
     {v:"1.13", at:"2026-12-25T13:22+01:00", list:[["new", "Phone codes: Highlight. An area lights up, you pick its number"], ["new", "Argentina: Split. Every separate piece comes up on its own"], ["better", "Moving lines need far less power, good for tablets"], ["fixed", "Long answers no longer push the panel around in low windows"]]},

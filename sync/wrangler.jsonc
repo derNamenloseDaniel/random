@@ -1,0 +1,12 @@
+{
+  // npx wrangler deploy                    publish it
+  // npx wrangler dev --var LOCAL:1         on this computer only
+  "name": "learnable-maps-sync",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "7301", "simple": { "limit": 150, "period": 60 } }]
+}

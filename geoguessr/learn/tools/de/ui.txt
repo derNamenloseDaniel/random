@@ -47,8 +47,8 @@ Keep solved ones on the map
 = Gelöste auf der Karte lassen
 About this map
 = Über diese Karte
-{0} {1}Progress is saved in this browser only.
-= {0} {1}Der Fortschritt wird nur in diesem Browser gespeichert.
+{0} {1}Progress is saved in this browser. To have it on other devices too, open the profile on the start page.
+= {0} {1}Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.
 What to learn
 = Was lernen
 Switch the map (R)
@@ -1195,8 +1195,8 @@ Profile
 = Profil
 Your picture
 = Dein Bild
-Progress is saved in this browser only.{0}
-= Dein Fortschritt wird nur in diesem Browser gespeichert.{0}
+Progress is saved in this browser only.
+= Dein Fortschritt wird nur in diesem Browser gespeichert.
 Last 7 days
 = Letzte 7 Tage
 Regions, provinces and islands
@@ -1409,3 +1409,171 @@ World: island countries show every group of islands, not only the largest island
 = Welt: Inselstaaten zeigen jede Inselgruppe, nicht nur die größte Insel
 World: islands that were missing are back, like the Azores
 = Welt: Fehlende Inseln sind wieder da, zum Beispiel die Azoren
+iPhone
+=
+iPad
+=
+Android phone
+= Android-Handy
+Android tablet
+= Android-Tablet
+Windows PC
+= Windows-PC
+Mac
+=
+Chromebook
+=
+Linux PC
+= Linux-PC
+Device
+= Gerät
+POST
+=
+GET
+=
+DELETE
+=
+AbortError
+=
+Connected. Both devices now have the same progress.
+= Verbunden. Beide Geräte haben jetzt denselben Fortschritt.
+This code or link is no longer valid. Open a new one on the other device.
+= Dieser Code oder Link gilt nicht mehr. Öffne auf dem anderen Gerät einen neuen.
+Too many wrong codes. Please wait 15 minutes.
+= Zu viele falsche Codes. Bitte warte 15 Minuten.
+Another device is just using this code.
+= Ein anderes Gerät benutzt diesen Code gerade.
+The other device said no.
+= Das andere Gerät hat abgelehnt.
+No connection. Please try again.
+= Keine Verbindung. Bitte versuch es noch einmal.
+The storage of this browser is full.
+= Der Speicher dieses Browsers ist voll.
+This is the code of this device. Type it on the other one.
+= Das ist der Code dieses Geräts. Gib ihn auf dem anderen ein.
+Valid for 1 more minute
+= Noch 1 Minute gültig
+Valid for {0} more minutes
+= Noch {0} Minuten gültig
+just now
+= gerade eben
+{0} minutes ago
+= vor {0} Minuten
+In case the browser data gets deleted
+= Falls die Browserdaten gelöscht werden
+A file is a copy of today. It does not stay up to date.
+= Eine Datei ist eine Kopie von heute. Sie bleibt nicht aktuell.
+Load file
+= Datei laden
+The rescue link brings everything back, on any device. Send it only to yourself: whoever has it can see and change your progress.
+= Der Rettungslink holt alles zurück, auf jedem Gerät. Schick ihn nur dir selbst: Wer ihn hat, kann deinen Fortschritt sehen und ändern.
+Save rescue link
+= Rettungslink sichern
+Save as file
+= Als Datei sichern
+One moment…
+= Einen Moment …
+Connect a device
+= Gerät verbinden
+Or scan this with the camera of a phone or tablet.
+= Oder scanne das mit der Kamera von Handy oder Tablet.
+Open the profile on the other device and type this code there:
+= Öffne auf dem anderen Gerät das Profil und gib dort diesen Code ein:
+Code {0}
+=
+Does the other device show a code?
+= Zeigt das andere Gerät einen Code?
+Connect
+= Verbinden
+Your progress is stored encrypted, without name or e-mail address. Only your devices can read it.
+= Dein Fortschritt wird verschlüsselt gespeichert, ohne Name und E-Mail-Adresse. Nur deine Geräte können ihn lesen.
+Send link
+= Link senden
+Copy link
+= Link kopieren
+Show a new code
+= Neuen Code zeigen
+wants to connect to your progress.
+= möchte sich mit deinem Fortschritt verbinden.
+Only allow it if you are just typing the code there yourself.
+= Lass es nur zu, wenn du den Code dort gerade selbst eingibst.
+Allow this device?
+= Dieses Gerät zulassen?
+Allow
+= Zulassen
+No
+= Nein
+Now tap
+= Tippe jetzt auf
+on the other device.
+= – und zwar am anderen Gerät.
+Almost done
+= Fast fertig
+Connecting
+= Wird verbunden
+{0} What you learned here is kept and added.
+= {0} Was du hier gelernt hast, bleibt und kommt dazu.
+Connect this device?
+= Dieses Gerät verbinden?
+Your saved progress comes to this device.
+= Dein gesicherter Fortschritt kommt auf dieses Gerät.
+This device and the other one then have the same progress.
+= Dieses und das andere Gerät haben dann denselben Fortschritt.
+Disconnect this device
+= Dieses Gerät trennen
+Connected devices
+= Verbundene Geräte
+This device
+= Dieses Gerät
+Last used: {0}
+= Zuletzt benutzt: {0}
+Remove
+= Entfernen
+Could not sync. It will be tried again.
+= Abgleich nicht möglich. Es wird wieder versucht.
+Synced: {0}
+= Abgeglichen: {0}
+Connect another device?
+= Weiteres Gerät verbinden?
+Loaded. Your progress here was kept.
+= Geladen. Dein Fortschritt hier ist geblieben.
+This file does not fit here.
+= Diese Datei passt hier nicht.
+Copy this link:
+= Kopiere diesen Link:
+Open this on the other device. The link works once, for 30 minutes.
+= Öffne das auf dem anderen Gerät. Der Link geht einmal, 30 Minuten lang.
+My rescue link for the learnable maps. Keep it to yourself.
+= Mein Rettungslink für die Lernkarten. Nicht weitergeben.
+Disconnect this device? Its progress stays here, but it is no longer synced.
+= Dieses Gerät trennen? Der Fortschritt bleibt hier, wird aber nicht mehr abgeglichen.
+This device is no longer connected.
+= Dieses Gerät ist nicht mehr verbunden.
+Connect devices
+= Geräte verbinden
+Remove this device? It keeps what it has, but it gets nothing new and can no longer change anything here. Your old rescue link stops working.
+= Dieses Gerät entfernen? Es behält, was es hat, bekommt aber nichts Neues und kann hier nichts mehr ändern. Dein alter Rettungslink gilt dann nicht mehr.
+Removed.
+= Entfernt.
+1 device connected
+= 1 Gerät verbunden
+{0} devices connected
+= {0} Geräte verbunden
+Transfer and sync progress
+= Fortschritt übertragen und synchronisieren
+This device was disconnected
+= Dieses Gerät wurde getrennt
+To a phone, tablet or another browser
+= Auf Handy, Tablet oder einen anderen Browser
+QR code
+= QR-Code
+Delete all progress, best times and the history of every map, on all connected devices? This cannot be undone.
+= Den ganzen Fortschritt, die Bestzeiten und den Verlauf aller Karten löschen, auf allen verbundenen Geräten? Das lässt sich nicht rückgängig machen.
+Profile: the same progress on phone, tablet and PC
+= Profil: derselbe Fortschritt auf Handy, Tablet und PC
+Connected devices: see them all, remove any
+= Verbundene Geräte: alle sehen, jedes entfernen
+A rescue link or a file, in case the browser data gets deleted
+= Rettungslink oder Datei, falls die Browserdaten gelöscht werden
+World: the zoom window of small island states such as Jamaica and Singapore was empty
+= Welt: Die Lupe für kleine Inselstaaten wie Jamaika und Singapur war leer
