@@ -180,3 +180,18 @@ window.tie = (row, sec) => {
   };
   new ResizeObserver(draw).observe(row);
 };
+
+/* Moving the map on phones and tablets. Drawing hundreds of outlines and labels anew for every step of a finger is far too slow there, so the finished picture is moved
+   and scaled as a whole, which costs almost nothing, and the map is drawn once when the fingers rest. drawn(v): the map was just drawn for this view.
+   move(v): shows the view by moving the picture, false = it has to be drawn. hold(f): the size of the map is read once while f draws, not again after every new label. */
+window.Glide = (map, draw) => {
+  const pane = document.createElement("div"), film = document.createElement("div"), touch = matchMedia("(pointer:coarse)"); pane.id = "pane"; film.id = "film"; map.before(pane); pane.append(film); film.append(map); // pane: the frame, film: what moves in it. Not the map itself, its texts would be measured anew each time
+  let rect = null; map.getBoundingClientRect = () => moved && rect || (rect = pane.getBoundingClientRect()); addEventListener("scroll", () => rect = null, true); addEventListener("resize", () => rect = null); // the place on the page, no matter how the picture is moved
+  let at = null, timer = 0, moved = false, size = null; const end = () => { clearTimeout(timer); if (moved) draw(); }, wait = ms => { clearTimeout(timer); timer = setTimeout(end, ms); };
+  for (const n of ["clientWidth", "clientHeight"]) { const get = Object.getOwnPropertyDescriptor(Element.prototype, n).get; Object.defineProperty(map, n, {get:() => size ? size[n] : get.call(map)}); }
+  let down = 0; pane.addEventListener("pointerdown", () => down++, true); for (const n of ["pointerup", "pointercancel"]) addEventListener(n, e => { down = e.isPrimary ? 0 : Math.max(0, down - 1); if (moved && !down) wait(60); });
+  pane.addEventListener("click", end, true); // what is clicked has to be where it is seen
+  return {pane, drawn(v) { at = {...v}; clearTimeout(timer); if (moved) { moved = false; film.style.transform = ""; pane.classList.remove("moving"); } },
+    move(v) { const k = at && v.s / at.s; if (!at || !touch.matches || k > 3 || k < .34) return false; if (!moved) { moved = true; pane.classList.add("moving"); } film.style.transform = `translate(${v.x - at.x * k}px,${v.y - at.y * k}px) scale(${k})`; wait(down ? 260 : 90); return true; },
+    hold(f) { if (size) return f(); size = {clientWidth:map.clientWidth, clientHeight:map.clientHeight}; try { return f(); } finally { size = null; } }};
+};

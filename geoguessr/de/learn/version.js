@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.14", at:"2026-12-25T14:17+01:00", list:[["fixed", "Handy und Tablet: Zoomen und Verschieben geht jetzt viel schneller, auf jeder Karte"], ["fixed", "„Bundesländer“ statt „Bundesstaaten“ bei Deutschland und Österreich"]]},
     {v:"1.13", at:"2026-12-25T13:22+01:00", list:[["new", "Vorwahlen: Highlight. Ein Gebiet leuchtet auf, du wählst seine Nummer"], ["new", "Argentinien: Split. Jedes einzelne Stück kommt für sich dran"], ["better", "Bewegte Linien brauchen viel weniger Leistung, gut für Tablets"], ["fixed", "Lange Lösungstexte verschieben in niedrigen Fenstern nichts mehr"]]},
     {v:"1.12", at:"2026-12-25T12:58+01:00", list:[["new", "Konfetti für eine perfekte Runde"], ["better", "Gemischt ist immer eine neue Reihenfolge, nie zufällig der Reihe nach"], ["better", "Nach einer perfekten Runde der Reihe nach mit einem Klick zu gemischt"], ["better", "Gebiete, die noch mal drankommen, haben nach dem ersten Treffer einen grünen Rand"], ["better", "Argentinien: 29 in drei Gruppen, mit Schalter für die Linien"], ["better", "Städte mit nur 3 Ziffern in der Vorwahl sind so gekennzeichnet"]]},
     {v:"1.11", at:"2026-12-25T04:40+01:00", list:[["better", "Quiz-Knöpfe beim Lernen: Der Rahmen zeigt, was geschafft ist"]]},

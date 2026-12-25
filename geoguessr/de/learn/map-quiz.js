@@ -91,7 +91,7 @@ const tint = k => { const f = FAM[fam(k)]; return `hsl(${f.h} ${f.s}% ${(depth(k
 const fillOf = k => live() || window.lesson?.test ? "var(--plain)" : tint(k); // colored for studying, neutral in the quiz: colors would give the answer away
 
 /* ---- map: the main map and the zoom window are drawn the same way ---- */
-const map = $("#map"), view = $("#view");
+const map = $("#map"), view = $("#view"), glide = Glide(map, () => paint());
 let V = {x:0, y:0, s:1};
 const panes = [{svg:map, root:view, get s() { return V.s; }, sees:(x, y) => { const X = x * V.s + V.x, Y = y * V.s + V.y; return X > -20 && Y > -20 && X < map.clientWidth + 20 && Y < map.clientHeight + 20; }}];
 /* zoom window: opens next to the region that is pointed at or open, as long as the region is small on screen */
@@ -307,7 +307,9 @@ function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names 
 }
 let picker = null; const picking = () => !!picker?.on; // choosing a quiz (picker.js): the map shows what a choice contains
 const isPure = () => bare && !road && !guide && !lesson && !picking(); // focus mode: pointing and clicking do nothing, a search still shows the place
-function paint() { // everything with a constant on-screen size
+const paint = () => glide.hold(repaint);
+function repaint() { // everything with a constant on-screen size
+  glide.drawn(V); view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`);
   const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4 || live(); $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
   view.classList.toggle("sect", section()); focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   const simple = document.body.matches(".clean:not(.road)"), lines = mode !== 3 || simple ? [] : lesson ? lesson.route || [] : picking() ? picker.line ? linesOf(setId) : [] : section() ? linesOf(near2d) : pattern() ? linesOf(fam(pinned)) : [], route = lines[0]?.[0] && quiet(fam(lines[0][0])) && document.body.classList.contains("nolines") ? [] : lines, onWay = new Set(route.flat().filter(k => VIA[k]));
@@ -384,7 +386,7 @@ function paint() { // everything with a constant on-screen size
   }
   if (lesson?.hov) lesson.lit();
 }
-const apply = () => { view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`); paint(); };
+const apply = () => { if (!ptr.size && !goal || !glide.move(V)) paint(); }; // the map only moves, nothing else has changed
 let anim = 0, goal = null; // goal: the view the map is on its way to
 function moveTo(t, quick) {
   cancelAnimationFrame(anim); refs.moved(); goal = null; if (quick || calm.matches) { V = t; return apply(); }
@@ -419,7 +421,7 @@ function zoomAt(f, cx = map.clientWidth / 2, cy = map.clientHeight / 2, smooth) 
 }
 map.addEventListener("wheel", e => { e.preventDefault(); const r = map.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
 const ptr = new Map(); let dragged = false, start = null;
-map.addEventListener("pointerdown", e => { ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) { dragged = false; start = [e.clientX, e.clientY]; } });
+glide.pane.addEventListener("pointerdown", e => { ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) { dragged = false; start = [e.clientX, e.clientY]; } });
 addEventListener("pointermove", e => {
   const p = ptr.get(e.pointerId); if (!p) return; const r = map.getBoundingClientRect();
   if (ptr.size === 1) {
@@ -445,7 +447,7 @@ for (const p of panes) {
     if (picking()) return picker.take(k); if (isPure()) { if (pinned) { pinned = null; show(null); } return; } if (guide) endGuide(); pinned = k && k !== pinned ? k : null; src = p; curY = e.clientY; if (e.pointerType === "touch") { hov = null; at4 = pinned && e.target.dataset?.c || null; } show(pinned); paint();
   });
   p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k, c = e.target.dataset?.c || null; if (e.pointerType === "touch" || c && c === at4) return; /* drawn anew below the mouse */ if (c !== at4) { at4 = c; paint(); } if (lesson) return lesson.over(k, e); if (picking()) return picker.hover(k); clearCls("hot"); if (live() && (road || Q.type !== "find")) return; if (k) cls(k, "hot"); if (live()) return focus(); if (isPure()) return; hov = k || null; if (!pinned) { src = p; curY = e.clientY; } if (near2d && !shown) document.querySelectorAll(".fams .wn").forEach(e => e.classList.toggle("at", e.textContent === k)); else if (!pinned && !guide && k) show(k); paint(); });
-  p.svg.addEventListener("pointerleave", () => { clearCls("hot"); hov = at4 = null; if (lesson) return lesson.over(null); if (picking()) return picker.hover(null); if (live()) return focus(); if (isPure()) return; if (!pinned && !guide) show(null); paint(); });
+  p.svg.addEventListener("pointerleave", e => { if (e.pointerType === "touch") return; clearCls("hot"); hov = at4 = null; if (lesson) return lesson.over(null); if (picking()) return picker.hover(null); if (live()) return focus(); if (isPure()) return; if (!pinned && !guide) show(null); paint(); });
 }
 /* one 4-digit code, pointed at on the map or in the text: both look the same */
 function draw4(p, s, put) {

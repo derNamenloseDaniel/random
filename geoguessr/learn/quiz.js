@@ -165,7 +165,7 @@ function distTo(b, lines, x, y, max) { // distance from a point to a road in map
 }
 
 /* ---- the map and the zoom window are drawn the same way: shapes in map units, on top of them everything with a constant size, in pixels ---- */
-const map = $("#map"), view = $("#view");
+const map = $("#map"), view = $("#view"), glide = Glide(map, () => paint());
 let V = {x:0, y:0, s:1}, E = {}, looks = 0; // the view, the path of every item, number of the last change of colors
 const pane = (svg, view) => ({svg, view, over:svg.querySelector(".over"), pool:new Map(), boxes:[], t:{x:0, y:0, s:1}, w:1, h:1}), main = pane(map, view), lens = pane($("#lens svg"), $("#lens g"));
 for (const p of [main, lens]) { p.gL = el("g", {}, p.over); p.gT = el("g", {}, p.over); }
@@ -424,8 +424,9 @@ const back = () => { const f = pinned && full(pinned); pin(null); if (filt) { co
 const noFilter = () => { if (C.filter) runFilter("", false); clearFind(true); };
 
 let raf = 0; const frame = () => { raf ||= requestAnimationFrame(() => { raf = 0; paint(); }); }; // at most one repaint per frame
-function paint() {
-  main.t = V; main.w = map.clientWidth; main.h = map.clientHeight; view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`); dots(); document.body.classList.toggle("pure", bare);
+const paint = () => glide.hold(repaint), slide = () => { if (!ptr.size || !glide.move(V)) frame(); }; // slide: the map only moves, nothing else has changed
+function repaint() {
+  glide.drawn(V); main.t = V; main.w = map.clientWidth; main.h = map.clientHeight; view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`); dots(); document.body.classList.toggle("pure", bare);
   const q = live(); outline(!q ? shown : roads ? hov : null); $("#stage").classList.toggle("focus", q && !roads && KS.length <= 120 && !!hov && !dim(hov)); placeLens();
   const sig = [V.x, V.y, V.s, main.w, main.h, bare, looks, pictures].join(); if (sig !== main.sig) { main.sig = sig; layout(main); } overlay(main); if (lens.on) { if (lens.sig !== lens.drawn) { lens.drawn = lens.sig; layout(lens); } overlay(lens); }
   refs.draw();
@@ -464,8 +465,8 @@ function fillLens() { // the shapes in the zoom window look like those on the ma
 const narrow = () => innerWidth <= 820, zoomed = () => V.s / fitted().s; // 1 = the whole country is in view
 let anim = 0, goal = null, settled = true; // goal: the view the map is on its way to. settled: nobody has zoomed or moved it by hand
 function moveTo(t, quick) {
-  refs.moved(); cancelAnimationFrame(anim); goal = null; if (quick || calm.matches) { V = t; return frame(); } goal = t; const a = {...V}, t0 = performance.now();
-  const step = n => { const p = clamp(0, (n - t0) / 350, 1), e = 1 - (1 - p) ** 3; if (p >= 1) { V = t; goal = null; } else { V = {x:a.x + (t.x - a.x) * e, y:a.y + (t.y - a.y) * e, s:a.s + (t.s - a.s) * e}; anim = requestAnimationFrame(step); } paint(); }; anim = requestAnimationFrame(step);
+  refs.moved(); cancelAnimationFrame(anim); goal = null; if (quick || calm.matches) { V = t; return slide(); } goal = t; const a = {...V}, t0 = performance.now();
+  const step = n => { const p = clamp(0, (n - t0) / 350, 1), e = 1 - (1 - p) ** 3; if (p >= 1) { V = t; goal = null; } else { V = {x:a.x + (t.x - a.x) * e, y:a.y + (t.y - a.y) * e, s:a.s + (t.s - a.s) * e}; anim = requestAnimationFrame(step); if (glide.move(V)) return; } paint(); }; anim = requestAnimationFrame(step);
 }
 let edges = [], room = {}; // edges: points close together on all borders and roads, room: the last result of whole()
 function trace() { // the points on the borders or roads of the layer, one for each small square
@@ -515,10 +516,10 @@ function refit() { // the map has another size: the whole country again, or the 
 }
 map.addEventListener("wheel", e => { e.preventDefault(); const r = map.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
 const ptr = new Map(); let dragged = false, start = null, down = null;
-map.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; ptr.set(e.pointerId, down); if (ptr.size === 1) { dragged = false; start = down; } });
+glide.pane.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; ptr.set(e.pointerId, down); if (ptr.size === 1) { dragged = false; start = down; } });
 addEventListener("pointermove", e => {
   const p = ptr.get(e.pointerId); if (!p) return; const r = map.getBoundingClientRect();
-  if (ptr.size === 1) { if (!dragged && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return; dragged = true; settled = false; refs.moved(); map.classList.add("drag"); cancelAnimationFrame(anim); goal = null; V = keep({s:V.s, x:V.x + e.clientX - p[0], y:V.y + e.clientY - p[1]}); frame(); }
+  if (ptr.size === 1) { if (!dragged && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) return; dragged = true; settled = false; refs.moved(); map.classList.add("drag"); cancelAnimationFrame(anim); goal = null; V = keep({s:V.s, x:V.x + e.clientX - p[0], y:V.y + e.clientY - p[1]}); slide(); }
   else { const o = [...ptr].find(([i]) => i !== e.pointerId)[1], f = Math.hypot(e.clientX - o[0], e.clientY - o[1]) / Math.max(1, Math.hypot(p[0] - o[0], p[1] - o[1])); dragged = true; zoomAt(f, (e.clientX + o[0]) / 2 - r.left, (e.clientY + o[1]) / 2 - r.top); }
   ptr.set(e.pointerId, [e.clientX, e.clientY]);
 });
