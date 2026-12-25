@@ -28,7 +28,7 @@ jobs:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card steady result score zone eye bars four bubbles dots pointer}
-          - {group: map, suites: refs_1 refs_2 cities sizes hover clicks zoom glide area same told steps tips old}
+          - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}
           - {group: quiz-1, suites: data codes fourth quiz_usa quiz_usa_roads quiz_phone_1 quiz_phone_2}
           - {group: quiz-2, suites: quiz_america quiz_europe quiz_roads}
           - {group: quiz-3, suites: quiz_asia names_1 names_2 names_3}
