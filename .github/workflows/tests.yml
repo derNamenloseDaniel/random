@@ -27,7 +27,7 @@ jobs:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
-          - {group: pages, suites: page_ar page_vn overview world_map card steady result score zone eye bars four dots pointer}
+          - {group: pages, suites: page_ar page_vn overview world_map card steady result score zone eye bars four bubbles dots pointer}
           - {group: map, suites: refs_1 refs_2 cities sizes hover clicks zoom area same told steps tips old}
           - {group: quiz-1, suites: data codes fourth quiz_usa quiz_usa_roads quiz_phone}
           - {group: quiz-2, suites: quiz_america quiz_europe quiz_roads}

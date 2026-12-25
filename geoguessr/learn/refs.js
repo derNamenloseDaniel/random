@@ -57,8 +57,8 @@ if (GEO) {
   const asArea = t => { const k = t.type === "k" && t.same.length === 1 && t.same[0]; return k && REG[mode][k] && !guide && !isPure() && (lesson ? !lesson.test && lesson.on.includes(k) : !live() && !picking() && !!shown) ? k : null; };
   const light = (k, v, e) => { if (lesson) { if (v || lesson.hov === k) lesson.point(v ? k : e.closest("[data-row]:hover")?.dataset.row); /* back on its row */ } else cls(k, "hot", v); };
   function point(e) {
-    clearTimeout(back); if (on?.e === e) return; if (on) { on.e.classList.remove("on"); if (on.as) light(on.as, false, on.e); } on = {e, ...resolve(e)}; on.as = asArea(on); e.classList.add("on");
-    const st = $("#stage").classList; st.toggle("spot-area", !!on.areas && !on.as); st.toggle("spot", !on.as); st.toggle("aside", !!on.as); if (on.as) light(on.as, true);
+    clearTimeout(back); if (on?.e === e) return; if (on) { on.e.classList.remove("on"); if (on.as) light(on.as, false, on.e); } on = {e, ...resolve(e)}; on.as = asArea(on); on.four = mode === 3 && on.type === "k" && !on.same[1] && on.same[0].length === 4 && D.r4?.[on.same[0].slice(0, 3)] ? on.same[0] : null; e.classList.add("on");
+    const st = $("#stage").classList; st.toggle("spot-area", !!on.areas && !on.as && !on.four); st.toggle("spot", !on.as && !on.four); st.toggle("aside", !!on.as); if (on.as) light(on.as, true);
     const v0 = goal || V; if (!seen(on, v0)) { // zoom out just far enough to take it in, and return afterwards
       home ||= {...v0}; const r = rect(v0), f = D.fit, t = on.box, m = 42 / v0.s, v = [Math.max(r[0], Math.min(f[0], t[0])), Math.max(r[1], Math.min(f[1], t[1])), Math.min(r[2], Math.max(f[2], t[2])), Math.min(r[3], Math.max(f[3], t[3]))];
       go(fitted([Math.min(v[0], t[0] - m), Math.min(v[1], t[1] - m), Math.max(v[2], t[2] + m), Math.max(v[3], t[3] + m)], v0.s));
@@ -78,7 +78,7 @@ if (GEO) {
   const inside = (x, y, t, f, s) => { const r = rect(), w = (t.length * f * .32 + 8) / s, h = f / s; return [Math.max(r[0] + w, Math.min(r[2] - w, x)), Math.max(r[1] + h, Math.min(r[3] - h, y)) + f * .35 / s]; }; // the middle of a name, never cut off at the edge
   function drawSpot(p, s) {
     if (p !== panes[0]) return; if (on && !on.e.isConnected) { if (on.as) cls(on.as, "hot", false); on = home = null; $("#stage").classList.remove("spot", "spot-area", "aside"); } // the text is gone: the map has moved on as well
-    if (!on || on.as) return; const g = p.gT, put = (x, y, t, f, a = "middle") => { const e = el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g); e.textContent = t; };
+    if (!on || on.as || on.four) return; const g = p.gT, put = (x, y, t, f, a = "middle") => { const e = el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g); e.textContent = t; };
     for (const e of view.querySelectorAll("text")) if (on.same.includes(e.textContent) || (on.type === "p" && on.same[1].split(" ").includes(e.textContent) && e.classList.contains("b-big"))) e.style.visibility = "hidden"; // written once, bigger
     if (on.type === "k") for (const e of view.querySelectorAll(".lab.four")) e.classList.toggle("own", on.same.includes(e.textContent.slice(0, 3))); // its 4-digit codes stay readable
     if (on.areas) {
@@ -96,6 +96,6 @@ if (GEO) {
   }
   const codeAt = (x, y) => Object.keys(D.r2).find(k => hit.isPointInPath(new Path2D(D.r2[k].d), x, y));
   const again = () => { const e = on?.e; if (e?.isConnected) { on = null; point(e); } }; // the map got a new size: keep the place in view
-  Object.assign(refs, {code:() => on?.as || null, inside, link, moved, again, towns, codeAt, draw:drawSpot, prov:n => AREA[n] ? tag("p", n, esc(n)) : esc(n), river:n => RIVER[n] ? tag("r", n, esc(n)) : esc(n), town:(n, x, y) => tag("c", `${x}|${y}|${n}`, esc(n))});
+  Object.assign(refs, {code:() => on?.as || null, four:() => on?.four || null, inside, link, moved, again, towns, codeAt, draw:drawSpot, prov:n => AREA[n] ? tag("p", n, esc(n)) : esc(n), river:n => RIVER[n] ? tag("r", n, esc(n)) : esc(n), town:(n, x, y) => tag("c", `${x}|${y}|${n}`, esc(n))});
   for (const e of [...$("#read").children]) if (e.tagName !== "SUMMARY") e.outerHTML = link(e.outerHTML); // how to read a number: the code and the town of the example, too
 }

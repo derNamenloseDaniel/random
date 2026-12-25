@@ -61,7 +61,8 @@ document.body.innerHTML = `
 
 /* ---- the open layer. An item is named by its key on the map and by its full id <layer>/<key> in the progress and in the quiz ---- */
 let tiny = {}, tinyAt = 0; // the dots, and the zoom they were drawn for
-function dots() { if (!L.dots || tinyAt === V.s) return; tinyAt = V.s; for (const k in tiny) { const px = I[k].l[0][2] * V.s; const on = px < (narrow() ? 1.4 : 3); tiny[k].style.display = on ? "" : "none"; if (on) tiny[k].setAttribute("r", ((narrow() ? 3.6 : 5) / V.s).toFixed(3)); } }
+function dots() { const ask = L.dots && live() && marked(Q.type) ? Q.right : [], now = V.s + ask.join(); if (!L.dots || tinyAt === now) return; tinyAt = now; // the asked one is never smaller than 14 px
+  for (const k in tiny) { const b = I[k].b, px = I[k].l[0][2] * V.s, big = ask.includes(k) && Math.max(b[2] - b[0], b[3] - b[1]) * V.s < 14, on = big || px < (narrow() ? 1.4 : 3); tiny[k].style.display = on ? "" : "none"; if (on) tiny[k].setAttribute("r", ((big ? 7 : narrow() ? 3.6 : 5) / V.s).toFixed(3)); } }
 let L = null, mode = "", cur = "", I = {}, KS = [], ORD = [], roads = false; // settings and id of the layer; cur = the layer that is drawn; its items, keys, keys in the order of labeling, roads or areas
 const full = k => cur + "/" + k, kindOf = f => f.slice(0, f.indexOf("/")), keyOf = f => f.slice(f.indexOf("/") + 1), itemsOf = f => D.layers[kindOf(f)].items, itemOf = f => itemsOf(f)[keyOf(f)];
 const TYPES = {find:"Finden", name:"Benennen", namew:"Benennen, schriftlich", flag:"Flagge", flagw:"Flagge, schriftlich", shape:"Umriss", shapew:"Umriss, geschrieben", abbr:"Kürzel", abbrw:"Kürzel, geschrieben", towns:"Orte"}; let type = "find"; // find: click it on the map, name: the reverse, towns: a road by the towns on it, flag: the country of a flag, shape: the name of an outline, abbr: the state of two letters. ...w: the answer is written (layer option `write`)
@@ -484,7 +485,7 @@ function whole() {
 }
 function fitted(b) { // the view that shows box b in the free part of the map. Without a box: the whole country
   if (!b) return {...whole()};
-  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, max = fitted().s * (roads ? 16 : 9), s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
+  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, max = fitted().s * (roads ? 16 : live() && marked(Q.type) ? 30 : 9) /* a tiny asked country has to be seen, too */, s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
   return {s, x:(w - (b[0] + b[2]) * s) / 2, y:(h - (b[1] + b[3]) * s) / 2};
 }
 function closeUp(k) { // a small asked item is enlarged, but only so far that one still sees where it is

@@ -479,6 +479,12 @@ Stop here
 = Hier aufhören
 Show pattern
 = Muster zeigen
+DOMContentLoaded
+=
+Simple view
+= Einfache Ansicht
+Only the colors and their numbers
+= Nur die Farben und ihre Nummern
 You see the question and click the place.
 = Du siehst die Frage und klickst den Ort an.
 A place is marked and you pick its name.

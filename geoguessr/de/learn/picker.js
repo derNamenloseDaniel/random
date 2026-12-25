@@ -10,9 +10,14 @@ window.wayPoints = (ks, at, via = {}) => ks.flatMap((k, i) => { if (via[k]) retu
 window.wayColour = (i, n) => { const t = n > 1 ? i / (n - 1) : 0; return `hsl(${(56 - 62 * t).toFixed(0)} 100% ${(88 - 38 * t).toFixed(0)}%)`; }; // pale yellow at the start, red at the end
 /* "Show pattern": the lines of an area and the words about them, switched together. In a lesson and in the list of areas it is on, and off only for a moment: the lines are back with another area or step, before and after an exercise and when the lesson closes.
    data-own: the switch of one open code in the side panel, off at first and remembered (map-quiz.js) */
-window.patBtn = (on = true, own) => `<button type="button" class="pat" role="switch" aria-checked="${on}"${own ? " data-own" : ""}><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><path d="M2 11C6 1 10 1 13 7s7 5 11-4"/></svg>Muster zeigen<i></i></button>`;
-window.hideLines = v => { document.body.classList.toggle("nolines", !!v); for (const e of document.querySelectorAll(".pat:not([data-own])")) e.setAttribute("aria-checked", !v); };
-document.addEventListener("click", e => { if (e.target.closest?.(".pat:not([data-own])")) hideLines(!document.body.classList.contains("nolines")); });
+const swPat = (on, own) => `<button type="button" class="pat" role="switch" aria-checked="${on}" aria-label="Muster zeigen" title="Muster zeigen"${own ? " data-own" : ""}><svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true"><path d="M2 11C6 1 10 1 13 7s7 5 11-4"/></svg><i></i></button>`;
+const swSim = () => `<button type="button" class="sim" role="switch" aria-checked="${document.body.classList.contains("clean")}" title="Nur die Farben und ihre Nummern"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M1 3 8 1l1 7-7 5z"/><path d="m9.500 1 9 2-2 5-6 0z"/><path d="m3 14 6.500-5h7l1 6z"/></svg>Einfache Ansicht<i></i></button>`;
+window.patBtn = (on = true, own) => `<div class="sws">${swPat(on, own)}</div>`; // the pattern alone
+window.viewBtns = line => `<div class="sws">${line ? swPat(true) : ""}${swSim()}</div>`; // with "Simple view": only the shades of the areas and their numbers. Off at first, and off again with another area or step like the pattern
+const swNow = () => { const c = document.body.classList; document.querySelectorAll(".sim").forEach(e => e.setAttribute("aria-checked", c.contains("clean"))); document.querySelectorAll(".pat:not([data-own])").forEach(e => e.setAttribute("aria-checked", !c.contains("nolines") && !c.contains("clean"))); };
+window.hideLines = v => { document.body.classList.toggle("nolines", !!v); swNow(); };
+window.simpleView = v => { const c = document.body.classList, was = c.contains("clean"); c.toggle("clean", !!v); swNow(); if (was !== !!v) window.paint?.(); }; // the numbers get the room of the towns and lines
+document.addEventListener("click", e => { const b = e.target.closest?.(".pat:not([data-own]),.sim"), c = document.body.classList; if (!b) return; if (b.matches(".sim")) simpleView(!c.contains("clean")); else if (c.contains("clean")) { simpleView(false); hideLines(false); } else hideLines(!c.contains("nolines")); }); // the pattern cannot be seen in the simple view: asking for it leaves that view
 /* every code of a line, each with its color of the line. tag(code, style) = html of one code */
 window.wayNums = (ks, paint, tag) => `<span class="wnums">${ks.map((k, i) => tag(k, `style="--c:${paint(k)};--w:${ks.length > 1 ? wayColour(i, ks.length) : paint(k)}"`)).join("")}</span>`;
 /* A line and its colored pieces. A piece has the color of a code only above the area of this code (shape(key) = its path), a few pixels more are fine.
@@ -122,3 +127,15 @@ window.quizPicker = api => {
   window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `Falsch waren ${listOf(o.miss.map(o.name))}. Schau auf der Karte nach und versuch es noch mal${o.part === 1 && !both ? ", mach gemischt weiter" : ""} oder ${o.more}.`
     : both ? "Beide Teile ohne Fehler. Dieses Gebiet kannst du jetzt!" : o.part === 2 ? "Gut gemacht! Dieses Gebiet kannst du jetzt." : o.other ? `Gut gemacht! Gemischt sind es bisher ${o.other} von ${o.n}, hol dir den Rest auch noch.` : "Gut gemacht! Versuch es jetzt gemischt, das ist schwerer."}</p>${o.note || ""}</div>`; };
 }
+/* The open one of several labels and its section below them: a line in its color joins the two. It runs between the labels, never over one, however many rows they take. */
+window.perRow = n => n > 8 ? Math.ceil(n / 2) : n; // labels in one row
+window.tie = (row, sec) => {
+  const b = row?.querySelector("[aria-pressed=true]"); if (!b || !sec) return; const NS = "http://www.w3.org/2000/svg", svg = row.querySelector(".tie") || row.appendChild(document.createElementNS(NS, "svg")); svg.setAttribute("class", "tie"); svg.setAttribute("aria-hidden", "true"); svg.style.setProperty("--c", b.style.getPropertyValue("--c"));
+  const draw = () => {
+    const o = row.getBoundingClientRect(), box = e => { const r = e.getBoundingClientRect(); return {l:r.left - o.left, r:r.right - o.left, t:r.top - o.top, b:r.bottom - o.top}; }, me = box(b), end = box(sec).t, below = {}; if (!o.width) return; for (const e of row.querySelectorAll("button")) { const r = box(e); if (r.t >= me.b) (below[Math.round(r.t)] ||= []).push(r); }
+    let x = (me.l + me.r) / 2, y = me.b, d = `M${x} ${y + 1}`; for (const t of Object.keys(below).sort((p, q) => p - q)) {
+      const rs = below[t], free = v => v > 1 && v < o.width - 1 && rs.every(r => v < r.l - 1.9 || v > r.r + 1.9), to = [x, ...rs.flatMap(r => [r.l - 3, r.r + 3])].filter(free).sort((p, q) => Math.abs(p - x) - Math.abs(q - x))[0] ?? x; if (to !== x) d += `V${(y + rs[0].t) / 2}H${to}`; x = to; y = Math.max(...rs.map(r => r.b)); }
+    svg.innerHTML = `<path d="${d}V${end + 1}"/>`;
+  };
+  new ResizeObserver(draw).observe(row);
+};

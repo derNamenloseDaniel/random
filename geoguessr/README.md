@@ -58,7 +58,9 @@ An area whose codes lie too scattered for lines (29: ten codes in 21 pieces) has
 
 `fourth` says what the 4th digit tells for a split or large code: `348:[["2 3", "The north: Reconquista, Vera"], ["", "Any other digit: Escobar"]]`. Codes in `apart` have pieces hundreds of kilometers apart, their lines are always visible; the others open with "What the 4th digit tells you" and stay the way they were left. `node tests/fourth_check.js` compares every line with the towns: each code once, north is north. `weight` changes which town stands for a code (Zárate, not Escobar). Every area with at least two codes has its place in `zones`. On a phone a lesson map writes only the towns that have room, the big cities always.
 
-Without anything chosen the side panel lists the 2-digit areas. A click opens the same section as in the lesson (`zoneInfo`, `list2d` in `map-quiz.js`; test `area_test.js`).
+Without anything chosen the side panel lists the 2-digit areas. A click opens the same section as in the lesson (`zoneInfo`, `list2d` in `map-quiz.js`; test `area_test.js`). All labels stay visible, `tie` in `picker.js` draws the line from the open one to the section. Another click on the label leaves the area again, a click on the title only folds the section.
+
+`plain:1` in `families` is for an area where a line would say nothing (33: two neighbors): the words stay, without the line and its switch. "Show 4-digit codes" is one setting for the map, the lesson and the map options. A 4-digit code lights up its part of the map, in the text and on the map alike (`draw4`; test `four_test.js`).
 
 `hints` holds one short sentence per 3-digit code, about that code only; `ways` in `families` explains the whole family and sits in its own section, open until the user closes it. Hint texts need no markup: `refs.js` finds cities, provinces, codes, rivers and roads by name. Write `[Santa Fe]` where the province is meant and a city has the same name. A place that is not in the data goes into `places`, another spelling into `alias`. The test `refs` checks that everything named is on the map.
 
