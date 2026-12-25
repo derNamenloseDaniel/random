@@ -36,10 +36,10 @@ CODE = {
  "11": ["Johannesburg"], "12": ["Pretoria"], "13": ["Emalahleni", "Mbombela"], "14": ["Rustenburg", "Modimolle"], "15": ["Polokwane", "Thohoyandou"], "16": ["Vereeniging", "Vanderbijlpark"], "17": ["Ermelo", "Secunda"], "18": ["Klerksdorp", "Potchefstroom"],
  "21": ["Cape Town", "Stellenbosch"], "22": ["Vredenburg", "Malmesbury"], "23": ["Worcester", "Beaufort West"], "27": ["Vredendal", "Springbok"], "28": ["Hermanus", "Swellendam"],
  "31": ["Durban"], "32": ["KwaDukuza", "Ballito"], "33": ["Pietermaritzburg"], "34": ["Newcastle", "Vryheid"], "35": ["Richards Bay", "Empangeni"], "36": ["Ladysmith", "Estcourt"], "39": ["Port Shepstone", "Kokstad"],
- "40": ["Bhisho", "Alice"], "41": ["Gqeberha", "Kariega"], "42": ["Jeffreys Bay", "Humansdorp"], "43": ["East London"], "44": ["George", "Oudtshoorn"], "45": ["Komani"], "46": ["Makhanda", "Port Alfred"], "47": ["Mthatha", "Butterworth"], "48": ["Cradock"], "49": ["Graaff-Reinet", "Middelburg"],
+ "40": ["Bhisho", "Alice"], "41": ["Gqeberha", "Kariega"], "42": ["Jeffreys Bay", "Humansdorp"], "43": ["KuGompo City"], "44": ["George", "Oudtshoorn"], "45": ["Komani"], "46": ["Makhanda", "Port Alfred"], "47": ["Mthatha", "Butterworth"], "48": ["Nxuba"], "49": ["Robert Sobukwe", "Middelburg"],
  "51": ["Bloemfontein", "Aliwal North"], "53": ["Kimberley", "Vryburg"], "54": ["Upington"], "56": ["Kroonstad", "Parys"], "57": ["Welkom", "Virginia"], "58": ["Bethlehem", "Phuthaditjhaba"]}
-OLD = {"Emalahleni": "Witbank", "Mbombela": "Nelspruit", "Modimolle": "Nylstroom", "Polokwane": "Pietersburg", "KwaDukuza": "Stanger", "Gqeberha": "Port Elizabeth", "Kariega": "Uitenhage", "Komani": "Queenstown", "Makhanda": "Grahamstown", "Mthatha": "Umtata"}
-NEW = {"East London": "KuGompo City, since 2026", "Graaff-Reinet": "Robert Sobukwe Town, since 2026", "Cradock": "Nxuba, since 2022"}  # signs still show the older name
+OLD = {"Emalahleni": "Witbank", "Mbombela": "Nelspruit", "Modimolle": "Nylstroom", "Polokwane": "Pietersburg", "KwaDukuza": "Stanger", "Gqeberha": "Port Elizabeth", "Kariega": "Uitenhage", "Komani": "Queenstown", "Makhanda": "Grahamstown", "Mthatha": "Umtata",
+       "KuGompo City": "East London", "Robert Sobukwe": "Graaff-Reinet", "Nxuba": "Cradock"}  # signs still show them. Since February 2026 (Government Gazette 54101, notice 7111) and 2022
 ZONE = {"1": "Gauteng, Limpopo, Mpumalanga, most of North West", "2": "Western Cape without the Garden Route, west of the Northern Cape", "3": "KwaZulu-Natal", "4": "Eastern Cape, Garden Route", "5": "Free State, most of the Northern Cape"}
 G = np.array(sorted(CODE)); IX = {c: i for i, c in enumerate(G)}; assert len(G) == 36
 K = math.cos(math.radians(29.5)) * 111.32; KY = 110.9; km = lambda lo, la: (lo * K, la * KY)  # flat km
@@ -141,7 +141,7 @@ for f in q.rd(at("ne.geojson"))["features"]:
     elif not g.is_empty and a != "MDG": near.append(g)
 near = unary_union(near); back = unary_union([near, own.intersection(near.buffer(.15)), land.intersection(near.buffer(.15))]).simplify(.02); back = q.MultiPolygon([p for p in q._polys(back) if p.area > .02])  # closes the gap between the two sources
 names = [("Namibia", 17.9, -26.6), ("Botswana", 23.3, -23.8), ("Zimbabwe", 29.7, -21.4), ("Mozambique", 32.6, -23.6), ("Eswatini", 31.5, -26.55), ("Lesotho", 28.25, -29.6)]
-AKA = {"Queenstown": "Komani", "Grahamstown": "Makhanda", "Graaff Reinet": "Graaff-Reinet", "Ballitoville": "Ballito", "Mafikeng": "Mahikeng"}
+AKA = {"Queenstown": "Komani", "Grahamstown": "Makhanda", "Graaff Reinet": "Robert Sobukwe", "Graaff-Reinet": "Robert Sobukwe", "East London": "KuGompo City", "Cradock": "Nxuba", "Ballitoville": "Ballito", "Mafikeng": "Mahikeng"}
 T = collections.defaultdict(list)
 for r in (l.split("\t") for l in zipfile.ZipFile(at("cities5000.zip")).read("cities5000.txt").decode("utf-8").splitlines()):
     if r[8] == "ZA": T[AKA.get(r[1], r[1])].append((float(r[5]), float(r[4]), int(r[14])))
@@ -162,9 +162,8 @@ two = []
 for c, v in CODE.items():
     pr = [n for s, n in sorted(((C2[c].intersection(PR[n]).area / C2[c].area, n) for n in PN), reverse=True) if s > .04]; home = min(PN, key=lambda n: PR[n].distance(Point(town(v[0], c)[:2]))); pr.sort(key=lambda n: n != home); more = [["Province" if len(pr) == 1 else "Provinces", ", ".join(pr)]]
     if c == "11": more.append(["Also", "010, a second code for the same area"])
-    o = [n for n in v if n in OLD]; w = [n for n in v if n in NEW]
+    o = [n for n in v if n in OLD]
     if o: more.append(["Older name" if len(o) == 1 else "Older names", ", ".join(OLD[n] if len(v) == 1 else f"{OLD[n]} ({n})" for n in o)])
-    if w: more.append(["New name", NEW[w[0]] if len(v) == 1 else f"{NEW[w[0]]} ({w[0]})"])
     two.append(dict(key=c, a="0" + c, n=", ".join(v), g=c[0], geom=C2[c], city=(v[0], *town(v[0], c)[:2]), more=more)); print("0" + c, two[-1]["n"], more)
 BIG = {"1": ("Johannesburg", "11"), "2": ("Cape Town", "21"), "3": ("Durban", "31"), "4": ("Gqeberha", "41"), "5": ("Bloemfontein", "51")}
 one = [dict(key=z, a="0" + z, n=n, g=z, geom=Z[z], city=(BIG[z][0], *town(*BIG[z])[:2])) for z, n in ZONE.items()]

@@ -34,15 +34,15 @@ OSM3 = '[out:json][timeout:300];' + AREA + 'node["place"~"^(city|town|village|ha
 # number | group | from | to | well-known towns it passes, in order
 N = """
 1|c|Cape Town|Beitbridge|Beaufort West, Bloemfontein, Johannesburg, Polokwane
-2|e|Cape Town|Ermelo|George, Gqeberha, East London, Durban
+2|e|Cape Town|Ermelo|George, Gqeberha, KuGompo City, Durban
 3|e|Durban|Johannesburg|Pietermaritzburg, Harrismith
 4|e|Skilpadshek|Komatipoort|Rustenburg, Pretoria, Emalahleni, Mbombela
 5|c|Winburg|Harrismith|Senekal, Bethlehem
-6|c|East London|Bloemfontein|Komani, Aliwal North
+6|c|KuGompo City|Bloemfontein|Komani, Aliwal North
 7|w|Cape Town|Vioolsdrif|Malmesbury, Clanwilliam, Springbok
 8|w|Groblershoop|Maseru Bridge|Kimberley, Bloemfontein, Ladybrand
-9|c|George|Colesberg|Graaff-Reinet, Middelburg
-10|w|Gqeberha|Nakop|Cradock, De Aar, Prieska, Upington
+9|c|George|Colesberg|Robert Sobukwe, Middelburg
+10|w|Gqeberha|Nakop|Nxuba, De Aar, Prieska, Upington
 11|e|Ladysmith|Groblersbrug|Newcastle, Ermelo, Middelburg, Mokopane
 12|c|George|Emalahleni|Beaufort West, Kimberley, Klerksdorp, Johannesburg
 14|w|Springbok|Pretoria|Upington, Kuruman, Vryburg, Krugersdorp
@@ -88,9 +88,9 @@ R = """
 58|ec|Colesberg|Ngcobo|Burgersdorp, Aliwal North, Barkly East
 59|fs|Hertzogville|Alberton|Bothaville, Parys, Sasolburg, Vereeniging
 60|wc|Worcester|Swellendam|Robertson, Ashton
-61|ec|Beaufort West|Port Shepstone|Graaff-Reinet, Cradock, Komani, Mthatha
+61|ec|Beaufort West|Port Shepstone|Robert Sobukwe, Nxuba, Komani, Mthatha
 62|wc|Ashton|Humansdorp|Montagu, Ladismith, Oudtshoorn, Joubertina
-63|ec|Calvinia|Komga|Carnarvon, Graaff-Reinet, Somerset East, Qonce
+63|ec|Calvinia|Komga|Carnarvon, Robert Sobukwe, Somerset East, Qonce
 64|fs|Kimberley|Bloemfontein|Boshof, Dealesville
 65|ne|Ermelo|Nerston|Amsterdam
 66|kz|Gingindlovu|Pongola|Eshowe, Ulundi, Nongoma
@@ -99,10 +99,10 @@ R = """
 69|kz|Vryheid|Mkuze|Louwsburg
 70|fs|Odendaalsrus|Ficksburg|Ventersburg, Senekal
 71|ne|Polokwane|Phalaborwa|Haenertsburg, Tzaneen
-72|ec|Gqeberha|East London|Kenton-on-Sea, Port Alfred
+72|ec|Gqeberha|KuGompo City|Kenton-on-Sea, Port Alfred
 73|fs|Winburg|Welkom|Virginia
 74|kz|Harrismith|KwaDukuza|Bergville, Colenso, Greytown
-75|ec|Gqeberha|Graaff-Reinet|Kariega, Jansenville
+75|ec|Gqeberha|Robert Sobukwe|Kariega, Jansenville
 76|fs|Orkney|Bethlehem|Viljoenskroon, Kroonstad, Lindley
 80|gp|Pretoria|Soshanguve|
 81|ne|Polokwane|Thohoyandou|Giyani, Malamulele
@@ -112,10 +112,11 @@ APART = {"101", "102", "103", "104"}  # old national roads: the pieces between t
 JOIN = {("R", "394"): 3}  # close gaps up to this many km, 60 if not given
 DROP = {("R", "64"): (23.5, -28.8), ("R", "374"): (27.8, -26), ("R", "517"): (30, -26.3), ("R", "539"): (17.9, -29.7), ("R", "540"): (27.8, -26), ("R", "567"): (28.6, -25.35)}  # pieces far from the road: old or wrong numbers in the source
 SKIP = {"237", "368", "686", "734", "907", "964"}  # only in OpenStreetMap, against the numbering by region, no second source
-AKA = {"Queenstown": "Komani", "Grahamstown": "Makhanda", "Graaff Reinet": "Graaff-Reinet", "Ballitoville": "Ballito", "Mafikeng": "Mahikeng", "KuGompo City": "East London", "uMnambithi (Ladysmith)": "Ladysmith", "eMalahleni (Witbank)": "Emalahleni", "eMalahleni": "Emalahleni", "Mashishing": "Lydenburg",
+OLD = {"KuGompo City": "East London", "Robert Sobukwe": "Graaff-Reinet", "Nxuba": "Cradock"}  # renamed in 2026, 2026 and 2022, signs still show the older name
+AKA = {"Queenstown": "Komani", "Grahamstown": "Makhanda", "Graaff Reinet": "Robert Sobukwe", "Robert Sobukwe Town": "Robert Sobukwe", **{o: n for n, o in OLD.items()}, "Ballitoville": "Ballito", "Mafikeng": "Mahikeng", "uMnambithi (Ladysmith)": "Ladysmith", "eMalahleni (Witbank)": "Emalahleni", "eMalahleni": "Emalahleni", "Mashishing": "Lydenburg",
        "Bela Bela": "Bela-Bela", "Port Elizabeth": "Gqeberha", "King William's Town": "Qonce", "Mafikeng/Mahikeng": "Mahikeng", "Nelspruit": "Mbombela", "Witbank": "Emalahleni", "Uitenhage": "Kariega", "Piet Retief": "eMkhondo", "Mitchell's Plain": "Mitchells Plain", "Cape St. Francis": "Cape St Francis", "eNtokozweni": "Machadodorp", "eMakhazeni": "Belfast",
        "KwaNojoli": "Somerset East", "Xamdeboo": "Aberdeen", "Nqweba": "Kirkwood", "Khowa": "Elliot", "Mooirivier": "Mooi River", "Elandsbaai": "Elands Bay", "Kleinsee": "Kleinzee", "Meqheleng": "Ficksburg", "Hlohlolwane": "Clocolan", "Augrabies Falls Rest Camp": "Augrabies Falls", "oThongathi": "Tongaat"}
-CITIES = """Cape Town|Johannesburg|Durban|Pretoria|Gqeberha|Bloemfontein|East London|Polokwane|Mbombela|Kimberley|Pietermaritzburg|George|Upington|Rustenburg|Mthatha|Worcester|Beaufort West|Springbok|Richards Bay|Newcastle|Welkom|Klerksdorp|Vryburg|Kuruman|Mahikeng|Ermelo|Ladysmith|Harrismith|Bethlehem|Aliwal North|Komani|Graaff-Reinet|Middelburg|Colesberg|De Aar|Prieska|Calvinia|Oudtshoorn|Mossel Bay|Makhanda|Port Shepstone|Kokstad|Musina|Mokopane|Phalaborwa|Tzaneen|Thohoyandou|Lephalale|Lydenburg|Emalahleni|Vryheid|Kroonstad|Vereeniging|Potchefstroom|Cradock|Port Alfred|Vredendal|Saldanha|Malmesbury|Hermanus|Swellendam|Knysna|Humansdorp|Ulundi|Standerton|Ficksburg|Somerset East|Lichtenburg|Bela-Bela|Victoria West|Burgersdorp|Clanwilliam|Zeerust|Komatipoort|KwaDukuza"""
+CITIES = """Cape Town|Johannesburg|Durban|Pretoria|Gqeberha|Bloemfontein|KuGompo City|Polokwane|Mbombela|Kimberley|Pietermaritzburg|George|Upington|Rustenburg|Mthatha|Worcester|Beaufort West|Springbok|Richards Bay|Newcastle|Welkom|Klerksdorp|Vryburg|Kuruman|Mahikeng|Ermelo|Ladysmith|Harrismith|Bethlehem|Aliwal North|Komani|Robert Sobukwe|Middelburg|Colesberg|De Aar|Prieska|Calvinia|Oudtshoorn|Mossel Bay|Makhanda|Port Shepstone|Kokstad|Musina|Mokopane|Phalaborwa|Tzaneen|Thohoyandou|Lephalale|Lydenburg|Emalahleni|Vryheid|Kroonstad|Vereeniging|Potchefstroom|Nxuba|Port Alfred|Vredendal|Saldanha|Malmesbury|Hermanus|Swellendam|Knysna|Humansdorp|Ulundi|Standerton|Ficksburg|Somerset East|Lichtenburg|Bela-Bela|Victoria West|Burgersdorp|Clanwilliam|Zeerust|Komatipoort|KwaDukuza"""
 at = lambda W, n: os.path.join(W, "dl", n).replace("\\", "/")
 
 
@@ -276,6 +277,10 @@ def build(W, learn):
     names = [("Namibia", 17.9, -26.6), ("Botswana", 23.3, -23.8), ("Zimbabwe", 29.7, -21.4), ("Mozambique", 32.6, -23.6), ("Eswatini", 31.5, -26.55), ("Lesotho", 28.25, -29.6)]; T = collections.defaultdict(list)
     for r in (l.split("\t") for l in zipfile.ZipFile(at(W, "cities5000.zip")).read("cities5000.txt").decode("utf-8").splitlines()):
         if r[8] == "ZA": T[AKA.get(r[1], r[1])].append((float(r[5]), float(r[4]), int(r[14])))
+    for lay in layers:  # the older names of towns the road names
+        for d in layers[lay]:
+            s = json.dumps([d["from_"], d["to"], via.get(lay, {}).get(d["key"]), d["more"]], ensure_ascii=False); o = [f"{OLD[n]} ({n})" for n in OLD if n in s]
+            if o: d["more"] = (d["more"] or []) + [["Older name" if len(o) == 1 else "Older names", ", ".join(o)]]
     T["Middelburg"].sort(key=lambda t: t[1]); T["Calvinia"] = [(19.774, -31.467, 9000)]; print("no such town:", [c for c in CITIES.split("|") if not T[c]])  # the Middelburg in the Eastern Cape
     base = dict(land=land, lines=lines, names=names, cities=[(c, T[c][0][0], T[c][0][1], T[c][0][2] / 1000) for c in CITIES.split("|") if T[c]]); f = land.bounds; fit = [*P(f[0], f[3]), *P(f[2], f[1])]
     q.write("south-africa-highways", learn, P, layers, base=base, fit=fit)  # the picture on the overview is the country alone, the map also has the neighbors

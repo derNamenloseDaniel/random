@@ -69,6 +69,9 @@ def _shades(geoms):
     return c
 
 
+older = lambda v: [t for n, t in v.get("more") or [] if re.match(r"Older name|Until ", n) and not v.get("line")][:1]  # former names, for the search of the overview
+
+
 def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None, fits=None):
     """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, pics?, more?, from_?, to?, s? = short name for the map, p? = part of the country)
     or a clue: dict(key, n, g, img, on=[keys of the areas it is found in], two=[keys of two clues]?), see "Clue pages" in QUIZ.md
@@ -97,7 +100,7 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
             for a, b in (("img", "img"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via"), ("pics", "pics"), ("s", "s"), ("p", "p")):
                 if i.get(a): r[b] = i[a]
             o[k] = r
-        L[lid] = dict(items=o, **({"fit": [round(v, 1) for v in fits[lid]]} if fits and lid in fits else {})); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"]] for k, v in o.items() if not v.get("skip")]  # what is never asked does not count on the overview
+        L[lid] = dict(items=o, **({"fit": [round(v, 1) for v in fits[lid]]} if fits and lid in fits else {})); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"], *older(v)] for k, v in o.items() if not v.get("skip")]  # what is never asked does not count on the overview
     f = fit or [min(b[0] for b in allg), min(b[1] for b in allg), max(b[2] for b in allg), max(b[3] for b in allg)]; D = dict(fit=[round(v, 1) for v in f], layers=L)
     if base:
         B = {}; land = base.get("land") is not None and project(base["land"], P)

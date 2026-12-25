@@ -48,8 +48,6 @@ Older names
 = Ältere Namen
 Older name
 = Älterer Name
-New name
-= Neuer Name
 Since 2017
 = Seit 2017
 Prefectures
@@ -304,12 +302,6 @@ Free State, most of the Northern Cape
 = Free State, der größte Teil des Northern Cape
 010, a second code for the same area
 = 010, eine zweite Vorwahl für dasselbe Gebiet
-KuGompo City, since 2026
-= KuGompo City, seit 2026
-Nxuba, since 2022
-= Nxuba, seit 2022
-Robert Sobukwe Town, since 2026 (Graaff-Reinet)
-= Robert Sobukwe Town, seit 2026 (Graaff-Reinet)
 
 ## phone-codes-mexico
 56, the newer code for the same area

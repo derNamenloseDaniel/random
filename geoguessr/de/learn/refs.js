@@ -71,9 +71,9 @@ if (GEO) {
     if (!on) return; const {as:k, e} = on; e.classList.remove("on"); on = null; if (k) light(k, false, e); $("#stage").classList.remove("spot", "spot-area", "aside"); paint();
     clearTimeout(back); if (home) back = setTimeout(() => { const h = home; home = null; if (h) go(h); }, now ? 0 : 160);
   }
-  const at = e => e.target.closest?.(".ref");
+  const at = e => e.target.closest?.("[data-ref]");
   document.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const r = at(e); if (r) point(r); else leave(); }, true); // before the map hears of it: first the old place goes, then the new one comes
-  document.addEventListener("click", e => { const r = at(e); if (e.pointerType !== "touch") return; if (r && on?.e !== r) point(r); else leave(); }, true);
+  document.addEventListener("click", e => { const r = at(e); if (e.pointerType !== "touch") return; if (r?.matches(".ref") && on?.e !== r) point(r); else leave(); }, true);
   document.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") leave(); }); // a lifted finger is no leaving
 
   const inside = (x, y, t, f, s) => { const r = rect(), w = (t.length * f * .32 + 8) / s, h = f / s; return [Math.max(r[0] + w, Math.min(r[2] - w, x)), Math.max(r[1] + h, Math.min(r[3] - h, y)) + f * .35 / s]; }; // the middle of a name, never cut off at the edge
@@ -98,4 +98,5 @@ if (GEO) {
   const codeAt = (x, y) => Object.keys(D.r2).find(k => hit.isPointInPath(new Path2D(D.r2[k].d), x, y));
   const again = () => { const e = on?.e; if (e?.isConnected) { on = null; point(e); } }; // the map got a new size: keep the place in view
   Object.assign(refs, {code:() => on?.as || null, inside, link, moved, again, towns, codeAt, draw:drawSpot, prov:n => AREA[n] ? tag("p", n, esc(n)) : esc(n), river:n => RIVER[n] ? tag("r", n, esc(n)) : esc(n), town:(n, x, y) => tag("c", `${x}|${y}|${n}`, esc(n))});
+  for (const e of [...$("#read").children]) if (e.tagName !== "SUMMARY") e.outerHTML = link(e.outerHTML); // how to read a number: the code and the town of the example, too
 }

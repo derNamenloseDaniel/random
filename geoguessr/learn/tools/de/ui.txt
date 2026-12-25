@@ -1191,3 +1191,5 @@ The 18 regions, the 82 provinces with Metro Manila, and the 37 main islands and 
 = Die 18 Regionen, die 82 Provinzen mit Metro Manila und die 37 wichtigsten Inseln und Inselgruppen.
 Regions
 = Regionen
+{0}/Name
+=

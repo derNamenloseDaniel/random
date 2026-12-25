@@ -18,7 +18,7 @@ m = re.search(r'"cities":(\[\[.*?\]\])', t) or re.search(r'"cities":(\[\[.*?\]\]
 gn = []
 for l in open(GN, encoding="utf-8"):
     f = l.rstrip("\n").split("\t")
-    if f[8] == CC and f[1] != "Hoàng Sa" and not sunk(f[1], float(f[5])) and f[7] not in ("PPLX", "PPLH", "PPLQ", "PPLW"): gn.append([re.sub(r"^(Thị Trấn|Thị Xã|Huyện) ", "", f[1]), *P(float(f[5]), float(f[4])), int(f[14] or 0) / 1000, {fold(n) for n in [f[1], f[2], *f[3].split(",")]}])
+    if f[8] == CC and f[1] != "Hoàng Sa" and not (CC == "MX" and f[1] == "Río Bravo") and not sunk(f[1], float(f[5])) and f[7] not in ("PPLX", "PPLH", "PPLQ", "PPLW"): gn.append([re.sub(r"^(Thị Trấn|Thị Xã|Huyện) |^Ciudad (?=Río Bravo)", "", f[1]), *P(float(f[5]), float(f[4])), int(f[14] or 0) / 1000, {fold(n) for n in [f[1], f[2], *f[3].split(",")]}])
 if CENSUS:
     rows = []
     for x in json.load(open(CENSUS, encoding="utf-8"))["localidades_censales"]:

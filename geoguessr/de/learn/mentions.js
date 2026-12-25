@@ -7,7 +7,7 @@
   const has = f => !!D.layers[kindOf(f)]?.items[keyOf(f)], safe = n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), NO = new Set((P.no || []).map(esc));
   const list = [...new Set([...Object.keys(P.all), ...Object.values(P.at).flatMap(Object.keys), ...(P.no || [])])].sort((a, b) => b.length - a.length).map(safe).join("|") || "(?!)";
   const PLAIN = "(?! (?:Ziffern?|auf einmal|Bundesstaaten|Bundesländer|Provinzen|Vorwahlen|Länder|Gebiete|zusammen|Teile|weitere|Minuten)\\b)(?!%|[.,]?\\d| \\d|–)";
-  const RX = new RegExp(`<a\\b[\\s\\S]*?</a>|<figure[\\s\\S]*?</figure>|<svg[\\s\\S]*?</svg>|<[^>]*>|&[a-z]+;|(?<![\\p{L}\\p{N}-])(I-|US |N|R)(\\d{1,3})(?: bis \\1?(\\d{1,3}))?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}.,+%–-]|\\d |Route )(\\d{1,4})(x?)(?: bis (\\d{1,4}))?${PLAIN}(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])(${list})(?: \\(0\\d+\\))?(?![\\p{L}\\p{N}])`, "gu");
+  const RX = new RegExp(`<a\\b[\\s\\S]*?</a>|<figure class="shot"[\\s\\S]*?</figure>|<svg[\\s\\S]*?</svg>|<[^>]*>|&[a-z]+;|(?<![\\p{L}\\p{N}-])(I-|US |N|R)(\\d{1,3})(?: bis \\1?(\\d{1,3}))?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}.,+%–-]|\\d |Route )(\\d{1,4})(x?)(?: bis (\\d{1,4}))?${PLAIN}(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])(${list})(?: \\(0\\d+\\))?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])([NR])<mark>(\\d)</mark>(\\d\\d?)(?!\\d)`, "gu"); // the last one: R565 with the first digit marked
 
   /* ---- text -> marked text ---- */
   const tag = (kind, ref, html, style = "") => `<span class="ref ref-${kind}" data-ref="${esc(ref)}"${style}>${html}</span>`;
@@ -24,7 +24,8 @@
   }
   function link(html, where = cur + "/") { // html: escaped text or HTML. where: see "at" above
     const l = where.slice(0, where.indexOf("/")), here = P.at[where] || {}, bare = ROADS && (l === "is" || l === "us");
-    return html.replace(RX, (all, pre, a, b, n, x, to, name) => {
+    return html.replace(RX, (all, pre, a, b, n, x, to, name, R, d1, d2) => {
+      if (R) { const f = ROADS && road(R, d1 + d2); return f ? tag("w", items([f]), all) : all; }
       if (pre) { const f = ROADS && road(pre, a); return f ? tag("w", items(b ? KEYS(kindOf(f)).filter(k => +k >= +a && +k <= +b).map(k => kindOf(f) + "/" + k) : [f]), all) : all; }
       if (n) {
         if (bare && !x) { const fs = (to ? KEYS(l).filter(k => +k >= +n && +k <= +to) : [n]).map(k => l + "/" + k).filter(has); return fs.length ? tag("w", items(fs), all) : all; }
@@ -78,7 +79,7 @@
     const s = V.s, r = rect(); g?.remove(); g = el("g", {class:"spots", transform:view.getAttribute("transform")}, map); /* above all labels */ for (const e of off) e.style.visibility = ""; off = [];
     const inside = (x, y, t, f) => { const w = (wide(t, f) / 2 + 6) / s, h = f / s; return [Math.max(r[0] + w, Math.min(r[2] - w, x)), Math.max(r[1] + h, Math.min(r[3] - h, y)) + f * .35 / s]; };
     const put = (x, y, t, f, a = "middle") => { el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g).textContent = t; };
-    const names = new Set(on.tags.map(t => t[0])); for (const e of map.querySelectorAll("text")) if (!g.contains(e) && names.has(e.textContent)) { e.style.visibility = "hidden"; off.push(e); } // written once, bigger
+    const names = new Set(on.tags.map(t => t[0])); if (on.town) for (const c of [...CITIES, ...SMALL]) if (Math.hypot(c[1] - on.town[0], c[2] - on.town[1]) < 1.5) names.add(c[0]); /* its newer name */ for (const e of map.querySelectorAll("text")) if (!g.contains(e) && names.has(e.textContent)) { e.style.visibility = "hidden"; off.push(e); } // written once, bigger
     if (on.town) {
       const [x, y] = on.town, t = on.tags[0][0], w = wide(t, 16.5) + 30, left = (r[2] - x) * s < w, tight = left && (x - r[0]) * s < w; el("circle", {cx:x, cy:y, r:15 / s, class:"sp-r"}, g); el("circle", {cx:x, cy:y, r:5.5 / s, class:"sp-d"}, g);
       if (tight) put(...inside(x, y + (y - 34 / s > r[1] ? -26 : 26) / s, t, 16.5), t, 16.5); else put(x + (left ? -20 : 20) / s, y + 5.5 / s, t, 16.5, left ? "end" : "start"); return;

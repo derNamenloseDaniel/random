@@ -43,10 +43,11 @@ body:not(.quiz,.picking) #qopts,#opts:not(:has(label:not([hidden]))){display:non
 .why{margin:0 0 11px;padding:7px 11px;border-left:3px solid var(--bad);border-radius:0 8px 8px 0;background:var(--bg);font-size:14px} .asking .why{display:none}
 
 /* places named in a text (refs.js, mentions.js): marked by kind, the map shows the same yellow */
+.again .hue{background:var(--c);color:var(--i);border-color:transparent} .again .hue:hover{box-shadow:inset 0 0 0 2px var(--i)}
 .ref{cursor:pointer;border-radius:5px;padding:0 3px;margin:0 -1px;font-weight:600;text-decoration:underline dotted 1.5px color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px;transition:background .12s,color .12s;-webkit-tap-highlight-color:transparent}
 .ref-c,.ref-p{position:relative;padding-left:14px} .ref-c::before,.ref-p::before{content:"";position:absolute;left:2.5px;top:.5em;width:7px;height:7px;box-sizing:border-box;border:1.6px solid currentColor;border-radius:50%;opacity:.75} .ref-p::before{border-radius:2px;border-style:dashed;width:8.5px;height:8.5px;top:.42em}
 .ref-r{color:var(--accent);text-decoration:underline wavy 1.3px} .ref-w{border:1.4px solid currentColor;padding:0 5px;font-size:.92em;font-weight:700;text-decoration:none;white-space:nowrap}
-.ref-k{background:var(--c);color:#141a22;padding:0 5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ref-k{background:var(--c);color:#141a22;padding:0 5px;font-weight:700;text-decoration:none;white-space:nowrap} mark .ref,.anat .on .ref{background:none;color:inherit;padding:0;margin:0;font:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:3px}
 .ref.on{background:var(--mark);color:#141a22;text-decoration-color:transparent;box-shadow:0 0 0 1.5px #141a2233}
 .sp-a{pointer-events:none;stroke:none} .sp-a.whole{fill:var(--mark);fill-opacity:.38;stroke-dasharray:none} body.road .sp-a:not(.whole){fill-opacity:.62}
 .sp-l{fill:none;stroke:var(--mark);stroke-width:3.2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;pointer-events:none} .sp-l.back{stroke:#141a22;stroke-width:7}

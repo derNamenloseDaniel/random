@@ -826,8 +826,8 @@ N2 follows the coast, N3 links Durban and Johannesburg, N4 crosses from Botswana
 = Die N2 folgt der Küste, die N3 verbindet Durban und Johannesburg, die N4 führt von Botswana nach Mosambik.
 Through the Karoo to Bloemfontein, then Johannesburg, Pretoria and Polokwane.
 = Durch die Karoo nach Bloemfontein, dann Johannesburg, Pretoria und Polokwane.
-The coast road: Garden Route, Gqeberha, East London, Durban, then inland to Ermelo.
-= Die Küstenstraße: Garden Route, Gqeberha, East London, Durban, dann ins Landesinnere nach Ermelo.
+The coast road: Garden Route, Gqeberha, KuGompo City, Durban, then inland to Ermelo.
+= Die Küstenstraße: Garden Route, Gqeberha, KuGompo City, Durban, dann ins Landesinnere nach Ermelo.
 Climbs from KwaZulu-Natal to the Free State between Ladysmith and Harrismith.
 = Steigt zwischen Ladysmith und Harrismith von KwaZulu-Natal in den Free State hinauf.
 From border to border through Pretoria.
@@ -838,8 +838,8 @@ Up the west side to Namibia.
 = Im Westen hinauf nach Namibia.
 From N10 to Lesotho through Kimberley and Bloemfontein.
 = Von der N10 über Kimberley und Bloemfontein nach Lesotho.
-Through Graaff-Reinet in the Karoo.
-= Durch Graaff-Reinet in der Karoo.
+Through Robert Sobukwe in the Karoo.
+= Durch Robert Sobukwe in der Karoo.
 Diagonal through De Aar and Upington to Namibia.
 = Schräg durch De Aar und Upington nach Namibia.
 East of Johannesburg, from Ladysmith to Botswana.
@@ -904,14 +904,14 @@ From the Karoo through Mthatha to the coast.
 = Von der Karoo durch Mthatha bis zur Küste.
 “Route 62” through the Little Karoo: Montagu, Ladismith, Oudtshoorn.
 = „Route 62“ durch die Kleine Karoo: Montagu, Ladismith, Oudtshoorn.
-Through the Karoo: Carnarvon, Victoria West, Graaff-Reinet.
-= Durch die Karoo: Carnarvon, Victoria West, Graaff-Reinet.
+Through the Karoo: Carnarvon, Victoria West, Robert Sobukwe.
+= Durch die Karoo: Carnarvon, Victoria West, Robert Sobukwe.
 Zululand: Eshowe, Ulundi, Nongoma.
 = Zululand: Eshowe, Ulundi, Nongoma.
 From Polokwane to the Kruger Park.
 = Von Polokwane zum Kruger-Park.
-The coast between Gqeberha and East London.
-= Die Küste zwischen Gqeberha und East London.
+The coast between Gqeberha and KuGompo City.
+= Die Küste zwischen Gqeberha und KuGompo City.
 Next to N1, from Johannesburg to Kroonstad.
 = Neben der N1, von Johannesburg nach Kroonstad.
 R 3-digit
@@ -3032,8 +3032,8 @@ The Wild Coast.
 = Die Wild Coast.
 Middelburg in the Eastern Cape, not the one in Mpumalanga.
 = Middelburg im Eastern Cape, nicht das in Mpumalanga.
-Also Aliwal North in the Eastern Cape and Colesberg in the Northern Cape.
-= Auch Aliwal North im Eastern Cape und Colesberg im Northern Cape.
+Also Colesberg in the Northern Cape.
+= Auch Colesberg im Northern Cape.
 The largest area. It reaches into North West and the Free State.
 = Das größte Gebiet. Es reicht bis nach North West und in den Free State.
 The Kalahari, between Namibia and Botswana.

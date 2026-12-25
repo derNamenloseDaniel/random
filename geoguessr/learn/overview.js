@@ -79,7 +79,7 @@ $("#cats").addEventListener("change", e => { place = e.target.value; sections();
 
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
-const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.flatMap(o => (ix.items[o.id] || []).map(([k, n, a]) => ({mode:o.id, k, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
+const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old]) => ({mode:o.id, k, old, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
 const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), iso:m.iso || x.k.slice(0, 2), r}); // iso: the country on the world map
 /* "phone", "cod", "phone vietnam", "vietnam phone": the maps of a category, of a country or continent in it. Every word has to be the beginning of a known one */
 const wordsOf = m => fold(`${CAT.categories.find(c => c.id === m.cat).words} ${m.topic}`).split(/\s+/).filter(w => w !== "and"), begins = (list, w, n) => w.length >= n && list.some(x => x.startsWith(w));
@@ -109,7 +109,7 @@ function search(t, maps = CAT.maps) {
     const f = fold(t), rank = s => { s = fold(s || ""); return s.startsWith(f) ? 0 : s.split(/[\s(,-]+/).some((w, i, a) => a.slice(i).join(" ").startsWith(f)) ? 1 : 9; };
     for (const m of maps) {
       if (rank(m.country) < 9) out.push({m, code:m.cc ? "+" + m.cc : "", name:`${m.country}: ${m.topic.toLowerCase()}`, url:m.page, r:-1});
-      for (const x of things(m)) { const abbr = !m.cc && x.code && fold(x.code) === f, r = abbr ? -.5 : Math.min(rank(x.name), rank(x.city)); if (r < 9) out.push(hit(m, x, r + x.k.length / 10 * !!m.cc)); }
+      for (const x of things(m)) { const abbr = !m.cc && x.code && fold(x.code) === f, now = Math.min(rank(x.name), rank(x.city)), was = rank(x.old), r = abbr ? -.5 : Math.min(now, was); if (r < 9) out.push(hit(m, was < now ? {...x, city:x.old} : x, r + x.k.length / 10 * !!m.cc)); }
     }
   }
   return out.sort((a, b) => (a.r || 0) - (b.r || 0)).slice(0, 8); // a complete code before one that only starts the same

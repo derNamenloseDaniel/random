@@ -44,7 +44,25 @@ const pages = fs.readdirSync(dir).filter(f => /^learnable-/.test(f) && fs.readFi
     const p = await open("learnable-provinces-vietnam.html", 390, 800); await p.evaluate(() => { setLayer("province"); pin("DL"); }); await sleep(200); const e = await p.evaluateHandle(() => [...document.querySelectorAll("#info .ref")].find(e => e.textContent.startsWith("Đắk Lắk"))); await e.evaluate(e => e.scrollIntoView({block:"center"})); await sleep(150); await e.tap(); await sleep(400);
     const r = await p.evaluate(() => { const g = document.querySelector("#map .spots .sp-l"); if (!g) return null; const b = g.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; }); ok(r, "phone: a tap shows it, in view"); await p.screenshot({path:`${out}/mention_phone.png`}); await e.tap(); await sleep(150); ok(!await p.$("#map .spots"), "phone: a second tap takes it away"); await p.close();
   };
-  const jobs = [...pages.map(f => () => every(f)), ...(pages.some(f => f.includes("provinces-vietnam")) ? [vietnam, quiz, phone] : [])];
+  const photo = async f => { // the code and the town below an example photo can be pointed at, on the pages with the older map, too
+    const n = f.replace(/learnable-|\.html/g, ""), p = await open(f); await p.evaluate(() => document.querySelectorAll("#read,#read details").forEach(e => { e.open = true; })); await sleep(100);
+    const cs = await p.$$("#read figcaption"), bad = [], names = []; for (const c of cs) { const rs = await c.$$(".ref"); if (!rs.length) bad.push("nothing to point at"); for (const e of rs) {
+      await e.evaluate(e => e.scrollIntoView({block:"center"})); const t = await e.evaluate(e => e.textContent), v0 = await p.evaluate(() => JSON.stringify(V)); names.push(t); await e.hover(); await sleep(80); if (!await p.evaluate(() => document.querySelector(".ref.on") && [...document.querySelectorAll("#map .spots path,#map .spots circle,#map .sp-r,#map .sp-a,#map .sp-l")].some(q => { const b = q.getBoundingClientRect(), m = map.getBoundingClientRect(); return b.width + b.height > 0 && b.right > m.left && b.left < m.right && b.bottom > m.top && b.top < m.bottom; }))) bad.push(t + ": not on the map");
+      if (rs.at(-1) === e) await p.screenshot({path:`${out}/photo_${n}.png`}); await p.mouse.move(600, 20); await sleep(500); if (await p.evaluate(v => !!document.querySelector(".ref.on,#map .sp-r,#map .sp-a,#map .sp-l") || JSON.stringify(V) !== v, v0)) bad.push(t + ": left behind"); } }
+    ok(!bad.length, `${n}: example photo, ${names} ${bad}`); ok(!p.errs.length, `${n}: no errors ${p.errs.slice(0, 3)}`); await p.close();
+  };
+  const rows = async f => { // lesson: every town a row is named after can be pointed at, and "Also" adds only what the name does not say
+    const n = f.replace(/learnable-|\.html/g, ""), p = await open(f), r = await p.evaluate(async () => {
+      const bad = [], fake = (e, t) => e.dispatchEvent(new PointerEvent(t, {bubbles:true, pointerType:"mouse"})), say = m => bad.push(m); let count = 0; document.querySelector("#learn").click(); const slides = document.querySelectorAll("#teach [data-go]").length;
+      for (let i = 0; i < slides; i++) { document.querySelectorAll("#teach [data-go]")[i].click(); await new Promise(r => setTimeout(r, 40)); if (L.ask !== "number" || roads) continue;
+        for (const row of document.querySelectorAll('#teach [data-row^="i:"]')) { const k = row.dataset.row.slice(2), e = row.querySelector("strong") || row.querySelector("span"); if (!e || row.matches(".wn")) continue; const refsIn = [...e.querySelectorAll(".ref")];
+          for (const c of placesIn(k)) { count++; const q = refsIn.find(q => q.textContent === c[0]); if (!q) { say(`${k}: ${c[0]} not marked`); continue; } fake(q, "pointerover"); if (!document.querySelector("#map .spots .sp-d")) say(`${k}: ${c[0]} not on the map`); fake(document.body, "pointerover"); }
+          const also = (hintOf(k) || "").match(/^Also ([^.]*)/)?.[1]; if (also) for (const t of I[k].n.split(", ")) if (also.includes(t)) say(`${k}: ${t} twice`); } }
+      return {bad, count}; }); await p.screenshot({path:`${out}/rows_${n}.png`});
+    ok(r.count > 5 && !r.bad.length, `${n}: ${r.count} towns in the rows of the lesson ${JSON.stringify(r.bad.slice(0, 6))}`); ok(!p.errs.length, `${n}: no errors in the lesson ${p.errs.slice(0, 3)}`); await p.close();
+  };
+  const photos = fs.readdirSync(dir).filter(f => /^learnable-/.test(f) && fs.readFileSync(path.join(dir, f), "utf8").includes("<figcaption>") && (!only.length || only.some(o => f.includes(o))));
+  const jobs = [...pages.filter(f => /phone-codes/.test(f)).map(f => () => rows(f)), ...photos.map(f => () => photo(f)), ...pages.map(f => () => every(f)), ...(pages.some(f => f.includes("provinces-vietnam")) ? [vietnam, quiz, phone] : [])];
   await Promise.all((process.env.CHROME ? [0] : [0, 1, 2, 3]).map(async () => { for (let j; j = jobs.shift();) await j().catch(e => ok(false, "stopped: " + e.message.slice(0, 300))); }));
   await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
 })();
