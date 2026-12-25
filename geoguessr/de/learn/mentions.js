@@ -47,7 +47,7 @@
       const fs = ref.split(" ").map(f => f.slice(1)), vs = fs.map(itemOf), name = f => { const v = itemOf(f); return NUM(kindOf(f)) ? as(f, codeOf) : v.line ? as(f, k => digits(k)) : v.n; }, own = fs.length === 1 && /\p{L}/u.test(t);
       const areas = vs.filter(v => v.d).map(v => v.d), lines = vs.filter(v => !v.d).map(v => v.line); return {areas, lines, box:[...areas, ...lines].map(box).reduce(join), tags:fs.length > 24 ? [] : fs.map((f, i) => { const v = vs[i], q = v.d ? v.l[0] : mid(v.line); return [own ? t : name(f), q[0], q[1]]; })};
     }
-    if (ref[0] === "c") { const [, x, y, n] = ref.split("|"); return {town:[+x, +y], tags:[[n, +x, +y]], box:[+x, +y, +x, +y]}; }
+    if (ref.startsWith("c|")) { const [, x, y, n] = ref.split("|"); return {town:[+x, +y], tags:[[n, +x, +y]], box:[+x, +y, +x, +y]}; }
     const i = ref.indexOf("@"), p = (i ? P.at[ref.slice(0, i)] : P.all)[ref.slice(i + 1)];
     if (p.d || p.l) return {areas:p.d ? [p.d] : [], lines:p.l ? [p.l] : [], tags:[[t, p.x, p.y]], box:box(p.d || p.l)}; const [x, y, r = 0] = p; return {[r ? "round" : "town"]:p, tags:[[t, x, y]], box:[x - r, y - r, x + r, y + r]};
   }

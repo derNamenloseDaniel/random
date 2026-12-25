@@ -4390,10 +4390,6 @@ All 32 states
 # states-usa
 Learnable States USA
 = Lernkarte: Bundesstaaten der USA
-Learn the 50 states of the USA on a map, with capitals, abbreviations and a click quiz for GeoGuessr.
-= Lern die 50 Bundesstaaten der USA auf einer Karte, mit Hauptstädten, Abkürzungen und einem Klick-Quiz für GeoGuessr.
-e.g. Texas or TX
-= z. B. Texas oder TX
 Pacific
 = Pazifik
 Down the coast: Washington, Oregon, California. Alaska and Hawaii are drawn as insets.
@@ -4486,8 +4482,6 @@ No coast. Two thin arms, one to the north and one to the east.
 = (CC BY 4.0). Umrisse:
 , 2023 (public domain). Capitals:
 = , 2023 (gemeinfrei). Hauptstädte:
-(public domain). Alaska and Hawaii are not drawn to scale. Washington, D.C. is not a state and not part of the quiz.
-= (gemeinfrei). Alaska und Hawaii sind nicht maßstabsgetreu gezeichnet. Washington, D.C. ist kein Bundesstaat und kommt im Quiz nicht vor.
 50 states are a lot at once. Start with seven parts, then learn one after the other.
 = 50 Bundesstaaten sind viel auf einmal. Fang mit sieben Teilen an und lern dann einen nach dem anderen.
 you know the west and the Midwest
@@ -4816,3 +4810,73 @@ New
 ## highways-usa
 even
 = gerade
+
+## states-usa
+Learn the 50 states of the USA by name, flag, outline or letters, and their capitals. Click them or write the names.
+= Lerne die 50 Bundesstaaten der USA nach Name, Flagge, Umriss oder Kürzel, und ihre Hauptstädte. Klick sie an oder schreib die Namen.
+e.g. Texas, TX or Austin
+= z. B. Texas, TX oder Austin
+(public domain). Flags:
+= (gemeinfrei). Flaggen:
+, from Wikimedia Commons (public domain), as of 2026. Alaska and Hawaii are not drawn to scale. Washington, D.C. is not a state and not part of the quiz.
+= , von Wikimedia Commons (gemeinfrei), Stand 2026. Alaska und Hawaii sind nicht maßstäblich. Washington, D.C. ist kein Bundesstaat und kommt im Quiz nicht vor.
+Two letters
+= Zwei Buchstaben
+letters and flags
+= Kürzel und Flaggen
+Mostly the first two letters. With two words, the first letter of each:
+= Meist die ersten zwei Buchstaben. Bei zwei Wörtern die Anfangsbuchstaben:
+is North Carolina.
+= ist North Carolina.
+Many are blue with a seal. Look at what the seal shows.
+= Viele sind blau mit einem Siegel. Achte darauf, was das Siegel zeigt.
+Easy to mix up:
+= Leicht zu verwechseln:
+Michigan,
+=
+Minnesota,
+=
+Mississippi,
+=
+Massachusetts,
+=
+Maryland,
+=
+Maine,
+=
+Alabama,
+=
+Alaska,
+=
+Arkansas,
+=
+Only the red cross: Alabama. With the seal in the middle: Florida.
+= Nur das rote Kreuz: Alabama. Mit Siegel in der Mitte: Florida.
+Stripes upright: Iowa. Stripes lying down: Missouri.
+= Senkrechte Streifen: Iowa. Waagerechte Streifen: Missouri.
+An elk and a moose: Michigan. Two black horses: Pennsylvania.
+= Wapiti und Elch: Michigan. Zwei schwarze Pferde: Pennsylvania.
+A farmer and a sailor: Maine. Two women: New York. The name on top: Wisconsin.
+= Bauer und Seemann: Maine. Zwei Frauen: New York. Der Name oben: Wisconsin.
+A golden seal: Nebraska. A ship: New Hampshire. Two men greet each other: Kentucky.
+= Goldenes Siegel: Nebraska. Ein Schiff: New Hampshire. Zwei Männer begrüßen sich: Kentucky.
+Capitals: Pacific
+= Hauptstädte: Pazifik
+Often it is not the city you know best. The dot shows where the capital is.
+= Oft ist es nicht die bekannteste Stadt. Der Punkt zeigt, wo die Hauptstadt liegt.
+Capitals: Mountain
+= Hauptstädte: Gebirge
+Capitals: Plains
+= Hauptstädte: Große Ebenen
+Capitals: Midwest
+= Hauptstädte: Mittlerer Westen
+Capitals: South
+= Hauptstädte: Süden
+Capitals: Mid-Atlantic
+= Hauptstädte: Mittelatlantik
+Capitals: New England
+= Hauptstädte: Neuengland
+Start with \"Find it\".
+= Fang mit „Finden“ an.
+Then outlines, letters and flags.
+= Dann Umrisse, Kürzel und Flaggen.

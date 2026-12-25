@@ -54,4 +54,4 @@ body:not(.quiz,.picking) #qopts,#opts:not(:has(label:not([hidden]))){display:non
 .sp-d{fill:#141a22;stroke:var(--mark);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .sp-r{fill:none;stroke:var(--mark);stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:spot 1s ease-out infinite} @keyframes spot{from{transform:scale(.45);opacity:1}to{transform:scale(1.35);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sp-r{animation:none}}
-.three label{flex-direction:column;gap:2px;padding:5px 4px 8px;font-size:13px} fieldset.pseg:disabled{opacity:.55}
+.three label{flex-direction:column;gap:2px;padding:5px 4px 8px;font-size:13px} .five div{gap:4px} .five label{min-width:0;padding:5px 1px 8px;font-size:12.5px;flex:1 1 0} fieldset.pseg:disabled{opacity:.55}

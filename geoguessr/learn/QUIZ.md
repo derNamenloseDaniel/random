@@ -79,8 +79,10 @@ window.LEARN = {
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
 
-| `write:true` | layer | The types `name` and `flag` can also be answered in writing (`namew`, `flagw`, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
+| `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
+| `modes:["abbr"]` | layer | The short form `a` is the question, the place is clicked. |
 | `areas:["country", "countries"]` | layer | The items belong to an area and are not the area itself: capitals. `of` is the name of the area. A second item of the same area has `on:["ZA"]` and no outline; `role` says what it is ("parliament"). The option "Ask for one capital per country only" leaves these out. |
 | `dots:true` | layer | Areas too small to see are dots of the same size until one zooms in. |
 

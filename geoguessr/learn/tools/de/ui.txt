@@ -189,10 +189,34 @@ Where is this found? Click {0}{1}.
 = Wo gibt es das? Klick auf {=_de.ein(AREA()[0], "a")}{1}.
 that has it
 = , wo es das gibt
-Write the country of this flag.
-= Schreib das Land zu dieser Flagge.
-Click the country of this flag.
-= Klick auf das Land dieser Flagge.
+Write the {0} of this flag.
+= Schreib {den:0} zu dieser Flagge.
+Click the {0} of this flag.
+= Klick auf {den:0} zu dieser Flagge.
+Write the {0} with this outline.
+= Schreib {den:0} mit diesem Umriss.
+Which {0} has this outline?{1}
+= {Welcher:0} hat diesen Umriss?{1}
+Write the {0} with these letters.
+= Schreib {den:0} mit diesem Kürzel.
+Click the {0} with these letters.
+= Klick auf {den:0} mit diesem Kürzel.
+Outline
+= Umriss
+Outline, written
+= Umriss, geschrieben
+Letters
+= Kürzel
+Letters, written
+= Kürzel, geschrieben
+You see an outline and pick its name.
+= Du siehst einen Umriss und wählst den Namen.
+You see the short form and find the place.
+= Du siehst das Kürzel und findest den Ort dazu.
+States, flags and capitals
+= Bundesstaaten, Flaggen und Hauptstädte
+All 50 states by name, flag, outline or letters, and their capitals.
+= Alle 50 Bundesstaaten nach Name, Flagge, Umriss oder Kürzel, und ihre Hauptstädte.
 Click the {0} with this {1}.
 = Klick auf {den:0} mit {diesem:1}.
 The {0} is marked on the map. Write the name{1}.
@@ -219,8 +243,8 @@ the {0} one is
 = , zu finden in {0} Gebieten.
 it is in this part:
 = es liegt in diesem Teil:
-the country is
-= das Land ist
+it belongs to
+= sie gehört zu
 it starts with
 = es beginnt mit
 and has {0} letters.
@@ -459,8 +483,8 @@ You see the question and click the place.
 = Du siehst die Frage und klickst den Ort an.
 A place is marked and you pick its name.
 = Ein Ort ist markiert und du wählst seinen Namen.
-You see a flag and find its country.
-= Du siehst eine Flagge und findest das Land.
+You see a flag and find where it belongs.
+= Du siehst eine Flagge und findest, wohin sie gehört.
 You see towns and click the road that links them.
 = Du siehst Orte und klickst die Straße an, die sie verbindet.
 Choose a quiz
@@ -1051,8 +1075,6 @@ Countries, flags and capitals
 = Länder, Flaggen und Hauptstädte
 197 countries by name, flag or place, and their capitals.
 = 197 Länder nach Name, Flagge oder Lage und ihre Hauptstädte.
-All 50 states.
-= Alle 50 Bundesstaaten.
 10 provinces and 3 territories.
 = 10 Provinzen und 3 Territorien.
 All 32 states.

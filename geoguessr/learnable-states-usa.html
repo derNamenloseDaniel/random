@@ -2,21 +2,21 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learnable States USA</title>
-<meta name="description" content="Learn the 50 states of the USA on a map, with capitals, abbreviations and a click quiz for GeoGuessr.">
+<meta name="description" content="Learn the 50 states of the USA by name, flag, outline or letters, and their capitals. Click them or write the names.">
 <link rel="alternate" hreflang="de" href="de/learnable-states-usa.html">
 <script src="learn/lang.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=4"><link rel="stylesheet" href="learn/quiz.css?v=23">
-<link rel="stylesheet" href="learn/picker.css?v=15"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=8">
+<link rel="stylesheet" href="learn/theme.css?v=4"><link rel="stylesheet" href="learn/quiz.css?v=24">
+<link rel="stylesheet" href="learn/picker.css?v=16"><link rel="stylesheet" href="learn/history.css?v=1"><link rel="stylesheet" href="learn/teach.css?v=9">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=9"></script><script src="learn/related.js?v=1"></script>
-<script src="learn/data/usa-states.js?v=1"></script>
+<script src="learn/catalog.js?v=10"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/data/usa-states.js?v=2"></script>
 <script>
 window.LEARN = {
-  key:"usa-states", id:"usstates", country:"USA", title:"Learnable States USA", placeholder:"e.g. Texas or TX", search:"usa states",
+  key:"usa-states", id:"usstates", country:"USA", title:"Learnable States USA", placeholder:"e.g. Texas, TX or Austin", search:"usa states",
   layers:[{
-    id:"state", label:"States", unit:["state", "states"], ask:"name", show:"abbr",
+    id:"state", label:"States", unit:["state", "states"], ask:"name", show:"abbr", modes:["find", "flag", "shape", "abbr", "name"], write:true, thing:"flag",
     groups:{
       pacific:{n:"Pacific", h:200, s:72, k:"Down the coast: Washington, Oregon, California. Alaska and Hawaii are drawn as insets."},
       mountain:{n:"Mountain", h:28, s:80, k:"Utah, Colorado, New Mexico and Arizona meet in one point, clockwise from the top left."},
@@ -61,9 +61,11 @@ window.LEARN = {
       VA:"A triangle with its tip in the west.",
       WV:"No coast. Two thin arms, one to the north and one to the east."
     }
+  }, {
+    id:"capital", label:"Capitals", unit:["capital", "capitals"], areas:["state", "states"], ask:"name", show:"name", modes:["find", "name"], write:true, groups:{}, hints:{}
   }],
   links:[["https://www.plonkit.net/united-states", "Plonk It guide: USA", "All other clues for the country."]],
-  about:`Road map: roads, rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, towns <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Shapes: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a>, 2023 (public domain). Capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Alaska and Hawaii are not drawn to scale. Washington, D.C. is not a state and not part of the quiz.`,
+  about:`Road map: roads, rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, towns <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Shapes: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a>, 2023 (public domain). Capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Flags: <a href="https://flagcdn.com" target="_blank" rel="noopener">Flagcdn</a>, from Wikimedia Commons (public domain), as of 2026. Alaska and Hawaii are not drawn to scale. Washington, D.C. is not a state and not part of the quiz.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {t:"Seven parts of the country", word:"part", parts:true, html:`50 states are a lot at once. Start with seven parts, then learn one after the other.`},
@@ -75,10 +77,23 @@ window.LEARN = {
     {g:"midatlantic"},
     {g:"newengland"},
     {t:"All 50 states", html:`12 at a time. What you find is ticked off.`, ch:"all"},
-    {t:"Ready for the quiz", end:1}
+    {t:"Two letters", ch:"letters and flags", ask:"none", html:`<p>Mostly the first two letters. With two words, the first letter of each: <b>NC</b> is North Carolina.</p><p>Easy to mix up:</p><ul><li><b>MI</b> Michigan, <b>MN</b> Minnesota, <b>MS</b> Mississippi, <b>MO</b> Missouri</li><li><b>MA</b> Massachusetts, <b>MD</b> Maryland, <b>ME</b> Maine, <b>MT</b> Montana</li><li><b>AL</b> Alabama, <b>AK</b> Alaska, <b>AR</b> Arkansas, <b>AZ</b> Arizona</li></ul>`},
+    {t:"Flags that look alike", ch:"letters and flags", ask:"none", html:`<p>Many are blue with a seal. Look at what the seal shows.</p><table class="like"><tr><td><img src="learn/img/usa-states/al.webp" alt="Alabama" title="Alabama"><img src="learn/img/usa-states/fl.webp" alt="Florida" title="Florida"></td><td>Only the red cross: Alabama. With the seal in the middle: Florida.</td></tr><tr><td><img src="learn/img/usa-states/ia.webp" alt="Iowa" title="Iowa"><img src="learn/img/usa-states/mo.webp" alt="Missouri" title="Missouri"></td><td>Stripes upright: Iowa. Stripes lying down: Missouri.</td></tr><tr><td><img src="learn/img/usa-states/mi.webp" alt="Michigan" title="Michigan"><img src="learn/img/usa-states/pa.webp" alt="Pennsylvania" title="Pennsylvania"></td><td>An elk and a moose: Michigan. Two black horses: Pennsylvania.</td></tr><tr><td><img src="learn/img/usa-states/me.webp" alt="Maine" title="Maine"><img src="learn/img/usa-states/ny.webp" alt="New York" title="New York"><img src="learn/img/usa-states/wi.webp" alt="Wisconsin" title="Wisconsin"></td><td>A farmer and a sailor: Maine. Two women: New York. The name on top: Wisconsin.</td></tr><tr><td><img src="learn/img/usa-states/ne.webp" alt="Nebraska" title="Nebraska"><img src="learn/img/usa-states/nh.webp" alt="New Hampshire" title="New Hampshire"><img src="learn/img/usa-states/ky.webp" alt="Kentucky" title="Kentucky"></td><td>A golden seal: Nebraska. A ship: New Hampshire. Two men greet each other: Kentucky.</td></tr></table>`},
+    {layer:"capital", t:"Capitals: Pacific", ch:"capitals", pick:["pacific"], html:`Often it is not the city you know best. The dot shows where the capital is.`},
+    {layer:"capital", t:"Capitals: Mountain", ch:"capitals", pick:["mountain"]},
+    {layer:"capital", t:"Capitals: Plains", ch:"capitals", pick:["plains"]},
+    {layer:"capital", t:"Capitals: Midwest", ch:"capitals", pick:["midwest"]},
+    {layer:"capital", t:"Capitals: South", ch:"capitals", pick:["south"]},
+    {layer:"capital", t:"Capitals: Mid-Atlantic", ch:"capitals", pick:["midatlantic"]},
+    {layer:"capital", t:"Capitals: New England", ch:"capitals", pick:["newengland"]},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Find it\".", "Then outlines, letters and flags.", "Last, switch from \"Click\" to \"Write\". What you can write down, you really know."]}
   ]
 };
+{ // the capitals use the outlines and groups of the states, see learn/tools/north_america_states.py
+  const [S, C] = window.LEARN.layers, D = window.LEARN_DATA.layers; C.groups = S.groups;
+  for (const [k, v] of Object.entries(D.capital.items)) { for (const p of "dlbc") v[p] = D.state.items[k][p]; C.hints[k] = v.hint; }
+}
 </script>
-<script src="learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=18"></script><script src="learn/history.js?v=4"></script>
-<script src="learn/quiz.js?v=33"></script><script src="learn/places/usa-states.js?v=2"></script><script src="learn/mentions.js?v=2"></script><script src="learn/teach.js?v=21"></script>
+<script src="learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=2"></script><script src="learn/picker.js?v=19"></script><script src="learn/history.js?v=4"></script>
+<script src="learn/quiz.js?v=34"></script><script src="learn/places/usa-states.js?v=3"></script><script src="learn/mentions.js?v=3"></script><script src="learn/teach.js?v=22"></script>
 </body></html>

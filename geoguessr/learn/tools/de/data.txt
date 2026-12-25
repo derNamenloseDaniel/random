@@ -1283,3 +1283,171 @@ Panama City
 = Panama-Stadt
 Havana
 = Havanna
+
+## states-usa
+Red cross from corner to corner, nothing else.
+= Rotes Kreuz von Ecke zu Ecke, sonst nichts.
+The Big Dipper and the North Star in gold.
+= Der Große Wagen und der Polarstern in Gold.
+Red and yellow rays, a copper star in the middle.
+= Rote und gelbe Strahlen, in der Mitte ein kupferner Stern.
+A white diamond on red. The name is on it.
+= Eine weiße Raute auf Rot. Der Name steht darauf.
+A bear and one red star. The name is below it.
+= Ein Bär und ein roter Stern. Der Name steht darunter.
+A red C around a yellow disc.
+= Ein rotes C um eine gelbe Scheibe.
+White shield with three grapevines on blue.
+= Weißer Schild mit drei Weinreben auf Blau.
+A light brown diamond on light blue, with a date below.
+= Eine hellbraune Raute auf Hellblau, darunter ein Datum.
+Red cross from corner to corner, with the seal in the middle.
+= Rotes Kreuz von Ecke zu Ecke, mit Siegel in der Mitte.
+Three stripes, red, white, red, and a ring of stars in the blue corner.
+= Drei Streifen, Rot, Weiß, Rot, und ein Sternenkreis in der blauen Ecke.
+The British flag in the corner, with eight stripes.
+= Die britische Flagge in der Ecke, dazu acht Streifen.
+Blue with a round seal, the name is on a ribbon below it.
+= Blau mit rundem Siegel, der Name steht auf einem Band darunter.
+An eagle with a red ribbon on white. The name is below it.
+= Ein Adler mit rotem Band auf Weiß. Der Name steht darunter.
+A golden torch with stars around it.
+= Eine goldene Fackel mit Sternen darum.
+Blue, white, red, upright, with an eagle.
+= Blau, Weiß, Rot, senkrecht, mit einem Adler.
+A sunflower above the seal, the name below it.
+= Eine Sonnenblume über dem Siegel, darunter der Name.
+Two men greet each other in a round seal, with plants around the lower half.
+= Zwei Männer begrüßen sich in einem runden Siegel, unten herum Pflanzen.
+A pelican feeds its young.
+= Ein Pelikan füttert seine Jungen.
+A farmer and a sailor beside a shield with a pine and a moose.
+= Ein Bauer und ein Seemann neben einem Schild mit Kiefer und Elch.
+Black and gold, red and white: two patterns, each of them twice.
+= Schwarz und Gold, Rot und Weiß: zwei Muster, jedes zweimal.
+White, with a blue shield. A Native American stands on it.
+= Weiß, mit blauem Schild. Darauf steht ein Ureinwohner.
+An elk and a moose hold the shield.
+= Ein Wapiti und ein Elch halten den Schild.
+A white star with eight points on dark blue, light blue on the right.
+= Ein weißer Stern mit acht Zacken auf Dunkelblau, rechts Hellblau.
+A white magnolia on dark blue, red at both sides.
+= Eine weiße Magnolie auf Dunkelblau, an beiden Seiten Rot.
+Red, white, blue, with a ring of stars around the seal.
+= Rot, Weiß, Blau, mit einem Sternenkreis um das Siegel.
+The name in large letters above the round seal.
+= Der Name in großen Buchstaben über dem runden Siegel.
+A round golden seal on blue. The date on it is March 1st 1867.
+= Ein rundes goldenes Siegel auf Blau, darauf das Datum 1. März 1867.
+Blue, with a small star between two branches in the corner.
+= Blau, in der Ecke ein kleiner Stern zwischen zwei Zweigen.
+A ship in the round seal, with a wreath and stars around it.
+= Ein Schiff im runden Siegel, darum ein Kranz und Sterne.
+Light yellow, with a shield of three plows.
+= Hellgelb, mit einem Schild mit drei Pflügen.
+A red sun symbol on yellow.
+= Ein rotes Sonnensymbol auf Gelb.
+Two women beside a shield, with an eagle on a globe on top.
+= Zwei Frauen neben einem Schild, oben ein Adler auf einer Weltkugel.
+An N, a star and a C on blue at the left.
+= Links auf Blau ein N, ein Stern und ein C.
+An eagle with a ribbon below it. The name is on the ribbon.
+= Ein Adler, darunter ein Band mit dem Namen.
+The only one that is not a rectangle.
+= Die einzige, die kein Rechteck ist.
+A round shield with feathers on light blue.
+= Ein runder Schild mit Federn auf Hellblau.
+The name on top, 1859 at the bottom.
+= Oben der Name, unten 1859.
+Two black horses hold the shield.
+= Zwei schwarze Pferde halten den Schild.
+A golden anchor in a ring of stars.
+= Ein goldener Anker in einem Sternenkreis.
+A palm tree and a crescent on blue.
+= Eine Palme und eine Mondsichel auf Blau.
+A round seal with sun rays on light blue, letters all around it.
+= Ein rundes Siegel mit Sonnenstrahlen auf Hellblau, ringsum Buchstaben.
+Three white stars in a blue disc on red.
+= Drei weiße Sterne in einer blauen Scheibe auf Rot.
+One white star on blue at the left, white above red.
+= Links ein weißer Stern auf Blau, rechts Weiß über Rot.
+A beehive in front of white mountains.
+= Ein Bienenkorb vor weißen Bergen.
+A pine and a cow on the shield, with a deer's head on top.
+= Eine Kiefer und eine Kuh auf dem Schild, oben ein Hirschkopf.
+A woman stands on a beaten king.
+= Eine Frau steht auf einem besiegten König.
+Green, with the portrait of a president.
+= Grün, mit dem Porträt eines Präsidenten.
+White with a blue frame, a wreath around the arms.
+= Weiß mit blauem Rahmen, ein Kranz um das Wappen.
+The name on top, 1848 at the bottom.
+= Oben der Name, unten 1848.
+A white bison.
+= Ein weißer Bison.
+It is also the biggest city of the state.
+= Sie ist auch die größte Stadt des Bundesstaats.
+The biggest city of the state is Huntsville.
+= Die größte Stadt des Bundesstaats ist Huntsville.
+The biggest city of the state is Anchorage.
+= Die größte Stadt des Bundesstaats ist Anchorage.
+The biggest city of the state is Los Angeles.
+= Die größte Stadt des Bundesstaats ist Los Angeles.
+The biggest city of the state is Bridgeport.
+= Die größte Stadt des Bundesstaats ist Bridgeport.
+The biggest city of the state is Wilmington.
+= Die größte Stadt des Bundesstaats ist Wilmington.
+The biggest city of the state is Jacksonville.
+= Die größte Stadt des Bundesstaats ist Jacksonville.
+The biggest city of the state is Chicago.
+= Die größte Stadt des Bundesstaats ist Chicago.
+The biggest city of the state is Wichita.
+= Die größte Stadt des Bundesstaats ist Wichita.
+The biggest city of the state is Louisville.
+= Die größte Stadt des Bundesstaats ist Louisville.
+The biggest city of the state is New Orleans.
+= Die größte Stadt des Bundesstaats ist New Orleans.
+The biggest city of the state is Portland.
+= Die größte Stadt des Bundesstaats ist Portland.
+The biggest city of the state is Baltimore.
+= Die größte Stadt des Bundesstaats ist Baltimore.
+The biggest city of the state is Detroit.
+= Die größte Stadt des Bundesstaats ist Detroit.
+The biggest city of the state is Minneapolis.
+= Die größte Stadt des Bundesstaats ist Minneapolis.
+The biggest city of the state is Kansas City.
+= Die größte Stadt des Bundesstaats ist Kansas City.
+The biggest city of the state is Billings.
+= Die größte Stadt des Bundesstaats ist Billings.
+The biggest city of the state is Omaha.
+= Die größte Stadt des Bundesstaats ist Omaha.
+The biggest city of the state is Las Vegas.
+= Die größte Stadt des Bundesstaats ist Las Vegas.
+The biggest city of the state is Manchester.
+= Die größte Stadt des Bundesstaats ist Manchester.
+The biggest city of the state is Newark.
+= Die größte Stadt des Bundesstaats ist Newark.
+The biggest city of the state is Albuquerque.
+= Die größte Stadt des Bundesstaats ist Albuquerque.
+The biggest city of the state is New York City.
+= Die größte Stadt des Bundesstaats ist New York City.
+The biggest city of the state is Charlotte.
+= Die größte Stadt des Bundesstaats ist Charlotte.
+The biggest city of the state is Fargo.
+= Die größte Stadt des Bundesstaats ist Fargo.
+The biggest city of the state is Philadelphia.
+= Die größte Stadt des Bundesstaats ist Philadelphia.
+The biggest city of the state is Charleston.
+= Die größte Stadt des Bundesstaats ist Charleston.
+The biggest city of the state is Sioux Falls.
+= Die größte Stadt des Bundesstaats ist Sioux Falls.
+The biggest city of the state is Houston.
+= Die größte Stadt des Bundesstaats ist Houston.
+The biggest city of the state is Burlington.
+= Die größte Stadt des Bundesstaats ist Burlington.
+The biggest city of the state is Virginia Beach.
+= Die größte Stadt des Bundesstaats ist Virginia Beach.
+The biggest city of the state is Seattle.
+= Die größte Stadt des Bundesstaats ist Seattle.
+The biggest city of the state is Milwaukee.
+= Die größte Stadt des Bundesstaats ist Milwaukee.
