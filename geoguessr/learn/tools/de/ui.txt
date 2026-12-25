@@ -1393,3 +1393,5 @@ Argentina: Split. Every separate piece comes up on its own
 = Argentinien: Split. Jedes einzelne Stück kommt für sich dran
 Moving lines need far less power, good for tablets
 = Bewegte Linien brauchen viel weniger Leistung, gut für Tablets
+Long answers no longer push the panel around in low windows
+= Lange Lösungstexte verschieben in niedrigen Fenstern nichts mehr

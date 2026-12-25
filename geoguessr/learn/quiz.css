@@ -123,6 +123,7 @@ label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 .photo{position:relative;margin:4px 0 10px} .photo img{display:block;width:100%;height:auto;border-radius:8px} .photo b{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff} .photo b,.parts li::before{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1c2430;color:#fff;font:700 12.5px/1 "Segoe UI",system-ui,sans-serif}
 .parts{list-style:none;counter-reset:n;margin:0 0 10px;padding:0;display:grid;gap:7px} .parts li{position:relative;counter-increment:n;padding-left:29px} .parts li::before{content:counter(n);position:absolute;left:0;top:1px;box-shadow:0 0 0 1px var(--line)} .photo b:last-child,.parts .key::before{background:#1f63d6}
 #hud .row+#msg{margin:12px 0 0}
+@media (min-width:821px) and (max-height:760px){.quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .codes button{min-height:21px}} /* low windows: after a miss the text takes the place of the buttons, so nothing below moves */
 @media (max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}}
 @media (min-width:821px) and (max-height:760px){#num#num.shape{height:112px;padding:8px} #num#num.shape svg{height:92px} #num img{height:110px} #num.photos{height:196px} #num.image .shot img,#num.both .shot img{height:130px} #num#num.wide .shot img{max-height:130px} #num#num.wide.both .shot img{max-height:92px} #num#num.wide.both>img{height:64px}}
 @media (max-width:820px){
