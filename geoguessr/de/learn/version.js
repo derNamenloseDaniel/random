@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.68", at:"2026-12-26T22:16+01:00", list:[["new", "Wir ziehen um auf learnablemaps.com. Dein Fortschritt kommt mit."], ["fixed", "Vier Antworten zur Auswahl: Jeder Knopf reagiert wieder."]]},
     {v:"1.67", at:"2026-12-26T21:31+01:00", list:[["better", "Vietnam: genauere Umrisse der Provinzen."], ["new", "Eine Seite mit allen Quellen und Lizenzen."]]},
     {v:"1.66", at:"2026-12-26T21:20+01:00", list:[["new", "Chat: Schreib deinen Freunden, auch wenn sie gerade offline sind. Mit Stummschalten und Blockieren."], ["fixed", "Handy: Der Teilen-Knopf berührt den Titel nicht mehr."]]},
     {v:"1.65", at:"2026-12-26T21:07+01:00", list:[["new", "Chat im laufenden Live-Duell: über den Knopf neben den Emotes oder mit Enter. Neue Nachrichten erscheinen als Blase, eine Zahl zählt die ungelesenen."], ["new", "Emojis im Chat: :lol: tippen oder aus der Liste wählen."]]},

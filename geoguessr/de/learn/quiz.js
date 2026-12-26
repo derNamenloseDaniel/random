@@ -850,7 +850,7 @@ function goOn(k, land) { // right: the next question is there at once, the place
 function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Duel.part(Q) / Q.keys.length * 100 + "%"; }
 function hint() { if (!live() || Q.reveal || !Q.hints.length) return; Q.hinted = true; const h = Q.hints.shift(); if (h.g) Q.narrow = h.g; $("#msg").className = ""; $("#msg").innerHTML = "Tipp: " + h.t; $("#hint").disabled = !Q.hints.length; if (Q.list) markPicks(); restyle(); frame(); }
 function answer(k) {
-  if (k && Q.type !== "two" && !typed() && opt.keep && !Q.right.includes(I[k]?.t || k) && I[k] && solvedAt(I[k].t || k) === "done") return; // it is green already: a slip, no answer
+  if (k && !/^(two|name|shape)$/.test(Q.type) /* these buttons do not show what is solved */ && !typed() && opt.keep && !Q.right.includes(I[k]?.t || k) && I[k] && solvedAt(I[k].t || k) === "done") return; // it is green already: a slip, no answer
   answerTo(k); if (live() && picked(Q.type)) markPicks();
 }
 function askedOf(k) { // which of the places with one picture are right: in a part (Europe) only those of this part

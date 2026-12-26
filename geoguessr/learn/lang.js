@@ -55,6 +55,6 @@ window.LEARN_LOGO = (() => {
    at: where the site is now. The move is this one value: at:"https://learnablemaps.com/"
    old: where it was before, progress may only come from there. It stays the same for good
    next: where it goes   notice: true = the old site says that it is going to move (notice.js) */
-window.SITE = {at:"https://dernamenlosedaniel.github.io/random/geoguessr/", old:"https://dernamenlosedaniel.github.io/random/geoguessr/", next:"https://learnablemaps.com/", notice:false};
+window.SITE = {at:"https://dernamenlosedaniel.github.io/random/geoguessr/", old:"https://dernamenlosedaniel.github.io/random/geoguessr/", next:"https://learnablemaps.com/", notice:true};
 document.documentElement.dataset.site = SITE.at === SITE.old ? "old" : "new";
 if (SITE.notice && SITE.at === SITE.old) addEventListener("DOMContentLoaded", () => { const s = document.createElement("script"); s.src = "learn/notice.js"; document.head.append(s); });
