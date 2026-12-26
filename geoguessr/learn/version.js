@@ -146,6 +146,6 @@
 
   addEventListener("load", () => { // loaded again: everything as it was
     const o = tab(), b = o?.back; if (b || o?.host) { was = b ? {back:b} : {host:true}; tab({v:o.v, pages:o.pages}); } setTimeout(front, 50); if (o?.host) return setTimeout(() => $("#plive")?.click(), 60); if (!b) return;
-    try { if (b.at && typeof mode !== "undefined") { if (b.mode !== mode) (typeof setLayer === "function" ? setLayer : setMode)(b.mode); if (b.road !== (typeof street !== "undefined" ? street : road)) setRoad(b.road); if (b.pin) { pinned = b.pin; show(b.pin); } setTimeout(() => moveTo({x:b.at[0], y:b.at[1], s:b.at[2]}, true), 200); } } catch {} scrollTo(0, b.y); setTimeout(() => { if (!scrollY) scrollTo(0, b.y); }, 220);
+    try { if (b.at && typeof mode !== "undefined") { if (b.mode !== mode) (typeof setLayer === "function" ? setLayer : setMode)(b.mode); if (b.road !== (typeof street !== "undefined" ? street : road)) setRoad(b.road); if (b.pin) { pinned = b.pin; show(b.pin); } setTimeout(() => moveTo({x:b.at[0], y:b.at[1], s:b.at[2]}, true), 200); } } catch {} scrollTo(0, b.y); setTimeout(() => { if (!scrollY) scrollTo(0, b.y); }, 220); const fonts = () => document.fonts?.ready.then(() => { if (Math.abs(scrollY - b.y) < 40) scrollTo(0, b.y); }); document.readyState === "complete" ? fonts() : addEventListener("load", fonts); /* the text grows a little with its font */
   });
 })();
