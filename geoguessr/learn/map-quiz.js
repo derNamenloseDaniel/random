@@ -606,9 +606,9 @@ function begin(only, row, from) { // only: just these, row: in order, from: the 
     const all = [...new Set((only ? keysFor(set) : keys).map(areaOf))]; Q.list = codeList($("#nums"), inList(all).map(k => ({k, code:k, g:fam(k), c:tint(k)}))); $("#nums").onclick = e => { const b = e.target.closest("[data-p]"); if (b && live() && !again2(e)) answer(b.dataset.p); };
   }
   $("#info").innerHTML = "";
-  tick = setInterval(() => { $("#clock").textContent = fmt(performance.now() - Q.t0); }, 200);
+  tick = setInterval(() => { $("#clock").textContent = fmt(Math.max(0, performance.now() - Q.t0)); }, 200); Round.lead(Q);
   if (set in FAM && !only) { for (const k in D.r3) if (fam(k) !== set) cls(k, "dim"); fit(D.r2[set].b); } else fit();
-  chips(); ask(); Duel.run(Q); if (t !== "find" && narrow()) { document.body.style.setProperty("--used", $("#hud").offsetHeight + "px"); $("#stage").scrollIntoView({block:"start"}); fit(set in FAM ? D.r2[set].b : undefined, true); } // phones: the list and the map on one screen
+  chips(); ask(); Duel.run(Q); if (t !== "find" && narrow()) { document.body.style.setProperty("--used", $("#hud").offsetHeight + "px"); $("#stage").scrollIntoView({block:"start"}); fit(set in FAM ? D.r2[set].b : undefined, true); } Round.start(Q, nowText()); // phones: the list and the map on one screen
 }
 const inList = ks => [...ks].sort((a, b) => fam(a).localeCompare(fam(b)) || (+a.at(-1) || 10) - (+b.at(-1) || 10)), allDone = k => asked([k], Q.type).every(id => Q.solved.has(id)), marks = () => Q.list?.mark({done:new Set(opt.keep ? Q.keys.map(areaOf).filter(allDone) : []), right:Q.reveal && Q.key, wrong:Q.reveal && Q.wrong, off:k => Q.near && fam(k) !== Q.near});
 function goOn(k) { // right region clicked: the next number is there at once, the region stays green for a moment

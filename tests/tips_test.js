@@ -9,7 +9,7 @@ const AR = "learnable-phone-codes-argentina.html", US = "learnable-states-usa.ht
     const seen = e => { const r = e.getBoundingClientRect(), x = Math.max(r.left, Math.min(r.right - 1, (b.left + b.right) / 2)), y = Math.max(r.top, Math.min(r.bottom - 1, (b.top + b.bottom) / 2)), top = document.elementFromPoint(x, y); return !!top && (e.contains(top) || top.contains(e)); };
     for (const e of document.querySelectorAll("a,button,input,summary,select")) if (e.checkVisibility() && cut(e.getBoundingClientRect()) && seen(e)) hit.push(e.tagName + " " + (e.innerText || e.title || e.id).slice(0, 24));
     const w = document.createTreeWalker(document.body, 4);
-    for (let n; n = w.nextNode();) { const e = n.parentElement; if (!n.data.trim() || e.closest("#bubble,svg,script,style") || !e.checkVisibility()) continue; const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some(cut) && seen(e)) hit.push("text " + n.data.trim().slice(0, 24)); }
+    for (let n; n = w.nextNode();) { const e = n.parentElement; if (!n.data.trim() || e.closest("#bubble,svg,script,style") || !e.checkVisibility({visibilityProperty:true, opacityProperty:true})) continue; const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some(cut) && seen(e)) hit.push("text " + n.data.trim().slice(0, 24)); }
     return {text:t.innerText.replace(/\s+/g, " ").trim(), hit:[...new Set(hit)], inside:b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight};
   });
   const page = async (f, name, before, w = 1366, h = 860) => {

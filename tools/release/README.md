@@ -1,0 +1,15 @@
+# Publishing a new version
+
+GitHub Pages serves `main`. Every push to `main` is a release, so each one gets a number and a note.
+
+1. **Texts:** English in the pages and scripts, German in `geoguessr/learn/tools/de/*.txt`. `geoguessr/de/` is built, never edited by hand.
+   - `bash tools/release/german.sh` builds it and writes what is missing to `tests/shots/missing.txt`.
+   - Put the missing texts into a file, one per line as `English == German`, and run `python tools/release/detext.py <file>`. Then `german.sh` again: it must say `0 problems`.
+   - Texts used on every page: `python tools/release/deall.py <file>`.
+2. **Place names:** if a text on a map page has changed, its place names have to be found again, see `geoguessr/learn/tools/mentions.py`. The data check says which ones (`texts have changed since ...`). The inputs are free downloads, listed at the top of that file.
+3. **Note:** a file with lines `new|better|fixed | English | German`, at most two short lines per version, no double quotes. `python tools/release/note.py <version> <file>`.
+4. **Build and check:** `bash tools/release/build.sh`. It raises `?v=` of changed files, builds German and must end with `ALL PASSED`.
+5. **Tests:** the suites that touch the change, `cd tests && npm ci && node run.js <suite ...>`. Everything runs on GitHub after the push, or by hand on a branch (`Tests` workflow, `workflow_dispatch`). A new push to `main` stops the run before it.
+6. **Store:** if `sync/worker.js` has changed, it has to be deployed before the pages (`sync/README.md`). That needs access to the Cloudflare account. Never commit a token.
+
+Before a commit, look at the diff for private data: this repository is public.
