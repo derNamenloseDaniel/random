@@ -3231,3 +3231,15 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
+Founder
+= Gründer
+Chief designer
+= Chefgestalter
+Only you have it
+= Hast nur du
+Special titles for the people behind Learnable maps.
+= Sondertitel für die Menschen hinter Learnable maps.
+List of friends: a space between you and your title.
+= Freundesliste: Abstand zwischen „Du“ und deinem Titel.
+The sound settings are only at the sound button now, no longer in the profile.
+= Die Toneinstellungen gibt es nur noch am Ton-Knopf, nicht mehr im Profil.
