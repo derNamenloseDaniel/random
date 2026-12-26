@@ -622,7 +622,7 @@ function ask(done) {
   if ($("#num")) $("#num").innerHTML = `<span>${n.f}</span>`; else { marks(); const [x, y] = REG[mode][Q.key].l[nthOf(Q.id)]; if (!panes[0].sees(x, y)) fit(Q.set in FAM ? D.r2[Q.set].b : undefined); } $("#msg").className = ""; if (done) $("#msg").innerHTML = `<span class="yes">✓ ${done}</span>`; else $("#msg").textContent = Q.type !== "find" ? "Welche Nummer hat das markierte Gebiet? Klick sie an oder tipp sie ein." : Q.asked ? "Woher kommt diese Nummer?" : `Klick auf ${road ? "den Ort" : "das Gebiet"}, aus dem diese Nummer kommt. Die ersten ${mode} Ziffern der Vorwahl entscheiden.`;
   $("#hint").disabled = $("#skip").disabled = false; score(); paint(); Round.ask(Q, () => answer(null));
 }
-function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").textContent = `${Q.solved.size} / ${Q.keys.length}${Q.streak > 2 ? ` · ${Q.streak} in Folge` : ""}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
+function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
 const LONG = CODES.some(c => c.length > 3), isTown = c => `ist ${esc(name(c))}${city(c) !== name(c) ? ` (${esc(city(c))})` : ""}${LONG && mode === 3 && c.length === 3 ? `<span class="small soft">, nur 3 Ziffern</span>` : ""}`, describe = () => `<b>0${Q.code}</b> ${isTown(Q.code)}`; // the town in brackets is the one on the map
 function hint() {
   if (!live() || Q.reveal || Q.hinted) return; Q.hinted = true; $("#hint").disabled = true;
@@ -648,7 +648,7 @@ function answer(k) {
   const tip = mode === 3 && tipFor(Q.key);
   $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${k ? `Das war ${k}. ` : ""}${pick ? `Das ist <b>${Q.key}</b>: ${describe()}. Klick auf die ${Q.key}, um weiterzumachen.` : `${describe()}. Klick auf den gelb markierten Ort, um weiterzumachen.`}${tip ? `<br><span class="small soft">${refs.link(esc(tip))}</span>` : ""}`;
   if (!pick && !panes[0].sees(...REG[mode][Q.key].l[0])) fit();
-  score(); chips(); paint();
+  score(); chips(); paint(); if (k && !pick) leadTo(REG[mode][Q.key].l);
 }
 function finish() {
   clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], codes = [...new Set(miss.map(areaOf))], id = bestKey(Q.set, Q.row, Q.type) + Round.key(Q.rush), fixed = !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
@@ -663,7 +663,7 @@ function finish() {
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0);
   $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { src = null; pinned = e.dataset.m; show(pinned); });
   ways.wire(); $("#close").onclick = stop;
-  chips(codes); shown = null; show(null); $("#panel").scrollTop = 0; fit(); for (const k of codes) cls(k, "missed"); paint(); Round.replay(Q.log.map(l => areaOf(l[0]))); if (!miss.length && Q.set !== "retry") confetti();
+  chips(codes); shown = null; show(null); $("#panel").scrollTop = 0; fit(); for (const k of codes) cls(k, "missed"); paint(); Round.replay(Q.log.map(l => areaOf(l[0]))); if (!miss.length && Q.set !== "retry") confetti(Q.set === "all" ? 1.5 : .85);
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Schwierigkeit ${q.hard} von 10 ${HIST.meterText(q.hard)} ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;

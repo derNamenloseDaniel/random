@@ -51,7 +51,7 @@ window.Round = (() => {
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
     const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
     const to = e => { const p = e?.closest?.("path[data-i]") || null; if (p === on) return; on?.classList.remove("on"); on = p; if (!p) { hub.classList.remove("told"); hub.innerHTML = home; return; } p.classList.add("on"); const l = o.Q.log[p.dataset.i]; hub.classList.add("told"); hub.innerHTML = `<span>${esc(o.name(l[0]))}</span><small class="${l[2]}">${l[2] === "late" ? "zu langsam" : secs(l[1])}</small>`; };
-    w.addEventListener("pointerover", e => to(e.target)); w.addEventListener("pointerleave", () => to(null)); w.addEventListener("click", e => to(e.target));
+    countUp($e("#hud .gain")); w.addEventListener("pointerover", e => to(e.target)); w.addEventListener("pointerleave", () => to(null)); w.addEventListener("click", e => to(e.target));
   }
   /* the map plays the round again: one area after the other gets its color back. ks: their keys, in the order of the questions */
   function replay(ks) {

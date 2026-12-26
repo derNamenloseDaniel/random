@@ -812,7 +812,7 @@ function ask(done) {
 function goOn(k, land) { // right: the next question is there at once, the place stays green for a moment
   const note = land ? `Das war ${esc(I[land].n)}. Es gehört zu ${esc(ownerOf(land))}, also ist die Antwort richtig.` : sameNote(k), c = I[Q.key], name = label(c.on ? Q.key : k); Q.at = performance.now(); Q.flash = land || k; Q.told = k; ask(L.clues ? `<b>${esc(c.n)}</b>: ${areaList(c.on)}` : `<b>${esc(name)}</b>${note ? `. <span class="small soft">${note}</span>` : ""}`); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700);
 }
-function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").textContent = `${Q.solved.size} / ${Q.keys.length}${Q.streak > 2 ? ` · ${Q.streak} in Folge` : ""}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
+function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
 function hint() { if (!live() || Q.reveal || !Q.hints.length) return; Q.hinted = true; const h = Q.hints.shift(); if (h.g) Q.narrow = h.g; $("#msg").className = ""; $("#msg").innerHTML = "Tipp: " + h.t; $("#hint").disabled = !Q.hints.length; if (Q.list) markPicks(); restyle(); frame(); }
 function answer(k) {
   answerTo(k); if (live() && picked(Q.type)) markPicks();
@@ -844,7 +844,7 @@ function answerTo(k) {
     $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${no}${byFlag(Q.type) ? `Das ist die Flagge von <b>${esc(andList(Q.right.map(q => I[q].n)))}</b>, gelb markiert.` : L.areas ? `<b>${esc(c.n)}</b> ist ${c.role ? "eine" : "die"} Hauptstadt von <b>${esc(c.of)}</b>${on ? ", gelb markiert" : ""}.` : `Das ist <b>${esc(c.n)}</b>.`} ${go}${tip ? `<br><span class="small soft">${refs.text(tip, full(Q.key))}</span>` : ""}`;
   } else if (L.clues) { $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${k ? `${esc(I[k].n)} stimmt nicht. ` : ""}<b>${esc(I[Q.key].n)}</b>: ${areaList(Q.right)}. Klick auf ${s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.${tip ? `<br><span class="small soft">${refs.text(tip, full(Q.key))}</span>` : ""}`; }
   else { $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${picked(Q.type) ? `Das ist <b>${esc(label(Q.key))}</b>${k ? `, nicht ${esc(Q.type === "high" ? codeOf(k) : label(k))} (rot)` : ""}. Klick auf die richtige Antwort, um weiterzumachen.` : k ? `Das war ${esc(I[k].t ? whose(k) : label(k))}. ` : ""}${picked(Q.type) ? "" : L.ask === "image" ? `Das gehört zu ${s ? Q.right.length > 3 ? `<b>${Q.right.length} ${L.unit[1]}</b>` : `<b>${esc(andList(Q.right.map(q => I[q].n)))}</b>` : n}. Klick auf ${s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.` : `${n}${L.ask === "number" ? "," : " ist"} gelb markiert. Klick darauf, um weiterzumachen.`}${tip ? `<br><span class="small soft">${refs.text(tip, full(Q.key))}</span>` : ""}`; }
-  compare(Q.key); score(); restyle(); reach(Q.key);
+  compare(Q.key); score(); restyle(); reach(Q.key); if (k && Q.type === "find") leadTo(Q.right.flatMap(q => I[q].l || []));
 }
 /* a written answer. Capitals, accents and other names of the place (alt) do not matter, one wrong letter in a longer name is fine (two from nine letters on), as long as no other name is just as close */
 const plain = t => fold(t).replace(/[\u2019\u02bb'`.]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, "").replace(/\bst\b/g, "saint");
@@ -874,7 +874,7 @@ function finish() {
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0);
   $$("#hud [data-m]").forEach(e => e.onclick = () => { open(e.dataset.m); reach(pinned); }); ways.wire(); $("#close").onclick = stop;
-  progress(miss); shown = null; show(null); $("#panel").scrollTop = 0; fit(); restyle(); Round.replay(Q.log.filter(l => kindOf(l[0]) === mode).flatMap(l => I[keyOf(l[0])]?.on || [spotOf(keyOf(l[0]))])); if (!miss.length && Q.set !== "retry") confetti();
+  progress(miss); shown = null; show(null); $("#panel").scrollTop = 0; fit(); restyle(); Round.replay(Q.log.filter(l => kindOf(l[0]) === mode).flatMap(l => I[keyOf(l[0])]?.on || [spotOf(keyOf(l[0]))])); if (!miss.length && Q.set !== "retry") confetti(Q.set === "all" ? 1.5 : .85);
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys.filter(f => kindOf(f) === mode).map(keyOf)), no = new Set(miss.filter(f => kindOf(f) === mode).map(keyOf)), items = D.layers[mode].items, pathOf = k => items[k].d || items[k].line, ks = Object.keys(items).filter(k => pathOf(k) && !items[k].on), at = ks => new Set([...ks].flatMap(k => items[k].on || [k])), asked = at(mine), wrong = at(no), title = HIST.nameOf(HIST.mapBy(C.id));

@@ -271,8 +271,6 @@ Name of the {0}
 = Name
 Answers
 = Antworten
-· {0} in a row
-= · {0} in Folge
 Hint:
 = Tipp:
 This {0} is also seen in
@@ -1997,3 +1995,21 @@ Profile: a world map that lights up with what you know
 = Profil: Eine Weltkarte, die mit deinem Wissen aufleuchtet
 Milestones with their date
 = Meilensteine mit Datum
+Continue the lesson
+= Lektion fortsetzen
+A good first map
+= Ein guter Einstieg
+Continue with
+= Weiter mit
+{0} in a row
+= {0} in Folge
+{0} in a row
+= {0} in Folge
+Right answers in a row light a flame
+= Richtige Antworten in Folge entzünden eine Flamme
+After a wrong click a line shows the way to the right place
+= Nach einem falschen Klick zeigt eine Linie den Weg zur Lösung
+Start page: what to do next, and what you just learned lights up
+= Startseite: dein nächster Schritt, und Neugelerntes leuchtet auf
+Points and stars count up, confetti grows with the occasion
+= Punkte und Sterne zählen hoch, das Konfetti passt zum Anlass

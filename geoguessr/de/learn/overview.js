@@ -144,7 +144,14 @@ function setView(v, kept) {
   $("#atlas").hidden = v === "list"; $("main").hidden = v !== "list"; if (kept) try { localStorage.setItem("learn.view", JSON.stringify(v)); } catch {}
 }
 $("#views").onclick = e => { const b = e.target.closest("button"); if (b) { setView(b.dataset.v, true); scrollTo(0, 0); } };
-function render() { HIST.marks(); Profile.draw(); Atlas.draw(); sections(); }
+/* one suggestion: the lesson that was open last, what is due at the first visit of a day, else the quiz that was played last. New here: a good first map */
+function onward() {
+  const path = load("learn.path", null), m = path && mapOf(path.map), last = HIST.rounds().at(-1), n = Profile.notes(), today = !!load("learn.log", {})[day(new Date())];
+  if (m && path.got < path.of && !(last && last[0] > path.at)) return {m, url:m.page + "?teach", head:"Lektion fortsetzen", say:`${path.got} von ${path.of} Sternen`, part:path.got / path.of};
+  const x = today ? n.more[0] || n.list[0] : n.list[0] || n.more[0]; return x && {m:x.m, sub:x.sub, set:x.e?.set, url:x.url, head:n.list.includes(x) ? "Zeit zum Wiederholen" : x.go === "Entdecken" ? "Ein guter Einstieg" : "Weiter mit", say:x.tip || ""};
+}
+const onwardHTML = () => { const x = onward(); return x ? `<a class="cont" href="${x.url}"><span class="th">${Profile.pic(x.m, x.set)}</span><span><small>${x.head}</small><b>${esc(nameOf(x.m))}${x.sub ? `, ${esc(x.sub)}` : ""}</b>${x.say ? `<small>${esc(x.say)}</small>` : ""}</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>` : ""; };
+function render() { HIST.marks(); Profile.draw(); Atlas.draw(); sections(); let e = $("#cont"); if (!e) { e = document.createElement("div"); e.id = "cont"; $("main").prepend(e); } e.innerHTML = onwardHTML(); }
 const again = () => { if (document.body.dataset.ready) render(); }; /* another tab can save something while this page still loads */ addEventListener("synced", again); Sync.on(() => { if (document.body.dataset.ready) Profile.draw(); }); // progress came from another device
 Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["britain-roads","finland-roads","france-phone","germany-phone","india-clues","india-languages","indonesia-clues","indonesia-poles","ireland-roads","italy-phone","japan-poles","poland-roads","russia-phone","south-africa-phone","spain-roads","thailand-phone","thailand-roads","turkey-phone","world-bollards","world-lines","world-pairs","world-plates","world-poles","world-writing","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
 addEventListener("pageshow", e => e.persisted && again()); addEventListener("storage", again);

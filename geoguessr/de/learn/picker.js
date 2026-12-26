@@ -86,6 +86,25 @@ window.plusOne = (e, at = "afterend") => {
   p.style.right = `${home.clientWidth - e.offsetLeft - (at === "end" ? e.offsetWidth : 0) + (at === "end" ? 0 : 8)}px`; p.style.top = `${e.offsetTop - (at === "end" ? 24 : 0)}px`; home.querySelectorAll(".plus1").forEach(q => q.remove()); home.append(p); p.onanimationend = () => p.remove(); setTimeout(() => p.remove(), 1500);
 };
 document.body.classList.toggle("still", !lively());
+const atRest = () => !lively() || matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* several right answers one after the other: a flame from the third one on, larger at 5, 10 and 20 */
+window.flame = n => n < 3 ? "" : `<span class="flame f${n < 5 ? 1 : n < 10 ? 2 : n < 20 ? 3 : 4}${[3, 5, 10, 20].includes(n) ? " up" : ""}" role="img" title="${n} in Folge" aria-label="${n} in Folge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.500 1.500c.6 4.300 6.500 6.300 6.500 13a7 7 0 0 1-14 0c0-3.300 2-4.800 2.700-7.500 1 .8 1.600 1.700 1.900 3 1.700-2.300 2.700-5 2.900-8.500z"/><path class="in" d="M12.300 12c.4 2 2.700 2.800 2.700 5.300a3 3 0 0 1-6 0c0-1.500.9-2.200 1.300-3.300.5.400.7.700.9 1.200.6-.9 1-1.900 1.100-3.200z"/></svg><b>${n}</b></span>`;
+/* a wrong click: a short line leads from there to the right place. at: places on the map, the nearest one counts. Nothing when the map has to move first */
+let tapAt = null; addEventListener("pointerup", e => { tapAt = e.target.closest?.("#map") ? [e.clientX, e.clientY, performance.now()] : null; }, true);
+window.leadTo = at => {
+  const from = tapAt; tapAt = null; if (!from || performance.now() - from[2] > 400 || atRest() || !at.length) return;
+  const spot = () => { const m = view.getScreenCTM(); return at.map(([x, y]) => [x * m.a + m.e, y * m.d + m.f]).sort((a, b) => Math.hypot(a[0] - from[0], a[1] - from[1]) - Math.hypot(b[0] - from[0], b[1] - from[1]))[0]; }, was = spot();
+  setTimeout(() => {
+    const to = spot(), box = document.querySelector("#map").getBoundingClientRect(), d = Math.hypot(to[0] - from[0], to[1] - from[1]); if (Math.hypot(to[0] - was[0], to[1] - was[1]) > 2 || d < 26 || to[0] < box.left || to[0] > box.right || to[1] < box.top || to[1] > box.bottom) return;
+    document.querySelector("#lead")?.remove(); const e = document.createElement("div"); e.id = "lead"; e.setAttribute("aria-hidden", "true"); e.style.cssText = `left:${from[0]}px;top:${from[1]}px;transform:rotate(${Math.atan2(to[1] - from[1], to[0] - from[0])}rad)`; e.innerHTML = `<i style="width:${d}px"></i><b style="left:${d}px"></b>`; document.body.append(e);
+    const off = () => { e.remove(); for (const k of ["wheel", "pointerdown", "keydown"]) removeEventListener(k, off, true); }; for (const k of ["wheel", "pointerdown", "keydown"]) addEventListener(k, off, {capture:true, passive:true}); setTimeout(off, 1500); // the map may move now
+  }, 60);
+};
+/* a number that was just earned counts up. The text is right from the start, the movement comes on top */
+window.countUp = (e, from = 0) => {
+  const m = e && /\d+/.exec(e.textContent), to = m && +m[0]; if (!m || /[.,]\d/.test(e.textContent) || to <= from || atRest()) return; const text = e.textContent, t0 = performance.now() + 380, ms = Math.min(900, 260 + (to - from) * 90);
+  const step = now => { if (!e.isConnected) return; const p = Math.max(0, Math.min(1, (now - t0) / ms)); e.textContent = p < 1 ? text.replace(m[0], Math.round(from + (to - from) * p)) : text; if (p < 1) requestAnimationFrame(step); else e.classList.add("earned"); }; requestAnimationFrame(step);
+};
 window.quizPicker = api => {
   const box = document.createElement("form"), $ = s => box.querySelector(s), esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -195,6 +214,7 @@ window.quizPicker = api => {
   /* the end of an exercise: a dialog above the map, the answers stay visible behind it. First what was reached, then the ways on, each with a reason and a button. The best one is on top.
      o: n, miss (html), part (1 in order, 2 mixed), stars [now, before] or null, sum [stars, of], found ("12 of 80", a big set in rounds), left (something is left), again(), next {t, why, b, go}, play (text of the slide or ""), playBtn, href, quit() */
   window.lessonEnd = o => {
+    if (o.sum) try { localStorage.setItem("learn.path", JSON.stringify({map:C.key, got:o.sum[0], of:o.sum[1], at:Date.now()})); } catch {} // the start page offers to go on here
     lessonEnd.close(); const k = o.miss.length, d = document.createElement("dialog"), l = [], s = o.stars; d.id = "lend"; d.setAttribute("aria-labelledby", "lt");
     const next = o.next && {id:"tgo", t:o.next.t, why:o.next.why || "", b:o.next.b || "Weiter", go:o.next.go};
     if (o.left) l.push({id:"tre", t:"Weiter so!", why:k ? `In der nächsten Runde noch mal: ${listOf(o.miss)}` : "", b:"Nächste Runde", go:o.again});
@@ -205,7 +225,7 @@ window.quizPicker = api => {
       <div class="lways">${l.map((w, i) => `<div class="lway${i ? "" : " best"}${w.html && o.play ? " tall" : ""}"><p><b>${w.t}</b>${w.why ? `<span>${w.why}</span>` : ""}</p>${w.html || `<button class="btn${i ? "" : " main"}${i || k && !o.left ? "" : " nudge"}" id="${w.id}">${w.b}</button>`}</div>`).join("")}</div>
       <div class="lfoot">${o.sum ? `${starSum(o.sum)}<span class="lbar"><i style="width:${o.sum[0] / o.sum[1] * 100}%"></i></span>` : ""}<button id="tpause">Pause machen</button></div>`;
     document.body.append(d); d.showModal(); for (const w of l) if (w.go) d.querySelector("#" + w.id).onclick = () => { lessonEnd.close(); w.go(); }; d.querySelector("#tpause").onclick = () => { lessonEnd.close(); o.quit(); };
-    d.querySelector(".x").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); d.addEventListener("keydown", e => e.stopPropagation()); /* the keys of the map rest */ d.querySelector(".best .btn")?.focus({preventScroll:true}); if (!k && !o.left) confetti(o.part === 1 ? .35 : .6);
+    d.querySelector(".x").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); d.addEventListener("keydown", e => e.stopPropagation()); /* the keys of the map rest */ d.querySelector(".best .btn")?.focus({preventScroll:true}); if (!k && !o.left) confetti(o.part === 1 ? .35 : .6); if (o.sum && s) countUp(d.querySelector(".lfoot .stars b"), o.sum[0] - Math.max(0, s[0] - s[1]));
   };
   lessonEnd.close = () => { const d = document.querySelector("#lend"); if (d) { d.onclose = null; d.remove(); } };
   window.partNext = o => o.miss.length ? o.part : o.part === 1 && o.other < o.n ? 2 : 0;

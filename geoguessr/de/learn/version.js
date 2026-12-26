@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.39", at:"2026-12-26T13:58+01:00", list:[["new", "Richtige Antworten in Folge entzünden eine Flamme"], ["new", "Nach einem falschen Klick zeigt eine Linie den Weg zur Lösung"], ["new", "Startseite: dein nächster Schritt, und Neugelerntes leuchtet auf"], ["better", "Punkte und Sterne zählen hoch, das Konfetti passt zum Anlass"]]},
     {v:"1.38", at:"2026-12-26T13:53+01:00", list:[["new", "Profil: Eine Weltkarte, die mit deinem Wissen aufleuchtet"], ["new", "Meilensteine mit Datum"]]},
     {v:"1.37", at:"2026-12-26T13:46+01:00", list:[["new", "Lernmodus: Sterne und der nächste Schritt nach jeder Übung"], ["new", "Bis zu 3 Sterne pro Schritt, gesammelt in der Kapitelliste"], ["fixed", "Das Herz ist wieder rund, und iPhones zoomen beim Tippen nicht mehr hinein"]]},
     {v:"1.36", at:"2026-12-26T13:34+01:00", list:[["better", "Nach jeder Runde: die sinnvollen Wege, der beste zuerst"], ["better", "Lernmodus: Der Weiter-Knopf bewegt sich nach einer Übung ohne Fehler"], ["fixed", "„Noch mal“ spielt genau die letzte Runde, nicht die ganze Karte"], ["fixed", "Lange Telefonnummern passen auf jeder Karte in ihr Feld"]]},
@@ -49,7 +50,7 @@
   const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;
   const rows = list => `<ul class="nlist">${list.map(([k, t]) => `<li>${icon(k)}${t}</li>`).join("")}</ul>`;
   function short() { // the bubble: only the last 24 hours, the first ones of every version
-    const now = Date.now(), vs = NOTES.filter(n => now - new Date(n.at) < 864e5), list = vs.flatMap(n => n.list), top = []; for (let i = 0; top.length < Math.min(5, list.length); i++) for (const n of vs) if (n.list[i] && top.length < 5) top.push(n.list[i]);
+    const now = Date.now(), vs = NOTES.filter(n => now - new Date(n.at) < 864e5), list = vs.flatMap(n => n.list), top = []; for (let i = 0; top.length < Math.min(4, list.length); i++) for (const n of vs) if (n.list[i] && top.length < 4) top.push(n.list[i]);
     return `<b>Version ${NOTES[0].v}</b><span class="nday">Letztes Update: ${day(NOTES[0].at)}</span>${list.length ? `<span class="nday">Die letzten 24 Stunden:</span>${bars(list)}${rows(top)}${list.length > top.length ? `<span class="nday">und ${list.length - top.length} weitere, zum Lesen klicken</span>` : ""}` : `<span class="nday">Nichts Neues in den letzten 24 Stunden</span>`}`;
   }
   function start() {
