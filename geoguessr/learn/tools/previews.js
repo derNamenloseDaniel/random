@@ -10,7 +10,7 @@
    go/<page>-<view>.html: links that were shared before 1.56 lead to these pages.
    Needs Chrome and the packages of tests/ (npm ci there), see tests/browser.js: CHROME=<path> chooses a browser. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), G = path.join(__dirname, "../.."), SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
-const LOOK = 1; // raise it when previews.html changes: all pictures are made again
+const LOOK = 2; // raise it when previews.html changes: all pictures are made again
 const LANG = { en: { locale: "en_US", site: "Learnable maps", areas: "areas", open: "Open the map" }, de: { locale: "de_DE", site: "Learnable maps", areas: "Gebiete", open: "Karte öffnen" } };
 const MARK = /<!-- previews\.js -->\n[\s\S]*?<!-- \/previews\.js -->\n/, PAGES = () => fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f));
 const file = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8), esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -86,7 +86,7 @@ const SOFT = /provinces-canada/; // maps whose shapes end in a straight line in 
 const LAND = { "cities-world-top": "FR", "cities-world-next": "ES", "cities-world-more": "US" }; // one map for many countries: which one the picture shows
 const VIEW = { "phone-codes-japan": [330, 12, 977, 860], "prefectures-japan": [330, 12, 977, 860], "road-numbers-britain": [90, 200, 422, 781], "highways-norway": [30, 640, 760, 1477] }; // a part of the map, where far islands make the rest small
 async function draw(todo) {
-  const TESTS = path.join(G, "../tests"), { pathToFileURL } = require("url"), at = f => pathToFileURL(path.join(G, f)).href, b = await require(path.join(TESTS, "node_modules/puppeteer-core")).launch(require(path.join(TESTS, "browser.js"))), old = made(), icon = file("learn/icon.svg");
+  const TESTS = path.join(G, "../tests"), { pathToFileURL } = require("url"), at = f => pathToFileURL(path.join(G, f)).href, b = await require(path.join(TESTS, "node_modules/puppeteer-core")).launch(require(path.join(TESTS, "browser.js"))), old = made(), icon = file("learn/logo/logo.svg");
   const work = [...todo]; async function one() { // four at a time
   const sheet = await b.newPage(); await sheet.setViewport({ width: 1200, height: 630 }); await sheet.goto(at("learn/tools/previews.html")); sheet.on("console", m => console.log(m.text()));
   for (let t; t = work.shift();) {

@@ -2,6 +2,13 @@
    The English pages are in geoguessr/, the others in geoguessr/<id>/ with the same names, see tools/translate.js. The progress is the same in every language.
    Add a language here once tools/<id>/ is there. flag: drawn 30 x 20 */
 "use strict";
+/* The logo: the pin with the cap, for some weeks dressed for the season. Drawn in learn/logo/ (all the same size, made by tools/logo/), the small one is the icon of the tab */
+window.LEARN_LOGO = (() => {
+  const dir = new URL("logo/", document.currentScript.src).href, d = new Date(window.LEARN_DAY || Date.now()), day = (d.getMonth() + 1) * 100 + d.getDate(), in_ = (a, b) => day >= a && day <= b;
+  const s = day === 1231 || day === 101 ? "-newyear" : day >= 1201 || day <= 131 ? "-winter" : in_(320, 430) ? "-spring" : in_(701, 831) ? "-summer" : in_(1025, 1031) ? "-halloween" : in_(922, 1115) ? "-autumn" : "";
+  if (s) addEventListener("DOMContentLoaded", () => { const l = document.querySelector("link[rel=icon]"); if (l) l.href = `${dir}icon${s}.svg`; });
+  return `<img class="logo" src="${dir}logo${s}.svg" width="883" height="128" alt="Learnable maps">`;
+})();
 /* A script or style of the page that does not arrive (GitHub Pages answers 503 now and then) would leave an empty page. It is asked for again, past the cache, and the page is loaded again
    as soon as it is there, at most twice a minute. If it does not come, a line with a button says so. First in this file, because everything after it can fail. Files that are loaded later look after themselves */
 (() => {

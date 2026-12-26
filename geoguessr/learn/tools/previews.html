@@ -62,7 +62,7 @@ async function draw(o) {
     const e = add("", i.shield); e.style.cssText = `position:absolute;left:${a[0]}px;top:${a[1]}px;transform:translate(-50%,-50%);line-height:0`; break;
   }
 
-  const site = add("site", `${o.icon}<span>${esc(o.site)}</span>`), text = add("text", `<h1><span>${esc(main)}</span>${sub ? (wide ? " " : "") + `<span>${esc(sub)}</span>` : ""}</h1>${pill}`), H = text.firstChild;
+  const site = add("site", o.icon), text = add("text", `<h1><span>${esc(main)}</span>${sub ? (wide ? " " : "") + `<span>${esc(sub)}</span>` : ""}</h1>${pill}`), H = text.firstChild;
   if (wide) {
     document.body.className = "wide"; Object.assign(text.style, {left:PAD + "px", right:"44px", top:"34px", height:"86px", flexDirection:"row", alignItems:"center", justifyContent:"space-between"}); H.style.whiteSpace = "nowrap";
     let f = 80; do H.style.fontSize = --f + "px"; while (f > 40 && text.scrollWidth > text.clientWidth);
