@@ -5,7 +5,7 @@
 <meta name="description" content="Learn which part of France a phone number is from. Map, lesson and quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-france.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
-<script src="learn/city-tips.js?v=1" data-cities="phone-codes-france.js?v=683528"></script>
+<script src="learn/city-tips.js?v=1" data-cities="departments-france.js?v=525788"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
@@ -30,7 +30,8 @@ window.LEARN = {
   introTitle:"How to read a number",
   intro:`<p>A number has 10 digits, mostly in pairs. The first pair gives you the zone: <b>04</b> 91 12 34 56 is the southeast.</p><figure class="photo"><img src="learn/img/intro-phone-codes-france.webp" width="720" height="218" loading="lazy" alt="Awning of a restaurant with the number 01 44 59 31 22" style="width:300px;margin:0 auto"><figcaption><mark>01</mark> 44 59 31 22 <span>Paris</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Happy_Nouilles,_95_Rue_Beaubourg,_75003_Paris,_France_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>, cropped</small></figure>
     <p>06 and 07 are mobile phones. 08 and 09 say nothing about the place.</p>
-    <p>Since 2023 people can keep their number when they move to another zone. That is still rare on signs.</p>`,
+    <p>Since 2023 people can keep their number when they move to another zone. That is still rare on signs.</p>
+    <p>A postal code is more exact: its first two digits give the <a href="learnable-departments-france.html">department</a>.</p>`,
   // as on real signs, with real codes. {} = the digits that are asked
   formats(key, rnd) {
     const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join("");

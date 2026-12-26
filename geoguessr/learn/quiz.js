@@ -703,10 +703,11 @@ $("#hits").addEventListener("click", e => { const li = e.target.closest("[role=o
 const allText = () => `All ${idsOf(mode).length} ${L.unit[1]}`;
 const chip = f => { const k = keyOf(f), items = itemsOf(f), t = isShield() || L.ask === "number" || (L.show === "abbr" || L.show === "image") && items[k].a ? codeOf(k, items) : ""; return t ? `<span class="code">${esc(t)}</span>` : (items[k].vs ? `<b>${items[k].on[0]}</b> ` : "") + esc(items[k].n); };
 addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!live() && !lesson && !Q) progress(); }); // progress came from another device (sync.js)
+const mixed = fs => { const ks = fs.map(keyOf); return ks.some(k => /^0\d/.test(k)) && ks.some(k => /^[1-9]\d*$/.test(k)); }; // an object lists keys like 10 before keys like 02, whatever the file says
 function progress(missed = []) {
   const fs = all(), done = fs => fs.filter(f => lv(f) >= 3).length, row = fs => fs.map(f => `<button data-c="${f}" class="${missed.includes(f) ? "miss" : ""}" style="--lv:${Math.min(3, lv(f))}" aria-label="${esc(itemOf(f).n)}, ${Math.min(3, lv(f))} of 3">${chip(f)}</button>`).join("");
   $("#ptext").textContent = `${done(fs)} of ${fs.length} learned${typesOf(L).length > 1 ? ` (${TYPES[type]})` : ""}`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; $("#csum").textContent = allText();
-  $("#chips").innerHTML = row(idsOf(mode));
+  $("#chips").innerHTML = row(mixed(idsOf(mode)) ? inOrder(idsOf(mode)) : idsOf(mode));
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; open(b.dataset.c); reach(pinned); toMapTop(); });
 $("#chips").addEventListener("pointerover", e => { const b = e.target.closest("[data-c]"); if (L.clues && !live()) peek(b ? keyOf(b.dataset.c) : null); }); $("#chips").addEventListener("pointerleave", () => { if (L.clues && !live()) peek(null); }); // where a clue is found
@@ -720,7 +721,7 @@ function setList() { // everything there is to choose from: [id, text, ids of th
 }
 function fillSets(want) { setId = "all"; if (want && (want === "short" ? all().length > 40 : want === "due" ? dueKeys().length : optionOf(want) || groupList().includes(want))) setId = want; } // everything, unless something else is picked
 /* in order: codes and road numbers count up, names go from A to Z. Not for pictures: their order would say nothing */
-const ORDER = (t = type) => t !== "find" ? "" : Object.values(L.groups).some(g => g.ways) ? "Along the lines." : L.ask === "number" || L.ask === "shield" ? "1, 2, 3…" : L.ask === "name" ? "A to Z." : "", sorter = new Intl.Collator("en", {numeric:true}), wordOf = f => { const k = keyOf(f), i = itemsOf(f); return L.ask === "number" ? codeOf(k, i) : L.ask === "shield" ? digits(k, i) : i[k].n; }, rankOf = f => { const k = keyOf(f), g = itemOf(f).g, i = waysOf(g).flat().indexOf(k); return i < 0 ? -1 : Object.keys(L.groups).indexOf(g) * 100 + i; }, inOrder = fs => [...fs].sort((a, b) => rankOf(a) - rankOf(b) || sorter.compare(wordOf(a), wordOf(b)));
+const ORDER = (t = type) => t !== "find" ? "" : Object.values(L.groups).some(g => g.ways) ? "Along the lines." : L.ask === "number" || L.ask === "shield" ? "1, 2, 3…" : L.ask === "name" ? "A to Z." : "", sorter = new Intl.Collator("en", {numeric:true}), wordOf = f => { const k = keyOf(f), i = itemsOf(f); return L.ask === "number" ? i[k].o || codeOf(k, i) /* o: its place in the order, for a code that is no number (2A in France) */ : L.ask === "shield" ? digits(k, i) : i[k].n; }, rankOf = f => { const k = keyOf(f), g = itemOf(f).g, i = waysOf(g).flat().indexOf(k); return i < 0 ? -1 : Object.keys(L.groups).indexOf(g) * 100 + i; }, inOrder = fs => [...fs].sort((a, b) => rankOf(a) - rankOf(b) || sorter.compare(wordOf(a), wordOf(b)));
 let ordered = store.get("order", false); const bestKey = (set, row) => own(mode + "." + set) + (scoped(mode) ? ".sv" : "") + (opt.terr && L.terr ? ".terr" : "") + (onRoad() ? ".road" : "") + (row ? ".order" : "");
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = chance() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function keysFor(set) {
@@ -738,7 +739,7 @@ function options(k) { // the right answer and three that could be right: close b
   const far = q => { const n = mid(q); return (Math.min(...pts(q).map(p => Math.min(...a.map(r => Math.hypot(p[0] - r[0], p[1] - r[1]))))) + Math.hypot(m[0] - n[0], m[1] - n[1]) * .5) * (I[q].g === I[k].g ? .6 : 1); }, used = new Set([text(k)]), near = KS.filter(q => q !== k && !never(I[q]) && !twins.includes(q) && !(I[k].on && I[k].on.includes(q))).map(q => [far(q), q]).sort((x, y) => x[0] - y[0]).map(q => q[1]).filter(q => !used.has(text(q)) && used.add(text(q)));
   return shuffle([k, ...shuffle(near.slice(0, 7)).slice(0, 3)]);
 }
-const inList = ks => { const gs = Object.keys(L.groups), last = k => +codeOf(k).at(-1) || 10; return [...ks].sort((a, b) => gs.indexOf(I[a].g) - gs.indexOf(I[b].g) || sorter.compare(codeOf(a).slice(0, -1), codeOf(b).slice(0, -1)) || last(a) - last(b)); };
+const inList = ks => { const gs = Object.keys(L.groups), last = k => +codeOf(k).at(-1) || 10, flat = new Set(ks.map(k => codeOf(k).length)).size === 1; /* then the blocks are the first digits, not the groups */ return [...ks].sort((a, b) => (flat ? 0 : gs.indexOf(I[a].g) - gs.indexOf(I[b].g)) || sorter.compare(codeOf(a).slice(0, -1), codeOf(b).slice(0, -1)) || last(a) - last(b)); };
 const sideOf = k => vsOf(k) ? I[k].on[0] : String(I[k][L.by]), sayOf = id => L.two ? L.two.find(q => q[0] === id)[2] : `<b>${esc(I[id].n)}</b>`;
 function showPicks() { // the answer buttons
   if (Q.type === "two") { const box = $("#picks"), had = box.contains(document.activeElement); box.className = "two"; box.innerHTML = (vsOf(Q.key)?.map(c => [c, esc(I[c].n)]) || L.two).map(([id, t]) => `<button data-p="${id}">${t}</button>`).join(""); if (had) box.firstChild.focus(); return; }

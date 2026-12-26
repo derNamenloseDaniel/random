@@ -1,325 +1,533 @@
-window.LEARN_CITIES = `Paris|397.7|190|2100000|01|France~Frankreich|the Eiffel Tower~der Eiffelturm
-Marseille|555.4|607|880000|04||the church Notre-Dame de la Garde above the old port~die Kirche Notre-Dame de la Garde über dem alten Hafen
-Lyon|527.7|428.1|520000|04||the white church on Fourvière hill~die weiße Kirche auf dem Hügel Fourvière
-Toulouse|350.7|585|510000|05||houses of pink brick~Häuser aus rosa Backstein
-Nice|653.4|577.9|340000|04||the long beach promenade~die lange Strandpromenade
-Nantes|194.8|317.2|320000|02
+window.LEARN_CITIES = `Paris|397.7|190|2100000|01|France, Île-de-France, Paris~Frankreich, Île-de-France, Paris|the Eiffel Tower~der Eiffelturm
+Marseille|555.4|607|880000|04|Provence-Alpes-Côte d'Azur, Bouches-du-Rhône~Provence-Alpes-Côte d'Azur, Bouches-du-Rhône|the church Notre-Dame de la Garde above the old port~die Kirche Notre-Dame de la Garde über dem alten Hafen
+Lyon|527.7|428.1|520000|04|Auvergne-Rhône-Alpes, Rhône~Auvergne-Rhône-Alpes, Rhône|the white church on Fourvière hill~die weiße Kirche auf dem Hügel Fourvière
+Toulouse|350.7|585|510000|05|Occitanie, Haute-Garonne~Occitanie, Haute-Garonne|houses of pink brick~Häuser aus rosa Backstein
+Nice|653.4|577.9|340000|04|Alpes-Maritimes~Alpes-Maritimes|the long beach promenade~die lange Strandpromenade
+Nantes|194.8|317.2|320000|02|Pays de la Loire, Loire-Atlantique~Pays de la Loire, Loire-Atlantique
+Marne-la-Vallée|413|191.4|320000|01
 Marne La Vallée|413|191.4|320000|01
-Strasbourg|678.4|211.2|280000|03||the cathedral with only one tower~das Münster mit nur einem Turm
-Bordeaux|245.4|495.2|260000|05||light stone houses along the river~helle Steinhäuser am Fluss
-Montpellier|477.2|584.5|250000|04
-Lille|434.5|46.7|240000|03
-Rennes|188.5|248.2|230000|02
+Strasbourg|678.4|211.2|280000|03|Grand Est, Bas-Rhin~Grand Est, Bas-Rhin|the cathedral with only one tower~das Münster mit nur einem Turm
+Bordeaux|245.4|495.2|260000|05|Nouvelle-Aquitaine, Gironde~Nouvelle-Aquitaine, Gironde|light stone houses along the river~helle Steinhäuser am Fluss
+Montpellier|477.2|584.5|250000|04|Hérault~Hérault
+Lille|434.5|46.7|240000|03|Hauts-de-France, Nord~Hauts-de-France, Nord
+Paris 15 Vaugirard|395.2|191|230000|01
+Rennes|188.5|248.2|230000|02|Bretagne, Ille-et-Vilaine~Bretagne, Ille-et-Vilaine
 Reims|485.1|157.3|200000|03||the cathedral of the French kings~die Kathedrale der französischen Könige
 Le Havre|281.2|139.1|190000|02
+Paris 20 Ménilmontant|400.3|189.1|180000|01
 Cergy-Pontoise|383.7|175.3|180000|01
-Saint-Étienne|503.9|451.5|180000|04
-Toulon|583.9|619.3|170000|04
-Angers|246.9|297.7|170000|02
-Dijon|536.3|309.9|160000|03
-Grenoble|572.8|470.4|160000|04
-Nîmes|502.2|568.3|150000|04
-Clermont-Ferrand|436.1|425.8|150000|04
+Paris 18 Buttes-Montmartre|397.5|186.9|180000|01
+Saint-Étienne|503.9|451.5|180000|04|Loire~Loire
+Toulon|583.9|619.3|170000|04|Var~Var
+Angers|246.9|297.7|170000|02|Maine-et-Loire~Maine-et-Loire
+Dijon|536.3|309.9|160000|03|Bourgogne-Franche-Comté, Côte-d'Or~Bourgogne-Franche-Comté, Côte-d'Or
+Grenoble|572.8|470.4|160000|04|Isère~Isère
+Paris 16 Passy|394|189.2|160000|01
+Clermont-Ferrand|436.1|425.8|150000|04|Puy-de-Dôme~Puy-de-Dôme
+Nîmes|502.2|568.3|150000|04|Gard~Gard
 Aix-en-Provence|559|590.5|150000|04
 Saint-Quentin-en-Yvelines|380.6|196.4|150000|01
 Brest|42.3|226.4|140000|02
-Le Mans|286.1|256.7|140000|02
-Amiens|395.2|106.4|140000|03
-Tours|312.2|303.6|140000|02
-Limoges|340.5|421.8|140000|05
-Besançon|588.5|314.8|130000|03
-Metz|596.6|168.9|120000|03
-Orléans|374.6|264.4|120000|02
-Rouen|332.8|143.1|120000|02
+Le Mans|286.1|256.7|140000|02|Sarthe~Sarthe
+Amiens|395.2|106.4|140000|03|Somme~Somme
+Tours|312.2|303.6|140000|02|Indre-et-Loire~Indre-et-Loire
+Limoges|340.5|421.8|140000|05|Haute-Vienne~Haute-Vienne
+Paris 12 Reuilly|399.8|191|140000|01
+Villeurbanne|529.3|426.9|130000|04
+Besançon|588.5|314.8|130000|03|Doubs~Doubs
+Metz|596.6|168.9|120000|03|Moselle~Moselle
+Rouen|332.8|143.1|120000|02|Normandie, Seine-Maritime~Normandie, Seine-Maritime
+Orléans|374.6|264.4|120000|02|Centre-Val de Loire, Loiret~Centre-Val de Loire, Loiret
 Mulhouse|656.7|276.1|110000|03
-Perpignan|426.2|649.6|110000|04
-Caen|256.9|163.6|110000|02
+Caen|256.9|163.6|110000|02|Calvados~Calvados
+Perpignan|426.2|649.6|110000|04|Pyrénées-Orientales~Pyrénées-Orientales
+Montreuil|402.6|189.1|110000|01
 Boulogne-Billancourt|392.1|191.4|110000|01
-Nancy|597.2|203.3|100000|03
+Nancy|597.2|203.3|100000|03|Meurthe-et-Moselle~Meurthe-et-Moselle
 Argenteuil|392.5|182.5|100000|01
+Roubaix|440.7|41.7|100000|03
 Tourcoing|440|39.3|99000|03
 Saint-Denis|398|183.5|96000|01
-Avignon|525.7|560.2|90000|04
-Dunkirk|399.2|13.7|86000|03
-Poitiers|293.5|365.5|86000|05
-Versailles|386.6|193.9|85000|01
-Créteil|403.8|194.8|85000|01
-Pau|257.1|606|83000|05
+Avignon|525.7|560.2|90000|04|Vaucluse~Vaucluse
+Marseille 13|556.8|605.5|89000|04
+Nanterre|390.4|186.9|87000|01|Hauts-de-Seine~Hauts-de-Seine
+Asnières-sur-Seine|394.3|185|87000|01
+Dunkerque|399.2|13.7|86000|03
+Poitiers|293.5|365.5|86000|05|Vienne~Vienne
+Versailles|386.6|193.9|85000|01|Yvelines~Yvelines
+Créteil|403.8|194.8|85000|01|Val-de-Marne~Val-de-Marne
+Courbevoie|392.9|186.6|85000|01
+Pau|257.1|606|83000|05|Pyrénées-Atlantiques~Pyrénées-Atlantiques
+Vitry-sur-Seine|400.6|195.2|81000|01
 Aulnay-sous-Bois|405.3|183.3|81000|01
+Marseille 08|555.5|608.9|79000|04
 Marseille 15|554|601.6|78000|04
-La Rochelle|215.7|397.2|77000|05
+La Rochelle|215.7|397.2|77000|05|Charente-Maritime~Charente-Maritime
+Champigny-sur-Marne|405.3|192.9|77000|01
 Antibes|646.1|586.7|76000|04
 Cannes|640.3|588.8|75000|04
 Calais|372.1|20.5|74000|03
 Béziers|442.7|603.8|74000|04
-Bourges|400.4|327.5|68000|02
+Aubervilliers|399.5|185|71000|01
+Mérignac|242.1|495.1|70000|05
+Bourges|400.4|327.5|68000|02|Cher~Cher
 Saint-Nazaire|160.3|312.8|67000|02
-Colmar|658.1|250.6|65000|03
-Valence|530.9|489|64000|04
-Quimper|62.5|257.2|64000|02
+Colmar|658.1|250.6|65000|03|Haut-Rhin~Haut-Rhin
+Quimper|62.5|257.2|64000|02|Finistère~Finistère
+Valence|530.9|489|64000|04|Drôme~Drôme
+Maison Blanche|397.8|192.2|64000|01
+Chambéry|583.5|441.7|62000|04|Savoie~Savoie
+Noisy-le-Grand|408.9|190.3|62000|01
 Villeneuve-d'Ascq|440.3|48.1|62000|03
-Chambéry|583.5|441.7|62000|04
-Troyes|488|233.4|61000|03
+La Seyne-sur-Mer|581.3|620.8|62000|04
+Marseille 14|555.4|603.6|62000|04
+Troyes|488|233.4|61000|03|Aube~Aube
+Issy-les-Moulineaux|394|192.5|61000|01
 Antony|395|197.9|60000|01
-La Roche-sur-Yon|201.4|358.9|59000|02
+La Roche-sur-Yon|201.4|358.9|59000|02|Vendée~Vendée
+Marseille 12|558.3|607.1|59000|04
+Évreux|335.4|176.5|58000|02|Eure~Eure
+Cergy|383.6|175.5|58000|01|Val-d'Oise~Val-d'Oise
 Lorient|100.3|276.4|58000|02
 Sarcelles|399.3|178.6|58000|01
-Évreux|335.4|176.5|58000|02
+Pessac|242.7|497.8|58000|05
+Ivry-sur-Seine|399.6|193|58000|01
+Vénissieux|529.7|432|58000|04
+Clichy|395.7|186.3|57000|01
+Belfort|632|284.6|55000|03|Territoire de Belfort~Territoire de Belfort
+Niort|251.7|385.1|55000|05|Deux-Sèvres~Deux-Sèvres
 Saint-Quentin|446.6|110.5|55000|03
-Niort|251.7|385.1|55000|05
-Belfort|632|284.6|55000|03
-Ajaccio|730|704.4|54000|04
-Vannes|132|283.4|54000|02
+Vannes|132|283.4|54000|02|Morbihan~Morbihan
+Blois|344.7|288.3|54000|02|Loir-et-Cher~Loir-et-Cher
+Ajaccio|730|704.4|54000|04|Corse, Corse-du-Sud~Corse, Corse-du-Sud
+Sartrouville|389.6|182.5|54000|01
+Maisons-Alfort|402.5|193.3|54000|01
 Meaux|425.3|181.5|54000|01
-Blois|344.7|288.3|54000|02
+Beauvais|383.9|143.9|53000|03|Oise~Oise
+Saint-Brieuc|131.6|216.6|53000|02|Côtes-d'Armor~Côtes-d'Armor
+Châteauroux|363.7|348.1|53000|02|Indre~Indre
 Brive-la-Gaillarde|355.3|471.9|53000|05
 Arles|516.4|579.8|53000|04
-Beauvais|383.9|143.9|53000|03
-Châteauroux|363.7|348.1|53000|02
 Cholet|229.9|329.3|53000|02
 Fréjus|625.8|597.3|53000|04
-Saint-Brieuc|131.6|216.6|53000|02
-Montauban|346|555.2|52000|05
-Charleville-Mézières|521.3|117|52000|03
-Albi|387.3|561.6|52000|05
-Tarbes|279.3|611.5|52000|05
-Évry|402.5|207.4|52000|01
-Châlons-en-Champagne|502.7|182|51000|03
+Pantin|400.9|186.8|53000|01
+Évry|402.5|207.4|52000|01|Essonne~Essonne
+Charleville-Mézières|521.3|117|52000|03|Ardennes~Ardennes
+Tarbes|279.3|611.5|52000|05|Hautes-Pyrénées~Hautes-Pyrénées
+Albi|387.3|561.6|52000|05|Tarn~Tarn
+Montauban|346|555.2|52000|05|Tarn-et-Garonne~Tarn-et-Garonne
+Fontenay-sous-Bois|404.7|189.9|52000|01
+Châlons-en-Champagne|502.7|182|51000|03|Marne~Marne
 Narbonne|431.7|615.1|51000|04
 Saint-Malo|171.1|206.2|51000|02
-Laval|235.6|251.2|50000|02
+Laval|235.6|251.2|50000|02|Mayenne~Mayenne
+Carcassonne|397.7|612.8|50000|04|Aude~Aude|the walled old town with many towers~die ummauerte Altstadt mit vielen Türmen
 Hyères|594.3|619.6|50000|04
-Carcassonne|397.7|612.8|50000|04||the walled old town with many towers~die ummauerte Altstadt mit vielen Türmen
-Angoulême|283.6|435.5|49000|05
-Annecy|594.1|416.2|49000|04
+Angoulême|283.6|435.5|49000|05|Charente~Charente
+Annecy|594.1|416.2|49000|04|Haute-Savoie~Haute-Savoie
+Bondy|405|186.2|48000|01
+Villejuif|398.3|194.7|48000|01
 Grasse|635.7|581.2|48000|04
+Arras|420.3|74.5|47000|03|Pas-de-Calais~Pas-de-Calais
+Sevran|407|182.8|47000|01
 Castres|392.1|584.9|47000|05
 Chalon-sur-Saône|528|350.5|47000|03
-Arras|420.3|74.5|47000|03
 Boulogne-sur-Mer|359.5|39.2|47000|03
+Chelles|410.4|187.8|47000|01
 Cagnes-sur-Mer|647.3|580.7|47000|04
 Saint-Herblain|189.7|317.7|47000|02
 Douai|435.7|68.2|47000|03
+Épinay-sur-Seine|396|182.1|46000|01
 Martigues|538.5|599.1|46000|04
-Bourg-en-Bresse|547.3|394|45000|04
+Bobigny|403|185.5|45000|01|Seine-Saint-Denis~Seine-Saint-Denis
+Bourg-en-Bresse|547.3|394|45000|04|Ain~Ain
 Montluçon|410.9|383.8|45000|04
 Aubagne|565.3|607.3|45000|04
 Valenciennes|458.9|69.2|45000|03
+Suresnes|391.5|188.6|45000|01
+Chartres|353|222|44000|02|Eure-et-Loir~Eure-et-Loir
+Nevers|439.9|334.6|44000|03|Nièvre~Nièvre
 Bayonne|199|593|44000|05
 Istres|534.9|591.5|44000|04
 Thionville|595.9|149.8|44000|03
 Mantes-la-Jolie|364.9|179.1|44000|01
 Compiègne|422.6|145.1|44000|03
-Nevers|439.9|334.6|44000|03
-Chartres|353|222|44000|02
-Gap|591.7|515.9|43000|04
+Gap|591.7|515.9|43000|04|Hautes-Alpes~Hautes-Alpes
+Le Cannet|640.6|587|43000|04
+Wattrelos|442.9|41.2|43000|03
+Caluire-et-Cuire|527.6|424.7|43000|04
+Talence|245|497.6|43000|05
+Auxerre|461.3|272.4|42000|03|Yonne~Yonne
 Alès|487.8|547.4|42000|04
 Saint-Priest|532.7|432|42000|04
 Rosny-sous-Bois|405.6|188.7|42000|01
-Auxerre|461.3|272.4|42000|03
+Bastia|767.1|649.3|41000|04|Haute-Corse~Haute-Corse
 Salon-de-Provence|540.5|582.3|41000|04
 Saint-Germain-en-Laye|384.3|186.6|41000|01
-Bastia|767.1|649.3|41000|04
 Sète|467.6|599.4|41000|04
+Anglet|196.6|593.3|41000|05
+Corbeil-Essonnes|405|209.5|41000|01
+Épinal|611.2|242.6|40000|03|Vosges~Vosges
+Garges-lès-Gonesse|400.3|180.9|40000|01
 Roanne|487.1|406.7|40000|04
 Savigny-sur-Orge|397.7|203.9|40000|01
-Épinal|611.2|242.6|40000|03
-Melun|413.6|214.2|39000|01
+Livry-Gargan|407.8|184.8|40000|01
+Melun|413.6|214.2|39000|01|Seine-et-Marne~Seine-et-Marne
+Rezé|194|319.3|39000|02
+Bagneux|395.6|194.6|39000|01
+Massy|394.3|200|39000|01
 Haguenau|680.7|193|39000|03
+Marcq-en-Barœul|435.9|44|39000|03
 Vitrolles|548.5|595.3|39000|04
 Draguignan|611.8|589.8|39000|04
 Lens|422.7|63.1|38000|03
+Gagny|407.3|187.6|38000|01
 Saint-Chamond|510.3|448.4|38000|04
+Bron|531.1|428.9|38000|04
+Vaulx-en-Velin|531.7|425.3|37000|04
+Joué-lès-Tours|310.2|307.1|37000|02
 Châtellerault|303.9|347.8|37000|05
+Mont-de-Marsan|249.7|564.4|36000|05|Landes~Landes
 Cambrai|443.8|84.1|36000|03
-Mont-de-Marsan|249.7|564.4|36000|05
+Poissy|382.2|184|36000|01
+Conflans-Sainte-Honorine|384.6|178.3|36000|01
 Plaisir|377.2|192.4|36000|01
+Marignane|546.8|598.4|36000|04
 Dieppe|331.6|104.7|36000|02
 Montélimar|522.8|516.2|36000|04
-Mâcon|526.7|385.8|35000|03
+Tremblay-en-France|409.2|182.4|36000|01
+Saint-Martin-d'Hères|575.3|470.4|36000|04
+Mâcon|526.7|385.8|35000|03|Saône-et-Loire~Saône-et-Loire
+Périgueux|312.7|469.8|35000|05|Dordogne~Dordogne
+Aurillac|402.5|489.1|35000|04|Cantal~Cantal
+Paris 08 Élysée|396.2|188.2|35000|01
 Romans-sur-Isère|539|479.9|35000|04
+Saint-Raphaël|627.8|598|35000|04
+Pontault-Combault|411.2|194.4|35000|01
 Six-Fours-les-Plages|578.5|621.6|35000|04
-Périgueux|312.7|469.8|35000|05
-Aurillac|402.5|489.1|35000|04
-Agen|307.9|541.9|34000|05
+Agen|307.9|541.9|34000|05|Lot-et-Garonne~Lot-et-Garonne
+Liévin|420.2|64.2|34000|03
+Franconville|391.7|179.7|34000|01
+Sainte-Geneviève-des-Bois|396.2|206.3|34000|01
 Maubeuge|482.2|75.7|34000|03
 Saumur|271.5|314|33000|02
+Biarritz|194.6|593.9|33000|05
 La Ciotat|567|615.7|33000|04
+Échirolles|572.7|472.8|33000|04
 Villefranche-sur-Saône|521|410.2|33000|04
 Vienne|529.1|444.7|32000|04
+Schiltigheim|678.6|209.4|32000|03
 Les Mureaux|374.9|179|32000|01
+Guyancourt|383.4|196.3|32000|01
+Palaiseau|392.6|200.7|32000|01
 Saint-Dizier|532.9|207|32000|03
 Creil|404.8|158|32000|03
+Vandœuvre-lès-Nancy|596.5|205.2|32000|03
 Thonon-les-Bains|612.6|381.6|32000|04
 Béthune|412.9|55.2|32000|03
+Alençon|280.4|222.9|31000|02|Orne~Orne
 Colomiers|345|584.5|31000|05
+Athis-Mons|400|201.7|31000|01
+Viry-Châtillon|400|204.3|31000|01
+Houilles|389.6|184.6|31000|01
 Soissons|448.4|148|31000|03
 Dreux|346.6|199.2|31000|02
-Alençon|280.4|222.9|31000|02
+Villeneuve-Saint-Georges|403|199.6|31000|01
+Élancourt|377.3|195.5|31000|01
+Sotteville-lès-Rouen|332.3|145.8|31000|02
 Orange|525.7|546.5|31000|04
+Villenave-d'Ornon|246.1|499.8|30000|05
+Chatou|387.8|187.1|30000|01
+Goussainville|403.8|177.3|30000|01
+Lomme|430.9|45.9|30000|03
 Vierzon|383.2|316.9|30000|02
 Saint-Médard-en-Jalles|238.3|491.3|30000|05
+Thiais|400.2|197|30000|01
 Carpentras|538.1|552.5|30000|04
 Menton|665.8|572.6|30000|04
+Saint-Laurent-du-Var|649.5|580|30000|04
 Saintes|242.6|428.3|30000|05
+Laon|464.2|133.5|29000|03|Aisne~Aisne
+Chaumont|542.9|248.2|29000|03|Haute-Marne~Haute-Marne
 Rochefort|225.3|413.6|29000|05
 Saint-Leu|509.6|354.3|29000|03
-Chaumont|542.9|248.2|29000|03
+Saint-Sébastien-sur-Loire|197.4|318|29000|02
+Tournefeuille|344.2|586.1|29000|05
 Saint-Étienne-du-Rouvray|333|148.3|29000|02
 Meyzieu|535.7|426.8|29000|04
 Yerres|405.3|200.7|29000|01
 Montbéliard|629.1|294.8|29000|03
+Saint-Cloud|390.2|190.6|29000|01
 Sens|446.3|241.5|29000|03
-Laon|464.2|133.5|29000|03
-Rodez|409.4|530.9|28000|05
+Lambersart|433.3|45.4|29000|03
+Rodez|409.4|530.9|28000|05|Aveyron~Aveyron
 Bergerac|300.6|494.5|28000|05
 Annemasse|600|394.8|28000|04
+La Garde|588.1|619.3|28000|04
 Rillieux-la-Pape|530.4|423.1|28000|04
+Pierrefitte-sur-Seine|398.4|181|28000|01
+Champs-sur-Marne|410.8|190.3|28000|01
 Aix-les-Bains|582.8|432.4|28000|04
+Vallauris|642.4|586.9|27000|04
 Taverny|390.9|176.4|27000|01
+Illkirch-Graffenstaden|676.8|215.6|27000|03
 La Teste-de-Buch|216.1|510.5|27000|05
 Épernay|481.5|175.2|27000|03
 Vichy|453.7|399.9|27000|04
+Gonesse|402.9|179.4|27000|01
 Cavaillon|537.5|568.7|27000|04
 Rambouillet|370.8|206.5|27000|01
 Cherbourg|191.5|127.3|27000|02
 Armentières|425.5|42.4|27000|03
 Lunel|490.7|579.7|27000|04
+Le Grand-Quevilly|330|146.5|27000|02
 Abbeville|371|89.8|26000|03
+Montigny-lès-Metz|595.5|170.8|26000|03
 Vernon|351.7|171|26000|02
+Savigny-le-Temple|409.9|212|26000|01
 Dole|561.1|326.8|26000|03
 Villeneuve-sur-Lot|312.2|526.9|26000|05
 Les Ulis|388.4|203.5|26000|01
 Oyonnax|569.8|389.9|26000|04
+Oullins|525.6|430.7|26000|04
 Le Creusot|505.2|348.5|26000|03
 Hénin-Beaumont|429.8|64.7|25000|03
+Orvault|191.2|313.1|25000|02
+Herblay-sur-Seine|388.4|179.2|25000|01
+Ris-Orangis|401.1|205.9|25000|01
+Sucy-en-Brie|407.4|196.7|25000|01
+Décines-Charpieu|533.5|426.7|25000|04
 Saint-Dié-des-Vosges|637|234.7|25000|03
-Auch|306.2|582|24000|05
+Auch|306.2|582|24000|05|Gers~Gers
 Bruay-la-Buissière|408.2|59|24000|03
 Lisieux|287.5|166.8|24000|02
 Sarreguemines|643.1|169.7|24000|03
 Gradignan|243.7|500.2|24000|05
+Lanester|102|275.2|24000|02
 Brétigny-sur-Orge|395.5|209.1|24000|01
 Muret|344.5|595.3|24000|05
+Blagnac|347.9|582.7|24000|05
+Hérouville-Saint-Clair|259.7|161.6|24000|02
 Libourne|263|489.9|24000|05
+Le Bouscat|244.5|493.5|24000|05
 Miramas|535.7|586.4|24000|04
 Beaune|527.2|332|24000|03
+Brunoy|405.2|202.6|24000|01
+Eaubonne|394.3|178.6|24000|01
 Villeparisis|411.6|183|24000|01
 Fougères|213.2|229.5|24000|02
-Cahors|350.3|523.9|23000|05
+Saint-Pol-sur-Mer|397.3|14|24000|03
+Gif-sur-Yvette|386.5|203.4|24000|01
+Bègles|246.9|497.7|24000|05
+Moulins|448.9|366.9|23000|04|Allier~Allier
+Le Puy-en-Velay|477.6|480.4|23000|04|Haute-Loire~Haute-Loire
+Cahors|350.3|523.9|23000|05|Lot~Lot
 Millau|435.7|549.3|23000|05
 Hazebrouck|407.5|39.3|23000|03
-Moulins|448.9|366.9|23000|04
+Grande-Synthe|395.2|15.3|23000|03
 Étampes|388|222.9|23000|01
+Mons-en-Barœul|437.7|46.7|23000|03
 Agde|456.3|606|23000|04
+Saint-Ouen-l'Aumône|385.9|174.9|23000|01
 Vertou|199|321|23000|02
+Montgeron|403|201.7|23000|01
 Maisons-Laffitte|387.2|182.1|23000|01
-Le Puy-en-Velay|477.6|480.4|23000|04
+Lormont|248.6|492.7|23000|05
+Olivet|374.4|267.6|23000|02
 Ozoir-la-Ferrière|414.4|196.8|23000|01
+Le Plessis-Robinson|393.7|195.1|23000|01
+Saint-Lô|218.9|169.2|22000|02|Manche~Manche
 Combs-la-Ville|409.2|204.9|22000|01
 Dax|220.8|577.4|22000|05
+Frontignan|470.9|596.2|22000|04
 Voiron|566.1|456.7|22000|04
+Loos|432.6|48.7|22000|03
 Fécamp|295.1|117.9|22000|02
 Verdun|555.5|165.7|22000|03
-Saint-Lô|218.9|169.2|22000|02
+Vélizy-Villacoublay|389.7|195.6|22000|01
+Achères|383.2|181.5|22000|01
 Lunéville|613.3|210.5|22000|03
+Deuil-la-Barre|396.6|180.2|22000|01
+La Celle-Saint-Cloud|387.2|190.2|22000|01
+Lons-le-Saunier|564.5|358.5|21000|03|Jura~Jura
 Lannion|95.9|199.5|21000|02
 Denain|452.1|71.6|21000|03
 Allauch|560.7|604.2|21000|04
 Concarneau|71.8|266.5|21000|02
+Eysines|241.7|492.1|21000|05
+Croix|439.4|43|21000|03
 Forbach|634|163.4|21000|03
 Manosque|576.5|568.8|21000|04
 Gardanne|560|595.7|21000|04
+Fleury-les-Aubrais|375.3|262|21000|02
+Dammarie-les-Lys|413.4|216.5|21000|01
+Roissy-en-Brie|413.3|194.9|21000|01
 Saint-Louis|668.7|288.4|21000|03
 Cognac|258.5|432.1|21000|05
+Longjumeau|394.9|202.6|21000|01
 Bressuire|250.1|345.9|21000|05
-Lons-le-Saunier|564.5|358.5|21000|03
+Vauréal|381.3|175.7|21000|01
+Ploemeur|97.3|277.4|21000|02
+Lagny-sur-Marne|416.9|188.9|21000|01
 Sedan|532.5|122.4|21000|03
 Orly|400|198.3|21000|01
+Vesoul|595|285.8|20000|03|Haute-Saône~Haute-Saône
 Pontarlier|606.1|341.2|20000|03
+Meylan|576|468.1|20000|04
 Montceau-les-Mines|502.7|359.2|20000|03
 Halluin|438.2|34.2|20000|03
 Riom|437.5|417.3|20000|04
+Chevilly-Larue|397.8|197|20000|01
 Romorantin-Lanthenay|366.6|305.8|20000|02
 Pertuis|561.8|578.5|20000|04
-Vesoul|595|285.8|20000|03
+Saint-Jean-de-Braye|378.4|263.6|20000|02
+Les Pennes-Mirabeau|551.6|598.9|20000|04
 Cluses|617.5|404.7|20000|04
 Villefontaine|543.4|438.3|20000|04
+Saint-Gratien|394.5|180.5|20000|01
 Fontainebleau|416.1|225|20000|01
+Hem|441.3|45.2|20000|03
 Bagnols-sur-Cèze|515.8|544.7|20000|04
+Bar-le-Duc|544|196.4|19000|03|Meuse~Meuse
+Digne-les-Bains|599.7|549.8|19000|04|Alpes-de-Haute-Provence~Alpes-de-Haute-Provence
+Couëron|185.9|317.4|19000|02
+Écully|524|426.2|19000|04
+Mandelieu-la-Napoule|636.3|589.2|19000|04
 Vendôme|331|272.9|19000|02
 Louviers|336.3|161.2|19000|02
+Gujan-Mestras|220.1|510.3|19000|05
+Sanary-sur-Mer|577.3|619.6|19000|04
 Senlis|410.1|161.9|19000|03
 Albertville|607.9|433.7|19000|04
+Limeil-Brévannes|404.9|198.6|19000|01
+Jouy-le-Moutier|381.7|177.5|19000|01
 Marmande|284.2|519.9|19000|05
 Royan|222|437.1|19000|05
-Digne-les-Bains|599.7|549.8|19000|04
+Maurepas|375.9|197|19000|01
+Mougins|639.4|585.3|19000|04
 Challans|177.9|345.6|19000|02
 Sélestat|662.9|236.5|19000|03
+Chilly-Mazarin|396.1|200.9|19000|01
+Équeurdreville-Hainneville|189.6|126.6|19000|02
 Cournon-d'Auvergne|441.8|428.7|19000|04
+Chaville|389.4|193.8|19000|01
+Bonneuil-sur-Marne|404.5|196.6|19000|01
 Sorgues|529|555.7|19000|04
-Bar-le-Duc|544|196.4|19000|03
+Vence|645.4|576.5|19000|04
+Le Plessis-Trévise|409.4|193.4|19000|01
+Seynod|592.2|417.9|19000|04
+Mitry-Mory|411.7|179.7|19000|01
 Carvin|429.4|58.3|19000|03
 La Flèche|271.7|280.3|19000|02
+Plaisance-du-Touch|343|587.8|19000|05
 La Chapelle-sur-Erdre|194.9|310.9|18000|02
+Avion|422.8|65|18000|03
 Annonay|518.5|465.9|18000|04
+Ronchin|436.3|49.6|18000|03
 Mauguio|484|584.1|18000|04
+Chennevières-sur-Marne|407.7|194.4|18000|01
 Autun|499.1|337.6|18000|03
 Saint-Avold|624.2|170.1|18000|03
+Tourlaville|194.1|127.5|18000|02
 Saint-Omer|393.2|37.3|18000|03
 Argentan|274.5|198.6|18000|02
 Givors|523.6|439.9|18000|04
+Carquefou|198|311.1|18000|02
+Cestas|240.1|502.3|18000|05
+Castelnau-le-Lez|478.5|582.7|18000|04
+La Crau|591.4|617.5|18000|04
 Firminy|498.6|454.8|18000|04
 Saint-Amand-les-Eaux|454|62|18000|03
 La Baule-Escoublac|152.7|311.5|18000|02
+Sin-le-Noble|438.4|69|18000|03
 Toul|581.9|203.6|18000|03
+Villeneuve-le-Roi|400.4|199.2|18000|01
+Saint-Jean-de-la-Ruelle|372.6|263.8|18000|02
 Morlaix|76.5|211.7|18000|02
+Tulle|367.8|464|17000|05|Corrèze~Corrèze
 Montargis|417.7|257.1|17000|02
 Flers|245.7|199.2|17000|02
+Marly-le-Roi|383.9|188.9|17000|01
+Lattes|478.5|587.6|17000|04
+Saint-Cyr-sur-Loire|310.3|303.2|17000|02
 Fos-sur-Mer|532.7|596.9|17000|04
+Lingolsheim|675.1|213.3|17000|03
 Vitré|212.7|247.3|17000|02
 Vitry-le-François|514|200.1|17000|03
 Elbeuf|327.7|155.6|17000|02
 Pamiers|359.4|619.9|17000|05
 Montereau-Fault-Yonne|429|227|17000|01
-Tulle|367.8|464|17000|05
 L'Isle-sur-la-Sorgue|538.3|562.3|17000|04
+Octeville|190.1|128.4|17000|02
+Bouguenais|191.1|320.1|17000|02
+Verneuil-sur-Seine|377.8|180.5|17000|01
 Pontivy|121.3|251.6|17000|02
 Sallanches|620.4|413.6|17000|04
 Montivilliers|285.4|134.9|17000|02
+Domont|396.6|176.2|17000|01
+Blanquefort|242.4|490.1|17000|05
 Douarnenez|50.5|249.4|17000|02
+Osny|382.9|172.8|17000|01
+Guérande|149.3|308.7|17000|02
+Guéret|372.9|396.5|16000|05|Creuse~Creuse
+Floirac|248.2|496|16000|05
+Saint-Cyr-l'École|383.1|194.3|16000|01
+Laxou|595.4|203.4|16000|03
 Fontenay-le-Comte|233.7|374.3|16000|02
+Moissy-Cramayel|410.9|207.9|16000|01
+Saran|373.2|260.7|16000|02
+Bry-sur-Marne|406.9|191.2|16000|01
+Cesson-Sévigné|192.2|247.4|16000|02
+Le Pontet|528.3|559.3|16000|04
 Montbrison|487|438.7|16000|04
 Les Sables-d'Olonne|182.8|372|16000|02
+Saint-Leu-la-Forêt|392.6|177.1|16000|01
+Saint-Fons|528|431.1|16000|04
 Landerneau|54.5|221.6|16000|02
+Saint-Avertin|314.1|306|16000|02
 Châteaudun|345.2|251.4|16000|02
 Issoire|444.5|443.4|16000|04
 Gien|412.4|280.6|16000|02
 Bayeux|239|156.3|16000|02
 Château-Thierry|452.6|174.7|16000|03
-Guéret|372.9|396.5|16000|05
+Port-de-Bouc|534.6|599.2|16000|04
+Saint-Égrève|571|466.4|16000|04
+Brie-Comte-Robert|411.4|202.7|16000|01
 Lourdes|273.2|621.4|16000|05
+Wittenheim|656.6|271.5|16000|03
+Canteleu|328.9|143.3|16000|02
 Crépy-en-Valois|425.8|159.8|16000|03
 Berck-Plage|357|65.2|16000|03
 Les Herbiers|222.8|343.7|16000|02
+Outreau|358.3|40.8|16000|03
+Berck|358.8|65.8|16000|03
 Mayenne|243.7|233.2|16000|02
+Audincourt|632|296.8|16000|03
+Balma|353.6|584.5|16000|05
+Hautmont|479.5|78|16000|03
 Hayange|590.9|152.2|16000|03
+Mende|457.6|518.6|15000|04|Lozère~Lozère
 Tergnier|447.3|126|15000|03
+Illzach|657.9|274.4|15000|03
 Pont-à-Mousson|590.5|185.8|15000|03
 Cugnaux|345.5|589.9|15000|05
 Coulommiers|436|193.1|15000|01
+Montesson|386.8|185.6|15000|01
 Saint-Maximin-la-Sainte-Baume|580.4|596.2|15000|04
 Noyon|431.6|131.9|15000|03
 Brignoles|590.8|599.2|15000|04
+Billère|254.9|606.6|15000|05
 Bailleul|417.9|38.3|15000|03
+Courcouronnes|400.8|208.8|15000|01
 Rive-de-Gier|515.6|444.6|15000|04
-Mende|457.6|518.6|15000|04
 Beaucaire|517.1|570.3|15000|04
+Wattignies|433.9|50.6|15000|03
 Sablé-sur-Sarthe|258.3|269.5|15000|02
 Bollène|522.5|536.1|15000|04
 Longwy|575.2|136.8|15000|03
 Sarrebourg|642.6|199.3|15000|03
 Mennecy|402.7|212.4|15000|01
+La Chapelle-Saint-Luc|485.7|232.1|15000|03
 Vire|229.4|191.2|15000|02
 Romilly-sur-Seine|469.4|217|15000|03
 Bruz|184.8|255|15000|02
@@ -333,221 +541,421 @@ Granville|192.5|191.2|14000|02
 Hennebont|105.1|272|14000|02
 Châteaurenard|528.1|565|14000|04
 Fourmies|486.1|97.1|14000|03
+Berre-l'Étang|544.5|594.1|14000|04
 Villefranche-de-Rouergue|381.5|531|14000|05
 Nemours|415.5|235.4|14000|01
+Ollioules|579.7|618.2|14000|04
 Caudry|453|88.2|14000|03
+Longuenesse|391.8|38.5|14000|03
 Val-de-Reuil|338.5|156.6|14000|02
+Lys-lez-Lannoy|442.9|44|14000|03
 Guipavas|46.7|223|14000|02
 Thiers|460.1|420.1|14000|04
 Pont-Sainte-Maxence|411|154.4|14000|03
+Avrillé|244.9|295|14000|02
+Woippy|595.5|166.4|14000|03
+Raismes|456.7|67.2|14000|03
+Bois-Guillaume|334|141.7|14000|02
 Moissac|332|548.9|14000|05
+Plougastel-Daoulas|48.4|227.7|14000|02
+Rixheim|660.5|276.3|14000|03
 Sainte-Maxime|620.8|606.1|14000|04
 Saint-François|478.7|378.2|14000|04
+Harnes|426.7|62|14000|03
 Méru|386.5|159.9|14000|03
+La Motte-Servolex|580.7|439.4|13000|04
+Bois-d'Arcy|380.8|194.2|13000|01
 Barentin|325.3|134.9|13000|02
+Château-d'Olonne|185.1|371.5|13000|02
+Roncq|437.9|36.9|13000|03
+Beausoleil|661.6|575|13000|04
+Mouvaux|438.6|41.3|13000|03
+Castelsarrasin|333.1|553.6|13000|05
 Ambérieu-en-Bugey|553.9|412.4|13000|04
 Saint-Gilles|506|579.8|13000|04
+Bouc-Bel-Air|557.1|595.9|13000|04
 Chauny|443|129.3|13000|03
 Gravelines|386.3|17.7|13000|03
 Aubenas|503.9|511.5|13000|04
 Bolbec|300.2|132.7|13000|02
 Nogent-le-Rotrou|318.3|231.8|13000|02
 Plouzané|35.5|227.1|13000|02
+Amilly|419.7|259|13000|02
+Stiring-Wendel|636|162.3|13000|03
 Rumilly|584.7|419.8|13000|04
 Graulhet|379|573.3|13000|05
+Sainte-Luce-sur-Loire|198.5|314.3|13000|02
 Châteaubriant|204|278.8|13000|02
 Valfin-lès-Saint-Claude|580.1|376.5|13000|03
 Ambarès-et-Lagrave|250|488.9|13000|05
+Andrésy|382.6|179.8|13000|01
+Les Ponts-de-Cé|248.3|301.4|13000|02
 Pornic|166.2|325|13000|02
+Genas|535.7|429.5|13000|04
+Juvignac|473.7|584.3|13000|04
+Riedisheim|658.7|276.4|13000|03
 Pierrelatte|520.2|529.3|13000|04
+Le Bourget|402.3|183.6|13000|01
 Provins|447.2|213.2|13000|01
 Amboise|326.7|302.3|13000|02
+Valbonne|639.6|582.9|13000|04
 Oloron-Sainte-Marie|243.8|614.3|13000|05
+Valentigney|630.8|298.3|13000|03
 Gaillac|374.2|563.6|13000|05
 Saint-Orens-de-Gameville|355.4|588.8|13000|05
 Triel-sur-Seine|380|180.1|13000|01
+Ramonville-Saint-Agne|352.3|589.2|13000|05
 Comines|432.2|36.2|13000|03
 Guebwiller|650|263.3|13000|03
+Vaires-sur-Marne|412.9|188.2|13000|01
 Roquebrune-sur-Argens|620.8|596.6|12000|04
 Saverne|658.4|198.8|12000|03
 Castelnaudary|377.2|605.5|12000|04
 Brignais|522.8|433.7|12000|04
+Saint-Claude|580.6|380.3|12000|03
+Maromme|328.8|140.2|12000|02
 Bernay|306.7|171.3|12000|02
 Gisors|368.2|156|12000|03
 Lamballe|144.7|220.3|12000|02
-Le Pradet|588.8|620.7|12000|04
+Arcachon|214.6|508.4|12000|05
 Quimperlé|91|266.8|12000|02
 Somain|446.2|69.1|12000|03
+Bischwiller|684|196.7|12000|03
+Beaumont|435.9|427.9|12000|04
 Château-Gontier|238.9|270.3|12000|02
+Fameck|593.3|154.6|12000|03
 Auray|120.4|282.7|12000|02
+Rognac|547.8|593.4|12000|04
 Dinan|169|221.3|12000|02
 Seclin|433|53.7|12000|03
 Saint-Gaudens|313.2|620.5|12000|05
 Saint-Cyr-sur-Mer|572.1|615.3|12000|04
 Ponthierry|407.9|215.2|12000|01
+L'Union|352.7|581|12000|05
 Obernai|664.6|220.7|12000|03
+Saint-Fargeau-Ponthierry|407.1|213.3|12000|01
+Talant|536.1|308.1|12000|03
+Francheville|523.3|429.1|12000|04
 Solliès-Pont|589.7|614.6|12000|04
+L'Isle-d'Abeau|547.3|437.8|12000|04
+Montataire|402.4|157.8|12000|03
+Dinard|168.3|207.4|12000|02
 Saint-Amand-Montrond|405.9|354.9|12000|02
 Bully-les-Mines|417.4|62.2|12000|03
+Nœux-les-Mines|414.3|59|12000|03
+Le Pont-de-Claix|571.9|474.5|12000|04
+Allonnes|283.9|259.4|12000|02
+Aubergenville|372|181.6|12000|01
+Le Relecq-Kerhuon|47|225|12000|02
 Orthez|235.4|593.3|12000|05
 Porto-Vecchio|758.1|727.2|12000|04
+Vaux-le-Pénil|415.6|215.6|12000|01
+Trélazé|251.3|299.7|12000|02
 Bonneville|608.8|403.4|12000|04
 Bellegarde-sur-Valserine|578.5|401.3|12000|04
+Bruay-sur-l'Escaut|459.9|65.9|12000|03
+Passy|623.8|415.1|12000|04
 Cosne-Cours-sur-Loire|427.7|302.4|12000|03
 Apt|556.2|565.4|12000|04
 Parthenay|262.8|360.6|12000|05
+Mondeville|258.8|164.5|12000|02
 Briançon|621|490.9|12000|04
+Ploufragan|130.2|218.6|12000|02
+Castanet-Tolosan|353.5|591.3|12000|05
 Saint-Martin-de-Crau|525.9|582.5|12000|04
+Tarnos|199.5|589.5|12000|05
 Saint-Junien|322.5|417.8|12000|05
 Joigny|452.4|258.2|12000|03
 Thouars|264.6|335.3|12000|05
+Le Pradet|588.8|620.7|12000|04
 Châteauneuf-les-Martigues|544.1|600.8|11000|04
+Oissel-sur-Seine|332.5|151.9|11000|02
 Figeac|381.2|512.2|11000|05
 Mazamet|399|593|11000|05
+Mions|533.2|434.5|11000|04
+Auchel|404.2|57.4|11000|03
 Étaples|360.5|55.9|11000|03
 Ussel|395.7|443.1|11000|05
+Guilherand-Granges|529|488.5|11000|04
+Saint-Saulve|460.5|68.2|11000|03
+Bondues|436.5|41.1|11000|03
 Yvetot|315|129.1|11000|02
+Soyaux|285.9|436.2|11000|05
+Saint-André-les-Vergers|486.3|234.6|11000|03
 L'Isle-Adam|391.5|169.9|11000|01
+Olonne-sur-Mer|183.4|369.1|11000|02
 Canet-en-Roussillon|432.5|649.5|11000|04
 Hirson|487.9|104.6|11000|03
 Cernay|648.8|271.6|11000|03
 Sarlat-la-Canéda|338.9|491.7|11000|05
+Saint-Max|598.4|201.8|11000|03
+Chantilly|404.1|162.9|11000|03
+Claye-Souilly|415.3|182.8|11000|01
 Clermont|401.1|148.2|11000|03
+Marly|595.6|173.3|11000|03
 Héricourt|627.2|289.9|11000|03
 Jeumont|488.9|74.2|11000|03
 Rombas|592.5|158.6|11000|03
+Chambray-lès-Tours|312.1|308.2|11000|02
 Carros|649.3|571.5|11000|04
+Pernes-les-Fontaines|538.7|556.6|11000|04
 Limoux|391.1|624.3|11000|04
+Monteux|535.4|553.9|11000|04
 Tarare|506.1|417.2|11000|04
 Vauvert|497.9|578.6|11000|04
 Vieux-Condé|461.1|61|11000|03
+Florange|593.9|152.6|11000|03
 Biscarrosse|214.9|527.9|11000|05
 Chevigny-Saint-Sauveur|542.6|311|11000|03
 Chamonix-Mont-Blanc|632.8|415.1|11000|04
+Oignies|431.3|60.7|11000|03
 Albert|413.4|98.2|11000|03
+Pornichet|154|313.4|11000|02
 Tournon-sur-Rhône|526.9|478.7|11000|04
 Saint-Rémy-de-Provence|526.8|571.8|11000|04
 Loudéac|132.3|243|11000|02
 Fosses|406.1|170.6|11000|01
+Annoeullin|428.1|55.3|11000|03
+Privas|514.8|503|10000|04|Ardèche~Ardèche
+Foix|359.2|630.6|10000|05|Ariège~Ariège
+Varennes-Vauzelles|438.9|332.6|10000|03
 Carmaux|387.8|552.9|10000|05
+Saint-Estève|423.4|648.5|10000|04
 Aire-sur-la-Lys|400.3|46.3|10000|03
+Saint-Brevin-les-Pins|162.9|315|10000|02
+Roche-la-Molière|500.7|451.8|10000|04
+Courrières|428.9|61.2|10000|03
+Douchy-les-Mines|452|73.9|10000|03
 Dourdan|380.2|215.6|10000|01
 Andernos-les-Bains|218.2|502.2|10000|05
+Behren-lès-Forbach|636.4|164.9|10000|03
+Wittelsheim|652.2|271.6|10000|03
+Septèmes-les-Vallons|554.6|599.8|10000|04
 Voreppe|568.5|461.8|10000|04
 Valréas|535.1|528.6|10000|04
 La Ferté-Bernard|309.5|242.3|10000|02
+Tinqueux|482.7|158.5|10000|03
+Eybens|574.6|472.7|10000|04
+Amnéville|594.6|158|10000|03
 Lavaur|369.8|578.2|10000|05
 Luçon|215|375.2|10000|02
 Montlouis-sur-Loire|318.9|304.1|10000|02
+La Trinité|655.9|575.2|10000|04
+Aniche|444.8|71.5|10000|03
 Saint-Julien-en-Genevois|591.9|398.6|10000|04
 Lillers|404.6|52.5|10000|03
 Gérardmer|633.2|251.2|10000|03
 Villers-Cotterêts|436.3|158.3|10000|03
+Isbergues|403.5|47.6|10000|03
+Panazol|343.7|421.4|10000|05
 Argeles|432.8|660.3|10000|04
+Bussy-Saint-Georges|416.1|191|10000|01
 La Roche-sur-Foron|603.4|404.1|10000|04
 Pont-Saint-Esprit|517.3|537.9|10000|04
+Igny|391.3|198.6|10000|01
 Molsheim|665.2|214.6|10000|03
-Thorigny-sur-Marne|416.9|187.3|9900|01
+Villepreux|379.5|192|9900|01
 Auriol|568.6|601.7|9900|04
-Foix|359.2|630.6|9900|05
+Thorigny-sur-Marne|416.9|187.3|9900|01
+Maizières-lès-Metz|595.9|161.4|9800|03
 Paray-le-Monial|489.6|375.2|9800|03
 Cogolin|615.2|610.2|9800|04
 Leers|444.3|42.7|9800|03
 Tonneins|291.7|527.9|9800|05
 Guidel-Plage|92.5|274.9|9800|02
 Lillebonne|303.5|136.9|9800|02
+Portet-sur-Garonne|348.7|590.8|9800|05
 Villerupt|584.1|141.2|9800|03
+Corbas|530.5|434.2|9800|04
+Arpajon|392.4|210.9|9700|01
 Trets|571.1|596.2|9700|04
+Lescar|253|604.4|9700|05
+Hombourg-Haut|627.7|168.2|9700|03
 Fondettes|306.6|303|9700|02
+Saint-Vallier|502.9|361.1|9700|03
 Pont-Audemer|302.5|150.5|9700|02
 Pithiviers|392.7|243.5|9700|02
 Coutances|200.5|174.8|9700|02
 Les Andelys|349|158.9|9700|02
 Erstein|674.1|223.8|9600|03
+Ifs|257.5|167.3|9600|02
 Grand-Couronne|327.9|150.1|9600|02
-Privas|514.8|503|9500|04
+Arques|395.3|38.5|9600|03
+Feyzin|528.3|433.8|9500|04
+Vedène|530.6|558.1|9500|04
 Saint-Jean-de-Maurienne|606|463.3|9500|04
+La Chapelle-Saint-Mesmin|371|265.7|9500|02
+Longvic|538.9|311.9|9500|03
 Gouvieux|401.1|163.5|9500|03
+Épinay-sur-Orge|395.8|204.2|9500|01
+Chambly|392.6|165.2|9500|03
+Méry-sur-Oise|389.5|173.7|9500|01
+Escaudain|449.5|71.3|9500|03
+Pont-du-Château|444.5|424.5|9500|04
 Redon|167.2|283.8|9500|02
 La Londe-les-Maures|599.7|618.3|9500|04
 Brumath|676.6|199.4|9500|03
+Andrézieux-Bouthéon|497.1|444.7|9500|04
 La Ferté-sous-Jouarre|438.2|182.2|9400|01
+Saint-Doulchard|397.9|325.9|9400|02
+Neuville-en-Ferrain|439.8|37.3|9400|03
 Lure|613.4|281.4|9400|03
 Buxerolles|300.7|363|9400|05
+Chassieu|534.1|428.4|9400|04
 Chinon|288.2|321.1|9400|02
+Gerzat|439.1|422.4|9400|04
+Saint-Cyprien-Plage|433.3|654.2|9400|04
 Saint-Hilaire-de-Riez|174.4|355.1|9400|02
 Betton|190.1|242.6|9300|02
 Remiremont|618.2|255.5|9300|03
+Louvres|405.8|174.9|9300|01
+Quéven|98|273.2|9300|02
 Avranches|205|203.3|9300|02
+Miribel|533.2|422.4|9300|04
 Dombasle-sur-Meurthe|606.1|208.5|9300|03
 Aulnoye-Aymeries|475.2|82|9200|03
+Fleury-Mérogis|398.5|207|9200|01
 Champagnole|583.1|353.3|9200|03
+Maxéville|596.3|201.1|9200|03
+Magny-les-Hameaux|382.8|198.7|9200|01
 Luxeuil-les-Bains|606.6|271.1|9200|03
 Gex|590.6|384.4|9200|04
-Saint-Jean|353.8|580.6|9100|05
+Carqueiranne|591.4|621.4|9200|04
+Marck|376.7|20.8|9200|03
+Larmor-Plage|99.7|279.6|9200|02
+Gignac-la-Nerthe|547.9|600.2|9100|04
 Belley|571.4|427.4|9100|04
+Saint-Jean-de-Védas|474.6|586.9|9100|04
+Rouvroy|426.6|66.4|9100|03
 Falaise|265.4|186.9|9100|02
 Merville|412.9|45.9|9100|03
+Cabestany|428.5|650.8|9100|04
+Coulounieix-Chamiers|311.4|472|9100|05
 Sophia Antipolis|642.1|583.7|9100|04
+Moyeuvre-Grande|589.9|158.3|9100|03
 Ouistreham|262.1|156.5|9100|02
+Darnétal|335.5|142.9|9100|02
+Pélissanne|543.5|583|9100|04
+Beuvry|415.2|56.3|9100|03
+Saint-Jean|353.8|580.6|9100|05
 Lézignan-Corbières|419|613.9|9000|04
 Crolles|581.3|463.1|9000|04
 Guingamp|111.6|212.9|9000|02
+Domérat|407.4|382.3|9000|04
 Péronne|428.3|103.8|9000|03
+Beaumont-sur-Oise|394.5|167.1|9000|01
+Villecresnes|407.6|200.5|9000|01
+Marguerittes|506.7|566.6|9000|04
 Bagnères-de-Bigorre|283.3|623.6|9000|05
+Ézanville|398.7|176.2|9000|01
 Digoin|482.5|373.2|8900|03
+Saint-Avé|133.4|281.2|8900|02
+Léognan|244.4|503.5|8900|05
+Cuers|591.3|611.3|8900|04
+Irigny|526.4|433.8|8900|04
+Notre-Dame-de-Gravenchon|305.3|139.4|8800|02
 Rivesaltes|425|644.6|8800|04
 Wingles|424.1|58.2|8800|03
 Wissembourg|688.8|175.4|8800|03
+Romagnat|436.8|429.6|8800|04
+Petit-Couronne|328.5|147.9|8800|02
+Pérols|481|587.8|8800|04
 Landivisiau|64|217.1|8700|02
 Avallon|478.8|296.3|8700|03
 L'Isle-Jourdain|332.1|584.4|8700|05
+Fouesnant|67|265.1|8700|02
 Revel|379.8|595.4|8700|05
+Villars|502.1|449|8700|04
+Castelginest|350.2|578.6|8700|05
 Jarny|581.2|165.8|8700|03
+Onnaing|462.8|67|8700|03
+Wambrechies|434.1|42.7|8700|03
+Portes-lès-Valence|529.1|492.7|8700|04
 Pézenas|453.6|595.3|8600|04
 Langres|552.9|267.5|8600|03
 Migennes|458.5|259.5|8600|03
+Le Teil|519.1|516.9|8600|04
 Dardilly|522.8|423.9|8600|04
 Pacé|183.3|245.3|8600|02
 Saint-Gély-du-Fesc|473.5|578.6|8600|04
 Paimpol|117.2|195.9|8600|02
+Saint-Pierre-lès-Elbeuf|329.8|156.2|8600|02
 Le Beausset|577.3|614.1|8600|04
+Mèze|463.1|597.7|8600|04
 Dammartin-en-Goële|414.8|174.1|8600|01
 Saint-Affrique|425.8|559.7|8500|05
+Bandol|574.5|618|8500|04
+Lamorlaye|402.8|165.5|8500|03
+Billy-Montigny|426.5|64.4|8500|03
 Crest|536.4|503.7|8500|04
 Loudun|279.9|333.2|8500|05
+Mont-Saint-Martin|576.3|135.1|8500|03
 Charvieu-Chavagneux|543.4|428.1|8500|04
 Rethel|502.7|137.8|8500|03
+Saint-Jacques-de-la-Lande|186.1|251.8|8500|02
 Port-Saint-Louis-du-Rhône|525.4|600.5|8500|04
 Gueugnon|486.9|364|8500|03
+Le Muy|617.1|594.4|8500|04
 Pontchâteau|166.7|300.3|8500|02
+Séné|133.3|286.4|8500|02
+Craponne|521.2|428.4|8500|04
+Libercourt|432.4|59|8400|03
 Livron-sur-Drôme|527.4|500|8400|04
+Thann|645|271.8|8400|03
 Eu|349.5|94.6|8400|02
 Ploërmel|150.9|262.2|8400|02
+Lésigny|411.6|198.6|8400|01
+Pibrac|342.4|583.8|8400|05
+Jouy-en-Josas|388.4|197.4|8400|01
 Chantonnay|220.9|357.6|8400|02
+Cassis|563.6|612.8|8400|04
+Pfastatt|655.4|274.8|8400|03
 Villeneuve-lès-Maguelone|476.3|590.2|8300|04
+Aytré|217.5|399.3|8300|05
+Les Angles|523.5|559.8|8300|04
+Lempdes|441.7|426.5|8300|04
 Tournan-en-Brie|419.7|198.8|8300|01
+Bourg-Saint-Andéol|517.1|529.4|8300|04
+Cappelle-la-Grande|398.2|16.6|8300|03
 Saint-Laurent-de-la-Salanque|431.1|644.2|8300|04
+Harfleur|285.9|138|8300|02
+Chaponost|522.2|431|8300|04
+Vert-Saint-Denis|411.8|212.5|8300|01
 Blain|183.8|297.4|8300|02
 Nangis|432.3|213.5|8300|01
 Carhaix-Plouguer|89.8|235.4|8300|02
 Lorgues|606.4|593|8200|04
+Noisy-le-Roi|382.9|190.7|8200|01
+Roquevaire|567|603.2|8200|04
 Évian-les-Bains|618.2|379.3|8200|04
 Veauche|498.8|442|8200|04
+Talange|596.5|159.7|8200|03
+Aulnoy-lez-Valenciennes|459.3|71.3|8200|03
 Ceret|418.5|664.6|8200|04
+Basse-Goulaine|199.4|317.4|8200|02
 Honfleur|287.7|145|8100|02
 Crozon|42.1|237.7|8100|02
+Cabriès|555.3|596.7|8100|04
+Houplines|427.2|41.7|8100|03
+Cébazat|436.8|422|8100|04
 Bourg-Saint-Maurice|627.6|438.1|8100|04
 Vern-sur-Seiche|192.3|253.3|8100|02
 Mourenx|242.8|601.8|8100|05
 Doué-la-Fontaine|261.2|319.1|8100|02
+Isle|339.4|424|8100|05
 Lambesc|549.2|581.4|8100|04
 Roussillon|526|456|8100|04
 Saint-Rémy-lès-Chevreuse|383.6|201.5|8100|01
 Perros-Guirec|96.5|193.1|8100|02
+Saint-Grégoire|187.9|245.1|8100|02
+Linselles|435.7|38.2|8000|03
 Monistrol-sur-Loire|492.6|462|8000|04
 Neufchâteau|571.8|229.1|8000|03
+Saint-Paul-Trois-Châteaux|523.3|531.4|8000|04
 Thaon-les-Vosges|609.3|237.4|8000|03
+Ingré|370.6|263.1|8000|02
+La Ricamarie|502.8|453.7|8000|04
+Velaux|548.9|590.4|8000|04
 Vizille|575.7|477.8|8000|04
 Revin|516.6|103.1|8000|03
 Montmorillon|320.8|377.3|8000|05
@@ -556,318 +964,611 @@ Le Luc|603.9|600|8000|04
 Thuir|418.9|654.3|7900|04
 Vidauban|610.1|597.7|7900|04
 Venelles|560.5|585.4|7900|04
+Beynes|373|189.8|7900|01
 Feurs|495.4|429.3|7900|04
 Ambert|470.2|443|7900|04
 Saint-Yrieix-la-Perche|338.2|445.6|7900|05
+Moirans|564.4|459.1|7900|04
 Valognes|199.1|137.9|7900|02
+Fuveau|564.8|595.6|7800|04
+Wintzenheim|654.7|251.2|7800|03
 Uzès|505.4|555.6|7800|04
 Ancenis|214.9|305.8|7800|02
+Auby|434.4|64.6|7800|03
+Gretz-Armainvilliers|417.6|198.8|7800|01
+Mably|486.7|404.5|7800|04
 Évron|254.7|244.7|7800|02
+Quincy-sous-Sénart|407.4|204.2|7800|01
 Wavrin|428.3|51.6|7800|03
+Pérenchies|430.1|43.7|7800|03
+Marcoussis|392|206.8|7800|01
 Breuillet|388.7|212.3|7800|01
 Fonsorbes|339.5|589.7|7700|05
 Ferney-Voltaire|593.4|390|7700|04
+Biot|644.6|583.3|7700|04
+Barlin|411.8|61.5|7700|03
 Condom|294.9|559.5|7700|05
 Ugine|609.2|427.6|7700|04
 Orchies|443.7|60.4|7700|03
 Tullins|561.1|461.3|7700|04
 Nérac|293.2|546.6|7700|05
+Achicourt|419|76.1|7700|03
 Coutras|268.9|480.6|7700|05
+Saint-Loubès|253.3|489.7|7700|05
+Wimereux|359.4|35.5|7700|03
 Beaugency|360.2|273.9|7700|02
 Chécy|380.8|265.1|7700|02
+Saint-Nicolas-de-Port|603|207.7|7700|03
+Nieppe|423|40.9|7600|03
+Saint-Denis-en-Val|377.8|266.7|7600|02
 Saint-Pol-de-Léon|68.2|203.3|7600|02
+Houdain|407.6|61.7|7600|03
+Le Crès|480.4|581.9|7600|04
+Bompas|428.1|647.3|7600|04
+Sausset-les-Pins|541|604.6|7600|04
 Sisteron|584.8|542.7|7600|04
+Saint-Benoît|293.4|368|7600|05
+Ruelle-sur-Touvre|287.5|433.3|7600|05
 Saint-Marcellin|552.1|472.6|7600|04
+La Couronne|280.8|438.4|7600|05
+Mazingarbe|416.8|60|7600|03
 Plabennec|45.4|217.6|7600|02
+Urrugne|187.2|602.3|7600|05
+Fresnes-sur-Escaut|461.6|63.1|7600|03
+Le Coteau|488.4|408|7600|04
+Chantepie|191.5|250|7600|02
+Sorbiers|506.6|447.3|7500|04
 Chauvigny|309.1|366.5|7500|05
+Louveciennes|385.6|189.4|7500|01
 Biganos|224.7|509.7|7500|05
+Bassens|248.7|490.7|7500|05
 Lodève|448.2|575.8|7500|04
 Saint-Flour|436.4|481.1|7500|04
+Waziers|437.6|66.9|7500|03
 Vallet|209.7|321.5|7500|02
 Éguilles|554.1|587.6|7500|04
 Meximieux|546|416.3|7500|04
+Noyelles-sous-Lens|425|63.3|7500|03
+Téteghem|402.7|15|7500|03
+Peymeinade|633.1|582.3|7500|04
 Commentry|418.2|387.7|7500|04
 Neuville-sur-Saône|527.3|418.6|7500|04
 Brioude|451.6|461.9|7500|04
 Givet|526.5|87.1|7400|03
 Châteauneuf-sur-Loire|391|267.3|7400|02
 Segré|230.2|281.1|7400|02
+Saint-Genis-Pouilly|588.7|391.1|7400|04
 Saint-Jean-de-Monts|168.4|349.6|7400|02
 Geispolsheim|673.3|216.6|7400|03
 Guénange|598.3|154.6|7400|03
+Seyssins|571.3|471.6|7400|04
+Sautron|188.6|313.7|7400|02
 Gray|566.4|299.7|7400|03
+Villard-Bonnot|581.5|466.3|7400|04
+Ballan-Miré|307.6|307.8|7400|02
 Capbreton|201.2|582.3|7400|05
+Uckange|595.4|154.3|7400|03
 Lavelanet|371.7|633|7400|05
 La Ferté-Macé|257|210.8|7400|02
+Feignies|479.2|74.1|7400|03
 Auterive|352.3|603.2|7400|05
 La Grande-Motte|488|588.1|7300|04
 Nyons|542.9|530.3|7300|04
+Guilers|38.5|223.5|7300|02
 Jumelles|270.2|300.5|7300|02
+Ergué-Gabéric|66.3|257.1|7300|02
+Blanzy|503.8|356.6|7300|03
+Pierrelaye|387.7|176.7|7300|01
+Divion|405.9|60|7300|03
 Yssingeaux|490|473.1|7300|04
 Decazeville|392.6|515.8|7300|05
 Mehun-sur-Yèvre|390.6|323.3|7300|02
 La Tour-du-Pin|558.7|441.7|7200|04
+Caudan|101.8|271.6|7200|02
+Saint-Renan|35.3|223.2|7200|02
+Tonnay-Charente|229.2|413.6|7200|05
 Verneuil-sur-Avre|323.8|199|7200|02
 Corte|751.4|677|7200|04
+Entraigues-sur-la-Sorgue|531.8|556.3|7200|04
+Bethoncourt|629.5|292.8|7200|03
 La Ferté-Saint-Aubin|376.4|278.8|7200|02
 Thouaré-sur-Loire|200.5|313.2|7200|02
+Loos-en-Gohelle|420.8|61.1|7200|03
 Lesneven|51.1|212.2|7100|02
 Parempuyre|244.1|487.2|7100|05
 Guichen|182.2|259.3|7100|02
 Commercy|566.3|197.3|7100|03
 Loches|327.4|324|7100|02
+Trignac|161.8|309.5|7100|02
+Fontaines-sur-Saône|527.5|421.7|7100|04
+Malemort-sur-Corrèze|356.9|471|7100|05
 Frouard|594.4|197.4|7100|03
 Sarzeau|131.6|293.4|7100|02
+Villefranche-sur-Mer|655.8|577.8|7100|04
 Langon|262.6|516.3|7100|05
 Saint-Florent-sur-Cher|392.6|334.2|7100|02
+Chartres-de-Bretagne|186.9|253.8|7100|02
 Embrun|613.4|515.5|7100|04
 Farébersviller|632.8|168.9|7100|03
 Saint-Jean-d'Angély|248.5|413.6|7100|05
+Jœuf|588.5|159.9|7100|03
+Bourbourg|389.8|20.9|7100|03
+Le Thor|535.4|561.6|7100|04
 Monts|308.1|312.6|7100|02
+Carnoux-en-Provence|565|609.9|7000|04
 Liffré|197.1|240.2|7000|02
+Lançon-Provence|542.3|585.8|7000|04
 Le Blanc|330.9|361.7|7000|02
+Charnay-lès-Mâcon|524.4|386.3|7000|03
+Lieusaint|408.1|207.2|7000|01
+Elne|430.1|656.2|7000|04
 Juigné|255.1|278.7|7000|02
 Saint-Girons|335.2|629.2|7000|05
+Sainte-Adresse|280|137.8|7000|02
+Morières-lès-Avignon|530.5|560.8|7000|04
+Ballancourt-sur-Essonne|399.7|215.8|7000|01
 Languidic|111.4|269.8|7000|02
 Mirecourt|594.5|233.4|7000|03
+Saint-Juéry|390.5|560.2|7000|05
+Lagord|215.6|395.2|7000|05
+La Colle-sur-Loup|645|579.1|7000|04
+Saint-Mandrier-sur-Mer|583.9|622.6|7000|04
 Moëlan-sur-Mer|86.9|271.3|7000|02
+Marseillan|459.1|602.7|7000|04
+Léguevin|339.7|585.3|7000|05
 Ludres|596.3|208.4|7000|03
-Homécourt|587.2|160.9|7000|03
+Petite-Rosselle|632.1|161.6|7000|03
+Neuves-Maisons|593.1|208.5|7000|03
+Soultz-Haut-Rhin|651.5|265.5|7000|03
+Trévoux|523.7|413.7|7000|04
+Gargenville|369.8|179.3|7000|01
+Vineuil|347.2|289.1|7000|02
 Carentan|210.7|154.3|7000|02
+Homécourt|587.2|160.9|7000|03
 Pontcharra|588.5|451.4|6900|04
+Puget-sur-Argens|623.2|595.7|6900|04
 Vif|570.5|479.4|6900|04
+Couzeix|340|418.6|6900|05
 Ensisheim|657.8|267.3|6900|03
 Châtillon-sur-Seine|513.4|267.8|6900|03
 Sérignan|446|608.3|6900|04
 Beaupréau|223.9|318.4|6900|02
+Saint-Péray|527.5|487.4|6900|04
+Hettange-Grande|595.5|146|6900|03
+Le Mesnil-Saint-Denis|377.3|198.6|6900|01
 Bédarieux|439.9|584.2|6900|04
+Saint-Chamas|537.4|588.9|6900|04
+Saint-Berthevin|232.6|251.5|6900|02
 Domène|578.9|468.6|6900|04
+Trélissac|316.3|469.1|6900|05
 Contes|656|570|6900|04
 Bormes-les-Mimosas|605.4|617.4|6900|04
 Leforest|435|62.7|6800|03
 Prades|401.5|655.3|6800|04
+Saint-Yrieix-sur-Charente|282.2|433.6|6800|05
 Saint-Jean-d'Illac|234.8|497.5|6800|05
+Langueux|134.3|218.2|6800|02
 Gaillon|345.3|165.6|6800|02
+Nouzonville|522.5|113.4|6800|03
+Allières-et-Risset|570.9|476.3|6800|04
 Saint-Étienne-de-Montluc|183|312.7|6800|02
+Martignas-sur-Jalle|234.9|495|6800|05
 Pont-l'Abbé|55.9|267.2|6800|02
 Rosporden|76.2|259.9|6800|02
-Épône|370.4|182|6800|01
+Trégunc|75.3|268.1|6800|02
+Divonne-les-Bains|594.6|382.6|6800|04
 Savenay|174.6|306.2|6800|02
+La Ravoire|585.4|442|6800|04
 Montoir-de-Bretagne|163.9|308.7|6800|02
+Liancourt|403.8|152.1|6800|03
+Saint-Julien-de-Concelles|203.5|314.5|6800|02
 Saint-Philbert-de-Grand-Lieu|190.3|331.1|6800|02
 Saint-Pierre-d'Oléron|207.7|413.6|6800|05
+Épône|370.4|182|6800|01
+Donges|167.7|309.5|6700|02
 Soustons|206.5|574.4|6700|05
+Fouillard|193.5|244.6|6700|02
 Saint-Sulpice-la-Pointe|363.2|572.7|6700|05
+Pecquencourt|442.7|67.6|6700|03
+Les Sorinières|196|322.6|6700|02
 Chemillé-Melay|237.9|317.4|6700|02
 Meung-sur-Loire|363.8|270|6700|02
 Roye|420.7|122.5|6700|03
 La Fare-les-Oliviers|545.7|588.8|6600|04
+Loon-Plage|390.9|16.9|6600|03
+Saint-Ismier|578.8|465|6600|04
+La Gaude|647.6|576.5|6600|04
+Courtry|411|184.8|6600|01
 Champagne-sur-Seine|421.1|225.8|6600|01
+Fabrègues|472|588.8|6600|04
 Lannemezan|295.6|619.3|6600|05
 Decize|455.6|346.9|6600|03
+Le Rheu|182.2|248.9|6600|02
 Faverges|602.8|428|6600|04
 Mamers|294.8|229.5|6600|02
+Lallaing|440.4|66.6|6600|03
+Treillières|191|308.5|6600|02
+Baillargues|484.3|580.9|6600|04
 Mimizan|211.7|541.9|6600|05
 Fleurance|310.1|567.4|6600|05
 Montdidier|409.2|126.7|6600|03
+Saint-Thibault-des-Vignes|415|188.6|6500|01
+Saint-Julien-les-Villas|488.7|235.7|6500|03
+Bouchemaine|243.9|301.5|6500|02
 Aizenay|191.9|353.6|6500|02
 Montluel|538.6|420.5|6500|04
 Aigues-Mortes|493.5|587.7|6500|04
+Liverdun|590.9|198.2|6500|03
+Quesnoy-sur-Deûle|431.6|40.2|6500|03
 Morez|588.9|369.9|6500|03
 Corbie|406|105.9|6500|03
 Grenade|342.8|573|6500|05
 Mordelles|179.6|251|6500|02
 Clisson|208.9|327.2|6500|02
+Cormontreuil|486.2|161.2|6500|03
 Eyguières|537.2|578.5|6500|04
+Seysses|343.8|592.6|6500|05
 Louhans|547.3|362.2|6500|03
+Étréchy|389.7|218.2|6500|01
 Nort-sur-Erdre|197.6|300.2|6500|02
+Périgny|218.6|397.8|6500|05
 Briare|418.3|285.3|6500|02
+Lagnieu|553.5|416.7|6500|04
 Gournay-en-Bray|365.3|139.9|6400|02
+Carry-le-Rouet|543.5|604.6|6400|04
 Mortagne-sur-Sèvre|226|334.4|6400|02
+Lesquin|437.8|50.9|6400|03
 Raon-l'Étape|631.2|225.3|6400|03
 Sainte-Livrade-sur-Lot|306.2|527.6|6400|05
+Limours|383.6|206.3|6400|01
+Péronnas|546.5|395.6|6400|04
+Poisy|590.9|415.3|6400|04
 L'Arbresle|515.7|421.7|6400|04
 Questembert|148|283.1|6400|02
+Gouesnou|43.4|221.5|6400|02
+Balaruc-les-Bains|466.8|596.7|6400|04
+Le Mesnil-Esnard|335.2|145.5|6400|02
+Le Soler|420.8|650.7|6400|04
+Algrange|590.2|149.5|6400|03
 Terrasson-Lavilledieu|343.3|474|6400|05
+Le Grau-du-Roi|490.7|589.7|6400|04
 Condé-sur-Noireau|246.9|190.4|6400|02
+Trith-Saint-Léger|456.7|72.6|6400|03
+Montlhéry|393.9|206.8|6400|01
 Pignan|471|586.4|6300|04
+Souffelweyersheim|678.2|207.2|6300|03
+Barr|662.9|225.1|6300|03
 Morteau|619.2|329.4|6300|03
 Malesherbes|400.9|233.8|6300|02
+Sucé-sur-Erdre|195.9|308.3|6300|02
 Caussade|355.5|544.8|6300|05
+Mutzig|663.3|214.7|6300|03
 Guer|165.3|264.3|6300|02
 Rochefort-du-Gard|519.5|558.3|6300|04
 Chabeuil|536.3|491|6300|04
+Saint-Quentin-Fallavier|541.5|436|6300|04
 Belleville|522.6|401.2|6300|04
 Bohain-en-Vermandois|455.2|99.3|6300|03
 Doullens|397.3|85.6|6300|03
 Sully-sur-Loire|399|275.2|6300|02
 Châteaugiron|197.4|253.1|6300|02
 Le Poiré-sur-Vie|197.1|351.4|6300|02
+Maule|371.9|185.5|6300|01
 Manduel|508.2|569.6|6300|04
+Eckbolsheim|675.4|211.5|6300|03
+La Penne-sur-Huveaune|562.5|608.1|6300|04
 Hasparren|207.7|600.8|6200|05
+Gond-Pontouvre|284.3|433|6200|05
+Villers-Saint-Paul|405.1|155.4|6200|03
 Aire-sur-l'Adour|261.9|577.9|6200|05
 Les Essarts-le-Roi|374.4|200.8|6200|01
 Vaison-la-Romaine|539.5|539.2|6200|04
+Le Perray-en-Yvelines|372.1|202.5|6200|01
+Courcelles-lès-Lens|432.5|64.5|6200|03
 Quiévrechain|466.3|66.5|6200|03
+Marles-les-Mines|406.1|57.3|6200|03
+Sains-en-Gohelle|415.1|62.1|6200|03
 Sainte-Marie-aux-Mines|649.2|237.7|6200|03
 Delle|639.6|294.9|6200|03
 Rambervillers|620.7|230.2|6200|03
+Migné|292|362.1|6200|05
+Cléon|329.1|153.6|6200|02
+Escalquens|356.8|591.2|6200|05
+Châtillon-sur-Seiche|188.7|254.2|6200|02
+Saint-Lys|336.8|591.5|6100|05
 Ernée|227.1|233.7|6100|02
+Buc|386.1|196.1|6100|01
+Saint-Christol-les-Alès|487.6|550.4|6100|04
+Grabels|473.3|581.9|6100|04
 Bain-de-Bretagne|187.9|268.8|6100|02
 Jaunay-Clan|294.9|357.8|6100|05
 Gannat|441.9|401.9|6100|04
 Marvejols|446.7|516.2|6100|04
+Bon-Encontre|310.5|543|6100|05
+Saint-Jean-Bonnefonds|506.6|449.9|6100|04
 Tournus|530.7|366.7|6100|03
 Nogent-sur-Seine|457.7|218.3|6100|03
+Rives|561.6|457.5|6100|04
+Sénas|539.7|575|6100|04
+Le Tréport|347.1|93.5|6100|02
 Châtelaillon-Plage|219|403.9|6100|05
+Châtenoy-le-Royal|525.8|349.2|6100|03
+Palavas-les-Flots|480|590.3|6100|04
 Machecoul|180.8|334.3|6100|02
+Pégomas|636.1|585.5|6100|04
+Beauzelle|347.1|580.5|6000|05
 Guise|464.3|106.4|6000|03
 Saint-Macaire-en-Mauges|224|324.4|6000|02
 Thônes|604.5|418.3|6000|04
+La Bassée|421.5|54.9|6000|03
+La Montagne|188|319.3|6000|02
 Montfort-sur-Meu|173.9|246.2|6000|02
+Bétheny|486.5|155.7|6000|03
 Souppes-sur-Loing|417.8|242.6|6000|01
 Port-La Nouvelle|434.2|626.9|6000|04
 Saint-Florentin|469.3|256.8|6000|03
 Arnage|285.3|262.6|6000|02
+Vétraz-Monthoux|601|396.3|6000|04
 Aubigny-sur-Nère|402.4|296.4|6000|02
+Marsillargues|492.8|580.7|6000|04
+Estaires|417.4|45.7|6000|03
+Coulogne|373.4|22.8|6000|03
+Trèbes|402.6|613.2|6000|04
 Chalonnes-sur-Loire|235.9|307|6000|02
+Le Palais-sur-Vienne|344.4|419.6|5900|05
+Malaunay|329.8|136.4|5900|02
+Saint-Tropez|620.9|609.1|5900|04
 Janzé|197.6|260|5900|02
 Pouzauges|232|350.4|5900|02
+Les Arcs|612.5|595.1|5900|04
 Dives-sur-Mer|270.3|156|5900|02
 Bois-le-Roi|416.2|219.9|5900|01
 Templeuve-en-Pévèle|440.9|55.7|5900|03
 Saint-Vincent-de-Tyrosse|207.8|580.9|5900|05
+Le Pian-Médoc|240.8|486.9|5900|05
+Reignier-Ésery|601.5|399.4|5900|04
+Saint-Bonnet-de-Mure|537.1|432.5|5900|04
 Surgères|236.5|401.3|5900|05
+Marignier|613.6|402.6|5900|04
 Plouguerneau|41.3|209.4|5900|02
 Saint-Gervais-les-Bains|624.9|417.5|5900|04
+Ceyrat|434.9|429.4|5900|04
+Roost-Warendin|437|64.3|5900|03
+Viriat|546.8|390.3|5800|04
+Vendargues|482|581.1|5800|04
+Labruguière|393.3|589.7|5800|05
 Wasselonne|662.7|207|5800|03
+Jassans-Riottier|523.2|410.8|5800|04
+Ferrière-la-Grande|483.2|77.6|5800|03
 Mer|353.9|279.7|5800|02
 Mourmelon-le-Grand|502.5|167.9|5800|03
+Toulouges|422.9|651.5|5800|04
+Sarrians|534.1|550.5|5800|04
 Fumel|325.9|520.3|5800|05
+Brunstatt|656.2|278.5|5800|03
 Salbris|382.3|301.4|5800|02
 Saujon|227.4|433.8|5800|05
+Loriol-sur-Drôme|526.1|502.1|5800|04
 Pauillac|236.7|468.8|5800|05
 Château-Renault|323|288.5|5800|02
 Pluvigner|119.1|274.3|5800|02
 Longuyon|567.1|143.2|5800|03
 Veigné|314.1|312|5800|02
+Lanton|221.5|505.1|5800|05
 La Wantzenau|682.8|205.4|5800|03
+Dourges|430.9|62.9|5800|03
 Baume-les-Dames|606.4|306.8|5800|03
+Saint-Mitre-les-Remparts|536.3|595.7|5800|04
 Vendenheim|676.5|204.5|5800|03
 Saint-Just-en-Chaussée|402.1|138.2|5800|03
 Cancale|179.3|203.9|5800|02
 Trouville-sur-Mer|279.8|149.3|5800|02
+Jonage|538|424.6|5800|04
 Sézanne|469.2|200.5|5700|03
 Acigné|195.8|246.3|5700|02
 Montbard|501.1|286.1|5700|03
 Saint-Hilaire de Talmont|192.2|374|5700|02
+Sainte-Sigolène|495.7|465.6|5700|04
 Vittel|584.9|241.2|5700|03
+Gémenos|568.3|607|5700|04
 Courthézon|529.6|550.2|5700|04
+Bouillargues|505.8|570.9|5700|04
+Marange-Silvange|593|161.8|5700|03
 Ham|435.4|118.7|5700|03
 Saint-Arnoult-en-Yvelines|376.5|212.2|5700|01
+Le Touquet-Paris-Plage|358.1|55.7|5700|03
+Chevreuse|381.3|201.6|5700|01
 Chagny|522.7|340.7|5700|03
+Oye-Plage|381.8|18.5|5700|03
+Cournonterral|469|588.3|5700|04
+Châtel-Guyon|434.9|415.2|5700|04
 Beaufort-en-Vallée|264.3|300.1|5700|02
+Gauchy|445.8|112.2|5700|03
+Melesse|187.3|239.9|5700|02
 Bouaye|187.8|322.9|5700|02
+Querqueville|187.7|125.5|5700|02
 Cavalaire-sur-Mer|615.1|615.9|5700|04
 Bitche|662|174.2|5700|03
 Ustaritz|199.8|599.6|5700|05
 Aixe-sur-Vienne|334.7|424.6|5700|05
 Montpon-Ménestérol|283.9|482.9|5700|05
+Bouffémont|395.1|174.9|5700|01
 Itteville|397.5|216.6|5600|01
 Naintré|300.7|351.9|5600|05
+Coursan|434.6|611.5|5600|04
 Villeneuve-sur-Yonne|447|250.5|5600|03
+Montchanin|508.1|352.9|5600|03
+Sainghin-en-Weppes|426.3|52.4|5600|03
+Laudun-l'Ardoise|517.8|548.9|5600|04
 Esbly|421.8|185.9|5600|01
 Saint-Pol-sur-Ternoise|397|67.4|5600|03
+Saint-Martin-le-Vinoux|572.8|468.6|5600|04
 Mouy|396.2|153.3|5600|03
+Seichamps|601.2|200.9|5600|03
 Thourotte|425.5|140.5|5600|03
 Villemur-sur-Tarn|353.7|566.1|5600|05
 Saint-Jorioz|595.8|422|5600|04
 Château-du-Loir|297.4|280.6|5600|02
+Flines-lez-Raches|441.1|64.5|5600|03
+Beaucourt|635.6|296.4|5600|03
 Altkirch|652.1|286|5600|03
 Faulquemont|618.7|174.5|5600|03
 Biguglia|765.4|654.6|5600|04
 Plédran|132.8|222.1|5600|02
+Changé|290.3|257.9|5500|02
+Wallers|452|67.9|5500|03
+Magnanville|362.9|180.9|5500|01
 Reichshoffen|674.2|183.7|5500|03
 Borgo|765.8|659.7|5500|04
 Scaër|83.1|254.7|5500|02
+Publier|615.9|380.3|5500|04
+Audenge|222.9|506.8|5500|05
+Ostricourt|433.4|61.6|5500|03
+Simiane-Collongue|558.2|597.4|5500|04
+Canéjan|241.6|501|5500|05
 Le Trait|318|141|5500|02
+Nanteuil-lès-Meaux|426.2|184|5500|01
+Saint-Galmier|499.8|439.4|5500|04
 Bourbon-Lancy|471.6|362.6|5500|03
 Saint-Pourçain-sur-Sioule|446.6|386.3|5500|04
+Pont-Évêque|530.9|444.3|5500|04
 Calvi|731|658.9|5500|04
 Ille-sur-Têt|411.9|651.5|5500|04
 La Roque-d'Anthéron|551.7|577|5500|04
 La Charité-sur-Loire|432.5|319.8|5500|03
 Genlis|547.3|315.3|5500|03
 Magny-en-Vexin|368.5|166.1|5400|01
+Pordic|129.1|212.3|5400|02
+Le Pouliguen|149.1|313.1|5400|02
+Feytiat|344.8|423.6|5400|05
+Roques|346.9|592.4|5400|05
 Quiberon|113.4|296.8|5400|02
+Bauvin|426.1|56.3|5400|03
 Neufchâtel-en-Bray|350.5|119.8|5400|02
 Lesparre-Médoc|226.8|460.9|5400|05
+Saint-Georges-de-Didonne|223.6|438.8|5400|05
 Theix|137.8|285.6|5400|02
 Fismes|467.3|153.9|5400|03
 Dol-de-Bretagne|184.5|213.9|5400|02
 Bar-sur-Aube|520.3|238.7|5400|03
 Mûrs-Erigné|246.8|303.5|5400|02
+Thyez|615.6|403.2|5400|04
+Menucourt|378.6|176.1|5400|01
+Saint-Pryvé-Saint-Mesmin|372.8|266|5400|02
 Châteaulin|62.7|241.7|5400|02
-Saint-Alban|348.9|578.6|5400|05
 Vic-en-Bigorre|278.4|600.6|5400|05
 Gan|255.5|611.9|5400|05
+Chambourcy|381.7|185.8|5400|01
 Combourg|184.5|225|5400|02
 Châteaubourg|202.6|248.2|5400|02
+Horbourg-Wihr|660.1|250.6|5400|03
 Tonnerre|482.2|268|5400|03
+Saint-Alban|348.9|578.6|5400|05
 Guînes|372.9|27.5|5300|03
 Gourdon|347.4|503|5300|05
 Bellegarde|510.3|574.2|5300|04
 Argenton-sur-Creuse|354.6|365|5300|02
 Le Loroux-Bottereau|205.4|315.7|5300|02
 Saint-Mihiel|564.3|187.3|5300|03
+Milhaud|499.6|571.7|5300|04
 Égletons|381.9|453.6|5300|05
 La Souterraine|352.9|391.5|5300|05
+Mazan|542.2|552.4|5300|04
 Nuits-Saint-Georges|532.9|323.4|5300|03
 Mallemort|544.9|575.8|5300|04
 Saint-Pathus|421.1|172.7|5300|01
+Dompierre-sur-Mer|220.3|395.3|5300|05
 Roquemaure|524.1|552.8|5300|04
+Haute-Goulaine|201.2|318.6|5300|02
 Blaye|241.2|474.2|5300|05
 Garéoult|590|604.8|5300|04
+Luc-la-Primaube|407.4|533.7|5300|05
 Épernon|362.6|209.2|5300|02
 Amplepuis|500.8|411.4|5300|04
+Cornebarrieu|344.5|581.7|5300|05
 Ligny-en-Barrois|552.5|203|5200|03
+Changé|234.5|249.1|5200|02
+Tignieu|545.4|427.9|5200|04
 Ploudalmézeau|33.4|214.6|5200|02
+Le Teich|222.3|510.4|5200|05
 Sainte-Menehould|530.3|171.2|5200|03
 Salies-de-Béarn|227.5|594.3|5200|05
+Chasse-sur-Rhône|525.7|440.8|5200|04
+Aurec-sur-Loire|494.1|456.3|5200|04
+Monéteau|461.9|268.6|5200|03
+La Chevrolière|191.8|326.9|5200|02
 Wormhout|404|26.4|5200|03
+Saint-Apollinaire|539.9|308.3|5200|03
+Trans-en-Provence|612.9|592.2|5200|04
+Labarthe-sur-Lèze|348.4|595.9|5200|05
 Baud|118.6|266.5|5200|02
+Arradon|128.8|285.8|5200|02
 Pacy-sur-Eure|347.5|177.1|5200|02
+Briey|584.5|158.6|5200|03
+Douvrin|422.8|56.9|5200|03
 Benfeld|670.5|228|5200|03
+Beynost|535.6|421.7|5200|04
 Nueil-les-Aubiers|245.3|338.9|5200|05
 La Mure|576.6|490.8|5200|04
 Barbezieux-Saint-Hilaire|267.7|448.7|5200|05
 Douvres-la-Délivrande|255.8|155|5200|02
+Marsannay-la-Côte|535|313.1|5200|03
+Longueau|398.3|108.6|5200|03
 Lezoux|451.3|422.3|5200|04
+Laneuveville-devant-Nancy|599.4|205.5|5200|03
 Plouay|102.2|263.5|5200|02
 Munster|646.8|253.7|5200|03
+Peypin|565.6|600.7|5100|04
 Bazas|264.5|525.2|5100|05
 Craon|226.2|268.7|5100|02
 Megève|619.7|420.1|5100|04
 Semur-en-Auxois|500.9|296.8|5100|03
+Le Poinçonnet|364.9|351.8|5100|02
+La Glacerie|193.3|130.1|5100|02
 Ars-sur-Moselle|591.5|172.2|5100|03
 Pont-Saint-Martin|193.2|324.4|5100|02
 Pons|247.1|440.7|5100|05
 Desvres|371|43.8|5100|03
+La Voulte-sur-Rhône|524.1|498.3|5100|04
+Anse|521|414.2|5100|04
 La Bresse|632.6|256.9|5100|03
+Vigneux-de-Bretagne|185.3|309|5100|02
+Bonchamp-lès-Laval|239.1|251.1|5100|02
+Arès|216.6|500.8|5100|05
+Orgeval|378.5|184.6|5100|01
+Trilport|429|181.8|5100|01
+Lentilly|518.1|422.9|5100|04
+Saint-Étienne-au-Mont|360.4|43.1|5100|03
 Valdahon|605.8|322.4|5100|03
+Brech|119.8|278.5|5100|02
 Montaigu|207.4|335.8|5100|02
+Santes|429.7|50|5100|03
 Bannalec|83.3|262.1|5100|02
+Valdoie|631.4|282.4|5100|03
+Saint-Germain-du-Puy|404.7|326.2|5100|02
 Casteljaloux|280.2|533.7|5100|05
 Mornant|518.6|437.8|5100|04
+Foulayronnes|309.1|539.1|5100|05
+Cucq|359.8|59.5|5000|03
 Fontenay-Trésigny|424.9|201.6|5000|01
+Sury-le-Comtal|493.3|443.9|5000|04
+Luynes|304.4|304.4|5000|02
+La Grand-Croix|512.7|446.4|5000|04
+Le Puy-Sainte-Réparade|558.2|580.7|5000|04
 Valence|321.9|548.7|5000|05
+Plonéour-Lanvern|52.9|264.4|5000|02
 Marennes|218.1|422.6|5000|05
 Gignac|460.2|581.6|5000|04
 Bidart|192.8|597|5000|05
+Quincy-Voisins|425.1|186.2|5000|01
 Saint-Valery-en-Caux|313.7|109.1|5000|02
+Bédarrides|530.3|553.6|5000|04
+Jouars-Pontchartrain|374.3|195.1|5000|01
 Banyuls de la Marenda|438.3|664.7|5000|04
 Gourin|88|246|5000|02
 Ambazac|348.4|412.6|5000|05
+Mios|226.9|512.5|5000|05
+Séméac|281.1|611.9|5000|05
 Cap-d'Ail|660.7|576.6|5000|04
 Champniers|286.2|430.7|5000|05
 Parentis-en-Born|219.8|531|5000|05
@@ -876,6 +1577,7 @@ Pleurtuit|168.5|211.6|5000|02
 Pont-de-Roide|627.6|304.2|5000|03
 Sées|284.6|209.6|5000|02
 Bellac|330.2|400.2|5000|05
+La Tremblade|216.2|426.6|5000|05
 Le Châtelet-en-Brie|420.8|217.3|5000|01
 Drusenheim|689.2|197.2|5000|03
 Solesmes|457.5|83.3|5000|03
@@ -883,99 +1585,182 @@ Guémené-Penfao|180.3|285.5|5000|02
 Viarmes|398.9|168|5000|01
 Ribeauvillé|656.2|241.7|5000|03
 Le Boulou|422.9|661.9|5000|04
+Octeville-sur-Mer|281.7|134.2|4900|02
 Vouziers|520.1|146.7|4900|03
+Riantec|103.5|279.2|4900|02
 Moûtiers|615.2|447.8|4900|04
+Rosny-sur-Seine|360.4|178.5|4900|01
 Montigny-en-Ostrevent|441.1|68.5|4900|03
 Selles-sur-Cher|356.4|312.5|4900|02
 Canon|270.8|172.5|4900|02
+La Ville-aux-Dames|315.6|303.6|4900|02
 Die|554.9|501.7|4900|04
+Marolles-en-Hurepoix|395.1|212.9|4900|01
+Fegersheim|675|218.6|4900|03
 Courpière|459.8|427.5|4900|04
+Saint-Denis-lès-Bourg|545.4|394.2|4900|04
 Saint-Astier|303|472.9|4900|05
 Saint-Sever|245.9|574|4900|05
 Chazelles-sur-Lyon|503.8|436.4|4900|04
 Aubusson|388.3|412.8|4900|05
+Vias|453.4|605.9|4900|04
 Sciez|607.6|384.4|4900|04
 Le Quesnoy|464.7|78.2|4900|03
 Mortagne-au-Perche|304.1|216.2|4900|02
 Salles|230.4|516.4|4900|05
+Puilboreau|217.5|395.5|4900|05
+Schweighouse-sur-Moder|677.5|192.6|4900|03
 La Crèche|260|381.8|4900|05
+Prades-le-Lez|476.6|578.2|4900|04
 Briec|67.6|248.9|4900|02
+Saint-Cannat|551.1|583.8|4900|04
+Cranves-Sales|603.1|395.3|4900|04
+Fourchambault|435.9|332.6|4900|03
 Baccarat|626.1|221.8|4900|03
+Ternay|525.8|439|4900|04
+Moret-sur-Loing|422.1|227.8|4900|01
 Milly-la-Forêt|404|225.3|4900|01
+Brindas|519.7|430.2|4900|04
+Chauray|256|382.3|4900|05
 Friville-Escarbotin|356|91.4|4900|03
 Dieulouard|591.1|190.9|4900|03
 L'Île-d'Yeu|153.4|354.7|4800
 Saint-Hilaire-du-Harcouët|218.9|211.8|4800|02
+Saint-Marcel|530|351.1|4800|03
+Royat|434.2|426.9|4800|04
+Saint-Nom-la-Bretêche|380.8|189.5|4800|01
+Cadaujac|248|501.5|4800|05
 Charmes|602.7|227.8|4800|03
+Noyal-sur-Vilaine|196.3|248.1|4800|02
 Pierrefeu-du-Var|595.2|612.2|4800|04
+Aiffres|254|387.7|4800|05
+Plourin-lès-Morlaix|78.9|215.2|4800|02
+Rosheim|664.1|218|4800|03
+Bavilliers|631|286.1|4800|03
+Giberville|260.8|164|4800|02
+Beaurains|420.9|76.7|4800|03
+Ventabren|551|589.7|4800|04
+Cambo-les-Bains|202.7|602.6|4800|05
 Noirmoutier-en-l'Île|159|333.5|4800
+Saint-Laurent-sur-Sèvre|229.1|337|4800|02
 Hagetmau|244.8|581.1|4800|05
 Vimy|421.7|68.1|4800|03
+Annay|425.4|60.7|4800|03
 Bléré|327.2|308.8|4800|02
+Mulsanne|288.5|263.7|4800|02
+Moulins-lès-Metz|593.2|170.1|4800|03
+Fagnières|500.1|181.3|4800|03
 Bégard|103.9|207.8|4800|02
 Carnac|115.5|289|4800|02
 Cerizay|241|347.4|4800|05
+Folschviller|623.1|172.3|4800|03
 Teyran|479.9|579.2|4800|04
 Mormant|425.9|209.3|4800|01
+Oberhausbergen|675.4|209.5|4800|03
 Saint-Laurent-de-Mure|537.9|432.9|4800|04
+Aussonne|344.2|579.3|4700|05
+Boé|308.3|544.9|4700|05
+Ensuès-la-Redonne|546.2|602.9|4700|04
 Pont-l'Évêque|285.6|155.4|4700|02
+Aubin|392.3|518.1|4700|05
 Forcalquier|576.1|559.4|4700|04
 Herbignac|155.1|299.5|4700|02
+Brives-Charensac|479.9|480.1|4700|04
+Phalempin|432.4|56.3|4700|03
+Rabastens|365.2|569.1|4700|05
 Les Avenières|564.8|436.5|4700|04
+Donzère|520.6|524.4|4700|04
+Saint-Martin-de-Valgalgues|487.9|544.7|4700|04
 Vitry-en-Artois|430.6|71.8|4700|03
+Saint-Chéron|386|213.6|4700|01
 La Châtre|378.9|365.6|4700|02
+Lannilis|40.5|212.3|4700|02
 Sarralbe|641.2|178.5|4700|03
 Saint-Pée-sur-Nivelle|195|602.8|4700|05
 Bray-Dunes|406.5|10.1|4700|03
 Audruicq|383.7|26.6|4700|03
+Marchiennes|446.3|65.8|4700|03
 Marquise|364.4|32|4700|03
 Witry-lès-Reims|489.8|155.2|4700|03
+Masny|442.1|70.1|4700|03
 Marans|224|386.2|4700|05
 Phalsbourg|653|196.8|4700|03
+Aulnat|440.3|424.4|4700|04
 Châtillon-sur-Chalaronne|533.3|400.5|4700|04
 Rouffach|655.2|260.1|4700|03
 Saint-Léonard-de-Noblat|353.1|421.6|4700|05
 Espalion|419.3|518.6|4700|05
 La Réole|273.6|514.2|4700|05
+Noves|530.5|565.3|4600|04
 Fumay|520.4|99|4600|03
 Lacroix-Saint-Ouen|420.6|150|4600|03
 Soufflenheim|689.7|191.8|4600|03
+Eschau|676.9|218.7|4600|03
 Montauroux|627.4|584|4600|04
 Montreuil-Bellay|267.6|323.8|4600|02
+Lardy|393.8|216.4|4600|01
+Meyreuil|561.4|593.4|4600|04
+Niederbronn-les-Bains|673|182.2|4600|03
+Piolenc|523.2|543.6|4600|04
+Mouroux|433.6|192.4|4600|01
+Fayence|623.8|583.5|4600|04
+Ploumagoar|112.7|214.3|4600|02
 Buzançais|349.4|342.3|4600|02
+Le Cap d'Agde|458.3|608.4|4600|04
+La Chapelle-Basse-Mer|206|313|4600|02
 Le Croisic|144.7|311.5|4600|02
 Vic-le-Comte|444.4|436|4600|04
 Villars-les-Dombes|537.3|409.2|4600|04
 Saint-Laurent-du-Pont|573.7|454.6|4600|04
 Boulay-Moselle|613.6|163.8|4600|03
 Cluny|517.8|376.8|4600|03
+Erquinghem-Lys|423.5|43.2|4600|03
 Aiguillon|293.3|534.8|4600|05
+Lèves|352.7|220.1|4600|02
 Poussan|466.5|593.2|4600|04
+Vermelles|418.5|58.5|4600|03
 La Ferté-Gaucher|447.6|195.5|4600|01
+Saint-Jory|346.9|575.1|4600|05
 La Côte-Saint-André|549.1|454.5|4600|04
 Montauban-de-Bretagne|169.1|241.4|4600|02
 La Guerche-de-Bretagne|211.6|261.4|4600|02
 Saint-Vit|578.1|319.8|4500|03
 Saint-Éloy-les-Mines|423|397.4|4500|04
 Lectoure|307.9|561.2|4500|05
+Paron|444.6|242.9|4500|03
 Écommoy|289.8|270.2|4500|02
+Beaucouzé|242.7|297.5|4500|02
+Auchy-les-Mines|420.3|56.6|4500|03
+Bessan|453.5|602.4|4500|04
 Clamecy|458.6|298.6|4500|03
 Grand-Champ|127.6|275.6|4500|02
 Jonzac|253|450.6|4500|05
+Brebières|432.5|71.3|4500|03
 Saint-Lubin-des-Joncherets|338.9|196.8|4500|02
 Saint-Denis-de-Pile|264.9|484.2|4500|05
+Monein|245.5|605.3|4500|05
+Saint-Zacharie|572.4|600.7|4500|04
 Conches-en-Ouche|324.5|181.7|4500|02
+Mimet|561.9|598.6|4500|04
 Cours-la-Ville|500.1|401.9|4500|04
+Saint-Privat-des-Vieux|490.3|546|4500|04
 Laventie|419.7|47.2|4500|03
+Esvres|316.5|312|4500|02
 Jarnac|266.6|433.2|4500|05
 Maintenon|357.7|211|4500|02
 Les Essarts|211.7|351|4500|02
 Saint-Mathieu-de-Tréviers|476.2|573.2|4500|04
+Portvendres|437.1|662.3|4500|04
+Kervignac|107.2|275.2|4500|02
+Heyrieux|538.9|436.9|4500|04
 Bricquebec|190.7|141|4500|02
-Le Houlme|329.4|137.8|4500|02
+Caumont-sur-Durance|532.9|564.2|4500|04
 Louvigné-du-Désert|217.1|219.3|4500|02
 Billom|449.2|430.1|4500|04
 Le Lude|283.7|284.2|4500|02
+Volvic|433.6|419|4500|04
+Le Houlme|329.4|137.8|4500|02
+Pont-du-Casse|310.8|539.9|4400|05
 Vaugneray|517.7|429|4400|04
 Joinville|543|222.2|4400|03
 Breteuil|394.9|127.8|4400|03
@@ -983,96 +1768,182 @@ Plouha|123.3|204|4400|02
 Thoiry|586.6|391.6|4400|04
 Plouhinec|42.3|255.7|4400|02
 Florensac|455.9|600.8|4400|04
+Herrlisheim|686.7|199.7|4400|03
 Lamotte-Beuvron|381.1|287.7|4400|02
 Saint-Loup-sur-Semouse|601.9|265.9|4400|03
+Villers-le-Lac|622.3|329|4400|03
+Saint-Marcel-lès-Valence|533.2|485.7|4400|04
+Vezin-le-Coquet|184.3|247.6|4400|02
+Écrouves|579.4|203.7|4400|03
 Chazay-d'Azergues|520.7|418.7|4400|04
+Rognes|553.7|580.7|4400|04
 Bons-en-Chablais|606.9|389.5|4400|04
 Domfront|242|210.6|4400|02
 Oraison|583.4|562.5|4400|04
 Fronton|347.8|568|4400|05
+Villerest|485.4|409.7|4400|04
+Dreslincourt|427.8|136.3|4400|03
+Yffiniac|136.4|219|4400|02
+Mouguerre|201.9|594.7|4400|05
+Vouneuil-sous-Biard|289.7|366.3|4400|05
 Bouchain|448|75.2|4400|03
+Ingersheim|655.4|249.2|4400|03
+Ay|483.8|174.1|4400|03
 La Ferrière|207.2|355.6|4400|02
+Crespin|466|64.1|4400|03
 Bourgueil|284.2|312.2|4400|02
+Sanvignes-les-Mines|498.8|359.3|4400|03
+Saint-Pierre-de-Chandieu|536.4|435.8|4400|04
+La Turballe|145.2|307.4|4400|02
 Bergues|402.1|19.1|4400|03
+Wervicq-Sud|433.8|35.1|4400|03
+Hœrdt|680.3|202.3|4300|03
+Sigean|430.5|626.2|4300|04
 Étoile-sur-Rhône|529.9|495.4|4300|04
 Saint-Martin-de-Seignanx|203.5|589.4|4300|05
+Cysoing|442.8|52|4300|03
 Melle|268.1|392.6|4300|05
+Bruguières|348.8|576.2|4300|05
 Neuville-de-Poitou|288.3|357.8|4300|05
+Furiani|765.2|652.4|4300|04
+Aubignan|536.9|549.3|4300|04
+La Fouillouse|500|446.3|4300|04
 Ribérac|293.2|465.3|4300|05
+Bretteville-sur-Odon|253.9|165.2|4300|02
 Plomelin|59.6|261.9|4300|02
 Izon|256.8|489.4|4300|05
 Morhange|621|184.4|4300|03
 Varennes-sur-Allier|452.5|385.9|4300|04
 Plouigneau|83.1|212.5|4300|02
 Muzillac|146.5|291.4|4300|02
+Chasseneuil-du-Poitou|295|360.3|4300|05
+Saint-Sébastien-de-Morsent|332.1|177.5|4300|02
+Cabannes|533.1|566.6|4300|04
 Bouzonville|615.4|155.2|4300|03
+Pourrières|573.8|592|4300|04
 Montmélian|590.5|446.3|4300|04
+Flayosc|608.2|590|4300|04
 Brionne|312.8|162.9|4300|02
 Villard-de-Lans|564.5|478.3|4300|04
 Héric|189.7|302.2|4300|02
 Poligny|572.3|346.2|4300|03
+Douvaine|603.4|386.5|4300|04
+Chatuzange-le-Goubet|540.3|483.3|4300|04
+Tourrette-Levens|654|571.9|4300|04
+Plescop|129.7|280.3|4300|02
+Saint-André-de-Sangonis|457.8|581.7|4300|04
 Nantua|567.1|397.9|4300|04
+Le Bourget-du-Lac|580.1|435.2|4300|04
+Saleilles|429.1|652.7|4300|04
+Verneuil-en-Halatte|406.9|156.2|4300|03
+La Chaussée-Saint-Victor|346.7|286.6|4300|02
 La Chapelle-sur-Crécy|427.8|189.6|4200|01
+Duclair|321.2|139.8|4200|02
 Ploeren|126.6|283.5|4200|02
+Bousbecque|436|35.4|4200|03
 Fougerolles|608.6|265.8|4200|03
 Suippes|511.4|168.2|4200|03
 Ardres|378.6|28.3|4200|03
+Jargeau|386.2|267.5|4200|02
 Ornans|595|325.6|4200|03
+Salouël|392.3|108.8|4200|03
+Aimargues|494.4|579.2|4200|04
 Le Barp|235.4|512.3|4200|05
+Riec-sur-Belon|83.2|269.8|4200|02
+Vernaison|525.8|435.7|4200|04
+Prigonrieux|296.5|494.3|4200|05
 Carbonne|339|607|4200|05
 Bonneval|347.6|242.6|4200|02
 Beaurepaire|538.1|458.8|4200|04
 Saint-Jean-de-Bournay|542.8|446.6|4200|04
 La Balme-de-Sillingy|589.8|411.7|4200|04
+Abscon|447.2|71.3|4200|03
+Saint-Germain-du-Corbéis|278.8|223.9|4200|02
 Bonnétable|297.7|242.9|4200|02
+Jonquières|530.4|548.1|4200|04
 Bonnières-sur-Seine|357.7|175.6|4200|01
 Chauffailles|501.2|393.8|4200|03
+Locmiquélic|101.9|278.2|4200|02
+Contrexéville|582.2|242.5|4200|03
+Missillac|163.3|296.9|4200|02
 Montoire-sur-le-Loir|320.6|276|4200|02
 Steenvoorde|409.9|32.2|4200|03
+Ecquevilly|375.6|182.2|4200|01
 Sangatte|366.8|21.1|4200|03
+Bréal-sous-Montfort|178.5|253.1|4200|02
+Offemont|633.2|283|4200|03
 Morlaàs|261.9|603.6|4200|05
 Moreuil|404.7|116.5|4200|03
 Saint-Chély-d'Apcher|445.9|498|4200|04
 Bapaume|423.8|89.9|4200|03
+Cadenet|555|575.6|4200|04
+Luzarches|401.6|169.4|4100|01
 Pagny-sur-Moselle|588.7|179.7|4100|03
 Pontorson|197.2|213.6|4100|02
 Le Pellerin|184.4|318.7|4100|02
+Eyragues|527.4|568|4100|04
+Chancelade|310.2|468.4|4100|05
 Dieuze|624.9|193.2|4100|03
 Neuville-aux-Bois|382.4|251.6|4100|02
 Montrond-les-Bains|496|436|4100|04
 Mirande|296.6|591.4|4100|05
+Saint-Just-Malmont|499.9|458.6|4100|04
+Bellignat|568.3|391.2|4100|04
 Fouras|218.7|410.3|4100|05
 Le May-sur-Èvre|229.2|323.4|4100|02
+Champagne-sur-Oise|392.2|167.2|4100|01
 Saint-Calais|314.3|263.1|4100|02
 Vihiers|247.8|322.7|4100|02
+Robion|541.3|567.5|4100|04
+Rousset|567.8|593.7|4100|04
+Baisieux|444.7|48.8|4100|03
+Bavans|625.7|296.7|4100|03
 Aramon|519|564.4|4100|04
 Hérimoncourt|633.5|299.9|4100|03
 Ingwiller|664.5|188.5|4100|03
 Lumbres|385.9|40.7|4100|03
 Hauteville-Lompnes|566.9|411|4100|04
+Mazé|261.4|298.9|4100|02
 Ruy|552.3|440.2|4100|04
+Saint-Joachim|161.1|304.6|4100|02
 Modane|622.4|468.8|4100|04
+Clohars-Carnoët|89.1|272.7|4100|02
+Le Rove|548.7|601.8|4100|04
 Peyrolles-en-Provence|566|582|4100|04
 Sainte-Maure-de-Touraine|308|325.3|4100|02
 Is-sur-Tille|541.1|293.5|4100|03
+Valras-Plage|446.7|610.5|4100|04
 Frévent|394.5|75.9|4100|03
 Nogent-le-Bas|552.9|255.3|4100|03
+Belleu|449|149.8|4100|03
+Gambsheim|685.5|202.7|4100|03
 Eauze|280.8|566.5|4100|05
 Tavaux|556.7|331.3|4100|03
+Magny-le-Hongre|422|189.2|4100|01
+Courseulles-sur-Mer|251.9|152.1|4100|02
 Nogent-le-Roi|355.1|206.2|4100|02
 Saint-Romain-de-Colbosc|294.2|136.1|4100|02
+La Ferté-Alais|397.7|219.2|4100|01
 Tourrettes-sur-Loup|642.7|577|4100|04
 Ruffec|285.9|407.2|4000|05
+La Haie-Fouassière|202.8|322|4000|02
 Saint-Nicolas-d'Aliermont|339.3|108.1|4000|02
 Saint-Vallier|526.1|470.9|4000|04
 Langeais|296.5|308.9|4000|02
 Le Thillot|627.3|266.2|4000|03
 Saint-Méen-le-Grand|161.6|242.1|4000|02
+Pleumeur-Bodou|92.7|196.3|4000|02
+Hérin|455.2|69.4|4000|03
+Garons|505.9|573.2|4000|04
+Reyrieux|526|414.2|4000|04
 Landrecies|467.6|88.2|4000|03
+Sevrier|594.9|419.5|4000|04
 Rostrenen|103.1|238.5|4000|02
 Auneau|367.8|220.7|4000|02
 Arbois|575.9|341.2|4000|03
+Biache-Saint-Vaast|428.9|73.3|4000|03
 Argentré-du-Plessis|216|252.4|4000|02
+Sailly-sur-la-Lys|419.6|44.7|4000|03
 Sommières|488.3|572|4000|04
 Saint-Mars-du-Désert|202.3|306|4000|02
 Ganges|468.4|561.2|4000|04
@@ -1085,32 +1956,32 @@ Mauriac|396.9|467.4|4000|04
 Poulx|505.3|563.1|4000|04
 Souillac|352.2|491.1|3900|05
 Le Neubourg|322.9|166.4|3900|02
-Hillion|136.9|216.7|3900|02
 Pléneuf-Val-André|143.1|210.7|3900|02
 Pleyben|69.2|239.3|3900|02
 Tiercé|251.3|286.6|3900|02
 Bresles|392.6|145.7|3900|03
 Rians|575|584.8|3900|04
 Villedieu-les-Poêles|212.3|191.6|3900|02
-Cuges-les-Pins|572|608.5|3900|04
 La Loupe|328.4|219.9|3900|02
 Legé|192.5|342.6|3900|02
 Kembs|665.8|280.9|3900|03
-Tresses|251.5|494.7|3900|05
 Saverdun|357.5|611.5|3900|05
 Quillan|389|637|3900|04
 Gramat|365.3|499.8|3900|05
 Plouescat|58.5|205.5|3900|02
 Calvisson|493.8|571.9|3900|04
 Saint-Clair-du-Rhône|523.7|451|3900|04
-Garchizy|436.6|330.2|3900|03
 Saint-Céré|373.9|493.9|3900|05
 Saint-Père-en-Retz|169.3|318|3900|02
 Descartes|312|336.4|3900|02
-Lisle-sur-Tarn|369.7|567.1|3900|05
 Rochechouart|318.3|422.6|3900|05
 Maîche|629.4|314.6|3900|03
 Vagney|624.9|256.4|3900|03
+Hillion|136.9|216.7|3900|02
+Cuges-les-Pins|572|608.5|3900|04
+Tresses|251.5|494.7|3900|05
+Garchizy|436.6|330.2|3900|03
+Lisle-sur-Tarn|369.7|567.1|3900|05
 Brou|336.2|240|3800|02
 Marckolsheim|667.9|244|3800|03
 Châteauneuf-du-Faou|77.2|242.3|3800|02
@@ -1122,7 +1993,6 @@ Dun-sur-Auron|409.4|342.6|3800|02
 Elven|140.9|277.7|3800|02
 Imphy|445.1|338.7|3800|03
 Vinay|556.7|468.2|3800|04
-La Mézière|184.4|239.9|3800|02
 Vic-Fezensac|291.4|573.9|3800|05
 Lizy-sur-Ourcq|432.7|176.4|3800|01
 Servian|447.3|597.7|3800|04
@@ -1133,27 +2003,25 @@ Cazères|332.1|613.4|3800|05
 Estrées-Saint-Denis|413|144.5|3800|03
 Marcheprime|231.2|506.1|3800|05
 La Suze-sur-Sarthe|276.9|265.4|3800|02
-Verson|251.9|166.1|3800|02
 Étrépagny|359.4|154|3800|02
 Charlieu|492.6|397.2|3800|04
 Thiviers|323.5|452.8|3800|05
 Cruseilles|593.2|407.2|3800|04
 Saint-Aignan|347.2|313.3|3800|02
-Rilhac-Rancon|344.1|417|3800|05
 Saint-Germain-des-Fossés|454.2|393.9|3800|04
+La Mézière|184.4|239.9|3800|02
+Verson|251.9|166.1|3800|02
+Rilhac-Rancon|344.1|417|3800|05
 Viuz-en-Sallaz|608.8|398.4|3700|04
 Montrichard|337.3|307.6|3700|02
 Montech|339.5|559.6|3700|05
 Montmirail|459.6|188.5|3700|03
 Hondschoote|410|18.4|3700|03
-Givry|522.2|350.4|3700|03
 Sainte-Pazanne|181.5|325.9|3700|02
 Orbey|648.2|247|3700|03
 Erquy|147.4|207.5|3700|02
 Revigny-sur-Ornain|534.9|191.8|3700|03
 Saint-Hippolyte-du-Fort|476.1|559|3700|04
-Violaines|420.6|54.3|3700|03
-Mertzwiller|675|189|3700|03
 Breteuil|323.3|191.6|3700|02
 Nègrepelisse|354.7|551.1|3700|05
 Étain|568.9|161.5|3700|03
@@ -1162,8 +2030,6 @@ Bort-les-Orgues|405.4|454.1|3700|04
 Villefranche-de-Lauragais|364.9|599.6|3700|05
 Plestin-les-Grèves|86.8|205.4|3700|02
 Anneyron|529.7|463.5|3700|04
-Forges-les-Bains|384.9|207.7|3700|01
-Neufchâtel-Hardelot|361|47.8|3700|03
 Saint-Martin-en-Haut|512.8|434.8|3700|04
 Courtenay|434.6|253.8|3700|02
 Sartène|742.7|725.5|3700|04
@@ -1171,16 +2037,16 @@ Salernes|599.8|587.9|3700|04
 Avesnes-les-Aubert|451.5|82.1|3700|03
 Saint-Pierre-sur-Dives|273.9|177.1|3700|02
 Beaumont-de-Lomagne|327|564.9|3700|05
-Roullet-Saint-Estèphe|278.2|440.5|3600|05
-Châteauneuf-sur-Isère|532.1|482.4|3600|04
+Givry|522.2|350.4|3700|03
+Violaines|420.6|54.3|3700|03
+Mertzwiller|675|189|3700|03
+Forges-les-Bains|384.9|207.7|3700|01
+Neufchâtel-Hardelot|361|47.8|3700|03
 Vrigne-aux-Bois|528.1|119.5|3600|03
 Tarascon-sur-Ariège|359.1|639|3600|05
-Bages|426.1|656.1|3600|04
 Gonfaron|602.6|605.3|3600|04
 Gallardon|363.6|215.8|3600|02
 Beauvoir-sur-Mer|169.5|340.3|3600|02
-Trébeurden|90.1|196.6|3600|02
-Viviers|519.4|521.4|3600|04
 Sancoins|427.6|346.5|3600|02
 Dompierre-sur-Besbre|467|370.1|3600|04
 Plougasnou|78.4|202.4|3600|02
@@ -1188,36 +2054,41 @@ Sarre-Union|644.5|183.3|3600|03
 Brassac-les-Mines|448.7|453|3600|04
 Pouancé|214.4|277|3600|02
 Laragne-Montéglin|578.1|533.5|3600|04
+Roullet-Saint-Estèphe|278.2|440.5|3600|05
+Châteauneuf-sur-Isère|532.1|482.4|3600|04
+Bages|426.1|656.1|3600|04
+Trébeurden|90.1|196.6|3600|02
+Viviers|519.4|521.4|3600|04
 Saint-Ambroix|493.9|537.6|3500|04
 Leucate|433.1|634.5|3500|04
 Retiers|203.9|263.6|3500|02
 Salins-les-Bains|581.2|337.9|3500|03
-Montsoult|396.2|172.9|3500|01
 Nay|262|615.4|3500|05
 Vieillevigne|201|336|3500|02
 Blangy-sur-Bresle|360.1|103.8|3500|02
 Champagney|623|279.7|3500|03
-Loperhet|51.7|227.6|3500|02
 Belz|110.8|281.9|3500|02
 Châteauneuf-sur-Charente|272.8|439.3|3500|05
 Argelès-Gazost|270.4|628|3500|05
 Ghisonaccia|764.7|697.6|3500|04
 Lapalisse|464.7|390.8|3500|04
 Aime|621.4|442.5|3500|04
-Chaponnay|532.3|437.2|3500|04
 Langogne|476.1|503.6|3500|04
 Barcelonnette|621.5|528.4|3500|04
 Hourtin|220.6|469.9|3500|05
 Allassac|352.3|464.5|3500|05
 Masevaux|639.4|274.2|3500|03
-Champagné|292.8|255.2|3500|02
 Brienne-le-Château|511|226.2|3500|03
 Benet|244.5|381.8|3500|05
 Cany-Barville|308.7|115.4|3500|02
-Saint-Cyr-en-Val|377.9|269.9|3500|02
 Angerville|379.6|232.4|3500|01
 Castelnau-de-Médoc|234|481.6|3500|05
 Varades|222|304.4|3500|02
+Montsoult|396.2|172.9|3500|01
+Loperhet|51.7|227.6|3500|02
+Chaponnay|532.3|437.2|3500|04
+Champagné|292.8|255.2|3500|02
+Saint-Cyr-en-Val|377.9|269.9|3500|02
 Venarey-les-Laumes|507.5|292.3|3400|03
 Villeneuve|617|487.6|3400|04
 Monnaie|316.6|295.4|3400|02
@@ -1225,7 +2096,6 @@ Mésanger|211.6|300.7|3400|02
 Saint-Michel-Chef-Chef|163.4|320.1|3400|02
 Nivillac|156.9|292.9|3400|02
 Wassy|532.9|218|3400|03
-Crémieu|548.6|429.9|3400|04
 Mauron|156.7|250.5|3400|02
 La Rochefoucauld|295.7|428.7|3400|05
 Durtal|263.4|282.2|3400|02
@@ -1236,13 +2106,11 @@ Bavay|472.9|74.1|3400|03
 Montendre|254.4|462.5|3400|05
 Les Pieux|181.6|137.5|3400|02
 Lacanau|219.5|485.1|3400|05
-Nans-les-Pins|576.3|601.7|3400|04
 Contres|349.9|301.9|3400|02
 Bessèges|488.8|535.3|3400|04
 Bourganeuf|366.9|412.9|3400|05
 Argences|266.9|168.4|3400|02
 Baugé-en-Anjou|270.1|292.1|3400|02
-Layrac|309.9|546.8|3400|05
 Capestang|433.9|604.7|3400|04
 Bagnères-de-Luchon|306.5|643|3400|05
 Dangé-Saint-Romain|306.8|338.9|3400|05
@@ -1254,10 +2122,13 @@ Saint-Cast-le-Guildo|158.1|207.6|3400|02
 Ailly-sur-Somme|389.8|104.1|3400|03
 Nanteuil-le-Haudouin|421.8|167.2|3400|03
 Ardentes|371|353.5|3400|02
-Saint-Venant|407.7|47.9|3400|03
-Gevrey-Chambertin|533.9|316.6|3400|03
 Onzain|336.8|295.6|3400|02
 Le Bourg-d'Oisans|589.4|479.5|3400|04
+Crémieu|548.6|429.9|3400|04
+Nans-les-Pins|576.3|601.7|3400|04
+Layrac|309.9|546.8|3400|05
+Saint-Venant|407.7|47.9|3400|03
+Gevrey-Chambertin|533.9|316.6|3400|03
 Salindres|491.8|544.1|3400|04
 Éloyes|619.1|249.3|3300|03
 Fontvieille|520.5|576.1|3300|04
@@ -1265,10 +2136,8 @@ Pluméliau|121|260.1|3300|02
 Charolles|497.9|376.7|3300|03
 La Bruffière|213.3|332.8|3300|02
 Villaines-la-Juhel|261.1|230|3300|02
-Fontaine-le-Comte|289.2|369.4|3300|05
 Mauléon-Licharre|229.5|612.2|3300|05
 Propriano|738.6|721.3|3300|04
-Caromb|541.2|548.5|3300|04
 Morestel|559.8|433.3|3300|04
 Nissan-lez-Enserune|438.3|607.6|3300|04
 Anduze|482.8|552.5|3300|04
@@ -1278,10 +2147,8 @@ Bretignolles-sur-Mer|179|362.1|3300|02
 Serres-Castet|257.1|600.6|3300|05
 Guipry|179.8|270.4|3300|02
 Morzine|624.3|395.8|3300|04
-Cléguer|99.6|268.2|3300|02
 Azay-le-Rideau|300.1|313.7|3300|02
 Vinon-sur-Verdon|577.8|576.3|3300|04
-Binic|128.7|209.6|3300|02
 Pont-sur-Yonne|442.1|234.8|3300|03
 Gruissan|436.1|620.5|3300|04
 Saint-Fulgent|214.4|345|3300|02
@@ -1292,6 +2159,10 @@ Samer|366.4|46.3|3300|03
 Beuzeville|293.4|151|3300|02
 Bram|385.5|610.8|3300|04
 Labastide-Saint-Pierre|346.7|562.3|3300|05
+Fontaine-le-Comte|289.2|369.4|3300|05
+Caromb|541.2|548.5|3300|04
+Cléguer|99.6|268.2|3300|02
+Binic|128.7|209.6|3300|02
 Carignan|544.3|128|3200|03
 Ézy-sur-Eure|349.3|188.9|3200|02
 Senonches|329.2|213.1|3200|02
@@ -1303,7 +2174,6 @@ Paulhan|455.5|589.6|3200|04
 Veynes|578.4|517.7|3200|04
 Airvault|268.4|347|3200|05
 Plélan-le-Grand|166.4|256.7|3200|02
-Ormes|370.1|261.4|3200|02
 Montignac|336|478.7|3200|05
 Dieulefit|538.8|518.3|3200|04
 Pipriac|174.3|271.7|3200|02
@@ -1311,35 +2181,31 @@ Sainte-Foy-la-Grande|286.9|495.3|3200|05
 Castillon-la-Bataille|273.3|494.4|3200|05
 Saint-Martin-de-Belleville|613.9|455.4|3200|04
 Guilvinec|52.8|272.6|3200|02
-Neuilly-en-Thelle|394.4|160.6|3200|03
 Dormans|464.8|172.5|3200|03
 Crèvecœur-le-Grand|383.9|130.5|3200|03
 Saint-Michel-de-Maurienne|612|467.4|3200|04
 Seltz|697.2|186.7|3200|03
-Boutigny-sur-Essonne|399.5|223.1|3200|01
 Boën-sur-Lignon|484|428|3200|04
 Plémet|140.7|243.1|3200|02
 Merdrignac|150|241.8|3200|02
 Chasseneuil-sur-Bonnieure|299|423.1|3200|05
 Lalinde|314|495.6|3200|05
+Ormes|370.1|261.4|3200|02
+Neuilly-en-Thelle|394.4|160.6|3200|03
+Boutigny-sur-Essonne|399.5|223.1|3200|01
 Houdan|358.8|195|3200|01
-Mont-près-Chambord|351.4|290.7|3100|02
-Saint-Didier-en-Velay|497.9|461.3|3100|04
 Uzerche|356.9|452.2|3100|05
 Gamaches|356.5|99.4|3100|02
-Appoigny|458.9|266.6|3100|03
 Isigny-sur-Mer|218.2|153.3|3100|02
 Isigny-le-Buat|214.8|208.6|3100|02
 Marines|378.7|166.9|3100|01
 Réalmont|389.4|572.5|3100|05
-Pont-Aven|80.7|268.1|3100|02
 Derval|188.7|282.6|3100|02
 Sourdeval|227.6|200.3|3100|02
 Les Mées|586.4|554.3|3100|04
 Hochfelden|669.1|197.6|3100|03
 Stenay|545.3|139|3100|03
 Condé-sur-Vire|221.9|174.4|3100|02
-Arvert|216.9|428.8|3100|05
 Argentat|376.4|476.7|3100|05
 Tartas|233.5|568.6|3100|05
 Confolens|310.5|408.4|3100|05
@@ -1347,47 +2213,49 @@ Flixecourt|383.8|97.1|3100|03
 Tinchebray|237.5|197|3100|02
 Saint-Jean-en-Royans|550.8|482.1|3100|04
 Montastruc-la-Conseillère|358.3|576.7|3100|05
-Saint-Évarzec|66.5|261.7|3100|02
 Chaumont-en-Vexin|373.7|157.3|3100|03
 Fay-aux-Loges|386.9|262.5|3100|02
-Chaingy|367.7|265.9|3100|02
 Mirepoix|373|621.9|3100|05
 Plœuc-sur-Lié|132.6|229.6|3100|02
 Bourron-Marlotte|416|230.3|3100|01
-Arsac|239.8|483.8|3100|05
 Ambès|247.9|482.8|3100|05
 Civray|290.9|398.3|3100|05
 Vivonne|289.3|377.1|3100|05
+Mont-près-Chambord|351.4|290.7|3100|02
+Saint-Didier-en-Velay|497.9|461.3|3100|04
+Appoigny|458.9|266.6|3100|03
+Pont-Aven|80.7|268.1|3100|02
+Arvert|216.9|428.8|3100|05
+Saint-Évarzec|66.5|261.7|3100|02
+Chaingy|367.7|265.9|3100|02
+Arsac|239.8|483.8|3100|05
 Tence|498.7|475.2|3000|04
 Mayet|289.9|275.5|3000|02
 Meymac|387.2|444|3000|05
 Miniac-Morvan|176.8|216.7|3000|02
-Échiré|254|380.1|3000|05
 Sains-du-Nord|484.1|90.7|3000|03
 La Chapelle-la-Reine|409.3|232.1|3000|01
 Voves|360.1|235.7|3000|02
 Gorron|233.3|224.8|3000|02
-Milizac|38.1|220.4|3000|02
 Aunay-sur-Odon|242.7|176.8|3000|02
 Saulieu|495.5|312.4|3000|03
 Sospel|662.9|565.3|3000|04
+Montfort-le-Gesnois|296.6|253.1|3000|02
 Le Faouët|94.1|254.3|3000|02
 Trouy|398.3|333|3000|02
 Fraize|639.5|242.3|3000|03
 Moncoutant|245|354.8|3000|05
-Châteauneuf-de-Gadagne|532.7|561.8|3000|04
-Boos|338.2|147.5|3000|02
 Arles|412.6|666.6|3000|04
+Saint-Quay-Portrieux|128.3|205.9|3000|02
 Soulac-sur-Mer|217.1|445.9|3000|05
+Bédoin|545|547.5|3000|04
 Dunières|501.5|467.7|3000|04
-Paimboeuf|170|311.9|3000|02
 Saint-James|206.6|216.1|3000|02
 Grandvilliers|376.5|125.3|3000|03
 Tréguier|107.5|195.4|3000|02
 Trémentines|234.7|324.4|3000|02
 Plougonvelin|30.2|230.3|3000|02
 Mazères|362.9|610.2|3000|05
-Veigy|601.3|389.3|3000|04
 Watten|390.7|30|3000|03
 Rosières-en-Santerre|416|113.3|3000|03
 La Bazoge|283.6|249.2|3000|02
@@ -1405,6 +2273,12 @@ Avord|413.6|331.2|3000|02
 Le Touvet|585.1|457.1|3000|04
 Romillé|177.2|240.1|3000|02
 Le Nouvion-en-Thiérache|472.4|97|3000|03
+Échiré|254|380.1|3000|05
+Milizac|38.1|220.4|3000|02
+Châteauneuf-de-Gadagne|532.7|561.8|3000|04
+Boos|338.2|147.5|3000|02
+Paimboeuf|170|311.9|3000|02
+Veigy|601.3|389.3|3000|04
 Arcis-sur-Aube|490.9|215.2|2900|03
 Senones|638.5|226.1|2900|03
 Pouillon|223.8|585|2900|05
@@ -1413,10 +2287,8 @@ La Flotte|206.6|395.4|2900|05
 Montréjeau|305.2|622.1|2900|05
 Le Bugue|323.8|489.6|2900|05
 Les Abrets|565.8|443.3|2900|04
-Cauchy-à-la-Tour|402.8|57.3|2900|03
 Saint-Jean-du-Gard|477.7|548.9|2900|04
 Levroux|359.4|335.5|2900|02
-Saint-Genès-Champanelle|432.6|430.3|2900|04
 Sérent|145.3|270.6|2900|02
 Saint-Genest-Malifaux|505.3|458.5|2900|04
 Pleyber-Christ|74.1|217.4|2900|02
@@ -1443,14 +2315,15 @@ Pont-d'Ain|553.3|405.2|2900|04
 Maulévrier|236.9|333.1|2900|02
 Fruges|386.5|56.4|2900|03
 Cossé-le-Vivien|228.2|261.1|2900|02
-Saint-Molf|149.5|303.9|2900|02
-La Jarrie|223.1|399.7|2900|05
 Courcelles-Chaussy|608.5|169.7|2900|03
 Albens|584.8|425.2|2900|04
-Apprieu|561.6|454.4|2900|04
 Gimont|321.2|583.4|2900|05
 Panissières|501.4|424.9|2800|04
-Le Pouzin|522.5|501.8|2800|04
+Cauchy-à-la-Tour|402.8|57.3|2900|03
+Saint-Genès-Champanelle|432.6|430.3|2900|04
+Saint-Molf|149.5|303.9|2900|02
+La Jarrie|223.1|399.7|2900|05
+Apprieu|561.6|454.4|2900|04
 Plouër-sur-Rance|171.4|215.7|2800|02
 Vervins|478.9|111.6|2800|03
 Oudon|208.7|307.3|2800|02
@@ -1461,30 +2334,22 @@ Bessines-sur-Gartempe|346.8|401.2|2800|05
 Bourg-Argental|513.2|461.5|2800|04
 Saint-Agrève|504.2|482.8|2800|04
 Lacaune|415.6|577.5|2800|05
-Gries|681.9|197.9|2800|03
 Thorens-Glières|600.4|409.8|2800|04
 Xertigny|608.8|253.5|2800|03
 Renaison|479.7|405.7|2800|04
-Boves|400.2|110.7|2800|03
 Agon-Coutainville|193.7|175.1|2800|02
 Cayeux-sur-Mer|353.3|83.6|2800|03
 Courville-sur-Eure|340.1|221.8|2800|02
 Verfeil|362.1|581.2|2800|05
 Yenne|575|431.5|2800|04
 Pontacq|269.6|615|2800|05
-Kaysersberg|653.3|246.1|2800|03
 Toucy|446.9|277.3|2800|03
-Haspres|453.3|77.4|2800|03
 Carnoules|597.3|606.7|2800|04
 Monthermé|521.6|107.6|2800|03
-Foug|576.5|203.4|2800|03
-Criel-sur-Mer|344|97.1|2800|02
 Seurre|543.5|333.9|2800|03
 Pleubian|112.4|190.9|2800|02
 Lafrançaise|340.1|547.3|2800|05
 Craponne-sur-Arzon|475.7|459.2|2800|04
-Le Bignon|198.1|326.3|2800|02
-Crêches-sur-Saône|524.5|391|2800|03
 Saint-Pons-de-Thomières|419.5|593.7|2800|04
 Tucquegnieux|582.1|153.7|2800|03
 Hesdin|381.6|68|2800|03
@@ -1492,7 +2357,6 @@ Noailles|390|152.3|2800|03
 Cléguérec|115.9|247.1|2800|02
 Le Molay-Littry|230.2|159.1|2800|02
 Romilly-sur-Andelle|341.2|152|2800|02
-Les Salles-du-Gardon|485.4|541.5|2800|04
 Ambrières-les-Vallées|242.8|225.5|2800|02
 Baraqueville|402.1|536.4|2800|05
 Bonifacio|751.7|741.4|2800|04
@@ -1515,29 +2379,33 @@ Charly-sur-Marne|446.4|180.2|2800|03
 Saint-Valery-sur-Somme|360.5|83.5|2800|03
 Frontenay-Rohan-Rohan|247.6|390.4|2800|05
 Carentoir|164.6|271.1|2800|02
+Le Pouzin|522.5|501.8|2800|04
+Gries|681.9|197.9|2800|03
+Boves|400.2|110.7|2800|03
+Kaysersberg|653.3|246.1|2800|03
+Haspres|453.3|77.4|2800|03
+Foug|576.5|203.4|2800|03
+Criel-sur-Mer|344|97.1|2800|02
+Le Bignon|198.1|326.3|2800|02
+Crêches-sur-Saône|524.5|391|2800|03
+Les Salles-du-Gardon|485.4|541.5|2800|04
 Cordemais|177.9|311.6|2700|02
 Sillé-le-Guillaume|268.9|242.6|2700|02
 Plélo|122.3|213.4|2700|02
 Sérifontaine|367.6|150.2|2700|03
 Bessé-sur-Braye|314.6|269.8|2700|02
-Alsting|639.2|164|2700|03
 Les Vans|490.5|527.1|2700|04
 Dettwiller|663.8|197.8|2700|03
-Saint-Médard-d'Eyrans|248.7|504.4|2700|05
 Cloyes-sur-le-Loir|339.9|257.1|2700|02
 Salses-le-Château|427.3|640|2700|04
 La Broque|650.9|219.9|2700|03
-Monchecourt|442.5|73.6|2700|03
 Plouvorn|65.7|211.6|2700|02
 Saint-Florent-des-Bois|207.2|364.7|2700|02
-Saint-Lyé|483.5|228.4|2700|03
-Connerré|301.2|252.2|2700|02
 Eymet|296.4|508|2700|05
 Montreuil|367.3|60.6|2700|03
 Maure-de-Bretagne|172|265.3|2700|02
 Lussac-les-Châteaux|313.2|379.1|2700|05
 Vibraye|313.8|252.2|2700|02
-Corné|257.4|297.8|2700|02
 Aumale|366.9|116.9|2700|02
 Orbec|297.3|177.1|2700|02
 Plancoët|159.4|216|2700|02
@@ -1552,6 +2420,7 @@ Meslay-du-Maine|246.7|260.6|2700|02
 Villeneuve-la-Guyard|434.8|230.3|2700|03
 Ouzouer-sur-Loire|404.6|275|2700|02
 Malestroit|151.6|271.6|2700|02
+Cour-Cheverny|351.3|294.7|2700|02
 Château-Chinon(Ville)|480.1|328.8|2700|03
 Saint-Savinien|240.2|418.5|2700|05
 La Tranche-sur-Mer|200.9|383.6|2700|02
@@ -1564,8 +2433,14 @@ Livarot|283.4|178|2700|02
 Chalindrey|557.9|272.1|2700|03
 Ventiseri|760.9|702.7|2700|04
 Bourg-Achard|318|150.3|2700|02
-Roissy-en-France|406.5|178|2700|01
 Châteauneuf-sur-Sarthe|250.2|281.6|2700|02
+Alsting|639.2|164|2700|03
+Saint-Médard-d'Eyrans|248.7|504.4|2700|05
+Monchecourt|442.5|73.6|2700|03
+Saint-Lyé|483.5|228.4|2700|03
+Connerré|301.2|252.2|2700|02
+Corné|257.4|297.8|2700|02
+Roissy-en-France|406.5|178|2700|01
 Lassay-les-Châteaux|249.7|222.7|2600|02
 La Châtaigneraie|237.1|360.5|2600|02
 Périers|202.4|163.6|2600|02
@@ -1578,11 +2453,12 @@ Guignes|421.2|207.3|2600|01
 Ceyzériat|552.2|395.8|2600|04
 Arleux|437|75.6|2600|03
 Montesquieu-Volvestre|339.6|613.4|2600|05
-Venerque|350.7|597.2|2600|05
+Pfaffenhoffen|671.2|190.9|2600|03
 Mouchamps|220.3|350.5|2600|02
 Grosseto-Prugna|741.7|707.7|2600|04
 Maringues|448.8|415.2|2600|04
 Montarnaud|467.9|581.8|2600|04
+La Chapelle-de-Guinchay|523.2|393.8|2600|03
 Villers-sur-Mer|275.6|152.7|2600|02
 Vertus|483.7|185.8|2600|03
 Barjols|588|588.3|2600|04
@@ -1607,7 +2483,7 @@ Samoëns|625.4|403.2|2600|04
 Bâgé-la-Ville|532.5|385.7|2600|04
 Vendeuvre-du-Poitou|291.7|353.9|2600|05
 Coëx|184.1|356.8|2600|02
-Nouaillé-Maupertuis|297.1|371.2|2600|05
+Le Grand-Lemps|557.4|454.3|2600|04
 Sévérac-le-Château|435.3|533.1|2600|05
 Callac|97.3|225.3|2600|02
 Sissonne|478.1|132.9|2600|03
@@ -1622,6 +2498,8 @@ Villefranche-sur-Cher|367.5|310.9|2600|02
 Saint-Georges-sur-Eure|346|224.2|2600|02
 Saint-Varent|263.5|342.3|2600|05
 Nesle|427|117.8|2600|03
+Venerque|350.7|597.2|2600|05
+Nouaillé-Maupertuis|297.1|371.2|2600|05
 Mouzon|539.5|130|2500|03
 Broons|158.1|232.1|2500|02
 Gémozac|240.5|441.5|2500|05
@@ -1633,14 +2511,10 @@ Cruas|523.3|508.7|2500|04
 Bécon-les-Granits|233.9|295.3|2500|02
 Bubry|110.6|259.7|2500|02
 Argent-sur-Sauldre|402.7|291|2500|02
-Saint-Didier-sur-Chalaronne|526|396.1|2500|04
 Truchtersheim|671.2|205|2500|03
 Chevilly|373|254.6|2500|02
-Ouroux-sur-Saône|533.1|355|2500|03
 Aubigny|200|364.4|2500|02
 Châteauneuf-en-Thymerais|340.1|211.5|2500|02
-Ciry-le-Noble|499.1|363.8|2500|03
-La Force|295.1|493.2|2500|05
 Val Thorens|618|461.6|2500|04
 Buis-les-Baronnies|549.7|536.5|2500|04
 Maubourguet|277.4|594.7|2500|05
@@ -1648,7 +2522,7 @@ Granges-sur-Vologne|628.7|245.6|2500|03
 Pontonx-sur-l'Adour|227.5|571.8|2500|05
 Guérigny|442.1|327.2|2500|03
 Rhinau|676.3|231.9|2500|03
-Saint-Lunaire|165.9|207.3|2500|02
+Montbert|198.2|329.4|2500|02
 Corcoué-sur-Logne|193.3|336.4|2500|02
 Valensole|586.8|568.2|2500|04
 Cuise-la-Motte|431.9|147.6|2500|03
@@ -1659,10 +2533,14 @@ Mortain|226.7|206.2|2500|02
 Nouan-le-Fuzelier|381.5|292.8|2500|02
 Baziège|359.5|595.7|2500|05
 Gergy|532.8|343.3|2500|03
-Argentré|242.3|250.3|2500|02
 Beaune-la-Rolande|402|251.3|2500|02
+Saint-Didier-sur-Chalaronne|526|396.1|2500|04
+Ouroux-sur-Saône|533.1|355|2500|03
+Ciry-le-Noble|499.1|363.8|2500|03
+La Force|295.1|493.2|2500|05
+Saint-Lunaire|165.9|207.3|2500|02
+Argentré|242.3|250.3|2500|02
 Merlevenez|107.5|277.3|2500|02
-Huriel|404.4|381.4|2400|04
 Fresnay-sur-Sarthe|276.7|234.9|2400|02
 Commequiers|180|351.9|2400|02
 Cassel|404.8|33|2400|03
@@ -1675,22 +2553,17 @@ Groix|96|284.8|2400|02
 Coullons|405.2|286.2|2400|02
 Valleiry|586.1|401.1|2400|04
 Arudy|253.1|620.6|2400|05
-Cattenom|600.2|146.1|2400|03
 Sainte-Croix-en-Plaine|659.6|256.2|2400|03
 Guillestre|621.4|508.5|2400|04
 Mirebeau|285.1|350.2|2400|05
 Caudebec-en-Caux|313.3|136.5|2400|02
 Kerlouan|48.6|206.4|2400|02
 Plénée-Jugon|150.8|228.4|2400|02
-Saint-Lambert-la-Potherie|240.3|296.8|2400|02
-Meschers-sur-Gironde|225.9|442.2|2400|05
 Rion-des-Landes|227.6|561.2|2400|05
 Noyen-sur-Sarthe|270.4|266.8|2400|02
 Nexon|337.2|433.3|2400|05
 Villedieu-sur-Indre|355.7|345.6|2400|02
-Solaize|527.3|436.3|2400|04
 Lencloître|292.7|348|2400|05
-Saint-Marcel-d'Ardèche|515.7|532.8|2400|04
 Liffol-le-Grand|565.8|232.1|2400|03
 Bouin|171.7|335.8|2400|02
 Tignes|635.7|446.9|2400|04
@@ -1702,11 +2575,17 @@ Châteauponsac|341.9|399.3|2400|05
 Coulonges-sur-l'Autize|244.5|373|2400|05
 Monflanquin|315.5|517.9|2400|05
 Saint-Mars-la-Jaille|214|293.6|2400|02
-Mornas|521.4|541.8|2400|04
-Marsilly|216.4|392.1|2400|05
 Les Rosiers-sur-Loire|263.9|306.9|2400|02
 Péaule|153.1|289.3|2400|02
 La Ferté-Milon|438.3|164.5|2400|03
+Huriel|404.4|381.4|2400|04
+Cattenom|600.2|146.1|2400|03
+Saint-Lambert-la-Potherie|240.3|296.8|2400|02
+Meschers-sur-Gironde|225.9|442.2|2400|05
+Solaize|527.3|436.3|2400|04
+Saint-Marcel-d'Ardèche|515.7|532.8|2400|04
+Mornas|521.4|541.8|2400|04
+Marsilly|216.4|392.1|2400|05
 Saint-Vallier-de-Thiey|631.7|578.2|2400|04
 Bourbriac|109.9|219.8|2300|02
 Selongey|545.2|288.7|2300|03
@@ -1719,12 +2598,10 @@ Vallon-Pont-d'Arc|504.1|527|2300|04
 Brécey|214.9|200.2|2300|02
 Muizon|477.9|156.5|2300|03
 Goderville|294.6|126.9|2300|02
-Chailly-en-Bière|411.2|220.4|2300|01
 Pellouailles-les-Vignes|252.7|293.9|2300|02
 Felletin|388.6|418|2300|05
 Plonévez-du-Faou|76.7|237.1|2300|02
 Le Grand-Bornand|610|413.7|2300|04
-Morainvilliers|376.3|184|2300|01
 Rougé|200.3|273.7|2300|02
 Neuvic|393.7|455.4|2300|05
 Caulnes|163.6|234.4|2300|02
@@ -1732,18 +2609,14 @@ Montbron|301.6|434.2|2300|05
 Murat|424.8|475.5|2300|04
 Vaucouleurs|570.3|209.7|2300|03
 Les Brouzils|206.9|342.4|2300|02
-La Bonneville-sur-Iton|329.3|178.4|2300|02
 Roquecourbe|394.7|580.6|2300|05
 Barneville-Plage|183.8|149.1|2300|02
-Urville-Nacqueville|185.3|124.6|2300|02
-Achenheim|672.3|211.5|2300|03
 Criquetot-l'Esneval|289.4|126.9|2300|02
 Villeneuve-de-Marsan|259.6|564.2|2300|05
 Bretteville-l'Orgueilleuse|248.9|161.6|2300|02
 Château-Renard|428.1|262|2300|02
 Vendays-Montalivet|220.4|457.3|2300|05
 Treffort-Cuisiat|554.7|389.4|2300|04
-Seillans|621.1|582.7|2300|04
 Rouans|178.9|319.7|2300|02
 Sainte-Cécile-les-Vignes|529.7|538.7|2300|04
 Matha|259|419.3|2300|05
@@ -1759,30 +2632,31 @@ Salies-du-Salat|325.4|620.9|2300|05
 Villers-Outréaux|447.2|95.4|2300|03
 Luzy|482.1|349.8|2300|03
 Saint-Sauveur-le-Vicomte|195.9|147.7|2300|02
-Cauffry|402.8|153|2300|03
 La Mothe-Achard|189.3|362.9|2300|02
 Marolles-les-Braults|291.9|237.2|2300|02
 Les Epesses|228.8|342.8|2300|02
 Montferrat|612.6|584.4|2300|04
+Chailly-en-Bière|411.2|220.4|2300|01
+Morainvilliers|376.3|184|2300|01
+La Bonneville-sur-Iton|329.3|178.4|2300|02
+Urville-Nacqueville|185.3|124.6|2300|02
+Achenheim|672.3|211.5|2300|03
+Seillans|621.1|582.7|2300|04
+Cauffry|402.8|153|2300|03
 Saugues|460.1|486.5|2200|04
-Fesches-le-Châtel|634.7|293.7|2200|03
 Hilsenheim|668.9|234.5|2200|03
 Gordes|545.9|562.8|2200|04
 Bourbonne-les-Bains|574.5|260.5|2200|03
 Percy|213.8|185|2200|02
 Lézat-sur-Lèze|345.6|608.5|2200|05
 Louargat|102|212.6|2200|02
-Alixan|537.1|485.5|2200|04
 Guignicourt|481.9|143.6|2200|03
-Conques-sur-Orbiel|401.3|609.2|2200|04
 Lubersac|348.6|450.7|2200|05
 Magnac-Laval|336.3|393.2|2200|05
 Vignacourt|389.9|97.3|2200|03
-Polliat|542.2|390.7|2200|04
 Rieux-Minervois|410.1|608.1|2200|04
 Yerville|322.2|125.1|2200|02
 Fessenheim|667.4|263.4|2200|03
-Maisdon-sur-Sèvre|203.6|326.4|2200|02
 Septeuil|363.1|186.9|2200|01
 Sermaize-les-Bains|531|195.4|2200|03
 Rohrbach-lès-Bitche|653.5|174.9|2200|03
@@ -1790,8 +2664,8 @@ Aubigné-Racan|289.5|280.8|2200|02
 Plouaret|95|209|2200|02
 Prémery|448.6|320.9|2200|03
 Signes|580.5|607.5|2200|04
+Beautiran|252.1|505.3|2200|05
 Montrevel-en-Bresse|542|384.2|2200|04
-Grisy-Suisnes|414.3|203.2|2200|01
 Caraman|367|590.3|2200|05
 Ennezat|443.2|417|2200|04
 Arzon|125|291.7|2200|02
@@ -1809,12 +2683,10 @@ Saint-Pierre-de-Plesguen|176.1|222|2200|02
 Buxy|520.2|355.6|2200|03
 Longeville-sur-Mer|197.6|378.1|2200|02
 Beaufort|617.4|430.4|2200|04
-Renescure|398.7|39|2200|03
 Sanguinet|219.7|521.4|2200|05
 Val-de-Meuse|561.6|256.9|2200|03
 Aix-en-Othe|469.8|239.4|2200|03
 Biars-sur-Cère|371.6|488.8|2200|05
-Taissy|488.5|161.3|2200|03
 Remoulins|513|560.8|2200|04
 Gacé|291|194.7|2200|02
 Aléria|770.3|691.4|2200|04
@@ -1823,28 +2695,37 @@ La Bourboule|418|440.1|2200|04
 Saint-Paulien|473.9|473.5|2200|04
 Saint-Amour|553.5|376.6|2200|03
 Le Bois-d'Oingt|513.9|415.6|2200|04
-Briscous|206.2|595.3|2200|05
 Loué|267.6|257.2|2200|02
 Afa|733.1|699.8|2200|04
 Fégréac|169.3|289|2200|02
 Grand-Fougeray|185.5|278.3|2200|02
 Damville|331.5|188.7|2200|02
 Saint-Geoire-en-Valdaine|568.6|449.9|2200|04
+Fesches-le-Châtel|634.7|293.7|2200|03
+Alixan|537.1|485.5|2200|04
+Conques-sur-Orbiel|401.3|609.2|2200|04
+Polliat|542.2|390.7|2200|04
+Maisdon-sur-Sèvre|203.6|326.4|2200|02
+Grisy-Suisnes|414.3|203.2|2200|01
+Renescure|398.7|39|2200|03
+Taissy|488.5|161.3|2200|03
+Briscous|206.2|595.3|2200|05
 Brantôme|309.4|456.7|2200|05
 Saint-Germain-du-Puch|258.8|494.2|2100|05
 Saint-Vaast-la-Hougue|209.8|131.7|2100|02
 La Fresnais|179.7|210.3|2100|02
 Le Buisson-de-Cadouin|323.3|494.6|2100|05
+Luzinay|533.5|440|2100|04
 Naucelle|397.4|542.2|2100|05
 Bessenay|512.4|426.1|2100|04
 Breil-sur-Roya|666.4|561|2100|04
+Soignolles-en-Brie|416|205.8|2100|01
 Patay|363.7|253.1|2100|02
 Ribemont|455.5|114.8|2100|03
 Bray-sur-Seine|444|224.6|2100|01
 Warmeriville|495|150.4|2100|03
 Vailly-sur-Aisne|458.4|145.9|2100|03
 Airaines|376.6|100.9|2100|03
-Mondonville|342.5|580.1|2100|05
 Saint-Maurice-de-Gourdans|545.7|422.7|2100|04
 Estagel|415.9|644.3|2100|04
 Pré-en-Pail|265.3|221|2100|02
@@ -1855,20 +2736,18 @@ Saint-Martin-d'Auxigny|401.2|318.3|2100|02
 Saint-Martin-de-Londres|469.6|571.5|2100|04
 Nogaro|273.8|573.9|2100|05
 Montsûrs|246.8|246.4|2100|02
-Saint-Dolay|163.5|292.1|2100|02
 Loury|384|256.9|2100|02
-Châteauneuf-le-Rouge|565.2|593.2|2100|04
 Cercy-la-Tour|465.2|344.3|2100|03
 Bais|208.5|256|2100|02
 Plomodiern|55.5|242.8|2100|02
 Réquista|407.4|554.1|2100|05
 La Capelle|479.3|100.1|2100|03
+Bourogne|635.3|290.7|2100|03
 Neuilly-Saint-Front|445.3|164.9|2100|03
 Soual|385.7|588.4|2100|05
 Villeneuve|381.2|524.8|2100|05
 Braine|459.3|151.1|2100|03
 Rochefort-sur-Loire|241.5|306.5|2100|02
-Aubord|499.9|574|2100|04
 Châteaumeillant|389.7|367.1|2100|02
 Oradour-sur-Glane|329.2|414.4|2100|05
 Luneray|323.2|112.2|2100|02
@@ -1884,9 +2763,7 @@ Tigy|389.9|272.9|2100|02
 Sours|358.7|224.8|2100|02
 Vern-d'Anjou|232.2|287.8|2100|02
 Saint-Geniez-d'Olt|430.2|522.7|2100|05
-Tressange|586.6|146.3|2100|03
 Boeschepe|416|33.1|2100|03
-Boisseuil|344.8|426.6|2100|05
 Langonnet|93.9|248.7|2100|02
 Magalas|443.2|594.5|2100|04
 Beaurainville|374.4|63.8|2100|03
@@ -1894,11 +2771,15 @@ Samatan|324|593|2100|05
 Semblançay|305.9|295.5|2100|02
 Pont-de-Vaux|532.7|376.8|2100|04
 Créances|194|162.6|2100|02
+Mondonville|342.5|580.1|2100|05
+Saint-Dolay|163.5|292.1|2100|02
+Châteauneuf-le-Rouge|565.2|593.2|2100|04
+Aubord|499.9|574|2100|04
+Tressange|586.6|146.3|2100|03
+Boisseuil|344.8|426.6|2100|05
 Roquefort|258.9|554|2000|05
 Saint-Paul-de-Fenouillet|405.8|641.6|2000|04
 Eurville-Bienville|537.3|211.3|2000|03
-Piriac-sur-Mer|143.2|304.8|2000|02
-Étival-lès-le-Mans|280.2|260.2|2000|02
 Inguiniel|104.9|258.6|2000|02
 Malansac|156.2|281.9|2000|02
 Montier-en-Der|523.7|219.5|2000|03
@@ -1912,7 +2793,6 @@ Beaujeu|514.2|397.8|2000|04
 Rieupeyroux|391.9|534.2|2000|05
 Bonny-sur-Loire|423.2|290.8|2000|02
 Picauville|202.8|148.3|2000|02
-Ambleteuse|359.3|32.2|2000|03
 Le Grand-Lucé|300|267.3|2000|02
 Saint-Pierre-le-Moûtier|437.7|349.6|2000|03
 Roisel|436.8|102.5|2000|03
@@ -1937,30 +2817,36 @@ Souvigny|441.6|369.2|2000|04
 Chalais|277.6|463.4|2000|05
 Arnay-le-Duc|508.9|323.8|2000|03
 Saint-Gaultier|349.1|361.6|2000|02
-Brix|193.4|134.9|2000|02
 Port-en-Bessin-Huppain|236.3|151|2000|02
 Châtenois|578.8|233.3|2000|03
 Noyant|281.6|294.6|2000|02
 Castets|215.9|565|2000|05
-Combronde|436.2|410.8|2000|04
 Vatan|369.7|328.2|2000|02
 Sizun|63.5|225.2|2000|02
 Montferrand-le-Château|583.2|320.4|2000|03
 Couhé|285.1|386.9|2000|05
 Cozes|232.3|440.4|2000|05
-Misérieux|525.9|411.3|2000|04
 Rémilly|608|177.3|2000|03
+Clérieux|533.5|478|2000|04
 Reuilly|381.8|327.4|2000|02
-Saint-Martin-de-Fontenay|256.2|169.2|2000|02
 Saint-Cosme-en-Vairais|299.5|235.5|2000|02
 Saint-Nicolas-du-Pélem|111|232.5|2000|02
+Féchain|442.5|76.7|2000|03
 Chaulnes|421.2|113.1|2000|03
 Saint-Germain-en-Coglès|209.9|225.2|2000|02
 Ceton|314.6|239.2|2000|02
 Le Theil-Bocage|238.3|187.6|2000|02
 Tende|670.5|550.2|2000|04
-Les Martres-d'Artière|445.5|421.8|2000|04
+Kœnigsmacker|602|147|2000|03
 Entrammes|238.4|256.9|2000|02
+Piriac-sur-Mer|143.2|304.8|2000|02
+Étival-lès-le-Mans|280.2|260.2|2000|02
+Ambleteuse|359.3|32.2|2000|03
+Brix|193.4|134.9|2000|02
+Combronde|436.2|410.8|2000|04
+Misérieux|525.9|411.3|2000|04
+Saint-Martin-de-Fontenay|256.2|169.2|2000|02
+Les Martres-d'Artière|445.5|421.8|2000|04
 Sainte-Marie|171.6|280.6|1900|02
 Landeronde|193.9|359.8|1900|02
 Les Hautes-Rivières|527.4|107.5|1900|03
@@ -1974,7 +2860,6 @@ Le Russey|625.5|321.6|1900|03
 Vic-sur-Cère|412.1|485|1900|04
 Salles-la-Source|406.4|524.9|1900|05
 Étang-sur-Arroux|493.5|344.1|1900|03
-Cucuron|558.4|572.9|1900|04
 Bonneuil-Matours|305.2|358|1900|05
 Les Côtes-d'Arey|528.7|449.9|1900|04
 Sierck-les-Bains|606.2|143.4|1900|03
@@ -1984,10 +2869,8 @@ Florac|462.4|532.8|1900|04
 Grandcamp-Maisy|221.9|147.9|1900|02
 Les Aix-d'Angillon|409|318.8|1900|02
 Rignac|394.7|526.8|1900|05
-Itxassou|202.5|604.7|1900|05
 Anizy-le-Château|455.1|138|1900|03
 Riaillé|208.2|294.1|1900|02
-Mieussy|614.9|399.4|1900|04
 Vignoux-sur-Barangeon|388.6|318.5|1900|02
 Eygalières|533|573.7|1900|04
 Thury-Harcourt|250.9|179.6|1900|02
@@ -1998,6 +2881,7 @@ Pouldreuzic|48.9|260.4|1900|02
 Feneu|244.8|290|1900|02
 Mauvezin|321.2|575.9|1900|05
 Bologne|543|241.3|1900|03
+Daoulas|54.1|228.7|1900|02
 Montagne|268.9|488.7|1900|05
 Saint-Maurice-de-Lignon|490.8|467.1|1900|04
 Arlanc|469.3|453|1900|04
@@ -2007,30 +2891,34 @@ Font-Romeu-Odeillo-Via|381.7|663.2|1900|04
 Bras|585.3|594.5|1900|04
 Zonza|752.5|716.2|1900|04
 Saint-Erme-Outre-et-Ramecourt|475.3|137.4|1900|03
-Jouy|355.9|217|1900|02
 Martigné-Briand|253.3|316|1900|02
 Calenzana|736.1|663|1900|04
 Spézet|82.4|241.9|1900|02
 Champlitte-la-Ville|563.3|286.8|1900|03
 Corbigny|467.1|314.2|1900|03
-Bassillac|317.9|469.5|1900|05
 Crevin|189.2|261.7|1900|02
 Castelnau-Montratier|346|537|1900|05
 Châlus|326.6|435.1|1900|05
 La Mothe-Saint-Héray|269.7|382.3|1900|05
 Les Grandes-Ventes|339.5|115.6|1900|02
+Urt|208.5|592.9|1900|05
 Angles|202.6|378.7|1900|02
 Vernoux-en-Vivarais|517.2|491.2|1900|04
 Mélisey|617.8|276.1|1900|03
 Puget-Théniers|634.1|559.7|1900|04
 Laruscade|257.9|475.6|1900|05
 Sens-de-Bretagne|195.7|230.9|1900|02
+Cucuron|558.4|572.9|1900|04
+Itxassou|202.5|604.7|1900|05
+Mieussy|614.9|399.4|1900|04
+Jouy|355.9|217|1900|02
+Bassillac|317.9|469.5|1900|05
 Bazouges-la-Pérouse|193.7|223.6|1800|02
 Saint-Nazaire-d'Aude|426.1|610.8|1800|04
 Avize|484.3|180.5|1800|03
 Henrichemont|406.9|310.6|1800|02
 Verny|598.2|177.9|1800|03
-Cernay-la-Ville|378.3|204.2|1800|01
+Boulange|585|148|1800|03
 Tallard|590.3|523|1800|04
 Sancerre|423|308.7|1800|02
 Saint-Amans-Soult|404.9|594.1|1800|05
@@ -2045,8 +2933,8 @@ Saclas|386|228.9|1800|01
 Labastide-Rouairoux|412.8|594.2|1800|05
 Arrou|334.3|249.3|1800|02
 Saint-Pierre-Église|202.6|125|1800|02
-Sainte-Reine-de-Bretagne|161.5|300.1|1800|02
 Jussey|582.5|270.4|1800|03
+Lévignac|337.7|580.5|1800|05
 Saint-Jean-de-Liversay|230.1|389.2|1800|05
 Vinça|407|653.4|1800|04
 Auffay|332.8|121|1800|02
@@ -2054,21 +2942,18 @@ Saint-Martin-en-Bresse|538.7|347.8|1800|03
 Rouillac|272.3|426.2|1800|05
 Vic-sur-Aisne|437.4|146.1|1800|03
 Saint-Jean-Pied-de-Port|211.3|616.4|1800|05
-Izernore|564.3|393.4|1800|04
+Saint-Germain-du-Plain|534.8|356.7|1800|03
 Vitry-aux-Loges|393.5|262|1800|02
-Héry|464.3|264.5|1800|03
 Quelaines-Saint-Gault|234|262|1800|02
 Goetzenbruck|659.3|180.1|1800|03
 La Haye-du-Puits|195.4|155.4|1800|02
 Bagnols-en-Forêt|623.9|589.8|1800|04
 Pommerit-le-Vicomte|114.9|208.4|1800|02
-Truyes|319.9|313|1800|02
 Riscle|271|581.2|1800|05
 Abondant|350.5|195.3|1800|02
 Chalamont|544.4|409.6|1800|04
 Plouguenast|135|234.9|1800|02
 Saint-Germain-du-Bois|548.4|352.6|1800|03
-Ennery|598.9|160.4|1800|03
 Plogastel-Saint-Germain|53.5|258.1|1800|02
 Bellême|305.2|227.8|1800|02
 Guiscard|434.3|126|1800|03
@@ -2081,20 +2966,14 @@ Bavent|265.9|160.1|1800|02
 Solre-le-Château|488.2|84.2|1800|03
 Rai|305.8|198.1|1800|02
 Riez|592.4|569.6|1800|04
-Landser|659.9|281.3|1800|03
 La Chapelle-Saint-Laurent|250.8|353.2|1800|05
-Saint-Amant-Tallende|437.2|434.1|1800|04
 Frangy|584.1|407.9|1800|04
 Saint-Laurent-en-Grandvaux|585|365.5|1800|03
 Ger|272.9|610.2|1800|05
 La Garde-Freinet|612|605.6|1800|04
-Connaux|514.5|549.9|1800|04
-Volmerange-les-Mines|591.8|143.1|1800|03
 Saint-Denis-la-Chevasse|204.9|347.3|1800|02
 Voulx|429.9|234.9|1800|01
 Tracy-le-Mont|432.1|140.8|1800|03
-Saint-Thurial|175.1|254.6|1800|02
-Villeneuve-le-Comte|422.7|193.1|1800|01
 Saint-Denis-de-Gastines|231|230.2|1800|02
 Chevrières|415.1|150.8|1800|03
 Brezolles|331.5|202.9|1800|02
@@ -2103,11 +2982,23 @@ Luzech|342.5|521.8|1800|05
 Montierchaume|367.7|344.2|1800|02
 Charron|218.1|387.2|1800|05
 Autrans|563.8|470.6|1800|04
-Verrières|491.3|238.7|1800|03
 L'Île-Bouchard|297.3|324.9|1800|02
 Vallon-en-Sully|411.2|369|1800|04
 Pouilly-sur-Loire|429.2|312.1|1800|03
 Orgelet|567.3|370.2|1800|03
+Cernay-la-Ville|378.3|204.2|1800|01
+Sainte-Reine-de-Bretagne|161.5|300.1|1800|02
+Izernore|564.3|393.4|1800|04
+Héry|464.3|264.5|1800|03
+Truyes|319.9|313|1800|02
+Ennery|598.9|160.4|1800|03
+Landser|659.9|281.3|1800|03
+Saint-Amant-Tallende|437.2|434.1|1800|04
+Connaux|514.5|549.9|1800|04
+Volmerange-les-Mines|591.8|143.1|1800|03
+Saint-Thurial|175.1|254.6|1800|02
+Villeneuve-le-Comte|422.7|193.1|1800|01
+Verrières|491.3|238.7|1800|03
 Noirétable|471.2|423.1|1700|04
 Conlie|274.7|247.3|1700|02
 Estissac|473.5|235.9|1700|03
@@ -2116,15 +3007,14 @@ Cirey-sur-Vezouze|636.8|211.5|1700|03
 Potigny|263|180.8|1700|02
 Crépy|458.5|130.5|1700|03
 Bréval|355.3|182.7|1700|01
+Perrecy-les-Forges|494.7|363.1|1700|03
 Frontenex|603.8|436.7|1700|04
 Visan|533|533.7|1700|04
 Conty|387.5|119.2|1700|03
 Sauveterre-de-Guyenne|271.1|506.1|1700|05
-Septème|535.9|442.7|1700|04
 Châtel-sur-Moselle|608.1|232.4|1700|03
 Pont-l'Abbé-d'Arnoult|230.1|422.2|1700|05
 Aydat|430.2|434.7|1700|04
-Prahecq|257.6|389.9|1700|05
 Montcornet|484.5|122.9|1700|03
 Oradour-sur-Vayres|320.7|429.4|1700|05
 Luçay-le-Mâle|350.6|323.9|1700|02
@@ -2133,14 +3023,13 @@ Châtillon-en-Vendelais|214.3|239.4|1700|02
 Lièpvre|654.3|235.7|1700|03
 Chaillé-les-Marais|222.4|379.6|1700|02
 Saint-Germain-Lembron|444.1|449.8|1700|04
-Reiningue|651.7|276.1|1700|03
 Montreuil-sur-Ille|188.8|232.9|1700|02
 Coray|76.4|252.1|1700|02
 Le Faou|58.3|233.9|1700|02
 Bellegarde|402.1|258.2|1700|02
 Montmarault|429.2|385.6|1700|04
 Carcans|221.3|477.8|1700|05
-Saint-Geniès-des-Mourgues|485.5|578.3|1700|04
+Mougon|260.7|387.2|1700|05
 Réguiny|132.8|258.6|1700|02
 Mondoubleau|322.3|258.4|1700|02
 Frasne|595.9|344.8|1700|03
@@ -2155,12 +3044,12 @@ Châteauvillain|531.3|254|1700|03
 Donzy|438.1|305.5|1700|03
 Villé|655.3|230.1|1700|03
 Roujan|447.8|592.1|1700|04
-Maubec|542.8|567.8|1700|04
 Sermaises|390.3|233.8|1700|02
 Crouy-sur-Ourcq|435.5|171.3|1700|01
 Saint-Fargeau|435.3|284.6|1700|03
 Osséja|378.7|669.7|1700|04
 Châteauneuf-la-Forêt|359.1|430.8|1700|05
+Trept|552.2|432.7|1700|04
 Void-Vacon|567.7|203.4|1700|03
 Plaimpied-Givaudins|403.2|334|1700|02
 Lavit|323.4|559.6|1700|05
@@ -2171,15 +3060,20 @@ Bois-d'Amont|594.8|369.3|1700|03
 Vérines|225.3|394.8|1700|05
 Corcieux|633.4|243.5|1700|03
 Boulogne-sur-Gesse|309.3|607.6|1700|05
-Puyloubier|570.8|590.7|1700|04
 Étretat|286.3|122|1700|02
-Violès|533.3|544.8|1700|04
 Mansle|284.9|418.7|1700|05
 Meursault|523.6|335.5|1700|03
 Toulon-sur-Arroux|490.8|357.1|1700|03
 Thiberville|299.3|167.5|1700|02
 Porspoder|27.8|217.1|1700|02
 Collobrières|603.7|611.3|1700|04
+Septème|535.9|442.7|1700|04
+Prahecq|257.6|389.9|1700|05
+Reiningue|651.7|276.1|1700|03
+Saint-Geniès-des-Mourgues|485.5|578.3|1700|04
+Maubec|542.8|567.8|1700|04
+Puyloubier|570.8|590.7|1700|04
+Violès|533.3|544.8|1700|04
 Plogoff|33|254|1600|02
 La Motte-Saint-Martin|572.9|487.2|1600|04
 Fougerolles-du-Plessis|225|219.8|1600|02
@@ -2194,12 +3088,10 @@ Le Fousseret|331|608.1|1600|05
 Sauzé-Vaussais|281.2|399.4|1600|05
 Rohan|132.4|251.5|1600|02
 Esternay|460.8|199.5|1600|03
-Poey-de-Lescar|251.2|603.2|1600|05
 Mirebeau-sur-Bèze|552.3|303.4|1600|03
 Feuquières|371.7|126.8|1600|03
 Lignières|388.6|352.7|1600|02
 Saint-Cyprien|329.8|493.2|1600|05
-Sainte-Féréole|357.9|466.7|1600|05
 Besse-et-Saint-Anastaise|428.1|445.4|1600|04
 Saint-Julien|582.8|578.8|1600|04
 Vars|282|427.2|1600|05
@@ -2209,6 +3101,7 @@ La Chartre-sur-le-Loir|305.4|277.8|1600|02
 Chaussin|556.8|336.4|1600|03
 Longny-au-Perche|314.7|215.5|1600|02
 Saint-Bonnet-le-Château|487.1|452.3|1600|04
+Barbizon|411|222.3|1600|01
 Cazaubon|271.9|561.2|1600|05
 Châteauneuf-sur-Cher|396.1|344.7|1600|02
 Pénestin|146.9|297|1600|02
@@ -2216,9 +3109,7 @@ Neuvy-Saint-Sépulchre|369.5|364.4|1600|02
 Ychoux|225.8|532.7|1600|05
 Clermont-en-Argonne|539.2|169.9|1600|03
 Aulnay|257.6|407.8|1600|05
-Vézénobres|490.7|552.7|1600|04
 Saint-Florent|759.4|650.8|1600|04
-Brette-les-Pins|293.1|263.7|1600|02
 Badonviller|634|217.7|1600|03
 Saint-Jouin-Bruneval|284.1|127.1|1600|02
 Vasles|274.3|366.1|1600|05
@@ -2226,22 +3117,20 @@ Martel|359.2|488.2|1600|05
 Nérondes|422.2|334|1600|02
 Milly-sur-Thérain|379.4|138.4|1600|03
 Château-la-Vallière|292.5|291.9|1600|02
-Sainte-Foy-de-Peyrolières|335.2|593|1600|05
 Vergt|312.9|481.6|1600|05
 Lachapelle-aux-Pots|374.5|142.6|1600|03
 Luché-Pringé|279.5|279.9|1600|02
 Volonne|588.3|548.5|1600|04
 Castellane|614.3|567.5|1600|04
 Saint-Germain-Laval|484.4|421.9|1600|04
-Châbons|557.7|450.9|1600|04
 Fayl-Billot|566.8|273.8|1600|03
 Saint-Bonnet-en-Champsaur|591.9|506.8|1600|04
 Peujard|252.7|480.9|1600|05
-Camphin-en-Pévèle|445.2|49.8|1600|03
 Nanteuil|266.5|378.4|1600|05
 Pontlevoy|340.8|304|1600|02
 Saint-Valérien|436.6|243|1600|03
 Lablachère|494.7|522.8|1600|04
+Roches-Prémarie-Andillé|294.8|373|1600|05
 Villersexel|610.1|291.6|1600|03
 Le Bousquet-d'Orb|440.2|578.7|1600|04
 Romenay|539.2|371.6|1600|03
@@ -2251,7 +3140,6 @@ Cérilly|422.3|362.9|1600|04
 Briouze|256.5|202.2|1600|02
 Bains-les-Bains|601.4|256.8|1600|03
 Saint-Vivien-de-Médoc|221.7|451.8|1600|05
-Messery|602.7|383.1|1600|04
 Champs-sur-Yonne|462.8|277.5|1600|03
 Le Tholy|626.3|250.5|1600|03
 Lauzerte|334.8|538|1600|05
@@ -2268,12 +3156,12 @@ Gouaix|446.9|219|1600|01
 Rioz|591|301.3|1600|03
 Beaulon|466.6|364.1|1600|04
 Crécy-sur-Serre|464.1|122.8|1600|03
-Toulaud|526.1|491.1|1600|04
 Moulins-Engilbert|473.8|334.7|1600|03
 Pomarez|232.4|583.2|1600|05
 Agonac|314.6|462|1600|05
 Plélan-le-Petit|160.2|223|1600|02
 Léon|207.8|565.3|1600|05
+Tuffé|302.3|248.1|1600|02
 Charbuy|455.8|270.6|1600|03
 Montguyon|265.9|467.6|1600|05
 Bretteville-sur-Laize|258.6|174.8|1600|02
@@ -2285,27 +3173,37 @@ Ressons-sur-Matz|418.3|135.5|1600|03
 Plounéventer|56.5|216.7|1600|02
 Campénéac|156.3|260.1|1600|02
 Roquebillière|655.6|555.6|1600|04
+Burnhaupt-le-Haut|647.1|277.7|1600|03
 Évran|172.6|227.1|1600|02
+Thorigné-sur-Dué|303.5|253.8|1600|02
 Plaisance|278|584.9|1600|05
 Monségur|279.8|509.2|1600|05
 Gabarret|276.2|557.5|1600|05
-Capinghem|429.6|45.7|1600|03
+Remouillé|204|329.6|1600|02
 Graçay|371.7|322.9|1600|02
-Novalaise|576|439.6|1600|04
 Marigny-le-Châtel|469.9|225.4|1600|03
 La Roche-Posay|317.8|350.1|1600|05
 Caylus|367.7|539.4|1600|05
+Poey-de-Lescar|251.2|603.2|1600|05
+Sainte-Féréole|357.9|466.7|1600|05
+Vézénobres|490.7|552.7|1600|04
+Brette-les-Pins|293.1|263.7|1600|02
+Sainte-Foy-de-Peyrolières|335.2|593|1600|05
+Châbons|557.7|450.9|1600|04
+Camphin-en-Pévèle|445.2|49.8|1600|03
+Messery|602.7|383.1|1600|04
+Toulaud|526.1|491.1|1600|04
+Capinghem|429.6|45.7|1600|03
+Novalaise|576|439.6|1600|04
 Plaudren|135.5|274|1500|02
 Crécy-en-Ponthieu|373.4|77.9|1500|03
-Garat|289.3|437.3|1500|05
 Sauveterre-de-Béarn|226.7|599.7|1500|05
 Laruns|253.4|629|1500|05
+Charavines|562.4|451.9|1500|04
 Laissac|422.4|528.9|1500|05
 Montescourt-Lizerolles|445|119.4|1500|03
 Champdeniers-Saint-Denis|254.8|373|1500|05
 Montaigu-de-Quercy|328.5|531.9|1500|05
-Saint-Martin-de-Boscherville|325.7|143.1|1500|02
-Colombier-Fontaine|623.5|299.2|1500|03
 Pont-Remy|375.3|94.3|1500|03
 Saint-Alban-sur-Limagnole|451.8|499.6|1500|04
 Saint-Gence|334.8|415.2|1500|05
@@ -2314,16 +3212,15 @@ Fréhel|152.5|207.3|1500|02
 Liesse-Notre-Dame|473.2|129.2|1500|03
 Aillant-sur-Tholon|449.8|266.6|1500|03
 Fontenay-sur-Loing|419.9|248.8|1500|02
+Ambérieux-en-Dombes|530.5|409.5|1500|04
 Tocane-Saint-Apre|301.3|464.9|1500|05
 Genillé|332.8|319.8|1500|02
 Castillonnès|306.4|509.1|1500|05
 Capendu|408.5|614.9|1500|04
 Jouy-le-Châtel|438.4|204.7|1500|01
 Gavray|205.4|185.4|1500|02
-Palinges|495|367.7|1500|03
 Vorey|478.9|469.9|1500|04
 Les Deux Alpes|594.1|482.7|1500|04
-La Haye-Malherbe|331.1|160.5|1500|02
 Clairvaux-les-Lacs|574.5|366.1|1500|03
 Mézin|289|552.4|1500|05
 Masseube|305.7|597.5|1500|05
@@ -2340,7 +3237,6 @@ Maël-Carhaix|97.5|234.8|1500|02
 Moutiers-les-Mauxfaits|201.4|372.3|1500|02
 Rouffignac-Saint-Cernin-de-Reilhac|325.9|479.9|1500|05
 Magescq|212.3|572.4|1500|05
-Vœuil-et-Giget|283.4|440.5|1500|05
 Barjac|501.7|534.1|1500|04
 Ingrandes|227.6|302.8|1500|02
 Magny-Cours|439.4|342.7|1500|03
@@ -2353,11 +3249,11 @@ Les Montils|343.1|295.9|1500|02
 Fontevraud-l'Abbaye|278.1|319.9|1500|02
 Saint-Félix-Lauragais|373.8|596.1|1500|05
 Belvès|328|500|1500|05
-Velaine-en-Haye|589|202.1|1500|03
 Mugron|236.5|574.5|1500|05
 Vernet-les-Bains|399.7|660.1|1500|04
 Compreignac|341.9|410|1500|05
 Saint-Aulaye|282.6|468.6|1500|05
+Baulon|175.1|258|1500|02
 Saint-Symphorien|250.1|525.4|1500|05
 Creully|247.5|155.8|1500|02
 Munchhouse|663.1|267|1500|03
@@ -2365,6 +3261,7 @@ Hornoy-le-Bourg|374.4|110.4|1500|03
 Devecey|588.6|309.2|1500|03
 Brioux-sur-Boutonne|264|398.7|1500|05
 Reugny|321.6|296.9|1500|02
+Ercuis|395.4|159.7|1500|03
 Saint-Sever-Calvados|221.1|191|1500|02
 Nolay|516.6|337.5|1500|03
 Randan|450|408.1|1500|04
@@ -2384,22 +3281,30 @@ Tessy-sur-Vire|220.4|180.5|1500|02
 Lusigny-sur-Barse|497.6|237|1500|03
 Chéroy|431.6|241.2|1500|03
 Montpezat-de-Quercy|352.4|539.2|1500|05
+Soussans|239.2|479.4|1500|05
 Chiché|256.9|349.3|1500|05
 Villers-Bocage|396.1|98.5|1500|03
 Le Mayet-de-Montagne|466.3|404.1|1500|04
 Huismes|288.7|316|1500|02
 Usson-du-Poitou|303|388.5|1500|05
 Javron-les-Chapelles|258.1|224.3|1500|02
-Bardos|213|594.3|1500|05
 Mirambeau|245.9|456|1500|05
 Guilliers|150.5|253.5|1500|02
 Vigneulles-lès-Hattonchâtel|572.2|179.9|1500|03
 Ruffiac|156.9|270.9|1500|02
 Latillé|279.5|362.8|1500|05
-Ahuillé|230.3|255.3|1500|02
 Plouasne|171.2|233.3|1500|02
 Guerlesquin|89|216.5|1500|02
 Meilhan-sur-Garonne|277.3|518.6|1500|05
+Garat|289.3|437.3|1500|05
+Saint-Martin-de-Boscherville|325.7|143.1|1500|02
+Colombier-Fontaine|623.5|299.2|1500|03
+Palinges|495|367.7|1500|03
+La Haye-Malherbe|331.1|160.5|1500|02
+Vœuil-et-Giget|283.4|440.5|1500|05
+Velaine-en-Haye|589|202.1|1500|03
+Bardos|213|594.3|1500|05
+Ahuillé|230.3|255.3|1500|02
 La Baconnière|229.1|242.6|1400|02
 Dieue-sur-Meuse|557.6|172.7|1400|03
 Plestan|148.3|223.8|1400|02
@@ -2409,7 +3314,6 @@ Auvers-le-Hamon|257.3|264.5|1400|02
 Excideuil|330.2|458.7|1400|05
 Ars-en-Ré|196.8|393.8|1400
 Grignan|530.8|526|1400|04
-Sainte-Foy|188.5|368.3|1400|02
 Gerbéviller|614.2|218.1|1400|03
 Chazelles|294.7|435.7|1400|05
 Bayon|604|219.8|1400|03
@@ -2422,12 +3326,9 @@ Auzances|405.6|407.2|1400|05
 Rumegies|449.9|58.6|1400|03
 Corme-Royal|233.3|428.4|1400|05
 Darney|590.2|250.1|1400|03
-Bulgnéville|579|240.8|1400|03
 Pierrefontaine-les-Varans|615.7|317.3|1400|03
-Casson|194.6|304.3|1400|02
 Dammarie|353.3|230.1|1400|02
 Brassac|405.5|583.2|1400|05
-Coursac|308.8|474.1|1400|05
 Chevillon|542.4|215.6|1400|03
 Pouilly-en-Auxois|512.5|313.8|1400|03
 Renwez|515|111.4|1400|03
@@ -2439,7 +3340,6 @@ Barenton|232.3|209.9|1400|02
 Saint-Ours|426|420.6|1400|04
 Coussac-Bonneval|344.4|445.8|1400|05
 Le Teilleul|230.2|214.9|1400|02
-Saint-Donan|125.6|220.2|1400|02
 Couches|513.1|344|1400|03
 Cunlhat|460.7|436.8|1400|04
 Arc-et-Senans|575.7|331.5|1400|03
@@ -2458,7 +3358,6 @@ Langon|179.5|278.6|1400|02
 Beaucamps-le-Vieux|368.3|110.7|1400|03
 Saint-Aubin-des-Châteaux|198.3|278.6|1400|02
 Gouzon|392|395|1400|05
-Tanneron|633.1|586|1400|04
 Reillanne|569.9|565.2|1400|04
 Saint-Jean-de-Sauves|280.4|346|1400|05
 Sainte-Colombe-en-Bruilhois|302.4|543.6|1400|05
@@ -2470,23 +3369,21 @@ Jouy-le-Potier|369.8|276.6|1400|02
 Les Riceys|502.8|257.3|1400|03
 Ploërdut|104.7|250.1|1400|02
 Availles-Limouzine|309.7|400.3|1400|05
+Arzano|96.7|264.5|1400|02
 Biesles|550.9|250.2|1400|03
 Saint-Amand-en-Puisaye|435.4|293.3|1400|03
 Pontfaverger-Moronvilliers|500.1|154.8|1400|03
 Gondrecourt-le-Château|562.2|216.7|1400|03
 Montcuq|338.5|531.9|1400|05
-Montbazens|391.5|521.8|1400|05
 Piégut-Pluviers|311.5|437.5|1400|05
 Soisy-sur-École|405.2|219.7|1400|01
 Nueil-sur-Layon|256.6|324.8|1400|02
 Saint-Léger-en-Yvelines|367.5|200.4|1400|01
 Pontailler-sur-Saône|557.2|310.6|1400|03
-Saint-Christo-en-Jarez|509|443.3|1400|04
 Sabres|237.1|545.7|1400|05
 La Coquille|326.4|443.5|1400|05
 Cornil|363.6|468.1|1400|05
-Saint-Éloy-de-Gy|397.4|322|1400|02
-La Roche-Vineuse|521.1|383.5|1400|03
+Branoux-les-Taillades|483.1|540.5|1400|04
 Saint-Pé-de-Bigorre|267.3|620.8|1400|05
 Rabastens-de-Bigorre|283.4|600.5|1400|05
 Saint-Prouant|225.9|352.3|1400|02
@@ -2504,8 +3401,6 @@ Manzat|428.6|412.3|1400|04
 Beauvoir-sur-Niort|251|395.7|1400|05
 Rosières|483|473.8|1400|04
 Bollezeele|397.7|27.5|1400|03
-Sacy-le-Grand|407.9|150.2|1400|03
-Duisans|415.3|73.5|1400|03
 Le Pertre|221.7|254.2|1400|02
 Lanta|361.6|588.1|1400|05
 Villers-la-Montagne|578.5|140.8|1400|03
@@ -2513,7 +3408,6 @@ Vézelise|592.2|218.8|1400|03
 Chantôme|356.5|378.5|1400|05
 Martigné-sur-Mayenne|240.9|241.3|1400|02
 Oucques|342.9|270.6|1400|02
-Saint-Laurent-du-Pape|523.5|496.6|1400|04
 Bretoncelles|321.8|223.2|1400|02
 Saint-Sauvant|278.5|382.3|1400|05
 Gruffy|590.5|425.2|1400|04
@@ -2537,6 +3431,19 @@ Hénanbihen|152|213|1400|02
 Saint-Mamet-la-Salvetat|395.6|494|1400|04
 Méounes-lès-Montrieux|586|608.2|1400|04
 Mercy-le-Bas|574.9|147.4|1400|03
+Sainte-Foy|188.5|368.3|1400|02
+Bulgnéville|579|240.8|1400|03
+Casson|194.6|304.3|1400|02
+Coursac|308.8|474.1|1400|05
+Saint-Donan|125.6|220.2|1400|02
+Tanneron|633.1|586|1400|04
+Montbazens|391.5|521.8|1400|05
+Saint-Christo-en-Jarez|509|443.3|1400|04
+Saint-Éloy-de-Gy|397.4|322|1400|02
+La Roche-Vineuse|521.1|383.5|1400|03
+Sacy-le-Grand|407.9|150.2|1400|03
+Duisans|415.3|73.5|1400|03
+Saint-Laurent-du-Pape|523.5|496.6|1400|04
 Spycker|396.3|19.1|1400|03
 Saint-Souplet|459.3|93.8|1300|03
 Caumont-l'Éventé|233.7|171.2|1300|02
@@ -2546,11 +3453,10 @@ Theillay|381.7|309.8|1300|02
 Trun|277.3|190.8|1300|02
 Lunay|323.2|271.7|1300|02
 Cousance|556|369.3|1300|03
+Grosbreuil|191.6|368.7|1300|02
 Jumilhac-le-Grand|330.9|447.1|1300|05
-Saint-Jean-les-Deux-Jumeaux|432.6|182.2|1300|01
+Biol|555.6|447.3|1300|04
 Écueillé|345.6|327.4|1300|02
-Bouxières-aux-Chênes|601.2|196.4|1300|03
-Charbonnières-les-Varennes|431.6|416.3|1300|04
 Ligny-le-Châtel|471|264.6|1300|03
 Monclar-de-Quercy|358|558.9|1300|05
 Quistinic|112.6|264.3|1300|02
@@ -2569,6 +3475,7 @@ Mouilleron-en-Pareds|231.4|358.5|1300|02
 Bréhand|141.8|225.5|1300|02
 Chépy|361.2|93.2|1300|03
 Villefranche-d'Allier|424.2|379.6|1300|04
+Vigy|603.2|162.2|1300|03
 Lassigny|423.4|131.5|1300|03
 Laguiole|423.6|506.7|1300|05
 La Bégude-de-Mazenc|532.2|517.1|1300|04
@@ -2582,7 +3489,7 @@ Tilly-sur-Seulles|243|164.4|1300|02
 Saint-Étienne-de-Tinée|635.7|537.9|1300|04
 Saint-Etienne-de-Cuines|602.3|457.8|1300|04
 Gilley|612.7|330.2|1300|03
-La Daguenière|253.2|301.7|1300|02
+Mercurey|520.9|346|1300|03
 Châtel|631.3|389.5|1300|04
 Mussy-sur-Seine|509.5|258.6|1300|03
 Thorigny-sur-Oreuse|452.5|234|1300|03
@@ -2595,19 +3502,17 @@ Messigny-et-Vantoux|536.5|302.7|1300|03
 Saint-Amand-sur-Sèvre|234.2|343.8|1300|05
 Bucquoy|416.5|87|1300|03
 Saint-Paul-de-Varax|542.3|402.1|1300|04
-Saint-Maurice-en-Gourgois|493.1|454|1300|04
 Valence-d'Albigeois|400.6|555.1|1300|05
 Moyaux|294.1|162.9|1300|02
 Dignac|290.1|442.5|1300|05
 Dhuizon|361.8|288.8|1300|02
 Bonnat|374.6|384.8|1300|05
-Cormeray|348.7|296.2|1300|02
 Ville-sous-la-Ferté|524.7|247.5|1300|03
-Dollon|306.1|253.8|1300|02
 Serres|572.8|525.5|1300|04
 Léré|424.8|297.9|1300|02
 Dourgne|386.8|593.5|1300|05
 Signy-le-Petit|498.2|106.2|1300|03
+Dannes|359.5|50.5|1300|03
 La Bazoche-Gouet|326.6|246|1300|02
 Tréon|344.6|203.9|1300|02
 Simandre|535|362.4|1300|03
@@ -2618,15 +3523,12 @@ Chevanceaux|263.5|461.1|1300|05
 Gouzeaucourt|438|93.8|1300|03
 Château-Porcien|496.4|136.4|1300|03
 Foussais-Payré|240.1|369.3|1300|02
-Rogerville|289.4|138.3|1300|02
 Couiza|392.9|632.2|1300|04
 Montcaret|278.9|494|1300|05
 Ceaucé|243.1|218.3|1300|02
 Baignes-Sainte-Radegonde|263.3|455.2|1300|05
 Thenon|331.3|473.5|1300|05
-Chamagnieu|544.4|433.1|1300|04
 Saint-Julien|543|303.2|1300|03
-Malemort-du-Comtat|543.9|555|1300|04
 Sant Llorenç de Cerdans|411.5|671.7|1300|04
 Luant|356.6|354.1|1300|02
 Bourlon|437.5|84|1300|03
@@ -2638,18 +3540,15 @@ Bellevaux|615.3|390|1300|04
 Beauquesne|400|91.4|1300|03
 Choisy-en-Brie|442.9|197.5|1300|01
 Flize|523.7|122.6|1300|03
-Charny|419.2|180.7|1300|01
 Savigny-en-Véron|283.1|318.5|1300|02
 La Salvetat-sur-Agout|416.1|585.3|1300|04
 Vayrac|364.2|487|1300|05
 Songeons|372|134.6|1300|03
 Rémalard|315.7|223.4|1300|02
 Pelousey|583.6|312.8|1300|03
-Chanteau|378.1|259.5|1300|02
 Authon-du-Perche|322|241.6|1300|02
 La Chapelle-Janson|218.3|229.8|1300|02
 Buchy|346.2|131.7|1300|02
-Fleurie|519.9|395|1300|04
 Cadalen|378.6|567.3|1300|05
 Sainte-Gauburge-Sainte-Colombe|298|200.7|1300|02
 Usson-en-Forez|480.6|454.7|1300|04
@@ -2672,7 +3571,19 @@ Tillières-sur-Avre|330.4|197.7|1300|02
 Garlin|261.5|588.1|1300|05
 Nouvion|368.3|82.1|1300|03
 Chalabre|379.9|629.3|1300|04
-Montlivault|350.7|284.8|1200|02
+Saint-Jean-les-Deux-Jumeaux|432.6|182.2|1300|01
+Bouxières-aux-Chênes|601.2|196.4|1300|03
+Charbonnières-les-Varennes|431.6|416.3|1300|04
+La Daguenière|253.2|301.7|1300|02
+Saint-Maurice-en-Gourgois|493.1|454|1300|04
+Cormeray|348.7|296.2|1300|02
+Dollon|306.1|253.8|1300|02
+Rogerville|289.4|138.3|1300|02
+Chamagnieu|544.4|433.1|1300|04
+Malemort-du-Comtat|543.9|555|1300|04
+Charny|419.2|180.7|1300|01
+Chanteau|378.1|259.5|1300|02
+Fleurie|519.9|395|1300|04
 Hermonville|478.9|151.6|1200|03
 Jougne|607.8|351.9|1200|03
 Le Thou|227.9|403.1|1200|05
@@ -2685,6 +3596,7 @@ Saint-Sauveur-des-Landes|207.3|230.2|1200|02
 Thénac|241.6|434.2|1200|05
 Saint-Sylvain|264.3|173.9|1200|02
 Selles-Saint-Denis|375.6|304.2|1200|02
+Chaillevette|220.6|429.5|1200|05
 Chenoise|441.7|208.8|1200|01
 Waldighofen|656|291.7|1200|03
 Francheville|319.8|195.3|1200|02
@@ -2697,7 +3609,6 @@ La Loubière|414.3|529.6|1200|05
 Rougemont|606.1|296.9|1200|03
 Ban-de-Laveline|643|237.8|1200|03
 Beynat|365.2|474.4|1200|05
-Guewenheim|644.4|276|1200|03
 Plounéour-Ménez|73.2|222.6|1200|02
 Tournehem-sur-la-Hem|382.2|33.1|1200|03
 Régusse|594.5|581.3|1200|04
@@ -2709,7 +3620,6 @@ Beaumont-du-Périgord|315.5|500.5|1200|05
 Dornes|450|355.4|1200|03
 Cajarc|371.4|521.2|1200|05
 Castets-en-Dorthe|267.6|515.7|1200|05
-Arcey|622|293.8|1200|03
 Tonnay-Boutonne|238.8|411.8|1200|05
 Tournon-Saint-Martin|325.3|354.1|1200|02
 Saint-Riquier|376.9|87.6|1200|03
@@ -2722,8 +3632,9 @@ Lorquin|639.6|204.4|1200|03
 Fabrezan|415.9|618.5|1200|04
 Attigny|513.7|140.3|1200|03
 Ladon|407.5|256.7|1200|02
+Bracieux|355.7|291.8|1200|02
 Montaigut|454.9|438.1|1200|04
-Neufmanil|525|113.6|1200|03
+Mont-Bernanchon|409.9|50.8|1200|03
 Champagnac|400.4|457.3|1200|04
 Montreuil-aux-Lions|441.8|176.7|1200|03
 Chevillon-sur-Huillard|412.2|259.8|1200|02
@@ -2731,16 +3642,13 @@ Le Houga|266.2|572.7|1200|05
 Ervy-le-Châtel|478.9|253.7|1200|03
 Buxières-les-Mines|429.5|374.2|1200|04
 La Pacaudière|476.5|396|1200|04
-Saint-Saturnin|277.9|434.7|1200|05
 Coincy|453.5|165.7|1200|03
-Férolles|385.4|269.7|1200|02
 Manthelan|316.8|323.4|1200|02
 Cerelles|311.1|295.4|1200|02
 Valence-sur-Baïse|295.4|565|1200|05
 Duras|285|507.3|1200|05
 Londinières|348.5|111.9|1200|02
 Meyssac|362.7|479.5|1200|05
-Alba-la-Romaine|514.7|516.2|1200|04
 Saint-Viâtre|376.1|293.7|1200|02
 Tournay|288.3|615|1200|05
 Dampierre-sur-Salon|570.9|291.1|1200|03
@@ -2752,7 +3660,6 @@ Broglie|303.1|177.7|1200|02
 Neuvy-le-Roi|306.5|287.5|1200|02
 Chantenay-Saint-Imbert|441.1|354.1|1200|03
 Montmoreau-Saint-Cybard|282.5|454.1|1200|05
-Sagy|377.1|174.4|1200|01
 Pissos|235.1|534.1|1200|05
 La Peyratte|267.9|358.6|1200|05
 Arette|238.3|621.4|1200|05
@@ -2772,6 +3679,7 @@ Saint-Martin-Belle-Roche|528.1|380.6|1200|03
 Châtres-sur-Cher|374.7|313.6|1200|02
 Sonzay|299.6|293.5|1200|02
 Chaillac|343.1|376.8|1200|02
+Saint-Maxire|250.7|379.4|1200|05
 Saint-Denis-d'Oléron|203.9|406.8|1200|05
 Lamarche|576.2|251.5|1200|03
 Cartignies|475.5|90.8|1200|03
@@ -2785,7 +3693,6 @@ Chalo-Saint-Mars|383|223.8|1200|01
 Walbourg|680.6|187.4|1200|03
 Vitteaux|511.8|303.4|1200|03
 Vacquiers|352.6|572.6|1200|05
-Rivière|415.6|79.4|1200|03
 Hermies|433.8|89.3|1200|03
 Bizanet|424.9|616.4|1200|04
 Fort-Mahon-Plage|356.7|70.8|1200|03
@@ -2800,14 +3707,25 @@ Aspet|317.2|627.1|1200|05
 Salviac|341.4|506.9|1200|05
 Neung-sur-Beuvron|369.5|292.9|1200|02
 Saint-Germain-les-Belles|353.4|438.1|1200|05
+Montlivault|350.7|284.8|1200|02
+Guewenheim|644.4|276|1200|03
+Arcey|622|293.8|1200|03
+Neufmanil|525|113.6|1200|03
+Saint-Saturnin|277.9|434.7|1200|05
+Férolles|385.4|269.7|1200|02
+Alba-la-Romaine|514.7|516.2|1200|04
+Sagy|377.1|174.4|1200|01
+Rivière|415.6|79.4|1200|03
 Messeix|407.8|438|1200|04
 Sari-Solenzara|763.1|710.2|1200|04
 Curgy|503.6|334.8|1100|03
 Vineuil|360.6|341.4|1100|02
+Challes|297.1|262.2|1100|02
 Grignols|273.3|528.4|1100|05
 Le Châtelet|394.3|361|1100|02
 Dossenheim-sur-Zinsel|660.5|193.7|1100|03
 Baugy|417.5|327.6|1100|02
+Tauxigny|319|317.5|1100|02
 Bouilly|483.6|241.5|1100|03
 Saint-Pardoux-la-Rivière|314.4|447.1|1100|05
 Droué|331.5|253.7|1100|02
@@ -2843,7 +3761,6 @@ Broût-Vernet|445.8|395.3|1100|04
 Saint-Paul-des-Landes|395.9|487.7|1100|04
 Mouleydier|306.5|494.2|1100|05
 Gaillac-Toulza|352.1|610|1100|05
-Salagnon|554.5|434.1|1100|04
 Allanche|428.2|466.7|1100|04
 Preuilly-sur-Claise|323.9|344.9|1100|02
 Sisco|766.1|642.4|1100|04
@@ -2851,15 +3768,12 @@ Sergines|445.2|230.2|1100|03
 Tonquédec|98.9|204.5|1100|02
 Vaiges|250.9|253.7|1100|02
 Saint-Privat|384.7|473.4|1100|05
-Portel-des-Corbières|427.3|624.6|1100|04
-Villandry|302.1|307.8|1100|02
 Avèze|462.8|558.5|1100|04
 Pesmes|565.1|312.4|1100|03
 Nomeny|599.4|187.1|1100|03
 Sauxillanges|450.9|442.9|1100|04
 Ladignac-le-Long|333.5|440.5|1100|05
 Tourville-sur-Arques|332.9|109.7|1100|02
-Auvers-Saint-Georges|391.1|218.4|1100|01
 Saint-Martin-de-Hinx|209.5|586.6|1100|05
 La Meilleraye-de-Bretagne|202.7|290.9|1100|02
 Molières|346.5|542.5|1100|05
@@ -2869,7 +3783,6 @@ Chaource|490.7|252.3|1100|03
 La Salvetat-Peyralès|390.1|540.6|1100|05
 Solignac-sur-Loire|477.7|485.9|1100|04
 Chaumont-sur-Tharonne|374.7|287|1100|02
-Cuffy|434.3|336.7|1100|02
 Clerval|613.6|303.9|1100|03
 Aumont-Aubrac|446.4|503.9|1100|04
 Plouray|99.4|245.5|1100|02
@@ -2880,12 +3793,12 @@ Saint-Martin-des-Besaces|231.7|177.5|1100|02
 Saint-Claud|299.8|417.2|1100|05
 Préchac|257.2|527.5|1100|05
 Bouillé-Loretz|261.5|327.8|1100|05
-Bailleau-l'Évêque|348.2|218.6|1100|02
 Verzenay|491.2|165.8|1100|03
 Bray-en-Val|398.7|270.2|1100|02
 Rozoy-sur-Serre|490.3|121.7|1100|03
 Épieds-en-Beauce|359.7|260.7|1100|02
 Payzac|338.9|454|1100|05
+Villes-sur-Auzon|547.8|552.4|1100|04
 Savigné-sur-Lathan|292.3|299.8|1100|02
 Leymen|664.8|295.8|1100|03
 La Fouillade|381.8|539.7|1100|05
@@ -2893,7 +3806,6 @@ Boynes|398.3|247.7|1100|02
 Ansauvillers|399.7|133.3|1100|03
 Villefranche-d'Albigeois|396.8|564|1100|05
 Touquin|432.2|199.3|1100|01
-Widensolen|664.6|251.9|1100|03
 Vermand|439.4|108.4|1100|03
 Samadet|250.3|582.5|1100|05
 Aydoilles|617.4|240.5|1100|03
@@ -2907,6 +3819,7 @@ Trangé|281.3|254.8|1100|02
 Mortrée|279.7|206.9|1100|02
 Laroquebrou|389.6|485.9|1100|04
 Laiz|529.9|390.6|1100|04
+Lédignan|489.2|557.3|1100|04
 Grandris|508.3|406.6|1100|04
 Soumoulou|265.7|609.2|1100|05
 Ballots|221.1|265|1100|02
@@ -2920,11 +3833,11 @@ Vielle-Saint-Girons|208|560.1|1100|05
 Muron|232.5|406.7|1100|05
 Saint-Genis-de-Saintonge|246|448|1100|05
 Sancey-le-Grand|617.9|311.3|1100|03
-Criquebeuf-sur-Seine|332.8|154.1|1100|02
 Meyrueis|453.9|543.6|1100|04
 Sauviat-sur-Vige|359.2|416.4|1100|05
 Cahuzac-sur-Vère|374.9|557.7|1100|05
 Saint-Amand-Longpré|328.5|281.4|1100|02
+Bricy|368.1|257|1100|02
 Hières-sur-Amby|550.9|424.6|1100|04
 Gouarec|110.2|239.2|1100|02
 Chârost|385.7|334.3|1100|02
@@ -2937,7 +3850,10 @@ Cauterets|269.7|636|1100|05
 Pietrosella|735.6|710.2|1100|04
 Coulombiers|285.3|372.8|1100|05
 Le Grand-Pressigny|317.4|339.9|1100|02
+Saint-Saturnin|436.4|434.8|1100|04
 Tercé|304.9|370.5|1100|05
+Monterfil|172.7|251.7|1100|02
+Saint-Julien-en-Saint-Alban|519.8|501.6|1100|04
 Villefagnan|279.7|408.4|1100|05
 Solgne|602.9|181.1|1100|03
 Meursac|233.5|435.5|1100|05
@@ -2964,13 +3880,12 @@ Larchamp|223.7|228.6|1100|02
 Saint-Lary-Soulan|292.4|641.2|1100|05
 Requeil|284|273.5|1100|02
 Mirandol-Bourgnounac|388.3|546.2|1100|05
-Saint-Sorlin-en-Bugey|554.7|417.9|1100|04
 Marsanne|529.1|509.8|1100|04
 Jegun|299.5|574|1100|05
 Saint-Christophe-Vallon|401|522.3|1100|05
+Ménerbes|546.3|568.6|1100|04
 Martizay|329.8|348.5|1100|02
 La Boussac|189.2|216.8|1100|02
-Vendegies-sur-Écaillon|458.3|77|1100|03
 Ourville-en-Caux|307|120.2|1100|02
 Mallemoisson|594.1|553.1|1100|04
 Sainte-Suzanne|257.1|249.2|1100|02
@@ -2982,18 +3897,28 @@ Chantelle|439.6|391.5|1100|04
 Kruth|637.8|262.2|1100|03
 Bize-Minervois|424.9|605.5|1100|04
 Cognac-la-Forêt|328.1|421.8|1100|05
-Montségur-sur-Lauzon|528|530.3|1100|04
+Payns|482.4|227|1100|03
 Branne|265.9|496|1100|05
 Wissant|362.1|26|1100|03
 Roulans|599.5|309.7|1100|03
 Faverney|593|274.9|1000|03
 Couterne|254|216.8|1000|02
 Lucenay-lès-Aix|456.7|356.4|1000|03
+Salagnon|554.5|434.1|1100|04
+Portel-des-Corbières|427.3|624.6|1100|04
+Villandry|302.1|307.8|1100|02
+Auvers-Saint-Georges|391.1|218.4|1100|01
+Cuffy|434.3|336.7|1100|02
+Bailleau-l'Évêque|348.2|218.6|1100|02
+Widensolen|664.6|251.9|1100|03
+Criquebeuf-sur-Seine|332.8|154.1|1100|02
+Saint-Sorlin-en-Bugey|554.7|417.9|1100|04
+Vendegies-sur-Écaillon|458.3|77|1100|03
+Montségur-sur-Lauzon|528|530.3|1100|04
 Pionsat|415.6|401.2|1000|04
 Gondrin|287.9|564.8|1000|05
 Neussargues|430.4|474.1|1000|04
 La Cavalerie|439.8|555.8|1000|05
-Lucq-de-Béarn|241.3|607.7|1000|05
 Aubiet|316.4|582|1000|05
 Moncontour|274.7|342.8|1000|05
 Villebret|412.8|389.4|1000|04
@@ -3012,10 +3937,12 @@ Orchamps|569.9|322.6|1000|03
 Paulhaguet|458.3|468.3|1000|04
 Heudreville-sur-Eure|337.4|167.2|1000|02
 Roz-sur-Couesnon|192.8|210.9|1000|02
+Hiersac|275.8|434.1|1000|05
 Neuvéglise|430.7|488.9|1000|04
 Andance|525.2|465.8|1000|04
 Quevauvillers|384|112.5|1000|03
 Radon|280.9|217.6|1000|02
+Mont-Saint-Éloi|415.6|69.8|1000|03
 Cangey|330.7|298.1|1000|02
 Mortagne-sur-Gironde|234.6|448.1|1000|05
 Ajain|379.4|393.9|1000|05
@@ -3024,7 +3951,6 @@ Gelles|419.3|426.6|1000|04
 Cargèse|722.6|689.2|1000|04
 Cassagnes-Bégonhès|407.2|544.3|1000|05
 Goudargues|507.8|540.9|1000|04
-Thorigné|262.5|387.5|1000|05
 Hardinghen|370.3|32.7|1000|03
 Wiesviller|648.1|172|1000|03
 Montpont-en-Bresse|544.2|367.5|1000|03
@@ -3035,11 +3961,11 @@ Azé|327.5|268.4|1000|02
 Corlay|116.6|232.2|1000|02
 Pfetterhouse|648.2|295.4|1000|03
 Onesse-Laharie|220|552|1000|05
-Vieille-Toulouse|350.6|590.8|1000|05
 Miré|250|275.7|1000|02
 Pont-d'Ouilly|254.7|188.2|1000|02
 Bourgogne|487.3|150.6|1000|03
 Vendœuvres|345.8|349.1|1000|02
+Soulgé-sur-Ouette|245.9|252.1|1000|02
 Sainte-Geneviève-sur-Argence|419|498|1000|05
 Cuxac-Cabardès|394.3|601.7|1000|04
 Montreux-Château|639.6|287.1|1000|03
@@ -3048,17 +3974,16 @@ Saint-Paul-Cap-de-Joux|378.3|581.9|1000|05
 Betz|429.3|166|1000|03
 Matour|508.7|386.4|1000|03
 Bugeat|375.8|439.4|1000|05
-Stotzheim|665.2|227.3|1000|03
-Petiville|306.1|141.7|1000|02
 Pierrefort|423.2|489.3|1000|04
+Blaison-Gohier|256|303.3|1000|02
 Dingy-Saint-Clair|599.3|416.4|1000|04
 Saint-Gonnery|129|247.2|1000|02
 Bernaville|388.1|87.6|1000|03
 Chaudes-Aigues|431.8|494.3|1000|04
+Beaumetz-lès-Loges|413.8|78.9|1000|03
 Beaumont-de-Pertuis|571.5|575.4|1000|04
 Saint-Antoine-l'Abbaye|546.9|471.3|1000|04
 Bussière-Poitevine|322.7|391.7|1000|05
-Le Sappey-en-Chartreuse|575.9|464.2|1000|04
 Saint-Martin-de-Queyrières|617.7|496.6|1000|04
 Varennes-Saint-Sauveur|548.3|373.1|1000|03
 Saint-Ouen-des-Alleux|201.5|231.3|1000|02
@@ -3075,7 +4000,6 @@ Arzacq-Arraziguet|254.2|589.9|1000|05
 Chanzeaux|242.1|313.7|1000|02
 Les Trois-Moutiers|276.6|329|1000|05
 Grez-en-Bouère|248.5|266.7|990|02
-Roussy-le-Village|596.7|142|990|03
 Traînel|455|224.4|990|03
 Saint-Geniès|340.7|484|990|05
 Rivière-sur-Tarn|438.4|542.9|990|05
@@ -3084,12 +4008,10 @@ Le Bény-Bocage|232|183.4|990|02
 Sassetot-le-Mauconduit|303|114.1|990|02
 Azé|523.2|377|990|03
 Saint-Clar|315.6|564.3|990|05
-Boisset-Saint-Priest|489|445.7|990|04
 Marseille-en-Beauvaisis|377.3|132.5|990|03
 Servance|623.1|271.3|990|03
 Cierp-Gaud|308.5|634.1|990|05
 Saint-Sornin-Lavolps|347.5|455.7|990|05
-Le Tremblay-sur-Mauldre|373.2|195.9|990|01
 Romagne|291.3|389.1|990|05
 Bézenet|423.5|384.7|990|04
 Arzal|152|294.3|990|02
@@ -3106,7 +4028,6 @@ Saint-Parres-lès-Vaudes|494.9|243.6|980|03
 Saint-Sauveur-en-Puisaye|441.9|286.4|980|03
 Rânes|264.6|206.8|980|02
 La Trimouille|329.7|374.2|980|05
-Bazougers|245.4|255.6|980|02
 Le Puiset-Doré|217.6|316.2|980|02
 Villiers-Charlemagne|240.4|262.9|980|02
 Chuelles|429.8|256.7|980|02
@@ -3115,6 +4036,7 @@ Fénétrange|640.8|190.5|980|03
 Dompaire|599|239.4|980|03
 Saint-Genou|345.1|339.2|980|02
 Corbonod|578.4|411.8|980|04
+Schlierbach|660.8|281.4|980|03
 Foncine-le-Haut|591.3|359.8|980|03
 Sore|245.4|533|980|05
 Orphin|368.2|211.7|980|01
@@ -3140,13 +4062,10 @@ Bujaleuf|360.3|424.6|970|05
 Catus|345.1|516.1|970|05
 Vouvant|235.6|366.3|970|02
 Saint-Pierre-de-Maillé|319.4|358.2|960|05
-Acy|453|150.9|960|03
 La Bastide-de-Sérou|349.9|627.3|960|05
 Lanhouarneau|56.6|211.5|960|02
 Pas-en-Artois|405.1|85.9|960|03
 Tronget|435.1|377.6|960|04
-Offekerque|380.6|21.4|960|03
-Villemontais|481.3|410.8|960|04
 Loguivy-Plougras|94.2|216.1|960|02
 Longueville-sur-Scie|333.3|115.2|960|02
 Saint-Aubin-des-Landes|208.2|249.5|960|02
@@ -3164,11 +4083,25 @@ Pont-sur-Seine|462.6|216.4|950|03
 Monthureux-sur-Saône|586.2|254.2|950|03
 Trémorel|156.6|241.3|950|02
 Gironcourt-sur-Vraine|584.1|232.6|950|03
+Lucq-de-Béarn|241.3|607.7|1000|05
+Thorigné|262.5|387.5|1000|05
+Vieille-Toulouse|350.6|590.8|1000|05
+Stotzheim|665.2|227.3|1000|03
+Petiville|306.1|141.7|1000|02
+Le Sappey-en-Chartreuse|575.9|464.2|1000|04
+Roussy-le-Village|596.7|142|990|03
+Boisset-Saint-Priest|489|445.7|990|04
+Le Tremblay-sur-Mauldre|373.2|195.9|990|01
+Bazougers|245.4|255.6|980|02
+Acy|453|150.9|960|03
+Offekerque|380.6|21.4|960|03
+Villemontais|481.3|410.8|960|04
 Monsols|510.6|392.9|950|04
 Aignan|279.9|578.3|950|05
 L'Absie|245.6|361.8|950|05
 La Douze|320.5|479|950|05
 Ancinnes|284.8|228.1|950|02
+Confrançon|539|389.4|950|04
 Vico|733.1|687|950|04
 Landos|474.9|495.1|950|04
 Bernex|622.9|382.2|950|04
@@ -3179,7 +4112,6 @@ Anctoville|238.9|170|950|02
 Écos|361.4|165.2|940|02
 Feugarolles|293.6|540.5|940|05
 Dunes|315.7|550.1|940|05
-Apremont|585|446.6|940|04
 Saint-Jean|598.9|507.8|940|04
 Étréaupont|479.1|106|940|03
 Thiel-sur-Acolin|461.9|370|940|04
@@ -3189,7 +4121,6 @@ Enquin-les-Mines|394.3|50.5|940|03
 Saint-Loup-de-Naud|442|215.2|940|01
 Lesperon|218.7|558.6|940|05
 Auxon|479.3|248.7|940|03
-Chanat-la-Mouteyre|432.4|422|940|04
 Mouthe|597.4|356.1|940|03
 Prayssas|300.1|536.7|940|05
 Saussemesnil|199.5|132.7|940|02
@@ -3207,7 +4138,6 @@ Bussac-Forêt|256.4|467.9|930|05
 La Chapelle-des-Pots|247.5|427.3|930|05
 La Roche-en-Brenil|492.9|304.7|930|03
 Alban|403.6|564.6|930|05
-Norroy-le-Veneur|593|163.9|930|03
 Rodelle|412.2|520.9|930|05
 Saint-Étienne-les-Orgues|576.2|553.2|930|04
 Pellevoisin|349.3|335.1|930|02
@@ -3227,30 +4157,24 @@ Blou|273.7|306.1|920|02
 Semoutiers-Montsaon|537.4|250.4|920|03
 Saint-Saud-Lacoussière|318.2|443.4|920|05
 Valdampierre|382.3|154.2|920|03
-Fontaine-les-Grès|478.4|224.4|920|03
 Axat|391.8|642.1|920|04
 Billé|210.8|234.4|920|02
+Pagny-sur-Meuse|572.9|203.1|920|03
 Pamfou|424.8|220.9|910|01
 Saint-Sulpice-Laurière|352.1|405.4|910|05
 Polaincourt-et-Clairefontaine|591.2|266|910|03
 Savines-le-Lac|608.6|518.3|910|04
 Amfreville-la-Campagne|324.1|161.5|910|02
-Lussant|232.8|412.3|910|05
 Juvigny|497.3|176.9|910|03
 Saint-Sauflieu|392.8|115.3|910|03
 Mézières-sur-Issoire|323|401.3|910|05
-Auzits|396.7|519.7|910|05
 Laignes|502.6|269.1|910|03
 Saales|645.1|229.6|910|03
 Guilberville|226.5|179.3|910|02
-Gauriac|243.7|478.6|910|05
 Puymirol|317|543|910|05
 La Neuville-Roy|409.9|139.9|910|03
-La Chapelle-Gonaguet|307.5|466.6|910|05
 Sainte-Sévère-sur-Indre|383.3|372.8|910|02
-Zimmerbach|651.9|251.1|900|03
 Montsalvy|405.6|505.1|900|04
-Servins|412.6|65|900|03
 Ménigoute|272.5|372.1|900|05
 Bellegarde-Poussieu|533.1|455.9|900|04
 Sillé-le-Philippe|293.9|248.5|900|02
@@ -3258,7 +4182,6 @@ Allogny|396.2|316.6|900|02
 Sainte-Alvère|317.7|487.5|900|05
 Candas|393.1|89.6|900|03
 Vasteville|183.3|130.9|900|02
-Saint-Rémy-la-Varenne|259.2|303.4|900|02
 Cuillé|217.4|259.2|900|02
 Raucourt-et-Flaba|533.4|130.3|900|03
 La Barre-en-Ouche|310.2|182.7|900|02
@@ -3275,16 +4198,20 @@ Vendémian|460.8|586.6|890|04
 Muids|342.7|160.7|890|02
 Bouclans|600|315.1|890|03
 Cerisiers|456.8|246.5|890|03
+Leyr|601.4|193.8|890|03
 Labarthe-Inard|319.1|620.5|890|05
+La Celle-les-Bordes|377.2|207.2|890|01
 Héricourt-en-Caux|311.8|122.9|880|02
 Saint-Symphorien-de-Marmagne|500.8|346.1|880|03
 Chémery|352.5|307.3|880|02
 Saint-Gervais-sur-Mare|433.8|581.4|880|04
 La Fresnaye-sur-Chédouet|288.9|222|880|02
 Mézos|215.1|551|880|05
+Ouessant|11.1|221|880
 Saint-Magne|241.4|518.2|880|05
 Attenschwiller|663.7|290.4|880|03
 Saint-Clair-sur-l'Elle|222.1|163.1|880|02
+Villeneuve-Minervois|403.6|605.7|880|04
 Anglure|473.9|211.1|880|03
 Léojac|351|555.3|880|05
 Treigny|441.1|291.7|880|03
@@ -3293,14 +4220,12 @@ Busset|458.3|404.8|880|04
 Marcilly-la-Campagne|338.1|191.6|880|02
 Nant|447.3|554.9|880|05
 Glénac|164.7|278|880|02
-Les Mesneux|481.6|161|880|03
 Montfarville|209.5|126.1|880|02
 Vailly-sur-Sauldre|413.4|298.7|880|02
 Saint-Amand-sur-Fion|515.1|193.3|880|03
 Saint-André-les-Alpes|614|558.8|880|04
 Sierville|329.4|131.4|870|02
 Arc-en-Barrois|536|260.9|870|03
-Castelmayran|329.6|554.4|870|05
 Balleroy|232|164|870|02
 Villemaréchal|424.7|236.1|870|01
 Digny|335.6|215|870|02
@@ -3325,11 +4250,26 @@ Azerables|352.2|382.8|860|05
 Tuchan|417|636.1|860|04
 Sigoulès|296.9|501.3|860|05
 Juniville|503.5|146.8|860|03
+Durrenentzen|665.7|249.6|850|03
 Viry|574|386.9|850|03
 Saint-Ouen-sur-Iton|311.8|199.3|850|02
+Apremont|585|446.6|940|04
+Chanat-la-Mouteyre|432.4|422|940|04
+Norroy-le-Veneur|593|163.9|930|03
+Fontaine-les-Grès|478.4|224.4|920|03
+Lussant|232.8|412.3|910|05
+Auzits|396.7|519.7|910|05
+Gauriac|243.7|478.6|910|05
+La Chapelle-Gonaguet|307.5|466.6|910|05
+Zimmerbach|651.9|251.1|900|03
+Servins|412.6|65|900|03
+Saint-Rémy-la-Varenne|259.2|303.4|900|02
+Les Mesneux|481.6|161|880|03
+Castelmayran|329.6|554.4|870|05
 Le Lonzac|365.5|449.3|850|05
 Villeperdue|308.6|318.4|850|02
 Saint-Clément|619|215.4|850|03
+Saint-Mesmin|479.7|222.3|850|03
 Champigny-le-Sec|283.7|355.4|850|05
 Sault-de-Navailles|240.6|589|850|05
 Plaine|647.2|224.3|850|03
@@ -3352,6 +4292,7 @@ Vabre|401.7|578.6|840|05
 Languenan|164.9|217|840|02
 Saint-Justin|263.5|557.9|840|05
 Somloire|244|331.4|840|02
+Rodemack|599.8|141|840|03
 Couville|187.9|134.4|840|02
 Beine-Nauroy|494.8|158.6|840|03
 Lyons-la-Forêt|352.4|146.6|840|02
@@ -3371,6 +4312,7 @@ Noyers|483.3|280.5|830|03
 Mur-de-Barrez|414|495.1|830|05
 La Celle-Saint-Cyr|446.7|258.9|830|03
 Flumet|614.3|423|830|04
+Avernes|373|171.6|830|01
 Allemond|589.5|474.1|830|04
 Mérinchal|405|415.6|830|05
 Saint-Méard-de-Gurçon|285.1|490.2|830|05
@@ -3385,7 +4327,6 @@ Assais-les-Jumeaux|273|350.3|820|05
 Passavant-la-Rochère|589.5|259.3|820|03
 Courson-les-Carrières|457.6|286.7|820|03
 Bligny-sur-Ouche|518.4|325.8|820|03
-Rochefort-Samson|543.4|485.7|820|04
 Sainte-Marie-du-Mont|211.9|148.2|820|02
 Citers|608.9|276.9|820|03
 Grandrieu|464.5|499.4|820|04
@@ -3394,8 +4335,6 @@ Augé|260.6|376.3|820|05
 Archiac|259.9|445|820|05
 Le Deschaux|561.7|337.5|820|03
 Ordan-Larroque|299.6|579.1|820|05
-Villers-Allerand|484.9|165.3|820|03
-Maizières|590.7|211.3|820|03
 Pralognan-la-Vanoise|625|455.3|820|04
 Moncrabeau|294.9|554|810|05
 Saint-Amans-des-Cots|413.8|506.4|810|05
@@ -3411,14 +4350,13 @@ Varen|374.1|545|810|05
 Saligny-sur-Roudon|470.6|374.2|810|04
 Saint-Étienne-de-Fursac|354.3|398.6|810|05
 Conca|760.9|717.2|1900|04
-Mollkirch|659.6|217.3|810|03
 Chambon-sur-Cisse|338.8|290.7|810|02
 La Chapelle-en-Vercors|557.3|486|810|04
 Alboussière|521.5|487.7|810|04
 Nielles-lès-Bléquin|381.2|43.4|810|03
 Sombernon|520.5|310.1|810|03
 Sacquenville|331.4|171.7|810|02
-Conchil-le-Temple|362.1|68.3|800|03
+Ferrières-Haut-Clocher|326.6|176.7|800|02
 Néré|263.3|411.3|800|05
 Lye|352.2|316.4|800|02
 Saubusse|213.9|581.2|800|05
@@ -3428,19 +4366,16 @@ Nibelle|396.6|255.1|800|02
 Sainteny|207.3|159.5|800|02
 Le Fidelaire|318|182.4|800|02
 Moussoulens|391.6|608.2|800|04
-Saint-Cyr-de-Favières|488.3|411.8|800|04
 Dangeau|342.5|240.7|800|02
 Verderel-lès-Sauqueuse|384.8|138.6|800|03
 Eygurande|403.1|434.7|800|05
 Le Mêle-sur-Sarthe|294.1|216.8|800|02
 Durfort-Lacapelette|334.5|543.2|800|05
 Luzillé|330.8|313.8|800|02
-La Comté|405.2|63.7|800|03
 Dizy-le-Gros|484.8|128.2|800|03
 Villefranche-de-Panat|416.2|550.1|800|05
 Marcillac-la-Croisille|381.1|463.5|800|05
 Plougonver|99.9|219.1|800|02
-Puttelange-lès-Thionville|601.4|139.7|800|03
 Montreuil-l'Argillé|300.6|183.2|790|02
 Orsennes|363.1|373.6|790|02
 Pressagny-le-Val|350.7|165.5|790|02
@@ -3450,13 +4385,13 @@ Sampigny|562.1|192|790|03
 Cadours|330.2|576.1|790|05
 Irissarry|211.5|609.9|790|05
 Houtkerque|410.6|26.7|790|03
+Coltainville|358.2|218.8|790|02
 Selommes|337.7|275.8|790|02
 Le Val-David|340.6|179.7|790|02
 Monferran-Savès|326.6|585.5|790|05
 Castelnau-Magnoac|302|607.2|790|05
 Villebois-Lavalette|290.1|447.9|790|05
 Besson|445.3|374.1|790|04
-Torvilliers|482.2|235.5|790|03
 Moulins-la-Marche|300.3|205.9|790|02
 Guéhenno|138.3|265.2|780|02
 Kermaria-Sulard|100.3|196.4|780|02
@@ -3474,15 +4409,13 @@ Gesnes-le-Gandelin|276.6|229.2|780|02
 Le Vigeant|309.4|392.5|780|05
 Chénérailles|388.7|400.9|780|05
 Saint-Anthème|479.3|444.6|780|04
-La Muraz|598.2|400.1|780|04
+Claix|277.8|442.5|780|05
 Bourneville|307.7|147.3|770|02
 Écouis|350.1|153.7|770|02
 Adainville|361.6|200.3|770|01
 La Chapelle-Vendômoise|340|282.4|770|02
-Dambach|672.3|178|770|03
 Saint-Aulaire|347|466.6|770|05
 Dun-sur-Meuse|545.3|147.9|770|03
-Réau|412|209.2|770|01
 Nocé|311|227.3|770|02
 Rivarennes|294|313.4|770|02
 Monneville|378.3|161.9|770|03
@@ -3501,12 +4434,15 @@ Orbigny|339.8|317.8|760|02
 Lembeye|269.9|596|760|05
 Anglards-de-Salers|402.5|468.5|760|04
 Saint-Bonnet-le-Courreau|480.7|434.7|760|04
+Macey|479.2|234|760|03
 Saugnacq|234.9|527.3|760|05
 Sommevoire|527.4|224.8|760|03
 Blangy-sur-Ternoise|388.4|64.1|760|03
 Roudouallec|82.3|247|760|02
 Saint-Laurent-en-Gâtines|316.1|288.9|760|02
+Grammond|506.6|441.7|760|04
 Époisses|492.7|295|760|03
+Vauvenargues|566.7|588.5|760|04
 Monchy-Lagache|433.9|110.3|760|03
 Rogny-les-Sept-Écluses|425.5|276.2|760|03
 Venaco|752.6|682.4|760|04
@@ -3523,6 +4459,19 @@ Réchicourt-le-Château|631.2|204.8|750|03
 Thèze|257.4|594.2|750|05
 Tréveray|556.3|209.1|750|03
 Claveyson|532|470.4|750|04
+Saint-Maurice-Colombier|621.4|299.4|750|03
+Rochefort-Samson|543.4|485.7|820|04
+Villers-Allerand|484.9|165.3|820|03
+Maizières|590.7|211.3|820|03
+Mollkirch|659.6|217.3|810|03
+Conchil-le-Temple|362.1|68.3|800|03
+Saint-Cyr-de-Favières|488.3|411.8|800|04
+La Comté|405.2|63.7|800|03
+Puttelange-lès-Thionville|601.4|139.7|800|03
+Torvilliers|482.2|235.5|790|03
+La Muraz|598.2|400.1|780|04
+Dambach|672.3|178|770|03
+Réau|412|209.2|770|01
 Marine de Luri|768.3|636.1|750|04
 Vernet-la-Varenne|455.1|448.5|750|04
 Seix|338|637.8|750|05
@@ -3530,19 +4479,20 @@ Ygrande|428.7|367.8|750|04
 Saint-Laurent-les-Églises|353.5|413.2|750|05
 Cevins|611.2|439.9|750|04
 Coucouron|482.1|498|750|04
-Lixing-lès-Saint-Avold|626.7|175.5|750|03
 Laigné|233|269.1|750|02
 Belvèze-du-Razès|384.5|619.3|740|04
 Saint-Laurent-en-Caux|321.4|118.4|740|02
 Arrens-Marsous|264.3|631.7|740|05
 Labastide-Murat|357.1|509.5|740|05
+Came|217.8|594.4|740|05
 Précy-sous-Thil|499.6|304|740|03
 Tagnon|498.6|143.4|740|03
 Berchères-sur-Vesgre|355.9|190.8|740|02
 Prissac|343.7|371|740|02
+Mesnil-Raoul|341.9|146.8|740|02
 Saint-Samson-de-Bonfossé|216.9|174.5|740|02
 Salon-la-Tour|355.6|446.3|740|05
-Uhrwiller|669.7|188.1|740|03
+Saint-Jean-Soleymieux|485.6|446.6|740|04
 Blond|328.6|406|740|05
 Hautecourt-Romanèche|557.3|397.4|740|04
 Sainte-Foy-Tarentaise|633.6|440|740|04
@@ -3551,9 +4501,8 @@ Château-Chervix|346|438.7|740|05
 Saint-Agnin-sur-Bion|547.9|443.7|740|04
 Fiac|374.8|578|730|05
 Cerdon|559.8|403.3|730|04
-Saint-Étienne-en-Bresse|538.3|356.2|730|03
+Saint-Martin-de-Bernegoue|257.5|391.6|730|05
 Vron|366.9|72.7|730|03
-Mons|624.7|578.8|730|04
 Dohem|389.3|46.3|730|03
 Aillas|271.7|522.1|730|05
 La Roche-de-Rame|617.7|501.9|730|04
@@ -3562,12 +4511,11 @@ Pommereuil|462.6|89.2|730|03
 Pleurs|476.9|202.8|730|03
 Simorre|313.8|596.1|730|05
 Ribiers|580.1|539.7|730|04
-Volnay|299.9|262.1|730|02
 Marmanhac|404.7|483.3|730|04
-Nieulle-sur-Seudre|223.6|428|730|05
 Varzay|237.4|431.4|730|05
 Marsac|358.1|402|730|05
 Geaune|255.9|582.4|730|05
+Teuillac|247.1|476.7|730|05
 Foulain|546.6|253.8|730|03
 Kergrist-Moëlou|103.1|232.7|730|02
 Saint-Martin-du-Bois|237|279.6|730|02
@@ -3582,7 +4530,6 @@ Baerenthal|666.6|180.4|720|03
 Villethierry|435.5|236.3|720|03
 La Bourgonce|630.6|232.6|720|03
 Étais-la-Sauvin|449.6|295.3|720|03
-Belleau|597.2|191.8|720|03
 Hérisson|416.6|371.1|720|04
 Butten|651.2|180.7|720|03
 La Ferté-Frênel|302.2|190.9|720|02
@@ -3598,6 +4545,7 @@ Thoard|595.3|545.7|720|04
 Dampierre-sur-Linotte|599.7|294.7|720|03
 Brécy|411.8|324.4|710|02
 Chenebier|625|284.5|710|03
+Cavillargues|510.8|548.2|710|04
 Roquefort-sur-Soulzon|431.1|558.3|710|05
 Marcilly-le-Hayer|464.5|229.8|710|03
 Varennes-en-Argonne|537.4|160.3|710|03
@@ -3609,7 +4557,6 @@ Tirepied|209.9|201.3|710|02
 Broquiès|415.8|556.1|710|05
 Birac-sur-Trec|289.4|521.2|710|05
 Salornay-sur-Guye|514.6|370.3|710|03
-Le Collet-de-Dèze|479.6|538.7|710|04
 Luxey|248.5|537.4|710|05
 Huppy|367.3|96.3|710|03
 Monteneuf|160.7|266.7|710|02
@@ -3646,7 +4593,7 @@ Albefeuille-Lagarde|341.2|553|690|05
 Mâron|372.5|348.4|690|02
 Vaux-sous-Aubigny|550.5|283.6|690|03
 Daumazan-sur-Arize|343.6|617.9|690|05
-Villard-Saint-Sauveur|580.4|382.4|690|03
+Saulnot|620.4|290.8|690|03
 Badecon-le-Pin|358.5|368.7|690|02
 Mauprévoir|302.5|396.4|690|05
 Cressanges|440|375.9|690|04
@@ -3670,23 +4617,21 @@ Brillac|316|404.8|680|05
 Condeissiat|539.7|397.6|680|04
 Moltifao|749.5|664.5|680|04
 Houeillès|277.4|542.3|680|05
+Clévilliers|347.7|214.4|680|02
 Vars|623.6|513.1|680|04
 Allos|620.3|539|680|04
 Rieutort-de-Randon|456.5|510.4|680|04
 Notre-Dame-du-Touchet|225.9|211.3|680|02
 Illhaeusern|662.1|242.5|680|03
 Issigeac|307.1|503.4|680|05
-Saint-Marcel-de-Careiret|509|546.1|680|04
 Rollot|413.6|131.3|670|03
 Estang|269.9|566.1|670|05
 Préveranges|392.9|376.9|670|02
 Saint-Gouéno|142.1|236|670|02
 Vallangoujard|385.5|167.5|670|01
 Nébouzat|426.7|430.6|670|04
-Le Castéra|334.9|580|670|05
 Anost|488.8|327.9|670|03
 Lagrasse|411.8|621.7|670|04
-Villeconin|386.1|216.7|670|01
 Becquincourt|422|105.6|670|03
 Cubjac|324.4|467.2|670|05
 La Rouge|312.5|234.5|670|02
@@ -3715,6 +4660,7 @@ Doizieux|514|452.1|660|04
 Saint-Léon|467.3|379.1|660|04
 Bèze|549.7|298|660|03
 Viane|410|575.5|660|05
+Bermerain|459.3|77.8|660|03
 Illifaut|153.5|245.5|660|02
 Laluque|223.9|567|660|05
 Saint-Sulpice-le-Verdon|201.9|341.9|660|02
@@ -3722,7 +4668,6 @@ Rosnay|338.8|356.6|660|02
 Durban-Corbières|422.1|628.4|660|04
 Saint-Jory-de-Chalais|322.3|446.7|660|05
 Caudiès-de-Fenouillèdes|399.1|641.5|660|04
-Codolet|520.1|547.4|660|04
 Fresnes-en-Woëvre|568.4|170.7|660|03
 Ségur|423|535.3|660|05
 Sommery|350.5|127.8|660|02
@@ -3740,6 +4685,19 @@ Saint-Flovier|329|336.2|650|02
 Alligny-en-Morvan|492.8|318.6|650|03
 Estaing|414.5|516.2|650|05
 Lacanche|512.7|328.1|650|03
+Lixing-lès-Saint-Avold|626.7|175.5|750|03
+Uhrwiller|669.7|188.1|740|03
+Saint-Étienne-en-Bresse|538.3|356.2|730|03
+Mons|624.7|578.8|730|04
+Volnay|299.9|262.1|730|02
+Nieulle-sur-Seudre|223.6|428|730|05
+Belleau|597.2|191.8|720|03
+Le Collet-de-Dèze|479.6|538.7|710|04
+Villard-Saint-Sauveur|580.4|382.4|690|03
+Saint-Marcel-de-Careiret|509|546.1|680|04
+Le Castéra|334.9|580|670|05
+Villeconin|386.1|216.7|670|01
+Codolet|520.1|547.4|660|04
 Vesly|361.5|159.1|650|02
 Zimming|618.2|168.6|650|03
 Monchy-Humières|418.6|140.9|650|03
@@ -3756,6 +4714,7 @@ La Petite-Pierre|656.3|189.6|640|03
 Cayres|473.6|489.1|640|04
 Olargues|427.1|588.4|640|04
 Bernay-en-Champagne|272.1|251.7|640|02
+Montret|541.6|358|640|03
 Mézières-lez-Cléry|369.4|271.1|640|02
 Sainte-Croix-Volvestre|336.7|619.3|640|05
 Athesans-Étroitefontaine|614.5|287.8|640|03
@@ -3782,7 +4741,6 @@ Saint-Agnan|476.7|371.8|630|04
 Brassy|480.2|313.8|630|03
 Bedous|244.4|628.2|630|05
 Boucé|270.9|206.3|630|02
-Aubertin|250.4|608.7|630|05
 Courdemanche|304.8|271.2|630|02
 Dragey-Ronthon|197.6|200.8|630|02
 Bec-de-Mortagne|298.9|122.4|630|02
@@ -3790,6 +4748,7 @@ Lussac-les-Églises|336.7|383.5|630|05
 Royère-de-Vassivière|375.3|421.8|630|05
 Prunay-Cassereau|323.4|280.5|630|02
 Saint-Amant-Roche-Savine|464.5|441|630|04
+Lynde|401.5|40.2|630|03
 Hèches|294.9|627|630|05
 Charrin|462.7|350|630|03
 Betz-le-Château|323.4|334.5|630|02
@@ -3797,16 +4756,16 @@ Veaugues|419|314.2|620|02
 Laglorieuse|254.5|566.1|620|05
 Méry-ès-Bois|398.5|309.8|620|02
 Massat|345.7|636|620|05
+Villeroy|420.3|179.7|620|01
 Arces-Dilo|462.8|250.4|620|03
+Thuilley-aux-Groseilles|586.2|212|620|03
 Mazaye|424.3|425.4|620|04
 Champfromier|577.9|394.9|620|04
 Esnes|447.9|90.1|620|03
-Boëssé-le-Sec|304.9|246.4|620|02
 Mailly-Maillet|411|91.8|620|03
 Vernon|300.4|376.3|620|05
 Payrac|352.2|498.5|620|05
 Châtelais|227.4|275.6|620|02
-Bernwiller|649.4|280.8|620|03
 Ségrie|276.9|241.3|620|02
 Remoncourt|590.3|239|620|03
 Puylaroque|359.4|538.3|620|05
@@ -3822,8 +4781,9 @@ Saint-Julien-de-Lampon|346.5|493.8|610|05
 Saint-Germain-de-Livet|286.1|172.4|610|02
 Crugny|470|158.2|610|03
 Chamadelle|271.6|476|610|05
-Anjoutey|636.1|280|610|03
+Laning|627.9|175.6|610|03
 Jurques|237.1|177|610|02
+Maslives|352.5|285.3|610|02
 Murato|760.6|658.1|610|04
 La Puye|314.7|361|610|05
 Les Baux-de-Breteuil|317.8|187.9|610|02
@@ -3851,7 +4811,6 @@ Bourdeaux|542.7|513.9|600|04
 Gignac|351.4|483.2|600|05
 Binges|549.5|308.6|600|03
 Montesquiou|292.7|586.9|600|05
-Bernac-Debat|281.3|616.3|600|05
 Chemillé-sur-Dême|309.3|283.3|600|02
 Rouvray|489|301.3|600|03
 Dalem|619.4|159.3|600|03
@@ -3861,11 +4820,11 @@ Fongrave|296.4|517.8|600|05
 Charensat|412.7|410.4|600|04
 Saint-Angel|391.6|446.4|600|05
 Saint-Sardos|334.5|563.7|600|05
+Parisot|370.7|570.9|600|05
 Le Mesnil-sous-Jumièges|320.3|145.7|600|02
 Salles-sur-l'Hers|368.4|607.2|590|04
 Anglès|408.8|587.9|590|05
 Latronquière|383.6|498.3|590|05
-Auzouville-sur-Ry|343.8|143.2|590|02
 Isola|642.3|543|590|04
 Ardes|438.2|453.8|590|04
 Lixheim|647|196.1|590|03
@@ -3874,10 +4833,10 @@ Saint-Remèze|509.7|528|590|04
 Lauzach|143.2|286.7|590|02
 Châtillon-en-Diois|560.3|506.2|590|04
 Saint-Dizant-du-Gua|239|451.6|590|05
+Beauregard|545.3|483.8|590|04
 Mailley-et-Chazelot|590.3|292.6|590|03
 La Jaudonnière|225.5|361|580|02
 Lapeyrouse|425|392.6|580|04
-Saint-Bardoux|534.3|477|580|04
 Mézilles|440.7|279.9|580|03
 Monthodon|319.1|284|580|02
 Chapelle-Voland|555.2|348.9|580|03
@@ -3897,6 +4856,7 @@ Haironville|540|203.1|580|03
 Mézel|597.8|556.7|580|04
 Laugnac|307.1|534.3|580|05
 La Grande-Verrière|490.9|336.5|580|03
+Sermiers|482.8|165.8|570|03
 Quesques|376.1|41|570|03
 Bras-d'Asse|594.1|561.9|570|04
 Ville-Houdlémont|569.3|134.9|570|03
@@ -3905,7 +4865,6 @@ Luthenay-Uxeloup|445.4|345.2|570|03
 Lanne|276.3|616.5|570|05
 Mérigny|323.8|361.9|570|02
 Goux-les-Usiers|602|335.9|570|03
-Pouyastruc|284.5|609.1|570|05
 La Châtre-Langlin|347.9|378.7|570|02
 Verosvres|506.1|379.3|570|03
 Sainte-Sévère|263.2|427.8|570|05
@@ -3914,6 +4873,7 @@ Châteauneuf-Val-de-Bargis|443.4|312.3|570|03
 Marval|317.1|437.2|570|05
 La Romieu|301.5|557.8|570|05
 Remilly-sur-Lozon|210.2|164.1|570|02
+Saint-Fortunat-sur-Eyrieux|518.8|496.1|570|04
 Aynac|371.9|499.4|570|05
 Madiran|272.6|588.8|570|05
 Saint-Léger-Magnazeix|340.4|387.8|570|05
@@ -3922,16 +4882,13 @@ Hucqueliers|374.7|52.1|560|03
 Andelot-en-Montagne|584.2|345.1|560|03
 Crocq|398.8|419.3|560|05
 Le Gault-Saint-Denis|352.7|238.7|560|02
-Fontaines-en-Sologne|356.2|294.8|560|02
 Ugny|571.9|140.8|560|03
 Cronat|467.3|355|560|03
 Désertines|230.5|220.2|560|02
-Dolus-le-Sec|322.1|321.2|560|02
 Tavaux-et-Pontséricourt|478.7|120.1|560|03
 Geloux|242.4|557.9|560|05
 Petreto|742.6|713.8|560|04
 Rogliano|765.4|631.3|560|04
-Monchy-le-Preux|426|76.4|560|03
 Entremont-le-Vieux|581.5|451.6|560|04
 Urcel|460.6|139.2|560|03
 Landes|244.6|409.9|560|05
@@ -3947,6 +4904,7 @@ Marville|559.3|142.4|560|03
 Sommepy-Tahure|512.6|158.4|560|03
 Orègue|216.6|600|560|05
 Fonsomme|452.4|106.4|560|03
+Thoirette|563.1|389.1|560|04
 Sainte-Enimie|453|530|560|04
 Saint-Maurice-lès-Charencey|315|206.2|560|02
 Arc-sous-Cicon|607.4|329.9|560|03
@@ -3964,11 +4922,23 @@ Castelsagrat|324.8|543.2|550|05
 Ota|730.4|680.6|550|04
 Coupiac|409.9|559.8|550|05
 Valaurie|525.8|525.7|550|04
+Aubertin|250.4|608.7|630|05
+Boëssé-le-Sec|304.9|246.4|620|02
+Bernwiller|649.4|280.8|620|03
+Anjoutey|636.1|280|610|03
+Bernac-Debat|281.3|616.3|600|05
+Auzouville-sur-Ry|343.8|143.2|590|02
+Saint-Bardoux|534.3|477|580|04
+Pouyastruc|284.5|609.1|570|05
+Fontaines-en-Sologne|356.2|294.8|560|02
+Dolus-le-Sec|322.1|321.2|560|02
+Monchy-le-Preux|426|76.4|560|03
 Épuisay|324|264.6|550|02
 Saint-Pois|220.1|198.2|550|02
 Viala-du-Tarn|425.2|551.3|550|05
 Launois-sur-Vence|511.7|126.3|550|03
 Benon|233.1|394.1|550|05
+Berzé-la-Ville|520.2|382.1|550|03
 Ville-en-Tardenois|473.2|164|550|03
 Muneville-le-Bingard|198.6|168.8|550|02
 Penne|365.5|550.9|550|05
@@ -3998,6 +4968,7 @@ Saint-Chartier|378.4|360.5|540|02
 Le Dévoluy|584.5|506.1|540|04
 Walschbronn|664.6|166.6|540|03
 Luc-en-Diois|559.1|511.8|540|04
+Manzac-sur-Vern|306.1|477.2|540|05
 Saint-Bonnet-de-Bellac|325.2|396.7|540|05
 Villapourçon|481.5|337.7|540|03
 Rouvroy-sur-Audry|509.2|115.4|540|03
@@ -4009,7 +4980,6 @@ Bénestroff|627.1|186|530|03
 Ernestviller|637.8|173|530|03
 Saint-Germain-du-Bel-Air|350.5|509.5|530|05
 Saint-Romain|283.3|463.2|530|05
-Montainville|372.4|187.7|530|01
 Leignes-sur-Fontaine|316|371.3|530|05
 Saint-Urcize|431.8|505.8|530|04
 Tavernay|495.8|332.8|530|03
@@ -4022,7 +4992,6 @@ Rosans|560.1|528|530|04
 Grandpré|528.9|151.3|530|03
 Allondrelle|564.8|137.6|530|03
 Saint-Maurice-de-Cazevieille|495.7|554.2|530|04
-Châteauvilain|552.8|445.6|520|04
 Saulces-Monclin|509.5|132.4|520|03
 Marsais-Sainte-Radégonde|229.8|368.9|520|02
 Appilly|437.7|131.9|520|03
@@ -4042,6 +5011,7 @@ Saint-Étienne-du-Valdonnez|460.8|523.4|520|04
 Saint-Christophe-en-Brionnais|492.8|387.7|520|03
 Dun|369.1|626.2|520|05
 Grand|560.9|226.8|520|03
+Bours|400.9|61.4|520|03
 Parennes|266|247.6|520|02
 Asasp-Arros|243.5|619.9|520|05
 Saint-Paul-Mont-Penit|189.2|349.3|520|02
@@ -4064,12 +5034,12 @@ Ancy|510|421.5|510|04
 Cugny|439.5|121.9|510|03
 Livernon|371.4|509.4|510|05
 Les Ulmes|266.3|317.1|510|02
+Gimouille|436.1|338.2|510|03
 Barbonne-Fayel|467.7|205.5|510|03
 Isdes|392.9|282.3|510|02
 Essay|288.5|214.6|510|02
 Coti-Chiavari|731.7|714.6|510|04
 Givry-en-Argonne|529.8|182.3|510|03
-Aromas|560.6|387.4|510|04
 Neuilly-sur-Eure|322.6|214.5|510|02
 Marquay|334.6|487.7|510|05
 Parnans|543|475.5|510|04
@@ -4081,10 +5051,19 @@ Seuil-d'Argonne|538.8|180.1|500|03
 Romescamps|369.5|121.6|500|03
 Baudres|357.7|329.4|500|02
 Nouvion-et-Catillon|456.8|122.3|500|03
+Montainville|372.4|187.7|530|01
+Châteauvilain|552.8|445.6|520|04
+Aromas|560.6|387.4|510|04
 Banize|382.8|418.7|160|05
 Fontenailles|455.6|291.7|70|03
 Le Chambon|498.3|493.4|55|04
 Chézeaux|569.3|266.4||03
 Saulxures|566|260.3||03
 Baigneaux|370.1|246.5||02
-Notre-Dame-de-Fresnay|277.8|181.3||02`;
+Notre-Dame-de-Fresnay|277.8|181.3||02
+Geneva|595|394.1||04
+La Défense|392|186.9||01
+Mont Blanc|632.6|421.9||04
+Mont-Saint-Michel|197|207.1||02
+Omaha Beach|230.4|149||02
+Stade de France|398.3|184.4||01`;

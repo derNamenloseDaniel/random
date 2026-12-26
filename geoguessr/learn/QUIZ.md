@@ -80,6 +80,7 @@ window.LEARN = {
 | `scope:true` | layer | Choice "only countries with official Street View" (`sv` in the data), with a best time of its own. |
 | `terr:true` | layer | Quiz option for territories (`t` in the data): they are only asked when it is on, with a best time of its own. |
 | `quiet:true` | layer | The search only looks here while the layer is open. |
+| `o:"20A"` | item, layer with `ask:"number"` | Its place in the order for a code that is no number: 2A in France comes after 19. |
 | `roadCities:true` | page | Cities only on the road map. `cities:false` on a layer: never there, for example a layer that shows only islands. |
 | `fit` | layer in the data (`fits` of `quizlib.write`) | The layer shows only this part of the map. |
 | `modes:["two"]`, `two:[[id, name, text], ...]`, `by` | layer | One of two answers, for example left or right: `by` names the field of the data that decides, `task` is the question. |

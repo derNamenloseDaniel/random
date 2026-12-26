@@ -2573,3 +2573,11 @@ Mute
 = Stumm
 Mute (M)
 = Stumm (M)
+Departments and their numbers
+= Départements und ihre Nummern
+13 regions, then all 96 departments, also by number.
+= Erst 13 Regionen, dann alle 96 Départements, auch nach Nummer.
+Names
+= Namen
+Numbers
+= Nummern
