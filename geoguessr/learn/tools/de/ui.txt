@@ -2215,5 +2215,95 @@ No answer
 = Keine Antwort
 Emotes
 = Emotes
-{0} watching.
-= Zuschauer: {0}.
+Duel lobby: the host chooses the quiz, locks the lobby and removes players. The others see every choice live
+= Duell-Lobby: Der Gastgeber wählt das Quiz, sperrt die Lobby und entfernt Spieler. Die anderen sehen jede Auswahl live
+Duel lobby: whoever is watching can take a player's place
+= Duell-Lobby: Wer zuschaut, kann für einen Spieler einspringen
+This lobby is locked.
+= Diese Lobby ist gesperrt.
+You were removed from this lobby.
+= Du wurdest aus dieser Lobby entfernt.
+{0} chooses the quiz
+= {0} wählt das Quiz aus
+Player 1
+= Spieler 1
+Change
+= Ändern
+Host
+= Gastgeber
+Host
+= Gastgeber
+Remove?
+= Entfernen?
+{0} chooses the quiz
+= {0} wählt das Quiz aus
+Player 1
+= Spieler 1
+Locked, nobody can join
+= Gesperrt, niemand kann beitreten
+Remove from the lobby
+= Aus der Lobby entfernen
+Locked
+= Gesperrt
+Open
+= Offen
+Nobody else can join
+= Niemand sonst kann beitreten
+Everybody with the code can join
+= Mit der Nummer kann jeder beitreten
+Guest
+= Gast
+Let them play
+= Mitspielen lassen
+Play
+= Mitspielen
+Remove from the lobby
+= Aus der Lobby entfernen
+Take this quiz
+= Dieses Quiz nehmen
+Quiz for the duel
+= Quiz fürs Duell
+You can change your name in your profile
+= Deinen Namen kannst du im Profil ändern
+Your name {0}
+= Dein Name {0}
+{0} is here
+= {0} ist da
+{0} is ready
+= {0} ist bereit
+Duels so far: {0} : {1}
+= Duelle bisher: {0} : {1}
+Stay
+= Bleiben
+Leave the lobby?
+= Lobby verlassen?
+{0} becomes the host then.
+= {0} ist dann Gastgeber.
+You can come back with the code.
+= Mit der Nummer kannst du zurückkommen.
+Give up?
+= Aufgeben?
+The duel is running. {0}
+= Das Duell läuft. {0}
+It ends for you then.
+= Für dich ist es dann vorbei.
+{0} wins then.
+= Dann gewinnt {0}.
+Give up
+= Aufgeben
+The duel starts
+= Das Duell beginnt
+Duels won
+= Gewonnene Duelle
+Duels won
+= Gewonnene Duelle
+Change your name
+= Namen ändern
+Your number. It always stays the same
+= Deine Nummer. Sie bleibt immer gleich
+Everybody has a number that never changes, such as user#482913. Your name is changed in the profile
+= Jeder hat eine feste Nummer, zum Beispiel user#482913. Deinen Namen änderst du im Profil
+Duel: leaving asks first, wins are counted, and the browser tab tells you when somebody is ready
+= Duell: Verlassen fragt erst nach, Siege werden gezählt, und der Browser-Tab zeigt, wenn jemand bereit ist
+Windows closed on a click on their own edge
+= Fenster schlossen sich beim Klick auf ihren eigenen Rand

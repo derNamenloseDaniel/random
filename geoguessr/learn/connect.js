@@ -85,7 +85,7 @@ window.Connect = (() => {
   function show(first) {
     if (d) return; d = document.createElement("dialog"); d.id = "connect"; d.setAttribute("aria-label", "Connect devices"); document.body.append(d); const back = document.activeElement;
     d.onclick = e => {
-      if (e.target === d) return d.close(); const b = e.target.closest("[data-b],[data-out]"); if (!b) return; if (b.dataset.b) return DO[b.dataset.b](b);
+      if (clickedBeside(d, e)) return d.close(); const b = e.target.closest("[data-b],[data-out]"); if (!b) return; if (b.dataset.b) return DO[b.dataset.b](b);
       if (!confirm("Remove this device? It keeps what it has, but it gets nothing new and can no longer change anything here. Your old rescue link stops working.")) return; go("wait"); S.remove([b.dataset.out]).then(() => { note = "Removed."; }, e => { note = why(e); }).finally(() => go("list"));
     };
     d.onkeydown = e => e.stopPropagation(); const own = d; d.onclose = () => { own.remove(); if (d !== own) return; d = null; view = ""; typed = ""; note = ""; back?.focus?.({preventScroll:true}); if (pairing()) watch(); window.Profile?.draw(); }; d.showModal(); go(typeof first === "string" ? first : asked ? "ask" : S.me() && Object.keys(S.devices()).length > 1 ? "list" : "show"); watch();

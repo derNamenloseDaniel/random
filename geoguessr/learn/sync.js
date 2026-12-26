@@ -1,5 +1,5 @@
 /* The same progress on several devices. Loaded on every map and the overview; connecting devices is in connect.js, only on the overview. The store in the cloud: sync/ in this repository.
-   Nothing is sent before someone connects a device. Then the progress is encrypted here, and only the devices have the key.
+   No progress is sent before someone connects a device. Then it is encrypted here, and only the devices have the key.
    learn.sync  {k: key, v: version, id: this device, priv, pub: its own pair of keys, at: last sync, more: other devices were there once}
    learn.base  the progress as it was at the last sync: what differs from it was changed here. So both sides can be put together without losing or counting anything twice */
 "use strict";
@@ -10,7 +10,7 @@ window.Sync = (() => {
   const isMap = v => v && typeof v === "object" && !Array.isArray(v), eq = (a, b) => a === b || JSON.stringify(sorted(a)) === JSON.stringify(sorted(b)), sorted = v => Array.isArray(v) ? v.map(sorted) : isMap(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
 
   /* ---- what counts as progress. How the map looks (road map, focus mode, options) stays with each device ---- */
-  const OWN = /^learn\.(sets|rounds|likes|marks|log|last|avatar)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
+  const OWN = /^learn\.(sets|rounds|likes|marks|log|last|avatar|user|nick)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
   const mine = k => OWN.test(k) || MAP.test(k) && stores.has(MAP.exec(k)[1]);
   const collect = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) { const v = load(k, undefined); if (v !== undefined) o[k] = v; } } return o; };
   function store(o) { const old = collect(); for (const k in old) if (!(k in o)) localStorage.removeItem(k); for (const k in o) if (mine(k) && !eq(o[k], old[k]) && !save(k, o[k])) throw Error("full"); }
@@ -28,6 +28,8 @@ window.Sync = (() => {
     if (kind === "best") return num(Math.min, a, b);
     if (kind === "all3") return Array.isArray(a) && Array.isArray(b) ? a.filter(k => b.includes(k)) : a ?? b; // what is left to learn
     if (kind === "halves") return [...new Set([...a || [], ...b || []])];
+    if (top === "learn.user") return a && b ? a[2] <= b[2] ? a : b : a || b; // two numbers: the older one stays
+    if (top === "learn.nick") return a && b ? a[1] >= b[1] ? a : b : a || b; // the name that was given last
     if (top === "learn.avatar") return a && a !== "none" ? a : b;
     return typeof a === "number" && typeof b === "number" ? Math.max(a, b) : a ?? b;
   }
@@ -88,7 +90,7 @@ window.Sync = (() => {
       if (put.v) { localStorage.removeItem("learn.sent"); if (me()?.k === m.k) { save("learn.base", next); save("learn.sync", {...seen, v:put.v}); } return; } if (put.error !== "newer" && !put.moved) throw Error(put.error); await wait(150 * i);
     }
   }
-  function left() { localStorage.removeItem("learn.sent"); localStorage.removeItem("learn.sync"); localStorage.removeItem("learn.base"); save("learn.left", Date.now()); } // this device was removed. Its progress stays
+  function left() { localStorage.removeItem("learn.sent"); localStorage.removeItem("learn.sync"); localStorage.removeItem("learn.base"); localStorage.removeItem("learn.user"); save("learn.left", Date.now()); } // this device was removed. Its progress stays, the number stays with the others
   async function follow(m, moved) { const g = moved[m.id]; if (!g) return false; try { save("learn.sync", {...m, k:await take(m.priv, g), v:0, kept:0}); return true; } catch { return false; } } // another device was removed: there is a new key for this one
 
   /* the page that is open keeps its scores in memory: it reads them again */
@@ -127,4 +129,15 @@ window.Sync = (() => {
   function open(text) { const f = JSON.parse(text); if (f.app !== "learnable-maps" || !isMap(f.progress)) throw Error("other"); sum = false; try { const p = Object.fromEntries(Object.entries(f.progress).filter(([k]) => mine(k))); store(merge({}, collect(), p)); } finally { sum = true; } fresh(); touch(true); }
 
   return {API, me, run, touch, refill, start, stop, remove, file, open, device, call, seal, unseal, derive, un64, bytes, hex, random, pair, give, take, merge, collect, load, save, on:f => listeners.push(f), devices:() => load("learn.base", {}).devs || {}, get problem() { return problem; }, get busy() { return !!busy; }};
+})();
+
+/* Who plays. Everybody gets a number from the store that stays the same for good; it is the name, too (user#482913), until there is one of their own. Asked for when it is needed first: after a round, in the profile, for a duel.
+   learn.user  [number, password, since]   learn.nick  [name, when it was given]. Both are part of the progress, connected devices are the same user */
+window.User = (() => {
+  const {load, save} = Sync, clean = v => String(v || "").replace(/\s+/g, " ").trim().slice(0, 20), id = () => load("learn.user", [])[0] || "", name = () => clean(load("learn.nick", [])[0]);
+  try { const old = clean(localStorage.getItem("learn.name")); if (old && !load("learn.nick", null)) save("learn.nick", [old, 0]); localStorage.removeItem("learn.name"); } catch {} // typed for a duel before there was a profile name
+  function rename(v) { v = clean(v); if (/^user ?#/i.test(v)) v = ""; if (v !== name()) { save("learn.nick", [v, Date.now()]); Sync.touch(true); } return v; } // nobody can take the number of somebody else as a name
+  let asked = null; const get = async () => { if (id()) return id(); const pass = Sync.random(24), r = await Sync.call("POST", "/u", pass, {}); if (r.id) { save("learn.user", [r.id, pass, Date.now()]); Sync.touch(true); } return id(); };
+  const ensure = () => id() ? Promise.resolve(id()) : navigator.webdriver && !window.SYNC_API ? Promise.resolve("") : asked ||= (navigator.locks ? navigator.locks.request("learn.user", get) : get()).catch(() => "").finally(() => { asked = null; }); // robots get none
+  return {id, name, shown:() => name() || (id() ? `user#${id()}` : ""), rename, ensure, soon:ms => Promise.race([ensure(), new Promise(r => setTimeout(r, ms))])};
 })();

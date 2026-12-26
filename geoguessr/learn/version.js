@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.44", at:"2026-12-26T15:03+01:00", list:[["new", "Duel lobby: the host chooses the quiz, locks the lobby and removes players. The others see every choice live"], ["new", "Duel lobby: whoever is watching can take a player's place"], ["new", "Everybody has a number that never changes, such as user#482913. Your name is changed in the profile"], ["better", "Duel: leaving asks first, wins are counted, and the browser tab tells you when somebody is ready"], ["fixed", "Windows closed on a click on their own edge"]]},
     {v:"1.43", at:"2026-12-26T14:46+01:00", list:[["new", "Live duel: finish first and you watch the other player. A full duel can be watched with its code"], ["new", "Live duel: emotes"], ["better", "Profile: the red number shows what it is about"]]},
     {v:"1.42", at:"2026-12-26T14:32+01:00", list:[["new", "Play together: two devices solve one quiz as a team"], ["fixed", "German: the profile was partly in English"], ["fixed", "List on phones: the choice of the region covered the topics"]]},
     {v:"1.41", at:"2026-12-26T14:18+01:00", list:[["new", "Live duel on two devices: both press Ready, 3 seconds, go"]]},

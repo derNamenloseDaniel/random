@@ -133,7 +133,7 @@ window.quizPicker = api => {
       if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
     },
     close(starts) { // starts: a quiz follows, the map does not have to be put back
-      if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; if (opts) home.before(opts); box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed();
+      if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; if (opts) home.before(opts); box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed(); if (Live.pick) Live.picked(false);
     },
     /* after a round: the ways that make sense from here, the best one first. In order, then mixed, then the next part, then everything */
     ways(q, miss, begin) { // q: the round that is over
@@ -160,17 +160,17 @@ window.quizPicker = api => {
     p.keys = sets.find(q => q.id === (id || now().id)).keys(); p.line = !!api.order() && api.ordered(); api.show(!id);
   }
   function mark() { // what is selected, in words. The button says what will start
-    const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; // what only this player has to repeat
+    const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; if (Live.pick) { $("#pgo").disabled = $("#plive").disabled; Live.peeked(); } // what only this player has to repeat
     const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} of ${s.n} right` : "", s.best ? `best time ${s.best}` : ""].filter(Boolean).join(" · ");
     $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard(s)) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc(s.note || "")}</p>`;
-    $("#pgo").innerHTML = `Start <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
+    $("#pgo").innerHTML = `${Live.pick ? "Take this quiz" : "Start"} <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
   function times() { // time rush: no limit, three times that fit this quiz, or a time of your own
     const o = Round.choices(api.rush()), v = Round.rush, own = v && !o.includes(v); return `<fieldset class="pseg prush"><legend>Time rush</legend><div>${[0, ...o].map(s => `<label><input type="radio" name="rush" value="${s || ""}"${s === v ? " checked" : ""}>${s ? "" : CLOCK}<span>${s ? Round.say(s) : "Off"}</span></label>`).join("")}<label class="own${own ? " on" : ""}" title="A time of your own, 1 to 120 seconds"><input id="rushown" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="…" aria-label="A time of your own in seconds" value="${own ? v.toLocaleString(document.documentElement.lang) : ""}"><span>s</span></label></div><p class="small soft">${v ? "Answer each question within this time." : "No time limit."}</p></fieldset>`;
   }
   function draw() {
     sets = api.sets(); const types = api.types(), kind = t => /w$/.test(t) ? t.slice(0, -1) : t, kinds = types.filter(t => kind(t) === t), own = t => types.filter(q => kind(q) === t), me = kind(api.type()), o = api.order(), at = $(".pbody")?.scrollTop || 0, ty = [api.type()], maps = api.maps() ? [false, true] : [false], row = [!!o && api.ordered()];
-    box.innerHTML = `<div class="phead"><h2>Choose a quiz</h2>${api.badge?.() || ""}<button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><div class="pbody">
+    box.innerHTML = `<div class="phead"><h2>${Live.pick ? "Quiz for the duel" : "Choose a quiz"}</h2>${api.badge?.() || ""}<button type="button" class="x" id="pclose" aria-label="Close" title="Close (Esc)">×</button></div><div class="pbody">${Live.pick ? Live.maps() : ""}
       ${kinds.length > 1 ? `<fieldset class="pseg${kinds.length > 2 ? " three" : ""}${kinds.length > 4 ? " five" : ""}"><legend>How</legend><div>${kinds.map(t => choice("type", t, t === me, TYPE[t][2], TYPE[t][0], behind(own(t), null, maps))).join("")}</div><p class="small soft">${TYPE[me][1]}</p></fieldset>` : ""}
       ${types.some(t => kind(t) !== t) ? `<fieldset class="pseg"${own(me).length > 1 ? "" : " disabled"}><legend>Answer</legend><div>${choice("write", "", api.type() === me, CLICK, "Click", behind([me], null, maps))}${choice("write", "w", api.type() !== me, WRITE, "Write", own(me).length > 1 ? behind([me + "w"], null, maps) : [0, 1])}</div><p class="small soft">${own(me).length < 2 ? "Here you always click: the name is the question." : api.type() !== me ? "Harder. Small typos are fine." : me === "name" || me === "shape" ? "Choose one of four names." : "Click it on the map."}</p></fieldset>` : ""}
       ${o ? `<fieldset class="pseg"><legend>Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed", behind(ty, [false], maps))}${choice("order", "1", api.ordered(), LINE, "In order", behind(ty, [true], maps))}</div><p class="small soft">${api.ordered() ? `${o} Good for learning.` : "Every question can be anywhere, like in the game."}</p></fieldset>` : ""}
@@ -178,15 +178,15 @@ window.quizPicker = api => {
       ${api.scope?.() ? `<fieldset class="pseg"><legend>Countries</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "All", api.scope()[2](false))}${choice("scope", "1", api.scope()[0], EYE, "In Street View", api.scope()[2](true))}</div><p class="small soft">${api.scope()[0] ? "Only what you can really get in the game." : "Every country, also those without Street View."}</p></fieldset>` : ""}
       ${times()}
       <fieldset class="plist"><legend>What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
-      <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live duel: both play at the same time, on two devices">${Duel.SWORDS}<span>Duel</span></button></div></div>`;
+      <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live duel: both play at the same time, on two devices">${Duel.SWORDS}<span>Duel</span></button></div></div>`; $("#plive").hidden = Live.pick;
     if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); $("#plive").onclick = () => { p.close(); Live.host(); }; mark(); $(".pbody").scrollTop = at;
   }
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {
-    if (opts?.contains(e.target)) return setTimeout(mark); const {name, value} = e.target; if (e.target.id === "rushown" || name === "rush") { Round.rush = value; draw(); return name ? $("input[name=rush]:checked")?.focus({preventScroll:true}) : undefined; } if (name === "set") { fresh = true; api.setSet(value); return mark(); }
+    if (opts?.contains(e.target)) return setTimeout(mark); const {name, value} = e.target; if (name === "lmap") return Live.map(value); if (e.target.id === "rushown" || name === "rush") { Round.rush = value; draw(); return name ? $("input[name=rush]:checked")?.focus({preventScroll:true}) : undefined; } if (name === "set") { fresh = true; api.setSet(value); return mark(); }
     if (name === "type") api.setType(api.types().includes(value + "w") && writes ? value + "w" : value); else if (name === "write") { writes = !!value; api.setType(api.type().replace(/w$/, "") + value); } else if (name === "map") api.setRoad(!!value); else if (name === "scope") api.scope()[1](!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
   });
-  box.addEventListener("submit", e => { e.preventDefault(); if (p.on) { p.close(true); api.start(); } });
+  box.addEventListener("submit", e => { e.preventDefault(); if (p.on && Live.pick) return Live.picked(true); if (p.on) { p.close(true); api.start(); } });
   const at = e => e.target.closest?.("[data-set]")?.dataset.set || null;
   box.addEventListener("pointerover", e => { if (e.pointerType !== "touch" && p.on && at(e) !== over) look(at(e)); });
   box.addEventListener("pointerleave", () => { if (p.on && over) look(null); });
@@ -225,7 +225,7 @@ window.quizPicker = api => {
       <div class="lways">${l.map((w, i) => `<div class="lway${i ? "" : " best"}${w.html && o.play ? " tall" : ""}"><p><b>${w.t}</b>${w.why ? `<span>${w.why}</span>` : ""}</p>${w.html || `<button class="btn${i ? "" : " main"}${i || k && !o.left ? "" : " nudge"}" id="${w.id}">${w.b}</button>`}</div>`).join("")}</div>
       <div class="lfoot">${o.sum ? `${starSum(o.sum)}<span class="lbar"><i style="width:${o.sum[0] / o.sum[1] * 100}%"></i></span>` : ""}<button id="tpause">Take a break</button></div>`;
     document.body.append(d); d.showModal(); for (const w of l) if (w.go) d.querySelector("#" + w.id).onclick = () => { lessonEnd.close(); w.go(); }; d.querySelector("#tpause").onclick = () => { lessonEnd.close(); o.quit(); };
-    d.querySelector(".x").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); d.addEventListener("keydown", e => e.stopPropagation()); /* the keys of the map rest */ d.querySelector(".best .btn")?.focus({preventScroll:true}); if (!k && !o.left) confetti(o.part === 1 ? .35 : .6); if (o.sum && s) countUp(d.querySelector(".lfoot .stars b"), o.sum[0] - Math.max(0, s[0] - s[1]));
+    d.querySelector(".x").onclick = () => d.close(); d.onclick = e => { if (clickedBeside(d, e)) d.close(); }; d.onclose = () => d.remove(); d.addEventListener("keydown", e => e.stopPropagation()); /* the keys of the map rest */ d.querySelector(".best .btn")?.focus({preventScroll:true}); if (!k && !o.left) confetti(o.part === 1 ? .35 : .6); if (o.sum && s) countUp(d.querySelector(".lfoot .stars b"), o.sum[0] - Math.max(0, s[0] - s[1]));
   };
   lessonEnd.close = () => { const d = document.querySelector("#lend"); if (d) { d.onclose = null; d.remove(); } };
   window.partNext = o => o.miss.length ? o.part : o.part === 1 && o.other < o.n ? 2 : 0;

@@ -4,9 +4,10 @@ The same progress on several devices, without an account. `worker.js` is a small
 
 ## What the store knows
 
-- Only encrypted progress, and when it was last changed. No names, no addresses. The key is in the browsers, the QR code and the links, always behind the `#` of an address, which browsers never send.
+- Encrypted progress, and when it was last changed. The key is in the browsers, the QR code and the links, always behind the `#` of an address, which browsers never send.
 - One user = one room. Its address, its password and the key for the progress are all derived from one random key of 256 bits.
 - A room that nobody uses for two years is deleted. So is a room when its last device leaves.
+- For every user: a number and a hash of its password, nothing else. The number is random with 6 digits; if it is taken after a few tries, it gets one digit more, so there is no limit (`POST /u`, `window.User` in `geoguessr/learn/sync.js`). Name and number are part of the encrypted progress; in a live duel the store sees the name while the lobby is open.
 - For wrong codes: a hash of the IP address, for 15 minutes.
 
 ## Connecting a device
@@ -30,6 +31,7 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 
 - `POST /d` opens a lobby and gives back six digits, `GET /d/<code>?id=<player>` tells which quiz it is, `/d/<code>/ws` is the WebSocket (hibernating, so waiting costs nothing).
 - Players send `ready`, `name`, `a` (one answer), `log` (all answers, at the end or after a lost connection) and `quit`. They get `state` (everything, from their own side) or `a` (an answer of the other one). Together: `team` and `got` (what is solved).
+- Only the host is listened to for `team`, `lock`, `kick`, `swap` and `pick` (another quiz, first as a preview, then `done`). If the host leaves, the other player is host. Nobody left: the lobby is gone.
 - Who comes when both seats are taken watches (`watch: true`, up to 20). `see` (the question, what was clicked instead) is only passed on, never stored. `tell` asks a player to send everything once. `emo` is an emote, for everybody.
 - When both are ready, the store picks a seed and the start in 3.4 seconds. From the seed both pages make the same order and the same questions (`geoguessr/learn/live.js`, `duel.js`).
 
