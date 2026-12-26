@@ -4,6 +4,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.63", at:"2026-12-26T20:52+01:00", list:[["new", "Ein neues Logo: der Pin mit dem Hut. Ein paar Wochen lang kleidet er sich passend zur Jahreszeit."], ["better", "Ein Klick auf ein Gebiet, das schon grün ist, zählt nicht mehr als Fehler."], ["better", "Ein geteilter Link zu einem Kontinent oder zu einem Land auf der Karte der größten Städte nennt ihn in der Vorschau, und die Karte zeigt beim Öffnen den gewählten Teil."]]},
+    {v:"1.62", at:"2026-12-26T20:47+01:00", list:[["new", "Sondertitel für die Menschen hinter Learnable maps."], ["fixed", "Freundesliste: Abstand zwischen „Du“ und deinem Titel."], ["better", "Die Toneinstellungen gibt es nur noch am Ton-Knopf, nicht mehr im Profil."]]},
     {v:"1.61", at:"2026-12-26T20:36+01:00", list:[["better", "Die Versionshinweise öffnen sich in einem Fenster, über die Ecke oben rechts."], ["better", "Der Ton-Knopf sitzt links bei den Zoom-Knöpfen, dort sind alle Toneinstellungen."], ["better", "Songs auswählen: verständlicher und mit einem Knopf zum Anhören."], ["fixed", "„Zurück zur Lobby“ verdeckt den Chat nicht mehr."]]},
     {v:"1.60", at:"2026-12-26T20:32+01:00", list:[["fixed", "Duell-Links funktionieren auch bei den größten Städten und den Départements in Frankreich."]]},
     {v:"1.59", at:"2026-12-26T20:28+01:00", list:[["better", "Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild."]]},

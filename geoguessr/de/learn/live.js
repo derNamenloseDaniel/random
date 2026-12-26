@@ -43,7 +43,7 @@ window.Live = (() => {
   const farewell = t => { if (out()) { drop(); bye = t; tag(); setTimeout(() => { if (bye === t) { bye = ""; tag(); } }, 9000); } else fail(t); };
 
   /* ---- the connection. It comes back by itself, the store tells everything once more ---- */
-  const dress = () => { const k = Cosmetics.mine(); send({t:"look", ...(k ? {k:{p:Sync.load("learn.avatar", "none"), ...k}} : {})}); }; // what the others see of me: only what I have chosen in the collection, and the picture with it. An older store does not know this and ignores it
+  const dress = () => { const k = Cosmetics.mine(), u = Cosmetics.gift("title:" + k?.t)?.honor ? Sync.load("learn.user", null) : null; send({t:"look", ...(u ? {u:[u[0], u[1]]} : {}), ...(k ? {k:{p:Sync.load("learn.avatar", "none"), ...k}} : {})}); }; // what the others see of me: only what I have chosen in the collection, and the picture with it. An older store does not know this and ignores it
   const send = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
   function connect() {
     clearTimeout(again); clearInterval(beat); Cosmetics.pictures(); const s = ws = new WebSocket(`${API.replace(/^http/, "ws")}/d/${code}/ws?id=${me()}&name=${encodeURIComponent(name())}${how === "w" ? "&watch=1" : ""}${User.id() ? "&u=" + User.id() : ""}`); let heard = Date.now();
