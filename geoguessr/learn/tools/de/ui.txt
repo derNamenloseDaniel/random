@@ -2825,3 +2825,5 @@ Five new maps: curve arrows, US license plates, phone codes of the USA and of Sp
 = Fünf neue Karten: Kurvenpfeile, Kennzeichen der USA, Vorwahlen der USA und Spaniens, Internet-Endungen mit Ländervorwahlen.
 After a wrong answer you see what your pick really looks like, right beside the question.
 = Nach einer falschen Antwort siehst du direkt neben der Frage, wie deine Wahl wirklich aussieht.
+A file that fails to load no longer leaves an empty page.
+= Lädt eine Datei nicht, bleibt die Seite nicht mehr leer.
