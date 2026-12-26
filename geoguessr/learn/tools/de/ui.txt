@@ -2425,3 +2425,47 @@ Accept
 = {0} wurde gefragt.
 {0} is offline.
 = {0} ist offline.
+Locked duel: others may ask to join if the host allows it. Let in, deny or ignore, all of it can be taken back
+= Gesperrtes Duell: Andere dürfen anfragen, wenn der Host es erlaubt. Reinlassen, ablehnen oder ignorieren, alles lässt sich zurücknehmen
+Duel chat: the host can hide messages and show them again
+= Duell-Chat: Der Host kann Nachrichten ausblenden und wieder einblenden
+Hidden by the host
+= Vom Host ausgeblendet
+Show again
+= Wieder einblenden
+Hide for everybody
+= Für alle ausblenden
+Others may ask to join
+= Andere dürfen anfragen
+Locked, others may ask
+= Gesperrt, andere dürfen anfragen
+wants to join
+= möchte mitmachen
+Let in
+= Reinlassen
+Deny
+= Ablehnen
+No more requests from them
+= Keine Anfragen mehr von dieser Person
+Ignore
+= Ignorieren
+Somebody wants to join
+= Jemand möchte mitmachen
+Allow again
+= Wieder erlauben
+Shut out: {0}
+= Ausgeschlossen: {0}
+This lobby is locked
+= Diese Lobby ist gesperrt
+You can ask the host to let you in.
+= Du kannst den Host fragen, ob du mitmachen darfst.
+Ask to join
+= Anfragen
+The host said no.
+= Der Host hat abgelehnt.
+Too many are asking right now. Please try again later.
+= Gerade fragen zu viele an. Bitte versuch es später noch einmal.
+Waiting for the host…
+= Warte auf den Host…
+After a miss, photo and drawing fit into the box again (languages of India)
+= Nach einem Fehler passen Foto und Zeichnung wieder in den Kasten (Sprachen Indiens)
