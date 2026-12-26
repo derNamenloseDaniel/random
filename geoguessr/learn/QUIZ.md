@@ -221,6 +221,21 @@ Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was r
 - `learn/tools/biggest_cities.py` makes all files. The versions in `lands` change by themselves, no `?v=` to count up.
 - Tests: `cities_test.js` opens every country.
 
+Which cities: 1 to 10, 11 to 20, 21 to 40 by population, fewer in small countries. One close to a bigger one is left out. GeoNames and Wikidata together: if they differ by less than 1.7 times, Wikidata from 2017 or later, else GeoNames; if by more, the smaller one, the other often is a whole region. Corrections by hand and their sources: `learn/tools/biggest_cities.txt`. The last ones (December 2026) were put into the made files directly, not by a full build.
+
+To build again, in `learn/tools`, with numpy and shapely 2.1 or newer (figures may then differ a little):
+
+- `cities500.txt`: https://download.geonames.org/export/dump/cities500.zip (GeoNames, CC BY 4.0).
+- Folder `ne`: Natural Earth 1:10m from https://github.com/nvkelso/natural-earth-vector/tree/master/geojson (public domain), renamed: `ne_10m_admin_0_countries` = `countries.geojson`, `ne_10m_admin_1_states_provinces_lines` = `lines.geojson`, `ne_10m_populated_places` = `places.geojson`, `ne_10m_rivers_lake_centerlines` = `rivers.geojson`, `ne_10m_lakes` = `lakes.geojson`, `ne_10m_roads` = `roads.geojson`.
+
+```
+python biggest_cities_fetch.py cities500.txt wikidata
+python biggest_cities_labels.py cities500.txt wikidata ne/places.geojson
+python biggest_cities.py cities500.txt wikidata ne .. [FR,DE]
+```
+
+A list of countries at the end builds only their maps. After a change of the texts of the page: `node mention_texts.js`, and the new id of `world-cities` goes into `learn/places/world-cities.js`.
+
 ## Maps of the whole world
 
 - `learnable-world.html` is the main one. Others, such as the road lines, have `country:"World"` in `catalog.js` and stand below "World quiz" on the overview. The name of their page ends in `-world.html`, so the German names of the countries come from the section `world` of `data.txt`.
