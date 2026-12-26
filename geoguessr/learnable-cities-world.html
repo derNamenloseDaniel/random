@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Cities World</title>
-<meta name="description" content="Learn where the biggest cities of 93 countries are: a click quiz for every country in GeoGuessr, with a short lesson, road maps and names in the local script.">
+<!-- previews.js -->
+<title>Biggest cities: number 1 to 10</title>
+<meta name="description" content="Direction signs name the next big cities. Learn where the ten biggest of 93 countries are.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Biggest cities: number 1 to 10">
+<meta property="og:description" content="Direction signs name the next big cities. Learn where the ten biggest of 93 countries are.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-cities-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/cities-world-top.jpg?v=9a2ec65f">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biggest cities: number 1 to 10, 93 countries">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-cities-world.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=26"></script><script src="learn/related.js?v=3"></script>
@@ -29,7 +44,12 @@ const GROUPS = l => { const has = new Set(Object.values(CITY.layers[l].items).ma
 const LEVEL = {unit:["city", "cities"], ask:"name", show:"name", points:true, dots:true, modes:["find", "name"], write:true, facts:v => [["Population", `${PEOPLE(v.p)} (number ${v.r})`], ...(v.w ? [["Local script", v.w]] : []), ...(v.x ? [["In English", v.x]] : []), ...(v.cap ? [["Capital of", v.cap]] : []), ...(v.known ? [["Known for", v.known]] : [])]};
 const SOME = (l, a, b) => { const o = CITY.layers[l].items, ks = Object.keys(o).filter(k => o[k].g === FROM).slice(a, b); return {layer:l, keys:ks, rows:CITY.land ? Object.fromEntries(ks.map(k => [k, PEOPLE(o[k].p) + (o[k].known ? `. ${o[k].known[0].toUpperCase()}${o[k].known.slice(1)}` : "")])) : {}}; }; // a step of the lesson
 window.LEARN = {
-  key:"world-cities", id:"cities", country:"World", title:"Learnable Cities World", placeholder:"Find a city", search:"world", areaMap:"City map",
+  views:{
+    top:{title:"Biggest cities: number 1 to 10", text:"Direction signs name the next big cities. Learn where the ten biggest of {n} countries are.", count:Object.keys(GROUPS("top")).length, unit:"countries"},
+    next:{title:"Biggest cities: number 11 to 20", text:"These are mostly on signs in their own region. Learn where they are in {n} countries.", count:Object.keys(GROUPS("next")).length, unit:"countries"},
+    more:{title:"Biggest cities: number 21 to 40", text:"The smaller the city on the sign, the more it tells you. Learn the next ones of {n} large countries.", count:Object.keys(GROUPS("more")).length, unit:"countries"}
+  },
+  key:"world-cities", id:"cities", country:"World", placeholder:"Find a city", search:"world", areaMap:"City map",
   lands:LANDS.map(([n, o]) => [n, Object.entries(o)]),
   layers:[{id:"top", label:"1–10", groups:GROUPS("top"), ...LEVEL}, {id:"next", label:"11–20", groups:GROUPS("next"), ...LEVEL}, {id:"more", label:"21–40", groups:GROUPS("more"), ...LEVEL}],
   introTitle:"A city on a sign is a place on the map", intro:`<p>Direction signs name the next big cities. If you know where they are, one sign gives you the region.</p>
@@ -52,4 +72,5 @@ window.LEARN = {
 </script>
 <script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
 <script src="learn/quiz.js?v=67"></script><script src="learn/places/world-cities.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
+<script src="learn/friends.js?v=1"></script>
 </body></html>

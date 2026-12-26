@@ -10904,10 +10904,18 @@ Calistemon
 = Calistemon
 
 ## departments-france
-Learnable Departments France
-= Lernkarte: Départements Frankreich
-Learn the 13 regions and 96 departments of France and their numbers on a map, with a click quiz for GeoGuessr.
-= Lerne die 13 Regionen und 96 Départements Frankreichs mit ihren Nummern auf der Karte, mit Klick-Quiz für GeoGuessr.
+Regions of France
+= Regionen von Frankreich
+From Bretagne in the west to Corse in the sea. The {n} regions are the first step to all departments.
+= Von Bretagne im Westen bis Corse im Meer. Die {n} Regionen sind der erste Schritt zu allen Départements.
+Departments of France
+= Départements von Frankreich
+A sign at the border of a department shows its name. Learn where all {n} of them are.
+= An der Grenze eines Départements steht ein Schild mit dem Namen. Lern, wo alle {n} liegen.
+Department numbers of France
+= Nummern der Départements
+A postal code on a shop begins with 33? Then you are in Gironde. Learn the numbers of all {n} departments.
+= Eine Postleitzahl am Laden beginnt mit 33? Dann bist du in Gironde. Lern die Nummern aller {n} Départements.
 e.g. 33120, Gironde or Biarritz
 = z. B. 33120, Gironde, Biarritz
 Five in the north, from the Channel to Belgium.
@@ -11368,10 +11376,20 @@ Jeff Attaway
 = Jeff Attaway
 CC BY 2.0
 = CC BY 2.0
-Learnable Cities World
-= Lernbare Städte Welt
-Learn where the biggest cities of 93 countries are: a click quiz for every country in GeoGuessr, with a short lesson, road maps and names in the local script.
-= Lerne, wo die größten Städte von 93 Ländern liegen: ein Klickquiz für jedes Land in GeoGuessr, mit kurzer Lektion, Straßenkarte und Namen in der Schrift des Landes.
+Biggest cities: number 1 to 10
+= Größte Städte: Platz 1 bis 10
+Direction signs name the next big cities. Learn where the ten biggest of {n} countries are.
+= Wegweiser nennen die nächsten großen Städte. Lern, wo in {n} Ländern die zehn größten liegen.
+Biggest cities: number 11 to 20
+= Größte Städte: Platz 11 bis 20
+These are mostly on signs in their own region. Learn where they are in {n} countries.
+= Sie stehen meist auf Schildern in ihrer eigenen Region. Lern in {n} Ländern, wo sie liegen.
+Biggest cities: number 21 to 40
+= Größte Städte: Platz 21 bis 40
+The smaller the city on the sign, the more it tells you. Learn the next ones of {n} large countries.
+= Je kleiner die Stadt auf dem Schild, desto mehr verrät sie. Lern die nächsten in {n} großen Ländern.
+countries
+= Länder
 city
 = Stadt
 Population

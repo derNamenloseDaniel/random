@@ -22,7 +22,7 @@ function views(html, lang) {
   const w = {}; w.window = w; vm.createContext(w); vm.runInContext(data(html), w); vm.runInContext([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => /window\.LEARN\s*=/.test(x)), w);
   const C = w.LEARN, D = w.LEARN_DATA; return (C.layers || [2, 3].map(id => ({ id, unit: ["", LANG[lang].areas] }))).map(l => {
     const v = C.views?.[l.id]; if (!v) throw Error(`${C.key}: no title and text for the view ${l.id}, see "Link previews" in QUIZ.md`);
-    const n = Object.values(C.layers ? D.layers[l.id].items : D["r" + l.id]).filter(x => !x.skip).length; return { id: String(l.id), title: v.title, text: v.text.replaceAll("{n}", n), n: v.count === false ? undefined : n, unit: v.unit || l.unit[1] };
+    const n = v.count > 0 ? v.count : Object.values(C.layers ? D.layers[l.id].items : D["r" + l.id]).filter(x => !x.skip).length; return { id: String(l.id), title: v.title, text: v.text.replaceAll("{n}", n), n: v.count === false ? undefined : n, unit: v.unit || l.unit[1] };
   });
 }
 const picture = (page, v, lang) => `learn/preview/${lang}/${nameOf(page)}${v.id && "-" + v.id}.jpg`, go = (page, v, lang) => `go/${lang === "en" ? "" : lang + "/"}${nameOf(page)}-${v.id}.html`, of = v => hash(JSON.stringify([LOOK, v.title, v.n, v.unit]));
@@ -71,6 +71,7 @@ const PICK = { // pictures of a view, else some of every group. A word is writte
 };
 const FRAMED = /^highway-signs|kanji$/; // pictures that need a white ground
 const SOFT = /provinces-canada/; // maps whose shapes end in a straight line in the north: they fade out there
+const LAND = { "cities-world-top": "FR", "cities-world-next": "ES", "cities-world-more": "US" }; // one map for many countries: which one the picture shows
 const VIEW = { "phone-codes-japan": [330, 12, 977, 860], "prefectures-japan": [330, 12, 977, 860], "road-numbers-britain": [90, 200, 422, 781], "highways-norway": [30, 640, 760, 1477] }; // a part of the map, where far islands make the rest small
 async function draw(todo) {
   const TESTS = path.join(G, "../tests"), { pathToFileURL } = require("url"), at = f => pathToFileURL(path.join(G, f)).href, b = await require(path.join(TESTS, "node_modules/puppeteer-core")).launch(require(path.join(TESTS, "browser.js"))), old = made(), icon = file("learn/icon.svg");
@@ -80,7 +81,7 @@ async function draw(todo) {
     const { page, lang, v } = t;
     const p = await b.newPage(); await p.setViewport({ width: 1200, height: 800 }); await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]); let o;
     await p.evaluateOnNewDocument(l => { try { localStorage.clear(); localStorage.setItem("learn.lang", l); localStorage.setItem("learn.tip", "1"); for (const id of ["world", "wlines"]) localStorage.setItem(id + ".opt", '{"sv":false}'); } catch {} }, lang);
-    if (v.id) { await p.goto(`${at((lang === "en" ? "" : lang + "/") + page)}?mode=${v.id}&view=code`, { waitUntil: "load" }); o = await p.evaluate(read, PICK[`${nameOf(page)}-${v.id}`] || null); }
+    if (v.id) { await p.goto(`${at((lang === "en" ? "" : lang + "/") + page)}?mode=${v.id}&view=code${LAND[`${nameOf(page)}-${v.id}`] ? "&set=" + LAND[`${nameOf(page)}-${v.id}`] : ""}`, { waitUntil: "load" }); o = await p.evaluate(read, PICK[`${nameOf(page)}-${v.id}`] || null); }
     else { await p.goto(at("learnable-overview.html")); o = { map: await p.evaluate(() => { const A = LEARN_ATLAS, H = [200, 268, 322, 28, 46, 140, 92, 12, 228]; return { view: A.fit, items: Object.entries(A.items).map(([k, [d]], i) => ({ d, fill: LEARN_CATALOG.maps.some(m => m.iso === k) ? `hsl(${H[i % H.length]} 74% 60%)` : "#ffffff24" })) }; }) }; }
     if (SOFT.test(page)) o.map.soft = true; if (VIEW[nameOf(page)]) o.map.view = VIEW[nameOf(page)]; await p.close(); await sheet.evaluate(o => draw(o), { ...o, title: v.title, n: v.n, unit: v.unit, site: LANG[lang].site, look: FRAMED.test(`${nameOf(page)}-${v.id}`) ? "" : "free", icon });
     const to = picture(page, v, lang), f = path.join(G, to); fs.mkdirSync(path.dirname(f), { recursive: true }); let jpg; for (const quality of [88, 82, 76, 70, 62, 54]) { jpg = await sheet.screenshot({ type: "jpeg", quality }); if (jpg.length < 110000) break; }
@@ -92,6 +93,7 @@ async function draw(todo) {
 function read(pick) {
   const num = (k, t) => t && String(t).length < 5 ? String(t) : "";
   if (typeof REG !== "undefined") return { map: { view: D.fit, items: Object.keys(REG[mode]).map(k => ({ d: REG[mode][k].d, fill: tint(k), l: REG[mode][k].l[0], t: k })) }, codes: true }; // map-quiz.js
+  if (window.LEARN_LAND) return { map: { view: D.fit, land: B.land, borders: B.borders, items: [{ d: B.own, fill: "hsl(228 52% 56%)" }, ...Object.values(I).filter(v => v.g === D.land).map(v => ({ dot: v.l[0], name: v.n }))] } }; // the biggest cities
   const own = L.ask === "number" || L.show === "abbr" && L.ask === "name" || mode === "kanji", keys = KS.filter(k => !(I[k].on && !I[k].of) && (I[k].d || I[k].line)), items = keys.map(k => ({ d: roads ? "" : I[k].d, line: roads ? I[k].line : "", fill: tint(k), l: I[k].l?.[0], t: own ? num(k, L.ask === "number" ? codeOf(k) : mode === "kanji" ? I[k].n : I[k].a) : "", dot: mode === "capital" && I[k].city ? I[k].city.slice(1, 3) : undefined, ...(isShield() ? { shield: shieldIcon(L.shield, digits(k), 50), at: spots(k).slice(0, 12) } : {}) }));
   const map = { view: D.layers[mode].fit || D.fit, land: B.land || window.LEARN_GEO?.land, borders: B.borders, lines: B.lines, items }; if (pick) return { map, pics: pick }; if (L.ask !== "image") return { map, codes: L.ask === "number" };
   const drawn = k => { const u = L.icons && I[k].pics || [I[k].img]; return u.find(x => x && !/\.jpg$/.test(x)); }, seen = new Set(), all = Object.keys(I).filter(k => !I[k].skip && drawn(k) && !seen.has(drawn(k)) && seen.add(drawn(k))), by = {}; for (const k of all) (by[I[k].g] ||= []).push(k); // no photos: there is no room for their author and license
@@ -102,12 +104,12 @@ function read(pick) {
 async function main([what, view]) {
   if (what === "check") { const bad = check(); console.log(bad.join("\n") || "link previews: up to date"); process.exitCode = bad.length ? 1 : 0; return; }
   const old = made(), all = list(), todo = all.filter(a => what === "all" || (what ? nameOf(a.page) === nameOf(what) && (!view || a.v.id === view) : old[picture(a.page, a.v, a.lang)] !== of(a.v) || !fs.existsSync(path.join(G, picture(a.page, a.v, a.lang)))));
-  if (what && !todo.length) throw Error("no such page or view: " + [what, view].join(" ")); if (todo.length) await draw(todo);
+  if (what && !todo.length) throw Error("no such page or view: " + [what, view].join(" ")); const german = quiet => require("child_process").spawnSync(process.execPath, [path.join(__dirname, "translate.js")], { stdio: quiet ? "ignore" : "inherit" }); if (todo.length) { german(true); await draw(todo); } // the pictures are taken of the built pages
   const pics = new Set(all.map(a => picture(a.page, a.v, a.lang))), now = made(); for (const f of files("learn/preview")) if (!pics.has(f) && !/made\.json$/.test(f)) fs.rmSync(path.join(G, f)); for (const k in now) if (!pics.has(k)) delete now[k];
   save(now);
   for (const page of PAGES()) { const h = file(page), n = put(h, page, "en"); if (n !== h) fs.writeFileSync(path.join(G, page), n); }
   const pages = goPages(all); for (const f of files("go")) if (!pages[f]) fs.rmSync(path.join(G, f)); for (const f in pages) { const p = path.join(G, f); fs.mkdirSync(path.dirname(p), { recursive: true }); if (!fs.existsSync(p) || file(f) !== pages[f]) fs.writeFileSync(p, pages[f]); }
-  console.log(`${todo.length} pictures made, ${all.length} in all, ${Object.keys(pages).length} pages in go/`); require("child_process").spawnSync(process.execPath, [path.join(__dirname, "translate.js")], { stdio: "inherit" });
+  console.log(`${todo.length} pictures made, ${all.length} in all, ${Object.keys(pages).length} pages in go/`); german();
 }
 module.exports = { put, bare, check, views, list, picture, go };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e); process.exit(1); });

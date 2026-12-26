@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- The picture of a link preview, 1200 x 630. tools/previews.js opens this page, calls draw(o) and takes the picture.
-     o: {title, n, unit, site, pics:[address], map:{view:[x0, y0, x1, y1], land, borders, lines, items:[{d, line, fill, l:[x, y, r], t, shield, dot}]}, codes: true = the map is about its numbers} -->
+     o: {title, n, unit, site, pics:[address], map:{view:[x0, y0, x1, y1], land, borders, lines, items:[{d, line, fill, l:[x, y, r], t, shield, dot, name}]}, codes: true = the map is about its numbers} -->
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Nunito;src:url(../fonts/nunito-latin-italic.woff2);font-style:italic;font-weight:400 1000}
@@ -53,6 +53,10 @@ async function draw(o) {
     el("text", {x:X(i.l[0]), y:Y(i.l[1]), class:"num", style:`font-size:${f.toFixed(1)}px;stroke-width:${(f * .2).toFixed(1)}px`}, svg).textContent = i.t;
   }
   if (!o.codes && taken.length < coded.length * .4) svg.querySelectorAll(".num").forEach(e => e.remove()); // only a few letters look like a mistake
+  const names = []; for (const i of m.items) if (i.name) { // cities: the name beside its dot, where there is room
+    const c = document.createElementNS(NS, "text"), x = X(i.dot[0]), y = Y(i.dot[1]); c.setAttribute("class", "num"); c.style.cssText = "font-size:27px;stroke-width:6px"; c.textContent = i.name; svg.append(c); const w = c.getComputedTextLength();
+    const at = [[x + 11 + w / 2, y], [x - 11 - w / 2, y], [x, y - 23], [x, y + 25]].find(([a, b]) => a - w / 2 > box.x - 6 && a + w / 2 < 1190 && b > box.y - 6 && b < 612 && !names.some(n => Math.abs(n[0] - a) < (n[2] + w) / 2 + 6 && Math.abs(n[1] - b) < 29) && !m.items.some(o => o.dot && o !== i && Math.abs(X(o.dot[0]) - a) < w / 2 + 7 && Math.abs(Y(o.dot[1]) - b) < 19)); if (!at) { c.remove(); continue; } names.push([...at, w]); c.setAttribute("x", at[0]); c.setAttribute("y", at[1]);
+  }
   const put = []; for (const i of m.items) if (i.shield) for (const [x, y] of i.at) { // some shields, apart from each other
     const a = [X(x), Y(y)]; if (put.length >= 14 || a[0] < box.x + 26 || a[0] > box.x + box.w - 26 || a[1] < box.y + 24 || a[1] > box.y + box.h - 24 || put.some(p => Math.hypot(p[0] - a[0], (p[1] - a[1]) * 1.15) < 104)) continue; put.push(a);
     const e = add("", i.shield); e.style.cssText = `position:absolute;left:${a[0]}px;top:${a[1]}px;transform:translate(-50%,-50%);line-height:0`; break;
