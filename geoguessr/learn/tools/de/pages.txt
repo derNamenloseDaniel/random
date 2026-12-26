@@ -9072,16 +9072,28 @@ large holes down to the ground
 Kulcsár Dávid
 = Kulcsár Dávid
 ## pairs-world
+Black on yellow
+= Schwarz auf Gelb
+Yellow on black
+= Gelb auf Schwarz
+Red on white
+= Rot auf Weiß
+White on red
+= Weiß auf Rot
+Black on white
+= Schwarz auf Weiß
+White on black
+= Weiß auf Schwarz
+White on blue
+= Weiß auf Blau
+Yellow on blue
+= Gelb auf Blau
 Yellow, almost orange
 = Gelb, fast orange
-White arrow on red
-= Weißer Pfeil auf Rot
 Thin red border
 = Dünner roter Rand
 Thin white rim
 = Dünner weißer Rand
-White arrow on blue
-= Weißer Pfeil auf Blau
 Thin black line inside
 = Innen dünne schwarze Linie
 Yellow with some orange
@@ -9556,10 +9568,6 @@ Straight arm, right
 = Gerader Arm rechts
 Left again
 = Wieder links
-Red arrow on white
-= Roter Pfeil auf Weiß
-Black arrow on yellow
-= Schwarzer Pfeil auf Gelb
 Three lines in the middle
 = Drei Linien in der Mitte
 White dashes between the yellow
@@ -9588,8 +9596,6 @@ Back: gray
 = Hinten: grau
 They drive on the left
 = Hier fährt man links
-Black arrow on white
-= Schwarzer Pfeil auf Weiß
 Steel beam
 = Stahlträger
 Second steel beam
@@ -10906,16 +10912,12 @@ Sharp curves have signs with arrows. Every country picks its own colors, so one 
 = In scharfen Kurven stehen Tafeln mit Pfeilen. Jedes Land hat seine eigenen Farben, also kann dir eine einzige Kurve verraten, wo du bist.
 Black board with yellow arrows beside an empty road
 = Schwarze Tafel mit gelben Pfeilen an einer leeren Straße
-Yellow arrows
-= Gelbe Pfeile
 on black
 = auf Schwarz
 Kenneth Allen
 =
 Blue signs with one white arrow each, in a curve
 = Blaue Tafeln mit je einem weißen Pfeil in einer Kurve
-One white arrow
-= Ein weißer Pfeil
 on blue
 = auf Blau
 Marc Mongenet
@@ -11066,25 +11068,39 @@ Bright yellow-green frame
 = Leuchtend gelbgrüner Rahmen
 Thin black border
 = Dünner schwarzer Rand
-Blue arrow on white
-= Blauer Pfeil auf Weiß
 Safe speed for the curve
 = Sicheres Tempo für die Kurve
 No border
 = Kein Rand
 Tip stops before the edge
 = Spitze endet vor dem Rand
-Black arrow on yellow
-= Schwarzer Pfeil auf Gelb
 Yellow, almost orange
 = Gelb, fast orange
-White arrow on red
-= Weißer Pfeil auf Rot
 Thin red border
 = Dünner roter Rand
 Thin white rim
 = Dünner weißer Rand
-White arrow on blue
-= Weißer Pfeil auf Blau
 Thin black line inside
 = Innen dünne schwarze Linie
+Yellow
+= Gelb
+White
+= Weiß
+Blue on white
+= Blau auf Weiß
+Black on yellow
+= Schwarz auf Gelb
+Yellow on black
+= Gelb auf Schwarz
+Red on white
+= Rot auf Weiß
+White on red
+= Weiß auf Rot
+Black on white
+= Schwarz auf Weiß
+White on black
+= Weiß auf Schwarz
+White on blue
+= Weiß auf Blau
+Yellow on blue
+= Gelb auf Blau

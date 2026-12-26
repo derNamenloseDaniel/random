@@ -4588,7 +4588,7 @@ Black arrows on yellow, long
 Tall, black arrow on yellow, black border
 = Hoch, schwarzer Pfeil auf Gelb, schwarzer Rand
 Black arrows on yellow, with the speed
-= Schwarze Pfeile auf Gelb, mit Tempo
+= Schwarz auf Gelb, mit Tempo
 Tall, red arrow on white
 = Hoch, roter Pfeil auf Weiß
 Wikipedia
