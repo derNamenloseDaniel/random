@@ -2659,3 +2659,41 @@ Profile, a friend has asked
 = Profil, ein Freund hat gefragt
 Add
 = Hinzufügen
+{0}: {1} of {2} in {3}
+= {0}: {1} von {2} in {3}
+Put away
+= Weglegen
+Send it straight to a friend
+= Direkt an einen Freund schicken
+Has enough challenges
+= Hat genug Herausforderungen
+Not possible right now
+= Geht gerade nicht
+Sent
+= Geschickt
+Not possible right now
+= Geht gerade nicht
+Invited
+= Eingeladen
+After the round
+= Nach der Runde
+Is coming
+= Kommt gleich
+Not now
+= Jetzt nicht
+Invite a friend
+= Freund einladen
+{0} invites you to a duel. The answer can wait until after the round
+= {0} lädt dich zum Duell ein. Die Antwort hat Zeit bis nach der Runde
+{0} invites you to a duel. After the round
+= {0} lädt dich zum Duell ein. Nach der Runde
+After the round
+= Nach der Runde
+invites you
+= lädt dich ein
+{0} invites you to a duel
+= {0} lädt dich zum Duell ein
+Not now
+= Jetzt nicht
+{0} invites you to a duel
+= {0} lädt dich zum Duell ein

@@ -42,14 +42,17 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 
 ## Friends
 
-The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to the password: `card` (what friends see), `pals` (`in` asks me, `out` asked by me, `ok` friends), `c:<number>` (a copy of the card of each friend, so one request shows them all), `off` (blocked), `link` and `here`/`on` (where this player and the friends are). The browser part is `geoguessr/learn/friends.js`.
+The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to the password: `card` (what friends see), `pals` (`in` asks me, `out` asked by me, `ok` friends), `c:<number>` (a copy of the card of each friend, so one request shows them all), `off` (blocked), `link`, `inbox` (challenges and invitations, a round to beat is in `v:<id>`), `sent` (own open invitations and what came back) and `here`/`on` (where this player and the friends are). The browser part is `geoguessr/learn/friends.js`.
 
 - `POST /u/<number>` with the password and `t`: `get`, `card`, `link` (a link for 7 days, `fresh` ends the old one), `add`, `yes`, `no` (declined, taken back, removed), `block`, `free`, `erase`. Everything that shows a player to somebody brings the own card along.
 - **Both have to agree.** By number the other one is asked and sees only name and picture until the answer. With a link (`#friend=<number>.<key>`, 96 bits) the one who made it has said yes already.
 - `POST /u/<number>/link` tells whose link it is: name and picture. Ten wrong links or numbers from one address: a break of 15 minutes.
+- `send`: a finished round (`v`, the text of a challenge link) for a friend, who fetches it with `read` and puts it away with `done`. At most five waiting per friend.
+- `invite`: into the lobby `code` of a live duel, valid for 30 minutes, one per friend. The friend answers with `reply` (`yes`, `later`, `no`), the inviter sees it in the lobby. `undo` takes all of them back: the lobby is gone, or its second seat is taken. Before the notice is shown, the page asks `GET /d/<code>` whether there is still a seat.
+- At most 30 challenges and invitations at once. Removing a friend removes theirs, too.
 - Declined or blocked: who asked is not told. Blocked requests do not arrive.
 - `erase` deletes the number, the card and the friendships on both sides. "Delete my progress" does not touch friends.
-- `/u/<number>/ws` is one hibernating WebSocket per page, only for players with friends or open requests. The password goes along as a subprotocol, not in the address. The page sends `at` (where it is), it gets `all`, `card` and `on`. Several pages: what somebody does counts more than a page in the background. Offline is told nine seconds after the last page has closed, so changing pages is not seen.
+- `/u/<number>/ws` is one hibernating WebSocket per page, only for players with friends or open requests. The password goes along as a subprotocol, not in the address. The page sends `at` (where it is), it gets `all` (also after every change of the inbox, so what was answered in one tab is gone in all of them), `card` and `on`. Several pages: what somebody does counts more than a page in the background. Offline is told nine seconds after the last page has closed, so changing pages is not seen.
 - The object of a player tells the objects of the friends what has changed, and these tell their pages. Nobody polls.
 - Limits: 50 friends, 20 open requests in each direction, 200 blocked, 40 `at` a minute.
 
