@@ -285,6 +285,7 @@ if __name__ == "__main__":
                 if isinstance(v, list): v = p.outline(Point(v[:2]).buffer(v[2]))
                 O[n] = {**v, "n": n.replace("Chinese", "China").replace("Cambodian", "Cambodia")}
             q.write_js(os.path.join(OUT, "places", key + ".js"), "window.LEARN_PLACES", {"all": O}); print(f"## {key}: {len(O)} landscapes and neighbors")
+    for key in [k for k in ("world-cities",) if not ONLY or k in ONLY]: q.write_js(os.path.join(OUT, "places", key + ".js"), "window.LEARN_PLACES", {"id": T["#"][key], "all": {}, "at": {}})  # one page for many countries: its texts are the same for all of them, no place to point at
     for key in [k for k in ONLY or PAGES if k in PAGES]:
         p = setup(key); hand = HAND.get(key, {}); got = collections.defaultdict(collections.Counter); at = {}; left = collections.Counter(); log = {}; broken = {}
         aliases = {} # "English: Tyrol" is another name of the area itself

@@ -11202,3 +11202,121 @@ Start with the regions, then the names of one region at a time.
 = Fang mit den Regionen an, dann die Namen, immer eine Region.
 Then the numbers, by region or by their first digit in the map filter.
 = Dann die Nummern, nach Region oder im Kartenfilter nach der ersten Ziffer.
+
+## cities-world
+Kosovo
+= Kosovo
+Montenegro
+= Montenegro
+Portugal
+= Portugal
+Ukraine
+= Ukraine
+Bhutan
+= Bhutan
+Israel
+= Israel
+Malaysia
+= Malaysia
+Nepal
+= Nepal
+Oman
+= Oman
+Sri Lanka
+= Sri Lanka
+Taiwan
+= Taiwan
+Eswatini
+= Eswatini
+Ghana
+= Ghana
+Lesotho
+= Lesotho
+Namibia
+= Namibia
+Nigeria
+= Nigeria
+Uganda
+= Uganda
+Costa Rica
+= Costa Rica
+Guatemala
+= Guatemala
+Panama
+= Panama
+Uruguay
+= Uruguay
+Jeff Attaway
+= Jeff Attaway
+CC BY 2.0
+= CC BY 2.0
+Learnable Cities World
+= Lernbare Städte Welt
+Learn where the biggest cities of 93 countries are: a click quiz for every country in GeoGuessr, with a short lesson, road maps and names in the local script.
+= Lerne, wo die größten Städte von 93 Ländern liegen: ein Klickquiz für jedes Land in GeoGuessr, mit kurzer Lektion, Straßenkarte und Namen in der Schrift des Landes.
+city
+= Stadt
+Population
+= Einwohner
+{0} (number {1})
+= {0} (Nummer {1})
+Local script
+= Schrift vor Ort
+In English
+= Auf Deutsch
+Capital of
+= Hauptstadt von
+Known for
+= Bekannt für
+Find a city
+= Stadt suchen
+City map
+= Städtekarte
+A city on a sign is a place on the map
+= Eine Stadt auf dem Schild ist ein Ort auf der Karte
+Direction signs name the next big cities. If you know where they are, one sign gives you the region.
+= Wegweiser nennen die nächsten großen Städte. Weißt du, wo sie liegen, verrät dir ein Schild die Region.
+Green sign on a freeway in Serbia: Šid 137 km, Novi Sad 107 km, Belgrade 25 km, in Cyrillic and Latin letters
+= Grünes Schild an einer Autobahn in Serbien: Šid 137 km, Novi Sad 107 km, Belgrad 25 km, in kyrillischen und lateinischen Buchstaben
+This one in Serbia names Šid, Novi Sad and Belgrade in both scripts. It stands just southeast of Belgrade.
+= Dieser in Serbien nennt Šid, Novi Sad und Belgrad in beiden Schriften. Er steht kurz vor Belgrad, südöstlich davon.
+Every country has its 10 to 40 biggest cities here, the biggest first. Choose the country on the map.
+= Jedes Land hat hier seine 10 bis 40 größten Städte, die größten zuerst. Das Land wählst du auf der Karte.
+A city close to a bigger one is left out: from far away, signs show the bigger one.
+= Eine Stadt nah an einer größeren fehlt: Von weit her nennen Schilder die größere.
+The
+= Die
+road map
+= Straßenkarte
+hides the dots in the quiz. Click where the city should be, the nearest one counts.
+= zeigt im Quiz keine Punkte. Klick dorthin, wo die Stadt liegen müsste, die nächste zählt.
+Cities and places:
+= Städte und Orte:
+(CC BY 4.0). Population and names in other languages: GeoNames and
+= (CC BY 4.0). Einwohner und Namen in anderen Sprachen: GeoNames und
+(CC0). Some figures count the city alone, others the whole municipality, and their years differ. So the order is a guide, not a ranking. Borders, roads, rivers and lakes:
+= (CC0). Manche Zahlen gelten nur für die Stadt, andere für die ganze Gemeinde, auch die Jahre sind verschieden. Die Reihenfolge ist also ein Anhalt, keine Rangliste. Grenzen, Straßen, Flüsse und Seen:
+(public domain), simplified. Crimea is shown as part of Ukraine, as the United Nations see it. Borders and names are no political statement.
+= (gemeinfrei), vereinfacht. Die Krim ist als Teil der Ukraine gezeigt, so sehen es die Vereinten Nationen. Grenzen und Namen sind keine politische Aussage.
+big cities
+= große Städte
+The five biggest
+= Die fünf größten
+Start with these. They are on signs all over the country.
+= Fang mit diesen an. Sie stehen im ganzen Land auf Schildern.
+Number 6 to 10
+= Nummer 6 bis 10
+Which one stands alone in its part of the country?
+= Welche steht allein in ihrem Teil des Landes?
+Number 11 to 20
+= Nummer 11 bis 20
+These are mostly on signs in their own region.
+= Diese stehen meist nur in ihrer eigenen Region auf Schildern.
+Number 21 to 30
+= Nummer 21 bis 30
+Smaller cities, so a sign with one of them tells you more.
+= Kleinere Städte: Ein Schild mit einer davon verrät dir mehr.
+Number 31 to 40
+= Nummer 31 bis 40
+The last ten.
+= Die letzten zehn.

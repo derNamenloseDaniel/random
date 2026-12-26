@@ -7,7 +7,7 @@
   const REST = 260, safe = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let all = null, wait = 0, box = null, last = null, ref = null;
   const load = () => all ||= new Promise(done => {
     const s = document.createElement("script"); s.src = file; s.onerror = () => done(new Map()); s.onload = () => {
-      const m = new Map(); for (const l of window.LEARN_CITIES.split("\n")) { const [n, x, y, pop, code, cap = "", known = ""] = l.split("|"), t = {n, x:+x, y:+y, pop:+pop, code, cap:cap.split("~")[at], known:known.split("~")[at]}; if (m.has(n)) m.get(n).push(t); else m.set(n, [t]); } done(m); }; document.head.append(s); });
+      const m = new Map(); for (const l of window.LEARN_CITIES.split("\n")) { const [n, x, y, pop, code, cap = "", known = ""] = l.split("|"), t = {n, x:+x, y:+y, pop:+pop, code, cap:cap.split("~")[at], known:known.split("~")[at]}; if (m.has(n)) m.get(n).push(t); else m.set(n, [t]); } done(m); }; if (window.LEARN_CITIES) s.onload(); else document.head.append(s); }); // a page with one file for each country has loaded it already
   const far = (t, p) => Math.hypot(t.x - p[0], t.y - p[1]), near = (l, p) => !l ? null : p ? l.reduce((a, b) => far(a, p) <= far(b, p) ? a : b) : l[0]; // the biggest one comes first
   const people = n => n >= 1e6 ? new Intl.NumberFormat(lang, {notation:"compact", compactDisplay:"long", maximumSignificantDigits:3}).format(n) : n.toLocaleString(lang);
   const html = (t, n = t.n) => [`<b>${safe(n)}</b>`, t.pop && `${people(t.pop)} people`, t.code && (t.code[0] === "+" ? `Country code ${t.code}` : `Phone code ${t.code}`), t.cap && `Capital of ${safe(t.cap)}`, t.known && `Known for: ${safe(t.known)}`].filter(Boolean).map(s => `<span>${s}</span>`).join("");

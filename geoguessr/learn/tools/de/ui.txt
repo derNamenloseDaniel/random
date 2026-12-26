@@ -1,6 +1,18 @@
 # German for the scripts. Two lines per text: the English one as in the script, then "= " and the German one. See tools/translate.js
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
+Biggest cities
+= Größte Städte
+The 10 to 40 biggest cities of 93 countries.
+= Die 10 bis 40 größten Städte von 93 Ländern.
+Choose a country
+= Land wählen
+it is number
+= sie ist Nummer
+by population.
+= nach Einwohnern.
+look here:
+= schau hier:
 Search GeoGuessr for maps: {0}
 = Auf GeoGuessr nach Karten suchen: {0}
 Play on GeoGuessr
@@ -224,7 +236,7 @@ The {0} is marked on the map. Write the name{1}.
 of its {0}
 = der {0}
 {0} is marked on the map.{1}
-= {=L.areas ? _de.Der(L.areas[0]) : "Das Gebiet"} ist auf der Karte markiert.{1}
+= {=L.areas ? _de.Der(L.areas[0]) : L.points ? _de.Der(L.unit[0]) : "Das Gebiet"} ist auf der Karte markiert.{1}
 Keys 1 to 4 work too.
 = Die Tasten 1 bis 4 gehen auch.
 Click the {0} that links these towns.

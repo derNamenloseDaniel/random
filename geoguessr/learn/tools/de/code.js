@@ -6,7 +6,7 @@
    same     strings of the scripts that look like a text but are none */
 const NOUNS = { // noun: gender, plural
   Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Département:"n Départements", Nummer:"f Nummern", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Kennzeichen:"n Kennzeichen", Paar:"n Paare", Leitpfosten:"m Leitpfosten", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
-  Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte",
+  Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte", Stadt:"f Städte",
   Schild:"n Schilder", Abspannseil:"n Abspannseile", Mastspitze:"f Mastspitzen", Mast:"m Masten", Flagge:"f Flaggen", Kontinent:"m Kontinente", Teil:"m Teile", Ort:"m Orte", "Größte Stadt":"f größten Städte", Hauptort:"m Hauptorte", Form:"f Formen", Farbe:"f Farben", Sprache:"f Sprachen"
 };
 /* names in the texts that are written differently on the English pages. Together with data.txt: English name -> German name */
@@ -57,7 +57,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     towns:[[`Cape Town`, `Kapstadt`]],
     related:[["m.topic.toLowerCase()", "m.topic"], [`n + " learned "`, `n + " gelernt "`], [`cat.title + " elsewhere"`, `cat.title + " anderswo"`]],
     teach:[[`" , wo es das gibt"`, `", wo es das gibt"`]],
-    quiz:[[`" , wo es das gibt"`, `", wo es das gibt"`],
+    quiz:[[`" , wo es das gibt"`, `", wo es das gibt"`], [`["northwest", "north", "northeast", "west", "center", "east", "southwest", "south", "southeast"]`, `["Nordwesten", "Norden", "Nordosten", "Westen", "Mitte", "Osten", "Südwesten", "Süden", "Südosten"]`],
       [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [`L.thing || "sign"`, `L.thing || "Schild"`], [`C.stateWord || "state"`, `C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")`], [`Cap(C.layers[0].unit[0]) + " map"`, `Cap(C.layers[0].unit[0]) + "karte"`], [`Cap(C.layers[0].clues[0]) + " map"`, `Cap(C.layers[0].clues[0]) + "karte"`], [`["1st", "2nd", "3rd"][n - 1] + " digit"`, `n + ". Ziffer"`],
       ["Quiz<i> me</i>", "Quiz"], ['["Von", v.from]', '["From", v.from]'], ['["Über", ', '["Via", '], ['["Nach", v.to]', '["To", v.to]'], // the names of the rows are ids, see mentions.js
       ["<td>${esc(a)}</td><td>${b.h ?", "<td>${esc(_de.label(a))}</td><td>${b.h ?"], ["`${name}: ${part}`", "`${_de.label(name)}: ${part}`"]
@@ -89,5 +89,5 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     if (/^[NR]\d+ (north|south|east|west) of |^[NR]\d+ near /.test(v)) return v.replace(/(north|south|east|west) of/, (m, a) => ({ north:"nördlich", south:"südlich", east:"östlich", west:"westlich" })[a] + " von").replace(" near ", " bei ");
   },
   keep:(t, f) => f === "mentions" && t.key === "Official capital",
-  same:(k, f) => f === "sync" && /^(AES-GCM|Bearer|Chrome|ECDH|Edge|Firefox|HKDF|Opera|PUT|SHA-256|Safari|Samsung Internet|deriveBits)$/.test(k) || /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
+  same:(k, f) => f === "sync" && /^(AES-GCM|Bearer|Chrome|ECDH|Edge|Firefox|HKDF|Opera|PUT|SHA-256|Safari|Samsung Internet|deriveBits)$/.test(k) || /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}( [A-Z]{2})*$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
 };

@@ -27,6 +27,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/theme.css` | Colors and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | The road map: roads, rivers, lakes. For Argentina and Vietnam also what each border follows |
+| `learn/lands/<CC>.js` | The maps of `learnable-cities-world.html`, one file for each country (9 to 90 KB), loaded when the country is chosen. See "One map for many countries" in `learn/QUIZ.md` |
 | `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
 | `learn/img/<key>/` | Pictures: road signs, and own drawings of poles, plates and writing |
 | `notes/` | Own notes (German): short rules to learn first, explanation and source below |
@@ -89,6 +90,7 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 ## Sources
 
 - World: outlines from Natural Earth, capitals from Wikidata, flags from flagcdn.com (public domain). Borders as the United Nations see them; 193 members, Kosovo, Palestine, Taiwan and the Vatican.
+- Biggest cities: `learn/tools/biggest_cities.py`, the choice of the cities in `biggest_cities_pick.py`, corrections by hand in `biggest_cities.txt`. Places: GeoNames. Population: GeoNames and Wikidata. If they differ by less than 1.7 times, Wikidata counts from 2017 on, otherwise the smaller one: one of them often is the whole region. A city close to a bigger one is left out. Names in the local script: Wikidata. Borders, roads, rivers, lakes: Natural Earth.
 - First digit of road numbers (Ireland, UK, Poland, Finland, Thailand): `learn/tools/road_numbers.py`, areas by `digit_zones.py`. Roads: OpenStreetMap. Borders: geoBoundaries.
 - Phone codes of Turkey, Thailand, Germany, France and Italy: `learn/tools/phone_codes.py`. Places with their codes: Wikidata. Borders: geoBoundaries.
 - Japan: `learn/tools/japan.py`. Borders and towns: National Land Numerical Information of MLIT, simplified. Area codes for every town: list of the Ministry of Internal Affairs and Communications. Largest cities: GeoNames. Roads: OpenStreetMap.

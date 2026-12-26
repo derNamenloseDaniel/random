@@ -192,6 +192,18 @@ After a group was added or renamed: `node learn/tools/parts.js`, the overview ne
 
 Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too.
 
+## One map for many countries
+
+`learnable-cities-world.html` shows one country at a time. The choice is on the map, `?set=FR` opens a country, without it the last one opens again.
+
+- `LEARN_DATA.lands` = `{code:version of its file}`, `LEARN_DATA.land` = the chosen one. The data file has the items of all countries (`g` = the country), so the overview knows the progress of each. It loads only the chosen map, `learn/lands/<code>.js`, before the page goes on. German and English names are in the same files (`English~German`), so `translate.js` leaves them alone.
+- `lands:[["Europe", [["AL", "Albania"], …]], …]` in `LEARN`: the choice. `quiz.js` keeps only the items of the chosen country (`LAND`) and hides levels it does not have. "Everything" is saved under its code instead of `all`.
+- `lands:"AL AT …"` in `catalog.js`: a perfect round with all cities of one country counts, and the other maps of a country link here (`related.js`, `atlas.js`).
+- `points:true` | layer: items are places, `l:[[x, y, .5]]` without `d`. They are dots of the same size at every zoom. On the road map they are hidden in the quiz and the nearest one to the click counts. `w` = name in the local script, `x` = other name; both are shown with the question. `r` = rank by population, used as a hint.
+- `base.own` = outline of the country, the ground of the map.
+- `learn/tools/biggest_cities.py` makes all files. The versions in `lands` change by themselves, no `?v=` to count up.
+- Tests: `cities_test.js` opens every country.
+
 ## Maps of the whole world
 
 - `learnable-world.html` is the main one. Others, such as the road lines, have `country:"World"` in `catalog.js` and stand below "World quiz" on the overview. The name of their page ends in `-world.html`, so the German names of the countries come from the section `world` of `data.txt`.
