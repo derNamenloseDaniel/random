@@ -70,7 +70,7 @@ window.Duel = (() => {
   }
   /* o: {Q, ms, all: every question of the map, title, what: tags, link: address of this quiz} */
   function send(o) {
-    const r = timed({seed:o.Q.seed, ms:o.ms, log:o.Q.log, keys:o.Q.keys}), root = location.protocol === "file:" ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href;
+    const r = timed({seed:o.Q.seed, ms:o.ms, log:o.Q.log, keys:o.Q.keys}), root = location.protocol === "file:" ? SITE.at : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href;
     const e = box(`<button class="x" data-d="close" aria-label="Close">×</button><h2>${SWORDS}<span>Challenge a friend</span></h2>${tags([o.title, ...o.what])}${score(r)}<p>Your friend gets the same questions and plays against your round.</p><label>Your name ${who()}</label><div class="row"><button class="btn main" data-d="send" hidden>Send</button><button class="btn main" data-d="copy">Copy link</button></div>${navigator.onLine ? `<p class="dor">or</p><div class="row"><button class="btn" data-d="live">Live duel</button></div><p class="small soft">Both play at the same time, on two devices.</p>` : ""}`), q = s => e.querySelector(`[data-d=${s}]`); named(e);
     const words = () => { e.querySelector("#dname")?.onchange(); r.name = User.shown(); const url = `${root}${o.link}#vs=${pack(r, o.all)}`; return {url, text:`Can you beat me? ${[o.title, ...o.what].filter(Boolean).join(", ")}: ${r.right} of ${r.log.length} right in ${fmt(r.ms)}.`}; };
     if (q("live")) q("live").onclick = () => { words(); e.close(); o.live(); }; q("close").onclick = () => e.close();
