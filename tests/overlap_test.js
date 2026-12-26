@@ -7,6 +7,7 @@ const PHONES = ["320x568", "360x640", "390x844", "430x932"], ALL = [...PHONES, "
 const MAY = [
   ["#lens", "#tip", "the enlarged area lies on the hint line for a moment, on desktops"],
   ["#alabels button", "#acard", "the maps of a country open like a menu over its neighbors, a click beside it closes it"],
+  [".cpop", "*", "new badges are shown for a moment after a round, above the way back to the lobby"],
   [".emofly", "*", "an emote flies over everything for two seconds, a click goes through it"],
   ["#unfold", "#lens", "the enlarged area is asked for by pointing, the tab is still there afterwards"],
 ];

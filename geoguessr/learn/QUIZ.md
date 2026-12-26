@@ -222,6 +222,17 @@ Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3.
 - Watching: who has finished first watches the other one at once, and so does everybody who comes to a duel that is full (up to 20). `Live.watch()` at the end of a round begins it, `Duel.free()` ends it, "Stop watching" only pauses it. A page needs `Duel.kit.look()` (paint `Live.seen`: `{now, bad, ok, no}`, classes `wnow wbad wok wno`), `what(id)` and `spot(key)` (names), `seat()`.
 - `Q.rival.see(id, wrong)` tells who watches what is asked and what was clicked instead. Emotes: `Live.faces()`, six of them, at most one in half a second.
 
+## Achievements
+
+`cosmetics.js` has the list (`DEFS`: id, name, group, steps, picture, texts, rewards by grade). It is no second system beside the milestones: every step is a mark in `learn.marks` (`HIST.MARKS`, `history.js`), as `<id>:<number>`, and everything is counted from what is saved anyway (`Cosmetics.counts`).
+
+- What cannot be read from the results later is written down as a mark of its own when it happens, once per quiz: `did:rush:`, `did:tough:`, `did:duel:`, `did:win:`, `did:team:`. A whole country is `land:<code>`. Older versions leave marks they do not know alone.
+- What was chosen is in `learn.likes` under `look` (`frame`, `title`, `color`, `badges`), as `[first, value, last change]`. So two devices merge it like the likes: the last choice counts. **No new key in the storage:** a device with an older version would delete it when it syncs.
+- Rules for a new one: it rewards something learned, never repeating the same, no luck, no fixed time. A kind of quiz has no more steps than there are quizzes. The texts say what to do in one short line.
+- A new id has to go into `LOOK` in `sync/worker.js`, otherwise others do not see it. `tests/cosmetics_test.js` compares the lists.
+- Only after a round: `HIST.markLine()` shows one line for everything that is new, `Cosmetics.pop()` does the same on pages without a result. A page with a quiz never tells about earlier things, the start page does it once (`Collection.first`).
+- To show a player: `Cosmetics.face(picture, look)`, `titleOf`, `pins`, `tint`, and in a duel `small`, `big`, `boast`, `seat`. All of them drop what they do not know, so nothing from outside gets into the page.
+
 ## Patch notes
 
 Every publish that people can see gets an entry at the top of `NOTES` in `learn/version.js`, with the German texts in `tools/de/ui.txt`.

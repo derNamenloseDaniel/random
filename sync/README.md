@@ -37,7 +37,8 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 - `at` says where a player is (lobby, another tab, choosing, playing, learning, looking at a map; with the page). It is kept in the connection only.
 - `tip` is a quiz a guest suggests. An empty one takes it back or declines it, a new quiz clears it.
 - While somebody is connected the lobby stays for up to 12 hours, otherwise 30 minutes.
-- Who comes when both seats are taken watches (`watch: true`, up to 20). `see` (the question, what was clicked instead) is only passed on, never stored. `tell` asks a player to send everything once. `emo` is an emote, for everybody.
+- Who comes when both seats are taken watches (`watch: true`, up to 20). `see` (the question, what was clicked instead) is only passed on, never stored. `tell` asks a player to send everything once. `emo` is an emote, for everybody: 0 to 5 are free, 6 to 9 are earned (the page only offers those a player has).
+- `look` tells how a player looks: `k` with the picture `p`, frame `f`, title `t`, name color `n` and up to three badges `b`. It is only sent by those who have chosen something in their collection, all others are just a name. `lookOf()` lets known ids through and leaves out everything else. The state has `look: 1`, so a page knows that this store can do it. An older store ignores the message, an older page ignores the field.
 - When both are ready, the store picks a seed and the start in 3.4 seconds. From the seed both pages make the same order and the same questions (`geoguessr/learn/live.js`, `duel.js`).
 
 ## Friends
@@ -50,6 +51,7 @@ The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to
 - `send`: a finished round (`v`, the text of a challenge link) for a friend, who fetches it with `read` and puts it away with `done`. At most five waiting per friend.
 - `invite`: into the lobby `code` of a live duel, valid for 30 minutes, one per friend. The friend answers with `reply` (`yes`, `later`, `no`), the inviter sees it in the lobby. `undo` takes all of them back: the lobby is gone, or its second seat is taken. Before the notice is shown, the page asks `GET /d/<code>` whether there is still a seat.
 - In the card: `w` `[week, points]`, a week that is over counts as 0, and `b` `{"store|quiz": [right, of]}`, the best round of every whole quiz. `b` never goes along with the lists: `bests` with `s` (the store of a map) gives back what the friends have on this one, for the line in the result.
+- In the card, too: `k`, the look (as in a live duel, without `p`). Unknown values are left out, the card stays valid. Who only asks to be a friend shows name and picture, without it.
 - At most 30 challenges and invitations at once. Removing a friend removes theirs, too.
 - Declined or blocked: who asked is not told. Blocked requests do not arrive.
 - `erase` deletes the number, the card and the friendships on both sides. "Delete my progress" does not touch friends.
