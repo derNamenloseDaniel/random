@@ -12,7 +12,7 @@ try { require("acorn"); } catch { process.env.NODE_PATH = [process.env.NODE_PATH
 const T = require("./texts.js"), PREVIEWS = require("./previews.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
 const PICTURES = [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], SHARED = { quiz: PICTURES, teach: PICTURES, look: PICTURES, overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
 const NO_TEXT = ["atlas-data", "lang", "parts"], SCRIPTS = fs.readdirSync(path.join(G, "learn")).filter(f => /\.js$/.test(f)).map(f => f.slice(0, -3)).filter(f => !NO_TEXT.includes(f)); // every script, so a new one cannot be forgotten. Without texts: outlines, the switch of the language, names of parts (parts.js makes the German ones)
-const PAGES = fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f)), nameOf = f => f.replace(/^learnable-|\.html$/g, "");
+const PAGES = fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes|imprint|privacy)\.html$/.test(f)), nameOf = f => f.replace(/^learnable-|\.html$/g, "");
 const NOTE = (what, lang) => `made by learn/tools/translate.js from ${what} and learn/tools/${lang}/, do not edit`;
 
 function pairs(file) { // {section: {English: other}}
@@ -81,6 +81,7 @@ function build(lang) {
     raw[f] = { html: p, key };
   }
   for (const [a, b] of Object.entries(code.labels || {})) labels[a] = b; out["learn/words.js"] = out["learn/words.js"].replace("/*LABELS*/{}", () => JSON.stringify(labels));
+  { const f = "sources.html"; if (fs.existsSync(path.join(G, f))) raw[f] = { html: require("./sources.js").build(p => raw[p].html, k => look(k, ["pages", pg, "sources"], ["pages", pg, "*"]) ?? (bad.push(`pages.txt: missing, sources: ${k}`), k)) }; } // all sources and licenses, from the texts of the maps
   /* small lists for the overview: the search and the parts */
   for (const f of fs.readdirSync(path.join(G, "learn/index"))) { const w = world(), key = f.slice(0, -3), page = nameOf(PAGES.find(p => raw[p].key === key) || "learnable-x.html"); if (/documentElement\.lang/.test(read("learn/index/" + f))) continue; /* this list knows both languages */ run(read("learn/index/" + f), w); let n = 0; const I = w.LEARN_INDEX[key]; for (const l of Object.values(I.items || {})) for (const v of l) for (const i of [1, 2]) { const r = typeof v[i] === "string" && v[i].length > 2 && look(v[i], ["data", dt, page], ["data", dt, "*"], ["data", ofWorld(page) ? dt : {}, "world"]); if (r && r !== v[i]) { v[i] = r; n++; } } if (n) out["learn/index/" + f] = `(window.LEARN_INDEX ||= {})[${JSON.stringify(key)}] = ${JSON.stringify(I)};\n`; }
   out["learn/parts.js"] = require("./parts.js").build(f => f.startsWith("learn/") ? read(f) : raw[f].html);
@@ -88,7 +89,7 @@ function build(lang) {
 
   /* what a page loads: its own file with its hash, else the shared one */
   for (const f in out) if (f.startsWith("learn/") && !out[f].startsWith("/* made")) out[f] = `/* ${NOTE(fs.existsSync(path.join(G, f)) ? f : `learn/tools/${lang}/code.js`, lang)} */\n${out[f]}`;
-  for (const f of PAGES) {
+  for (const f of Object.keys(raw)) {
     const { key } = raw[f]; let h = raw[f].html.replace('<html lang="en">', `<html lang="${lang}">`).replace(/<!DOCTYPE html>/, `<!DOCTYPE html>\n<!-- ${NOTE(f, lang)} -->`).replace(/<link rel="alternate"[^>]*>/, `<link rel="alternate" hreflang="en" href="../${f}">`);
     if (out[`learn/names/${key}.js`]) h = h.replace(/<script src="learn\/data\/[\w-]+\.js[^>]*><\/script>/, m => `${m}<script src="learn/names/${key}.js"></script>`).replace(/<script src="learn\/(?:map-)?quiz\.js/, m => `<script>_${lang}.names()</script>${m}`); // some pages use the names at once, the map comes later
     h = h.replace(/<script src="learn\/catalog\.js/, m => `<script src="learn/words.js"></script>${m}`);

@@ -6,7 +6,7 @@
    learn.likes   {store: {"<mode>.<type>": [first result seen, liked 0 or 1, changed]}}, only what was played since there are likes */
 "use strict";
 (() => {
-  const $e = s => document.querySelector(s), KEEP = 40, SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
+  const $e = s => document.querySelector(s), KEEP = 40, HOME = SITE.at;
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} window.Sync?.touch(); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
   /* a perfect round after a break makes the next break longer. Days are calendar days: evening and next morning are one day apart */
@@ -126,7 +126,7 @@
       }};
   }
   const sheet = () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const p = pen(cv); p.box(0, 0, W, H, 0, C.bg); return [cv, p]; };
-  const foot = p => p.text("dernamenlosedaniel.github.io/random/geoguessr", W - 48, H - 34, 19, C.soft, {align:"right"});
+  const foot = p => p.text(SITE.at.replace(/^https?:\/\/|\/$/g, ""), W - 48, H - 34, 19, C.soft, {align:"right"});
   const tiles = (p, l, x, y, w) => l.forEach(([v, t], i) => { const q = (w - (l.length - 1) * 14) / l.length, X = x + i * (q + 14); p.box(X, y, q, 104, 16, C.card); p.text(v, X + 20, y + 54, 40, C.ink, {w:700, max:q - 40}); p.text(t, X + 20, y + 84, 19, C.soft, {max:q - 40}); });
   const HUES = {ok:C.good, hint:C.gold, no:C.bad, late:"#ff9238"};
   function wheel(p, x, y, r, log) { // every question is a ray, as on the screen with the result (round.js)
@@ -187,13 +187,13 @@
   /* the button that copies the link of the open view, last of the buttons on the map. The same address as in the address bar, for phones and installed pages where that is hard to reach */
   const LINK = '<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/>', drawn = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const linkButton = `<button id="clink" aria-label="Copy link" title="Copy link">${drawn(LINK)}</button>`;
-  const here = () => SITE + address(state?.() || open);
+  const here = () => HOME + address(state?.() || open);
   let told = 0; document.addEventListener("click", e => {
     const b = e.target.closest?.("#clink"); if (!b) return; const say = (t, d) => { b.innerHTML = drawn(d); b.setAttribute("aria-label", t); b.title = t; window.LEARN_TIP?.show(b.getBoundingClientRect(), t); clearTimeout(told); told = setTimeout(() => { b.innerHTML = drawn(LINK); b.setAttribute("aria-label", "Copy link"); b.title = "Copy link"; window.LEARN_TIP?.hide(); }, 1600); };
     (navigator.clipboard ? navigator.clipboard.writeText(here()) : Promise.reject()).then(() => say("Copied", '<path d="m5 12.500 4.500 4.500L19 7.500"/>'), () => say("Not possible here", LINK));
   });
   function share(cv, text, url) {
-    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Share"); const words = `${text} ${SITE}${address(url || "")}`;
+    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Share"); const words = `${text} ${HOME}${address(url || "")}`;
     d.innerHTML = `<img alt="${esc(text)}"><p class="small soft">The picture is made in your browser. Nothing is uploaded.</p><div class="row"><button class="btn main" data-s="share" hidden>Share</button><button class="btn main" data-s="save">Save picture</button><button class="btn" data-s="copy" hidden>Copy picture</button><button class="btn" data-s="text">Copy text and link</button><button class="btn" data-s="close">Close</button></div>`;
     document.body.append(d); const q = s => d.querySelector(`[data-s=${s}]`), say = (e, t) => { const w = e.textContent; e.textContent = t; setTimeout(() => e.textContent = w, 1600); };
     const back = document.activeElement; d.onclose = () => { d.remove(); back?.focus?.({preventScroll:true}); }; d.onclick = e => { if (clickedBeside(d, e)) d.close(); }; d.onkeydown = e => e.stopPropagation(); q("close").onclick = () => d.close();

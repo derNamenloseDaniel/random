@@ -2,6 +2,28 @@
 # {0} = the code at that place. "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages. The lines with # only say where a text comes from.
 
 ## *
+Discord
+=
+Not affiliated with GeoGuessr. A separate project from Learnable Meta.
+= Nicht mit GeoGuessr verbunden. Ein anderes Projekt als Learnable Meta.
+Sources and licenses
+= Quellen und Lizenzen
+Imprint
+= Impressum
+Privacy
+= Datenschutz
+[NAME]
+=
+[STREET AND NUMBER]
+=
+[POSTAL CODE AND CITY]
+=
+[EMAIL]
+=
+Germany
+= Deutschland
+Email:
+= E-Mail:
 Photos:
 = Fotos:
 ; cropped
@@ -9,6 +31,8 @@ Photos:
 CC BY-SA 3.0
 =
 CC BY-SA 2.0
+=
+Nordengrün
 =
 Jana Olive joy
 =
@@ -366,13 +390,13 @@ In the north, some signs are in German and Sorbian.
 = Im Norden sind manche Schilder deutsch und sorbisch.
 Look for the yellow sign at the start of a town. The district is in the last line.
 = Such das gelbe Ortsschild am Ortseingang. Der Landkreis steht in der letzten Zeile.
-Yellow town sign: Waldacker, Stadt Rödermark, Kreis Offenbach
-= Gelbes Ortsschild: Waldacker, Stadt Rödermark, Kreis Offenbach
-Waldacker
+Yellow town sign: Neustadt, Stadt Titisee-Neustadt, Lkr. Breisgau-Hochschwarzwald
+= Gelbes Ortsschild: Neustadt, Stadt Titisee-Neustadt, Lkr. Breisgau-Hochschwarzwald
+Neustadt
 =
 : the part of town you are in (Stadtteil).
 = : der Stadtteil, in dem du bist.
-Stadt Rödermark
+Stadt Titisee-Neustadt
 =
 : the town it belongs to. Villages have
 = : die Stadt, zu der er gehört. Bei Dörfern steht hier
@@ -380,7 +404,7 @@ Gemeinde
 =
 here.
 = .
-Kreis Offenbach
+Lkr. Breisgau-Hochschwarzwald
 =
 : the district. Find this one on the map. Often written
 = : der Landkreis. Den suchst du auf der Karte. Oft steht dort
@@ -4136,10 +4160,10 @@ Ministry of Information and Communications
 = Ministerium für Information und Kommunikation
 . Each one covers one of the 63 provinces from before July 2025. Outlines:
 = . Jede gehört zu einer der 63 Provinzen von vor Juli 2025. Umrisse:
-Free-GIS-Data
+geoBoundaries
 =
-, simplified. Road map: roads and towns &copy;
-= , vereinfacht. Straßenkarte: Straßen und Orte &copy;
+(OCHA and Government of Viet Nam, 2020, CC BY 3.0 IGO), simplified. Road map: roads and towns &copy;
+= (OCHA und Regierung von Vietnam, 2020, CC BY 3.0 IGO), vereinfacht. Straßenkarte: Straßen und Orte &copy;
 (ODbL), rivers, lakes and countries
 = (ODbL), Flüsse, Seen und Länder
 . The dashed lines there are today's 34 provinces.
@@ -4426,8 +4450,8 @@ No area code starts like this. For codes from before 2017 see the switch at the 
 = Keine Vorwahl beginnt so. Für Vorwahlen von vor 2017 gibt es den Umschalter oben.
 Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines:
 = Jede Vorwahl gehört zu einer der 63 Provinzen von vor Juli 2025. Die gestrichelten Linien zeigen die heutigen 34 Provinzen. Umrisse:
-. Outlines are simplified, so close to a line they can be slightly off.
-= . Die Umrisse sind vereinfacht und können nahe an einer Linie leicht abweichen.
+(OCHA and Government of Viet Nam, 2020, CC BY 3.0 IGO), simplified, so close to a line they can be slightly off.
+= (OCHA und Regierung von Vietnam, 2020, CC BY 3.0 IGO), vereinfacht und nahe an einer Linie manchmal leicht daneben.
 
 # pole-plates-japan
 e.g. Kansai or Osaka
@@ -5061,8 +5085,8 @@ In July 2025 the 63 provinces were merged into 34. Most signs and all phone code
 = Im Juli 2025 wurden die 63 Provinzen zu 34 zusammengelegt. Die meisten Schilder und alle Vorwahlen folgen noch den alten, beide lohnen sich also. Oben kannst du umschalten.
 Outlines:
 = Umrisse:
-, simplified, without the far-away islands. Road map: roads and towns &copy;
-= , vereinfacht, ohne die weit entfernten Inseln. Straßenkarte: Straßen und Orte &copy;
+(OCHA and Government of Viet Nam, 2020, CC BY 3.0 IGO), simplified, without the far-away islands. Road map: roads and towns &copy;
+= (OCHA und Regierung von Vietnam, 2020, CC BY 3.0 IGO), vereinfacht, ohne die weit entfernten Inseln. Straßenkarte: Straßen und Orte &copy;
 (ODbL), rivers and countries
 = (ODbL), Flüsse und Länder
 . Officially the capitals are wards now. The map shows the well-known town instead.
@@ -6499,6 +6523,192 @@ What is new, better and fixed on the learnable maps for GeoGuessr.
 = Was auf den Lernkarten für GeoGuessr neu, besser und behoben ist.
 Patch notes
 = Versionshinweise
+
+## imprint
+Imprint: learnable maps
+= Impressum: Lernkarten
+Who runs the learnable maps for GeoGuessr.
+= Wer die Lernkarten für GeoGuessr betreibt.
+← All maps
+= ← Alle Karten
+Who runs this site
+= Wer diese Seite betreibt
+Contact
+= Kontakt
+Information according to § 5 of the German Digital Services Act (DDG).
+= Angaben gemäß § 5 DDG.
+Not an official site
+= Keine offizielle Seite
+This is a free, private project for people who play GeoGuessr. It is not affiliated with GeoGuessr AB. It is also a separate project from Learnable Meta. All names and brands belong to their owners.
+= Das ist ein kostenloses, privates Projekt für Leute, die GeoGuessr spielen. Es ist nicht mit der GeoGuessr AB verbunden. Es ist auch ein anderes Projekt als Learnable Meta. Alle Namen und Marken gehören ihren Inhabern.
+Where maps, data and photos come from:
+= Woher Karten, Daten und Fotos stammen:
+
+## privacy
+Privacy: learnable maps
+= Datenschutz: Lernkarten
+What the learnable maps store, where, and for how long.
+= Was die Lernkarten speichern, wo und wie lange.
+← All maps
+= ← Alle Karten
+In short:
+= Kurz:
+no account, no ads, no cookies, no analytics. Your progress stays in your browser until you connect a second device. Then it is stored encrypted, and only your devices can read it. Friends see your name and results, if you add any.
+= kein Konto, keine Werbung, keine Cookies, keine Analyse. Dein Fortschritt bleibt in deinem Browser, bis du ein zweites Gerät verbindest. Dann wird er verschlüsselt gespeichert, und nur deine Geräte können ihn lesen. Freunde sehen deinen Namen und deine Ergebnisse, wenn du welche hinzufügst.
+Who is responsible
+= Wer verantwortlich ist
+Opening the site
+= Aufruf der Seite
+The pages are hosted at GitHub Pages (GitHub, Inc., USA). To send you a page, GitHub gets your IP address, the time, the page and what your browser says about itself. It logs the IP address for security. We do not see these logs and do not know how long GitHub keeps them. More:
+= Die Seiten liegen bei GitHub Pages (GitHub, Inc., USA). Um dir eine Seite zu schicken, erhält GitHub deine IP-Adresse, die Uhrzeit, die Seite und die Angaben deines Browsers über sich. Die IP-Adresse wird zur Sicherheit protokolliert. Wir sehen diese Protokolle nicht und wissen nicht, wie lange GitHub sie behält. Mehr dazu:
+GitHub's privacy statement
+= Datenschutzerklärung von GitHub
+The connection is encrypted (HTTPS). The pages load nothing from anybody else. Links to other sites only open when you click them. Then the rules of that site count.
+= Die Verbindung ist verschlüsselt (HTTPS). Die Seiten laden nichts von anderen Anbietern. Links zu anderen Seiten öffnen sich nur, wenn du sie anklickst. Dann gelten die Regeln der anderen Seite.
+Our Discord server is an external link, too. If you open it, Discord (in the EEA: Discord Netherlands B.V.) processes your data under its own rules. More:
+= Auch unser Discord-Server ist ein externer Link. Wenn du ihn öffnest, verarbeitet Discord (im EWR: Discord Netherlands B.V.) deine Daten nach eigenen Regeln. Mehr dazu:
+Discord's privacy policy
+= Datenschutzerklärung von Discord
+What is stored in your browser
+= Was in deinem Browser gespeichert wird
+Your answers, scores, settings, name, picture and user number are kept in the storage of your browser (local storage). With friends, the list of them, too. They stay until you delete them: in the profile, or with the data of this site in the browser. While you are in a live duel, its code and the last chat messages are kept until you close the tab.
+= Deine Antworten, Ergebnisse, Einstellungen, dein Name, dein Bild und deine Nutzernummer liegen im Speicher deines Browsers (Local Storage). Mit Freunden auch die Liste deiner Freunde. Alles bleibt, bis du es löschst: im Profil oder mit den Daten dieser Seite im Browser. In einem Live-Duell bleiben der Code und die letzten Chat-Nachrichten, bis du den Tab schließt.
+Our small server
+= Unser kleiner Server
+A few functions need a server. It runs at Cloudflare (Cloudflare, Inc., USA), the data is stored in the EU. Cloudflare processes your IP address to answer a request. To stop abuse, requests are counted per IP address for one minute. We keep no log of requests. Cloudflare works for us under a data processing agreement (Art. 28 GDPR).
+= Einige Funktionen brauchen einen Server. Er läuft bei Cloudflare (Cloudflare, Inc., USA), die Daten werden in der EU gespeichert. Cloudflare verarbeitet deine IP-Adresse, um eine Anfrage zu beantworten. Gegen Missbrauch werden die Anfragen pro IP-Adresse eine Minute lang gezählt. Wir führen kein Protokoll der Anfragen. Cloudflare arbeitet für uns mit einem Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
+User number
+= Nutzernummer
+After your first round, when you open the profile or start a duel, your browser gets a random number such as user#482913. The server keeps the number, when it was given, and a hash of a random password. It keeps no name with it, unless you have friends. We keep the number until you delete it, so that nobody else gets it and your friends find you. To delete it: profile, “Add a friend”, “More”. Or write to us.
+= Nach deiner ersten Runde, im Profil oder beim Start eines Duells bekommt dein Browser eine zufällige Nummer wie user#482913. Der Server speichert die Nummer, wann sie vergeben wurde, und den Hash eines zufälligen Passworts. Einen Namen speichert er nicht dazu, außer du hast Freunde. Wir behalten die Nummer, bis du sie löschst, damit sie niemand anders bekommt und deine Freunde dich finden. So löschst du sie: Profil, „Freund hinzufügen“, „Mehr“. Oder schreib uns.
+Connected devices
+= Verbundene Geräte
+Only if you connect a device or save a rescue link, your progress is stored on the server. It is encrypted in your browser first. We do not have the key and cannot read it. It is deleted when you disconnect the last device, or two years after the last change.
+= Nur wenn du ein Gerät verbindest oder einen Rettungslink speicherst, liegt dein Fortschritt auf dem Server. Er wird vorher in deinem Browser verschlüsselt. Wir haben den Schlüssel nicht und können ihn nicht lesen. Er wird gelöscht, wenn du das letzte Gerät trennst, oder zwei Jahre nach der letzten Änderung.
+While you connect a device, the server knows the kind of device and browser, such as “iPad, Safari”. This is deleted after 30 minutes.
+= Während du ein Gerät verbindest, kennt der Server die Art des Geräts und des Browsers, etwa „iPad, Safari“. Das wird nach 30 Minuten gelöscht.
+Wrong codes
+= Falsche Codes
+If you type a wrong code for a device or a duel, or a wrong number or link of a friend, a hash of your IP address is stored. It is deleted 15 minutes after the last mistake.
+= Wenn du einen falschen Code für ein Gerät oder ein Duell oder eine falsche Nummer oder einen falschen Link eines Freundes eingibst, wird ein Hash deiner IP-Adresse gespeichert. Er wird 15 Minuten nach dem letzten Fehler gelöscht.
+Live duels
+= Live-Duelle
+The server knows the name you typed, the look you have chosen, the quiz, your answers and how long they took, and where on this site you are. The others in the duel see this, too. If you ask to join a locked duel, or the host ignores you, a hash of your IP address is kept with the duel. Chat messages are passed on, not stored. Everything is deleted 30 minutes after nobody is connected any more, at the latest after about 12 hours.
+= Der Server kennt den Namen, den du eingegeben hast, dein gewähltes Aussehen, das Quiz, deine Antworten und wie lange sie gedauert haben, und wo auf dieser Seite du bist. Das sehen auch die anderen im Duell. Wenn du in ein geschlossenes Duell möchtest oder der Host dich ignoriert, bleibt ein Hash deiner IP-Adresse beim Duell. Chat-Nachrichten werden weitergegeben, nicht gespeichert. Alles wird 30 Minuten, nachdem niemand mehr verbunden ist, gelöscht, spätestens nach etwa 12 Stunden.
+Challenges by link
+= Herausforderungen per Link
+Your name and your answers are in the link itself, behind the #. Browsers never send this part to a server. Whoever has the link can read it.
+= Dein Name und deine Antworten stehen im Link selbst, hinter dem #. Browser schicken diesen Teil nie an einen Server. Wer den Link hat, kann ihn lesen.
+If you played at the old address
+= Wenn du an der alten Adresse gespielt hast
+Your browser hands your progress from the old address to this one. It does so behind the # of the address or from window to window, so no server sees it. The copy at the old address stays in your browser until you delete it.
+= Dein Browser gibt deinen Fortschritt von der alten Adresse an diese weiter. Das geschieht hinter dem # der Adresse oder von Fenster zu Fenster, kein Server sieht ihn. Die Kopie an der alten Adresse bleibt in deinem Browser, bis du sie löschst.
+Why we may do this
+= Warum wir das dürfen
+Hosting, protection against abuse, answering messages: our legitimate interest in a site that works and is safe (Art. 6 (1) (f) GDPR).
+= Hosting, Schutz vor Missbrauch, Antworten auf Nachrichten: unser berechtigtes Interesse an einer Seite, die funktioniert und sicher ist (Art. 6 Abs. 1 lit. f DSGVO).
+User number, connected devices, duels, friends: so that the functions work that you use (Art. 6 (1) (b) GDPR).
+= Nutzernummer, verbundene Geräte, Duelle, Freunde: damit die Funktionen gehen, die du nutzt (Art. 6 Abs. 1 lit. b DSGVO).
+Storage in your browser: needed for what you use here (§ 25 (2) no. 2 of the German TDDDG).
+= Speicher in deinem Browser: nötig für das, was du hier nutzt (§ 25 Abs. 2 Nr. 2 TDDDG).
+You do not have to give us any data. Without the data for a function, only that function does not work. Nothing is decided automatically about you, and there are no profiles for ads.
+= Du musst uns keine Daten geben. Ohne die Daten für eine Funktion geht nur diese Funktion nicht. Nichts wird automatisch über dich entschieden, und es gibt keine Profile für Werbung.
+Data in the USA
+= Daten in den USA
+GitHub and Cloudflare are companies in the USA, so data can be processed there. Both state that they take part in the EU-US Data Privacy Framework, for which the EU has decided that the protection is sufficient (Art. 45 GDPR), and also use the standard contractual clauses of the EU (Art. 46 GDPR).
+= GitHub und Cloudflare sind Unternehmen in den USA, deshalb können Daten dort verarbeitet werden. Beide geben an, am EU-US Data Privacy Framework teilzunehmen, für das die EU einen ausreichenden Schutz festgestellt hat (Art. 45 DSGVO), und nutzen außerdem die Standardvertragsklauseln der EU (Art. 46 DSGVO).
+Your right to object
+= Dein Recht auf Widerspruch
+You can object at any time, for reasons that come from your situation, to everything we do because of our legitimate interest (Art. 21 GDPR). An email is enough.
+= Du kannst jederzeit aus Gründen, die sich aus deiner Situation ergeben, allem widersprechen, was wir wegen unseres berechtigten Interesses tun (Art. 21 DSGVO). Eine E-Mail genügt.
+Your rights
+= Deine Rechte
+You can ask what is stored about you (Art. 15 GDPR), and have it corrected (Art. 16), deleted (Art. 17), restricted (Art. 18) or handed over (Art. 20). Write to the address above. We can only find what belongs to you if you tell us your user number, and we can never read encrypted progress.
+= Du kannst fragen, was über dich gespeichert ist (Art. 15 DSGVO), und es berichtigen (Art. 16), löschen (Art. 17), einschränken (Art. 18) oder dir geben lassen (Art. 20). Schreib an die Adresse oben. Wir finden nur, was zu dir gehört, wenn du uns deine Nutzernummer nennst, und verschlüsselten Fortschritt können wir nie lesen.
+You can also complain to a data protection authority, for example where you live or work, or at the one that is responsible for us (Art. 77 GDPR):
+= Du kannst dich auch bei einer Datenschutzbehörde beschweren, etwa dort, wo du wohnst oder arbeitest, oder bei der, die für uns zuständig ist (Art. 77 DSGVO):
+list of the German authorities
+= Liste der deutschen Behörden
+As of December 2026. If a function changes, this page changes with it.
+= Stand: Dezember 2026. Wenn sich eine Funktion ändert, ändert sich diese Seite mit.
+Friends
+= Freunde
+Only if you add friends or make a link for them, the server keeps your name, picture, points, stars, finished quizzes, best rounds, the countries you have learned and the look you have chosen, and who your friends are. This is not encrypted. Your friends see it. Whoever you ask, or has your link, sees only your name and picture.
+= Nur wenn du Freunde hinzufügst oder einen Link für sie machst, speichert der Server deinen Namen, dein Bild, Punkte, Sterne, geschaffte Quiz, beste Runden, die gelernten Länder und dein gewähltes Aussehen, und wer deine Freunde sind. Das ist nicht verschlüsselt. Deine Freunde sehen es. Wen du fragst oder wer deinen Link hat, sieht nur deinen Namen und dein Bild.
+While a page is open, your friends see where on this site you are. This is deleted a few seconds after you close it. Challenges stay until they are answered, invitations count for 30 minutes, a link works for 7 days.
+= Solange eine Seite offen ist, sehen deine Freunde, wo auf dieser Seite du bist. Das wird wenige Sekunden nach dem Schließen gelöscht. Herausforderungen bleiben, bis sie beantwortet sind, Einladungen gelten 30 Minuten, ein Link 7 Tage.
+If you remove a friend, each of you loses the data of the other. If you delete your number, all of this is deleted. Only somebody who has blocked you keeps your number and name.
+= Wenn du einen Freund entfernst, verliert jeder die Daten des anderen. Wenn du deine Nummer löschst, wird das alles gelöscht. Nur wer dich blockiert hat, behält deine Nummer und deinen Namen.
+Messages between friends are stored on the server, the last 100 with each friend. Each is deleted after 30 days. They are not encrypted end to end: the server could read them. A message you take back is deleted for both of you. If you remove or block a friend, or delete your number, the whole conversation is deleted for both.
+= Nachrichten zwischen Freunden liegen auf dem Server, die letzten 100 mit jedem Freund. Jede wird nach 30 Tagen gelöscht. Sie sind nicht Ende-zu-Ende-verschlüsselt: Der Server könnte sie lesen. Eine Nachricht, die du zurücknimmst, wird für euch beide gelöscht. Wenn du einen Freund entfernst oder blockierst oder deine Nummer löschst, wird das ganze Gespräch für beide gelöscht.
+If you write to us
+= Wenn du uns schreibst
+We use your email address and your message only to answer you. We delete them when nothing is open any more, unless a law says that we have to keep them.
+= Wir nutzen deine E-Mail-Adresse und deine Nachricht nur, um dir zu antworten. Wir löschen sie, wenn nichts mehr offen ist, außer ein Gesetz verlangt, dass wir sie aufheben.
+
+## sources
+Sources and licenses: learnable maps
+= Quellen und Lizenzen: Lernkarten
+Where the maps, data, photos and music of the learnable maps come from.
+= Woher die Karten, Daten, Fotos und die Musik der Lernkarten stammen.
+← All maps
+= ← Alle Karten
+Thank you to everybody who shares data and photos. Borders and lines are simplified. Photos are cropped and made smaller.
+= Danke an alle, die Daten und Fotos teilen. Grenzen und Linien sind vereinfacht. Fotos sind zugeschnitten und verkleinert.
+Used by many maps
+= In vielen Karten verwendet
+Source
+= Quelle
+License
+= Lizenz
+Used for
+= Verwendet für
+Maps
+= Karten
+OpenStreetMap contributors
+= OpenStreetMap-Mitwirkende
+GeoNames
+=
+geoBoundaries
+=
+Natural Earth
+=
+Wikidata
+=
+ODbL 1.0
+=
+CC BY 4.0
+=
+CC0
+=
+public domain
+= gemeinfrei
+roads, borders
+= Straßen, Grenzen
+towns
+= Orte
+borders
+= Grenzen
+countries, rivers, lakes, roads
+= Länder, Flüsse, Seen, Straßen
+capitals, towns
+= Hauptstädte, Orte
+Some borders in geoBoundaries have the license of the office they come from. It is named below at the map.
+= Manche Grenzen in geoBoundaries haben die Lizenz der Behörde, von der sie stammen. Sie steht unten bei der Karte.
+Roads, borders and towns that we made from OpenStreetMap data are available under the ODbL, too. They are in the files of this site, in learn/data and learn/geo.
+= Straßen, Grenzen und Orte, die wir aus Daten von OpenStreetMap gemacht haben, stehen ebenfalls unter der ODbL. Sie liegen in den Dateien dieser Seite, in learn/data und learn/geo.
+Map by map
+= Karte für Karte
+Music
+= Musik
+Cut and evened out in volume.
+= Geschnitten und in der Lautstärke angeglichen.
+Photos
+= Fotos
+Clues
+= Hinweise
+Facts about clues are compared with these guides. The exact page is linked below every clue.
+= Die Fakten zu den Hinweisen sind mit diesen Ratgebern verglichen. Die genaue Seite ist unter jedem Hinweis verlinkt.
 
 ## road-lines-world
 Road line colors: {part}

@@ -1,5 +1,5 @@
 /* Emojis in a text field: ":joy:" becomes one when the second colon is typed, ":jo" opens a list above the field. live.js loads this when somebody goes into the chat.
-     Emoji.attach(input, room)   is all a field needs. room(): how many UTF-16 units the receiver takes, 640 without it
+     Emoji.attach(input, room, max)   is all a field needs. room(): how many UTF-16 units the receiver takes, 640 without it, max: how many characters, 160 without it (200 in chat.js)
      Emoji.put(text)             the shortcodes in a text, for the moment it is sent
      Emoji.show(html)            flags as our own pictures (img/world), Windows only has two letters for them. html: a text that is escaped already
    At most 160 characters: an emoji is one, even a family or a flag, and is never cut in half. */
@@ -84,11 +84,11 @@ window.Emoji = (() => {
   const beside = s => /(\d|[/@]\S*)$/.test(s); // 12:30:15 is a time, and an address stays as it is
   function put(s) { const re = /:([\p{L}\p{N}_+-]{1,40})(?=:)/gu; let r = "", i = 0, m; while ((m = re.exec(s))) { const x = !beside(s.slice(0, m.index)) && exact(m[1]); if (x) { r += s.slice(i, m.index) + x.e; i = ++re.lastIndex; } } return r + s.slice(i); }
   const picture = c => `<img class="eflag" src="${PATH}${c}.webp" alt="${flagOf(c)}">`, show = h => h.replace(/\p{Regional_Indicator}{2}/gu, f => { const c = codeOf(f); return LANDS.includes(c) ? picture(c) : f; });
-  const cut = (s, right, room) => { const l = (s.match(ONE) || []).slice(0, Math.max(0, MAX - (right.match(ONE) || []).length)); let n = right.length + l.join("").length; while (l.length && n > room) n -= l.pop().length; return l.join(""); };
+  const cut = (s, right, room, max) => { const l = (s.match(ONE) || []).slice(0, Math.max(0, max - (right.match(ONE) || []).length)); let n = right.length + l.join("").length; while (l.length && n > room) n -= l.pop().length; return l.join(""); };
 
   /* ---- a field with the list. The list lies above everything and never takes the focus ---- */
   let count = 0, open = null;
-  function attach(input, room = () => 640) {
+  function attach(input, room = () => 640, max = MAX) {
     if (input.dataset.emoji) return; const ul = document.createElement("ul"), id = input.dataset.emoji = "emoji" + ++count; let list = [], at = 0, from = -1, shut = -1, was = null; // from: where the colon is, shut: the one whose list was closed
     ul.id = id; ul.className = "emolist"; ul.hidden = true; ul.setAttribute("role", "listbox"); ul.setAttribute("aria-label", "Emojis"); if (ul.showPopover) ul.popover = "manual"; input.after(ul); input.removeAttribute("maxlength");
     for (const [k, v] of Object.entries({role:"combobox", "aria-autocomplete":"list", "aria-haspopup":"listbox", "aria-controls":id, "aria-expanded":"false"})) input.setAttribute(k, v);
@@ -103,11 +103,11 @@ window.Emoji = (() => {
     function look() {
       const end = input.selectionStart, left = input.value.slice(0, end), m = end === input.selectionEnd && document.activeElement === input && /(?:^|[^\p{L}\p{N}:]):(\p{L}[\p{L}\p{N}_+-]*)$/u.exec(left); from = m ? end - m[1].length - 1 : -1; if (from !== shut) shut = -1;
       const q = m && shut < 0 && !beside(left.slice(0, from)) ? m[1] : ""; if (q && q === was) return; list = q ? find(q, innerWidth < 600 ? 6 : 8) : []; if (!list.length) return close();
-      ul.innerHTML = list.map((x, i) => `<li role="option" id="${id}-${i}" data-i="${i}" aria-label="${x.n.replace(/_/g, " ")}"><span>${x.c ? picture(x.c) : x.e}</span>:${x.n}:</li>`).join(""); was = q; at = 0; if (ul.hidden) { ul.hidden = false; if (ul.isConnected) ul.showPopover?.(); } open = place; input.setAttribute("aria-expanded", "true"); ul.scrollTop = 0; place(); mark();
+      ul.innerHTML = list.map((x, i) => `<li role="option" id="${id}-${i}" data-i="${i}" aria-label="${x.n.replace(/_/g, " ")}"><span>${x.c ? picture(x.c) : x.e}</span>:${x.n}:</li>`).join(""); was = q; at = 0; if (ul.hidden) { ul.hidden = false; ul.showPopover?.(); } open = place; input.setAttribute("aria-expanded", "true"); ul.scrollTop = 0; place(); mark();
     }
     function typed(e) {
       if (!e?.isComposing) { // a keyboard that is still putting a word together must not be disturbed
-        const end = input.selectionStart, left = input.value.slice(0, end), right = input.value.slice(end), text = left.endsWith(":") ? put(left) : left, fits = cut(text, right, room()); if (fits !== left) return write(fits, right);
+        const end = input.selectionStart, left = input.value.slice(0, end), right = input.value.slice(end), text = left.endsWith(":") ? put(left) : left, fits = cut(text, right, room(), max); if (fits !== left) return write(fits, right);
       } look();
     }
     input.addEventListener("input", typed); input.addEventListener("compositionend", () => typed()); input.addEventListener("click", look); input.addEventListener("keyup", look); input.addEventListener("blur", close);

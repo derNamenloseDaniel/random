@@ -151,5 +151,6 @@ body:not(.quiz,.picking) #qopts,#opts:not(:has(label:not([hidden]))){display:non
   #pick .pseg label{padding-inline:3px;gap:5px;font-size:12.5px} #pick .pseg:has(label:nth-of-type(5)) label{padding-inline:0;font-size:11.5px;letter-spacing:-.03em} #pick .prush label{white-space:nowrap}
   #teach .tfoot{gap:6px;padding-inline:14px} #teach .tfoot .btn{padding-inline:10px;font-size:14px;white-space:nowrap}
   header{flex-wrap:nowrap} header .name{min-width:194px} header h1{white-space:nowrap} header h1>span{overflow:hidden;text-overflow:ellipsis} header:has(.seg button:nth-of-type(3)) :is(.seg button,.seg a,.btn){padding-inline:9px;font-size:13.5px;white-space:nowrap}
+  .pure header:has(.seg button:nth-of-type(4)) #learn svg{display:none}
   .rsum{grid-template-columns:96px minmax(0,1fr);gap:12px} .rsay{min-width:0}
 }

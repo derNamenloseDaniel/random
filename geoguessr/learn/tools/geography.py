@@ -5,7 +5,8 @@ For every pair of neighboring code regions it works out what the shared border f
 which national roads cross it and between which towns the code changes, and which main towns lie close to it.
 workdir: the folder used for the region outlines (s2.json, s3.json ...). geo dir: Natural Earth 10m rivers, lakes, admin_0_countries, populated_places_simple
 and <ar|vn>_routes.json (OpenStreetMap ways of the national roads, {elements:[{tags:{ref}, geometry:[{lon, lat}]}]}), vn_towns.json (OSM places, same source).
-Writes learn/geo/<key>.js: {borders:{2:[..],3:[..]}, base:{land, lakes, rivers, roads, cities}}. Run population.py afterwards for the city sizes."""
+Writes learn/geo/<key>.js: {borders:{2:[..],3:[..]}, base:{land, lakes, rivers, roads, cities}}. Run population.py afterwards for the city sizes.
+vietnam ... borders: only new borders, after the outlines have changed. Roads, rivers and towns are taken from learn/geo/vietnam-phone.js, no downloads needed."""
 import sys, os, re, json, math, collections, itertools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from maplib import *
@@ -15,7 +16,7 @@ from shapely.ops import linemerge, unary_union, substring, nearest_points
 import shapely, shapely.ops
 sys.stdout.reconfigure(encoding="utf-8")
 WHO, W, G, OUT = sys.argv[1:5]
-AR = WHO == "argentina"
+AR = WHO == "argentina"; ONLY = not AR and "borders" in sys.argv[5:]
 P = Proj(-74.0, -21.4, 20) if AR else Proj(101.9, 23.6, 42)
 LAT = 35 if AR else 16
 kx, ky = 111.32 * math.cos(math.radians(LAT)), 110.9
@@ -42,6 +43,15 @@ for a, b in itertools.combinations(sorted(sprov), 2):
     if sprov[a].distance(sprov[b]) < 2:
         l = sprov[a].boundary.intersection(sprov[b].buffer(2.5))
         if l.length > 5: PB.append((f"{a} and {b}", l))
+
+if ONLY: # the road map that is there: its lines and towns, back in degrees
+    t = open(os.path.join(OUT, "geo", WHO + "-phone.js"), encoding="utf-8").read(); HAVE, end = json.JSONDecoder().raw_decode(t, t.index("{")); REST = t[end:]; TOWNS = json.JSONDecoder().raw_decode(REST, REST.index("["))[0]
+    deg = lambda x, y: (x / P.s + P.lon0, math.degrees(2 * math.atan(math.exp(math.radians(P.y0 - y / P.s))) - math.pi / 2))
+    ways = lambda d: [[deg(*map(float, q.split(","))) for q in m.split("L")] for m in d.split("M")[1:]]
+    IN = {"rivers.geojson": {"features": [dict(properties={"name": n or "None"}, geometry=dict(type="MultiLineString", coordinates=ways(d))) for n, d in HAVE["base"]["rivers"]]},
+          "vn_routes.json": {"elements": [dict(tags={"ref": "QL" + n}, geometry=[dict(lon=a, lat=b) for a, b in w]) for n, d, *_ in HAVE["base"]["roads"] for w in ways(d)]},
+          "vn_towns.json": {"elements": [dict(tags={"name": c[0], "place": "city" if c[3] > 0 else "town", "population": str(round(max(c[3], 0) * 1000))}, **dict(zip(("lon", "lat"), deg(c[1], c[2])))) for c in [c for c in HAVE["base"]["cities"] if c[3] >= 0] + TOWNS]}}
+    full = rd; rd = lambda p: IN.get(os.path.basename(p)) or full(p)
 
 # ---- rivers
 NAMES = {} if AR else {"Hong": "Red River", "Da": "Black River (Đà)", "Ca": "Cả", "Srepok": "Srêpốk", "Ba": "Ba (Đà Rằng)", "Chi": "Chi", "Lancang": "Mekong"}
@@ -155,6 +165,20 @@ for m in (2, 3):
     ks = sorted(R[m]); out[m] = [z for z in (border(a, b, m) for a, b in itertools.combinations(ks, 2)) if z]
     print(m, "borders", len(out[m]))
 for z in out[2]: print(f'{z["a"]}|{z["b"]} {z["km"]}km prov={z["p"]} river={z["r"]} roads={[(x[0], x[1], x[2]) for x in z["x"]]} near={[[t[0] for t in s] for s in z["n"]]}')
+
+if ONLY:
+    px = lambda d: MultiLineString([[tuple(map(float, q.split(","))) for q in m.split("L")] for m in d.split("M")[1:]]); near = lambda g, p: nearest_points(g, Point(p))[0]
+    for m in out: # the same roads and towns as before, only the place where a road crosses and the distances are new
+        was = {(z["a"], z["b"]): z for z in HAVE["borders"][str(m)]}
+        for z in out[m]:
+            o = was.get((z["a"], z["b"])); L = px("".join(s[1] for s in z["s"]))
+            if not o: print("new:", z["a"], z["b"]); continue
+            for x in o["x"]:
+                c = near(L, x[3:5]); d = c.distance(Point(x[3:5])); d > 2.5 and print("a crossing has moved:", z["a"], z["b"], x[:3], round(d, 1)); x[3:5] = round(c.x, 1), round(c.y, 1)
+            for n in [n for side in o["n"] for n in side]: n[3] = round(L.distance(Point(n[1:3])) / P.s * kx)
+            z["x"], z["n"] = o["x"], o["n"]
+    PN = [[n, *pxy(shapely.ops.polylabel(max(polys(g), key=lambda q: q.area).simplify(1), 3))] for n, g in prov.items()]; HAVE["borders"] = out; HAVE["base"]["provs"] = PN
+    open(os.path.join(OUT, "geo", WHO + "-phone.js"), "w", encoding="utf-8", newline="\n").write("window.LEARN_GEO = " + json.dumps(HAVE, ensure_ascii=False, separators=(",", ":")) + REST); sys.exit()
 
 # ---- offline road map
 def area(g, tol): return "".join(P.path(dict(type="Polygon", coordinates=[list(q.exterior.coords)])) for q in polys(back(g.simplify(tol))) if q.area > 0)

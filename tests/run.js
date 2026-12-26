@@ -6,6 +6,7 @@ const SUITES = { // name: file, extra argument
   lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"],
   lessons_1: ["lessons_test.js", "districts-germany,states-germany,states-usa,states-mexico,states-brazil,provinces-vietnam,cantons-switzerland,states-austria,provinces-canada"],
   lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,highways-norway,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa,phone-codes-russia,phone-codes-vietnam-old"],
+  moving: ["moving_test.js"], // the move to another address: two sites on this computer, starts the store too
   lessons_3: ["lessons_test.js", "pole-plates-japan,poles-indonesia,poles-india,languages-india"],
   lessons_4: ["lessons_test.js", "provinces-indonesia,kabupaten-indonesia,provinces-philippines,clues-indonesia,clues-india,world"], lessons_5: ["lessons_test.js", "provinces-spain,road-letters-spain,provinces-peru,road-lines-world"], lessons_japan: ["lessons_test.js", "prefectures-japan,phone-codes-japan"], lessons_france: ["lessons_test.js", "departments-france"], lessons_6: ["lessons_test.js", "writing-world,plates-world,bollards-world,poles-world,pairs-world"], lessons_chevrons: ["lessons_test.js", "chevrons-world", "1440,390,320"],
   lessons_7: ["lessons_test.js", "road-numbers-ireland,road-numbers-britain,road-numbers-poland,road-numbers-finland,road-numbers-thailand"], digits: ["quiz_test.js", "learnable-road-numbers-ireland.html", "learnable-road-numbers-britain.html", "learnable-road-numbers-poland.html", "learnable-road-numbers-finland.html", "learnable-road-numbers-thailand.html"],
@@ -21,6 +22,7 @@ const SUITES = { // name: file, extra argument
   overlap_1: ["overlap_test.js", "proof,sound,area,viewer"], overlap_2: ["overlap_test.js", "codes,brazil,vietnam"], overlap_3: ["overlap_test.js", "argentina,roads"], overlap_4: ["overlap_test.js", "japan,signs"], overlap_5: ["overlap_test.js", "world"], overlap_6: ["overlap_test.js", "photos,overview"], overlap_7: ["overlap_test.js", "every"], overlap_duel: ["overlap_test.js", "duel"], // nothing covers anything, on every size and in both languages. Needs the German pages
   sync: ["sync_test.js"], // several devices, starts the store of sync/ on this computer
   friends: ["friends_test.js"], // the same with friends
+  chat: ["chat_test.js"], // messages between friends
   emoji: ["emoji_test.js"], // in the chat of a live duel
   cosmetics: ["cosmetics_test.js", "honor_test.js"], // badges, frames and titles, and how others see them
   data: ["data_check.js"], fourth: ["fourth_check.js"], tips: ["fourth_test.js"], old: ["old_test.js"], // data of the pages with quiz.js, no browser
@@ -37,7 +39,7 @@ const SUITES = { // name: file, extra argument
 };
 const args = process.argv.slice(2), live = args.includes("--live"), names = args.filter(a => !a.startsWith("--")), out = path.join(__dirname, "shots");
 if (names.some(n => !SUITES[n])) { console.error("Suites: " + Object.keys(SUITES).join(" ")); process.exit(2); }
-const base = live ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : pathToFileURL(path.join(__dirname, "..", "geoguessr")).href + "/";
+const base = live ? require("../geoguessr/learn/tools/site.js").at : pathToFileURL(path.join(__dirname, "..", "geoguessr")).href + "/";
 fs.mkdirSync(out, { recursive: true });
 
 const run = name => new Promise(done => {
