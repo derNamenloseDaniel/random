@@ -1846,8 +1846,8 @@ List
 = Liste
 Learnable maps for GeoGuessr
 = Lernkarten für GeoGuessr
-Learn phone codes, road signs, highways and states for GeoGuessr by clicking on a map, and see your progress.
-= Lern Vorwahlen, Straßenschilder, Highways und Bundesstaaten für GeoGuessr durch Klicken auf der Karte und sieh deinen Fortschritt.
+Phone codes, road signs, bollards, provinces: learn them on a map, play short quizzes and see how far you are.
+= Vorwahlen, Schilder, Leitpfosten, Provinzen: Lern sie auf der Karte, spiel kurze Quizrunden und sieh, wie weit du bist.
 Learnable maps
 = Lernkarten
 Search a state, city, phone code, country or topic
@@ -10147,6 +10147,8 @@ Nothing at the very top
 = Ganz oben nichts
 
 ## highway-signs-canada
+provinces and territories
+= Provinzen und Territorien
 Highway signs of Canada
 = Highway-Schilder in Kanada
 The highway number tells you the way, the shape of the sign tells you the province. Learn all {n} signs.
@@ -10980,6 +10982,8 @@ Norway: roads with 3 digits
 = 1 ist rund um Oslo, 8 der Norden: Die erste Ziffer zeigt die Region. {n} Straßen warten auf der Karte.
 
 ## provinces-canada
+provinces and territories
+= Provinzen und Territorien
 Provinces of Canada
 = Provinzen von Kanada
 10 provinces and 3 territories, from Yukon to Newfoundland. Learn them once and Canada feels smaller.
