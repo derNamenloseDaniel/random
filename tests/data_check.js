@@ -74,5 +74,6 @@ if (!want.length) { const run = read(path.join(__dirname, "run.js")), groups = r
   for (const [, n] of run.split("const SUITES = {")[1].split("\n};")[0].matchAll(/(\w+): \["\w+\.js"/g)) if (!new RegExp(`suites:[^}]*\\b${n}\\b`).test(groups)) fail("run.js", `${n} is in no group of tests.yml`);
   for (const [, k] of read(path.join(L, "version.js")).matchAll(/\["(\w+)", "/g)) if (!/^(new|better|fixed)$/.test(k)) fail("version.js", `unknown kind ${k}`); }
 if (!want.length) { const T = require("../geoguessr/learn/tools/translate.js"); for (const l of T.LANGS) for (const m of T.check(l)) fail(l, m); } // the pages in other languages
+if (!want.length) for (const f of fs.readdirSync(L).filter(f => f.endsWith(".css"))) for (const [, v] of read(path.join(L, f)).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/z-index:\s*([^;}]+)/g)) if (!/^(auto|var\(--z-[a-z]+\)|calc\(var\(--z-[a-z]+\) \+ 1\)|-1|0)(\s*!important)?$/.test(v.trim())) fail(f, `z-index:${v} has to be one of the layers in theme.css`); // see "Layout" in learn/QUIZ.md
 for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");
 console.log(bad ? bad + " FAILED" : "ALL PASSED"); process.exit(bad ? 1 : 0);

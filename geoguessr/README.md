@@ -23,7 +23,7 @@ Static pages without a build step. They also work when opened straight from disk
 | | Highlight province borders (option, key A): thick province borders, code areas only as colors |
 | `learn/refs.js` | 3-digit maps: places and codes named in the texts, lit up on the map |
 | `learn/mentions.js`, `learn/places/<key>.js` | The same for all other maps. Made by `learn/tools/mentions.py`, see "Names in texts" in `learn/QUIZ.md` |
-| `learn/theme.css` | Colors and buttons for all pages, light and dark |
+| `learn/theme.css`, `learn/fonts/` | Colors, letters (Nunito, OFL), buttons and layers for all pages, light and dark. Its first comment names the variables: use these, never a color or `z-index` of your own. Where things may be on a page: "Layout" in [`learn/QUIZ.md`](learn/QUIZ.md) |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | The road map: roads, rivers, lakes. For Argentina and Vietnam also what each border follows |
 | `learn/index/<key>.js` | Small file for the overview: silhouette and searchable names |
@@ -81,7 +81,7 @@ Add it to `categories` in `learn/catalog.js` and give at least one map that `cat
 
 Every push to `main` is published by `.github/workflows/pages.yml`.
 
-`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in eight groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`). `tests/browser.js` picks a browser without windows, so nothing shows up in Alt+Tab.
+`.github/workflows/tests.yml` runs the browser tests in `tests/` on every push, in groups on GitHub machines. Start it by hand with `live` to test the published pages. Locally: `cd tests`, `npm ci`, then `node run.js cities` (any suite name, see `run.js`). `tests/browser.js` picks a browser without windows, so nothing shows up in Alt+Tab. `overlap_test.js` looks for parts that cover each other: every new window, bar or button needs a state in it.
 
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 
