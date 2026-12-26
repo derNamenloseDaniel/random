@@ -11,7 +11,7 @@
 .trow:has(>.lk){align-items:flex-start;gap:12px} .trow:has(>.lk.has){gap:4px;padding-left:4px} .trow>.lk{margin:3px 0} .trow>.lk.has{margin:3px 17px}
 .trow>.lk>img{width:auto;height:112px;max-width:116px;object-fit:contain} .tight .trow>.lk>img{height:64px;max-width:92px} .trow>.lk>img:is([src*="/world-"],[src*="-clues/"],[src*="-languages/"]){width:116px;height:auto;max-height:112px;border-radius:6px}
 .trow .lk>b{width:16px;height:16px;font-size:10.5px}
-.treal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .trow .treal img{width:auto;height:58px;border-radius:5px}
+.treal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .trow .treal img{width:auto;height:58px;max-width:100%;object-fit:cover;border-radius:5px}
 
 /* panel and question */
 .pic .lk>img{max-width:100%} .pic.many .lk>img{max-height:170px} #info>.lklist{margin:2px 0 12px} #num.both>.lk>img{height:150px;max-width:100%} #num#num.wide.both>.lk>img{height:84px} @media (min-width:821px) and (max-height:760px){#num#num.wide.both>.lk>img{height:64px}}

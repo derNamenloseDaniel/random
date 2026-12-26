@@ -8,13 +8,28 @@ window.Round = (() => {
   let cur = url.has("quiz") || url.has("start") ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
   const say = s => `${s.toLocaleString(lang, {maximumFractionDigits:1})} s`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+  /* ---- the countdown: 3, 2, 1 over the whole page. Each number turns in twice on a spring, the next one pushes it out. o: {ms: all of it, sub: a line below, skip: a click or a key ends it, done}.
+     A browser that is driven by a test starts at once, unless window.COUNT is set ---- */
+  const K = 230, C = 23, LONG = 700, A = C / 2, W = Math.sqrt(K - A * A), spring = t => 1 - Math.exp(-A * t) * (Math.cos(W * t) + A / W * Math.sin(W * t));
+  const turn = into => Array.from({length:36}, (_, i) => { const x = i === 35 ? 1 : spring(i / 35 * LONG / 1000), s = Math.max(0, into ? x : 1 - x); return {scale:s.toFixed(3), rotate:(into ? -720 * (1 - x) : 720 * x).toFixed(1) + "deg", opacity:Math.min(1, s)}; }); let IN, OUT, off = null;
+  const calm = () => still() || document.body.classList.contains("still"), SHORT = 2100, leads = () => !navigator.webdriver || !!window.COUNT;
+  function count(o) {
+    off?.(); const e = document.createElement("div"), end = performance.now() + o.ms, step = o.ms > 2500 ? 1000 : o.ms / 3; let was = 0, old = null, t = 0; e.id = "count"; e.innerHTML = `<div class="cnum" role="timer" aria-live="assertive"></div><p>${o.sub || ""}</p>`; document.body.append(e); IN ||= turn(true); OUT ||= turn(false);
+    const go = n => { const last = old; if (last) { if (calm()) last.remove(); else last.animate(OUT, {duration:LONG, fill:"forwards"}).onfinish = () => last.remove(); } old = document.createElement("b"); old.textContent = n; e.firstChild.append(old); if (!calm()) old.animate(IN, {duration:LONG}); window.Sound?.play?.("count", n); };
+    const key = v => { if (/^(Shift|Control|Alt|Meta|Tab)$/.test(v.key) || v.ctrlKey || v.metaKey || v.altKey) return; if (v.repeat && v.key !== "Escape") return v.preventDefault(); if (v.key !== "Escape" || !o.skip) { v.preventDefault(); v.stopImmediatePropagation(); } if (o.skip) over(); };
+    const gone = off = () => { clearInterval(t); removeEventListener("keydown", key, true); if (off === gone) off = null; e.classList.add("cout"); setTimeout(() => e.remove(), calm() ? 0 : 260); }, over = () => { if (off !== gone) return; gone(); window.Sound?.play?.("go"); o.done(); };
+    const look = () => { const left = end - performance.now(), n = Math.min(3, Math.ceil(left / step)); if (left <= 0) return over(); if (n !== was) go(was = n); }; addEventListener("keydown", key, true); if (o.skip) e.onclick = () => { if (end - performance.now() < o.ms - 250) over(); }; else /* not the second half of a double click */ e.classList.add("cfix"); look(); t = setInterval(look, 30);
+  }
+  const lead = Q => { Q.lead = 0; if (Q.rival?.live || !leads()) return; Q.lead = SHORT; Q.t0 = performance.now() + SHORT; }; // before the first question: the clock of the round starts after the countdown
+  const start = (Q, sub) => { if (Q.lead) count({ms:SHORT, sub, skip:true, done() { Q.lead = 0; Q.t0 = performance.now(); if (!Q.log.length && Q.late0) { Q.at0 = 0; ask(Q, Q.late0); } }}); };
+
   /* ---- time rush. o: {type, road, all: places on the map} ---- */
   const choices = o => /.w$/.test(o.type || "") ? [8, 12, 20] : o.type === "two" ? [2, 3, 5] : o.road || o.type === "towns" ? [5, 10, 20] : o.all > 60 ? [4, 8, 15] : o.all > 15 ? [3, 5, 10] : [2, 5, 10];
   const level = (s, o) => s ? 1 + choices(o).slice(0, 2).filter(c => s <= c).length : 0; // how much harder: 1 to 3
   let timer = 0, tick = 0, end = 0, q = null;
   function stop() { clearTimeout(timer); clearInterval(tick); timer = tick = 0; $e("#rush")?.classList.add("held"); }
   function ask(Q, late) { // a new question: its clock starts. The first one gets a second more, to look at the map
-    stop(); q = Q; const first = !Q.log.length && !Q.at0; Q.at0 = performance.now() + (first && Q.rush ? 1000 : 0); const e = $e("#rush"); if (!Q.rush || !e) return;
+    stop(); q = Q; const first = !Q.log.length && !Q.at0; if (Q.lead) { Q.late0 = late; Q.at0 = Q.t0; const e = $e("#rush"); if (e && Q.rush) { e.innerHTML = `<i></i><b>${Q.rush.toLocaleString(lang, {minimumFractionDigits:1})}</b>`; e.classList.add("held"); } return; } Q.at0 = performance.now() + (first && Q.rush ? 1000 : 0); const e = $e("#rush"); if (!Q.rush || !e) return;
     e.innerHTML = `<i style="animation-duration:${Q.rush}s;animation-delay:${first ? 1 : 0}s"></i><b></b>`; e.classList.remove("held"); end = Q.at0 + Q.rush * 1000;
     const b = e.lastChild, show = () => { const s = Math.min(Q.rush, Math.max(0, (end - performance.now()) / 1000)); b.textContent = s.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}); }; show(); tick = setInterval(show, 100);
     timer = setTimeout(() => { if (q !== Q || Q.over || Q.reveal) return; stop(); b.textContent = "0"; Q.late = true; late(); Q.late = false; const m = $e("#msg"); if (m) { m.classList.add("bad"); m.insertAdjacentHTML("afterbegin", "<b>Time is up.</b> "); } }, end - performance.now());
@@ -58,7 +73,7 @@ window.Round = (() => {
     ks.forEach((k, i) => { for (const e of document.querySelectorAll(`#map .r[data-k="${CSS.escape(k)}"]`)) e.animate?.([{opacity:.12}, {opacity:1}], {duration:320, delay:150 + i * step, fill:"backwards", easing:"ease-out"}); });
   }
   return {
-    choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
+    count, lead, start, choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
     get rush() { return cur; }, set rush(v) { cur = clean(v); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
     bar:Q => Q.rush ? '<div id="rush" aria-hidden="true"></div>' : "", key:s => s ? ".r" + s : "", tag:s => s ? `${say(s)} per question` : ""
   };

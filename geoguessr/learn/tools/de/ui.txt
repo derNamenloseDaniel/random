@@ -2485,3 +2485,73 @@ Towns show their phone code with the 0 in front, as on signs.
 = Orte zeigen ihre Vorwahl mit der 0 davor, wie auf Schildern.
 “Highlight”: Enter works after a click on a number.
 = „Markiert“: Enter klappt auch nach einem Klick auf eine Nummer.
+In another tab
+= In einem anderen Tab
+In another tab
+= In einem anderen Tab
+In another tab
+= In einem anderen Tab
+Choosing a quiz
+= Wählt ein Quiz
+Playing
+= Spielt
+Looking at the result
+= Sieht das Ergebnis an
+On the start page
+= Auf der Startseite
+Learning: {0}
+= Lernt: {0}
+Playing: {0}
+= Spielt: {0}
+Looking at: {0}
+= Schaut an: {0}
+Back to the lobby
+= Zurück zur Lobby
+Leave the lobby
+= Lobby verlassen
+Leave the lobby
+= Lobby verlassen
+Back to the lobby
+= Zurück zur Lobby
+{0} suggests: {1}
+= {0} schlägt vor: {1}
+Suggested: {0}
+= Vorgeschlagen: {0}
+This duel is open in another tab.
+= Dieses Duell ist in einem anderen Tab offen.
+Put aside
+= Beiseitelegen
+Look around, the lobby stays open
+= Sieh dich um, die Lobby bleibt offen
+Leave the lobby
+= Lobby verlassen
+Suggest
+= Vorschlagen
+Your suggestion, the host decides
+= Dein Vorschlag, der Host entscheidet
+Play this
+= Das spielen
+Take back
+= Zurücknehmen
+Suggest a quiz
+= Quiz vorschlagen
+Suggest this quiz
+= Dieses Quiz vorschlagen
+Suggest
+= Vorschlagen
+For the duel
+= Fürs Duell
+Suggest this quiz to the host
+= Dem Host dieses Quiz vorschlagen
+Play this quiz in the lobby
+= Dieses Quiz in der Lobby spielen
+The duel stays with you: put the lobby aside, look around, come back anytime. Everybody sees what the others are doing.
+= Das Duell bleibt bei dir: Lobby beiseitelegen, umsehen, jederzeit zurück. Alle sehen, was die anderen gerade machen.
+Guests can suggest a quiz, the host decides.
+= Gäste können ein Quiz vorschlagen, der Host entscheidet.
+Every quiz starts with a countdown. A click or a key skips it, the clock starts afterwards.
+= Jedes Quiz startet mit einem Countdown. Klick oder Taste überspringt ihn, die Uhr läuft erst danach.
+More room for the chat on phones.
+= Mehr Platz für den Chat auf dem Handy.
+Lessons about India: photos no longer push the texts out of view.
+= Lektionen zu Indien: Fotos schieben die Texte nicht mehr aus dem Bild.

@@ -149,7 +149,7 @@ window.quizPicker = api => {
         if (!retry || miss.length < q.keys.length) add("next", "Noch mal", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
         if (from !== "all" && !l.some(w => w.id === "all")) add("all", name(whole), set(whole, q.row));
       }
-      if (l.length < 4) { const w = {id:"other", t:"Anderes Quiz", go:p.open}; if (!miss.length && !retry && !q.row && from === "all") l.unshift(w); else l.push(w); } // everything is right: something new
+      if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Quiz vorschlagen" : "Anderes Quiz", go:duel ? Live.choose : p.open}; if (!miss.length && !retry && !q.row && from === "all") l.unshift(w); else l.push(w); } // everything is right: something new
       return {html:l.map((w, i) => { const c = `btn${i ? "" : " main"}${i || miss.length ? "" : " nudge"}`; return w.href ? `<a class="${c}" id="${w.id}" href="${w.href}">${w.t}</a>` : `<button class="${c}" id="${w.id}">${esc(w.t)}</button>`; }).join(""), wire() { for (const w of l) if (w.go) document.getElementById(w.id).onclick = () => w.go(); }};
     },
     refresh() { if (p.on) { over = null; draw(); } }, // another layer was opened
@@ -164,7 +164,7 @@ window.quizPicker = api => {
     const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; if (Live.pick) { $("#pgo").disabled = $("#plive").disabled; Live.peeked(); } // what only this player has to repeat
     const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} von ${s.n} richtig` : "", s.best ? `Bestzeit ${s.best}` : ""].filter(Boolean).join(" · ");
     $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard(s)) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc([TYPE[api.type().replace(/w$/, "")]?.[1], s.note].filter(Boolean).join(" "))}</p>`;
-    $("#pgo").innerHTML = `${Live.pick ? "Dieses Quiz nehmen" : "Starten"} <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " der Reihe nach" : ""}</span>`; look(null);
+    $("#pgo").innerHTML = `${Live.pick ? Live.guest ? "Dieses Quiz vorschlagen" : "Dieses Quiz nehmen" : "Starten"} <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " der Reihe nach" : ""}</span>`; look(null);
   }
   function times() { // time rush: no limit, three times that fit this quiz, or a time of your own
     const o = Round.choices(api.rush()), v = Round.rush, own = v && !o.includes(v); return `<fieldset class="pseg prush" title="So viel Zeit hast du für jede Frage."><legend class="vh">Time Rush</legend><div><b aria-hidden="true">Time Rush</b>${[0, ...o].map(s => `<label><input type="radio" name="rush" value="${s || ""}"${s === v ? " checked" : ""}><span>${s ? Round.say(s) : "Aus"}</span></label>`).join("")}<label class="own${own ? " on" : ""}" title="Eine eigene Zeit, 1 bis 120 Sekunden"><input id="rushown" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="…" aria-label="Eigene Zeit in Sekunden" value="${own ? v.toLocaleString(document.documentElement.lang) : ""}"><span>s</span></label></div></fieldset>`;
@@ -179,7 +179,7 @@ window.quizPicker = api => {
       ${api.scope?.() ? `<fieldset class="pseg"><legend class="vh">Länder</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "Alle Länder", api.scope()[2](false), "Auch die ohne Street View.")}${choice("scope", "1", api.scope()[0], EYE, "In Street View", api.scope()[2](true), "Nur was im Spiel wirklich vorkommen kann.")}</div></fieldset>` : ""}
       ${times()}
       <fieldset class="plist"><legend class="vh">Was</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
-      <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten">${Duel.SWORDS}<span>Duell</span></button></div></div>`; $("#plive").hidden = Live.pick;
+      <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten">${Duel.SWORDS}<span>Duell</span></button></div></div>`; $("#plive").hidden = Live.pick; if (Live.within) { const g = Live.guest; $("#plive span").textContent = g ? "Vorschlagen" : "Fürs Duell"; $("#plive").title = g ? "Dem Host dieses Quiz vorschlagen" : "Dieses Quiz in der Lobby spielen"; }
     if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); $("#plive").onclick = () => { p.close(); Live.host(); }; mark(); $(".pbody").scrollTop = at;
   }
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };

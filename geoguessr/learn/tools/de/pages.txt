@@ -10139,6 +10139,10 @@ Learn Japan's phone area codes on a map: the first digit, all 60 two-digit areas
 = Lerne Japans Vorwahlen auf der Karte: die erste Ziffer, alle 60 Gebiete mit zwei Ziffern und 347 Vorwahlen, mit Klick-Quiz für GeoGuessr.
 Hokkaido and the north
 = Hokkaido und der Norden
+Chugoku and Shikoku
+= Chugoku und Shikoku
+Kyushu and Okinawa
+= Kyushu und Okinawa
 011 to 016 is Hokkaido, 017 to 019 the north of the main island.
 = 011 bis 016 ist Hokkaido, 017 bis 019 der Norden der Hauptinsel.
 Tohoku to Tokyo
