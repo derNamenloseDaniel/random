@@ -149,7 +149,14 @@ window.Live = (() => {
   }
 
   /* ---- emotes ---- */
-  const FACES = ["👍", "😂", "😮", "😭", "🔥", "👋"], faces = () => `<div class="emos" role="group" aria-label="Emotes">${FACES.map((f, i) => `<button type="button" data-e="${i}" aria-label="${f}">${f}</button>`).join("")}${st?.look ? Cosmetics.EMOTES.map((id, i) => Cosmetics.owns("emote:" + id) ? `<button type="button" data-e="${FACES.length + i}" aria-label="${Cosmetics.gift("emote:" + id).name}">${Cosmetics.emote(id)}</button>` : "").join("") : ""}</div>`; let last = 0; // the earned ones only if the store passes them on
+  const FACES = ["👍", "😂", "😮", "😭", "🔥", "👋"], faces = () => `<div class="emos" role="group" aria-label="Emotes">${FACES.map((f, i) => `<button type="button" data-e="${i}" aria-label="${f}">${f}</button>`).join("")}${st?.look ? Cosmetics.EMOTES.map((id, i) => Cosmetics.owns("emote:" + id) ? `<button type="button" data-e="${FACES.length + i}" aria-label="${Cosmetics.gift("emote:" + id).name}">${Cosmetics.emote(id)}</button>` : "").join("") : ""}</div>`; // the earned ones only if the store passes them on
+  let sentE = [], cool = 0, shutE = 0; // when I sent the last ones: never more than the store takes, see quick() in sync/worker.js
+  function emote(v) {
+    const t = Date.now(), gap = st?.emo || 600; sentE = sentE.filter(x => t - x < 5000); if (sentE.length >= 20 || t - (sentE.at(-1) || 0) < gap || ws?.readyState !== 1) return; sentE.push(t); send({t:"emo", v}); fly({v, s:"me"});
+    if (sentE.length >= 20) { const ms = Math.max(gap, 5000 - (t - sentE[0])) + 30; document.body.style.setProperty("--cool", ms + "ms"); document.body.classList.add("cool"); clearTimeout(cool); cool = setTimeout(() => document.body.classList.remove("cool"), ms); }
+    clearTimeout(shutE); shutE = setTimeout(() => $e("#foe .emos")?.remove(), 1500);
+  }
+  addEventListener("keydown", e => { if (!d || d !== [...document.querySelectorAll("dialog[open]")].at(-1) || !/^[1-6]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input:not([type=checkbox]),textarea,select") || !q(".lface:not([hidden])")) return; e.preventDefault(); if (!e.repeat) emote(e.key - 1); }, true); // in the lobby. In a round the numbers are answers
   /* where emotes appear: one area for each layout, never over the question, the answers, the clock or a button. In the lobby beside the window, on phones on the seats. In a round and for who watches the empty part of the side panel, in the result on phones the score, else the edge of the map with the fewest areas */
   let field = null, flying = []; // it stays while one can be seen
   function meadow() {
@@ -161,15 +168,16 @@ window.Live = (() => {
     return box(W / 2 - 150, H / 2 - 80, W / 2 + 150, H / 2 + 80);
   }
   function fly(m) { // s: the seat, -1: somebody who watches, "me"
-    if (document.hidden) return; flying = flying.filter(f => f.e.isConnected); if (!flying.length) field = null; const f = field ||= meadow(), own = m.s === "me", more = Cosmetics.EMOTES[m.v - FACES.length], e = document.createElement("div"), any = (a, b) => a + Math.random() * (b - a), small = f.h < 140 || f.w < 220; // where: only for show, nothing of the round
+    if (document.hidden) return; flying = flying.filter(f => f.e.isConnected && !f.gone); if (!flying.length) field = null; const f = field ||= meadow(), own = m.s === "me", more = Cosmetics.EMOTES[m.v - FACES.length], e = document.createElement("div"), any = (a, b) => a + Math.random() * (b - a), small = f.h < 140 || f.w < 220; // where: only for show, nothing of the round
+    while (flying.length >= Math.max(8, Math.min(24, Math.round(f.w * f.h / 5200)))) { const o = flying.shift(); o.gone = true; o.e.classList.add("early"); setTimeout(() => o.e.remove(), 200); } // so many fit in: the oldest one goes early
     e.className = "emofly" + (small ? " small" : ""); e.innerHTML = `<span style="rotate:${any(-13, 13).toFixed(1)}deg;scale:${any(.92, 1.1).toFixed(2)}">${more ? Cosmetics.emote(more) : FACES[m.v] || ""}</span><small${own ? ' class="own"' : ""}>${own ? "Du" : esc(m.name || "Gast")}</small>`; (d || document.body).append(e);
     const w = e.offsetWidth, h = e.offsetHeight, over = (x, y) => flying.reduce((n, o) => n + Math.max(0, Math.min(x + w, o.x + o.w) - Math.max(x, o.x) + 4) * Math.max(0, Math.min(y + h, o.y + o.h) - Math.max(y, o.y) + 4), 0); let best = null;
     for (let i = 0; i < 90 && !(best?.n === 0); i++) { const x = any(f.l, Math.max(f.l, f.r - w)), y = any(f.t, Math.max(f.t, f.b - h)), n = over(x, y); if (!best || n < best.n) best = {x, y, n}; }
     e.style.left = best.x + "px"; e.style.top = best.y + "px"; flying.push({e, w, h, x:best.x, y:best.y}); setTimeout(() => e.remove(), 1900);
   }
   document.addEventListener("click", e => {
-    const b = e.target.closest?.("[data-w],[data-e]"), pop = $e("#foe .emos"); if (pop && !e.target.closest(".emob")) pop.remove(); if (!b) return; const {w, e:v} = b.dataset;
-    if (v === "open") { if (pop) pop.remove(); else b.insertAdjacentHTML("afterend", faces()); return; } if (v) { const t = Date.now(); if (t - last < 600) return; last = t; send({t:"emo", v:+v}); return fly({v:+v, s:"me"}); }
+    const b = e.target.closest?.("[data-w],[data-e]"), pop = $e("#foe .emos"); if (pop && !e.target.closest(".emob,#foe .emos")) pop.remove(); if (!b) return; const {w, e:v} = b.dataset;
+    if (v === "open") { if (pop) pop.remove(); else b.insertAdjacentHTML("afterend", faces()); return; } if (v) return emote(+v);
     if (w === "leave") return leave(); if (w === "go" && !eye) watch(); if (!eye) return; if (w === "stop") eye.off = true; else if (w === "go") eye.off = false; else eye.at = +w; look(); $e(eye.off ? "[data-w=go]" : "[data-w=stop]")?.focus({preventScroll:true});
   });
   document.addEventListener("pointerdown", e => { if (e.target.closest?.("#foe [data-e]")) e.preventDefault(); }); // the cursor stays in the field
