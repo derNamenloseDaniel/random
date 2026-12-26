@@ -2196,7 +2196,7 @@ Player {0}
 Watching
 = Zuschauen
 Stop watching
-= Zuschauen beenden
+= Beenden
 Watch
 = Zuschauen
 Leave
@@ -3951,6 +3951,8 @@ Vietnam: more exact outlines of the provinces.
 = Vietnam: genauere Umrisse der Provinzen.
 A page with all sources and licenses.
 = Eine Seite mit allen Quellen und Lizenzen.
+Leave this page? The duel is still running.
+= Diese Seite verlassen? Das Duell läuft noch.
 We are moving to learnablemaps.com. Your progress comes along.
 = Wir ziehen um auf learnablemaps.com. Dein Fortschritt kommt mit.
 Four answers to choose from: every button answers again.
@@ -3959,3 +3961,5 @@ Move: getting your progress from the old address works, and with connected devic
 = Umzug: Fortschritt von der alten Adresse holen geht jetzt, und mit verbundenen Geräten zählt nichts doppelt.
 New look for all maps. On phones, buttons and windows no longer cover each other.
 = Neues Aussehen für alle Karten. Auf dem Handy verdecken sich Knöpfe und Fenster nicht mehr.
+Sound and music go on when you move from page to page.
+= Töne und Musik laufen weiter, wenn du von Seite zu Seite wechselst.

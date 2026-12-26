@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.71", at:"2026-12-26T22:53+01:00", list:[["new", "Sound and music go on when you move from page to page."]]},
     {v:"1.70", at:"2026-12-26T22:46+01:00", list:[["new", "New look for all maps. On phones, buttons and windows no longer cover each other."]]},
     {v:"1.69", at:"2026-12-26T22:23+01:00", list:[["fixed", "Move: getting your progress from the old address works, and with connected devices nothing counts twice."]]},
     {v:"1.68", at:"2026-12-26T22:16+01:00", list:[["new", "We are moving to learnablemaps.com. Your progress comes along."], ["fixed", "Four answers to choose from: every button answers again."]]},
@@ -102,7 +103,7 @@
      Two tries for every page and version, so it never loops: 1. fetched past the cache of the browser and into it (GitHub Pages lets it keep a page for 10 minutes), then reload. 2. with ?fresh=<version>, which is taken out of the address again.
      Before that the page is looked at: if the server itself still has the old one, nothing happens until the next time ---- */
   const FRESH = /([?&])fresh=[\d.]+(&|$)/; if (FRESH.test(location.search)) history.replaceState(history.state, "", location.pathname + location.search.replace(FRESH, (m, a, b) => b ? a : "") + location.hash);
-  const mine = NOTES[0].v, src = document.currentScript.src, came = location.href, EVERY = 6e5, $ = s => document.querySelector(s), above = (a, b) => { const [p, q] = [a, b].map(v => v.split(".").map(Number)); return p[0] - q[0] || p[1] - q[1]; };
+  const mine = window.LEARN_VERSION = NOTES[0].v, src = document.currentScript.src, came = location.href, EVERY = 6e5, $ = s => document.querySelector(s), above = (a, b) => { const [p, q] = [a, b].map(v => v.split(".").map(Number)); return p[0] - q[0] || p[1] - q[1]; };
   const kept = (box, k, v) => { try { if (v === undefined) return JSON.parse(box().getItem(k)); box().setItem(k, JSON.stringify(v)); } catch {} return null; }, news = v => kept(() => localStorage, "learn.newest", v), tab = v => kept(() => sessionStorage, "learn.fresh", v);
   const tries = (v, path = location.pathname) => { const o = tab(); return o?.v === v ? o.pages?.[path] || 0 : 0; };
   let newer = "", waited = false, timer = 0, going = null, pill = null, touched = /^#(join|key)=/.test(location.hash), first = true, hold = 0, was = null; // touched: the player has done something here. A code to connect a device works only once, so that page stays, too. was: what is to be brought back

@@ -12,6 +12,8 @@ One page = one country + one topic, e.g. `learnable-states-usa.html`. A page has
 | `learn/tools/<country>_<topic>.py` | the script that made both; says at the top what it reads and from where |
 | `learn/img/<key>/<item>.svg` | pictures, only for `ask:"image"` |
 
+`learn/spa.js` is the first script of every page: a click inside the site shows the next page in a frame over the first one, so sound and music go on. What a page may rely on, and why it is done like this: `SPA.md`.
+
 Own drawings and text as shapes (Indian and Japanese writing without a font on the device): `tools/asia_pictures.py`, `tools/glyphs.py`.
 
 Check with `node tests/data_check.js <key> ...` (no browser needed).
@@ -21,7 +23,7 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 ```html
 <!DOCTYPE html>
 <html lang="en"><head>
-<link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/lang.js?v=1"></script><script src="learn/tips.js?v=1"></script><script src="learn/version.js?v=1"></script><script src="learn/sound.js?v=1"></script>
+<link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/spa.js?v=1"></script><script src="learn/lang.js?v=1"></script><script src="learn/tips.js?v=1"></script><script src="learn/version.js?v=1"></script><script src="learn/sound.js?v=1"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- previews.js -->
 <!-- /previews.js -->
