@@ -46,7 +46,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     catalog:[[/topic:"Bundesstaaten"(?=, country:"(?:Deutschland|Österreich)")/g, `topic:"Bundesländer"`], ["2-digit", "2-stellig"], ["3-digit", "3-stellig"]],
     profile:[[`toLocaleDateString("en"`, `toLocaleDateString("de"`]],
     overview:[[`[learned, "learned", `, `[learned, "gelernt", `], 
-      [`"written"`, `"geschrieben"`], [`e.type === "towns" && "towns"`, `e.type === "towns" && "Orte"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
+      [`"written"`, `"geschrieben"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[
       [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(w.left, "day")`, `plural(w.left, "Tag")`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],

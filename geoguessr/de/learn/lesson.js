@@ -170,7 +170,7 @@ if (C.lesson) (() => {
     const c = mid(S[i]), W = innerWidth, H = innerHeight; document.body.classList.toggle("docked", !c); back.classList.toggle("off", !c); box.classList.toggle("mid", c); stage.inert = c; if (!c && narrow()) scrollTo(0, 0);
     let r; if (c) { const w = Math.min(S[i].end ? 620 : 860, W - 24), old = [box.style.width, box.style.height]; Object.assign(box.style, {transition:"none", width:w + "px", height:"auto"}); // as high as its text
       const h = Math.min(box.offsetHeight, H - 24); [box.style.width, box.style.height] = old; box.offsetHeight; box.style.transition = ""; r = [(W - w) / 2, (H - h) / 2, w, h]; }
-    else if (narrow()) r = [0, Math.round(H * .52), W, Math.round(H * .48)]; else { const a = side.getBoundingClientRect(); r = [a.left, a.top, W - a.left, H - a.top]; }
+    else if (narrow()) { const y = Math.round(stage.getBoundingClientRect().bottom); r = [0, y, W, H - y]; } else { const a = side.getBoundingClientRect(); r = [a.left, a.top, W - a.left, H - a.top]; }
     ["left", "top", "width", "height"].forEach((p, n) => box.style[p] = r[n] + "px");
   }
   function open() {

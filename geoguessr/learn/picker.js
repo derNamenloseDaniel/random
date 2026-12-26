@@ -107,23 +107,12 @@ window.countUp = (e, from = 0) => {
 };
 window.quizPicker = api => {
   const box = document.createElement("form"), $ = s => box.querySelector(s), esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
-  const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const TYPE = {
-    find:["Find it", "You see the question and click the place.", svg('<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.200"/>')],
-    name:["Name it", "A place is marked and you pick its name.", svg('<path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 17 2 2 4-4"/>')],
-    flag:["Flag", "You see a flag and find where it belongs.", svg('<path d="M5 21V4M5 5c5-3 9 3 14 0v9c-5 3-9-3-14 0"/>')],
-    shape:["Outline", "You see an outline and pick its name.", svg('<path d="M4 5h9l2 2 5-1-1 6 1 4-6 3-3-2-7 1z"/>')],
-    abbr:["Letters", "You see the short form and find the place.", svg('<path d="M3 7h8M7 7v11M14 7l7 11M21 7l-7 11"/>')],
-    high:["Highlight", "An area lights up and you pick its number.", svg('<path d="M4 6l7-3 9 4-2 11-8 3-6-5z" fill="currentColor" fill-opacity=".35"/><path d="M10 13h4M12 11v4"/>')],
-    split:["Split", "Harder: every separate piece of an area comes up on its own.", svg('<path d="M4 5l7-2 2 7-7 4z" fill="currentColor" fill-opacity=".35"/><path d="M16 9l4 1-1 5-4-1zM9 17l5 0 1 4-5 0z"/>')],
-    towns:["Towns", "You see towns and click the road that links them.", svg('<circle cx="5" cy="17" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="14" r="2"/><path d="m6.300 15.400 4.400-5.700M13.800 9.400l3.500 3"/>')]};
-  const EYE = svg('<circle cx="12" cy="6" r="3"/><path d="M8.500 11h7l-1 6h-1l-.5 4h-2l-.5-4h-1zM5 17.500c-4 2.500 2 4 7 4s11-1.500 7-4"/>'), MIX = svg('<path d="M3 7h3.500c4 0 6 10 10 10H21M3 17h3.500c1.600 0 2.900-1.600 4-3.600M13.500 9.600C14.500 8 15.500 7 16.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/>'), AREAS = svg('<path d="M4 5h7v6H4zM11 5h9v9h-9zM4 11h7v8H4zM11 14h9v5h-9z"/>'), ROADS = svg('<path d="M7 3 4 21M17 3l3 18M12 4v3M12 10.500v3M12 17v3"/>'), CLICK = svg('<path d="m9 9 11 4-5 2-2 5z"/><path d="M5 5 3.500 3.500M9 4V2M4 9H2"/>'), WRITE = svg('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>'), LINE = svg('<circle cx="4" cy="12" r="1.800"/><circle cx="11" cy="12" r="1.800"/><path d="M14.500 12H21M18 9l3 3-3 3"/>');
+  const {TYPE, ICON} = Chips, {view:EYE, mix:MIX, areas:AREAS, road:ROADS, click:CLICK, write:WRITE, row:LINE} = ICON;
   box.id = "pick"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Choose a quiz"); document.querySelector("#panel").prepend(box);
   const opts = document.querySelector("#qopts"), home = opts?.nextElementSibling; // the quiz options: here while choosing, in the side panel during a quiz
   if (opts) { opts.insertAdjacentHTML("beforeend", '<label class="ck"><input type="checkbox" id="oLively"> Animate right answers</label>'); const c = opts.querySelector("#oLively"); c.checked = lively(); c.onchange = () => { lively(c.checked); document.body.classList.toggle("still", !c.checked); }; }
   let sets = [], over = null, fresh = false, writes = /w$/.test(api.type?.() || ""); // writes: stays when another kind of question is chosen
   const now = () => sets.find(s => s.id === api.set()) || sets[0], row = id => box.querySelector(`[data-set="${CSS.escape(id)}"]`), show = e => e?.scrollIntoView({block:"nearest"});
-  const ICON = {all:svg('<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'), due:svg('<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>'), short:svg('<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>'), top:svg('<path d="M4 20V10h5v10M9 20V5h6v15M15 20v-7h5v7M3 20h18"/>')};
   const bar = (done, n) => done ? `<i class="pbar" style="--w:${Math.max(3, Math.floor(done / n * 100))}%"></i>` : "";
   /* how much of everything behind a button is right. A button stands for every choice below it: "Mixed" for both maps, a map only for the order that is chosen */
   const behind = (types, rows, maps) => types.flatMap(t => (rows || (api.order(t) ? [false, true] : [false])).flatMap(r => maps.map(m => api.part(t, r, m)))).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
@@ -178,7 +167,7 @@ window.quizPicker = api => {
       ${api.maps() ? `<fieldset class="pseg"><legend class="vh">Map</legend><div>${choice("map", "", !api.road(), AREAS, api.areaMap || "Code map", behind(ty, row, [false]), "The areas are drawn. Good to start with.")}${choice("map", "1", api.road(), ROADS, "Road map", behind(ty, row, [true]), "Harder, like in the game: only towns, borders and roads.")}</div></fieldset>` : ""}
       ${api.scope?.() ? `<fieldset class="pseg"><legend class="vh">Countries</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "All countries", api.scope()[2](false), "Also those that never come up.")}${choice("scope", "1", api.scope()[0], EYE, "In GeoGuessr", api.scope()[2](true), "Only countries that come up in the game.")}</div></fieldset>` : ""}
       ${times()}
-      <fieldset class="plist"><legend class="vh">What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
+      <fieldset class="plist"><legend class="vh">What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || (s.id in {all:1, due:1, short:1, top:1} ? ICON[s.id] : "")}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
       <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live duel: both play at the same time, on two devices">${Duel.SWORDS}<span>Duel</span></button></div></div>`; $("#plive").hidden = Live.pick; if (Live.within) { const g = Live.guest; $("#plive span").textContent = g ? "Suggest" : "For the duel"; $("#plive").title = g ? "Suggest this quiz to the host" : "Play this quiz in the lobby"; }
     if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); $("#plive").onclick = () => { p.close(); Live.host(); }; mark(); $(".pbody").scrollTop = at;
   }
@@ -246,6 +235,12 @@ window.tie = (row, sec) => {
     svg.innerHTML = `<path d="${d}V${end + 1}"/>`;
   };
   new ResizeObserver(draw).observe(row);
+};
+
+/* Phones: the map gets what the question and the bar below it leave of the screen. If that is little, the header scrolls away */
+window.mapRoom = () => {
+  const own = document.querySelector("#hud").offsetHeight, head = document.querySelector("header").offsetHeight, top = head + own + 356 > innerHeight; document.body.style.setProperty("--used", own + (top ? 0 : head) + "px");
+  if (top) document.querySelector("#stage").scrollIntoView({block:"start"}); else scrollTo(0, 0);
 };
 
 /* Moving the map on phones and tablets. Drawing hundreds of outlines and labels anew for every step of a finger is far too slow there, so the finished picture is moved
