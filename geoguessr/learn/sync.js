@@ -10,7 +10,7 @@ window.Sync = (() => {
   const isMap = v => v && typeof v === "object" && !Array.isArray(v), eq = (a, b) => a === b || JSON.stringify(sorted(a)) === JSON.stringify(sorted(b)), sorted = v => Array.isArray(v) ? v.map(sorted) : isMap(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
 
   /* ---- what counts as progress. How the map looks (road map, focus mode, options) stays with each device ---- */
-  const OWN = /^learn\.(sets|rounds|likes|log|last|avatar)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
+  const OWN = /^learn\.(sets|rounds|likes|marks|log|last|avatar)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
   const mine = k => OWN.test(k) || MAP.test(k) && stores.has(MAP.exec(k)[1]);
   const collect = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) { const v = load(k, undefined); if (v !== undefined) o[k] = v; } } return o; };
   function store(o) { const old = collect(); for (const k in old) if (!(k in o)) localStorage.removeItem(k); for (const k in o) if (mine(k) && !eq(o[k], old[k]) && !save(k, o[k])) throw Error("full"); }
@@ -24,6 +24,7 @@ window.Sync = (() => {
     if (top === "learn.log") return add(o, a, b);
     if (top === "learn.sets") return last === "c" || last === "np" ? add(o, a, b) : last === "ms" ? num(Math.min, a, b) : typeof a === "number" && typeof b === "number" ? Math.max(a, b) : a ?? b;
     if (top === "learn.likes") return Array.isArray(a) && Array.isArray(b) ? [Math.min(a[0], b[0]), ...(a[2] >= b[2] ? a : b).slice(1)] : a ?? b; // the last click counts
+    if (top === "learn.marks") return a && b ? Math.min(a, b) : a || b || 0; // when it was reached first
     if (kind === "best") return num(Math.min, a, b);
     if (kind === "all3") return Array.isArray(a) && Array.isArray(b) ? a.filter(k => b.includes(k)) : a ?? b; // what is left to learn
     if (kind === "halves") return [...new Set([...a || [], ...b || []])];

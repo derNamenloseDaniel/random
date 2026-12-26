@@ -82,7 +82,7 @@ window.Profile = (() => {
       <div class="pts">${s.total ? `<div title="So viel sind deine Punkte heute wert. Sie verblassen, bis du das Quiz wiederholst, schwere früher"><b>${num(s.now)}</b><span>Aktuelle Punkte</span></div><div title="Jedes geschaffte Quiz mit vollem Wert"><b>${num(s.total)}</b><span>Punkte gesamt</span></div>` : `<div title="Eine perfekte Runde mit allem bringt Punkte, schwere Quizze mehr"><b>0</b><span>Punkte</span></div>`}</div>
       ${tried ? `<div class="nums">${st.map(([v, w], i) => `<div title="${i > 2 ? w : `${num(v)} ${w}`}"><b>${i > 2 ? v : num(v)}</b><span>${["Gelernt", "Perfekt", "Tage", "Gedächtnis"][i]}</span></div>`).join("")}</div>` : ""}</div>
       <div class="faces" role="radiogroup" aria-label="Dein Bild"${seen.faces ? "" : " hidden"}>${AVATARS.list.map(a => `<label title="${a.name}"><input type="radio" name="face" value="${a.id}" aria-label="${a.name}"${a.id === mine() ? " checked" : ""}><span>${AVATARS.svg(a.id)}</span></label>`).join("")}</div>
-      <div class="levs">${s.levels.map(medal).join("")}</div>
+      <div class="levs">${s.levels.map(medal).join("")}</div>${tried ? Journey.html(seen.way) : ""}
       <section class="todo"><h2>${ask ? `${hi ? "Willkommen zurück! " : ""}Kannst du es noch?` : n.title}${lost(s)}</h2>${n.say && !ask ? `<p class="soft small">${n.say}</p>` : ""}${folded(todo, "tasks", phone ? 4 : 6, task)}</section>
       ${love.length ? `<section class="loves"><h2>Gefällt mir</h2>${folded(love, "loved", phone ? 4 : 6, loved)}</section>` : ""}
       ${best.length || last.length || days.some(d => d[1]) ? `<section class="shelf"><div class="tabs">${best.length ? `<button data-tab="best" aria-pressed="${tab === "best"}">${line(STAR)}Perfekte Runden <em>${best.length}</em></button>` : ""}<button data-tab="log" aria-pressed="${tab === "log"}">${line(PULSE)}Aktivität</button></div>
@@ -93,7 +93,7 @@ window.Profile = (() => {
   }
   function press(e) {
     if (e.target === dialog) return dialog.close(); const b = e.target.closest("button"), d = b?.dataset; if (!b) return;
-    if (d.x) dialog.close(); else if (d.share) shareScore(trophies()[d.share]); else if (d.tab) { seen.tab = d.tab; fill(); } else if (b.id === "hprofile") shareProfile(); else if (b.id === "reset") forget(); else if ("connect" in d) Connect.show();
+    if (d.x) dialog.close(); else if (d.share) shareScore(trophies()[d.share]); else if (d.tab) { seen.tab = d.tab; fill(); } else if (b.id === "hprofile") shareProfile(); else if (b.id === "jshare") Journey.share(); else if (b.id === "jall") { seen.way = !seen.way; fill(); } else if (b.id === "reset") forget(); else if ("connect" in d) Connect.show();
     else if (d.faces) { seen.faces = !seen.faces; dialog.querySelector(".faces").hidden = !seen.faces; b.setAttribute("aria-expanded", seen.faces); }
     else if (d.all) { const i = b.parentNode.parentNode.children.length; seen[d.all] = 1; fill(); dialog.querySelector(`.${d.all} li:nth-child(${i}) a`)?.focus({preventScroll:true}); }
     else if (d.level) { level = +d.level; setView("list"); sections(); dialog.close(); scrollTo(0, 0); } // the quizzes of this level, in the list

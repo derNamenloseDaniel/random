@@ -1969,9 +1969,31 @@ The numbers come in any order.
 = Hier {0} von {1} geschafft
 Next chapter
 = Nächstes Kapitel
-After an exercise in Teach me: stars and your next step in a window of its own
-= Nach einer Übung beim Lernen: Sterne und der nächste Schritt in einem eigenen Fenster
+Teach me: stars and the next step after each exercise
+= Lernmodus: Sterne und der nächste Schritt nach jeder Übung
 Up to 3 stars per step, collected in the list of chapters
 = Bis zu 3 Sterne pro Schritt, gesammelt in der Kapitelliste
 The heart is round again, and iPhones no longer zoom in when you type
 = Das Herz ist wieder rund, und iPhones zoomen beim Tippen nicht mehr hinein
+{0} areas learned
+= {0} Gebiete gelernt
+First perfect round
+= Erste perfekte Runde
+{0} perfect rounds
+= {0} perfekte Runden
+{0} stars
+= {0} Sterne
+Still perfect after {0} days
+= Nach {0} Tagen noch perfekt
+{0} answers
+= {0} Antworten
+Milestone
+= Meilenstein
+{0}: complete
+= {0}: komplett
+My GeoGuessr journey
+= Mein GeoGuessr-Weg
+Profile: a world map that lights up with what you know
+= Profil: Eine Weltkarte, die mit deinem Wissen aufleuchtet
+Milestones with their date
+= Meilensteine mit Datum

@@ -143,7 +143,7 @@ function setView(v, kept) {
   $("#atlas").hidden = v === "list"; $("main").hidden = v !== "list"; if (kept) try { localStorage.setItem("learn.view", JSON.stringify(v)); } catch {}
 }
 $("#views").onclick = e => { const b = e.target.closest("button"); if (b) { setView(b.dataset.v, true); scrollTo(0, 0); } };
-function render() { Profile.draw(); Atlas.draw(); sections(); }
+function render() { HIST.marks(); Profile.draw(); Atlas.draw(); sections(); }
 const again = () => { if (document.body.dataset.ready) render(); }; /* another tab can save something while this page still loads */ addEventListener("synced", again); Sync.on(() => { if (document.body.dataset.ready) Profile.draw(); }); // progress came from another device
 Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
 addEventListener("pageshow", e => e.persisted && again()); addEventListener("storage", again);

@@ -15,3 +15,6 @@
 .heart{display:inline-block;vertical-align:-.1em;margin-left:5px;color:#e0315f;line-height:0} .heart svg{width:14px;height:14px} .heart path{fill:currentColor;fill-opacity:var(--l);stroke:currentColor;stroke-width:2;stroke-opacity:calc(.35 + .65*var(--l))}
 .rtop .like{margin-left:auto;margin-right:6px}
 @media (prefers-reduced-motion:no-preference){.like.pop svg{animation:like .4s ease-out} @keyframes like{40%{transform:scale(1.35)}}}
+/* a new milestone at the end of a round */
+.mark-new{display:flex;gap:11px;align-items:center;width:fit-content;max-width:100%;margin:10px 0;padding:8px 15px 8px 11px;border-radius:13px;background:var(--mark,#fff1c4);color:var(--mark-ink,#5c4300);text-align:left;line-height:1.25} .mark-new svg{flex:none;width:32px;height:32px;color:#d99400} .mark-new :is(small,b){display:block} .mark-new small{font-size:13px} #lend .mark-new{margin:10px auto}
+@media (prefers-reduced-motion:no-preference){body:not(.still) .mark-new{animation:markin .5s .45s cubic-bezier(.2,1.5,.4,1) backwards} @keyframes markin{from{opacity:0;transform:scale(.7)}}}

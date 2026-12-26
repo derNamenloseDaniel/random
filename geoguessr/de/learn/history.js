@@ -3,6 +3,7 @@
    Used by every map and the overview. Everything stays in this browser:
    learn.sets    what was practiced, one entry per quiz: "<store>|<mode>.<set>" as in the best times
    learn.rounds  the last 40 finished rounds
+   learn.marks   {milestone: when}, 0 = reached before they were counted
    learn.likes   {store: {"<mode>.<type>": [first result seen, liked 0 or 1, changed]}}, only what was played since there are likes */
 "use strict";
 (() => {
@@ -57,6 +58,25 @@
   const likeButton = (store, way) => { const on = !!likes()[store]?.[way]?.[1]; return `<button class="like" data-like="${esc(store)}|${esc(way)}" aria-pressed="${on}" aria-label="Gefällt mir" title="${on ? "Gefällt mir nicht mehr" : "Gefällt mir"}">${HEART}</button>`; };
   const wayOf = (mode, type) => `${mode}.${type || "find"}`, rate = (store, mode, type) => { const w = wayOf(mode, type); like(store, w); return likeButton(store, w); }; // for the result: from now on this way counts as played
   document.addEventListener("click", e => { const b = e.target.closest?.("[data-like]"); if (!b) return; const i = b.dataset.like.indexOf("|"), on = b.getAttribute("aria-pressed") !== "true"; like(b.dataset.like.slice(0, i), b.dataset.like.slice(i + 1), on); b.setAttribute("aria-pressed", on); b.title = on ? "Gefällt mir nicht mehr" : "Gefällt mir"; if (on) b.classList.add("pop"); document.dispatchEvent(new Event("liked")); });
+
+  /* ---- milestones: what was reached, and when. Only what somebody really knows or did counts, nothing can be lost again. A quiz that was perfect with everything is one of its own ---- */
+  const MARKS = {areas:[[10, 25, 50, 100, 250, 500, 1000, 2500, 5000], n => `${num(n)} Gebiete gelernt`], perfect:[[1, 10, 25, 50, 100, 250, 500, 1000], n => n === 1 ? "Erste perfekte Runde" : `${num(n)} perfekte Runden`], stars:[[10, 25, 50, 100, 250, 500, 1000, 2000], n => `${num(n)} Sterne`], points:[[10, 25, 50, 100, 200, 400], n => `${num(n)} Punkte`], memory:[[7, 30, 90, 180, 365], n => `Nach ${n} Tagen noch perfekt`], answers:[[100, 1000, 5000, 10000, 25000, 50000, 100000], n => `${num(n)} Antworten`]};
+  const starsIn = store => ["lesson", "steps"].reduce((s, k) => { const o = load(store + "." + k, {}), a = {...Object.fromEntries(Object.keys(o.did || {}).map(q => [q, 3])), ...o.stars}; return s + Object.values(a).reduce((x, y) => x + (+y || 0), 0); }, 0);
+  function tally() { // how much there is of everything
+    const maps = window.LEARN_CATALOG?.maps || [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), sum = (l, f) => l.reduce((s, x) => s + f(x), 0);
+    return {areas:sum(maps, m => Object.values(load(m.store + ".levels", {})).filter(v => v >= 3).length), perfect:sum(own, e => e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0)};
+  }
+  function marks() { // writes down what is new and gives it back, the best first
+    if (!window.LEARN_CATALOG) return []; const old = load("learn.marks", null), m = {...old}, t = tally(), now = Date.now(), fresh = [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), once = own.every(e => !e.p || e.np === 1) && own.filter(e => e.p).map(e => e.p).sort((a, b) => a - b); let n = 0; const days = Object.entries(load("learn.log", {})).sort().map(([d, v]) => [n += v || 0, d]);
+    const before = {perfect:n => once && once[n - 1] || 0, answers:n => { const d = days.find(d => d[0] >= n); return d ? new Date(d[1] + "T12:00").getTime() : 0; }}; // dates that can still be told
+    for (const map of window.LEARN_CATALOG.maps) for (const o of map.modes) { const id = `quiz:${map.store}:${o.id}`, w = !(id in m) && worth(map.store, o.id, sets); if (w && w.p) { m[id] = old ? now : own.some(e => e.p === w.p && e.np === 1) ? w.p : 0; fresh.push(id); } }
+    for (const k in MARKS) for (const n of [...MARKS[k][0]].reverse()) if (n <= t[k] && !(k + ":" + n in m)) { m[k + ":" + n] = old ? now : before[k]?.(n) || 0; fresh.push(k + ":" + n); }
+    if (!old || fresh.length) try { localStorage.setItem("learn.marks", JSON.stringify(m)); if (fresh.length) window.Sync?.touch(); } catch {} return old ? fresh : [];
+  }
+  const markText = id => { const [k, a, b] = id.split(":"); if (k !== "quiz") return MARKS[k]?.[1](+a); const m = mapBy(a), o = m?.modes.find(o => String(o.id) === b); return o && `${nameOf(m)}${m.modes.length > 1 ? `, ${o.label}` : ""}`; };
+  const MEDAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 3l3 6M16.500 3l-3 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><circle cx="12" cy="15" r="6.500" fill="currentColor"/><path d="M12 11.400l1.100 2.300 2.500.3-1.800 1.700.4 2.500-2.200-1.200-2.200 1.200.4-2.500-1.800-1.700 2.500-.3z" fill="#fff"/></svg>';
+  const markLine = () => { const id = marks()[0]; return id ? `<p class="mark-new">${MEDAL}<span><small>Meilenstein</small><b>${esc(id.startsWith("quiz") ? `${markText(id)}: komplett` : markText(id))}</b></span></p>` : ""; }; // for the end of a round
+  document.readyState === "loading" ? addEventListener("DOMContentLoaded", () => load("learn.marks", null) || marks()) : load("learn.marks", null) || marks();
 
   const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
   /* what is worth showing again. The whole map comes before its parts, never two of the same map */
@@ -117,6 +137,13 @@
     foot(p); return cv;
   }
 
+  /* what somebody knows, on a map of the world. o: {map, stats, face} */
+  function journeyCard(o) {
+    const [cv, p] = sheet(); p.box(36, 122, 780, 438, 26, C.card); p.map(o.map, 52, 138, 748, 406); p.text("Mein GeoGuessr-Weg", 48, 86, 46, C.ink, {w:800}); if (o.face) { p.g.save(); p.g.beginPath(); p.g.roundRect(W - 124, 22, 76, 76, 20); p.g.clip(); p.g.drawImage(o.face, W - 124, 22, 76, 76); p.g.restore(); }
+    const h = (438 - (o.stats.length - 1) * 12) / o.stats.length, q = Math.min(h, 104); o.stats.forEach(([v, w], i) => { const y = 122 + i * (q + 12); p.box(838, y, W - 838 - 48, q, 16, C.card); const n = p.text(v, 858, y + q / 2 + 13, 38, C.ink, {w:800, max:130}); p.text(w, 858 + Math.max(n, 60) + 14, y + q / 2 + 9, 21, C.soft, {max:W - 48 - 872 - Math.max(n, 60) - 10}); });
+    foot(p); return cv;
+  }
+
   /* ---- the window with the picture ---- */
   function share(cv, text, url) {
     $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Teilen"); const words = `${text} ${SITE}${url || ""}`;
@@ -141,5 +168,5 @@
   window.scoresOf = (saved, lv, id, keysOf) => { const s = saved || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1])), order:{}};
     if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return s; };
   window.scoreAt = (row, road) => (row ? "order" : "mixed") + (road ? ".road" : "");
-  window.HIST = {likes, heart, likeButton, rate, LEVELS, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); } catch {} }};
+  window.HIST = {marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

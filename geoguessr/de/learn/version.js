@@ -4,7 +4,8 @@
 "use strict";
 (() => {
   const NOTES = [
-    {v:"1.37", at:"2026-12-26T13:46+01:00", list:[["new", "Nach einer Übung beim Lernen: Sterne und der nächste Schritt in einem eigenen Fenster"], ["new", "Bis zu 3 Sterne pro Schritt, gesammelt in der Kapitelliste"], ["fixed", "Das Herz ist wieder rund, und iPhones zoomen beim Tippen nicht mehr hinein"]]},
+    {v:"1.38", at:"2026-12-26T13:53+01:00", list:[["new", "Profil: Eine Weltkarte, die mit deinem Wissen aufleuchtet"], ["new", "Meilensteine mit Datum"]]},
+    {v:"1.37", at:"2026-12-26T13:46+01:00", list:[["new", "Lernmodus: Sterne und der nächste Schritt nach jeder Übung"], ["new", "Bis zu 3 Sterne pro Schritt, gesammelt in der Kapitelliste"], ["fixed", "Das Herz ist wieder rund, und iPhones zoomen beim Tippen nicht mehr hinein"]]},
     {v:"1.36", at:"2026-12-26T13:34+01:00", list:[["better", "Nach jeder Runde: die sinnvollen Wege, der beste zuerst"], ["better", "Lernmodus: Der Weiter-Knopf bewegt sich nach einer Übung ohne Fehler"], ["fixed", "„Noch mal“ spielt genau die letzte Runde, nicht die ganze Karte"], ["fixed", "Lange Telefonnummern passen auf jeder Karte in ihr Feld"]]},
     {v:"1.35", at:"2026-12-26T00:55+01:00", list:[["new", "Ähnliche Länder: 42 Paare und was sie unterscheidet"], ["fixed", "Straßennummern Großbritannien: Ein Tipp bei Highlight verriet die Antwort"]]},
     {v:"1.34", at:"2026-12-26T00:42+01:00", list:[["new", "50 Strommasten der Welt, mit Lernmodus"]]},
