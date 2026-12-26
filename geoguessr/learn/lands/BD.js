@@ -3,11 +3,11 @@ window.LEARN_LAND = {"fit":[0,0,575.0,800.0],"base":{"own":"M516.7,741.8L518,733
 window.LEARN_CITIES = `Dhaka|296.8|400.5|10280000||Bangladesh~Bangladesch
 Chittagong|474.0|586.0|3920000
 Khulna|191.9|522.5|929000
-Rangpur|153.0|121.6|708000
+Rangpur|153.0|121.6|709000
 Mymensingh|296.7|257.8|577000
 Rajshahi|72.1|310.1|553000
 Bogra|167.9|244.8|540000
-Sylhet|479.0|238.3|532000
+Sylhet|479.0|238.3|533000
 Comilla|393.6|434.3|440000
 Barishal|292.2|536.6|419000
 Brahmanbaria|384.5|364.6|279000
@@ -36,12 +36,12 @@ Shahjadpur|196.2|337.0|102000
 Thakurgaon Paurashava|55.8|82.3|100000
 Bhola|326.3|539.0|99000
 Habiganj|421.9|309.2|89000
+Natore|120.1|305.1|87000
 Madaripur|272.2|473.7|85000
 Feni|419.9|494.9|84000
 Laksham|385.7|464.3|82000
 Ishwardi|129.9|343.6|82000
 Sarishabari|225.1|258.5|81000
-Natore|120.1|305.1|81000
 Netrokona|336.8|240.4|79000
 Jamirdia|295.3|321.0|79000
 Sunamganj|420.6|214.9|75000

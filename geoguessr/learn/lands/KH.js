@@ -4,13 +4,13 @@ window.LEARN_CITIES = `Phnom Penh|393.1|487.4|2130000||Cambodia~Kambodscha|the R
 Siem Reap|233.7|209.0|148000
 Battambang|133.6|249.2|119000
 Poipet|37.8|163.0|99000
+Sisophon|99.7|174.2|99000
 Sihanoukville|183.7|634.0|71000
 Kampong Cham|475.7|420.9|62000
-Sisophon|99.7|174.2|61000
 Pursat|242.5|336.6|52000
 Bavet|577.2|564.3|44000
+Takeo|373.3|575.4|43000
 Kampong Chhnang|355.4|381.2|42000
-Takeo|373.3|575.4|39000
 Kep|302.6|653.5|36000
 Kampong Speu|333.4|504.2|33000
 Koh Kong|101.2|479.2|33000

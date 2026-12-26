@@ -6,9 +6,9 @@ Linz|499.8|111.7|214000|0732|Oberösterreich~Oberösterreich|steelworks on the D
 Salzburg|369.5|191.2|158000|0662|Salzburg~Salzburg|the white fortress above the old town~die weiße Festung über der Altstadt
 Innsbruck|196.5|274.6|132000|0512|Tirol~Tirol|the ski jump and the steep Nordkette mountains~die Sprungschanze und die steile Nordkette
 Klagenfurt am Wörthersee|501.8|372.6|106000
-Wels|473.3|133.7|62000|07242
-Villach|454.7|374.8|59000|04242
-St. Pölten|641.5|127.3|56000|02742|Niederösterreich~Niederösterreich
+Villach|454.7|374.8|66000|04242
+Wels|473.3|133.7|65000|07242
+St. Pölten|641.5|127.3|60000|02742|Niederösterreich~Niederösterreich
 Wiener Neustadt|703.9|190.4|50000|02622
 Steyr|514.0|153.2|38000|07252
 Bregenz|23.7|237.4|29000|05574|Vorarlberg~Vorarlberg|the floating stage on Lake Constance~die Seebühne auf dem Bodensee

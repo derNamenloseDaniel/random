@@ -23,7 +23,7 @@ Bunbury|49.1|486.9|75000
 Launceston|671.6|689.0|70000
 Rockhampton|738.2|263.0|63000
 Hervey Bay|783.0|304.4|58000
-Albury|667.4|553.0|53000
+Albury|667.4|553.0|54000
 Bundaberg|774.6|295.2|52000
 Port Macquarie|785.7|442.5|48000
 Tamworth|746.6|434.6|44000

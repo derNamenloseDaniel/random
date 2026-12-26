@@ -11,7 +11,7 @@ Firenze|264.3|268.2|367000|055||the red dome of the cathedral~die rote Kuppel de
 Bari|584.3|473.3|316000|080
 Catania|481.9|740.3|312000|095||the volcano Etna behind the city~der Vulkan Ätna hinter der Stadt
 Verona|249.9|135.6|258000|045||the Roman arena~die römische Arena
-Venezia|326.1|135.7|250000|041
+Venezia|326.1|135.7|249000|041
 Messina|509.3|689.7|220000|090
 Trieste|408.3|118.4|204000|040
 Padova|300.7|138.0|204000|049

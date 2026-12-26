@@ -109,4 +109,4 @@ Dunfermline|251.2|257.6|55000
 Meikle Earnock|220.6|288.1|54000
 Sittingbourne|474.5|683.9|54000
 Macclesfield|322.2|516.7|54000
-Inverness|210.4|120.7|47000`;
+Inverness|210.4|120.7|48000`;
