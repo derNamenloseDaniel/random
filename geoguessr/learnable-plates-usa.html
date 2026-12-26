@@ -16,7 +16,7 @@
 <script src="learn/data/usa-plates.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"usa-plates", id:"usplates", country:"USA", title:"Learnable License Plates USA", placeholder:"e.g. Utah or UT", search:"usa states",
+  key:"usa-plates", id:"usplates", country:"USA", title:"Learnable License Plates USA", areaMap:"Plate map", placeholder:"e.g. Utah or UT", search:"usa states",
   layers:[{
     id:"plate", label:"Plates", unit:["state", "states"], ask:"image", show:"image", dots:true, thing:"plate",
     facts:v => [["License plate", v.f === "R" ? "only at the back" : "front and back"]],

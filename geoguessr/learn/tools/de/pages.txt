@@ -11396,6 +11396,8 @@ only seven digits: the area code is missing. This is Indianapolis, 317
 Daniel Schwen
 = Daniel Schwen
 ## plates-usa
+Plate map
+= Schilder
 Plates
 = Schilder
 Learnable License Plates USA
