@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.63", at:"2026-12-26T20:52+01:00", list:[["new", "A new logo: the pin with the cap. For some weeks it dresses for the season."], ["better", "A click on a place that is green already is no mistake any more."], ["better", "A shared link to a continent, or to a country on the map of the biggest cities, says so in its preview, and the map shows the chosen part when it opens."]]},
     {v:"1.62", at:"2026-12-26T20:47+01:00", list:[["new", "Special titles for the people behind Learnable maps."], ["fixed", "List of friends: a space between you and your title."], ["better", "The sound settings are only at the sound button now, no longer in the profile."]]},
     {v:"1.61", at:"2026-12-26T20:36+01:00", list:[["better", "The patch notes open in a window, from the corner at the top right."], ["better", "The sound button is with the zoom buttons on the left, all sound settings are there."], ["better", "Choosing a song: clearer, and with a button to listen to it."], ["fixed", "The way back to the lobby no longer covers the chat."]]},
     {v:"1.60", at:"2026-12-26T20:32+01:00", list:[["fixed", "Links to a duel work on the maps of the biggest cities and of the French departments, too."]]},
