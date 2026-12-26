@@ -117,7 +117,7 @@ function openLens() {
   const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style,#ver")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
   let best = null, w, h; for (const max of narrow() ? [180, 140, 110] : st.width < 500 || st.height < 400 ? [170, 135, 110, 90] : [330, 270, 210]) {
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); const W = w + 4, H = h + 4, over = (x, y, o) => Math.max(0, Math.min(x + W, o[2]) - Math.max(x, o[0])) * Math.max(0, Math.min(y + H, o[3]) - Math.max(y, o[1]));
-    best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g].entries()) {
+    const far = max < 100; /* a small window: the corners, too */ best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2, ...(far ? [st.right, st.left + 70] : [])].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g, ...(far ? [st.top, st.bottom] : [])].entries()) {
       const x = Math.max(st.left + 8, Math.min(st.right - W - 8, x0)), y = Math.max(st.top + 8, Math.min(st.bottom - H - 8, y0)), hit = over(x, y, r) * 1e3 + ins.reduce((s, o) => s + over(x, y, o), 0);
       const c = hit * 100 + land.filter(l => l[0] > x && l[0] < x + W && l[1] > y && l[1] < y + H).length * 4 + i * 9 + j * 5; if (!best || c < best[0]) best = [c, x, y, hit];
     }

@@ -109,7 +109,7 @@ const PARTS = {
   area:[["states-germany", [...QUIZ, ...type(0, "name"), ...LESSON], ALL]], codes:[["phone-codes-germany", [...QUIZ, ...LESSON], ALL]], brazil:[["phone-codes-brazil", [...QUIZ, ...type(0, "high")], FEW]],
   argentina:[["phone-codes-argentina", [...AR, ...LESSON], ALL]], vietnam:[["phone-codes-vietnam", [...AR, ...LESSON], FEW]], japan:[["prefectures-japan", [...QUIZ, ...LESSON], ALL]],
   roads:[["highways-usa", QUIZ, FEW], ["road-letters-spain", QUIZ, FEW]], signs:[["highway-signs-usa", [...QUIZ, ...LESSON], FEW], ["clues-india", QUIZ, FEW]],
-  world:[["world", [...QUIZ, ...type(0, "flag"), ...type(0, "shape")], ALL], ["writing-world", [...QUIZ, ...LESSON], FEW]], photos:[["pairs-world", QUIZ, FEW], ["bollards-world", [...QUIZ, ...LESSON], FEW], ["road-lines-world", [...PICK, ["ask", js(() => { picker.close(true); begin(); })]], FEW]],
+  world:[["world", [...QUIZ, ...type(0, "flag"), ...type(0, "shape")], ALL], ["writing-world", [...QUIZ, ...LESSON], FEW]], photos:[["pairs-world", [...QUIZ, ...LESSON], FEW], ["bollards-world", [...QUIZ, ...LESSON], FEW], ["road-lines-world", [...PICK, ["ask", js(() => { picker.close(true); begin(); })]], FEW]],
   overview:[["overview", OVER, ALL], ["patch-notes", START, FEW]], viewer:[["poles-world", LOOK, ALL]],
   every:require("fs").readdirSync(path.join(__dirname, "../geoguessr")).filter(f => /^learnable-/.test(f) && !/overview/.test(f)).map(f => [f.slice(10, -5), [...START, ...PICK, ...INTRO], ["320x568"]]),
 };
