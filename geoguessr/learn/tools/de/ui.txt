@@ -3193,3 +3193,613 @@ A file that fails to load no longer leaves an empty page.
 = Lädt eine Datei nicht, bleibt die Seite nicht mehr leer.
 Shared links in German carry the name Learnable maps.
 = Geteilte Links zeigen auch auf Deutsch den Namen Learnable maps.
+😂 joy lol tears laugh
+= 😂 freudentränen lachen lol tränen joy tears laugh
+🤣 rofl rolling_on_the_floor lmao laugh
+= 🤣 totlachen rofl lachen boden rolling_on_the_floor lmao laugh
+😃 smiley d happy
+= 😃 strahlen d fröhlich smiley happy
+😄 smile happy
+= 😄 lachend fröhlich glücklich smile happy
+😁 grin beaming
+= 😁 grinsen zähne grin beaming
+😀 grinning
+= 😀 grinsend lächeln grinning
+😆 laughing satisfied haha xd
+= 😆 haha xd lachen laughing satisfied
+😅 sweat_smile phew
+= 😅 puh schwitzen glück_gehabt sweat_smile phew
+🙂 slight_smile
+= 🙂 lächeln slight_smile
+🙃 upside_down
+= 🙃 kopfüber ironie upside_down
+😉 wink
+= 😉 zwinkern wink
+😊 blush
+= 😊 freuen rot_werden lächeln blush
+😇 innocent angel halo
+= 😇 unschuldig engel innocent angel halo
+😍 heart_eyes love
+= 😍 verliebt herzaugen liebe heart_eyes love
+🥰 smiling_face_with_3_hearts loved
+= 🥰 geliebt herzen liebe smiling_face_with_3_hearts loved
+😘 kissing_heart kiss
+= 😘 kuss kussmund kissing_heart kiss
+😋 yum tasty
+= 😋 lecker hunger yum tasty
+😛 stuck_out_tongue p tongue
+= 😛 zunge p stuck_out_tongue tongue
+😜 stuck_out_tongue_winking_eye silly
+= 😜 zunge_zwinkern frech stuck_out_tongue_winking_eye silly
+🤪 zany crazy
+= 🤪 verrückt zany crazy
+🤨 raised_eyebrow sus doubt
+= 🤨 augenbraue skeptisch raised_eyebrow sus doubt
+🧐 monocle inspect
+= 🧐 monokel genau monocle inspect
+🤓 nerd
+= 🤓 streber nerd
+😎 sunglasses cool
+= 😎 cool sonnenbrille sunglasses
+🥳 partying_face party
+= 🥳 feiern party partying_face
+😏 smirk
+= 😏 schmunzeln süffisant smirk
+😒 unamused
+= 😒 genervt unamused
+😔 pensive sad
+= 😔 bedrückt traurig pensive sad
+😟 worried
+= 😟 besorgt worried
+😕 confused
+= 😕 verwirrt confused
+🙁 slight_frown
+= 🙁 unzufrieden slight_frown
+😩 weary
+= 😩 erschöpft weary
+🥺 pleading please
+= 🥺 bitte_bitte flehen pleading please
+😢 cry sad tear
+= 😢 weinen traurig träne cry sad tear
+😭 sob crying
+= 😭 heulen weinen sob crying
+😤 triumph huff
+= 😤 schnauben triumph huff
+😠 angry
+= 😠 sauer angry
+😡 rage mad
+= 😡 wütend wut rage mad
+🤬 cursing swearing
+= 🤬 fluchen cursing swearing
+🤯 exploding_head mind_blown
+= 🤯 umgehauen kopf_explodiert exploding_head mind_blown
+😳 flushed
+= 😳 rot peinlich flushed
+🥵 hot_face hot
+= 🥵 heiß hot_face hot
+🥶 cold_face freezing
+= 🥶 kalt frieren cold_face freezing
+😱 scream shocked
+= 😱 schreien schock scream shocked
+😨 fearful
+= 😨 angst fearful
+😓 sweat
+= 😓 anstrengend sweat
+🤗 hugging hug
+= 🤗 umarmen umarmung hugging hug
+🤔 thinking think hmm
+= 🤔 denken hmm nachdenken thinking think
+🤭 hand_over_mouth giggle
+= 🤭 kichern hoppla hand_over_mouth giggle
+🤫 shushing quiet
+= 🤫 psst leise shushing quiet
+🤥 lying liar
+= 🤥 lügen lying liar
+😶 no_mouth speechless
+= 😶 sprachlos no_mouth speechless
+😐 neutral_face
+= 😐 neutral neutral_face
+😑 expressionless
+= 😑 ausdruckslos expressionless
+😬 grimacing awkward
+= 😬 grimasse unangenehm grimacing awkward
+🙄 rolling_eyes eyeroll
+= 🙄 augenrollen rolling_eyes eyeroll
+😮 open_mouth o wow
+= 😮 wow o staunen open_mouth
+😲 astonished
+= 😲 erstaunt astonished
+🥱 yawning bored
+= 🥱 gähnen langweilig yawning bored
+😴 sleeping sleep
+= 😴 schlafen sleeping sleep
+😪 sleepy
+= 😪 schläfrig sleepy
+🤤 drooling
+= 🤤 sabbern drooling
+😵 dizzy_face
+= 😵 schwindelig dizzy_face
+🤐 zipper_mouth secret
+= 🤐 geheimnis mund_zu zipper_mouth secret
+🥴 woozy
+= 🥴 benommen woozy
+🤢 nauseated
+= 🤢 übel nauseated
+🤮 vomiting puke
+= 🤮 kotzen vomiting puke
+😷 mask
+= 😷 maske mask
+🤕 head_bandage hurt
+= 🤕 verletzt head_bandage hurt
+🤠 cowboy
+= 🤠 cowboy
+😈 smiling_imp evil
+= 😈 teuflisch böse smiling_imp evil
+👻 ghost boo
+= 👻 gespenst geist ghost boo
+💀 skull dead rip
+= 💀 totenkopf tot skull dead rip
+☠️ skull_crossbones
+= ☠️ giftig skull_crossbones
+👽 alien
+= 👽 außerirdischer alien
+🤖 robot bot
+= 🤖 roboter robot bot
+💩 poop
+= 💩 kacke haufen poop
+🤡 clown
+= 🤡 clown
+🙈 see_no_evil
+= 🙈 nichts_sehen affe see_no_evil
+👍 thumbsup +1 yes like good
+= 👍 daumen_hoch +1 gut ja thumbsup yes like good
+👎 thumbsdown -1 no dislike bad
+= 👎 daumen_runter -1 schlecht nein thumbsdown no dislike bad
+👌 ok_hand ok okay perfect
+= 👌 ok okay perfekt ok_hand perfect
+🤌 pinched_fingers
+= 🤌 italienisch pinched_fingers
+✌️ v peace victory
+= ✌️ frieden sieg v peace victory
+🤞 crossed_fingers luck fingers_crossed
+= 🤞 daumen_drücken glück crossed_fingers luck fingers_crossed
+🤟 love_you_gesture
+= 🤟 hab_dich_lieb love_you_gesture
+🤘 metal rock
+= 🤘 rock metal
+🤙 call_me
+= 🤙 ruf_an call_me
+👈 point_left
+= 👈 links point_left
+👉 point_right
+= 👉 rechts point_right
+👆 point_up_2 up
+= 👆 oben point_up_2 up
+👇 point_down down
+= 👇 unten point_down down
+☝️ point_up
+= ☝️ zeigefinger point_up
+👋 wave hi hello bye
+= 👋 winken hallo tschüss wave hi hello bye
+✋ raised_hand stop high_five
+= ✋ hand stopp raised_hand stop high_five
+🖖 vulcan
+= 🖖 vulkanier vulcan
+👏 clap bravo applause
+= 👏 klatschen applaus bravo clap applause
+🙌 raised_hands hooray
+= 🙌 jubel hurra raised_hands hooray
+🫶 heart_hands
+= 🫶 herz_hände heart_hands
+🤝 handshake gg deal good_game
+= 🤝 händedruck gg gutes_spiel handshake deal good_game
+🙏 pray please thanks thx
+= 🙏 danke bitte beten pray please thanks thx
+✍️ writing_hand
+= ✍️ schreiben writing_hand
+💪 muscle strong flex
+= 💪 stark muskeln kraft muscle strong flex
+👊 punch fist_bump
+= 👊 faust punch fist_bump
+✊ fist
+= ✊ faust_hoch fist
+👀 eyes look
+= 👀 augen schauen eyes look
+👁️ eye
+= 👁️ auge eye
+🧠 brain smart
+= 🧠 gehirn schlau brain smart
+🤷 shrug idk dunno
+= 🤷 schulterzucken keine_ahnung shrug idk dunno
+🤦 facepalm
+= 🤦 hand_vor_kopf facepalm
+🙋 raising_hand me
+= 🙋 melden ich raising_hand me
+🙅 no_good
+= 🙅 auf_keinen_fall no_good
+🕵️ detective spy
+= 🕵️ detektiv detective spy
+🥷 ninja
+= 🥷 ninja
+👑 crown king queen
+= 👑 krone könig crown king queen
+🧑‍🎓 student
+= 🧑‍🎓 lernen studium student
+🧑‍🏫 teacher
+= 🧑‍🏫 unterricht teacher
+🧑‍🚀 astronaut
+= 🧑‍🚀 weltall astronaut
+🏃 runner running run
+= 🏃 laufen rennen runner running run
+🚶 walking
+= 🚶 gehen walking
+💃 dancer dance
+= 💃 tanzen dancer dance
+🕺 man_dancing
+= 🕺 tänzer man_dancing
+👨‍👩‍👧‍👦 family
+= 👨‍👩‍👧‍👦 familie family
+❤️ heart love red_heart
+= ❤️ herz liebe heart love red_heart
+💔 broken_heart
+= 💔 herz_gebrochen broken_heart
+💯 100 hundred perfect
+= 💯 100 hundert hundred perfect
+💥 boom collision
+= 💥 bumm knall boom collision
+💦 sweat_drops
+= 💦 tropfen sweat_drops
+💨 dash fast
+= 💨 schnell weg dash fast
+💤 zzz
+= 💤 zzz
+💡 bulb idea
+= 💡 idee glühbirne bulb idea
+🔥 fire lit hot
+= 🔥 feuer fire lit hot
+✨ sparkles
+= ✨ glitzer sparkles
+⭐ star
+= ⭐ stern star
+⚡ zap lightning
+= ⚡ blitz zap lightning
+🎉 tada party congrats
+= 🎉 glückwunsch konfetti party tada congrats
+🎈 balloon
+= 🎈 luftballon balloon
+🎁 gift present
+= 🎁 geschenk gift present
+🏆 trophy win winner
+= 🏆 pokal gewonnen trophy win winner
+🥇 first_place gold
+= 🥇 erster gold first_place
+🥈 second_place silver
+= 🥈 zweiter silber second_place silver
+🥉 third_place bronze
+= 🥉 dritter bronze third_place
+🎯 dart bullseye
+= 🎯 volltreffer ziel dart bullseye
+🎮 video_game game
+= 🎮 spielen spiel video_game game
+🕹️ joystick
+= 🕹️ joystick
+🎲 game_die dice guess
+= 🎲 würfel raten game_die dice guess
+🧩 jigsaw puzzle
+= 🧩 puzzle jigsaw
+♟️ chess_pawn chess
+= ♟️ schach chess_pawn chess
+⚔️ crossed_swords duel vs
+= ⚔️ duell schwerter crossed_swords duel vs
+🛡️ shield
+= 🛡️ schild_schutz shield
+🏁 checkered_flag finish
+= 🏁 zielflagge ziel checkered_flag finish
+🚩 triangular_flag
+= 🚩 rote_flagge triangular_flag
+🏳️ white_flag surrender
+= 🏳️ weiße_flagge aufgeben white_flag surrender
+🏴‍☠️ pirate_flag pirate
+= 🏴‍☠️ piratenflagge pirat pirate_flag pirate
+🏳️‍🌈 rainbow_flag pride
+= 🏳️‍🌈 regenbogenflagge rainbow_flag pride
+⚽ soccer football
+= ⚽ fußball soccer football
+🏀 basketball
+= 🏀 basketball
+🌍 earth_africa earth world globe
+= 🌍 erde welt afrika earth_africa earth world globe
+🌎 earth_americas
+= 🌎 erde_amerika earth_americas
+🌏 earth_asia
+= 🌏 erde_asien earth_asia
+🗺️ map world_map
+= 🗺️ karte weltkarte map world_map
+🧭 compass
+= 🧭 kompass compass
+📍 round_pushpin pin location
+= 📍 nadel ort round_pushpin pin location
+🏔️ mountain_snow mountain
+= 🏔️ berg mountain_snow mountain
+🌋 volcano
+= 🌋 vulkan volcano
+🏜️ desert
+= 🏜️ wüste desert
+🏝️ island
+= 🏝️ insel island
+🏖️ beach
+= 🏖️ strand beach
+🏡 house_with_garden home
+= 🏡 zuhause house_with_garden home
+🏠 house
+= 🏠 haus house
+🗽 statue_of_liberty
+= 🗽 freiheitsstatue statue_of_liberty
+🗼 tokyo_tower tower
+= 🗼 turm tokyo_tower tower
+🗿 moyai easter_island
+= 🗿 osterinsel moyai easter_island
+⛩️ shinto_shrine
+= ⛩️ schrein shinto_shrine
+🕌 mosque
+= 🕌 moschee mosque
+⛪ church
+= ⛪ kirche church
+🛣️ motorway road highway
+= 🛣️ autobahn straße motorway road highway
+🚧 construction
+= 🚧 baustelle construction
+🛑 stop_sign
+= 🛑 stoppschild stop_sign
+🚦 vertical_traffic_light
+= 🚦 ampel vertical_traffic_light
+🚗 red_car car
+= 🚗 auto red_car car
+🚕 taxi
+= 🚕 taxi
+🚌 bus
+= 🚌 bus
+🚚 truck
+= 🚚 lkw truck
+🚜 tractor
+= 🚜 traktor tractor
+🏍️ motorcycle
+= 🏍️ motorrad motorcycle
+🛺 auto_rickshaw tuktuk
+= 🛺 tuktuk rikscha auto_rickshaw
+🚲 bike bicycle
+= 🚲 fahrrad bike bicycle
+🚂 steam_locomotive
+= 🚂 dampflok steam_locomotive
+🚄 bullettrain_side train
+= 🚄 zug bullettrain_side train
+✈️ airplane plane
+= ✈️ flugzeug airplane plane
+🚀 rocket
+= 🚀 rakete rocket
+⛵ sailboat boat
+= ⛵ boot sailboat boat
+🚢 ship
+= 🚢 schiff ship
+☀️ sunny sun
+= ☀️ sonne sunny sun
+⛅ partly_sunny
+= ⛅ bewölkt partly_sunny
+☁️ cloud
+= ☁️ wolke cloud
+🌧️ cloud_rain rain
+= 🌧️ regen cloud_rain rain
+❄️ snowflake snow
+= ❄️ schnee snowflake snow
+⛄ snowman
+= ⛄ schneemann snowman
+🌈 rainbow
+= 🌈 regenbogen rainbow
+🌙 crescent_moon moon night
+= 🌙 mond nacht crescent_moon moon night
+🌊 ocean wave_water
+= 🌊 meer welle ocean wave_water
+🌵 cactus
+= 🌵 kaktus cactus
+🌴 palm_tree
+= 🌴 palme palm_tree
+🌲 evergreen_tree tree
+= 🌲 tanne baum evergreen_tree tree
+🍀 four_leaf_clover
+= 🍀 kleeblatt four_leaf_clover
+🌹 rose
+= 🌹 rose
+🌸 cherry_blossom
+= 🌸 kirschblüte cherry_blossom
+🌻 sunflower
+= 🌻 sonnenblume sunflower
+🐶 dog
+= 🐶 hund dog
+🐱 cat
+= 🐱 katze cat
+🐰 rabbit
+= 🐰 hase rabbit
+🦊 fox
+= 🦊 fuchs fox
+🐻 bear
+= 🐻 bär bear
+🐼 panda_face panda
+= 🐼 panda panda_face
+🐨 koala
+= 🐨 koala
+🐯 tiger
+= 🐯 tiger
+🦁 lion_face lion
+= 🦁 löwe lion_face lion
+🐷 pig
+= 🐷 schwein pig
+🐸 frog
+= 🐸 frosch frog
+🐵 monkey_face monkey
+= 🐵 affe monkey_face monkey
+🐧 penguin
+= 🐧 pinguin penguin
+🦅 eagle
+= 🦅 adler eagle
+🦉 owl
+= 🦉 eule owl
+🐴 horse
+= 🐴 pferd horse
+🦄 unicorn
+= 🦄 einhorn unicorn
+🐝 bee
+= 🐝 biene bee
+🐢 turtle slow
+= 🐢 schildkröte langsam turtle slow
+🐍 snake
+= 🐍 schlange snake
+🐘 elephant
+= 🐘 elefant elephant
+🦒 giraffe
+= 🦒 giraffe
+🐪 camel
+= 🐪 kamel camel
+🦘 kangaroo
+= 🦘 känguru kangaroo
+🦙 llama
+= 🦙 lama llama
+🐬 dolphin
+= 🐬 delfin dolphin
+🐳 whale
+= 🐳 wal whale
+🐌 snail
+= 🐌 schnecke snail
+☕ coffee
+= ☕ kaffee coffee
+🍵 tea
+= 🍵 tee tea
+🍺 beer
+= 🍺 bier beer
+🍻 beers cheers
+= 🍻 prost anstoßen beers cheers
+🥂 champagne_glass
+= 🥂 sekt champagne_glass
+🍷 wine_glass wine
+= 🍷 wein wine_glass wine
+🍕 pizza
+= 🍕 pizza
+🍔 hamburger burger
+= 🍔 burger hamburger
+🍟 fries
+= 🍟 pommes fries
+🥨 pretzel
+= 🥨 brezel pretzel
+🌮 taco
+= 🌮 taco
+🍣 sushi
+= 🍣 sushi
+🍿 popcorn
+= 🍿 popcorn
+🎂 birthday cake
+= 🎂 geburtstag kuchen birthday cake
+🍫 chocolate_bar chocolate
+= 🍫 schokolade chocolate_bar chocolate
+🍎 apple
+= 🍎 apfel apple
+🍌 banana
+= 🍌 banane banana
+🍉 watermelon
+= 🍉 wassermelone watermelon
+🥑 avocado
+= 🥑 avocado
+🌶️ hot_pepper spicy
+= 🌶️ chili scharf hot_pepper spicy
+🧀 cheese
+= 🧀 käse cheese
+✅ white_check_mark check correct done
+= ✅ haken richtig fertig white_check_mark check correct done
+❌ x cross wrong
+= ❌ x kreuz falsch cross wrong
+❓ question what
+= ❓ frage was question what
+❗ exclamation important
+= ❗ ausrufezeichen wichtig exclamation important
+⁉️ interrobang
+= ⁉️ was_zum interrobang
+⚠️ warning
+= ⚠️ warnung achtung warning
+🚫 no_entry_sign forbidden
+= 🚫 verboten no_entry_sign forbidden
+🆘 sos help
+= 🆘 hilfe sos help
+🔔 bell
+= 🔔 glocke bell
+🔇 mute
+= 🔇 stumm mute
+🎵 musical_note music
+= 🎵 musik musical_note music
+🎧 headphones
+= 🎧 kopfhörer headphones
+⏰ alarm_clock
+= ⏰ wecker alarm_clock
+⏳ hourglass wait
+= ⏳ sanduhr warten hourglass wait
+⏱️ stopwatch time
+= ⏱️ stoppuhr zeit stopwatch time
+🔍 mag search
+= 🔍 lupe suchen mag search
+📷 camera
+= 📷 kamera camera
+📱 phone mobile
+= 📱 handy phone mobile
+💻 computer laptop
+= 💻 laptop rechner computer
+📚 books study
+= 📚 bücher lernen books study
+📖 book
+= 📖 buch book
+✏️ pencil
+= ✏️ bleistift pencil
+📈 chart_up
+= 📈 aufwärts chart_up
+📉 chart_down
+= 📉 abwärts chart_down
+💰 moneybag money
+= 💰 geld moneybag money
+💎 gem diamond
+= 💎 diamant gem diamond
+🔑 key
+= 🔑 schlüssel key
+🔒 lock
+= 🔒 schloss lock
+🧳 luggage travel
+= 🧳 koffer reisen luggage travel
+💣 bomb
+= 💣 bombe bomb
+🔴 red_circle
+= 🔴 kreis_rot red_circle
+🟢 green_circle
+= 🟢 kreis_grün green_circle
+🔵 blue_circle
+= 🔵 kreis_blau blue_circle
+⬅️ arrow_left
+= ⬅️ pfeil_links arrow_left
+➡️ arrow_right
+= ➡️ pfeil_rechts arrow_right
+⬆️ arrow_up
+= ⬆️ pfeil_hoch arrow_up
+⬇️ arrow_down
+= ⬇️ pfeil_runter arrow_down
+🔁 repeat again rematch
+= 🔁 nochmal revanche repeat again rematch
+DR Congo
+= DR Kongo
+Republic of the Congo
+= Republik Kongo
+Hong Kong
+= Hongkong
+Macau
+= Macau
+Palestine
+= Palästina
+usa america
+= usa amerika
+uk britain
+= uk grossbritannien england_uk
+Emojis
+= Emojis
