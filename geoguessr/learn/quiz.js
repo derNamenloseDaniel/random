@@ -475,7 +475,7 @@ function openLens() {
   const key = [full(k), ask, V.x, V.y, V.s, W, H].join(); if (key === lens.key && !(ask && things.some(t => hits(t, lens.at)))) return fillLens(); // it must not jump away from the mouse
   const r = ask ? [a[0] - 34, a[1] - 34, a[2] + 34, a[3] + 34] : a, bw = (q[2] - q[0]) * 1.9, bh = (q[3] - q[1]) * 1.9, ar = clamp(.8, bw / bh, 1.4), vw = Math.max(bw, bh * ar, 24 / V.s), g = 16, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
   const pts = KS.map(n => [I[n].l[0][0] * V.s + V.x, I[n].l[0][1] * V.s + V.y]), each = Math.min(4, 200 / KS.length); let best = null, w, h;
-  for (const max of narrow() ? [170, 135, 110] : W < 500 ? [170, 135, 110, 90] : [280, 230, 180]) { // where it covers least, never the area itself; smaller if it does not fit
+  for (const max of narrow() ? [170, 135, 110] : W < 500 || H < 400 ? [170, 135, 110, 90] : [280, 230, 180]) { // where it covers least, never the area itself; smaller if it does not fit
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); best = null; const bw = w + 4, bh = h + 4, over = (x, y, t) => Math.max(0, Math.min(x + bw, t[2]) - Math.max(x, t[0])) * Math.max(0, Math.min(y + bh, t[3]) - Math.max(y, t[1]));
     for (const [i, x0] of [r[2] + g, r[0] - g - bw, cx - bw / 2].entries()) for (const [j, y0] of [cy - bh / 2, r[1] - g - bh, r[3] + g].entries()) {
       const x = clamp(8, x0, W - bw - 8), y = clamp(8, y0, H - bh - 8), hit = over(x, y, r) * 1e3 + things.reduce((s, t) => s + over(x, y, t), 0), c = hit * 100 + pts.filter(([u, v]) => u > x && u < x + bw && v > y && v < y + bh).length * each + i * 9 + j * 5; if (!best || c < best[0]) best = [c, x, y, hit];
@@ -509,9 +509,9 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
   for (let f = 1; f > .45; f -= .02) { const o = []; for (let i = 0; i < 11; i++) for (let j = 0; j < 11; j++) o.push(v(S * f, i / 10, j / 10)); o.sort((a, b) => a.d - b.d); for (const t of o) if (!things.some(q => edges.some(([x, y]) => { const a = x * t.s + t.x, b = y * t.s + t.y; return a > q[0] && a < q[2] && b > q[1] && b < q[3]; }))) return t; }
   return v(S, .5, .5);
 }
-function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#vMap,#ver").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
+function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#vMap,#ver" + (innerHeight <= 500 ? ",#tip:not([hidden])" : "")).map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
 function whole() {
-  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h].join(); if (key === room.key) return room.v;
+  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h, innerHeight <= 500 && $("#tip").hidden].join(); if (key === room.key) return room.v;
   const beside = () => place([pad, pad, w - pad, h - pad], things()); let v;
   v = beside();
   room = {key, v:{s:v.s, x:v.x, y:v.y}}; return room.v;
@@ -686,6 +686,7 @@ function choose(i, still) { // still: the mouse is on it, the list must not scro
 function pick(i) { const f = found[i]; if (!f) return; if (!here(f)) setLayer(f.l.id); listOpen(false); $("#found").textContent = f.why || ""; open(f.f); if (!inView(pinned)) fit(); if (narrow()) { $("#find").blur(); toMapTop(); } } // take a match: close the list and show the place
 $("#find").addEventListener("input", () => {
   const t = $("#find").value; if (C.filter && runFilter(t)) return; found = search(t).slice(0, 7); $("#found").textContent = t.trim() && !found.length ? /\d/.test(t) && C.parse ? "No code starts like this." : "Nothing found." : ""; if (!found.length) { listOpen(false); return pin(null); }
+  requestAnimationFrame(() => { const h = $("#hits"); if (!h.hidden && h.getBoundingClientRect().bottom > (window.visualViewport?.height || innerHeight)) $("#lookup").scrollIntoView({block:"start"}); }); // phones: the list lies above the keyboard
   $("#hits").innerHTML = found.map((f, i) => { const v = itemOf(f.f), c = codeOf(keyOf(f.f), itemsOf(f.f), f.l), sub = f.why || (v.city && v.city[0] !== v.n ? v.city[0] : ""), tag = here(f) || isShield(f.l) ? "" : f.l.label; return `<li role="option" id="h${i}">${isShield(f.l) ? shieldIcon(f.l.shield, c, 24) : c ? `<b class="code">${esc(c)}</b>` : ""}<span>${esc(v.n)}${sub ? ` <span class="soft">${esc(sub)}</span>` : ""}</span>${tag ? `<span class="small soft">${esc(tag)}</span>` : ""}</li>`; }).join("");
   listOpen(found.length > 1 || !here(found[0])); choose(0);
 });

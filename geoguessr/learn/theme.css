@@ -63,7 +63,7 @@ h1,h2,h3{font-weight:900;font-style:italic;letter-spacing:-.005em}
 @media (pointer:coarse){
   :where(button:not(.link,.kick,.emob,.trow,.plist *,#alist *,.codes *,#chips *,.c4 *),.btn,summary,header a:not(#hits *,#notes *),.back,.guide,.wmore,#cats a,#ver,.card h3 a){position:relative;isolation:isolate}
   :where(button:not(.link,.kick,.emob,.trow,.plist *,#alist *,.codes *,#chips *,.c4 *),.btn,summary,header a:not(#hits *,#notes *),.back,.guide,.wmore,#cats a,#ver,.card h3 a)::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:100%;height:100%;min-width:44px;min-height:44px;transform:translate(-50%,-50%)}
-  label.ck,.rel a,.wmore,summary:not(.link){min-height:40px} .rel a,.wmore,summary{align-items:center!important} #cats a{display:flex;align-items:center;min-height:44px} #cats [class^=l],#views button{min-width:44px;justify-content:center} html #cats select,.again .btn{min-height:44px} .tdots button::before{min-width:0}
+  label.ck,.rel a,.wmore,summary:not(.link){min-height:40px} .rel a,.wmore,summary{align-items:center!important} #cats a{display:flex;align-items:center;min-height:44px} #cats [class^=l],#views button{min-width:44px;justify-content:center} html #cats select,.again .btn,#hud .row .btn,#hshare,#find{min-height:44px} .again .btn,header .seg button{min-width:44px;justify-content:center} .tdots button::before{min-width:0}
 }
 .soft{color:var(--soft)} .small{font-size:13.5px}
 .code{font-family:var(--num);font-weight:800}
