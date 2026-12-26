@@ -96,6 +96,7 @@ function build(lang) {
     h = h.replace(/(src|href)="(learn\/[^"?]+)(\?v=\d+)?"/g, (m, a, p, v) => out[p] ? `${a}="${p}?v=${hash(out[p])}"` : `${a}="../${p}${v || ""}"`);
     out[f] = PREVIEWS.put(h, f, lang); // title, description and picture of the link preview
   }
+  Object.assign(out, PREVIEWS.viewPages(lang, f => out[f])); // every view under its own address
   for (const [n, d] of [["ui", ui], ["pages", pg], ["data", dt]]) for (const s in d) for (const k in d[s]) if (!used.has(n + "\0" + s + "\0" + k)) bad.push(`${n}.txt: no longer used${s === "*" ? "" : `, ${s}`}: ${k.replace(/\n/g, "\\n")}`);
   return { out, bad };
 }
@@ -103,6 +104,7 @@ function files(dir, at = "") { return fs.existsSync(dir) ? fs.readdirSync(dir, {
 const LANGS = fs.readdirSync(__dirname, { withFileTypes: true }).filter(e => e.isDirectory() && fs.existsSync(path.join(__dirname, e.name, "code.js"))).map(e => e.name);
 function check(lang) { const { out, bad } = build(lang), dir = path.join(G, lang), old = new Set(files(dir)); for (const f in out) { if (!old.delete(f)) bad.push(`${lang}/${f}: missing, run translate.js`); else if (fs.readFileSync(path.join(dir, f), "utf8").replace(/\r\n/g, "\n") !== out[f]) bad.push(`${lang}/${f}: out of date, run translate.js`); } for (const f of old) bad.push(`${lang}/${f}: nothing makes this file`); return bad; }
 module.exports = { build, check, LANGS };
+if (require.main === module && process.argv[2] !== "check") PREVIEWS.saveViews(); // the English pages of the views
 if (require.main === module) for (const lang of LANGS) {
   if (process.argv[2] === "check") { const bad = check(lang); console.log(bad.join("\n") || `${lang}: up to date`); if (bad.length) process.exitCode = 1; continue; }
   const { out, bad } = build(lang), dir = path.join(G, lang), old = new Set(files(dir)); console.log(bad.join("\n")); if (bad.length) process.exitCode = 1;

@@ -123,7 +123,7 @@ What was right at the first try is stored per item (`right`), once for "in order
 
 `learn/picker.js` builds the choice from the layer: `modes` (how), order (with `ask` `"number"`, `"shield"` or `"name"`), all, due for review, the 20 known least (more than 40 items) and every group. `k` of a group is the text at the bottom, so keep it to about 100 characters. In order: missed ones come again at the end, the round has its own best time and does not count as learned, because the order gives a lot away.
 
-Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>&start`, or `?find=<text>`. A road filter keeps `?find=R56x` in the address, so it can be shared.
+Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>&start`, or `?find=<text>`. What the address bar shows: see "The address of a view".
 
 `base.lines` lies on top of areas as a dashed white line (with more than 150 areas as a dark one), and below roads.
 
@@ -174,7 +174,7 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 
 Discord, WhatsApp and others show a title, a sentence and a picture for a shared link. `views` in `window.LEARN` holds title and text for every layer (`map-quiz.js`: for `2` and `3`). They are also the headline and the name of the browser tab.
 
-- **New quiz, new layer, new title or another number of items:** write `views` and the German lines in `tools/de/pages.txt`, then `node learn/tools/previews.js`. It makes what is missing: the pictures in `preview/`, the tags between `<!-- previews.js -->` and `<!-- /previews.js -->`, the small pages in `go/`, the German pages. Never edit these by hand.
+- **New quiz, new layer, new title or another number of items:** write `views` and the German lines in `tools/de/pages.txt`, then `node learn/tools/previews.js`. It makes what is missing: the pictures in `preview/`, the tags between `<!-- previews.js -->` and `<!-- /previews.js -->`, the German pages and the pages of the views. Never edit these by hand.
 - **New shapes or colors:** `node learn/tools/previews.js <page> [layer]`, for example `node learn/tools/previews.js provinces-peru`. The tool does not notice this by itself.
 - It needs Chrome and `npm ci` in `tests/`. `node learn/tools/previews.js check` needs neither and writes nothing; `data_check.js` runs it too.
 - Titles: at most 36 letters, what the view asks, no "Learnable". After a colon comes what makes the view different ("Bollards: easy"), the picture shows that in yellow. Texts: at most 120 letters.
@@ -182,7 +182,22 @@ Discord, WhatsApp and others show a title, a sentence and a picture for a shared
 - Look at every new picture, also at 400 px, the width of a phone. `LOOK`, `PICK` (which six pictures), `VIEW` (which part of the map) and `FRAMED` (white ground) are at the top of `previews.js`. Photos are never used, because a preview has no room for the author. A picture with kanji needs a computer with a Japanese font.
 - Shapes come from our own data, the font is Nunito (`fonts/`, OFL). Never a logo, font or picture of GeoGuessr.
 
-**Why `go/`:** GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. So every layer except the first has a page `go/<name>-<layer>.html` with its own tags. It leads to the real page at once and keeps everything behind `?` and `#`. `HIST.address` makes these links for the share buttons and for challenges. An address copied from the browser shows the preview of the first layer. So the map has a button "Copy link" with the zoom buttons (`linkButton` in `history.js`): the open view, its road map and a road filter. In the pictures, below a title, the map shows all its shapes, also what the quiz leaves out in the far north.
+In the pictures, below a title, the map shows all its shapes, also what the quiz leaves out in the far north.
+
+## The address of a view
+
+The address bar follows every choice at once, without new entries for the back button. A copied address leads exactly there and has the right preview.
+
+- **A page for every view:** `world.html` (the first one), `world-side.html`, `de/world-side.html`. GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. These pages are whole copies of the real page with their own tags and `<html data-page="learnable-world.html" data-view="side">`. `translate.js` writes them each time it runs, `data_check.js` compares them. Never edit them. They add no loading and no redirect.
+- **A page for a part:** `world-side-europe.html`, `cities-world-fr.html`, with `data-set="europe"` in `<html>`. Only where `catalog.js` says so in the mode: `parts:"continents"` or `parts:"lands"` (the countries of the map). Title and text come from `part:{title, text}` of the view, with `{part}` and `{n}`. At most 48 and 125 letters, `{part}` after a colon or "in", because names of countries have no article here. The picture is that of the view, on the map of the cities one of the world. Each part makes two files of 10 to 20 KB, so no regions of single countries: they stay `?set=west`, with the title of the view.
+- **The map shows the part** when an address with `set` is opened (`parted` in `quiz.js` and `map-quiz.js`), also without a page of its own. The rest steps back until the player closes it (× on the map, Esc), opens a place outside of it or goes to another view.
+- **Two kinds of address:** `learnable-world.html` opens with what the player used last. Links on the site go there. The page of a view is exact: what its address does not say is the default (all, find, area map, mixed, no time limit).
+- **One function:** `HIST.address(link)` in `history.js` makes the short address from a full link, for the address bar, the button "Copy link", results and challenges. A quiz page says with `openLink()` what is open, and `HIST.follow()` is called after each choice. A new choice needs both.
+- **In the address:** `set` (not when the page is that of the part), `type`, `order`, `rush`, `view=road`, `quiz` (the choice of a quiz is open, or a quiz runs), `find` (a road filter), `sv`, `terr`, `one` (0 or 1, only when changed), `land` (country, when `set` is a part). A running quiz keeps what was started. A duel has no `quiz`, it comes back by itself.
+- **The name of the page is `LEARN_PAGE`** (`lang.js`), never `location.pathname`. Progress, duels and friends always use the real name.
+- **The first view has no name in its address.** If another layer becomes the first one, shared links change their meaning.
+- `go/` holds the links that were shared before 1.56. They lead to these pages.
+- With `file://` the browser does not let a page change its name in the address, only `find` and the country stay there. `tests/address_test.js` uses a server.
 
 ## Links into a quiz
 
@@ -199,9 +214,21 @@ Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3.
 - Names: `User` in `sync.js`. Everybody has a number, shown as `user#482913` until they give themselves a name. In a duel the field is only there until then (`Duel.who`, `Duel.named`), afterwards the name is changed in the profile.
 - The lobby has a host, the one who opened it. Only the host chooses the quiz (`Live.pick`: the picker says "Take this quiz" and has a list of all maps), chooses how to play, locks the lobby, removes somebody (`kick`) or lets somebody who watches play (`swap`). The store checks that, the buttons only show it. The others see what the host looks at (`pick`) and move to the page of the new quiz by themselves (`#duel=<code>w` to watch, `p` for the host while choosing).
 - The session stays while somebody moves through the site: closing the window puts the lobby aside, every page with `live.js` connects again (`sessionStorage` `learn.room`) and `#dpill` leads back. In a session the button "Duel" of the quiz options takes this quiz (host) or suggests it (guest). States of the others come from `where()` and are written by `doing()`.
+- Chat: one log in the lobby, during the round, in the result and for who watches (`live.js`, `chat()`). During a round a button beside the emotes or Enter (not where Enter is for the answer: `#wr`, `#nums`) opens a card (`openDesk`), `seatDesk()` puts it below the question or over the clock and the bars, never over the question, the answers or the map. A new message is a bubble above the names, a number at the button counts what is unread, also at `#dpill` and on the next page (`learn.chat` in `sessionStorage`). `learn.bubbles` = 0: no bubbles.
 - Countdown: `Round.count({ms, sub, skip, done})` covers the whole page, so nobody reads the question before the clock runs. `begin()` calls `Round.lead(Q)` before and `Round.start(Q, text)` after everything is drawn. A live duel counts for itself and cannot be skipped. Browsers driven by a test (`navigator.webdriver`) start at once unless `window.COUNT` is set.
 - Watching: who has finished first watches the other one at once, and so does everybody who comes to a duel that is full (up to 20). `Live.watch()` at the end of a round begins it, `Duel.free()` ends it, "Stop watching" only pauses it. A page needs `Duel.kit.look()` (paint `Live.seen`: `{now, bad, ok, no}`, classes `wnow wbad wok wno`), `what(id)` and `spot(key)` (names), `seat()`.
 - `Q.rival.see(id, wrong)` tells who watches what is asked and what was clicked instead. Emotes: `Live.faces()`, six of them, at most one in half a second.
+
+## Achievements
+
+`cosmetics.js` has the list (`DEFS`: id, name, group, steps, picture, texts, rewards by grade). It is no second system beside the milestones: every step is a mark in `learn.marks` (`HIST.MARKS`, `history.js`), as `<id>:<number>`, and everything is counted from what is saved anyway (`Cosmetics.counts`).
+
+- What cannot be read from the results later is written down as a mark of its own when it happens, once per quiz: `did:rush:`, `did:tough:`, `did:duel:`, `did:win:`, `did:team:`. A whole country is `land:<code>`. Older versions leave marks they do not know alone.
+- What was chosen is in `learn.likes` under `look` (`frame`, `title`, `color`, `badges`), as `[first, value, last change]`. So two devices merge it like the likes: the last choice counts. **No new key in the storage:** a device with an older version would delete it when it syncs.
+- Rules for a new one: it rewards something learned, never repeating the same, no luck, no fixed time. A kind of quiz has no more steps than there are quizzes. The texts say what to do in one short line.
+- A new id has to go into `LOOK` in `sync/worker.js`, otherwise others do not see it. `tests/cosmetics_test.js` compares the lists.
+- Only after a round: `HIST.markLine()` shows one line for everything that is new, `Cosmetics.pop()` does the same on pages without a result. A page with a quiz never tells about earlier things, the start page does it once (`Collection.first`).
+- To show a player: `Cosmetics.face(picture, look)`, `titleOf`, `pins`, `tint`, and in a duel `small`, `big`, `boast`, `seat`. All of them drop what they do not know, so nothing from outside gets into the page.
 
 ## Patch notes
 

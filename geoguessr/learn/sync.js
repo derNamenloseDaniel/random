@@ -132,9 +132,9 @@ window.Sync = (() => {
   function open(text) { const f = JSON.parse(text); if (f.app !== "learnable-maps" || !isMap(f.progress)) throw Error("other"); store(same(collect(), Object.fromEntries(Object.entries(f.progress).filter(([k]) => mine(k))))); fresh(); touch(true); }
 
   /* ---- the move to another address (move.html, tools/move/). A browser keeps its storage for each address, so everything is handed over once ---- */
-  const SECRET = /^learn\.(sync|base|sent|left|pair|moved|name|friends|notice)$/, setting = k => !mine(k) && !SECRET.test(k) && (/^learn\.[a-z]+$/.test(k) || /^[a-z]+\.[\w.]+$/.test(k) && stores.has(k.split(".")[0])); // the language, the view, the options of the maps: everything that is neither progress nor belongs to one address
+  const SECRET = /^learn\.(sync|base|sent|left|pair|moved|name|notice)$/, setting = k => !mine(k) && !SECRET.test(k) && (/^learn\.[a-z]+$/.test(k) || /^[a-z]+\.[\w.]+$/.test(k) && stores.has(k.split(".")[0])); // the language, the view, the options of the maps: everything that is neither progress nor belongs to one address
   const settings = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (setting(k)) o[k] = localStorage.getItem(k); } return o; };
-  function setup(o) { for (const k in o) if (setting(k) && typeof o[k] === "string" && o[k].length < 20000 && localStorage.getItem(k) === null) try { localStorage.setItem(k, o[k]); } catch {} } // what was chosen here already stays
+  function setup(o) { for (const k in o) if (setting(k) && typeof o[k] === "string" && o[k].length < 200000 && localStorage.getItem(k) === null) try { localStorage.setItem(k, o[k]); } catch {} } // what was chosen here already stays
   /* key: {k, id, kept} of the old address. This browser gets an own entry in the list of the devices, the old one goes. Its progress is a copy of what may be here already, so no day counts twice.
      Connected here with another key: that connection stays, and what lies behind the other key is added as a copy */
   async function move(key) {

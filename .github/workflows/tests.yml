@@ -38,13 +38,13 @@ jobs:
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
           - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write world rush level likes pictures hard mix high fit_codes fit_roads}
           - {group: play, suites: sync live live_countries duel feel journey zoom nudge again sound picks_1 picks_2}
-          - {group: friends, suites: friends}
+          - {group: friends, suites: friends cosmetics emoji}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: france, suites: quiz_france lessons_france}
           - {group: world, suites: road_lines writing plates bollards chevrons chevrons_all poles pairs lessons_6 lessons_chevrons}
           - {group: cities, suites: biggest quiz_cities lessons_cities}
-          - {group: digits, suites: digits lessons_7 towntips version fresh preview}
+          - {group: digits, suites: address digits lessons_7 towntips version fresh preview}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
           - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all quiz_plates_usa lessons_usa}
           - {group: codes, suites: codes_spain codes_world lessons_codes}
@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
-      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'moving')
+      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'moving') || contains(matrix.suites, 'address')
         run: npx -y wrangler@4.177.0 --version
       - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suites }}
       - if: failure()

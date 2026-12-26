@@ -3,7 +3,7 @@
    The way of the key: the QR code and the link carry a ticket that opens it once. Six digits are too short for that, so the first device has to allow it and hands the key over itself. See sync.js and sync/README.md */
 "use strict";
 window.Connect = (() => {
-  const S = window.Sync, here = location.protocol === "file:" ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href;
+  const S = window.Sync, here = location.protocol === "file:" ? SITE.at : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href;
   const KIND = {iphone:"iPhone", ipad:"iPad", phone:"Android-Handy", tablet:"Android-Tablet", win:"Windows-PC", mac:"Mac", chromebook:"Chromebook", linux:"Linux-PC", other:"Gerät"}, nameOf = n => { const [k, b] = String(n).split("|"); return esc((KIND[k] || KIND.other) + (b ? ", " + b : "")); };
   let d = null, view = "", note = "", asked = null, timer = 0, typed = "", from = null; const q = s => d?.querySelector(s), pairing = () => { const p = S.load("learn.pair", null); return p && p.until > Date.now() ? p : null; };
 
@@ -75,7 +75,7 @@ window.Connect = (() => {
     const c = q("#cfile"); if (c) c.onchange = async () => { try { S.open(await c.files[0].text()); note = "Geladen. Dein Fortschritt hier ist geblieben."; } catch { note = "Diese Datei passt hier nicht."; } go(view); };
   }
   const said = (b, t) => { const w = b.textContent; b.textContent = t; setTimeout(() => b.textContent = w, 1800); };
-  async function send(b, url, text) { if (navigator.share) try { return await navigator.share({title:"Lernkarten", text, url}); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(url); said(b, "Kopiert"); } catch { prompt("Kopiere diesen Link:", url); } }
+  async function send(b, url, text) { if (navigator.share) try { return await navigator.share({title:"Learnable maps", text, url}); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(url); said(b, "Kopiert"); } catch { prompt("Kopiere diesen Link:", url); } }
   const DO = {
     close:() => d.close(), show:() => go("show"), yes:() => allow(true).catch(e => { note = why(e); go("again"); }), no:() => allow(false),
     link:b => send(b, linkOf(pairing()), "Öffne das auf dem anderen Gerät. Der Link geht einmal, 30 Minuten lang."), rescue:b => { S.save("learn.sync", {...S.me(), kept:1}); send(b, rescue(), "Mein Rettungslink für die Lernkarten. Nicht weitergeben."); },
@@ -92,7 +92,9 @@ window.Connect = (() => {
     d.onkeydown = e => e.stopPropagation(); const own = d; d.onclose = () => { own.remove(); if (d !== own) return; d = null; view = ""; typed = ""; note = ""; back?.focus?.({preventScroll:true}); if (pairing()) watch(); window.Profile?.draw(); }; d.showModal(); go(typeof first === "string" ? first : asked ? "ask" : S.me() && Object.keys(S.devices()).length > 1 ? "list" : "show"); watch();
   }
   /* the line in the profile */
-  function line() {
+  const line = () => own() + old();
+  const old = () => SITE.at === SITE.old || S.load("learn.moved", 0) ? "" : `<a class="btn" href="${here}move.html">${ICON}<span><b>Meinen Fortschritt von der alten Adresse holen</b><small class="soft">Falls du schon vor dem Umzug gespielt hast</small></span></a>`;
+  function own() {
     const m = S.me(), n = m ? Object.keys(S.devices()).length : 0; if (n > 1 || m?.kept) return `<button type="button" class="btn" data-connect>${ICON}<span><b>${n === 1 ? "1 Gerät verbunden" : `${n} Geräte verbunden`}</b><small class="soft">${S.problem ? "Abgleich nicht möglich. Es wird wieder versucht." : `Abgeglichen: ${when(m.at || Date.now())}`}</small></span></button>`;
     return `<button type="button" class="btn" data-connect>${ICON}<span><b>Fortschritt übertragen und synchronisieren</b><small class="soft">${S.load("learn.left", 0) ? "Dieses Gerät wurde getrennt" : "Auf Handy, Tablet oder einen anderen Browser"}</small></span></button>`;
   }

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-letters-spain.html" data-view="c"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Spanish road signs: cities</title>
+<meta name="description" content="SE-30 is Seville. Blue, two digits and letters: learn which city 46 of these signs belong to.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Spanish road signs: cities">
+<meta property="og:description" content="SE-30 is Seville. Blue, two digits and letters: learn which city 46 of these signs belong to.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/road-letters-spain-c.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/road-letters-spain-c.jpg?v=2ab388d5">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spanish road signs: cities, 46 city roads">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-letters-spain-c.html">
+<script src="learn/lang.js?v=6"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=57"></script><script src="learn/sound.js?v=5"></script>
+<script src="learn/city-tips.js?v=2" data-cities="provinces-spain.js?v=965477"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=15"><link rel="stylesheet" href="learn/quiz.css?v=49">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=7">
+<link rel="stylesheet" href="learn/duel.css?v=10"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=5">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=2">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=29"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/spain-roads.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    r:{title:"Spanish road signs: regions", text:"AS is Asturias, CL is Castilla y León. The letters and colors of a road sign give you the region."},
+    i:{title:"Spanish road signs: islands", text:"Ma is Mallorca, GC is Gran Canaria. The letters of a road sign tell you the island."},
+    n:{title:"Spanish road signs: national", text:"The A-4 runs south from Madrid, the N-340 along the coast. Learn where {n} national roads run."},
+    p:{title:"Spanish road signs: provinces", text:"TE is Teruel, SA is Salamanca. Learn {n} letter codes and a small road gives you the province."},
+    c:{title:"Spanish road signs: cities", text:"SE-30 is Seville. Blue, two digits and letters: learn which city {n} of these signs belong to."}
+  },
+  key:"spain-roads", id:"esroads",
+  country:"Spain",
+  placeholder:"e.g. CL, Teruel or A-92",
+  search:"spain",
+  layers:[{
+    id:"r", label:"Regions", unit:["road sign", "road signs"], clues:["region", "regions"], ask:"image", show:"name", beside:true, thing:"sign",
+    groups:{
+      north:{n:"North", h:140, s:44, k:"Six regions, each with letters of its own."},
+      middle:{n:"Middle", h:268, s:44, k:"CL and CM are the two Castillas, M alone is Madrid."},
+      east:{n:"East", h:28, s:80, k:"Catalunya, Comunitat Valenciana and Región de Murcia."},
+      a:{n:"The letter A", h:350, s:66, k:"Blue is a national motorway. Orange and green belong to a region: look at the digits."},
+      south:{n:"South", h:350, s:34}, isles:{n:"Islands", h:206, s:34}
+    }
+  },{
+    id:"i", label:"Islands", cities:false, unit:["road sign", "road signs"], clues:["island", "islands"], ask:"image", show:"name", beside:true, thing:"sign",
+    groups:{
+      bal:{n:"Balearic Islands", h:186, s:52, k:"Ma, Me and EI. The second letter is small on Mallorca and Menorca."},
+      can:{n:"Canary Islands", h:28, s:80, k:"Every island has two letters of its own."}
+    }
+  },{
+    id:"n", label:"National", unit:["national road", "national roads"], clues:["province", "provinces"], ask:"image", show:"name", beside:true, thing:"sign",
+    groups:{
+      radial:{n:"Motorways from Madrid", h:212, s:70, k:"A-1 to A-6, clockwise. A-1 goes north, A-6 to the northwest."},
+      motor:{n:"Other motorways", h:190, s:62, k:"A and AP on blue. AP was built as a toll road."},
+      red:{n:"Red N roads", h:354, s:68, k:"N on red. The first digit is the direction from Madrid, clockwise like the motorways."},
+      north:{n:"North", h:140, s:26}, aragon:{n:"Aragón", h:46, s:44}, cat:{n:"Catalunya", h:8, s:40}, east:{n:"Valencia and Murcia", h:28, s:44}, cyl:{n:"Castilla y León", h:268, s:26}, middle:{n:"Madrid and the southwest", h:206, s:32}, south:{n:"Andalucía", h:328, s:30}, isles:{n:"Islands", h:186, s:30}
+    }
+  },{
+    id:"p", label:"Provinces", unit:["road sign", "road signs"], clues:["province", "provinces"], ask:"image", show:"name", beside:true, thing:"sign",
+    groups:{
+      gal:{n:"Galicia", h:140, s:46, k:"AC, LU, OU and PO. DP and EP are roads of one province only."},
+      bas:{n:"País Vasco", h:158, s:52, k:"2xxx is green and 3xxx yellow in all three provinces."},
+      aragon:{n:"Aragón", h:46, s:44}, cat:{n:"Catalunya", h:8, s:66, k:"B, GI, L and T. A P or V behind it means a smaller road."}, east:{n:"Valencia and Murcia", h:28, s:44}, cyl:{n:"Castilla y León", h:268, s:46, k:"Green with three digits, the letters are the province."}, middle:{n:"Madrid and the southwest", h:206, s:32}, south:{n:"Andalucía", h:328, s:30}, isles:{n:"Islands", h:186, s:30},
+      ara:{n:"Aragón", h:46, s:80, k:"HU, TE and Z. A V means a small local road."},
+      clm:{n:"Castilla-La Mancha and Extremadura", h:206, s:56, k:"Yellow, the letters are the province."},
+      and:{n:"Andalucía: letters", h:328, s:54, k:"Yellow with four digits, the letters are the province."},
+      dig:{n:"Andalucía: A and four digits", h:300, s:50, k:"The first digit is the province, in the order of the alphabet."},
+      val:{n:"Valencia: CV and three digits", h:28, s:84, k:"1 and 2 in the north, 3 to 6 in the middle, 7 to 9 in the south."},
+      north:{n:"North", h:140, s:26}
+    }
+  },{
+    id:"c", label:"Cities", unit:["city road", "city roads"], clues:["province", "provinces"], ask:"image", show:"name", beside:true, thing:"sign",
+    groups:{
+      nw:{n:"Cities in the north", h:140, s:46, k:"FE, SC, VG, AI and GJ are cities that are no capital of a province."},
+      mid:{n:"Cities in the middle", h:268, s:46, k:"PT is Puertollano, all others are capitals of a province."},
+      med:{n:"Cities in the east", h:16, s:74, k:"LL is Lleida, EL is Elche and CT is Cartagena."},
+      sud:{n:"Cities in Andalucía", h:328, s:54, k:"H is Huelva and J is Jaén, with one letter only."},
+      north:{n:"North", h:140, s:26}, aragon:{n:"Aragón", h:46, s:44}, cat:{n:"Catalunya", h:8, s:40}, east:{n:"Valencia and Murcia", h:28, s:44}, cyl:{n:"Castilla y León", h:268, s:26}, middle:{n:"Madrid and the southwest", h:206, s:32}, south:{n:"Andalucía", h:328, s:30}, isles:{n:"Islands", h:186, s:30}
+    }
+  }],
+  introTitle:"How to read a Spanish road sign",
+  intro:`<p>Look at the <b>color</b>, the <b>letters</b> and the <b>number of digits</b>.</p><figure class="photo"><img src="learn/img/intro-road-letters-spain.webp" width="589" height="221" loading="lazy" alt="Direction signs with the road numbers AS-211 and AS-212 on green" style="width:300px;margin:0 auto"><figcaption><mark>AS</mark>-211, <mark>AS</mark>-212 <span>Asturias</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cruce_AS-211_y_AS-212.jpg" target="_blank" rel="noopener">Jandro33</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <ul class="plates"><li><span class="pl b">A-4</span> <span class="pl r">N-340</span> National roads: found all over the country.</li>
+    <li><span class="pl o">CL-601</span> <span class="pl g">AS-228</span> Orange or green: mostly a region.</li>
+    <li><span class="pl y">TE-V-1001</span> Yellow: mostly a province.</li>
+    <li><span class="pl b">SE-30</span> Blue, two digits and letters: a city.</li>
+    <li><span class="pl g">E-90</span> A European number. It does not help.</li></ul>
+    <p>Start with the regions. They are easy to learn, and you see them all the time.</p>
+    <p>Since July 2025, new signs are brown where they used to be green.</p>`,
+  links:[["https://www.plonkit.net/spain", "Plonk It guide: Spain", "Street View photos of signs and kilometer markers."]],
+  about:`Numbers of the roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). The signs are drawings with numbers of real roads. A single road can have another color than here. For Menorca, Ibiza and Formentera we could not confirm the colors, so those signs are white. The source is linked below every sign. Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (Instituto Nacional de Estadística, 2018), simplified. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Not in the quiz: ML on Melilla, and the letters of single towns in Asturias.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"r", t:"Regions of the north", ch:"regions", keys:["rGA","rAS","rCB","rPV","rNC","rRI"], html:`Point at a sign to see where it is found.`},
+    {layer:"r", t:"Regions in the middle", ch:"regions", keys:["rCL","rMD","rCM","rEX"]},
+    {layer:"r", t:"Regions in the east", ch:"regions", keys:["rCT","rVC","rMC"]},
+    {layer:"r", t:"The letter A", ch:"regions", keys:["rAR","rAN","rAN2"], html:`On blue, A is a national motorway. On orange or green it is one of these.`, play:["you know the letters of every region", "the islands are next"]},
+    {layer:"i", t:"Balearic Islands", ch:"islands", keys:["iMa","iMe","iEI","iPM"]},
+    {layer:"i", t:"Canary Islands", ch:"islands", keys:["iTF","iGC","iLZ","iFV","iLP","iGM","iHI"]},
+    {layer:"n", t:"Motorways from Madrid", ch:"national roads", keys:["A1","A2","A3","A4","A5","A6"], html:`Six motorways start in Madrid. The numbers run clockwise.`},
+    {layer:"n", t:"Motorways in the north and west", ch:"national roads", keys:["A8","AP9","A52","A62","A66","AP68"]},
+    {layer:"n", t:"Motorways in the east and south", ch:"national roads", keys:["A7","AP7","A23","A31","A44","A49"]},
+    {layer:"n", t:"N roads along the coast and the border", ch:"national roads", keys:["N260","N332","N340","N634"]},
+    {layer:"n", t:"N roads inland", ch:"national roads", keys:["N120","N122","N232","N240","N330","N420","N502","N630"]},
+    {layer:"p", t:"Galicia", ch:"provinces", keys:["pAC","pLU","pOU","pPO","pDP","pEP"]},
+    {layer:"p", t:"País Vasco", ch:"provinces", keys:["pBI","pGP","pVI"]},
+    {layer:"p", t:"Aragón", ch:"provinces", keys:["pHU","pTE","pZ"]},
+    {layer:"p", t:"Catalunya", ch:"provinces", keys:["pB","pGI","pL","pT"]},
+    {layer:"p", t:"Valencia: count from north to south", ch:"provinces", keys:["pV1","pV3","pV7"]},
+    {layer:"p", t:"Castilla y León: north and east", ch:"provinces", keys:["pLE","pP","pBU","pSO","pSG"]},
+    {layer:"p", t:"Castilla y León: west and south", ch:"provinces", keys:["pZA","pVA","pAV","pSA","pPP","pVP","pDSA"]},
+    {layer:"p", t:"Castilla-La Mancha and Extremadura", ch:"provinces", keys:["pGU","pCU","pTO","pCR","pAB","pCC","pBA"]},
+    {layer:"p", t:"Andalucía: letters", ch:"provinces", keys:["pAL","pCA","pCO","pGR","pH","pJA","pMA","pSE"]},
+    {layer:"p", t:"Andalucía: A and four digits", ch:"provinces", keys:["pA1","pA2","pA3","pA4","pA5","pA6","pA7","pA8"], html:`The provinces in the order of the alphabet have the digits 1 to 8.`},
+    {layer:"c", t:"Cities in Galicia and Asturias", ch:"cities", keys:["cAC","cFE","cSC","cLU","cOU","cPO","cVG","cAI","cGJ","cO"], html:`Letters and two digits: a road in or around a city.`},
+    {layer:"c", t:"Other cities in the north", ch:"cities", keys:["cS","cBI","cGI","cPA","cLO"]},
+    {layer:"c", t:"Cities in Castilla y León", ch:"cities", keys:["cAV","cBU","cLE","cP","cSA","cSG","cSO","cVA","cZA"]},
+    {layer:"c", t:"Madrid and the southwest", ch:"cities", keys:["cM","cTO","cAB","cPT","cBA"]},
+    {layer:"c", t:"Cities in the east", ch:"cities", keys:["cB","cT","cLL","cZ","cCS","cV","cEL","cMU","cCT"]},
+    {layer:"c", t:"Cities in Andalucía", ch:"cities", keys:["cAL","cCA","cCO","cGR","cH","cJ","cMA","cSE"]},
+    {t:"Ready for the quiz", end:1, steps:["Start with the regions: \"Quiz me\" lets you choose them.", "Then take the provinces, one region at a time.", "Come back tomorrow. The quiz then offers what is due for review."]}
+  ]
+};
+{ // the text of every sign comes with the data, see learn/tools/spain.py. The shapes of the provinces are stored once, in layer "p"
+  const D = window.LEARN_DATA.layers; for (const id of ["n", "c"]) { const own = D[id].items, o = {}; for (const k in D.p.items) if (D.p.items[k].skip) o[k] = {...D.p.items[k]}; D[id].items = Object.assign(o, own); }
+  for (const l of window.LEARN.layers) { l.hints = {}; l.also = {}; const I = D[l.id].items; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } }
+}
+</script>
+<script src="learn/geo/spain-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=11"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=7"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=15"></script><script src="learn/history.js?v=23"></script>
+<script src="learn/cosmetics.js?v=2"></script><script src="learn/collection.js?v=2"></script><script src="learn/friends.js?v=6"></script>
+<script src="learn/quiz.js?v=75"></script><script src="learn/places/spain-roads.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script><script src="learn/look.js?v=2"></script>
+</body></html>

@@ -32,12 +32,13 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 - `POST /d` opens a lobby and gives back six digits, `GET /d/<code>?id=<player>` tells which quiz it is, `/d/<code>/ws` is the WebSocket (hibernating, so waiting costs nothing).
 - Players send `ready`, `name`, `a` (one answer), `log` (all answers, at the end or after a lost connection) and `quit`. They get `state` (everything, from their own side) or `a` (an answer of the other one). Together: `team` and `got` (what is solved).
 - Only the host is listened to for `team`, `lock`, `kick`, `swap` and `pick` (another quiz, first as a preview, then `done`). If the host leaves, the other player is host. Nobody left: the lobby is gone.
-- `chat` is passed on to everybody and not stored. The host can hide a message (`hide`, by its number) and show it again.
+- `chat` is passed on to everybody and not stored. `s` is the seat it comes from, -1 for somebody who watches. At most 160 characters, an emoji counts as one (and 640 UTF-16 units): `chat: 640` in the state tells the page that this store counts like that. The host can hide a message (`hide`, by its number) and show it again.
 - A locked lobby: with `asks` on, others may ask to join. The host gets `wait` and answers with `let` (yes, no, ignore) and takes an "ignore" or a removal back with `back`. At most five requests at once, two per address.
 - `at` says where a player is (lobby, another tab, choosing, playing, learning, looking at a map; with the page). It is kept in the connection only.
 - `tip` is a quiz a guest suggests. An empty one takes it back or declines it, a new quiz clears it.
 - While somebody is connected the lobby stays for up to 12 hours, otherwise 30 minutes.
-- Who comes when both seats are taken watches (`watch: true`, up to 20). `see` (the question, what was clicked instead) is only passed on, never stored. `tell` asks a player to send everything once. `emo` is an emote, for everybody.
+- Who comes when both seats are taken watches (`watch: true`, up to 20). `see` (the question, what was clicked instead) is only passed on, never stored. `tell` asks a player to send everything once. `emo` is an emote, for everybody: 0 to 5 are free, 6 to 9 are earned (the page only offers those a player has).
+- `look` tells how a player looks: `k` with the picture `p`, frame `f`, title `t`, name color `n` and up to three badges `b`. It is only sent by those who have chosen something in their collection, all others are just a name. `lookOf()` lets known ids through and leaves out everything else. The state has `look: 1`, so a page knows that this store can do it. An older store ignores the message, an older page ignores the field.
 - When both are ready, the store picks a seed and the start in 3.4 seconds. From the seed both pages make the same order and the same questions (`geoguessr/learn/live.js`, `duel.js`).
 
 ## Friends
@@ -50,6 +51,7 @@ The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to
 - `send`: a finished round (`v`, the text of a challenge link) for a friend, who fetches it with `read` and puts it away with `done`. At most five waiting per friend.
 - `invite`: into the lobby `code` of a live duel, valid for 30 minutes, one per friend. The friend answers with `reply` (`yes`, `later`, `no`), the inviter sees it in the lobby. `undo` takes all of them back: the lobby is gone, or its second seat is taken. Before the notice is shown, the page asks `GET /d/<code>` whether there is still a seat.
 - In the card: `w` `[week, points]`, a week that is over counts as 0, and `b` `{"store|quiz": [right, of]}`, the best round of every whole quiz. `b` never goes along with the lists: `bests` with `s` (the store of a map) gives back what the friends have on this one, for the line in the result.
+- In the card, too: `k`, the look (as in a live duel, without `p`). Unknown values are left out, the card stays valid. Who only asks to be a friend shows name and picture, without it.
 - At most 30 challenges and invitations at once. Removing a friend removes theirs, too.
 - Declined or blocked: who asked is not told. Blocked requests do not arrive.
 - `erase` deletes the number, the card and the friendships on both sides. "Delete my progress" does not touch friends.

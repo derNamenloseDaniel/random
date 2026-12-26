@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-country-codes-world.html" data-view="mix" data-set="northam"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Länderkennungen: Nordamerika</title>
+<meta name="description" content="Erst .cz, dann +420: Lern die Internetendungen und Ländervorwahlen in Nordamerika.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Länderkennungen: Nordamerika">
+<meta property="og:description" content="Erst .cz, dann +420: Lern die Internetendungen und Ländervorwahlen in Nordamerika.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/country-codes-world-mix-northam.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/country-codes-world-mix.jpg?v=e94f86d4">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Endungen und Ländervorwahlen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../country-codes-world-mix-northam.html">
+<script src="../learn/lang.js?v=6"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=7d9cd6"></script><script src="learn/sound.js?v=18fa6d"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=15"><link rel="stylesheet" href="../learn/quiz.css?v=49">
+<style>/* the drawings in the lists as wide as on the other maps with signs */ .clue:has(>img[src*="/world-codes/"]){grid-template-columns:92px 1fr} :is(.clue,.trow)>img[src*="/world-codes/"]{width:92px;height:auto;max-width:none;object-fit:contain;background:none;border-radius:0}</style>
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=7">
+<link rel="stylesheet" href="../learn/duel.css?v=10"><link rel="stylesheet" href="../learn/teach.css?v=13"><link rel="stylesheet" href="../learn/look.css?v=5">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=2">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=1b93b6"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/world-codes.js?v=1"></script><script src="learn/names/world-codes.js?v=603cc8"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    end:{count:false, title:"Internet-Endungen", text:"Lieferwagen und Schilder zeigen Webadressen: .ch ist die Schweiz, .hr Kroatien. Lerne, wem welche gehört."},
+    call:{count:false, title:"Ländervorwahlen", text:"Eine Nummer mit Plus verrät das Land: +41 ist die Schweiz, +56 ist Chile. Lerne sie alle."},
+    mix:{count:false, title:"Endungen und Ländervorwahlen", text:"Erst .cz, dann +420: Endungen und Vorwahlen im Wechsel, bis du jedes Land an beidem erkennst.", part:{title:"Länderkennungen: {part}", text:"Erst .cz, dann +420: Lern die Internetendungen und Ländervorwahlen in {part}."}}
+  },
+  key:"world-codes", id:"wcodes", country:"Welt", placeholder:"z. B. Kroatien, .hr oder +385", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"end", label:"Endungen", unit:["Endung", "Endungen"], clues:["Land", "Länder"], ask:"image", show:"abbr", dots:true, scope:true, thing:"Endung", none:"Keine eigene Endung.",
+    groups:{
+      own:{n:"Nicht vom englischen Namen", h:46, s:88, k:"Die Endung kommt vom Namen in einer anderen Sprache: .hr ist Hrvatska."},
+      twin:{n:"Zum Verwechseln", h:322, s:62, k:"Ein Buchstabe macht den Unterschied: .sk oder .si, .at oder .au, .lt oder .lv."},
+      europe:{n:"Europa", h:214, s:62, k:"Der Rest von Europa. Meist ist die Endung der Anfang des englischen Namens."},
+      asia:{n:"Asien", h:4, s:60, k:"Von der Türkei bis Japan, ohne Südostasien."},
+      sea:{n:"Südostasien und Pazifik", h:168, s:52, k:"Von Laos bis Neuseeland."},
+      africa:{n:"Afrika", h:36, s:72, k:"Alle außer Südafrika, das ist .za."},
+      northam:{n:"Nordamerika", h:140, s:42, k:"Von Kanada bis Panama."},
+      southam:{n:"Südamerika", h:94, s:44, k:"Oft mit .com davor: .com.br, .com.ar. Chile hat nur .cl."},
+      oceania:{n:"Ozeanien", h:276, s:46}
+    }
+  }, {
+    id:"call", label:"Vorwahlen", unit:["Vorwahl", "Vorwahlen"], clues:["Land", "Länder"], ask:"image", show:"abbr", dots:true, scope:true, thing:"Vorwahl", none:"Keine eigene Vorwahl.",
+    groups:{
+      one:{n:"+1 und +7", h:140, s:42, k:"Nur eine Ziffer: +1 ist Nordamerika, +7 Russland und Kasachstan."},
+      f3:{n:"+30 bis +39", h:214, s:72, k:"Sieben Länder, von den Niederlanden bis Griechenland."},
+      f35:{n:"+35x", h:186, s:56, k:"Von Portugal bis Finnland, meist kleine Länder."},
+      f37:{n:"+37x und +38x", h:248, s:54, k:"+370 bis +372 sind die baltischen Staaten. Fast alle +38x gehörten früher zu Jugoslawien."},
+      f4:{n:"+4x", h:268, s:48, k:"Die Mitte und der Norden Europas, Großbritannien und Rumänien."},
+      f5:{n:"+5x", h:94, s:44, k:"Lateinamerika, von Mexiko bis Argentinien."},
+      f6:{n:"+6x", h:46, s:84, k:"Südostasien, Australien und Neuseeland."},
+      f8:{n:"+8x", h:350, s:62, k:"Ostasien, Vietnam, Laos und Kambodscha, dazu Bangladesch."},
+      f9:{n:"+9x", h:20, s:78, k:"Von der Türkei und dem Nahen Osten bis Indien und zur Mongolei."},
+      f2:{n:"+2x", h:36, s:48, k:"Afrika. Nur Südafrika und Ägypten haben zwei Ziffern."}
+    }
+  }, {
+    id:"mix", label:"Mix", unit:["Ländercode", "Ländercodes"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Ländercode", none:"Weder eigene Endung noch eigene Vorwahl.",
+    groups:{
+      africa:{n:"Afrika", h:36, s:72},
+      asia:{n:"Asien", h:4, s:60},
+      europe:{n:"Europa", h:214, s:62},
+      northam:{n:"Nordamerika", h:140, s:42},
+      southam:{n:"Südamerika", h:94, s:44},
+      oceania:{n:"Ozeanien", h:276, s:46}
+    }
+  }],
+  introTitle:"So helfen Endungen und Vorwahlen",
+  intro:`<p>Auf Lieferwagen, Ladenschildern und Werbung steht oft eine Webadresse, manchmal auch eine Telefonnummer mit Plus. Beides verrät dir das Land: <b>.ch</b> und <b>+41</b> sind die Schweiz.</p><figure class="photo"><img src="../learn/img/intro-country-codes-world.webp" width="360" height="335" loading="lazy" alt="Paketwagen mit der Adresse www.ppl.cz auf der Hecktür" style="width:min(300px,100%);margin:0 auto"><figcaption>www.ppl<mark>.cz</mark> <span>Tschechien</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Nikolajka,_dod%C3%A1vka_PPL.jpg" target="_blank" rel="noopener">ŠJů</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, zugeschnitten</small></figure>
+    <p>Die erste Ziffer nach dem Plus steht für den Teil der Welt: 3 und 4 sind Europa, 5 ist Lateinamerika, 2 ist Afrika.</p>
+    <p>.com gibt es überall, fremde Endungen wie .tv oder .io auch. Verlass dich nur auf eine Adresse, wenn auch Sprache, Kennzeichen oder Straße passen.</p>`,
+  links:[["https://www.iana.org/domains/root/db", "IANA: alle Endungen", "Die offizielle Liste, mit dem Betreiber jeder Endung."]],
+  about:`Endungen: <a href="https://publicsuffix.org" target="_blank" rel="noopener">Public Suffix List</a> und <a href="https://en.wikipedia.org/wiki/Country_code_top-level_domain" target="_blank" rel="noopener">Wikipedia</a>. Vorwahlen: <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a> und <a href="https://en.wikipedia.org/wiki/List_of_telephone_country_codes" target="_blank" rel="noopener">Wikipedia</a>, beide nach der Liste der ITU. Die Quelle ist unter jedem Eintrag verlinkt. Die Schilder sind selbst gezeichnet. Schrift: <a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Noto</a> (SIL Open Font License). Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Nicht vom englischen Namen", en:"Not the English name", ch:"Endungen", keys:["de", "es", "ch", "hr", "ee", "is", "za", "kh"], html:`Das sind die schweren. Jede kommt vom Namen in einer anderen Sprache.`},
+    {t:"Zum Verwechseln: immer zwei", en:"Look-alikes: two of each", keys:["at", "au", "si", "sk", "lt", "lv", "pl", "pt"], html:`Österreich oder Australien, Slowenien oder Slowakei, Litauen oder Lettland, Polen oder Portugal.`},
+    {t:"Noch mehr zum Verwechseln", en:"More look-alikes", keys:["ie", "il", "in", "id", "ro", "rs", "ru", "lu", "li"], html:`Lies beide Buchstaben. Der erste allein sagt nichts.`},
+    {t:"Endungen: West- und Nordeuropa", en:"Endings of Western and Northern Europe", keys:["uk", "fr", "be", "nl", "it", "no", "se", "dk", "fi"]},
+    {t:"Endungen: Mittel- und Südosteuropa", en:"Endings of Central and Southeastern Europe", keys:["cz", "hu", "ba", "me", "mk", "al", "bg", "gr", "tr", "ua"]},
+    {t:"Endungen: kleine Länder in Europa", en:"Endings of small countries in Europe", keys:["ad", "mc", "sm", "mt", "cy"]},
+    {t:"Endungen: Südostasien und Neuseeland", en:"Endings of Southeast Asia and New Zealand", keys:["th", "la", "vn", "my", "sg", "ph", "nz"]},
+    {t:"Endungen: Ost- und Südasien", en:"Endings of East and South Asia", keys:["jp", "kr", "tw", "mn", "np", "bt", "bd", "lk"]},
+    {t:"Endungen: Naher Osten und Zentralasien", en:"Endings of the Middle East and Central Asia", keys:["ge", "kz", "kg", "lb", "ps", "jo", "ae", "qa", "om"]},
+    {t:"Endungen: Nord- und Mittelamerika", en:"Endings of the Americas", keys:["us", "ca", "mx", "gt", "cr", "pa", "do"]},
+    {t:"Endungen: Südamerika", en:"Endings of South America", keys:["co", "ec", "pe", "bo", "cl", "br", "py", "uy", "ar"], html:`Oft mit .com davor, wie .com.br. Chile hat nur .cl.`},
+    {t:"Endungen: Afrika", en:"Endings of Africa", keys:["tn", "sn", "gh", "ng", "st", "ke", "ug", "rw", "bw", "na", "ls", "sz"], play:["die Endungen kennst du jetzt", "jetzt kommen die Vorwahlen"]},
+    {layer:"call", t:"Die erste Ziffer", en:"The first digit", ch:"Vorwahlen", keys:["c1", "c27", "c39", "c49", "c55", "c61", "c7", "c81", "c91"], html:`Sie steht für den Teil der Welt: 1 Nordamerika, 2 Afrika, 3 und 4 Europa, 5 Lateinamerika, 6 Südostasien und Ozeanien, 7 Russland und Kasachstan, 8 Ostasien, 9 der Rest von Asien.`},
+    {layer:"call", g:"f3", t:"+30 bis +39", en:"+30 to +39"}, {layer:"call", g:"f4", t:"+4: von Rumänien bis Norwegen", en:"+4: from Romania to Norway"}, {layer:"call", g:"f35", t:"+35: von Portugal bis Finnland", en:"+35: from Portugal to Finland"}, {layer:"call", g:"f37", t:"+37 und +38", en:"+37 and +38"},
+    {layer:"call", g:"f5", t:"+5: Lateinamerika", en:"+5: Latin America"}, {layer:"call", g:["f6", "f8"], t:"+6 und +8: von Neuseeland bis Japan", en:"+6 and +8: from New Zealand to Japan"}, {layer:"call", g:"f9", t:"+9: von der Türkei bis zur Mongolei", en:"+9: from Turkey to Mongolia"}, {layer:"call", g:"f2", t:"+2: Afrika", en:"+2: Africa"},
+    {layer:"mix", t:"Endungen und Vorwahlen gemischt", en:"Endings and codes mixed", ch:"gemischt", keys:["c1", "c7", "mCH", "mAT", "mDE", "mES", "mHR", "mEE", "mSI", "mSK", "mAU", "mZA"], html:`Jede Frage zeigt die Endung oder die Vorwahl.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Beginne mit „Endungen“: zuerst „Nicht vom englischen Namen“, dann „Zum Verwechseln“.", "Dann die Vorwahlen, eine Anfangsziffer nach der anderen.", "Schau im Spiel auf Lieferwagen und Schaufenster. Mehrere Adressen mit derselben Endung sind ein gutes Zeichen."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py. On the map they show their own ending or code, and the color of its family
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D.end.items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] = {...v, a:l.id === "end" ? v.e || "\u2013" : l.id === "call" ? v.cc : v.a, g:l.id === "call" ? v.f : v.g}; }
+}
+</script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fdda71"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=309b47"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=7e754d"></script><script src="learn/history.js?v=f4aaa7"></script>
+<script src="learn/cosmetics.js?v=814981"></script><script src="learn/collection.js?v=631b36"></script><script src="learn/friends.js?v=1d178f"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=547eef"></script><script src="../learn/places/world-codes.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script><script src="learn/look.js?v=2b5617"></script>
+</body></html>

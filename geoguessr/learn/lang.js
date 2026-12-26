@@ -2,6 +2,13 @@
    The English pages are in geoguessr/, the others in geoguessr/<id>/ with the same names, see tools/translate.js. The progress is the same in every language.
    Add a language here once tools/<id>/ is there. flag: drawn 30 x 20 */
 "use strict";
+/* The logo: the pin with the cap, for some weeks dressed for the season. Drawn in learn/logo/ (all the same size, made by tools/logo/), the small one is the icon of the tab */
+window.LEARN_LOGO = (() => {
+  const dir = new URL("logo/", document.currentScript.src).href, d = new Date(window.LEARN_DAY || Date.now()), day = (d.getMonth() + 1) * 100 + d.getDate(), in_ = (a, b) => day >= a && day <= b;
+  const s = day === 1231 || day === 101 ? "-newyear" : day >= 1201 || day <= 131 ? "-winter" : in_(320, 430) ? "-spring" : in_(701, 831) ? "-summer" : in_(1025, 1031) ? "-halloween" : in_(922, 1115) ? "-autumn" : "";
+  if (s) addEventListener("DOMContentLoaded", () => { const l = document.querySelector("link[rel=icon]"); if (l) l.href = `${dir}icon${s}.svg`; });
+  return `<img class="logo" src="${dir}logo${s}.svg" width="883" height="128" alt="Learnable maps">`;
+})();
 /* A script or style of the page that does not arrive (GitHub Pages answers 503 now and then) would leave an empty page. It is asked for again, past the cache, and the page is loaded again
    as soon as it is there, at most twice a minute. If it does not come, a line with a button says so. First in this file, because everything after it can fail. Files that are loaded later look after themselves */
 (() => {
@@ -21,8 +28,9 @@
     {id:"en", name:"English", say:"Language", flag:`<path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b9283b" stroke-width="1.54" d="${[0, 1, 2, 3, 4, 5, 6].map(i => `M0 ${(.77 + i * 3.077).toFixed(2)}h30`).join("")}"/><path fill="#2f3c6e" d="M0 0h12.400v10.770H0z"/><g fill="#fff">${stars}</g>`},
     {id:"de", name:"Deutsch", say:"Sprache", flag:'<path d="M0 0h30v6.700H0z" fill="#1a1a1a"/><path d="M0 6.670h30v6.700H0z" fill="#d8232a"/><path d="M0 13.330h30V20H0z" fill="#f7c91b"/>'}
   ];
-  const root = document.documentElement, now = LANGS.find(l => l.id === root.lang) || LANGS[0], file = location.pathname.split("/").pop();
-  const to = l => (now.id === "en" ? "" : "../") + (l.id === "en" ? "" : l.id + "/") + file + location.search + location.hash; // the same page with the same address
+  const root = document.documentElement, now = LANGS.find(l => l.id === root.lang) || LANGS[0], file = () => location.pathname.split("/").pop();
+  window.LEARN_PAGE = root.dataset.page || file(); // the name of the page. The address says something else as soon as a view is open (world-side.html, see "the address" in history.js), so nothing else asks location for it
+  const to = l => (now.id === "en" ? "" : "../") + (l.id === "en" ? "" : l.id + "/") + file() + location.search + location.hash; // the same page with the same address
   let chosen = null; try { chosen = localStorage.getItem("learn.lang"); } catch {}
   const want = LANGS.find(l => l.id === chosen) || (navigator.languages || [navigator.language || ""]).map(s => LANGS.find(l => l.id === s.slice(0, 2).toLowerCase())).find(Boolean); // nothing chosen yet: the first language of the browser that is there. A choice with the flag always wins
   if (want && want !== now && !("both" in root.dataset)) { /* data-both: one page for all languages (move.html) */ root.style.visibility = "hidden"; location.replace(to(want)); return; }
@@ -31,11 +39,11 @@
   function start() {
     const head = document.querySelector("header.top > div") || document.querySelector("header"); if (!head) return; const box = document.createElement("div"); box.className = "lang";
     box.innerHTML = `<button id="lang" aria-expanded="false" aria-controls="langs" aria-label="${now.say}: ${now.name}" title="${now.say}: ${now.name}">${flag(now)}</button><div id="langs" role="group" aria-label="${now.say}" hidden>${LANGS.map(l => `<a href="${to(l).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" lang="${l.id}" hreflang="${l.id}" data-lang="${l.id}"${l === now ? ' aria-current="true"' : ""}>${flag(l)}<span>${l.name}</span></a>`).join("")}</div>`;
-    head.append(box); const b = box.firstChild, list = box.lastChild, open = on => { list.hidden = !on; b.setAttribute("aria-expanded", on); box.classList.toggle("open", on); };
+    head.append(box); const b = box.firstChild, list = box.lastChild, open = on => { if (on) for (const a of list.children) a.href = to(LANGS.find(l => l.id === a.dataset.lang)); /* the address may have changed since */ list.hidden = !on; b.setAttribute("aria-expanded", on); box.classList.toggle("open", on); };
     b.onclick = () => { if (!document.body.classList.contains("teach")) open(list.hidden); }; // the header is locked during a lesson
     list.onclick = e => {
       const a = e.target.closest("a"); if (!a) return; try { localStorage.setItem("learn.lang", a.dataset.lang); } catch {}
-      if (a.dataset.lang === now.id) { e.preventDefault(); open(false); b.focus(); } else a.href = to(LANGS.find(l => l.id === a.dataset.lang)); // the address may have changed since
+      if (a.dataset.lang === now.id) { e.preventDefault(); open(false); b.focus(); } else a.href = to(LANGS.find(l => l.id === a.dataset.lang));
     };
     addEventListener("pointerdown", e => { if (!list.hidden && !box.contains(e.target)) open(false); }, true);
     addEventListener("keydown", e => { if (e.key === "Escape" && !list.hidden) { e.stopImmediatePropagation(); open(false); b.focus(); } }, true);

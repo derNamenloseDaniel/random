@@ -30,7 +30,7 @@ window.Profile = (() => {
   const hot = c => c ? `<i class="hot" aria-hidden="true">${c > 9 ? "9+" : c}</i>` : ""; // the red number
   const rows = l => l.map(x => `<li><a href="${x.url}"><span class="th">${pic(x.m, x.e?.set)}</span><span>${x.text}${HIST.heart(x.m.store)}</span><span class="go">${x.go}</span></a></li>`).join("");
   function draw(only) { // only: the friends have changed, the profile that is open does that part itself
-    const n = notes(), c = n.list.length, f = Friends.count, s = score(); icon.innerHTML = `${AVATARS.svg(mine())}${hot(c + f)}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : f ? "Profile, a friend has asked" : "Profile");
+    const n = notes(), c = n.list.length, f = Friends.count, s = score(); icon.innerHTML = `${shown()}${hot(c + f)}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : f ? "Profile, a friend has asked" : "Profile");
     hang.innerHTML = `${s.total ? `<div class="mini">${ring(s)}<span><b>${num(s.now)}</b> / ${num(s.total)}</span>${lost(s)}</div>` : ""}<h2>${n.title}${hot(c)}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${Friends.hints()}${rows(n.list.slice(0, 4))}${rows(n.more)}</ul>${c > 4 ? `<button class="link" data-more>${c - 4} more</button>` : ""}`; if (dialog?.open && !only) fill();
   }
 
@@ -46,7 +46,7 @@ window.Profile = (() => {
     let at = 0; const live = s.levels.filter(l => l.total), gap = live.length > 1 ? 1.4 : 0, arc = (l, from, n, c) => n > gap ? `<circle class="arc${c} l${l}" cx="50" cy="50" r="45" pathLength="100" style="stroke-dasharray:${(n - gap).toFixed(2)} 100" transform="rotate(${(from * 3.6 - 90).toFixed(1)} 50 50)"/>` : "";
     return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/>${live.map(l => { const from = at, n = l.total / s.total * 100; at += n; return arc(l.l, from, n, " pale") + arc(l.l, from, n * l.now / l.total, ""); }).join("")}</svg>`;
   }
-  const face = () => `${AVATARS.svg(mine())}<i>${line(PEN)}</i>`, tint = () => /fill="(#\w+)"/.exec(AVATARS.svg(mine()))[1]; // the top of the profile has the color of the picture
+  const shown = () => Cosmetics.face(mine(), Cosmetics.mine()), face = () => `${shown()}<i>${line(PEN)}</i>`, tint = () => /fill="(#\w+)"/.exec(AVATARS.svg(mine()))[1]; // the top of the profile has the color of the picture
   function medal(l) {
     const [name, max] = HIST.LEVELS[l.l], say = `${l.done} of ${l.n} completed, ${l.open} started. ${HIST.pts(max)} each`;
     return `<button class="lev l${l.l}${l.done ? " got" : ""}" data-level="${l.l}" title="${say}" aria-label="${name}: ${say}"><span class="medal">${HIST.rank(l.l)}</span><span class="cnt"><b>${l.done}</b>/${l.n}</span><span class="name">${name}</span><span class="seg">${Array.from({length:l.n}, (_, i) => `<i class="${i < l.done ? "on" : i < l.done + l.open ? "part" : ""}"></i>`).join("")}</span></button>`;
@@ -73,7 +73,7 @@ window.Profile = (() => {
   function profile() {
     dialog?.remove(); dialog = document.createElement("dialog"); dialog.id = "profile"; dialog.setAttribute("aria-label", "Profile"); document.body.append(dialog); seen = {}; back.clear(); fill(); if (!User.id()) User.ensure().then(v => { if (v && dialog.open) fill(); }); dialog.classList.add("in"); dialog.showModal(); dialog.onclick = press; dialog.onclose = () => { dialog.remove(); icon.focus({preventScroll:true}); show(false); };
     dialog.addEventListener("keydown", e => { if (e.target.id !== "uname") return; if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); rename(e.key === "Enter"); } });
-    dialog.onchange = e => { if (e.target.id === "uname") return rename(true); try { localStorage.setItem("learn.avatar", JSON.stringify(e.target.value)); } catch {} Sync.touch(true); $("#profile .big").innerHTML = face(); $("#profile .hero").style.setProperty("--me", tint()); icon.querySelector("svg").outerHTML = AVATARS.svg(mine()); };
+    dialog.onchange = e => { if (e.target.id === "uname") return rename(true); try { localStorage.setItem("learn.avatar", JSON.stringify(e.target.value)); } catch {} Sync.touch(true); $("#profile .big").innerHTML = face(); $("#profile .hero").style.setProperty("--me", tint()); icon.querySelector("svg").outerHTML = shown(); };
   }
   function rename(yes) { const f = dialog.querySelector("#uname"); if (!f || !seen.name) return; seen.name = false; if (yes) User.rename(f.value); fill(); dialog.querySelector("[data-name]")?.focus({preventScroll:true}); }
   const called = v => seen.name ? `<input id="uname" type="text" maxlength="20" autocomplete="nickname" aria-label="Your name" placeholder="${User.id() ? `user#${User.id()}` : "Your name"}" value="${esc(v ?? User.name())}">` : `<button data-name="1" title="Change your name"><b>${esc(User.shown()) || "Your name"}</b>${line(PEN)}</button>${User.name() && User.id() ? `<small title="Your number. It always stays the same">user#${User.id()}</small>` : ""}`;
@@ -93,12 +93,12 @@ window.Profile = (() => {
       <div class="pts"><button class="now" data-tip="ptip" aria-expanded="false" aria-describedby="ptip"><b>${num(s.now)}</b><span>${s.total ? "Effective score" : "Points"}</span></button>${s.total ? `<div title="Every quiz you completed, at full value"><b>${num(s.total)}</b><span>Total score</span></div>` : ""}</div>${rules(s)}${st.some(x => x[3] === 1) ? partly() : ""}
       ${tried ? `<div class="nums">${st.map(([v, w, name, is]) => { const say = is === 3 ? w : `${num(v)} ${w}`, body = `<b>${is === 3 ? v : num(v)}</b><span>${name}</span>`; return is === 1 ? `<button class="why" data-tip="stip" aria-expanded="false" aria-label="${say}. Why no points?">${body}<i aria-hidden="true">!</i></button>` : `<div title="${say}">${body}</div>`; }).join("")}</div>` : ""}</div>
       <div class="faces" role="radiogroup" aria-label="Your picture"${seen.faces ? "" : " hidden"}>${AVATARS.list.map(a => `<label title="${a.name}"><input type="radio" name="face" value="${a.id}" aria-label="${a.name}"${a.id === mine() ? " checked" : ""}><span>${AVATARS.svg(a.id)}</span></label>`).join("")}</div>
-      <div class="levs">${s.levels.map(medal).join("")}</div>${c ? todos : ""}${Friends.html()}${tried ? Journey.html(seen.way) : ""}
+      <div class="levs">${s.levels.map(medal).join("")}</div>${c ? todos : ""}${Friends.html()}${Collection.html()}${tried ? Journey.html(seen.way) : ""}
       ${c ? "" : todos}
       ${love.length ? `<section class="loves"><h2>Liked</h2>${folded(love, "loved", phone ? 4 : 6, loved)}</section>` : ""}
       ${best.length || last.length || days.some(d => d[1]) ? `<section class="shelf"><div class="tabs">${best.length ? `<button data-tab="best" aria-pressed="${tab === "best"}">${line(STAR)}Perfect scores <em>${best.length}</em></button>` : ""}<button data-tab="log" aria-pressed="${tab === "log"}">${line(PULSE)}Activity</button></div>
         ${tab === "best" ? folded(best, "best", phone ? 4 : 6, trophy) : `<div class="log"><div class="week" role="img" aria-label="Answers in the last 7 days: ${days.map(d => d[1]).join(", ")}">${days.map(([d, v]) => `<div title="${d.toLocaleDateString("en", {weekday:"long"})}: ${v}"><i class="${v ? "" : "no"}" style="height:${v ? Math.max(10, v / max * 100) : 5}%"></i><small>${d.toLocaleDateString("en", {weekday:"narrow"})}</small></div>`).join("")}</div>${last.length ? `<table>${last.map(round).join("")}</table>` : ""}</div>`}</section>` : ""}
-      <footer>${tried ? HIST.button("hprofile", "Share my profile") : ""}<div class="synced">${Connect.line()}</div>${window.Sound?.html() || ""}${tried ? `<button class="ic" id="reset" aria-label="Delete my progress" title="Delete my progress">${line(BIN)}</button>` : ""}</footer>`;
+      <footer>${tried ? HIST.button("hprofile", "Share my profile") : ""}<div class="synced">${Connect.line()}</div>${tried ? `<button class="ic" id="reset" aria-label="Delete my progress" title="Delete my progress">${line(BIN)}</button>` : ""}</footer>`;
     dialog.classList.remove("in"); const t = dialog.querySelector(".synced small"); if (t && !Sync.problem) { t.closest("button").title = t.textContent; t.remove(); } // only a problem is said aloud
     dialog.scrollTop = top; ways()[at]?.focus({preventScroll:true});
   }
@@ -115,6 +115,6 @@ window.Profile = (() => {
     try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best", "right", "steps", "lesson", "taught", "step", "all3", "halves", "bite"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); localStorage.removeItem("learn.path"); localStorage.removeItem("learn.shown"); } catch {} HIST.clear(); Sync.touch(true); render();
   }
   /* the picture as an image, to draw it on the card that is shared */
-  const image = () => mine() === "none" ? Promise.resolve(null) : new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = "data:image/svg+xml," + encodeURIComponent(AVATARS.svg(mine(), 160)); });
+  const image = () => mine() === "none" && !Cosmetics.mine()?.f ? Promise.resolve(null) : new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = "data:image/svg+xml," + encodeURIComponent(Cosmetics.framed(AVATARS.svg(mine(), 160), Cosmetics.mine()?.f, 160)); });
   return {draw, notes, open:profile, image, pic};
 })();

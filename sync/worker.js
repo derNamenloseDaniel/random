@@ -7,14 +7,26 @@ import { DurableObject } from "cloudflare:workers";
 const MIN = 60e3, WINDOW = 30 * MIN, YEAR = 365 * 864e5, MAX = 600000; // MAX: characters of one progress
 const HEAD = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,DELETE", "Access-Control-Allow-Headers": "Authorization,Content-Type", "Access-Control-Max-Age": "86400", "Cache-Control": "no-store" };
 const say = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...HEAD, "Content-Type": "application/json" } });
+const ONE = /\p{Regional_Indicator}{2}|[^](?:[\p{M}\u{1f3fb}-\u{1f3ff}\u{e0020}-\u{e007f}]|\u200d[^])*/gu, spoken = v => text(v, 640) && v.match(ONE).length <= 160; // a message in the chat: an emoji counts as one character, also a family or a flag (the same in geoguessr/learn/emoji.js)
 const text = (v, max, min = 1) => typeof v === "string" && v.length >= min && v.length <= max;
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 const same = (a, b) => typeof a === "string" && typeof b === "string" && a.length === b.length && crypto.subtle.timingSafeEqual(new TextEncoder().encode(a), new TextEncoder().encode(b));
 
-/* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3"), w [week, points in it], b the best round of every whole quiz {"store|quiz": [right, of]}. b is only given out for one map at a time, see "bests" */
+/* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3"), w [week, points in it], k the look that was chosen, b the best round of every whole quiz {"store|quiz": [right, of]}. b is only given out for one map at a time, see "bests" */
 const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, OPEN = 30 * 6e4, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const pairOk = (v, max) => Array.isArray(v) && v.length === 2 && v.every(n => num(n, max)), bestOk = b => typeof b === "object" && !Array.isArray(b) && Object.keys(b).length <= 500 && Object.entries(b).every(([k, v]) => /^[a-z]+\|[\w:.-]{1,60}$/.test(k) && pairOk(v, 5000));
-const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c) && pairOk(c.w || [0, 0], 1e5) && bestOk(c.b || {}), cardOf = ({ n, f, p, s, l, c, w = [0, 0], b = {} }) => ({ n, f, p, s, l, c, w, b }), short = ({ b, ...c }) => c;
+const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c) && pairOk(c.w || [0, 0], 1e5) && bestOk(c.b || {}), cardOf = ({ n, f, p, s, l, c, w = [0, 0], b = {}, k }, honor) => ({ n, f, p, s, l, c, w, b, ...(lookOf(k, false, honor) ? { k: lookOf(k, false, honor) } : {}) }), short = ({ b, ...c }) => c;
+/* The look of a player (geoguessr/learn/cosmetics.js): f frame, t title, n name color, b up to three badges as "id.grade", a title or badge "l-JP" is for a country. In a duel also p, the picture. Only what is on this list gets through, everything else is left out and the rest still holds */
+const LOOK = { f: "ring1 ring2 ring3 pencil contour stars crown compass globe city bollard road dial amber laurel flame bolt swords links".split(" "),
+  t: "professor explorer atlas stars pro daredevil written africa asia europe northam southam oceania world cities bollards poles plates lines roads phone writing pairs memory proofs days run rush duel wins friend tough close trip slow".split(" "),
+  n: "sea leaf fire royal gold".split(" "),
+  b: "perfect school areas stars quizzes pro hard written lands world cities bollards poles plates lines roads phone writing pairs memory proofs evergreen days run rush duel wins team friend tough close trip slow africa asia europe northam southam oceania".split(" ") }, LAND = /^l-[A-Z]{2}$/;
+/* Titles that only one person has. Who: the secret HONORS, "<number>=founder,<number>=chief" (npx wrangler secret put HONORS). It is not in here, because this repository is public */
+const HONOR = "founder chief".split(" "), honorOf = (env, no) => { const t = no && String(env.HONORS || "").split(",").map(s => s.trim().split("=")).find(([n]) => n === no)?.[1]; return HONOR.includes(t) ? t : ""; };
+function lookOf(k, pic, honor) {
+  if (!k || typeof k !== "object") return; const o = {}; if (pic && typeof k.p === "string" && /^[a-z-]{1,20}$/.test(k.p)) o.p = k.p; for (const x of ["f", "t", "n"]) if (typeof k[x] === "string" && (LOOK[x].includes(k[x]) || x === "t" && (LAND.test(k.t) || honor && k.t === honor))) o[x] = k[x];
+  const b = (Array.isArray(k.b) ? k.b.slice(0, 9) : []).filter((v, i, a) => { const [id, g, more] = typeof v === "string" ? v.split(".") : []; return more === undefined && /^[123]$/.test(g) && (LOOK.b.includes(id) || LAND.test(id)) && a.indexOf(v) === i; }).slice(0, 3); if (b.length) o.b = b; return Object.keys(o).length ? o : undefined;
+}
 const faceOf = c => ({ n: c?.n || "", f: c?.f || "none" }); // for somebody who is no friend yet
 
 export class Store extends DurableObject {
@@ -69,12 +81,13 @@ export class Store extends DurableObject {
   friends() { return Object.entries(this.pals()).filter(([, p]) => p[0] === "ok").map(([no]) => no); }
   each(list, f) { this.ctx.waitUntil(Promise.allSettled(list.map(no => f(this.other(no), no)))); }
   tell(o) { const s = JSON.stringify(o); for (const ws of this.ctx.getWebSockets()) try { ws.send(s); } catch {} }
-  all() { const on = this.kv.get("on") || {}; return { t: "all", pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: short(this.kv.get("c:" + no) || {}), ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent() }; }
+  honor(auth) { const u = this.kv.get("user"); return u && same(u.auth, auth) ? honorOf(this.env, u.no) : ""; } // for a duel: is it really this player
+  all() { const on = this.kv.get("on") || {}, honor = honorOf(this.env, this.kv.get("user")?.no); return { t: "all", ...(honor ? { honor } : {}), pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: short(this.kv.get("c:" + no) || {}), ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent() }; }
   done(o) { const a = this.all(); this.tell(a); return { ...a, ...o }; } // what I asked for has changed something: all my pages show it
 
   async mine(no, auth, b) { // what the owner of the number wants. b.t: what. Everything that shows me to somebody brings my card along
     const u = this.kv.get("user"); if (!u || !same(u.auth, auth)) return { error: "denied" }; if (!u.no) this.kv.put("user", { ...u, no });
-    if (b.card !== undefined) { if (!cardOk(b.card)) return { error: "bad" }; const c = cardOf(b.card), changed = JSON.stringify(c) !== JSON.stringify(this.kv.get("card")); if (changed) { this.kv.put("card", c); this.each(this.friends(), o => o.carded(no, c)); } }
+    if (b.card !== undefined) { if (!cardOk(b.card)) return { error: "bad" }; const c = cardOf(b.card, honorOf(this.env, no)), changed = JSON.stringify(c) !== JSON.stringify(this.kv.get("card")); if (changed) { this.kv.put("card", c); this.each(this.friends(), o => o.carded(no, c)); } }
     const { t } = b, to = b.no, card = this.kv.get("card"), p = this.pals()[to]?.[0], open = this.friends().length < FRIENDS;
     if (t === "get" || t === "card") return this.all();
     if (t === "bests") return { b: Object.fromEntries(this.friends().map(n => [n, Object.fromEntries(Object.entries(this.kv.get("c:" + n)?.b || {}).filter(([k]) => k.split("|")[0] === b.s))]).filter(([, v]) => Object.keys(v).length)) }; // how good my friends are on one map
@@ -187,10 +200,10 @@ export class Match extends DurableObject {
     const i = m.who.findIndex(p => p.id === id); return i >= 0 ? i : m.who.length < 2 ? m.who.length : m.phase === "play" ? -1 : m.who.findIndex(p => !p.on && Date.now() - (p.left || 0) > 20000); // not at once: another quiz means another page
   }
   tell(m, gone) { // each one gets the whole state from the own side. The ids stay here
-    const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { at: at(live(p)), tip: p.tip, name: p.name, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, at: a.at }; });
+    const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { at: at(live(p)), tip: p.tip, name: p.name, k: p.k, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, k: a.k, at: a.at }; });
     for (const ws of this.ctx.getWebSockets()) {
       const [id, watch] = this.ctx.getTags(ws), i = watch ? -1 : m.who.findIndex(p => p.id === id); if (ws === gone || i < 0 && !watch) continue;
-      try { ws.send(JSON.stringify({ t: "state", quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) })); } catch {}
+      try { ws.send(JSON.stringify({ t: "state", look: 1, chat: 640, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) })); } catch {}
     }
   }
   async fetch(req) {
@@ -202,17 +215,22 @@ export class Match extends DurableObject {
     const old = m.who[i], same = old?.id === id; m.who[i] = same ? { ...old, on: true, name, ...(u ? { u } : {}) } : fresh(id, name, u); if (!same && m.who[1 - i]) m.who[1 - i].wins = 0; if (!m.host || !same && old?.id === m.host) m.host = (m.who[1 - i] || m.who[i]).id; if (!same && m.phase === "over") m.phase = "lobby";
     this.m = m; await this.stay(); this.tell(m); if (m.who[i].ms) this.ask(m, id); return new Response(null, { status: 101, webSocket: client });
   }
+  user(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
+  looks(ws, v, honor) { const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m) return; const k = lookOf(v.k, true, honor), a = ws.deserializeAttachment() || {}, was = i < 0 ? a.k : m.who[i].k; if (JSON.stringify(k) === JSON.stringify(was)) return; if (i < 0) ws.serializeAttachment({ ...a, k }); else { m.who[i].k = k; this.m = m; } return this.tell(m); }
   async webSocketMessage(ws, msg) {
     let v; try { if (typeof msg !== "string" || msg.length > 60000) return; v = JSON.parse(msg); } catch { return; }
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m || !v) return;
-    if (v.t === "emo") { const a = ws.deserializeAttachment() || {}, t = Date.now(); if (!whole(v.v, 5) || t - a.e < 500) return; ws.serializeAttachment({ ...a, e: t }); const s = JSON.stringify({ t: "emo", v: v.v, s: i, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return; }
+    if (v.t === "emo") { const a = ws.deserializeAttachment() || {}, t = Date.now(); if (!whole(v.v, 9) /* six for everybody, the others are earned */ || t - a.e < 500) return; ws.serializeAttachment({ ...a, e: t }); const s = JSON.stringify({ t: "emo", v: v.v, s: i, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return; }
     if (v.t === "chat") { // only passed on, never stored
-      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = typeof v.v === "string" ? v.v.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").trim() : ""; if (!text(v1, 160) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
-      const s = JSON.stringify({ t: "chat", v: v1, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
+      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = typeof v.v === "string" ? v.v.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").trim() : ""; if (!spoken(v1) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
+      const s = JSON.stringify({ t: "chat", v: v1, s: i, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
     }
     if (v.t === "at") { // where somebody is right now. p: the page. Kept with the connection only
       if (!AT.includes(v.v) || v.p !== undefined && !/^learnable-[a-z-]{1,60}\.html$/.test(v.p)) return; ws.serializeAttachment({ ...(ws.deserializeAttachment() || {}), at: v.p ? [v.v, v.p] : [v.v] }); return this.tell(m);
     }
+    if (v.t === "look") { // how I look: only if I have chosen something, else without k
+      const [no, pass] = Array.isArray(v.u) ? v.u : [], asks = HONOR.includes(v.k?.t) && NO.test(no) && text(pass, 200), honor = asks ? await this.user(no).honor(await hash(pass)) : ""; if (asks) { const { u, ...o } = v; return this.looks(ws, o, honor); }
+      return this.looks(ws, v, ""); }
     if (i < 0) return; const p = m.who[i], you = m.who[1 - i], now = m.phase === "play" && v.r === m.round && !p.ms && !p.out;
     if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
     if (["team", "lock", "kick", "swap", "pick", "asks", "let", "back", "hide"].includes(v.t)) { if (p.id !== m.host) return; } // only who opened the lobby

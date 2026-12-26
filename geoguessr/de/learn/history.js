@@ -7,7 +7,7 @@
    learn.likes   {store: {"<mode>.<type>": [first result seen, liked 0 or 1, changed]}}, only what was played since there are likes */
 "use strict";
 (() => {
-  const $e = s => document.querySelector(s), KEEP = 40, SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
+  const $e = s => document.querySelector(s), KEEP = 40, HOME = SITE.at;
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} window.Sync?.touch(); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
   /* a perfect round after a break makes the next break longer. Days are calendar days: evening and next morning are one day apart */
@@ -73,20 +73,21 @@
   /* ---- milestones: what was reached, and when. Only what somebody really knows or did counts, nothing can be lost again. A quiz that was perfect with everything is one of its own ---- */
   const MARKS = {areas:[[10, 25, 50, 100, 250, 500, 1000, 2500, 5000], n => `${num(n)} Gebiete gelernt`], perfect:[[1, 10, 25, 50, 100, 250, 500, 1000], n => n === 1 ? "Erste perfekte Runde" : `${num(n)} perfekte Runden`], stars:[[10, 25, 50, 100, 250, 500, 1000, 2000], n => `${num(n)} Sterne`], points:[[10, 25, 50, 100, 200, 400], n => `${num(n)} Punkte`], memory:[[7, 30, 90, 180, 365], n => `Nach ${n} Tagen noch perfekt`], answers:[[100, 1000, 5000, 10000, 25000, 50000, 100000], n => `${num(n)} Antworten`]};
   const starsIn = store => ["lesson", "steps"].reduce((s, k) => { const o = load(store + "." + k, {}), a = {...Object.fromEntries(Object.keys(o.did || {}).map(q => [q, 3])), ...o.stars}; return s + Object.values(a).reduce((x, y) => x + (+y || 0), 0); }, 0);
-  function tally() { // how much there is of everything
+  function tally(m = load("learn.marks", {})) { // how much there is of everything. m: the milestones so far, some kinds of cosmetics.js count them
     const maps = window.LEARN_CATALOG?.maps || [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), sum = (l, f) => l.reduce((s, x) => s + f(x), 0);
-    return {areas:sum(maps, m => Object.values(overallOf(m.store)).filter(v => v >= 3).length), perfect:sum(own, e => counts(e) && e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => lesson(m).total + sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0)};
+    return {areas:sum(maps, m => Object.values(overallOf(m.store)).filter(v => v >= 3).length), perfect:sum(own, e => counts(e) && e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => lesson(m).total + sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0), ...window.Cosmetics?.counts(m, own)};
   }
-  function marks() { // writes down what is new and gives it back, the best first
-    if (!window.LEARN_CATALOG) return []; const old = load("learn.marks", null), m = {...old}, t = tally(), now = Date.now(), fresh = [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), once = own.every(e => !e.p || e.np === 1) && own.filter(e => e.p).map(e => e.p).sort((a, b) => a - b); let n = 0; const days = Object.entries(load("learn.log", {})).sort().map(([d, v]) => [n += v || 0, d]);
+  function marks(quiet) { // writes down what is new and gives it back, the best first. quiet: it was reached before anybody counted it
+    if (!window.LEARN_CATALOG) return []; const old = load("learn.marks", null), m = {...old}, now = Date.now(), fresh = [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), once = own.every(e => !e.p || e.np === 1) && own.filter(e => e.p).map(e => e.p).sort((a, b) => a - b); let n = 0; const days = Object.entries(load("learn.log", {})).sort().map(([d, v]) => [n += v || 0, d]);
     const before = {perfect:n => once && once[n - 1] || 0, answers:n => { const d = days.find(d => d[0] >= n); return d ? new Date(d[1] + "T12:00").getTime() : 0; }}; // dates that can still be told
-    for (const map of window.LEARN_CATALOG.maps) for (const o of map.modes) { const id = `quiz:${map.store}:${o.id}`, w = !(id in m) && worth(map.store, o.id, sets); if (w && w.p) { m[id] = old ? now : own.some(e => e.p === w.p && e.np === 1) ? w.p : 0; fresh.push(id); } }
-    for (const k in MARKS) for (const n of [...MARKS[k][0]].reverse()) if (n <= t[k] && !(k + ":" + n in m)) { m[k + ":" + n] = old ? now : before[k]?.(n) || 0; fresh.push(k + ":" + n); }
-    if (!old || fresh.length) try { localStorage.setItem("learn.marks", JSON.stringify(m)); if (fresh.length) window.Sync?.touch(); } catch {} return old ? fresh : [];
+    for (const map of window.LEARN_CATALOG.maps) for (const o of map.modes) { const id = `quiz:${map.store}:${o.id}`, w = !(id in m) && worth(map.store, o.id, sets); if (w && w.p) { m[id] = old && !quiet ? now : own.some(e => e.p === w.p && e.np === 1) ? w.p : 0; fresh.push(id); } }
+    window.Cosmetics?.notice(m, own, old && !quiet ? now : 0); const t = tally(m); for (const k in m) if (k.startsWith("land:") && !(k in {...old})) fresh.push(k);
+    for (const k in MARKS) for (const n of [...MARKS[k][0]].reverse()) if (n <= t[k] && !(k + ":" + n in m)) { m[k + ":" + n] = old && !quiet ? now : before[k]?.(n) || 0; fresh.push(k + ":" + n); }
+    if (!old || Object.keys(m).length > Object.keys(old).length) try { localStorage.setItem("learn.marks", JSON.stringify(m)); if (fresh.length) window.Sync?.touch(); } catch {} return old ? fresh : [];
   }
-  const markText = id => { const [k, a, b] = id.split(":"); if (k !== "quiz") return MARKS[k]?.[1](+a); const m = mapBy(a), o = m?.modes.find(o => String(o.id) === b); return o && `${nameOf(m)}${m.modes.length > 1 ? `, ${o.label}` : ""}`; };
+  const markText = id => { const [k, a, b] = id.split(":"); if (k !== "quiz") return MARKS[k]?.[1](+a || a); const m = mapBy(a), o = m?.modes.find(o => String(o.id) === b); return o && `${nameOf(m)}${m.modes.length > 1 ? `, ${o.label}` : ""}`; };
   const MEDAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 3l3 6M16.500 3l-3 6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><circle cx="12" cy="15" r="6.500" fill="currentColor"/><path d="M12 11.400l1.100 2.300 2.500.3-1.800 1.700.4 2.500-2.200-1.200-2.200 1.200.4-2.500-1.800-1.700 2.500-.3z" fill="#fff"/></svg>';
-  const markLine = () => { const id = marks()[0]; return id ? `<p class="mark-new">${MEDAL}<span><small>Meilenstein</small><b>${esc(id.startsWith("quiz") ? `${markText(id)}: komplett` : markText(id))}</b></span></p>` : ""; }; // for the end of a round
+  const markLine = () => { const fresh = marks(), id = fresh[0], badges = window.Cosmetics?.line(fresh); return badges ? badges : id ? `<p class="mark-new">${MEDAL}<span><small>Meilenstein</small><b>${esc(id.startsWith("quiz") ? `${markText(id)}: komplett` : markText(id))}</b></span></p>` : ""; }; // for the end of a round
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", () => load("learn.marks", null) || marks()) : load("learn.marks", null) || marks();
 
   const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
@@ -102,7 +103,8 @@
   const heat = i => `hsl(${Math.round(145 - i * 15.5)} 68% 45%)`, meter = (n, word) => `<span class="diff" title="Schwierigkeit ${n} von 10">${word ? "<i>Schwierigkeit</i>" : ""}<b>${n}</b><svg viewBox="0 0 58 16" width="58" height="16" aria-hidden="true">${Array.from({length:10}, (_, i) => `<rect x="${i * 6}" y="${11 - i}" width="4" height="${5 + i}" rx="1"${i < n ? ` fill="${heat(i)}"` : ""}/>`).join("")}</svg></span>`;
   const meterText = n => "🟩🟩🟩🟨🟨🟨🟧🟧🟥🟥".match(/./gu).map((c, i) => i < n ? c : "⬛").join(""); // the same in a message
 
-  const shownBy = ks => { const v = new URLSearchParams(location.search).get("show"); return v === null ? {} : Object.fromEntries(ks.map(k => [k, v.split(",").includes(k)])); }; // the helps of a shared quiz
+  /* the helps of a shared quiz: ?show=keep,cities. What changes the questions has a short form of its own: ?sv=0. usual: how those are when the address says nothing, only for the page of a view */
+  const shownBy = (ks, usual = {}) => { const q = asked(), v = q.get("show"), o = v === null ? EXACT ? {...usual} : {} : Object.fromEntries(ks.map(k => [k, v.split(",").includes(k)])); for (const k in usual) if (q.has(k)) o[k] = q.get(k) !== "0"; return o; };
 
   /* ---- the picture: 1200 x 630, always the same look, made in the browser ---- */
   const W = 1200, H = 630, FONT = '"Segoe UI",system-ui,-apple-system,Roboto,sans-serif', C = {bg:"#141b25", card:"#1e2835", ink:"#f4f6f9", soft:"#a9b4c2", plain:"#3a4656", line:"#0d1219", good:"#46cf82", gold:"#ffd24a", bad:"#ff7377"};
@@ -125,7 +127,7 @@
       }};
   }
   const sheet = () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const p = pen(cv); p.box(0, 0, W, H, 0, C.bg); return [cv, p]; };
-  const foot = p => p.text("dernamenlosedaniel.github.io/random/geoguessr", W - 48, H - 34, 19, C.soft, {align:"right"});
+  const foot = p => p.text(SITE.at.replace(/^https?:\/\/|\/$/g, ""), W - 48, H - 34, 19, C.soft, {align:"right"});
   const tiles = (p, l, x, y, w) => l.forEach(([v, t], i) => { const q = (w - (l.length - 1) * 14) / l.length, X = x + i * (q + 14); p.box(X, y, q, 104, 16, C.card); p.text(v, X + 20, y + 54, 40, C.ink, {w:700, max:q - 40}); p.text(t, X + 20, y + 84, 19, C.soft, {max:q - 40}); });
   const HUES = {ok:C.good, hint:C.gold, no:C.bad, late:"#ff9238"};
   function wheel(p, x, y, r, log) { // every question is a ray, as on the screen with the result (round.js)
@@ -159,21 +161,40 @@
   /* the views of a page have a title each (`views` in window.LEARN). All of them stand in the headline on top of each other, so it always has the same size and nothing moves when the view changes */
   const headline = views => Object.entries(views).map(([k, v]) => `<span data-head="${esc(k)}" style="grid-area:1/1;visibility:hidden">${esc(v.title)}</span>`).join("");
   function headed(m) { for (const e of document.querySelectorAll("[data-head]")) { const on = e.dataset.head === String(m); e.style.visibility = on ? "" : "hidden"; if (on) document.title = e.textContent; } }
-  /* address(link): where a link to a quiz is shared. The first view and the overview are previewed by their page, every other view by its own small page in go/ (tools/previews.js), all in the language of the sender */
+  /* ---- the address. Who makes a preview runs no script and gets the same file for every ?mode=, so every view has a page of its own beside the real one: world.html, world-side.html, de/world-side.html (tools/previews.js).
+     It is a whole copy with other tags, <html data-page="learnable-world.html" data-view="side">. learnable-world.html opens with what the player used last, the page of a view is exact: what its address does not say is the default.
+     asked()        what the address asks for, with the defaults of such a page
+     address(link)  the short address for the full link of a quiz or a view, for everything that is shared and for the address bar
+     follow(state)  a quiz page says once how to get the full link of what is open ("" = the address stays), and calls follow() after every choice. No new entry for the back button ---- */
+  const EXACT = !!document.documentElement.dataset.view, asked = () => { const q = new URLSearchParams(location.search); if (EXACT) for (const [k, v] of [["mode", document.documentElement.dataset.view], ["set", document.documentElement.dataset.set || "all"], ["view", "code"]]) if (!q.has(k)) q.set(k, v); return q; };
+  const short = q => { const s = String(q).replace(/=(?=&|$)/g, "").replace(/%2C/g, ","); return s && "?" + s; };
   function address(link) {
-    const [, page, mode] = /^([\w-]+\.html)(?:\?mode=([\w-]+))?/.exec(link) || [], m = window.LEARN_CATALOG?.maps.find(m => m.page === page), i = m ? m.modes.findIndex(o => String(o.id) === mode) : -1, lang = document.documentElement.lang, at = lang === "en" ? "" : lang + "/";
-    return i > 0 ? `go/${at}${page.replace(/^learnable-|\.html$/g, "")}-${mode}.html${link.slice(page.length)}` : at + link;
+    const [page, rest] = link.split("?"), q = new URLSearchParams(rest), mode = q.get("mode"), m = window.LEARN_CATALOG?.maps.find(m => m.page === page), i = m ? m.modes.findIndex(o => String(o.id) === mode) : -1, lang = document.documentElement.lang, at = lang === "en" ? "" : lang + "/"; if (i < 0) return at + link;
+    q.delete("mode"); for (const [k, v] of [["set", ["all"]], ["type", ["find", "two"]], ["view", ["code"]]]) if (v.includes(q.get(k))) q.delete(k); // two: such a view has no other kind of quiz
+    const own = m.modes[i].parts, parts = own === "lands" ? m.lands.split(" ") : LEARN_CATALOG[own] || [], land = page === LEARN_PAGE && window.LEARN_DATA?.land; let part = ""; // parts that have a page of their own, too
+    if (land && q.get("set") !== land) { if (parts.includes(land)) part = land; else q.set("land", land); } else if (parts.includes(q.get("set"))) { part = q.get("set"); q.delete("set"); } // one map for many countries: with "the 20 you know least" the country has to be said, too
+    return at + page.replace(/^learnable-|\.html$/g, "") + (i ? "-" + mode : "") + (part && "-" + part.toLowerCase()) + ".html" + short(q);
   }
-  /* the button that copies the link of the open view, last of the buttons on the map. The address bar shows what is open, but a messenger would preview the first view */
+  let state = null, open = "", late = false; // open: the full link of what the address bar shows
+  function follow(f) { if (f) state = f; if (late || !state) return; late = true; queueMicrotask(write); }
+  function named(link) { // the browser tab says the part, like the preview does. The headline stays as it is, so nothing moves
+    const q = new URLSearchParams(link.split("?")[1]), v = window.LEARN?.views?.[q.get("mode")], n = v?.part && LEARN.layers?.find(l => l.id === q.get("mode"))?.groups[q.get("set")]?.n; if (v) document.title = n ? v.part.title.replace("{part}", n) : v.title;
+  }
+  function write() {
+    late = false; const link = state(); if (!link || link === open) return; open = link; named(link); const to = address(link).split("/").pop(), at = u => history.replaceState(history.state, "", u + location.hash);
+    try { if (to + location.hash !== location.pathname.split("/").pop() + location.search + location.hash) at(to); } catch { // file://: only the page itself can be in the address. It keeps what cannot be remembered
+      const q = new URLSearchParams(to.split("?")[1]), k = new URLSearchParams(); for (const n of ["find", "land", "set"]) if (q.has(n) && (n !== "set" || window.LEARN_DATA?.land)) k.set(n, q.get(n)); try { at(location.pathname + short(k)); } catch {} }
+  }
+  /* the button that copies the link of the open view, last of the buttons on the map. The same address as in the address bar, for phones and installed pages where that is hard to reach */
   const LINK = '<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/>', drawn = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const linkButton = `<button id="clink" aria-label="Link kopieren" title="Link kopieren">${drawn(LINK)}</button>`;
-  const here = () => { const m = [...document.querySelectorAll("[data-head]")].find(e => e.style.visibility !== "hidden")?.dataset.head, find = new URLSearchParams(location.search).get("find"); return SITE + address(`${location.pathname.split("/").pop()}?mode=${m}${document.body.classList.contains("road") ? "&view=road" : ""}${window.LEARN_DATA?.land ? "&set=" + LEARN_DATA.land : ""}${find ? "&find=" + encodeURIComponent(find) : ""}`); };
+  const here = () => HOME + address(state?.() || open);
   let told = 0; document.addEventListener("click", e => {
     const b = e.target.closest?.("#clink"); if (!b) return; const say = (t, d) => { b.innerHTML = drawn(d); b.setAttribute("aria-label", t); b.title = t; window.LEARN_TIP?.show(b.getBoundingClientRect(), t); clearTimeout(told); told = setTimeout(() => { b.innerHTML = drawn(LINK); b.setAttribute("aria-label", "Link kopieren"); b.title = "Link kopieren"; window.LEARN_TIP?.hide(); }, 1600); };
     (navigator.clipboard ? navigator.clipboard.writeText(here()) : Promise.reject()).then(() => say("Kopiert", '<path d="m5 12.500 4.500 4.500L19 7.500"/>'), () => say("Hier nicht möglich", LINK));
   });
   function share(cv, text, url) {
-    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Teilen"); const words = `${text} ${SITE}${address(url || "")}`;
+    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Teilen"); const words = `${text} ${HOME}${address(url || "")}`;
     d.innerHTML = `<img alt="${esc(text)}"><p class="small soft">Das Bild entsteht in deinem Browser. Nichts wird hochgeladen.</p><div class="row"><button class="btn main" data-s="share" hidden>Teilen</button><button class="btn main" data-s="save">Bild speichern</button><button class="btn" data-s="copy" hidden>Bild kopieren</button><button class="btn" data-s="text">Text und Link kopieren</button><button class="btn" data-s="close">Schließen</button></div>`;
     document.body.append(d); const q = s => d.querySelector(`[data-s=${s}]`), say = (e, t) => { const w = e.textContent; e.textContent = t; setTimeout(() => e.textContent = w, 1600); };
     const back = document.activeElement; d.onclose = () => { d.remove(); back?.focus?.({preventScroll:true}); }; d.onclick = e => { if (clickedBeside(d, e)) d.close(); }; d.onkeydown = e => e.stopPropagation(); q("close").onclick = () => d.close();
@@ -202,5 +223,6 @@
   let beside = false, woke = -1e9; const off = (d, e) => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom); };
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
-  window.HIST = {earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, address, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  const BRAND = `<a class="brand" href="learnable-overview.html" title="Alle Karten"><i aria-hidden="true">←</i>${LEARN_LOGO}</a>`; // logo and name at the top left of every page, leads to the start page
+  window.HIST = {BRAND, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

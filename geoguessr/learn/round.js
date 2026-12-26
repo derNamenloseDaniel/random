@@ -3,9 +3,9 @@
    Result      the screen after a round. Every question is a ray of the wheel: its color says how it went, its length how long it took */
 "use strict";
 window.Round = (() => {
-  const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), url = new URLSearchParams(location.search), PAGE = location.pathname.split("/").pop(), KEY = "learn.rush", lang = document.documentElement.lang || "en";
+  const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), url = new URLSearchParams(location.search), PAGE = window.LEARN_PAGE, KEY = "learn.rush", lang = document.documentElement.lang || "en";
   const all = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, clean = v => { v = Math.round(+String(v).replace(",", ".") * 2) / 2; return v > 0 ? Math.max(1, Math.min(120, v)) : 0; };
-  let cur = url.has("quiz") || url.has("start") ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
+  let cur = url.has("quiz") || url.has("start") || document.documentElement.dataset.view ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
   const say = s => `${s.toLocaleString(lang, {maximumFractionDigits:1})} s`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
   /* ---- the countdown: 3, 2, 1 over the whole page. Each number turns in twice on a spring, the next one pushes it out. o: {ms: all of it, sub: a line below, skip: a click or a key ends it, done}.
@@ -57,10 +57,10 @@ window.Round = (() => {
     const R = rays(log), step = Math.min(28, 900 / Math.max(1, n));
     return `<div class="rtop"><h2>Result</h2>${o.like || ""}<button class="btn" id="close" title="Close (Esc)">Close</button></div><div class="which">${o.tags}</div>
       <div class="rsum${o.miss ? "" : " best"}"><div class="wheel"><svg viewBox="-102 -102 204 204" role="img" aria-label="${right} of ${n} at the first try">${log.map((l, i) => `<path class="${l[2]}" d="${ray(R[i])}" data-i="${i}" ${o.ref(l[0])} style="--d:${Math.round(i * step)}ms"/>`).join("")}</svg><div class="hub"><b>${right}</b><small>of ${n}</small></div></div>
-      <div class="rsay"><strong>${o.miss ? "Round finished" : `<i class="pstar">★</i> Perfect round`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>${Duel.verdict(o)}${HIST.markLine()}
+      <div class="rsay"><strong>${o.miss ? "Round finished" : `<i class="pstar">★</i> Perfect round`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>${Duel.verdict(o)}${Cosmetics.duel(o)}${HIST.markLine()}
       <div class="stats"><div><b>${time(o.ms)}</b>time</div><div title="Average time per question"><b>${secs(f.avg)}</b>average</div><div title="Half of the questions were faster than this. A break does not change it"><b>${secs(f.med)}</b>median</div></div>
       ${w && n > 1 ? `<p class="slow small">Longest: <button class="link" ${o.ref(w[0])}>${esc(o.name(w[0]))}</button> ${secs(w[1])}${late ? `<span class="late">${late} too slow</span>` : ""}</p>` : ""}
-      ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.words && !Q.rival && window.Friends ? Friends.here() : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
+      ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.words && !Q.rival && window.Friends ? Friends.here() : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>${Q.rival ? "" : Cosmetics.hint()}`;
   }
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
     o.Q.rival?.done?.(o); if (Duel.beat(o) && o.miss) confetti(1); const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
@@ -74,7 +74,7 @@ window.Round = (() => {
   }
   return {
     count, lead, start, choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
-    get rush() { return cur; }, set rush(v) { cur = clean(v); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
+    get rush() { return cur; }, set rush(v) { cur = clean(v); HIST.follow(); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
     bar:Q => Q.rush ? '<div id="rush" aria-hidden="true"></div>' : "", key:s => s ? ".r" + s : "", tag:s => s ? `${say(s)} per question` : ""
   };
 })();

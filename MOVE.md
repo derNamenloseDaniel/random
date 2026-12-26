@@ -31,7 +31,7 @@ GitHub then redirects before our page can run. Nobody reaches their old progress
 Passed on by the orchestrating session on December 26, 2026:
 - **Imprint:** own name with the address of an imprint service. The values are entered as secrets at the move, never in the repository.
 - **Imprint and privacy** are linked only at the new address, so only with the move.
-- **Notice** at the old address: one week before.
+- **Notice** at the old address: shortly before, without a date.
 - **New repository:** `learnable-maps`.
 - **Learnable Meta** is not asked about the name. The line in the footer stays: both are separate projects.
 - **Discord:** https://discord.gg/FCsgAk5pZg, in the footer of the new address and in the privacy page.
@@ -84,8 +84,8 @@ What stays uncertain:
 ### 1. Before
 1. **Owner:** give the OK for the move. Read imprint and privacy once (see "The privacy page").
 2. Merge all branches, `bash tools/release/build.sh`, release as always. The version from then on is the one that moves.
-3. **Owner:** verify the domain for the account: GitHub, your picture, Settings, Pages, Add a domain. It asks for a TXT entry at the domain provider. This moves nothing. It stops others from using the domain at GitHub.
-4. One week before: in the old repository set `notice:true` in `learn/lang.js` and release. The notice shows on the start page until it is closed.
+3. **Owner:** verify the domain for the account: GitHub, your picture, Settings, Pages, Add a domain. It asks for a TXT entry, to be made at Cloudflare (DNS, Records). This moves nothing. It stops others from using the domain at GitHub.
+4. Shortly before: in the old repository set `notice:true` in `learn/lang.js` and release. The notice shows on the start page until it is closed.
 
 ### 2. The new repository
 1. **Owner:** create a new public, empty repository `learnable-maps`. Push `main` of the old one into it. The folders stay as they are.
@@ -96,7 +96,7 @@ What stays uncertain:
    - `bash tools/release/build.sh`
 3. **Orchestrating session or owner:** Settings, Secrets and variables, Actions: `OWNER_NAME`, `OWNER_STREET`, `OWNER_CITY`, `OWNER_EMAIL`. Without them nothing gets published. They are in no commit, but on the page everybody can read them.
 4. **Owner:** in the **new** repository: Settings, Pages, Source "GitHub Actions", Custom domain `learnablemaps.com`. Look twice at the name of the repository.
-5. **Owner:** at the domain provider:
+5. **Owner:** at Cloudflare, `learnablemaps.com`, DNS, Records. Every entry with **"DNS only"** (gray cloud), never "Proxied" (orange). Delete other A, AAAA or CNAME entries for `@` and `www`:
 
    | Name | Type | Value |
    |---|---|---|
@@ -105,6 +105,8 @@ What stays uncertain:
    | `www` | CNAME | `<user>.github.io` |
 
    Compare them with the GitHub docs ("Managing a custom domain") on that day. No wildcard entry.
+
+   With "Proxied", GitHub sees the addresses of Cloudflare instead of its own and may give no certificate. Leave it at "DNS only" afterwards, too: GitHub renews the certificate every few months, and the privacy page names only GitHub for the pages.
 6. Wait for the certificate (minutes to a day). **Owner:** tick "Enforce HTTPS".
 7. Run the workflow "Publish pages", then "Tests" with `live`.
 8. Look at it: start page, one quiz, German, imprint with the right name, `sitemap.xml`, `move.html`.
@@ -141,18 +143,26 @@ Leave the new site online when you go back, so that its progress can still be sa
 | What | What happens | What to do |
 |---|---|---|
 | Custom domain on the old repository | Old progress out of reach | Remove it at once. Browsers can remember the redirect for a while, the progress is still there |
-| Certificate not ready | Browsers warn | Do not switch yet |
+| Certificate not ready | Browsers warn | Do not switch yet. At Cloudflare: is every entry "DNS only"? |
 | Pop-ups blocked with much progress | The old page offers a file | Open it at the new address in the profile |
+| A live duel is running at the switch | It goes on until a page is loaded. Room and chat belong to the tab at the old address, they do not come along | Open a new duel |
 | No connection during the move of connected devices | A copy goes over, the devices follow later | Nothing |
 | Safari deletes data of sites that were not visited for 7 days | That progress was gone before the move | Nothing. Connected devices or a rescue link help |
 | A player finds an empty new site | They came directly, not over the old address | Profile, "Get my progress from the old address" |
 
 ## For the merge
 
-`main` with version 1.55 is merged into this branch.
+`main` with version 1.65 is merged into this branch.
 - **Build German after the merge.** This branch has only the German files of `main` in it, so its `data` suite stays red until then (only lines with `de:`).
-- **Friends** are not in the hand-over: the list comes from the server, with the user number. Friend links (`#friend=`) arrive like every link.
+- **Friends and special titles** come along as the browser knew them last, the start page then asks the server. Friend links (`#friend=`) arrive like every link.
+- **Views** (`world-side-europe.html`, `data-view`) and old shared links (`go/`) stay out of the sitemap, their `canonical` is the page in `data-page`. The old site has a page for each of them.
+- **The secret `HONORS`** belongs to the worker, which stays. Nothing to do for the special titles.
 - **New files with an address:** use `SITE.at`, in tools `require("./site.js").at`. `node geoguessr/learn/tools/site.js check` finds the others, the suite `moving` does this, too.
 - **New photos, sources or music:** `node geoguessr/learn/tools/sources.js` (part of `build.sh`). `sources.js check` lists pictures and music without an author. Music comes from `TRACKS` in `learn/sound.js`.
 - **New things on the server or in the browser:** they belong in `privacy.html`.
+- **Messages between friends** (`claude/eloquent-pascal-ehxkyl`, not in `main` yet): put this at the end of "Friends" in `privacy.html` and in `learn/tools/de/pages.txt`, but only in the merge that brings the messages, not before:
+
+  > Messages between friends are stored on the server, the last 100 with each friend. Each is deleted after 30 days. They are not encrypted end to end: the server could read them. A message you take back is deleted for both of you. If you remove or block a friend, or delete your number, the whole conversation is deleted for both.
+
+  > Nachrichten zwischen Freunden liegen auf dem Server, die letzten 100 mit jedem Freund. Jede wird nach 30 Tagen gelöscht. Sie sind nicht Ende-zu-Ende-verschlüsselt: Der Server könnte sie lesen. Eine Nachricht, die du zurücknimmst, wird für euch beide gelöscht. Wenn du einen Freund entfernst oder blockierst oder deine Nummer löschst, wird das ganze Gespräch für beide gelöscht.
 - `learn/legal.css`: the class `own` is only styled inside `.foot`, the world map uses the same word.

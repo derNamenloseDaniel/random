@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-chevrons-world.html" data-view="pairs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Kurvenpfeile: Paare</title>
+<meta name="description" content="Norwegen oder Schweden? Chile oder Argentinien? 70 Pfeilschilder, die ähnliche Länder trennen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kurvenpfeile: Paare">
+<meta property="og:description" content="Norwegen oder Schweden? Chile oder Argentinien? 70 Pfeilschilder, die ähnliche Länder trennen.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/chevrons-world-pairs.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/chevrons-world-pairs.jpg?v=a4a628f2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kurvenpfeile: Paare, 70 Schilder">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../chevrons-world-pairs.html">
+<script src="../learn/lang.js?v=6"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=7d9cd6"></script><script src="learn/sound.js?v=18fa6d"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=15"><link rel="stylesheet" href="../learn/quiz.css?v=49">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=7">
+<link rel="stylesheet" href="../learn/duel.css?v=10"><link rel="stylesheet" href="../learn/teach.css?v=13"><link rel="stylesheet" href="../learn/look.css?v=5">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=2">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=1b93b6"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/world-chevrons.js?v=1"></script><script src="learn/names/world-chevrons.js?v=3ac34b"></script><script src="../learn/data/world-chevrons-photos.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    easy:{title:"Kurvenpfeile: leicht", text:"Weiß auf Blau, Gelb auf Schwarz, Lücke an der Spitze: {n} Pfeilschilder, die nur wenige Länder übrig lassen."},
+    pairs:{title:"Kurvenpfeile: Paare", text:"Norwegen oder Schweden? Chile oder Argentinien? {n} Pfeilschilder, die ähnliche Länder trennen."},
+    all:{title:"Kurvenpfeile der Welt", text:"Gelb und Schwarz, Rot und Weiß oder Blau? Lerne die Pfeile in den Kurven von {n} Ländern.", part:{title:"Kurvenpfeile: {part}", text:"Gelb und Schwarz, Rot und Weiß oder Blau? Lern die Pfeile in den Kurven von {n} Ländern in {part}."}}
+  },
+  key:"world-chevrons", id:"wchevrons", country:"Welt", placeholder:"z. B. Chile oder blau", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"easy", label:"Leicht", unit:["Schild", "Schilder"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Pfeiltafel", none:"Hier gibt es keine leichte. Schau unter „Alle“ nach.",
+    groups:{
+      blue:{n:"Blau", h:214, s:72, k:"Die besten: Nur sechs Länder haben blaue Pfeiltafeln."},
+      red:{n:"Rot und weiß", h:350, s:66, k:"Ist der Pfeil rot oder weiß? Gibt es einen Rand?"},
+      black:{n:"Schwarz und weiß", h:262, s:30, k:"Ist der Pfeil schwarz oder weiß? Ein Pfeil oder eine lange Tafel?"},
+      yellow:{n:"Gelb und schwarz", h:46, s:84, k:"Schwarz auf Gelb gibt es oft. Das hier sind die besonderen."},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }, {
+    id:"pairs", label:"Paare", unit:["Schild", "Schilder"], clues:["Land", "Länder"], ask:"image", show:"name", modes:["two"], task:"Welches der beiden Länder ist es?", dots:true, scope:true, thing:"Pfeiltafel", none:"Dieses Land kommt hier in keinem Paar vor.",
+    groups:{
+      nordic:{n:"Nordische Länder", h:200, s:50, k:"Blau ist Schweden, Rot ist Dänemark, Schwarz mit gelben Pfeilen ist Norwegen oder Finnland."},
+      baltic:{n:"Baltikum", h:276, s:42, k:"Weiße Pfeile auf Rot sind Estland. Lettland und Litauen sehen gleich aus."},
+      west:{n:"Westen", h:24, s:70, k:"Das Vereinigte Königreich ist schwarz-weiß, Irland schwarz-gelb."},
+      middle:{n:"Mitte und Südosten", h:140, s:40, k:"Erst die Farbe des Pfeils, dann der Hintergrund."},
+      america:{n:"Südamerika", h:94, s:44, k:"Rot ist Argentinien, Schwarz mit gelbem Pfeil ist Brasilien."},
+      south:{n:"Südostasien und Ozeanien", h:4, s:52, k:"Meistens gelb, also achte auf den Rand."},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }, {
+    id:"all", label:"Alle", unit:["Land", "Länder"], ask:"name", show:"name", modes:["two"], dots:true, scope:true, picture:true, thing:"Pfeiltafel",
+    groups:{
+      africa:{n:"Afrika", h:36, s:72, k:"Rot-weiß im Süden, gelb in Uganda."},
+      asia:{n:"Asien", h:4, s:60, k:"Meistens gelb-schwarz. Rot-weiß auf den Philippinen, in der Türkei und in den Emiraten."},
+      europe:{n:"Europa", h:214, s:62, k:"Rot-weiß in der Mitte und im Osten, schwarz-weiß im Süden, gelb-schwarz am westlichen und nördlichen Rand."},
+      northam:{n:"Nordamerika", h:140, s:42, k:"Alle gelb mit schwarzem Pfeil."},
+      southam:{n:"Südamerika", h:94, s:44, k:"Gelb-schwarz, nur Argentinien ist rot-weiß."},
+      oceania:{n:"Ozeanien", h:276, s:46, k:"Neuseeland ist gelb. Australien hat auch schwarz-weiße."}
+    },
+    by:"m", two:[["Y", "Gelb und schwarz", "gelb und schwarz"], ["R", "Rot und weiß", "rot und weiß"], ["O", "Andere Farben", "schwarz-weiß, blau oder zwei Arten"]], task:"Welche Farben haben die meisten Pfeiltafeln hier? Die Pfeiltasten gehen auch.",
+    tints:{Y:{h:47, s:92}, R:{h:352, s:72}, O:{h:212, s:58}, 0:{h:215, s:7}},
+    facts:v => { const kinds = [...new Set((v.types || []).map(t => t.slice(1, 3)))].map(t => ({YK:"Schwarz auf Gelb", KY:"Gelb auf Schwarz", KO:"Orangegelb auf Schwarz", WR:"Rot auf Weiß", RW:"Weiß auf Rot", WK:"Schwarz auf Weiß", KW:"Weiß auf Schwarz", BW:"Weiß auf Blau", BY:"Gelb auf Blau", WB:"Blau auf Weiß"})[t]), forms = [...new Set((v.types || []).map(t => t[0]))].map(t => ({s:"square", t:"tall", l:"lange Tafel"})[t]);
+      return [["Pfeil", kinds[0] || "unknown"], ...(kinds.length > 1 ? [["Auch", kinds.slice(1).join(", ")]] : []), ...(forms.length ? [["Form", forms.join(", ")]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "no"]]), ...(v.src ? [["Quelle", {h:`<a href="${v.src[1]}" target="_blank" rel="noopener">${v.src[0]}</a>`}]] : [])]; },
+    note:`<p class="svn"><b>Die häufigsten Pfeiltafeln in Kurven</b></p><ul class="key"><li><i style="background:hsl(47 92% 62%)"></i>Gelb und schwarz</li><li><i style="background:hsl(352 72% 62%)"></i>Rot und weiß</li><li><i style="background:hsl(212 58% 62%)"></i>Andere Farben</li><li><i style="background:hsl(215 7% 62%)"></i>Nicht abgefragt</li></ul>`
+  }],
+  introTitle:"Die Pfeile in der Kurve",
+  intro:`<p>In scharfen Kurven stehen Tafeln mit Pfeilen. Jedes Land hat seine eigenen Farben, also kann dir eine einzige Kurve verraten, wo du bist.</p><figure class="photo"><img src="../learn/img/intro-chevrons-world.webp" width="640" height="368" loading="lazy" alt="Schwarze Tafel mit gelben Pfeilen an einer leeren Straße" style="width:min(300px,100%);margin:0 auto"><figcaption><mark>Gelb</mark> auf Schwarz <span>Irland</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:R244_at_Barnan_More_-_geograph.org.uk_-_1380398.jpg" target="_blank" rel="noopener">Kenneth Allen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>, zugeschnitten</small></figure><figure class="photo"><img src="../learn/img/intro-chevrons-world-2.webp" width="640" height="368" loading="lazy" alt="Blaue Tafeln mit je einem weißen Pfeil in einer Kurve" style="width:min(300px,100%);margin:0 auto"><figcaption><mark>Weiß</mark> auf Blau <span>Frankreich</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:4_balises_J4_monochevron.jpg" target="_blank" rel="noopener">Marc Mongenet</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>Achte auf drei Dinge: die Farbe des Pfeils, die Farbe dahinter und den Rand.</p>
+    <p>An Baustellen haben die Tafeln andere Farben. Die zählen nicht.</p>`,
+  links:[["https://commons.wikimedia.org/wiki/Category:Chevron_warning_road_signs_by_country", "Wikimedia Commons: Fotos nach Land", "Freie Fotos von diesen Tafeln."], ["https://www.plonkit.net/guide", "Plonk It: Guide", "Jedes Land mit allen Hinweisen."]],
+  about:`Tafeln: die Verkehrszeichen-Regeln der Länder und Fotos, die Quelle ist unter jedem Eintrag verlinkt. Nicht abgefragt, weil es keine sichere Quelle gab: Bhutan, Bolivien, Bulgarien, Dominikanische Republik, Ghana, Jordanien, Kenia, Kirgisistan, Kosovo, Laos, Libanon, Malta, Monaco, Mongolei, Nigeria, Palästina, Panama, Paraguay, Ruanda, San Marino, São Tomé und Príncipe, Senegal, Sri Lanka und Tunesien. Alle Zeichnungen sind von uns und vereinfacht. Die Fotos sind zugeschnitten. Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
+  lesson:[
+    {intro:1},
+    {t:"Blaue Tafeln", en:"Blue signs", ch:"seltene Farben", keys:["se", "fr", "es"], html:`Ein Pfeil pro Tafel ist Frankreich, mehrere auf einer Tafel sind Spanien.`},
+    {t:"Rot mit einer Besonderheit", en:"Red with something special", keys:["ltred", "zared", "arred", "phred"], html:`Ein roter Rand, eine Lücke an der Spitze oder höher als breit.`},
+    {t:"Weiße Pfeile auf Rot", en:"White arrows on red", keys:["hured", "uaframe"], html:`In den meisten Ländern ist es umgekehrt: ein roter Pfeil auf Weiß.`},
+    {t:"Schwarz und weiß", en:"Black and white", keys:["siblack", "chblack", "gbblack"], html:`Schwarzer Pfeil: Slowenien bis Nordmazedonien. Weißer Pfeil: Italien, Schweiz, Albanien und Griechenland.`},
+    {t:"Gelb und schwarz", en:"Yellow and black", keys:["ieblack", "brblack", "nzspeed", "kzyellow", "myborder"], html:`Ein gelber Pfeil auf Schwarz ist selten. In den meisten Ländern ist es ein schwarzer Pfeil auf Gelb.`, play:["du kennst jetzt die besonderen Tafeln", "als Nächstes kommen Paare, die sich ähneln"]},
+    {layer:"pairs", t:"Norwegen, Schweden, Finnland oder Dänemark?", en:"Norway, Sweden, Finland or Denmark?", ch:"Paare", keys:["noseNOsKO", "noseSEsBYi", "sefiFIsKY", "nodkDKsWR"], html:`Vier Nachbarn, drei Farben. Norwegen und Finnland haben beide Gelb auf Schwarz, nur ist das Gelb in Norwegen eher orange.`},
+    {layer:"pairs", t:"Estland oder die Nachbarn?", en:"Estonia or its neighbors?", keys:["eelvEElRW", "eelvLVlWRr", "eeltLTsWRr"], html:`Weiße Pfeile auf Rot sind Estland. Lettland und Litauen kann man nicht unterscheiden.`},
+    {layer:"pairs", t:"Vereinigtes Königreich oder Irland?", en:"United Kingdom or Ireland?", keys:["gbieGBlKW", "gbieIEsKY", "gbieIElKY"], html:`Weiß ist das Vereinigte Königreich, Gelb ist Irland.`},
+    {layer:"pairs", t:"Frankreich und seine Nachbarn", en:"France and its neighbors", keys:["fresFRsBWw", "fresESlBW", "ptesPTsKYi", "fritITsKW"], html:`Blau in Frankreich und Spanien, Gelb auf Schwarz in Portugal, Weiß auf Schwarz in Italien.`},
+    {layer:"pairs", t:"Belgien oder Luxemburg?", en:"Belgium or Luxembourg?", keys:["beluBElWR", "beluLUlKY5", "beluLUsBYw"], html:`Luxemburg wechselt von Schwarz zu Blau, aber die Pfeile bleiben gelb.`},
+    {layer:"pairs", t:"Rund um die Alpen", en:"Around the Alps", keys:["chdeCHtKW", "chdeDEsWRk", "chatATsWR", "itsiSIsWKk"], html:`Rot ist Deutschland oder Österreich. Italien und Slowenien sind genau umgekehrt.`},
+    {layer:"pairs", t:"Ungarn und der Balkan", en:"Hungary and the Balkans", keys:["huroHUsRW", "huroROsWR", "hrrsHRsWRk", "hrrsRSsWKk", "grmkGRsKW", "grmkMKsWKk"], html:`Ungarn und Rumänien haben dieselben Farben, nur vertauscht.`},
+    {layer:"pairs", t:"Chile, Argentinien, Uruguay oder Brasilien?", en:"Chile, Argentina, Uruguay or Brazil?", keys:["clarCLtYK", "clarARtWRk", "aruyUYtYK", "brarBRtKY"], html:`Rot ist Argentinien. Ein gelber Pfeil auf Schwarz ist Brasilien.`},
+    {layer:"pairs", t:"Australien oder Neuseeland?", en:"Australia or New Zealand?", keys:["aunzAUsKWi", "aunzAUtYK", "aunzNZtYKn", "aunzNZlYKnv2"], html:`Eine gelbe Tafel kann beides sein. In Neuseeland hat sie innen am Rand eine dünne schwarze Linie.`},
+    {layer:"pairs", t:"Südostasien", en:"Southeast Asia", keys:["mysgMYtYKb", "mysgSGtYK", "idphPHtWR", "thkhTHtYK", "thkhKHlKY"], html:`Malaysia und Indonesien haben einen dicken schwarzen Rand. Kambodscha ist gelb auf schwarz.`, play:["du kannst diese Paare jetzt unterscheiden", "als Nächstes kommt der Rest der Welt"]},
+    {layer:"all", t:"Wo sie gelb und schwarz sind", en:"Where they are yellow and black", ch:"alle Länder", html:`Amerika, der größte Teil Asiens und der Rand Europas.`, parts:{
+      america:{n:"Amerika", k:"US CA MX GT CR CO EC PE BR CL UY", h:140, t:"Nur Argentinien ist anders. In Québec sind sie rot-weiß."},
+      asia:{n:"Asien", k:"KZ OM IN KR TW TH KH VN MY SG ID", h:4, t:"Von Kasachstan bis Indonesien."},
+      europe:{n:"Rand von Europa", k:"IS NO FI IE PT LU", h:214, t:"Gelbe Pfeile auf Schwarz: Island, Norwegen, Finnland, Irland, Portugal und Luxemburg."},
+      rest:{n:"Uganda und Neuseeland", k:"UG NZ", h:276, t:"In Uganda quadratisch, in Neuseeland mit einer dünnen schwarzen Linie."}}},
+    {layer:"all", t:"Wo sie rot und weiß sind", en:"Where they are red and white", html:`Vor allem zwischen Belgien und Russland und im südlichen Afrika.`, parts:{
+      middle:{n:"Der größte Teil Europas", k:"DK BE NL DE AT PL CZ SK HU RO HR BA CY", h:350, t:"Ein roter Pfeil auf Weiß. Nur Ungarn hat einen weißen Pfeil auf Rot."},
+      east:{n:"Osten von Europa", k:"EE LV LT RU UA GE TR", h:276, t:"Weiße Pfeile auf Rot, außer in Lettland, Litauen und der Türkei."},
+      africa:{n:"Südliches Afrika und die Emirate", k:"ZA BW NA LS SZ AE", h:36, t:"Der Pfeil endet vor dem Rand."},
+      far:{n:"Philippinen und Argentinien", k:"PH AR", h:94, t:"Die Länder ringsum sind gelb-schwarz."}}},
+    {layer:"all", t:"Wo sie andere Farben haben", en:"Where they have other colors", html:`Schwarz-weiß, blau oder zwei Arten nebeneinander.`, parts:{
+      black:{n:"Schwarz und weiß", k:"GB CH LI IT AL GR SI RS ME MK IL", h:262, t:"Vereinigtes Königreich, Schweiz, Italien, der Balkan und Israel."},
+      blue:{n:"Blau", k:"FR AD ES SE QA", h:214, t:"Frankreich, Andorra, Spanien, Schweden und Katar."},
+      two:{n:"Zwei Arten", k:"AU JP NP BD", h:46, t:"Australien, Japan, Nepal und Bangladesch haben neben anderen auch gelbe."}}},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit „Leicht“ an: Bei diesen Tafeln bleiben nur wenige Länder übrig.", "Mach dann „Paare“, einen Teil der Welt nach dem anderen.", "Sag im Spiel die Farben laut: erst der Pfeil, dann der Hintergrund."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_chevrons.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D.all.items);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } if (l.id !== "all") for (const [k, {img, pics, m, types, src, hint, ...v}] of all) I[k] = {...v, skip:v.skip || 1}; }
+  // the rings of the large view follow the type of the sign, which is the name of its picture: shape, colors, options
+  const BOX = {s:[8, 7.7, 40, 61.5], t:[12.8, 7.7, 30.4, 61.5], l:[6, 17, 88, 46], l2:[17, 17, 66, 51], l4:[4, 23, 92, 37], l5:[4, 23, 92, 32.5]};
+  const EDGE = {w:"Dünner weißer Rand", r:"Dünner roter Rand", b:"Dicker schwarzer Rand", n:"Innen dünne schwarze Linie", f:"Leuchtend gelbgrüner Rahmen", k:"Dünner schwarzer Rand"};
+  const ARROW = {YK:"Schwarz auf Gelb", KY:"Gelb auf Schwarz", KO:"Gelb, fast orange", WR:"Rot auf Weiß", RW:"Weiß auf Rot", WK:"Schwarz auf Weiß", KW:"Weiß auf Schwarz", BW:"Weiß auf Blau", BY:"Gelb auf Blau", WB:"Blau auf Weiß"};
+  const marks = u => { const [, s, c, o, n] = /([stl])([WKRYBO]{2})([a-z]*)(\d?)\.svg$/.exec(u), v = o.includes("v"), b = BOX[v ? "l" : s + n] || BOX[s], e = Object.keys(EDGE).find(q => o.includes(q)), out = [];
+    out.push(s === "l" ? [b[0] + b[2] * (v ? .47 : .02), b[1] + 4, b[2] * (v ? .51 : .96), b[3] - 8, ARROW[c]] : [b[0] + 2.5, b[1] + 4, b[2] - 5, b[3] - 8, ARROW[c]]);
+    if (v) out.push([b[0] + 5, b[1] + 8, 34, b[3] - 16, "Sicheres Tempo für die Kurve"]);
+    if (e) out.push([b[0] - 1.5, b[1] - 2.5, b[2] + 3, b[3] + 5, EDGE[e]]); else if (s === "t" && /YK|WR/.test(c)) out.push([b[0] - 1.5, b[1] - 2.5, b[2] + 3, b[3] + 5, "Kein Rand"]);
+    if (o.includes("i") && s === "s") out.push([b[0] + b[2] - 8.5, b[1] + b[3] / 2 - 9, 10, 18, "Spitze endet vor dem Rand"]);
+    return out; };
+  for (const l of C.layers) { l.marks = {}; for (const [k, v] of Object.entries(D[l.id].items)) if (v.img && !v.skip) [v.img, ...(v.pics || [])].forEach((u, n) => { l.marks[n ? `${k}/${n + 1}` : k] = marks(u); }); }
+}
+</script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fdda71"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=309b47"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=7e754d"></script><script src="learn/history.js?v=f4aaa7"></script>
+<script src="learn/cosmetics.js?v=814981"></script><script src="learn/collection.js?v=631b36"></script><script src="learn/friends.js?v=1d178f"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=547eef"></script><script src="../learn/places/world-chevrons.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script><script src="learn/look.js?v=2b5617"></script>
+</body></html>

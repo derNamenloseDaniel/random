@@ -23,8 +23,6 @@ stands for any digit:
 = steht für eine beliebige Ziffer:
 shows {0} to {1}.
 = zeigt {0} bis {1}.
-← All maps
-= ← Alle Karten
 Map of {0}
 = Karte: {0}
 Zoom in
@@ -33,6 +31,8 @@ Zoom out
 = Verkleinern
 Show the whole map
 = Ganze Karte zeigen
+Show everything again (Esc)
+= Alles wieder zeigen (Esc)
 Show the whole map (0)
 = Ganze Karte zeigen (0)
 Show whole country
@@ -1465,10 +1465,10 @@ This device was disconnected
 = Dieses Gerät wurde getrennt
 Get my progress from the old address
 = Meinen Fortschritt von der alten Adresse holen
-We are moving to {0}.
-= Wir ziehen um: {0}.
-Your progress comes along.
-= Dein Fortschritt kommt mit.
+We are moving to {0} soon.
+= Wir ziehen bald um: {0}.
+Your progress moves with you.
+= Dein Fortschritt zieht mit um.
 In case you played before the site moved
 = Falls du schon vor dem Umzug gespielt hast
 To a phone, tablet or another browser
@@ -2171,8 +2171,6 @@ Share my journey
 = Meine Reise teilen
 The more you know about a country, the brighter it is
 = Je mehr du über ein Land weißt, desto heller leuchtet es
-Next milestone
-= Nächster Meilenstein
 Show less
 = Weniger zeigen
 areas learned
@@ -2752,10 +2750,6 @@ New version.
 = Neue Version.
 Reload
 = Neu laden
-Looking around
-= Umsehen
-Music: {0}
-= Musik: {0}
 # names of the music, the same in every language
 Never Miss
 =
@@ -2793,6 +2787,372 @@ Open pages notice a new version and load it, never during a quiz.
 = Offene Seiten bemerken eine neue Version und laden sie, nie während eines Quiz.
 Japan: seven more photos of pole plates.
 = Japan: sieben weitere Fotos von Mastschildern.
+Others see this badge
+= Andere sehen dieses Abzeichen
+Show this badge to others
+= Dieses Abzeichen anderen zeigen
+Play for {0}
+= Für {0} spielen
+Play for it
+= Dafür spielen
+Every quiz perfect
+= Alle Quiz perfekt
+Secret
+= Geheim
+You will find out
+= Finde es heraus
+Tap up to 3 badges to show them to others. A quiz counts when it is perfect as a whole.
+= Tippe bis zu 3 Abzeichen an, um sie anderen zu zeigen. Ein Quiz zählt, wenn es im Ganzen perfekt ist.
+Every quiz of {0} perfect
+= Alle Quiz perfekt: {0}
+Secret
+= Geheim
+Badges
+= Abzeichen
+No frame
+= Kein Rahmen
+Titles
+= Titel
+Secret
+= Geheim
+No title
+= Kein Titel
+Name color
+= Namensfarbe
+Emotes for live duels
+= Emotes für Live-Duelle
+Normal
+= Normal
+Collection
+= Sammlung
+Collection
+= Sammlung
+Your badges
+= Deine Abzeichen
+What you have learned so far counts.{0}
+= Alles, was du bisher gelernt hast, zählt.{0}
+Open the collection
+= Sammlung öffnen
+You already have 1 badge
+= Du hast schon 1 Abzeichen
+You already have {0} badges
+= Du hast schon {0} Abzeichen
+{0} waiting for you, too.
+= {0} auch auf dich.
+1 reward is
+= 1 Belohnung wartet
+{0} rewards are
+= {0} Belohnungen warten
+Collection
+= Sammlung
+Collection: {0} badges
+= Sammlung: {0} Abzeichen
+Next badge
+= Nächstes Abzeichen
+1 perfect quiz
+= 1 perfektes Quiz
+{0} perfect quizzes
+= {0} perfekte Quiz
+1 more quiz
+= Noch 1 Quiz
+{0} more quizzes
+= Noch {0} Quiz
+Countries, capitals and flags perfect
+= Länder, Hauptstädte und Flaggen perfekt
+2 of 3 perfect: countries, capitals, flags
+= 2 von 3 perfekt: Länder, Hauptstädte, Flaggen
+Countries, capitals or flags perfect
+= Länder, Hauptstädte oder Flaggen perfekt
+First steps
+= Erste Schritte
+1 perfect round
+= 1 perfekte Runde
+Student
+= Lernfuchs
+1 complete lesson
+= 1 ganze Lektion
+{0} complete lessons
+= {0} ganze Lektionen
+1 more lesson
+= Noch 1 Lektion
+{0} more lessons
+= Noch {0} Lektionen
+Map memory
+= Karte im Kopf
+1 more area
+= Noch 1 Gebiet
+{0} more areas
+= Noch {0} Gebiete
+Star collector
+= Sternesammlung
+1 more star
+= Noch 1 Stern
+{0} more stars
+= Noch {0} Sterne
+All-rounder
+= Allround-Talent
+1 perfect quiz of the level Pro
+= 1 perfektes Quiz der Stufe Profi
+{0} perfect quizzes of the level Pro
+= {0} perfekte Quiz der Stufe Profi
+Daredevil
+= Mutprobe
+Perfect with difficulty {0}
+= Perfekt bei Schwierigkeit {0}
+By hand
+= Von Hand
+1 perfect quiz with typed answers
+= 1 perfektes Quiz mit getippten Antworten
+{0} perfect quizzes with typed answers
+= {0} perfekte Quiz mit getippten Antworten
+Country expert
+= Länderprofi
+Every quiz of 1 country perfect
+= Alle Quiz von 1 Land perfekt
+Every quiz of {0} countries perfect
+= Alle Quiz von {0} Ländern perfekt
+1 more country
+= Noch 1 Land
+{0} more countries
+= Noch {0} Länder
+The whole world
+= Die ganze Welt
+All cities of 1 country perfect
+= Alle Städte von 1 Land perfekt
+All cities of {0} countries perfect
+= Alle Städte von {0} Ländern perfekt
+1 more country
+= Noch 1 Land
+{0} more countries
+= Noch {0} Länder
+Lookalikes
+= Doppelgänger
+Long memory
+= Langzeitgedächtnis
+Still got it
+= Immer noch da
+“Still got it?” proved {0} times
+= {0}-mal „Kannst du es noch?“ bestanden
+1 more proof
+= Noch 1 Beweis
+{0} more proofs
+= Noch {0} Beweise
+Evergreen
+= Immergrün
+1 quiz in the long-term memory
+= 1 Quiz im Langzeitgedächtnis
+{0} quizzes in the long-term memory
+= {0} Quiz im Langzeitgedächtnis
+Regular
+= Stammgast
+Learned on {0} days
+= An {0} Tagen gelernt
+On a roll
+= Gut dabei
+Learned {0} days in a row
+= {0} Tage in Folge gelernt
+1 quiz perfect with a time limit
+= 1 Quiz mit Zeitlimit perfekt
+{0} quizzes perfect with a time limit
+= {0} Quiz mit Zeitlimit perfekt
+Duelist
+= Duellfieber
+Duels in {0} different quizzes
+= Duelle in {0} verschiedenen Quiz
+Winner
+= Gewonnen
+Duels won in {0} different quizzes
+= Duelle in {0} verschiedenen Quiz gewonnen
+Team player
+= Teamwork
+{0} different quizzes solved together
+= {0} verschiedene Quiz gemeinsam gelöst
+Friends
+= Freunde
+Never gives up
+= Gibt nie auf
+1 quiz perfect after 3 failed rounds
+= 1 Quiz perfekt nach 3 Fehlversuchen
+{0} quizzes perfect after 3 failed rounds each
+= {0} Quiz perfekt nach je 3 Fehlversuchen
+So close
+= Ganz knapp
+Only 1 wrong out of 20 or more
+= Nur 1 Fehler bei mindestens 20 Fragen
+World trip
+= Weltreise
+4 continents on one day
+= 4 Kontinente an einem Tag
+Slow and steady
+= In aller Ruhe
+Perfect without any hurry
+= Perfekt, ganz ohne Eile
+Learning
+= Lernen
+Places
+= Orte
+Secret
+= Geheim
+Bronze ring
+= Bronzering
+Silver ring
+= Silberring
+Gold ring
+= Goldring
+Pencils
+= Buntstifte
+Contour lines
+= Höhenlinien
+Crown
+= Krone
+Compass
+= Kompass
+Orbit
+= Umlaufbahn
+Skyline
+= Skyline
+Reflectors
+= Reflektoren
+Dial
+= Wählscheibe
+Amber
+= Bernstein
+Laurel
+= Lorbeer
+Flames
+= Flammen
+Swords
+= Schwerter
+Chain
+= Kette
+Professor
+= Superhirn
+Walking atlas
+= Wandelnder Atlas
+Reaches for the stars
+= Greift nach den Sternen
+Fears nothing
+= Kennt keine Angst
+Never misspells
+= Verschreibt sich nie
+Knows Africa
+= Kennt Afrika
+Knows Asia
+= Kennt Asien
+Knows Europe
+= Kennt Europa
+Knows North America
+= Kennt Nordamerika
+Knows South America
+= Kennt Südamerika
+Knows Oceania
+= Kennt Ozeanien
+Knows the whole world
+= Kennt die ganze Welt
+City guide
+= Kennt jede Stadt
+Bollard expert
+= Leitpfosten-Profi
+Pole spotter
+= Kennt jeden Mast
+Plate reader
+= Liest Kennzeichen
+Line reader
+= Liest Straßenlinien
+King of the road
+= Kennt jede Straße
+Phone book
+= Telefonbuch
+Reads every script
+= Liest jede Schrift
+Never fooled
+= Fällt auf nichts rein
+Elephant memory
+= Vergisst nie etwas
+Still got it
+= Immer noch da
+Always here
+= Immer hier
+Unstoppable
+= Nicht zu stoppen
+Lightning fast
+= Blitzschnell
+Duelist
+= Duellfieber
+Champion
+= Champion
+Good friend
+= Beliebt
+Never gives up
+= Gibt nie auf
+So close
+= Ganz knapp
+Globetrotter
+= Auf Weltreise
+Slow and steady
+= In aller Ruhe
+Sea
+= Meer
+Leaf
+= Blatt
+Fire
+= Feuer
+Royal
+= Violett
+Gold
+= Gold
+Coffee
+= Kaffee
+Trophy
+= Pokal
+Heart
+= Herz
+Party
+= Party
+Knows all of {0}
+= {0}-Profi
+Knows all of {0}
+= {0}-Profi
+{0} to “{1}”{2}
+= {0} bis „{1}“{2}
+in bronze
+= in Bronze
+in silver
+= in Silber
+in gold
+= in Gold
+Knows all of {0}
+= {0}-Profi
+New badge
+= Neues Abzeichen
+{0} new badges
+= {0} neue Abzeichen
+{0} and {1} more
+= {0} und {1} weitere
+New frame
+= Neuer Rahmen
+New title
+= Neuer Titel
+New name color
+= Neue Namensfarbe
+New emote
+= Neues Emote
+{0} new rewards
+= {0} neue Belohnungen
+{0}You
+= {0}Du
+See all
+= Alle ansehen
+1 duel played
+= 1 Duell gespielt
+1 duel won
+= 1 Duell gewonnen
+1 quiz solved together
+= 1 Quiz gemeinsam gelöst
+1 friend made here
+= 1 Freund gefunden
+{0} friends made here
+= {0} Freunde gefunden
 Asked:
 = Gefragt:
 {0} has this flag:
@@ -2837,3 +3197,685 @@ A file that fails to load no longer leaves an empty page.
 = Lädt eine Datei nicht, bleibt die Seite nicht mehr leer.
 Shared links in German carry the name Learnable maps.
 = Geteilte Links zeigen auch auf Deutsch den Namen Learnable maps.
+😂 joy lol tears laugh
+= 😂 freudentränen lachen lol tränen joy tears laugh
+🤣 rofl rolling_on_the_floor lmao laugh
+= 🤣 totlachen rofl lachen boden rolling_on_the_floor lmao laugh
+😃 smiley d happy
+= 😃 strahlen d fröhlich smiley happy
+😄 smile happy
+= 😄 lachend fröhlich glücklich smile happy
+😁 grin beaming
+= 😁 grinsen zähne grin beaming
+😀 grinning
+= 😀 grinsend lächeln grinning
+😆 laughing satisfied haha xd
+= 😆 haha xd lachen laughing satisfied
+😅 sweat_smile phew
+= 😅 puh schwitzen glück_gehabt sweat_smile phew
+🙂 slight_smile
+= 🙂 lächeln slight_smile
+🙃 upside_down
+= 🙃 kopfüber ironie upside_down
+😉 wink
+= 😉 zwinkern wink
+😊 blush
+= 😊 freuen rot_werden lächeln blush
+😇 innocent angel halo
+= 😇 unschuldig engel innocent angel halo
+😍 heart_eyes love
+= 😍 verliebt herzaugen liebe heart_eyes love
+🥰 smiling_face_with_3_hearts loved
+= 🥰 geliebt herzen liebe smiling_face_with_3_hearts loved
+😘 kissing_heart kiss
+= 😘 kuss kussmund kissing_heart kiss
+😋 yum tasty
+= 😋 lecker hunger yum tasty
+😛 stuck_out_tongue p tongue
+= 😛 zunge p stuck_out_tongue tongue
+😜 stuck_out_tongue_winking_eye silly
+= 😜 zunge_zwinkern frech stuck_out_tongue_winking_eye silly
+🤪 zany crazy
+= 🤪 verrückt zany crazy
+🤨 raised_eyebrow sus doubt
+= 🤨 augenbraue skeptisch raised_eyebrow sus doubt
+🧐 monocle inspect
+= 🧐 monokel genau monocle inspect
+🤓 nerd
+= 🤓 streber nerd
+😎 sunglasses cool
+= 😎 cool sonnenbrille sunglasses
+🥳 partying_face party
+= 🥳 feiern party partying_face
+😏 smirk
+= 😏 schmunzeln süffisant smirk
+😒 unamused
+= 😒 genervt unamused
+😔 pensive sad
+= 😔 bedrückt traurig pensive sad
+😟 worried
+= 😟 besorgt worried
+😕 confused
+= 😕 verwirrt confused
+🙁 slight_frown
+= 🙁 unzufrieden slight_frown
+😩 weary
+= 😩 erschöpft weary
+🥺 pleading please
+= 🥺 bitte_bitte flehen pleading please
+😢 cry sad tear
+= 😢 weinen traurig träne cry sad tear
+😭 sob crying
+= 😭 heulen weinen sob crying
+😤 triumph huff
+= 😤 schnauben triumph huff
+😠 angry
+= 😠 sauer angry
+😡 rage mad
+= 😡 wütend wut rage mad
+🤬 cursing swearing
+= 🤬 fluchen cursing swearing
+🤯 exploding_head mind_blown
+= 🤯 umgehauen kopf_explodiert exploding_head mind_blown
+😳 flushed
+= 😳 rot peinlich flushed
+🥵 hot_face hot
+= 🥵 heiß hot_face hot
+🥶 cold_face freezing
+= 🥶 kalt frieren cold_face freezing
+😱 scream shocked
+= 😱 schreien schock scream shocked
+😨 fearful
+= 😨 angst fearful
+😓 sweat
+= 😓 anstrengend sweat
+🤗 hugging hug
+= 🤗 umarmen umarmung hugging hug
+🤔 thinking think hmm
+= 🤔 denken hmm nachdenken thinking think
+🤭 hand_over_mouth giggle
+= 🤭 kichern hoppla hand_over_mouth giggle
+🤫 shushing quiet
+= 🤫 psst leise shushing quiet
+🤥 lying liar
+= 🤥 lügen lying liar
+😶 no_mouth speechless
+= 😶 sprachlos no_mouth speechless
+😐 neutral_face
+= 😐 neutral neutral_face
+😑 expressionless
+= 😑 ausdruckslos expressionless
+😬 grimacing awkward
+= 😬 grimasse unangenehm grimacing awkward
+🙄 rolling_eyes eyeroll
+= 🙄 augenrollen rolling_eyes eyeroll
+😮 open_mouth o wow
+= 😮 wow o staunen open_mouth
+😲 astonished
+= 😲 erstaunt astonished
+🥱 yawning bored
+= 🥱 gähnen langweilig yawning bored
+😴 sleeping sleep
+= 😴 schlafen sleeping sleep
+😪 sleepy
+= 😪 schläfrig sleepy
+🤤 drooling
+= 🤤 sabbern drooling
+😵 dizzy_face
+= 😵 schwindelig dizzy_face
+🤐 zipper_mouth secret
+= 🤐 geheimnis mund_zu zipper_mouth secret
+🥴 woozy
+= 🥴 benommen woozy
+🤢 nauseated
+= 🤢 übel nauseated
+🤮 vomiting puke
+= 🤮 kotzen vomiting puke
+😷 mask
+= 😷 maske mask
+🤕 head_bandage hurt
+= 🤕 verletzt head_bandage hurt
+🤠 cowboy
+= 🤠 cowboy
+😈 smiling_imp evil
+= 😈 teuflisch böse smiling_imp evil
+👻 ghost boo
+= 👻 gespenst geist ghost boo
+💀 skull dead rip
+= 💀 totenkopf tot skull dead rip
+☠️ skull_crossbones
+= ☠️ giftig skull_crossbones
+👽 alien
+= 👽 außerirdischer alien
+🤖 robot bot
+= 🤖 roboter robot bot
+💩 poop
+= 💩 kacke haufen poop
+🤡 clown
+= 🤡 clown
+🙈 see_no_evil
+= 🙈 nichts_sehen affe see_no_evil
+👍 thumbsup +1 yes like good
+= 👍 daumen_hoch +1 gut ja thumbsup yes like good
+👎 thumbsdown -1 no dislike bad
+= 👎 daumen_runter -1 schlecht nein thumbsdown no dislike bad
+👌 ok_hand ok okay perfect
+= 👌 ok okay perfekt ok_hand perfect
+🤌 pinched_fingers
+= 🤌 italienisch pinched_fingers
+✌️ v peace victory
+= ✌️ frieden sieg v peace victory
+🤞 crossed_fingers luck fingers_crossed
+= 🤞 daumen_drücken glück crossed_fingers luck fingers_crossed
+🤟 love_you_gesture
+= 🤟 hab_dich_lieb love_you_gesture
+🤘 metal rock
+= 🤘 rock metal
+🤙 call_me
+= 🤙 ruf_an call_me
+👈 point_left
+= 👈 links point_left
+👉 point_right
+= 👉 rechts point_right
+👆 point_up_2 up
+= 👆 oben point_up_2 up
+👇 point_down down
+= 👇 unten point_down down
+☝️ point_up
+= ☝️ zeigefinger point_up
+👋 wave hi hello bye
+= 👋 winken hallo tschüss wave hi hello bye
+✋ raised_hand stop high_five
+= ✋ hand stopp raised_hand stop high_five
+🖖 vulcan
+= 🖖 vulkanier vulcan
+👏 clap bravo applause
+= 👏 klatschen applaus bravo clap applause
+🙌 raised_hands hooray
+= 🙌 jubel hurra raised_hands hooray
+🫶 heart_hands
+= 🫶 herz_hände heart_hands
+🤝 handshake gg deal good_game
+= 🤝 händedruck gg gutes_spiel handshake deal good_game
+🙏 pray please thanks thx
+= 🙏 danke bitte beten pray please thanks thx
+✍️ writing_hand
+= ✍️ schreiben writing_hand
+💪 muscle strong flex
+= 💪 stark muskeln kraft muscle strong flex
+👊 punch fist_bump
+= 👊 faust punch fist_bump
+✊ fist
+= ✊ faust_hoch fist
+👀 eyes look
+= 👀 augen schauen eyes look
+👁️ eye
+= 👁️ auge eye
+🧠 brain smart
+= 🧠 gehirn schlau brain smart
+🤷 shrug idk dunno
+= 🤷 schulterzucken keine_ahnung shrug idk dunno
+🤦 facepalm
+= 🤦 hand_vor_kopf facepalm
+🙋 raising_hand me
+= 🙋 melden ich raising_hand me
+🙅 no_good
+= 🙅 auf_keinen_fall no_good
+🕵️ detective spy
+= 🕵️ detektiv detective spy
+🥷 ninja
+= 🥷 ninja
+👑 crown king queen
+= 👑 krone könig crown king queen
+🧑‍🎓 student
+= 🧑‍🎓 lernen studium student
+🧑‍🏫 teacher
+= 🧑‍🏫 unterricht teacher
+🧑‍🚀 astronaut
+= 🧑‍🚀 weltall astronaut
+🏃 runner running run
+= 🏃 laufen rennen runner running run
+🚶 walking
+= 🚶 gehen walking
+💃 dancer dance
+= 💃 tanzen dancer dance
+🕺 man_dancing
+= 🕺 tänzer man_dancing
+👨‍👩‍👧‍👦 family
+= 👨‍👩‍👧‍👦 familie family
+❤️ heart love red_heart
+= ❤️ herz liebe heart love red_heart
+💔 broken_heart
+= 💔 herz_gebrochen broken_heart
+💯 100 hundred perfect
+= 💯 100 hundert hundred perfect
+💥 boom collision
+= 💥 bumm knall boom collision
+💦 sweat_drops
+= 💦 tropfen sweat_drops
+💨 dash fast
+= 💨 schnell weg dash fast
+💤 zzz
+= 💤 zzz
+💡 bulb idea
+= 💡 idee glühbirne bulb idea
+🔥 fire lit hot
+= 🔥 feuer fire lit hot
+✨ sparkles
+= ✨ glitzer sparkles
+⭐ star
+= ⭐ stern star
+⚡ zap lightning
+= ⚡ blitz zap lightning
+🎉 tada party congrats
+= 🎉 glückwunsch konfetti party tada congrats
+🎈 balloon
+= 🎈 luftballon balloon
+🎁 gift present
+= 🎁 geschenk gift present
+🏆 trophy win winner
+= 🏆 pokal gewonnen trophy win winner
+🥇 first_place gold
+= 🥇 erster gold first_place
+🥈 second_place silver
+= 🥈 zweiter silber second_place silver
+🥉 third_place bronze
+= 🥉 dritter bronze third_place
+🎯 dart bullseye
+= 🎯 volltreffer ziel dart bullseye
+🎮 video_game game
+= 🎮 spielen spiel video_game game
+🕹️ joystick
+= 🕹️ joystick
+🎲 game_die dice guess
+= 🎲 würfel raten game_die dice guess
+🧩 jigsaw puzzle
+= 🧩 puzzle jigsaw
+♟️ chess_pawn chess
+= ♟️ schach chess_pawn chess
+⚔️ crossed_swords duel vs
+= ⚔️ duell schwerter crossed_swords duel vs
+🛡️ shield
+= 🛡️ schild_schutz shield
+🏁 checkered_flag finish
+= 🏁 zielflagge ziel checkered_flag finish
+🚩 triangular_flag
+= 🚩 rote_flagge triangular_flag
+🏳️ white_flag surrender
+= 🏳️ weiße_flagge aufgeben white_flag surrender
+🏴‍☠️ pirate_flag pirate
+= 🏴‍☠️ piratenflagge pirat pirate_flag pirate
+🏳️‍🌈 rainbow_flag pride
+= 🏳️‍🌈 regenbogenflagge rainbow_flag pride
+⚽ soccer football
+= ⚽ fußball soccer football
+🏀 basketball
+= 🏀 basketball
+🌍 earth_africa earth world globe
+= 🌍 erde welt afrika earth_africa earth world globe
+🌎 earth_americas
+= 🌎 erde_amerika earth_americas
+🌏 earth_asia
+= 🌏 erde_asien earth_asia
+🗺️ map world_map
+= 🗺️ karte weltkarte map world_map
+🧭 compass
+= 🧭 kompass compass
+📍 round_pushpin pin location
+= 📍 nadel ort round_pushpin pin location
+🏔️ mountain_snow mountain
+= 🏔️ berg mountain_snow mountain
+🌋 volcano
+= 🌋 vulkan volcano
+🏜️ desert
+= 🏜️ wüste desert
+🏝️ island
+= 🏝️ insel island
+🏖️ beach
+= 🏖️ strand beach
+🏡 house_with_garden home
+= 🏡 zuhause house_with_garden home
+🏠 house
+= 🏠 haus house
+🗽 statue_of_liberty
+= 🗽 freiheitsstatue statue_of_liberty
+🗼 tokyo_tower tower
+= 🗼 turm tokyo_tower tower
+🗿 moyai easter_island
+= 🗿 osterinsel moyai easter_island
+⛩️ shinto_shrine
+= ⛩️ schrein shinto_shrine
+🕌 mosque
+= 🕌 moschee mosque
+⛪ church
+= ⛪ kirche church
+🛣️ motorway road highway
+= 🛣️ autobahn straße motorway road highway
+🚧 construction
+= 🚧 baustelle construction
+🛑 stop_sign
+= 🛑 stoppschild stop_sign
+🚦 vertical_traffic_light
+= 🚦 ampel vertical_traffic_light
+🚗 red_car car
+= 🚗 auto red_car car
+🚕 taxi
+= 🚕 taxi
+🚌 bus
+= 🚌 bus
+🚚 truck
+= 🚚 lkw truck
+🚜 tractor
+= 🚜 traktor tractor
+🏍️ motorcycle
+= 🏍️ motorrad motorcycle
+🛺 auto_rickshaw tuktuk
+= 🛺 tuktuk rikscha auto_rickshaw
+🚲 bike bicycle
+= 🚲 fahrrad bike bicycle
+🚂 steam_locomotive
+= 🚂 dampflok steam_locomotive
+🚄 bullettrain_side train
+= 🚄 zug bullettrain_side train
+✈️ airplane plane
+= ✈️ flugzeug airplane plane
+🚀 rocket
+= 🚀 rakete rocket
+⛵ sailboat boat
+= ⛵ boot sailboat boat
+🚢 ship
+= 🚢 schiff ship
+☀️ sunny sun
+= ☀️ sonne sunny sun
+⛅ partly_sunny
+= ⛅ bewölkt partly_sunny
+☁️ cloud
+= ☁️ wolke cloud
+🌧️ cloud_rain rain
+= 🌧️ regen cloud_rain rain
+❄️ snowflake snow
+= ❄️ schnee snowflake snow
+⛄ snowman
+= ⛄ schneemann snowman
+🌈 rainbow
+= 🌈 regenbogen rainbow
+🌙 crescent_moon moon night
+= 🌙 mond nacht crescent_moon moon night
+🌊 ocean wave_water
+= 🌊 meer welle ocean wave_water
+🌵 cactus
+= 🌵 kaktus cactus
+🌴 palm_tree
+= 🌴 palme palm_tree
+🌲 evergreen_tree tree
+= 🌲 tanne baum evergreen_tree tree
+🍀 four_leaf_clover
+= 🍀 kleeblatt four_leaf_clover
+🌹 rose
+= 🌹 rose
+🌸 cherry_blossom
+= 🌸 kirschblüte cherry_blossom
+🌻 sunflower
+= 🌻 sonnenblume sunflower
+🐶 dog
+= 🐶 hund dog
+🐱 cat
+= 🐱 katze cat
+🐰 rabbit
+= 🐰 hase rabbit
+🦊 fox
+= 🦊 fuchs fox
+🐻 bear
+= 🐻 bär bear
+🐼 panda_face panda
+= 🐼 panda panda_face
+🐨 koala
+= 🐨 koala
+🐯 tiger
+= 🐯 tiger
+🦁 lion_face lion
+= 🦁 löwe lion_face lion
+🐷 pig
+= 🐷 schwein pig
+🐸 frog
+= 🐸 frosch frog
+🐵 monkey_face monkey
+= 🐵 affe monkey_face monkey
+🐧 penguin
+= 🐧 pinguin penguin
+🦅 eagle
+= 🦅 adler eagle
+🦉 owl
+= 🦉 eule owl
+🐴 horse
+= 🐴 pferd horse
+🦄 unicorn
+= 🦄 einhorn unicorn
+🐝 bee
+= 🐝 biene bee
+🐢 turtle slow
+= 🐢 schildkröte langsam turtle slow
+🐍 snake
+= 🐍 schlange snake
+🐘 elephant
+= 🐘 elefant elephant
+🦒 giraffe
+= 🦒 giraffe
+🐪 camel
+= 🐪 kamel camel
+🦘 kangaroo
+= 🦘 känguru kangaroo
+🦙 llama
+= 🦙 lama llama
+🐬 dolphin
+= 🐬 delfin dolphin
+🐳 whale
+= 🐳 wal whale
+🐌 snail
+= 🐌 schnecke snail
+☕ coffee
+= ☕ kaffee coffee
+🍵 tea
+= 🍵 tee tea
+🍺 beer
+= 🍺 bier beer
+🍻 beers cheers
+= 🍻 prost anstoßen beers cheers
+🥂 champagne_glass
+= 🥂 sekt champagne_glass
+🍷 wine_glass wine
+= 🍷 wein wine_glass wine
+🍕 pizza
+= 🍕 pizza
+🍔 hamburger burger
+= 🍔 burger hamburger
+🍟 fries
+= 🍟 pommes fries
+🥨 pretzel
+= 🥨 brezel pretzel
+🌮 taco
+= 🌮 taco
+🍣 sushi
+= 🍣 sushi
+🍿 popcorn
+= 🍿 popcorn
+🎂 birthday cake
+= 🎂 geburtstag kuchen birthday cake
+🍫 chocolate_bar chocolate
+= 🍫 schokolade chocolate_bar chocolate
+🍎 apple
+= 🍎 apfel apple
+🍌 banana
+= 🍌 banane banana
+🍉 watermelon
+= 🍉 wassermelone watermelon
+🥑 avocado
+= 🥑 avocado
+🌶️ hot_pepper spicy
+= 🌶️ chili scharf hot_pepper spicy
+🧀 cheese
+= 🧀 käse cheese
+✅ white_check_mark check correct done
+= ✅ haken richtig fertig white_check_mark check correct done
+❌ x cross wrong
+= ❌ x kreuz falsch cross wrong
+❓ question what
+= ❓ frage was question what
+❗ exclamation important
+= ❗ ausrufezeichen wichtig exclamation important
+⁉️ interrobang
+= ⁉️ was_zum interrobang
+⚠️ warning
+= ⚠️ warnung achtung warning
+🚫 no_entry_sign forbidden
+= 🚫 verboten no_entry_sign forbidden
+🆘 sos help
+= 🆘 hilfe sos help
+🔔 bell
+= 🔔 glocke bell
+🔇 mute
+= 🔇 stumm mute
+🎵 musical_note music
+= 🎵 musik musical_note music
+🎧 headphones
+= 🎧 kopfhörer headphones
+⏰ alarm_clock
+= ⏰ wecker alarm_clock
+⏳ hourglass wait
+= ⏳ sanduhr warten hourglass wait
+⏱️ stopwatch time
+= ⏱️ stoppuhr zeit stopwatch time
+🔍 mag search
+= 🔍 lupe suchen mag search
+📷 camera
+= 📷 kamera camera
+📱 phone mobile
+= 📱 handy phone mobile
+💻 computer laptop
+= 💻 laptop rechner computer
+📚 books study
+= 📚 bücher lernen books study
+📖 book
+= 📖 buch book
+✏️ pencil
+= ✏️ bleistift pencil
+📈 chart_up
+= 📈 aufwärts chart_up
+📉 chart_down
+= 📉 abwärts chart_down
+💰 moneybag money
+= 💰 geld moneybag money
+💎 gem diamond
+= 💎 diamant gem diamond
+🔑 key
+= 🔑 schlüssel key
+🔒 lock
+= 🔒 schloss lock
+🧳 luggage travel
+= 🧳 koffer reisen luggage travel
+💣 bomb
+= 💣 bombe bomb
+🔴 red_circle
+= 🔴 kreis_rot red_circle
+🟢 green_circle
+= 🟢 kreis_grün green_circle
+🔵 blue_circle
+= 🔵 kreis_blau blue_circle
+⬅️ arrow_left
+= ⬅️ pfeil_links arrow_left
+➡️ arrow_right
+= ➡️ pfeil_rechts arrow_right
+⬆️ arrow_up
+= ⬆️ pfeil_hoch arrow_up
+⬇️ arrow_down
+= ⬇️ pfeil_runter arrow_down
+🔁 repeat again rematch
+= 🔁 nochmal revanche repeat again rematch
+DR Congo
+= DR Kongo
+Republic of the Congo
+= Republik Kongo
+Hong Kong
+= Hongkong
+Macau
+= Macau
+Palestine
+= Palästina
+usa america
+= usa amerika
+uk britain
+= uk grossbritannien england_uk
+Emojis
+= Emojis
+Learnable maps
+= Learnable maps
+Logo and name at the top left of every page lead to the start page.
+= Logo und Name oben links führen auf jeder Seite zur Startseite.
+The button to turn down an invitation says Decline.
+= Der Knopf gegen eine Einladung heißt jetzt Ablehnen.
+Achievements: earn badges, frames, titles and more by learning and playing, and show them to friends and in live duels. What you have learned so far counts.
+= Erfolge: Verdiene dir beim Lernen und Spielen Abzeichen, Rahmen, Titel und mehr und zeig sie Freunden und im Live-Duell. Alles, was du bisher gelernt hast, zählt.
+Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see.
+= Zusammen spielen: Die Leiste zeigt, wie viel jeder von euch gelöst hat. Gegeneinander: Die Leiste des Gegners ist besser zu sehen.
+No music
+= Keine Musik
+Sound settings: the lists say that they are about songs.
+= Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht.
+Chat, {0} new
+= Chat, {0} neu
+Show messages during a duel
+= Nachrichten im Duell zeigen
+The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture.
+= Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild.
+Links to a duel work on the maps of the biggest cities and of the French departments, too.
+= Duell-Links funktionieren auch bei den größten Städten und den Départements in Frankreich.
+The patch notes open in a window, from the corner at the top right.
+= Die Versionshinweise öffnen sich in einem Fenster, über die Ecke oben rechts.
+The sound button is with the zoom buttons on the left, all sound settings are there.
+= Der Ton-Knopf sitzt links bei den Zoom-Knöpfen, dort sind alle Toneinstellungen.
+Choosing a song: clearer, and with a button to listen to it.
+= Songs auswählen: verständlicher und mit einem Knopf zum Anhören.
+The way back to the lobby no longer covers the chat.
+= „Zurück zur Lobby“ verdeckt den Chat nicht mehr.
+in a quiz
+= im Quiz
+in Time Rush
+= im Time Rush
+in a duel
+= im Duell
+in a lesson
+= beim Lernen
+on the map
+= auf der Karte
+Song {0}
+= Song {0}
+Listen to it
+= Anhören
+Which song plays …
+= Welcher Song läuft …
+Patch notes
+= Versionshinweise
+Founder
+= Gründer
+Chief designer
+= Chefgestalter
+Only you have it
+= Hast nur du
+Special titles for the people behind Learnable maps.
+= Sondertitel für die Menschen hinter Learnable maps.
+List of friends: a space between you and your title.
+= Freundesliste: Abstand zwischen „Du“ und deinem Titel.
+The sound settings are only at the sound button now, no longer in the profile.
+= Die Toneinstellungen gibt es nur noch am Ton-Knopf, nicht mehr im Profil.
+A new logo: the pin with the cap. For some weeks it dresses for the season.
+= Ein neues Logo: der Pin mit dem Hut. Ein paar Wochen lang kleidet er sich passend zur Jahreszeit.
+A click on a place that is green already is no mistake any more.
+= Ein Klick auf ein Gebiet, das schon grün ist, zählt nicht mehr als Fehler.
+A shared link to a continent, or to a country on the map of the biggest cities, says so in its preview, and the map shows the chosen part when it opens.
+= Ein geteilter Link zu einem Kontinent oder zu einem Land auf der Karte der größten Städte nennt ihn in der Vorschau, und die Karte zeigt beim Öffnen den gewählten Teil.
+The sound button is at the top left of the map and stays there in a quiz and in a lesson. The button to share is beside the title.
+= Der Ton-Knopf sitzt oben links auf der Karte und bleibt dort auch im Quiz und beim Lernen. Der Knopf zum Teilen steht neben dem Titel.
+Chat during a live duel: a button beside the emotes, or Enter. New messages show up as a bubble, a number counts what is unread.
+= Chat im laufenden Live-Duell: über den Knopf neben den Emotes oder mit Enter. Neue Nachrichten erscheinen als Blase, eine Zahl zählt die ungelesenen.
+Emojis in the chat: type :lol: or pick one from the list.
+= Emojis im Chat: :lol: tippen oder aus der Liste wählen.
