@@ -24,6 +24,8 @@ Static pages without a build step. They also work when opened straight from disk
 | | Highlight province borders (option, key A): thick province borders, code areas only as colors |
 | `learn/refs.js` | 3-digit maps: places and codes named in the texts, lit up on the map |
 | `learn/mentions.js`, `learn/places/<key>.js` | The same for all other maps. Made by `learn/tools/mentions.py`, see "Names in texts" in `learn/QUIZ.md` |
+| `learn/preview/`, `go/` | Pictures for shared links, and a small page for every view so that its link has its own title and picture. Made by `node learn/tools/previews.js` from `views` in the pages, see "Link previews" in [`learn/QUIZ.md`](learn/QUIZ.md) |
+| `learn/fonts/` | Nunito (OFL), for the pictures |
 | `learn/theme.css` | Colors and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | The road map: roads, rivers, lakes. For Argentina and Vietnam also what each border follows |
@@ -35,13 +37,14 @@ Static pages without a build step. They also work when opened straight from disk
 
 ## Add a map with `quiz.js`
 
-See [`learn/QUIZ.md`](learn/QUIZ.md). Then add it to `maps` in `learn/catalog.js` and to a suite in `tests/run.js`. `node tests/data_check.js` checks data, pages and catalog in a second, without a browser.
+See [`learn/QUIZ.md`](learn/QUIZ.md). Then add it to `maps` in `learn/catalog.js` and to a suite in `tests/run.js`, and run `node learn/tools/previews.js` for its link preview. `node tests/data_check.js` checks data, pages and catalog in a second, without a browser.
 
 ## Add a country with border tour and lesson (`map-quiz.js`)
 
 1. Create `data/`, `geo/` and `index/` files with the same shape as the existing ones.
-2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: families (color, name, `ways` = how to walk through the area by the 3rd digit, `[["341 342", "Up the river"], ...]`, only where that helps: each line is a row in the panel, drawn on the map in changing colors and practiced first in the lesson, at most three lines per area: neighbors get a line, an area far from the others stands alone (`["227", "On its own."]`), no line is mostly gray, see `learn/TEACH.md`; every code of the area is in one of them), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `lead` and `intro` (text around it), `anchors` (one or two big cities per 2-digit area), `marks` (one to five cities per 2-digit area that are easy to find on the game map, most important first), `short` (shorter names for tight spots), `near` (neighbor countries on the road map). `lesson` holds the slides of "Teach me" (types of slides: top of `learn/lesson.js`; without it there is no button). `id` is the prefix of the saved progress and must never change later.
+2. Copy a `learnable-phone-codes-*.html` and change `window.LEARN`: `views` (title and text for `2` and `3`, see "Link previews" in `learn/QUIZ.md`), families (color, name, `ways` = how to walk through the area by the 3rd digit, `[["341 342", "Up the river"], ...]`, only where that helps: each line is a row in the panel, drawn on the map in changing colors and practiced first in the lesson, at most three lines per area: neighbors get a line, an area far from the others stands alone (`["227", "On its own."]`), no line is mostly gray, see `learn/TEACH.md`; every code of the area is in one of them), number formats, links, `search` (words for the GeoGuessr map search) and `read` (parts of an example number), `lead` and `intro` (text around it), `anchors` (one or two big cities per 2-digit area), `marks` (one to five cities per 2-digit area that are easy to find on the game map, most important first), `short` (shorter names for tight spots), `near` (neighbor countries on the road map). `lesson` holds the slides of "Teach me" (types of slides: top of `learn/lesson.js`; without it there is no button). `id` is the prefix of the saved progress and must never change later.
 3. Add an entry to `maps` in `learn/catalog.js`.
+4. `node learn/tools/previews.js` makes the link preview.
 
 The scripts read downloaded source files from a work folder; each one says at the top what it needs. Order for Argentina: `argentina_1_towns.py`, `argentina_2_regions.py`, `argentina_shapes.sh` (mapshaper: `s2.json`, `s3.json`, `s4.json`, `c2.json`), `argentina_3_data.py`, `geography.py`, `population.py`, `provinces.py` (province shapes for the hints), `places.py` (small towns). For Vietnam: `vietnam_phone.py`, `geography.py`, `population.py`, `places.py`.
 

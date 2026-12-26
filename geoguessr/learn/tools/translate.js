@@ -9,7 +9,7 @@
    What a page loads from learn/ comes from <lang>/learn/ if there is such a file, else from ../learn/. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "../.."), TESTS = path.join(G, "../tests/node_modules");
 try { require("acorn"); } catch { process.env.NODE_PATH = [process.env.NODE_PATH, TESTS].filter(Boolean).join(path.delimiter); require("module").Module._initPaths(); }
-const T = require("./texts.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
+const T = require("./texts.js"), PREVIEWS = require("./previews.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
 const PICTURES = [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], SHARED = { quiz: PICTURES, teach: PICTURES, look: PICTURES, overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
 const NO_TEXT = ["atlas-data", "lang", "parts"], SCRIPTS = fs.readdirSync(path.join(G, "learn")).filter(f => /\.js$/.test(f)).map(f => f.slice(0, -3)).filter(f => !NO_TEXT.includes(f)); // every script, so a new one cannot be forgotten. Without texts: outlines, the switch of the language, names of parts (parts.js makes the German ones)
 const PAGES = fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f)), nameOf = f => f.replace(/^learnable-|\.html$/g, "");
@@ -53,7 +53,7 @@ function build(lang) {
   /* pages */
   const raw = {};
   for (const f of PAGES) {
-    const name = nameOf(f), html = read(f), w = world(); for (const m of html.matchAll(/<script src="(learn\/(?:data|geo)\/[^"?]*)/g)) run(read(m[1]), w); const key = /learn\/data\/([\w-]+)\.js/.exec(html)?.[1];
+    const name = nameOf(f), html = PREVIEWS.bare(read(f)), w = world(); for (const m of html.matchAll(/<script src="(learn\/(?:data|geo)\/[^"?]*)/g)) run(read(m[1]), w); const key = /learn\/data\/([\w-]+)\.js/.exec(html)?.[1];
     const names = new Set(), walk = (v, k) => { if (typeof v === "string") { if (k !== "hint" && k !== "p" && v.length < 50) names.add(v); } else if (Array.isArray(v)) v.forEach(x => walk(x, k)); else if (v && typeof v === "object") for (const q in v) if (q !== "more") walk(v[q], q); }; if (name !== "world") { walk(w.LEARN_DATA, ""); walk(w.LEARN_GEO, ""); }
     let p = T.page(html, (kind, s) => {
       const say = t => { if (/^width=/.test(t.key)) return null; const v = look(t.key, ["pages", pg, name], ["pages", pg, "*"], ["data", dt, "*"], name === "world" ? ["data", dt, name] : ["data", {}, ""]) ?? (ofWorld(name) ? look(t.key, ["data", dt, "world"]) : undefined) ?? (names.has(t.key) ? t.key : undefined); if (kind === "js" && isId(t.prop.split("."))) return null; if (v === undefined) { if (kind === "html" || readable(t, names)) bad.push(`pages.txt: missing, ${name}: ${t.key.replace(/\n/g, "\\n")}`); return null; }
@@ -93,7 +93,7 @@ function build(lang) {
     if (out[`learn/names/${key}.js`]) h = h.replace(/<script src="learn\/data\/[\w-]+\.js[^>]*><\/script>/, m => `${m}<script src="learn/names/${key}.js"></script>`).replace(/<script src="learn\/(?:map-)?quiz\.js/, m => `<script>_${lang}.names()</script>${m}`); // some pages use the names at once, the map comes later
     h = h.replace(/<script src="learn\/catalog\.js/, m => `<script src="learn/words.js"></script>${m}`);
     h = h.replace(/(src|href)="(learn\/[^"?]+)(\?v=\d+)?"/g, (m, a, p, v) => out[p] ? `${a}="${p}?v=${hash(out[p])}"` : `${a}="../${p}${v || ""}"`);
-    out[f] = h;
+    out[f] = PREVIEWS.put(h, f, lang); // title, description and picture of the link preview
   }
   for (const [n, d] of [["ui", ui], ["pages", pg], ["data", dt]]) for (const s in d) for (const k in d[s]) if (!used.has(n + "\0" + s + "\0" + k)) bad.push(`${n}.txt: no longer used${s === "*" ? "" : `, ${s}`}: ${k.replace(/\n/g, "\\n")}`);
   return { out, bad };

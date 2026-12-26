@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Mexico</title>
-<meta name="description" content="Learn Mexico's phone area codes on a map: the 8 zones of the first digit and the areas of the first two digits, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Mexico phone codes: 1st digit</title>
+<meta name="description" content="The first digit of a phone number splits Mexico into 8 zones. Learn them and you know where to start.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mexico phone codes: 1st digit">
+<meta property="og:description" content="The first digit of a phone number splits Mexico into 8 zones. Learn them and you know where to start.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-phone-codes-mexico.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-mexico-1.jpg?v=85ebea3f">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mexico phone codes: 1st digit, 8 zones">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-mexico.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-mexico.js?v=800045"></script>
@@ -22,7 +36,11 @@
 const TH = {"22":"219873654","23":"8123657","24":"68194753","27":"12438695","28":"7825134","29":"467","31":"12435796","32":"253741986","34":"186724359","35":"132465897","37":"84356127","38":"469827351","39":"25314","41":"85129743","42":"789514326","43":"46812357","44":"243915687","45":"236897145","46":"124689537","47":"729346851","48":"18793562","49":"2365489","58":"8","59":"57413269","61":"482635","62":"425796381","63":"198763524","64":"642879513","65":"6371298","66":"47298351","67":"3267514","68":"67","69":"54867","71":"235479816","72":"296871453","73":"543268197","74":"471562893","75":"35674891","76":"264758193","77":"715326948","78":"2436915","79":"71","82":"6184539","83":"341652","84":"42165","86":"8761429","87":"18723","89":"94712","91":"967843","92":"1234","93":"783246","95":"1384","96":"123768549","97":"12","98":"41327568","99":"983716245"};
 const BIG2 = ["33", "55", "81"];
 window.LEARN = {
-  key:"mexico-phone", id:"mxcodes", country:"Mexico", title:"Learnable Phone Codes Mexico",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Mexico phone codes: 1st digit", text:"The first digit of a phone number splits Mexico into {n} zones. Learn them and you know where to start."},
+    2:{title:"Mexico phone codes: 2 digits", text:"Two digits of a phone number lead you to one of {n} areas of Mexico. Can you place them all?"}
+  },
+  key:"mexico-phone", id:"mxcodes", country:"Mexico",
   placeholder:"e.g. 951 123 4567 or Oaxaca",
   search:"mexico phone",
   altStyle:true,

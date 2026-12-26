@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Pole Plates Japan</title>
-<meta name="description" content="Learn the pole plates and guy wire covers of Japan's ten power companies on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Pole plates of Japan</title>
+<meta name="description" content="Every power company in Japan has its own plates. Look at a pole and you know which of 10 regions it is.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pole plates of Japan">
+<meta property="og:description" content="Every power company in Japan has its own plates. Look at a pole and you know which of 10 regions it is.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-pole-plates-japan.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/pole-plates-japan-plate.jpg?v=6bc5a8c2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pole plates of Japan, 10 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-pole-plates-japan.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="pole-plates-japan.js?v=693828"></script>
@@ -17,7 +31,11 @@
 <script src="learn/data/japan-poles.js?v=1"></script><script src="learn/data/japan-poles-photos.js?v=5"></script>
 <script>
 window.LEARN = {
-  key:"japan-poles", id:"jppoles", country:"Japan", title:"Learnable Pole Plates Japan", placeholder:"e.g. Kansai or Osaka", search:"japan",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    plate:{title:"Pole plates of Japan", text:"Every power company in Japan has its own plates. Look at a pole and you know which of {n} regions it is."},
+    guy:{title:"Guy wires of Japan", text:"The yellow covers of the guy wires differ by region. Learn the patterns of {n} regions of Japan."}
+  },
+  key:"japan-poles", id:"jppoles", country:"Japan", placeholder:"e.g. Kansai or Osaka", search:"japan",
   layers:[{
     id:"plate", label:"Plates", unit:["area", "areas"], ask:"image", show:"image", thing:"plate", cityLabel:"Main city",
     groups:{

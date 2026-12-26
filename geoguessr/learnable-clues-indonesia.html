@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Clues Indonesia</title>
-<meta name="description" content="Learn the regional clues of Indonesia on a map: roofs, fences, poles and landscapes that only a few provinces have, with a photo quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Regional clues of Indonesia</title>
+<meta name="description" content="A roof, a fence, a pole: 60 clues that you find in only one part of Indonesia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Regional clues of Indonesia">
+<meta property="og:description" content="A roof, a fence, a pole: 60 clues that you find in only one part of Indonesia.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-clues-indonesia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/clues-indonesia-clue.jpg?v=50a2de9c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regional clues of Indonesia, 60 clues">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-clues-indonesia.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
@@ -16,7 +30,10 @@
 <script src="learn/data/indonesia-clues.js?v=3"></script><script src="learn/data/indonesia-clues-photos.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"indonesia-clues", id:"idclues", country:"Indonesia", title:"Learnable Clues Indonesia", placeholder:"e.g. Bali, painted fence or Siger", search:"indonesia",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    clue:{title:"Regional clues of Indonesia", text:"A roof, a fence, a pole: {n} clues that you find in only one part of Indonesia."}
+  },
+  key:"indonesia-clues", id:"idclues", country:"Indonesia", placeholder:"e.g. Bali, painted fence or Siger", search:"indonesia",
   layers:[{
     id:"clue", label:"Clues", unit:["clue", "clues"], clues:["province", "provinces"], ask:"image", show:"abbr", beside:true, thing:"clue",
     marks:{

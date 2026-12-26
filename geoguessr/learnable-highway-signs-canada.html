@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Highway Signs Canada</title>
-<meta name="description" content="Learn the highway signs of Canada's provinces and territories on a map, with what to look at on each sign and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Highway signs of Canada</title>
+<meta name="description" content="The highway number tells you the way, the shape of the sign tells you the province. Learn all 12 signs.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Highway signs of Canada">
+<meta property="og:description" content="The highway number tells you the way, the shape of the sign tells you the province. Learn all 12 signs.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-highway-signs-canada.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/highway-signs-canada-sign.jpg?v=0657cb7c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Highway signs of Canada, 12 provinces and territories">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-highway-signs-canada.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="provinces-canada.js?v=785048"></script>
@@ -16,7 +30,10 @@
 <script src="learn/data/canada-signs.js?v=2"></script>
 <script>
 window.LEARN = {
-  key:"canada-signs", id:"casigns", country:"Canada", title:"Learnable Highway Signs Canada", placeholder:"e.g. Alberta or AB", search:"canada provinces",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    sign:{title:"Highway signs of Canada", text:"The highway number tells you the way, the shape of the sign tells you the province. Learn all {n} signs.", unit:"provinces and territories"}
+  },
+  key:"canada-signs", id:"casigns", country:"Canada", placeholder:"e.g. Alberta or AB", search:"canada provinces",
   layers:[{
     id:"sign", label:"Highway signs", unit:["province", "provinces"], ask:"image", show:"image",
     marks:{

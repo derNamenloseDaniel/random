@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Philippines</title>
-<meta name="description" content="Learn the regions, provinces and islands of the Philippines on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Regions of the Philippines</title>
+<meta name="description" content="CALABARZON, MIMAROPA, SOCCSKSARGEN: learn the 18 regions and what is behind the names.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Regions of the Philippines">
+<meta property="og:description" content="CALABARZON, MIMAROPA, SOCCSKSARGEN: learn the 18 regions and what is behind the names.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-provinces-philippines.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/provinces-philippines-region.jpg?v=7ee0cab7">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regions of the Philippines, 18 regions">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-philippines.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="provinces-philippines.js?v=155086"></script>
@@ -16,8 +30,13 @@
 <script src="learn/data/philippines-provinces.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    region:{title:"Regions of the Philippines", text:"CALABARZON, MIMAROPA, SOCCSKSARGEN: learn the {n} regions and what is behind the names."},
+    province:{title:"Provinces of the Philippines", text:"Signs often name the province, the map in the game does not. Learn where they are and find the town faster."},
+    island:{title:"Islands of the Philippines", text:"Luzon, Mindanao and then? Learn {n} islands and island groups of the Philippines."}
+  },
   key:"philippines-provinces", id:"phprov",
-  country:"Philippines", title:"Learnable Provinces Philippines",
+  country:"Philippines",
   placeholder:"e.g. Bicol, Cebu or Tacloban",
   search:"philippines",
   layers:[{

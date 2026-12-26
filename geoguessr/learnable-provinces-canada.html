@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Canada</title>
-<meta name="description" content="Learn the 10 provinces and 3 territories of Canada on a map, with capitals, abbreviations and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Provinces of Canada</title>
+<meta name="description" content="10 provinces and 3 territories, from Yukon to Newfoundland. Learn them once and Canada feels smaller.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Provinces of Canada">
+<meta property="og:description" content="10 provinces and 3 territories, from Yukon to Newfoundland. Learn them once and Canada feels smaller.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-provinces-canada.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/provinces-canada-province.jpg?v=a0c6d21c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Provinces of Canada, 13 provinces and territories">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-canada.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="provinces-canada.js?v=785048"></script>
@@ -16,7 +30,10 @@
 <script src="learn/data/canada-provinces.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"canada-provinces", id:"caprov", country:"Canada", title:"Learnable Provinces Canada", placeholder:"e.g. Alberta or AB", search:"canada provinces",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    province:{title:"Provinces of Canada", text:"10 provinces and 3 territories, from Yukon to Newfoundland. Learn them once and Canada feels smaller.", unit:"provinces and territories"}
+  },
+  key:"canada-provinces", id:"caprov", country:"Canada", placeholder:"e.g. Alberta or AB", search:"canada provinces",
   layers:[{
     id:"province", label:"Provinces", unit:["province", "provinces"], ask:"name", show:"abbr",
     groups:{

@@ -2,8 +2,22 @@
 <!-- made by learn/tools/translate.js from learnable-writing-world.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Schrift auf Schildern</title>
-<meta name="description" content="Lern, das Land an der Schrift auf Schildern zu erkennen: an der Schriftart, an besonderen Buchstaben wie ł oder ő und am Wort für Straße. Für alle Länder in GeoGuessr.">
+<!-- previews.js -->
+<title>Schriften auf Schildern</title>
+<meta name="description" content="Viele Schriften gibt es nur in einem Land. Unterscheide 21 davon, ohne ein Wort zu lesen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lernkarten">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Schriften auf Schildern">
+<meta property="og:description" content="Viele Schriften gibt es nur in einem Land. Unterscheide 21 davon, ohne ein Wort zu lesen.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/learnable-writing-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/writing-world-script.jpg?v=9d9114da">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Schriften auf Schildern, 21 Schriften">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-writing-world.html">
 <script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
@@ -16,7 +30,12 @@
 <script src="../learn/data/world-writing.js?v=2"></script><script src="learn/names/world-writing.js?v=8f831d"></script>
 <script>
 window.LEARN = {
-  key:"world-writing", id:"wwriting", country:"Welt", title:"Lernkarte: Schrift auf Schildern", placeholder:"z. B. Litauen oder gatvė", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    script:{title:"Schriften auf Schildern", text:"Viele Schriften gibt es nur in einem Land. Unterscheide {n} davon, ohne ein Wort zu lesen."},
+    letter:{title:"Besondere Buchstaben", text:"Ein ł heißt Polen, ein ő heißt Ungarn. Lern die Buchstaben, die ein Land verraten."},
+    street:{title:"Das Wort für Straße", text:"iela ist Lettland, utca ist Ungarn: {n} Wörter für Straße, die dich zum Land führen."}
+  },
+  key:"world-writing", id:"wwriting", country:"Welt", placeholder:"z. B. Litauen oder gatvė", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"script", label:"Schriften", unit:["Schrift", "Schriften"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Schrift", none:"Hier gibt es nur unsere eigenen Buchstaben.",
     marks:{
@@ -169,6 +188,14 @@ window.LEARN = {
   for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
 }
 </script>
+<<<<<<< HEAD
 <script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
 <script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world-writing.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=2b5617"></script>
+||||||| 9e50ac7
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world-writing.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+=======
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=a87b1d"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa239e"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=4d47b7"></script><script src="../learn/places/world-writing.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+>>>>>>> origin/feat/link-previews
 </body></html>

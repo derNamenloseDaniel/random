@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Kabupaten Indonesia</title>
-<meta name="description" content="Learn all 514 kabupaten and kota of Indonesia on a map, province by province, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Kabupaten of Indonesia</title>
+<meta name="description" content="Signs of schools and mosques often name the kabupaten. There are 514: start with one province.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Kabupaten of Indonesia">
+<meta property="og:description" content="Signs of schools and mosques often name the kabupaten. There are 514: start with one province.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-kabupaten-indonesia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/kabupaten-indonesia-kabupaten.jpg?v=e10f1191">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kabupaten of Indonesia, 514 kabupaten">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-kabupaten-indonesia.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
@@ -16,8 +30,11 @@
 <script src="learn/data/indonesia-kabupaten.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    kabupaten:{title:"Kabupaten of Indonesia", text:"Signs of schools and mosques often name the kabupaten. There are {n}: start with one province."}
+  },
   key:"indonesia-kabupaten", id:"idkab",
-  country:"Indonesia", title:"Learnable Kabupaten Indonesia",
+  country:"Indonesia",
   placeholder:"e.g. Wonosobo, Sleman or Rantepao",
   search:"indonesia kabupaten",
   layers:[{

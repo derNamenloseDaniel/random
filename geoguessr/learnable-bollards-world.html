@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Bollards</title>
-<meta name="description" content="Learn to tell the country from bollards, the posts beside the road: easy ones such as Australia first, then the hard ones such as Norway and Sweden. For every country in GeoGuessr.">
+<!-- previews.js -->
+<title>Bollards: easy</title>
+<meta name="description" content="A bowling pin in Mongolia, two red rings in Ecuador: 13 bollards that you will not mix up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Bollards: easy">
+<meta property="og:description" content="A bowling pin in Mongolia, two red rings in Ecuador: 13 bollards that you will not mix up.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-bollards-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/bollards-world-easy.jpg?v=03bc9daa">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bollards: easy, 13 bollards">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-bollards-world.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
@@ -15,7 +29,12 @@
 <script src="learn/data/world-bollards.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"world-bollards", id:"wbollards", country:"World", title:"Learnable Bollards", placeholder:"e.g. Australia or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    easy:{title:"Bollards: easy", text:"A bowling pin in Mongolia, two red rings in Ecuador: {n} bollards that you will not mix up."},
+    middle:{title:"Bollards: medium", text:"Reflector, shape, the back of the post: {n} bollards that give their country away at a second look."},
+    hard:{title:"Bollards: hard", text:"Norway or Sweden? Germany or Luxembourg? {n} bollards where the small details decide."}
+  },
+  key:"world-bollards", id:"wbollards", country:"World", placeholder:"e.g. Australia or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"easy", label:"Easy", unit:["bollard", "bollards"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"bollard", none:"No easy one here.",
     marks:{

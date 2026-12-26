@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Germany</title>
-<meta name="description" content="Learn which part of Germany a phone number is from. Map, lesson and quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Germany phone codes: 1st digit</title>
+<meta name="description" content="02 is the Rhine and Ruhr, 03 the east. The first digit after the 0 splits Germany into 8 zones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Germany phone codes: 1st digit">
+<meta property="og:description" content="02 is the Rhine and Ruhr, 03 the east. The first digit after the 0 splits Germany into 8 zones.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-phone-codes-germany.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-germany-1.jpg?v=a7043ce4">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Germany phone codes: 1st digit, 8 zones">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-germany.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-germany.js?v=764068"></script>
@@ -16,7 +30,11 @@
 <script src="learn/data/germany-phone.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"germany-phone", id:"decodes", country:"Germany", title:"Learnable Phone Codes Germany", placeholder:"e.g. 0211 123456 or Kiel", search:"germany phone",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Germany phone codes: 1st digit", text:"02 is the Rhine and Ruhr, 03 the east. The first digit after the 0 splits Germany into {n} zones."},
+    2:{title:"Germany phone codes: 2 digits", text:"A phone number on a van or a shop is enough: two digits after the 0 lead you to one of {n} areas."}
+  },
+  key:"germany-phone", id:"decodes", country:"Germany", placeholder:"e.g. 0211 123456 or Kiel", search:"germany phone",
   layers:[{
     id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr",
     groups:{

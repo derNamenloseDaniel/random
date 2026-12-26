@@ -2,8 +2,22 @@
 <!-- made by learn/tools/translate.js from learnable-poles-world.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Strommasten</title>
-<meta name="description" content="Lern, das Land am Strommast zu erkennen: zuerst Streifen, Löcher und Leitern, dann die Isolatoren an der Spitze. Für die Länder in GeoGuessr.">
+<!-- previews.js -->
+<title>Strommasten: leicht</title>
+<meta name="description" content="Streifen, große Löcher, ein kleines blaues Schild: 14 Strommasten, die das Land schnell verraten.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lernkarten">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Strommasten: leicht">
+<meta property="og:description" content="Streifen, große Löcher, ein kleines blaues Schild: 14 Strommasten, die das Land schnell verraten.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/learnable-poles-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/poles-world-easy.jpg?v=b703c01d">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strommasten: leicht, 14 Masten">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-poles-world.html">
 <script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
@@ -16,7 +30,12 @@
 <script src="../learn/data/world-poles.js?v=1"></script><script src="learn/names/world-poles.js?v=0b9eee"></script>
 <script>
 window.LEARN = {
-  key:"world-poles", id:"wpoles", country:"Welt", title:"Lernkarte: Strommasten", placeholder:"z. B. Rumänien oder Löcher", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    easy:{title:"Strommasten: leicht", text:"Streifen, große Löcher, ein kleines blaues Schild: {n} Strommasten, die das Land schnell verraten."},
+    middle:{title:"Strommasten: mittel", text:"Leitern, Rillen, Aufkleber: {n} Strommasten, die ihr Land auf den zweiten Blick zeigen."},
+    hard:{title:"Strommasten: schwer", text:"Ein schlichter Mast? Schau an die Spitze. {n} Masten, die du an Isolatoren und Details unterscheidest."}
+  },
+  key:"world-poles", id:"wpoles", country:"Welt", placeholder:"z. B. Rumänien oder Löcher", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"easy", label:"Leicht", unit:["Mast", "Masten"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Mast", none:"Hier gibt es keinen leichten.",
     marks:{
@@ -130,6 +149,14 @@ window.LEARN = {
   for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
 }
 </script>
+<<<<<<< HEAD
 <script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
 <script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world-poles.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=2b5617"></script>
+||||||| 9e50ac7
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world-poles.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+=======
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=a87b1d"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa239e"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=4d47b7"></script><script src="../learn/places/world-poles.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+>>>>>>> origin/feat/link-previews
 </body></html>

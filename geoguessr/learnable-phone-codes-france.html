@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes France</title>
-<meta name="description" content="Learn which part of France a phone number is from. Map, lesson and quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>France phone codes</title>
+<meta name="description" content="01 is Paris and around it, 05 the southwest. Learn the 5 zones and a phone number gives you the region.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="France phone codes">
+<meta property="og:description" content="01 is Paris and around it, 05 the southwest. Learn the 5 zones and a phone number gives you the region.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-phone-codes-france.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-france-1.jpg?v=64aaf8d4">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="France phone codes, 5 zones">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-france.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="departments-france.js?v=525788"></script>
@@ -16,7 +30,10 @@
 <script src="learn/data/france-phone.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"france-phone", id:"frcodes", country:"France", title:"Learnable Phone Codes France", placeholder:"e.g. 04 91 12 34 56 or Lyon", search:"france phone",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"France phone codes", text:"01 is Paris and around it, 05 the southwest. Learn the {n} zones and a phone number gives you the region."}
+  },
+  key:"france-phone", id:"frcodes", country:"France", placeholder:"e.g. 04 91 12 34 56 or Lyon", search:"france phone",
   layers:[{
     id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr",
     groups:{

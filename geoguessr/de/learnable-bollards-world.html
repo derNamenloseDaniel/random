@@ -2,8 +2,22 @@
 <!-- made by learn/tools/translate.js from learnable-bollards-world.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Leitpfosten</title>
-<meta name="description" content="Lern, das Land an den Leitpfosten neben der Straße zu erkennen: zuerst leichte wie Australien, dann schwere wie Norwegen und Schweden. Für alle Länder in GeoGuessr.">
+<!-- previews.js -->
+<title>Leitpfosten: leicht</title>
+<meta name="description" content="Ein Kegel in der Mongolei, zwei rote Ringe in Ecuador: 13 Leitpfosten, die du nicht verwechselst.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lernkarten">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Leitpfosten: leicht">
+<meta property="og:description" content="Ein Kegel in der Mongolei, zwei rote Ringe in Ecuador: 13 Leitpfosten, die du nicht verwechselst.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/learnable-bollards-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/bollards-world-easy.jpg?v=1b63602c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Leitpfosten: leicht, 13 Leitpfosten">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-bollards-world.html">
 <script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
@@ -16,7 +30,12 @@
 <script src="../learn/data/world-bollards.js?v=1"></script><script src="learn/names/world-bollards.js?v=b2fd1c"></script>
 <script>
 window.LEARN = {
-  key:"world-bollards", id:"wbollards", country:"Welt", title:"Lernkarte: Leitpfosten", placeholder:"z. B. Australien oder gelb", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    easy:{title:"Leitpfosten: leicht", text:"Ein Kegel in der Mongolei, zwei rote Ringe in Ecuador: {n} Leitpfosten, die du nicht verwechselst."},
+    middle:{title:"Leitpfosten: mittel", text:"Reflektor, Form, Rückseite: {n} Leitpfosten, die ihr Land auf den zweiten Blick verraten."},
+    hard:{title:"Leitpfosten: schwer", text:"Norwegen oder Schweden? Deutschland oder Luxemburg? {n} Leitpfosten, bei denen Details entscheiden."}
+  },
+  key:"world-bollards", id:"wbollards", country:"Welt", placeholder:"z. B. Australien oder gelb", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"easy", label:"Leicht", unit:["Leitpfosten", "Leitpfosten"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Leitpfosten", none:"Hier gibt es keinen leichten.",
     marks:{
@@ -128,6 +147,14 @@ window.LEARN = {
   for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
 }
 </script>
+<<<<<<< HEAD
 <script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
 <script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world-bollards.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=2b5617"></script>
+||||||| 9e50ac7
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world-bollards.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+=======
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=a87b1d"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa239e"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=4d47b7"></script><script src="../learn/places/world-bollards.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+>>>>>>> origin/feat/link-previews
 </body></html>

@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Indonesia</title>
-<meta name="description" content="Learn the 38 provinces and the main islands of Indonesia on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Provinces of Indonesia</title>
+<meta name="description" content="Sumut, Jabar, Kalteng: learn to read the short names on signs and place all 38 provinces.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Provinces of Indonesia">
+<meta property="og:description" content="Sumut, Jabar, Kalteng: learn to read the short names on signs and place all 38 provinces.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-provinces-indonesia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/provinces-indonesia-province.jpg?v=3ceedc01">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Provinces of Indonesia, 38 provinces">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-indonesia.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
@@ -16,8 +30,12 @@
 <script src="learn/data/indonesia-provinces.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    province:{title:"Provinces of Indonesia", text:"Sumut, Jabar, Kalteng: learn to read the short names on signs and place all {n} provinces."},
+    island:{title:"Islands of Indonesia", text:"Java you know. But Sumbawa, Flores and Alor? Learn {n} islands of Indonesia on the map."}
+  },
   key:"indonesia-provinces", id:"idprov",
-  country:"Indonesia", title:"Learnable Provinces Indonesia",
+  country:"Indonesia",
   placeholder:"e.g. Kalbar, Lombok or Makassar",
   search:"indonesia",
   layers:[{
