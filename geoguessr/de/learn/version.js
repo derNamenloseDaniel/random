@@ -83,7 +83,7 @@
   const kept = (box, k, v) => { try { if (v === undefined) return JSON.parse(box().getItem(k)); box().setItem(k, JSON.stringify(v)); } catch {} return null; }, news = v => kept(() => localStorage, "learn.newest", v), tab = v => kept(() => sessionStorage, "learn.fresh", v);
   const tries = v => { const o = tab(); return o?.v === v ? o.pages?.[location.pathname] || 0 : 0; };
   let newer = "", waited = false, timer = 0, going = null, pill = null, touched = /^#(join|key)=/.test(location.hash), first = true, hold = 0, was = null; // touched: the player has done something here. A code to connect a device works only once, so that page stays, too. was: what is to be brought back
-  for (const k of ["pointerdown", "keydown", "wheel"]) addEventListener(k, () => { touched = true; }, {capture:true, passive:true, once:true});
+  { const hand = () => { touched = true; }, o = {capture:true, passive:true, once:true}; addEventListener("pointerdown", hand, o); addEventListener("keydown", hand, o); addEventListener("wheel", hand, o); }
   async function ask(now, ms = 8000) { // the newest version there is, past every cache. "": this is it
     if (!/^http/.test(location.protocol) || navigator.onLine === false) return ""; const l = news(); let v = l?.v || "";
     if (now || !l || Math.abs(Date.now() - l.at) > EVERY) { news({v, at:Date.now()}); try { const r = await fetch(src.split("?")[0], {cache:"no-store", signal:AbortSignal.timeout(ms)}), t = r.ok ? await r.text() : ""; v = /\bv:"(\d+\.\d+)"/.exec(t)?.[1] || v; news({v, at:Date.now()}); } catch {} }
