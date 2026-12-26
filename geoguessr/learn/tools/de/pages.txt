@@ -9077,6 +9077,30 @@ Lookalike countries: America
 = Ähnliche Länder: Amerika
 Mexico or Guatemala? Chile or Argentina? {n} clues that settle it when two countries look alike.
 = Mexiko oder Guatemala? Chile oder Argentinien? {n} Hinweise, die zwischen ähnlichen Ländern entscheiden.
+Black on yellow
+= Schwarz auf Gelb
+Yellow on black
+= Gelb auf Schwarz
+Red on white
+= Rot auf Weiß
+White on red
+= Weiß auf Rot
+Black on white
+= Schwarz auf Weiß
+White on black
+= Weiß auf Schwarz
+White on blue
+= Weiß auf Blau
+Yellow on blue
+= Gelb auf Blau
+Yellow, almost orange
+= Gelb, fast orange
+Thin red border
+= Dünner roter Rand
+Thin white rim
+= Dünner weißer Rand
+Thin black line inside
+= Innen dünne schwarze Linie
 Yellow with some orange
 = Gelb mit etwas Orange
 Long dash at the edge
@@ -9549,10 +9573,6 @@ Straight arm, right
 = Gerader Arm rechts
 Left again
 = Wieder links
-Red arrow on white
-= Roter Pfeil auf Weiß
-Black arrow on yellow
-= Schwarzer Pfeil auf Gelb
 Three lines in the middle
 = Drei Linien in der Mitte
 White dashes between the yellow
@@ -9581,8 +9601,6 @@ Back: gray
 = Hinten: grau
 They drive on the left
 = Hier fährt man links
-Black arrow on white
-= Schwarzer Pfeil auf Weiß
 Steel beam
 = Stahlträger
 Second steel beam
@@ -11554,3 +11572,318 @@ Cantons of Switzerland
 = Kantone der Schweiz
 French, Italian or German on the sign? Learn where the {n} cantons are and which language they speak.
 = Französisch, Italienisch oder Deutsch auf dem Schild? Lern die {n} Kantone und ihre Sprachen.
+## chevrons-world
+e.g. Chile or blue
+= z. B. Chile oder blau
+Easy
+= Leicht
+arrow sign
+= Pfeiltafel
+No easy sign here. Look under \"All\".
+= Hier gibt es keine leichte. Schau unter „Alle“ nach.
+Blue
+= Blau
+The best ones: only six countries have blue arrow signs.
+= Die besten: Nur sechs Länder haben blaue Pfeiltafeln.
+Red and white
+= Rot und weiß
+Is the arrow red or white? Is there a border?
+= Ist der Pfeil rot oder weiß? Gibt es einen Rand?
+Black and white
+= Schwarz und weiß
+Is the arrow black or white? One arrow or a long board?
+= Ist der Pfeil schwarz oder weiß? Ein Pfeil oder eine lange Tafel?
+Yellow and black
+= Gelb und schwarz
+Black on yellow is common. These are the special ones.
+= Schwarz auf Gelb gibt es oft. Das hier sind die besonderen.
+Pairs
+= Paare
+Which of the two countries is it?
+= Welches der beiden Länder ist es?
+This country is not in a pair here.
+= Dieses Land kommt hier in keinem Paar vor.
+Nordic countries
+= Nordische Länder
+Blue is Sweden, red is Denmark, black with yellow arrows is Norway or Finland.
+= Blau ist Schweden, Rot ist Dänemark, Schwarz mit gelben Pfeilen ist Norwegen oder Finnland.
+Baltic states
+= Baltikum
+White arrows on red are Estonia. Latvia and Lithuania look the same.
+= Weiße Pfeile auf Rot sind Estland. Lettland und Litauen sehen gleich aus.
+The United Kingdom is black and white, Ireland black and yellow.
+= Das Vereinigte Königreich ist schwarz-weiß, Irland schwarz-gelb.
+Middle and southeast
+= Mitte und Südosten
+Color of the arrow first, then the background.
+= Erst die Farbe des Pfeils, dann der Hintergrund.
+Red is Argentina, black with a yellow arrow is Brazil.
+= Rot ist Argentinien, Schwarz mit gelbem Pfeil ist Brasilien.
+Southeast Asia and Oceania
+= Südostasien und Ozeanien
+Mostly yellow, so look at the border.
+= Meistens gelb, also achte auf den Rand.
+All
+= Alle
+Red and white in the south, yellow in Uganda.
+= Rot-weiß im Süden, gelb in Uganda.
+Mostly yellow and black. Red and white in the Philippines, Turkey and the Emirates.
+= Meistens gelb-schwarz. Rot-weiß auf den Philippinen, in der Türkei und in den Emiraten.
+Red and white in the middle and the east, black and white in the south, yellow and black at the west and north edge.
+= Rot-weiß in der Mitte und im Osten, schwarz-weiß im Süden, gelb-schwarz am westlichen und nördlichen Rand.
+All yellow with a black arrow.
+= Alle gelb mit schwarzem Pfeil.
+Yellow and black, only Argentina is red and white.
+= Gelb-schwarz, nur Argentinien ist rot-weiß.
+New Zealand is yellow. Australia has black and white signs, too.
+= Neuseeland ist gelb. Australien hat auch schwarz-weiße.
+yellow and black
+= gelb und schwarz
+red and white
+= rot und weiß
+Other colors
+= Andere Farben
+black and white, blue, or two kinds
+= schwarz-weiß, blau oder zwei Arten
+Which colors do most arrow signs in curves have here? The arrow keys work too.
+= Welche Farben haben die meisten Pfeiltafeln hier? Die Pfeiltasten gehen auch.
+black on yellow
+= Schwarz auf Gelb
+yellow on black
+= Gelb auf Schwarz
+orange-yellow on black
+= Orangegelb auf Schwarz
+red on white
+= Rot auf Weiß
+white on red
+= Weiß auf Rot
+black on white
+= Schwarz auf Weiß
+white on black
+= Weiß auf Schwarz
+white on blue
+= Weiß auf Blau
+yellow on blue
+= Gelb auf Blau
+blue on white
+= Blau auf Weiß
+long board
+= lange Tafel
+Arrow
+= Pfeil
+Source
+= Quelle
+The most common arrow signs in curves
+= Die häufigsten Pfeiltafeln in Kurven
+Not asked
+= Nicht abgefragt
+The arrows in the curve
+= Die Pfeile in der Kurve
+Sharp curves have signs with arrows. Every country picks its own colors, so one curve can tell you where you are.
+= In scharfen Kurven stehen Tafeln mit Pfeilen. Jedes Land hat seine eigenen Farben, also kann dir eine einzige Kurve verraten, wo du bist.
+Black board with yellow arrows beside an empty road
+= Schwarze Tafel mit gelben Pfeilen an einer leeren Straße
+on black
+= auf Schwarz
+Kenneth Allen
+= 
+Blue signs with one white arrow each, in a curve
+= Blaue Tafeln mit je einem weißen Pfeil in einer Kurve
+on blue
+= auf Blau
+Marc Mongenet
+= 
+Look at three things: the color of the arrow, the color behind it, and the border.
+= Achte auf drei Dinge: die Farbe des Pfeils, die Farbe dahinter und den Rand.
+Signs at road works have other colors. Do not count those.
+= An Baustellen haben die Tafeln andere Farben. Die zählen nicht.
+Wikimedia Commons: photos by country
+= Wikimedia Commons: Fotos nach Land
+Free photos of the same signs.
+= Freie Fotos von diesen Tafeln.
+Plonk It: guide
+= Plonk It: Guide
+Every country with all its clues.
+= Jedes Land mit allen Hinweisen.
+Signs: the road sign rules of each country and photos, the source is linked below every entry. Not asked, because there was no solid source: Bhutan, Bolivia, Bulgaria, Dominican Republic, Ghana, Jordan, Kenya, Kosovo, Kyrgyzstan, Laos, Lebanon, Malta, Monaco, Mongolia, Nigeria, Palestine, Panama, Paraguay, Rwanda, San Marino, Senegal, Sri Lanka, São Tomé and Príncipe and Tunisia. All drawings are our own, simplified. The photos are cropped. Outlines:
+= Tafeln: die Verkehrszeichen-Regeln der Länder und Fotos, die Quelle ist unter jedem Eintrag verlinkt. Nicht abgefragt, weil es keine sichere Quelle gab: Bhutan, Bolivien, Bulgarien, Dominikanische Republik, Ghana, Jordanien, Kenia, Kirgisistan, Kosovo, Laos, Libanon, Malta, Monaco, Mongolei, Nigeria, Palästina, Panama, Paraguay, Ruanda, San Marino, São Tomé und Príncipe, Senegal, Sri Lanka und Tunesien. Alle Zeichnungen sind von uns und vereinfacht. Die Fotos sind zugeschnitten. Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Blue signs
+= Blaue Tafeln
+rare colors
+= seltene Farben
+One arrow per sign is France, several on one board are Spain.
+= Ein Pfeil pro Tafel ist Frankreich, mehrere auf einer Tafel sind Spanien.
+Red with something special
+= Rot mit einer Besonderheit
+A red border, a gap at the tip, or taller than wide.
+= Ein roter Rand, eine Lücke an der Spitze oder höher als breit.
+White arrows on red
+= Weiße Pfeile auf Rot
+Most countries have it the other way round: a red arrow on white.
+= In den meisten Ländern ist es umgekehrt: ein roter Pfeil auf Weiß.
+Black arrow: Slovenia to North Macedonia. White arrow: Italy, Switzerland, Albania and Greece.
+= Schwarzer Pfeil: Slowenien bis Nordmazedonien. Weißer Pfeil: Italien, Schweiz, Albanien und Griechenland.
+A yellow arrow on black is rare. In most countries it is a black arrow on yellow.
+= Ein gelber Pfeil auf Schwarz ist selten. In den meisten Ländern ist es ein schwarzer Pfeil auf Gelb.
+you know the special signs now
+= du kennst jetzt die besonderen Tafeln
+pairs that look alike are next
+= als Nächstes kommen Paare, die sich ähneln
+Norway, Sweden, Finland or Denmark?
+= Norwegen, Schweden, Finnland oder Dänemark?
+pairs
+= Paare
+Four neighbors, three colors. Norway and Finland are both yellow on black, only the yellow of Norway is more orange.
+= Vier Nachbarn, drei Farben. Norwegen und Finnland haben beide Gelb auf Schwarz, nur ist das Gelb in Norwegen eher orange.
+Estonia or its neighbors?
+= Estland oder die Nachbarn?
+White arrows on red are Estonia. Latvia and Lithuania cannot be told apart.
+= Weiße Pfeile auf Rot sind Estland. Lettland und Litauen kann man nicht unterscheiden.
+United Kingdom or Ireland?
+= Vereinigtes Königreich oder Irland?
+White is the United Kingdom, yellow is Ireland.
+= Weiß ist das Vereinigte Königreich, Gelb ist Irland.
+France and its neighbors
+= Frankreich und seine Nachbarn
+Blue in France and Spain, yellow on black in Portugal, white on black in Italy.
+= Blau in Frankreich und Spanien, Gelb auf Schwarz in Portugal, Weiß auf Schwarz in Italien.
+Belgium or Luxembourg?
+= Belgien oder Luxemburg?
+Luxembourg changes from black to blue, but the arrows stay yellow.
+= Luxemburg wechselt von Schwarz zu Blau, aber die Pfeile bleiben gelb.
+Around the Alps
+= Rund um die Alpen
+Red is Germany or Austria. Italy and Slovenia are each other's opposite.
+= Rot ist Deutschland oder Österreich. Italien und Slowenien sind genau umgekehrt.
+Hungary and the Balkans
+= Ungarn und der Balkan
+Hungary and Romania have the same colors, only swapped.
+= Ungarn und Rumänien haben dieselben Farben, nur vertauscht.
+Chile, Argentina, Uruguay or Brazil?
+= Chile, Argentinien, Uruguay oder Brasilien?
+Red is Argentina. A yellow arrow on black is Brazil.
+= Rot ist Argentinien. Ein gelber Pfeil auf Schwarz ist Brasilien.
+Australia or New Zealand?
+= Australien oder Neuseeland?
+A yellow sign can be both. The one of New Zealand has a thin black line inside the edge.
+= Eine gelbe Tafel kann beides sein. In Neuseeland hat sie innen am Rand eine dünne schwarze Linie.
+Malaysia and Indonesia have a thick black border. Cambodia is yellow on black.
+= Malaysia und Indonesien haben einen dicken schwarzen Rand. Kambodscha ist gelb auf schwarz.
+you can tell these pairs apart now
+= du kannst diese Paare jetzt unterscheiden
+the rest of the world is next
+= als Nächstes kommt der Rest der Welt
+Where they are yellow and black
+= Wo sie gelb und schwarz sind
+all countries
+= alle Länder
+The Americas, most of Asia, and the edge of Europe.
+= Amerika, der größte Teil Asiens und der Rand Europas.
+The Americas
+= Amerika
+Only Argentina is different. In Québec they are red and white.
+= Nur Argentinien ist anders. In Québec sind sie rot-weiß.
+From Kazakhstan to Indonesia.
+= Von Kasachstan bis Indonesien.
+Edge of Europe
+= Rand von Europa
+Yellow arrows on black: Iceland, Norway, Finland, Ireland, Portugal and Luxembourg.
+= Gelbe Pfeile auf Schwarz: Island, Norwegen, Finnland, Irland, Portugal und Luxemburg.
+Uganda and New Zealand
+= Uganda und Neuseeland
+Square in Uganda, with a thin black line in New Zealand.
+= In Uganda quadratisch, in Neuseeland mit einer dünnen schwarzen Linie.
+Where they are red and white
+= Wo sie rot und weiß sind
+Mostly between Belgium and Russia, and in southern Africa.
+= Vor allem zwischen Belgien und Russland und im südlichen Afrika.
+Most of Europe
+= Der größte Teil Europas
+A red arrow on white. Only Hungary has a white arrow on red.
+= Ein roter Pfeil auf Weiß. Nur Ungarn hat einen weißen Pfeil auf Rot.
+East of Europe
+= Osten von Europa
+White arrows on red, except for Latvia, Lithuania and Turkey.
+= Weiße Pfeile auf Rot, außer in Lettland, Litauen und der Türkei.
+Southern Africa and the Emirates
+= Südliches Afrika und die Emirate
+The arrow stops before the edge.
+= Der Pfeil endet vor dem Rand.
+Philippines and Argentina
+= Philippinen und Argentinien
+The countries around them are yellow and black.
+= Die Länder ringsum sind gelb-schwarz.
+Where they have other colors
+= Wo sie andere Farben haben
+Black and white, blue, or two kinds side by side.
+= Schwarz-weiß, blau oder zwei Arten nebeneinander.
+The United Kingdom, Switzerland, Italy, the Balkans and Israel.
+= Vereinigtes Königreich, Schweiz, Italien, der Balkan und Israel.
+France, Andorra, Spain, Sweden and Qatar.
+= Frankreich, Andorra, Spanien, Schweden und Katar.
+Two kinds
+= Zwei Arten
+Australia, Japan, Nepal and Bangladesh use yellow signs next to others.
+= Australien, Japan, Nepal und Bangladesch haben neben anderen auch gelbe.
+Start with \"Easy\": these signs leave only a few countries.
+= Fang mit „Leicht“ an: Bei diesen Tafeln bleiben nur wenige Länder übrig.
+Then do \"Pairs\", one part of the world after the other.
+= Mach dann „Paare“, einen Teil der Welt nach dem anderen.
+In the game, say the colors out loud: arrow first, background second.
+= Sag im Spiel die Farben laut: erst der Pfeil, dann der Hintergrund.
+Thick black border
+= Dicker schwarzer Rand
+Bright yellow-green frame
+= Leuchtend gelbgrüner Rahmen
+Thin black border
+= Dünner schwarzer Rand
+Safe speed for the curve
+= Sicheres Tempo für die Kurve
+No border
+= Kein Rand
+Tip stops before the edge
+= Spitze endet vor dem Rand
+Yellow, almost orange
+= Gelb, fast orange
+Thin red border
+= Dünner roter Rand
+Thin white rim
+= Dünner weißer Rand
+Thin black line inside
+= Innen dünne schwarze Linie
+Yellow
+= Gelb
+White
+= Weiß
+Blue on white
+= Blau auf Weiß
+Black on yellow
+= Schwarz auf Gelb
+Yellow on black
+= Gelb auf Schwarz
+Red on white
+= Rot auf Weiß
+White on red
+= Weiß auf Rot
+Black on white
+= Schwarz auf Weiß
+White on black
+= Weiß auf Schwarz
+White on blue
+= Weiß auf Blau
+Yellow on blue
+= Gelb auf Blau
+Curve arrows: easy
+= Kurvenpfeile: leicht
+White on blue, yellow on black, a gap at the tip: {n} arrow signs that leave only a few countries.
+= Weiß auf Blau, Gelb auf Schwarz, Lücke an der Spitze: {n} Pfeilschilder, die nur wenige Länder übrig lassen.
+Curve arrows: pairs
+= Kurvenpfeile: Paare
+Norway or Sweden? Chile or Argentina? {n} arrow signs that tell apart what looks alike.
+= Norwegen oder Schweden? Chile oder Argentinien? {n} Pfeilschilder, die ähnliche Länder trennen.
+Curve arrows of the world
+= Kurvenpfeile der Welt
+Yellow and black, red and white, or blue? Learn the arrow signs in the curves of {n} countries.
+= Gelb und Schwarz, Rot und Weiß oder Blau? Lerne die Pfeile in den Kurven von {n} Ländern.

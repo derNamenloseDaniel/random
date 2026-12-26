@@ -41,7 +41,7 @@ jobs:
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: france, suites: quiz_france lessons_france}
-          - {group: world, suites: road_lines writing plates bollards poles pairs lessons_6}
+          - {group: world, suites: road_lines writing plates bollards chevrons chevrons_all poles pairs lessons_6 lessons_chevrons}
           - {group: cities, suites: biggest quiz_cities lessons_cities}
           - {group: digits, suites: digits lessons_7 towntips version fresh preview}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}

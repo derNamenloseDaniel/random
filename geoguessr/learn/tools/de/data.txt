@@ -3837,6 +3837,58 @@ Square, with a white foot
 Thin metal with a black foot
 = Dünnes Metall mit schwarzem Fuß
 ## pairs-world
+Black arrow on white
+= Schwarzer Pfeil auf Weiß
+Red arrow on white
+= Roter Pfeil auf Weiß
+White arrow on black
+= Weißer Pfeil auf Schwarz
+Yellow arrow on black
+= Gelber Pfeil auf Schwarz
+Yellow arrow on blue
+= Gelber Pfeil auf Blau
+Black arrow on yellow
+= Schwarzer Pfeil auf Gelb
+Tall, black arrow on yellow, black border
+= Hoch, schwarzer Pfeil auf Gelb, schwarzer Rand
+Academia del Molino
+=
+BOE: Norma 8.1-IC
+=
+Meganoticias
+=
+SSV, Art. 82
+=
+Vejdirektoratet: Kant- og baggrundsafmærkning
+=
+Wikimedia Commons
+=
+Wikipedia
+=
+The arrow signs in sharp curves.
+= Die Pfeiltafeln in scharfen Kurven.
+Forster: Leitwinkel
+=
+White arrow on blue, white rim
+= Weißer Pfeil auf Blau, weißer Rand
+White arrows on black, long
+= Weiße Pfeile auf Schwarz, lang
+White arrows on blue, long
+= Weiße Pfeile auf Blau, lang
+Red arrows on white, long
+= Rote Pfeile auf Weiß, lang
+White arrows on red, long
+= Weiße Pfeile auf Rot, lang
+Red arrows on white, long, thin red border
+= Rote Pfeile auf Weiß, lang, dünner roter Rand
+Tall, white arrow on black
+= Hoch, weißer Pfeil auf Schwarz
+Tall, black arrow on yellow
+= Hoch, schwarzer Pfeil auf Gelb
+Tall, red arrow on white, black border
+= Hoch, roter Pfeil auf Weiß, schwarzer Rand
+Yellow arrows on black, long
+= Gelbe Pfeile auf Schwarz, lang
 Plonk It: United States
 = Plonk It: USA
 The yellow has a clear touch of orange. On larger roads, small ones have no line in the middle.
@@ -4129,8 +4181,6 @@ A black plate with a white edge. The blur leaves only the dot.
 = Ein schwarzes Kennzeichen mit weißem Rand. Unscharf bleibt nur der Punkt.
 Round concrete. Often two or three poles joined.
 = Runder Beton. Oft sind zwei oder drei Masten verbunden.
-The boards in sharp bends.
-= Die Tafeln in engen Kurven.
 Three lines in the middle. In South America nobody else has them.
 = Drei Linien in der Mitte. In Südamerika hat sie sonst niemand.
 Round and plain below.
@@ -4415,12 +4465,6 @@ White with a black dot in the middle
 = Weiß mit schwarzem Punkt in der Mitte
 Three arms, left and right
 = Drei Arme, links und rechts
-Arrows in red and white
-= Pfeile in Rot und Weiß
-Geomastr: Argentina and Uruguay
-= Geomastr: Argentinien und Uruguay
-Arrows in black and yellow
-= Pfeile in Schwarz und Gelb
 White dashes between two yellow lines
 = Weiße Striche zwischen zwei gelben Linien
 Trident: three tips straight up
@@ -4437,10 +4481,6 @@ Round, wide orange reflector
 = Rund, breiter oranger Reflektor
 White, red in front, gray at the back
 = Weiß, vorne rot, hinten grau
-Arrows in black and white
-= Pfeile in Schwarz und Weiß
-Geomastr: Australia and New Zealand
-= Geomastr: Australien und Neuseeland
 Two steel beams with concrete between
 = Zwei Stahlträger mit Beton dazwischen
 Red strip around the post
@@ -4484,3 +4524,190 @@ Numbers
 = Nummern
 Phone numbers
 = Telefonnummern
+## chevrons-world
+Black arrow on white
+= Schwarzer Pfeil auf Weiß
+Red arrow on white
+= Roter Pfeil auf Weiß
+Tall, yellow arrow on black
+= Hoch, gelber Pfeil auf Schwarz
+White arrow on black
+= Weißer Pfeil auf Schwarz
+White arrow on blue
+= Weißer Pfeil auf Blau
+Yellow arrow on black
+= Gelber Pfeil auf Schwarz
+Yellow arrow on blue
+= Gelber Pfeil auf Blau
+The only blue signs with yellow arrows.
+= Die einzigen blauen Tafeln mit gelben Pfeilen.
+One arrow on each sign, and a thin white rim.
+= Auf jeder Tafel ein Pfeil und ein dünner weißer Rand.
+Up to four arrows on one board: the more, the sharper the curve.
+= Bis zu vier Pfeile auf einer Tafel: je mehr, desto schärfer die Kurve.
+The tip stops before the edge.
+= Die Spitze endet vor dem Rand.
+The countries around it use yellow and black.
+= Die Länder ringsum haben Gelb und Schwarz.
+The countries around it have black arrows on yellow.
+= Die Länder ringsum haben schwarze Pfeile auf Gelb.
+Other countries have a black border or none.
+= Andere Länder haben einen schwarzen Rand oder gar keinen.
+Most countries have a red arrow on white.
+= Die meisten Länder haben einen roten Pfeil auf Weiß.
+Croatia and Bosnia use red.
+= Kroatien und Bosnien haben Rot.
+The frame is bright yellow-green.
+= Der Rahmen leuchtet gelbgrün.
+Tall in Switzerland, square in Italy.
+= In der Schweiz hoch, in Italien quadratisch.
+Never one arrow alone: always a long board.
+= Nie ein Pfeil allein: immer eine lange Tafel.
+The number is the safe speed for the curve.
+= Die Zahl ist das sichere Tempo für die Kurve.
+Most of the Americas have it the other way round: black on yellow.
+= Im größten Teil Amerikas ist es umgekehrt: Schwarz auf Gelb.
+The west and north edge of Europe.
+= Der westliche und nördliche Rand Europas.
+In most other countries this sign is taller than wide.
+= In den meisten anderen Ländern ist diese Tafel höher als breit.
+Next door in Thailand and Singapore there is no border.
+= Nebenan in Thailand und Singapur gibt es keinen Rand.
+Yellow, unlike the red signs of southern Africa.
+= Gelb, anders als die roten Tafeln im südlichen Afrika.
+The arrow does not reach the edge.
+= Der Pfeil reicht nicht bis zum Rand.
+The same signs as in South Africa.
+= Die gleichen Tafeln wie in Südafrika.
+Blue in normal curves, red in dangerous ones.
+= Blau in normalen Kurven, Rot in gefährlichen.
+The long red board stands where a road ends.
+= Die lange rote Tafel steht dort, wo eine Straße endet.
+One arrow: black on yellow. Two or three: yellow on black.
+= Ein Pfeil: Schwarz auf Gelb. Zwei oder drei: Gelb auf Schwarz.
+Yellow on black. Thailand and Vietnam have black on yellow.
+= Gelb auf Schwarz. Thailand und Vietnam haben Schwarz auf Gelb.
+The only country in Southeast Asia where most are red and white.
+= Das einzige Land in Südostasien, in dem die meisten rot-weiß sind.
+The yellow is almost orange.
+= Das Gelb ist fast orange.
+The arrow does not reach the edge. At road works: yellow on red.
+= Der Pfeil reicht nicht bis zum Rand. An Baustellen: Gelb auf Rot.
+White arrows on red. Latvia and Lithuania have red arrows on white.
+= Weiße Pfeile auf Rot. Lettland und Litauen haben rote Pfeile auf Weiß.
+The thin border is red. The signs of Lithuania look the same.
+= Der dünne Rand ist rot. In Litauen sehen die Tafeln gleich aus.
+The thin border is red. The signs of Latvia look the same.
+= Der dünne Rand ist rot. In Lettland sehen die Tafeln gleich aus.
+One, two or three arrows.
+= Ein, zwei oder drei Pfeile.
+One arrow, or several on a long board.
+= Ein Pfeil oder mehrere auf einer langen Tafel.
+One arrow per sign, always several signs in a row.
+= Ein Pfeil pro Tafel, immer mehrere Tafeln hintereinander.
+Old signs are black and yellow, new ones since 2018 are blue and yellow.
+= Alte Tafeln sind schwarz-gelb, neue seit 2018 blau-gelb.
+Black on white is rare, for example in Valais.
+= Schwarz auf Weiß ist selten, zum Beispiel im Wallis.
+The same signs as in Switzerland.
+= Die gleichen Tafeln wie in der Schweiz.
+Black on white is common, red on white is rare.
+= Schwarz auf Weiß ist häufig, Rot auf Weiß selten.
+More arrows mean a sharper curve.
+= Mehr Pfeile bedeuten eine schärfere Kurve.
+At road works: white on red.
+= An Baustellen: Weiß auf Rot.
+Often in a frame of bright yellow-green.
+= Oft in einem leuchtend gelbgrünen Rahmen.
+In Québec: white arrows on a long red board.
+= In Québec: weiße Pfeile auf einer langen roten Tafel.
+Yellow on black. The neighbors have it the other way round, or red.
+= Gelb auf Schwarz. Bei den Nachbarn ist es umgekehrt oder rot.
+The only country in the Americas where one red arrow is normal.
+= Das einzige Land in Amerika, in dem ein roter Pfeil normal ist.
+Both are common. The yellow one has no border.
+= Beide sind häufig. Die gelbe hat keinen Rand.
+Often with the speed. White on black is old.
+= Oft mit dem Tempo. Weiß auf Schwarz ist alt.
+White arrows on a blue board
+= Weiße Pfeile auf blauer Tafel
+Red arrow on white with a gap
+= Roter Pfeil auf Weiß mit Lücke
+Tall, red arrow, dark border
+= Hoch, roter Pfeil, dunkler Rand
+Tall, red arrow, no border
+= Hoch, roter Pfeil, kein Rand
+Red arrow with a thin red border
+= Roter Pfeil mit dünnem rotem Rand
+White arrow on red
+= Weißer Pfeil auf Rot
+Red board in a bright frame
+= Rote Tafel in leuchtendem Rahmen
+White arrows on a long black board
+= Weiße Pfeile auf langer schwarzer Tafel
+Yellow board with arrows and speed
+= Gelbe Tafel mit Pfeilen und Tempo
+Square, yellow arrow on black
+= Quadratisch, gelber Pfeil auf Schwarz
+Square, black arrow on yellow
+= Quadratisch, schwarzer Pfeil auf Gelb
+Yellow with a black border
+= Gelb mit schwarzem Rand
+Yellow arrows on blue, long
+= Gelbe Pfeile auf Blau, lang
+Red arrow on white, thin red border
+= Roter Pfeil auf Weiß, dünner roter Rand
+Yellow arrow on blue, white rim
+= Gelber Pfeil auf Blau, weißer Rand
+Black arrows on white, long
+= Schwarze Pfeile auf Weiß, lang
+Black arrows on yellow, long
+= Schwarze Pfeile auf Gelb, lang
+Tall, black arrow on yellow, black border
+= Hoch, schwarzer Pfeil auf Gelb, schwarzer Rand
+Black arrows on yellow, with the speed
+= Schwarz auf Gelb, mit Tempo
+Tall, red arrow on white
+= Hoch, roter Pfeil auf Weiß
+Wikipedia
+=
+Wikimedia Commons
+=
+SSV, Art. 82
+=
+SSV
+=
+BOE: Norma 8.1-IC
+=
+Vejdirektoratet: Kant- og baggrundsafmærkning
+=
+Vegagerðin: Önnur merki
+=
+CROW: BB12
+=
+Forster: Leitwinkel
+=
+Meganoticias
+=
+Academia del Molino
+=
+White arrow on blue, white rim
+= Weißer Pfeil auf Blau, weißer Rand
+White arrows on black, long
+= Weiße Pfeile auf Schwarz, lang
+White arrows on blue, long
+= Weiße Pfeile auf Blau, lang
+Red arrows on white, long
+= Rote Pfeile auf Weiß, lang
+White arrows on red, long
+= Weiße Pfeile auf Rot, lang
+Red arrows on white, long, thin red border
+= Rote Pfeile auf Weiß, lang, dünner roter Rand
+Tall, white arrow on black
+= Hoch, weißer Pfeil auf Schwarz
+Tall, black arrow on yellow
+= Hoch, schwarzer Pfeil auf Gelb
+Tall, red arrow on white, black border
+= Hoch, roter Pfeil auf Weiß, schwarzer Rand
+Yellow arrows on black, long
+= Gelbe Pfeile auf Schwarz, lang
