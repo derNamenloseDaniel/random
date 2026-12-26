@@ -7,7 +7,7 @@
    #duel=<code>  on the start page: goes on to the quiz of that lobby. On a quiz: its lobby opens. With w behind the code: to watch, with p: the host chooses a quiz on this page. The round itself is in duel.js, Q.rival has live: true */
 "use strict";
 window.Live = (() => {
-  const API = window.Sync.API, esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), root = location.protocol === "file:" ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href;
+  const API = window.Sync.API, esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), root = location.protocol === "file:" ? SITE.at : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href;
   const name = () => User.shown();
   const me = () => { let v = null; try { v = sessionStorage.getItem("learn.me"); if (!v) sessionStorage.setItem("learn.me", v = Sync.random(16)); } catch {} return v || (me.v ||= Sync.random(16)); }; // stays when the page is loaded again
   let ws = null, code = "", st = null, d = null, round = 0, rival = null, mine = [], sent = [], ms = 0, tries = 0, again = 0, beat = 0, clock = 0; const q = s => d?.querySelector(s), kit = () => Duel.kit, $e = s => document.querySelector(s); let eye = null, list = [], at = null, pick = false, peek = null, told = "", joined = ""; // pick: I choose another quiz, peek: what the host is looking at, joined: the quiz this page was opened for

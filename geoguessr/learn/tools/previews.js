@@ -9,7 +9,7 @@
    the real one with its own tags. The address bar and everything that is shared use them, see "the address" in history.js. translate.js writes them again whenever it runs, in every language. Never edit them, never link to them by hand.
    go/<page>-<view>.html: links that were shared before 1.56 lead to these pages.
    Needs Chrome and the packages of tests/ (npm ci there), see tests/browser.js: CHROME=<path> chooses a browser. */
-const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), G = path.join(__dirname, "../.."), SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
+const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), G = path.join(__dirname, "../.."), SITE = require("./site.js").at;
 const LOOK = 2; // raise it when previews.html changes: all pictures are made again
 const LANG = { en: { locale: "en_US", site: "Learnable maps", areas: "areas", open: "Open the map" }, de: { locale: "de_DE", site: "Learnable maps", areas: "Gebiete", open: "Karte öffnen" } };
 const MARK = /<!-- previews\.js -->\n[\s\S]*?<!-- \/previews\.js -->\n/, PAGES = () => fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f));

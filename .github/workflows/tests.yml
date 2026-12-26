@@ -27,6 +27,7 @@ jobs:
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
+          - {group: moving, suites: moving}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card score zone eye bars four bubbles dots pointer move}
           - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}
@@ -55,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
-      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'address')
+      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'moving') || contains(matrix.suites, 'address')
         run: npx -y wrangler@4.177.0 --version
       - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suites }}
       - if: failure()

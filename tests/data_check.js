@@ -73,6 +73,7 @@ if (!want.length) { // without a key: the overview has to know the same maps
 if (!want.length) { const run = read(path.join(__dirname, "run.js")), groups = read(path.join(__dirname, "..", ".github", "workflows", "tests.yml")); // every suite runs on GitHub, and patch notes have a known kind
   for (const [, n] of run.split("const SUITES = {")[1].split("\n};")[0].matchAll(/(\w+): \["\w+\.js"/g)) if (!new RegExp(`suites:[^}]*\\b${n}\\b`).test(groups)) fail("run.js", `${n} is in no group of tests.yml`);
   for (const [, k] of read(path.join(L, "version.js")).matchAll(/\["(\w+)", "/g)) if (!/^(new|better|fixed)$/.test(k)) fail("version.js", `unknown kind ${k}`); }
+if (!want.length) for (const m of require("../geoguessr/learn/tools/sources.js").check()) fail("sources", m); // the list of all sources and licenses
 if (!want.length) { const T = require("../geoguessr/learn/tools/translate.js"); for (const l of T.LANGS) for (const m of T.check(l)) fail(l, m); } // the pages in other languages
 if (!want.length) for (const m of require("../geoguessr/learn/tools/previews.js").check()) fail("link previews", m); // pictures, tags and the pages in go/
 for (const f of fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f))) { // everything the engine of a quiz calls while it starts has to be there before it, or links to a duel break

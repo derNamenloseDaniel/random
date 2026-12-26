@@ -1,7 +1,7 @@
 /* made by learn/tools/translate.js from learn/sync.js and learn/tools/de/, do not edit */
 /* The same progress on several devices. Loaded on every map and the overview; connecting devices is in connect.js, only on the overview. The store in the cloud: sync/ in this repository.
    No progress is sent before someone connects a device. Then it is encrypted here, and only the devices have the key.
-   learn.sync  {k: key, v: version, id: this device, priv, pub: its own pair of keys, at: last sync, more: other devices were there once}
+   learn.sync  {k: key, v: version, id: this device, priv, pub: its own pair of keys, at: last sync, more: other devices were there once, copy, was: only until the first sync after a move, see "the move"}
    learn.base  the progress as it was at the last sync: what differs from it was changed here. So both sides can be put together without losing or counting anything twice */
 "use strict";
 window.Sync = (() => {
@@ -78,17 +78,18 @@ window.Sync = (() => {
   async function round(quick) {
     for (let i = 0; i < 6; i++) {
       const m = me(); if (!m) return; const r = await room(m.k), base = load("learn.base", {}), got = await call("GET", r.path + (m.v ? "?v=" + m.v : ""), r.auth);
+      if (m.copy && (got.moved || got.error === "gone")) { for (const k of ["sync", "base", "sent"]) localStorage.removeItem("learn." + k); return; } // the key from the old address no longer opens anything. What came along stays
       if (got.moved) { if (!await follow(m, got.moved)) return left(); continue; }
       if (got.error === "gone") { if (m.v || Object.keys(base.p || {}).length) return left(); } else if (got.error) throw Error(got.error);
       const there = got.data ? JSON.parse(await unseal(r.s, "progress", got.data)) : got.error ? {p:{}, devs:{}} : base.p ? base : null; if (!there) { save("learn.sync", {...m, v:0}); continue; }
       /* the answer to an earlier change can be lost, or the page was closed too early: if it did arrive, it is the last state both know. Otherwise it would be added twice */
       const was = load("learn.sent", []), came = s => there.w?.includes(s.w), known = was.findLast(came)?.p || base.p || {}, sent = was.filter(s => !came(s)), open = l => l.length ? save("learn.sent", l) : localStorage.removeItem("learn.sent");
       /* from here to the next await nobody else can change the progress */
-      const now = collect(), all = merge(known, now, there.p), devs = listMe(there.devs, m), other = Object.keys(devs).length > 1; if (!eq(all, now)) { store(all); fresh(); }
-      save("learn.base", there); open(sent); const seen = {...m, v:got.v || 0, at:Date.now(), more:m.more || other}; save("learn.sync", seen);
+      const now = collect(), all = m.copy ? same(now, there.p) : merge(known, now, there.p), devs = listMe(m.was in there.devs ? without(there.devs, m.was) : there.devs, m), other = Object.keys(devs).length > 1; if (!eq(all, now)) { store(all); fresh(); }
+      save("learn.base", there); open(sent); const {copy, ...rest} = m, seen = {...rest, v:got.v || 0, at:Date.now(), more:m.more || other}; save("learn.sync", seen);
       if (got.v && eq(all, there.p) && devs === there.devs) return;
       const w = random(9), next = {p:all, devs, w:[...(there.w || []).slice(-19), w]}, body = {v:got.v || 0, w, data:await seal(r.s, "progress", JSON.stringify(next))}; open([...sent.slice(-2), {w, p:all}]); const put = await call("PUT", r.path, r.auth, body);
-      if (put.v) { localStorage.removeItem("learn.sent"); if (me()?.k === m.k) { save("learn.base", next); save("learn.sync", {...seen, v:put.v}); } return; } if (put.error !== "newer" && !put.moved) throw Error(put.error); await wait(150 * i);
+      if (put.v) { localStorage.removeItem("learn.sent"); if (me()?.k === m.k) { const {was, ...own} = seen; save("learn.base", next); save("learn.sync", {...own, v:put.v}); } return; } if (put.error !== "newer" && !put.moved) throw Error(put.error); await wait(150 * i);
     }
   }
   function left() { localStorage.removeItem("learn.sent"); localStorage.removeItem("learn.sync"); localStorage.removeItem("learn.base"); localStorage.removeItem("learn.user"); save("learn.left", Date.now()); } // this device was removed. Its progress stays, the number stays with the others
@@ -127,9 +128,23 @@ window.Sync = (() => {
     }); return run();
   }
   const file = () => JSON.stringify({app:"learnable-maps", at:new Date().toISOString(), progress:collect()});
-  function open(text) { const f = JSON.parse(text); if (f.app !== "learnable-maps" || !isMap(f.progress)) throw Error("other"); sum = false; try { const p = Object.fromEntries(Object.entries(f.progress).filter(([k]) => mine(k))); store(merge({}, collect(), p)); } finally { sum = true; } fresh(); touch(true); }
+  function same(a, b) { sum = false; try { return merge({}, a, b); } finally { sum = true; } } // two copies: the better value counts, nothing is added
+  const without = (o, k) => { const {[k]:_, ...r} = o; return r; };
+  function open(text) { const f = JSON.parse(text); if (f.app !== "learnable-maps" || !isMap(f.progress)) throw Error("other"); store(same(collect(), Object.fromEntries(Object.entries(f.progress).filter(([k]) => mine(k))))); fresh(); touch(true); }
 
-  return {API, me, run, touch, refill, start, stop, remove, file, open, device, call, seal, unseal, derive, un64, bytes, hex, random, pair, give, take, merge, collect, load, save, on:f => listeners.push(f), devices:() => load("learn.base", {}).devs || {}, get problem() { return problem; }, get busy() { return !!busy; }};
+  /* ---- the move to another address (move.html, tools/move/). A browser keeps its storage for each address, so everything is handed over once ---- */
+  const SECRET = /^learn\.(sync|base|sent|left|pair|moved|name|notice)$/, setting = k => !mine(k) && !SECRET.test(k) && (/^learn\.[a-z]+$/.test(k) || /^[a-z]+\.[\w.]+$/.test(k) && stores.has(k.split(".")[0])); // the language, the view, the options of the maps: everything that is neither progress nor belongs to one address
+  const settings = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (setting(k)) o[k] = localStorage.getItem(k); } return o; };
+  function setup(o) { for (const k in o) if (setting(k) && typeof o[k] === "string" && o[k].length < 200000 && localStorage.getItem(k) === null) try { localStorage.setItem(k, o[k]); } catch {} } // what was chosen here already stays
+  /* key: {k, id, kept} of the old address. This browser gets an own entry in the list of the devices, the old one goes. Its progress is a copy of what may be here already, so no day counts twice.
+     Connected here with another key: that connection stays, and what lies behind the other key is added as a copy */
+  async function move(key) {
+    const m = me(); if (busy) await busy; if (m?.k === key.k) return run();
+    if (m) { const r = await room(key.k), got = await call("GET", r.path, r.auth); if (got.data) { store(same(collect(), JSON.parse(await unseal(r.s, "progress", got.data)).p)); fresh(); } return run(); }
+    for (const k of ["base", "sent", "left"]) localStorage.removeItem("learn." + k); save("learn.sync", {k:key.k, v:0, id:random(9), ...await pair(), copy:1, ...(key.id ? {was:key.id} : {}), ...(key.kept ? {kept:1} : {})}); return run();
+  }
+
+  return {API, me, run, touch, refill, start, stop, remove, file, open, settings, setup, move, device, call, seal, unseal, derive, un64, bytes, hex, random, pair, give, take, merge, collect, load, save, on:f => listeners.push(f), devices:() => load("learn.base", {}).devs || {}, get problem() { return problem; }, get busy() { return !!busy; }};
 })();
 
 /* Who plays. Everybody gets a number from the store that stays the same for good; it is the name, too (user#482913), until there is one of their own. Asked for when it is needed first: after a round, in the profile, for a duel.

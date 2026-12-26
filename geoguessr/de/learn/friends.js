@@ -9,7 +9,7 @@
 "use strict";
 window.Friends = (() => {
   const {load, save} = Sync, $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), quiet = navigator.webdriver && !window.SYNC_API; // robots have no friends
-  const root = location.protocol === "file:" ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href, home = /^learnable-overview/.test(LEARN_PAGE);
+  const root = location.protocol === "file:" ? SITE.at : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href, home = /^learnable-overview/.test(LEARN_PAGE);
   const mine = () => load("learn.user", [])[0] || "", fresh = () => { const c = load("learn.friends", null); return {pals:[], off:{}, inbox:[], sent:{}, chat:null, ...(c && c.me === mine() ? c : {me:mine()})}; };
   let st = fresh(), ws = null, tries = 0, again = 0, beat = 0, told = "", spotT = 0, note = "", all = false; const list = s => st.pals.filter(p => p.s === s), pal = no => st.pals.find(p => p.no === String(no)), box = t => st.inbox.filter(x => x.t === t && pal(x.no)?.s === "ok"), news = () => list("ok").reduce((n, p) => n + (muted(p.no) ? 0 : unread(p.no)), 0), count = () => list("in").length + box("vs").length + news();
   const unread = no => st.chat?.n[no] || 0, muted = no => !!st.chat?.m.includes(no); // chat: {n: {number: unread}, m: [muted], off: they may not write to me}, null as long as the store does not know messages
