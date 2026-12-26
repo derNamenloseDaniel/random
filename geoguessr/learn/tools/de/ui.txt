@@ -3943,3 +3943,7 @@ Chat: write to your friends, even while they are offline. With mute and block.
 = Chat: Schreib deinen Freunden, auch wenn sie gerade offline sind. Mit Stummschalten und Blockieren.
 Phones: the share button no longer touches the title.
 = Handy: Der Teilen-Knopf berührt den Titel nicht mehr.
+Vietnam: more exact outlines of the provinces.
+= Vietnam: genauere Umrisse der Provinzen.
+A page with all sources and licenses.
+= Eine Seite mit allen Quellen und Lizenzen.

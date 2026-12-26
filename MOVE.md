@@ -55,7 +55,7 @@ Compared point by point on December 26, 2026. **How sure this is:** the pages of
 | Cloudflare by name, contract for data processing | e-recht24 "Cloudflare", Cloudflare "GDPR FAQs" and DPA 6.4 | contract added |
 | Storage in the browser | § 25 (2) no. 2 TDDDG | yes, "local storage" added |
 | User number, connected devices, wrong codes, duels and chat | `sync/worker.js` | yes, how to delete the number added |
-| Friends and their messages | `sync/worker.js`, `sync/README.md` | new |
+| Friends | `sync/worker.js`, `sync/README.md` | new |
 | Legal basis for every purpose | e-recht24, Art. 13 (1) c | friends and messages added, user number is now (1) (b) |
 | How long | Art. 13 (2) a | yes, at every function |
 | Messages by email | usual in generators (from memory) | new |
@@ -152,7 +152,7 @@ Leave the new site online when you go back, so that its progress can still be sa
 
 ## For the merge
 
-`main` with version 1.66 is merged into this branch.
+`main` with version 1.65 is merged into this branch.
 - **Build German after the merge.** This branch has only the German files of `main` in it, so its `data` suite stays red until then (only lines with `de:`).
 - **Friends and special titles** come along as the browser knew them last, the start page then asks the server. Friend links (`#friend=`) arrive like every link.
 - **Views** (`world-side-europe.html`, `data-view`) and old shared links (`go/`) stay out of the sitemap, their `canonical` is the page in `data-page`. The old site has a page for each of them.
@@ -160,4 +160,5 @@ Leave the new site online when you go back, so that its progress can still be sa
 - **New files with an address:** use `SITE.at`, in tools `require("./site.js").at`. `node geoguessr/learn/tools/site.js check` finds the others, the suite `moving` does this, too.
 - **New photos, sources or music:** `node geoguessr/learn/tools/sources.js` (part of `build.sh`). `sources.js check` lists pictures and music without an author. Music comes from `TRACKS` in `learn/sound.js`.
 - **New things on the server or in the browser:** they belong in `privacy.html`.
+- **Messages between friends** are in `main` since 1.66 and in `privacy.html`.
 - `learn/legal.css`: the class `own` is only styled inside `.foot`, the world map uses the same word.
