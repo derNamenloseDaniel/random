@@ -2469,3 +2469,19 @@ Waiting for the host…
 = Warte auf den Host…
 After a miss, photo and drawing fit into the box again (languages of India)
 = Nach einem Fehler passen Foto und Zeichnung wieder in den Kasten (Sprachen Indiens)
+The first digit, then two digits, then all 347 area codes.
+= Die erste Ziffer, dann zwei Ziffern, dann alle 347 Vorwahlen.
+Prefectures and kanji
+= Präfekturen und Kanji
+8 regions, then all 47 prefectures, also in kanji.
+= 8 Regionen, dann alle 47 Präfekturen, auch in Kanji.
+Kanji
+= Kanji
+Japan: 8 regions and 47 prefectures, also in kanji.
+= Japan: 8 Regionen und 47 Präfekturen, auch in Kanji.
+Japan: phone codes with 1, 2 and 3 digits.
+= Japan: Vorwahlen mit 1, 2 und 3 Ziffern.
+Towns show their phone code with the 0 in front, as on signs.
+= Orte zeigen ihre Vorwahl mit der 0 davor, wie auf Schildern.
+“Highlight”: Enter works after a click on a number.
+= „Markiert“: Enter klappt auch nach einem Klick auf eine Nummer.

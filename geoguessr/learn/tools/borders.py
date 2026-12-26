@@ -13,7 +13,7 @@ from shapely.ops import linemerge, unary_union, nearest_points
 sys.stdout.reconfigure(encoding="utf-8")
 W, OUT = sys.argv[1:3]
 DE, MX, BR, ZA, ID = (5.86, 55.06, 62), (-117.2, 32.8, 26), (-74.1, 5.4, 20), (16.4, -22.0, 48), (95, 6.1, 40)
-MAPS = {"russia-phone": ((18.8, 78.2, 11.6), "RUS"), "brazil-phone": (BR, "BRA"), "brazil-states": (BR, "BRA"), "mexico-phone": (MX, "MEX"), "mexico-states": (MX, "MEX"), "peru-provinces": ((-81.4, 0.1, 50), "PER"),
+MAPS = {"russia-phone": ((18.8, 78.2, 11.6), "RUS"), "brazil-phone": (BR, "BRA"), "brazil-states": (BR, "BRA"), "mexico-phone": (MX, "MEX"), "mexico-states": (MX, "MEX"), "peru-provinces": ((-81.4, 0.1, 50), "PER"), "japan-prefectures": ((122.6, 45.8, 42), "JPN"), "japan-phone": ((122.6, 45.8, 42), "JPN"),
         "south-africa-phone": (ZA, "ZAF"), "south-africa-highways": (ZA, "ZAF"), "germany-states": (DE, "DEU"), "germany-districts": (DE, "DEU"), "austria-states": ((9.52, 49.03, 100), "AUT"), "switzerland-cantons": ((5.95, 47.81, 172), "CHE"),
         "norway-highways": ((4.0, 71.4, 46), "NOR"), "indonesia-provinces": (ID, "IDN"), "indonesia-kabupaten": (ID, "IDN"), "indonesia-clues": (ID, "IDN"),
         "britain-roads": ((-8.8, 60.95, 40), "GBR"), "poland-roads": ((14.0, 54.95, 75), "POL"), "finland-roads": ((19.0, 70.15, 32), "FIN"), "thailand-roads": ((97.2, 20.6, 50), "THA"),

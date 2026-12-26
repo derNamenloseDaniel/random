@@ -2,6 +2,16 @@
 # "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages
 
 ## *
+Prefecture
+= Präfektur
+Read as
+= Gelesen
+Phone codes
+= Vorwahlen
+In kanji
+= In Kanji
+Complete codes
+= Vollständige Vorwahlen
 Region
 = Region
 Regions

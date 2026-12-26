@@ -204,7 +204,7 @@ for g in groups:
                 xy = (x, y) if phone in g["pages"] else pf(b[2], b[3]) if b and pf else None; o = T[phone]["en"]["code"]
                 me = [q[0] for q in o["own"] if q[1] == n and phone in g["pages"] and math.dist(q[2:4], (x, y)) < 8] if isinstance(o, dict) else []
                 cd = me[0] if me else own[phone](*xy) if xy else ""
-                if cc == "ZA" and cd: cd = "0" + cd.lstrip("0")
+                if cc in ("ZA", "JP", "DE", "FR", "IT", "TR", "TH") and cd: cd = "0" + cd.lstrip("0")
             elif b: cd = tidy(cc, [q[2] for k in b[1] for q in code[cc].get(k, []) if abs(q[0] - b[2]) * math.cos(math.radians(b[3])) < .12 and abs(q[1] - b[3]) < .12])
         pop = round(w * 1000) if w >= 10 else b[4] if b else round(w * 1000)
         if b and pop > 90000:  # far off: the census in Wikidata counts, in Vietnam only where a city has grown

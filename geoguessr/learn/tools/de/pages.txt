@@ -10132,3 +10132,437 @@ Small point
 = Kleine Spitze
 Cowboy on a bucking horse
 = Cowboy auf bockendem Pferd
+## phone-codes-japan
+Learnable Phone Codes Japan
+= Lernkarte: Vorwahlen Japan
+Learn Japan's phone area codes on a map: the first digit, all 60 two-digit areas and 347 area codes, with a click quiz for GeoGuessr.
+= Lerne Japans Vorwahlen auf der Karte: die erste Ziffer, alle 60 Gebiete mit zwei Ziffern und 347 Vorwahlen, mit Klick-Quiz für GeoGuessr.
+Hokkaido and the north
+= Hokkaido und der Norden
+011 to 016 is Hokkaido, 017 to 019 the north of the main island.
+= 011 bis 016 ist Hokkaido, 017 bis 019 der Norden der Hauptinsel.
+Tohoku to Tokyo
+= Tohoku bis Tokyo
+022 to 024 Tohoku, 025 Niigata, 026 Nagano, 027 to 029 north of Tokyo.
+= 022 bis 024 Tohoku, 025 Niigata, 026 Nagano, 027 bis 029 nördlich von Tokyo.
+Only the inner part of Tokyo.
+= Nur der innere Teil von Tokyo.
+Around Tokyo
+= Um Tokyo
+043 and 047 Chiba, 044 to 046 Kanagawa, 048 and 049 Saitama.
+= 043 und 047 Chiba, 044 bis 046 Kanagawa, 048 und 049 Saitama.
+052 and 056 around Nagoya, 053 to 055 the coast up to Mount Fuji.
+= 052 und 056 um Nagoya, 053 bis 055 die Küste bis zum Fuji.
+Only Osaka and what is right next to it.
+= Nur Osaka und was direkt daneben liegt.
+Around Osaka
+= Um Osaka
+076 is the coast of the Sea of Japan, the rest is around Osaka.
+= 076 ist die Küste am Japanischen Meer, der Rest liegt um Osaka.
+082 to 086 is the main island, 087 to 089 is Shikoku.
+= 082 bis 086 ist die Hauptinsel, 087 bis 089 ist Shikoku.
+092 to 094 is the north, 099 the south. 098 is Okinawa and Miyazaki.
+= 092 bis 094 ist der Norden, 099 der Süden. 098 ist Okinawa und Miyazaki.
+e.g. 0263-32-1234 or Matsumoto
+= z. B. 0263-32-1234 oder Matsumoto
+The inner part of Tokyo.
+= Der innere Teil von Tokyo.
+Two small areas around Tokyo.
+= Zwei kleine Gebiete um Tokyo.
+Osaka and what is right next to it.
+= Osaka und was direkt daneben liegt.
+Around Sapporo, the largest city of the north.
+= Um Sapporo, die größte Stadt des Nordens.
+The long coast of Niigata, with Sado.
+= Die lange Küste von Niigata, mit Sado.
+The high mountains around Nagano.
+= Das Hochgebirge um Nagano.
+The west of Tokyo.
+= Der Westen von Tokyo.
+Only Kawasaki.
+= Nur Kawasaki.
+Only Yokohama.
+= Nur Yokohama.
+Nagoya.
+= Nagoya.
+Both sides of Mount Fuji.
+= Beide Seiten des Fuji.
+Kyoto.
+= Kyoto.
+The coast of the Sea of Japan around Kanazawa.
+= Die Küste am Japanischen Meer um Kanazawa.
+Kobe.
+= Kobe.
+Around Hiroshima.
+= Um Hiroshima.
+Fukuoka, and islands on the way to Korea.
+= Fukuoka, dazu Inseln auf dem Weg nach Korea.
+Two places: Okinawa and Miyazaki.
+= Zwei Orte: Okinawa und Miyazaki.
+The southern tip of Kyushu.
+= Die Südspitze von Kyushu.
+The digits after the first
+= Die Ziffern nach der ersten
+are the area.
+= sind das Gebiet.
+26 is Nagano,
+= 26 ist Nagano,
+263 is Matsumoto. The number has 10 digits in all.
+= 263 ist Matsumoto. Die Nummer hat insgesamt 10 Ziffern.
+is Tokyo and
+= ist Tokyo und
+is Osaka, all others are longer.
+= ist Osaka, alle anderen sind länger.
+are mobile,
+= sind Handynummern,
+free of charge: no place.
+= sind kostenlos: kein Ort.
+Small signs often leave the area code out.
+= Kleine Schilder lassen die Vorwahl oft weg.
+No number? The
+= Keine Nummer? Die
+plates on the poles
+= Schilder an den Masten
+show the region, too.
+= zeigen auch die Region.
+Area codes: list of the
+= Vorwahlen: Liste des
+Ministry of Internal Affairs and Communications
+= Ministeriums für Inneres und Kommunikation
+, for every town. Borders and towns:
+= , für jede Gemeinde. Grenzen und Gemeinden:
+National Land Numerical Information
+= National Land Numerical Information
+(MLIT Japan), simplified. Largest cities:
+= (MLIT Japan), vereinfacht. Größte Städte:
+The digits run from north to south. Only Tokyo and Osaka have one of their own.
+= Die Ziffern laufen von Norden nach Süden. Nur Tokyo und Osaka haben eine eigene.
+01x: Hokkaido and the north
+= 01x: Hokkaido und der Norden
+02x: Tohoku to Tokyo
+= 02x: Tohoku bis Tokyo
+03, 04x: Tokyo and around it
+= 03, 04x: Tokyo und Umgebung
+05x: the middle
+= 05x: die Mitte
+you know the first two digits of the whole north and middle
+= du kennst die ersten zwei Ziffern im ganzen Norden und in der Mitte
+the west is next
+= als Nächstes kommt der Westen
+06, 07x: Osaka and around it
+= 06, 07x: Osaka und Umgebung
+08x: Chugoku and Shikoku
+= 08x: Chugoku und Shikoku
+09x: Kyushu and Okinawa
+= 09x: Kyushu und Okinawa
+Two digits already give you the prefecture, or two of them.
+= Zwei Ziffern verraten schon die Präfektur, oder zwei davon.
+Cities with three digits of their own. You will see these most often.
+= Städte mit eigenen drei Ziffern. Diese siehst du am häufigsten.
+0{0}x: three digits
+= 0{0}x: drei Ziffern
+0{0}xx
+= 0{0}xx
+all codes
+= alle Vorwahlen
+Banner of a learning center with the number 072-980-7890
+= Banner eines Lernzentrums mit der Nummer 072-980-7890
+near Osaka
+= bei Osaka
+Tokumeigakarinoaoshima
+= Tokumeigakarinoaoshima
+## prefectures-japan
+Learnable Prefectures Japan
+= Lernkarte: Präfekturen Japan
+Learn the 8 regions and 47 prefectures of Japan on a map, also in kanji, with a click quiz for GeoGuessr.
+= Lerne die 8 Regionen und 47 Präfekturen Japans auf der Karte, auch in Kanji, mit Klick-Quiz für GeoGuessr.
+e.g. Nagano, 長野 or Sapporo
+= z. B. Nagano, 長野 oder Sapporo
+Largest city
+= Größte Stadt
+The whole northern island is one prefecture.
+= Die ganze Nordinsel ist eine einzige Präfektur.
+The north of the main island, six prefectures in three rows.
+= Der Norden der Hauptinsel, sechs Präfekturen in drei Reihen.
+The large plain around Tokyo.
+= Die große Ebene um Tokyo.
+The middle with the high mountains, from coast to coast.
+= Die Mitte mit dem Hochgebirge, von Küste zu Küste.
+Around Osaka and Kyoto.
+= Um Osaka und Kyoto.
+The west end of the main island.
+= Das Westende der Hauptinsel.
+The island south of it, four prefectures.
+= Die Insel südlich davon, vier Präfekturen.
+The island in the southwest, with the small islands down to Okinawa.
+= Die Insel im Südwesten, mit den kleinen Inseln bis Okinawa.
+The large island in the north.
+= Die große Insel im Norden.
+Between Hokkaido and Tokyo.
+= Zwischen Hokkaido und Tokyo.
+Around Tokyo.
+= Um Tokyo.
+In the middle, with Mount Fuji and Nagoya.
+= In der Mitte, mit dem Fuji und Nagoya.
+The west of the main island, around Hiroshima.
+= Der Westen der Hauptinsel, um Hiroshima.
+The smallest of the four main islands.
+= Die kleinste der vier Hauptinseln.
+prefecture
+= Präfektur
+prefectures
+= Präfekturen
+The northern tip of the main island.
+= Die Nordspitze der Hauptinsel.
+The large one on the Pacific.
+= Die große am Pazifik.
+Around Sendai.
+= Um Sendai.
+On the Sea of Japan, west of Iwate.
+= Am Japanischen Meer, westlich von Iwate.
+On the Sea of Japan, west of Sendai.
+= Am Japanischen Meer, westlich von Sendai.
+The south of Tohoku, from the Pacific far inland.
+= Der Süden von Tohoku, vom Pazifik weit ins Land.
+The coast northeast of Tokyo.
+= Die Küste nordöstlich von Tokyo.
+Inland, with Nikko.
+= Im Landesinneren, mit Nikko.
+Inland, the northwest of the plain.
+= Im Landesinneren, der Nordwesten der Ebene.
+North of Tokyo, without a coast.
+= Nördlich von Tokyo, ohne Küste.
+The peninsula east of Tokyo.
+= Die Halbinsel östlich von Tokyo.
+Long and narrow, from the bay into the mountains.
+= Lang und schmal, von der Bucht bis in die Berge.
+South of Tokyo, with Yokohama.
+= Südlich von Tokyo, mit Yokohama.
+The long coast across from Sado.
+= Die lange Küste gegenüber von Sado.
+The bay east of the Noto peninsula.
+= Die Bucht östlich der Halbinsel Noto.
+The Noto peninsula and Kanazawa.
+= Die Halbinsel Noto und Kanazawa.
+The coast north of Kyoto.
+= Die Küste nördlich von Kyoto.
+The north side of Mount Fuji.
+= Die Nordseite des Fuji.
+The high mountains in the middle, without a coast.
+= Das Hochgebirge in der Mitte, ohne Küste.
+West of Nagano, without a coast.
+= Westlich von Nagano, ohne Küste.
+The south side of Mount Fuji, a long coast.
+= Die Südseite des Fuji, eine lange Küste.
+Around Nagoya.
+= Um Nagoya.
+The east side of the peninsula, with Ise.
+= Die Ostseite der Halbinsel, mit Ise.
+All around Lake Biwa.
+= Rund um den Biwa-See.
+From the old capital up to the Sea of Japan.
+= Von der alten Hauptstadt bis zum Japanischen Meer.
+Small, on the bay.
+= Klein, an der Bucht.
+From coast to coast, with Kobe.
+= Von Küste zu Küste, mit Kobe.
+South of Kyoto, without a coast.
+= Südlich von Kyoto, ohne Küste.
+The southwest of the peninsula.
+= Der Südwesten der Halbinsel.
+The small one on the Sea of Japan, with the sand dunes.
+= Die kleine am Japanischen Meer, mit den Sanddünen.
+The long coast next to Tottori, and the Oki Islands.
+= Die lange Küste neben Tottori, dazu die Oki-Inseln.
+On the Inland Sea, next to Hyogo.
+= An der Inlandsee, neben Hyogo.
+On the Inland Sea, west of Okayama.
+= An der Inlandsee, westlich von Okayama.
+The western tip of the main island.
+= Die Westspitze der Hauptinsel.
+The east of Shikoku.
+= Der Osten von Shikoku.
+The smallest one of Japan, the north of Shikoku.
+= Die kleinste Japans, der Norden von Shikoku.
+The west of Shikoku, around Matsuyama.
+= Der Westen von Shikoku, um Matsuyama.
+The whole Pacific coast of Shikoku.
+= Die ganze Pazifikküste von Shikoku.
+The north of Kyushu.
+= Der Norden von Kyushu.
+Small, between Fukuoka and Nagasaki.
+= Klein, zwischen Fukuoka und Nagasaki.
+The west, with many islands.
+= Der Westen, mit vielen Inseln.
+The middle of the west coast, with Mount Aso.
+= Die Mitte der Westküste, mit dem Vulkan Aso.
+The northeast of Kyushu, with Beppu.
+= Der Nordosten von Kyushu, mit Beppu.
+The southeast coast.
+= Die Südostküste.
+The southern tip, and islands almost down to Okinawa.
+= Die Südspitze, dazu Inseln fast bis Okinawa.
+The islands far in the south.
+= Die Inseln weit im Süden.
+Kanji
+= Kanji
+Hokkaido: north, sea, road.
+= Hokkaido: Norden, Meer, Weg.
+Aomori: green, forest. The second one is three trees.
+= Aomori: grün, Wald. Das zweite sind drei Bäume.
+Iwate: rock, hand.
+= Iwate: Fels, Hand.
+Miyagi: shrine, castle.
+= Miyagi: Schrein, Burg.
+Akita: autumn, rice field. The second one is a square with a cross.
+= Akita: Herbst, Reisfeld. Das zweite ist ein Quadrat mit Kreuz.
+Yamagata: mountain, shape.
+= Yamagata: Berg, Form.
+Fukushima: luck, island.
+= Fukushima: Glück, Insel.
+Ibaraki: thorn, castle.
+= Ibaraki: Dorn, Burg.
+Tochigi: ends with a tree.
+= Tochigi: endet mit einem Baum.
+Gunma: herd, horse.
+= Gunma: Herde, Pferd.
+Saitama: ends with a jewel.
+= Saitama: endet mit einem Juwel.
+Chiba: thousand, leaf. The first one is very simple.
+= Chiba: tausend, Blatt. Das erste ist sehr einfach.
+Tokyo: east, capital.
+= Tokyo: Osten, Hauptstadt.
+Kanagawa: three characters, the last one is a river.
+= Kanagawa: drei Zeichen, das letzte ist ein Fluss.
+Niigata: new, lagoon.
+= Niigata: neu, Lagune.
+Toyama: wealth, mountain.
+= Toyama: Reichtum, Berg.
+Ishikawa: stone, river. Both are simple.
+= Ishikawa: Stein, Fluss. Beide sind einfach.
+Fukui: luck, well. The second one looks like a hash sign.
+= Fukui: Glück, Brunnen. Das zweite sieht aus wie ein Rautezeichen.
+Yamanashi: mountain, pear.
+= Yamanashi: Berg, Birne.
+Nagano: long, field.
+= Nagano: lang, Feld.
+Gifu: no other prefecture has these two.
+= Gifu: Diese zwei hat keine andere Präfektur.
+Shizuoka: quiet, hill.
+= Shizuoka: still, Hügel.
+Aichi: love, know.
+= Aichi: Liebe, wissen.
+Mie: three, layer. The first one is three lines.
+= Mie: drei, Schicht. Das erste sind drei Striche.
+Shiga: starts with three drops of water.
+= Shiga: beginnt mit drei Wassertropfen.
+Kyoto: starts with the capital, the one Tokyo ends with.
+= Kyoto: beginnt mit der Hauptstadt, mit der Tokyo endet.
+Osaka: large, slope.
+= Osaka: groß, Hang.
+Hyogo: soldier, storehouse.
+= Hyogo: Soldat, Lagerhaus.
+Nara: ends with good.
+= Nara: endet mit gut.
+Wakayama: three characters, the last one is a mountain.
+= Wakayama: drei Zeichen, das letzte ist ein Berg.
+Tottori: bird, take.
+= Tottori: Vogel, nehmen.
+Shimane: island, root.
+= Shimane: Insel, Wurzel.
+Okayama: hill, mountain.
+= Okayama: Hügel, Berg.
+Hiroshima: wide, island.
+= Hiroshima: weit, Insel.
+Yamaguchi: mountain, mouth. The second one is a square.
+= Yamaguchi: Berg, Mund. Das zweite ist ein Quadrat.
+Tokushima: virtue, island.
+= Tokushima: Tugend, Insel.
+Kagawa: scent, river.
+= Kagawa: Duft, Fluss.
+Ehime: starts with love, like Aichi.
+= Ehime: beginnt mit Liebe, wie Aichi.
+Kochi: high, know.
+= Kochi: hoch, wissen.
+Fukuoka: luck, hill.
+= Fukuoka: Glück, Hügel.
+Saga: ends like Shiga.
+= Saga: endet wie Shiga.
+Nagasaki: long, cape.
+= Nagasaki: lang, Kap.
+Kumamoto: bear, origin. The bear has four dots below.
+= Kumamoto: Bär, Ursprung. Der Bär hat unten vier Punkte.
+Oita: large, part. Both are simple.
+= Oita: groß, Teil. Beide sind einfach.
+Miyazaki: shrine, cape.
+= Miyazaki: Schrein, Kap.
+Kagoshima: three characters, the last one is an island.
+= Kagoshima: drei Zeichen, das letzte ist eine Insel.
+Okinawa: open sea, rope.
+= Okinawa: offenes Meer, Seil.
+47 prefectures
+= 47 Präfekturen
+Japan has 47 prefectures in 8 regions. Signs at their borders show the name in kanji and in Latin letters.
+= Japan hat 47 Präfekturen in 8 Regionen. Schilder an den Grenzen zeigen den Namen in Kanji und in lateinischer Schrift.
+behind a name means prefecture.
+= hinter einem Namen heißt Präfektur.
+is only Hokkaido,
+= ist nur Hokkaido,
+only Tokyo,
+= nur Tokyo,
+only Osaka and Kyoto.
+= nur Osaka und Kyoto.
+No name in sight? Look at the poles: their
+= Kein Name zu sehen? Schau auf die Masten: Ihre
+show the region.
+= zeigen die Region.
+Borders and towns:
+= Grenzen und Gemeinden:
+National Land Numerical Information
+= National Land Numerical Information
+(MLIT Japan), simplified. Largest cities:
+= (MLIT Japan), vereinfacht. Größte Städte:
+The eight regions
+= Die acht Regionen
+From north to south.
+= Von Norden nach Süden.
+you know the main island up to Osaka
+= du kennst die Hauptinsel bis Osaka
+the west is next
+= als Nächstes kommt der Westen
+All prefectures
+= Alle Präfekturen
+all prefectures
+= alle Präfekturen
+All 47, 12 at a time. What you find is ticked off.
+= Alle 47, immer 12 auf einmal. Was du findest, wird abgehakt.
+Kanji: mountain, river, island
+= Kanji: Berg, Fluss, Insel
+kanji
+= Kanji
+group
+= Gruppe
+Click any prefecture with this character.
+= Klicke auf irgendeine Präfektur mit diesem Zeichen.
+Some characters come again and again. They are simple, start with these.
+= Manche Zeichen kommen immer wieder vor. Sie sind einfach, fang mit ihnen an.
+Mountain. Three peaks.
+= Berg. Drei Gipfel.
+River. Three lines.
+= Fluss. Drei Striche.
+Island. A bird on a mountain.
+= Insel. Ein Vogel auf einem Berg.
+Kanji: hill, luck, shrine
+= Kanji: Hügel, Glück, Schrein
+Hill. A box with a mountain inside.
+= Hügel. Ein Kasten mit einem Berg darin.
+Luck.
+= Glück.
+Shrine. Two boxes under a roof.
+= Schrein. Zwei Kästen unter einem Dach.
+Large. A person with wide arms.
+= Groß. Ein Mensch mit weiten Armen.
+All kanji
+= Alle Kanji
+all kanji
+= alle Kanji

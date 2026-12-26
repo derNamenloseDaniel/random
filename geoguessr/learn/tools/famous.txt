@@ -228,6 +228,20 @@ Naha | the red Shuri Castle | die rote Burg Shuri | Shuri Castle | Naha;red
 Sendai | zelkova-lined streets and Matsushima bay nearby | Zelkoven-Alleen und die Bucht Matsushima in der Nähe | Sendai | zelkova;Matsushima
 Fukuoka | the glass Fukuoka Tower by the sea | der gläserne Fukuoka Tower am Meer | Fukuoka Tower | mirror
 Takamatsu | the garden Ritsurin and the port to the Inland Sea | der Garten Ritsurin und der Hafen zur Inlandsee | Takamatsu, Kagawa | Ritsurin
+Kyoto | the old capital, thousands of temples and shrines | die alte Hauptstadt, Tausende Tempel und Schreine | Kyoto | temple;shrine;capital
+Nagasaki | a harbor between steep hills | ein Hafen zwischen steilen Hügeln | Nagasaki | harbor
+Kobe | the port between the sea and Mount Rokko | der Hafen zwischen dem Meer und dem Berg Rokko | Kobe | Rokko;port
+Yokohama | the Landmark Tower and the largest Chinatown of Japan | der Landmark Tower und die größte Chinatown Japans | Yokohama | Landmark Tower;Chinatown
+Nara | tame deer in the park | zahme Hirsche im Park | Nara (city) | deer
+Kanazawa | the garden Kenroku-en and old samurai houses | der Garten Kenroku-en und alte Samurai-Häuser | Kanazawa | Kenroku;samurai
+Nagano | mountains all around, the Winter Olympics of 1998 | ringsum Berge, Olympische Winterspiele 1998 | Nagano (city) | 1998 Winter Olympics;mountain
+Kagoshima | the smoking volcano Sakurajima across the bay | der rauchende Vulkan Sakurajima gegenüber der Bucht | Kagoshima | Sakurajima
+Kumamoto | a large black castle | eine große schwarze Burg | Kumamoto Castle | black
+Matsuyama | the hot spring Dogo Onsen and a castle on a hill | die heiße Quelle Dogo Onsen und eine Burg auf einem Hügel | Matsuyama | Onsen;castle
+Himeji | the large white castle | die große weiße Burg | Himeji Castle | white
+Hakodate | a star-shaped fort | eine sternförmige Festung | Goryōkaku | star;Hakodate
+Tottori | large sand dunes | große Sanddünen | Tottori Sand Dunes | Tottori;dune
+Beppu | steam rising from hot springs all over the city | Dampf aus heißen Quellen in der ganzen Stadt | Beppu, Ōita | hot spring
 ## Russia
 Moscow | seven pointed skyscrapers from Stalin's time | sieben spitze Hochhäuser aus Stalins Zeit | Seven Sisters (Moscow) | skyscrapers
 Saint Petersburg | canals and the golden dome of Saint Isaac's Cathedral | Kanäle und die goldene Kuppel der Isaakskathedrale | Saint Isaac's Cathedral | dome;gold
