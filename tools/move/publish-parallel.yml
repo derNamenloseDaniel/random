@@ -1,0 +1,40 @@
+# For the old repository only, while both addresses are online: takes the place of .github/workflows/pages.yml there. See MOVE.md
+# The whole old site as before, and moved.html beside it: the new site opens it for "Get my progress from the old address".
+name: Publish pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rm -rf tests # only needed in the repo
+      - run: node tools/move/old-site.js . --page
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - name: Wait until GitHub lists the upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count || echo 0)
+            [ "$n" -ge 1 ] && sleep 1 && exit 0
+            sleep 1
+          done
+          exit 1
+      - id: deploy
+        uses: actions/deploy-pages@v5

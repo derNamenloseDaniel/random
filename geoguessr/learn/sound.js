@@ -226,11 +226,11 @@ window.Sound = (() => {
     new MutationObserver(auto).observe(document.body, {attributes:true, attributeFilter:["class"]});
     if (teach) new MutationObserver(() => { place(); const s = teach.querySelector("#tt"), n = teach.querySelector(".tmsg .no"); if (n && n !== no) play("wrong"); no = n; if (s && s !== slide && !test() && !$("#lend")) play("page"); if (s) slide = s; }).observe(teach, kids);
   }
-  function start() { if (ROOM && !window.begin) { const n = ROOM.now(); if (n.music && !n.trial && !S.mute && S[n.mood]) stay = n.mood; } rounds(); watch(); paint(); auto(); if (ROOM) level(); /* also when the mood is the one of the start: silence */ }
+  function start() { if (ROOM && !window.begin) { const n = ROOM.now(); if (n.heard && !n.trial && !S.mute && S[n.mood]) stay = n.mood; } rounds(); watch(); paint(); auto(); if (ROOM) level(); /* also when the mood is the one of the start: silence */ }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   const loaded = () => setTimeout(corner); if (document.readyState === "complete") loaded(); else addEventListener("load", loaded); // after the version icon
 
-  const now = () => { const s = scenes.at(-1), on = !!s && !s.end && s.score.i >= 0; return {...S, volume:S.music, mood, step, quiet:quiet(), state:ctx?.state || "none", music:!!pump && on, piece:pump ? s?.name || "" : "", version:on ? s.score.i + 1 : 0, trial:!!trial, scenes:scenes.length, since:s?.score.at ?? null, kept:kept.l.filter(k => k?.buf).length}; };
+  const now = () => { const s = scenes.at(-1), on = !!s && !s.end && s.score.i >= 0; return {...S, volume:S.music, mood, step, quiet:quiet(), state:ctx?.state || "none", music:!!pump && on, heard:!!pump && scenes.some(s => s.score.i >= 0), /* also while one song goes over into the next */ piece:pump ? s?.name || "" : "", version:on ? s.score.i + 1 : 0, trial:!!trial, scenes:scenes.length, since:s?.score.at ?? null, kept:kept.l.filter(k => k?.buf).length}; };
   const shared = {wake, level, listen, play, now, hush() { trial = null; level(); }, get trial() { return trial?.name; }, pin(n) { pin = n; step = n ?? 0; if (pump) run(); },
     left(w) { if (guest?.of !== w) { guest = {of:w, S, mood:"", heat:() => 0, lead:() => false}; level(guest); } }}; // the page in the frame has no sounds of its own: silence
 

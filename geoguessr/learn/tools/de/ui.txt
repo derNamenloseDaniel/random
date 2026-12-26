@@ -3953,3 +3953,5 @@ We are moving to learnablemaps.com. Your progress comes along.
 = Wir ziehen um auf learnablemaps.com. Dein Fortschritt kommt mit.
 Four answers to choose from: every button answers again.
 = Vier Antworten zur Auswahl: Jeder Knopf reagiert wieder.
+Move: getting your progress from the old address works, and with connected devices nothing counts twice.
+= Umzug: Fortschritt von der alten Adresse holen geht jetzt, und mit verbundenen Geräten zählt nichts doppelt.

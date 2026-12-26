@@ -1,7 +1,7 @@
 /* The old site after the move: hands the progress over to the new address and leads there. old-site.js puts this file together with sync.js into leave.js of the old site.
    In front of it stand SITE (the addresses), LEARN_CATALOG (only the stores of the maps) and withSync() (sync.js, runs only when it is needed: a normal visit talks to nobody).
    PAGE = {to: this page on the new site, lang, hub: 1 on moved.html}
-   Nothing here is ever deleted. learn.moved = {at, sum: what the progress looked like then, k: the key that was handed over}: as long as nothing changes, the next visit goes straight on */
+   Nothing here is ever deleted. learn.moved = {at, sum: what the progress looked like then}: as long as nothing changes, the next visit goes straight on */
 "use strict";
 (() => {
   try { if (parent !== window && parent.SPA) return; } catch {} // in the frame of a page that was open before the move (learn/spa.js): that one loads this address as a whole page. In a frame nothing can be handed over
@@ -14,7 +14,7 @@
   const stores = new Set(LEARN_CATALOG.maps.map(m => m.store)), own = () => Object.keys(localStorage).filter(k => (k.startsWith("learn.") || stores.has(k.split(".")[0])) && !/^learn\.(sync|base|sent|left|pair|moved)$/.test(k)).sort();
   const sum = () => { let h = 5381; for (const k of own()) for (const c of k + "\0" + localStorage.getItem(k) + "\0") h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h; };
   let was, some; try { was = load("learn.moved"); some = own().length || localStorage.getItem("learn.sync"); } catch { return go(); } // no storage, nothing to hand over
-  const mark = k => { try { localStorage.setItem("learn.moved", JSON.stringify({at:Date.now(), sum:sum(), k})); } catch {} };
+  const mark = () => { try { localStorage.setItem("learn.moved", JSON.stringify({at:Date.now(), sum:sum()})); } catch {} };
   function say(text, label, f) { ready(() => { $("#say").textContent = text; const b = $("#do"); b.hidden = !label; if (label) { b.textContent = label; b.onclick = f; } }); }
 
   async function pack(s) { // the first letter: 1 = packed
@@ -22,14 +22,14 @@
     let b = ""; for (let i = 0; i < u.length; i += 32768) b += String.fromCharCode(...u.subarray(i, i + 32768)); return zip + btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
   async function hand() {
-    say(t("wait")); withSync(); const key = Sync.me()?.k, first = key && was?.k !== key; let synced = false;
-    /* connected devices: first everything into the shared progress, then only its key goes over. No connection, or the key has been handed over before: a copy comes along, the new site takes the better value of both */
-    if (first) { await Promise.race([Sync.run(), new Promise(r => setTimeout(r, 15000))]); synced = !Sync.problem && !Sync.busy && !!Sync.me(); }
+    say(t("wait")); withSync(); let synced = false;
+    /* connected devices: first everything into the shared progress, then only its key goes over, every time: both sites can be in use for a while. No connection: a copy comes along, the new site takes the better value of both */
+    if (Sync.me()) { await Promise.race([Sync.run(), new Promise(r => setTimeout(r, 15000))]); synced = !Sync.problem && !Sync.busy && !!Sync.me(); }
     const m = Sync.me(), f = JSON.parse(Sync.file()); if (synced) delete f.progress; f.set = Sync.settings(); if (m) f.key = {k:m.k, id:m.id, kept:m.kept ? 1 : 0};
-    const text = JSON.stringify(f), p = await pack(text); if (p.length <= LIMIT) { mark(m?.k); return location.replace(`${NEW.href}move.html#p=${p}&to=${encodeURIComponent(to)}`); }
+    const text = JSON.stringify(f), p = await pack(text); if (p.length <= LIMIT) { mark(); return location.replace(`${NEW.href}move.html#p=${p}&to=${encodeURIComponent(to)}`); }
     say("", t("take"), () => { // too much for an address. A window has to be opened by a click
       const w = window.open(NEW.href + "move.html?window"); if (!w) return say(t("filet"), t("file"), () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([Sync.file()], {type:"application/json"})); a.download = "learnable-maps.json"; a.click(); });
-      const hear = e => { if (e.source !== w || e.origin !== NEW.origin) return; if (e.data?.t === "ready") w.postMessage({t:"progress", f:text, to}, NEW.origin); if (e.data?.t === "done") { removeEventListener("message", hear); mark(m?.k); go(); } }; addEventListener("message", hear);
+      const hear = e => { if (e.source !== w || e.origin !== NEW.origin) return; if (e.data?.t === "ready") w.postMessage({t:"progress", f:text, to}, NEW.origin); if (e.data?.t === "done") { removeEventListener("message", hear); mark(); go(); } }; addEventListener("message", hear);
     });
   }
   const start = () => hand().catch(() => say("", t("take"), () => location.reload()));
