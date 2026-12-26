@@ -30,23 +30,59 @@ GitHub then redirects before our page can run. Nobody reaches their old progress
 
 Passed on by the orchestrating session on December 26, 2026:
 - **Imprint:** own name with the address of an imprint service. The values are entered as secrets at the move, never in the repository.
-- **Legal check** of imprint and privacy: goes to the owner separately.
 - **Imprint and privacy** are linked only at the new address, so only with the move.
 - **Notice** at the old address: one week before.
 - **New repository:** `learnable-maps`.
 - **Learnable Meta** is not asked about the name. The line in the footer stays: both are separate projects.
 - **Discord:** https://discord.gg/FCsgAk5pZg, in the footer of the new address and in the privacy page.
 
-Still open, with the recommendation:
-- **Photo of the German town sign** (`learn/img/de-town-sign.webp`): the only one without author and license. Name them, or replace it with a free photo.
-- **Outlines of Vietnam** (GitHub "Free-GIS-Data"): no clear license. Replace them with geoBoundaries or OpenStreetMap.
-- **Files made from OpenStreetMap:** the ODbL asks for the same license for derived databases. Add a sentence that says so to `sources.html`.
-- **User numbers** are never deleted. Keep it like that and delete on request, or delete after some years without use (needs a change in the worker).
+- **Legal check:** no lawyer. The privacy page was compared with what German generators ask for, see "The privacy page" below.
+- **User numbers** are kept, deleted on request or by the player. The privacy page says so.
+
+Done after that:
+- **Photo of the German town sign:** replaced, Nordengrün, CC BY-SA 4.0.
+- **Outlines of Vietnam:** now geoBoundaries (OCHA, CC BY 3.0 IGO), put together from the districts by `learn/tools/vietnam_outlines.py`. The old source had no clear license.
+- **ODbL:** `sources.html` says that what we made from OpenStreetMap is under the ODbL, too.
+
+## The privacy page
+
+Compared point by point on December 26, 2026. **How sure this is:** the pages of the generators, of the law and of GitHub, Cloudflare and Discord could not be opened from the container. Only excerpts from web searches were read. No generator was filled in. The text is our own, the texts of the generators are protected by copyright.
+
+| Point | Source | In `privacy.html` |
+|---|---|---|
+| Name and contact of who is responsible | Art. 13 (1) a GDPR | yes, placeholders until the move |
+| Hosting and server logs: IP address, time, browser | e-recht24 "Server-Log-Dateien", texts made with datenschutz-generator.de, GitHub Docs "What is GitHub Pages?" | time and browser added |
+| Cloudflare by name, contract for data processing | e-recht24 "Cloudflare", Cloudflare "GDPR FAQs" and DPA 6.4 | contract added |
+| Storage in the browser | § 25 (2) no. 2 TDDDG | yes, "local storage" added |
+| User number, connected devices, wrong codes, duels and chat | `sync/worker.js` | yes, how to delete the number added |
+| Friends | `sync/worker.js`, `sync/README.md` | new |
+| Legal basis for every purpose | e-recht24, Art. 13 (1) c | friends and messages added, user number is now (1) (b) |
+| How long | Art. 13 (2) a | yes, at every function |
+| Messages by email | usual in generators (from memory) | new |
+| Rights, Art. 15 to 20 | Art. 13 (2) b (from memory) | articles added |
+| Right to object, separate from the rest | Art. 21 (4) | own section, in bold |
+| Complaint to an authority | Art. 77 (from memory), list of the BfDI | link to the list added |
+| Must data be given? Automatic decisions? | Art. 13 (2) e, f (f from memory) | new |
+| USA: Data Privacy Framework, standard contractual clauses | GitHub Trust Center and DPA, Cloudflare "GDPR FAQs" | own section |
+| Links, Discord | Discord privacy policy | Discord Netherlands B.V. for the EEA |
+
+Links: [e-recht24, server logs](https://www.e-recht24.de/dsg/12725-server-log-dateien.html), [e-recht24, Cloudflare](https://www.e-recht24.de/dsg/12626-cloudflare.html), [datenschutz-generator.de](https://datenschutz-generator.de/), [Art. 21 GDPR](https://openlex.de/dsgvo/21), [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [GitHub Trust Center](https://github.com/trust-center/privacy), [Cloudflare GDPR FAQs](https://www.cloudflare.com/trust-hub/gdpr/), [Discord](https://discord.com/privacy).
+
+What stays uncertain:
+- **GitHub and the contract:** GitHub logs visitors for its own purposes. If a free account needs a contract for data processing with GitHub, and has one, was not found.
+- **How long GitHub keeps IP addresses:** not found. The page says so.
+- **Data Privacy Framework:** valid, but an appeal is waiting at the European Court of Justice (C-703/25 P). If it falls, take that half of the sentence out.
+- **Cloudflare contract:** part of the terms for free accounts, too, says Cloudflare. **Owner:** look once in the dashboard whether it has to be accepted there (Manage Account, Configurations).
+- **Deleting a number by hand:** the player can do it. The owner can not do it with one click: the store only deletes with the password of the player. A request by email is answered with the way through the profile. If the browser is lost, too, it needs a small addition to the worker.
+- **Children:** nothing about age on the page. No consent is asked for, so no age limit was added.
+- **Responsible authority:** follows from the state in the imprint. The page links to the list instead of naming one.
+
+**Before the move, 10 minutes for the owner:** fill in one generator (e-recht24 or datenschutz-generator.de) with GitHub Pages, Cloudflare and Discord link, and see whether it has a section that is not in the table.
 
 ## The order
 
 ### 1. Before
-1. **Owner:** give the OK for the move. Have imprint and privacy checked (see "Decisions").
+1. **Owner:** give the OK for the move. Read imprint and privacy once (see "The privacy page").
 2. Merge all branches, `bash tools/release/build.sh`, release as always. The version from then on is the one that moves.
 3. **Owner:** verify the domain for the account: GitHub, your picture, Settings, Pages, Add a domain. It asks for a TXT entry at the domain provider. This moves nothing. It stops others from using the domain at GitHub.
 4. One week before: in the old repository set `notice:true` in `learn/lang.js` and release. The notice shows on the start page until it is closed.
@@ -56,7 +92,7 @@ Still open, with the recommendation:
 2. In the **new** repository only, in one commit:
    - `geoguessr/learn/lang.js`: `at:"https://learnablemaps.com/"` and `notice:false`
    - `tools/move/publish-new.yml` replaces `.github/workflows/pages.yml`
-   - with link previews merged: run `node geoguessr/learn/tools/previews.js`, the address is in every page
+   - `node geoguessr/learn/tools/previews.js`: the address is in every page. No picture is made again
    - `bash tools/release/build.sh`
 3. **Orchestrating session or owner:** Settings, Secrets and variables, Actions: `OWNER_NAME`, `OWNER_STREET`, `OWNER_CITY`, `OWNER_EMAIL`. Without them nothing gets published. They are in no commit, but on the page everybody can read them.
 4. **Owner:** in the **new** repository: Settings, Pages, Source "GitHub Actions", Custom domain `learnablemaps.com`. Look twice at the name of the repository.
@@ -111,13 +147,12 @@ Leave the new site online when you go back, so that its progress can still be sa
 | Safari deletes data of sites that were not visited for 7 days | That progress was gone before the move | Nothing. Connected devices or a rescue link help |
 | A player finds an empty new site | They came directly, not over the old address | Profile, "Get my progress from the old address" |
 
-## For the merge of the other branches
+## For the merge
 
-- **All:** build German after the merge. This branch has none in it, so its `data` suite stays red until then.
-- **feat/friends:** `learn/friends.js` has the old address in it: use `SITE.at`, as in `duel.js`. The suite `moving` fails until then. In `duel.js` take their line, with `SITE.at`. The keys `learn.friends` and `learn.card` count as private: check in `sync.js`, `settings()`, that they are part of the progress or left out on purpose. Add to `privacy.html`:
-  > **Friends.** Only if you add friends or open a friend link, the server keeps your name, picture, points, stars, finished quizzes, best rounds, the countries you have learned, who your friends are, whom you have blocked, and challenges and invitations until they are answered. While a page is open, your friends see where on this site you are. This part is not encrypted. The server shows it to your friends only. Whoever you ask sees your name and picture.
-
-  This is what `sync/README.md` of that branch says today. Compare it once more at the merge, add how long it is kept, and change "It keeps no name with it" at the user number and "a hash of your IP address" at the wrong codes (wrong friend links and numbers count, too).
-- **feat/link-previews:** `previews.js` and `history.js` have the address in them: use `require("./site.js").at` and `SITE.at`. Keep only one place that adds `de/` for German: their `address()`, or `HOME` in `tools/de/code.js`. With both, German links get `de/de/`.
-- **feat/redesign:** `learn/legal.css` belongs to this branch and is small. The class `own` in the footer is only styled inside `.foot`, the world map uses the same word.
-- **New photos or sources:** `node geoguessr/learn/tools/sources.js` (part of `build.sh`). `sources.js check` lists pictures without an author.
+Version 1.52 with friends, link previews, sounds and music is merged into this branch.
+- **Build German after the merge.** This branch has only the German files of 1.52 in it, so its `data` suite stays red until then (only lines with `de:`).
+- **Friends** are not in the hand-over: the list comes from the server, with the user number. Friend links (`#friend=`) arrive like every link.
+- **New files with an address:** use `SITE.at`, in tools `require("./site.js").at`. `node geoguessr/learn/tools/site.js check` finds the others, the suite `moving` does this, too.
+- **New photos, sources or music:** `node geoguessr/learn/tools/sources.js` (part of `build.sh`). `sources.js check` lists pictures and music without an author. Music comes from `TRACKS` in `learn/sound.js`.
+- **New things on the server or in the browser:** they belong in `privacy.html`.
+- `learn/legal.css`: the class `own` is only styled inside `.foot`, the world map uses the same word.
