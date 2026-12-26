@@ -1,5 +1,6 @@
 // Draws the mascot, its seasonal versions and the wordmarks. No ids, no gradients, no fonts.
-const fs = require('fs'), T = JSON.parse(fs.readFileSync(__dirname + '/text.json')), OUT = __dirname + '/../';
+// node gen.js writes logo-<season>.svg, icon-<season>.svg (small, for the tab) and more. learn/logo/ has what the pages use, under English names (winter, newyear, spring, summer, autumn, halloween)
+const fs = require('fs'), T = JSON.parse(fs.readFileSync(__dirname + '/text.json')), OUT = __dirname + '/../../logo/';
 const N = '#152347', Y = '#ffd84d', G = '#97e851', GD = '#5fae22', W = '#fff';
 const O = 12, I = 6.8; // stroke widths of the outer and the inner outline (half of it is visible)
 const n = v => String(Math.round(v * 10) / 10).replace(/^(-?)0\./, '$1.').replace(/^-0$/, '0');

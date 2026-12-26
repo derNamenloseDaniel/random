@@ -16,7 +16,8 @@ const MARK = /<!-- previews\.js -->\n[\s\S]*?<!-- \/previews\.js -->\n/, PAGES =
 const file = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8), esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const nameOf = page => page.replace(/^learnable-|\.html$/g, ""), un = s => s.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
-/* the views of a page: [{id, title, text, n, unit}]. html: the page, in any language */
+/* the views of a page: [{id, title, text, n, unit, parts}]. html: the page, in any language. parts: [{id, title, text}], the parts with a page of their own: `parts` of the view in catalog.js, title and text from `part` of the view */
+const CATALOG = (() => { const w = {}; w.window = w; vm.createContext(w); vm.runInContext(file("learn/catalog.js"), w); return w.LEARN_CATALOG; })(), partsOf = (key, id) => { const m = CATALOG.maps.find(m => m.key === key), p = m?.modes.find(o => String(o.id) === String(id))?.parts; return p === "lands" ? m.lands.split(" ") : p ? CATALOG[p] : []; };
 const kept = new Map(); // the shapes are the same in every language
 function data(html) { const fs = [...html.matchAll(/src="(?:\.\.\/)?(learn\/data\/[^"?]+)/g)].map(x => x[1]).filter(f => !/-photos\.js$/.test(f)), k = fs.join(); if (!kept.has(k)) kept.set(k, fs.map(file).join("\n")); return kept.get(k); }
 function views(html, lang) {
@@ -24,14 +25,17 @@ function views(html, lang) {
   const w = {}; w.window = w; vm.createContext(w); vm.runInContext(data(html), w); vm.runInContext([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).find(x => /window\.LEARN\s*=/.test(x)), w);
   const C = w.LEARN, D = w.LEARN_DATA; return (C.layers || [2, 3].map(id => ({ id, unit: ["", LANG[lang].areas] }))).map(l => {
     const v = C.views?.[l.id]; if (!v) throw Error(`${C.key}: no title and text for the view ${l.id}, see "Link previews" in QUIZ.md`);
-    const n = v.count > 0 ? v.count : Object.values(C.layers ? D.layers[l.id].items : D["r" + l.id]).filter(x => !x.skip).length; return { id: String(l.id), title: v.title, text: v.text.replaceAll("{n}", n), n: v.count === false ? undefined : n, unit: v.unit || l.unit[1] };
+    const n = v.count > 0 ? v.count : Object.values(C.layers ? D.layers[l.id].items : D["r" + l.id]).filter(x => !x.skip).length;
+    const parts = partsOf(C.key, l.id).map(g => { const name = l.groups[g]?.n, count = Object.values(D.layers[l.id].items).filter(x => x.g === g && !x.skip).length; if (!name || !count || !v.part) throw Error(`${C.key}: the view ${l.id} has no part ${g}, or no title for its parts, see "Link previews" in QUIZ.md`); const say = t => t.replaceAll("{part}", name).replaceAll("{n}", count); return { id: g, title: say(v.part.title), text: say(v.part.text) }; });
+    return { parts, whole: v.part?.title.replace(/: \{part\}$/, ""), id: String(l.id), title: v.title, text: v.text.replaceAll("{n}", n), n: v.count === false ? undefined : n, unit: v.unit || l.unit[1] };
   });
 }
-const picture = (page, v, lang) => `learn/preview/${lang}/${nameOf(page)}${v.id && "-" + v.id}.jpg`, under = lang => lang === "en" ? "" : lang + "/", go = (page, v, lang) => `go/${under(lang)}${nameOf(page)}-${v.id}.html`, own = (page, v, first) => `${nameOf(page)}${first ? "" : "-" + v.id}.html`, of = (v, lang) => hash(JSON.stringify([LOOK, v.title, v.n, v.unit, ...(lang === "en" ? [] : [LANG[lang].site])]));
+const picture = (page, v, lang) => `learn/preview/${lang}/${nameOf(page)}${v.id && "-" + v.id}.jpg`, under = lang => lang === "en" ? "" : lang + "/", go = (page, v, lang) => `go/${under(lang)}${nameOf(page)}-${v.id}.html`, own = (page, v, first, part) => `${nameOf(page)}${first ? "" : "-" + v.id}${part ? "-" + part.id.toLowerCase() : ""}.html`,
+  landsOf = v => ({ id: v.id + "-lands", title: v.whole, text: v.text, n: v.n, unit: v.unit, lands: v.parts.map(p => p.id) }), pictureOf = v => /^[A-Z]{2}$/.test(v.parts[0]?.id) ? landsOf(v) : v /* parts share the picture of their view. The map of one country would be wrong for all others: they have one of the world */, of = (v, lang) => hash(JSON.stringify([LOOK, v.title, v.n, v.unit, ...(lang === "en" ? [] : [LANG[lang].site])]));
 
 /* the tags of one address. The number behind the picture is its content: the messengers keep pictures for a long time */
-function tags(page, v, lang, address) {
-  const p = picture(page, v, lang), f = path.join(G, p), img = SITE + p + (fs.existsSync(f) ? "?v=" + hash(fs.readFileSync(f)) : ""), og = (k, x) => `<meta property="og:${k}" content="${esc(x)}">\n`, alt = v.n ? `${v.title}, ${v.n} ${v.unit}` : v.title;
+function tags(page, v, lang, address, pic = v) { // pic: the view whose picture it is
+  const p = picture(page, pic, lang), f = path.join(G, p), img = SITE + p + (fs.existsSync(f) ? "?v=" + hash(fs.readFileSync(f)) : ""), og = (k, x) => `<meta property="og:${k}" content="${esc(x)}">\n`, alt = pic.n ? `${pic.title}, ${pic.n} ${pic.unit}` : pic.title;
   return og("type", "website") + og("site_name", LANG[lang].site) + og("locale", LANG[lang].locale) + og("title", v.title) + og("description", v.text) + og("url", SITE + address) + og("image", img) + og("image:type", "image/jpeg") + og("image:width", 1200) + og("image:height", 630) + og("image:alt", alt) + '<meta name="twitter:card" content="summary_large_image">\n';
 }
 const head = v => `<title>${esc(v.title)}</title>\n<meta name="description" content="${esc(v.text)}">\n`;
@@ -49,19 +53,19 @@ function goPage(page, v, lang) {
 /* the pages of all views in one language: {name: html}. html(page): the finished page in this language */
 const VIEWPAGE = "<!-- a view, made by learn/tools/previews.js, do not edit -->";
 function viewPages(lang, html) {
-  const out = {}; for (const page of PAGES()) { const t = html(page).replace(/\r\n/g, "\n"), all = views(t, lang); if (!all[0].id) continue; all.forEach((v, i) => { const f = own(page, v, !i); if (out[f] || /^(index|patch-notes|learnable-.*)\.html$/.test(f)) throw Error(`${f}: two pages with this name`);
-    out[f] = t.replace(/<!DOCTYPE html>\n(<!--.*-->\n)?/, `<!DOCTYPE html>\n${VIEWPAGE}\n`).replace(/<html lang="\w+">/, `<html lang="${lang}" data-page="${page}" data-view="${v.id}">`).replace(MARK, () => `<!-- previews.js -->\n${head(v)}${tags(page, v, lang, under(lang) + f)}<meta name="robots" content="noindex">\n<!-- /previews.js -->\n`).replace(/(<link rel="alternate"[^>]*href="(?:\w+|\.\.)\/)[^"]*/, (m, a) => a + f); }); }
+  const out = {}; for (const page of PAGES()) { const t = html(page).replace(/\r\n/g, "\n"), all = views(t, lang); if (!all[0].id) continue; all.forEach((v, i) => { for (const part of [null, ...v.parts]) { const f = own(page, v, !i, part), s = part || v; if (out[f] || /^(index|patch-notes|learnable-.*)\.html$/.test(f)) throw Error(`${f}: two pages with this name`);
+    out[f] = t.replace(/<!DOCTYPE html>\n(<!--.*-->\n)?/, `<!DOCTYPE html>\n${VIEWPAGE}\n`).replace(/<html lang="\w+">/, `<html lang="${lang}" data-page="${page}" data-view="${v.id}"${part ? ` data-set="${part.id}"` : ""}>`).replace(MARK, () => `<!-- previews.js -->\n${head(s)}${tags(page, s, lang, under(lang) + f, part ? pictureOf(v) : v)}<meta name="robots" content="noindex">\n<!-- /previews.js -->\n`).replace(/(<link rel="alternate"[^>]*href="(?:\w+|\.\.)\/)[^"]*/, (m, a) => a + f); } }); }
   return out;
 }
 const english = () => viewPages("en", page => put(file(page), page, "en")), written = () => fs.readdirSync(G).filter(f => f.endsWith(".html") && file(f).includes(VIEWPAGE)); // the English ones. The others belong to translate.js
 function saveViews() { const pages = english(); for (const f of written()) if (!pages[f]) fs.rmSync(path.join(G, f)); for (const f in pages) if (!fs.existsSync(path.join(G, f)) || file(f) !== pages[f]) { if (fs.existsSync(path.join(G, f)) && !file(f).includes(VIEWPAGE)) throw Error(`${f}: there is another page with this name`); fs.writeFileSync(path.join(G, f), pages[f]); } return Object.keys(pages).length; }
 /* every address with a preview, in every language: [{page, lang, v, first}] */
 function list() {
-  const T = require("./translate.js"), out = []; for (const lang of ["en", ...T.LANGS]) { const made = lang === "en" ? null : T.build(lang).out; for (const page of PAGES()) views(made ? made[page] : file(page), lang).forEach((v, i) => out.push({ page, lang, v, first: !i })); } return out;
+  const T = require("./translate.js"), out = []; for (const lang of ["en", ...T.LANGS]) { const made = lang === "en" ? null : T.build(lang).out; for (const page of PAGES()) views(made ? made[page] : file(page), lang).forEach((v, i) => { out.push({ page, lang, v, first: !i }); if (v.parts?.length && pictureOf(v) !== v) out.push({ page, lang, v: pictureOf(v), pic: true }); }); } return out; // pic: only a picture
 }
 const files = (dir, at) => fs.existsSync(path.join(G, dir)) ? fs.readdirSync(path.join(G, dir), { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(`${dir}/${e.name}`, at) : [`${dir}/${e.name}`]) : [], made = () => { try { return JSON.parse(file("learn/preview/made.json")); } catch { return {}; } };
 const save = o => fs.writeFileSync(path.join(G, "learn/preview/made.json"), JSON.stringify(o, Object.keys(o).sort(), 0).replace(/,"/g, ',\n"') + "\n");
-const goPages = all => Object.fromEntries(all.filter(a => !a.first).map(a => [go(a.page, a.v, a.lang), goPage(a.page, a.v, a.lang)]));
+const goPages = all => Object.fromEntries(all.filter(a => !a.first && !a.pic).map(a => [go(a.page, a.v, a.lang), goPage(a.page, a.v, a.lang)]));
 function size(f) { // width, height and bytes of a JPG
   const b = fs.readFileSync(path.join(G, f)); let i = 2; while (i < b.length && !(b[i + 1] >= 0xc0 && b[i + 1] <= 0xc3)) i += 2 + b.readUInt16BE(i + 2); return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5), b.length];
 }
@@ -70,6 +74,7 @@ function check() {
   for (const { page, lang, v } of all) {
     const p = picture(page, v, lang); pics.add(p); if (!fs.existsSync(path.join(G, p))) { bad.push(`${p}: missing, ${run}`); continue; } if (old[p] !== of(v, lang)) bad.push(`${p}: title or number has changed, ${run}`);
     const [w, h, n] = size(p); if (w !== 1200 || h !== 630 || n > 120000) bad.push(`${p}: ${w} x ${h}, ${n >> 10} KB`); if (v.title.length > 36 || v.text.length > 120 || /[{}]/.test(v.title + v.text)) bad.push(`${lang}/${page} ${v.id}: title over 36 or text over 120 letters`);
+    for (const s of v.parts || []) if (s.title.length > 48 || s.text.length > 125 || /[{}]/.test(s.title + s.text)) bad.push(`${lang}/${page} ${v.id} ${s.id}: title over 48 or text over 125 letters`);
   }
   for (const page of PAGES()) { const h = file(page); if (put(h, page, "en") !== h) bad.push(`${page}: tags out of date, ${run}`); }
   for (const f in pages) if (!fs.existsSync(path.join(G, f)) || file(f) !== pages[f]) bad.push(`${f}: missing or out of date, ${run}`);
@@ -93,8 +98,8 @@ async function draw(todo) {
     const { page, lang, v } = t;
     const p = await b.newPage(); await p.setViewport({ width: 1200, height: 800 }); await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]); let o;
     await p.evaluateOnNewDocument(l => { try { localStorage.clear(); localStorage.setItem("learn.lang", l); localStorage.setItem("learn.tip", "1"); for (const id of ["world", "wlines"]) localStorage.setItem(id + ".opt", '{"sv":false}'); } catch {} }, lang);
-    if (v.id) { await p.goto(`${at((lang === "en" ? "" : lang + "/") + page)}?mode=${v.id}&view=code${LAND[`${nameOf(page)}-${v.id}`] ? "&set=" + LAND[`${nameOf(page)}-${v.id}`] : ""}`, { waitUntil: "load" }); o = await p.evaluate(read, PICK[`${nameOf(page)}-${v.id}`] || null); }
-    else { await p.goto(at("learnable-overview.html")); o = { map: await p.evaluate(() => { const A = LEARN_ATLAS, H = [200, 268, 322, 28, 46, 140, 92, 12, 228]; return { view: A.fit, items: Object.entries(A.items).map(([k, [d]], i) => ({ d, fill: LEARN_CATALOG.maps.some(m => m.iso === k) ? `hsl(${H[i % H.length]} 74% 60%)` : "#ffffff24" })) }; }) }; }
+    if (v.id && !v.lands) { await p.goto(`${at((lang === "en" ? "" : lang + "/") + page)}?mode=${v.id}&view=code${LAND[`${nameOf(page)}-${v.id}`] ? "&set=" + LAND[`${nameOf(page)}-${v.id}`] : ""}`, { waitUntil: "load" }); o = await p.evaluate(read, PICK[`${nameOf(page)}-${v.id}`] || null); }
+    else { await p.goto(at("learnable-overview.html")); o = { map: await p.evaluate(lands => { const A = LEARN_ATLAS, H = [200, 268, 322, 28, 46, 140, 92, 12, 228]; return { view: A.fit, items: Object.entries(A.items).map(([k, [d]], i) => ({ d, fill: (lands ? lands.includes(k) : LEARN_CATALOG.maps.some(m => m.iso === k)) ? `hsl(${H[i % H.length]} 74% 60%)` : "#ffffff24" })) }; }, v.lands) }; }
     if (SOFT.test(page)) o.map.soft = true; if (VIEW[nameOf(page)]) o.map.view = VIEW[nameOf(page)]; await p.close(); await sheet.evaluate(o => draw(o), { ...o, title: v.title, n: v.n, unit: v.unit, site: LANG[lang].site, look: FRAMED.test(`${nameOf(page)}-${v.id}`) ? "" : "free", icon });
     const to = picture(page, v, lang), f = path.join(G, to); fs.mkdirSync(path.dirname(f), { recursive: true }); let jpg; for (const quality of [88, 82, 76, 70, 62, 54]) { jpg = await sheet.screenshot({ type: "jpeg", quality }); if (jpg.length < 110000) break; }
     fs.writeFileSync(f, jpg); old[to] = of(v, lang); console.log(`${to} ${jpg.length >> 10} KB`); }
