@@ -6495,8 +6495,8 @@ Ramon FVelasquez
 ## patch-notes
 Patch notes: learnable maps
 = Versionshinweise: Learnable maps
-All maps
-= Alle Karten
+← All maps
+= ← Alle Karten
 What is new, better and fixed on the learnable maps for GeoGuessr.
 = Was auf den Lernkarten für GeoGuessr neu, besser und behoben ist.
 Patch notes

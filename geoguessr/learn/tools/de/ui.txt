@@ -2740,10 +2740,6 @@ New version.
 = Neue Version.
 Reload
 = Neu laden
-Looking around
-= Umsehen
-Music: {0}
-= Musik: {0}
 # names of the music, the same in every language
 Never Miss
 =
@@ -3201,8 +3197,6 @@ Achievements: earn badges, frames, titles and more by learning and playing, and 
 = Erfolge: Verdiene dir beim Lernen und Spielen Abzeichen, Rahmen, Titel und mehr und zeig sie Freunden und im Live-Duell. Alles, was du bisher gelernt hast, zählt.
 Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see.
 = Zusammen spielen: Die Leiste zeigt, wie viel jeder von euch gelöst hat. Gegeneinander: Die Leiste des Gegners ist besser zu sehen.
-♪ Choose the songs
-= ♪ Musiktitel auswählen
 No music
 = Keine Musik
 Sound settings: the lists say that they are about songs.
@@ -3211,3 +3205,29 @@ The address in the browser follows what you choose. Copy it, and friends land ex
 = Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild.
 Links to a duel work on the maps of the biggest cities and of the French departments, too.
 = Duell-Links funktionieren auch bei den größten Städten und den Départements in Frankreich.
+The patch notes open in a window, from the corner at the top right.
+= Die Versionshinweise öffnen sich in einem Fenster, über die Ecke oben rechts.
+The sound button is with the zoom buttons on the left, all sound settings are there.
+= Der Ton-Knopf sitzt links bei den Zoom-Knöpfen, dort sind alle Toneinstellungen.
+Choosing a song: clearer, and with a button to listen to it.
+= Songs auswählen: verständlicher und mit einem Knopf zum Anhören.
+The way back to the lobby no longer covers the chat.
+= „Zurück zur Lobby“ verdeckt den Chat nicht mehr.
+in a quiz
+= im Quiz
+in Time Rush
+= im Time Rush
+in a duel
+= im Duell
+in a lesson
+= beim Lernen
+on the map
+= auf der Karte
+Song {0}
+= Song {0}
+Listen to it
+= Anhören
+Which song plays …
+= Welcher Song läuft …
+Patch notes
+= Versionshinweise
