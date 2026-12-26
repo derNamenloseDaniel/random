@@ -1,4 +1,5 @@
-# Publishes the pages in one job: only one wait for a free machine instead of two.
+# For the old repository only, while both addresses are online: takes the place of .github/workflows/pages.yml there. See MOVE.md
+# The whole old site as before, and moved.html beside it: the new site opens it for "Get my progress from the old address".
 name: Publish pages
 on:
   push:
@@ -21,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: rm -rf tests # only needed in the repo
+      - run: node tools/move/old-site.js . --page
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .

@@ -78,7 +78,7 @@ window.Sync = (() => {
   async function round(quick) {
     for (let i = 0; i < 6; i++) {
       const m = me(); if (!m) return; const r = await room(m.k), base = load("learn.base", {}), got = await call("GET", r.path + (m.v ? "?v=" + m.v : ""), r.auth);
-      if (m.copy && (got.moved || got.error === "gone")) { for (const k of ["sync", "base", "sent"]) localStorage.removeItem("learn." + k); return; } // the key from the old address no longer opens anything. What came along stays
+      if (m.copy === 1 && (got.moved || got.error === "gone")) { for (const k of ["sync", "base", "sent"]) localStorage.removeItem("learn." + k); return; } // the key from the old address no longer opens anything. What came along stays
       if (got.moved) { if (!await follow(m, got.moved)) return left(); continue; }
       if (got.error === "gone") { if (m.v || Object.keys(base.p || {}).length) return left(); } else if (got.error) throw Error(got.error);
       const there = got.data ? JSON.parse(await unseal(r.s, "progress", got.data)) : got.error ? {p:{}, devs:{}} : base.p ? base : null; if (!there) { save("learn.sync", {...m, v:0}); continue; }
@@ -137,9 +137,10 @@ window.Sync = (() => {
   const settings = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (setting(k)) o[k] = localStorage.getItem(k); } return o; };
   function setup(o) { for (const k in o) if (setting(k) && typeof o[k] === "string" && o[k].length < 200000 && localStorage.getItem(k) === null) try { localStorage.setItem(k, o[k]); } catch {} } // what was chosen here already stays
   /* key: {k, id, kept} of the old address. This browser gets an own entry in the list of the devices, the old one goes. Its progress is a copy of what may be here already, so no day counts twice.
+     Connected here with the same key already (both addresses in use for a while): only the entry of the old one goes, and copy:2 says that what is here has a copy in it.
      Connected here with another key: that connection stays, and what lies behind the other key is added as a copy */
   async function move(key) {
-    const m = me(); if (busy) await busy; if (m?.k === key.k) return run();
+    const m = me(); if (busy) await busy; if (m?.k === key.k) { save("learn.sync", {...m, ...(key.copy ? {copy:2} : {}), ...(key.id && key.id !== m.id ? {was:key.id} : {})}); return run(); }
     if (m) { const r = await room(key.k), got = await call("GET", r.path, r.auth); if (got.data) { store(same(collect(), JSON.parse(await unseal(r.s, "progress", got.data)).p)); fresh(); } return run(); }
     for (const k of ["base", "sent", "left"]) localStorage.removeItem("learn." + k); save("learn.sync", {k:key.k, v:0, id:random(9), ...await pair(), copy:1, ...(key.id ? {was:key.id} : {}), ...(key.kept ? {kept:1} : {})}); return run();
   }
