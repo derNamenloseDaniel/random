@@ -19,7 +19,7 @@ window.mixUp = (list, row, id) => {
 /* "Highlight": all numbers of the round, always visible. One block for each group, the last digit decides the column, so every number keeps its place.
    list: [{k, code, g (group), c (color)}]. mark() shows the state, key() takes typed digits and gives back the number they stand for */
 window.codeList = (box, list) => {
-  const few = list.length < 13, col = c => +c.at(-1) || 10, by = new Map(), bare = c => c.replace(/^0/, ""), esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let typed = "";
+  const few = list.length < 13, col = c => +c.at(-1) || 10, by = new Map(), bare = c => c.replace(/^0/, "").toLowerCase(), esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let typed = "";
   for (const x of list) by.set(few ? "" : x.g, [...(by.get(few ? "" : x.g) || []), x]);
   if (!few && (by.size > 13 || matchMedia("(max-width:820px)").matches)) { let to = null; for (const [g, l] of [...by]) if (l.length < 4) { by.delete(g); if (!to || to.length + l.length > 10) by.set("+" + g, to = []); to.push(...l); } } // phones and long lists: small blocks share a row, so everything has room
   const tight = !few && by.size > 12 && list.length < by.size * 6; if (tight) { by.clear(); [...list].sort((a, b) => a.code < b.code ? -1 : 1).forEach((x, i) => { const r = Math.floor(i / 10); by.set(r, [...(by.get(r) || []), x]); }); } // rows that would stay half empty, as for Turkey (222, 224, 226, 228): full rows in order
@@ -32,7 +32,8 @@ window.codeList = (box, list) => {
       const find = () => list.filter(x => bare(x.code).startsWith(typed)); if (k === "backspace") typed = typed.slice(0, -1); else if (k !== "enter") { if (!typed && k === "0") return null; typed += k; if (!find().length) typed = find((typed = k)).length ? k : ""; }
       const l = typed ? find() : [], hit = l.find(x => bare(x.code) === typed); pre(); if (hit && (l.length === 1 || k === "enter")) { typed = ""; pre(); return hit.k; } return null;
     },
-    get typed() { return typed; }
+    get typed() { return typed; },
+    fits: k => !!typed && list.some(x => bare(x.code).startsWith(typed + k)) // a letter that goes on with the number, as in 2A
   };
 };
 /* Confetti over the whole screen for a perfect round: one canvas for about two seconds, it takes no clicks. Not for people who switched animations off */
