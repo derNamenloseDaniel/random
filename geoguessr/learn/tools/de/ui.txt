@@ -303,8 +303,6 @@ That was {0}.
 = Das war {0}.
 Not {0}.
 = Nicht {0}.
-This is the flag of
-= Das ist die Flagge von
 , marked in yellow.
 = , gelb markiert.
 is {0} capital of
@@ -2559,3 +2557,15 @@ Real photos in the introductions of 28 more maps.
 = Echte Fotos in den Einführungen von 28 weiteren Karten.
 Peru in German: “Region” instead of “Departamento”.
 = Peru: „Region“ statt „Departamento“.
+Asked:
+= Gefragt:
+{0} has this flag:
+= {0} {=_de.hat(I[p[0]].n)} diese Flagge:
+{0} has this outline:
+= {0} {=_de.hat(I[p[0]].n)} diesen Umriss:
+{0} has this:
+= {0} {=_de.hat(I[p[0]].n)} das hier:
+{0} has this one:
+= {0} {=_de.hat(I[p[0]].n)} das hier:
+has this {0} too, but is not asked here. Which other {1} has it?
+= {=_de.hat(I[k].n)} {=_de.diesen(THING())} auch, ist hier aber nicht gefragt. Wo gibt es das noch?

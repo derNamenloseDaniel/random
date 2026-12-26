@@ -581,7 +581,7 @@ map.addEventListener("click", e => {
   if (dragged) return; if (e.pointerType === "touch" && down) { const [clientX, clientY] = down, o = document.elementFromPoint(clientX, clientY); e = {clientX, clientY, target:o && map.contains(o) ? o : e.target, detail:e.detail, pointerType:"touch"}; } // phones move a tap a few pixels toward a neighbor: take the real place
   if (lesson) return lesson.click(under(e), e);
   if (picking()) return picker.take(under(e)); if (isPure()) { if (pinned) { clearFind(); pin(null); } return; }
-  const k = under(e); if (rivals()) { if (rivals().includes(k) && !twice(e)) answer(k); return; } if (live()) { if (twice(e) || marked(Q.type) || picked(Q.type) || typed() && !Q.reveal) return; const a = meant(k, e); if (a && (Q.right.includes(a) || !dim(a))) answer(a); return; }
+  const k = under(e); if (rivals()) { if (rivals().includes(k) && !twice(e)) answer(k); return; } if (live()) { if (twice(e) || marked(Q.type) || picked(Q.type) || typed() && !Q.reveal) return; const a = meant(k, e); if (a && (Q.right.includes(a) || !dim(a) || !Q.reveal && sameOf(Q.key).includes(a))) answer(a); return; }
   if (filt) { if (k && k !== (pinned && full(pinned))) openMatch(k); else back(); return; }
   if (e.pointerType === "touch") hov = null; clearFind(); pin(k && k !== pinned ? k : null);
 });
@@ -750,7 +750,21 @@ const markPicks = () => { if (Q.list) return Q.list.mark({done:new Set(opt.keep 
 const lastPic = {}, another = (k, a) => { const b = a.filter(u => u !== lastPic[k]); return lastPic[k] = (b.length ? b : a)[rnd(0, (b.length || 1) - 1)]; }; // another one than last time
 const photoBox = () => opt.photos && Object.keys(I).some(byPhoto) ? L.mixPhotos ? " photos wide" : " photos" : ""; // keeps the box as high as a photo
 const anyPic = k => another(k, picsOf(k));
-function compare(k) { // after a miss: the drawing beside the photo, it shows the part that decides
+/* what was clicked instead has a picture of its own as well: [its key, the picture], null if there is none. A country with several clues shows the one closest to the question: of the same kind, then with the most words in common, then the one found in the fewest places */
+function pictureOf(k, key) {
+  const a = I[key], img = u => `<img src="${esc(src(u))}" alt="">`, own = q => I[q]?.img && I[q].img !== a.img && !sameOf(key).includes(q) && [q, img(I[q].img)], or = f => f(k) || I[k].t && f(I[k].t) || null; /* a territory without one: that of its country */ if (!k || k === key || !I[k]) return null;
+  if (Q?.type.startsWith("shape")) return [k, drawn(k)]; if (byFlag(Q?.type)) return or(own); if (L.ask !== "image" || !vsOf(key) && Q?.type === "two" || a.two) return null; if (!L.clues) return or(own);
+  const words = v => fold(v.n).match(/\p{L}{4,}/gu)?.filter(w => w !== "with") || [], said = words(a), kind = u => u.slice(0, u.lastIndexOf("/")), any = L.thing !== "clue", fits = (c, l) => vsOf(key) ? c.vs?.join() === a.vs.join() && kind(c.img) === kind(a.img) : any || c.g === a.g; // the levels of a page (easy, hard) are layers with the same thing
+  return or(q => { const l = C.layers.filter(l => l === L || any && l.clues && l.thing === L.thing).flatMap(l => Object.values(D.layers[l.id].items).filter(c => c.on?.includes(q) && c.img && !c.two && c.img !== a.img && fits(c)).map(c => [(l === L && c.g === a.g ? 1.5 : 0) + words(c).filter(w => said.includes(w)).length, c])).sort((x, y) => y[0] - x[0] || x[1].on.length - y[1].on.length); return l.length && [q, img(l[0][1].img)]; });
+}
+function beside(k, key) { // it stands beside the question. The box keeps its height, so nothing moves
+  const e = $("#num"), p = pictureOf(k, key); e.style.height ||= e.offsetHeight + "px"; e.querySelectorAll(":scope>.own").forEach(o => o.remove()); e.classList.toggle("mine", !!p); if (!p) return; const n = esc(I[p[0]].n);
+  e.insertAdjacentHTML("beforeend", `<small class="own">Gefragt:</small><small class="own">${byFlag(Q?.type) ? `${n} ${_de.hat(I[p[0]].n)} diese Flagge:` : Q?.type.startsWith("shape") ? `${n} ${_de.hat(I[p[0]].n)} diesen Umriss:` : L.thing === "clue" ? `${n} ${_de.hat(I[p[0]].n)} das hier:` : `${n} ${_de.hat(I[p[0]].n)} das hier:`}</small>${p[1].replace(" ", ' class="own" ')}`);
+}
+function compare(k, bad) { // after a miss: the drawing beside the photo, it shows the part that decides, and what the wrong one looks like
+  drawingOf(k); beside(bad, k);
+}
+function drawingOf(k) {
   if (L.clues) return; const e = $("#num"); if (e.querySelector(".shot") && !e.classList.contains("both")) { e.classList.add("both"); const alt = `Zeichnung`; e.insertAdjacentHTML("beforeend", typeof Look === "undefined" ? `<img src="${esc(pic(k))}" alt="${esc(alt)}">` : Look.drawing(k, pic(k), alt)); }
 }
 const drawn = k => { const [x0, y0, x1, y1] = I[k].b, e = Math.max(x1 - x0, y1 - y0) * .03; return `<svg viewBox="${x0 - e} ${y0 - e} ${x1 - x0 + 2 * e} ${y1 - y0 + 2 * e}" role="img" aria-label="Umriss"><path d="${I[k].d}"/></svg>`; }; // always as large as the box: the size says nothing
@@ -807,8 +821,8 @@ function later(f) { // a missed one comes back a few questions later. In order: 
   if (Q.row) Q.queue.push(f); else Q.queue.splice(3, 0, f);
 }
 function ask(done) {
-  Duel.share(Q); if (!Q.queue.length) return finish(); Q.f = next(); Duel.deal(Q, Q.f); Q.key = keyOf(Q.f); Q.reveal = Q.hinted = false; Q.wrong = Q.narrow = null; Q.right = marked(Q.type) && !vsOf(Q.key) ? [Q.key] : sameOf(Q.key); Q.hints = hintsFor(Q.key); if (picked(Q.type)) { Q.options = Q.type === "two" ? rivals() || L.two.map(q => q[0]) : Q.type === "high" ? Q.options || inList([...new Set((Q.set === "retry" ? keysFor(setId) : Q.keys).map(keyOf))]) : options(Q.key); showPicks(); } if (marked(Q.type) && Q.begun) fit(home()); if (typed()) { $("#wr").value = ""; if (!Q.begun) toWrite(); }
-  $("#num").classList.remove("both"); $("#num").innerHTML = question(Q.key); $("#msg").className = ""; $("#msg").innerHTML = done ? `<span class="yes">✓ ${done}</span>` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame(); Round.ask(Q, () => answer(null));
+  Duel.share(Q); if (!Q.queue.length) return finish(); Q.f = next(); Duel.deal(Q, Q.f); Q.key = keyOf(Q.f); Q.reveal = Q.hinted = false; Q.wrong = Q.narrow = null; Q.right = marked(Q.type) && !vsOf(Q.key) ? [Q.key] : askedOf(Q.key); Q.hints = hintsFor(Q.key); if (picked(Q.type)) { Q.options = Q.type === "two" ? rivals() || L.two.map(q => q[0]) : Q.type === "high" ? Q.options || inList([...new Set((Q.set === "retry" ? keysFor(setId) : Q.keys).map(keyOf))]) : options(Q.key); showPicks(); } if (marked(Q.type) && Q.begun) fit(home()); if (typed()) { $("#wr").value = ""; if (!Q.begun) toWrite(); }
+  $("#num").classList.remove("both", "mine"); $("#num").style.height = ""; $("#num").innerHTML = question(Q.key); $("#msg").className = ""; $("#msg").innerHTML = done ? `<span class="yes">✓ ${done}</span>` : TASK(); $("#hint").disabled = !Q.hints.length; $("#skip").disabled = false; score(); restyle(); frame(); Round.ask(Q, () => answer(null));
 }
 function goOn(k, land) { // right: the next question is there at once, the place stays green for a moment
   const note = land ? `Das war ${esc(I[land].n)}. Es gehört zu ${esc(ownerOf(land))}, also ist die Antwort richtig.` : sameNote(k), c = I[Q.key], name = label(c.on ? Q.key : k); Q.at = performance.now(); Q.flash = land || k; Q.told = k; ask(L.clues ? `<b>${esc(c.n)}</b>: ${areaList(c.on)}` : `<b>${esc(name)}</b>${note ? `. <span class="small soft">${note}</span>` : ""}`); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700);
@@ -817,6 +831,9 @@ function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.s
 function hint() { if (!live() || Q.reveal || !Q.hints.length) return; Q.hinted = true; const h = Q.hints.shift(); if (h.g) Q.narrow = h.g; $("#msg").className = ""; $("#msg").innerHTML = "Tipp: " + h.t; $("#hint").disabled = !Q.hints.length; if (Q.list) markPicks(); restyle(); frame(); }
 function answer(k) {
   answerTo(k); if (live() && picked(Q.type)) markPicks();
+}
+function askedOf(k) { // which of the places with one picture are right: in a part (Europe) only those of this part
+  const s = Q.set === "retry" ? Q.from : Q.set, part = !I[k].on && (L.groups[s] || optionOf(s)) && keysFor(s).map(keyOf); return part ? sameOf(k).filter(q => q === k || part.includes(q)) : sameOf(k);
 }
 function take(k) { // several places have this sign: the one that was clicked is solved, the one that was meant is asked later instead. Returns whose progress counts
   const f = full(k), i = Q.queue.indexOf(f); if (f === Q.f || I[Q.key].on) return Q.f;
@@ -827,13 +844,14 @@ function answerTwo(id) { // one of two answers
   const c = I[Q.key], ok = id === sideOf(Q.key), say = `<b>${esc(c.n)}</b>: ${sayOf(sideOf(Q.key))}`, on = () => { Q.at = performance.now(); Q.flash = c.vs ? null /* the next question may have the same two countries */ : Q.key; ask(say); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700); };
   if (Q.reveal) return ok ? on() : undefined; Q.asked++; Round.note(Q, Q.f, ok);
   if (ok) { Q.good++; Q.streak++; record(Q.f, Q.hinted ? null : true, Q.row, Q.missed.has(Q.f)); Q.solved.add(Q.f); return on(); }
-  Q.rival?.see?.(Q.f, id || ""); Q.reveal = true; Q.streak = 0; if (c.vs) Q.wrong = id; Q.missed.add(Q.f); record(Q.f, false, Q.row); later(Q.f); $("#hint").disabled = $("#skip").disabled = true; $("#msg").className = id ? "bad" : ""; $("#msg").innerHTML = `${say}. Klick auf die grüne Antwort, dann geht es weiter.${c.vs && hintOf(Q.key) ? `<br><span class="small soft">${refs.text(hintOf(Q.key), full(Q.key))}</span>` : ""}`; score(); restyle(); reach(c.vs ? c.on[0] : Q.key);
+  Q.rival?.see?.(Q.f, id || ""); Q.reveal = true; Q.streak = 0; if (c.vs) { Q.wrong = id; beside(id, Q.key); } Q.missed.add(Q.f); record(Q.f, false, Q.row); later(Q.f); $("#hint").disabled = $("#skip").disabled = true; $("#msg").className = id ? "bad" : ""; $("#msg").innerHTML = `${say}. Klick auf die grüne Antwort, dann geht es weiter.${c.vs && hintOf(Q.key) ? `<br><span class="small soft">${refs.text(hintOf(Q.key), full(Q.key))}</span>` : ""}`; score(); restyle(); reach(c.vs ? c.on[0] : Q.key);
 }
 function answerTo(k) {
   clearTimeout(wait); Q.flash = null; if (Q.type === "two") return answerTwo(k); const land = k && I[k].t && !Q.right.includes(k) && Q.right.includes(I[k].t) ? k : null; if (land) k = I[k].t; // Greenland counts for Denmark
   if (Q.reveal) { // after a miss only a click on the right place goes on
-    if (!k) return; if (Q.right.includes(k)) return goOn(k, land); Q.wrong = k; if (picked(Q.type)) { $("#msg").className = "bad"; $("#msg").innerHTML = `${esc(label(k))} ist rot markiert. Klick auf <b>${esc(label(Q.key))}</b> , um weiterzumachen.`; restyle(); return frame(); } $("#msg").className = "bad"; $("#msg").innerHTML = `Das ist ${esc(I[k].t ? whose(k) : label(k))}. Klick auf <b>${esc(Q.right.length > 1 ? "einen der Orte" : L.ask === "number" ? codeOf(Q.key) : I[Q.key].n)}</b>${Q.right.length > 1 ? "" : ","} gelb markiert, um weiterzumachen.`; restyle(); return frame();
+    if (!k) return; if (Q.right.includes(k)) return goOn(k, land); Q.wrong = k; beside(k, Q.key); if (picked(Q.type)) { $("#msg").className = "bad"; $("#msg").innerHTML = `${esc(label(k))} ist rot markiert. Klick auf <b>${esc(label(Q.key))}</b> , um weiterzumachen.`; restyle(); return frame(); } $("#msg").className = "bad"; $("#msg").innerHTML = `Das ist ${esc(I[k].t ? whose(k) : label(k))}. Klick auf <b>${esc(Q.right.length > 1 ? "einen der Orte" : L.ask === "number" ? codeOf(Q.key) : I[Q.key].n)}</b>${Q.right.length > 1 ? "" : ","} gelb markiert, um weiterzumachen.`; restyle(); return frame();
   }
+  if (k && !Q.reveal && !Q.right.includes(k) && !I[Q.key].on && !marked(Q.type) && sameOf(Q.key).includes(k)) { $("#msg").className = ""; $("#msg").innerHTML = `<b>${esc(I[k].n)}</b> ${_de.hat(I[k].n)} ${_de.diesen(THING())} auch, ist hier aber nicht gefragt. Wo gibt es das noch?`; return; }
   if (k && k !== Q.key && !I[Q.key].on && Q.right.includes(k) && Q.solved.has(full(k))) { $("#msg").className = ""; $("#msg").innerHTML = `Stimmt, aber <b>${esc(label(k))}</b> ist schon gelöst. Wo gibt es das noch?`; return; }
   if (k && Q.type === "find" && !Q.right.includes(k) && alsoIn(Q.key, k)) { $("#msg").className = ""; $("#msg").innerHTML = alsoText(k); return; } // no mistake, but not the typical place either
   Q.asked++; Q.narrow = null;
@@ -842,10 +860,10 @@ function answerTo(k) {
   const n = `<b>${esc(L.ask === "number" ? `${codeOf(Q.key)} ist ${I[Q.key].n}` : I[Q.key].n)}</b>`, tip = hintOf(Q.key), s = Q.right.length > 1;
   if (typed() || byFlag(Q.type) || L.areas) {
     const c = I[Q.key], on = Q.type === "find", go = typed() ? "Schreib es, um weiterzumachen." : Q.type === "name" ? tip ? "" /* the fact needs the room */ : "Klick auf die richtige Antwort, um weiterzumachen." : `Klick ${s ? "eines davon" : "es"} an, um weiterzumachen.`, no = !k ? "" : on ? `Das war ${esc(whose(k))}. ` : byFlag(Q.type) ? `Nicht ${esc(whose(k))}. ` : I[k].n.length > 30 ? "" /* it is red, and a name this long would move what is below */ : `Nicht ${esc(I[k].n)}. `;
-    $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${no}${byFlag(Q.type) ? `Das ist die Flagge von <b>${esc(andList(Q.right.map(q => I[q].n)))}</b>, gelb markiert.` : L.areas ? `<b>${esc(c.n)}</b> ist ${c.role ? "eine" : "die"} Hauptstadt von <b>${esc(c.of)}</b>${on ? ", gelb markiert" : ""}.` : `Das ist <b>${esc(c.n)}</b>.`} ${go}${tip ? `<br><span class="small soft">${refs.text(tip, full(Q.key))}</span>` : ""}`;
+    $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${no}${byFlag(Q.type) ? `Das ist <b>${esc(andList(Q.right.map(q => I[q].n)))}</b>, gelb markiert.` : L.areas ? `<b>${esc(c.n)}</b> ist ${c.role ? "eine" : "die"} Hauptstadt von <b>${esc(c.of)}</b>${on ? ", gelb markiert" : ""}.` : `Das ist <b>${esc(c.n)}</b>.`} ${go}${tip ? `<br><span class="small soft">${refs.text(tip, full(Q.key))}</span>` : ""}`;
   } else if (L.clues) { $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${k ? `${esc(I[k].n)} stimmt nicht. ` : ""}<b>${esc(I[Q.key].n)}</b>: ${areaList(Q.right)}. Klick auf ${s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.${tip ? `<br><span class="small soft">${refs.text(tip, full(Q.key))}</span>` : ""}`; }
   else { $("#msg").className = k ? "bad" : ""; $("#msg").innerHTML = `${picked(Q.type) ? `Das ist <b>${esc(label(Q.key))}</b>${k ? `, nicht ${esc(Q.type === "high" ? codeOf(k) : label(k))} (rot)` : ""}. Klick auf die richtige Antwort, um weiterzumachen.` : k ? `Das war ${esc(I[k].t ? whose(k) : label(k))}. ` : ""}${picked(Q.type) ? "" : L.ask === "image" ? `Das gehört zu ${s ? Q.right.length > 3 ? `<b>${Q.right.length} ${L.unit[1]}</b>` : `<b>${esc(andList(Q.right.map(q => I[q].n)))}</b>` : n}. Klick auf ${s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.` : `${n}${L.ask === "number" ? "," : " ist"} gelb markiert. Klick darauf, um weiterzumachen.`}${tip ? `<br><span class="small soft">${refs.text(tip, full(Q.key))}</span>` : ""}`; }
-  compare(Q.key); score(); restyle(); reach(Q.key); if (k && Q.type === "find") leadTo(Q.right.flatMap(q => I[q].l || []));
+  compare(Q.key, k); score(); restyle(); reach(Q.key); if (k && Q.type === "find") leadTo(Q.right.flatMap(q => I[q].l || []));
 }
 /* a written answer. Capitals, accents and other names of the place (alt) do not matter, one wrong letter in a longer name is fine (two from nine letters on), as long as no other name is just as close */
 const plain = t => fold(t).replace(/[\u2019\u02bb'`.]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, "").replace(/\bst\b/g, "saint");
