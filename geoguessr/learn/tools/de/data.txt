@@ -60,6 +60,8 @@ Phone
 = Telefon
 State
 = Bundesstaat
+Same area
+= Gleiches Gebiet
 States
 = Bundesstaaten
 Parts of
