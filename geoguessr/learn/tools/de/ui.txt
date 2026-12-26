@@ -2569,3 +2569,5 @@ Asked:
 = {0} {=_de.hat(I[p[0]].n)} das hier:
 has this {0} too, but is not asked here. Which other {1} has it?
 = {=_de.hat(I[k].n)} {=_de.diesen(THING())} auch, ist hier aber nicht gefragt. Wo gibt es das noch?
+These are
+= Das sind

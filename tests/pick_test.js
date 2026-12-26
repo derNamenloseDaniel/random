@@ -28,7 +28,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
       ok(!long.length, `${n}: every name fits above its flag ${long.slice(0, 5)}`); await done(p, n);
     } },
     parts:async () => {
-      const p = await open("world"); await put(p); await start(p, "country", "flag", "all", "MC"); let b = await see(p); ok(b.right.includes("ID") && b.right.includes("MC"), "whole world: both are right " + b.right); await p.evaluate(() => answer("PL")); b = await see(p); ok(/Indonesia and Monaco/.test(b.msg), "whole world: both are named: " + b.msg);
+      const p = await open("world"); await put(p); await start(p, "country", "flag", "all", "MC"); let b = await see(p); ok(b.right.includes("ID") && b.right.includes("MC"), "whole world: both are right " + b.right); await p.evaluate(() => answer("PL")); b = await see(p); ok(/These are Indonesia and Monaco/.test(b.msg), "whole world: both are named: " + b.msg);
       await p.evaluate(() => { stop(); fillSets("africa"); begin(); asks("TD"); }); b = await see(p); ok(J(b.right) === '["TD"]', "Africa: only Chad, not Romania");
       await p.evaluate(() => { stop(); setId = "europe"; begin(["country/MC", "country/FR"], false, "europe"); asks("MC"); }); b = await see(p); ok(J(b.right) === '["MC"]', "what was missed in Europe is still only Europe");
       await p.evaluate(() => { stop(); setType("flagw"); fillSets("europe"); begin(); asks("RO"); document.querySelector("#wr").value = "Italy"; wrote("Italy"); }); b = await see(p); ok(/Italy has this flag/.test(b.says) && /it\.webp$/.test(b.pic), "written: the flag of the wrong name " + b.says);
