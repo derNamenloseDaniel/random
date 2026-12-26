@@ -9,7 +9,7 @@
    Needs Chrome and the packages of tests/ (npm ci there), see tests/browser.js: CHROME=<path> chooses a browser. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), G = path.join(__dirname, "../.."), SITE = require("./site.js").at;
 const LOOK = 1; // raise it when previews.html changes: all pictures are made again
-const LANG = { en: { locale: "en_US", site: "Learnable maps", areas: "areas", open: "Open the map" }, de: { locale: "de_DE", site: "Lernkarten", areas: "Gebiete", open: "Karte öffnen" } };
+const LANG = { en: { locale: "en_US", site: "Learnable maps", areas: "areas", open: "Open the map" }, de: { locale: "de_DE", site: "Learnable maps", areas: "Gebiete", open: "Karte öffnen" } };
 const MARK = /<!-- previews\.js -->\n[\s\S]*?<!-- \/previews\.js -->\n/, PAGES = () => fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f));
 const file = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8), esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const nameOf = page => page.replace(/^learnable-|\.html$/g, ""), un = s => s.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
@@ -25,7 +25,7 @@ function views(html, lang) {
     const n = v.count > 0 ? v.count : Object.values(C.layers ? D.layers[l.id].items : D["r" + l.id]).filter(x => !x.skip).length; return { id: String(l.id), title: v.title, text: v.text.replaceAll("{n}", n), n: v.count === false ? undefined : n, unit: v.unit || l.unit[1] };
   });
 }
-const picture = (page, v, lang) => `learn/preview/${lang}/${nameOf(page)}${v.id && "-" + v.id}.jpg`, go = (page, v, lang) => `go/${lang === "en" ? "" : lang + "/"}${nameOf(page)}-${v.id}.html`, of = v => hash(JSON.stringify([LOOK, v.title, v.n, v.unit]));
+const picture = (page, v, lang) => `learn/preview/${lang}/${nameOf(page)}${v.id && "-" + v.id}.jpg`, go = (page, v, lang) => `go/${lang === "en" ? "" : lang + "/"}${nameOf(page)}-${v.id}.html`, of = (v, lang) => hash(JSON.stringify([LOOK, v.title, v.n, v.unit, ...(lang === "en" ? [] : [LANG[lang].site])]));
 
 /* the tags of one address. The number behind the picture is its content: the messengers keep pictures for a long time */
 function tags(page, v, lang, address) {
@@ -57,7 +57,7 @@ function size(f) { // width, height and bytes of a JPG
 function check() {
   const bad = [], all = list(), old = made(), pics = new Set(), pages = goPages(all), run = "run node learn/tools/previews.js";
   for (const { page, lang, v } of all) {
-    const p = picture(page, v, lang); pics.add(p); if (!fs.existsSync(path.join(G, p))) { bad.push(`${p}: missing, ${run}`); continue; } if (old[p] !== of(v)) bad.push(`${p}: title or number has changed, ${run}`);
+    const p = picture(page, v, lang); pics.add(p); if (!fs.existsSync(path.join(G, p))) { bad.push(`${p}: missing, ${run}`); continue; } if (old[p] !== of(v, lang)) bad.push(`${p}: title or number has changed, ${run}`);
     const [w, h, n] = size(p); if (w !== 1200 || h !== 630 || n > 120000) bad.push(`${p}: ${w} x ${h}, ${n >> 10} KB`); if (v.title.length > 36 || v.text.length > 120 || /[{}]/.test(v.title + v.text)) bad.push(`${lang}/${page} ${v.id}: title over 36 or text over 120 letters`);
   }
   for (const page of PAGES()) { const h = file(page); if (put(h, page, "en") !== h) bad.push(`${page}: tags out of date, ${run}`); }
@@ -85,7 +85,7 @@ async function draw(todo) {
     else { await p.goto(at("learnable-overview.html")); o = { map: await p.evaluate(() => { const A = LEARN_ATLAS, H = [200, 268, 322, 28, 46, 140, 92, 12, 228]; return { view: A.fit, items: Object.entries(A.items).map(([k, [d]], i) => ({ d, fill: LEARN_CATALOG.maps.some(m => m.iso === k) ? `hsl(${H[i % H.length]} 74% 60%)` : "#ffffff24" })) }; }) }; }
     if (SOFT.test(page)) o.map.soft = true; if (VIEW[nameOf(page)]) o.map.view = VIEW[nameOf(page)]; await p.close(); await sheet.evaluate(o => draw(o), { ...o, title: v.title, n: v.n, unit: v.unit, site: LANG[lang].site, look: FRAMED.test(`${nameOf(page)}-${v.id}`) ? "" : "free", icon });
     const to = picture(page, v, lang), f = path.join(G, to); fs.mkdirSync(path.dirname(f), { recursive: true }); let jpg; for (const quality of [88, 82, 76, 70, 62, 54]) { jpg = await sheet.screenshot({ type: "jpeg", quality }); if (jpg.length < 110000) break; }
-    fs.writeFileSync(f, jpg); old[to] = of(v); console.log(`${to} ${jpg.length >> 10} KB`); }
+    fs.writeFileSync(f, jpg); old[to] = of(v, lang); console.log(`${to} ${jpg.length >> 10} KB`); }
   }
   try { await Promise.all([one(), one(), one(), one()]); } finally { save(old); await b.close(); }
 }
@@ -103,7 +103,7 @@ function read(pick) {
 
 async function main([what, view]) {
   if (what === "check") { const bad = check(); console.log(bad.join("\n") || "link previews: up to date"); process.exitCode = bad.length ? 1 : 0; return; }
-  const old = made(), all = list(), todo = all.filter(a => what === "all" || (what ? nameOf(a.page) === nameOf(what) && (!view || a.v.id === view) : old[picture(a.page, a.v, a.lang)] !== of(a.v) || !fs.existsSync(path.join(G, picture(a.page, a.v, a.lang)))));
+  const old = made(), all = list(), todo = all.filter(a => what === "all" || (what ? nameOf(a.page) === nameOf(what) && (!view || a.v.id === view) : old[picture(a.page, a.v, a.lang)] !== of(a.v, a.lang) || !fs.existsSync(path.join(G, picture(a.page, a.v, a.lang)))));
   if (what && !todo.length) throw Error("no such page or view: " + [what, view].join(" ")); const german = quiet => require("child_process").spawnSync(process.execPath, [path.join(__dirname, "translate.js")], { stdio: quiet ? "ignore" : "inherit" }); if (todo.length) { german(true); await draw(todo); } // the pictures are taken of the built pages
   const pics = new Set(all.map(a => picture(a.page, a.v, a.lang))), now = made(); for (const f of files("learn/preview")) if (!pics.has(f) && !/made\.json$/.test(f)) fs.rmSync(path.join(G, f)); for (const k in now) if (!pics.has(k)) delete now[k];
   save(now);

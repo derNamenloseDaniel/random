@@ -149,8 +149,8 @@ Leave the new site online when you go back, so that its progress can still be sa
 
 ## For the merge
 
-Version 1.52 with friends, link previews, sounds and music is merged into this branch.
-- **Build German after the merge.** This branch has only the German files of 1.52 in it, so its `data` suite stays red until then (only lines with `de:`).
+`main` with version 1.55 is merged into this branch.
+- **Build German after the merge.** This branch has only the German files of `main` in it, so its `data` suite stays red until then (only lines with `de:`).
 - **Friends** are not in the hand-over: the list comes from the server, with the user number. Friend links (`#friend=`) arrive like every link.
 - **New files with an address:** use `SITE.at`, in tools `require("./site.js").at`. `node geoguessr/learn/tools/site.js check` finds the others, the suite `moving` does this, too.
 - **New photos, sources or music:** `node geoguessr/learn/tools/sources.js` (part of `build.sh`). `sources.js check` lists pictures and music without an author. Music comes from `TRACKS` in `learn/sound.js`.

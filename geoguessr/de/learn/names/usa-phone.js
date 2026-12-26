@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/usa-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_GEO":{"rivers":{"123":{"0":"Englisch"},"192":{"0":"Französisch"}}},"also":{"California":"Kalifornien","Canada":"Kanada","Cascades":"Kaskadenkette","Florida":["Florida","Floridas"],"Lake Erie":"Eriesee","Lake Huron":"Huronsee","Lake Michigan":"Michigansee","Lake Ontario":["Ontariosee","Ontariosees"],"Mexico":"Mexiko","Pacific":["Pazifik","Pazifikseite","Pazifikküste"]}});

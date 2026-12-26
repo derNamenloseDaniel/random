@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>US license plates</title>
+<meta name="description" content="The number is blurred, but the colors stay: learn the plates of all 50 states and Washington, D.C.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="US license plates">
+<meta property="og:description" content="The number is blurred, but the colors stay: learn the plates of all 50 states and Washington, D.C.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-plates-usa.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/plates-usa-plate.jpg?v=2b27a7fc">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="US license plates, 51 plates">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-plates-usa.html">
+<script src="learn/lang.js?v=3"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=47"></script><script src="learn/sound.js?v=1"></script>
+<script src="learn/city-tips.js?v=2" data-cities="states-usa.js?v=495039"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=5">
+<link rel="stylesheet" href="learn/friends.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/usa-plates.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    plate:{unit:"plates", title:"US license plates", text:"The number is blurred, but the colors stay: learn the plates of all 50 states and Washington, D.C."},
+    second:{unit:"plates", title:"US license plates: old and new", text:"States change their plates, and old pictures show old ones. {n} plates that you will see as well."},
+    front:{count:false, title:"US license plates: front or back?", text:"22 states have no plate at the front of a car. One parked car rules out half of the country."}
+  },
+  key:"usa-plates", id:"usplates", country:"USA", areaMap:"Plate map", placeholder:"e.g. Utah or UT", search:"usa states",
+  layers:[{
+    id:"plate", label:"Plates", unit:["state", "states"], ask:"image", show:"image", dots:true, thing:"plate",
+    facts:v => [["License plate", v.f === "R" ? "only at the back" : "front and back"]],
+    marks:{
+      AK:[[43.5, 38, 14, 28, "Small blue flag"], [2, 74, 25, 22, "Gold down to the edge"]],
+      NJ:[[2, 3, 25, 25, "Yellow on top"], [2, 74, 25, 22, "Nearly white below"]],
+      NY:[[1, 1, 98, 25, "Dark blue bar"]],
+      DE:[[8, 24, 84, 51, "Gold on dark blue"]],
+      MT:[[3, 11, 22, 83, "Jagged border of the state"]],
+      NM:[[38, 27, 24, 45, "Red and yellow sun"]],
+      TN:[[42, 36, 16, 31, "Three stars in a circle"]],
+      VT:[[2, 23, 96, 57, "Thin white frame"]],
+      AZ:[[79, 42, 14, 43, "Cactus"], [1, 55, 78, 43, "Purple hills"]],
+      UT:[[37, 13, 40, 73, "Red rock arch"]],
+      HI:[[3, 12, 94, 74, "Rainbow"]],
+      NV:[[1, 54, 98, 44, "Colorful, pointed mountains"]],
+      OK:[[30, 7, 70, 90, "Large white bird"]],
+      CO:[[1, 1, 98, 29, "White mountains on green"]],
+      WY:[[23, 40, 14, 29, "Cowboy on a horse"], [35, 24, 41, 38, "Flat mountain top"]],
+      ID:[[1, 1, 98, 22, "Red on top"], [1, 63, 98, 35, "Blue mountains and trees"]],
+      SD:[[20, 26, 62, 53, "Four heads of stone"]],
+      ND:[[77, 66, 21, 31, "Bison"], [1, 62, 74, 35, "Orange land"]],
+      IA:[[1, 5, 98, 22, "White skyline on blue"], [1, 78, 98, 20, "Green grass"]],
+      OH:[[1, 72, 98, 26, "Wheat"], [15, 1, 70, 30, "Rays of the sun"]],
+      IN:[[19, 35, 62, 40, "Red covered bridge"]],
+      AL:[[1, 80, 98, 18, "Light beach"], [1, 54, 98, 23, "Blue water"]],
+      PA:[[1, 1, 98, 24, "Blue on top"], [1, 76, 98, 22, "Yellow at the bottom"]],
+      WV:[[1, 1, 98, 25, "Dark blue bar, gold line"], [2, 79, 22, 15, "Thin lines"]],
+      MI:[[1, 71, 98, 27, "Blue wave"]],
+      SC:[[36, 18, 29, 57, "Palm tree"], [1, 75, 98, 23, "Dark blue bar"]],
+      MD:[[1, 77, 51, 21, "Black and yellow"], [52, 74, 47, 24, "Red and white"]],
+      MO:[[1, 1, 98, 16, "Red wave"], [1, 78, 98, 20, "Blue waves"]],
+      DC:[[42, 31, 16, 34, "Three stars, two bars"]],
+      WI:[[52, 4, 46, 21, "Small farm in color"]],
+      CT:[[1, 1, 98, 28, "Blue on top"], [1, 74, 98, 24, "White at the bottom"]],
+      KS:[[49, 27, 34, 69, "Round seal"]],
+      KY:[[1, 1, 98, 26, "White on top"], [1, 74, 98, 24, "Blue at the bottom"]],
+      IL:[[2, 31, 21, 66, "Head of Abraham Lincoln"], [24, 28, 69, 46, "Red number"]],
+      RI:[[1, 25, 43, 48, "Pale blue wave"]],
+      WA:[[23, 21, 58, 45, "Snow on Mount Rainier"]],
+      MN:[[58, 11, 41, 14, "Dark line of trees"], [1, 72, 98, 26, "Blue at the bottom"]],
+      FL:[[38, 27, 27, 45, "Two oranges"]],
+      GA:[[38, 28, 25, 44, "One peach"]],
+      OR:[[39, 22, 22, 71, "Green fir tree"]],
+      MS:[[39, 29, 22, 44, "Round gold seal"]],
+      AR:[[30, 22, 40, 57, "Pale diamond"]],
+      NE:[[29, 11, 42, 82, "Round picture"]],
+      ME:[[2, 27, 27, 61, "Small bird"]],
+      MA:[[7, 28, 86, 46, "Red number"]],
+      NH:[[7, 28, 86, 46, "Green number"]],
+      CA:[[28, 5, 44, 19, "Red handwriting"]],
+      NC:[[18, 80, 64, 17, "Red name below"], [33, 6, 43, 21, "Pale old plane"]],
+      LA:[[29, 5, 42, 19, "Red handwriting"], [43, 34, 18, 33, "Pelican"]],
+      TX:[[4, 4, 15, 26, "Black star"]]
+    },
+    groups:{
+      gold:{n:"Yellow and gold", h:46, s:88, k:"Only three states. All of them are easy to see from far away."},
+      dark:{n:"Dark, with light letters", h:256, s:60, k:"The whole plate has one strong color."},
+      bright:{n:"Pictures in strong colors", h:24, s:80, k:"Pictures of the state itself, most of them in the West."},
+      land:{n:"Pale pictures", h:100, s:44, k:"From far away you only see light blue on top and another color below."},
+      bar:{n:"Bars, waves and stripes", h:350, s:62, k:"Look at the upper and the lower edge."},
+      blue:{n:"Light blue", h:200, s:66, k:"Where is the blue: on top, at the bottom or all over?"},
+      mid:{n:"Something in the middle", h:172, s:52, k:"The number has a gap, or starts further right. Look at what is there."},
+      white:{n:"White, only letters in color", h:276, s:40, k:"These tell the least. The color of the number is all you have."}
+    },
+    hints:{
+      AK:"Strong gold all over, with a small blue flag in the middle.",
+      NJ:"Yellow on top, fading to nearly white. In Alaska the gold goes down to the edge.",
+      NY:"Gold with a dark blue bar on top. Plates since 2020 are white, both are common.",
+      DE:"Dark blue with gold letters. The same since 1969.",
+      MT:"Blue with white letters. The white line is the border of the state.",
+      NM:"Turquoise with a sun. There is also a yellow plate with the same sun.",
+      TN:"Dark blue with a red circle in the middle. Before 2022 it had green hills.",
+      VT:"Green all over, with white letters. In Colorado only the top is green.",
+      AZ:"Purple hills and cactuses under an orange sky.",
+      UT:"A red rock arch under a blue sky. Another plate of Utah shows a skier.",
+      HI:"A rainbow on white.",
+      NV:"Orange, yellow and green mountains along the bottom.",
+      OK:"A large white bird on blue. New plates since 2024 are red.",
+      CO:"White mountains on green along the top, light below.",
+      WY:"A mountain, a lake and a cowboy on a bucking horse. New plates are dark blue.",
+      ID:"Red on top, white in the middle, blue at the bottom.",
+      SD:"Mount Rushmore in gray, on pale blue.",
+      ND:"Blue sky, orange land and a bison at the bottom right.",
+      IA:"A blue strip on top, green grass at the bottom.",
+      OH:"Rays of the sun on top, yellow wheat at the bottom.",
+      IN:"A red covered bridge, green on both sides.",
+      AL:"Blue sky, blue water and a light beach.",
+      PA:"Blue on top, white, yellow at the bottom. New plates since 2025 are cream.",
+      WV:"A dark blue bar on top with a gold line below it.",
+      MI:"White with a blue wave at the bottom. Older ones have a blue bar on top.",
+      SC:"Gray fading to white, a dark blue bar and a palm tree.",
+      MD:"The state flag along the bottom.",
+      MO:"A red wave on top, blue waves at the bottom.",
+      DC:"Red stars and bars in the middle, as on the flag of the city.",
+      WI:"White, with a small farm at the top right.",
+      CT:"Blue on top, white at the bottom. Kentucky is the other way around.",
+      KS:"Light blue all over, with a pale round seal.",
+      KY:"White on top, blue at the bottom. Connecticut is the other way around.",
+      IL:"Blue on top, a gray head on the left and red numbers.",
+      RI:"White with a pale blue wave. New plates since 2023 are light blue.",
+      WA:"A pale blue mountain with snow behind the number.",
+      MN:"Blue on top and at the bottom, white between.",
+      FL:"Two oranges on the green outline of the state. Green letters.",
+      GA:"A peach. Florida has two oranges and green letters.",
+      OR:"A green fir tree, pale purple mountains behind it.",
+      MS:"Light brown with a round seal. New plates since 2024 are white.",
+      AR:"A large pale diamond behind the number. Red name on top.",
+      NE:"A round picture in pale blue, from the floor of the State Capitol.",
+      ME:"A small bird on the left, a chickadee. New plates since 2025 have a pine tree.",
+      MA:"White with red numbers. Blue letters above and below.",
+      NH:"White with green letters.",
+      CA:"White with blue numbers. Louisiana has the same red handwriting and a pelican.",
+      VA:"White with dark blue letters and nothing else.",
+      NC:"White with blue numbers, the name in red at the bottom.",
+      LA:"Red handwriting as in California, but a pelican in the middle.",
+      TX:"Black on white, with a black star at the top left."
+    }
+  }, {
+    id:"second", label:"Old/new", unit:["state", "states"], ask:"image", show:"image", thing:"plate",
+    marks:{
+      NY:[[1, 67, 98, 31, "Blue skyline of landmarks"]],
+      PA:[[34, 16, 32, 68, "Pale Liberty Bell"]],
+      SC:[[2, 23, 27, 53, "White palm on dark blue"]],
+      OK:[[40, 30, 20, 38, "White star"], [1, 76, 98, 22, "Dark skyline"]],
+      WY:[[42, 32, 19, 38, "Cowboy on a horse"], [0, 0, 100, 12, "Red border"]],
+      KS:[[1, 1, 98, 28, "Blue on top"], [1, 74, 98, 24, "Yellow at the bottom"]],
+      ME:[[6, 4, 20, 80, "Pine tree and star"]],
+      MS:[[39, 29, 22, 44, "White flower in a circle"]],
+      RI:[[1, 57, 98, 41, "Waves"]],
+      TN:[[1, 53, 98, 45, "Green hills"]],
+      CO:[[1, 1, 98, 28, "White on top"]],
+      IL:[[36, 24, 28, 74, "Abraham Lincoln in the middle"]],
+      IA:[[7, 55, 24, 25, "Farm"], [58, 28, 28, 50, "Pale skyline"]],
+      MI:[[1, 1, 98, 23, "Blue bar on top"]],
+      MD:[[42, 37, 16, 34, "Small coat of arms"]],
+      NV:[[1, 1, 98, 24, "Yellow sky"], [1, 74, 98, 24, "Blue at the bottom"]],
+      OH:[[1, 1, 98, 21, "Red bar on top"], [1, 78, 98, 20, "Blue bar below"]],
+      TX:[[1, 1, 34, 40, "White star on red"], [1, 66, 98, 32, "Blue mountains"]],
+      NM:[[39, 32, 22, 37, "Red sun"], [1, 1, 98, 20, "Turquoise pattern"]],
+      CA:[[8, 28, 84, 50, "Yellow on black"]]
+    },
+    groups:{
+      new:{n:"New plates", h:150, s:52, k:"Issued since 2020 or later. The newer the picture, the more of them you see."},
+      old:{n:"Older plates", h:28, s:66, k:"Older designs. Many of them are still allowed, all of them are in older pictures."}
+    },
+    hints:{
+      NY:"White with a blue skyline along the bottom. Since 2020.",
+      PA:"Cream with a pale bell and a red name. Since May 2025.",
+      SC:"White with a dark blue square on the left. Since January 2026.",
+      OK:"Red with a white star. Since September 2024.",
+      WY:"Dark blue with a red border. Replaces the mountain since 2025.",
+      KS:"Blue on top, yellow at the bottom. Since August 2024.",
+      ME:"A green pine tree and a blue star on the left. Since May 2025.",
+      MS:"White, with a white flower in a dark circle. Since January 2024.",
+      RI:"Light blue all over, with waves. Since January 2023.",
+      TN:"Green hills below a light sky. From 2006 until 2022.",
+      CO:"Green with white mountains on top: today's plate upside down. Until 2000.",
+      IL:"Abraham Lincoln is in the middle, not on the left. From 2001 to 2017.",
+      IA:"Pale blue all over, with a farm in black. From 1997 to 2018.",
+      MI:"White with a blue bar on top. From 2007 to 2013.",
+      MD:"White with a small coat of arms in the middle. Until 2010.",
+      NV:"Yellow sky, white mountains, blue below. From 2001 to 2017.",
+      OH:"A red bar on top and a blue bar at the bottom. From 2004 to 2010.",
+      TX:"Blue sky and mountains, a white star at the top left. From 2009 to 2012.",
+      NM:"Yellow with a red number and a red sun. Still issued next to the turquoise one.",
+      CA:"Black with yellow letters, as in the 1960s. On sale again since 2015."
+    }
+  }, {
+    id:"front", label:"Front", unit:["state", "states"], ask:"name", show:"name", modes:["two"], dots:true, quiet:true,
+    by:"f", two:[["B", "Front and back", "at both ends of the car"], ["R", "Only at the back", "only at the back"]], task:"Where does a car need a license plate in this state? The arrow keys work too.",
+    tints:{B:{h:214, s:66}, R:{h:34, s:80}},
+    facts:v => [["License plate", v.f === "R" ? "only at the back" : "front and back"]],
+    hints:{
+      OH:"No front plate since July 2020. In older pictures cars still have one.",
+      AK:"No front plate since August 2022. In older pictures cars still have one.",
+      UT:"No front plate since January 2025. In most pictures cars still have one.",
+      ID:"Since July 2025 only for cars that have a holder for it in front.",
+      WY:"Not for cars that were built without a holder in front.",
+      RI:"Since June 2026 not for cars that were built without a holder in front.",
+      NV:"Not for cars that were built without any way to mount one.",
+      NE:"One plate is enough from 2029 on.",
+      MA:"Only the very old white plates with green letters are just at the back."
+    }
+  }],
+  introTitle:"How to use license plates",
+  intro:`<p>The number is blurred, and so is the name of the state. Colors, bars and large pictures stay visible, and that is what you learn here.</p>
+    <figure class="photo"><img src="learn/img/intro-plates-usa.webp" width="504" height="126" loading="lazy" alt="Two real plates with a blurred number: turquoise with a red and yellow sun, and green" style="width:270px;margin:0 auto"><figcaption><mark>Turquoise</mark> with a sun <span>New Mexico</span>, <mark>green</mark> all over <span>Vermont</span></figcaption><small>Photos: <a href="https://commons.wikimedia.org/wiki/File:2019_New_Mexico_License_Plate.jpg" target="_blank" rel="noopener">DodgeCaravan17</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, and <a href="https://commons.wikimedia.org/wiki/File:Vermont_2000_license_plate_CGX_308.jpg" target="_blank" rel="noopener">Jaycarlcooper</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, plates blurred</small></figure>
+    <p><b>Front or back?</b> 22 states have no plate in front. They form one large block from Pennsylvania to Florida and Arizona, plus Alaska.</p>
+    <p>Look at several cars. Many states have special plates for clubs and universities, and cars travel: what most cars have is what counts.</p>
+    <p>A white plate alone says little. Use it together with other clues.</p>`,
+  links:[["https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats", "Wikipedia: US license plates", "Photos and dates of every plate."], ["https://www.plonkit.net/united-states", "Plonk It guide: USA", "All other clues for the country."]],
+  about:`All plates are our own simplified drawings, as seen from some distance. Designs and dates: <a href="https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats" target="_blank" rel="noopener">Wikipedia</a>, photos on <a href="https://commons.wikimedia.org/wiki/Category:License_plates_of_the_United_States_by_state" target="_blank" rel="noopener">Wikimedia Commons</a> and news of the states, for example <a href="https://www.pa.gov/agencies/penndot/news-and-media/newsroom/statewide/2025/license-plates-celebrating-pa-as-birthplace-of-american-democrac" target="_blank" rel="noopener">Pennsylvania</a>, <a href="https://www.maine.gov/sos/bmv/vehicles/pine-tree-plate" target="_blank" rel="noopener">Maine</a> and <a href="https://ksrevenue.gov/dovnewplate.html" target="_blank" rel="noopener">Kansas</a>. "Plates" shows the current plate. If it started in 2023 or later, it is the one before, because Street View has only few of the new ones yet. Nebraska already has the new one, New York the older one. Front plates: the law of every state, checked in December 2026, for example <a href="https://codes.ohio.gov/ohio-revised-code/section-4503.21" target="_blank" rel="noopener">Ohio</a>, <a href="https://dmv.utah.gov/media/license-plate-changes.pdf" target="_blank" rel="noopener">Utah</a>, <a href="https://www.akleg.gov/pdf/billfiles/SLAs/sl22pdfs/CH061.pdf" target="_blank" rel="noopener">Alaska</a> and <a href="https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH4/SECT49-428" target="_blank" rel="noopener">Idaho</a>. It counts for normal cars. Shapes: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a> (public domain). Road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, towns <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Alaska and Hawaii are not drawn to scale.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {g:"gold", ch:"easy ones"},
+    {g:"dark"},
+    {g:"bright", play:["you know the plates that are easiest to spot", "now the ones where you have to look closer"]},
+    {g:"bar", ch:"look closer"},
+    {g:"mid"},
+    {g:"land"},
+    {g:"blue", ch:"look-alikes"},
+    {g:"white"},
+    {t:"Easy to mix up", ask:"none", keys:["CT", "KY", "CA", "LA", "FL", "GA", "PA", "WV"], rows:{CT:"Blue on top.", KY:"Blue at the bottom.", CA:"Red handwriting, nothing in the middle.", LA:"Red handwriting and a pelican.", FL:"Two oranges, green letters.", GA:"One peach, black letters.", PA:"Blue on top, yellow at the bottom.", WV:"Blue on top, white at the bottom."}, html:`Four pairs that look the same at first.`},
+    {t:"All plates", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {layer:"second", g:"new", ch:"old and new"},
+    {layer:"second", g:"old"},
+    {layer:"front", t:"Only at the back", ch:"front plate", html:`22 states, and 21 of them touch each other. Everywhere else cars have a plate in front, too.`, parts:{
+      south:{n:"The South", k:"OK AR LA MS AL GA FL SC NC TN KY WV", h:32, t:"From Oklahoma to the Atlantic. Not Texas and not Virginia."},
+      north:{n:"From Indiana to Delaware", k:"IN MI OH PA DE", h:208, t:"Not Illinois, New York, New Jersey and Maryland."},
+      west:{n:"From Kansas to Arizona", k:"KS NM AZ UT", h:285, t:"Not Colorado, Nevada and California."},
+      alaska:{n:"Alaska", k:"AK", h:150, t:"Hawaii needs both."}}},
+    {layer:"front", t:"It depends on the year", ask:"none", keys:["OH", "AK", "UT", "ID"], rows:{OH:"None since July 2020.", AK:"None since August 2022.", UT:"None since January 2025.", ID:"Since July 2025 only with a holder in front."}, html:`Look at the date of the picture. Before that, these states had plates in front, too.`},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Plates\" and the group \"Dark, with light letters\".", "Then do \"Front\": one look at a parked car rules out half of the country.", "\"Old/new\" is the last step."]}
+  ]
+};
+{ // "Front plate": the same states once more, in the regions of the USA. See learn/tools/usa_plates.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers;
+  C.layers[2].groups = {pacific:{n:"Pacific", h:200, s:72}, mountain:{n:"Mountain", h:28, s:80}, plains:{n:"Plains", h:52, s:72}, midwest:{n:"Midwest", h:150, s:48}, south:{n:"South", h:2, s:72}, midatlantic:{n:"Mid-Atlantic", h:256, s:60}, newengland:{n:"New England", h:322, s:60}};
+  D.front = {items:Object.fromEntries(Object.entries(D.plate.items).map(([k, {img, ...v}]) => [k, {...v, g:v.r}]))};
+  window.LEARN_DATA.base = {land:Object.values(D.plate.items).map(v => v.d).join("")}; // "Old/new": the other states
+}
+</script>
+<script src="learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=70"></script><script src="learn/places/usa-plates.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=39"></script><script src="learn/look.js?v=2"></script>
+</body></html>

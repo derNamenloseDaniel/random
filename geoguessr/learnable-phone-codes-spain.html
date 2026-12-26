@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Spain phone codes: 2 digits</title>
+<meta name="description" content="91 is Madrid, 93 is Barcelona. The first two digits of a phone number split Spain into 8 zones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Spain phone codes: 2 digits">
+<meta property="og:description" content="91 is Madrid, 93 is Barcelona. The first two digits of a phone number split Spain into 8 zones.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-phone-codes-spain.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-spain-zone.jpg?v=5808f522">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spain phone codes: 2 digits, 8 zones">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-spain.html">
+<script src="learn/lang.js?v=3"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=47"></script><script src="learn/sound.js?v=1"></script>
+<script src="learn/city-tips.js?v=2" data-cities="provinces-spain.js?v=965477"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/spain-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    zone:{title:"Spain phone codes: 2 digits", text:"91 is Madrid, 93 is Barcelona. The first two digits of a phone number split Spain into {n} zones."},
+    code:{title:"Spain phone codes: provinces", text:"A phone number on a shop is enough: its first digits lead you to one of {n} provinces of Spain."}
+  },
+  key:"spain-phone", id:"escodes", country:"Spain", placeholder:"e.g. 954 12 34 56 or Bilbao", search:"spain phone",
+  layers:[{
+    id:"zone", label:"First 2 digits", unit:["zone", "zones"], ask:"number", show:"abbr",
+    groups:{
+      91:{n:"Madrid", h:350, s:66},
+      92:{n:"West of Madrid, Extremadura, Canarias", h:46, s:84},
+      93:{n:"Barcelona", h:322, s:58},
+      94:{n:"The north around Bilbao, and Guadalajara", h:140, s:46},
+      95:{n:"Andalucía", h:24, s:82},
+      96:{n:"Valencia, Murcia, Albacete, Cuenca", h:276, s:50},
+      97:{n:"Aragón, the rest of Catalunya, Balears", h:214, s:72},
+      98:{n:"The northwest", h:184, s:56}
+    }, hints:{91:"Only the triangle around the capital.", 92:"Nearly the whole west, down to the border with Portugal.", 93:"Only one province. The rest of Catalunya has 97.", 94:"The coast in the middle of the north, up to France.", 95:"The whole south, and nothing else.", 96:"The coast in the east and what is behind it.", 97:"From the Pyrenees to the islands in the Mediterranean.", 98:"Galicia, Asturias and the land south of them."}
+  }, {
+    id:"code", label:"Provinces", shade:"digit", shadeLabel:"3rd digit", unit:["province", "provinces"], ask:"number", show:"abbr", cityLabel:"Capital", beside:["985", "963", "965", "944", "952", "945", "941", "942", "979", "983"],
+    groups:{
+      91:{n:"Madrid", h:350, s:66},
+      92:{n:"West of Madrid, Extremadura, Canarias", h:46, s:84, k:"920, 921 and 925 touch Madrid. 922 and 928 are the Canarias, far out in the Atlantic."},
+      93:{n:"Barcelona", h:322, s:58},
+      94:{n:"The north around Bilbao, and Guadalajara", h:140, s:46, k:"941 to 948 are side by side in the north. 949 is Guadalajara, next to Madrid."},
+      95:{n:"Andalucía", h:24, s:82, k:"The big cities have two codes: 954 and 955 are Sevilla, 951 and 952 Málaga."},
+      96:{n:"Valencia, Murcia, Albacete, Cuenca", h:276, s:50, k:"960 to 963 are Valencia, 964 is north of it, 965 and 966 are south. 967 and 969 have no coast."},
+      97:{n:"Aragón, the rest of Catalunya, Balears", h:214, s:72, k:"972, 973 and 977 are Catalunya, 974, 976 and 978 Aragón. 971 is the islands."},
+      98:{n:"The northwest", h:184, s:56, k:"981, 982, 986 and 988 are Galicia, 984 and 985 Asturias. The other three are Castilla y León."}
+    }, hints:{
+      91:"Two digits are enough.", 93:"Two digits are enough.",
+      920:"West of Madrid.", 921:"North of Madrid.", 922:"The western islands: Tenerife, La Palma, La Gomera and El Hierro.", 923:"At the border with Portugal.", 924:"The south of Extremadura.", 925:"South and west of Madrid.", 926:"The southwest of La Mancha.", 927:"The north of Extremadura.", 928:"The eastern islands: Gran Canaria, Fuerteventura and Lanzarote.",
+      941:"Small, on the Ebro.", 942:"The coast around Santander.", 943:"The coast next to France.", 944:"The coast around Bilbao, often written 94.", 945:"The one of País Vasco without a coast.", 947:"From Cantabria down to Segovia.", 948:"The west of the Pyrenees.", 949:"The only 94 next to Madrid.",
+      950:"The dry east.", 952:"The coast in the middle.", 953:"The north, full of olive trees.", 954:"In the west, on the lower Guadalquivir.", 956:"The southern tip.", 957:"Between Sevilla and Jaén.", 958:"The mountains of the Sierra Nevada, down to the sea.", 959:"The west, next to Portugal.",
+      963:"The middle of the coast, often written 96.", 964:"North of Valencia.", 965:"South of Valencia.", 967:"Inland, next to Murcia.", 968:"The south.", 969:"Inland, east of Madrid.",
+      971:"Mallorca, Menorca, Ibiza and Formentera.", 972:"The corner next to France.", 973:"Inland, up to the Pyrenees.", 974:"The north of Aragón, in the Pyrenees.", 975:"Between Burgos and Zaragoza.", 976:"The middle of Aragón, on the Ebro.", 977:"The south, with the delta of the Ebro.", 978:"The south of Aragón.", 979:"All alone: it touches no other 97.",
+      980:"At the northeast corner of Portugal.", 981:"The northwest tip.", 982:"From the north coast deep into the mountains.", 983:"The middle of Castilla y León.", 985:"The long coast with Oviedo and Gijón.", 986:"The southwest of Galicia, with Vigo.", 987:"South of Asturias.", 988:"The only one of Galicia without a coast."
+    }
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>A number has nine digits, without a 0 in front. The first two give you the part of the country, the third one the province: <b>95</b>4 is Sevilla.</p><figure class="photo"><img src="learn/img/intro-phone-codes-spain.webp" width="640" height="519" loading="lazy" alt="Van of a winery with the number 957 53 74 45" style="width:min(300px,100%);margin:0 auto"><figcaption><mark>957</mark> 53 74 45 <span>Córdoba</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Furgoneta_-_Bodegas_San_Pablo.jpg" target="_blank" rel="noopener">CFA1877</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>Madrid and Barcelona need only two: <b>91</b> and <b>93</b>. Some provinces have more than one code, such as Sevilla with 954 and 955.</p>
+    <p>An 8 in front is rarer and means the same place: <b>881</b> is A Coruña like 981.</p>
+    <p>6 and 7 are cell phones and no hint. 800 and 900 to 902 say nothing about the place either.</p>`,
+  // as on real signs, with real codes. {} = the digits that are asked, {955} = other digits that mean the same
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join(""), C = LEARN_DATA.codes, own = Object.values(C).flatMap(v => v.split(" ")).filter(c => c.startsWith(key) || C[key]?.split(" ").includes(c)), new8 = [...new Set(Object.values(C).flatMap(v => v.split(" ")))].filter(c => c[0] === "8" && (key.length === 2 ? c[1] === key[1] : C[key].split(" ").includes(c)));
+    const eight = new8.length && rnd(0, 9) === 9, list = eight ? new8 : own.filter(c => c[0] === "9"), c = key.length === 2 || eight ? list[rnd(0, list.length - 1)] : list.sort((a, b) => (b === key) - (a === key))[rnd(0, list.length - 1)], n = key.length, m = c.slice(0, n) === key ? "{}" : `{${c.slice(0, n)}}`;
+    const x = c.slice(n) || (n === 2 ? String(rnd(2, 8)) : ""), a = d(2), b = d(2), e = d(2), two = `${m}${x} ${a} ${b} ${e}`;
+    return [two, two, `${m}${x} ${a}${b[0]} ${b[1]}${e}`, `${m}${x}.${a}.${b}.${e}`, `${m}${x}-${a} ${b} ${e}`, `Tel. ${two}`, `Tel. ${m}${x} ${a}${b[0]} ${b[1]}${e}`, `Tlf: ${m}${x}${a}${b}${e}`, `+34 ${two}`, ...(n === 2 ? [`${m} ${x}${a} ${b} ${e}`, `Tel. ${m} ${x}${a} ${b} ${e}`, `Tel. (${m}) ${x}${a} ${b} ${e}`] : [])];
+  },
+  parse(text) { // without +34, digits only. 8xx is the same place as 9xx, and every code of a province leads to its first one
+    const d = text.replace(/^\D*(\+|00)\s*34/, "").replace(/\D/g, "").replace(/^8/, "9"); if (/^([67]|90)/.test(d)) return "";
+    const k = Object.keys(LEARN_DATA.codes).find(k => k !== d.slice(0, 3) && LEARN_DATA.codes[k].split(" ").includes(d.slice(0, 3))); return k ? k + d.slice(3) : d;
+  },
+  links:[["https://www.plonkit.net/spain", "Plonk It guide: Spain", "All other clues for the country."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Spain" target="_blank" rel="noopener">Wikipedia</a>, the same as in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. The second codes with 8: <a href="https://avance.digital.gob.es/es-ES/Servicios/Numeracion/Documents/Guia_Numeracion.pdf" target="_blank" rel="noopener">numbering guide of the ministry</a>. Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (Instituto Nacional de Estadística, 2018), simplified. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. The Canarias are drawn in the corner.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"zone", t:"The first two digits", ch:"first 2 digits", keys:["91", "93", "95", "96", "94", "92", "97", "98"], html:`Every number starts with 9. The second digit gives you the part of the country. Begin with the three easy ones: 91 Madrid, 93 Barcelona, 95 the south.`, play:["you already know the part of the country from two digits", "the third digit gets you to the province"]},
+    {layer:"code", t:"The biggest cities", ch:"big cities", keys:["91", "93", "963", "954", "976", "952", "968", "971", "944"], html:`Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma and Bilbao. You will see these most often.`},
+    {layer:"code", g:"95", ch:"95x"},
+    {layer:"code", g:"96", ch:"96x"},
+    {layer:"code", g:"94", ch:"94x"},
+    {layer:"code", g:"97", ch:"97x"},
+    {layer:"code", g:"98", ch:"98x"},
+    {layer:"code", g:"92", ch:"92x"},
+    {layer:"code", t:"All provinces", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/spain-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=70"></script><script src="learn/places/spain-phone.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=39"></script>
+</body></html>

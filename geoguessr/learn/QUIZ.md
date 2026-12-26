@@ -65,7 +65,7 @@ window.LEARN = {
 | --- | --- | --- |
 | `shade:"digit"` | layer | Color code of the phone maps: one hue per group, the shade is the last digit of the key, 1 darkest to 9 and then 0 lightest. A small scale is shown in the side panel, its title is "2nd digit" for keys of two digits or `shadeLabel`. Without it the shade is `c` of the item. |
 | `altStyle:true` | page | Option "Highlight state borders" (with `stateWord:"province"`: "province borders"; key A, remembered): `base.lines` and the outer border thick, the areas only colored and without lines. Needs `base.lines` = the real province borders. In the quiz the areas keep a faint line. Goes well with `shade:"digit"`. |
-| `same:[["DE","IA"], ...]` | layer, `ask:"image"` | Items with the same picture. Each of them is a right answer, and they are never asked one after the other. |
+| `same:[["DE","IA"], ...]` | layer, `ask:"image"` | Items with the same picture. Each of them is a right answer, and they are never asked one after the other. In a part (Europe) only those of this part count and are named (`askedOf`), a click on the other one says so and is no mistake. |
 | `beside:true` | layer | With `show:"name"`: a name without room in its area stands next to it, with a thin line (`nameBeside`). A list like `beside:["40"]` does it only for these items, also with codes: tiny areas far away from the rest that are easy to miss (Kaliningrad). |
 | `modes:["find", "name", "towns"]` | layer | Types of quiz. Default `["find"]`, then no choice is shown. `find`: click the item. `name`: it is marked on the map, four answers to choose from (keys 1 to 4), the wrong ones are close by or of the same group. `towns`: the question is `from` – `via` – `to`, the road has to be clicked; roads without `via` are left out. The last choice is remembered. |
 | `filter:{examples:["N1", "R565", "R56x"]}` | page with roads | The search box becomes a road filter: `x` = any digit, with or without the letter, several with comma or space, over all layers. Matches are thick with their shields, the rest is faded, the panel lists them. One example should have an `x`, the help line explains it. Town names are still found. |
@@ -93,6 +93,7 @@ window.LEARN = {
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
+`{955}` in a format is the code, too, but with other digits: another code of the same place, `parse` leads to the key. If `a` names several codes (`954/955`), the button of "Highlight" shows the key, and each of them can be typed.
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
@@ -107,6 +108,8 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 ## Clue pages
 
 Layer with `clues:["province", "provinces"]`: the items are clues, seen in one or several areas. The areas are items too, with `skip`. Data: `tools/clues.py`, one line per clue: id, group, name, areas, sometimes in, how to recognize it. A click on any area that has the clue is right. `also` = seen there too, but less often: no mistake, the question stays.
+
+After a wrong answer the picture of what was clicked stands beside the question ("Poland has this flag:"), in every quiz that asks with a picture, also in lessons: `pictureOf` and `beside` in `quiz.js`. It needs nothing in the data. A country with several clues shows the closest one: of the same group, then with the most words in common, then the one found in the fewest places. Layers with the same `thing` (easy, medium, hard) help each other, with `thing:"clue"` only the same group fits. No picture, no line. The box keeps its height. Test: `pick_test.js`.
 
 - Pairs (group `pair`): two clues that are each found in several areas and only together leave one. The script works out the common area and stops if it is not exactly one, counting "sometimes" as well.
 - `sign:[["o", "CL-626"], ...]` instead of `img`: road signs drawn by `quiz.js`, a color (o g y b r w t v d) and a text each. The first one is the picture of the item, an open clue shows up to four.
@@ -237,6 +240,11 @@ python biggest_cities.py cities500.txt wikidata ne .. [FR,DE]
 
 A list of countries at the end builds only their maps. After a change of the texts of the page: `node mention_texts.js`, and the new id of `world-cities` goes into `learn/places/world-cities.js`.
 
+## Two maps of the USA
+
+- Phone codes: `learn/tools/usa_phone.py` (`AREAS` holds every area with its codes, codes of one area are one answer). A number with another code of the same area is `"({469}) ..."` in `formats`. Two layers show only some of the areas, `landLayer` names the layer whose shapes are the land below them.
+- License plates: `python learn/tools/usa_plates.py <us-atlas> learn` after `north_america_states.py`. All drawings, dates and the 22 states without a front plate (`REAR`) are in that file. Laws and designs change: check them once a year, and the "checked in" date in `about`.
+
 ## Maps of the whole world
 
 - `learnable-world.html` is the main one. Others, such as the road lines, have `country:"World"` in `catalog.js` and stand below "World quiz" on the overview. The name of their page ends in `-world.html`, so the German names of the countries come from the section `world` of `data.txt`.
@@ -244,6 +252,8 @@ A list of countries at the end builds only their maps. After a change of the tex
 - `by`, `two`: a question with two or three answers beside the map. The arrow keys left, right and down answer. `picture:true`: the picture of a country (`img`) is shown in its panel.
 - Writing on signs: `FONTS=... python learn/tools/world_writing.py learn` after `world.py`. The tables of clues with their sources are in that file, `world_clues.py` makes the data of such a page. `together:true` in `LEARN`: the panel of a country also shows its clues from the other layers.
 - License plates: `FONTS=... python learn/tools/world_plates.py learn` after `world.py`. The second layer shows a plate together with a second clue (land, script, driving side), so only one country is left.
+- Endings and calling codes: `FONTS=... PSL=<public_suffix_list.dat> python learn/tools/world_codes.py learn` after `world.py`. On this page the countries show their own ending or code (`a`), and in the second layer the color of its family. In the mixed layer a clue has more than one picture (`pics`), each question takes another one.
 - Bollards: `python learn/tools/world_bollards.py learn` after `world.py`. `POST` describes each post, front and back; three layers by difficulty.
+- Curve arrows: `python learn/tools/world_chevrons.py learn` after `world.py`. `SIGNS` lists the types and the source of every country, `UNKNOWN` the ones without solid evidence. A type is a short code (shape, colors, border) from which the drawing, its name and the rings of the large view are made. Tests: `chevrons_test.js` for "All", `clue_test.js` for the two other layers.
 - Road lines: `python learn/tools/road_lines.py learn` after `world.py`. All facts and their sources are in that file, the drawings are made by it too. `none` is the text for a country without a clue.
 - Tests: `lines_test.js`, and `clue_test.js` for the special lines.
