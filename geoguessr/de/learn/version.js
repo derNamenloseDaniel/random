@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.45", at:"2026-12-26T15:10+01:00", list:[["better", "Quiz-Einstellungen passen auf einen Blick: weniger Text, jeder Knopf erklärt sich selbst"], ["better", "Einführungen der Mast- und Hinweiskarten beginnen mit echten Fotos"]]},
     {v:"1.44", at:"2026-12-26T15:03+01:00", list:[["new", "Duell-Lobby: Der Gastgeber wählt das Quiz, sperrt die Lobby und entfernt Spieler. Die anderen sehen jede Auswahl live"], ["new", "Duell-Lobby: Wer zuschaut, kann für einen Spieler einspringen"], ["new", "Jeder hat eine feste Nummer, zum Beispiel user#482913. Deinen Namen änderst du im Profil"], ["better", "Duell: Verlassen fragt erst nach, Siege werden gezählt, und der Browser-Tab zeigt, wenn jemand bereit ist"], ["fixed", "Fenster schlossen sich beim Klick auf ihren eigenen Rand"]]},
     {v:"1.43", at:"2026-12-26T14:46+01:00", list:[["new", "Live-Duell: Wer zuerst fertig ist, schaut dem anderen zu. Volle Duelle kann man mit dem Code anschauen"], ["new", "Live-Duell: Emotes"], ["better", "Profil: Die rote Zahl zeigt, worum es geht"]]},
     {v:"1.42", at:"2026-12-26T14:32+01:00", list:[["new", "Gemeinsam spielen: Zwei Geräte lösen ein Quiz im Team"], ["fixed", "Deutsch: Das Profil war zum Teil auf Englisch"], ["fixed", "Liste auf dem Handy: Die Auswahl der Region verdeckte die Themen"]]},

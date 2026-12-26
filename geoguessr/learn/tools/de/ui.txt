@@ -465,8 +465,6 @@ You see towns and click the road that links them.
 = Du siehst Orte und klickst die Straße an, die sie verbindet.
 Choose a quiz
 = Wähle ein Quiz
-{0} of {1} right
-= {0} von {1} richtig
 , {0} of {1} right
 = , {0} von {1} richtig
 {0}{1} of {2} right
@@ -485,22 +483,14 @@ Click
 = Klicken
 Write
 = Schreiben
-Here you always click: the name is the question.
-= Hier klickst du immer: Der Name ist die Frage.
 Harder. Small typos are fine.
 = Schwerer. Kleine Tippfehler sind okay.
-Choose one of four names.
-= Wähle einen von vier Namen.
-Click it on the map.
-= Klick auf der Karte.
 Order
 = Reihenfolge
 Mixed
 = Gemischt
 {0} Good for learning.
 = {0} Gut zum Lernen.
-Every question can be anywhere, like in the game.
-= Jede Frage kann überall liegen, wie im Spiel.
 Map
 = Karte
 Harder, like in the game: only towns, borders and roads.
@@ -1501,8 +1491,6 @@ with territories
 = mit Gebieten
 Only what you can really get in the game.
 = Nur was im Spiel wirklich vorkommen kann.
-Every country, also those without Street View.
-= Jedes Land, auch die ohne Street View.
 All {0} territories
 = Alle {0} Gebiete
 That was {0}. It belongs to {1}, so it is a correct answer.
@@ -1557,8 +1545,6 @@ A time of your own in seconds
 = Eigene Zeit in Sekunden
 Answer each question within this time.
 = So viel Zeit hast du für jede Frage.
-No time limit.
-= Ohne Zeitlimit.
 Time rush: a time limit for each question, also your own
 = Time Rush: Zeitlimit für jede Frage, auch ein eigenes
 The result: every question is a ray, long ones took long
@@ -2307,3 +2293,17 @@ Duel: leaving asks first, wins are counted, and the browser tab tells you when s
 = Duell: Verlassen fragt erst nach, Siege werden gezählt, und der Browser-Tab zeigt, wenn jemand bereit ist
 Windows closed on a click on their own edge
 = Fenster schlossen sich beim Klick auf ihren eigenen Rand
+Like in the game.
+= Wie im Spiel.
+All countries
+= Alle Länder
+Also those without Street View.
+= Auch die ohne Street View.
+{0} of {1} right
+= {0} von {1} richtig
+Here you always click: the name is the question.
+= Hier klickst du immer: Der Name ist die Frage.
+Quiz settings fit on one screen: less text, every button explains itself
+= Quiz-Einstellungen passen auf einen Blick: weniger Text, jeder Knopf erklärt sich selbst
+Introductions of the pole and clue maps start with real photos
+= Einführungen der Mast- und Hinweiskarten beginnen mit echten Fotos

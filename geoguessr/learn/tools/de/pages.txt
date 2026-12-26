@@ -2,6 +2,54 @@
 # {0} = the code at that place. "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages. The lines with # only say where a text comes from.
 
 ## *
+Photos:
+= Fotos:
+; cropped
+= ; zugeschnitten
+CC BY-SA 3.0
+=
+CC BY-SA 2.0
+=
+Jana Olive joy
+=
+Ronyrules
+=
+Timothy A. Gonsalves
+=
+Ribkha Tandepadang
+=
+Roland
+=
+sbamueller
+=
+Irvin Chen
+=
+motocultrice, Zaneo
+=
+下り専門
+=
+Nizil Shah
+=
+Sntshkumar750
+=
+tarique-hasan
+=
+OpenStreetView
+=
+mario-tenlima
+=
+Assam, West Bengal
+= Assam, Westbengalen
+Plates on a pole
+= Schilder am Mast
+One plate
+= Ein Schild
+Cover on a guy wire
+= Hülle am Abspannseil
+The top
+= Die Spitze
+Holes
+= Löcher
 
 # cantons-switzerland
 Learnable Cantons Switzerland
@@ -4790,10 +4838,6 @@ top of the pole
 = Spitze des Masts
 . The part that decides is orange in the drawings only, not on real poles.
 = . Der entscheidende Teil ist nur in den Zeichnungen orange, nicht an echten Masten.
-Pole in the middle.
-= Mast in der Mitte.
-Pole off-center.
-= Mast versetzt.
 Is the pole in the middle of the crossbar?
 = Steht der Mast in der Mitte des Querbalkens?
 That splits the country in two.
