@@ -2,6 +2,26 @@
 # {0} = the code at that place. "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages. The lines with # only say where a text comes from.
 
 ## *
+Not affiliated with GeoGuessr. A separate project from Learnable Meta.
+= Nicht mit GeoGuessr verbunden. Ein anderes Projekt als Learnable Meta.
+Sources and licenses
+= Quellen und Lizenzen
+Imprint
+= Impressum
+Privacy
+= Datenschutz
+[NAME]
+=
+[STREET AND NUMBER]
+=
+[POSTAL CODE AND CITY]
+=
+[EMAIL]
+=
+Germany
+= Deutschland
+Email:
+= E-Mail:
 Photos:
 = Fotos:
 ; cropped
@@ -10778,3 +10798,153 @@ Australia. A bit more than a quarter of all countries drive on the left
 = Australien. In etwas mehr als einem Viertel aller Länder fährt man links
 Calistemon
 = Calistemon
+
+## imprint
+Imprint: learnable maps
+= Impressum: Lernkarten
+Who runs the learnable maps for GeoGuessr.
+= Wer die Lernkarten für GeoGuessr betreibt.
+← All maps
+= ← Alle Karten
+Who runs this site
+= Wer diese Seite betreibt
+Contact
+= Kontakt
+Information according to § 5 of the German Digital Services Act (DDG).
+= Angaben gemäß § 5 DDG.
+Not an official site
+= Keine offizielle Seite
+This is a free, private project for people who play GeoGuessr. It is not affiliated with GeoGuessr AB. It is also a separate project from Learnable Meta. All names and brands belong to their owners.
+= Das ist ein kostenloses, privates Projekt für Leute, die GeoGuessr spielen. Es ist nicht mit der GeoGuessr AB verbunden. Es ist auch ein anderes Projekt als Learnable Meta. Alle Namen und Marken gehören ihren Inhabern.
+Where maps, data and photos come from:
+= Woher Karten, Daten und Fotos stammen:
+
+## privacy
+Privacy: learnable maps
+= Datenschutz: Lernkarten
+What the learnable maps store, where, and for how long.
+= Was die Lernkarten speichern, wo und wie lange.
+← All maps
+= ← Alle Karten
+In short:
+= Kurz:
+no account, no ads, no cookies, no analytics. Your progress stays in your browser until you connect a second device. Then it is stored encrypted, and only your devices can read it.
+= kein Konto, keine Werbung, keine Cookies, keine Analyse. Dein Fortschritt bleibt in deinem Browser, bis du ein zweites Gerät verbindest. Dann wird er verschlüsselt gespeichert, und nur deine Geräte können ihn lesen.
+Who is responsible
+= Wer verantwortlich ist
+Opening the site
+= Aufruf der Seite
+The pages are hosted at GitHub Pages (GitHub, Inc., USA). GitHub receives your IP address and logs it for security. We do not see these logs. More:
+= Die Seiten liegen bei GitHub Pages (GitHub, Inc., USA). GitHub erhält deine IP-Adresse und protokolliert sie zur Sicherheit. Wir sehen diese Protokolle nicht. Mehr dazu:
+GitHub's privacy statement
+= Datenschutzerklärung von GitHub
+The pages load nothing from anybody else. Links to other sites only open when you click them.
+= Die Seiten laden nichts von anderen Anbietern. Links zu anderen Seiten öffnen sich nur, wenn du sie anklickst.
+What is stored in your browser
+= Was in deinem Browser gespeichert wird
+Your answers, scores, settings, name, picture and user number are kept in the storage of your browser. They stay until you delete them: in the profile, or with the data of this site in the browser. While you are in a live duel, its code and the last chat messages are kept until you close the tab.
+= Deine Antworten, Ergebnisse, Einstellungen, dein Name, dein Bild und deine Nutzernummer liegen im Speicher deines Browsers. Sie bleiben, bis du sie löschst: im Profil oder mit den Daten dieser Seite im Browser. In einem Live-Duell bleiben der Code und die letzten Chat-Nachrichten, bis du den Tab schließt.
+Our small server
+= Unser kleiner Server
+A few functions need a server. It runs at Cloudflare (Cloudflare, Inc., USA), the data is stored in the EU. Cloudflare processes your IP address to answer a request. To stop abuse, requests are counted per IP address for one minute.
+= Einige Funktionen brauchen einen Server. Er läuft bei Cloudflare (Cloudflare, Inc., USA), die Daten werden in der EU gespeichert. Cloudflare verarbeitet deine IP-Adresse, um eine Anfrage zu beantworten. Gegen Missbrauch werden die Anfragen pro IP-Adresse eine Minute lang gezählt.
+User number
+= Nutzernummer
+After your first round, when you open the profile or start a duel, your browser gets a random number such as user#482913. The server keeps the number, when it was given, and a hash of a random password. It keeps no name with it. Numbers are never given twice, so they are not deleted automatically.
+= Nach deiner ersten Runde, im Profil oder beim Start eines Duells bekommt dein Browser eine zufällige Nummer wie user#482913. Der Server speichert die Nummer, wann sie vergeben wurde, und den Hash eines zufälligen Passworts. Einen Namen speichert er nicht dazu. Nummern werden nie zweimal vergeben, deshalb werden sie nicht automatisch gelöscht.
+Connected devices
+= Verbundene Geräte
+Only if you connect a device or save a rescue link, your progress is stored on the server. It is encrypted in your browser first. We do not have the key and cannot read it. It is deleted when you disconnect the last device, or two years after the last change.
+= Nur wenn du ein Gerät verbindest oder einen Rettungslink speicherst, liegt dein Fortschritt auf dem Server. Er wird vorher in deinem Browser verschlüsselt. Wir haben den Schlüssel nicht und können ihn nicht lesen. Er wird gelöscht, wenn du das letzte Gerät trennst, oder zwei Jahre nach der letzten Änderung.
+While you connect a device, the server knows the kind of device and browser, such as “iPad, Safari”. This is deleted after 30 minutes.
+= Während du ein Gerät verbindest, kennt der Server die Art des Geräts und des Browsers, etwa „iPad, Safari“. Das wird nach 30 Minuten gelöscht.
+Wrong codes
+= Falsche Codes
+If you type a wrong code for a device or a duel, a hash of your IP address is stored. It is deleted 15 minutes after the last wrong code.
+= Wenn du einen falschen Code für ein Gerät oder ein Duell eingibst, wird ein Hash deiner IP-Adresse gespeichert. Er wird 15 Minuten nach dem letzten falschen Code gelöscht.
+Live duels
+= Live-Duelle
+The server knows the name you typed, the quiz, your answers and how long they took, and where on this site you are. The others in the duel see this, too. If you ask to join a locked duel, or the host ignores you, a hash of your IP address is kept with the duel. Chat messages are passed on, not stored. Everything is deleted 30 minutes after nobody is connected any more, at the latest after about 12 hours.
+= Der Server kennt den Namen, den du eingegeben hast, das Quiz, deine Antworten und wie lange sie gedauert haben, und wo auf dieser Seite du bist. Das sehen auch die anderen im Duell. Wenn du in ein geschlossenes Duell möchtest oder der Host dich ignoriert, bleibt ein Hash deiner IP-Adresse beim Duell. Chat-Nachrichten werden weitergegeben, nicht gespeichert. Alles wird 30 Minuten, nachdem niemand mehr verbunden ist, gelöscht, spätestens nach etwa 12 Stunden.
+Challenges by link
+= Herausforderungen per Link
+Your name and your answers are in the link itself, behind the #. Browsers never send this part to a server. Whoever has the link can read it.
+= Dein Name und deine Antworten stehen im Link selbst, hinter dem #. Browser schicken diesen Teil nie an einen Server. Wer den Link hat, kann ihn lesen.
+If you played at the old address
+= Wenn du an der alten Adresse gespielt hast
+Your browser hands your progress from the old address to this one. It does so behind the # of the address or from window to window, so no server sees it. The copy at the old address stays in your browser until you delete it.
+= Dein Browser gibt deinen Fortschritt von der alten Adresse an diese weiter. Das geschieht hinter dem # der Adresse oder von Fenster zu Fenster, kein Server sieht ihn. Die Kopie an der alten Adresse bleibt in deinem Browser, bis du sie löschst.
+Why we may do this
+= Warum wir das dürfen
+Hosting, protection against abuse, user numbers: our legitimate interest in a site that works and is safe (Art. 6 (1) (f) GDPR).
+= Hosting, Schutz vor Missbrauch, Nutzernummern: unser berechtigtes Interesse an einer Seite, die funktioniert und sicher ist (Art. 6 Abs. 1 lit. f DSGVO).
+Connected devices and duels: because you asked for it (Art. 6 (1) (b) GDPR).
+= Verbundene Geräte und Duelle: weil du es möchtest (Art. 6 Abs. 1 lit. b DSGVO).
+Storage in your browser: needed for what you use here (§ 25 (2) no. 2 of the German TDDDG).
+= Speicher in deinem Browser: nötig für das, was du hier nutzt (§ 25 Abs. 2 Nr. 2 TDDDG).
+GitHub and Cloudflare may process data in the USA. Both are certified under the EU-US Data Privacy Framework.
+= GitHub und Cloudflare können Daten in den USA verarbeiten. Beide sind nach dem EU-US Data Privacy Framework zertifiziert.
+Your rights
+= Deine Rechte
+You can ask what is stored about you, and have it corrected, deleted, restricted or handed over. You can object to its use, and complain to a data protection authority. Write to the address above. We can only find what belongs to you if you tell us your user number, and we can never read encrypted progress.
+= Du kannst fragen, was über dich gespeichert ist, und es berichtigen, löschen, einschränken oder dir geben lassen. Du kannst der Nutzung widersprechen und dich bei einer Datenschutzbehörde beschweren. Schreib an die Adresse oben. Wir finden nur, was zu dir gehört, wenn du uns deine Nutzernummer nennst, und verschlüsselten Fortschritt können wir nie lesen.
+As of December 2026.
+= Stand: Dezember 2026.
+
+## sources
+Sources and licenses: learnable maps
+= Quellen und Lizenzen: Lernkarten
+Where the maps, data and photos of the learnable maps come from.
+= Woher die Karten, Daten und Fotos der Lernkarten stammen.
+← All maps
+= ← Alle Karten
+Thank you to everybody who shares data and photos. Borders and lines are simplified. Photos are cropped and made smaller.
+= Danke an alle, die Daten und Fotos teilen. Grenzen und Linien sind vereinfacht. Fotos sind zugeschnitten und verkleinert.
+Used by many maps
+= In vielen Karten verwendet
+Source
+= Quelle
+License
+= Lizenz
+Used for
+= Verwendet für
+Maps
+= Karten
+OpenStreetMap contributors
+= OpenStreetMap-Mitwirkende
+GeoNames
+=
+geoBoundaries
+=
+Natural Earth
+=
+Wikidata
+=
+ODbL 1.0
+=
+CC BY 4.0
+=
+CC0
+=
+public domain
+= gemeinfrei
+roads, borders
+= Straßen, Grenzen
+towns
+= Orte
+borders
+= Grenzen
+countries, rivers, lakes, roads
+= Länder, Flüsse, Seen, Straßen
+capitals, towns
+= Hauptstädte, Orte
+Some borders in geoBoundaries have the license of the office they come from. It is named below at the map.
+= Manche Grenzen in geoBoundaries haben die Lizenz der Behörde, von der sie stammen. Sie steht unten bei der Karte.
+Map by map
+= Karte für Karte
+Photos
+= Fotos
+Clues
+= Hinweise
+Facts about clues are compared with these guides. The exact page is linked below every clue.
+= Die Fakten zu den Hinweisen sind mit diesen Ratgebern verglichen. Die genaue Seite ist unter jedem Hinweis verlinkt.

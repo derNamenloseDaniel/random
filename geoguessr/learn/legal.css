@@ -1,7 +1,9 @@
 /* The line at the end of the start page and the pages about the law and the sources; move.html */
-.foot{padding:7px 24px;font-size:12.5px;line-height:1.5;color:var(--soft);background:var(--panel);border-top:1px solid var(--line)} .foot a{color:inherit;margin-left:10px;white-space:nowrap}
-[data-site=old] .own{display:none}
+.foot{flex:none;margin:0;padding:7px 24px;font-size:12.5px;line-height:1.5;color:var(--soft);background:var(--panel);border-top:1px solid var(--line)} .foot a{color:inherit;margin-left:10px;white-space:nowrap}
+#atlas~.foot~#ver.left{bottom:50px} body:has(.legal){display:flex;flex-direction:column;min-height:100dvh} body>.legal{flex:1 0 auto;width:100%;box-sizing:border-box}
+[data-site=old] .foot .own{display:none}
 .legal{max-width:760px;margin:0 auto;padding:18px 24px 60px} .legal h2{font-size:19px;margin:30px 0 6px} .legal h3{font-size:15.5px;margin:18px 0 4px} .legal p,.legal ul{margin:6px 0} .legal ul{padding-left:20px} .legal li{margin:3px 0} .legal address{font-style:normal}
 .legal details{border-top:1px solid var(--line);padding:8px 0} .legal summary{cursor:pointer;font-weight:600} .legal td,.legal th{text-align:left;vertical-align:top;padding:4px 14px 4px 0} .legal .list{font-size:13.5px;overflow-wrap:anywhere}
 .note{display:grid;place-items:center;min-height:100dvh;padding:20px} .note main{max-width:460px} .note h1{font-size:25px;line-height:1.2;margin:0 0 8px;white-space:normal} .note .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 #moving{position:fixed;z-index:30;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);padding:10px 10px 10px 16px;border-radius:12px;background:var(--panel);box-shadow:var(--shadow)} #moving button{flex:none;border:0;background:none;font-size:20px;line-height:1;padding:4px 8px;color:var(--soft)} .quiz #moving,.teach #moving{display:none}
+@media (max-width:700px){.legal table{font-size:13.5px} .legal td,.legal th{padding-right:8px}}

@@ -1459,6 +1459,10 @@ This device was disconnected
 = Dieses Gerät wurde getrennt
 Get my progress from the old address
 = Meinen Fortschritt von der alten Adresse holen
+We are moving to {0}.
+= Wir ziehen um: {0}.
+Your progress comes along.
+= Dein Fortschritt kommt mit.
 In case you played before the site moved
 = Falls du schon vor dem Umzug gespielt hast
 To a phone, tablet or another browser
