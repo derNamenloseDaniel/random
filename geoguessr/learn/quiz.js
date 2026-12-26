@@ -703,10 +703,11 @@ $("#hits").addEventListener("click", e => { const li = e.target.closest("[role=o
 const allText = () => `All ${idsOf(mode).length} ${L.unit[1]}`;
 const chip = f => { const k = keyOf(f), items = itemsOf(f), t = isShield() || L.ask === "number" || (L.show === "abbr" || L.show === "image") && items[k].a ? codeOf(k, items) : ""; return t ? `<span class="code">${esc(t)}</span>` : (items[k].vs ? `<b>${items[k].on[0]}</b> ` : "") + esc(items[k].n); };
 addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!live() && !lesson && !Q) progress(); }); // progress came from another device (sync.js)
+const mixed = fs => { const ks = fs.map(keyOf); return ks.some(k => /^0\d/.test(k)) && ks.some(k => /^[1-9]\d*$/.test(k)); }; // an object lists keys like 10 before keys like 02, whatever the file says
 function progress(missed = []) {
   const fs = all(), done = fs => fs.filter(f => lv(f) >= 3).length, row = fs => fs.map(f => `<button data-c="${f}" class="${missed.includes(f) ? "miss" : ""}" style="--lv:${Math.min(3, lv(f))}" aria-label="${esc(itemOf(f).n)}, ${Math.min(3, lv(f))} of 3">${chip(f)}</button>`).join("");
   $("#ptext").textContent = `${done(fs)} of ${fs.length} learned${typesOf(L).length > 1 ? ` (${TYPES[type]})` : ""}`; $("#pbar").style.width = fs.reduce((s, f) => s + Math.min(3, lv(f)), 0) / fs.length / .03 + "%"; $("#csum").textContent = allText();
-  $("#chips").innerHTML = row(idsOf(mode));
+  $("#chips").innerHTML = row(mixed(idsOf(mode)) ? inOrder(idsOf(mode)) : idsOf(mode));
 }
 $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; open(b.dataset.c); reach(pinned); toMapTop(); });
 $("#chips").addEventListener("pointerover", e => { const b = e.target.closest("[data-c]"); if (L.clues && !live()) peek(b ? keyOf(b.dataset.c) : null); }); $("#chips").addEventListener("pointerleave", () => { if (L.clues && !live()) peek(null); }); // where a clue is found

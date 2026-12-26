@@ -92,7 +92,7 @@ def towns(have):
     return big, keep
 
 
-NAMES = {"Marne La Vallée": "Marne-la-Vallée", "New York City": "New York", "Montréal": "Montreal", "Québec": "Quebec", "Munich": "München", "Nuremberg": "Nürnberg", "Cologne": "Köln", "Hanover": "Hannover", "Vienna": "Wien", "Geneva": "Genève", "Lucerne": "Luzern", "Zurich": "Zürich",
+NAMES = {"Marne La Vallée": "Marne-la-Vallée", "Dunkirk": "Dunkerque", "New York City": "New York", "Montréal": "Montreal", "Québec": "Quebec", "Munich": "München", "Nuremberg": "Nürnberg", "Cologne": "Köln", "Hanover": "Hannover", "Vienna": "Wien", "Geneva": "Genève", "Lucerne": "Luzern", "Zurich": "Zürich",
          "Frankfurt am Main": "Frankfurt", "Brunswick": "Braunschweig", "Hamelin": "Hameln", "Constance": "Konstanz", "Sankt Pölten": "St. Pölten", "Biel/Bienne": "Biel", "Paranaque City": "Parañaque", "Legaspi": "Legazpi", "Magugpo Poblacion": "Tagum", "Davao": "Davao City", "NIA Valencia": "Valencia", "Bago City": "Bago", "Cabanatuan City": "Cabanatuan"}
 
 

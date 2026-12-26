@@ -78,7 +78,7 @@ near = [(f["properties"]["ADM0_A3"], make_valid(q.shape(f["geometry"])).intersec
 back = unary_union([near, *[g.intersection(near.buffer(.12)) for g in own]]).simplify(.4 / P.s); back = q.MultiPolygon([p for p in q._polys(back.buffer(0)) if p.area > 20 / P.s ** 2])  # closes the gap between the two sources
 D = q.write("france-departments", LEARN, P, {"region": region, "department": dep, "number": dep}, base=dict(land=back, names=[("United Kingdom", -1.6, 51.7), ("Belgium", 4.6, 50.6), ("Germany", 8.6, 49.8), ("Switzerland", 8.0, 46.8), ("Italy", 8.4, 44.9), ("Spain", -1.6, 42.0)]), minarea=1, thumb="region")
 for v in D["layers"]["region"]["items"].values(): v["c"] = 1  # every region has its own color
-for no in DEP: D["layers"]["department"]["items"][KEY.get(no, no)]["alt"] = [t[0] for t in sorted(T[no], key=lambda t: -t[3]) if t[3] >= 4000 and t[0] != DEP[no][2]]  # the search finds the department of a town
+for no in DEP: D["layers"]["department"]["items"][KEY.get(no, no)]["alt"] = [n for t in sorted(T[no], key=lambda t: -t[3]) if t[3] >= 4000 and t[0] != DEP[no][2] for n in {"Dunkirk": ["Dunkerque", "Dunkirk"]}.get(t[0], [t[0]])]  # the search finds the department of a town
 D["layers"]["number"]["items"] = {}; D["codes"] = {KEY.get(no, no): endings(no) for no in DEP}; q.write_js(f"{LEARN}/data/france-departments.js", "window.LEARN_DATA", D)
 
 # ---- facts for the lesson: next number and next door
