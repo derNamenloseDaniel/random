@@ -24,7 +24,7 @@ PAGES = {  # projection, countries for the towns, page with the outlines of the 
     "world": ((-168.6, 83.7, 2600 / 360), "", None),
     "world-lines": ((-168.6, 83.7, 2600 / 360), "", None), "world-writing": ((-168.6, 83.7, 2600 / 360), "", None), "world-plates": ((-168.6, 83.7, 2600 / 360), "", None), "world-bollards": ((-168.6, 83.7, 2600 / 360), "", None), "world-poles": ((-168.6, 83.7, 2600 / 360), "", None), "world-pairs": ((-168.6, 83.7, 2600 / 360), "", None),
     "switzerland-cantons": ((5.95, 47.81, 172), "CH", None), "germany-districts": ((5.86, 55.06, 62), "DE", "germany-states"), "germany-states": ((5.86, 55.06, 62), "DE", None), "austria-states": ((9.52, 49.03, 100), "AT", None),
-    "canada-signs": (CA, "CA", "canada-provinces"), "canada-provinces": (CA, "CA", None), "usa-signs": ((-124.8, 49.5, 15), "US", None), "usa-states": ((-124.8, 49.5, 15), "US", None), "usa-highways": (US, "US", "usa-states"),
+    "canada-signs": (CA, "CA", "canada-provinces"), "canada-provinces": (CA, "CA", None), "usa-signs": ((-124.8, 49.5, 15), "US", None), "usa-states": ((-124.8, 49.5, 15), "US", None), "usa-highways": (US, "US", "usa-states"), "usa-phone": ((-124.8, 49.5, 15), "US", "usa-states"),
     "south-africa-highways": (ZA, "ZA LS SZ BW NA MZ ZW", None), "south-africa-phone": (ZA, "ZA", None), "norway-highways": ((4.0, 71.4, 46), "NO SE FI RU", None), "russia-phone": ((18.8, 78.2, 11.6), "RU", None), "turkey-phone": ((25.5, 42.3, 42), "TR", None), "thailand-phone": ((97.2, 20.6, 50), "TH", None), "germany-phone": ((5.86, 55.06, 62), "DE", None), "france-phone": ((-5.3, 51.2, 52), "FR", None), "italy-phone": ((6.5, 47.2, 50), "IT", None), "ireland-roads": ((-10.7, 55.45, 100), "IE", None), "britain-roads": ((-8.8, 60.95, 40), "GB", None), "poland-roads": ((14.0, 54.95, 75), "PL", None), "finland-roads": ((19.0, 70.15, 32), "FI", None), "thailand-roads": ((97.2, 20.6, 50), "TH", None), "spain-provinces": ((-9.4, 43.9, 60), "ES PT FR", None), "spain-roads": ((-9.4, 43.9, 60), "ES PT FR", "spain-provinces"), "peru-provinces": ((-81.4, 0.1, 50), "PE EC CO BR BO CL", None), "japan-prefectures": ((122.6, 45.8, 42), "JP", None), "japan-phone": ((122.6, 45.8, 42), "JP", "japan-prefectures"), "brazil-phone": (BR, "BR", "brazil-states"), "brazil-states": (BR, "BR", None), "mexico-phone": (MX, "MX", "mexico-states"), "mexico-states": (MX, "MX", None),
     "vietnam-phone-old": (VN, "VN", "vietnam-provinces"), "vietnam-provinces": (VN, "VN", None), "india-languages": ((68, 37.2, 24), "IN", "IN"), "india-poles": ((68, 37.2, 24), "IN", "IN"), "indonesia-poles": ((95, 6, 24), "ID", None), "indonesia-provinces": ((95, 6.1, 40), "ID", None), "indonesia-kabupaten": ((95, 6.1, 40), "ID", "indonesia-provinces"), "indonesia-clues": ((95, 6.1, 40), "ID", None), "india-clues": ((68, 37.2, 24), "IN", "IN"), "philippines-provinces": ((116.7, 21.2, 60), "PH", None), "japan-poles": ((128.4, 45.7, 42), "JP", "JP")}
 
@@ -80,6 +80,12 @@ NA = {"Rockies": reg("ROCKY MOUNTAINS"), "Rocky Mountains": reg("ROCKY MOUNTAINS
       "Yellowstone": park("Yellowstone"), "Grand Teton": park("Grand Teton"), "Glacier National Park": park("Glacier"), "Everglades": park("Everglades"), "Mississippi Delta": spot(-90.7, 33.6, 90), "Olympic Peninsula": spot(-123.7, 47.8, 65),
       "New England": sib("Maine", "New Hampshire", "Vermont", "Massachusetts", "Rhode Island", "Connecticut"), "Canada": land("Canada"), "Alaska": land("United States of America") }
 MISS = riv("Mississippi")
+def like(key, n): # the same place as on another page, moved to the projection of this one. Works without the downloads
+    def f(p):
+        v = js(f"places/{key}.js")["all"][n]; (a, b, s), (c, d, t) = PAGES[key][0], PAGES[p.key][0]; k = t / s; dx, dy = (a - c) * t, (merc(d) - merc(b)) * t; xy = lambda x, y: (num(x * k + dx), num(y * k + dy))
+        if isinstance(v, list): return [*xy(*v[:2]), *(num(r * k) for r in v[2:])]
+        o = {r: re.sub(r"(-?[\d.]+),(-?[\d.]+)", lambda m: "%s,%s" % xy(float(m[1]), float(m[2])), v[r]) for r in ("d", "l") if r in v}; o["x"], o["y"] = xy(v["x"], v["y"]); return o
+    return f
 ID_WORDS = {w: False for w in "Utara Selatan Barat Timur Tengah Tenggara Kota Kabupaten Kab Kec Kecamatan Kelurahan Desa Indonesian Half Point So Southeast".split()}
 HAND = {
     "switzerland-cantons": {"Basels": item("canton/BS canton/BL"), "Appenzells": item("canton/AI canton/AR"), "Rhine": riv("Rhein", "Rhine"), "Lake Lucerne": lake("Vierwaldstättersee") if LAKE.get(fold("Vierwaldstättersee")) else spot(8.45, 46.99, 14), "Lake Zug": spot(8.49, 47.13, 6), "Lake Constance": lake("Bodensee"), "Biel/Bienne": town("Biel")},
@@ -91,6 +97,9 @@ HAND = {
     "usa-signs": {"George Washington": False, "Old Man of the Mountain": False, "North Star": False, "Big Dipper": False, "R.I": item("sign/RI"), "R.I.": item("sign/RI"), "Keystone State": item("sign/PA"), "Beehive State": item("sign/UT")},
     "usa-states": {**NA, "Mississippi": item("state/MS"), "New York City": town("New York City")},
     "usa-highways": {**NA, "Washington": spot(-77.02, 38.9), "New York": spot(-73.95, 40.72), "West Coast": mar("North Pacific Ocean"), "East Coast": mar("North Atlantic Ocean"), "the South": False, "Santa Fe Trail": False, "Lincoln Highway": item("us/30"), "Cove Fort, UT": spot(-112.58, 38.6), "Highgate, VT": spot(-73.09, 45.0), "Yellowstone, WY": park("Yellowstone"), "White Mountains": spot(-71.4, 44.2, 45), "Wellesley Island, NY": spot(-76.02, 44.32), "Sault Ste. Marie, MI": spot(-84.35, 46.5), "Coeur d'Alene, ID": spot(-116.78, 47.68), "Fond du Lac, WI": spot(-88.45, 43.77), "Yellowstone": park("Yellowstone"), "Kansas City": spot(-94.58, 39.1)},
+    "usa-phone": {**{w: False for w in "Call Big Finish Start States Only Panhandle Number Codes Find Count Tiny Highlight Name So Here Behind Southwest If".split()}, **{n: like("usa-highways", o) for n, o in {"Cascades": "Cascades", "Canada": "Canada", "Lake Michigan": "Lake Michigan", "Lake Huron": "Lake Huron", "Outer Banks": "Outer Banks", "Cape Cod": "Cape Cod", "Pacific": "Pacific coast", "Mississippi River": "the Mississippi", "New England": "New England"}.items()},
+        "Alaska": item("all/907"), "Hawaii": item("all/808"), "Mexico": spot(-105, 31.2), "Washington DC": spot(-77.02, 38.9), "New York City": spot(-73.95, 40.72), "Upper Peninsula": item("all/906"), "Long Island": item("all/516 all/631"), "Florida Keys": spot(-81.1, 24.8, 70), "Cape Canaveral": spot(-80.6, 28.45), "Chesapeake Bay": spot(-76.25, 38.1, 75), "Tampa Bay": spot(-82.55, 27.75, 22), "Golden Gate": spot(-122.478, 37.819),
+        "Silicon Valley": spot(-122.0, 37.35, 20), "Monterey Bay": spot(-121.95, 36.8, 22), "San Fernando Valley": spot(-118.45, 34.22, 14), "San Gabriel Valley": spot(-118.0, 34.09, 16), "Orange County": item("all/714 all/949"), "Hudson Valley": item("all/845"), "Lake Erie": spot(-81.2, 42.2, 110), "Lake Ontario": spot(-77.8, 43.65, 105), "Manhattan": item("all/212"), "Brooklyn": spot(-73.95, 40.65), "Queens": spot(-73.8, 40.72), "The Bronx": spot(-73.87, 40.85)},
     "norway-highways": {"Norway": False, "Tjeldsund": spot(16.57, 68.6), "Ifjord": spot(27.12, 70.46), "Mjøsbrua": spot(10.68, 60.93), "Fodnes": spot(7.38, 61.15), "Tyin": spot(8.2, 61.22), "Krutvatn": spot(14.47, 65.69), "Gäddede": spot(14.09, 64.51), "Graddis": spot(15.75, 66.76), "Gievdneguoika": spot(23.55, 69.2), "Bjørnfjell": spot(18.1, 68.44), "Umbukta": spot(14.58, 66.15), "Storlien": spot(12.12, 63.31), "Nordkapp": spot(25.78, 71.17),
         "Lofoten": spot(13.9, 68.15, 60), "Vesterålen": spot(15.3, 68.8, 45), "Senja": spot(17.3, 69.3, 30), "Hardangervidda": spot(7.5, 60.1, 45), "Hardanger": spot(6.5, 60.3, 40), "Setesdal": spot(7.6, 59.1, 45), "Numedal": spot(9.1, 60.1, 45), "Gudbrandsdalen": spot(9.9, 61.6, 55), "Rondane": spot(9.8, 61.9, 25), "Valdresflye": spot(8.8, 61.4, 15), "Sognefjellet": spot(7.95, 61.56, 15), "Trollstigen": spot(7.67, 62.46), "Atlantic Road": item("m/64"), "North Cape": spot(25.78, 71.17), "Varanger": spot(29.7, 70.3, 55), "Finnmark": spot(24.8, 69.8, 150), "Oslofjord": spot(10.6, 59.4, 35), "Telemark": spot(8.6, 59.4, 60), "Vestfold": spot(10.2, 59.25, 30), "Trøndelag": spot(11.0, 64.0, 110), "Nordland": spot(14.5, 67.0, 150),
         "Sweden": land("Sweden"), "Finland": land("Finland"), "Russia": land("Russia"), "Russian border": spot(30.2, 69.66)},
@@ -185,7 +194,7 @@ num = lambda v: int(round(v, 1)) if round(v, 1) == int(round(v, 1)) else round(v
 def setup(key):
     p = Page(); (lon0, lat0, s), cc, back = PAGES[key] if key in PAGES else (MORE[key][0], "", None); p.key, p.cc, P = key, cc.split(), q.Proj(lon0, lat0, s); D = p.D = js(f"data/{key}.js"); p.s = s; F = D["fit"]; w, h = F[2] - F[0], F[3] - F[1]; m = .3 * max(w, h)
     p.view = box(F[0] - m * .5, F[1] - m * .5, F[2] + m * .5, F[3] + m * .5); p.fit = F; inset = {}
-    if key in ("usa-states", "usa-signs"): from north_america_states import US_PLACE as inset
+    if key in ("usa-states", "usa-signs", "usa-phone"): from north_america_states import US_PLACE as inset
     if key.startswith("spain"): _x, _y = P(-18.2, 29.45); inset = {"53": (.92, 556 - _x * .92, 508 - _y * .92)}  # the Canaries, as in spain.py
     p.xy = lambda lo, la: ((lo - lon0) * s, (merc(lat0) - merc(la)) * s)
     def flat(g):
@@ -217,7 +226,7 @@ def setup(key):
         def move(d): return re.sub(r"(-?[\d.]+),(-?[\d.]+)", lambda m: f"{float(m[1]) * f + dx},{float(m[2]) * f + dy}", d)
         for L in B["layers"].values():
             for k, v in L["items"].items():
-                if back == "usa-states" and k in ("AK", "HI"): continue
+                if not v.get("d") or back == "usa-states" and k in ("AK", "HI"): continue
                 p.around.setdefault(v["n"], lambda v=v: outline(poly(move(v["d"])).simplify(max(w, h) / 1100)))
     memo = {}
     def states(ns):
