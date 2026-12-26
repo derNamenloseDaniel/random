@@ -140,7 +140,7 @@ GROUPS2 = {"new": "KS ME MS NY OK PA RI SC WY", "old": "CA CO IA IL MD MI NM NV 
 REAR = "AL AK AZ AR DE FL GA IN KS KY LA MI MS NM NC OH OK PA SC TN UT WV".split()  # no front plate, checked against the law of every state in December 2026
 
 
-def draw(art): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><filter id="b" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.9"/></filter><filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="1.1"/></filter><clipPath id="p"><rect x="1" y="1" width="198" height="98" rx="8"/></clipPath><g clip-path="url(#p)">{art}</g><rect x="1" y="1" width="198" height="98" rx="8" fill="none" stroke="#0007" stroke-width="1.6"/></svg>\n'
+def draw(art): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><filter id="b" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.9"/></filter><filter id="s" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="1.1"/></filter><clipPath id="p"><rect x="1" y="1" width="198" height="98" rx="8"/></clipPath><g clip-path="url(#p)">{art}</g><rect x="1" y="1" width="198" height="98" rx="8" fill="none" stroke="#0007" stroke-width="1.6"/></svg>\n'
 
 
 def write(learn):

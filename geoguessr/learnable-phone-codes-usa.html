@@ -49,7 +49,7 @@ const D = window.LEARN_DATA, ALL = D.layers.all.items, MAIN = {}, HINTS = {
   617:"Boston and right next to it.", 781:"Around Boston.", 978:"The north of Massachusetts.", 508:"The south, with Cape Cod.", 413:"The west of Massachusetts."
 };
 /* overlays: several codes for the same area. All of them are one answer, named after the oldest */
-for (const k in ALL) { const v = ALL[k], also = (v.more.find(r => r[0] === "Same area") || [])[1]; for (const c of [k, ...also ? also.split(", ") : []]) MAIN[c] = k; if (also) HINTS[k] = `${HINTS[k] ? HINTS[k] + " " : ""}Also ${also.replace(/, (\d+)$/, " and $1")}.`; }
+for (const k in ALL) { const v = ALL[k], also = v.more[1]?.[1]; /* 0 = state, 1 = same area; the labels differ by language */ for (const c of [k, ...also ? also.split(", ") : []]) MAIN[c] = k; if (also) HINTS[k] = `${HINTS[k] ? HINTS[k] + " " : ""}Also ${also.replace(/, (\d+)$/, " and $1")}.`; }
 /* the first two steps ask some of the same areas: D.steps = {layer: {group: {code: name}}} */
 for (const l in D.steps) D.layers[l] = {items:Object.fromEntries(Object.entries(D.steps[l]).flatMap(([g, o]) => Object.entries(o).map(([k, n]) => [k, {...ALL[k], g, n}])))};
 const hints = l => Object.fromEntries(Object.entries(HINTS).filter(e => D.layers[l].items[e[0]]));
@@ -97,7 +97,7 @@ window.LEARN = {
   introTitle:"How to read a number",
   intro:`<p>The <b>first three digits</b> of ten are the area code: (<b>214</b>) 555-0123 is Dallas.</p>
     <ul><li>Ignore a <b>1</b> in front.</li><li><b>800</b>, <b>833</b>, <b>844</b>, <b>855</b>, <b>866</b>, <b>877</b> and <b>888</b> are free of charge: no place.</li></ul>
-    <figure class="photo"><img src="learn/img/intro-phone-codes-usa.webp" width="540" height="380" loading="lazy" alt="Shop window at night with the phone number 636-9884" style="width:270px;margin:0 auto"><figcaption><mark>636-9884</mark> <span>only seven digits: the area code is missing. This is Indianapolis, 317</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Bail_Bonds.jpg" target="_blank" rel="noopener">Daniel Schwen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <figure class="photo"><img src="learn/img/intro-phone-codes-usa.webp" width="540" height="380" loading="lazy" alt="Shop window at night with the phone number 636-9884" style="width:270px;margin:0 auto"><figcaption><mark>636–9884</mark> <span>only seven digits: the area code is missing. This is Indianapolis, 317</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Bail_Bonds.jpg" target="_blank" rel="noopener">Daniel Schwen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
     <p>The numbers have no order on the map. So start with the states that have only one, then the big cities.</p>
     <p>Many areas have several codes. Here they are <b>one answer</b>: 214, 469 and 972 are all Dallas.</p>`,
   // as on signs, with the numbers 555-0100 to 555-0199 that nobody has. {} = the main code of the area, {469} = another one of the same area

@@ -11219,8 +11219,6 @@ The south, with Cape Cod.
 = Der Süden mit Cape Cod.
 The west of Massachusetts.
 = Der Westen von Massachusetts.
-Same area
-= Gleiches Gebiet
 {0}Also {1}.
 = {0}Auch {1}.
 and $1
@@ -11323,8 +11321,6 @@ in front.
 = davor.
 are free of charge: no place.
 = sind kostenlose Nummern: kein Ort.
-Only seven digits? The area code is missing.
-= Nur sieben Ziffern? Dann fehlt die Vorwahl.
 The numbers have no order on the map. So start with the states that have only one, then the big cities.
 = Auf der Karte haben die Nummern keine Ordnung. Fang darum mit den Staaten an, die nur eine haben, dann kommen die Großstädte.
 Many areas have several codes. Here they are
@@ -11393,3 +11389,522 @@ Start with \"States\", then \"Big cities\".
 = „Alle“ ist lang: Nimm dir immer einen Teil vor.
 Finish with \"Find it\" for all of them.
 = Zum Schluss alle zusammen mit „Finden“.
+Shop window at night with the phone number 636-9884
+= Schaufenster bei Nacht mit der Telefonnummer 636-9884
+only seven digits: the area code is missing. This is Indianapolis, 317
+= nur sieben Ziffern: Die Vorwahl fehlt. Das ist Indianapolis, 317
+Daniel Schwen
+= Daniel Schwen
+## plates-usa
+Plates
+= Schilder
+Learnable License Plates USA
+= Lernkarte: Kennzeichen USA
+Learn the license plates of all 50 US states and Washington, D.C. on a map: colors, bars and pictures that stay visible in GeoGuessr, and which states have no front plate.
+= Lerne die Kennzeichen aller 50 US-Bundesstaaten und von Washington, D.C. auf der Karte: Farben, Balken und Bilder, die man in GeoGuessr noch erkennt, und wer vorn kein Kennzeichen hat.
+License plate
+= Kennzeichen
+only at the back
+= nur hinten
+front and back
+= vorn und hinten
+Small blue flag
+= Kleine blaue Flagge
+Gold down to the edge
+= Gelb bis zum Rand
+Yellow on top
+= Oben gelb
+Nearly white below
+= Unten fast weiß
+Dark blue bar
+= Dunkelblauer Balken
+Gold on dark blue
+= Gold auf Dunkelblau
+Jagged border of the state
+= Zackige Grenze des Staates
+Red and yellow sun
+= Rot-gelbe Sonne
+Three stars in a circle
+= Drei Sterne im Kreis
+Thin white frame
+= Dünner weißer Rahmen
+Purple hills
+= Lila Hügel
+Red rock arch
+= Roter Felsbogen
+Rainbow
+= Regenbogen
+Colorful, pointed mountains
+= Bunte, spitze Berge
+Large white bird
+= Großer weißer Vogel
+White mountains on green
+= Weiße Berge auf Grün
+Cowboy on a horse
+= Cowboy auf Pferd
+Flat mountain top
+= Flacher Berggipfel
+Red on top
+= Oben rot
+Blue mountains and trees
+= Blaue Berge und Bäume
+Four heads of stone
+= Vier Köpfe aus Stein
+Orange land
+= Oranges Land
+White skyline on blue
+= Weiße Skyline auf Blau
+Green grass
+= Grünes Gras
+Wheat
+= Weizen
+Rays of the sun
+= Sonnenstrahlen
+Red covered bridge
+= Rote überdachte Brücke
+Light beach
+= Heller Strand
+Blue water
+= Blaues Wasser
+Blue on top
+= Oben blau
+Yellow at the bottom
+= Unten gelb
+Dark blue bar, gold line
+= Dunkelblauer Balken, goldene Linie
+Thin lines
+= Dünne Linien
+Blue wave
+= Blaue Welle
+Palm tree
+= Palme
+Black and yellow
+= Schwarz und gelb
+Red and white
+= Rot und weiß
+Red wave
+= Rote Welle
+Blue waves
+= Blaue Wellen
+Three stars, two bars
+= Drei Sterne, zwei Balken
+Small farm in color
+= Kleiner bunter Bauernhof
+White at the bottom
+= Unten weiß
+Round seal
+= Rundes Siegel
+White on top
+= Oben weiß
+Blue at the bottom
+= Unten blau
+Head of Abraham Lincoln
+= Kopf von Abraham Lincoln
+Red number
+= Rote Nummer
+Pale blue wave
+= Hellblaue Welle
+Snow on Mount Rainier
+= Schnee auf dem Mount Rainier
+Dark line of trees
+= Dunkle Baumreihe
+Two oranges
+= Zwei Orangen
+One peach
+= Ein Pfirsich
+Green fir tree
+= Grüne Tanne
+Round gold seal
+= Rundes goldenes Siegel
+Pale diamond
+= Blasse Raute
+Round picture
+= Rundes Bild
+Small bird
+= Kleiner Vogel
+Green number
+= Grüne Nummer
+Red handwriting
+= Rote Schreibschrift
+Red name below
+= Unten roter Name
+Pale old plane
+= Blasses altes Flugzeug
+Pelican
+= Pelikan
+Black star
+= Schwarzer Stern
+Yellow and gold
+= Gelb und Gold
+Only three states. All of them are easy to see from far away.
+= Nur drei Staaten, alle schon von Weitem gut zu erkennen.
+Dark, with light letters
+= Dunkel mit heller Schrift
+The whole plate has one strong color.
+= Das ganze Kennzeichen hat eine kräftige Farbe.
+Pictures in strong colors
+= Kräftige Bilder
+Pictures of the state itself, most of them in the West.
+= Bilder aus dem Staat selbst, die meisten im Westen.
+Pale pictures
+= Blasse Bilder
+From far away you only see light blue on top and another color below.
+= Von Weitem sieht man oben nur Hellblau und unten eine andere Farbe.
+Bars, waves and stripes
+= Balken, Wellen und Streifen
+Look at the upper and the lower edge.
+= Achte auf den oberen und den unteren Rand.
+Light blue
+= Hellblau
+Where is the blue: on top, at the bottom or all over?
+= Wo ist das Blau: oben, unten oder überall?
+Something in the middle
+= Etwas in der Mitte
+The number has a gap, or starts further right. Look at what is there.
+= Die Nummer hat eine Lücke oder beginnt weiter rechts. Schau, was dort ist.
+White, only letters in color
+= Weiß, nur die Schrift ist farbig
+These tell the least. The color of the number is all you have.
+= Diese verraten am wenigsten. Es bleibt nur die Farbe der Nummer.
+Strong gold all over, with a small blue flag in the middle.
+= Überall kräftiges Gelb, in der Mitte eine kleine blaue Flagge.
+Yellow on top, fading to nearly white. In Alaska the gold goes down to the edge.
+= Oben gelb, nach unten fast weiß. In Alaska ist es bis zum Rand gelb.
+Gold with a dark blue bar on top. Plates since 2020 are white, both are common.
+= Gelb mit dunkelblauem Balken oben. Seit 2020 sind neue weiß, beide sind häufig.
+Dark blue with gold letters. The same since 1969.
+= Dunkelblau mit goldener Schrift. Unverändert seit 1969.
+Blue with white letters. The white line is the border of the state.
+= Blau mit weißer Schrift. Die weiße Linie ist die Grenze des Staates.
+Turquoise with a sun. There is also a yellow plate with the same sun.
+= Türkis mit einer Sonne. Es gibt auch ein gelbes mit derselben Sonne.
+Dark blue with a red circle in the middle. Before 2022 it had green hills.
+= Dunkelblau mit rotem Kreis in der Mitte. Vor 2022 waren es grüne Hügel.
+Green all over, with white letters. In Colorado only the top is green.
+= Ganz grün mit weißer Schrift. In Colorado ist nur der obere Rand grün.
+Purple hills and cactuses under an orange sky.
+= Lila Hügel und Kakteen unter orangem Himmel.
+A red rock arch under a blue sky. Another plate of Utah shows a skier.
+= Ein roter Felsbogen unter blauem Himmel. Ein anderes aus Utah zeigt einen Skifahrer.
+A rainbow on white.
+= Ein Regenbogen auf Weiß.
+Orange, yellow and green mountains along the bottom.
+= Unten Berge in Orange, Gelb und Grün.
+A large white bird on blue. New plates since 2024 are red.
+= Ein großer weißer Vogel auf Blau. Seit 2024 sind neue rot.
+White mountains on green along the top, light below.
+= Oben weiße Berge auf Grün, darunter hell.
+A mountain, a lake and a cowboy on a bucking horse. New plates are dark blue.
+= Ein Berg, ein See und ein Cowboy auf bockendem Pferd. Neue sind dunkelblau.
+Red on top, white in the middle, blue at the bottom.
+= Oben rot, in der Mitte weiß, unten blau.
+Mount Rushmore in gray, on pale blue.
+= Mount Rushmore in Grau auf Hellblau.
+Blue sky, orange land and a bison at the bottom right.
+= Blauer Himmel, oranges Land und rechts unten ein Bison.
+A blue strip on top, green grass at the bottom.
+= Oben ein blauer Streifen, unten grünes Gras.
+Rays of the sun on top, yellow wheat at the bottom.
+= Oben Sonnenstrahlen, unten gelber Weizen.
+A red covered bridge, green on both sides.
+= Eine rote überdachte Brücke, links und rechts Grün.
+Blue sky, blue water and a light beach.
+= Blauer Himmel, blaues Wasser und heller Strand.
+Blue on top, white, yellow at the bottom. New plates since 2025 are cream.
+= Oben blau, dann weiß, unten gelb. Seit 2025 sind neue cremefarben.
+A dark blue bar on top with a gold line below it.
+= Oben ein dunkelblauer Balken, darunter eine goldene Linie.
+White with a blue wave at the bottom. Older ones have a blue bar on top.
+= Weiß mit blauer Welle unten. Ältere haben oben einen blauen Balken.
+Gray fading to white, a dark blue bar and a palm tree.
+= Von Grau zu Weiß, dazu ein dunkelblauer Balken und eine Palme.
+The state flag along the bottom.
+= Unten die Flagge des Staates.
+A red wave on top, blue waves at the bottom.
+= Oben eine rote Welle, unten blaue Wellen.
+Red stars and bars in the middle, as on the flag of the city.
+= In der Mitte rote Sterne und Balken wie auf der Flagge der Stadt.
+White, with a small farm at the top right.
+= Weiß mit einem kleinen Bauernhof rechts oben.
+Blue on top, white at the bottom. Kentucky is the other way around.
+= Oben blau, unten weiß. In Kentucky ist es umgekehrt.
+Light blue all over, with a pale round seal.
+= Ganz hellblau mit einem blassen runden Siegel.
+White on top, blue at the bottom. Connecticut is the other way around.
+= Oben weiß, unten blau. In Connecticut ist es umgekehrt.
+Blue on top, a gray head on the left and red numbers.
+= Oben blau, links ein grauer Kopf und rote Nummern.
+White with a pale blue wave. New plates since 2023 are light blue.
+= Weiß mit hellblauer Welle. Seit 2023 sind neue hellblau.
+A pale blue mountain with snow behind the number.
+= Hinter der Nummer ein hellblauer Berg mit Schnee.
+Blue on top and at the bottom, white between.
+= Oben und unten blau, dazwischen weiß.
+Two oranges on the green outline of the state. Green letters.
+= Zwei Orangen auf dem grünen Umriss des Staates. Grüne Schrift.
+A peach. Florida has two oranges and green letters.
+= Ein Pfirsich. Florida hat zwei Orangen und grüne Schrift.
+A green fir tree, pale purple mountains behind it.
+= Eine grüne Tanne, dahinter blasse lila Berge.
+Light brown with a round seal. New plates since 2024 are white.
+= Hellbraun mit rundem Siegel. Seit 2024 sind neue weiß.
+A large pale diamond behind the number. Red name on top.
+= Eine große blasse Raute hinter der Nummer. Oben der Name in Rot.
+A round picture in pale blue, from the floor of the State Capitol.
+= Ein rundes Bild in Hellblau, vom Boden des Kapitols in Lincoln.
+A small bird on the left, a chickadee. New plates since 2025 have a pine tree.
+= Links ein kleiner Vogel, eine Meise. Neue haben seit 2025 eine Kiefer.
+White with red numbers. Blue letters above and below.
+= Weiß mit roter Nummer. Darüber und darunter blaue Schrift.
+White with green letters.
+= Weiß mit grüner Schrift.
+White with blue numbers. Louisiana has the same red handwriting and a pelican.
+= Weiß mit blauer Nummer. Louisiana hat dieselbe rote Schreibschrift und einen Pelikan.
+White with dark blue letters and nothing else.
+= Weiß mit dunkelblauer Schrift, sonst nichts.
+White with blue numbers, the name in red at the bottom.
+= Weiß mit blauer Nummer, unten der Name in Rot.
+Red handwriting as in California, but a pelican in the middle.
+= Rote Schreibschrift wie in Kalifornien, aber in der Mitte ein Pelikan.
+Black on white, with a black star at the top left.
+= Schwarz auf Weiß mit einem schwarzen Stern links oben.
+Old/new
+= Alt/neu
+Blue skyline of landmarks
+= Blaue Skyline
+Pale Liberty Bell
+= Blasse Freiheitsglocke
+White palm on dark blue
+= Weiße Palme auf Dunkelblau
+White star
+= Weißer Stern
+Dark skyline
+= Dunkle Skyline
+Red border
+= Roter Rand
+Pine tree and star
+= Kiefer und Stern
+White flower in a circle
+= Weiße Blüte im Kreis
+Waves
+= Wellen
+Green hills
+= Grüne Hügel
+Abraham Lincoln in the middle
+= Abraham Lincoln in der Mitte
+Farm
+= Bauernhof
+Pale skyline
+= Blasse Skyline
+Blue bar on top
+= Oben blauer Balken
+Small coat of arms
+= Kleines Wappen
+Yellow sky
+= Gelber Himmel
+Red bar on top
+= Oben roter Balken
+Blue bar below
+= Unten blauer Balken
+White star on red
+= Weißer Stern auf Rot
+Blue mountains
+= Blaue Berge
+Red sun
+= Rote Sonne
+Turquoise pattern
+= Türkises Muster
+Yellow on black
+= Gelb auf Schwarz
+New plates
+= Neue Kennzeichen
+Issued since 2020 or later. The newer the picture, the more of them you see.
+= Es gibt sie erst seit 2020 oder später. Je neuer das Bild, desto mehr davon siehst du.
+Older plates
+= Ältere Kennzeichen
+Older designs. Many of them are still allowed, all of them are in older pictures.
+= Ältere Designs. Viele sind noch erlaubt, und auf älteren Bildern sieht man sie alle.
+White with a blue skyline along the bottom. Since 2020.
+= Weiß mit einer blauen Skyline am unteren Rand. Seit 2020.
+Cream with a pale bell and a red name. Since May 2025.
+= Cremefarben mit blasser Glocke und rotem Namen. Seit Mai 2025.
+White with a dark blue square on the left. Since January 2026.
+= Weiß mit einem dunkelblauen Quadrat links. Seit Januar 2026.
+Red with a white star. Since September 2024.
+= Rot mit weißem Stern. Seit September 2024.
+Dark blue with a red border. Replaces the mountain since 2025.
+= Dunkelblau mit rotem Rand. Ersetzt seit 2025 das mit dem Berg.
+Blue on top, yellow at the bottom. Since August 2024.
+= Oben blau, unten gelb. Seit August 2024.
+A green pine tree and a blue star on the left. Since May 2025.
+= Links eine grüne Kiefer und ein blauer Stern. Seit Mai 2025.
+White, with a white flower in a dark circle. Since January 2024.
+= Weiß, mit einer weißen Blüte in einem dunklen Kreis. Seit Januar 2024.
+Light blue all over, with waves. Since January 2023.
+= Ganz hellblau mit Wellen. Seit Januar 2023.
+Green hills below a light sky. From 2006 until 2022.
+= Grüne Hügel unter hellem Himmel. Von 2006 bis 2022.
+Green with white mountains on top: today's plate upside down. Until 2000.
+= Grün, oben weiß: genau umgekehrt wie heute. Bis 2000.
+Abraham Lincoln is in the middle, not on the left. From 2001 to 2017.
+= Abraham Lincoln ist in der Mitte, nicht links. Von 2001 bis 2017.
+Pale blue all over, with a farm in black. From 1997 to 2018.
+= Ganz hellblau mit einem Bauernhof in Schwarz. Von 1997 bis 2018.
+White with a blue bar on top. From 2007 to 2013.
+= Weiß mit blauem Balken oben. Von 2007 bis 2013.
+White with a small coat of arms in the middle. Until 2010.
+= Weiß mit einem kleinen Wappen in der Mitte. Bis 2010.
+Yellow sky, white mountains, blue below. From 2001 to 2017.
+= Gelber Himmel, weiße Berge, unten blau. Von 2001 bis 2017.
+A red bar on top and a blue bar at the bottom. From 2004 to 2010.
+= Oben ein roter, unten ein blauer Balken. Von 2004 bis 2010.
+Blue sky and mountains, a white star at the top left. From 2009 to 2012.
+= Blauer Himmel und Berge, links oben ein weißer Stern. Von 2009 bis 2012.
+Yellow with a red number and a red sun. Still issued next to the turquoise one.
+= Gelb mit roter Nummer und roter Sonne. Gibt es weiterhin neben dem türkisen.
+Black with yellow letters, as in the 1960s. On sale again since 2015.
+= Schwarz mit gelber Schrift wie in den 1960ern. Seit 2015 wieder zu haben.
+Front
+= Vorn
+Front and back
+= Vorn und hinten
+at both ends of the car
+= vorn und hinten
+Only at the back
+= Nur hinten
+Where does a car need a license plate in this state? The arrow keys work too.
+= Wo braucht ein Auto in diesem Staat ein Kennzeichen? Die Pfeiltasten gehen auch.
+No front plate since July 2020. In older pictures cars still have one.
+= Seit Juli 2020 vorn keins mehr. Auf älteren Bildern haben Autos noch eins.
+No front plate since August 2022. In older pictures cars still have one.
+= Seit August 2022 vorn keins mehr. Auf älteren Bildern haben Autos noch eins.
+No front plate since January 2025. In most pictures cars still have one.
+= Seit Januar 2025 vorn keins mehr. Auf den meisten Bildern haben Autos noch eins.
+Since July 2025 only for cars that have a holder for it in front.
+= Seit Juli 2025 nur noch für Autos mit einer Halterung vorn.
+Not for cars that were built without a holder in front.
+= Nicht für Autos, die ohne Halterung vorn gebaut wurden.
+Since June 2026 not for cars that were built without a holder in front.
+= Seit Juni 2026 nicht mehr für Autos, die ohne Halterung vorn gebaut wurden.
+Not for cars that were built without any way to mount one.
+= Nicht für Autos, an denen vorn keins angebracht werden kann.
+One plate is enough from 2029 on.
+= Ab 2029 reicht eins hinten.
+Only the very old white plates with green letters are just at the back.
+= Nur die ganz alten weißen mit grüner Schrift sind allein hinten.
+How to use license plates
+= So helfen Kennzeichen
+The number is blurred, and so is the name of the state. Colors, bars and large pictures stay visible, and that is what you learn here.
+= Nummer und Name des Staates sind verpixelt. Farben, Balken und große Bilder erkennt man trotzdem, und genau die lernst du hier.
+Two real plates with a blurred number: turquoise with a red and yellow sun, and green
+= Zwei echte Kennzeichen mit unscharfer Nummer: türkis mit rot-gelber Sonne, und grün
+Turquoise
+= Türkis
+with a sun
+= mit Sonne
+green
+= grün
+all over
+= überall
+DodgeCaravan17
+= DodgeCaravan17
+, and
+= , und
+Jaycarlcooper
+= Jaycarlcooper
+, plates blurred
+= , Kennzeichen unscharf gemacht
+Front or back?
+= Vorn oder hinten?
+22 states have no plate in front. They form one large block from Pennsylvania to Florida and Arizona, plus Alaska.
+= In 22 Staaten gibt es vorn kein Kennzeichen. Sie bilden einen großen Block von Pennsylvania bis Florida und Arizona, dazu kommt Alaska.
+Look at several cars. Many states have special plates for clubs and universities, and cars travel: what most cars have is what counts.
+= Schau dir mehrere Autos an. Viele Staaten haben Sonderkennzeichen für Vereine und Universitäten, und Autos sind unterwegs: Es zählt, was die meisten haben.
+A white plate alone says little. Use it together with other clues.
+= Ein weißes Kennzeichen allein sagt wenig. Nimm andere Hinweise dazu.
+Wikipedia: US license plates
+= Wikipedia: Kennzeichen der USA
+Photos and dates of every plate.
+= Fotos und Jahreszahlen zu jedem Kennzeichen, auf Englisch.
+All plates are our own simplified drawings, as seen from some distance. Designs and dates:
+= Alle Kennzeichen sind eigene, vereinfachte Zeichnungen, so wie man sie aus einiger Entfernung sieht. Aussehen und Jahreszahlen:
+, photos on
+= , Fotos auf
+and news of the states, for example
+= und Meldungen der Staaten, zum Beispiel
+. "Plates" shows the current plate. If it started in 2023 or later, it is the one before, because Street View has only few of the new ones yet. Nebraska already has the new one, New York the older one. Front plates: the law of every state, checked in December 2026, for example
+= . „Schilder“ zeigt das aktuelle Kennzeichen. Gibt es das erst seit 2023 oder später, ist es das davor, weil Street View von den neuen noch wenige zeigt. Bei Nebraska ist es schon das neue, bei New York das ältere. Kennzeichen vorn: das Gesetz jedes Staates, geprüft im Dezember 2026, zum Beispiel
+. It counts for normal cars. Shapes:
+= . Es gilt für normale Autos. Umrisse:
+(public domain). Road map:
+= (gemeinfrei). Straßenkarte:
+(CC BY 4.0). Alaska and Hawaii are not drawn to scale.
+= (CC BY 4.0). Alaska und Hawaii sind nicht im gleichen Maßstab.
+you know the plates that are easiest to spot
+= du kennst jetzt die auffälligsten Kennzeichen
+now the ones where you have to look closer
+= jetzt kommen die, bei denen man genauer hinsehen muss
+look closer
+= genauer hinsehen
+look-alikes
+= ähnliche
+Easy to mix up
+= Leicht zu verwechseln
+Blue on top.
+= Oben blau.
+Blue at the bottom.
+= Unten blau.
+Red handwriting, nothing in the middle.
+= Rote Schreibschrift, in der Mitte nichts.
+Red handwriting and a pelican.
+= Rote Schreibschrift und ein Pelikan.
+Two oranges, green letters.
+= Zwei Orangen, grüne Schrift.
+One peach, black letters.
+= Ein Pfirsich, schwarze Schrift.
+Blue on top, yellow at the bottom.
+= Oben blau, unten gelb.
+Blue on top, white at the bottom.
+= Oben blau, unten weiß.
+Four pairs that look the same at first.
+= Vier Paare, die auf den ersten Blick gleich aussehen.
+All plates
+= Alle Kennzeichen
+old and new
+= alt und neu
+front plate
+= vorn
+22 states, and 21 of them touch each other. Everywhere else cars have a plate in front, too.
+= 22 Staaten, und 21 davon hängen zusammen. Überall sonst haben Autos auch vorn ein Kennzeichen.
+The South
+= Der Süden
+From Oklahoma to the Atlantic. Not Texas and not Virginia.
+= Von Oklahoma bis zum Atlantik. Nicht Texas und nicht Virginia.
+From Indiana to Delaware
+= Von Indiana bis Delaware
+Not Illinois, New York, New Jersey and Maryland.
+= Nicht Illinois, New York, New Jersey und Maryland.
+From Kansas to Arizona
+= Von Kansas bis Arizona
+Not Colorado, Nevada and California.
+= Nicht Colorado, Nevada und Kalifornien.
+Hawaii needs both.
+= Hawaii braucht beide.
+It depends on the year
+= Es kommt auf das Jahr an
+None since July 2020.
+= Keins mehr seit Juli 2020.
+None since August 2022.
+= Keins mehr seit August 2022.
+None since January 2025.
+= Keins mehr seit Januar 2025.
+Since July 2025 only with a holder in front.
+= Seit Juli 2025 nur mit Halterung vorn.
+Look at the date of the picture. Before that, these states had plates in front, too.
+= Achte auf das Datum des Bildes. Vorher hatten Autos dort auch vorn ein Kennzeichen.
+Start with \"Plates\" and the group \"Dark, with light letters\".
+= Beginne mit „Schilder“ und der Gruppe „Dunkel mit heller Schrift“.
+Then do \"Front\": one look at a parked car rules out half of the country.
+= Dann kommt „Vorn“: Ein Blick auf ein parkendes Auto schließt das halbe Land aus.
+\"Old/new\" is the last step.
+= „Alt/neu“ ist der letzte Schritt.

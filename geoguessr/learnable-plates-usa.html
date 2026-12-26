@@ -186,7 +186,7 @@ window.LEARN = {
       CA:"Black with yellow letters, as in the 1960s. On sale again since 2015."
     }
   }, {
-    id:"front", label:"Front plate", unit:["state", "states"], ask:"name", show:"name", modes:["two"], dots:true, quiet:true,
+    id:"front", label:"Front", unit:["state", "states"], ask:"name", show:"name", modes:["two"], dots:true, quiet:true,
     by:"f", two:[["B", "Front and back", "at both ends of the car"], ["R", "Only at the back", "only at the back"]], task:"Where does a car need a license plate in this state? The arrow keys work too.",
     tints:{B:{h:214, s:66}, R:{h:34, s:80}},
     facts:v => [["License plate", v.f === "R" ? "only at the back" : "front and back"]],
@@ -204,7 +204,7 @@ window.LEARN = {
   }],
   introTitle:"How to use license plates",
   intro:`<p>The number is blurred, and so is the name of the state. Colors, bars and large pictures stay visible, and that is what you learn here.</p>
-    <figure class="photo"><img src="learn/img/intro-plates-usa.webp" width="504" height="126" loading="lazy" alt="Two real plates with a blurred number: turquoise with a red and yellow sun, and green" style="width:300px;margin:0 auto"><figcaption><mark>Turquoise</mark> with a sun <span>New Mexico</span>, <mark>green</mark> all over <span>Vermont</span></figcaption><small>Photos: <a href="https://commons.wikimedia.org/wiki/File:2019_New_Mexico_License_Plate.jpg" target="_blank" rel="noopener">DodgeCaravan17</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, and <a href="https://commons.wikimedia.org/wiki/File:Vermont_2000_license_plate_CGX_308.jpg" target="_blank" rel="noopener">Jaycarlcooper</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, plates blurred</small></figure>
+    <figure class="photo"><img src="learn/img/intro-plates-usa.webp" width="504" height="126" loading="lazy" alt="Two real plates with a blurred number: turquoise with a red and yellow sun, and green" style="width:270px;margin:0 auto"><figcaption><mark>Turquoise</mark> with a sun <span>New Mexico</span>, <mark>green</mark> all over <span>Vermont</span></figcaption><small>Photos: <a href="https://commons.wikimedia.org/wiki/File:2019_New_Mexico_License_Plate.jpg" target="_blank" rel="noopener">DodgeCaravan17</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, and <a href="https://commons.wikimedia.org/wiki/File:Vermont_2000_license_plate_CGX_308.jpg" target="_blank" rel="noopener">Jaycarlcooper</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, plates blurred</small></figure>
     <p><b>Front or back?</b> 22 states have no plate in front. They form one large block from Pennsylvania to Florida and Arizona, plus Alaska.</p>
     <p>Look at several cars. Many states have special plates for clubs and universities, and cars travel: what most cars have is what counts.</p>
     <p>A white plate alone says little. Use it together with other clues.</p>`,
@@ -231,7 +231,7 @@ window.LEARN = {
       west:{n:"From Kansas to Arizona", k:"KS NM AZ UT", h:285, t:"Not Colorado, Nevada and California."},
       alaska:{n:"Alaska", k:"AK", h:150, t:"Hawaii needs both."}}},
     {layer:"front", t:"It depends on the year", ask:"none", keys:["OH", "AK", "UT", "ID"], rows:{OH:"None since July 2020.", AK:"None since August 2022.", UT:"None since January 2025.", ID:"Since July 2025 only with a holder in front."}, html:`Look at the date of the picture. Before that, these states had plates in front, too.`},
-    {t:"Ready for the quiz", end:1, steps:["Start with \"Plates\" and the group \"Dark, with light letters\".", "Then do \"Front plate\": one look at a parked car rules out half of the country.", "\"Old/new\" is the last step."]}
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Plates\" and the group \"Dark, with light letters\".", "Then do \"Front\": one look at a parked car rules out half of the country.", "\"Old/new\" is the last step."]}
   ]
 };
 { // "Front plate": the same states once more, in the regions of the USA. See learn/tools/usa_plates.py

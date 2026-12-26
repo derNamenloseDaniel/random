@@ -191,6 +191,11 @@ After a group was added or renamed: `node learn/tools/parts.js`, the overview ne
 
 Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too.
 
+## Two maps of the USA
+
+- Phone codes: `learn/tools/usa_phone.py` (`AREAS` holds every area with its codes, codes of one area are one answer). A number with another code of the same area is `"({469}) ..."` in `formats`. Two layers show only some of the areas, `landLayer` names the layer whose shapes are the land below them.
+- License plates: `python learn/tools/usa_plates.py <us-atlas> learn` after `north_america_states.py`. All drawings, dates and the 22 states without a front plate (`REAR`) are in that file. Laws and designs change: check them once a year, and the "checked in" date in `about`.
+
 ## Maps of the whole world
 
 - `learnable-world.html` is the main one. Others, such as the road lines, have `country:"World"` in `catalog.js` and stand below "World quiz" on the overview. The name of their page ends in `-world.html`, so the German names of the countries come from the section `world` of `data.txt`.

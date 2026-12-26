@@ -2561,3 +2561,9 @@ Peru in German: “Region” instead of “Departamento”.
 = Peru: „Region“ statt „Departamento“.
 States with one code, big cities, then all 232 areas.
 = Staaten mit nur einer Vorwahl, Großstädte, dann alle 232 Gebiete.
+The plates of all states by color, bars and pictures, older ones, and who has none in front.
+= Die Kennzeichen aller Bundesstaaten nach Farben, Balken und Bildern, dazu ältere und die Frage, wer vorn keins hat.
+Old/new
+= Alt/neu
+Front
+= Vorn

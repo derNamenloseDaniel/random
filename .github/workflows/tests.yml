@@ -41,7 +41,7 @@ jobs:
           - {group: world, suites: road_lines writing plates bollards poles pairs lessons_6}
           - {group: digits, suites: digits lessons_7 towntips version}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
-          - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all lessons_usa}
+          - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all quiz_plates_usa lessons_usa}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
           - {group: result, suites: result_1 result_2 result_3 result_4}
     defaults:
