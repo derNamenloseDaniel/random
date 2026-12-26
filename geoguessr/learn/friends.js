@@ -21,7 +21,7 @@ window.Friends = (() => {
       w:[HIST.weekOf(), Math.round(HIST.week())], b:Object.fromEntries(Object.entries(sets).filter(([k, e]) => HIST.counts(e) && e.best > 0 && e.best <= e.n && e.n <= 5000 && /^[a-z]+\|[\w:.-]{1,60}$/.test(k)).sort((a, b) => b[1].at - a[1].at).slice(0, 500).map(([k, e]) => [k, [e.best, e.n]]))};
   }
   const weekly = c => c.w?.[0] === HIST.weekOf() ? c.w[1] : 0; // every Monday all start again
-  let cardT = 0; const touched = () => { clearTimeout(cardT); cardT = setTimeout(() => { if (list("ok").length && JSON.stringify(card()) !== JSON.stringify(load("learn.card", null))) act("card"); }, 1500); }; addEventListener("touched", touched);
+  let cardT = 0; const touched = () => { clearTimeout(cardT); cardT = setTimeout(() => { if (["quiz", "learn", "play"].includes(Live.where()[0])) return touched(); /* one message after the round, not one per answer. Who leaves before: the next page sends it */ if (list("ok").length && JSON.stringify(card()) !== JSON.stringify(load("learn.card", null))) act("card"); }, 1500); }; addEventListener("touched", touched);
 
   /* ---- the store ---- */
   async function act(t, o = {}) { // everything that shows me to somebody brings my card along
@@ -33,7 +33,7 @@ window.Friends = (() => {
   const keep = () => save("learn.friends", {...st, pals:st.pals.map(({on, ...p}) => p)});
   function connect() { // the password goes along as a "protocol": an address would end up in logs
     if (ws || quiet || !mine()) return; clearTimeout(again); clearInterval(beat); let heard = Date.now(); const s = ws = new WebSocket(`${Sync.API.replace(/^http/, "ws")}/u/${mine()}/ws`, ["learn", load("learn.user", [])[1]]), gone = () => { if (ws !== s) return; ws = null; clearInterval(beat); s.close(); };
-    s.onopen = () => { tries = 0; told = ""; spot(300); beat = setInterval(() => { if (Date.now() - heard > 100000) { gone(); return connect(); } if (s.readyState === 1) s.send("ping"); }, 45000); };
+    s.onopen = () => { tries = 0; told = ""; spot(300); touched(); beat = setInterval(() => { if (Date.now() - heard > 100000) { gone(); return connect(); } if (s.readyState === 1) s.send("ping"); }, 45000); };
     s.onmessage = e => { heard = Date.now(); if (e.data === "pong" || ws !== s) return; const m = JSON.parse(e.data), p = m.no && pal(m.no); if (m.t === "all") return take(m); if (!p) return; if (m.t === "on") { if (m.at) p.on = m.at; else delete p.on; } else if (m.t === "card") { p.card = m.card; keep(); } paint(); };
     s.onclose = e => { if (ws !== s) return; gone(); for (const p of st.pals) delete p.on; paint(); if (e.code < 4000 && ++tries < 12) again = setTimeout(connect, Math.min(60000, 1000 * 2 ** tries)); }; // 4403: not my number, 4004: it was deleted
   }
