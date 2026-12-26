@@ -22,7 +22,7 @@
 <link rel="alternate" hreflang="de" href="de/learnable-overview.html">
 <script src="learn/spa.js?v=1"></script><script src="learn/lang.js?v=8"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=64"></script><script src="learn/sound.js?v=6"></script><script src="learn/nav.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=17"><link rel="stylesheet" href="learn/overview.css?v=20"><link rel="stylesheet" href="learn/nav.css?v=1"><link rel="stylesheet" href="learn/history.css?v=9">
+<link rel="stylesheet" href="learn/theme.css?v=17"><link rel="stylesheet" href="learn/overview.css?v=20"><link rel="stylesheet" href="learn/nav.css?v=1"><link rel="stylesheet" href="learn/tray.css?v=1"><link rel="stylesheet" href="learn/history.css?v=9">
 <link rel="stylesheet" href="learn/duel.css?v=12">
 <link rel="stylesheet" href="learn/friends.css?v=3"><link rel="stylesheet" href="learn/cosmetics.css?v=3">
 </head>
@@ -34,7 +34,7 @@
     <ul id="hits" role="listbox" aria-label="Search results" hidden></ul>
   </div>
   <div id="views" role="group" aria-label="View"><button data-v="map" aria-pressed="true" title="World map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5.500 5-5.500 13 0 18M12 3c5.500 5 5.500 13 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>World map</span></button><button data-v="list" aria-pressed="false" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg><span>List</span></button></div>
-</div></header><script>NAV.start();</script>
+</div></header><script>NAV.start(); if (!(navigator.webdriver && !window.SYNC_API) && matchMedia("(min-width:1500px)").matches) { document.body.classList.add("tray"); try { document.body.classList.toggle("pinned", localStorage.getItem("learn.tray") === "1"); } catch {} } /* the place of tray.js from the first picture on */</script>
 <section id="atlas" aria-label="World map"></section>
 <main hidden>
   <nav id="cats" aria-label="Categories" hidden></nav>
@@ -50,6 +50,6 @@ try { if (location.hash || localStorage.getItem("learn.view") === '"list"') { do
 <script src="learn/parts.js?v=21"></script><script src="learn/sync.js?v=8"></script><script src="learn/qr.js?v=1"></script><script src="learn/duel.js?v=12"></script><script src="learn/live.js?v=18"></script><script src="learn/history.js?v=26"></script>
 <script src="learn/cosmetics.js?v=2"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=9"></script>
 <script src="learn/atlas-data.js?v=1"></script><script src="learn/avatars.js?v=1"></script>
-<script src="learn/overview.js?v=36"></script><script src="learn/atlas.js?v=9"></script><script src="learn/connect.js?v=5"></script><script src="learn/journey.js?v=4"></script><script src="learn/profile.js?v=16"></script>
+<script src="learn/overview.js?v=36"></script><script src="learn/atlas.js?v=9"></script><script src="learn/connect.js?v=5"></script><script src="learn/journey.js?v=4"></script><script src="learn/profile.js?v=16"></script><script src="learn/tray.js?v=1"></script>
 </body>
 </html>

@@ -4089,3 +4089,17 @@ Animations: off
 = Animationen: aus
 Animations
 = Animationen
+Friends, {0} online
+= Freunde, {0} online
+Keep open
+= Offen lassen
+Keep open
+= Offen lassen
+Search
+= Suchen
+Search your friends
+= Deine Freunde durchsuchen
+See who is online, write to each other and play duels.
+= Seht, wer online ist, schreibt euch und spielt Duelle.
+Nobody with this name.
+= Niemand mit diesem Namen.

@@ -164,8 +164,8 @@ kbd{font:600 12px var(--num);border:1px solid var(--line);border-radius:5px;padd
   html,body{height:auto} main{display:block} header .name{width:100%}
   #pane{height:66vh}
   #num{margin:6px 0;padding:8px} #msg{min-height:42px;margin-bottom:6px;font-size:14px}
-  .quiz #hud .row{height:36px;flex-wrap:nowrap} .quiz #hud #msg{height:44px;min-height:0;margin:6px 0 0;overflow:auto} .quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{height:86px;margin:0}
-  @media (max-width:480px){.quiz #hud #msg{font-size:13px;line-height:1.28;height:52px} .quiz #hud .row:has(#skip:disabled)+#msg{height:94px}} /* after a miss the text takes the place of the buttons, so the map stays where it is */
+  .quiz #hud .row{height:44px;flex-wrap:nowrap} .quiz #hud #msg{height:44px;min-height:0;margin:4px 0 0;overflow:auto} .quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{height:92px;margin:0}
+  @media (max-width:480px){.quiz #hud #msg{font-size:13px;line-height:1.28;height:52px} .quiz #hud .row:has(#skip:disabled)+#msg{height:100px}} /* after a miss the text takes the place of the buttons, so the map stays where it is */
   aside{border-left:0;border-top:1px solid var(--line)}
 }
 
