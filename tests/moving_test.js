@@ -7,7 +7,7 @@ const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=
 const serve = roots => new Promise(done => { // roots: [[part of the address, folder], ...], as GitHub Pages does it: 404.html for everything that is not there. /empty is a page without anything
   const s = http.createServer((q, r) => { const p = decodeURIComponent(new URL(q.url, "http://x").pathname); if (p === "/empty") { r.setHeader("Content-Type", TYPES.html); return r.end("<!DOCTYPE html><title>empty</title>"); }
     for (const [at, dir] of roots) if (p.startsWith(at)) { let f = path.join(dir, p.slice(at.length)); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); if (fs.existsSync(f)) { r.setHeader("Content-Type", TYPES[f.split(".").pop()] || "application/octet-stream"); return r.end(fs.readFileSync(f)); } }
-    r.statusCode = 404; const f = path.join(roots[0][1], "404.html"); r.setHeader("Content-Type", TYPES.html); r.end(fs.existsSync(f) ? fs.readFileSync(f) : "not found"); }); s.listen(0, "127.0.0.1", () => done([s, `http://127.0.0.1:${s.address().port}`]));
+    r.statusCode = 404; const f = roots[0] && path.join(roots[0][1], "404.html"); /* the browser may ask any of them for its icon */ r.setHeader("Content-Type", TYPES.html); r.end(f && fs.existsSync(f) ? fs.readFileSync(f) : "not found"); }); s.listen(0, "127.0.0.1", () => done([s, `http://127.0.0.1:${s.address().port}`]));
 });
 const unpack = u => { const p = new URLSearchParams(new URL(u).hash.slice(1)).get("p"), b = Buffer.from(p.slice(1), "base64url"); return JSON.parse(p[0] === "1" ? zlib.gunzipSync(b) : b); }, pack = o => "1" + zlib.gzipSync(JSON.stringify(o)).toString("base64url");
 
