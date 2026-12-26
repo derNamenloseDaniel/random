@@ -69,7 +69,7 @@ def put(name, svg):
 if __name__ == "__main__":
     os.makedirs(f"{LEARN}/img/world-codes", exist_ok=True)
     A = wc.read(f"{LEARN}/data/world.js")["layers"]["country"]["items"]; code = {k: c for c, ks in CALL.items() for k in ks}; assert set(code) == set(A), set(code) ^ set(A)
-    near = lambda k: A[k]["sv"] == 2 and not A[k].get("t"); has = lambda ks: any(near(k) for k in ks); star = lambda ks: "" if has(ks) else "*"; SRC = {"itu": ("Wikipedia: country calling codes", "https://en.wikipedia.org/wiki/List_of_telephone_country_codes")}
+    near = lambda k: A[k]["sv"] == 2 and not A[k].get("t"); has = lambda ks: any(near(k) for k in ks); star = lambda ks: "" if has(ks) else "*"; SRC = {"itu": ("Wikipedia", "https://en.wikipedia.org/wiki/List_of_telephone_country_codes")}
     pic = {}; group = {t: g for g, v in GROUP.items() for t in v.split()}; E, C, M = [], [], []; shared = set()
     for k in A:
         if k in NONE: continue

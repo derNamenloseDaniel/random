@@ -2569,3 +2569,5 @@ Endings
 = Endungen
 Calling codes
 = Vorwahlen
+101 endings such as .ch and 99 calling codes such as +41, one by one and mixed.
+= 101 Endungen wie .ch und 99 Ländervorwahlen wie +41, einzeln und gemischt.

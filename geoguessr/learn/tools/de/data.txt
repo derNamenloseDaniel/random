@@ -4406,6 +4406,20 @@ Chugoku and Shikoku
 Kyushu and Okinawa
 = Kyushu und Okinawa
 ## country-codes-world
+Companies all over the world use .co as a short .com.
+= Firmen auf der ganzen Welt nutzen .co als kurzes .com.
+Also used all over the world, for personal pages.
+= Weltweit auch für persönliche Seiten.
+Los Angeles uses it, too.
+= Auch Los Angeles nutzt sie.
+Used by TV channels all over the world.
+= Fernsehsender auf der ganzen Welt nutzen sie.
+Used by companies for artificial intelligence.
+= Firmen für künstliche Intelligenz nutzen sie.
+Used by radio stations.
+= Radiosender nutzen sie.
+In Catalunya many addresses end in .cat.
+= In Katalonien enden viele Adressen auf .cat.
 Mostly .com.ar.
 = Meist .com.ar.
 The country in the Alps. Australia is .au.
@@ -4578,3 +4592,12 @@ Next to +972, on the map and by number.
 = Neben +972, auf der Karte und nach der Zahl.
 Next to +970, on the map and by number.
 = Neben +970, auf der Karte und nach der Zahl.
+## phone-codes-spain
+West of Madrid, Extremadura, Canarias
+= Westlich von Madrid, Extremadura, Canarias
+The north around Bilbao, and Guadalajara
+= Der Norden um Bilbao, dazu Guadalajara
+Aragón, the rest of Catalunya, Balears
+= Aragón, der Rest von Catalunya, Balears
+The northwest
+= Der Nordwesten

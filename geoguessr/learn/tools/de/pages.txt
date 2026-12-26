@@ -10954,6 +10954,14 @@ www.ppl
 ŠJů
 = ŠJů
 ## phone-codes-spain
+West of Madrid, Extremadura, Canarias
+= Westlich von Madrid, Extremadura, Canarias
+The north around Bilbao, and Guadalajara
+= Der Norden um Bilbao, dazu Guadalajara
+Aragón, the rest of Catalunya, Balears
+= Aragón, der Rest von Catalunya, Balears
+The northwest
+= Der Nordwesten
 Learnable Phone Codes Spain
 = Lernkarte: Vorwahlen Spanien
 Learn which province of Spain a phone number is from. Map, lesson and quiz for GeoGuessr.
