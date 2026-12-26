@@ -53,7 +53,9 @@ window.Duel = (() => {
     const why = !w ? "Gleich viele richtig, gleiche Zeit" : right !== r.right ? "Mehr richtige Antworten" : w > 0 ? `${gap} schneller` : `${gap} langsamer`, head = !w ? "Unentschieden" : w > 0 ? "Du gewinnst" : r.name ? `${esc(r.name)} gewinnt` : "Dein Gegner gewinnt";
     return `<div class="versus ${w > 0 ? "win" : w ? "loss" : ""}"><p><strong>${head}</strong><small>${w < 0 && right !== r.right ? `${r.right - right} mehr richtig` : why}</small></p>${side("Du", right, o.ms, w > 0)}<i>:</i>${side(esc(title(r)), r.right, r.ms, w < 0)}</div>`;
   }
-  const redo = () => { const e = $e("#hud .vbox") || $e("#hud .versus"); if (!e || !last) return; const at = !!document.activeElement?.closest?.("#hud .lchat"); e.outerHTML = verdict(last); Live.bottom(); if (at) $e("#hud .lchat input")?.focus({preventScroll:true}); if (beat(last)) confetti(1); }; // a live duel: the other one has finished, too
+  const redo = () => { // the chat below stays as it is: somebody may be writing there
+    const e = $e("#hud .vbox") || $e("#hud .versus"), r = last?.Q.rival; if (!e || !last) return; if (e.matches(".vbox") && !r.gone) { e.querySelector(".versus").outerHTML = said(last); const s = e.querySelector(".series"), t = Live.series(r); s.textContent = t; s.hidden = !t; } else e.outerHTML = verdict(last); if (beat(last)) confetti(1);
+  }; // a live duel: the other one has finished, too
   const beat = o => !!o.Q.rival && !o.Q.rival.team && (!o.Q.rival.live || o.Q.rival.ms > 0) && won(o.Q.rival, o.Q.keys.length - o.miss, o.ms) > 0;
   const SWORDS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.500 11.500M12 18.500l6.500-6.500M16 16l4 4M20 4L8.500 15.500M12 18.500L5.500 12M8 16l-4 4"/></svg>';
   const fits = Q => !Q.rival?.live && !["retry", "due", "short"].includes(Q.set) && Q.log.length === Q.keys.length, button = Q => fits(Q) ? `<button class="btn share" id="dare">${SWORDS}${Q.rival ? "Zurück herausfordern" : "Jemanden herausfordern"}</button>` : ""; // what only this player has to repeat is nothing for others

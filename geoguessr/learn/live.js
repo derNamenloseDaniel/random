@@ -121,16 +121,16 @@ window.Live = (() => {
   function leave(still) { if (!eye) return; const {own} = eye; eye = null; look(); if (!own) { const h = $e("#hud"); h.hidden = true; h.innerHTML = ""; if (!still) drop(); } } // for good: another quiz begins, or the duel is over
   function aside() { if (!eye) return; const {own} = eye; leave(true); if (!own) { parted = true; tag(); here(); } } // another quiz begins: who watches stays in the session
   const boss = () => [st?.me, st?.you, ...(eye?.p || [])].find(p => p?.host), shown = () => { const k = kit(), q = peek, m = q && window.LEARN_CATALOG?.maps.find(m => m.page === q.page); return q ? [m ? HIST.nameOf(m) : q.title, ...(q.lang === document.documentElement.lang ? q.what : [q.n])] : [k.title, ...k.tags()]; };
-  let typing = false; // the cursor stays in the chat when the panel is made again
+  let typing = null; // where the cursor is in the chat, it stays there when the panel is made again
   function look(quiet) {
     const h = $e("#hud"), k = kit(), on = !!eye && !eye.off; let b = h.querySelector(":scope>.watch"); document.body.classList.toggle("watching", on); if (!eye || eye.own && eye.off) { b?.remove(); return k.look(); }
     const {phase} = st, p = eye.p[eye.at], n = st.quiz.n, sig = [on, phase, eye.p.length].join(); if (b?.dataset.sig !== sig) {
-      typing = !!b?.contains(document.activeElement) && !!document.activeElement.closest(".lchat");
+      const f = document.activeElement; typing = b?.contains(f) && f.matches(".lchat input") ? [f.selectionStart, f.selectionEnd] : null;
       b?.remove(); b = document.createElement("div"); b.className = "watch"; b.dataset.sig = sig; if (!eye.own) { k.seat(); h.innerHTML = ""; h.hidden = false; } h.prepend(b);
       b.innerHTML = `<div class="rtop"><h2>${EYE}<span>${on ? "Watching" : "Live duel"}</span></h2>${on ? '<button class="btn" data-w="stop">Stop watching</button>' : ""}</div>${eye.own ? "" : Duel.tags([k.title, ...k.tags()])}<div class="wwho">${eye.own ? "<span></span><span></span>" : eye.p.map((_, i) => `<button type="button" data-w="${i}"></button>`).join("")}</div>${on ? `<div class="bar foe"><i></i></div><p class="wn"></p><p class="wq"></p>${faces()}${eye.own ? "" : chat()}` : '<div class="row"><button class="btn main" data-w="go">Watch</button><button class="btn" data-w="leave">Leave</button></div>'}`;
     }
     const set = (e, t) => { if (e && e.innerHTML !== t) e.innerHTML = t; }, w = b.querySelectorAll(".wwho>*"); if (eye.own) { set(w[0], `You <b>${mine.filter(Duel.good).length}</b>`); set(w[1], `<b>${good(p)}</b> ${esc(p.name)}`); } else eye.p.forEach((o, i) => { set(w[i], `<span>${esc(o.name)}</span><b>${phase === "lobby" ? !o.on ? "Offline" : o.ready ? "Ready" : "…" : good(o)}</b>`); w[i].setAttribute("aria-pressed", on && i === eye.at); w[i].disabled = !on; });
-    if (!b.dataset.told) { b.dataset.told = 1; bottom(); if (typing) b.querySelector(".lchat input")?.focus({preventScroll:true}); }
+    if (!b.dataset.told) { b.dataset.told = 1; bottom(); const f = typing && b.querySelector(".lchat input"); if (f) { f.focus({preventScroll:true}); f.setSelectionRange(...typing); } }
     if (!eye.own) { const q = Duel.tags(shown()); if (b.querySelector(".which").outerHTML !== q) b.querySelector(".which").outerHTML = q; }
     if (on) {
       const wait = Math.ceil((eye.from - performance.now()) / 1000), T = Duel.time, [x, y] = eye.p, r = o => o.log.filter(Duel.good).length, won = x && y && (x.out ? -1 : y.out ? 1 : Duel.won({right:r(y), ms:y.ms}, r(x), x.ms));
