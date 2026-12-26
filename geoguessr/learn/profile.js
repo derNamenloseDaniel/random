@@ -22,15 +22,16 @@ window.Profile = (() => {
     const soon = HIST.good().filter(e => mapBy(e.store)).sort((a, b) => a.due - b.due)[0], more = !tried ? CAT.start.map(mapOf).map(m => ({m, sub:"", url:nextOf(m, m.modes[0]).url, go:"Explore", text:`<b>${esc(m.country)}</b> ${esc(m.topic)}`})) : q && !next.p.due ? [{m:next.m, sub:modeOf(next), url:q.url, go:q.word, tip:q.text, text:`<b>${esc(nameOf(next.m))}</b>${plus(modeOf(next))}${q.text ? `. ${esc(q.text)}` : ""}`}] : [];
     return {list, more, title:!tried ? "New here? Try one of these" : away > 6 ? "Welcome back!" : list.length ? "Time to repeat" : "Nothing to review today", say:tried && !list.length && soon ? `All fresh. Next check: ${esc(nameOf(mapBy(soon.store)))}, ${HIST.inDays(soon.due - HIST.dayOf(Date.now()))}.` : ""};
   }
-  /* the same for the profile, with the quizzes that lost points first. Each quiz is there once */
+  /* the same for the profile, with the quizzes that lost points first. Each quiz is there once. hot: how much of the red number at the icon it stands for, those are the first ones */
   function tasks(n, s) {
-    const low = s.low.map(({m, o, w}) => ({m, sub:modeOf({m, o}), url:href(m, o.id, "&set=all&view=code&quiz"), lv:w.lv, gain:w.max - w.now, tip:`Repeat it to win back ${HIST.pts(w.max - w.now)}`})), has = e => e?.set === "all" && !e.row && s.low.some(x => x.m.store === e.store && String(x.o.id) === String(e.mode));
-    return [...low, ...n.list.filter(x => !has(x.e)), ...n.more.filter(x => !low.some(l => l.m === x.m && l.sub === x.sub))];
+    const low = s.low.map(({m, o, w}) => ({m, sub:modeOf({m, o}), url:href(m, o.id, "&set=all&view=code&quiz"), lv:w.lv, gain:w.max - w.now, tip:`Repeat it to win back ${HIST.pts(w.max - w.now)}`})), same = (x, e) => e?.set === "all" && !e.row && x.m.store === e.store && String(x.o.id) === String(e.mode), has = e => s.low.some(x => same(x, e)); low.forEach((t, i) => t.hot = n.list.filter(x => same(s.low[i], x.e)).length);
+    return [...[...low, ...n.list.filter(x => !has(x.e)).map(x => ({...x, hot:1}))].sort((a, b) => !!b.hot - !!a.hot), ...n.more.filter(x => !low.some(l => l.m === x.m && l.sub === x.sub))];
   }
+  const hot = c => c ? `<i class="hot" aria-hidden="true">${c > 9 ? "9+" : c}</i>` : ""; // the red number
   const rows = l => l.map(x => `<li><a href="${x.url}"><span class="th">${pic(x.m, x.e?.set)}</span><span>${x.text}${HIST.heart(x.m.store)}</span><span class="go">${x.go}</span></a></li>`).join("");
   function draw() {
-    const n = notes(), c = n.list.length, s = score(); icon.innerHTML = `${AVATARS.svg(mine())}${c ? `<i>${c > 9 ? "9+" : c}</i>` : ""}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : "Profile");
-    hang.innerHTML = `${s.total ? `<div class="mini">${ring(s)}<span><b>${num(s.now)}</b> / ${num(s.total)}</span>${lost(s)}</div>` : ""}<h2>${n.title}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${rows(n.list.slice(0, 4))}${rows(n.more)}</ul>${c > 4 ? `<button class="link" data-more>${c - 4} more</button>` : ""}`; if (dialog?.open) fill();
+    const n = notes(), c = n.list.length, s = score(); icon.innerHTML = `${AVATARS.svg(mine())}${hot(c)}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : "Profile");
+    hang.innerHTML = `${s.total ? `<div class="mini">${ring(s)}<span><b>${num(s.now)}</b> / ${num(s.total)}</span>${lost(s)}</div>` : ""}<h2>${n.title}${hot(c)}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${rows(n.list.slice(0, 4))}${rows(n.more)}</ul>${c > 4 ? `<button class="link" data-more>${c - 4} more</button>` : ""}`; if (dialog?.open) fill();
   }
 
   /* ---- hanging on the picture while the pointer is there. A tap opens the profile, which has the same list ---- */
@@ -52,7 +53,7 @@ window.Profile = (() => {
   }
   const about = (m, sub) => sub && m.modes.length > 1 && /,| (and|und) /.test(m.topic) ? esc(sub) : esc(m.topic) + plus(sub); // "Capitals" says it without "States, flags and capitals"
   const chip = x => x.gain ? `<span class="chip l${x.lv}">${HIST.rank(x.lv)}+${num(x.gain)}</span>` : x.due ? `<span class="chip">${line(BACK)}${x.due}</span>` : `<span class="go">${x.go}</span>`;
-  const task = x => `<li><a class="task${x.gain ? " fade" : ""}" href="${x.url}"${x.tip ? ` title="${esc(x.tip)}"` : ""}><span class="th">${pic(x.m, x.e?.set)}</span><span class="what"><b>${esc(x.m.country)}${HIST.heart(x.m.store)}</b><small>${about(x.m, x.sub)}</small></span>${chip(x)}</a></li>`;
+  const task = x => `<li><a class="task${x.gain ? " fade" : ""}" href="${x.url}"${x.tip ? ` title="${esc(x.tip)}"` : ""}><span class="th">${pic(x.m, x.e?.set)}</span><span class="what"><b>${esc(x.m.country)}${HIST.heart(x.m.store)}</b><small>${about(x.m, x.sub)}</small></span>${chip(x)}</a>${hot(x.hot)}</li>`;
   const bars = (n, of, say) => `<span class="mem" role="img" aria-label="${say}" title="${say}">${Array.from({length:of}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
   function trophy(e, i) {
     const m = mapBy(e.store), d = e.due - HIST.dayOf(Date.now()), w = full(e);
@@ -68,7 +69,7 @@ window.Profile = (() => {
   document.addEventListener("liked", () => { if (dialog?.open) for (const b of dialog.querySelectorAll("[data-like]")) back.add(b.dataset.like); render(); });
   seen = {}; // seen: what is unfolded, the open tab
   const full = e => e.set === "all" && !e.row && HIST.worth(e.store, e.mode), value = e => { const w = full(e); return w ? w.left > 0 ? w.max : w.now / 99 : 0; }, trophies = () => HIST.good().filter(e => mapBy(e.store)).sort((a, b) => value(b) - value(a) || b.lv - a.lv || b.p - a.p), // the best ones first, faded ones after them
-    folded = (l, k, max, draw) => { const few = seen[k] || l.length <= max ? l : l.slice(0, max - 1), n = l.length - few.length; return `<ul class="${k}">${few.map(draw).join("")}${n ? `<li class="rest"><button data-all="${k}" aria-label="Show all ${l.length}" title="Show all ${l.length}">+${n}${line(DOWN)}</button></li>` : ""}</ul>`; };
+    folded = (l, k, max, draw) => { const few = seen[k] || l.length <= max ? l : l.slice(0, max - 1), n = l.length - few.length; return `<ul class="${k}">${few.map(draw).join("")}${n ? `<li class="rest"><button data-all="${k}" aria-label="Show all ${l.length}" title="Show all ${l.length}">+${n}${line(DOWN)}</button>${hot(l.slice(few.length).reduce((a, x) => a + (x.hot || 0), 0))}</li>` : ""}</ul>`; };
   function profile() {
     dialog?.remove(); dialog = document.createElement("dialog"); dialog.id = "profile"; dialog.setAttribute("aria-label", "Profile"); document.body.append(dialog); seen = {}; back.clear(); fill(); dialog.classList.add("in"); dialog.showModal(); dialog.onclick = press; dialog.onclose = () => { dialog.remove(); icon.focus({preventScroll:true}); show(false); };
     dialog.onchange = e => { try { localStorage.setItem("learn.avatar", JSON.stringify(e.target.value)); } catch {} Sync.touch(true); $("#profile .big").innerHTML = face(); $("#profile .hero").style.setProperty("--me", tint()); icon.querySelector("svg").outerHTML = AVATARS.svg(mine()); };
@@ -76,18 +77,19 @@ window.Profile = (() => {
   function fill() {
     const top = dialog.scrollTop, ways = () => [...dialog.querySelectorAll("a,button,input")], at = ways().indexOf(document.activeElement), n = notes(), s = score(), todo = tasks(n, s), love = hearts(), best = trophies(), last = HIST.rounds().filter(r => mapBy(r[1])).reverse().slice(0, 6), log = load("learn.log", {}), phone = matchMedia("(max-width:820px)").matches;
     const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d, log[day(d)] || 0]; }), max = Math.max(10, ...days.map(d => d[1])), st = stats(), tried = st[0][0] || Object.keys(log).length, tab = best.length ? seen.tab || "best" : "log", ask = s.low.length + n.list.length, hi = n.title === "Welcome back!";
+    const c = n.list.length, todos = `<section class="todo"><h2>${ask ? `${hi ? "Welcome back! " : ""}Still got it?` : n.title}${hot(c)}${lost(s)}</h2>${n.say && !ask ? `<p class="soft small">${n.say}</p>` : ""}${folded(todo, "tasks", phone ? 4 : 6, task)}</section>`; // what the red number is about comes first
     dialog.innerHTML = `<button class="x" data-x="1" aria-label="Close">×</button><div class="hero" style="--me:${tint()}">
       <div class="gauge">${ring(s)}<button class="big" data-faces="1" aria-expanded="${!!seen.faces}" aria-label="Your picture" title="Your picture">${face()}</button></div>
       <div class="pts">${s.total ? `<div title="What your points are worth today. They fade until you repeat the quiz, hard ones sooner"><b>${num(s.now)}</b><span>Effective score</span></div><div title="Every quiz you completed, at full value"><b>${num(s.total)}</b><span>Total score</span></div>` : `<div title="A perfect round with everything earns points, hard quizzes more"><b>0</b><span>Points</span></div>`}</div>
       ${tried ? `<div class="nums">${st.map(([v, w], i) => `<div title="${i > 2 ? w : `${num(v)} ${w}`}"><b>${i > 2 ? v : num(v)}</b><span>${["Learned", "Perfect", "Days", "Memory"][i]}</span></div>`).join("")}</div>` : ""}</div>
       <div class="faces" role="radiogroup" aria-label="Your picture"${seen.faces ? "" : " hidden"}>${AVATARS.list.map(a => `<label title="${a.name}"><input type="radio" name="face" value="${a.id}" aria-label="${a.name}"${a.id === mine() ? " checked" : ""}><span>${AVATARS.svg(a.id)}</span></label>`).join("")}</div>
-      <div class="levs">${s.levels.map(medal).join("")}</div>${tried ? Journey.html(seen.way) : ""}
-      <section class="todo"><h2>${ask ? `${hi ? "Welcome back! " : ""}Still got it?` : n.title}${lost(s)}</h2>${n.say && !ask ? `<p class="soft small">${n.say}</p>` : ""}${folded(todo, "tasks", phone ? 4 : 6, task)}</section>
+      <div class="levs">${s.levels.map(medal).join("")}</div>${c ? todos : ""}${tried ? Journey.html(seen.way) : ""}
+      ${c ? "" : todos}
       ${love.length ? `<section class="loves"><h2>Liked</h2>${folded(love, "loved", phone ? 4 : 6, loved)}</section>` : ""}
       ${best.length || last.length || days.some(d => d[1]) ? `<section class="shelf"><div class="tabs">${best.length ? `<button data-tab="best" aria-pressed="${tab === "best"}">${line(STAR)}Perfect scores <em>${best.length}</em></button>` : ""}<button data-tab="log" aria-pressed="${tab === "log"}">${line(PULSE)}Activity</button></div>
         ${tab === "best" ? folded(best, "best", phone ? 4 : 6, trophy) : `<div class="log"><div class="week" role="img" aria-label="Answers in the last 7 days: ${days.map(d => d[1]).join(", ")}">${days.map(([d, v]) => `<div title="${d.toLocaleDateString("en", {weekday:"long"})}: ${v}"><i class="${v ? "" : "no"}" style="height:${v ? Math.max(10, v / max * 100) : 5}%"></i><small>${d.toLocaleDateString("en", {weekday:"narrow"})}</small></div>`).join("")}</div>${last.length ? `<table>${last.map(round).join("")}</table>` : ""}</div>`}</section>` : ""}
       <footer>${tried ? HIST.button("hprofile", "Share my profile") : ""}<div class="synced">${Connect.line()}</div>${tried ? `<button class="ic" id="reset" aria-label="Delete my progress" title="Delete my progress">${line(BIN)}</button>` : ""}</footer>`;
-    dialog.classList.remove("in"); const c = dialog.querySelector(".synced small"); if (c && !Sync.problem) { c.closest("button").title = c.textContent; c.remove(); } // only a problem is said aloud
+    dialog.classList.remove("in"); const t = dialog.querySelector(".synced small"); if (t && !Sync.problem) { t.closest("button").title = t.textContent; t.remove(); } // only a problem is said aloud
     dialog.scrollTop = top; ways()[at]?.focus({preventScroll:true});
   }
   function press(e) {

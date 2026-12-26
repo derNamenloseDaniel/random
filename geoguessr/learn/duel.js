@@ -9,8 +9,8 @@ window.Duel = (() => {
   const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), good = l => l[2] === "ok" || l[2] === "hint", fmt = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
   const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }, from = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.chance = Math.random; let timer = 0, waiting = null, d = null;
-  const free = () => { if (cur && !cur.over) cur.rival.quit?.(); cur = null; clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
-  function deal(Q, id) { const n = (Q.dealt ||= {})[id] = (Q.dealt?.[id] || 0) + 1; window.chance = from(hash(`${Q.seed} ${id} ${n}`)); }
+  const free = () => { window.Live?.leave(); if (cur && !cur.over) cur.rival.quit?.(); cur = null; clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
+  function deal(Q, id) { const n = (Q.dealt ||= {})[id] = (Q.dealt?.[id] || 0) + 1; window.chance = from(hash(`${Q.seed} ${id} ${n}`)); Q.rival?.see?.(id); }
 
   /* ---- a round as text: 1.<check>.<seed>.<ms>.<name>.<questions>, five letters for each question: three for which one and how it went, two for its time in tenths of a second ---- */
   const ABC = [[65, 26], [97, 26], [48, 10], [45, 1], [95, 1]].map(([c, n]) => String.fromCharCode(...[...Array(n).keys()].map(i => c + i))).join(""), KIND = ["ok", "hint", "no", "late"], put = (v, n) => Array.from({length:n}, (_, i) => ABC[v >> 6 * (n - 1 - i) & 63]).join(""), get = s => [...s].reduce((a, c) => a * 64 + ABC.indexOf(c), 0);
@@ -30,7 +30,7 @@ window.Duel = (() => {
   let cur = null, last = null; const mine = Q => Q.log.filter(good).length, title = r => r.name || "Your rival";
 
   /* ---- during the round: who has how many right, and how far the other one is ---- */
-  const bar = Q => Q.rival ? `${Q.rival.team ? "" : '<div class="bar foe" aria-hidden="true"><i></i></div>'}<p id="foe"><span>You <b>0</b></span><span><b>0</b> ${esc(title(Q.rival))}</span></p>` : "";
+  const bar = Q => Q.rival ? `${Q.rival.team ? "" : '<div class="bar foe" aria-hidden="true"><i></i></div>'}<p id="foe"><span>You <b>0</b></span>${Q.rival.live ? '<i class="emo1"><button type="button" class="emob" data-e="open" aria-label="Emotes"></button></i>' : ""}<span><b>0</b> ${esc(title(Q.rival))}</span></p>` : "";
   function run(Q) {
     clearInterval(timer); if (!Q.rival) return; cur = Q; const r = Q.rival, n = r.keys.length, now = () => {
       const f = $e("#foe"); if (!f || Q.over) return clearInterval(timer); const t = performance.now() - Q.t0, k = r.live ? r.log.length : r.at.filter(a => a <= t).length, a = r.team ? Q.solved.size - r.got.size : mine(Q), b = r.team ? r.got.size : r.log.slice(0, k).filter(good).length;
@@ -41,16 +41,18 @@ window.Duel = (() => {
   /* ---- together: every right answer counts for both. share: at each new question, what I have solved since. got: the other one has solved this ---- */
   function share(Q) { const r = Q.rival; if (!r?.team) return; const told = Q.shared ||= new Set(), ks = [...Q.solved].filter(k => !told.has(k) && !r.got.has(k)); ks.forEach(k => told.add(k)); if (ks.length) r.solved(ks); }
   const got = k => { const Q = cur; if (!Q || Q.over || Q.solved.has(k)) return; Q.solved.add(k); Q.queue = Q.queue.filter(q => q !== k); window.Duel.kit.got(k, title(Q.rival)); };
+  const sets = () => cur ? [[...cur.solved].filter(k => !cur.missed.has(k)), [...cur.missed]] : [[], []]; // right and wrong at the first try, for who watches
   const own = Q => { if (Q.rival?.team) { Q.keys = Q.log.map(l => l[0]); return true; } return false; }; // the result is about the own part
 
   /* ---- after it ---- */
   const won = (r, right, ms) => right !== r.right ? right > r.right ? 1 : -1 : Math.abs(ms - r.ms) < 100 ? 0 : ms < r.ms ? 1 : -1;
-  function verdict(o) { // o as in Round.result
-    const r = o.Q.rival; last = o; if (!r) return ""; const half = (who, n) => `<div><small>${who}</small><b>${n}</b></div>`; if (r.team) return `<div class="versus win"><p><strong>Done together</strong><small>${r.list.length} in ${fmt(o.ms)}</small></p>${half("You", r.list.length - r.got.size)}<i>+</i>${half(esc(title(r)), r.got.size)}</div>`; if (r.live && !r.ms) return r.gone ? `<div class="versus win"><p><strong>You win</strong><small>${esc(title(r))} has left</small></p></div>` : `<div class="versus"><p><strong>${r.name ? `Waiting for ${esc(r.name)}` : "Waiting for your rival"}</strong><small>Still playing</small></p></div>`; const right = o.Q.keys.length - o.miss, w = won(r, right, o.ms), gap = Round.secs(Math.abs(o.ms - r.ms)), side = (who, n, ms, on) => `<div class="${on ? "won" : ""}"><small>${who}</small><b>${n}</b><span>${fmt(ms)}</span></div>`;
+  const verdict = o => { const s = said(o), r = o.Q.rival; return s && r.live && !r.gone ? `<div class="vbox">${s}${Live.faces()}</div>` : s; };
+  function said(o) { // o as in Round.result
+    const r = o.Q.rival; last = o; if (!r) return ""; const half = (who, n) => `<div><small>${who}</small><b>${n}</b></div>`; if (r.team) return `<div class="versus win"><p><strong>Done together</strong><small>${r.list.length} in ${fmt(o.ms)}</small></p>${half("You", r.list.length - r.got.size)}<i>+</i>${half(esc(title(r)), r.got.size)}</div>`; if (r.live && !r.ms) return r.gone ? `<div class="versus win"><p><strong>You win</strong><small>${esc(title(r))} has left</small></p></div>` : `<div class="versus"><p><strong>${r.name ? `Waiting for ${esc(r.name)}` : "Waiting for your rival"}</strong><small>Still playing</small></p><button class="btn" data-w="go">Watch</button></div>`; const right = o.Q.keys.length - o.miss, w = won(r, right, o.ms), gap = Round.secs(Math.abs(o.ms - r.ms)), side = (who, n, ms, on) => `<div class="${on ? "won" : ""}"><small>${who}</small><b>${n}</b><span>${fmt(ms)}</span></div>`;
     const why = !w ? "Same score, same time" : right !== r.right ? "More right answers" : w > 0 ? `${gap} faster` : `${gap} slower`, head = !w ? "A draw" : w > 0 ? "You win" : r.name ? `${esc(r.name)} wins` : "Your rival wins";
     return `<div class="versus ${w > 0 ? "win" : w ? "loss" : ""}"><p><strong>${head}</strong><small>${w < 0 && right !== r.right ? `${r.right - right} more right` : why}</small></p>${side("You", right, o.ms, w > 0)}<i>:</i>${side(esc(title(r)), r.right, r.ms, w < 0)}</div>`;
   }
-  const redo = () => { const e = $e("#hud .versus"); if (!e || !last) return; e.outerHTML = verdict(last); if (beat(last)) confetti(1); }; // a live duel: the other one has finished, too
+  const redo = () => { const e = $e("#hud .vbox") || $e("#hud .versus"); if (!e || !last) return; e.outerHTML = verdict(last); if (beat(last)) confetti(1); }; // a live duel: the other one has finished, too
   const beat = o => !!o.Q.rival && !o.Q.rival.team && (!o.Q.rival.live || o.Q.rival.ms > 0) && won(o.Q.rival, o.Q.keys.length - o.miss, o.ms) > 0;
   const SWORDS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.500 11.500M12 18.500l6.500-6.500M16 16l4 4M20 4L8.500 15.500M12 18.500L5.500 12M8 16l-4 4"/></svg>';
   const fits = Q => !Q.rival?.live && !["retry", "due", "short"].includes(Q.set) && Q.log.length === Q.keys.length, button = Q => fits(Q) ? `<button class="btn share" id="dare">${SWORDS}${Q.rival ? "Challenge back" : "Challenge a friend"}</button>` : ""; // what only this player has to repeat is nothing for others
@@ -79,5 +81,5 @@ window.Duel = (() => {
     e.querySelector("[data-d=no]").onclick = () => e.close(); e.querySelector("[data-d=go]").onclick = () => { e.close(); against(r); o.start(); }; e.querySelector("[data-d=go]").focus(); return true;
   }
   const against = r => { waiting = r; }; // the next round is played against this one
-  return {kit:null, share, got, own, box, tags, clean, good, from, check, redo, free, seed, take, deal, bar, run, verdict, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
+  return {kit:null, sets, won, time:fmt, share, got, own, box, tags, clean, good, from, check, redo, free, seed, take, deal, bar, run, verdict, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
 })();

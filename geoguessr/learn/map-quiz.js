@@ -641,7 +641,7 @@ function answer(k) {
     Round.note(Q, Q.id, true); Q.right++; Q.streak++; Q.solved.add(Q.id); record(Q.id, Q.hinted ? null : true, Q.row, Q.missed.has(Q.id), Q.type);
     if (opt.keep && allDone(k)) cls(k, "done"); goOn(k); if (live()) chips(); return;
   }
-  Round.note(Q, Q.id, false); Q.reveal = true; Q.told = Q.code; Q.streak = 0; Q.wrong = k; Q.missed.add(Q.id); record(Q.id, false, Q.row, false, Q.type);
+  Round.note(Q, Q.id, false); Q.rival?.see?.(Q.id, k || ""); Q.reveal = true; Q.told = Q.code; Q.streak = 0; Q.wrong = k; Q.missed.add(Q.id); record(Q.id, false, Q.row, false, Q.type);
   Q.queue.splice(Q.row ? Q.queue.length : Math.min(3, Q.queue.length), 0, Q.id); // in order: again at the end
   if (k) cls(k, "bad"); if (pick) { Q.near = null; marks(); } else cls(Q.key, "target");
   const tip = mode === 3 && tipFor(Q.key);
@@ -662,7 +662,7 @@ function finish() {
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0); if ($("#dare")) $("#dare").onclick = () => Duel.send({Q:over, ms, all:everything(over.type), title:Duel.kit.title, what:tagsOf({...over, label:name0}), link:linkTo(over), live() { setId = over.set; Live.host(); }});
   $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { src = null; pinned = e.dataset.m; show(pinned); });
   ways.wire(); $("#close").onclick = stop;
-  chips(codes); shown = null; show(null); $("#panel").scrollTop = 0; fit(); for (const k of codes) cls(k, "missed"); paint(); Round.replay(Q.log.map(l => areaOf(l[0]))); if (!miss.length && Q.set !== "retry") confetti(Q.set === "all" ? 1.5 : .85);
+  chips(codes); shown = null; show(null); $("#panel").scrollTop = 0; fit(); for (const k of codes) cls(k, "missed"); paint(); Live.watch() || Round.replay(Q.log.map(l => areaOf(l[0]))); if (!miss.length && Q.set !== "retry") confetti(Q.set === "all" ? 1.5 : .85);
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} of ${q.keys.length} right at the first try` : `perfect round, all ${q.keys.length} right`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Difficulty ${q.hard} of 10 ${HIST.meterText(q.hard)} Can you ${miss.length ? "beat it" : "do it too"}?`;
@@ -734,7 +734,10 @@ addEventListener("keydown", e => {
 });
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }
 addEventListener("resize", seat); let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : near2d ? box2d(near2d) : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
-Duel.kit = {title:HIST.nameOf(HIST.mapBy(C.id)), all:() => everything(kind()), keys:() => asked(keysFor(setId), kind()), row:() => ordered, inOrder, tags:() => tagsOf({label:setId === "all" ? kind() === "split" ? `All ${Duel.kit.keys().length} pieces` : `All ${Duel.kit.keys().length} codes` : setList().find(o => o[0] === setId)?.[1], type:kind(), row:ordered, rush:Round.rush}), link:() => linkTo({set:setId, type:kind(), row:ordered, road, rush:Round.rush, show:showOf()}), start() { begin(undefined, ordered); }, other() { picker.open(); }, got(id, who) { if (Q.id === id) { clearTimeout(wait); return ask(`<b>${areaOf(id)}</b>: ${esc(who)}`); } score(); paint(); }};
+function lookOn() { // colors of a round that is watched, see live.js
+  clearCls("wok", "wno", "wnow", "wbad", "woff"); const w = Live.seen; if (!w) return paint(); const has = s => new Set([...s].map(areaOf)), ok = has(w.ok), no = has(w.no), now = w.now && areaOf(w.now); for (const k in REG[mode]) cls(k, w.bad === k ? "wbad" : now === k ? "wnow" : no.has(k) ? "wno" : ok.has(k) ? "wok" : "woff"); paint();
+}
+Duel.kit = {seat, look:lookOn, what:areaOf, spot:k => Object.hasOwn(REG[mode], k) ? k : "", title:HIST.nameOf(HIST.mapBy(C.id)), all:() => everything(kind()), keys:() => asked(keysFor(setId), kind()), row:() => ordered, inOrder, tags:() => tagsOf({label:setId === "all" ? kind() === "split" ? `All ${Duel.kit.keys().length} pieces` : `All ${Duel.kit.keys().length} codes` : setList().find(o => o[0] === setId)?.[1], type:kind(), row:ordered, rush:Round.rush}), link:() => linkTo({set:setId, type:kind(), row:ordered, road, rush:Round.rush, show:showOf()}), start() { begin(undefined, ordered); }, other() { picker.open(); }, got(id, who) { if (Q.id === id) { clearTimeout(wait); return ask(`<b>${areaOf(id)}</b>: ${esc(who)}`); } score(); paint(); }};
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
 if (url.get("set")) fillSets(url.get("set")); if (location.hash && url.has("quiz")) ordered = url.has("order"); if (Duel.invited(Duel.kit)) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (url.has("start") || url.has("quiz") || url.has("teach") || url.has("find")) history.replaceState(null, "", location.pathname);

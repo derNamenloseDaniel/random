@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.43", at:"2026-12-26T14:46+01:00", list:[["new", "Live-Duell: Wer zuerst fertig ist, schaut dem anderen zu. Volle Duelle kann man mit dem Code anschauen"], ["new", "Live-Duell: Emotes"], ["better", "Profil: Die rote Zahl zeigt, worum es geht"]]},
     {v:"1.42", at:"2026-12-26T14:32+01:00", list:[["new", "Gemeinsam spielen: Zwei Geräte lösen ein Quiz im Team"], ["fixed", "Deutsch: Das Profil war zum Teil auf Englisch"], ["fixed", "Liste auf dem Handy: Die Auswahl der Region verdeckte die Themen"]]},
     {v:"1.41", at:"2026-12-26T14:18+01:00", list:[["new", "Live-Duell auf zwei Geräten: beide drücken Bereit, 3 Sekunden, los"]]},
     {v:"1.40", at:"2026-12-26T14:06+01:00", list:[["new", "Jemanden herausfordern: dieselben Fragen per Link, gegen deine Runde"]]},

@@ -173,7 +173,7 @@ if (C.lesson) (() => {
     ["left", "top", "width", "height"].forEach((p, n) => box.style[p] = r[n] + "px");
   }
   function open() {
-    picker.close(true); goText(); if (Q) stop(); if (guide) endGuide(); leave2d(); before = {mode, road, blind}; bitten = null; hideTip(); show(null);
+    picker.close(true); goText(); Duel.free(); if (Q) stop(); if (guide) endGuide(); leave2d(); before = {mode, road, blind}; bitten = null; hideTip(); show(null);
     lesson = {again() { if (!lesson.test) scene(); }, labels:[], on:[], near:[], towns:[], also:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, quick),
       click(k, e, p) { const t = lesson.test; if (!t) return point(free1(k, e)); // a tap highlights on phones
         const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit && (t.reveal || closer(t.key, k, e, p))) tap(t.key); else if (k && (road || !e.target.classList.contains("dim"))) tap(k); }, flip, /* on the real map nothing says where the zone ends: outside of it is a miss */

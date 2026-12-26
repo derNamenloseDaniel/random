@@ -2081,8 +2081,8 @@ This duel is over. Open a new one.
 = Dieses Duell ist vorbei. Eröffne ein neues.
 This code is not valid. A lobby is open for 30 minutes.
 = Dieser Code gilt nicht. Eine Lobby ist 30 Minuten offen.
-Two players are already in this duel.
-= In diesem Duell sind schon zwei Spieler.
+This duel is full.
+= Dieses Duell ist voll.
 Against {0}
 = Gegen {0}
 Get ready
@@ -2183,3 +2183,37 @@ German: the profile was partly in English
 = Deutsch: Das Profil war zum Teil auf Englisch
 List on phones: the choice of the region covered the topics
 = Liste auf dem Handy: Die Auswahl der Region verdeckte die Themen
+Live duel: finish first and you watch the other player. A full duel can be watched with its code
+= Live-Duell: Wer zuerst fertig ist, schaut dem anderen zu. Volle Duelle kann man mit dem Code anschauen
+Live duel: emotes
+= Live-Duell: Emotes
+Profile: the red number shows what it is about
+= Profil: Die rote Zahl zeigt, worum es geht
+Emotes
+= Emotes
+Watch
+= Zuschauen
+Player {0}
+= Spieler {0}
+Watching
+= Zuschauen
+Stop watching
+= Zuschauen beenden
+Watch
+= Zuschauen
+Leave
+= Verlassen
+Starts in {0}
+= Start in {0}
+Has left
+= Hat das Duell verlassen
+Finished in {0}
+= Fertig in {0}
+Question {0} of {1}
+= Frage {0} von {1}
+No answer
+= Keine Antwort
+Emotes
+= Emotes
+{0} watching.
+= Zuschauer: {0}.

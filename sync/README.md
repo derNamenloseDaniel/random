@@ -29,7 +29,8 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 `Match` in `worker.js` is a lobby for two players and has nothing to do with the progress. It knows which quiz is played, the names the players typed, and for each question how long it took and whether it was right. It is gone half an hour after the last start. Nothing here is encrypted, there is nothing to protect.
 
 - `POST /d` opens a lobby and gives back six digits, `GET /d/<code>?id=<player>` tells which quiz it is, `/d/<code>/ws` is the WebSocket (hibernating, so waiting costs nothing).
-- Players send `ready`, `name`, `a` (one answer), `log` (all answers, at the end or after a lost connection) and `quit`. They get `state` (everything, from their own side) or `a` (an answer of the other one).
+- Players send `ready`, `name`, `a` (one answer), `log` (all answers, at the end or after a lost connection) and `quit`. They get `state` (everything, from their own side) or `a` (an answer of the other one). Together: `team` and `got` (what is solved).
+- Who comes when both seats are taken watches (`watch: true`, up to 20). `see` (the question, what was clicked instead) is only passed on, never stored. `tell` asks a player to send everything once. `emo` is an emote, for everybody.
 - When both are ready, the store picks a seed and the start in 3.4 seconds. From the seed both pages make the same order and the same questions (`geoguessr/learn/live.js`, `duel.js`).
 
 ## Work on it

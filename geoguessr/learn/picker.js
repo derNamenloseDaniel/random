@@ -129,7 +129,7 @@ window.quizPicker = api => {
   const choice = (name, id, on, icon, t, [done, n]) => `<label title="${done} of ${n} right"><input type="radio" name="${name}" value="${esc(id)}"${on ? " checked" : ""}>${icon}<span>${esc(t)}</span>${done === n ? `<small class="full" aria-hidden="true">✓</small>` : ""}<small class="vh">, ${done} of ${n} right</small>${bar(done, n)}</label>`;
   const p = {
     on:false, keys:null, line:false, // keys: what the map shows in color, line: draw the way from one to the next
-    open() {
+    open() { Duel.free();
       if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
     },
     close(starts) { // starts: a quiz follows, the map does not have to be put back
