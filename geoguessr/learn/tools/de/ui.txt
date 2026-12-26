@@ -179,8 +179,6 @@ All {0} {1}
 = Alle {0} {1}
 {0}, {1} of 3
 = {0}, {1} von 3
-{0} of {1} learned{2}
-= {0} von {1} gelernt{2}
 20 you know least
 = Deine 20 schwächsten
 Due for review
@@ -377,10 +375,8 @@ Learned before. Refresh them before you forget.
 = Schon gelernt. Frisch sie auf, bevor du sie vergisst.
 A quick round.
 = Eine schnelle Runde.
-{0} counts as learned after 3 correct answers.{1}
-= Nach 3 richtigen Antworten gilt etwas als gelernt.{1}
-Each type of quiz has its own progress.
-= Jede Quizart hat ihren eigenen Fortschritt.
+{0} counts as learned once you got it right, in any kind of quiz.
+= Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.
 Ask with real photos{0}
 = Mit echten Fotos fragen{0}
 ({0} of {1} {2} have one)
@@ -717,8 +713,8 @@ Map of {0}'s phone code regions
 = Karte der Vorwahlgebiete: {0}
 Look up a number or city
 = Nummer oder Stadt suchen
-A code counts as learned after 3 correct answers.
-= Nach 3 richtigen Antworten gilt eine Vorwahl als gelernt.
+A code counts as learned once you got it right, in any kind of quiz.
+= Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.
 How to read a number
 = So liest du eine Nummer
 Only the phone code areas and their numbers
@@ -2823,3 +2819,9 @@ Calling codes
 = Vorwahlen
 101 endings such as .ch and 99 calling codes such as +41, one by one and mixed.
 = 101 Endungen wie .ch und 99 Ländervorwahlen wie +41, einzeln und gemischt.
+Progress counts everything you got right, in any kind of quiz and in every part.
+= Der Fortschritt zählt alles, was du richtig hattest, egal in welcher Art von Quiz und in welchem Teil.
+Five new maps: curve arrows, US license plates, phone codes of the USA and of Spain, internet endings with calling codes.
+= Fünf neue Karten: Kurvenpfeile, Kennzeichen der USA, Vorwahlen der USA und Spaniens, Internet-Endungen mit Ländervorwahlen.
+After a wrong answer you see what your pick really looks like, right beside the question.
+= Nach einer falschen Antwort siehst du direkt neben der Frage, wie deine Wahl wirklich aussieht.
