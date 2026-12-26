@@ -192,7 +192,8 @@ window.Sound = (() => {
     const left = r.rush >= 8 && r.at0 && !r.lead && !r.reveal ? r.rush - (now - r.at0) / 1000 : 1e3; return Math.max(0, Math.min(3, Math.floor(4 * Math.max(r.solved.size / n, theirs, time)) + (left < Math.max(4, r.rush * .4) ? 1 : 0)));
   }
   let done = null; const bell = r => { const v = r?.rival; if (v?.live && !v.team && v.ms && !r.over && done !== v) { done = v; play("rival"); } };
-  const auto = () => { const r = q(), c = document.body.classList; step = heat(r); bell(r); setMood(c.contains("watching") ? "duel" : r && !r.over ? r.rival ? "duel" : r.rush ? "rush" : "quiz" : c.contains("teach") ? "learn" : !window.begin || $("#hud:not([hidden]) .rsum") || $("#duel") ? "" : "explore"); place(); }; // no music on the start page, at a result and in the lobby
+  let stay = ""; // the start page has no music of its own. What was playing when it opened goes on, it never begins there
+  const auto = () => { const r = q(), c = document.body.classList; step = heat(r); bell(r); setMood(c.contains("watching") ? "duel" : r && !r.over ? r.rival ? "duel" : r.rush ? "rush" : "quiz" : c.contains("teach") ? "learn" : $("#hud:not([hidden]) .rsum") || $("#duel") ? "" : window.begin ? "explore" : stay); place(); }; // no music at a result and in the lobby
   const right = n => play(n === 3 || n === 5 || n >= 10 && n % 10 === 0 ? "combo" : "right", {n});
   const verdict = () => { const v = $("#hud .versus"); return !v || v.querySelector("[data-w=go]") || v.parentNode.querySelector("[data-w=go]") ? "" : v.classList.contains("win") ? "won" : v.classList.contains("loss") ? "lost" : "end"; }; // of a duel. "": none, or the other one still plays
   const extra = at => { if ($(".mark-new")) play("milestone", {in:at}); else if ($("#hud .gain,#lend .gain")) play("points", {in:at}); };
@@ -225,7 +226,7 @@ window.Sound = (() => {
     new MutationObserver(auto).observe(document.body, {attributes:true, attributeFilter:["class"]});
     if (teach) new MutationObserver(() => { place(); const s = teach.querySelector("#tt"), n = teach.querySelector(".tmsg .no"); if (n && n !== no) play("wrong"); no = n; if (s && s !== slide && !test() && !$("#lend")) play("page"); if (s) slide = s; }).observe(teach, kids);
   }
-  function start() { rounds(); watch(); paint(); auto(); if (ROOM) level(); /* also when the mood is the one of the start: silence */ }
+  function start() { if (ROOM && !window.begin) { const n = ROOM.now(); if (n.music && !n.trial && !S.mute && S[n.mood]) stay = n.mood; } rounds(); watch(); paint(); auto(); if (ROOM) level(); /* also when the mood is the one of the start: silence */ }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   const loaded = () => setTimeout(corner); if (document.readyState === "complete") loaded(); else addEventListener("load", loaded); // after the version icon
 

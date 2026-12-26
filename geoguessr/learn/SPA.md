@@ -17,14 +17,19 @@ Every map stays a real file with its own address and preview. Only a click insid
 4. When the new page is built it is shown, the old one is removed, and the shell sets address, title, icon and language. From the first page only the machine of the sound is left.
 5. Back and forward open the address of that entry the same way, and the start page gets its scroll position back.
 
-Sound: `Sound` of a framed page has the same functions and hands them on. What it wants to hear is told when it is ready. Same mood, same song: nothing happens to the music. Else it crossfades.
+Sound: `Sound` of a framed page has the same functions and hands them on. What it wants to hear is told when it is ready. Same mood, same song: nothing happens to the music. Else it crossfades. The start page has no song of its own: what is playing goes on there, but nothing begins.
 
 ## When it is an ordinary page load
-- a page without `spa.js` (legal pages, `move.html`, `vietnam-provinces.html`, see `ALONE`)
+- a page without `spa.js` (legal pages, `move.html`, `vietnam-provinces.html`) and pages that only lead on (`go/`), see `ALONE`
+- an address that hands something over: `#p=`, `#join=`, `#key=`, `#friend=`, `#duel=`, see `HAND`. So joining a duel by link or invitation interrupts the sound
+- the old address after the move: its small pages say no hello, and `tools/move/leave.js` does nothing in the frame. The whole page then hands the progress over
 - no hello: not found, no network
 - another version than the shell (`LEARN_VERSION`), so shell and page always belong together
 - `file://`, a page inside somebody else's frame, a first page without `Sound` (patch notes)
 - a browser without the Navigation API (before Chrome 102, Safari 26.2, Firefox 147): links work as above, only scripts that go to another page load it the ordinary way
+
+## Switching it off
+Set `FRAME = false` in `learn/spa.js`, run `bash tools/release/build.sh` (it gives the file a new `?v=`) and publish as usual. Every page then loads the ordinary way, as before. Nothing else has to change, and tabs that are still open with the old file go over with their next page.
 
 ## Duel and friends
 Their connections stay **in the page**. They already come back by themselves, and their state is woven into the page in hundreds of places. Moving them would be a risk with nothing to hear for it.

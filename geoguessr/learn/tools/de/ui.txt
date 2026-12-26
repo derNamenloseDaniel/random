@@ -2198,7 +2198,7 @@ Player {0}
 Watching
 = Zuschauen
 Stop watching
-= Zuschauen beenden
+= Beenden
 Watch
 = Zuschauen
 Leave

@@ -5,8 +5,9 @@
    Whatever goes wrong here ends in an ordinary page load. Off with file://, in a frame of somebody else and in a browser that is driven by a test, unless window.LEARN_SPA is true */
 "use strict";
 window.SPA = (() => {
+  const FRAME = true; // the switch: false = every page loads the ordinary way, everywhere. How: SPA.md, "Switching it off"
   const own = {setTimeout, setInterval, clearInterval, requestAnimationFrame, fetch, addEventListener}, off = {host:null, own}; for (const k in own) own[k] = own[k].bind(window);
-  if (!/^https?:$/.test(location.protocol) || !(window.LEARN_SPA ?? !navigator.webdriver) || !window.AbortSignal || !("reason" in AbortSignal.prototype)) return off; /* before Safari 15.4 a listener cannot be stopped */
+  if (!FRAME || !/^https?:$/.test(location.protocol) || !(window.LEARN_SPA ?? !navigator.webdriver) || !window.AbortSignal || !("reason" in AbortSignal.prototype)) return off; /* before Safari 15.4 a listener cannot be stopped */
   let host = null; if (window.parent !== window) { try { host = parent.SPA?.hello?.(window) ? parent : null; } catch {} if (!host) return off; }
 
   /* ================ this page can be stopped as if it had been left: no timer, listener, observer, answer from the network or socket of it goes on ================ */
@@ -21,8 +22,9 @@ window.SPA = (() => {
 
   /* ================ where a click or a script wants to go ================ */
   const history = window.history, write = history.replaceState.bind(history), push = history.pushState.bind(history), BASE = new URL(document.currentScript.src).pathname.replace(/(\/\w\w)?\/learn\/[^/]*$/, "/"), bare = u => u.origin + u.pathname + u.search;
-  const ALONE = /\/(index|moved?|imprint|privacy|sources|vietnam-provinces)\.html$/; // pages without this script. move.html hands over the progress, it must not even begin in a frame
-  const inside = u => !ALONE.test(u.pathname) && u.origin === location.origin && u.pathname.startsWith(BASE) && /\.html$/.test(u.pathname) && !u.pathname.startsWith(BASE + "learn/"), here = () => new URL(location.href), jump = u => u.hash && bare(u) === bare(here());
+  const ALONE = /\/(index|moved?|imprint|privacy|sources|vietnam-provinces)\.html$|\/go\/[^/]*$/; // pages without this script. move.html hands over the progress and go/ leads on, they must not even begin in a frame
+  const HAND = /^#(p|join|key|friend|duel)=/; // something is handed over in the address: always a whole page
+  const inside = u => !ALONE.test(u.pathname) && !HAND.test(u.hash) && u.origin === location.origin && u.pathname.startsWith(BASE) && /\.html$/.test(u.pathname) && !u.pathname.startsWith(BASE + "learn/"), here = () => new URL(location.href), jump = u => u.hash && bare(u) === bare(here());
   const shell = () => host ? host.SPA : api; let leaving = false; // leaving: the browser does it now
   own.addEventListener("click", e => { // last of all, the page may have done something else with this click
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; const a = e.target.closest?.("a[href]"), t = a?.getAttribute("target"); if (!a || t && t !== "_self" || a.hasAttribute("download")) return;
@@ -66,7 +68,7 @@ window.SPA = (() => {
     shows:w => shown.win === w,
     /* true: it is taken care of */
     go(url, how, w) {
-      const u = new URL(url), n = {url, how}; if (w !== shown.win) return true; if (!window.Sound && !shown.frame) return false; if (!inside(u)) { if (!shown.frame) return false; leave(n); return true; }
+      const u = new URL(url), n = {url, how}; if (w !== shown.win || leaving && how === "replace") return true; /* a reload right after the address: the whole page is on its way */ if (!window.Sound && !shown.frame) return false; if (!inside(u)) { if (!shown.frame) return false; leave(n); return true; }
       if (shown.frame && how === "push" && u.hash && bare(u) === bare(new URL(w.location.href))) { at = {k:at.k, i:at.i + 1}; push({spa:at}, "", url); w.location.replace(url); return true; } // to a place on the same page
       open(u.href, how); return true;
     },
@@ -89,7 +91,7 @@ window.SPA = (() => {
   };
   own.addEventListener("popstate", () => { // back and forward
     if (undo) { undo = false; return; } const s = entry(); if (!s) { at = {k:at.k, i:at.i + 1}; return mark(); } /* the browser went to a place on the first page */
-    if (s.k !== at.k || shown.over) return open(location.href, "pop", s); at = s; forget(); if (shown.frame && shown.win.location.hash !== location.hash) shown.win.location.replace(location.href);
+    if ((s.k !== at.k || shown.over) && !inside(here())) return leave({url:location.href, how:"pop", to:s}); if (s.k !== at.k || shown.over) return open(location.href, "pop", s); at = s; forget(); if (shown.frame && shown.win.location.hash !== location.hash) shown.win.location.replace(location.href);
   });
   own.addEventListener("pageshow", e => { if (!e.persisted) return; leaving = false; if (shown.over) location.reload(); }); // back from another site, and the browser has kept everything
   own.addEventListener("focus", () => { if (shown.frame) shown.win.focus(); }); own.addEventListener("pagehide", () => { if (shown.frame && !shown.over) keep(); });

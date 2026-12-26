@@ -23,7 +23,7 @@ No audio of the game was heard or analyzed: the game's site, its changelog and t
 
 ## Rules
 
-1. **Music only where something is played or learned:** quiz, time rush, duel, lesson. Silent on the start page, in the profile, in the lobby and at the result, so that the sound of the result stands alone. Looking around on a map can have music, but only if somebody chooses it.
+1. **Music only where something is played or learned:** quiz, time rush, duel, lesson. Nothing begins on the start page, music that is already playing goes on there. Silent in the profile, in the lobby and at the result, so that the sound of the result stands alone. Looking around on a map can have music, but only if somebody chooses it.
 2. **Quiz, time rush and duel climb** with the round, always at the start of a bar: another version of the same piece, fuller, only a little louder (1 to 3 dB).
 3. **Lessons are calm:** one piece that does not climb.
 4. **Loops of whole bars**, without a seam, 14 to 60 s.
