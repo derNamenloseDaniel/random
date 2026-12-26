@@ -98,9 +98,9 @@ Leave the new site online when you go back, so that its progress can still be sa
 
 - **All:** build German after the merge. This branch has none in it, so its `data` suite stays red until then.
 - **feat/friends:** `learn/friends.js` has the old address in it: use `SITE.at`, as in `duel.js`. The suite `moving` fails until then. In `duel.js` take their line, with `SITE.at`. The keys `learn.friends` and `learn.card` count as private: check in `sync.js`, `settings()`, that they are part of the progress or left out on purpose. Add to `privacy.html`:
-  > **Friends.** If you add friends, the server keeps who your friends are and a card they can see: name, picture, points, stars and the countries you have learned. This is not encrypted.
+  > **Friends.** Only if you add friends or open a friend link, the server keeps your name, picture, points, stars, finished quizzes, best rounds, the countries you have learned, who your friends are, whom you have blocked, and challenges and invitations until they are answered. While a page is open, your friends see where on this site you are. This part is not encrypted. The server shows it to your friends only. Whoever you ask sees your name and picture.
 
-  Compare it with what the branch really stores, and add how long.
+  This is what `sync/README.md` of that branch says today. Compare it once more at the merge, add how long it is kept, and change "It keeps no name with it" at the user number and "a hash of your IP address" at the wrong codes (wrong friend links and numbers count, too).
 - **feat/link-previews:** `previews.js` and `history.js` have the address in them: use `require("./site.js").at` and `SITE.at`. Keep only one place that adds `de/` for German: their `address()`, or `HOME` in `tools/de/code.js`. With both, German links get `de/de/`.
 - **feat/redesign:** `learn/legal.css` belongs to this branch and is small. The class `own` in the footer is only styled inside `.foot`, the world map uses the same word.
 - **New photos or sources:** `node geoguessr/learn/tools/sources.js` (part of `build.sh`). `sources.js check` lists pictures without an author.
