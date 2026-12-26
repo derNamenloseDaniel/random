@@ -1,6 +1,6 @@
 # Moving to learnablemaps.com
 
-Nothing of this is switched on. Everything here is prepared and tested with two sites on one computer (`tests/moving_test.js`).
+The new site runs beside the old one. At the old address nothing is switched on. Everything here is tested with two sites on one computer (`tests/moving_test.js`).
 
 ## The biggest danger
 
@@ -22,8 +22,9 @@ GitHub then redirects before our page can run. Nobody reaches their old progress
 - **One address:** `window.SITE` at the end of `geoguessr/learn/lang.js`. `at` is where the site is now, `old` and `next` never change. Tools and tests read it with `learn/tools/site.js`. `node geoguessr/learn/tools/site.js check` lists files that have the old address written into them.
 - **Old address, after the move:** `tools/move/old-site.js` makes one small page per old page. It hands the progress over in the `#` part of the address and leads to the same page at the new address, with its `?` and `#`. Nothing is deleted there. `moved.html` offers "Transfer again".
 - **New address:** `move.html` takes it over. It accepts only the old address as sender. When the browser names no sender, it asks the player. The better value counts, so a second transfer changes nothing.
-- **Connected devices:** the old page syncs first, then hands over only the key.
+- **Connected devices:** the old page syncs first, then hands over only the key. This can happen as often as you like, also while both sites are in use.
 - **More than 30,000 characters:** a button opens a window, and the progress goes from window to window.
+- **Only the hand-over page:** `old-site.js <folder> --page` makes just `moved.html`, for the time when both sites are online, and for later.
 - **What gets published:** `tools/move/new-site.js` copies `geoguessr/`, adds `canonical`, `sitemap.xml` and `robots.txt`, and fills in the imprint.
 
 ## Decisions
@@ -32,6 +33,7 @@ Passed on by the orchestrating session on December 26, 2026:
 - **Imprint:** own name with the address of an imprint service. The values are entered as secrets at the move, never in the repository.
 - **Imprint and privacy** are linked only at the new address, so only with the move.
 - **Notice** at the old address: shortly before, without a date.
+- **Both sites run at the same time** first. The forwarding at the old address is temporary, the owner switches it off later.
 - **New repository:** `learnable-maps`.
 - **Learnable Meta** is not asked about the name. The line in the footer stays: both are separate projects.
 - **Discord:** https://discord.gg/FCsgAk5pZg, in the footer of the new address and in the privacy page.
@@ -81,22 +83,20 @@ What stays uncertain:
 
 ## The order
 
-### 1. Before
-1. **Owner:** give the OK for the move. Read imprint and privacy once (see "The privacy page").
-2. Merge all branches, `bash tools/release/build.sh`, release as always. The version from then on is the one that moves.
-3. **Owner:** verify the domain for the account: GitHub, your picture, Settings, Pages, Add a domain. It asks for a TXT entry, to be made at Cloudflare (DNS, Records). This moves nothing. It stops others from using the domain at GitHub.
-4. Shortly before: in the old repository set `notice:true` in `learn/lang.js` and release. The notice shows on the start page until it is closed.
+The new site comes first and runs beside the old one. Nobody is sent anywhere until the hand-over has been tested there with real browsers.
 
-### 2. The new repository
-1. **Owner:** create a new public, empty repository `learnable-maps`. Push `main` of the old one into it. The folders stay as they are.
+### 1. The new site goes online
+Done by the orchestrating session on December 26, 2026, for the most part. Check what is missing:
+1. New public repository `learnable-maps` with `main` of the old one. The folders stay as they are.
 2. In the **new** repository only, in one commit:
    - `geoguessr/learn/lang.js`: `at:"https://learnablemaps.com/"` and `notice:false`
    - `tools/move/publish-new.yml` replaces `.github/workflows/pages.yml`
    - `node geoguessr/learn/tools/previews.js`: the address is in every page. No picture is made again
    - `bash tools/release/build.sh`
-3. **Orchestrating session or owner:** Settings, Secrets and variables, Actions: `OWNER_NAME`, `OWNER_STREET`, `OWNER_CITY`, `OWNER_EMAIL`. Without them nothing gets published. They are in no commit, but on the page everybody can read them.
-4. **Owner:** in the **new** repository: Settings, Pages, Source "GitHub Actions", Custom domain `learnablemaps.com`. Look twice at the name of the repository.
-5. **Owner:** at Cloudflare, `learnablemaps.com`, DNS, Records. Every entry with **"DNS only"** (gray cloud), never "Proxied" (orange). Delete other A, AAAA or CNAME entries for `@` and `www`:
+3. Settings, Secrets and variables, Actions: `OWNER_NAME`, `OWNER_STREET`, `OWNER_CITY`, `OWNER_EMAIL`. Without them nothing gets published. They are in no commit, but on the page everybody can read them.
+4. **Owner:** verify the domain for the account: GitHub, your picture, Settings, Pages, Add a domain. It asks for a TXT entry, to be made at Cloudflare (DNS, Records). It stops others from using the domain at GitHub.
+5. **Owner:** in the **new** repository: Settings, Pages, Source "GitHub Actions", Custom domain `learnablemaps.com`. Look twice at the name of the repository.
+6. **Owner:** at Cloudflare, `learnablemaps.com`, DNS, Records. Every entry with **"DNS only"** (gray cloud), never "Proxied" (orange). Delete other A, AAAA or CNAME entries for `@` and `www`:
 
    | Name | Type | Value |
    |---|---|---|
@@ -107,34 +107,59 @@ What stays uncertain:
    Compare them with the GitHub docs ("Managing a custom domain") on that day. No wildcard entry.
 
    With "Proxied", GitHub sees the addresses of Cloudflare instead of its own and may give no certificate. Leave it at "DNS only" afterwards, too: GitHub renews the certificate every few months, and the privacy page names only GitHub for the pages.
-6. Wait for the certificate (minutes to a day). **Owner:** tick "Enforce HTTPS".
-7. Run the workflow "Publish pages", then "Tests" with `live`.
-8. Look at it: start page, one quiz, German, imprint with the right name, `sitemap.xml`, `move.html`.
+7. Wait for the certificate (minutes to a day). **Owner:** tick "Enforce HTTPS".
+8. Run "Publish pages", then "Tests" with `live`. Look at it: start page, one quiz, German, imprint with the right name, `sitemap.xml`, `move.html`.
 
-Until step 3 is done, tell nobody the new address: "Get my progress from the old address" needs the new pages of the old one.
+### 2. Both sites at the same time
+1. **At once:** in the old repository `tools/move/publish-parallel.yml` replaces `.github/workflows/pages.yml`. The old site stays as it is and gets one more page, `moved.html`. **Without it, "Get my progress from the old address" on the new site leads to an error page.**
+2. **Owner: test the hand-over with real browsers.** Play a little at the old address, then at the new one: profile, "Get my progress from the old address". Best with an iPhone (Safari, and a site saved on the Home Screen), Android and a computer.
+   - progress, user number, name, friends, language and view are there
+   - with two connected devices: the list shows each once, today's number is right
+   - play on at the old address and fetch it again: nothing is lost, nothing counts twice
+3. Every release goes to both repositories. In the new one keep its `at` and its workflow.
 
-### 3. The switch
+Good to know while both are online:
+- Each address has its own progress. Only connected devices stay the same on both by themselves.
+- Not connected and played at both addresses on the same day: the larger number of answers counts for that day, not the sum. Levels and best times are not affected.
+
+### 3. The notice
+1. **Owner:** give the OK for the switch. Read imprint and privacy once (see "The privacy page").
+2. In the old repository set `notice:true` in `learn/lang.js` and release. The notice names no date and shows on the start page until it is closed.
+
+### 4. The switch
 1. Old repository: `tools/move/publish-old.yml` replaces `.github/workflows/pages.yml`. **Change nothing else there**, `at` stays the old address. The workflow stops if the new address does not answer.
 2. At once, with a browser that has progress at the old address, open:
-   - the old start page: progress, user number, language and view are there
-   - an old link with `?` and `#` (a duel, an invitation, a rescue link)
+   - the old start page: everything comes along
+   - an old link with `?` and `#` (a duel, an invitation, a rescue link), a view (`world-side-europe.html`) and an old shared link (`go/`)
    - a German page, and an address that does not exist
    - the old start page again: it goes straight on
-   - with two connected devices: the list shows both once, today's number is right
-3. **iPhone with Safari, and a site saved on its Home Screen.** Both are not tested yet, do this first.
-4. Google Search Console: add the new domain, hand in `sitemap.xml`. Both addresses in it, then "Change of address" if it is offered.
-5. Discord, profiles, posts: change the links.
+3. Google Search Console: add the new domain, hand in `sitemap.xml`. Both addresses in it, then "Change of address" if it is offered.
+4. Discord, profiles, posts: change the links.
+5. From now on all work goes on in the new repository only. `sync/` is deployed from there, name and address of the worker stay.
 
-### 4. After
-- All work goes on in the new repository only. `sync/` is deployed from there, name and address of the worker stay.
-- The old repository stays public and unchanged, for good.
+### 5. Later: the forwarding is switched off
+The forwarding is temporary, the owner decides when it ends. It costs nothing and needs no care, so the recommendation is a year or longer. There are two ways:
+
+| | Only the hand-over page stays | Everything off |
+|---|---|---|
+| How | Old repository: `tools/move/publish-page.yml` replaces `.github/workflows/pages.yml` | Switch GitHub Pages off in the old repository, or delete it |
+| Old links, bookmarks, sites on a Home Screen, search results | lead to an error page of GitHub | the same |
+| Links and invitations shared before the switch, with their previews | broken | the same |
+| Progress of players who have not come by since the switch | can still be fetched: new site, profile, "Get my progress from the old address" | **out of reach**, with user number and friends. The button leads to an error page |
+| Connected devices, rescue links | work, they are in the store | work, if another device or the rescue link is there |
+
+**Recommendation:** only the hand-over page, not everything off. Before "everything off", take the button out of `learn/connect.js` in the new repository.
+
+Everything off can be taken back as long as the repository is there: the progress stays in the browsers, and is in reach again when a page answers at the old address. But browsers clean up, too: Safari deletes the data of a site after 7 days of use without a visit to it.
+
+"The biggest danger" above counts as long as the forwarding or the hand-over page is wanted.
 
 ## Going back
 
 | When | What to do | What is lost |
 |---|---|---|
-| Before the switch | Nothing. Remove the custom domain from the new repository if you like | Nothing |
-| After the switch | Old repository: put the old `pages.yml` back and push. A few minutes later the old site is there as before | What was played at the new address since then stays there. Connected devices have it at both addresses |
+| Both sites online | Nothing. Remove the custom domain from the new repository if you like | What was played only at the new address |
+| After the switch | Old repository: put `publish-parallel.yml` in the place of `pages.yml` again and push. A few minutes later the old site is there as before | What was played at the new address since then stays there. Connected devices have it at both addresses |
 
 Leave the new site online when you go back, so that its progress can still be saved: profile, "In case the browser data gets deleted", save as file, then open the file at the old address.
 
@@ -148,11 +173,12 @@ Leave the new site online when you go back, so that its progress can still be sa
 | A live duel is running at the switch | It goes on until a page is loaded. Room and chat belong to the tab at the old address, they do not come along | Open a new duel |
 | No connection during the move of connected devices | A copy goes over, the devices follow later | Nothing |
 | Safari deletes data of sites that were not visited for 7 days | That progress was gone before the move | Nothing. Connected devices or a rescue link help |
+| "Get my progress from the old address" leads to an error page | `moved.html` is not at the old address | Old repository: `publish-parallel.yml`, see 2.1 |
 | A player finds an empty new site | They came directly, not over the old address | Profile, "Get my progress from the old address" |
 
 ## For the merge
 
-`main` with version 1.65 is merged into this branch.
+`main` with version 1.67 is merged into this branch.
 - **Build German after the merge.** This branch has only the German files of `main` in it, so its `data` suite stays red until then (only lines with `de:`).
 - **Friends and special titles** come along as the browser knew them last, the start page then asks the server. Friend links (`#friend=`) arrive like every link.
 - **Views** (`world-side-europe.html`, `data-view`) and old shared links (`go/`) stay out of the sitemap, their `canonical` is the page in `data-page`. The old site has a page for each of them.
