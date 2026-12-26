@@ -1,7 +1,7 @@
 // Nothing covers anything: buttons can be hit, texts can be read, floating parts keep apart, areas for a tap are large enough. Rules: "Layout" in geoguessr/learn/QUIZ.md
 // node overlap_test.js <puppeteer> <base url> <outdir> <part>[,part] [WxH,WxH] [en,de] [state,state]     parts: see PARTS. "proof": overlaps made on purpose have to be found
 const [, , lib, base, out, parts = "proof", sizes = "", langs = "", states = ""] = process.argv, pp = require(lib), path = require("path"), z = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
-const PHONES = ["320x568", "360x640", "390x844", "430x932"], ALL = [...PHONES, "568x320", "844x390", "768x1024", "1440x900"], FEW = ["320x568", "390x844", "844x390"];
+const PHONES = ["320x568", "360x640", "390x844", "430x932"], ALL = [...PHONES, "568x320", "844x390", "768x1024", "900x700", "1440x900"], FEW = ["320x568", "390x844", "844x390", "900x700"];
 
 /* what may lie on something else, each with the reason. Everything new belongs into the free places instead */
 const MAY = [
@@ -9,6 +9,7 @@ const MAY = [
   ["#alabels button", "#acard", "the maps of a country open like a menu over its neighbors, a click beside it closes it"],
   ["#lang", "#ver", "the owner wants the patch notes in the corner of the page: a quarter circle, its round side stays off the flag"],
   [".lang", "#ver", "the same"],
+  ["#bubble", "#zoom", "a hint for the mouse goes away with it"],
   [".cpop", "*", "new badges are shown for a moment after a round, above the way back to the lobby"],
   [".emofly", "*", "an emote flies over everything for two seconds, a click goes through it"],
   ["#unfold", "#lens", "the enlarged area is asked for by pointing, the tab is still there afterwards"],
@@ -16,6 +17,7 @@ const MAY = [
 const DECO = ".tag,#ver"; // the badge on the corner of a picture in the profile. It has a text of its own to point at, the rest of the picture is the link. And the corner with the patch notes, see above
 /* smaller than 44 px (40 between lines of text) on purpose */
 const SMALL = [
+  ["#alabels button", "the name of a country on the world map: the country itself does the same"],
   ["#ver", "a quarter circle in the corner of the page, so that the flag keeps its place"],
   [".codes button, #chips button, .c4 [data-ref], .wn", "lists with up to 100 numbers: larger ones would not fit on the screen"],
   [".card h3 a", "the picture beside the name and the button below it open the same page"],
@@ -42,7 +44,7 @@ function audit(o) {
   /* 2. every button, link and field can be hit in its middle and near its corners */
   const ctl = all("a[href],button,select,summary,textarea,[role=button],input").map(e => e.tagName === "INPUT" && (/radio|checkbox/.test(e.type)) ? e.closest("label") || e : e).filter((e, i, l) => l.indexOf(e) === i && !e.disabled && !e.closest("svg") && vis(e) && e.getBoundingClientRect().width > 1);
   const probe = (e, map) => { const r = [...e.getClientRects()].sort((a, b) => b.width * b.height - a.width * a.height)[0]; if (!r) return map ? new Map() : ["no place"]; const round = parseFloat(getComputedStyle(e).borderRadius) >= 45, dx = round ? r.width * .25 : Math.min(r.width * .25, 14), dy = round ? r.height * .25 : Math.min(r.height * .25, 10), hit = [];
-    for (const [i, [x, y]] of [[r.left + r.width / 2, r.top + r.height / 2], [r.left + dx, r.top + dy], [r.right - dx, r.top + dy], [r.left + dx, r.bottom - dy], [r.right - dx, r.bottom - dy]].entries()) { const t = at(x, y); if (!holds(e, t)) hit.push([i, t ? name(t) : "the edge of the screen"]); } return map ? new Map(hit) : hit; };
+    for (const [i, [x, y]] of [...[[r.left + r.width / 2, r.top + r.height / 2], [r.left + dx, r.top + dy], [r.right - dx, r.top + dy], [r.left + dx, r.bottom - dy], [r.right - dx, r.bottom - dy]].entries()].filter(([i]) => i === 0 || i === 2 || !e.matches("#ver")) /* a quarter circle has only these */) { const t = at(x, y); if (!holds(e, t)) hit.push([i, t ? name(t) : "the edge of the screen"]); } return map ? new Map(hit) : hit; };
   const inside = e => { const r = e.getBoundingClientRect(); let t = 24, b = H - 24; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(p).overflowY)) { const q = p.getBoundingClientRect(); t = Math.max(t, q.top); b = Math.min(b, q.bottom); } return r.top > t && r.bottom < b && r.left > -1 && r.right < W + 1; };
   const reach = (e, r, ok, at = [.5, .8, .25]) => { for (const v of at) { scrollBy(0, r().top - H * v); if (ok()) return true; } return false; }; // parts of something high: scrolled so that this part is in view
   for (const e of ctl) { const h = probe(e); if (h.length) { const left = new Set([0, 1, 2, 3, 4]); let why = []; for (const block of ["center", "start", "end", 0, 1]) { if (typeof block === "string") e.scrollIntoView({block, inline:"center"}); else reach(e, () => ({top:e.getBoundingClientRect()[block ? "top" : "bottom"]}), () => false, block ? [.7, .3] : [.7]); const miss = probe(e, true); for (const i of [...left]) if (!miss.has(i)) left.delete(i); if (!left.size) break; why = [...miss.values()]; } // each part has to be free in one place of the page at least
@@ -82,8 +84,8 @@ function audit(o) {
   const map = document.querySelector("#map"); if (map && !dialogs.length && vis(map) && !document.body.classList.contains("picking")) {
     const m = map.getBoundingClientRect(), pt = ([x, y]) => [x * V.s + V.x + m.left, y * V.s + V.y + m.top], spots = typeof REG !== "undefined" ? Object.entries(REG[mode]).map(([k, v]) => [k, v.l.map(pt)]) : typeof roads !== "undefined" && roads ? [] : KS.filter(k => I[k].l?.length).map(k => [k, I[k].l.map(pt)]);
     const lid = s => [...document.querySelectorAll(s)].filter(vis).map(e => [e, e.getBoundingClientRect()]), on = ([x, y], r) => x > r.left && x < r.right && y > r.top && y < r.bottom, whole = !document.body.classList.contains("teach") && (typeof settled === "undefined" || settled) && (typeof Q === "undefined" || !Q || !live() || Q.type === "find");
-    if (whole) { const n = spots.filter(([, l]) => { const first = l[0]; return on(first, m) && lid("#zoom button,#vMap,#ver,#tip").some(([, r]) => on(first, r)); }); if (n.length) say("under", `on the map below a button: ${n.map(q => q[0]).slice(0, 6).join(", ")}`); }
-    if (typeof Q !== "undefined" && Q && live()) { const ks = Array.isArray(Q.right) ? Q.right : [Q.key]; for (const [k, l] of spots) if (ks.includes(k)) for (const [e, r] of lid("#zoom button,#vMap,#ver,#tip,#lens,#dpill")) if (on(l[0], r)) say("asked", `the area that is asked for (${k}) lies below ${name(e)}`); const h = Math.min(m.bottom, H) - Math.max(m.top, 0); if (o.bars && h < H * .35) say("map", `only ${Math.round(h)} px of the map are in view while a question is asked`); }
+    if (whole) { const n = spots.filter(([, l]) => { const first = l[0]; return on(first, m) && lid("#zoom>button,#snd>button,#vMap,#ver,#tip").some(([, r]) => on(first, r)); }); if (n.length) say("under", `on the map below a button: ${n.map(q => q[0]).slice(0, 6).join(", ")}`); }
+    if (typeof Q !== "undefined" && Q && live()) { const ks = Array.isArray(Q.right) ? Q.right : [Q.key]; for (const [k, l] of spots) if (ks.includes(k)) for (const [e, r] of lid("#zoom>button,#snd>button,#vMap,#ver,#tip,#lens,#dpill")) if (on(l[0], r)) say("asked", `the area that is asked for (${k}) lies below ${name(e)}`); const h = Math.min(m.bottom, H) - Math.max(m.top, 0); if (o.bars && h < H * .35) say("map", `only ${Math.round(h)} px of the map are in view while a question is asked`); }
   }
   st.remove(); for (const e of lifted) e.style.pointerEvents = ""; for (const e of asleep) { e.inert = true; delete e.dataset.asleep; } back(); return [...bad.values()];
 }
@@ -110,12 +112,13 @@ const LOOK = [["start"], ["lesson", tap("#learn"), {scope:"#teach"}], ["lesson2"
 
 const INTRO = [["intro", js(() => { picker.close(true); document.querySelector("#learn")?.click(); }), {scope:"#teach"}], ["intro-wide", js(() => { const b = document.querySelector("#teach .tbody"); if (b && b.scrollWidth > b.clientWidth + 1) throw Error(`the introduction is ${b.scrollWidth - b.clientWidth} px too wide`); }), {scope:"#teach"}], ["intro2", js(() => document.querySelector("#tn")?.click()), {scope:"#teach,#stage"}]];
 const PARTS = {
+  sound:[["states-germany", [["sound", async p => { p.touch ? await p.tap("#snd>button") : await p.hover("#snd>button"); await z(600); }, {scope:".sndcard"}]], ALL]],
   area:[["states-germany", [...QUIZ, ...type(0, "name"), ...LESSON], ALL]], codes:[["phone-codes-germany", [...QUIZ, ...LESSON], ALL]], brazil:[["phone-codes-brazil", [...QUIZ, ...type(0, "high")], FEW]],
   argentina:[["phone-codes-argentina", [...AR, ...LESSON], ALL]], vietnam:[["phone-codes-vietnam", [...AR, ...LESSON], FEW]], japan:[["prefectures-japan", [...QUIZ, ...LESSON], ALL]],
   roads:[["highways-usa", QUIZ, FEW], ["road-letters-spain", QUIZ, FEW]], signs:[["highway-signs-usa", [...QUIZ, ...LESSON], FEW], ["clues-india", QUIZ, FEW]],
   world:[["world", [...QUIZ, ...type(0, "flag"), ...type(0, "shape")], ALL], ["writing-world", [...QUIZ, ...LESSON], FEW]], photos:[["cities-world", [...QUIZ, ...LESSON], [...FEW, "568x320"]], ["departments-france", [...QUIZ, ...LESSON], FEW], ["pairs-world", [...QUIZ, ...LESSON], FEW], ["bollards-world", [...QUIZ, ...LESSON], FEW], ["road-lines-world", [...PICK, ["ask", js(() => { picker.close(true); begin(); })]], FEW]],
   overview:[["overview", OVER, ALL], ["patch-notes", START, FEW]], viewer:[["poles-world", LOOK, ALL]],
-  every:require("fs").readdirSync(path.join(__dirname, "../geoguessr")).filter(f => /^learnable-/.test(f) && !/overview/.test(f)).map(f => [f.slice(10, -5), [...START, ...PICK, ...INTRO], ["320x568"]]),
+  every:require("fs").readdirSync(path.join(__dirname, "../geoguessr")).filter(f => /^learnable-/.test(f) && !/overview/.test(f)).map(f => [f.slice(10, -5), [...START, ...PICK, ...INTRO], ["320x568", "900x700"]]),
 };
 /* two with long names in a lobby, both on the size that is tested, a third one watches */
 async function duel(page, check, quiet, n, size, lang) {
