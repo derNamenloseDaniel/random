@@ -17,8 +17,11 @@
   const time = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
 
   /* r: {store, mode, set, type, row, road, label, n, missed, ms, med: median ms per question, rate: 1 to 5, see round.js}. "due" and "short" ask something else each time, they are only kept in the list of rounds. Gives back {say, kept, gain: points} */
+  /* ---- the points of this week, for the ranking among friends: {week: points}. Weeks begin on Monday and are counted from 1970 ---- */
+  const weekOf = (t = Date.now()) => Math.floor((dayOf(t) + 3) / 7), week = () => load("learn.week", {})[weekOf()] || 0; let last = null;
+  function earn(n) { if (n > 0) { const w = load("learn.week", {}), now = weekOf(); w[now] = (w[now] || 0) + n; for (const k in w) if (k < now - 3) delete w[k]; save("learn.week", w); } return n; }
   function add(r) {
-    window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0]); save("learn.rounds", rounds.slice(-KEEP));
+    last = r;     window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0]); save("learn.rounds", rounds.slice(-KEEP));
     if (r.set === "due" || r.set === "short") return {say:r.missed ? "Good that you checked. What you missed comes back soon." : "All right! Repeating is what makes it stick.", kept:0, med:r.med};
     const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
     Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
@@ -34,7 +37,7 @@
       if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
       say = before && gone ? `${r.missed} slipped away after ${plural(gone, "day")}. That is normal, and they come back faster than the first time.` : r.missed < 4 && r.n > 4 ? `So close: only ${r.missed} from a perfect round.` : was && e.best > was ? `Your best so far: ${e.best} of ${r.n} at the first try.` : `${r.n - r.missed} of ${r.n} at the first try. Every round adds a few more.`;
     }
-    save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:(w?.now || 0) - had, med:r.med};
+    save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:earn((w?.now || 0) - had), med:r.med};
   }
 
   /* ---- points: a perfect round with everything (not in order, not only a part) earns them. Without another one they lose value, the harder the sooner. [name, points, what is left of them, days]. Every round that proves it after that time adds one day ---- */
@@ -195,5 +198,5 @@
   let beside = false, woke = -1e9; const off = (d, e) => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom); };
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
-  window.HIST = {marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, address, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, address, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

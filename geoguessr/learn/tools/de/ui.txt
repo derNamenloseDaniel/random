@@ -2593,3 +2593,149 @@ Names
 = Namen
 Numbers
 = Nummern
+This number does not exist.
+= Diese Nummer gibt es nicht.
+This is your own number.
+= Das ist deine eigene Nummer.
+One of you already has too many friends or open requests.
+= Einer von euch hat schon zu viele Freunde oder offene Anfragen.
+Too many wrong numbers. Please wait 15 minutes.
+= Zu viele falsche Nummern. Bitte warte 15 Minuten.
+Online
+= Online
+In the lobby of a duel
+= In der Lobby eines Duells
+Watching a duel
+= Sieht bei einem Duell zu
+wants to be your friend
+= möchte dein Freund sein
+Decline
+= Ablehnen
+Has been asked
+= Wurde gefragt
+Friends{0}{1}
+= Freunde{0}{1}
+Add a friend
+= Freund hinzufügen
+See how far your friends are and challenge them.
+= Sieh, wie weit deine Freunde sind, und fordere sie heraus.
+wants to be your friend
+= möchte dein Freund sein
+You are friends now
+= Ihr seid jetzt Freunde
+{0} has been asked
+= {0} wurde gefragt
+Accept as a friend
+= Als Freund annehmen
+Add as a friend
+= Als Freund hinzufügen
+Star
+= Stern
+Stars
+= Sterne
+{0}: {1} completed
+= {0}: {1} geschafft
+Block
+= Blockieren
+Add a friend
+= Freund hinzufügen
+Your friend scans this code or opens your link.
+= Dein Freund scannt diesen Code oder öffnet deinen Link.
+It works for 7 days, for several friends.
+= Er gilt 7 Tage, auch für mehrere Freunde.
+New link
+= Neuer Link
+Or type the number of your friend
+= Oder tippe die Nummer deines Freundes
+Ask
+= Fragen
+Your number:
+= Deine Nummer:
+More
+= Mehr
+Delete my number and all friends
+= Meine Nummer und alle Freunde löschen
+Add a friend
+= Freund hinzufügen
+Blocked
+= Blockiert
+Unblock
+= Freigeben
+You are friends now.
+= Ihr seid jetzt Freunde.
+Be my friend on the learnable maps.
+= Werde mein Freund bei den Lernkarten.
+Add a friend
+= Freund hinzufügen
+Add a friend
+= Freund hinzufügen
+Add a friend
+= Freund hinzufügen
+This link is no longer valid. Ask your friend for a new one.
+= Dieser Link gilt nicht mehr. Frag deinen Freund nach einem neuen.
+Too many wrong links. Please wait 15 minutes.
+= Zu viele falsche Links. Bitte warte 15 Minuten.
+wants to be your friend
+= möchte dein Freund sein
+You then see each other’s points, stars and countries, and where the other one is playing.
+= Ihr seht dann gegenseitig eure Punkte, Sterne und Länder und wo der andere gerade spielt.
+Add a friend
+= Freund hinzufügen
+Remove {0} from your friends?
+= {0} aus deinen Freunden entfernen?
+Block {0}? You are no longer friends then, and requests from this number do not reach you.
+= {0} blockieren? Ihr seid dann keine Freunde mehr, und Anfragen von dieser Nummer kommen nicht bei dir an.
+Delete your number, your card and all friends? Your progress stays. This cannot be undone.
+= Deine Nummer, deine Karte und alle Freunde löschen? Dein Fortschritt bleibt. Das lässt sich nicht rückgängig machen.
+This link is no longer valid. Ask your friend for a new one.
+= Dieser Link gilt nicht mehr. Frag deinen Freund nach einem neuen.
+Profile, a friend has asked
+= Profil, ein Freund hat gefragt
+Add
+= Hinzufügen
+{0}: {1} of {2} in {3}
+= {0}: {1} von {2} in {3}
+Put away
+= Weglegen
+Send it straight to a friend
+= Direkt an einen Freund schicken
+Has enough challenges
+= Hat genug Herausforderungen
+Not possible right now
+= Geht gerade nicht
+Sent
+= Geschickt
+Not possible right now
+= Geht gerade nicht
+Invited
+= Eingeladen
+After the round
+= Nach der Runde
+Is coming
+= Kommt gleich
+Not now
+= Jetzt nicht
+Invite a friend
+= Freund einladen
+{0} invites you to a duel. The answer can wait until after the round
+= {0} lädt dich zum Duell ein. Die Antwort hat Zeit bis nach der Runde
+{0} invites you to a duel. After the round
+= {0} lädt dich zum Duell ein. Nach der Runde
+After the round
+= Nach der Runde
+invites you
+= lädt dich ein
+{0} invites you to a duel
+= {0} lädt dich zum Duell ein
+Not now
+= Jetzt nicht
+{0} invites you to a duel
+= {0} lädt dich zum Duell ein
+has {0} of {1} here{2}
+= hat hier {0} von {1}{2}
+Starts again every Monday
+= Beginnt jeden Montag neu
+This week
+= Diese Woche
+This week
+= Diese Woche

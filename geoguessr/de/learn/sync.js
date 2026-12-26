@@ -11,7 +11,7 @@ window.Sync = (() => {
   const isMap = v => v && typeof v === "object" && !Array.isArray(v), eq = (a, b) => a === b || JSON.stringify(sorted(a)) === JSON.stringify(sorted(b)), sorted = v => Array.isArray(v) ? v.map(sorted) : isMap(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
 
   /* ---- what counts as progress. How the map looks (road map, focus mode, options) stays with each device ---- */
-  const OWN = /^learn\.(sets|rounds|likes|marks|log|last|avatar|user|nick)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
+  const OWN = /^learn\.(sets|rounds|likes|marks|log|week|last|avatar|user|nick)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
   const mine = k => OWN.test(k) || MAP.test(k) && stores.has(MAP.exec(k)[1]);
   const collect = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) { const v = load(k, undefined); if (v !== undefined) o[k] = v; } } return o; };
   function store(o) { const old = collect(); for (const k in old) if (!(k in o)) localStorage.removeItem(k); for (const k in o) if (mine(k) && !eq(o[k], old[k]) && !save(k, o[k])) throw Error("full"); }
@@ -22,7 +22,7 @@ window.Sync = (() => {
   function both(path, o, a, b) {
     const [top, ...rest] = path, last = path.at(-1), kind = top.split(".")[1];
     if (top === "learn.rounds") { const seen = new Set(); return [...a || [], ...b || []].sort((p, q) => p[0] - q[0]).filter(r => { const k = r[0] + r[1] + r[3]; return !seen.has(k) && seen.add(k); }).slice(-40); }
-    if (top === "learn.log") return add(o, a, b);
+    if (top === "learn.log" || top === "learn.week") return add(o, a, b);
     if (top === "learn.sets") return last === "c" || last === "np" ? add(o, a, b) : last === "ms" ? num(Math.min, a, b) : typeof a === "number" && typeof b === "number" ? Math.max(a, b) : a ?? b;
     if (top === "learn.likes") return Array.isArray(a) && Array.isArray(b) ? [Math.min(a[0], b[0]), ...(a[2] >= b[2] ? a : b).slice(1)] : a ?? b; // the last click counts
     if (top === "learn.marks") return a && b ? Math.min(a, b) : a || b || 0; // when it was reached first
@@ -100,7 +100,7 @@ window.Sync = (() => {
 
   /* ---- when: at the start, after a round, when the page is left or comes back, and once in a while in between ---- */
   let dirty = false, timer = 0, lastRun = 0; const soon = ms => { clearTimeout(timer); timer = setTimeout(() => { lastRun = Date.now(); run(); }, ms); };
-  function touch(now) { if (!me()) return; if (now) return soon(400); if (!dirty) { dirty = true; soon(60000); } }
+  function touch(now) { dispatchEvent(new Event("touched")); if (!me()) return; if (now) return soon(400); if (!dirty) { dirty = true; soon(60000); } }
   addEventListener("visibilitychange", () => { if (!me()) return; if (document.hidden) { if (dirty) { clearTimeout(timer); run(); } } else if (Date.now() - lastRun > 20000) soon(200); });
   addEventListener("online", () => { if (me()) soon(500); }); if (me()) soon(100);
 

@@ -216,7 +216,7 @@ window.quizPicker = api => {
      o: n, miss (html), part (1 in order, 2 mixed), stars [now, before] or null, sum [stars, of], found ("12 of 80", a big set in rounds), left (something is left), again(), next {t, why, b, go}, play (text of the slide or ""), playBtn, href, quit() */
   window.lessonEnd = o => {
     if (o.sum) try { localStorage.setItem("learn.path", JSON.stringify({map:C.key, got:o.sum[0], of:o.sum[1], at:Date.now()})); } catch {} // the start page offers to go on here
-    const won = o.sum ? HIST.learned(C.id, typeof REG === "undefined" ? "lesson" : "steps", o.sum) : 0; lessonEnd.close(); const k = o.miss.length, d = document.createElement("dialog"), l = [], s = o.stars; d.id = "lend"; d.setAttribute("aria-labelledby", "lt");
+    const won = o.sum ? HIST.earn(HIST.learned(C.id, typeof REG === "undefined" ? "lesson" : "steps", o.sum)) : 0; lessonEnd.close(); const k = o.miss.length, d = document.createElement("dialog"), l = [], s = o.stars; d.id = "lend"; d.setAttribute("aria-labelledby", "lt");
     const next = o.next && {id:"tgo", t:o.next.t, why:o.next.why || "", b:o.next.b || "Weiter", go:o.next.go};
     if (o.left) l.push({id:"tre", t:"Weiter so!", why:k ? `In der nächsten Runde noch mal: ${listOf(o.miss)}` : "", b:"Nächste Runde", go:o.again});
     else if (k) l.push({id:"tre", t:k === 1 ? "Nur 1 fehlt zu 100 %" : `${k} fehlen zu 100 %`, why:listOf(o.miss), b:"Noch mal versuchen", go:o.again});
