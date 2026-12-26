@@ -1,3 +1,15 @@
+# Task for the session that goes on here
+
+The quiz is built. Check and finish it:
+1. Merge `origin/main` if it has moved on.
+2. Do the open steps below: try the change of the country while a quiz is chosen in a live duel with two browsers, and compare every population that was set from memory with a named source.
+3. Look at everything on phone (390, 320) and desktop, English and German, fix anything cramped.
+4. Run the suites that touch it, then the whole `Tests` workflow on this branch, fix what this branch causes.
+
+Rules for all branches: English and German (`tools/release/README.md` on `main`), 0 German problems. Commit and push to this branch after every finished step, never to `main`; no merge into `main`, no pull request. Generated German files, the version note and `?v=` numbers stay out of the commits, they come at the merge; propose the note line (EN and DE) in the report. No personal data, this repository is public. Compare failing suites with the latest run of `main`. Answer the owner in German, short. At the end remove this file and report: what changed, test results, what is open.
+
+---
+
 # Handover: quiz "Biggest cities of each country"
 
 Branch `feat/biggest-cities`. Remove this file at the end. No pull request, never push to `main` from here: the main session integrates and publishes.
