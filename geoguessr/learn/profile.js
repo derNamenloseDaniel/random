@@ -30,7 +30,7 @@ window.Profile = (() => {
   const hot = c => c ? `<i class="hot" aria-hidden="true">${c > 9 ? "9+" : c}</i>` : ""; // the red number
   const rows = l => l.map(x => `<li><a href="${x.url}"><span class="th">${pic(x.m, x.e?.set)}</span><span>${x.text}${HIST.heart(x.m.store)}</span><span class="go">${x.go}</span></a></li>`).join("");
   function draw(only) { // only: the friends have changed, the profile that is open does that part itself
-    const n = notes(), c = n.list.length, f = Friends.count, s = score(); icon.innerHTML = `${shown()}${hot(c + f)}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : f ? "Profile, a friend has asked" : "Profile");
+    const n = notes(), c = n.list.length, f = Friends.count, s = score(); icon.innerHTML = `${shown()}${hot(c + f)}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : Friends.news ? "Profile, new messages" : f ? "Profile, a friend has asked" : "Profile");
     hang.innerHTML = `${s.total ? `<div class="mini">${ring(s)}<span><b>${num(s.now)}</b> / ${num(s.total)}</span>${lost(s)}</div>` : ""}<h2>${n.title}${hot(c)}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${Friends.hints()}${rows(n.list.slice(0, 4))}${rows(n.more)}</ul>${c > 4 ? `<button class="link" data-more>${c - 4} more</button>` : ""}`; if (dialog?.open && !only) fill();
   }
 

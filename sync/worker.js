@@ -8,11 +8,12 @@ const MIN = 60e3, WINDOW = 30 * MIN, YEAR = 365 * 864e5, MAX = 600000; // MAX: c
 const HEAD = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,DELETE", "Access-Control-Allow-Headers": "Authorization,Content-Type", "Access-Control-Max-Age": "86400", "Cache-Control": "no-store" };
 const say = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...HEAD, "Content-Type": "application/json" } });
 const text = (v, max, min = 1) => typeof v === "string" && v.length >= min && v.length <= max;
+const plain = v => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff]+/g, " ").trim() : ""; // what somebody writes: without control characters and without those that turn the direction of the text
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 const same = (a, b) => typeof a === "string" && typeof b === "string" && a.length === b.length && crypto.subtle.timingSafeEqual(new TextEncoder().encode(a), new TextEncoder().encode(b));
 
 /* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3"), w [week, points in it], k the look that was chosen, b the best round of every whole quiz {"store|quiz": [right, of]}. b is only given out for one map at a time, see "bests" */
-const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, OPEN = 30 * 6e4, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, OPEN = 30 * 6e4, MONTH = 30 * 864e5, TALK = 100, SAY = 200, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const pairOk = (v, max) => Array.isArray(v) && v.length === 2 && v.every(n => num(n, max)), bestOk = b => typeof b === "object" && !Array.isArray(b) && Object.keys(b).length <= 500 && Object.entries(b).every(([k, v]) => /^[a-z]+\|[\w:.-]{1,60}$/.test(k) && pairOk(v, 5000));
 const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c) && pairOk(c.w || [0, 0], 1e5) && bestOk(c.b || {}), cardOf = ({ n, f, p, s, l, c, w = [0, 0], b = {}, k }) => ({ n, f, p, s, l, c, w, b, ...(lookOf(k) ? { k: lookOf(k) } : {}) }), short = ({ b, ...c }) => c;
 /* The look of a player (geoguessr/learn/cosmetics.js): f frame, t title, n name color, b up to three badges as "id.grade", a title or badge "l-JP" is for a country. In a duel also p, the picture. Only what is on this list gets through, everything else is left out and the rest still holds */
@@ -30,7 +31,7 @@ export class Store extends DurableObject {
   constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); }
   get kv() { return this.ctx.storage.kv; }
   async keep(ms) { await this.ctx.storage.setAlarm(Date.now() + ms); }
-  async alarm() { if (this.kv.get("user")) return this.away(); await this.ctx.storage.deleteAll(); } // a user stays for good
+  async alarm() { if (!this.kv.get("user")) return this.ctx.storage.deleteAll(); this.sweep(); await this.away(); await this.rest(); } // a user stays for good
 
   /* ---- a room ---- */
   async read(auth, v) {
@@ -66,11 +67,12 @@ export class Store extends DurableObject {
      off    {number: name} blocked            link  {k, until} whoever has k becomes a friend at once
      inbox  [{id, no, t: "vs" a round to beat | "duel" a lobby, at, q: the quiz, ...}], the round itself is in "v:<id>"     sent  {number: {id, code, at, s}} my open invitations and what came back
      here   where I am, as long as a page is open      on  {number: where that friend is}
+     t:<number>  the messages with a friend, see "messages"      chats  {number: {n: unread, r: read until, m: 1 muted}}      mute  1: friends may not write to me
      A change is told to the objects of the friends, and each one tells its open pages. Nobody has to ask again and again ---- */
   other(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
   pals() { return this.kv.get("pals") || {}; }
   pal(no, state, card) { // no state: not any more. Always read again: something else may have happened while another object was asked
-    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.drop(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); } this.kv.put("pals", l);
+    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.drop(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); const c = this.chats(); this.kv.delete("t:" + no); if (c[no]) { delete c[no]; this.kv.put("chats", c); } } this.kv.put("pals", l);
   }
   inbox() { return (this.kv.get("inbox") || []).filter(x => x.t !== "duel" || Date.now() - x.at < OPEN); } // an invitation is valid as long as a lobby
   sent() { return Object.fromEntries(Object.entries(this.kv.get("sent") || {}).filter(([, x]) => x && Date.now() - x.at < OPEN)); }
@@ -78,7 +80,7 @@ export class Store extends DurableObject {
   friends() { return Object.entries(this.pals()).filter(([, p]) => p[0] === "ok").map(([no]) => no); }
   each(list, f) { this.ctx.waitUntil(Promise.allSettled(list.map(no => f(this.other(no), no)))); }
   tell(o) { const s = JSON.stringify(o); for (const ws of this.ctx.getWebSockets()) try { ws.send(s); } catch {} }
-  all() { const on = this.kv.get("on") || {}; return { t: "all", pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: short(this.kv.get("c:" + no) || {}), ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent() }; }
+  all() { const on = this.kv.get("on") || {}; return { t: "all", pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: short(this.kv.get("c:" + no) || {}), ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent(), chat: this.news() }; }
   done(o) { const a = this.all(); this.tell(a); return { ...a, ...o }; } // what I asked for has changed something: all my pages show it
 
   async mine(no, auth, b) { // what the owner of the number wants. b.t: what. Everything that shows me to somebody brings my card along
@@ -95,7 +97,9 @@ export class Store extends DurableObject {
       if (s === "later") this.kv.put("inbox", this.inbox().map(y => y.id === x.id ? { ...y, s } : y)); else this.drop(x.id); if (x.t === "duel") this.each([x.no], o => o.heard(no, x.id, s)); return this.done();
     }
     if (t === "undo") { const l = Object.entries(this.sent()).filter(([n]) => !b.no || n === b.no); this.kv.put("sent", b.no ? { ...this.sent(), [b.no]: undefined } : {}); for (const [n, x] of l) this.each([n], o => o.undone(no, x.id)); return this.done(); } // the lobby is gone, or its second seat is taken
+    if (t === "mail") { if (b.v === false) this.kv.put("mute", 1); else this.kv.delete("mute"); return this.done(); } // may friends write to me?
     if (!NO.test(to)) return { error: "bad" }; if (to === no) return { error: "self" };
+    if (["talk", "write", "unwrite", "clear", "mute"].includes(t)) return p === "ok" ? this.chat(no, to, b) : { error: "gone" };
     if (t === "add" || t === "yes") { // by number: the other one has to agree. With the k of a link: at once
       if (!card) return { error: "bad" }; if (p === "ok") return this.done({ s: "ok" }); if (t === "yes" && p !== "in") return { error: "gone" }; if (!open || !p && Object.values(this.pals()).filter(q => q[0] === "out").length >= ASKED) return { error: "full" };
       const off = this.kv.get("off") || {}; if (off[to] !== undefined) { delete off[to]; this.kv.put("off", off); }
@@ -132,6 +136,40 @@ export class Store extends DurableObject {
   async carded(from, card) { if (this.pals()[from]?.[0] !== "ok") return; this.kv.put("c:" + from, card); this.tell({ t: "card", no: from, card: short(card) }); }
   async known(k) { const l = this.kv.get("link"); return l && text(k, 40) && same(l.k, k) && l.until > Date.now() ? { card: faceOf(this.kv.get("card")) } : { error: "gone" }; } // whose link is this?
 
+  /* ---- messages. Both have a copy of the conversation, a list of {i: id, v: text, at, o: 1 my own}: the last hundred, for 30 days, only while they are friends. Never in a log.
+     The pages are told {t: "talk", no, n: unread, m: a new message | x: the id of one that is gone, "all" for all of them} ---- */
+  chats() { return this.kv.get("chats") || {}; }
+  news() { const c = Object.entries(this.chats()); return { n: Object.fromEntries(c.filter(([, x]) => x.n).map(([no, x]) => [no, x.n])), m: c.filter(([, x]) => x.m).map(([no]) => no), ...(this.kv.get("mute") ? { off: 1 } : {}) }; }
+  talk(no) { return (this.kv.get("t:" + no) || []).filter(m => m.at > Date.now() - MONTH); }
+  hold(no, list, read) { // this is the conversation now. Gives back how many are unread
+    const c = this.chats(), l = list.slice(-TALK), r = read ? l.at(-1)?.at || 0 : c[no]?.r || 0, n = l.filter(m => !m.o && m.at > r).length, m = c[no]?.m; if (l.length) this.kv.put("t:" + no, l); else this.kv.delete("t:" + no);
+    if (l.length || m) c[no] = { r, n, ...(m ? { m } : {}) }; else delete c[no]; this.kv.put("chats", c); return n;
+  }
+  noted(no) { if (this.chats()[no]?.n) this.tell({ t: "talk", no, n: this.hold(no, this.talk(no), true) }); }
+  async add(no, m) { // the first message starts the clock that throws old ones away
+    const l = this.talk(no); m = { ...m, at: Math.max(m.at, (l.at(-1)?.at || 0) + 1) }; const n = this.hold(no, [...l, m]); this.tell({ t: "talk", no, n, m }); if (!this.kv.get("sweep")) { this.kv.put("sweep", m.at + MONTH); if (await this.ctx.storage.getAlarm() === null) await this.rest(); } return m;
+  }
+  async rest() { const t = this.kv.get("sweep"); if (t) await this.ctx.storage.setAlarm(Math.max(t, Date.now() + 1000)); else await this.ctx.storage.deleteAlarm(); } // nobody is here: the next thing to do is to throw old messages away
+  sweep() {
+    if (!(this.kv.get("sweep") <= Date.now())) return; let first = 0; for (const no of this.friends()) { const was = this.kv.get("t:" + no); if (!was) continue; const l = this.talk(no); if (l.length < was.length) this.tell({ t: "talk", no, n: this.hold(no, l), x: "old" }); if (l.length) first = Math.min(first || Infinity, l[0].at); }
+    if (first) this.kv.put("sweep", Math.max(first + MONTH, Date.now() + 864e5)); else this.kv.delete("sweep");
+  }
+  flood() { // fifteen in a minute, three hundred a day, to all friends together
+    const t = Date.now(), f = this.kv.get("said") || {}, m = t - f.m > MIN || !f.m ? { m: t, a: 0 } : { m: f.m, a: f.a }, d = t - f.d > 864e5 || !f.d ? { d: t, b: 0 } : { d: f.d, b: f.b }; if (m.a >= 15) return "many"; if (d.b >= 300) return "day"; this.kv.put("said", { ...m, ...d, a: m.a + 1, b: d.b + 1 }); return "";
+  }
+  async chat(no, to, b) { // with a friend, that is checked already
+    const { t, i } = b;
+    if (t === "talk") { this.noted(to); return { l: this.talk(to) }; }
+    if (t === "mute") { const c = this.chats(), { m, ...x } = c[to] || { r: 0, n: 0 }; c[to] = b.v === false ? x : { ...x, m: 1 }; this.kv.put("chats", c); return this.done(); } // the friend is not told
+    if (t === "clear") { this.hold(to, []); this.tell({ t: "talk", no: to, n: 0, x: "all" }); return {}; } // only for me
+    if (typeof i !== "string" || !/^[0-9a-f]{12}$/.test(i)) return { error: "bad" }; const old = this.talk(to).find(m => m.o && m.i === i);
+    if (t === "unwrite") { if (!old) return {}; await this.other(to).unsaid(no, i); this.tell({ t: "talk", no: to, n: this.hold(to, this.talk(to).filter(m => !m.o || m.i !== i)), x: i }); return {}; }
+    const v = plain(b.v); if (!text(v, SAY)) return { error: "bad" }; if (old) return { m: old }; if (this.kv.get("mute")) return { error: "off" }; const f = this.flood(); if (f) return { error: f }; // the answer got lost and the page asks again: old
+    const m = { i, v, at: Date.now() }, r = await this.other(to).said(no, m); if (r.error) return r; if (this.pals()[to]?.[0] !== "ok") return { error: "gone" }; return { m: this.talk(to).find(m => m.o && m.i === i) || await this.add(to, { ...m, o: 1 }) };
+  }
+  async said(from, m) { if (this.pals()[from]?.[0] !== "ok") return { error: "gone" }; if (this.kv.get("mute")) return { error: "shut" }; if (!this.talk(from).some(x => !x.o && x.i === m.i)) await this.add(from, m); return {}; }
+  async unsaid(from, i) { const l = this.talk(from), rest = l.filter(m => m.o || m.i !== i); if (this.pals()[from]?.[0] === "ok" && rest.length < l.length) this.tell({ t: "talk", no: from, n: this.hold(from, rest), x: i }); }
+
   /* ---- where everybody is. Only friends who have a page open themselves are told ---- */
   at() { return this.kv.get("here") || null; } // also for the moment between two pages, see webSocketClose
   seen(no, at) { const on = this.kv.get("on") || {}; if (JSON.stringify(on[no]) === JSON.stringify(at || undefined)) return; if (at) on[no] = at; else delete on[no]; this.kv.put("on", on); this.tell({ t: "on", no, at: at || null }); }
@@ -145,10 +183,11 @@ export class Store extends DurableObject {
   async fetch(req) { // one WebSocket per page. The first message says where I am
     const u = this.kv.get("user"), no = req.headers.get("X-No"), [client, server] = Object.values(new WebSocketPair()), res = () => new Response(null, { status: 101, webSocket: client, headers: { "Sec-WebSocket-Protocol": "learn" } });
     if (!u || !same(u.auth, req.headers.get("X-Auth"))) { server.accept(); server.close(4403, "denied"); return res(); } if (!u.no) this.kv.put("user", { ...u, no });
-    this.ctx.acceptWebSocket(server); await this.ctx.storage.deleteAlarm(); server.send(JSON.stringify(this.all())); return res();
+    this.ctx.acceptWebSocket(server); await this.rest(); server.send(JSON.stringify(this.all())); return res();
   }
   async webSocketMessage(ws, msg) {
     let v; try { if (typeof msg !== "string" || msg.length > 400) return; v = JSON.parse(msg); } catch { return; } const t = Date.now(), a = ws.deserializeAttachment() || { m: t, n: 0 };
+    if (v?.t === "saw") { if (NO.test(v.no) && this.pals()[v.no]?.[0] === "ok") this.noted(v.no); return; } // the conversation is open in front of me
     if (v?.t !== "at" || !AT.includes(v.v) || v.p !== undefined && !/^learnable-[a-z-]{1,60}\.html$/.test(v.p)) return; if (t - a.m > 60000) { a.m = t; a.n = 0; } if (++a.n > 40) return ws.serializeAttachment(a);
     ws.serializeAttachment({ ...a, t, at: v.p ? [v.v, v.p] : [v.v] }); await this.spot();
   }
@@ -216,7 +255,7 @@ export class Match extends DurableObject {
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m || !v) return;
     if (v.t === "emo") { const a = ws.deserializeAttachment() || {}, t = Date.now(); if (!whole(v.v, 9) /* six for everybody, the others are earned */ || t - a.e < 500) return; ws.serializeAttachment({ ...a, e: t }); const s = JSON.stringify({ t: "emo", v: v.v, s: i, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return; }
     if (v.t === "chat") { // only passed on, never stored
-      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = typeof v.v === "string" ? v.v.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").trim() : ""; if (!text(v1, 160) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
+      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = plain(v.v); if (!text(v1, 160) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
       const s = JSON.stringify({ t: "chat", v: v1, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
     }
     if (v.t === "at") { // where somebody is right now. p: the page. Kept with the connection only

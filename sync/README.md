@@ -7,7 +7,7 @@ The same progress on several devices, without an account. `worker.js` is a small
 - Encrypted progress, and when it was last changed. The key is in the browsers, the QR code and the links, always behind the `#` of an address, which browsers never send.
 - One user = one room. Its address, its password and the key for the progress are all derived from one random key of 256 bits.
 - A room that nobody uses for two years is deleted. So is a room when its last device leaves.
-- For every user: a number and a hash of its password. Only who has friends or opens a link for them has more there, see "Friends": name, picture, points, stars, completed quizzes per level, the lit countries, points of the week, the best round of every whole quiz, and where that player is while a page is open. This part is not encrypted, the store hands it to the friends. The number is random with 6 digits; if it is taken after a few tries, it gets one digit more, so there is no limit (`POST /u`, `window.User` in `geoguessr/learn/sync.js`). Name and number are part of the encrypted progress; in a live duel the store sees the name while the lobby is open.
+- For every user: a number and a hash of its password. Only who has friends or opens a link for them has more there, see "Friends": name, picture, points, stars, completed quizzes per level, the lit countries, points of the week, the best round of every whole quiz, where that player is while a page is open, and the messages with each friend, see "Messages". This part is not encrypted, the store hands it to the friends. The number is random with 6 digits; if it is taken after a few tries, it gets one digit more, so there is no limit (`POST /u`, `window.User` in `geoguessr/learn/sync.js`). Name and number are part of the encrypted progress; in a live duel the store sees the name while the lobby is open.
 - For wrong codes, wrong friend links and wrong numbers: a hash of the IP address, for 15 minutes.
 
 ## Connecting a device
@@ -59,12 +59,25 @@ The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to
 - The object of a player tells the objects of the friends what has changed, and these tell their pages. Nobody polls.
 - Limits: 50 friends, 20 open requests in each direction, 200 blocked, 40 `at` a minute.
 
+## Messages
+
+Friends can write to each other without a duel. The browser part is `geoguessr/learn/chat.js` (the window) and `friends.js` (numbers, notice, button). The messages are **not encrypted end to end**: the store can read them, so they are never logged and are thrown away early.
+
+- Each of the two has a copy, `t:<number>`: `{i: id, v: text, at, o: 1 my own}`. `chats` has for each friend `n` (unread), `r` (read until) and `m` (muted), `mute` is set when friends may not write, `said` counts against flooding, `sweep` is when the next old message has to go.
+- Only between accepted friends, at most 200 characters, the last 100 per pair, 30 days. An alarm deletes old ones even if nobody comes back; it is the same alarm that tells the friends "offline" (`rest`, `sweep`).
+- Removing, blocking and `erase` delete the conversation on both sides at once.
+- `talk` with `no` gives the conversation (and marks it as read), `write` (`v`, `i`: 12 hex digits made by the page, so a repeated request is not a second message), `unwrite` (`i`, an own message, gone for both), `clear` (the conversation, only for oneself), `mute` (`v: false` takes it back; the friend is not told), `mail` (`v: false`: friends may not write to me; they get the error `shut`).
+- At most 15 messages a minute (`many`) and 300 a day (`day`), to all friends together. Control characters and those that turn the direction of a text are replaced by spaces, as in the chat of the lobby.
+- `all` has `chat`: `{n: {number: unread}, m: [muted], off: 1}`. A store without it is older than the messages, the pages then show nothing of them. Older pages ignore `chat` and `talk`.
+- Over the WebSocket: the store sends `talk` (`no`, `n` unread, `m` a new message, `x` the id of one that is gone, `all` or `old`), the page sends `saw` (`no`) when the conversation is open in front of somebody. Nobody polls: a message costs one request and two objects, opening a conversation one of each.
+
 ## Work on it
 
     npx wrangler dev --var LOCAL:1      on this computer
     npx wrangler deploy                 publish worker.js
     node tests/run.js live              a live duel in two browsers
     node tests/run.js friends           friends in several browsers
+    node tests/run.js chat              messages between friends
     node tests/run.js sync              several devices in one browser, starts the store by itself
 
 Limits of the free plan: https://developers.cloudflare.com/durable-objects/platform/pricing/
