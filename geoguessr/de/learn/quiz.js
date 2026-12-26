@@ -526,13 +526,14 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
   for (let f = 1; f > .45; f -= .02) { const o = []; for (let i = 0; i < 11; i++) for (let j = 0; j < 11; j++) o.push(v(S * f, i / 10, j / 10)); o.sort((a, b) => a.d - b.d); for (const t of o) if (!things.some(q => edges.some(([x, y]) => { const a = x * t.s + t.x, b = y * t.s + t.y; return a > q[0] && a < q[2] && b > q[1] && b < q[3]; }))) return t; }
   return v(S, .5, .5);
 }
-function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#vMap,#land").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
+function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#snd>button,#vMap,#land").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
 function whole() {
-  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h].join(); if (key === room.key) return room.v;
+  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h, !!$("#stage #snd")].join(); if (key === room.key) return room.v;
   const beside = () => place([pad, pad, w - pad, h - pad], things()); let v;
   v = beside();
   room = {key, v:{s:v.s, x:v.x, y:v.y}}; return room.v;
 }
+window.mapButtons = () => { if (settled) fit(home(), true); }; // the sound button comes after everything else (sound.js): the map makes room for it, too
 function fitted(b) { // the view that shows box b in the free part of the map. Without a box: the whole country
   if (!b) return {...whole()};
   const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, max = fitted().s * (roads ? 16 : live() && marked(Q.type) ? 30 : 9) /* a tiny asked country has to be seen, too */, s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);

@@ -399,8 +399,15 @@ function fitted(b = D.fit, max = 14) { // the view that shows box b in the free 
   const w = map.clientWidth, h = map.clientHeight, pad = 22;
   const s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
   let x = (w - (b[0] + b[2]) * s) / 2; if (!narrow() && b === D.fit) x = Math.max(x, Math.min((innerWidth < 1250 ? 122 : 212) - b[0] * s, w - b[2] * s)); // keep clear of the map switch
-  return {s, x, y:(h - (b[1] + b[3]) * s) / 2};
+  const v = {s, x, y:(h - (b[1] + b[3]) * s) / 2}; return b === D.fit && narrow() ? clear(v, w, h) : v;
 }
+let room = {}; function clear(v, w, h) { // on a phone the buttons lie on the map: no area may have its middle below one. The map moves aside first, then it gets smaller
+  const key = [mode, w, h, !!$("#stage #snd")].join(); if (key === room.key) return {...room.v};
+  const st = map.getBoundingClientRect(), q = [...document.querySelectorAll("#zoom button,#vMap")].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 5, r.top - st.top - 5, r.right - st.left + 5, r.bottom - st.top + 5]), pts = Object.values(REG[mode]).map(r => r.l[0]), f = D.fit; let best = null;
+  for (let k = 1; k > .75 && !best; k -= .03) { const s = v.s * k, dx = Math.max(0, w - 12 - (f[2] - f[0]) * s) / 2, dy = Math.max(0, h - 12 - (f[3] - f[1]) * s) / 2; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const t = {s, x:(w - (f[0] + f[2]) * s) / 2 + dx * i / 5, y:(h - (f[1] + f[3]) * s) / 2 + dy * j / 5}, far = Math.hypot(dx * i, dy * j); if ((!best || far < best[0]) && !pts.some(([x, y]) => q.some(r => x * s + t.x > r[0] && x * s + t.x < r[2] && y * s + t.y > r[1] && y * s + t.y < r[3]))) best = [far, t]; } }
+  room = {key, v:best ? best[1] : v}; return {...room.v};
+}
+window.mapButtons = () => { const t = goal || V, was = room.v; if (narrow() && was && t.s === was.s && t.x === was.x && t.y === was.y) fit(undefined, true); }; // the sound button comes after everything else (sound.js)
 function fit(b, quick) { moveTo(fitted(b), quick); }
 const coast = Object.values(D.r2).flatMap(r => r.d.split("M").filter(Boolean).map(d => d.match(/[\d.-]+,[\d.-]+/g).map(v => v.split(",").map(Number))).filter(v => { const s = i => Math.max(...v.map(q => q[i])) - Math.min(...v.map(q => q[i])); return s(0) * s(1) > 60; }).flat()) // without small islands
   .filter(([x, y]) => x >= D.fit[0] && x <= D.fit[2] && y >= D.fit[1] && y <= D.fit[3]);
