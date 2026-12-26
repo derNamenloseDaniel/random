@@ -98,21 +98,21 @@ UNKNOWN = "BG MT MC SM XK MN KG LK BT LA JO LB PS TN SN GH NG ST KE RW PA DO BO 
 
 # id | group | name | typical in | also in | how to recognize it | picture
 EASY = """
-se | blue | Yellow arrow on blue | SE LU | | Sweden and new signs in Luxembourg. The only blue signs with yellow arrows. | sBYi
+se | blue | Yellow arrow on blue | SE LU | | The only blue signs with yellow arrows. | sBYi
 fr | blue | White arrow on blue, white rim | FR AD | | One arrow on each sign, and a thin white rim. | sBWw
 es | blue | White arrows on a blue board | ES QA | | Up to four arrows on one board: the more, the sharper the curve. | lBW
-zared | red | Red arrow on white with a gap | ZA BW NA LS SZ AE TR | | The tip stops before the edge. In most of Europe it touches the edge. | sWRki
-arred | red | Tall, red arrow, dark border | AR | | The only red one in the Americas. Chile, Brazil and Uruguay use yellow and black. | tWRk
+zared | red | Red arrow on white with a gap | ZA BW NA LS SZ AE TR | | The tip stops before the edge. | sWRki
+arred | red | Tall, red arrow, dark border | AR | | The countries around it use yellow and black. | tWRk
 phred | red | Tall, red arrow, no border | PH | | The countries around it have black arrows on yellow. | tWR
 ltred | red | Red arrow with a thin red border | LV LT | | Other countries have a black border or none. | sWRr
-hured | red | White arrow on red | HU GE RU UA | QA EE | The other way round: most countries have a red arrow on white. | sRW
-siblack | black | Black arrow on white | SI RS ME MK | CH | Slovenia, Serbia and south from there. Croatia and Bosnia use red. | sWKk
+hured | red | White arrow on red | HU GE RU UA | QA EE | Most countries have a red arrow on white. | sRW
+siblack | black | Black arrow on white | SI RS ME MK | CH | Croatia and Bosnia use red. | sWKk
 uaframe | red | Red board in a bright frame | UA | RU | The frame is bright yellow-green. | lRWf
-chblack | black | White arrow on black | CH LI IT AL GR | AU NP BD | Switzerland, Italy and the southwest of the Balkans. | sKW
+chblack | black | White arrow on black | CH LI IT AL GR | AU NP BD | Tall in Switzerland, square in Italy. | sKW
 gbblack | black | White arrows on a long black board | GB IL | IT NP BD SG PH AU | Never one arrow alone: always a long board. | lKW
 nzspeed | yellow | Yellow board with arrows and speed | NZ | | The number is the safe speed for the curve. | lYKnv2
 brblack | yellow | Tall, yellow arrow on black | BR | | Most of the Americas have it the other way round: black on yellow. | tKY
-ieblack | yellow | Square, yellow arrow on black | IE NO FI IS PT | LU KH BD | Square signs on the west and north edge of Europe. | sKY
+ieblack | yellow | Square, yellow arrow on black | IE NO FI IS PT | LU KH BD | The west and north edge of Europe. | sKY
 kzyellow | yellow | Square, black arrow on yellow | KZ UG | | In most other countries this sign is taller than wide. | sYK
 myborder | yellow | Yellow with a black border | MY ID | NZ | Next door in Thailand and Singapore there is no border. | tYKb
 """
