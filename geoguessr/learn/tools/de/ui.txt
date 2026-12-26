@@ -313,8 +313,6 @@ That was {0}.
 = Das war {0}.
 Not {0}.
 = Nicht {0}.
-This is the flag of
-= Das ist die Flagge von
 , marked in yellow.
 = , gelb markiert.
 is {0} capital of
@@ -1819,6 +1817,12 @@ Bollards
 = Leitpfosten
 48 bollards from the front and the back: easy, medium and hard.
 = 48 Leitpfosten von vorne und hinten: leicht, mittel und schwer.
+Curve arrows
+= Pfeiltafeln
+The arrow signs in curves: 17 rare ones, 23 pairs that are easily mixed up, then 78 countries.
+= Die Pfeiltafeln in Kurven: 17 seltene, 23 Paare zum Verwechseln, dann 78 Länder.
+Pairs
+= Paare
 48 bollards of the world, with Teach me
 = 48 Leitpfosten der Welt, mit Lernmodus
 Easy
@@ -1869,8 +1873,8 @@ Utility poles
 = 50 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
 50 utility poles of the world, with Teach me
 = 50 Strommasten der Welt, mit Lernmodus
-road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference
-= straße linie linien markierung markierungen mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos leitpfosten pfosten poller reflektor verwechslung ähnlich paar paare unterschied
+road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference arrow arrows chevron chevrons curve curves turn
+= straße linie linien markierung markierungen mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos leitpfosten pfosten poller reflektor verwechslung ähnlich paar paare unterschied pfeil pfeile pfeiltafel pfeiltafeln kurventafel kurventafeln kurve kurven
 Lookalike countries
 = Ähnliche Länder
 42 pairs that are easily mixed up, and what tells them apart.
@@ -3145,5 +3149,45 @@ See all
 = 1 Freund gefunden
 {0} friends made here
 = {0} Freunde gefunden
+Asked:
+= Gefragt:
+{0} has this flag:
+= {0} {=_de.hat(I[p[0]].n)} diese Flagge:
+{0} has this outline:
+= {0} {=_de.hat(I[p[0]].n)} diesen Umriss:
+{0} has this:
+= {0} {=_de.hat(I[p[0]].n)} das hier:
+{0} has this one:
+= {0} {=_de.hat(I[p[0]].n)} das hier:
+has this {0} too, but is not asked here. Which other {1} has it?
+= {=_de.hat(I[k].n)} {=_de.diesen(THING())} auch, ist hier aber nicht gefragt. Wo gibt es das noch?
+These are
+= Das sind
+States with one code, big cities, then all 232 areas.
+= Staaten mit nur einer Vorwahl, Großstädte, dann alle 232 Gebiete.
+The plates of all states by color, bars and pictures, older ones, and who has none in front.
+= Die Kennzeichen aller Bundesstaaten nach Farben, Balken und Bildern, dazu ältere und die Frage, wer vorn keins hat.
+Old/new
+= Alt/neu
+Front
+= Vorn
+8 zones by the first two digits, then all 50 provinces.
+= 8 Zonen nach den ersten zwei Ziffern, dann alle 50 Provinzen.
+First 2 digits
+= Erste 2 Ziffern
+Internet endings and calling codes
+= Internetendungen und Ländervorwahlen
+Endings
+= Endungen
+Calling codes
+= Vorwahlen
+101 endings such as .ch and 99 calling codes such as +41, one by one and mixed.
+= 101 Endungen wie .ch und 99 Ländervorwahlen wie +41, einzeln und gemischt.
 Progress counts everything you got right, in any kind of quiz and in every part.
 = Der Fortschritt zählt alles, was du richtig hattest, egal in welcher Art von Quiz und in welchem Teil.
+Five new maps: curve arrows, US license plates, phone codes of the USA and of Spain, internet endings with calling codes.
+= Fünf neue Karten: Kurvenpfeile, Kennzeichen der USA, Vorwahlen der USA und Spaniens, Internet-Endungen mit Ländervorwahlen.
+After a wrong answer you see what your pick really looks like, right beside the question.
+= Nach einer falschen Antwort siehst du direkt neben der Frage, wie deine Wahl wirklich aussieht.
+A file that fails to load no longer leaves an empty page.
+= Lädt eine Datei nicht, bleibt die Seite nicht mehr leer.

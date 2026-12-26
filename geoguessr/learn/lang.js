@@ -2,6 +2,19 @@
    The English pages are in geoguessr/, the others in geoguessr/<id>/ with the same names, see tools/translate.js. The progress is the same in every language.
    Add a language here once tools/<id>/ is there. flag: drawn 30 x 20 */
 "use strict";
+/* A script or style of the page that does not arrive (GitHub Pages answers 503 now and then) would leave an empty page. It is asked for again, past the cache, and the page is loaded again
+   as soon as it is there, at most twice a minute. If it does not come, a line with a button says so. First in this file, because everything after it can fail. Files that are loaded later look after themselves */
+(() => {
+  let busy = false; const KEY = "learn.retry", wait = ms => new Promise(r => setTimeout(r, ms)), T = document.documentElement.lang === "de" ? ["Die Seite wurde nicht ganz geladen.", "Neu laden"] : ["The page did not load completely.", "Reload"];
+  const say = () => { const d = document.createElement("div"), b = document.createElement("button"); d.id = "broken"; d.setAttribute("role", "alert"); d.style.cssText = "position:fixed;inset:auto 16px 16px;z-index:9999;margin:auto;max-width:420px;padding:14px 16px;border-radius:14px;background:#fff;color:#111;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 8px 40px #0009;display:flex;gap:12px;align-items:center;justify-content:space-between";
+    d.append(T[0]); b.textContent = T[1]; b.style.cssText = "font:inherit;padding:10px 16px;min-height:44px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;cursor:pointer"; b.onclick = () => location.reload(); d.append(b); (document.body || document.documentElement).append(d); };
+  addEventListener("error", async e => {
+    const s = e.target, url = s?.tagName === "SCRIPT" ? s.src : s?.tagName === "LINK" && s.rel === "stylesheet" ? s.href : ""; if (!url || busy || s.onerror || document.readyState === "complete" || !url.startsWith(location.origin + "/")) return; busy = true;
+    let was = []; try { was = (JSON.parse(sessionStorage.getItem(KEY)) || []).filter(t => Date.now() - t < 6e4); } catch {}
+    for (const ms of was.length < 2 ? [300, 1000, 2000, 4000, 8000] : []) { await wait(ms); try { if (!(await fetch(url, {cache:"reload"})).ok) continue; sessionStorage.setItem(KEY, JSON.stringify([...was, Date.now()])); return location.reload(); } catch {} }
+    say();
+  }, true);
+})();
 (() => {
   const stars = [0, 1, 2, 3, 4].flatMap(r => [...Array(r % 2 ? 4 : 5)].map((_, c) => `<circle cx="${((r % 2 ? 2.7 : 1.5) + c * 2.35).toFixed(2)}" cy="${(1.5 + r * 1.94).toFixed(2)}" r=".62"/>`)).join("");
   const LANGS = [

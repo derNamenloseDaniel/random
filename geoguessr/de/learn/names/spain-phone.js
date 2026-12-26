@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/spain-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"zone":{"items":{"92":{"n":"Westlich von Madrid, Extremadura, Canarias"},"94":{"n":"Der Norden um Bilbao, dazu Guadalajara"},"97":{"n":"Aragón, der Rest von Catalunya, Balears"},"98":{"n":"Der Nordwesten"}}}}},"also":{"Atlantic":"Atlantik","Canarias":["Canarias","Kanaren"],"Catalunya":["Catalunya","Katalonien"],"France":"Frankreich","Mediterranean":["Mittelmeer","Mittelmeers"],"Pyrenees":"Pyrenäen"}});
