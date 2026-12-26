@@ -109,7 +109,7 @@
   }
   function pen(cv) {
     const g = cv.getContext("2d"); return {g,
-      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w > 650 ? "italic 900" : o.w || 500} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
+      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w > 650 ? "italic" : ""} ${o.w > 650 ? 900 : o.w || 500} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
       box(x, y, w, h, r, col) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = col; g.fill(); },
       star(x, y, r, col) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = col; g.fill(); },
       /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads} */
