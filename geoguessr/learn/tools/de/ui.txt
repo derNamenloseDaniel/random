@@ -3963,3 +3963,67 @@ New look for all maps. On phones, buttons and windows no longer cover each other
 = Neues Aussehen für alle Karten. Auf dem Handy verdecken sich Knöpfe und Fenster nicht mehr.
 Sound and music go on when you move from page to page.
 = Töne und Musik laufen weiter, wenn du von Seite zu Seite wechselst.
+https://discord.gg/FCsgAk5pZg
+= https://discord.gg/FCsgAk5pZg
+All countries on one map
+= Alle Länder auf einer Karte
+By topic and country
+= Nach Thema und Land
+Where you stopped
+= Da, wo du aufgehört hast
+First map
+= Erste Karte
+A good one to start with
+= Gut für den Anfang
+Repeat
+= Wiederholen
+What fades is asked again
+= Was verblasst, kommt wieder
+Weak spots
+= Schwachstellen
+The 20 countries you know least
+= Deine 20 unsichersten Länder
+5 seconds per question
+= 5 Sekunden pro Frage
+In GeoGuessr?
+= In GeoGuessr?
+Which countries come up
+= Welche Länder vorkommen
+A guided lesson
+= Eine Lektion, Schritt für Schritt
+Chevrons
+= Pfeiltafeln
+Internet endings
+= Internet-Endungen
+Duels
+= Duelle
+New duel
+= Neues Duell
+Choose a quiz, press “Duel”
+= Quiz wählen, auf „Duell“ drücken
+Enter a code
+= Code eingeben
+Join the duel of a friend
+= Beim Duell eines Freundes mitmachen
+See who is playing, watch, chat
+= Sehen, wer spielt, zuschauen, chatten
+Create a party
+= Party erstellen
+One link for all your friends
+= Ein Link für alle deine Freunde
+Enter a code
+= Code eingeben
+Join a party
+= Bei einer Party mitmachen
+Menu
+= Menü
+Menu
+= Menü
+Menu
+= Menü
+Menu
+= Menü
+Groups
+= Gruppen
+Solo
+= Solo

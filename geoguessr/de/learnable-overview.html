@@ -21,9 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-overview.html">
-<script src="learn/spa.js?v=bfefe1"></script><script src="../learn/lang.js?v=8"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=b7ec79"></script><script src="learn/sound.js?v=4d883c"></script>
+<script src="learn/spa.js?v=bfefe1"></script><script src="../learn/lang.js?v=8"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=b7ec79"></script><script src="learn/sound.js?v=4d883c"></script><script src="learn/nav.js?v=0b01ee"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=17"><link rel="stylesheet" href="../learn/overview.css?v=19"><link rel="stylesheet" href="../learn/history.css?v=9">
+<link rel="stylesheet" href="../learn/theme.css?v=17"><link rel="stylesheet" href="../learn/overview.css?v=19"><link rel="stylesheet" href="../learn/nav.css?v=1"><link rel="stylesheet" href="../learn/history.css?v=9">
 <link rel="stylesheet" href="../learn/duel.css?v=11">
 <link rel="stylesheet" href="../learn/friends.css?v=3"><link rel="stylesheet" href="../learn/cosmetics.css?v=3">
 </head>
@@ -35,14 +35,14 @@
     <ul id="hits" role="listbox" aria-label="Suchergebnisse" hidden></ul>
   </div>
   <div id="views" role="group" aria-label="Ansicht"><button data-v="map" aria-pressed="true" title="Weltkarte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c-5.500 5-5.500 13 0 18M12 3c5.500 5 5.500 13 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Weltkarte</span></button><button data-v="list" aria-pressed="false" title="Liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg><span>Liste</span></button></div>
-</div></header>
+</div></header><script>NAV.start();</script>
 <section id="atlas" aria-label="Weltkarte"></section>
 <main hidden>
   <nav id="cats" aria-label="Kategorien" hidden></nav>
   <div id="sections"><noscript>Diese Seite braucht JavaScript.</noscript></div>
   <section id="refs"></section>
 </main>
-<link rel="stylesheet" href="../learn/legal.css?v=2"><footer class="foot">Nicht mit GeoGuessr verbunden. Ein anderes Projekt als Learnable Meta. <a href="sources.html">Quellen und Lizenzen</a><a class="own" href="imprint.html">Impressum</a><a class="own" href="privacy.html">Datenschutz</a><a class="own" href="https://discord.gg/FCsgAk5pZg" target="_blank" rel="noopener">Discord</a></footer>
+<link rel="stylesheet" href="../learn/legal.css?v=3"><footer class="foot">Nicht mit GeoGuessr verbunden. Ein anderes Projekt als Learnable Meta. <a href="sources.html">Quellen und Lizenzen</a><a class="own" href="imprint.html">Impressum</a><a class="own" href="privacy.html">Datenschutz</a><a class="own" href="https://discord.gg/FCsgAk5pZg" target="_blank" rel="noopener">Discord</a></footer>
 <script>
 /* the list was open: show it before anything is drawn, so that the world map never flashes up first. The same rule as `view` in overview.js */
 try { if (location.hash || localStorage.getItem("learn.view") === '"list"') { document.body.classList.add("list"); document.getElementById("atlas").hidden = true; document.querySelector("main").hidden = false; for (const b of document.getElementById("views").children) b.setAttribute("aria-pressed", b.dataset.v === "list"); } } catch {}
@@ -51,6 +51,6 @@ try { if (location.hash || localStorage.getItem("learn.view") === '"list"') { do
 <script src="learn/parts.js?v=72616d"></script><script src="learn/sync.js?v=6c21c9"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/duel.js?v=da1c24"></script><script src="learn/live.js?v=a4f882"></script><script src="learn/history.js?v=cd54fe"></script>
 <script src="learn/cosmetics.js?v=814981"></script><script src="learn/collection.js?v=631b36"></script><script src="learn/friends.js?v=24c764"></script>
 <script src="../learn/atlas-data.js?v=1"></script><script src="learn/avatars.js?v=ab2e48"></script>
-<script src="learn/overview.js?v=64510a"></script><script src="learn/atlas.js?v=6db293"></script><script src="learn/connect.js?v=f180fb"></script><script src="learn/journey.js?v=840d40"></script><script src="learn/profile.js?v=298919"></script>
+<script src="learn/overview.js?v=64510a"></script><script src="learn/atlas.js?v=6db293"></script><script src="learn/connect.js?v=f180fb"></script><script src="learn/journey.js?v=840d40"></script><script src="learn/profile.js?v=869fc8"></script>
 </body>
 </html>

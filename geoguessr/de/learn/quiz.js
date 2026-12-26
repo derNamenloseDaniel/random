@@ -27,6 +27,7 @@ document.body.innerHTML = `
   ${focusTop}
   ${C.layers.length > 1 ? `<div class="seg" role="group" aria-label="Was lernen">${C.layers.map((l, i) => `<button data-layer="${l.id}" title="${esc(Cap(l.unit[1]))} (${i + 1})">${esc(l.label)}</button>`).join("")}${C.other ? `<a href="${C.other.page}" title="${esc(C.other.title)}"><span>${esc(C.other.label)}</span><span>${esc(C.other.short)}</span></a>` : ""}</div>` : ""}
   <button class="btn main" id="go">Quiz</button>
+  ${window.NAV?.button || ""}
 </header>
 <main>
   <div id="stage">

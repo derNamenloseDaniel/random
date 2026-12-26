@@ -51,9 +51,9 @@ function build(html = read, say = t => t) {
 <title>${say("Sources and licenses: learnable maps")}</title>
 <meta name="description" content="${say("Where the maps, data, photos and music of the learnable maps come from.")}">
 <link rel="alternate" hreflang="de" href="de/sources.html">
-<script src="learn/lang.js${ver("learn/lang.js")}"></script>
+<script src="learn/lang.js${ver("learn/lang.js")}"></script><script src="learn/nav.js${ver("learn/nav.js")}"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css${ver("learn/theme.css")}"><link rel="stylesheet" href="learn/overview.css${ver("learn/overview.css")}"><link rel="stylesheet" href="learn/legal.css${ver("learn/legal.css")}">
+<link rel="stylesheet" href="learn/theme.css${ver("learn/theme.css")}"><link rel="stylesheet" href="learn/overview.css${ver("learn/overview.css")}"><link rel="stylesheet" href="learn/nav.css${ver("learn/nav.css")}"><link rel="stylesheet" href="learn/legal.css${ver("learn/legal.css")}">
 </head>
 <body>
 <header class="top"><div>

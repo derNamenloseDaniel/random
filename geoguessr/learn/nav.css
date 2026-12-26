@@ -1,0 +1,47 @@
+/* The menu, see nav.js. It hangs in the header, so it has the colors of the night in both themes. */
+.nlist{list-style:none;margin:0;padding:0} .nlist li+li{border-top:1px solid #ffffff17}
+.nrow{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;text-decoration:none;line-height:1.25;cursor:pointer}
+.nrow b{display:block;font-size:16.5px;font-weight:900;font-style:italic} .nrow small{display:block;font-size:13px;font-weight:600;color:var(--soft)} .nrow .hot{margin-left:auto}
+.npic{flex:none;width:46px;height:46px;transition:transform var(--t-fast) var(--ease-out)} .nrow:hover,.nrow:focus-visible{background:#ffffff14} @media (hover:hover){.nrow:hover .npic{transform:scale(1.1) rotate(-4deg)}} .nrow:active .npic{transform:scale(.94)}
+.nwords{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;margin:8px 0 0!important;padding-top:4px!important;border-top:1px solid var(--line)} .nwords .npic{display:none} .nwords li:nth-child(2){border:0} .nwords .nrow{min-height:38px;padding:6px 8px} .nwords .nrow b{font-size:14.5px;font-weight:800}
+.nrow:focus-visible{outline-offset:-3px} .nrow[aria-current]{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.small .npic{width:26px;height:26px} .small .nrow b{font-size:15px;font-weight:800} .tight .npic{width:38px;height:38px} .tight .nrow{padding-block:6px} .tight .nrow b{font-size:15px}
+
+/* ---- the bar: from 1200 px, in the wide header of the start page. Below, the button does the same ---- */
+#nbar{display:none;align-items:center;gap:2px;flex:none;margin-right:auto} .nent{position:relative} .nent>button{position:relative;display:flex;align-items:center;gap:7px;height:44px;padding:0 11px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:18px;font-weight:900;font-style:italic;white-space:nowrap}
+.ntip{width:9px;height:7px;fill:currentColor;opacity:.75;transition:transform var(--t-fast) var(--ease-out)} [aria-expanded=true]>.ntip{transform:rotate(180deg);opacity:1}
+.nent>button::before,.nent>button::after{content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity var(--t-fast),transform var(--t-fast) var(--ease-out)} .nent>button::after{left:9px;right:9px;bottom:-1px;height:4px;border-radius:4px;background:#8a68ff;transform:scaleX(.3)} .nent>button::before{z-index:-1;inset:-14px -12px;background:radial-gradient(closest-side,#7a58eeb3,#7a58ee00)}
+.nent.here>button::after,.nent>[aria-expanded=true]::after{opacity:1;transform:none} .nent>[aria-expanded=true]::before{opacity:1} .nent>button:hover{background:#ffffff12}
+.nent.less{margin-left:13px} .nent.less::before{content:"";position:absolute;left:-8px;top:11px;height:22px;border-left:2px solid #ffffff2e;transform:skewX(-14deg)} .nent.less>button{font-size:15px;font-weight:800;color:var(--soft)} .nent.less>button:is(:hover,[aria-expanded=true]){color:var(--ink)}
+.ncard{position:absolute;z-index:var(--z-pop);left:-6px;top:calc(100% + 11px);width:340px;padding:8px;border:2px solid var(--rim);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);--from:40px 0;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
+.nent[data-g=clues] .ncard{width:440px} .ncard .tight{display:grid;grid-template-columns:1fr 1fr;column-gap:8px} .ncard .tight li:nth-child(2){border:0} .nent.less .ncard{width:250px}
+.nent:has(>.ncard:not([hidden]))::after{content:"";position:absolute;left:-6px;right:-30px;top:100%;height:13px} /* the way for the mouse */
+@media (min-width:1200px) and (min-height:501px){
+  .hasbar #nbar{display:flex} .hasbar #navb{display:none} .hasbar h1{margin-right:0} .hasbar .search{flex:1 1 150px}
+  .hasbar h1:has(#home){position:relative;isolation:isolate;align-self:stretch;display:grid;align-items:center;margin-right:34px} .hasbar h1:has(#home)::before{content:"";position:absolute;z-index:-1;left:-60px;right:-20px;top:-9px;bottom:-10px;background:linear-gradient(#7a58ee,#4a2fc0);border-right:2px solid #a78fff;border-radius:0 0 30px 0;transform:skewX(-16deg)}
+}
+@media (min-width:1200px) and (max-width:1499px){.hasbar #views span{display:none} .hasbar #views button{padding:7px 10px} .hasbar h1:has(#home){font-size:21px}}
+
+/* ---- the button. Where there is little room it stands at the place of the flag, the language is in the menu then ---- */
+.navb{position:relative;flex:none;display:grid;place-items:center;width:44px;height:40px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);transition:opacity var(--t-fast)} .navb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round} .navb:hover{background:var(--bg)} .navb:disabled{opacity:.35;cursor:default;background:none}
+header:not(.top) :is(.navb,.lang){order:4} /* the button for messages stands before them */ .top .navb{order:2} header:not(.top) .navb{margin-left:-4px}
+@media (max-width:1020px),(max-height:500px){header:not(.top):has(.navb) .lang{display:none} header:not(.top) .navb{width:51px;margin:0}}
+@media (max-width:820px),(max-height:500px){.top:has(.navb) .lang{display:none} .top .navb{position:absolute;right:8px;top:8px;width:51px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){header:not(.top) .navb{position:absolute;right:8px;top:8px}}
+
+/* ---- the window of the button: all groups side by side ---- */
+#nmenu{position:fixed;inset:62px 12px auto auto;margin:0;width:min(1010px,100vw - 24px);max-width:none;max-height:calc(100dvh - 74px);padding:0;border:2px solid var(--rim);border-radius:18px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);overflow:hidden;--from:calc(100% - 60px) 0} #nmenu[open]{display:flex;flex-direction:column} #nmenu::backdrop{background:#0b08204d}
+.nbody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px 14px;columns:3;column-gap:18px} .nbody section{break-inside:avoid;padding-bottom:12px} .nbody h2{margin:0;padding:4px 12px;font-size:14px;font-weight:800;color:var(--soft)} .nbody .npic{width:36px;height:36px} .nbody .small .npic{width:26px;height:26px} .nbody .nrow{padding-block:5px} .nbody .nrow b{font-size:15px} .nbody .nrow small{font-size:12.5px}
+.ntabs{display:none} #nmenu.quiet :focus-visible{outline:none} #nmenu.quiet .nrow:focus-visible:not(:hover,[aria-current]){background:none}
+@media (min-width:821px) and (max-width:1000px) and (min-height:501px){.nbody{padding:10px 8px;column-gap:6px} .nbody .nrow{gap:9px;padding-inline:8px}}
+/* a phone: a sheet from below. One group at a time, the groups at the lower edge */
+@media (max-width:820px),(max-height:500px){
+  #nmenu{inset:auto 0 0;width:100%;height:min(620px,100dvh - 24px);max-height:none;border-width:2px 0 0;border-radius:22px 22px 0 0;box-shadow:0 -8px 34px #000a} #nmenu::before{content:"";flex:none;align-self:center;width:44px;height:5px;margin:8px 0 2px;border-radius:9px;background:#ffffff40}
+  .nbody{columns:auto;padding:4px 12px 8px} .nbody section{display:none;padding:0} .nbody section.on{display:block} .nbody h2{padding:2px 8px 6px;font-size:23px;font-weight:900;font-style:italic;color:var(--ink)}
+  .nbody .nrow{min-height:54px;padding:6px 8px} .nbody .nrow b{font-size:16.5px} .nbody .nrow small{font-size:13.5px} .nbody .npic{width:40px;height:40px} .nbody .small .npic{width:30px;height:30px} .nbody .small .nrow,.nbody .tight .nrow{min-height:48px}
+  .ntabs{flex:none;display:flex;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #ffffff1f;background:#120e2b} .ntabs button{flex:1 1 0;min-width:0;display:grid;justify-items:center;align-content:center;gap:2px;height:52px;padding:0;border:0;border-radius:12px;background:none;color:var(--soft);font-size:12px;font-weight:800;line-height:1.2} .ntabs .npic{width:26px;height:26px;opacity:.75} .ntabs [aria-pressed=true]{background:#7a58ee59;color:#fff} .ntabs [aria-pressed=true] .npic{opacity:1;transform:translateY(-1px) scale(1.08)} .ntabs .nx{flex:0 0 44px;font-size:27px;font-weight:600}
+}
+@media (max-height:500px){#nmenu{height:calc(100dvh - 10px)} .nbody .nlist{display:grid;grid-template-columns:1fr 1fr;column-gap:14px} .nbody .nlist li:nth-child(2){border:0} .nbody h2{padding-bottom:0;font-size:18px} .nbody .nrow,.nbody .small .nrow,.nbody .tight .nrow{min-height:46px;padding-block:2px} .ntabs{padding-block:3px} .ntabs button{height:44px;grid-auto-flow:column;justify-content:center;align-items:center;gap:6px}}
+@media (max-width:359px){.ntabs button{font-size:11px}}
+
+#nsound{width:min(400px,calc(100vw - 20px));padding:18px 22px 20px;border:2px solid var(--rim);border-radius:24px;background:var(--pane);color:var(--ink);box-shadow:var(--shadow)} #nsound::backdrop{background:var(--veil)} #nsound h2{margin:0 0 12px;font-size:23px} #nsound .x{float:right;border:0;background:none;font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -10px 0 0;border-radius:10px}
