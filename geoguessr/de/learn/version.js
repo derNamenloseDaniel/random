@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.60", at:"2026-12-26T20:32+01:00", list:[["fixed", "Duell-Links funktionieren auch bei den größten Städten und den Départements in Frankreich."]]},
     {v:"1.59", at:"2026-12-26T20:28+01:00", list:[["better", "Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild."]]},
     {v:"1.58", at:"2026-12-26T20:25+01:00", list:[["better", "Zusammen spielen: Die Leiste zeigt, wie viel jeder von euch gelöst hat. Gegeneinander: Die Leiste des Gegners ist besser zu sehen."], ["better", "Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht."]]},
     {v:"1.57", at:"2026-12-26T20:20+01:00", list:[["new", "Erfolge: Verdiene dir beim Lernen und Spielen Abzeichen, Rahmen, Titel und mehr und zeig sie Freunden und im Live-Duell. Alles, was du bisher gelernt hast, zählt."]]},

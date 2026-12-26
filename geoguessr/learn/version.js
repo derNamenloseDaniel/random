@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.60", at:"2026-12-26T20:32+01:00", list:[["fixed", "Links to a duel work on the maps of the biggest cities and of the French departments, too."]]},
     {v:"1.59", at:"2026-12-26T20:28+01:00", list:[["better", "The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture."]]},
     {v:"1.58", at:"2026-12-26T20:25+01:00", list:[["better", "Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see."], ["better", "Sound settings: the lists say that they are about songs."]]},
     {v:"1.57", at:"2026-12-26T20:20+01:00", list:[["new", "Achievements: earn badges, frames, titles and more by learning and playing, and show them to friends and in live duels. What you have learned so far counts."]]},
