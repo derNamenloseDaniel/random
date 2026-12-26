@@ -3191,3 +3191,5 @@ After a wrong answer you see what your pick really looks like, right beside the 
 = Nach einer falschen Antwort siehst du direkt neben der Frage, wie deine Wahl wirklich aussieht.
 A file that fails to load no longer leaves an empty page.
 = Lädt eine Datei nicht, bleibt die Seite nicht mehr leer.
+Shared links in German carry the name Learnable maps.
+= Geteilte Links zeigen auch auf Deutsch den Namen Learnable maps.
