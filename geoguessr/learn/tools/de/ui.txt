@@ -3251,3 +3251,5 @@ A click on a place that is green already is no mistake any more.
 = Ein Klick auf ein Gebiet, das schon grün ist, zählt nicht mehr als Fehler.
 A shared link to a continent, or to a country on the map of the biggest cities, says so in its preview, and the map shows the chosen part when it opens.
 = Ein geteilter Link zu einem Kontinent oder zu einem Land auf der Karte der größten Städte nennt ihn in der Vorschau, und die Karte zeigt beim Öffnen den gewählten Teil.
+The sound button is at the top left of the map and stays there in a quiz and in a lesson. The button to share is beside the title.
+= Der Ton-Knopf sitzt oben links auf der Karte und bleibt dort auch im Quiz und beim Lernen. Der Knopf zum Teilen steht neben dem Titel.
