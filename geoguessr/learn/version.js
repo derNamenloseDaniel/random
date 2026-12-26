@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.68", at:"2026-12-26T22:16+01:00", list:[["new", "We are moving to learnablemaps.com. Your progress comes along."], ["fixed", "Four answers to choose from: every button answers again."]]},
     {v:"1.67", at:"2026-12-26T21:31+01:00", list:[["better", "Vietnam: more exact outlines of the provinces."], ["new", "A page with all sources and licenses."]]},
     {v:"1.66", at:"2026-12-26T21:20+01:00", list:[["new", "Chat: write to your friends, even while they are offline. With mute and block."], ["fixed", "Phones: the share button no longer touches the title."]]},
     {v:"1.65", at:"2026-12-26T21:07+01:00", list:[["new", "Chat during a live duel: a button beside the emotes, or Enter. New messages show up as a bubble, a number counts what is unread."], ["new", "Emojis in the chat: type :lol: or pick one from the list."]]},
