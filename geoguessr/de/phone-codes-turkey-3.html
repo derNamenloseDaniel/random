@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-turkey.html" data-view="3"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Alle Vorwahlen der Türkei</title>
+<meta name="description" content="Jede Provinz hat ihre Vorwahl, nur Istanbul hat zwei. Lern alle 82, und eine Nummer zeigt dir die Provinz.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Alle Vorwahlen der Türkei">
+<meta property="og:description" content="Jede Provinz hat ihre Vorwahl, nur Istanbul hat zwei. Lern alle 82, und eine Nummer zeigt dir die Provinz.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/phone-codes-turkey-3.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/phone-codes-turkey-3.jpg?v=445240ab">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alle Vorwahlen der Türkei, 82 Vorwahlen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-turkey-3.html">
+<script src="../learn/lang.js?v=4"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=f8d51e"></script><script src="learn/sound.js?v=c0914a"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="phone-codes-turkey.js?v=551559"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=12"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=9"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=1">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/turkey-phone.js?v=1"></script><script src="learn/names/turkey-phone.js?v=6a40bf"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Vorwahlen Türkei: 1. Ziffer", text:"2, 3 oder 4? Die erste Ziffer einer Nummer zeigt dir: Westen, Mitte oder Osten der Türkei."},
+    2:{title:"Vorwahlen Türkei: 2 Ziffern", text:"Zwei Ziffern einer Nummer grenzen die Türkei auf eines von {n} Gebieten ein. Lern, wo sie liegen."},
+    3:{title:"Alle Vorwahlen der Türkei", text:"Jede Provinz hat ihre Vorwahl, nur Istanbul hat zwei. Lern alle {n}, und eine Nummer zeigt dir die Provinz."}
+  },
+  key:"turkey-phone", id:"trcodes", country:"Türkei", placeholder:"z. B. 0312 213 29 65 oder Ankara", search:"turkey phone",
+  layers:[{
+    id:"1", label:"1. Ziffer", unit:["Zone", "Zonen"], ask:"number", show:"key",
+    groups:{
+      2:{n:"Der Westen", h:140, s:46},
+      3:{n:"Die Mitte", h:46, s:84},
+      4:{n:"Der Osten", h:214, s:72}
+    }
+  }, {
+    id:"2", label:"2 Ziffern", shade:"digit", unit:["Gebiet", "Gebiete"], ask:"number", show:"key",
+    groups:{
+      2:{n:"Der Westen", h:140, s:46, k:"21 ist Istanbul, 23 İzmir, 24 Antalya. 22 liegt rund um Bursa."},
+      3:{n:"Die Mitte", h:46, s:84, k:"31 ist Ankara, 33 Konya. 32 ist die Südküste, 36 und 37 sind das Schwarze Meer."},
+      4:{n:"Der Osten", h:214, s:72, k:"45 und 46 sind das Schwarze Meer, 43 und 47 der äußerste Osten, 41 und 48 der Süden."}
+    }
+  }, {
+    id:"3", label:"Vorwahlen", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"key",
+    groups:{
+      21:{n:"Istanbul, Thrakien, Çanakkale", h:350, s:66, k:"212 und 216 sind Istanbul. 282 bis 288 liegen westlich davon."},
+      22:{n:"Von Balıkesir bis Eskişehir", h:276, s:50, k:"262, 226, 224 und 266 liegen am Marmarameer."},
+      23:{n:"Die Ägäisküste", h:214, s:72, k:"232, 256 und 252 sind die Küste, von oben nach unten."},
+      24:{n:"Antalya und nördlich davon", h:92, s:50, k:"242 ist die Küste. 246 und 248 sind die Seen nördlich davon."},
+      31:{n:"Ankara und nordwestlich davon", h:140, s:46, k:"372 und 378 liegen am Schwarzen Meer."},
+      32:{n:"Konya und die Südküste", h:24, s:82, k:"324, 322, 328 und 326 sind die Küste, von links nach rechts."},
+      34:{n:"Von Gaziantep bis Tokat", h:214, s:72, k:"Von Süden nach Norden: 348, 342, 344, 346, 356."},
+      36:{n:"Das Schwarze Meer um Samsun", h:46, s:84, k:"366, 368 und 362 sind die Küste, von links nach rechts. 364 liegt im Landesinneren."},
+      38:{n:"Kappadokien", h:350, s:66, k:"386, 384 und 388 von oben nach unten, 382 links davon."},
+      41:{n:"Von Diyarbakır bis Malatya", h:322, s:58, k:"412, 414 und 416 sind der Süden, 422 bis 428 liegen nördlich davon."},
+      43:{n:"Der äußerste Osten", h:140, s:46, k:"Von oben nach unten: 478, 474, 476, 472, dann 432 und 438."},
+      44:{n:"Das Schwarze Meer um Trabzon", h:276, s:50, k:"452, 454, 462, 464 und 466 sind die Küste, von links nach rechts."},
+      48:{n:"Der Südosten", h:46, s:84, k:"482 und 486 liegen an der Grenze, 488 und 484 nördlich davon."}
+    }
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Nach der 0 kommen 10 Ziffern. Die ersten drei sind die Vorwahl: 0<b>312</b> 213 29 65 ist Ankara.</p><figure class="photo"><img src="../learn/img/intro-phone-codes-turkey.webp" width="686" height="400" loading="lazy" alt="Gelbes Schild in einem Schaufenster: Tel 0236 231 45 09, Cep 0532 553 29 28" style="width:300px;margin:0 auto"><figcaption>Tel: 0<mark>236</mark> 231 45 09 <span>Manisa. Darunter, Cep 05… ist ein Handy</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Emlakc%C4%B1_-_panoramio.jpg" target="_blank" rel="noopener">balabanemlak</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, zugeschnitten</small></figure>
+    <p>Jede Provinz hat ihre eigene Vorwahl. Nur Istanbul hat zwei: <b>212</b> in Europa, <b>216</b> in Asien.</p>
+    <p>05 ist ein Handy. 0800, 0850 und 444 sagen nichts über den Ort.</p>`,
+  // as on real signs, with real codes. {} = the digits that are asked
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join("");
+    const r = LEARN_DATA.codes[key]?.split(" ") || [""], end = () => { const e = r[rnd(0, r.length - 1)]; return e === "-" ? "" : e; };
+    const c = "{}" + end(key), a = d(3), b = d(2), e = d(2);
+    return [`0${c} ${a} ${b} ${e}`, `0${c} ${a} ${b} ${e}`, `0 ${c} ${a} ${b} ${e}`, `(0${c}) ${a} ${b} ${e}`, `0 (${c}) ${a} ${b} ${e}`, `0.${c}.${a} ${b} ${e}`, `Tel: 0${c} ${a} ${b} ${e}`, `+90 ${c} ${a} ${b} ${e}`];
+  },
+  parse(text) { // without +90 and the 0, digits only
+    const d = text.replace(/^\D*(\+|00)\s*90/, "").replace(/\D/g, ""); return d.replace(/^0/, "");
+  },
+  links:[["https://www.plonkit.net/turkey", "Guide von Plonk It: Türkei", "Alle anderen Hinweise zum Land."]],
+  about:`Jede Provinz hat eine Vorwahl, Istanbul hat zwei. Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Turkey" target="_blank" rel="noopener">Wikipedia</a>, geprüft mit <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>. Provinzen: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, vereinfacht. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Straßen: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Nachbarländer, Flüsse und Seen: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Westen, Mitte, Osten", en:"West, middle, east", ch:"1. Ziffer", keys:["2", "3", "4"], html:`Eine Ziffer reicht für ein Drittel des Landes.`, play:["den Teil des Landes kennst du schon an der ersten Ziffer", "die zweite Ziffer bringt dich viel näher heran"]},
+    {layer:"2", g:"2", ch:"2 Ziffern"},
+    {layer:"2", g:"3"},
+    {layer:"2", g:"4"},
+    {layer:"3", t:"Die größten Städte", en:"The biggest cities", ch:"Große Städte", keys:["212", "216", "312", "232", "224", "242", "342", "332"], html:`Istanbul, Ankara, İzmir, Bursa, Antalya, Gaziantep und Konya. Diese siehst du am häufigsten.`},
+    {layer:"3", g:"21", ch:"2xx"},
+    {layer:"3", g:"22"},
+    {layer:"3", g:"23"},
+    {layer:"3", g:"24"},
+    {layer:"3", g:"31", ch:"3xx"},
+    {layer:"3", g:"32"},
+    {layer:"3", g:"34"},
+    {layer:"3", g:"36"},
+    {layer:"3", g:"38"},
+    {layer:"3", g:"41", ch:"4xx"},
+    {layer:"3", g:"43"},
+    {layer:"3", g:"44"},
+    {layer:"3", g:"48"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/turkey-phone.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=2bf0bd"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=a2e00d"></script><script src="learn/history.js?v=3f08b3"></script>
+<script src="learn/cosmetics.js?v=aa116a"></script><script src="learn/collection.js?v=0844eb"></script><script src="learn/friends.js?v=2590aa"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=886134"></script><script src="../learn/places/turkey-phone.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script>
+</body></html>

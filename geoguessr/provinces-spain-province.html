@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-provinces-spain.html" data-view="province"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Provinces of Spain</title>
+<meta name="description" content="Zamora, Teruel or Jaén? Learn the 50 provinces and a name on a sign becomes a place on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Provinces of Spain">
+<meta property="og:description" content="Zamora, Teruel or Jaén? Learn the 50 provinces and a name on a sign becomes a place on the map.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/provinces-spain-province.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/provinces-spain-province.jpg?v=42df516c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Provinces of Spain, 50 provinces">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/provinces-spain-province.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=53"></script><script src="learn/sound.js?v=3"></script>
+<script src="learn/city-tips.js?v=2" data-cities="provinces-spain.js?v=965477"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=12"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/spain-provinces.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    region:{title:"Regions of Spain", text:"From Galicia to Andalucía: learn the {n} regions of Spain. Many road signs carry their letters."},
+    province:{title:"Provinces of Spain", text:"Zamora, Teruel or Jaén? Learn the {n} provinces and a name on a sign becomes a place on the map."}
+  },
+  key:"spain-provinces", id:"esprov",
+  country:"Spain",
+  placeholder:"e.g. Aragón, Teruel or Sevilla",
+  search:"spain",
+  layers:[{
+    id:"region", label:"Regions", unit:["region", "regions"], ask:"name", show:"name", beside:true,
+    groups:{
+      north:{n:"North coast and Ebro", h:140, s:46, k:"From the Atlantic to La Rioja: six regions, most of them small."},
+      east:{n:"East", h:28, s:84, k:"Aragón inland, the other three on the Mediterranean."},
+      middle:{n:"Middle", h:268, s:48, k:"Madrid with the two Castillas around it, and Extremadura at the border with Portugal."},
+      south:{n:"South", h:350, s:62, k:"Only one region, from Portugal to the Mediterranean."},
+      isles:{n:"Islands", h:206, s:66, k:"The Canarias are far out in the Atlantic, off Africa. Here they are drawn in the corner."}
+    },
+    hints:{
+      GA:"The northwest corner, north of Portugal.", AS:"The green coast around Oviedo and Gijón.", CB:"The coast around Santander.", PV:"Around Bilbao, up to France.", NC:"Around Pamplona, in the west of the Pyrenees.", RI:"Small, inland on the Ebro. Famous for wine.",
+      AR:"From the Pyrenees to Teruel, around Zaragoza.", CT:"The northeast corner, around Barcelona.", VC:"The coast around Valencia and Alicante.", MC:"The dry southeast, between Alicante and Almería.",
+      CL:"The largest region, north of Madrid.", MD:"The capital and the area around it.", CM:"The plain south and east of Madrid, the land of Don Quijote.", EX:"At the border with Portugal, around Cáceres and Badajoz.",
+      AN:"The whole south, around Sevilla.", IB:"Mallorca, Menorca, Ibiza and Formentera.", CN:"Seven large volcanic islands off Africa."
+    }
+  },{
+    id:"province", label:"Provinces", unit:["province", "provinces"], ask:"name", show:"name", beside:true,
+    groups:{
+      north:{n:"North coast and Ebro", h:140, s:46, k:"Four in Galicia, three in País Vasco. Asturias, Cantabria, Navarra and La Rioja are a region and a province at once."},
+      aragon:{n:"Aragón", h:46, s:82, k:"Three on top of each other: Huesca, Zaragoza, Teruel."},
+      cat:{n:"Catalunya", h:8, s:72, k:"Three on the coast, Lleida inland."},
+      east:{n:"Valencia and Murcia", h:28, s:84, k:"Four along the coast, from north to south: Castellón, Valencia, Alicante, Murcia."},
+      cyl:{n:"Castilla y León", h:268, s:48, k:"Nine provinces. Valladolid is in the middle, the others form a ring around it."},
+      middle:{n:"Madrid and the southwest", h:206, s:58, k:"Five provinces of Castilla-La Mancha around Madrid, two of Extremadura at the border."},
+      south:{n:"Andalucía", h:328, s:54, k:"Eight provinces. Sevilla, Córdoba and Jaén are along the river Guadalquivir."},
+      isles:{n:"Islands", h:186, s:56, k:"Three provinces: one in the Mediterranean, two in the Atlantic."}
+    },
+    hints:{
+      C:"The northwest tip, with Santiago de Compostela.", LU:"From the north coast deep into the mountains.", OR:"The only one of Galicia without a coast.", PO:"The southwest of Galicia, with Vigo.", O:"The long coast with Oviedo and Gijón.", S:"The coast around Santander, between Asturias and Bilbao.",
+      BI:"The coast around Bilbao.", SS:"The coast next to France, around San Sebastián.", VI:"The one without a coast, around Vitoria-Gasteiz.", NA:"The west of the Pyrenees, around Pamplona.", LO:"Small, on the Ebro south of Navarra.",
+      HU:"The north, in the Pyrenees.", Z:"The middle, on the Ebro.", TE:"The south. Mountains and hardly any people.",
+      L:"Inland, from the plain to the high Pyrenees.", GI:"The corner next to France, with the Costa Brava.", B:"The coast in the middle.", T:"The south, with the delta of the Ebro.",
+      CS:"The north of the region.", V:"The middle.", A:"The south, with Benidorm and Elche.", MU:"South of Alicante, with Cartagena.",
+      LE:"The northwest, next to Galicia and Asturias.", P:"Narrow, from the mountains of Cantabria to Valladolid.", BU:"The northeast, next to La Rioja.", SO:"The east, next to Aragón. Hardly any people.", ZA:"The west, at the northeast corner of Portugal.", VA:"The middle.", SG:"North of Madrid, with a Roman aqueduct.", AV:"West of Madrid, with the famous city walls.", SA:"The southwest, next to Portugal.",
+      M:"The triangle around the capital.", GU:"Northeast of Madrid.", CU:"East of Madrid, up to Valencia and Teruel.", TO:"South and west of Madrid.", CR:"The southwest of La Mancha, with the windmills.", AB:"The southeast, next to Murcia and Alicante.", CC:"The north of Extremadura.", BA:"The south of Extremadura. The largest province of Spain.",
+      H:"The west, next to Portugal.", SE:"In the west, along the lower Guadalquivir.", CO:"North of Málaga, between Sevilla and Jaén.", J:"The north, full of olive trees.", CA:"The southern tip, with Gibraltar next to it.", MA:"The coast in the middle, with Marbella.", GR:"The mountains of the Sierra Nevada, down to the sea.", AL:"The dry east, with greenhouses on the coast.",
+      PM:"Mallorca, Menorca, Ibiza and Formentera.", GC:"The eastern islands: Gran Canaria, Fuerteventura and Lanzarote.", TF:"The western islands: Tenerife, La Palma, La Gomera and El Hierro."
+    }
+  }],
+  introTitle:"Regions and provinces",
+  intro:`<p>Spain has 17 regions, the "comunidades autónomas". They are made of 50 provinces. Seven regions have only one province: Asturias, Cantabria, Navarra, La Rioja, Madrid, Murcia and the Illes Balears.</p><figure class="photo"><img src="learn/img/intro-provinces-spain.webp" width="485" height="400" loading="lazy" alt="Green border sign: Castilla-La Mancha, Provincia de Guadalajara" style="width:300px;margin:0 auto"><figcaption>Region on top, <mark>province</mark> below <span>Guadalajara, on the N-211</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Cartel_entrada_CLM_por_N-211.jpg" target="_blank" rel="noopener">Robot8A</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>Most provinces have the name of their capital. So a city on a sign often gives the province as well.</p>
+    <p>The letters of the road numbers come from regions and provinces. They have a quiz of their own: <a href="learnable-road-letters-spain.html">Road letters of Spain</a>.</p>`,
+  links:[["https://www.plonkit.net/spain", "Plonk It guide: Spain", "All other clues for the country."]],
+  about:`Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (Instituto Nacional de Estadística, 2018), simplified. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Phone codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Spain" target="_blank" rel="noopener">Wikipedia</a>. Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. The cities of Ceuta and Melilla in Africa belong to no province and are not on the map.`,
+  lesson:[
+    {intro:1},
+    {g:"north", ch:"regions", t:"North coast and Ebro"}, {g:"east", t:"East"}, {g:"middle", t:"Middle"}, {g:["south", "isles"], t:"South and islands", play:["you know every region of Spain", "the provinces are next"]},
+    {layer:"province", g:"north", ch:"provinces", t:"Provinces of the north"}, {layer:"province", g:["aragon", "cat"], t:"Aragón and Catalunya"}, {layer:"province", g:"east", t:"Valencia and Murcia"},
+    {layer:"province", g:"cyl", t:"Castilla y León"}, {layer:"province", g:"middle", t:"Madrid and the southwest"}, {layer:"province", g:"south", t:"Andalucía"}, {layer:"province", g:"isles", t:"Islands"},
+    {layer:"province", t:"Phone numbers", ch:"phone numbers", ask:"name", word:"area", task:"Click any province with this phone code.", html:`Landline numbers have nine digits and start with 9. The second digit already gives the part of the country. Numbers with 6 or 7 are cell phones and do not help.`, parts:{
+      t1:{n:"91", t:"Madrid", more:/^91/, h:350}, t2:{n:"92x", t:"West of Madrid, Extremadura and the Canarias", more:/^92/, h:58}, t3:{n:"93", t:"Barcelona", more:/^93/, h:28}, t4:{n:"94x", t:"País Vasco and its neighbors, and Guadalajara", more:/^94/, h:208},
+      t5:{n:"95x", t:"Andalucía", more:/^95/, h:128}, t6:{n:"96x", t:"Valencia, Murcia, Albacete and Cuenca", more:/^96/, h:285}, t7:{n:"97x", t:"Aragón, Catalunya and Balears, also Soria and Palencia", more:/^97/, h:178}, t8:{n:"98x", t:"Galicia, Asturias, León, Zamora and Valladolid", more:/^98/, h:320}}},
+    {layer:"province", t:"All provinces", ch:"all provinces", html:`Now all of them, 12 at a time.`, plain:1},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/spain-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=12"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/spain-provinces.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

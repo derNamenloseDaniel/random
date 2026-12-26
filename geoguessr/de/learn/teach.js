@@ -174,7 +174,7 @@ if (C.lesson) (() => {
     document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]); before.i = i;
   }
   function close() {
-    clearTimeout(timer); hideLines(false); lesson = null; shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
+    clearTimeout(timer); hideLines(false); lesson = null; HIST.follow(); shown = null; box.hidden = back.hidden = true; box.innerHTML = ""; document.body.classList.remove("teach", "docked", "quiz"); header.inert = side.inert = stage.inert = false; room = {}; settled = true;
     const stay = before.mode !== mode && before.i !== i; type = before.type; /* the layer of the last slide stays open, unless the lesson was only looked at */ if (before.mode !== mode && !stay) setLayer(before.mode); else { if (stay) { showTypes(); fillSets(); before.chosen = null; before.text = ""; } use(mode); } if (before.bare) setBare(true); show(null); progress(); if (before.chosen) select(before.chosen); if (before.text) { $("#find").value = before.text; runFilter(before.text); } fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) { place(); room = {}; } });

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-highways-norway.html" data-view="r3"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Norway: roads with 3 digits</title>
+<meta name="description" content="1 is around Oslo, 8 the north: the first digit gives you the region. 233 roads to find on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Norway: roads with 3 digits">
+<meta property="og:description" content="1 is around Oslo, 8 the north: the first digit gives you the region. 233 roads to find on the map.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/highways-norway-r3.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/highways-norway-r3.jpg?v=61238468">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Norway: roads with 3 digits, 233 county roads">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/highways-norway-r3.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=53"></script><script src="learn/sound.js?v=3"></script>
+<script src="learn/city-tips.js?v=2" data-cities="highways-norway.js?v=926991"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=12"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/norway-highways.js?v=2"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    m:{title:"Norway: E roads and 2 digits", text:"The numbers count up from the southeast around the coast to the far north. Place {n} roads of Norway."},
+    r3:{title:"Norway: roads with 3 digits", text:"1 is around Oslo, 8 the north: the first digit gives you the region. {n} roads to find on the map."}
+  },
+  key:"norway-highways", id:"nohwy", country:"Norway", placeholder:"e.g. E6 or 85",
+  search:"norway highways", filter:{examples:["E6", "85", "88x"]},
+  green:["2", "3", "4", "5", "7", "9", "13", "15", "19", "22", "25", "36", "41", "52", "70", "73", "77", "80", "83", "85", "92", "94", "110", "150", "159", "163", "350", "509", "555", "651", "658", "827"], // national roads, their signs are green like those of the E roads
+  layers:[{
+    id:"m", label:"E and 2 digits", unit:["road", "roads"], ask:"shield", show:"shield", shield:"no", modes:["find", "name", "towns"],
+    groups:{
+      e:{n:"E roads", h:152, s:44, k:"E6 is the backbone from south to north. E39 follows the west coast, E10 crosses Lofoten."},
+      a:{n:"2 to 17: the long ones", h:28, s:80, k:"All long. 3, 4 and 7 start in the east, 5, 13 and 15 in the west, 17 follows the coast in the north."},
+      b:{n:"19 to 35: the east", h:334, s:66, k:"From the Oslofjord up to Røros."},
+      c:{n:"36 to 47: the south", h:206, s:72, k:"From Telemark along the south coast to Haugesund."},
+      d:{n:"48 to 65, 79: the west", h:46, s:84, k:"The fjords, from Hardanger up to Kristiansund."},
+      f:{n:"70 to 78: the middle", h:268, s:54, k:"From Kristiansund up to Mosjøen."},
+      g:{n:"80 to 87: the north", h:190, s:70, k:"From Bodø up to Senja."},
+      h:{n:"91 to 98: the far north", h:0, s:64, k:"From Tromsø to the Russian border."}
+    },
+    hints:{"E6": "The backbone: Oslo, Trondheim, Narvik, Alta, up to Russia.", "E8": "From Tromsø to Finland.", "E10": "All along Lofoten, then to Sweden.", "E12": "From Mo i Rana to Sweden.", "E14": "From Trondheim to Sweden.", "E16": "Oslo to Bergen through the mountains.", "E18": "The south coast through Oslo to Sweden.", "E39": "The west coast, with many ferries.", "E45": "Through the empty plateau of Finnmark.", "E69": "To the North Cape.", "E75": "Around the coast of the Varanger peninsula.", "E105": "The road to Russia.", "E134": "Across southern Norway to Haugesund.", "E136": "From the mountains down to Ålesund.", "3": "East of E6, the short way from Oslo to Trondheim.", "7": "Over the Hardangervidda plateau.", "9": "Up the Setesdal valley.", "13": "Along the fjords: Odda, Voss, Vik.", "15": "From the outer coast to Gudbrandsdalen.", "17": "The coast road of Nordland, with many ferries.", "27": "Along the mountains of Rondane.", "40": "Up the Numedal valley.", "44": "The coast between Flekkefjord and Stavanger.", "51": "Over the Valdresflye plateau.", "52": "Over the mountains to Hemsedal.", "55": "Over the Sognefjellet mountains.", "63": "Geiranger and the hairpins of Trollstigen.", "64": "The Atlantic Road, bridges from island to island.", "82": "The whole length of Vesterålen.", "85": "From Lødingen to Vesterålen.", "86": "Crosses Senja.", "92": "Through Karasjok to Finland. A short second part is at Neiden.", "98": "The far northeast: Lakselv to Tana Bru."}
+  }, {
+    id:"r3", label:"3 digits", unit:["county road", "county roads"], ask:"shield", show:"shield", shield:"no", modes:["find", "name"],
+    groups:{
+      h1:{n:"1xx: around Oslo", h:334, s:66},
+      h2:{n:"2xx: inland", h:28, s:80},
+      h3:{n:"3xx: Vestfold and Telemark", h:206, s:72},
+      h4:{n:"4xx: the south", h:46, s:84},
+      h5:{n:"5xx: southwest", h:268, s:54},
+      h6:{n:"6xx: the fjords", h:190, s:70},
+      h7:{n:"7xx: Trøndelag", h:142, s:50, k:"800 and 950 are here, too."},
+      h8a:{n:"8xx: Nordland", h:310, s:56},
+      h8b:{n:"8xx: Lofoten to Tromsø", h:228, s:66},
+      h9:{n:"88x, 89x: Finnmark", h:0, s:64}
+    }
+  }],
+  introTitle:"How the numbers work",
+  intro:`<p><b>Green</b> signs are E roads and national roads, <b>white</b> ones are county roads.</p><figure class="photo"><img src="learn/img/no-road-sign.webp" width="448" height="182" loading="lazy" alt="Orange sign about works with the white number plate 306"><figcaption><mark>3</mark>06 <span>Vestfold, the region of the 3</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:306_hvarnes_nes.jpg" target="_blank" rel="noopener">Peter Fiskerstrand</a>, public domain, cropped</small></figure>
+    <p><b>Two digits</b> count up from the southeast around the coast to the far north: 20s in the east, 40s in the south, 60s in the west, 80s and 90s in the north.</p>
+    <p><b>Three digits</b> do the same with the first one:</p>
+    <table><tr><td><b>1</b></td><td>around Oslo</td></tr><tr><td><b>2</b></td><td>inland, north of Oslo</td></tr><tr><td><b>3,&nbsp;4</b></td><td>the south</td></tr><tr><td><b>5,&nbsp;6</b></td><td>the west</td></tr><tr><td><b>7</b></td><td>Trøndelag</td></tr><tr><td><b>8</b></td><td>the north</td></tr></table>`,
+  links:[["https://www.plonkit.net/norway", "Plonk It guide: Norway", "All other clues for the country."]],
+  about:`Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), December 2026, simplified. Roads with three digits below 20 km are left out. Ferries are gaps in the line. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Coast and neighboring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"m", t:"The big ones", ch:"E roads", keys:"E6 E18 E39 E16 E134 E10".split(" "), html:`Everything else hangs on these six.`},
+    {layer:"m", t:"All E roads", ch:"E roads", g:"e", html:`The short ones lead to Sweden, Finland, Russia and the North Cape.`, play:["you know all the E roads", "the numbers between them go around the country"]},
+    {layer:"m", t:"Where the numbers are", ch:"2 digits", ask:"name", task:"Click any road of this group.", parts:{b:{n:"19 to 35", t:"The east", g:"b", h:334}, c:{n:"36 to 47", t:"The south", g:"c", h:206}, d:{n:"48 to 65", t:"The west", g:"d", h:46}, f:{n:"70 to 78", t:"The middle", g:"f", h:268}, g:{n:"80 to 87", t:"The north", g:"g", h:190}, h:{n:"91 to 98", t:"The far north", g:"h", h:0}}, html:`The numbers go once around the country.`},
+    {layer:"m", g:"a", ch:"2 digits"},
+    {layer:"m", t:"Roads with two digits", ch:"2 digits", pick:["b", "c", "d", "f", "g", "h"], html:`Now part by part.`},
+    {layer:"r3", t:"Roads with three digits", ch:"3 digits", ask:"name", task:"Click any road of this group.", parts:{o:{n:"1xx", t:"Around Oslo", g:"h1", h:334}, i:{n:"2xx", t:"Inland, north of Oslo", g:"h2", h:28}, t:{n:"3xx, 4xx", t:"The south", g:["h3", "h4"], h:206}, w:{n:"5xx, 6xx", t:"The west", g:["h5", "h6"], h:46}, m:{n:"7xx", t:"Trøndelag", g:"h7", h:142}, n:{n:"8xx", t:"The north", g:["h8a", "h8b", "h9"], h:228}}, html:`Too many to learn one by one, but the first digit gives the region.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=12"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/norway-highways.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

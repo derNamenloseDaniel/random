@@ -123,7 +123,7 @@ What was right at the first try is stored per item (`right`), once for "in order
 
 `learn/picker.js` builds the choice from the layer: `modes` (how), order (with `ask` `"number"`, `"shield"` or `"name"`), all, due for review, the 20 known least (more than 40 items) and every group. `k` of a group is the text at the bottom, so keep it to about 100 characters. In order: missed ones come again at the end, the round has its own best time and does not count as learned, because the order gives a lot away.
 
-Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>&start`, or `?find=<text>`. A road filter keeps `?find=R56x` in the address, so it can be shared.
+Address: `?mode=<layer>&type=<find|name|towns>&set=<group|all|due|filter:option>&start`, or `?find=<text>`. What the address bar shows: see "The address of a view".
 
 `base.lines` lies on top of areas as a dashed white line (with more than 150 areas as a dark one), and below roads.
 
@@ -193,7 +193,7 @@ What a quiz is about is shown with icons from `chips.js`, the same everywhere: `
 
 Discord, WhatsApp and others show a title, a sentence and a picture for a shared link. `views` in `window.LEARN` holds title and text for every layer (`map-quiz.js`: for `2` and `3`). They are also the headline and the name of the browser tab.
 
-- **New quiz, new layer, new title or another number of items:** write `views` and the German lines in `tools/de/pages.txt`, then `node learn/tools/previews.js`. It makes what is missing: the pictures in `preview/`, the tags between `<!-- previews.js -->` and `<!-- /previews.js -->`, the small pages in `go/`, the German pages. Never edit these by hand.
+- **New quiz, new layer, new title or another number of items:** write `views` and the German lines in `tools/de/pages.txt`, then `node learn/tools/previews.js`. It makes what is missing: the pictures in `preview/`, the tags between `<!-- previews.js -->` and `<!-- /previews.js -->`, the German pages and the pages of the views. Never edit these by hand.
 - **New shapes or colors:** `node learn/tools/previews.js <page> [layer]`, for example `node learn/tools/previews.js provinces-peru`. The tool does not notice this by itself.
 - It needs Chrome and `npm ci` in `tests/`. `node learn/tools/previews.js check` needs neither and writes nothing; `data_check.js` runs it too.
 - Titles: at most 36 letters, what the view asks, no "Learnable". After a colon comes what makes the view different ("Bollards: easy"), the picture shows that in yellow. Texts: at most 120 letters.
@@ -201,7 +201,20 @@ Discord, WhatsApp and others show a title, a sentence and a picture for a shared
 - Look at every new picture, also at 400 px, the width of a phone. `LOOK`, `PICK` (which six pictures), `VIEW` (which part of the map) and `FRAMED` (white ground) are at the top of `previews.js`. Photos are never used, because a preview has no room for the author. A picture with kanji needs a computer with a Japanese font.
 - Shapes come from our own data, the font is Nunito (`fonts/`, OFL). Never a logo, font or picture of GeoGuessr.
 
-**Why `go/`:** GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. So every layer except the first has a page `go/<name>-<layer>.html` with its own tags. It leads to the real page at once and keeps everything behind `?` and `#`. `HIST.address` makes these links for the share buttons and for challenges. An address copied from the browser shows the preview of the first layer. So the map has a button "Copy link" with the zoom buttons (`linkButton` in `history.js`): the open view, its road map and a road filter. In the pictures, below a title, the map shows all its shapes, also what the quiz leaves out in the far north.
+In the pictures, below a title, the map shows all its shapes, also what the quiz leaves out in the far north.
+
+## The address of a view
+
+The address bar follows every choice at once, without new entries for the back button. A copied address leads exactly there and has the right preview.
+
+- **A page for every view:** `world.html` (the first one), `world-side.html`, `de/world-side.html`. GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. These pages are whole copies of the real page with their own tags and `<html data-page="learnable-world.html" data-view="side">`. `translate.js` writes them each time it runs, `data_check.js` compares them. Never edit them. They add no loading and no redirect.
+- **Two kinds of address:** `learnable-world.html` opens with what the player used last. Links on the site go there. The page of a view is exact: what its address does not say is the default (all, find, area map, mixed, no time limit).
+- **One function:** `HIST.address(link)` in `history.js` makes the short address from a full link, for the address bar, the button "Copy link", results and challenges. A quiz page says with `openLink()` what is open, and `HIST.follow()` is called after each choice. A new choice needs both.
+- **In the address:** `set`, `type`, `order`, `rush`, `view=road`, `quiz` (the choice of a quiz is open, or a quiz runs), `find` (a road filter), `sv`, `terr`, `one` (0 or 1, only when changed), `land` (country, when `set` is a part). A running quiz keeps what was started. A duel has no `quiz`, it comes back by itself.
+- **The name of the page is `LEARN_PAGE`** (`lang.js`), never `location.pathname`. Progress, duels and friends always use the real name.
+- **The first view has no name in its address.** If another layer becomes the first one, shared links change their meaning.
+- `go/` holds the links that were shared before 1.56. They lead to these pages.
+- With `file://` the browser does not let a page change its name in the address, only `find` and the country stay there. `tests/address_test.js` uses a server.
 
 ## Links into a quiz
 

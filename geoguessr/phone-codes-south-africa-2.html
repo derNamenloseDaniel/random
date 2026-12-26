@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-south-africa.html" data-view="2"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>All area codes of South Africa</title>
+<meta name="description" content="011 is Johannesburg, 021 is Cape Town. Learn all 36 area codes and a number shows you the place.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="All area codes of South Africa">
+<meta property="og:description" content="011 is Johannesburg, 021 is Cape Town. Learn all 36 area codes and a number shows you the place.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/phone-codes-south-africa-2.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-south-africa-2.jpg?v=e2252fe6">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="All area codes of South Africa, 36 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-south-africa-2.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=53"></script><script src="learn/sound.js?v=3"></script>
+<script src="learn/city-tips.js?v=2" data-cities="phone-codes-south-africa.js?v=503093"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=12"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/south-africa-phone.js?v=4"></script>
+<script>
+{
+const ZONES = { // both layers use the same colors. k = where the codes are, checked against the shapes
+  1:{n:"Northeast", h:150, s:55, k:"Gauteng in the middle, then clockwise around it.",
+    ways:[["11 12 16", "Gauteng: middle, top, bottom."], ["15 13 17 18 14", "Around it, clockwise from the top."]]},
+  2:{n:"West", h:214, s:72, k:"Down the coast. 023 is inland.",
+    ways:[["27 22 21 28", "The coast, top to bottom.", "27 ~32,340 ~70,425 *"], ["23", "Inland."]]},
+  3:{n:"KwaZulu-Natal", h:350, s:70, k:"Down the coast, then down the inland.",
+    ways:[["35 32 31 39", "The coast, top to bottom."], ["34 36 33", "Inland, top to bottom."]]},
+  4:{n:"Eastern Cape, Garden Route", h:52, s:85, k:"Along the coast, then along the inland.",
+    ways:[["44 42 41 46 40 43 47", "The coast, left to right.", "44 ~262,655 *; 42 382,644 +436,595"], ["49 48 45", "Inland, left to right.", "45 *"]]},
+  5:{n:"Free State, Northern Cape", h:25, s:86, k:"Down the Free State, then the Northern Cape.",
+    ways:[["56 57 51", "Free State, top to bottom."], ["58", "Free State, right."], ["53 54", "Northern Cape, right to left.", "53 ~322,470 *"]]}
+};
+const SECOND = {1:"12345678", 2:"12378", 3:"1234569", 4:"0123456789", 5:"134678"}; // second digits in use
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"South Africa phone codes: 1st digit", text:"02 is the west, 03 is KwaZulu-Natal. The first digit after the 0 splits South Africa into {n} zones."},
+    2:{title:"All area codes of South Africa", text:"011 is Johannesburg, 021 is Cape Town. Learn all {n} area codes and a number shows you the place."}
+  },
+  key:"south-africa-phone", id:"zacodes", country:"South Africa",
+  placeholder:"e.g. 021 123 4567 or Durban", search:"south africa phone",
+  altStyle:true, stateWord:"province",
+  layers:[
+    {id:"1", whole:true, label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
+    {id:"2", label:"Area codes", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"abbr", groups:ZONES, hints:{
+      13:"From the edge of Gauteng to the south of the Kruger park.", 14:"Also the west of Limpopo.", 15:"The only code on the border with Zimbabwe.", 16:"Both sides of the Vaal: also Sasolburg in the Free State.", 18:"Mahikeng belongs here too.",
+      21:"Also Paarl.", 22:"The west coast north of Cape Town.", 23:"The Karoo, also Sutherland in the Northern Cape.", 27:"Namaqualand, up to the border with Namibia.", 28:"The southern tip of Africa.",
+      32:"The coast just north of Durban.", 33:"Inland from Durban, up to Lesotho.", 35:"Zululand, up to the border with Mozambique.", 36:"The Drakensberg.", 39:"The coast south of Durban, and on into the Eastern Cape.",
+      42:"Two parts: the coast west of Gqeberha, and inland around Somerset East.", 44:"The Garden Route in the Western Cape, and inland into the Eastern Cape.", 45:"Inland, up to Lesotho.", 47:"The Wild Coast.", 49:"Middelburg in the Eastern Cape, not the one in Mpumalanga.",
+      51:"Also Colesberg in the Northern Cape.", 53:"The largest area. It reaches into North West and the Free State.", 54:"The Kalahari, between Namibia and Botswana.", 57:"The Goldfields.", 58:"North of Lesotho."
+    }}
+  ],
+  introTitle:"How to read a number",
+  intro:`<p>A number has 10 digits with the 0. The first three are the area code: <b>021</b> 123 4567.</p><figure class="photo"><img src="learn/img/za-sign.webp" width="432" height="496" loading="lazy" alt="Sign of an estate agent with the number 014 537 3036" style="width:216px;margin:0 auto"><figcaption><mark>014</mark> 537 3036 <span>Rustenburg</span></figcaption><small>Photo: <a href="https://kartaview.org/details/1270391/2576" target="_blank" rel="noopener">kaartcam</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>06, 07 and 08 are mobile or service numbers. They say nothing about the place.</p>`,
+  // as on real signs: with the 0, mostly in groups of 3, 3 and 4
+  formats(key, rnd) {
+    const s = SECOND[key], c = "{}" + (s ? s[rnd(0, s.length - 1)] : ""), d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 9) + d(2), b = d(4);
+    return [`0${c} ${a} ${b}`, `0${c} ${a} ${b}`, `0${c} ${a} ${b}`, `(0${c}) ${a} ${b}`, `(0${c}) ${a} ${b}`, `(0${c}) ${a}-${b}`, `0${c}-${a} ${b}`, `0${c}-${a}-${b}`, `Tel: 0${c} ${a} ${b}`, `Tel: (0${c}) ${a} ${b}`, `+27 ${c} ${a} ${b}`, `+27 (0)${c} ${a} ${b}`];
+  },
+  parse(text) { // without +27, 0027, (0) and the 0, digits only. 010 is the second code of the 011 area
+    let t = text.replace(/^\D*(\+|00)\s*27/, ""), d = t.replace(/\D/g, ""); if (t === text && /^27\d{9}$/.test(d)) d = d.slice(2);
+    return d.replace(/^0/, "").replace(/^10/, "11");
+  },
+  links:[["https://www.plonkit.net/south-africa", "Plonk It guide: South Africa", "All other clues for the country."]],
+  about:`Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. There is no official map of the borders. They are estimated from about 29,000 phone numbers of places and schools, so close to a line the real code can differ. Test with numbers left out: 98% of the places get their own code. Codes: <a href="https://www.gov.za/sites/default/files/gcis_document/202203/46080gen900.pdf" target="_blank" rel="noopener">ICASA, Numbering Plan Regulations</a>. Phone numbers: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) and <a href="https://doi.org/10.25828/0xre-jc41" target="_blank" rel="noopener">Department of Basic Education, Master List of Schools</a> 2013 and 2015 (CC BY). Province borders: Municipal Demarcation Board and OCHA via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> (CC BY 3.0 IGO), simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Neighboring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Small and far-away islands are left out.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The first digit", ch:"1st digit", html:`The digit after the 0 gives you the part of the country.`, keys:"1 2 3 4 5".split(" "), play:["you already know the part of the country from the first digit", "the second digit gets you much closer"]},
+    {layer:"2", t:"Ends in 1: the biggest city", ch:"0x1", html:"The biggest city of every zone. Learn these 5 first.", keys:"11 21 31 41 51".split(" ")},
+    {layer:"2", g:"1", ch:"01x"},
+    {layer:"2", g:"2", ch:"02x"},
+    {layer:"2", g:"3", ch:"03x"},
+    {layer:"2", g:"4", ch:"04x"},
+    {layer:"2", g:"5", ch:"05x"},
+    {layer:"2", t:"All area codes", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+}
+</script>
+<script src="learn/geo/south-africa-phone.js?v=2"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=12"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/south-africa-phone.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

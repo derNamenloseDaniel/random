@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-road-letters-spain.html" data-view="n"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Schilder in Spanien: National</title>
+<meta name="description" content="Die A-4 führt von Madrid nach Süden, die N-340 an der Küste entlang. Lern, wo 30 Nationalstraßen verlaufen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Schilder in Spanien: National">
+<meta property="og:description" content="Die A-4 führt von Madrid nach Süden, die N-340 an der Küste entlang. Lern, wo 30 Nationalstraßen verlaufen.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/road-letters-spain-n.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/road-letters-spain-n.jpg?v=f1426220">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Schilder in Spanien: National, 30 Nationalstraßen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../road-letters-spain-n.html">
+<script src="../learn/lang.js?v=4"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=f8d51e"></script><script src="learn/sound.js?v=c0914a"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="provinces-spain.js?v=965477"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=12"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=9"><link rel="stylesheet" href="../learn/teach.css?v=13"><link rel="stylesheet" href="../learn/look.css?v=5">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=1">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/spain-roads.js?v=1"></script><script src="learn/names/spain-roads.js?v=756c82"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    r:{title:"Schilder in Spanien: Regionen", text:"AS ist Asturias, CL ist Castilla y León. Buchstaben und Farben auf dem Schild zeigen dir die Region."},
+    i:{title:"Schilder in Spanien: Inseln", text:"Ma ist Mallorca, GC ist Gran Canaria. Die Buchstaben auf dem Schild verraten dir die Insel."},
+    n:{title:"Schilder in Spanien: National", text:"Die A-4 führt von Madrid nach Süden, die N-340 an der Küste entlang. Lern, wo {n} Nationalstraßen verlaufen."},
+    p:{title:"Schilder in Spanien: Provinzen", text:"TE ist Teruel, SA ist Salamanca. Lern {n} Kürzel, und eine kleine Straße zeigt dir die Provinz."},
+    c:{title:"Schilder in Spanien: Städte", text:"SE-30 ist Sevilla. Blau, zwei Ziffern und Buchstaben: Lern, zu welcher Stadt {n} solche Schilder gehören."}
+  },
+  key:"spain-roads", id:"esroads",
+  country:"Spanien",
+  placeholder:"z. B. CL, Teruel oder A-92",
+  search:"spain",
+  layers:[{
+    id:"r", label:"Regionen", unit:["Straßenschild", "Straßenschilder"], clues:["Region", "Regionen"], ask:"image", show:"name", beside:true, thing:"Schild",
+    groups:{
+      north:{n:"Norden", h:140, s:44, k:"Sechs Regionen, jede mit eigenen Buchstaben."},
+      middle:{n:"Mitte", h:268, s:44, k:"CL und CM sind die beiden Kastilien, M allein ist Madrid."},
+      east:{n:"Osten", h:28, s:80, k:"Catalunya, Comunitat Valenciana und Región de Murcia."},
+      a:{n:"Der Buchstabe A", h:350, s:66, k:"Blau ist eine nationale Autobahn. Orange und Grün gehören zu einer Region: Achte auf die Ziffern."},
+      south:{n:"Süden", h:350, s:34}, isles:{n:"Inseln", h:206, s:34}
+    }
+  },{
+    id:"i", label:"Inseln", cities:false, unit:["Straßenschild", "Straßenschilder"], clues:["Insel", "Inseln"], ask:"image", show:"name", beside:true, thing:"Schild",
+    groups:{
+      bal:{n:"Balearen", h:186, s:52, k:"Ma, Me und EI. Der zweite Buchstabe ist auf Mallorca und Menorca klein."},
+      can:{n:"Kanaren", h:28, s:80, k:"Jede Insel hat zwei eigene Buchstaben."}
+    }
+  },{
+    id:"n", label:"National", unit:["Nationalstraße", "Nationalstraßen"], clues:["Provinz", "Provinzen"], ask:"image", show:"name", beside:true, thing:"Schild",
+    groups:{
+      radial:{n:"Autobahnen ab Madrid", h:212, s:70, k:"A-1 bis A-6, im Uhrzeigersinn. Die A-1 führt nach Norden, die A-6 nach Nordwesten."},
+      motor:{n:"Andere Autobahnen", h:190, s:62, k:"A und AP auf Blau. AP wurde als Mautstraße gebaut."},
+      red:{n:"Rote N-Straßen", h:354, s:68, k:"N auf Rot. Die erste Ziffer ist die Richtung von Madrid aus, im Uhrzeigersinn wie bei den Autobahnen."},
+      north:{n:"Norden", h:140, s:26}, aragon:{n:"Aragón", h:46, s:44}, cat:{n:"Catalunya", h:8, s:40}, east:{n:"Valencia und Murcia", h:28, s:44}, cyl:{n:"Castilla y León", h:268, s:26}, middle:{n:"Madrid und der Südwesten", h:206, s:32}, south:{n:"Andalucía", h:328, s:30}, isles:{n:"Inseln", h:186, s:30}
+    }
+  },{
+    id:"p", label:"Provinzen", unit:["Straßenschild", "Straßenschilder"], clues:["Provinz", "Provinzen"], ask:"image", show:"name", beside:true, thing:"Schild",
+    groups:{
+      gal:{n:"Galicia", h:140, s:46, k:"AC, LU, OU und PO. DP und EP gibt es nur in je einer Provinz."},
+      bas:{n:"País Vasco", h:158, s:52, k:"2xxx ist grün und 3xxx gelb, in allen drei Provinzen."},
+      aragon:{n:"Aragón", h:46, s:44}, cat:{n:"Catalunya", h:8, s:66, k:"B, GI, L und T. Ein P oder V dahinter heißt: kleinere Straße."}, east:{n:"Valencia und Murcia", h:28, s:44}, cyl:{n:"Castilla y León", h:268, s:46, k:"Grün mit drei Ziffern, die Buchstaben sind die Provinz."}, middle:{n:"Madrid und der Südwesten", h:206, s:32}, south:{n:"Andalucía", h:328, s:30}, isles:{n:"Inseln", h:186, s:30},
+      ara:{n:"Aragón", h:46, s:80, k:"HU, TE und Z. Ein V steht für eine kleine Ortsstraße."},
+      clm:{n:"Castilla-La Mancha und Extremadura", h:206, s:56, k:"Gelb, die Buchstaben sind die Provinz."},
+      and:{n:"Andalucía: Buchstaben", h:328, s:54, k:"Gelb mit vier Ziffern, die Buchstaben sind die Provinz."},
+      dig:{n:"Andalucía: A und vier Ziffern", h:300, s:50, k:"Die erste Ziffer ist die Provinz, in der Reihenfolge des Alphabets."},
+      val:{n:"Valencia: CV und drei Ziffern", h:28, s:84, k:"1 und 2 im Norden, 3 bis 6 in der Mitte, 7 bis 9 im Süden."},
+      north:{n:"Norden", h:140, s:26}
+    }
+  },{
+    id:"c", label:"Städte", unit:["Stadtstraße", "Stadtstraßen"], clues:["Provinz", "Provinzen"], ask:"image", show:"name", beside:true, thing:"Schild",
+    groups:{
+      nw:{n:"Städte im Norden", h:140, s:46, k:"FE, SC, VG, AI und GJ sind Städte, die keine Provinzhauptstadt sind."},
+      mid:{n:"Städte in der Mitte", h:268, s:46, k:"PT ist Puertollano, alle anderen sind Provinzhauptstädte."},
+      med:{n:"Städte im Osten", h:16, s:74, k:"LL ist Lleida, EL ist Elche und CT ist Cartagena."},
+      sud:{n:"Städte in Andalucía", h:328, s:54, k:"H ist Huelva und J ist Jaén, mit nur einem Buchstaben."},
+      north:{n:"Norden", h:140, s:26}, aragon:{n:"Aragón", h:46, s:44}, cat:{n:"Catalunya", h:8, s:40}, east:{n:"Valencia und Murcia", h:28, s:44}, cyl:{n:"Castilla y León", h:268, s:26}, middle:{n:"Madrid und der Südwesten", h:206, s:32}, south:{n:"Andalucía", h:328, s:30}, isles:{n:"Inseln", h:186, s:30}
+    }
+  }],
+  introTitle:"So liest du ein spanisches Straßenschild",
+  intro:`<p>Schau zuerst auf die <b>Farbe</b>, die <b>Buchstaben</b> und die <b>Zahl der Ziffern</b>.</p><figure class="photo"><img src="../learn/img/intro-road-letters-spain.webp" width="589" height="221" loading="lazy" alt="Wegweiser mit den Straßennummern AS-211 und AS-212 auf Grün" style="width:300px;margin:0 auto"><figcaption><mark>AS</mark>-211, <mark>AS</mark>-212 <span>Asturias</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Cruce_AS-211_y_AS-212.jpg" target="_blank" rel="noopener">Jandro33</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <ul class="plates"><li><span class="pl b">A-4</span> <span class="pl r">N-340</span> Nationalstraßen: gibt es im ganzen Land.</li>
+    <li><span class="pl o">CL-601</span> <span class="pl g">AS-228</span> Orange oder Grün: meist eine Region.</li>
+    <li><span class="pl y">TE-V-1001</span> Gelb: meist eine Provinz.</li>
+    <li><span class="pl b">SE-30</span> Blau, zwei Ziffern und Buchstaben: eine Stadt.</li>
+    <li><span class="pl g">E-90</span> Eine Europastraße. Sie hilft nicht.</li></ul>
+    <p>Beginne mit den Regionen. Sie sind leicht zu lernen, und du siehst sie ständig.</p>
+    <p>Seit Juli 2025 sind neue Schilder braun, wo sie früher grün waren.</p>`,
+  links:[["https://www.plonkit.net/spain", "Plonk It: Spanien", "Street-View-Bilder von Schildern und Kilometersteinen."]],
+  about:`Nummern der Straßen: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Die Schilder sind gezeichnet, die Nummern gehören zu echten Straßen. Einzelne Straßen können eine andere Farbe haben als hier. Für Menorca, Ibiza und Formentera konnten wir die Farben nicht bestätigen, darum sind diese Schilder weiß. Die Quelle steht unter jedem Schild. Grenzen: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (Instituto Nacional de Estadística, 2018), vereinfacht. Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Straßenkarte: Straßen &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Flüsse, Seen und Nachbarländer <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Nicht im Quiz: ML in Melilla und die Buchstaben einzelner Orte in Asturias.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"r", t:"Regionen im Norden", en:"Regions of the north", ch:"Regionen", keys:["rGA","rAS","rCB","rPV","rNC","rRI"], html:`Zeige auf ein Schild, um zu sehen, wo es vorkommt.`},
+    {layer:"r", t:"Regionen in der Mitte", en:"Regions in the middle", ch:"Regionen", keys:["rCL","rMD","rCM","rEX"]},
+    {layer:"r", t:"Regionen im Osten", en:"Regions in the east", ch:"Regionen", keys:["rCT","rVC","rMC"]},
+    {layer:"r", t:"Der Buchstabe A", en:"The letter A", ch:"Regionen", keys:["rAR","rAN","rAN2"], html:`Auf Blau ist A eine nationale Autobahn. Auf Orange oder Grün ist es eine von diesen.`, play:["du kennst die Buchstaben aller Regionen", "als Nächstes kommen die Inseln"]},
+    {layer:"i", t:"Balearen", en:"Balearic Islands", ch:"Inseln", keys:["iMa","iMe","iEI","iPM"]},
+    {layer:"i", t:"Kanaren", en:"Canary Islands", ch:"Inseln", keys:["iTF","iGC","iLZ","iFV","iLP","iGM","iHI"]},
+    {layer:"n", t:"Autobahnen ab Madrid", en:"Motorways from Madrid", ch:"Nationalstraßen", keys:["A1","A2","A3","A4","A5","A6"], html:`Sechs Autobahnen beginnen in Madrid. Die Nummern laufen im Uhrzeigersinn.`},
+    {layer:"n", t:"Autobahnen im Norden und Westen", en:"Motorways in the north and west", ch:"Nationalstraßen", keys:["A8","AP9","A52","A62","A66","AP68"]},
+    {layer:"n", t:"Autobahnen im Osten und Süden", en:"Motorways in the east and south", ch:"Nationalstraßen", keys:["A7","AP7","A23","A31","A44","A49"]},
+    {layer:"n", t:"N-Straßen an der Küste und der Grenze", en:"N roads along the coast and the border", ch:"Nationalstraßen", keys:["N260","N332","N340","N634"]},
+    {layer:"n", t:"N-Straßen im Landesinneren", en:"N roads inland", ch:"Nationalstraßen", keys:["N120","N122","N232","N240","N330","N420","N502","N630"]},
+    {layer:"p", t:"Galicia", ch:"Provinzen", keys:["pAC","pLU","pOU","pPO","pDP","pEP"]},
+    {layer:"p", t:"País Vasco", ch:"Provinzen", keys:["pBI","pGP","pVI"]},
+    {layer:"p", t:"Aragón", ch:"Provinzen", keys:["pHU","pTE","pZ"]},
+    {layer:"p", t:"Catalunya", ch:"Provinzen", keys:["pB","pGI","pL","pT"]},
+    {layer:"p", t:"Valencia: von Nord nach Süd zählen", en:"Valencia: count from north to south", ch:"Provinzen", keys:["pV1","pV3","pV7"]},
+    {layer:"p", t:"Castilla y León: Norden und Osten", en:"Castilla y León: north and east", ch:"Provinzen", keys:["pLE","pP","pBU","pSO","pSG"]},
+    {layer:"p", t:"Castilla y León: Westen und Süden", en:"Castilla y León: west and south", ch:"Provinzen", keys:["pZA","pVA","pAV","pSA","pPP","pVP","pDSA"]},
+    {layer:"p", t:"Castilla-La Mancha und Extremadura", en:"Castilla-La Mancha and Extremadura", ch:"Provinzen", keys:["pGU","pCU","pTO","pCR","pAB","pCC","pBA"]},
+    {layer:"p", t:"Andalucía: Buchstaben", en:"Andalucía: letters", ch:"Provinzen", keys:["pAL","pCA","pCO","pGR","pH","pJA","pMA","pSE"]},
+    {layer:"p", t:"Andalucía: A und vier Ziffern", en:"Andalucía: A and four digits", ch:"Provinzen", keys:["pA1","pA2","pA3","pA4","pA5","pA6","pA7","pA8"], html:`Die Provinzen haben in der Reihenfolge des Alphabets die Ziffern 1 bis 8.`},
+    {layer:"c", t:"Städte in Galicia und Asturias", en:"Cities in Galicia and Asturias", ch:"Städte", keys:["cAC","cFE","cSC","cLU","cOU","cPO","cVG","cAI","cGJ","cO"], html:`Buchstaben und zwei Ziffern: eine Straße in einer Stadt oder um sie herum.`},
+    {layer:"c", t:"Andere Städte im Norden", en:"Other cities in the north", ch:"Städte", keys:["cS","cBI","cGI","cPA","cLO"]},
+    {layer:"c", t:"Städte in Castilla y León", en:"Cities in Castilla y León", ch:"Städte", keys:["cAV","cBU","cLE","cP","cSA","cSG","cSO","cVA","cZA"]},
+    {layer:"c", t:"Madrid und der Südwesten", en:"Madrid and the southwest", ch:"Städte", keys:["cM","cTO","cAB","cPT","cBA"]},
+    {layer:"c", t:"Städte im Osten", en:"Cities in the east", ch:"Städte", keys:["cB","cT","cLL","cZ","cCS","cV","cEL","cMU","cCT"]},
+    {layer:"c", t:"Städte in Andalucía", en:"Cities in Andalucía", ch:"Städte", keys:["cAL","cCA","cCO","cGR","cH","cJ","cMA","cSE"]},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Beginne mit den Regionen: Unter „Quiz starten“ kannst du sie auswählen.", "Nimm danach die Provinzen, eine Region nach der anderen.", "Komm morgen wieder. Das Quiz bietet dann an, was zu wiederholen ist."]}
+  ]
+};
+{ // the text of every sign comes with the data, see learn/tools/spain.py. The shapes of the provinces are stored once, in layer "p"
+  const D = window.LEARN_DATA.layers; for (const id of ["n", "c"]) { const own = D[id].items, o = {}; for (const k in D.p.items) if (D.p.items[k].skip) o[k] = {...D.p.items[k]}; D[id].items = Object.assign(o, own); }
+  for (const l of window.LEARN.layers) { l.hints = {}; l.also = {}; const I = D[l.id].items; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } }
+}
+</script>
+<script src="../learn/geo/spain-provinces.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=2bf0bd"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=a2e00d"></script><script src="learn/history.js?v=3f08b3"></script>
+<script src="learn/cosmetics.js?v=aa116a"></script><script src="learn/collection.js?v=0844eb"></script><script src="learn/friends.js?v=2590aa"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=886134"></script><script src="../learn/places/spain-roads.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script><script src="learn/look.js?v=2b5617"></script>
+</body></html>

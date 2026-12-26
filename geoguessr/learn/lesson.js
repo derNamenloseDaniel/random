@@ -183,7 +183,7 @@ if (C.lesson) (() => {
     document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; box.classList.add("in"); zone = null; slide(chapter()[0]);
   }
   function close() {
-    clearTimeout(timer); clean(); hideLines(false); point(null); lesson = null; box.hidden = back.hidden = true; document.body.classList.remove("teach", "clean", "flat3", "docked", "quiz", "fixed"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "done", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
+    clearTimeout(timer); clean(); hideLines(false); point(null); lesson = null; HIST.follow(); box.hidden = back.hidden = true; document.body.classList.remove("teach", "clean", "flat3", "docked", "quiz", "fixed"); header.inert = side.inert = stage.inert = false; clearCls("good", "bad", "target", "done", "dim", "hot"); document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick"));
     blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); chips(); fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) lesson.resize(); });

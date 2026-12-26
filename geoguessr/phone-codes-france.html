@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-france.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>France phone codes</title>
+<meta name="description" content="01 is Paris and around it, 05 the southwest. Learn the 5 zones and a phone number gives you the region.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="France phone codes">
+<meta property="og:description" content="01 is Paris and around it, 05 the southwest. Learn the 5 zones and a phone number gives you the region.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/phone-codes-france.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-france-1.jpg?v=64aaf8d4">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="France phone codes, 5 zones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-france.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=53"></script><script src="learn/sound.js?v=3"></script>
+<script src="learn/city-tips.js?v=2" data-cities="departments-france.js?v=525788"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=12"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/france-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"France phone codes", text:"01 is Paris and around it, 05 the southwest. Learn the {n} zones and a phone number gives you the region."}
+  },
+  key:"france-phone", id:"frcodes", country:"France", placeholder:"e.g. 04 91 12 34 56 or Lyon", search:"france phone",
+  layers:[{
+    id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr",
+    groups:{
+      1:{n:"Paris and around it", h:350, s:66},
+      2:{n:"The northwest", h:140, s:46},
+      3:{n:"The northeast", h:46, s:84},
+      4:{n:"The southeast, with Corsica", h:214, s:72},
+      5:{n:"The southwest", h:24, s:82}
+    }, hints:{1:"The smallest zone: only the region of Paris.", 2:"Brittany, Normandy, the Loire.", 3:"From Lille to Strasbourg and Dijon.", 4:"Lyon, the Alps and most of the Mediterranean coast.", 5:"Bordeaux, Toulouse and the Atlantic coast below La Rochelle."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>A number has 10 digits, mostly in pairs. The first pair gives you the zone: <b>04</b> 91 12 34 56 is the southeast.</p><figure class="photo"><img src="learn/img/intro-phone-codes-france.webp" width="720" height="218" loading="lazy" alt="Awning of a restaurant with the number 01 44 59 31 22" style="width:300px;margin:0 auto"><figcaption><mark>01</mark> 44 59 31 22 <span>Paris</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Happy_Nouilles,_95_Rue_Beaubourg,_75003_Paris,_France_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>, cropped</small></figure>
+    <p>06 and 07 are mobile phones. 08 and 09 say nothing about the place.</p>
+    <p>Since 2023 people can keep their number when they move to another zone. That is still rare on signs.</p>
+    <p>A postal code is more exact: its first two digits give the <a href="learnable-departments-france.html">department</a>.</p>`,
+  // as on real signs, with real codes. {} = the digits that are asked
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join("");
+    const p = {1:"30 34 39 40 42 43 44 45 46 47 48 49 53 55 60 64 69", 2:"31 32 33 35 37 38 40 41 43 47 48 51 54 96 97 98 99", 3:"20 21 22 23 24 25 26 27 28 29 44 80 81 82 83 84 85 86 87 88 89", 4:"42 50 66 67 68 70 71 72 73 74 75 76 77 78 79 90 91 92 93 94 95", 5:"34 45 46 49 53 55 56 57 58 59 61 62 63 65"}[key].split(" "), a = p[rnd(0, p.length - 1)], b = [d(2), d(2), d(2)];
+    return [`0{} ${a} ${b.join(" ")}`, `0{} ${a} ${b.join(" ")}`, `0{}.${a}.${b.join(".")}`, `0{}.${a}.${b.join(".")}`, `0{}-${a}-${b.join("-")}`, `0{}${a}${b.join("")}`, `Tél. 0{} ${a} ${b.join(" ")}`, `Tél : 0{}.${a}.${b.join(".")}`, `+33 {} ${a} ${b.join(" ")}`, `+33 (0){} ${a} ${b.join(" ")}`];
+  },
+  parse(text) { // without +33 and the 0, digits only
+    const d = text.replace(/^\D*(\+|00)\s*33/, "").replace(/\D/g, ""); return d.replace(/^0/, "");
+  },
+  links:[["https://www.plonkit.net/france", "Plonk It guide: France", "All other clues for the country."]],
+  about:`The zones follow the departments. A few places at the edge have the digit of the zone next to them. Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_France" target="_blank" rel="noopener">Wikipedia</a>. Departments: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Neighboring countries, rivers and lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Paris first, then around it", ch:"1st digit", keys:["1", "2", "3", "4", "5"], html:`01 is Paris. The others are the corners: 02 and 03 at the top, 05 and 04 at the bottom.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/france-phone.js?v=2"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=12"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/france-phone.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

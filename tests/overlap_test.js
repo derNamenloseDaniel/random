@@ -7,13 +7,16 @@ const PHONES = ["320x568", "360x640", "390x844", "430x932"], ALL = [...PHONES, "
 const MAY = [
   ["#lens", "#tip", "the enlarged area lies on the hint line for a moment, on desktops"],
   ["#alabels button", "#acard", "the maps of a country open like a menu over its neighbors, a click beside it closes it"],
+  ["#lang", "#ver", "the owner wants the patch notes in the corner of the page: a quarter circle, its round side stays off the flag"],
+  [".lang", "#ver", "the same"],
   [".cpop", "*", "new badges are shown for a moment after a round, above the way back to the lobby"],
   [".emofly", "*", "an emote flies over everything for two seconds, a click goes through it"],
   ["#unfold", "#lens", "the enlarged area is asked for by pointing, the tab is still there afterwards"],
 ];
-const DECO = ".tag"; // the badge on the corner of a picture in the profile. It has a text of its own to point at, the rest of the picture is the link
+const DECO = ".tag,#ver"; // the badge on the corner of a picture in the profile. It has a text of its own to point at, the rest of the picture is the link. And the corner with the patch notes, see above
 /* smaller than 44 px (40 between lines of text) on purpose */
 const SMALL = [
+  ["#ver", "a quarter circle in the corner of the page, so that the flag keeps its place"],
   [".codes button, #chips button, .c4 [data-ref], .wn", "lists with up to 100 numbers: larger ones would not fit on the screen"],
   [".card h3 a", "the picture beside the name and the button below it open the same page"],
   [".tdots button", "one bar for each step of a lesson, up to 16 in a row; Back and Next do the same"],

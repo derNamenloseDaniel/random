@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-departments-france.html" data-view="number"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Nummern der Départements</title>
+<meta name="description" content="Eine Postleitzahl am Laden beginnt mit 33? Dann bist du in Gironde. Lern die Nummern aller 96 Départements.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Nummern der Départements">
+<meta property="og:description" content="Eine Postleitzahl am Laden beginnt mit 33? Dann bist du in Gironde. Lern die Nummern aller 96 Départements.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/departments-france-number.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/departments-france-number.jpg?v=acdb6077">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nummern der Départements, 96 Nummern">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../departments-france-number.html">
+<script src="../learn/lang.js?v=4"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=f8d51e"></script><script src="learn/sound.js?v=c0914a"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="departments-france.js?v=525788"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=12"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=9"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=1">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/france-departments.js?v=1"></script><script src="learn/names/france-departments.js?v=72fb82"></script>
+<script>
+/* names and numbers have the same departments, groups and hints. 201 and 202 are 2A and 2B: postal codes in Corsica begin with them */
+const REGIONS = {
+  hdf:{n:"Hauts-de-France", h:28, s:82, k:"Fünf im Norden, vom Ärmelkanal bis Belgien."},
+  nor:{n:"Normandie", h:140, s:46, k:"Die Küste von Le Havre bis Mont-Saint-Michel und das Land dahinter."},
+  idf:{n:"Île-de-France", h:350, s:66, k:"Paris, drei kleine darum herum, dann vier große."},
+  ges:{n:"Grand Est", h:206, s:66, k:"Der Nordosten, von der Champagne bis zum Rhein."},
+  bre:{n:"Bretagne", h:186, s:52, k:"Die Halbinsel im Westen."},
+  pdl:{n:"Pays de la Loire", h:268, s:48, k:"Um Nantes, Angers und Le Mans."},
+  cvl:{n:"Centre-Val de Loire", h:52, s:84, k:"Das flache Land südlich von Paris, auf beiden Seiten der Loire."},
+  bfc:{n:"Bourgogne-Franche-Comté", h:322, s:54, k:"Von den Weinbergen um Dijon bis zur Schweizer Grenze."},
+  naq:{n:"Nouvelle-Aquitaine", h:92, s:46, k:"Der Südwesten, von Poitiers bis Spanien."},
+  ara:{n:"Auvergne-Rhône-Alpes", h:228, s:62, k:"Von alten Vulkanen bis zum Mont Blanc, mit Lyon in der Mitte."},
+  occ:{n:"Occitanie", h:12, s:78, k:"Von Toulouse bis zum Mittelmeer, mit dem größten Teil der Pyrenäen."},
+  pac:{n:"Provence-Alpes-Côte d'Azur", h:288, s:46, k:"Der Südosten, von der Rhone bis Italien."},
+  cor:{n:"Corse", h:160, s:50, k:"Die Insel. 2A ist der Süden, 2B der Norden."}
+};
+const HINTS = {
+  "02":"Lang, von Belgien bis zur Champagne.", 59:"Der Streifen an der belgischen Grenze, um Lille.", 60:"Gleich nördlich von Paris, um Beauvais.", 62:"Die Spitze, die England am nächsten ist, mit Calais.", 80:"Um Amiens, bis zu einer Bucht am Ärmelkanal.",
+  14:"Die Küste um Caen, mit Omaha Beach.", 27:"Zwischen Rouen und Paris, um Évreux.", 50:"Die Halbinsel mit Cherbourg, bis Mont-Saint-Michel.", 61:"Der Süden der Region, ohne Küste.", 76:"Die Küste mit Le Havre und Dieppe.",
+  75:"Nur die Stadt, das kleinste von allen.", 77:"Der ganze Osten, die Hälfte der Region.", 78:"Der Westen, um Versailles.", 91:"Der Süden, um Évry.", 92:"Die Westseite der Hauptstadt, mit La Défense.", 93:"Nordöstlich der Hauptstadt, mit dem Stade de France.", 94:"Südöstlich der Hauptstadt, um Créteil.", 95:"Der Norden, um Cergy.",
+  "08":"Der Norden, neben Belgien.", 10:"Der Südwesten, um Troyes.", 51:"Die Champagne, um Reims.", 52:"Der Süden, um Chaumont.", 54:"Um Nancy, mit einem schmalen Arm bis Luxemburg.", 55:"Lang, von Belgien nach Süden, um Verdun.", 57:"Um Metz, neben Luxemburg und Deutschland.", 67:"Der Norden des Elsass, um Straßburg.", 68:"Der Süden des Elsass, um Mülhausen.", 88:"Die Westseite der Berge, um Épinal.",
+  22:"Die Nordküste, um Saint-Brieuc.", 29:"Die Westspitze, mit Brest und Quimper.", 35:"Der Osten, um Rennes, bis Saint-Malo.", 56:"Die Südküste, mit Lorient und Vannes.",
+  44:"Die Mündung der Loire, um Nantes.", 49:"Um Angers.", 53:"Ohne Küste, zwischen Rennes und Le Mans.", 72:"Um Le Mans.", 85:"Die Küste südlich von Nantes.",
+  18:"Der Südosten, um Bourges.", 28:"Der Norden, um Chartres.", 36:"Der Süden, um Châteauroux.", 37:"Der Westen, um Tours.", 41:"Zwischen Tours und Orléans, um Blois.", 45:"Der Nordosten, um Orléans.",
+  21:"Die Weinberge um Dijon und Beaune.", 25:"Entlang der Schweizer Grenze, um Besançon.", 39:"An der Schweizer Grenze, um Dole.", 58:"Der Westen, um Nevers.", 70:"Der Nordosten, um Vesoul.", 71:"Der Süden, um Mâcon.", 89:"Der Nordwesten, um Auxerre.", 90:"Winzig, direkt neben dem Elsass.",
+  16:"Um Angoulême und Cognac.", 17:"Die Küste um La Rochelle.", 19:"Der Osten, um Brive-la-Gaillarde.", 23:"Der Nordosten, um Guéret. Die zweitwenigsten Einwohner.", 24:"Um Périgueux, mit vielen Burgen und Schlössern.", 33:"Um Bordeaux. Das größte von allen.", 40:"Flacher Kiefernwald an der Küste südlich von Bordeaux.", 47:"Zwischen Bordeaux und Toulouse, um Agen.", 64:"Die Südwestecke, mit Biarritz und Pau.", 79:"Zwischen La Rochelle und Poitiers, um Niort.", 86:"Um Poitiers.", 87:"Um Limoges.",
+  "01":"Zwischen Lyon und Genf.", "03":"Der Nordwesten, um Vichy.", "07":"Die Westseite der Rhone, gegenüber von Valence.", 15:"Alte Vulkane um Aurillac.", 26:"Die Ostseite der Rhone, um Valence.", 38:"Um Grenoble, fast bis Lyon.", 42:"Westlich von Lyon, um Saint-Étienne.", 43:"Südwestlich von Saint-Étienne, um Le Puy-en-Velay.", 63:"Die Vulkane um Clermont-Ferrand.", 69:"Klein, um Lyon.", 73:"Hochalpen an der Grenze zu Italien, um Chambéry.", 74:"Mont Blanc und Annecy, bis zum Genfersee.",
+  "09":"Die Pyrenäen neben Andorra.", 11:"Um Carcassonne, bis zur Küste bei Narbonne.", 12:"Groß, um Rodez, mit der Brücke von Millau.", 30:"Der Osten, um Nîmes.", 31:"Um Toulouse, mit einem schmalen Arm in die Pyrenäen.", 32:"Felder westlich von Toulouse, um Auch.", 34:"Die Küste um Montpellier.", 46:"Der Norden, um Cahors.", 48:"Der Nordosten, um Mende. Die wenigsten Einwohner von allen.", 65:"Die Pyrenäen um Tarbes und Lourdes.", 66:"Die Küste neben Spanien. Manche Schilder sind auch auf Katalanisch.", 81:"Nordöstlich von Toulouse, um Albi.", 82:"Klein, nördlich von Toulouse, um Montauban.",
+  "04":"Ohne Küste, um Manosque.", "05":"Die Berge im Norden, um Gap.", "06":"Die Ecke neben Italien, um Nizza.", 13:"Um Marseille, mit dem Delta der Rhone.", 83:"Die Küste um Toulon, mit Saint-Tropez.", 84:"Der Nordwesten, um Avignon.",
+  201:"Der Süden, um Ajaccio.", 202:"Der Norden, um Bastia."
+};
+const digit = (id, label, items) => ({id, label, icon:`<text x="20" y="28" text-anchor="middle" font-size="23" font-weight="700" stroke="none">${id[1]}…</text>`, items:items.split(" ")});
+window.LEARN = {
+  views:{
+    region:{title:"Regionen von Frankreich", text:"Von Bretagne im Westen bis Corse im Meer. Die {n} Regionen sind der erste Schritt zu allen Départements."},
+    department:{title:"Départements von Frankreich", text:"An der Grenze eines Départements steht ein Schild mit dem Namen. Lern, wo alle {n} liegen."},
+    number:{title:"Nummern der Départements", text:"Eine Postleitzahl am Laden beginnt mit 33? Dann bist du in Gironde. Lern die Nummern aller {n} Départements."}
+  },
+  key:"france-departments", id:"frdep",
+  country:"Frankreich",
+  placeholder:"z. B. 33120, Gironde, Biarritz",
+  search:"france departments",
+  layers:[{
+    id:"region", label:"Regionen", unit:["Region", "Regionen"], ask:"name", show:"name", beside:true, groups:Object.fromEntries(Object.entries(REGIONS).map(([id, g]) => [id, {n:g.n, h:g.h, s:g.s}])),
+    hints:{hdf:"Ganz im Norden, um Lille.", nor:"Die Nordküste, um Rouen.", idf:"Paris und Umgebung.", ges:"Der Nordosten, um Straßburg und Reims.", bre:"Die Halbinsel im Westen, um Rennes.", pdl:"Der Westen, um Nantes.", cvl:"Südlich von Paris, um Orléans.", bfc:"Der Osten, um Dijon.", naq:"Der Südwesten, um Bordeaux.", ara:"Die Alpen und westlich davon, um Lyon.", occ:"Der Süden, um Toulouse.", pac:"Der Südosten, um Marseille.", cor:"Die Insel im Mittelmeer."}
+  },{
+    id:"department", label:"Namen", unit:["Département", "Départements"], ask:"name", show:"name", beside:true, groups:REGIONS, hints:HINTS
+  },{
+    id:"number", label:"Nummern", unit:["Nummer", "Nummern"], ask:"number", show:"abbr", beside:true, cityLabel:"Hauptort", groups:REGIONS, hints:HINTS,
+    mapFilter:[{id:"digit", label:"Erste Ziffer", options:[
+      digit("d0", "01 bis 09", "01 02 03 04 05 06 07 08 09"), digit("d1", "10 bis 19", "10 11 12 13 14 15 16 17 18 19"), digit("d2", "2A bis 29", "201 202 21 22 23 24 25 26 27 28 29"), digit("d3", "30 bis 39", "30 31 32 33 34 35 36 37 38 39"), digit("d4", "40 bis 49", "40 41 42 43 44 45 46 47 48 49"),
+      digit("d5", "50 bis 59", "50 51 52 53 54 55 56 57 58 59"), digit("d6", "60 bis 69", "60 61 62 63 64 65 66 67 68 69"), digit("d7", "70 bis 79", "70 71 72 73 74 75 76 77 78 79"), digit("d8", "80 bis 89", "80 81 82 83 84 85 86 87 88 89"), digit("d9", "90 bis 95", "90 91 92 93 94 95")]}]
+  }],
+  introTitle:"Départements und ihre Nummern",
+  intro:`<p>Frankreich hat in Europa 96 Départements. Jedes hat eine Nummer, meist nach dem Alphabet. Korsika hat 2A und 2B.</p><figure class="photo"><img src="../learn/img/fr-sign.webp" width="600" height="400" loading="lazy" alt="Schild „Bienvenue en Meuse“ an einer Straße" style="width:300px;max-width:100%;margin:0 auto"><figcaption>Willkommen in Meuse <span>Nummer 55</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Nettancourt_D994_Panneau_Bienvenue_en_Meuse.jpg" target="_blank" rel="noopener">Djampa</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <ul><li><b>Schilder an der Grenze</b> eines Départements zeigen seinen Namen.</li>
+    <li><b>Postleitzahlen</b> beginnen mit der Nummer: <b>33</b>120 ist Arcachon in Gironde. Auf Korsika beginnen sie mit 20.</li>
+    <li><b>Kennzeichen</b> haben rechts eine Nummer, aber der Halter sucht sie frei aus.</li>
+    <li><b>Gelbe D-Straßen</b> helfen nicht: Jedes Département zählt seine eigenen.</li></ul>
+    <p>Nur eine Telefonnummer zu sehen? Ihre <a href="learnable-phone-codes-france.html">ersten zwei Ziffern</a> zeigen eine von fünf Zonen.</p>`,
+  formats(key) { // real postal codes, see learn/tools/france_departments.py
+    return LEARN_DATA.codes[key].split(" ").flatMap(e => [`{}${e}`, `{}${e}`, `F-{}${e}`]);
+  },
+  parse(text) { // a number, a postal code, 2A or 2B
+    const t = text.toUpperCase().replace(/^\s*F\s*-/, "").replace(/[^\dAB]/g, ""); return /^(2A|200)/.test(t) ? "201" : /^(2B|206)/.test(t) ? "202" : t.replace(/\D/g, "");
+  },
+  links:[["https://www.plonkit.net/france", "Guide von Plonk It: Frankreich", "Alle anderen Hinweise zum Land."]],
+  about:`Nicht auf der Karte: die Départements in Übersee. Ihre Nummern haben drei Ziffern, zum Beispiel 972 für Martinique und 974 für Réunion. 24 Gemeinden haben die Postleitzahl des Nachbar-Départements. Grenzen: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (IGN Admin Express, 2022, <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" target="_blank" rel="noopener">Licence Ouverte 2.0</a>), vereinfacht. Postleitzahlen: <a href="https://www.data.gouv.fr/datasets/base-officielle-des-codes-postaux" target="_blank" rel="noopener">La Poste</a> (Licence Ouverte 2.0). Nummern und Hauptorte: <a href="https://en.wikipedia.org/wiki/Departments_of_France" target="_blank" rel="noopener">Wikipedia</a>. Kennzeichen: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34300" target="_blank" rel="noopener">Service Public</a>. Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Straßenkarte: Straßen &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Flüsse, Seen und Nachbarländer <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Der Norden und die Mitte", en:"The north and the middle", ch:"Regionen", keys:["hdf", "nor", "idf", "ges", "bre", "pdl", "cvl"]},
+    {t:"Der Süden", en:"The south", keys:["bfc", "naq", "ara", "occ", "pac", "cor"], play:["du kennst jede Region Frankreichs", "jetzt kommen die Départements"]},
+    {layer:"department", g:"idf", ch:"Départements"}, ...["nor", "hdf", "bre", "pdl", "cvl", "ges", "bfc", "naq", "ara", "occ"].map(g => ({layer:"department", g})), {layer:"department", g:["pac", "cor"], t:"Provence und Korsika", en:"Provence and Corsica"},
+    {layer:"department", t:"Alle Départements", en:"All departments", ch:"alle Départements", html:"Alle 96, je 12 auf einmal. Was du findest, wird abgehakt.", plain:1, play:["du kennst jedes Département beim Namen", "jetzt kommen die Nummern"]},
+    {layer:"number", t:"Die zehn größten Städte", en:"The ten largest cities", ch:"Nummern", keys:["75", "13", "69", "31", "06", "44", "34", "67", "33", "59"], html:"Fang mit diesen an: Paris, Marseille, Lyon, Toulouse, Nizza, Nantes, Montpellier, Straßburg, Bordeaux und Lille."},
+    {layer:"number", t:"Nachbarn mit Nachbarnummern: der Norden", en:"Next number, next door: the north", word:"Paar", task:"Klick eines der beiden an.", html:"Die Nummern folgen dem Alphabet. Haben zwei Namen ein Wort gemeinsam, liegen sie oft nebeneinander.", parts:{
+      eure:{n:"27 28", t:"Eure und Eure-et-Loir", k:"27 28", h:140}, marne:{n:"51 52", t:"Marne und Haute-Marne", k:"51 52", h:206}, rhin:{n:"67 68", t:"Bas-Rhin und Haut-Rhin", k:"67 68", h:28}, indre:{n:"36 37", t:"Indre und Indre-et-Loire", k:"36 37", h:52}, vienne:{n:"86 87", t:"Vienne und Haute-Vienne", k:"86 87", h:350}, char:{n:"16 17", t:"Charente und Charente-Maritime", k:"16 17", h:268}}},
+    {layer:"number", t:"Nachbarn mit Nachbarnummern: der Süden", en:"Next number, next door: the south", word:"Paar", task:"Klick eines der beiden an.", parts:{
+      savoie:{n:"73 74", t:"Savoie und Haute-Savoie", k:"73 74", h:206}, loire:{n:"42 43", t:"Loire und Haute-Loire", k:"42 43", h:28}, lot:{n:"46 47", t:"Lot und Lot-et-Garonne", k:"46 47", h:140}, tarn:{n:"81 82", t:"Tarn und Tarn-et-Garonne", k:"81 82", h:350}, pyr:{n:"64 65", t:"Pyrénées-Atlantiques und Hautes-Pyrénées", k:"64 65", h:268}, alpes:{n:"04 05", t:"Alpes-de-Haute-Provence und Hautes-Alpes", k:"04 05", h:52}}},
+    {layer:"number", g:"idf", t:"Nummern um Paris", en:"Numbers around Paris", html:"91 bis 95 liegen um die Stadt: Süden, Westen, Nordosten, Südosten, Norden."},
+    {layer:"number", t:"Nummern im Norden", en:"Numbers of the north", pick:["hdf", "nor", "ges"], html:"Wähle eine Region, dann lern ihre Nummern."},
+    {layer:"number", t:"Nummern im Westen", en:"Numbers of the west", pick:["bre", "pdl", "cvl"]},
+    {layer:"number", t:"Nummern in der Mitte und im Osten", en:"Numbers of the middle and the east", pick:["bfc", "ara"]},
+    {layer:"number", t:"Nummern im Süden", en:"Numbers of the south", pick:["naq", "occ", "pac", "cor"]},
+    {layer:"number", t:"Alle Nummern", en:"All numbers", ch:"alle Nummern", html:"Alle 96, je 12 auf einmal. Was du findest, wird abgehakt.", plain:1},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit den Regionen an, dann die Namen, immer eine Region.", "Dann die Nummern, nach Region oder im Kartenfilter nach der ersten Ziffer.", "Komm morgen wieder. Das Quiz bietet dann an, was zu wiederholen ist."]}
+  ]
+};
+{ const D = window.LEARN_DATA.layers; D.number.items = Object.fromEntries(Object.entries(D.department.items).map(([k, v]) => [k, {...v, more:v.more.slice(1), ...(/[AB]/.test(v.a) && {o:`20${v.a[1]}`})}])); } // the same shapes, stored once. The number itself is above the table
+</script>
+<script src="../learn/geo/france-departments.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=2bf0bd"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=a2e00d"></script><script src="learn/history.js?v=3f08b3"></script>
+<script src="learn/cosmetics.js?v=aa116a"></script><script src="learn/collection.js?v=0844eb"></script><script src="learn/friends.js?v=2590aa"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=886134"></script><script src="../learn/places/france-departments.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script>
+</body></html>

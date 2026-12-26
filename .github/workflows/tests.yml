@@ -43,7 +43,7 @@ jobs:
           - {group: france, suites: quiz_france lessons_france}
           - {group: world, suites: road_lines writing plates bollards chevrons chevrons_all poles pairs lessons_6 lessons_chevrons}
           - {group: cities, suites: biggest quiz_cities lessons_cities}
-          - {group: digits, suites: digits lessons_7 towntips version fresh preview}
+          - {group: digits, suites: address digits lessons_7 towntips version fresh preview}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
           - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all quiz_plates_usa lessons_usa}
           - {group: codes, suites: codes_spain codes_world lessons_codes}
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
-      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'overlap_duel') || contains(matrix.suites, 'friends')
+      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'overlap_duel') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'address')
         run: npx -y wrangler@4.177.0 --version
       - if: contains(matrix.suites, 'overlap') # the German pages as they will be published
         run: node ../geoguessr/learn/tools/translate.js
