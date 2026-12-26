@@ -39,7 +39,7 @@
 
   /* ---- points: a perfect round with everything (not in order, not only a part) earns them. Without another one they lose value, the harder the sooner. [name, points, what is left of them, days]. Every round that proves it after that time adds one day ---- */
   const LEVELS = [null, ["Beginner", 1, .5, 7], ["Intermediate", 3, 1.5, 5], ["Advanced", 5, 2.5, 4], ["Pro", 15, 5, 2]], num = n => n.toLocaleString(document.documentElement.lang || "en");
-  const counts = e => e.set === "all" && !e.row; // the whole quiz, all countries or those in Street View. e.x: days won by proving it
+  const counts = e => !e.row && (e.set === "all" || !!mapBy(e.store)?.lands && /^[A-Z]{2}$/.test(e.set)); // the whole quiz, all countries or those in Street View. A map of many countries (lands in the catalog): all cities of one country. e.x: days won by proving it
   function worth(store, mode, sets = load("learn.sets", {})) {
     const lv = mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv; if (!lv) return null; const [name, max, low, least] = LEVELS[lv], own = Object.values(sets).filter(e => e.store === store && String(e.mode) === String(mode) && counts(e)), extra = Math.max(0, ...own.map(e => e.x || 0)), days = least + extra;
     const p = Math.max(0, ...own.map(e => e.p || 0)), left = days - (Date.now() - p) / 864e5; return {lv, name, max, days, extra, p, total:p ? max : 0, now:!p ? 0 : left > 0 ? max : low, left:Math.ceil(left)};

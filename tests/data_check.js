@@ -29,7 +29,7 @@ for (const { f, t } of pages) {
     if ((l.quiet ? I.items.country.length - (I.skip?.[l.id]?.length || 0) : I.items[l.id]?.length) !== ks.filter(q => !S.items[q].skip && !(C.sv && l.scope && S.items[q].sv !== 2)).length) fail(k, "index has another number of items: " + l.id);
     for (const q of ks) {
       const v = S.items[q], w = `${l.id}/${q}`; if (!/^[A-Za-z0-9]+$/.test(q)) fail(k, w + " key"); if (!v.n) fail(k, w + " has no name");
-      const own = l.ask === "name" ? v.n : q; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
+      const own = (l.ask === "name" ? v.n : q) + (C.lands ? " in " + v.g : "") /* one country at a time */; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
       if (!l.groups[v.g]) fail(k, w + " unknown group " + v.g); if (v.on && !l.clues) { // a second capital: asked at the same country as the first one, with what it is the capital of
         const m = S.items[v.on[0]]; if (v.on.length !== 1 || !m || m.on || m.of !== v.of || !v.role || !m.role) fail(k, w + " second capital"); continue; }
       if (v.on) { // a clue: known areas, and a pair fits only what both clues have in common
