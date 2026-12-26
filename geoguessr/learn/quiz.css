@@ -58,7 +58,7 @@ body.road #map .town{fill:#3b3f46;stroke:#fffd} body.road #map .dot{fill:#fff;st
 body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.roads) .land,body.pure:not(.roads) .nb,body.pure #tip{display:none}
 
 /* zoom window next to a tiny area; the mouse passes through it */
-#lens{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:var(--sea);border:2px solid var(--rim);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+#lens{position:absolute;left:0;top:0;z-index:var(--z-lens);pointer-events:none;background:var(--sea);border:2px solid var(--rim);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 #lens b{position:absolute;left:0;top:0;max-width:100%;padding:3px 9px;border-radius:0 0 9px 0;color:#141a22;font-weight:800;font-size:16px;line-height:1.35}
 #lens *{pointer-events:none!important} #lens svg{display:block}
 #lens.ask{pointer-events:auto;cursor:pointer;border-color:#ffd84d}
@@ -73,8 +73,8 @@ body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.road
 #num.image,.pic{background:#aab4bf}
 /* a drawn view of a road fills its box */
 .pic:has(>[src*="/world-lines/"]){padding:0;overflow:hidden} .pic>[src*="/world-lines/"]{width:100%;max-width:none;height:auto}
-@media (min-width:821px){#num.image:has(>[src*="/world-lines/"]){padding:0;overflow:hidden} #num.image>[src*="/world-lines/"]{width:100%;max-width:none;height:auto;aspect-ratio:240/156}}
-@media (max-width:820px){#num.image:has(>[src*="/world-lines/"]){padding:0} #num.image>[src*="/world-lines/"]{height:140px}} #num img,.pic img{display:block;max-width:86%;height:150px;object-fit:contain} #num.image{padding:12px 8px}
+@media (min-width:821px),(min-width:560px) and (max-height:500px){#num.image:has(>[src*="/world-lines/"]){padding:0;overflow:hidden} #num.image>[src*="/world-lines/"]{width:100%;max-width:none;height:auto;aspect-ratio:240/156}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#num.image:has(>[src*="/world-lines/"]){padding:0} #num.image>[src*="/world-lines/"]{height:140px}} #num img,.pic img{display:block;max-width:86%;height:150px;object-fit:contain} #num.image{padding:12px 8px}
 .shot{display:grid;gap:4px;justify-items:center;margin:0;min-width:0;max-width:100%} .shot figcaption{font:400 11px/1.3 var(--font);color:#26303a;overflow-wrap:anywhere} .shot a{color:inherit} .shot img{border-radius:6px}
 #num.image .shot img{height:200px;max-width:100%} #num.photos{height:264px;align-content:center} #num.photos .shot figcaption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} #num.both{grid-template-columns:3fr 2fr} #num.both .shot img{height:200px;object-fit:contain;width:auto;max-width:100%} #num.both>img{height:150px;max-width:100%}
 #num#num.wide .shot img{width:100%;height:auto;max-height:200px;object-fit:contain} #num#num.wide.both{grid-template-columns:1fr} #num#num.wide.both .shot img{max-height:118px} #num#num.wide.both>img{height:84px}
@@ -87,7 +87,7 @@ body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.road
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px} .stats div{font-size:13px;color:var(--soft);font-weight:600} .stats b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:900}
 .again{margin:0 0 12px;max-height:128px;overflow:auto} .again .btn{display:inline-flex;align-items:center;gap:6px} .again img{height:26px;width:36px;object-fit:contain} .again .btn:has(.shield){padding:3px 7px} .again small{font-weight:500;color:var(--soft)}
 #zoom{position:absolute;left:14px;bottom:104px;display:grid;gap:6px} #zoom button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:19px;line-height:1;font-weight:800;box-shadow:0 2px 8px #00000038}
-#style{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px;align-items:flex-end}
+#style{position:absolute;left:14px;bottom:14px;z-index:var(--z-map);display:flex;gap:8px;align-items:flex-end}
 #vMap{position:relative;flex:none;width:78px;height:78px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--sea);box-shadow:var(--shadow);font-weight:600} #vMap:hover svg{transform:scale(1.07)} #vMap[hidden],#style[hidden]{display:none} body:has(#style[hidden]) #zoom{bottom:14px}
 #vMap svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .2s} #vMap path{vector-effect:non-scaling-stroke;stroke-linejoin:round} .road #vMap .t-road,body:not(.road) #vMap .t-code{display:none}
 #vMap .t-road{background:#8fd8ea} #vMap .base{display:block} #vMap .b-case{display:none} #vMap .b-road{stroke:#94a3b8;stroke-width:1} #vMap .t-code path{stroke:#1c2430;stroke-width:1}
@@ -95,7 +95,7 @@ body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.road
 #tip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:8px 15px;border-radius:20px;background:var(--tip);color:var(--tip-ink);font-size:14px;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow);border:1px solid #6d60c9;font-weight:600}
 /* focus mode closes the side panel, a tab at the edge of the map opens it again */
 body.folded main{grid-template-columns:minmax(0,1fr)}
-#unfold{position:absolute;right:0;top:50%;z-index:2;transform:translateY(-50%);width:28px;height:60px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--panel);box-shadow:var(--shadow);border-color:var(--rim)}
+#unfold{position:absolute;right:0;top:50%;z-index:var(--z-map);transform:translateY(-50%);width:28px;height:60px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--panel);box-shadow:var(--shadow);border-color:var(--rim)}
 #unfold:hover{background:var(--bg)} #unfold svg{width:10px;height:16px} #unfold[aria-expanded=true] svg{transform:scaleX(-1)}
 
 /* side panel */
@@ -127,26 +127,20 @@ label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 
 @media (max-width:1150px){header{gap:8px;padding:10px 14px} header .btn,.seg button{padding:8px 10px}}
 /* nothing moves while the quiz runs: the text comes last and has room to grow, the sections stay at the bottom */
-@media (min-width:821px){.quiz #panel{display:flex;flex-direction:column} .quiz #panel>*{flex:none} .quiz #hud{margin:0;border-bottom:0} .quiz #more{margin:auto 0 0;border-top:1px solid var(--line)}}
+@media (min-width:821px),(min-width:560px) and (max-height:500px){.quiz #panel{display:flex;flex-direction:column} .quiz #panel>*{flex:none} .quiz #hud{margin:0;border-bottom:0} .quiz #more{margin:auto 0 0;border-top:1px solid var(--line)}}
 /* a photo with numbers on it, the list below explains them */
 .photo figcaption{margin:6px 0 2px;text-align:center;font:700 17px/1.4 var(--num)} .photo figcaption span:not(.ref){font:500 14px/1.4 var(--font);color:var(--soft);margin-left:6px} .photo mark{background:var(--mark);color:var(--mark-ink,#1b1300);border-radius:4px;padding:0 3px} .photo small{display:block;text-align:center;font-size:11.5px;color:var(--soft)} .photo small a{color:inherit}
 .shots{display:flex;flex-wrap:wrap;gap:4px 8px;max-width:calc(210px*var(--s) + 16px);margin:4px auto 12px} .shots figure{min-width:0;margin:0} .shots img{display:block;width:100%;height:auto;border-radius:12px} .shots figcaption{margin-top:4px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.25} .shots small{flex:1 0 100%;text-align:center;font-size:11.5px;color:var(--soft)} .shots small a{color:inherit}
 .photo{position:relative;margin:4px 0 10px} .photo img{display:block;width:100%;height:auto;border-radius:12px} .photo b{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff} .photo b,.parts li::before{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1c1545;color:#fff;font:800 12.5px/1 var(--font)}
 .parts{list-style:none;counter-reset:n;margin:0 0 10px;padding:0;display:grid;gap:7px} .parts li{position:relative;counter-increment:n;padding-left:29px} .parts li::before{content:counter(n);position:absolute;left:0;top:1px;box-shadow:0 0 0 1px var(--line)} .photo b:last-child,.parts .key::before{background:#6a3fe0}
 #hud .row+#msg{margin:12px 0 0}
-@media (min-width:821px) and (max-height:760px){.quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{min-height:91px} .quiz #hud .codes button{min-height:21px}} /* low windows: after a miss the text takes the place of the buttons, so nothing below moves */
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){.quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{min-height:91px} .quiz #hud .codes button{min-height:21px}} /* low windows: after a miss the text takes the place of the buttons, so nothing below moves */
 @media (max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}}
-@media (min-width:821px) and (max-height:760px){#num#num.shape{height:112px;padding:8px} #num#num.shape svg{height:92px} #num img{height:110px} #num.photos{height:196px} #num.image .shot img,#num.both .shot img{height:130px} #num#num.wide .shot img{max-height:130px} #num#num.wide.both .shot img{max-height:92px} #num#num.wide.both>img{height:64px}}
-@media (max-width:820px){
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){#num#num.shape{height:112px;padding:8px} #num#num.shape svg{height:92px} #num img{height:110px} #num.photos{height:196px} #num.image .shot img,#num.both .shot img{height:130px} #num#num.wide .shot img{max-height:130px} #num#num.wide.both .shot img{max-height:92px} #num#num.wide.both>img{height:64px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){
   html,body{height:auto} main{display:block} header .name{width:100%}
-  #stage{display:flex;flex-direction:column;overflow:visible}
-  #side-r{display:contents} #hud{order:0;margin:0;background:var(--panel);position:sticky;top:0;z-index:5;padding:10px 14px}
-  #pane{order:2;height:clamp(50vh,calc(100vw*var(--tall) + 130px),66vh)} .quiz #pane{height:max(300px,calc(100svh - var(--used,300px)))}
-  #tip{order:2;position:static;transform:none;border-width:1px 0;border-radius:0;box-shadow:none;text-align:center}
+  #pane{height:clamp(50vh,calc(100vw*var(--tall) + 130px),66vh)}
   #num{margin:6px 0;padding:7px;min-height:46px;font-size:20px;gap:4px} #num.number{padding:8px} #num.image{padding:6px} #num img{height:88px} #num.image .shot img,#num.both .shot img{height:120px} #num.photos{height:172px} #num.both>img{height:110px} #num#num.wide .shot img{max-height:120px} #num#num.wide.both .shot img{max-height:70px} #num#num.wide.both>img{height:56px} #hud #msg{min-height:42px;margin-bottom:6px;font-size:14px}
-  #zoom{order:1;position:relative;align-self:flex-start;height:0;z-index:2;left:10px;bottom:auto;top:10px;grid-auto-flow:column}
-  #style{order:2;position:relative;left:10px;bottom:10px;width:0;height:0} #style #vMap{position:absolute;left:0;bottom:0;width:66px;height:66px} #vMap span{font-size:10.5px}
-  #unfold{order:3;position:static;transform:none;width:100%;height:40px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none} #unfold svg{transform:rotate(-90deg)} #unfold[aria-expanded=true] svg{transform:rotate(90deg)}
   .quiz #hud .row{height:36px;flex-wrap:nowrap} .quiz #hud #msg{height:44px;min-height:0;margin:6px 0 0;overflow:auto} .quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{height:86px;margin:0}
   @media (max-width:480px){.quiz #hud #msg{font-size:13px;line-height:1.28;height:52px} .quiz #hud .row:has(#skip:disabled)+#msg{height:94px}} /* after a miss the text takes the place of the buttons, so the map stays where it is */
   aside{border-left:0;border-top:1px solid var(--line)} .pic img{height:140px}
@@ -161,14 +155,14 @@ label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 #picks i{position:absolute;left:7px;top:4px;font:700 12px/1.3 var(--font);color:var(--soft)} #picks img{height:46px;max-width:100%;object-fit:contain}
 #picks .wrong,#picks .wrong:hover{background:var(--bad-fill);border-color:var(--bad-fill);color:#fff} #picks .right,#picks .right:hover{background:var(--mark);border-color:#ff9d2e;color:var(--mark-ink);box-shadow:0 0 0 3px #ff9d2e66} #picks :is(.wrong,.right) i{color:inherit}
 #num.name{min-height:0;padding:9px 8px;font-size:18px} #num.towns{font-size:18px;line-height:1.4} .stop{white-space:nowrap}
-@media (max-width:820px){#picks{margin:6px 0} #picks button{min-height:max(54px,var(--ph,0px));padding:3px 18px} #picks .shield{height:42px;width:auto} #num.name,#num.towns{font-size:16.500px;min-height:0}}
-@media (max-width:820px){#picks i{display:none}}
-@media (min-width:821px) and (max-height:760px){#picks button{min-height:max(50px,var(--ph,0px));padding-block:4px}} /* room for the facts after a miss */
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#picks{margin:6px 0} #picks button{min-height:max(54px,var(--ph,0px));padding:3px 18px} #picks .shield{height:42px;width:auto} #num.name,#num.towns{font-size:16.500px;min-height:0}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#picks i{display:none}}
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){#picks button{min-height:max(50px,var(--ph,0px));padding-block:4px}} /* room for the facts after a miss */
 /* road filter */
 .found path{fill:none;pointer-events:none} .found .case{stroke:var(--casing);stroke-width:9} .found .way{stroke-width:5.5} body.filter:not(.quiz) .net{opacity:.3} body.quiz .found{display:none}
 .lead{stroke:var(--ink);stroke-width:3;fill:none} .lead.thin{stroke:#141a22;stroke-width:1} .over .tip{fill:#141a22}
 #matches{display:grid;gap:2px;margin:0 -6px} #matches button{display:flex;align-items:center;gap:10px;padding:5px 6px;border:0;border-radius:10px;background:none;text-align:left;font-size:14px;line-height:1.3;font-weight:600} #matches button:hover,#matches .on{background:var(--bg)} #matches .shield{flex:none;width:37px} #matches span{overflow-wrap:anywhere}
-@media (max-width:820px){#fx{width:40px;height:40px;right:0} #fex button{padding:7px 13px} #matches button{min-height:44px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#fx{width:40px;height:40px;right:0} #fex button{padding:7px 13px} #matches button{min-height:44px}}
 @media (max-width:480px){.seg{max-width:100%} .seg button{min-width:0}}
 /* map filter: name, options and below them the button that starts a quiz. All of it keeps its size, so nothing moves on a click */
 .areas .r.off,#lens .r.off{opacity:.3} .net .r.off{opacity:.18} .over g.off{opacity:.16}
@@ -183,22 +177,22 @@ body.road .areas .r.off{fill-opacity:0;stroke:none} .picking .areas .r.off,.pick
 /* clue pages: the clues of an area as a list, two photos side by side for a pair */
 .clues{display:grid;gap:6px;margin:10px 0} .clue{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:6px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;line-height:1.3;cursor:pointer} .clue:hover,.clue:focus-visible{border-color:var(--accent)} .clue img{width:64px;height:48px;object-fit:cover;border-radius:9px}
 .duo{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;width:100%} .duo>b{font-size:20px;color:#26303a} #num#num .duo img{width:100%;height:auto;max-height:190px;object-fit:contain;max-width:100%}
-@media (max-width:820px){#num#num .duo img{max-height:112px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#num#num .duo img{max-height:112px}}
 
 /* a written answer, the question with a flag, the dots of tiny countries */
 #write{display:flex;gap:8px;margin:0 0 10px} #wr{flex:1;min-width:0;height:44px;padding:0 18px;border:2px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:700 17px/1 inherit;font-family:inherit;border-color:var(--rim)} #wr:focus{outline:none;border-color:var(--accent)} #write .btn{min-width:56px}
 #num.flag{background:#aab4bf;padding:12px 8px;height:178px} #num.flag img{box-shadow:0 0 0 1px #0003;height:auto;max-height:150px;max-width:86%} #num.name small{font-size:14px;font-weight:700} #num.shape{height:178px;padding:12px 8px} #num.shape svg{height:150px;max-width:86%;fill:var(--ink)} #num.abbr{font-size:34px;letter-spacing:.06em}
 .tiny{vector-effect:non-scaling-stroke;cursor:pointer} .quiz .areas .r.tiny:is(.target,.asked),.quiz #lens .r.tiny{stroke-width:1.2} .quiz #onerow{display:none}
-@media (max-width:820px){#write{margin:6px 0} #num.flag{padding:6px;height:104px} #num.flag img{max-height:88px} #num.shape{padding:6px;height:104px} #num.shape svg{height:88px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#write{margin:6px 0} #num.flag{padding:6px;height:104px} #num.flag img{max-height:88px} #num.shape{padding:6px;height:104px} #num.shape svg{height:88px}}
 /* number plates of roads inside a text */
 .pl{display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:.9em;color:#fff;box-shadow:0 0 0 1px #0004}.pl.o{background:#f39200;color:#111}.pl.g{background:#0a7a3e}.pl.y{background:#ffd500;color:#111}.pl.b{background:#1257a8}.pl.r{background:#c8102e}
 ul.plates{list-style:none;padding:0}ul.plates li{margin:7px 0}
 .pic.plates{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.pic.plates img{width:100%;height:44px;max-height:none;object-fit:contain}.clue img[src^="data:"]{object-fit:contain;background:none}
-@media (max-width:820px){#teach #num.image>[src*="/world-lines/"]{height:104px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#teach #num.image>[src*="/world-lines/"]{height:104px}}
 .clue:has(>img:is([src*="/world-writing/"],[src*="/world-plates/"],[src*="/world-bollards/"])){grid-template-columns:92px 1fr} :is(.clue,.trow)>img:is([src*="/world-writing/"],[src*="/world-plates/"],[src*="/world-bollards/"]){width:92px;height:auto;max-width:none;object-fit:contain;background:none;border-radius:0}
 .trow>img[src*="/world-lines/"]{width:84px;height:55px;max-width:none;object-fit:cover;border-radius:6px}
 /* pictures of several maps on one page: all as high, whatever their shape */
 .vs #num#num.image{height:178px;padding:12px 8px;box-sizing:border-box;overflow:hidden} .vs #num#num.image>img{width:auto;max-width:96%;height:150px;aspect-ratio:auto}
-@media (min-width:821px) and (max-height:760px){.vs #num#num.image{height:138px} .vs #num#num.image>img{height:110px}}
-@media (max-width:820px){.vs #num#num.image{height:104px;padding:6px} .vs #num#num.image>img{height:88px}}
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){.vs #num#num.image{height:138px} .vs #num#num.image>img{height:110px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){.vs #num#num.image{height:104px;padding:6px} .vs #num#num.image>img{height:88px}}
 @media (max-width:345px){h1{font-size:16.5px} header .seg:has(button:nth-of-type(4)) button{padding:8px 3px;font-size:11px}}

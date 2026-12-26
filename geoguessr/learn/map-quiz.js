@@ -114,8 +114,8 @@ function openLens() {
   const wide = pick ? 2.4 : 1.3, bw = (q[2] - q[0]) * wide, bh = (q[3] - q[1]) * wide, ar = Math.max(.75, Math.min(1.45, bw / bh)), vw = Math.max(bw, bh * ar), vh = vw / ar;
   // where it covers least: never the region itself; quiz box and other regions only if nothing else is free; smaller if it does not fit
   const g = 16, cy = src && !pinned && !ask ? curY : (r[1] + r[3]) / 2, cx = (r[0] + r[2]) / 2, N = panes[0].root.getScreenCTM(), land = Object.values(REG[mode]).flatMap(v => v.l.map(([x, y]) => [x * N.a + N.e, y * N.d + N.f]));
-  const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
-  let best = null, w, h; for (const max of narrow() ? [180, 140] : [330, 270, 210]) {
+  const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style,#ver")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
+  let best = null, w, h; for (const max of narrow() ? [180, 140, 110] : st.width < 500 ? [170, 135, 110, 90] : [330, 270, 210]) {
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); const W = w + 4, H = h + 4, over = (x, y, o) => Math.max(0, Math.min(x + W, o[2]) - Math.max(x, o[0])) * Math.max(0, Math.min(y + H, o[3]) - Math.max(y, o[1]));
     best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g].entries()) {
       const x = Math.max(st.left + 8, Math.min(st.right - W - 8, x0)), y = Math.max(st.top + 8, Math.min(st.bottom - H - 8, y0)), hit = over(x, y, r) * 1e3 + ins.reduce((s, o) => s + over(x, y, o), 0);
@@ -393,7 +393,7 @@ function moveTo(t, quick) {
   const a = {...V}, t0 = performance.now();
   (function step(n) { const p = Math.max(0, Math.min(1, (n - t0) / 350)), e = 1 - (1 - p) ** 3; V = {x:a.x + (t.x - a.x) * e, y:a.y + (t.y - a.y) * e, s:a.s + (t.s - a.s) * e}; if (p >= 1) goal = null; apply(); if (p < 1) anim = requestAnimationFrame(step); })(t0);
 }
-const narrow = () => innerWidth <= 820;
+const narrow = () => innerWidth < 560 || innerWidth <= 820 && innerHeight > 500;
 function fitted(b = D.fit, max = 14) { // the view that shows box b in the free part of the stage
   const w = map.clientWidth, h = map.clientHeight, pad = 22;
   const s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
@@ -608,7 +608,7 @@ function begin(only, row, from) { // only: just these, row: in order, from: the 
   $("#info").innerHTML = "";
   tick = setInterval(() => { $("#clock").textContent = fmt(Math.max(0, performance.now() - Q.t0)); }, 200); Round.lead(Q);
   if (set in FAM && !only) { for (const k in D.r3) if (fam(k) !== set) cls(k, "dim"); fit(D.r2[set].b); } else fit();
-  chips(); ask(); Duel.run(Q); if (t !== "find" && narrow()) { document.body.style.setProperty("--used", $("#hud").offsetHeight + "px"); $("#stage").scrollIntoView({block:"start"}); fit(set in FAM ? D.r2[set].b : undefined, true); } Round.start(Q, nowText()); // phones: the list and the map on one screen
+  chips(); ask(); Duel.run(Q); if (narrow()) { mapRoom(); fit(set in FAM ? D.r2[set].b : undefined, true); } Round.start(Q, nowText()); // phones: the question and the map on one screen
 }
 const inList = ks => [...ks].sort((a, b) => fam(a).localeCompare(fam(b)) || (+a.at(-1) || 10) - (+b.at(-1) || 10)), allDone = k => asked([k], Q.type).every(id => Q.solved.has(id)), marks = () => Q.list?.mark({done:new Set(opt.keep ? Q.keys.map(areaOf).filter(allDone) : []), right:Q.reveal && Q.key, wrong:Q.reveal && Q.wrong, off:k => Q.near && fam(k) !== Q.near});
 function goOn(k) { // right region clicked: the next number is there at once, the region stays green for a moment

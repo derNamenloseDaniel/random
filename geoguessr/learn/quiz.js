@@ -470,12 +470,12 @@ function openLens() {
   const box = $("#lens"), ask = live() && Q.reveal && !marked(Q.type), k = lens.k = ask ? Q.key : !live() && !bare && shown; box.classList.toggle("ask", !!ask); if (!k) return false;
   const st = map.getBoundingClientRect(), o0 = $("#stage").getBoundingClientRect(), q = near(k), a = [q[0] * V.s + V.x, q[1] * V.s + V.y, q[2] * V.s + V.x, q[3] * V.s + V.y], W = st.width, H = st.height;
   if (a[2] < 0 || a[3] < 0 || a[0] > W || a[1] > H || Math.max(a[2] - a[0], a[3] - a[1]) > (ask ? 90 : 54) || ask && !Q.right.every(small)) return false; // out of view, or big enough already
-  const things = $$("#hud:not([hidden]),#zoom button,#vMap,#unfold:not([hidden])").map(e => { const b = e.getBoundingClientRect(); return [b.left - st.left, b.top - st.top, b.right - st.left, b.bottom - st.top]; });
+  const things = $$("#hud:not([hidden]),#zoom button,#vMap,#ver,#unfold:not([hidden])").map(e => { const b = e.getBoundingClientRect(); return [b.left - st.left, b.top - st.top, b.right - st.left, b.bottom - st.top]; });
   if (ask) for (const n of [Q.wrong, ...Q.right]) if (n) for (const [x, y] of n === k ? isles(k) : [I[n].l[0]]) { const u = x * V.s + V.x, v = y * V.s + V.y; things.push([u - 26, v - 26, u + 26, v + 26]); } // what was clicked stays visible
   const key = [full(k), ask, V.x, V.y, V.s, W, H].join(); if (key === lens.key && !(ask && things.some(t => hits(t, lens.at)))) return fillLens(); // it must not jump away from the mouse
   const r = ask ? [a[0] - 34, a[1] - 34, a[2] + 34, a[3] + 34] : a, bw = (q[2] - q[0]) * 1.9, bh = (q[3] - q[1]) * 1.9, ar = clamp(.8, bw / bh, 1.4), vw = Math.max(bw, bh * ar, 24 / V.s), g = 16, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
   const pts = KS.map(n => [I[n].l[0][0] * V.s + V.x, I[n].l[0][1] * V.s + V.y]), each = Math.min(4, 200 / KS.length); let best = null, w, h;
-  for (const max of narrow() ? [170, 135] : [280, 230, 180]) { // where it covers least, never the area itself; smaller if it does not fit
+  for (const max of narrow() ? [170, 135, 110] : W < 500 ? [170, 135, 110, 90] : [280, 230, 180]) { // where it covers least, never the area itself; smaller if it does not fit
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); best = null; const bw = w + 4, bh = h + 4, over = (x, y, t) => Math.max(0, Math.min(x + bw, t[2]) - Math.max(x, t[0])) * Math.max(0, Math.min(y + bh, t[3]) - Math.max(y, t[1]));
     for (const [i, x0] of [r[2] + g, r[0] - g - bw, cx - bw / 2].entries()) for (const [j, y0] of [cy - bh / 2, r[1] - g - bh, r[3] + g].entries()) {
       const x = clamp(8, x0, W - bw - 8), y = clamp(8, y0, H - bh - 8), hit = over(x, y, r) * 1e3 + things.reduce((s, t) => s + over(x, y, t), 0), c = hit * 100 + pts.filter(([u, v]) => u > x && u < x + bw && v > y && v < y + bh).length * each + i * 9 + j * 5; if (!best || c < best[0]) best = [c, x, y, hit];
@@ -494,7 +494,7 @@ function fillLens() { // the shapes in the zoom window look like those on the ma
 }
 
 /* ---- moving the map ---- */
-const narrow = () => innerWidth <= 820, zoomed = () => V.s / fitted().s; // 1 = the whole country is in view
+const narrow = () => innerWidth < 560 || innerWidth <= 820 && innerHeight > 500, zoomed = () => V.s / fitted().s; // 1 = the whole country is in view
 let anim = 0, goal = null, settled = true; // goal: the view the map is on its way to. settled: nobody has zoomed or moved it by hand
 function moveTo(t, quick) {
   refs.moved(); cancelAnimationFrame(anim); goal = null; if (quick || calm.matches) { V = t; return slide(); } goal = t; const a = {...V}, t0 = performance.now();
@@ -509,7 +509,7 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
   for (let f = 1; f > .45; f -= .02) { const o = []; for (let i = 0; i < 11; i++) for (let j = 0; j < 11; j++) o.push(v(S * f, i / 10, j / 10)); o.sort((a, b) => a.d - b.d); for (const t of o) if (!things.some(q => edges.some(([x, y]) => { const a = x * t.s + t.x, b = y * t.s + t.y; return a > q[0] && a < q[2] && b > q[1] && b < q[3]; }))) return t; }
   return v(S, .5, .5);
 }
-function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#vMap").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
+function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#vMap,#ver").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
 function whole() {
   const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h].join(); if (key === room.key) return room.v;
   const beside = () => place([pad, pad, w - pad, h - pad], things()); let v;
@@ -797,7 +797,7 @@ function begin(only, row, from) { // only: just these, row: in order, from: the 
   if (picked(type)) $("#picks,#nums").onclick = e => { const b = e.target.closest("[data-p]"); if (b && live() && !twice(e)) answer(b.dataset.p); };
   if (written(type)) $("#write").onsubmit = e => { e.preventDefault(); if (live()) wrote($("#wr").value); };
   $("#hint").onclick = () => { hint(); toWrite(); }; $("#skip").onclick = () => { answer(null); toWrite(); }; tick = setInterval(() => { $("#clock").textContent = fmt(Math.max(0, performance.now() - Q.t0)); }, 200); Round.lead(Q); ask(); Duel.run(Q); steady(); Q.begun = true; foldSide(); if (opt.photos) for (const f of keys) for (const p of kindOf(f) === mode ? photosOf(keyOf(f)) : []) new Image().src = "learn/" + p.f;
-  if (narrow()) { const used = $("header").offsetHeight + h.offsetHeight, top = used + 300 > innerHeight; document.body.style.setProperty("--used", (top && type === "high" ? h.offsetHeight : used) + "px"); if (top) toMapTop(); else scrollTo(0, 0); } fit(home()); Round.start(Q, nowText()); // phones: question and whole map on one screen
+  if (narrow()) mapRoom(); fit(home()); Round.start(Q, nowText()); // phones: question and whole map on one screen
 }
 function next() { if (Q.row && Q.queue.length) return Q.queue.shift(); // not the same again, and not two places with the same picture one after the other
   const twins = f => kindOf(f) === mode && (L.ask === "image" || byFlag(Q.type)) && L.same?.find(s => s.includes(keyOf(f))) || [keyOf(f)], q = Q.queue, last = Q.f ? twins(Q.f) : [], big = L.same?.find(s => q.filter(f => s.includes(keyOf(f))).length > q.length / 2); // big: so many of one picture are left that one of them has to be next

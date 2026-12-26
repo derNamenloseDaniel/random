@@ -247,6 +247,12 @@ window.tie = (row, sec) => {
   new ResizeObserver(draw).observe(row);
 };
 
+/* Phones: the map gets what the question and the bar below it leave of the screen. If that is little, the header scrolls away */
+window.mapRoom = () => {
+  const own = document.querySelector("#hud").offsetHeight, head = document.querySelector("header").offsetHeight, top = head + own + 356 > innerHeight; document.body.style.setProperty("--used", own + (top ? 0 : head) + "px");
+  if (top) document.querySelector("#stage").scrollIntoView({block:"start"}); else scrollTo(0, 0);
+};
+
 /* Moving the map on phones and tablets. Drawing hundreds of outlines and labels anew for every step of a finger is far too slow there, so the finished picture is moved
    and scaled as a whole, which costs almost nothing, and the map is drawn once when the fingers rest. drawn(v): the map was just drawn for this view.
    move(v): shows the view by moving the picture, false = it has to be drawn. hold(f): the size of the map is read once while f draws, not again after every new label. */

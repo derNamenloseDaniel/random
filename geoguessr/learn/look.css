@@ -17,7 +17,7 @@
 .pic .lk>img{max-width:100%} .pic.many .lk>img{max-height:170px} #info>.lklist{margin:2px 0 12px} #num.both>.lk>img{height:150px;max-width:100%} #num#num.wide.both>.lk>img{height:84px} @media (min-width:821px) and (max-height:760px){#num#num.wide.both>.lk>img{height:64px}}
 
 /* a mouse over a small picture */
-#lktip{position:fixed;left:0;top:0;z-index:60;max-width:min(380px,46vw);padding:12px 14px;border-radius:20px;background:var(--pane);color:var(--ink);box-shadow:0 12px 44px #000a,0 0 0 2px var(--rim);opacity:0;pointer-events:none;text-align:center} #lktip.on{opacity:1;transition:opacity .12s} .still #lktip.on{transition:none}
+#lktip{position:fixed;left:0;top:0;z-index:var(--z-pop);max-width:min(380px,46vw);padding:12px 14px;border-radius:20px;background:var(--pane);color:var(--ink);box-shadow:0 12px 44px #000a,0 0 0 2px var(--rim);opacity:0;pointer-events:none;text-align:center} #lktip.on{opacity:1;transition:opacity .12s} .still #lktip.on{transition:none}
 #lktip .lk>img{width:auto;height:min(300px,46vh);max-width:min(350px,44vw);object-fit:contain;border-radius:8px} #lktip strong{display:block;margin-top:8px} #lktip .lklist{text-align:left;margin-top:8px} #lktip .lk>b{width:20px;height:20px}
 
 /* the viewer */
