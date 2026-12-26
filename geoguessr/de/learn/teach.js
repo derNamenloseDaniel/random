@@ -5,6 +5,7 @@ if (C.lesson) (() => {
   const S = C.lesson, box = document.createElement("div"), back = document.createElement("div"), header = $("header"), side = $("#panel"), stage = $("#stage");
   back.id = "tback"; box.id = "teach"; box.hidden = back.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-labelledby", "tt"); document.body.append(back, box);
   ($("header .seg") || $("#go")).insertAdjacentHTML("beforebegin", '<button id="learn" title="Eine kurze geführte Lektion"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Lernen</button>');
+  const STEP = LAND ? "step." + LAND : "step"; // every country of a map with many has its own place in the lesson
   const mid = s => !!(s.intro || s.end), ROUND = 12, HUES = [208, 32, 128, 285, 350, 58, 178];
   let i = 0, zone = null, area = null, now = null, before = null, timer = 0, rest = null; // rest: the area of the last click, the mouse is still on it, zone, area: the chosen group and region, now: what the slide shows
 
@@ -14,7 +15,7 @@ if (C.lesson) (() => {
     let x = 0, y = 0, w = 0; for (const k of ks) { const [a, b, r] = I[k].l[0], q = (r || 1) ** 2; x += a * q; y += b * q; w += q; } x /= w; y /= w; return ks.map(k => I[k].l[0]).sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0].slice(0, 2);
   }
   const part = (id, n, t, keys, hue) => ({id, n, t, keys, hue, at:middle(keys)}), groups = (rows = {}) => Object.keys(L.groups).map(g => [g, inG(g)]).filter(([, ks]) => ks.length).map(([g, ks]) => part(g, L.groups[g].n, rows[g] || "", ks));
-  const nameOf = s => { const q = String(s.en || s.t || s.g || (s.intro ? "intro" : "end")), first = S.find(x => String(x.en || x.t || x.g) === q); return first && first !== s ? q + "#" + (s.layer || "") : q; }; // what is saved for a step, the same in every language. Two layers can have the same group: each on its own
+  const nameOf = s => { const q = String(s.en || s.t || s.g || (s.intro ? "intro" : "end")), first = S.find(x => String(x.en || x.t || x.g) === q); return (LAND ? LAND + " " : "") + (first && first !== s ? q + "#" + (s.layer || "") : q); }; // what is saved for a step, the same in every language. Two layers can have the same group: each on its own
   function read(s) { // keys: what stays strong on the map, parts: pieces that light up together, ask: what the exercise wants
     const o = {s, keys:asked(), parts:null, words:null, items:null, ask:s.ask, chips:"", hook:""};
     if (s.words) { o.words = s.words.map(([w, re, t]) => ({w, t, keys:asked().filter(k => re.test(I[k].n))})); o.keys = [...new Set(o.words.flatMap(w => w.keys))]; o.parts = groups(); o.ask ||= "part"; }
@@ -31,7 +32,7 @@ if (C.lesson) (() => {
   const saved = () => store.get("lesson", {}), didId = q => [nameOf(S[i]), ...(q.includes("/") ? q.split("/") : [q, ""])].join("|"), did = q => q && !!saved().did?.[didId(q)];
   const layerOf = s => C.layers.find(l => l.id === (s.layer || C.layers[0].id)), allRight = s => { const l = layerOf(s).id, g = [].concat(s.g), ks = Object.entries(D.layers[l].items).filter(([, v]) => g.includes(v.g) && !v.skip); return ks.length > 0 && ks.every(([k]) => RIGHT.mixed[l + "/" + k]); }, idOf = s => [nameOf(s), "", ""].join("|"), info = s => mid(s) || s.ask === "none"; // info: nothing to try, reading is enough
   const picks = s => { const l = layerOf(s), is = Object.values(D.layers[l.id].items).filter(v => !v.skip); return (s.pick === true ? Object.keys(l.groups).filter(g => is.filter(v => [].concat(v.g).includes(g)).length > 1) : s.pick).flatMap(g => { const rs = s.split ? [] : regionsOf(g); return rs.length ? rs.map(([id, r]) => [nameOf(s) + "|" + g + "|" + id, r.n]) : [[nameOf(s) + "|" + g + "|", l.groups[g].n]]; }); }; // [id, name] of everything that can be chosen on this slide
-  const seen = s => { const q = saved().seen; return q ? !!q[idOf(s)] : S.indexOf(s) < (+store.get("step", 0) || 0); }, see = s => { if (seen(s) && saved().seen) return; const o = saved(); o.seen ||= Object.fromEntries(S.filter(seen).map(s => [idOf(s), 1])); o.seen[idOf(s)] = 1; store.set("lesson", o); };
+  const seen = s => { const q = saved().seen; return q ? !!q[idOf(s)] : S.indexOf(s) < (+store.get(STEP, 0) || 0); }, see = s => { if (seen(s) && saved().seen) return; const o = saved(); o.seen ||= Object.fromEntries(S.filter(seen).map(s => [idOf(s), 1])); o.seen[idOf(s)] = 1; store.set("lesson", o); };
   const doneOf = s => info(s) ? seen(s) : s.pick ? picks(s).every(([id]) => saved().did?.[id]) : !!saved().did?.[idOf(s)] || !!s.g && allRight(s); // also when it was done in the quiz
   /* the last try of every step: did = no mistake, miss = what was missed, for each part on its own (1 in order, 2 mixed, 0 without parts) */
   const missOf = id => { const q = !saved().did?.[id] && saved().miss?.[id]; return q ? q[2] || q[0] || q[1] || null : null; }, badOf = s => (s.pick ? picks(s) : [[idOf(s), ""]]).filter(([id]) => missOf(id));
@@ -100,7 +101,7 @@ if (C.lesson) (() => {
     for (const e of box.querySelectorAll("[data-zone]")) e.onclick = () => { const off = e.dataset.zone === zone && document.body.classList.contains("nolines"); zone = e.dataset.zone; area = null; again("zone", zone); if (off) hideLines(true); /* still the same one */ }; for (const e of box.querySelectorAll("[data-area]")) e.onclick = () => { area = e.dataset.area; again("area", area); };
     for (const e of box.querySelectorAll("[data-quiz]")) e.onclick = () => { close(); setLayer(e.dataset.quiz); fillSets("all"); begin(); };
     for (const e of box.querySelectorAll("[data-row]")) { e.onpointerenter = e.onfocus = () => overRow(e.dataset.row); e.onpointerleave = e.onblur = v => overRow(v.relatedTarget?.closest?.("[data-row]")?.dataset.row || null); e.onclick = v => { v.stopPropagation(); overRow(e.dataset.row); }; /* from a number back to its line */ }
-    if (last()) store.set("taught", 1); store.set("step", i); place(); $("#tt").focus({preventScroll:true});
+    if (last()) store.set("taught", 1); store.set(STEP, i); place(); $("#tt").focus({preventScroll:true});
   }
   function bindDots() { for (const e of box.querySelectorAll("[data-go]")) e.onclick = () => slide(+e.dataset.go); }
   /* all chapters with a tick for what is done: one click goes there, so nobody has to do everything at once */
@@ -111,9 +112,9 @@ if (C.lesson) (() => {
   }
   const again = (at, id) => { slide(i); box.querySelector(`[data-${at}="${id}"]`)?.focus({preventScroll:true}); }, next = () => last() || slide(i + 1), quit = () => { slide(i); $("#ty")?.focus({preventScroll:true}); }, /* ends the exercise, the slide stays */ prev = () => lesson.test ? quit() : i && slide(i - 1);
   /* the button says where the lesson goes on: at the first slide of the last chapter. After the last slide it starts again */
-  function chapter() { let n = Math.min(+store.get("step", 0) || 0, S.length - 1); if (n === S.length - 1) return [0, ""]; if (n && doneOf(S[n]) && n < S.length - 2) n++; while (n > 0 && !S[n].ch) n--; return [n, S[n].ch || ""]; }
+  function chapter() { let n = Math.min(+store.get(STEP, 0) || 0, S.length - 1); if (n === S.length - 1) return [0, ""]; if (n && doneOf(S[n]) && n < S.length - 2) n++; while (n > 0 && !S[n].ch) n--; return [n, S[n].ch || ""]; }
   addEventListener("level", e => { // another layer was chosen: the lesson goes on with its first open chapter, once it was opened
-    const n = store.get("step", null), of = s => mid(s) ? null : layerOf(s).id, ks = S.map((s, n) => n).filter(n => of(S[n]) === e.detail && S[n].ch); if (n === null || !ks.length || S[n] && of(S[n]) === e.detail) return; store.set("step", ks.find(n => !doneOf(S[n])) ?? ks[0]); button();
+    const n = store.get(STEP, null), of = s => mid(s) ? null : layerOf(s).id, ks = S.map((s, n) => n).filter(n => of(S[n]) === e.detail && S[n].ch); if (n === null || !ks.length || S[n] && of(S[n]) === e.detail) return; store.set(STEP, ks.find(n => !doneOf(S[n])) ?? ks[0]); button();
   });
   function button() { const t = chapter()[1], e = $("#learn"); e.classList.toggle("new", !store.get("taught", 0)); e.querySelector("small")?.remove(); if (t) e.insertAdjacentHTML("beforeend", `<small>(${esc(t)})</small>`); }
 
@@ -167,7 +168,7 @@ if (C.lesson) (() => {
     type = "find"; hov = null; map.classList.remove("hand"); room = {};
     lesson = {get now() { return now; }, test:null, on:none, labels:none, names:[], ring:[], marks:[], hot:null, at:null, fit:null, cls:() => "", tint, out:k => !!lesson.test && !lesson.on.has(k) && !onRoad(), /* on the real map nothing says where the zone ends: outside of it is a miss */
       real:false, flip() { if (!GEO || roads || mid(S[i])) return; if (!lesson.test) { lesson.real = !lesson.real; room = {}; return look(); } hard = !hard; store.set("lessonroad", hard); room = {}; look(); },
-      box() { if (!lesson.fit) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : near(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = VIEW; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
+      box() { if (!lesson.fit || L.points) return undefined; const b = boxOf(lesson.fit.flatMap(k => { const c = roads ? I[k].b : near(k); return [[c[0], c[1]], [c[2], c[3]]]; })), x = (b[2] - b[0]) * .12, y = (b[3] - b[1]) * .12, f = VIEW; if (b[2] - b[0] > (f[2] - f[0]) * .8 || b[3] - b[1] > (f[3] - f[1]) * .8) return undefined; return [b[0] - x, b[1] - y, b[2] + x, b[3] + y]; },
       over, click(k, e) { const t = lesson.test; if (!t) return e.pointerType === "touch" ? over(k, true) : undefined; if (e.detail > 1 && performance.now() - t.at < 500) return; rest = e.pointerType === "touch" ? null : k; /* the result stays in view until the mouse moves on */ const a = t.kind === "item" || roads ? meant(k, e, t.right, t.reveal) : k; if (a && (t.right.includes(a) || lesson.on.has(a) || onRoad())) tap(a); },
       key(e, k) { if (k === "escape") close(); else if (k === "r") lesson.flip(); else if (k === "arrowright" && !lesson.test) next(); else if (k === "arrowleft" && !lesson.test) prev(); }};
     document.body.classList.add("teach"); header.inert = side.inert = true; box.hidden = back.hidden = false; zone = area = null; styles(); slide(chapter()[0]); before.i = i;

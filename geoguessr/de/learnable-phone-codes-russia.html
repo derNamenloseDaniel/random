@@ -2,18 +2,33 @@
 <!-- made by learn/tools/translate.js from learnable-phone-codes-russia.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Vorwahlen in Russland</title>
-<meta name="description" content="Lern Russlands Vorwahlen auf einer Karte: die ersten zwei Ziffern, alle 87 Gebiete von 301 bis 879 und ein Klick-Quiz für GeoGuessr.">
+<!-- previews.js -->
+<title>Vorwahlen Russland: 2 Ziffern</title>
+<meta name="description" content="Lass die 8 oder +7 weg: Die nächsten zwei Ziffern zeigen dir, in welchem von 18 Teilen Russlands du bist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lernkarten">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen Russland: 2 Ziffern">
+<meta property="og:description" content="Lass die 8 oder +7 weg: Die nächsten zwei Ziffern zeigen dir, in welchem von 18 Teilen Russlands du bist.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/learnable-phone-codes-russia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/phone-codes-russia-2.jpg?v=dfb68e05">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen Russland: 2 Ziffern, 18 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-phone-codes-russia.html">
-<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
-<script src="learn/city-tips.js?v=4959d8" data-cities="phone-codes-russia.js?v=433701"></script>
+<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=20cb7c"></script><script src="learn/sound.js?v=91ecc6"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="phone-codes-russia.js?v=433701"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=8"><link rel="stylesheet" href="../learn/quiz.css?v=46">
 <link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=5">
 <link rel="stylesheet" href="../learn/duel.css?v=7"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
-<script src="learn/words.js?v=9e5165"></script><script src="learn/catalog.js?v=aca4d7"></script><script src="learn/related.js?v=d68015"></script>
+<script src="learn/words.js?v=da7ee2"></script><script src="learn/catalog.js?v=4cc726"></script><script src="learn/related.js?v=8040c0"></script>
 <script src="../learn/data/russia-phone.js?v=2"></script><script src="learn/names/russia-phone.js?v=b36cb6"></script>
 <script>
 {
@@ -54,7 +69,11 @@ const PARTS = { // all three digits. k = headline, ways = checked against the sh
 const TOWNS = "3012 3022 3412 34145 342 342 3424 343 343 3435 3439 3452 3456 3462 3466 3463 347 347 3473 34783 3494 3496 34922 351 351 3519 3513 3522 3532 3537 3812 3822 3823 383 383 38341 3842 3843 3846 3852 3854 38822 3902 391 391 3919 39422 3952 3953 3955 4012 4112 4132 4152 4162 4212 4217 423 423 4234 4236 4242 42622 42722 4712 47148 4722 4725 473 4742 47467 4752 4812 4822 4832 4842 48439 4852 4855 4862 4872 48762 4912 4922 49232 4932 4942 495 495 495 499 4967 4966 498 8112 812 81371 8142 8152 8162 8172 8182 8184 8202 8212 831 831 8313 8332 8342 8352 8362 8412 8422 84235 843 843 84371 8442 8443 8452 8453 846 846 8464 84722 8482 8512 8552 8555 8553 861 861 8617 86137 862 863 863 8634 8636 8652 86554 8662 8672 8712 8722 87231 8732 8734 8772 8782 8793 87937".split(" ");
 const areaOf = d => d.replace(/^499/, "495").replace(/^498/, "496"), KNOWN = new Set(TOWNS.map(t => areaOf(t).slice(0, 3)));
 window.LEARN = {
-  key:"russia-phone", id:"rucodes", country:"Russland", title:"Lernkarte: Vorwahlen in Russland",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    2:{title:"Vorwahlen Russland: 2 Ziffern", text:"Lass die 8 oder +7 weg: Die nächsten zwei Ziffern zeigen dir, in welchem von {n} Teilen Russlands du bist."},
+    3:{title:"Vorwahlen Russland: 3 Ziffern", text:"Russland ist riesig, drei Ziffern machen es klein. Lern die {n} Vorwahlen und wohin sie gehören."}
+  },
+  key:"russia-phone", id:"rucodes", country:"Russland",
   placeholder:"z. B. 8 (383) 223-45-67 oder Kasan", search:"russia phone",
   layers:[
     {id:"2", label:"2 Ziffern", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", beside:["40"], groups:ZONES, hints:{40:"Vom Rest abgetrennt, zwischen Polen und Litauen."}},
@@ -96,6 +115,7 @@ window.LEARN = {
 };
 }
 </script>
-<script src="../learn/geo/russia-phone.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/russia-phone.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script>
+<script src="../learn/geo/russia-phone.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=e8a042"></script><script src="learn/round.js?v=082536"></script><script src="learn/picker.js?v=e143f6"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=e07247"></script><script src="learn/history.js?v=8e396f"></script>
+<script src="learn/friends.js?v=9f13ca"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=ad55d5"></script><script src="../learn/places/russia-phone.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=8cab8a"></script>
 </body></html>

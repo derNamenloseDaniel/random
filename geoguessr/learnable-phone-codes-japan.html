@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Japan</title>
-<meta name="description" content="Learn Japan's phone area codes on a map: the first digit, all 60 two-digit areas and 347 area codes, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Japan phone codes: 1st digit</title>
+<meta name="description" content="03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into 9 areas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Japan phone codes: 1st digit">
+<meta property="og:description" content="03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into 9 areas.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-phone-codes-japan.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-japan-1.jpg?v=91955094">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japan phone codes: 1st digit, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-japan.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-japan.js?v=130509"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=26"></script><script src="learn/related.js?v=3"></script>
@@ -30,7 +45,12 @@ const ZONES = { // first digit after the 0
 const TWO = LEARN_DATA.layers["2"].items, PARTS = {}; // three digits: one group for each area with two, named after its largest city
 for (const k in TWO) { const z = ZONES[k[0]], i = Object.keys(TWO).filter(q => q[0] === k[0]).indexOf(k); PARTS[k] = {n:TWO[k].n.split(",")[0], h:(z.h + [0, 26, -26, 13, -13, 39, -39, 52][i % 8] + 360) % 360, s:z.s}; }
 window.LEARN = {
-  key:"japan-phone", id:"jpcodes", country:"Japan", title:"Learnable Phone Codes Japan",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Japan phone codes: 1st digit", text:"03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into {n} areas."},
+    2:{title:"Japan phone codes: 2 digits", text:"Two digits after the 0 lead you to one of {n} areas of Japan. Numbers you can read, even without kanji."},
+    3:{title:"Japan phone codes: 3 digits", text:"026 is Nagano, 0263 is Matsumoto. Go for all {n} area codes of Japan, one region after the other."}
+  },
+  key:"japan-phone", id:"jpcodes", country:"Japan",
   placeholder:"e.g. 0263-32-1234 or Matsumoto", search:"japan phone",
   layers:[
     {id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"abbr", groups:ZONES, hints:{3:"Only the inner part of Tokyo.", 6:"Only Osaka and what is right next to it."}},
@@ -74,5 +94,6 @@ window.LEARN = {
 }
 </script>
 <script src="learn/geo/japan-prefectures.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/friends.js?v=1"></script>
 <script src="learn/quiz.js?v=67"></script><script src="learn/places/japan-phone.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
 </body></html>

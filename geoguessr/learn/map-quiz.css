@@ -3,7 +3,7 @@ html,body{height:100%}
 body{display:flex;flex-direction:column}
 header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
 header .name{margin-right:auto} header .name a{font-size:13px;text-decoration:none} header .name a:hover{text-decoration:underline}
-h1{font-size:18px;line-height:1.25;margin:0;letter-spacing:-.01em}
+h1{font-size:18px;line-height:1.25;margin:0;letter-spacing:-.01em} @media (max-width:400px){h1{font-size:clamp(14px,5vw - 1.5px,18px);line-height:22.5px}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
 .seg button{border:0;background:none;padding:8px 13px;font-weight:600;color:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
@@ -165,7 +165,7 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;border:1px solid var(--line);b
   #stage{display:flex;flex-direction:column;overflow:visible}
   #side-r{display:contents} #hud{order:0;margin:0;background:var(--panel);position:sticky;top:0;z-index:3;padding:10px 14px}
   #pane{order:2;height:66vh}
-  #tip{order:2;position:static;transform:none;border-radius:0;box-shadow:none;text-align:center}
+  #tip{order:2;position:static;transform:none;padding:8px 88px 8px 12px;border-radius:0;box-shadow:none;font-size:clamp(13px,3.9vw,14px);white-space:normal} /* on its right: speaker and version */
   #num{margin:6px 0;padding:8px} #msg{min-height:42px;margin-bottom:6px;font-size:14px}
   #zoom{order:1;position:relative;align-self:flex-start;height:0;z-index:2;left:10px;bottom:auto!important;top:10px;grid-auto-flow:column}
   #style{order:2;position:relative;left:10px;bottom:10px;width:0;height:0} #vMap{flex:none;width:66px;height:66px}

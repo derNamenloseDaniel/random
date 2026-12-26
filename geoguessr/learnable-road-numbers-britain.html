@@ -1,29 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Road Numbers UK</title>
-<meta name="description" content="Learn which part of the UK a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Road numbers of the UK</title>
+<meta name="description" content="A38 and B3217 are both in the southwest. One digit tells you which of 9 parts of Britain you are in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of the UK">
+<meta property="og:description" content="A38 and B3217 are both in the southwest. One digit tells you which of 9 parts of Britain you are in.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-road-numbers-britain.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/road-numbers-britain-1.jpg?v=acf4cdbb">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of the UK, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-road-numbers-britain.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="road-numbers-britain.js?v=612185"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=26"></script><script src="learn/related.js?v=3"></script>
 <script src="learn/data/britain-roads.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"britain-roads", id:"gbroads", country:"United Kingdom", title:"Learnable Road Numbers UK", placeholder:"e.g. A38, B3217 or Leeds", areaMap:"Digit map", search:"united kingdom",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of the UK", text:"A38 and B3217 are both in the southwest. One digit tells you which of {n} parts of Britain you are in."}
+  },
+  key:"britain-roads", id:"gbroads", country:"United Kingdom", placeholder:"e.g. A38, B3217 or Leeds", areaMap:"Digit map", search:"united kingdom",
   layers:[{
     id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", rule:"The first digit decides.",
     groups:{1:{n:"East of the A1", h:350, s:66}, 2:{n:"The southeast", h:140, s:46}, 3:{n:"The southwest", h:46, s:84}, 4:{n:"Wales and the Midlands", h:214, s:72}, 5:{n:"The northwest", h:24, s:82}, 6:{n:"The Pennines and east of them", h:276, s:50}, 7:{n:"The south of Scotland", h:184, s:56}, 8:{n:"The west of Scotland", h:322, s:58}, 9:{n:"The east of Scotland", h:92, s:50}},
     hints:{4:"The A4 is its border in the south, the A5 in the north.", 5:"Between the A5 and the A6.", 6:"Between the A6 and the A1."}
   }],
   introTitle:"How to read a road number",
-  intro:`<p>Look at the first digit of <b>A</b> and <b>B</b> roads. <b>A38</b> and <b>B3217</b> are both in the southwest.</p><figure class="photo"><img src="learn/img/intro-road-numbers-britain.webp" width="563" height="355" loading="lazy" alt="White direction sign: Looe 7, A387" style="width:300px;margin:0 auto"><figcaption>A<mark>3</mark>87 <span>Cornwall, in the southwest</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:A387_Road_Signs_-_geograph.org.uk_-_342927.jpg" target="_blank" rel="noopener">Bill Booth</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped</small></figure>
+  intro:`<p>Look at the first digit of <b>A</b> and <b>B</b> roads. <b>A38</b> and <b>B3217</b> are both in the southwest.</p><figure class="photo"><img src="learn/img/intro-road-numbers-britain.webp" width="563" height="355" loading="lazy" alt="White direction sign: Looe 7, A387" style="width:300px;margin:0 auto"><figcaption>A<mark>3</mark>87 <span>Cornwall, near Plymouth</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:A387_Road_Signs_-_geograph.org.uk_-_342927.jpg" target="_blank" rel="noopener">Bill Booth</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped</small></figure>
     <p>About 1 road in 10 leads into the area next to it.</p>
     <p>Motorways (<b>M</b>) mostly follow the same digits. In Northern Ireland the digit says nothing.</p>`,
   formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads, the longest ones of each digit
@@ -41,5 +59,6 @@ window.LEARN = {
 };
 </script>
 <script src="learn/geo/britain-roads.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/friends.js?v=1"></script>
 <script src="learn/quiz.js?v=67"></script><script src="learn/places/britain-roads.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
 </body></html>

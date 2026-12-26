@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Russia</title>
-<meta name="description" content="Learn Russia's phone area codes on a map: the first two digits, all 87 areas from 301 to 879 and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Russia phone codes: 2 digits</title>
+<meta name="description" content="Skip the 8 or +7: the next two digits tell you which of 18 parts of Russia you are in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Russia phone codes: 2 digits">
+<meta property="og:description" content="Skip the 8 or +7: the next two digits tell you which of 18 parts of Russia you are in.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-phone-codes-russia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-russia-2.jpg?v=0bef309a">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Russia phone codes: 2 digits, 18 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-russia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-russia.js?v=433701"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=26"></script><script src="learn/related.js?v=3"></script>
@@ -53,7 +68,11 @@ const PARTS = { // all three digits. k = headline, ways = checked against the sh
 const TOWNS = "3012 3022 3412 34145 342 342 3424 343 343 3435 3439 3452 3456 3462 3466 3463 347 347 3473 34783 3494 3496 34922 351 351 3519 3513 3522 3532 3537 3812 3822 3823 383 383 38341 3842 3843 3846 3852 3854 38822 3902 391 391 3919 39422 3952 3953 3955 4012 4112 4132 4152 4162 4212 4217 423 423 4234 4236 4242 42622 42722 4712 47148 4722 4725 473 4742 47467 4752 4812 4822 4832 4842 48439 4852 4855 4862 4872 48762 4912 4922 49232 4932 4942 495 495 495 499 4967 4966 498 8112 812 81371 8142 8152 8162 8172 8182 8184 8202 8212 831 831 8313 8332 8342 8352 8362 8412 8422 84235 843 843 84371 8442 8443 8452 8453 846 846 8464 84722 8482 8512 8552 8555 8553 861 861 8617 86137 862 863 863 8634 8636 8652 86554 8662 8672 8712 8722 87231 8732 8734 8772 8782 8793 87937".split(" ");
 const areaOf = d => d.replace(/^499/, "495").replace(/^498/, "496"), KNOWN = new Set(TOWNS.map(t => areaOf(t).slice(0, 3)));
 window.LEARN = {
-  key:"russia-phone", id:"rucodes", country:"Russia", title:"Learnable Phone Codes Russia",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    2:{title:"Russia phone codes: 2 digits", text:"Skip the 8 or +7: the next two digits tell you which of {n} parts of Russia you are in."},
+    3:{title:"Russia phone codes: 3 digits", text:"Russia is huge, three digits make it small. Learn the {n} area codes and where they belong."}
+  },
+  key:"russia-phone", id:"rucodes", country:"Russia",
   placeholder:"e.g. 8 (383) 223-45-67 or Kazan", search:"russia phone",
   layers:[
     {id:"2", label:"2 digits", unit:["area", "areas"], ask:"number", show:"key", beside:["40"], groups:ZONES, hints:{40:"Cut off from the rest, between Poland and Lithuania."}},
@@ -96,5 +115,6 @@ window.LEARN = {
 }
 </script>
 <script src="learn/geo/russia-phone.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/friends.js?v=1"></script>
 <script src="learn/quiz.js?v=67"></script><script src="learn/places/russia-phone.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
 </body></html>

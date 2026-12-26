@@ -1038,7 +1038,76 @@ Toyama, Ishikawa, east of Fukui
 = Toyama, Ishikawa, Osten von Fukui
 Shiga, Kyoto, Osaka, Hyogo, Nara, Wakayama, west of Fukui
 = Shiga, Kyoto, Osaka, Hyogo, Nara, Wakayama, Westen von Fukui
-
+Cream. The katakana letter is small, only the digits are large.
+= Cremefarben. Das Katakana-Zeichen ist klein, nur die Ziffern sind groß.
+Round ends
+= Runde Enden
+Logo on top
+= Logo ganz oben
+Large digits
+= Große Ziffern
+Dirty and faded, the shape is still clear.
+= Schmutzig und verblasst, die Form bleibt gut zu erkennen.
+White, seen from the side.
+= Weiß, von der Seite gesehen.
+Worn: the paint of the digits is gone.
+= Abgenutzt: Die Farbe der Ziffern ist weg.
+Only outlines of digits
+= Nur Umrisse von Ziffern
+Almost blank: only the shape gives it away.
+= Fast leer: Nur die Form verrät es.
+Outline of a digit
+= Umriss einer Ziffer
+Four digits, then letter and number
+= Vier Ziffern, dann Buchstabe und Zahl
+Yellow extra plate
+= Gelbes Zusatzschild
+The name is in kanji.
+= Der Name steht in Kanji.
+Name from top to bottom
+= Name von oben nach unten
+Number below it
+= Zahl darunter
+Looks gray-blue in the shade.
+= Wirkt im Schatten graublau.
+One large katakana letter
+= Ein großes Katakana-Zeichen
+Numbers from top to bottom
+= Zahlen von oben nach unten
+Small numbers on the left
+= Kleine Zahlen links
+Three plates. Only the middle one has lines between the numbers.
+= Drei Schilder. Nur das mittlere hat Striche zwischen den Zahlen.
+Lines between the numbers
+= Striche zwischen den Zahlen
+Place name in kanji
+= Ortsname in Kanji
+Almost empty, only a date
+= Fast leer, nur ein Datum
+Two more plates below
+= Darunter zwei weitere Schilder
+As you see it from the road: small, but three plates one above the other.
+= So sieht man es von der Straße: klein, aber drei Schilder übereinander.
+Yellow instead of white. Shape and content are the same.
+= Gelb statt weiß. Form und Inhalt sind gleich.
+One wide plate
+= Ein breites Schild
+Logo, then name of the line
+= Logo, dann Name der Leitung
+Large number
+= Große Zahl
+White and without a logo that can be seen.
+= Weiß und ohne erkennbares Logo.
+Name of the line
+= Name der Leitung
+Large number, here in two parts
+= Große Zahl, hier in zwei Teilen
+Very plain: no date at the bottom.
+= Sehr schlicht: unten kein Datum.
+Kanji from left to right
+= Kanji von links nach rechts
+Small, flat plates with space between them. The yellow one is extra.
+= Kleine, flache Schilder mit Abstand dazwischen. Das gelbe ist ein Zusatz.
 ## poles-indonesia
 East and North Kalimantan
 = Ost- und Nordkalimantan
@@ -4405,3 +4474,13 @@ Chugoku and Shikoku
 = Chugoku und Shikoku
 Kyushu and Okinawa
 = Kyushu und Okinawa
+
+## departments-france
+Largest city
+= Größte Stadt
+Number
+= Nummer
+Numbers
+= Nummern
+Phone numbers
+= Telefonnummern

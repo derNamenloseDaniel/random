@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Brazil</title>
-<meta name="description" content="Learn Brazil's phone area codes (DDD) on a map: the 9 zones of the first digit, all 67 two-digit codes and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Brazil phone codes: 1st digit</title>
+<meta name="description" content="The first digit of an area code splits Brazil into 9 zones. One look at a number gives you the region.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Brazil phone codes: 1st digit">
+<meta property="og:description" content="The first digit of an area code splits Brazil into 9 zones. One look at a number gives you the region.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-phone-codes-brazil.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-brazil-1.jpg?v=c4f637c8">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brazil phone codes: 1st digit, 9 zones">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-brazil.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-brazil.js?v=157136"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=26"></script><script src="learn/related.js?v=3"></script>
@@ -38,7 +53,11 @@ const ZONES = { // both layers use the same colors. k = how the second digit is 
 };
 const SECOND = {1:"123456789", 2:"12478", 3:"1234578", 4:"123456789", 5:"1345", 6:"123456789", 7:"134579", 8:"123456789", 9:"123456789"}; // second digits in use
 window.LEARN = {
-  key:"brazil-phone", id:"brcodes", country:"Brazil", title:"Learnable Phone Codes Brazil",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Brazil phone codes: 1st digit", text:"The first digit of an area code splits Brazil into {n} zones. One look at a number gives you the region."},
+    2:{title:"Brazil phone codes: 2 digits", text:"A number on a shop sign is all you need. Learn the {n} area codes of Brazil and pin down the place."}
+  },
+  key:"brazil-phone", id:"brcodes", country:"Brazil",
   placeholder:"e.g. (11) 3456-7890 or Santos", search:"brazil phone",
   altStyle:true,
   layers:[
@@ -92,5 +111,6 @@ window.LEARN = {
 }
 </script>
 <script src="learn/geo/brazil-phone.js?v=4"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/friends.js?v=1"></script>
 <script src="learn/quiz.js?v=67"></script><script src="learn/places/brazil-phone.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
 </body></html>

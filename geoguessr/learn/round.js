@@ -15,13 +15,13 @@ window.Round = (() => {
   const calm = () => still() || document.body.classList.contains("still"), SHORT = 2100, leads = () => !navigator.webdriver || !!window.COUNT;
   function count(o) {
     off?.(); const e = document.createElement("div"), end = performance.now() + o.ms, step = o.ms > 2500 ? 1000 : o.ms / 3; let was = 0, old = null, t = 0; e.id = "count"; e.innerHTML = `<div class="cnum" role="timer" aria-live="assertive"></div><p>${o.sub || ""}</p>`; document.body.append(e); IN ||= turn(true); OUT ||= turn(false);
-    const go = n => { const last = old; if (last) { if (calm()) last.remove(); else last.animate(OUT, {duration:LONG, fill:"forwards"}).onfinish = () => last.remove(); } old = document.createElement("b"); old.textContent = n; e.firstChild.append(old); if (!calm()) old.animate(IN, {duration:LONG}); window.Sound?.play?.("count", n); };
+    const go = n => { const last = old; if (last) { if (calm()) last.remove(); else last.animate(OUT, {duration:LONG, fill:"forwards"}).onfinish = () => last.remove(); } old = document.createElement("b"); old.textContent = n; e.firstChild.append(old); if (!calm()) old.animate(IN, {duration:LONG}); window.Sound?.play?.("count", {left:n}); };
     const key = v => { if (/^(Shift|Control|Alt|Meta|Tab)$/.test(v.key) || v.ctrlKey || v.metaKey || v.altKey) return; if (v.repeat && v.key !== "Escape") return v.preventDefault(); if (v.key !== "Escape" || !o.skip) { v.preventDefault(); v.stopImmediatePropagation(); } if (o.skip) over(); };
     const gone = off = () => { clearInterval(t); removeEventListener("keydown", key, true); if (off === gone) off = null; e.classList.add("cout"); setTimeout(() => e.remove(), calm() ? 0 : 260); }, over = () => { if (off !== gone) return; gone(); window.Sound?.play?.("go"); o.done(); };
     const look = () => { const left = end - performance.now(), n = Math.min(3, Math.ceil(left / step)); if (left <= 0) return over(); if (n !== was) go(was = n); }; addEventListener("keydown", key, true); if (o.skip) e.onclick = () => { if (end - performance.now() < o.ms - 250) over(); }; else /* not the second half of a double click */ e.classList.add("cfix"); look(); t = setInterval(look, 30);
   }
   const lead = Q => { Q.lead = 0; if (Q.rival?.live || !leads()) return; Q.lead = SHORT; Q.t0 = performance.now() + SHORT; }; // before the first question: the clock of the round starts after the countdown
-  const start = (Q, sub) => { if (Q.lead) count({ms:SHORT, sub, skip:true, done() { Q.lead = 0; Q.t0 = performance.now(); if (!Q.log.length && Q.late0) { Q.at0 = 0; ask(Q, Q.late0); } }}); };
+  const start = (Q, sub) => { if (Q.lead) count({ms:SHORT, sub, skip:true, done() { Q.lead = 0; Q.t0 = performance.now(); if (!Q.log.length && Q.late0) { Q.at0 = 0; window.Round.ask(Q, Q.late0); /* not only ask(): sound.js listens there */ } }}); };
 
   /* ---- time rush. o: {type, road, all: places on the map} ---- */
   const choices = o => /.w$/.test(o.type || "") ? [8, 12, 20] : o.type === "two" ? [2, 3, 5] : o.road || o.type === "towns" ? [5, 10, 20] : o.all > 60 ? [4, 8, 15] : o.all > 15 ? [3, 5, 10] : [2, 5, 10];
@@ -60,7 +60,7 @@ window.Round = (() => {
       <div class="rsay"><strong>${o.miss ? "Round finished" : `<i class="pstar">★</i> Perfect round`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>${Duel.verdict(o)}${HIST.markLine()}
       <div class="stats"><div><b>${time(o.ms)}</b>time</div><div title="Average time per question"><b>${secs(f.avg)}</b>average</div><div title="Half of the questions were faster than this. A break does not change it"><b>${secs(f.med)}</b>median</div></div>
       ${w && n > 1 ? `<p class="slow small">Longest: <button class="link" ${o.ref(w[0])}>${esc(o.name(w[0]))}</button> ${secs(w[1])}${late ? `<span class="late">${late} too slow</span>` : ""}</p>` : ""}
-      ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
+      ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.words && !Q.rival && window.Friends ? Friends.here() : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
   }
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
     o.Q.rival?.done?.(o); if (Duel.beat(o) && o.miss) confetti(1); const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;

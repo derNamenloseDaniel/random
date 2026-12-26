@@ -1,21 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Lookalike Countries</title>
-<meta name="description" content="Learn to tell countries apart that look alike in GeoGuessr: Norway or Sweden, Czechia or Slovakia, Argentina or Uruguay. 42 pairs, each with its differences.">
+<!-- previews.js -->
+<title>Lookalike countries: Asia</title>
+<meta name="description" content="Thailand or Laos? Japan or South Korea? 56 clues that settle it when two countries look alike.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lookalike countries: Asia">
+<meta property="og:description" content="Thailand or Laos? Japan or South Korea? 56 clues that settle it when two countries look alike.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-pairs-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/pairs-world-asia.jpg?v=a8ca9a04">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lookalike countries: Asia, 56 clues">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-pairs-world.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=3">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=26"></script><script src="learn/related.js?v=3"></script>
 <script src="learn/data/world-pairs.js?v=2"></script>
 <script>
 window.LEARN = {
-  key:"world-pairs", id:"wpairs", country:"World", title:"Learnable Lookalike Countries", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    asia:{title:"Lookalike countries: Asia", text:"Thailand or Laos? Japan or South Korea? {n} clues that settle it when two countries look alike."},
+    europe:{title:"Lookalike countries: Europe", text:"Norway or Sweden? Estonia or Latvia? {n} clues that settle it when two countries look alike."},
+    america:{title:"Lookalike countries: America", text:"Mexico or Guatemala? Chile or Argentina? {n} clues that settle it when two countries look alike."}
+  },
+  key:"world-pairs", id:"wpairs", country:"World", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"asia", label:"Asia", unit:["clue", "clues"], clues:["country", "countries"], ask:"image", show:"name", modes:["two"], task:"Which of the two countries is it?", dots:true, scope:true, thing:"clue", none:"This country is not in a pair here.",
     marks:{
@@ -306,5 +326,6 @@ window.LEARN = {
 }
 </script>
 <script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/friends.js?v=1"></script>
 <script src="learn/quiz.js?v=67"></script><script src="learn/places/world-pairs.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>

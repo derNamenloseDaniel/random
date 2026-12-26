@@ -115,7 +115,7 @@ function search(t, maps = CAT.maps) {
     const f = fold(t), rank = s => { s = fold(s || ""); return s.startsWith(f) ? 0 : s.split(/[\s(,-]+/).some((w, i, a) => a.slice(i).join(" ").startsWith(f)) ? 1 : 9; };
     for (const m of maps) {
       if (rank(m.country) < 9) out.push({m, code:m.cc ? "+" + m.cc : "", name:`${m.country}: ${m.topic.toLowerCase()}`, url:m.page, r:-1});
-      for (const x of things(m)) { const abbr = !m.cc && x.code && fold(x.code) === f, now = Math.min(rank(x.name), rank(x.city)), was = rank(x.old), r = abbr ? -.5 : Math.min(now, was); if (r < 9) out.push(hit(m, was < now ? {...x, city:x.old} : x, r + x.k.length / 10 * !!m.cc)); }
+      for (const x of things(m)) { const abbr = !m.cc && x.code && fold(x.code) === f, now = Math.min(rank(x.name), rank(x.city)), was = rank(x.old), r = abbr ? -.5 : Math.min(now, was); if (r < 9) out.push(hit(m, was < now ? {...x, city:x.old} : x, r + x.k.length / 10 * !!m.cc + .9 * !!m.lands /* the maps of its own country come first */)); }
     }
   }
   return out.sort((a, b) => (a.r || 0) - (b.r || 0)).slice(0, 8); // a complete code before one that only starts the same

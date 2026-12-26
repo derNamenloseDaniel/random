@@ -9,7 +9,7 @@
    What a page loads from learn/ comes from <lang>/learn/ if there is such a file, else from ../learn/. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "../.."), TESTS = path.join(G, "../tests/node_modules");
 try { require("acorn"); } catch { process.env.NODE_PATH = [process.env.NODE_PATH, TESTS].filter(Boolean).join(path.delimiter); require("module").Module._initPaths(); }
-const T = require("./texts.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
+const T = require("./texts.js"), PREVIEWS = require("./previews.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
 const PICTURES = [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], SHARED = { quiz: PICTURES, teach: PICTURES, look: PICTURES, overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
 const NO_TEXT = ["atlas-data", "lang", "parts"], SCRIPTS = fs.readdirSync(path.join(G, "learn")).filter(f => /\.js$/.test(f)).map(f => f.slice(0, -3)).filter(f => !NO_TEXT.includes(f)); // every script, so a new one cannot be forgotten. Without texts: outlines, the switch of the language, names of parts (parts.js makes the German ones)
 const PAGES = fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes|imprint|privacy)\.html$/.test(f)), nameOf = f => f.replace(/^learnable-|\.html$/g, "");
@@ -53,7 +53,7 @@ function build(lang) {
   /* pages */
   const raw = {};
   for (const f of PAGES) {
-    const name = nameOf(f), html = read(f), w = world(); for (const m of html.matchAll(/<script src="(learn\/(?:data|geo)\/[^"?]*)/g)) run(read(m[1]), w); const key = /learn\/data\/([\w-]+)\.js/.exec(html)?.[1];
+    const name = nameOf(f), html = PREVIEWS.bare(read(f)), w = world(); for (const m of html.matchAll(/<script src="(learn\/(?:data|geo)\/[^"?]*)/g)) run(read(m[1]), w); const key = /learn\/data\/([\w-]+)\.js/.exec(html)?.[1];
     const names = new Set(), walk = (v, k) => { if (typeof v === "string") { if (k !== "hint" && k !== "p" && v.length < 50) names.add(v); } else if (Array.isArray(v)) v.forEach(x => walk(x, k)); else if (v && typeof v === "object") for (const q in v) if (q !== "more") walk(v[q], q); }; if (name !== "world") { walk(w.LEARN_DATA, ""); walk(w.LEARN_GEO, ""); }
     let p = T.page(html, (kind, s) => {
       const say = t => { if (/^width=/.test(t.key)) return null; const v = look(t.key, ["pages", pg, name], ["pages", pg, "*"], ["data", dt, "*"], name === "world" ? ["data", dt, name] : ["data", {}, ""]) ?? (ofWorld(name) ? look(t.key, ["data", dt, "world"]) : undefined) ?? (names.has(t.key) ? t.key : undefined); if (kind === "js" && isId(t.prop.split("."))) return null; if (v === undefined) { if (kind === "html" || readable(t, names)) bad.push(`pages.txt: missing, ${name}: ${t.key.replace(/\n/g, "\\n")}`); return null; }
@@ -62,26 +62,28 @@ function build(lang) {
       const L = T.htmlTexts(s).map(t => ({ ...t, v: say({ ...t, prop: "" }) })).filter(t => t.v).reverse(); for (const t of L) s = s.slice(0, t.from) + t.v + s.slice(t.from + t.key.length); return s;
     });
     p = edit(p, code.pages?.[name], f);
-    if (w.LEARN_DATA) { // the names and clues in the data: only what is different
+    if (w.LEARN_DATA && !w.LEARN_DATA.lands /* knows its names in both languages */) { // the names and clues in the data: only what is different
       let own; // labels that are different on this page
       const diff = (v, k, at) => { if (typeof v === "string") { if (/^(cities|towns)$/.test(k) && /^(Argentina|Belgium|Colombia|Denmark|Mexico)$/.test(v)) return; /* towns with the name of a country */ const r = code.value?.(v, k, name) ?? look(v, ["data", dt, name], ["data", dt, "*"], ofWorld(name) || k === "names" && !/usa/.test(name) ? ["data", dt, "world"] : ["data", {}, ""]) /* neighbors: the names of the world map. Georgia is a state in the USA */; if (k === "names" && r === undefined && v.length > 2 && !SAME.has(v)) bad.push(`data.txt: missing, neighbor in ${name}: ${v}`); return r === undefined || r === v ? undefined : r; }
         if (Array.isArray(v) && k === "more") { const o = {}; v.forEach(([a, b], i) => { const mine = look(a, ["data", dt, name]); if (mine) (own ||= {})[a] = mine; else (labels[a] = look(a, ["data", dt, "*"])) ?? bad.push(`data.txt: missing, label in ${name}: ${a}`); const r = diff(String(b), "more:" + a); if (r !== undefined) o[i] = { 1: r }; }); return Object.keys(o).length ? o : undefined; }
         if (!v || typeof v !== "object") return; const o = {}; for (const q in v) if (!/^(d|line|img|pics|g|a|b|l|on|also|two|vs|k)$/.test(q)) { const r = diff(v[q], Array.isArray(v) ? k : q); if (r !== undefined) o[q] = r; }
         if (v.two) { const I = w.LEARN_DATA.layers.clue.items; o.n = v.two.map(q => look(I[q].n, ["data", dt, name]) ?? I[q].n).join(" + "); } // a pair is named after its two clues
         if (o.n && v.a && !Array.isArray(v) && (name === "world" || ofWorld(name))) o.alt = [...new Set([...(v.alt || []), v.n.toLowerCase()])]; return Object.keys(o).length ? o : undefined; };
+      const say = x => { const v = look(x, ["data", dt, name], ["data", dt, "*"]); if (v === undefined && !code.same(x, "data")) bad.push(`data.txt: missing, ${name}: ${x}`); return v; }, photos = {}; // what stands beside a real photo: d and the texts of its rings m
+      for (const [l, o] of Object.entries(w.LEARN_PHOTOS || {})) for (const [k, a] of Object.entries(o)) a.forEach((p, i) => { const r = {}; if (p.d) r.d = say(p.d); (p.m || []).forEach((x, n) => { (r.m ||= {})[n] = { 4: say(x[4]) }; }); if (Object.keys(r).length) ((photos[l] ||= {})[k] ||= {})[i] = r; });
       for (const l of Object.values(w.LEARN_DATA.layers || {})) for (const v of Object.values(l.items)) for (const q of ["hint", "p", "role", "fh"]) if (v[q] && look(v[q], ["data", dt, name], ["data", dt, "*"]) === undefined && !code.same(v[q], "data")) bad.push(`data.txt: missing, ${name}: ${v[q]}`);
       if (/^(bollards|plates|poles|road-lines|pairs)-world$/.test(name)) for (const l of Object.values(w.LEARN_DATA.layers)) for (const v of Object.values(l.items)) if (v.on && !v.two && !/world-writing/.test(v.img) /* words of the country itself */) for (const x of [v.n, v.but, v.src?.[0]]) if (x && look(x, ["data", dt, name], ["data", dt, "*"]) === undefined && !code.same(x, "data") && !/^Plonk It/.test(x)) bad.push(`data.txt: missing, ${name}: ${x}`); // clues of the world: name, exception, source
       if (/^clues/.test(name)) for (const v of Object.values(w.LEARN_DATA.layers.clue.items)) if (v.hint && look(v.n, ["data", dt, name]) === undefined && !code.same(v.n, "data")) bad.push(`data.txt: missing, ${name}: ${v.n}`);
       const pl = path.join(G, "learn/places", key + ".js"), also = {}; // names in the texts that the German ones write differently
       if (fs.existsSync(pl)) { run(fs.readFileSync(pl, "utf8"), w); const P = w.LEARN_PLACES; for (const n of new Set([P.all, ...Object.values(P.at || {})].flatMap(o => Object.keys(o)))) { const v = Object.hasOwn(code.NAMES, n) ? code.NAMES[n] : code.PLACES?.[name.replace("phone-codes-", "")]?.[n] ?? look(n, ["data", dt, name], ["data", dt, "*"], ["data", ofWorld(name) ? dt : {}, "world"]); if (v && v !== n) also[n] = v; } }
-      const o = {}; for (const g of ["LEARN_DATA", "LEARN_GEO"]) { const r = w[g] && diff(w[g], "", g); if (r) o[g] = r; } if (Object.keys(also).length) o.also = also; if (own) o.labels = own; if (Object.keys(o).length) { out[`learn/names/${key}.js`] = `/* ${NOTE(`learn/data/${key}.js`, lang)} */\n_${lang}.names(${JSON.stringify(o)});\n`; }
+      const o = {}; for (const g of ["LEARN_DATA", "LEARN_GEO"]) { const r = w[g] && diff(w[g], "", g); if (r) o[g] = r; } if (Object.keys(photos).length) o.LEARN_PHOTOS = photos; if (Object.keys(also).length) o.also = also; if (own) o.labels = own; if (Object.keys(o).length) { out[`learn/names/${key}.js`] = `/* ${NOTE(`learn/data/${key}.js`, lang)} */\n_${lang}.names(${JSON.stringify(o)});\n`; }
     }
     raw[f] = { html: p, key };
   }
   for (const [a, b] of Object.entries(code.labels || {})) labels[a] = b; out["learn/words.js"] = out["learn/words.js"].replace("/*LABELS*/{}", () => JSON.stringify(labels));
   { const f = "sources.html"; if (fs.existsSync(path.join(G, f))) raw[f] = { html: require("./sources.js").build(p => raw[p].html, k => look(k, ["pages", pg, "sources"], ["pages", pg, "*"]) ?? (bad.push(`pages.txt: missing, sources: ${k}`), k)) }; } // all sources and licenses, from the texts of the maps
   /* small lists for the overview: the search and the parts */
-  for (const f of fs.readdirSync(path.join(G, "learn/index"))) { const w = world(), key = f.slice(0, -3), page = nameOf(PAGES.find(p => raw[p].key === key) || "learnable-x.html"); run(read("learn/index/" + f), w); let n = 0; const I = w.LEARN_INDEX[key]; for (const l of Object.values(I.items || {})) for (const v of l) for (const i of [1, 2]) { const r = typeof v[i] === "string" && v[i].length > 2 && look(v[i], ["data", dt, page], ["data", dt, "*"], ["data", ofWorld(page) ? dt : {}, "world"]); if (r && r !== v[i]) { v[i] = r; n++; } } if (n) out["learn/index/" + f] = `(window.LEARN_INDEX ||= {})[${JSON.stringify(key)}] = ${JSON.stringify(I)};\n`; }
+  for (const f of fs.readdirSync(path.join(G, "learn/index"))) { const w = world(), key = f.slice(0, -3), page = nameOf(PAGES.find(p => raw[p].key === key) || "learnable-x.html"); if (/documentElement\.lang/.test(read("learn/index/" + f))) continue; /* this list knows both languages */ run(read("learn/index/" + f), w); let n = 0; const I = w.LEARN_INDEX[key]; for (const l of Object.values(I.items || {})) for (const v of l) for (const i of [1, 2]) { const r = typeof v[i] === "string" && v[i].length > 2 && look(v[i], ["data", dt, page], ["data", dt, "*"], ["data", ofWorld(page) ? dt : {}, "world"]); if (r && r !== v[i]) { v[i] = r; n++; } } if (n) out["learn/index/" + f] = `(window.LEARN_INDEX ||= {})[${JSON.stringify(key)}] = ${JSON.stringify(I)};\n`; }
   out["learn/parts.js"] = require("./parts.js").build(f => f.startsWith("learn/") ? read(f) : raw[f].html);
   const own = Object.keys(out).filter(f => /^learn\/index\//.test(f)).map(f => f.slice(12, -3)); out["learn/overview.js"] = out["learn/overview.js"].replace("OWN_INDEX", JSON.stringify(own));
 
@@ -92,7 +94,7 @@ function build(lang) {
     if (out[`learn/names/${key}.js`]) h = h.replace(/<script src="learn\/data\/[\w-]+\.js[^>]*><\/script>/, m => `${m}<script src="learn/names/${key}.js"></script>`).replace(/<script src="learn\/(?:map-)?quiz\.js/, m => `<script>_${lang}.names()</script>${m}`); // some pages use the names at once, the map comes later
     h = h.replace(/<script src="learn\/catalog\.js/, m => `<script src="learn/words.js"></script>${m}`);
     h = h.replace(/(src|href)="(learn\/[^"?]+)(\?v=\d+)?"/g, (m, a, p, v) => out[p] ? `${a}="${p}?v=${hash(out[p])}"` : `${a}="../${p}${v || ""}"`);
-    out[f] = h;
+    out[f] = PREVIEWS.put(h, f, lang); // title, description and picture of the link preview
   }
   for (const [n, d] of [["ui", ui], ["pages", pg], ["data", dt]]) for (const s in d) for (const k in d[s]) if (!used.has(n + "\0" + s + "\0" + k)) bad.push(`${n}.txt: no longer used${s === "*" ? "" : `, ${s}`}: ${k.replace(/\n/g, "\\n")}`);
   return { out, bad };

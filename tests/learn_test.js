@@ -8,7 +8,7 @@ const T = {
   vn: { page: "learnable-phone-codes-vietnam.html", store: "vncodes", hover: ["26", "Highlands"], pin: ["263", "Đà Lạt"], fam: "25", outside: "263", n: [10, 63], tiny: null, pair: ["23", "25"], far: ["29", "21"], len: 9, borderText: "Tam Kỳ",
     find: [["0236 3821 234", "0236"], ["(028) 6251 0916", "028"], ["+84 24 3825 1234", "024"], ["0286", "028"], ["da nang", "0236"], ["nha trang", "0258"], ["sa pa", "Not found"], ["0912345678", "mobile"], ["ho chi minh", "028"], ["binh duong", "0274"]], cc: /^84/ },
 }[W], url = base + T.page;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const still = require("./still.js"), sleep = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
   const br = await pp.launch(require("./browser.js"));
@@ -117,7 +117,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
     ok(await op(o) === 1, "nothing faded at first"); let s = await spot(p, k); await p.mouse.move(s[0], s[1]); await sleep(300); const line = () => p.evaluate(() => [...document.querySelectorAll("#view .hl")].filter(e => e.getAttribute("d") === REG[mode][shown]?.d).length); ok(await op(k) === 1 && await op(o) === 1 && await line() === 2 && await p.evaluate(() => [...document.querySelectorAll("#view .lab,#view .town,#view .fam")].every(e => { for (let x = e; x.id !== "view"; x = x.parentNode) if (+getComputedStyle(x).opacity < 1) return false; return true; })), `hover ${k}: outlined, nothing else fades`); await shot(p, "fade2");
     const r = await p.evaluate(() => { const b = map.getBoundingClientRect(); return [b.left + 8, b.top + 300]; }); await p.mouse.move(r[0], r[1]); await sleep(300); ok(await op(o) === 1 && await line() === (await p.evaluate(() => shown) ? 2 : 0), "leaving: outlined as long as the panel is about it");
     await p.mouse.move(s[0], s[1]); await p.mouse.click(s[0], s[1]); await p.mouse.move(r[0], r[1]); await sleep(300); ok(await op(o) === 1 && await line() === 2, "a pinned region keeps its outline"); await p.mouse.click(r[0], r[1]); await sleep(300); ok(await op(o) === 1 && await line() === 0, "unpinning removes it");
-    await flip(p); await sleep(500); ok(await op(o) === 1, "quiz starts unfaded"); s = await spot(p, k); await p.mouse.move(s[0], s[1]); await sleep(300); const q = await op(o); ok(await op(k) === 1 && q > .6 && q < .8, "quiz: subtle fade " + q); await shot(p, "fadequiz"); await p.click("#skip"); await sleep(300); const t = await key(p); ok(await op(t) === 1, "revealed region is never faded");
+    await flip(p); await sleep(500); ok(await op(o) === 1, "quiz starts unfaded"); s = await spot(p, k); await p.mouse.move(s[0], s[1]); await still(p, 300); const q = await op(o); ok(await op(k) === 1 && q > .6 && q < .8, "quiz: subtle fade " + q); await shot(p, "fadequiz"); await p.click("#skip"); await still(p, 300); const t = await key(p); ok(await op(t) === 1, "revealed region is never faded");
     await p.keyboard.press("Escape"); await p.click("#m3"); await sleep(100); s = await spot(p, T.pin[0]); await p.mouse.move(s[0], s[1]); await sleep(300); await shot(p, "fade3"); ok(!p.errs.length, "fade no errors " + p.errs); await p.close();
   }
   async function zoomWindow() { // small regions open a zoom window, the code stays on the map

@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Vietnam</title>
-<meta name="description" content="Learn Vietnam's 34 provinces since the 2025 merger and the 63 old ones that are still on most signs, with a road map, short lessons and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Provinces of Vietnam</title>
+<meta name="description" content="In 2025, 63 provinces were merged into 34. Learn the new map of Vietnam.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Provinces of Vietnam">
+<meta property="og:description" content="In 2025, 63 provinces were merged into 34. Learn the new map of Vietnam.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-provinces-vietnam.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/provinces-vietnam-province.jpg?v=6c29b04a">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Provinces of Vietnam, 34 provinces">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-vietnam.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script><script src="learn/sound.js?v=1"></script>
 <script src="learn/city-tips.js?v=1" data-cities="provinces-vietnam.js?v=630516"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=26"></script><script src="learn/related.js?v=3"></script>
@@ -21,7 +36,11 @@ const WAS = Object.fromEntries(Object.keys(OLD).map(k => { // the line below an 
   return [k, (o.city[0] === o.n ? "" : `Capital: ${o.city[0]}. `) + (!n ? "Unchanged." : n === o.n ? `Kept its name, now with ${rest}.` : `Now in ${n}.`)];
 }));
 window.LEARN = {
-  key:"vietnam-provinces", id:"vnprov", country:"Vietnam", title:"Learnable Provinces Vietnam",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    province:{title:"Provinces of Vietnam", text:"In 2025, 63 provinces were merged into {n}. Learn the new map of Vietnam."},
+    old:{title:"Old provinces of Vietnam", text:"Most signs still show the provinces from before 2025. Learn all {n} and read them like a map."}
+  },
+  key:"vietnam-provinces", id:"vnprov", country:"Vietnam",
   placeholder:"e.g. Quảng Trị or QT", search:"vietnam provinces", openOptions:true,
   layers:[{
     id:"province", label:"Since 2025", unit:["province", "provinces"], ask:"name", show:"abbr",
@@ -80,5 +99,6 @@ window.LEARN = {
 };
 </script>
 <script src="learn/geo/vietnam-provinces.js?v=2"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/friends.js?v=1"></script>
 <script src="learn/quiz.js?v=67"></script><script src="learn/places/vietnam-provinces.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
 </body></html>

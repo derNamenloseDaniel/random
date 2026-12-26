@@ -1,4 +1,4 @@
-/* Makes sources.html, the list of all sources and licenses, from what is already there: the "about" text of every map, the photos in learn/data/*-photos.js, the credits below the photos in the introductions and the sources of the clues.
+/* Makes sources.html, the list of all sources and licenses, from what is already there: the "about" text of every map, the photos in learn/data/*-photos.js, the credits below the photos in the introductions, the sources of the clues and the music in learn/sound.js (TRACKS).
      node sources.js          writes sources.html
      node sources.js check    lists what has no license, exit 1 if the page is out of date (tests/data_check.js does this too)
    The German page is made by translate.js with the same function and the texts in tools/de/pages.txt, "## sources" */
@@ -14,6 +14,15 @@ const BIG = [
   ["Natural Earth", "https://www.naturalearthdata.com", /naturalearthdata\.com/, "public domain", "https://www.naturalearthdata.com/about/terms-of-use/", "countries, rivers, lakes, roads"],
   ["Wikidata", "https://www.wikidata.org", /wikidata\.org/, "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "capitals, towns"]];
 
+/* the music: [{author, license, source, titles}], one entry for every author and license */
+const LIC = {"CC0 1.0":"https://creativecommons.org/publicdomain/zero/1.0/", "CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/", "CC BY 3.0":"https://creativecommons.org/licenses/by/3.0/"}; let made = null;
+function music() {
+  if (made) return made; const own = /const file = [^\n]*\n\s*const TRACKS = \{[^]*?\n  \};/.exec(read("learn/sound.js")), T = own ? vm.runInNewContext(own[0] + " TRACKS") : {}, by = new Map(), files = new Set(), none = [];
+  for (const [k, t] of Object.entries(T)) { t.files.forEach(f => files.add(f)); if (!t.author || !t.source || !LIC[t.license]) none.push(`learn/sound.js: no author, source or known license for the music "${k}"`); const id = [t.author, t.license, t.source].join("\0"); by.has(id) ? by.get(id).titles.push(t.title) : by.set(id, {author:t.author, license:t.license, source:t.source, titles:[t.title]}); }
+  const dir = path.join(G, "learn/music"); if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (/\.mp3$/.test(f) && !files.has(f)) none.push(`learn/music/${f}: not in TRACKS of learn/sound.js, so without author and license`);
+  return made = {list:[...by.values()], none};
+}
+
 /* {page: {title, about, photos: [{by, url, lic, lu}], none: [picture without a credit], clues: {name: url}}} */
 function gather(html = read) {
   return PAGES.map(f => { const h = html(f), w = {}; w.window = w; vm.createContext(w); const en = read(f);
@@ -25,7 +34,7 @@ function gather(html = read) {
       if (open.length && /public domain/i.test(s)) open.forEach(p => { p.lic = "public domain"; }); else open.forEach(p => none.push(p.url)); }
     for (const l of Object.values(w.LEARN_PHOTOS || {})) for (const v of Object.values(l)) for (const p of v) { if (!p.by || !p.lic || !p.url) none.push(p.f); photos.push({...p, by:esc(p.by)}); }
     for (const l of Object.values(w.LEARN_DATA?.layers || {})) for (const v of Object.values(l.items || {})) if (v.src?.[1]) clues[v.src[0].split(":")[0]] ??= v.src[1];
-    return {f, title:/<title>([^<]*)/.exec(h)[1].replace(/^(Learnable|Lernkarte:) /, ""), about, photos, none, clues}; }).sort((x, y) => x.title.localeCompare(y.title, "en"));
+    return {f, title:/\bviews:\s*\{[^]*?title:"([^"]*)"/.exec(h)[1].split(": ")[0], about, photos, none, clues}; }).sort((x, y) => x.title.localeCompare(y.title, "en"));
 }
 
 function build(html = read, say = t => t) {
@@ -40,7 +49,7 @@ function build(html = read, say = t => t) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- made by learn/tools/sources.js, do not edit -->
 <title>${say("Sources and licenses: learnable maps")}</title>
-<meta name="description" content="${say("Where the maps, data and photos of the learnable maps come from.")}">
+<meta name="description" content="${say("Where the maps, data, photos and music of the learnable maps come from.")}">
 <link rel="alternate" hreflang="de" href="de/sources.html">
 <script src="learn/lang.js${ver("learn/lang.js")}"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
@@ -59,6 +68,7 @@ function build(html = read, say = t => t) {
 ${BIG.map(([n, u, r, l, lu, what]) => `<tr><td>${n === "OpenStreetMap contributors" ? "© " : ""}${a(u, say(n))}</td><td>${a(lu, say(l))}</td><td>${say(what)}</td><td>${count(r)}</td></tr>`).join("\n")}
 </table>
 <p class="soft small">${say("Some borders in geoBoundaries have the license of the office they come from. It is named below at the map.")}</p>
+<p>${say("Roads, borders and towns that we made from OpenStreetMap data are available under the ODbL, too. They are in the files of this site, in learn/data and learn/geo.")}</p>
 <h2>${say("Map by map")}</h2>
 <div class="list">
 ${all.filter(p => p.about).map(p => `<details><summary>${p.title}</summary><p>${p.about}</p></details>`).join("\n")}
@@ -67,7 +77,7 @@ ${all.filter(p => p.about).map(p => `<details><summary>${p.title}</summary><p>${
 <div class="list">
 ${photos.map(p => `<details><summary>${p.title} (${p.photos.length})</summary><ul>\n${shots(p)}\n</ul></details>`).join("\n")}
 </div>
-<h2>${say("Clues")}</h2>
+${music().list.length ? `<h2>${say("Music")}</h2>\n${music().list.map(m => `<p>${a(m.source, esc(m.author))}, ${LIC[m.license] ? a(LIC[m.license], esc(m.license)) : esc(m.license)}: ${m.titles.map(esc).join(", ")}. ${say("Cut and evened out in volume.")}</p>`).join("\n")}\n` : ""}<h2>${say("Clues")}</h2>
 <p>${say("Facts about clues are compared with these guides. The exact page is linked below every clue.")}</p>
 <p>${Object.keys(clues).sort((x, y) => x.localeCompare(y, "en")).map(k => a(clues[k], esc(k))).join(", ")}</p>
 </main>
@@ -79,6 +89,6 @@ ${foot(say)}
 const ver = f => new RegExp(f.replace(/\./g, "\\.") + "(\\?v=\\d+)").exec(read("imprint.html"))?.[1] || ""; // the numbers of bump.py, as in the other pages
 const foot = say => /<footer class="foot">[^]*?<\/footer>/.exec(read("imprint.html"))[0].replace(/>([^<>]*\S[^<>]*)</g, (m, t) => `>${/^\s*/.exec(t)[0]}${say(t.trim())}${/\s*$/.exec(t)[0]}<`);
 const check = () => [...gather().flatMap(p => p.about ? [] : [`${p.f}: no text about its sources`]), ...(fs.existsSync(FILE) && read("sources.html") === build() ? [] : ["sources.html is out of date, run learn/tools/sources.js"])];
-const open = () => gather().flatMap(p => p.none.map(f => `${p.f}: no author or license for ${f}`));
+const open = () => [...music().none, ...gather().flatMap(p => p.none.map(f => `${p.f}: no author or license for ${f}`))];
 module.exports = { build, check, open, gather };
 if (require.main === module) { if (process.argv[2] === "check") { const bad = check(); console.log([...bad, ...open()].join("\n") || "sources: up to date"); process.exitCode = bad.length ? 1 : 0; } else { fs.writeFileSync(FILE, build()); console.log(`sources.html: ${gather().reduce((n, p) => n + p.photos.length, 0)} photos\n${open().join("\n")}`); } }

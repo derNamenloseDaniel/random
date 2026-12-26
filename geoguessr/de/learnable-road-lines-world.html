@@ -2,21 +2,40 @@
 <!-- made by learn/tools/translate.js from learnable-road-lines-world.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Straßenlinien</title>
-<meta name="description" content="Lern, welche Länder weiße oder gelbe Linien auf der Straße haben und welche Linien nur ein Land hat. Für alle Länder in GeoGuessr.">
+<!-- previews.js -->
+<title>Straßenlinien: Farbe</title>
+<meta name="description" content="Eine gelbe Mittellinie schließt fast ganz Europa aus. Lern die Linienfarben Land für Land.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lernkarten">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Straßenlinien: Farbe">
+<meta property="og:description" content="Eine gelbe Mittellinie schließt fast ganz Europa aus. Lern die Linienfarben Land für Land.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/learnable-road-lines-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/road-lines-world-mid.jpg?v=734e70f5">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straßenlinien: Farbe, 160 Länder">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-road-lines-world.html">
-<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
+<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=20cb7c"></script><script src="learn/sound.js?v=91ecc6"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=8"><link rel="stylesheet" href="../learn/quiz.css?v=46">
 <link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=5">
 <link rel="stylesheet" href="../learn/duel.css?v=7"><link rel="stylesheet" href="../learn/teach.css?v=13"><link rel="stylesheet" href="../learn/look.css?v=3">
+<link rel="stylesheet" href="../learn/friends.css?v=1">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
-<script src="learn/words.js?v=9e5165"></script><script src="learn/catalog.js?v=aca4d7"></script><script src="learn/related.js?v=d68015"></script>
+<script src="learn/words.js?v=da7ee2"></script><script src="learn/catalog.js?v=4cc726"></script><script src="learn/related.js?v=8040c0"></script>
 <script src="../learn/data/world-lines.js?v=1"></script><script src="learn/names/world-lines.js?v=e51b59"></script>
 <script>
 window.LEARN = {
-  key:"world-lines", id:"wlines", country:"Welt", title:"Lernkarte: Straßenlinien", placeholder:"z. B. Norwegen oder Zickzack", search:"world", sv:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    mid:{title:"Straßenlinien: Farbe", text:"Eine gelbe Mittellinie schließt fast ganz Europa aus. Lern die Linienfarben Land für Land."},
+    special:{title:"Straßenlinien: besondere", text:"Rote Ränder, Zickzack, versetzte Blöcke: {n} Straßenlinien, die die Welt klein machen."}
+  },
+  key:"world-lines", id:"wlines", country:"Welt", placeholder:"z. B. Norwegen oder Zickzack", search:"world", sv:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"mid", label:"Farbe", unit:["Land", "Länder"], ask:"name", show:"name", modes:["two"], dots:true, scope:true, picture:true, thing:"Straße",
     marks:{
@@ -215,7 +234,7 @@ window.LEARN = {
     },
     by:"m", two:[["W", "Weiß", "white"], ["Y", "Gelb", "yellow"], ["B", "Beides", "weiß und gelb, beides ist üblich"]], task:"Welche Farbe hat die Linie in der Mitte der Straße? Die Pfeiltasten gehen auch.",
     tints:{W:{h:46, s:42, l:26}, Y:{h:47, s:92}, B:{h:204, s:66}, 0:{h:215, s:7}},
-    facts:v => [["In der Mitte", {W:"white", Y:"yellow", B:"weiß oder gelb"}[v.m] || "unknown"], ...(v.e ? [["Am Rand", "yellow"]] : []), ...(v.sv === 2 ? [] : [["Street View", "no"]])],
+    facts:v => [["In der Mitte", {W:"white", Y:"yellow", B:"weiß oder gelb"}[v.m] || "unknown"], ...(v.e ? [["Am Rand", "yellow"]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "no"]])],
     note:`<p class="svn"><b>Die Linie in der Mitte der Straße</b></p><ul class="key"><li><i style="background:hsl(46 42% 90%);outline:1px solid var(--line)"></i>Weiß</li><li><i style="background:hsl(47 92% 62%)"></i>Gelb</li><li><i style="background:hsl(204 66% 62%)"></i>Beides üblich</li><li><i style="background:hsl(215 7% 62%)"></i>Nicht abgefragt</li></ul>`
   }, {
     id:"special", label:"Besondere", unit:["Linie", "Linien"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, thing:"Linie", none:"Hier gibt es keine besonderen Linien.",
@@ -254,13 +273,13 @@ window.LEARN = {
   intro:`<p>Schau zuerst auf die Mitte der Straße. Eine gelbe Linie schließt fast ganz Europa und den größten Teil Afrikas aus.</p><figure class="photo"><img src="../learn/img/intro-road-lines-world.webp" width="720" height="279" loading="lazy" alt="Straße in Brasilien mit gelber Strichlinie in der Mitte und weißen Linien am Rand" style="width:300px;margin:0 auto"><figcaption><mark>Gelb</mark> in der Mitte, weiß am Rand <span>Brasilien</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Rio-Santos,_dezembro_de_2011_-_panoramio.jpg" target="_blank" rel="noopener">Kell Kell</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, zugeschnitten</small></figure>
     <p>Schau dann auf den Rand: Gelbe, gestrichelte oder fehlende Linien lassen oft nur wenige Länder übrig.</p>
     <p>Jedes Land hat Ausnahmen, zum Beispiel an Baustellen, in Städten oder auf alten Straßen. Sieh dir zwei oder drei Stellen an, bevor du dich entscheidest.</p>
-    <p>Das Quiz fragt nur Länder ab, die es in Street View gibt. In den Quiz-Einstellungen kannst du auf alle Länder umstellen.</p>`,
+    <p>Das Quiz fragt nur Länder ab, die im Spiel vorkommen. In den Quiz-Einstellungen kannst du auf alle Länder umstellen.</p>`,
   links:[["https://geohints.com/meta/lines", "GeoHints: Straßenlinien", "Fotos der Linien aller Länder aus Street View."], ["https://geomastr.com/road-lines", "Geomastr: Straßenlinien", "Eine Karte mit Fotos."]],
-  about:`Für jedes Land verglichen: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">„Colours of Centre Line“</a> auf Wikimedia Commons, <a href="https://geohints.com/meta/lines" target="_blank" rel="noopener">GeoHints</a>, <a href="https://geomastr.com/road-lines" target="_blank" rel="noopener">Geomastr</a> und <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Länder ohne Street View stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
+  about:`Für jedes Land verglichen: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">„Colours of Centre Line“</a> auf Wikimedia Commons, <a href="https://geohints.com/meta/lines" target="_blank" rel="noopener">GeoHints</a>, <a href="https://geomastr.com/road-lines" target="_blank" rel="noopener">Geomastr</a> und <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Länder, die im Spiel nicht vorkommen, stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
-    {t:"Wo die Linie gelb ist", en:"Where the line is yellow", ch:"gelbe Linien", html:`Überall sonst in Street View ist sie weiß, oder beides ist üblich.`, parts:{
+    {t:"Wo die Linie gelb ist", en:"Where the line is yellow", ch:"gelbe Linien", html:`Überall sonst im Spiel ist sie weiß, oder beides ist üblich.`, parts:{
       north:{n:"Nord- und Mittelamerika", k:"CA US MX GT CR PA DO", h:140, t:"Alle, ohne Ausnahme."},
       south:{n:"Nördliches Südamerika", k:"CO EC PE BR PY", h:94, t:"Von Kolumbien bis Paraguay."},
       east:{n:"Ost- und Südostasien", k:"KR TW TH KH", h:4, t:"Südkorea, Taiwan, Thailand und Kambodscha."},
@@ -288,6 +307,7 @@ window.LEARN = {
   for (const [k, {img, m, e, ...v}] of Object.entries(D.mid.items)) I[k] = {...v, skip:v.skip || 1};
 }
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world-lines.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=e8a042"></script><script src="learn/round.js?v=082536"></script><script src="learn/picker.js?v=e143f6"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=e07247"></script><script src="learn/history.js?v=8e396f"></script>
+<script src="learn/friends.js?v=9f13ca"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=ad55d5"></script><script src="../learn/places/world-lines.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=8cab8a"></script><script src="learn/look.js?v=2b5617"></script>
 </body></html>

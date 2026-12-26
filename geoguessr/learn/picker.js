@@ -18,7 +18,7 @@ window.mixUp = (list, row, id) => {
 /* "Highlight": all numbers of the round, always visible. One block for each group, the last digit decides the column, so every number keeps its place.
    list: [{k, code, g (group), c (color)}]. mark() shows the state, key() takes typed digits and gives back the number they stand for */
 window.codeList = (box, list) => {
-  const few = list.length < 13, col = c => +c.at(-1) || 10, by = new Map(), bare = c => c.replace(/^0/, ""), esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let typed = "";
+  const few = list.length < 13, col = c => +c.at(-1) || 10, by = new Map(), bare = c => c.replace(/^0/, "").toLowerCase(), esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let typed = "";
   for (const x of list) by.set(few ? "" : x.g, [...(by.get(few ? "" : x.g) || []), x]);
   if (!few && (by.size > 13 || matchMedia("(max-width:820px)").matches)) { let to = null; for (const [g, l] of [...by]) if (l.length < 4) { by.delete(g); if (!to || to.length + l.length > 10) by.set("+" + g, to = []); to.push(...l); } } // phones and long lists: small blocks share a row, so everything has room
   const tight = !few && by.size > 12 && list.length < by.size * 6; if (tight) { by.clear(); [...list].sort((a, b) => a.code < b.code ? -1 : 1).forEach((x, i) => { const r = Math.floor(i / 10); by.set(r, [...(by.get(r) || []), x]); }); } // rows that would stay half empty, as for Turkey (222, 224, 226, 228): full rows in order
@@ -31,7 +31,8 @@ window.codeList = (box, list) => {
       const find = () => list.filter(x => bare(x.code).startsWith(typed)); if (k === "backspace") typed = typed.slice(0, -1); else if (k !== "enter") { if (!typed && k === "0") return null; typed += k; if (!find().length) typed = find((typed = k)).length ? k : ""; }
       const l = typed ? find() : [], hit = l.find(x => bare(x.code) === typed); pre(); if (hit && (l.length === 1 || k === "enter")) { typed = ""; pre(); return hit.k; } return null;
     },
-    get typed() { return typed; }
+    get typed() { return typed; },
+    fits: k => !!typed && list.some(x => bare(x.code).startsWith(typed + k)) // a letter that goes on with the number, as in 2A
   };
 };
 /* Confetti over the whole screen for a perfect round: one canvas for about two seconds, it takes no clicks. Not for people who switched animations off */
@@ -175,7 +176,7 @@ window.quizPicker = api => {
       ${types.some(t => kind(t) !== t) ? `<fieldset class="pseg"${own(me).length > 1 ? "" : " disabled"} title="${own(me).length > 1 ? "" : "Here you always click: the name is the question."}"><legend class="vh">Answer</legend><div>${choice("write", "", api.type() === me, CLICK, "Click", behind([me], null, maps))}${choice("write", "w", api.type() !== me, WRITE, "Write", own(me).length > 1 ? behind([me + "w"], null, maps) : [0, 1], "Harder. Small typos are fine.")}</div></fieldset>` : ""}
       ${o ? `<fieldset class="pseg"><legend class="vh">Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed", behind(ty, [false], maps), "Like in the game.")}${choice("order", "1", api.ordered(), LINE, "In order", behind(ty, [true], maps), `${o} Good for learning.`)}</div></fieldset>` : ""}
       ${api.maps() ? `<fieldset class="pseg"><legend class="vh">Map</legend><div>${choice("map", "", !api.road(), AREAS, api.areaMap || "Code map", behind(ty, row, [false]), "The areas are drawn. Good to start with.")}${choice("map", "1", api.road(), ROADS, "Road map", behind(ty, row, [true]), "Harder, like in the game: only towns, borders and roads.")}</div></fieldset>` : ""}
-      ${api.scope?.() ? `<fieldset class="pseg"><legend class="vh">Countries</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "All countries", api.scope()[2](false), "Also those without Street View.")}${choice("scope", "1", api.scope()[0], EYE, "In Street View", api.scope()[2](true), "Only what you can really get in the game.")}</div></fieldset>` : ""}
+      ${api.scope?.() ? `<fieldset class="pseg"><legend class="vh">Countries</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "All countries", api.scope()[2](false), "Also those that never come up.")}${choice("scope", "1", api.scope()[0], EYE, "In GeoGuessr", api.scope()[2](true), "Only countries that come up in the game.")}</div></fieldset>` : ""}
       ${times()}
       <fieldset class="plist"><legend class="vh">What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
       <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live duel: both play at the same time, on two devices">${Duel.SWORDS}<span>Duel</span></button></div></div>`; $("#plive").hidden = Live.pick; if (Live.within) { const g = Live.guest; $("#plive span").textContent = g ? "Suggest" : "For the duel"; $("#plive").title = g ? "Suggest this quiz to the host" : "Play this quiz in the lobby"; }
@@ -215,7 +216,7 @@ window.quizPicker = api => {
      o: n, miss (html), part (1 in order, 2 mixed), stars [now, before] or null, sum [stars, of], found ("12 of 80", a big set in rounds), left (something is left), again(), next {t, why, b, go}, play (text of the slide or ""), playBtn, href, quit() */
   window.lessonEnd = o => {
     if (o.sum) try { localStorage.setItem("learn.path", JSON.stringify({map:C.key, got:o.sum[0], of:o.sum[1], at:Date.now()})); } catch {} // the start page offers to go on here
-    const won = o.sum ? HIST.learned(C.id, typeof REG === "undefined" ? "lesson" : "steps", o.sum) : 0; lessonEnd.close(); const k = o.miss.length, d = document.createElement("dialog"), l = [], s = o.stars; d.id = "lend"; d.setAttribute("aria-labelledby", "lt");
+    const won = o.sum ? HIST.earn(HIST.learned(C.id, typeof REG === "undefined" ? "lesson" : "steps", o.sum)) : 0; lessonEnd.close(); const k = o.miss.length, d = document.createElement("dialog"), l = [], s = o.stars; d.id = "lend"; d.setAttribute("aria-labelledby", "lt");
     const next = o.next && {id:"tgo", t:o.next.t, why:o.next.why || "", b:o.next.b || "Next", go:o.next.go};
     if (o.left) l.push({id:"tre", t:"Keep it up!", why:k ? `Again in the next round: ${listOf(o.miss)}` : "", b:"Next round", go:o.again});
     else if (k) l.push({id:"tre", t:k === 1 ? "Only 1 is missing for 100%" : `${k} are missing for 100%`, why:listOf(o.miss), b:"Try again", go:o.again});

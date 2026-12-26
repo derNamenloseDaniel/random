@@ -1,7 +1,7 @@
 // hover in the lesson with a real mouse. node hover_test.js <puppeteer> <base url> <outdir>
-const pp=require(process.argv[2]),base=process.argv[3],out=process.argv[4];let f=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)f++;},z=ms=>new Promise(r=>setTimeout(r,ms));
+const pp=require(process.argv[2]),base=process.argv[3],out=process.argv[4];let f=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)f++;},still=require("./still.js");
 (async()=>{const br=await pp.launch(require("./browser.js"));
-const run=async(W,w,h,dark,touch)=>{const n=`${W} ${w}`,c=await br.createBrowserContext(),p=await c.newPage(),er=[];p.on("pageerror",e=>er.push(e.message));await p.emulateMediaFeatures([{name:"prefers-color-scheme",value:dark?"dark":"light"}]);await p.setViewport({width:w,height:h,hasTouch:!!touch,isMobile:!!touch});
+const run=async(W,w,h,dark,touch)=>{const n=`${W} ${w}`,c=await br.createBrowserContext(),p=await c.newPage(),z=ms=>still(p,ms),er=[];p.on("pageerror",e=>er.push(e.message));await p.emulateMediaFeatures([{name:"prefers-color-scheme",value:dark?"dark":"light"}]);await p.setViewport({width:w,height:h,hasTouch:!!touch,isMobile:!!touch});
 await p.goto(base+`learnable-phone-codes-${W}.html?mode=2&view=code`);await z(300);await p.click("#learn");await z(450);
 const go=async i=>{await p.evaluate(i=>document.querySelectorAll("[data-go]").item(i).click(),i);await z(650);};
 const at=k=>p.evaluate(k=>{const l=REG[mode][k].l[0],m=view.getScreenCTM();return[l[0]*m.a+m.e,l[1]*m.d+m.f];},k);
