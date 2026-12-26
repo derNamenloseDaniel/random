@@ -7,7 +7,7 @@
 "use strict";
 window.SPA = (() => {
   const own = {setTimeout, setInterval, clearInterval, requestAnimationFrame, fetch, addEventListener}, off = {host:null, own}; for (const k in own) own[k] = own[k].bind(window);
-  if (!/^https?:$/.test(location.protocol) || !(window.LEARN_SPA ?? !navigator.webdriver) || !window.AbortController) return off;
+  if (!/^https?:$/.test(location.protocol) || !(window.LEARN_SPA ?? !navigator.webdriver) || !window.AbortSignal || !("reason" in AbortSignal.prototype)) return off; /* before Safari 15.4 a listener cannot be stopped */
   let host = null; if (window.parent !== window) { try { host = parent.SPA?.hello?.(window) ? parent : null; } catch {} if (!host) return off; }
 
   /* ================ this page can be stopped as if it had been left: no timer, listener, observer, answer from the network or socket of it goes on ================ */
@@ -18,7 +18,7 @@ window.SPA = (() => {
   for (const k in {MutationObserver, ResizeObserver, IntersectionObserver}) window[k] = class extends window[k] { constructor(f, ...a) { super(alive(f), ...a); } };
   if (window.WebSocket) window.WebSocket = class extends window.WebSocket { constructor(...a) { if (dead) return {readyState:3, send() {}, close() {}, addEventListener() {}}; super(...a); socks.add(this); this.addEventListener("close", () => socks.delete(this)); } };
   const leaves = () => { const e = new Event("beforeunload", {cancelable:true}); window.dispatchEvent(e); return !e.defaultPrevented || confirm("Diese Seite verlassen? Das Duell läuft noch."); }; // the browser asks this only when the whole tab goes on
-  function halt() { if (dead) return; dead = true; stopped.abort(); for (const s of socks) { s.onopen = s.onmessage = s.onerror = s.onclose = null; try { s.close(); } catch {} } socks.clear(); }
+  function halt() { if (dead) return; dead = true; stopped.abort("left"); /* with a reason: else it is an error, whose stack keeps the pages of both windows in memory */ for (const s of socks) { s.onopen = s.onmessage = s.onerror = s.onclose = null; try { s.close(); } catch {} } socks.clear(); }
 
   /* ================ where a click or a script wants to go ================ */
   const history = window.history, write = history.replaceState.bind(history), push = history.pushState.bind(history), BASE = new URL(document.currentScript.src).pathname.replace(/(\/\w\w)?\/learn\/[^/]*$/, "/"), bare = u => u.origin + u.pathname + u.search;
@@ -53,7 +53,7 @@ window.SPA = (() => {
   }
   const forget = () => { if (!next) return; clearTimeout(next.timer); next.frame.onload = null; next.frame.remove(); next = null; };
   function leave(n, url = n.url) { // the ordinary way
-    if (next === n) { clearTimeout(n.timer); n.frame.onload = null; try { n.frame.contentWindow.SPA?.halt?.(); } catch {} next = null; } leaving = true; own.setTimeout(() => { leaving = false; }, 3000); // a page that was stopped is gone by then, or the browser says why not
+    if (next === n) { clearTimeout(n.timer); n.frame.onload = null; try { n.frame.contentWindow.SPA?.halt?.(); } catch {} n.frame.remove(); next = null; } leaving = true; own.setTimeout(() => { leaving = false; }, 3000); // a page that was stopped is gone by then, or the browser says why not
     if (n.to) at = n.to; const u = new URL(url, location.href); if (n.how === "pop" || bare(u) === bare(here())) { mark(u.href); location.reload(); } else if (n.how === "push") location.assign(u); else location.replace(u);
   }
   function open(url, how, to = null) {
@@ -71,7 +71,7 @@ window.SPA = (() => {
       open(u.href, how); return true;
     },
     hello(w) { // the first line of a page in the frame
-      if (shown.frame?.contentWindow === w) { w.stop(); mark(w.location.href); leave({url:w.location.href, how:"replace"}); return false; } /* it has gone on by itself, only without the Navigation API */ const n = next; if (n?.frame.contentWindow !== w) return false;
+      if (shown.frame?.contentWindow === w) { w.stop(); leave({url:w.location.href, how:"replace"}); return false; } /* it has gone on by itself, only without the Navigation API */ const n = next; if (n?.frame.contentWindow !== w) return false;
       if (!n.said) { n.said = true; clearTimeout(n.timer); n.timer = own.setTimeout(() => w.SPA?.host ? api.show(w) : leave(n), 8000); if (!shown.over) keep(); shown.over = true; if (shown.frame) shown.win.SPA.halt(); else halt(); } return true;
     },
     built(w) { const n = next; if (n?.frame.contentWindow !== w) return false; if (w.LEARN_VERSION !== window.LEARN_VERSION) { leave(n, /[?&]fresh=/.test(n.url) ? n.url : w.location.href); return false; } return true; }, // another version than the shell
@@ -91,6 +91,7 @@ window.SPA = (() => {
     if (undo) { undo = false; return; } const s = entry(); if (!s) { at = {k:at.k, i:at.i + 1}; return mark(); } /* the browser went to a place on the first page */
     if (s.k !== at.k || shown.over) return open(location.href, "pop", s); at = s; forget(); if (shown.frame && shown.win.location.hash !== location.hash) shown.win.location.replace(location.href);
   });
+  own.addEventListener("pageshow", e => { if (!e.persisted) return; leaving = false; if (shown.over) location.reload(); }); // back from another site, and the browser has kept everything
   own.addEventListener("focus", () => { if (shown.frame) shown.win.focus(); }); own.addEventListener("pagehide", () => { if (shown.frame && !shown.over) keep(); });
   own.addEventListener("beforeprint", () => { if (shown.frame) shown.frame.style.cssText += `;position:absolute;height:${shown.win.document.documentElement.scrollHeight}px`; }); own.addEventListener("afterprint", () => { if (shown.frame) Object.assign(shown.frame.style, {position:"fixed", height:"100dvh"}); }); // printed from the menu of the browser
   { const h = heights(), y = h[at.k]; if (y) { delete h[at.k]; heights(h); own.addEventListener("load", () => { if (!shown.frame) scroll(window, y); }); } } // loaded again while it was in the frame

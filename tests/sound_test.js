@@ -6,7 +6,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     await p.evaluateOnNewDocument(set => { window.heard = []; window.moods = []; document.addEventListener("sound", e => heard.push(e.detail)); document.addEventListener("mood", e => moods.push(e.detail)); try { if (set && !localStorage.getItem("learn.sound")) localStorage.setItem("learn.sound", JSON.stringify(set)); } catch {} }, set); if (js) await p.evaluateOnNewDocument(js); await p.goto(base + f); await z(500); return p; };
   const heard = p => p.evaluate(() => heard.splice(0).map(h => h.name + (h.heard ? "" : "?")).join()), now = p => p.evaluate(() => Sound.now), clean = (p, n) => ok(!p.er.length, `${n}: no errors ${p.er}`), touch = async p => { await p.mouse.click(700, 40); await z(250); }; // a click on the empty header
   const hide = (p, v) => p.evaluate(v => { Object.defineProperty(document, "hidden", {configurable:true, get:() => v}); document.dispatchEvent(new Event("visibilitychange")); }, v);
-  const begin = (p, set = "all") => p.evaluate(s => { setId = s; begin(); }, set), right = p => p.evaluate(() => answer(Q.key)), wrong = p => p.evaluate(() => answer((typeof KS !== "undefined" ? KS : Object.keys(REG[mode])).find(k => k !== Q.key)));
+  const begin = (p, set = "all") => p.evaluate(s => { setId = s; begin(); }, set), right = p => p.evaluate(() => answer(Q.key)), wrong = p => p.evaluate(() => answer((typeof KS !== "undefined" ? KS : Object.keys(REG[mode])).find(k => k !== Q.key && !Q.solved.has(k))));
   const jobs = [
     /* ---- both engines: every answer has its sound ---- */
     ...["learnable-states-germany.html", "learnable-phone-codes-argentina.html"].map(f => async () => {
