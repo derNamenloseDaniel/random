@@ -48,7 +48,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
       [`"written"`, `"geschrieben"`], [`e.type === "towns" && "towns"`, `e.type === "towns" && "Orte"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[
-      [`SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/"`, `SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/de/"`], [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(w.left, "day")`, `plural(w.left, "Tag")`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],
+      [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(w.left, "day")`, `plural(w.left, "Tag")`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],
       [/plural = \(n, w\) => [^,;]+/, "plural = (n, w) => `${n} ${w}${n === 1 ? \"\" : \"e\"}`"],
       ["`${m.country} ${/^[A-Z][a-z]/.test(m.topic) ? m.topic[0].toLowerCase() + m.topic.slice(1) : m.topic}`", "`${m.country}: ${m.topic}`"]
     ],

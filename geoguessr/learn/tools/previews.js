@@ -70,6 +70,7 @@ const PICK = { // pictures of a view, else some of every group. A word is writte
   "prefectures-japan-kanji": [{ text: "東京" }, { text: "大阪" }, { text: "京都" }, { text: "広島" }, { text: "青森" }, { text: "福岡" }],
 };
 const FRAMED = /^highway-signs|kanji$/; // pictures that need a white ground
+const SOFT = /provinces-canada/; // maps whose shapes end in a straight line in the north: they fade out there
 const VIEW = { "phone-codes-japan": [330, 12, 977, 860], "prefectures-japan": [330, 12, 977, 860], "road-numbers-britain": [90, 200, 422, 781], "highways-norway": [30, 640, 760, 1477] }; // a part of the map, where far islands make the rest small
 async function draw(todo) {
   const TESTS = path.join(G, "../tests"), { pathToFileURL } = require("url"), at = f => pathToFileURL(path.join(G, f)).href, b = await require(path.join(TESTS, "node_modules/puppeteer-core")).launch(require(path.join(TESTS, "browser.js"))), old = made(), icon = file("learn/icon.svg");
@@ -81,7 +82,7 @@ async function draw(todo) {
     await p.evaluateOnNewDocument(l => { try { localStorage.clear(); localStorage.setItem("learn.lang", l); localStorage.setItem("learn.tip", "1"); for (const id of ["world", "wlines"]) localStorage.setItem(id + ".opt", '{"sv":false}'); } catch {} }, lang);
     if (v.id) { await p.goto(`${at((lang === "en" ? "" : lang + "/") + page)}?mode=${v.id}&view=code`, { waitUntil: "load" }); o = await p.evaluate(read, PICK[`${nameOf(page)}-${v.id}`] || null); }
     else { await p.goto(at("learnable-overview.html")); o = { map: await p.evaluate(() => { const A = LEARN_ATLAS, H = [200, 268, 322, 28, 46, 140, 92, 12, 228]; return { view: A.fit, items: Object.entries(A.items).map(([k, [d]], i) => ({ d, fill: LEARN_CATALOG.maps.some(m => m.iso === k) ? `hsl(${H[i % H.length]} 74% 60%)` : "#ffffff24" })) }; }) }; }
-    if (VIEW[nameOf(page)]) o.map.view = VIEW[nameOf(page)]; await p.close(); await sheet.evaluate(o => draw(o), { ...o, title: v.title, n: v.n, unit: v.unit, site: LANG[lang].site, look: FRAMED.test(`${nameOf(page)}-${v.id}`) ? "" : "free", icon });
+    if (SOFT.test(page)) o.map.soft = true; if (VIEW[nameOf(page)]) o.map.view = VIEW[nameOf(page)]; await p.close(); await sheet.evaluate(o => draw(o), { ...o, title: v.title, n: v.n, unit: v.unit, site: LANG[lang].site, look: FRAMED.test(`${nameOf(page)}-${v.id}`) ? "" : "free", icon });
     const to = picture(page, v, lang), f = path.join(G, to); fs.mkdirSync(path.dirname(f), { recursive: true }); let jpg; for (const quality of [88, 82, 76, 70, 62, 54]) { jpg = await sheet.screenshot({ type: "jpeg", quality }); if (jpg.length < 110000) break; }
     fs.writeFileSync(f, jpg); old[to] = of(v); console.log(`${to} ${jpg.length >> 10} KB`); }
   }

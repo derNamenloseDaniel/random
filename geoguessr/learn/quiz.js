@@ -32,7 +32,7 @@ document.body.innerHTML = `
     <div id="style"${window.LEARN_GEO ? "" : " hidden"}>${window.LEARN_GEO ? `<button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button>` : ""}</div>
     <p id="tip" hidden></p>
     <button id="unfold" aria-controls="panel" hidden><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show the whole map" title="Show the whole map (0)">⤢</button></div>
+    <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show the whole map" title="Show the whole map (0)">⤢</button>${HIST.linkButton}</div>
   </div>
   <aside id="panel">
     <section id="lookup">${C.filter ? `<label for="find">Filter roads</label>` : ""}<div id="fbox"><input id="find" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" ${C.filter ? `aria-describedby="fhelp"` : `aria-label="Look up a place"`} placeholder="${esc(C.placeholder)}">${C.filter ? `<button id="fx" aria-label="Clear the filter" title="Clear (Esc)" hidden>×</button>` : ""}</div>${C.filter ? filterHelp() : ""}<ul id="hits" role="listbox" aria-label="Matches" hidden></ul><p class="small soft" id="found" aria-live="polite"></p></section>

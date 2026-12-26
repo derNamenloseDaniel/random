@@ -32,10 +32,15 @@ async function draw(o) {
   await Promise.all(["900 italic 40px Nunito", "900 40px Nunito", "800 29px Nunito"].map(f => document.fonts.load(f, "Aă1")));
 
   /* where the map stands: beside the text, or below it if a wide country gets clearly larger there */
-  const [x0, y0, x1, y1] = m.view, w = x1 - x0, h = y1 - y0, side = {x:556, y:34, w:612, h:562}, low = {x:36, y:140, w:1128, h:470}, fit = b => Math.min(b.w / w, b.h / h), wide = !pics && fit(low) > fit(side) * 1.2, box = wide ? low : side, s = pics ? Math.max(640 / w, 560 / h) : fit(box);
+  const side = {x:556, y:34, w:612, h:562}, low = {x:36, y:140, w:1128, h:470}; let [x0, y0, x1, y1] = m.view; const fit = b => Math.min(b.w / (x1 - x0), b.h / (y1 - y0)), flat = () => !pics && fit(low) > fit(side) * 1.2;
+  if (flat()) { // the quiz opens without the empty far north and what lies there is cut. Below a title that looks like a mistake: the picture shows all of it
+    const v = el("svg", {class:"map"}, document.body), b = m.items.filter(i => i.d || i.line).map(i => el("path", {d:i.d || i.line}, v).getBBox()); v.remove();
+    x0 = Math.min(x0, ...b.map(r => r.x)); y0 = Math.min(y0, ...b.map(r => r.y)); x1 = Math.max(x1, ...b.map(r => r.x + r.width)); y1 = Math.max(y1, ...b.map(r => r.y + r.height));
+  }
+  const w = x1 - x0, h = y1 - y0, wide = flat(), box = wide ? low : side, s = pics ? Math.max(640 / w, 560 / h) : fit(box);
   const left = pics ? 880 - w * s / 2 : wide ? box.x + (box.w - w * s) / 2 : box.x + box.w - w * s - Math.max(0, box.w - w * s) * .35, top = pics ? 315 - h * s / 2 : box.y + (box.h - h * s) / 2, X = x => (x - x0) * s + left, Y = y => (y - y0) * s + top;
   const layer = fade => { const e = document.createElementNS(NS, "svg"); e.setAttribute("class", "map"); if (fade) e.style.maskImage = fade; document.body.append(e); return e; }, place = p => el("g", {transform:`translate(${left - x0 * s} ${top - y0 * s}) scale(${s})`}, p);
-  const back = place(layer(pics ? "linear-gradient(90deg,#0000 480px,#0003 640px)" : wide ? "linear-gradient(#0000 110px,#000 170px)" : "linear-gradient(90deg,#0000 480px,#000 820px)")), svg = layer(pics ? "linear-gradient(90deg,#0000 440px,#0006 620px)" : wide ? "linear-gradient(#0000 112px,#000 142px)" : ""), g = place(svg), px = v => (v / s).toFixed(3), fine = m.items.length > 150 ? .6 : m.items.length > 60 ? 1 : 1.6;
+  const back = place(layer(pics ? "linear-gradient(90deg,#0000 480px,#0003 640px)" : wide ? "linear-gradient(#0000 110px,#000 170px)" : "linear-gradient(90deg,#0000 480px,#000 820px)")), svg = layer(pics ? "linear-gradient(90deg,#0000 440px,#0006 620px)" : m.soft ? `linear-gradient(#0000 ${Y(y0)}px,#000 ${Y(y0) + 60}px)` : ""), g = place(svg), px = v => (v / s).toFixed(3), fine = m.items.length > 150 ? .6 : m.items.length > 60 ? 1 : 1.6;
   if (m.land) el("path", {d:m.land, class:"land"}, back); if (m.borders) el("path", {d:m.borders, class:"nb", style:`stroke-width:${px(1)}`}, back);
   for (const i of m.items) if (i.d) el("path", {d:i.d, class:"item", fill:i.fill, style:`stroke-width:${px(fine)}`}, g);
   if (m.lines) el("path", {d:m.lines, class:"lines", style:`stroke-width:${px(1.2)};stroke-dasharray:${px(5)} ${px(4)}`}, g);
@@ -70,6 +75,7 @@ async function draw(o) {
   /* the name of the site: at the left, or at the right if the map is there */
   if (wide) { const over = () => { const r = site.getBoundingClientRect(); for (let x = r.left - 6; x < r.right + 6; x += 6) for (let y = r.top - 4; y < r.bottom + 4; y += 6) if (document.elementsFromPoint(x, y).some(e => e.matches(".item,.road,.shield,.shield *"))) return true; return false; }; if (over()) { site.style.left = "auto"; site.style.right = "44px"; if (over()) site.style.bottom = "8px"; if (over()) console.log("the name of the site lies on the map: " + o.title); } }
   if (pics && o.look === "free") for (const i of document.querySelectorAll(".pics img")) { const d = i.parentNode, a = i.naturalWidth / i.naturalHeight || 1, w = Math.min(d.clientWidth, d.clientHeight * a); Object.assign(i.style, {width:w + "px", height:w / a + "px"}); } // as large as its place, so that the corners are round
+  if (wide && [...svg.querySelectorAll(".item,.road")].some(e => { const r = e.getBoundingClientRect(); return r.top < low.y - 4 || r.bottom > 626 || r.left < 4 || r.right > 1196; })) console.log("the map is cut: " + o.title);
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 }
 </script></body></html>

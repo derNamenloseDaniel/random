@@ -177,7 +177,7 @@ Discord, WhatsApp and others show a title, a sentence and a picture for a shared
 - Look at every new picture, also at 400 px, the width of a phone. `LOOK`, `PICK` (which six pictures), `VIEW` (which part of the map) and `FRAMED` (white ground) are at the top of `previews.js`. Photos are never used, because a preview has no room for the author. A picture with kanji needs a computer with a Japanese font.
 - Shapes come from our own data, the font is Nunito (`fonts/`, OFL). Never a logo, font or picture of GeoGuessr.
 
-**Why `go/`:** GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. So every layer except the first has a page `go/<name>-<layer>.html` with its own tags. It leads to the real page at once and keeps everything behind `?` and `#`. `HIST.address` makes these links for the share buttons and for challenges. An address copied from the browser shows the preview of the first layer.
+**Why `go/`:** GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. So every layer except the first has a page `go/<name>-<layer>.html` with its own tags. It leads to the real page at once and keeps everything behind `?` and `#`. `HIST.address` makes these links for the share buttons and for challenges. An address copied from the browser shows the preview of the first layer. So the map has a button "Copy link" with the zoom buttons (`linkButton` in `history.js`): the open view, its road map and a road filter. In the pictures, below a title, the map shows all its shapes, also what the quiz leaves out in the far north.
 
 ## Links into a quiz
 
