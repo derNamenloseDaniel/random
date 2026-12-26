@@ -99,7 +99,7 @@ window.Sync = (() => {
 
   /* ---- when: at the start, after a round, when the page is left or comes back, and once in a while in between ---- */
   let dirty = false, timer = 0, lastRun = 0; const soon = ms => { clearTimeout(timer); timer = setTimeout(() => { lastRun = Date.now(); run(); }, ms); };
-  function touch(now) { if (!me()) return; if (now) return soon(400); if (!dirty) { dirty = true; soon(60000); } }
+  function touch(now) { dispatchEvent(new Event("touched")); if (!me()) return; if (now) return soon(400); if (!dirty) { dirty = true; soon(60000); } }
   addEventListener("visibilitychange", () => { if (!me()) return; if (document.hidden) { if (dirty) { clearTimeout(timer); run(); } } else if (Date.now() - lastRun > 20000) soon(200); });
   addEventListener("online", () => { if (me()) soon(500); }); if (me()) soon(100);
 

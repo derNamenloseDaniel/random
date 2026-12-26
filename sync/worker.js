@@ -1,6 +1,6 @@
 /* Sync of the learnable maps: a small store at Cloudflare, see README.md.
    It only ever sees encrypted progress. The key stays in the browsers of the user, their links and QR codes.
-   Every thing is a Durable Object of its own: "r:<room>" the progress of one user, "p:<code>" an open window to connect a device, "i:<ip>" wrong codes, "u:<number>" a user.
+   Every thing is a Durable Object of its own: "r:<room>" the progress of one user, "p:<code>" an open window to connect a device, "i:<ip>" wrong codes, "u:<number>" a user with the friends.
    Live duels are something else, see class Match: two players, a lobby, what each of them has answered, and who watches. Gone after half an hour */
 import { DurableObject } from "cloudflare:workers";
 
@@ -11,10 +11,16 @@ const text = (v, max, min = 1) => typeof v === "string" && v.length >= min && v.
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 const same = (a, b) => typeof a === "string" && typeof b === "string" && a.length === b.length && crypto.subtle.timingSafeEqual(new TextEncoder().encode(a), new TextEncoder().encode(b));
 
+/* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3") */
+const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c), cardOf = ({ n, f, p, s, l, c }) => ({ n, f, p, s, l, c });
+const faceOf = c => ({ n: c?.n || "", f: c?.f || "none" }); // for somebody who is no friend yet
+
 export class Store extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); }
   get kv() { return this.ctx.storage.kv; }
   async keep(ms) { await this.ctx.storage.setAlarm(Date.now() + ms); }
-  async alarm() { await this.ctx.storage.deleteAll(); }
+  async alarm() { if (this.kv.get("user")) return this.away(); await this.ctx.storage.deleteAll(); } // a user stays for good
 
   /* ---- a room ---- */
   async read(auth, v) {
@@ -44,6 +50,77 @@ export class Store extends DurableObject {
   /* ---- a user: the number belongs to whoever has the password, for good ---- */
   async born(auth) { if (this.kv.get("user")) return false; this.kv.put("user", { auth, at: Date.now() }); return true; }
 
+  /* ---- friends. All of it is with the user:
+     card   what friends see of me            "c:<number>"  a copy of the card of a friend, so that one request shows all of them. Who only asks: name and picture
+     pals   {number: [state, since]}, state: "in" asks me, "out" asked by me, "ok" friends
+     off    {number: name} blocked            link  {k, until} whoever has k becomes a friend at once
+     here   where I am, as long as a page is open      on  {number: where that friend is}
+     A change is told to the objects of the friends, and each one tells its open pages. Nobody has to ask again and again ---- */
+  other(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
+  pals() { return this.kv.get("pals") || {}; }
+  pal(no, state, card) { // no state: not any more. Always read again: something else may have happened while another object was asked
+    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); if (no in on) { delete on[no]; this.kv.put("on", on); } } this.kv.put("pals", l);
+  }
+  friends() { return Object.entries(this.pals()).filter(([, p]) => p[0] === "ok").map(([no]) => no); }
+  each(list, f) { this.ctx.waitUntil(Promise.allSettled(list.map(no => f(this.other(no), no)))); }
+  tell(o) { const s = JSON.stringify(o); for (const ws of this.ctx.getWebSockets()) try { ws.send(s); } catch {} }
+  all() { const on = this.kv.get("on") || {}; return { t: "all", pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: this.kv.get("c:" + no) || {}, ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {} }; }
+  done(o) { const a = this.all(); this.tell(a); return { ...a, ...o }; } // what I asked for has changed something: all my pages show it
+
+  async mine(no, auth, b) { // what the owner of the number wants. b.t: what. Everything that shows me to somebody brings my card along
+    const u = this.kv.get("user"); if (!u || !same(u.auth, auth)) return { error: "denied" }; if (!u.no) this.kv.put("user", { ...u, no });
+    if (b.card !== undefined) { if (!cardOk(b.card)) return { error: "bad" }; const c = cardOf(b.card), changed = JSON.stringify(c) !== JSON.stringify(this.kv.get("card")); if (changed) { this.kv.put("card", c); this.each(this.friends(), o => o.carded(no, c)); } }
+    const { t } = b, to = b.no, card = this.kv.get("card"), p = this.pals()[to]?.[0], open = this.friends().length < FRIENDS;
+    if (t === "get" || t === "card") return this.all();
+    if (t === "link") { let l = this.kv.get("link"); if (!card) return { error: "bad" }; if (b.fresh || !l || l.until - Date.now() < WEEK / 7) this.kv.put("link", l = { k: Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join(""), until: Date.now() + WEEK }); return { link: l }; }
+    if (t === "erase") { const l = Object.keys(this.pals()); await Promise.allSettled(l.map(n => this.other(n).parted(no, true))); for (const ws of this.ctx.getWebSockets()) try { ws.close(4004, "erased"); } catch {} await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); return {}; }
+    if (!NO.test(to)) return { error: "bad" }; if (to === no) return { error: "self" };
+    if (t === "add" || t === "yes") { // by number: the other one has to agree. With the k of a link: at once
+      if (!card) return { error: "bad" }; if (p === "ok") return this.done({ s: "ok" }); if (t === "yes" && p !== "in") return { error: "gone" }; if (!open || !p && Object.values(this.pals()).filter(q => q[0] === "out").length >= ASKED) return { error: "full" };
+      const off = this.kv.get("off") || {}; if (off[to] !== undefined) { delete off[to]; this.kv.put("off", off); }
+      this.pal(to, "out"); // before the question: if both ask at the same moment, both find it
+      const r = await this.other(to).wished(no, card, this.at(), text(b.k, 40) ? b.k : ""); if (r.error) { if (this.pals()[to]?.[0] === "out") this.pal(to, r.error === "gone" && !b.k ? "" : p); if (p) this.done(); return r; }
+      if (this.pals()[to]?.[0] !== "ok") this.pal(to, r.s, r.card); if (r.s === "ok") this.seen(to, r.at); return this.done({ s: r.s });
+    }
+    if (t === "no") { this.pal(to); if (p === "ok" || p === "out") this.each([to], o => o.parted(no)); return this.done(); } // removed, taken back, or declined: who asked is not told
+    if (t === "block") { const off = this.kv.get("off") || {}, name = this.kv.get("c:" + to)?.n || ""; if (Object.keys(off).length >= 200) return { error: "full" }; this.kv.put("off", { ...off, [to]: name }); this.pal(to); this.each([to], o => o.parted(no)); return this.done(); }
+    if (t === "free") { const off = this.kv.get("off") || {}; delete off[to]; this.kv.put("off", off); return this.done(); }
+    return { error: "bad" };
+  }
+  /* what the objects of other users say. from: their number, it was checked over there */
+  async wished(from, card, at, k) { // wants to be a friend
+    if (!this.kv.get("user")) return { error: "gone" }; const p = this.pals()[from]?.[0], l = this.kv.get("link"), off = (this.kv.get("off") || {})[from] !== undefined, mine = this.kv.get("card");
+    if (k && (off || !l || !same(l.k, k) || l.until < Date.now())) return { error: "gone" }; if (off) return { s: "out" }; // blocked: that is not told
+    if (p === "ok" || k || p === "out") { if (p !== "ok" && this.friends().length >= FRIENDS) return { error: "full" }; this.pal(from, "ok", card); this.seen(from, at); this.tell(this.all()); return { s: "ok", card: mine, at: this.at() }; }
+    if (!p && Object.values(this.pals()).filter(q => q[0] === "in").length >= ASKED) return { error: "full" }; this.pal(from, "in", faceOf(card)); this.tell(this.all()); return { s: "out", card: {} };
+  }
+  async parted(from, gone) { const p = this.pals()[from]?.[0]; if (p && (p !== "out" || gone)) { this.pal(from); this.tell(this.all()); } } // gone: the number does not exist any more
+  async carded(from, card) { if (this.pals()[from]?.[0] !== "ok") return; this.kv.put("c:" + from, card); this.tell({ t: "card", no: from, card }); }
+  async known(k) { const l = this.kv.get("link"); return l && text(k, 40) && same(l.k, k) && l.until > Date.now() ? { card: faceOf(this.kv.get("card")) } : { error: "gone" }; } // whose link is this?
+
+  /* ---- where everybody is. Only friends who have a page open themselves are told ---- */
+  at() { return this.ctx.getWebSockets().some(s => s.readyState === 1) ? this.kv.get("here") || null : null; }
+  seen(no, at) { const on = this.kv.get("on") || {}; if (JSON.stringify(on[no]) === JSON.stringify(at || undefined)) return; if (at) on[no] = at; else delete on[no]; this.kv.put("on", on); this.tell({ t: "on", no, at: at || null }); }
+  async hello(from, at) { if (this.pals()[from]?.[0] !== "ok" || !this.at()) return null; this.seen(from, at); return this.at(); }
+  async spot(gone) { // several pages can be open: what somebody does counts more than a page in the background
+    const no = this.kv.get("user")?.no, l = this.ctx.getWebSockets().filter(s => s !== gone && s.readyState === 1).map(s => s.deserializeAttachment()).filter(a => a?.at).sort((a, b) => (a.at[0] === "tab") - (b.at[0] === "tab") || b.t - a.t), at = l[0]?.at, was = this.kv.get("here"); if (!at || !no || JSON.stringify(at) === JSON.stringify(was)) return;
+    this.kv.put("here", at); if (was) return this.each(Object.keys(this.kv.get("on") || {}), o => o.hello(no, at));
+    const l1 = this.friends(), r = await Promise.allSettled(l1.map(n => this.other(n).hello(no, at))); l1.forEach((n, i) => { if (this.pals()[n]) this.seen(n, r[i].value || null); }); // just arrived: who else is there?
+  }
+  async away() { if (this.ctx.getWebSockets().some(s => s.readyState === 1)) return; const no = this.kv.get("user").no, l = Object.keys(this.kv.get("on") || {}); this.kv.delete("here"); this.kv.delete("on"); this.each(l, o => o.hello(no, null)); }
+  async fetch(req) { // one WebSocket per page. The first message says where I am
+    const u = this.kv.get("user"), no = req.headers.get("X-No"), [client, server] = Object.values(new WebSocketPair()), res = () => new Response(null, { status: 101, webSocket: client, headers: { "Sec-WebSocket-Protocol": "learn" } });
+    if (!u || !same(u.auth, req.headers.get("X-Auth"))) { server.accept(); server.close(4403, "denied"); return res(); } if (!u.no) this.kv.put("user", { ...u, no });
+    this.ctx.acceptWebSocket(server); await this.ctx.storage.deleteAlarm(); server.send(JSON.stringify(this.all())); return res();
+  }
+  async webSocketMessage(ws, msg) {
+    let v; try { if (typeof msg !== "string" || msg.length > 400) return; v = JSON.parse(msg); } catch { return; } const t = Date.now(), a = ws.deserializeAttachment() || { m: t, n: 0 };
+    if (v?.t !== "at" || !AT.includes(v.v) || v.p !== undefined && !/^learnable-[a-z-]{1,60}\.html$/.test(v.p)) return; if (t - a.m > 60000) { a.m = t; a.n = 0; } if (++a.n > 40) return ws.serializeAttachment(a);
+    ws.serializeAttachment({ ...a, t, at: v.p ? [v.v, v.p] : [v.v] }); await this.spot();
+  }
+  async webSocketClose(ws) { try { ws.close(1000, "bye"); } catch {} if (!this.kv.get("user")) return; if (this.ctx.getWebSockets().some(s => s !== ws && s.readyState === 1)) return this.spot(ws); await this.keep(9000); } // the next page is on its way: only who does not come back is offline
+  async webSocketError(ws) { return this.webSocketClose(ws); }
+
   /* ---- five wrong codes, then a break ---- */
   async tries() { return this.kv.get("n") || 0; }
   async wrong() { const n = (this.kv.get("n") || 0) + 1; this.kv.put("n", n); await this.keep(15 * MIN); return n; }
@@ -53,7 +130,7 @@ export class Store extends DurableObject {
    m: {quiz, phase: lobby | play | over, round, seed, start, who: [{id, name, ready, on, out, log: [[question, ms, how]], got: [places in the list], ms, left}], team, host: id of who opened it, lock, no: ids that were removed, know: ids that have watched or were let in, asks: may others ask to join a locked lobby?, wait: who asks right now [{id, ip, name, no, at}], turned: who was turned down just now, off: who is ignored or was removed [{no, id, ip, name}], the host can take that back}. Only the host chooses the quiz, how to play, who stays and who plays. ms: 0 until all questions are answered. team: both solve one round together, got tells the other one what is solved.
    Who comes when both seats are taken watches: a socket with the tag "w", not in m. see: what somebody is asked and clicks, only passed on, to who watches */
 const AT = ["lobby", "tab", "pick", "learn", "quiz", "map", "home", "over", "play", "watch"], HOW = ["ok", "hint", "no", "late"], LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
-const quizOk = q => !!q && /^learnable-[a-z-]{1,60}\.html$/.test(q.page) && text(q.query, 400, 0) && text(q.title, 80) && Array.isArray(q.what) && q.what.length <= 8 && q.what.every(t => text(t, 80)) && whole(q.n, 5000) && q.n > 0 && text(q.check, 12), quizOf = ({ page, query, title, what, n, check }) => ({ page, query, title, what, n, check }), fresh = (id, name) => ({ id, name, ready: false, on: true, out: false, log: [], got: [], ms: 0 });
+const quizOk = q => !!q && /^learnable-[a-z-]{1,60}\.html$/.test(q.page) && text(q.query, 400, 0) && text(q.title, 80) && Array.isArray(q.what) && q.what.length <= 8 && q.what.every(t => text(t, 80)) && whole(q.n, 5000) && q.n > 0 && text(q.check, 12), quizOf = ({ page, query, title, what, n, check }) => ({ page, query, title, what, n, check }), fresh = (id, name, u) => ({ id, name, ...(u ? { u } : {}), ready: false, on: true, out: false, log: [], got: [], ms: 0 });
 const right = l => Array.isArray(l) && l.length === 3 && whole(l[0], 5000) && whole(l[1], 1e8) && HOW.includes(l[2]);
 export class Match extends DurableObject {
   constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong")); }
@@ -88,16 +165,16 @@ export class Match extends DurableObject {
     const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { at: at(live(p)), tip: p.tip, name: p.name, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, at: a.at }; });
     for (const ws of this.ctx.getWebSockets()) {
       const [id, watch] = this.ctx.getTags(ws), i = watch ? -1 : m.who.findIndex(p => p.id === id); if (ws === gone || i < 0 && !watch) continue;
-      try { ws.send(JSON.stringify({ t: "state", quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: side(m.who[1 - i]) }) })); } catch {}
+      try { ws.send(JSON.stringify({ t: "state", quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) })); } catch {}
     }
   }
   async fetch(req) {
-    const q = new URL(req.url).searchParams, id = q.get("id"), name = q.get("name").slice(0, 20), m = this.m, i = !m || q.get("watch") ? -1 : this.seat(m, id); if (!m || i < 0 && this.eyes().length >= 20) return say({ error: m ? "busy" : "gone" }, 409);
+    const q = new URL(req.url).searchParams, id = q.get("id"), u = q.get("u"), name = q.get("name").slice(0, 20), m = this.m, i = !m || q.get("watch") ? -1 : this.seat(m, id); if (!m || i < 0 && this.eyes().length >= 20) return say({ error: m ? "busy" : "gone" }, 409);
     const no = this.shut(m, id); if (no) return say({ error: no }, 409);
     for (const ws of this.ctx.getWebSockets(id)) try { ws.close(4001, "again"); } catch {}
     const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server, i < 0 ? [id, "w"] : [id]); server.serializeAttachment({ name, e: 0, no: crypto.getRandomValues(new Uint32Array(1))[0] % 1e6 });
     if (i < 0) { if (!m.know?.includes(id)) { m.know = [...(m.know || []), id].slice(-60); this.m = m; } this.tell(m); this.ask(m); return new Response(null, { status: 101, webSocket: client }); }
-    const old = m.who[i], same = old?.id === id; m.who[i] = same ? { ...old, on: true, name } : fresh(id, name); if (!same && m.who[1 - i]) m.who[1 - i].wins = 0; if (!m.host || !same && old?.id === m.host) m.host = (m.who[1 - i] || m.who[i]).id; if (!same && m.phase === "over") m.phase = "lobby";
+    const old = m.who[i], same = old?.id === id; m.who[i] = same ? { ...old, on: true, name, ...(u ? { u } : {}) } : fresh(id, name, u); if (!same && m.who[1 - i]) m.who[1 - i].wins = 0; if (!m.host || !same && old?.id === m.host) m.host = (m.who[1 - i] || m.who[i]).id; if (!same && m.phase === "over") m.phase = "lobby";
     this.m = m; await this.stay(); this.tell(m); if (m.who[i].ms) this.ask(m, id); return new Response(null, { status: 101, webSocket: client });
   }
   async webSocketMessage(ws, msg) {
@@ -173,10 +250,10 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: HEAD });
     try {
       const url = new URL(req.url), q = url.searchParams, [kind, id, what] = url.pathname.split("/").slice(1), m = req.method, ip = req.headers.get("CF-Connecting-IP") || "local";
-      if (env.LIMIT && !(await env.LIMIT.limit({ key: ip })).success) return say({ error: "slow" }, 429);
+      if (env.LIMIT && !env.LOCAL && !(await env.LIMIT.limit({ key: ip })).success) return say({ error: "slow" }, 429);
       if (+req.headers.get("Content-Length") > MAX + 9000) return say({ error: "large" }, 413);
       const store = env.LOCAL ? env.STORE : env.STORE.jurisdiction("eu"), at = n => store.get(store.idFromName(n)); // stored in the EU
-      const auth = await hash((req.headers.get("Authorization") || "").replace(/^Bearer /, "")), body = m === "PUT" || m === "POST" ? await req.json() : {}, out = r => say(r, r.error ? { gone: 404, newer: 409, busy: 409, locked: 409, kicked: 409 }[r.error] || 400 : 200);
+      const auth = await hash((req.headers.get("Authorization") || "").replace(/^Bearer /, "")), body = m === "PUT" || m === "POST" ? await req.json() : {}, out = r => say(r, r.error ? { gone: 404, newer: 409, busy: 409, locked: 409, kicked: 409, full: 409, denied: 403 }[r.error] || 400 : 200);
 
       if (kind === "r" && /^[0-9a-f]{32}$/.test(id)) {
         if (m === "GET") return out(await at("r:" + id).read(auth, +q.get("v") || 0));
@@ -210,6 +287,15 @@ export default {
         for (let i = 0; i < 24; i++) { const n = 6 + Math.floor(i / 3), [a, ...b] = crypto.getRandomValues(new Uint32Array(3)), no = 1 + a % 9 + b.map(x => String(x % 1e9).padStart(9, "0")).join("").slice(0, n - 1); if (await at("u:" + no).born(auth)) return say({ id: no }); }
         return say({ error: "full" }, 503);
       }
+      if (kind === "u" && NO.test(id)) {
+        const me = at("u:" + id), guard = at("i:" + await hash("learnable friend " + ip)), counts = r => r.error === "gone" ? guard.wrong() : 0;
+        if (m === "GET" && what === "ws") { // the password as a subprotocol: an address would end up in logs
+          const [p, pass] = (req.headers.get("Sec-WebSocket-Protocol") || "").split(/,\s*/); if (req.headers.get("Upgrade") !== "websocket" || p !== "learn" || !text(pass, 80, 20)) return say({ error: "bad" }, 400);
+          return me.fetch("https://user/", { headers: { Upgrade: "websocket", "X-No": id, "X-Auth": await hash(pass) } });
+        }
+        if (m === "POST" && what === "link") { if (await guard.tries() >= 10) return say({ error: "wait" }, 429); const r = await me.known(body.k); await counts(r); return out(r); }
+        if (m === "POST" && !what) { const asks = body.t === "add"; if (asks && await guard.tries() >= 10) return say({ error: "wait" }, 429); const r = await me.mine(id, auth, body); if (asks) await counts(r); return out(r); }
+      }
       if (kind === "d") {
         const duel = n => { const e = env.LOCAL ? env.MATCH : env.MATCH.jurisdiction("eu"); return e.get(e.idFromName("d:" + n)); }, me = q.get("id") || "";
         if (!id && m === "POST") {
@@ -220,7 +306,7 @@ export default {
         if (/^\d{6}$/.test(id) && what === "ask" && /^[\w-]{16,40}$/.test(me)) { if (m === "DELETE") return out(await duel(id).still(me)); const name = body.name || ""; if (m === "POST") return text(name, 20, 0) ? out(await duel(id).knock(me, await hash("learnable ask " + id + ip), name)) : say({ error: "bad" }, 400); }
         if (/^\d{6}$/.test(id) && m === "GET" && /^[\w-]{16,40}$/.test(me)) {
           const guard = at("i:" + await hash("learnable duel " + ip)), name = q.get("name") || ""; if (await guard.tries() >= 10) return say({ error: "wait" }, 429);
-          if (what === "ws") return req.headers.get("Upgrade") === "websocket" && text(name, 80, 0) ? duel(id).fetch(`https://duel/?id=${me}&name=${encodeURIComponent(name)}${q.get("watch") ? "&watch=1" : ""}`, { headers: { Upgrade: "websocket" } }) : say({ error: "bad" }, 400);
+          if (what === "ws") return req.headers.get("Upgrade") === "websocket" && text(name, 80, 0) ? duel(id).fetch(`https://duel/?id=${me}&name=${encodeURIComponent(name)}${q.get("watch") ? "&watch=1" : ""}${NO.test(q.get("u")) ? "&u=" + q.get("u") : ""}`, { headers: { Upgrade: "websocket" } }) : say({ error: "bad" }, 400);
           const r = await duel(id).look(me, await hash("learnable ask " + id + ip)); if (r.error === "gone") await guard.wrong(); return out(r);
         }
       }

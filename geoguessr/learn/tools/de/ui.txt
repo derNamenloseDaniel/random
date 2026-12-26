@@ -2559,3 +2559,103 @@ Real photos in the introductions of 28 more maps.
 = Echte Fotos in den Einführungen von 28 weiteren Karten.
 Peru in German: “Region” instead of “Departamento”.
 = Peru: „Region“ statt „Departamento“.
+This number does not exist.
+= Diese Nummer gibt es nicht.
+This is your own number.
+= Das ist deine eigene Nummer.
+One of you already has too many friends or open requests.
+= Einer von euch hat schon zu viele Freunde oder offene Anfragen.
+Too many wrong numbers. Please wait 15 minutes.
+= Zu viele falsche Nummern. Bitte warte 15 Minuten.
+Online
+= Online
+In the lobby of a duel
+= In der Lobby eines Duells
+Watching a duel
+= Sieht bei einem Duell zu
+wants to be your friend
+= möchte dein Freund sein
+Decline
+= Ablehnen
+Has been asked
+= Wurde gefragt
+Friends{0}{1}
+= Freunde{0}{1}
+Add a friend
+= Freund hinzufügen
+See how far your friends are and challenge them.
+= Sieh, wie weit deine Freunde sind, und fordere sie heraus.
+wants to be your friend
+= möchte dein Freund sein
+You are friends now
+= Ihr seid jetzt Freunde
+{0} has been asked
+= {0} wurde gefragt
+Accept as a friend
+= Als Freund annehmen
+Add as a friend
+= Als Freund hinzufügen
+Star
+= Stern
+Stars
+= Sterne
+{0}: {1} completed
+= {0}: {1} geschafft
+Block
+= Blockieren
+Add a friend
+= Freund hinzufügen
+Your friend scans this code or opens your link.
+= Dein Freund scannt diesen Code oder öffnet deinen Link.
+It works for 7 days, for several friends.
+= Er gilt 7 Tage, auch für mehrere Freunde.
+New link
+= Neuer Link
+Or type the number of your friend
+= Oder tippe die Nummer deines Freundes
+Ask
+= Fragen
+Your number:
+= Deine Nummer:
+More
+= Mehr
+Delete my number and all friends
+= Meine Nummer und alle Freunde löschen
+Add a friend
+= Freund hinzufügen
+Blocked
+= Blockiert
+Unblock
+= Freigeben
+You are friends now.
+= Ihr seid jetzt Freunde.
+Be my friend on the learnable maps.
+= Werde mein Freund bei den Lernkarten.
+Add a friend
+= Freund hinzufügen
+Add a friend
+= Freund hinzufügen
+Add a friend
+= Freund hinzufügen
+This link is no longer valid. Ask your friend for a new one.
+= Dieser Link gilt nicht mehr. Frag deinen Freund nach einem neuen.
+Too many wrong links. Please wait 15 minutes.
+= Zu viele falsche Links. Bitte warte 15 Minuten.
+wants to be your friend
+= möchte dein Freund sein
+You then see each other’s points, stars and countries, and where the other one is playing.
+= Ihr seht dann gegenseitig eure Punkte, Sterne und Länder und wo der andere gerade spielt.
+Add a friend
+= Freund hinzufügen
+Remove {0} from your friends?
+= {0} aus deinen Freunden entfernen?
+Block {0}? You are no longer friends then, and requests from this number do not reach you.
+= {0} blockieren? Ihr seid dann keine Freunde mehr, und Anfragen von dieser Nummer kommen nicht bei dir an.
+Delete your number, your card and all friends? Your progress stays. This cannot be undone.
+= Deine Nummer, deine Karte und alle Freunde löschen? Dein Fortschritt bleibt. Das lässt sich nicht rückgängig machen.
+This link is no longer valid. Ask your friend for a new one.
+= Dieser Link gilt nicht mehr. Frag deinen Freund nach einem neuen.
+Profile, a friend has asked
+= Profil, ein Freund hat gefragt
+Add
+= Hinzufügen

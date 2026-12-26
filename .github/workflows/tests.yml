@@ -36,6 +36,7 @@ jobs:
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
           - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write world rush level likes pictures hard mix high fit_codes fit_roads}
           - {group: play, suites: sync live duel feel journey zoom nudge again}
+          - {group: friends, suites: friends}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: world, suites: road_lines writing plates bollards poles pairs lessons_6}
@@ -49,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
-      - if: contains(matrix.suites, 'sync')
+      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends')
         run: npx -y wrangler@4.177.0 --version
       - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suites }}
       - if: failure()

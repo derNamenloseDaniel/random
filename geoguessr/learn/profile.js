@@ -29,9 +29,9 @@ window.Profile = (() => {
   }
   const hot = c => c ? `<i class="hot" aria-hidden="true">${c > 9 ? "9+" : c}</i>` : ""; // the red number
   const rows = l => l.map(x => `<li><a href="${x.url}"><span class="th">${pic(x.m, x.e?.set)}</span><span>${x.text}${HIST.heart(x.m.store)}</span><span class="go">${x.go}</span></a></li>`).join("");
-  function draw() {
-    const n = notes(), c = n.list.length, s = score(); icon.innerHTML = `${AVATARS.svg(mine())}${hot(c)}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : "Profile");
-    hang.innerHTML = `${s.total ? `<div class="mini">${ring(s)}<span><b>${num(s.now)}</b> / ${num(s.total)}</span>${lost(s)}</div>` : ""}<h2>${n.title}${hot(c)}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${rows(n.list.slice(0, 4))}${rows(n.more)}</ul>${c > 4 ? `<button class="link" data-more>${c - 4} more</button>` : ""}`; if (dialog?.open) fill();
+  function draw(only) { // only: the friends have changed, the profile that is open does that part itself
+    const n = notes(), c = n.list.length, f = Friends.count, s = score(); icon.innerHTML = `${AVATARS.svg(mine())}${hot(c + f)}`; icon.setAttribute("aria-label", c ? `Profile, ${c} to repeat` : f ? "Profile, a friend has asked" : "Profile");
+    hang.innerHTML = `${s.total ? `<div class="mini">${ring(s)}<span><b>${num(s.now)}</b> / ${num(s.total)}</span>${lost(s)}</div>` : ""}<h2>${n.title}${hot(c)}</h2>${n.say ? `<p class="soft small">${n.say}</p>` : ""}<ul>${Friends.hints()}${rows(n.list.slice(0, 4))}${rows(n.more)}</ul>${c > 4 ? `<button class="link" data-more>${c - 4} more</button>` : ""}`; if (dialog?.open && !only) fill();
   }
 
   /* ---- hanging on the picture while the pointer is there. A tap opens the profile, which has the same list ---- */
@@ -93,7 +93,7 @@ window.Profile = (() => {
       <div class="pts"><button class="now" data-tip="ptip" aria-expanded="false" aria-describedby="ptip"><b>${num(s.now)}</b><span>${s.total ? "Effective score" : "Points"}</span></button>${s.total ? `<div title="Every quiz you completed, at full value"><b>${num(s.total)}</b><span>Total score</span></div>` : ""}</div>${rules(s)}${st.some(x => x[3] === 1) ? partly() : ""}
       ${tried ? `<div class="nums">${st.map(([v, w, name, is]) => { const say = is === 3 ? w : `${num(v)} ${w}`, body = `<b>${is === 3 ? v : num(v)}</b><span>${name}</span>`; return is === 1 ? `<button class="why" data-tip="stip" aria-expanded="false" aria-label="${say}. Why no points?">${body}<i aria-hidden="true">!</i></button>` : `<div title="${say}">${body}</div>`; }).join("")}</div>` : ""}</div>
       <div class="faces" role="radiogroup" aria-label="Your picture"${seen.faces ? "" : " hidden"}>${AVATARS.list.map(a => `<label title="${a.name}"><input type="radio" name="face" value="${a.id}" aria-label="${a.name}"${a.id === mine() ? " checked" : ""}><span>${AVATARS.svg(a.id)}</span></label>`).join("")}</div>
-      <div class="levs">${s.levels.map(medal).join("")}</div>${c ? todos : ""}${tried ? Journey.html(seen.way) : ""}
+      <div class="levs">${s.levels.map(medal).join("")}</div>${c ? todos : ""}${Friends.html()}${tried ? Journey.html(seen.way) : ""}
       ${c ? "" : todos}
       ${love.length ? `<section class="loves"><h2>Liked</h2>${folded(love, "loved", phone ? 4 : 6, loved)}</section>` : ""}
       ${best.length || last.length || days.some(d => d[1]) ? `<section class="shelf"><div class="tabs">${best.length ? `<button data-tab="best" aria-pressed="${tab === "best"}">${line(STAR)}Perfect scores <em>${best.length}</em></button>` : ""}<button data-tab="log" aria-pressed="${tab === "log"}">${line(PULSE)}Activity</button></div>
@@ -103,7 +103,7 @@ window.Profile = (() => {
     dialog.scrollTop = top; ways()[at]?.focus({preventScroll:true});
   }
   function press(e) {
-    if (clickedBeside(dialog, e)) return dialog.close(); const b = e.target.closest("button"), d = b?.dataset, tips = [...dialog.querySelectorAll(".ptip")], tip = d?.tip && tips.find(t => t.id === d.tip), was = tip?.classList.contains("open"); if (!e.target.closest(".ptip")) { for (const t of tips) t.classList.toggle("open", t === tip && !was); for (const q of dialog.querySelectorAll("[data-tip]")) q.setAttribute("aria-expanded", q === b && !was); } if (!b || tip) return;
+    if (clickedBeside(dialog, e)) return dialog.close(); const b = e.target.closest("button"), d = b?.dataset, tips = [...dialog.querySelectorAll(".ptip")], tip = d?.tip && tips.find(t => t.id === d.tip), was = tip?.classList.contains("open"); if (!e.target.closest(".ptip")) { for (const t of tips) t.classList.toggle("open", t === tip && !was); for (const q of dialog.querySelectorAll("[data-tip]")) q.setAttribute("aria-expanded", q === b && !was); } if (!b || tip) return; if (d.f) return Friends.press(b);
     if (d.x) dialog.close(); else if (d.share) shareScore(trophies()[d.share]); else if (d.tab) { seen.tab = d.tab; fill(); } else if (b.id === "hprofile") shareProfile(); else if (b.id === "jshare") Journey.share(); else if (b.id === "jall") { seen.way = !seen.way; fill(); } else if (b.id === "reset") forget(); else if ("connect" in d) Connect.show();
     else if (d.name) { seen.name = true; fill(); const f = dialog.querySelector("#uname"); f.focus(); f.select(); }
     else if (d.faces) { seen.faces = !seen.faces; dialog.querySelector(".faces").hidden = !seen.faces; b.setAttribute("aria-expanded", seen.faces); }

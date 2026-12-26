@@ -7,8 +7,8 @@ The same progress on several devices, without an account. `worker.js` is a small
 - Encrypted progress, and when it was last changed. The key is in the browsers, the QR code and the links, always behind the `#` of an address, which browsers never send.
 - One user = one room. Its address, its password and the key for the progress are all derived from one random key of 256 bits.
 - A room that nobody uses for two years is deleted. So is a room when its last device leaves.
-- For every user: a number and a hash of its password, nothing else. The number is random with 6 digits; if it is taken after a few tries, it gets one digit more, so there is no limit (`POST /u`, `window.User` in `geoguessr/learn/sync.js`). Name and number are part of the encrypted progress; in a live duel the store sees the name while the lobby is open.
-- For wrong codes: a hash of the IP address, for 15 minutes.
+- For every user: a number and a hash of its password. Only who has friends or opens a link for them has more there, see "Friends": name, picture, points, stars, completed quizzes per level, the lit countries, and where that player is while a page is open. This part is not encrypted, the store hands it to the friends. The number is random with 6 digits; if it is taken after a few tries, it gets one digit more, so there is no limit (`POST /u`, `window.User` in `geoguessr/learn/sync.js`). Name and number are part of the encrypted progress; in a live duel the store sees the name while the lobby is open.
+- For wrong codes, wrong friend links and wrong numbers: a hash of the IP address, for 15 minutes.
 
 ## Connecting a device
 
@@ -40,11 +40,25 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 - Who comes when both seats are taken watches (`watch: true`, up to 20). `see` (the question, what was clicked instead) is only passed on, never stored. `tell` asks a player to send everything once. `emo` is an emote, for everybody.
 - When both are ready, the store picks a seed and the start in 3.4 seconds. From the seed both pages make the same order and the same questions (`geoguessr/learn/live.js`, `duel.js`).
 
+## Friends
+
+The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to the password: `card` (what friends see), `pals` (`in` asks me, `out` asked by me, `ok` friends), `c:<number>` (a copy of the card of each friend, so one request shows them all), `off` (blocked), `link` and `here`/`on` (where this player and the friends are). The browser part is `geoguessr/learn/friends.js`.
+
+- `POST /u/<number>` with the password and `t`: `get`, `card`, `link` (a link for 7 days, `fresh` ends the old one), `add`, `yes`, `no` (declined, taken back, removed), `block`, `free`, `erase`. Everything that shows a player to somebody brings the own card along.
+- **Both have to agree.** By number the other one is asked and sees only name and picture until the answer. With a link (`#friend=<number>.<key>`, 96 bits) the one who made it has said yes already.
+- `POST /u/<number>/link` tells whose link it is: name and picture. Ten wrong links or numbers from one address: a break of 15 minutes.
+- Declined or blocked: who asked is not told. Blocked requests do not arrive.
+- `erase` deletes the number, the card and the friendships on both sides. "Delete my progress" does not touch friends.
+- `/u/<number>/ws` is one hibernating WebSocket per page, only for players with friends or open requests. The password goes along as a subprotocol, not in the address. The page sends `at` (where it is), it gets `all`, `card` and `on`. Several pages: what somebody does counts more than a page in the background. Offline is told nine seconds after the last page has closed, so changing pages is not seen.
+- The object of a player tells the objects of the friends what has changed, and these tell their pages. Nobody polls.
+- Limits: 50 friends, 20 open requests in each direction, 200 blocked, 40 `at` a minute.
+
 ## Work on it
 
     npx wrangler dev --var LOCAL:1      on this computer
     npx wrangler deploy                 publish worker.js
     node tests/run.js live              a live duel in two browsers
+    node tests/run.js friends           friends in several browsers
     node tests/run.js sync              several devices in one browser, starts the store by itself
 
 Limits of the free plan: https://developers.cloudflare.com/durable-objects/platform/pricing/
