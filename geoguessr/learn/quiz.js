@@ -242,7 +242,7 @@ function outline(k) { // a strong outline, the others keep their colors
 /* ---- labels ---- */
 const pen = document.createElement("canvas").getContext("2d"), widths = {}, FONT = 'Nunito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif';
 const wide = (t, f, w = 700) => { const q = w + t; return (widths[q] ||= (pen.font = `${w} 100px ${FONT}`, pen.measureText(t).width / 100)) * f; };
-document.fonts?.addEventListener("loadingdone", () => { for (const k in widths) delete widths[k]; frame(); }); // names are measured with the font they are drawn in
+document.fonts?.addEventListener("loadingdone", () => { for (const k in widths) delete widths[k]; looks++; /* without it the names would stay where they are */ frame(); }); // names are measured with the font they are drawn in
 function put(P, key, html, x, y, box, s = 1) { // elements are kept and only moved: nothing flickers and 400 of them stay fast
   let n = P.pool.get(key); if (!n) { n = el("g", {}, P.gL); P.pool.set(key, n); } if (!n.faint !== !P.faint) n.classList.toggle("off", n.faint = P.faint); if (n.html !== html) { n.innerHTML = html; n.html = html; }
   const at = `translate(${x.toFixed(1)} ${y.toFixed(1)})${s === 1 ? "" : ` scale(${s.toFixed(3)})`}`; if (n.at !== at) n.setAttribute("transform", n.at = at); if (n.off !== false) { n.style.display = ""; n.off = false; } P.used.add(key); P.boxes.push({n, b:box});
