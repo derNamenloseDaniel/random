@@ -66,21 +66,39 @@ Nunito for everything, digits too (all equally wide). Headings, buttons and name
 
 Nothing in the interface lasts longer than half a second. Only a reward may, and any key or tap ends it.
 
-### What for
+### What happens, what moves
 
-| Moment | How | Class or variable | Sound |
+"Floats" is a short text that rises from the place it is about and fades, made by `Float.say()` in `float.js`. It is the only helper for that.
+
+| What happens | What moves | Class or variable | Sound |
 | --- | --- | --- | --- |
-| Hover | lighter, a card 2 px up | `--t-fast` | none |
-| Press | the button goes down onto its edge | `.btn`, `.m-press` | `tap`, only where nothing else sounds |
-| A menu or list opens | grows out of its button, from 96 % | `.m-pop` | none |
-| A page or window appears | 10 px up, out of nothing | `.m-rise` | `page` for lessons |
-| A list | one after another, 30 ms apart, the first 8 only | `.m-list` | none |
-| A drawer or sheet | comes from its edge | `.m-side`, `.m-sheet` | none |
-| A number grows | counts up in `--t-slow` | see "Numbers" | `points` |
-| Right | one short jump | `.m-yes` | `right` |
-| Wrong | two short shakes, 4 px | `.m-no` | `wrong` |
-| Reward | turns in with `--ease-pop` | `.m-gain` | `star`, `milestone`, `perfect` |
+| **During a round:** small, quick, beside the question. Never in front of the map, the question or the answers, never something to wait for | | | |
+| Right answer | the message jumps once | `.m-yes` | `right` |
+| Wrong answer | the message shakes twice, 4 px | `.m-no` | `wrong` |
+| Streak | its number jumps, every fifth one floats beside the score | `.m-yes`, float | `combo` |
+| **After a round** | | | |
+| Round finished | the rays of the wheel grow one after another | round.js | `end` |
+| Points | the number counts up, "+12" floats from it | see "Numbers", float | `points` |
+| Perfect round | the star turns in | `.m-gain`, float | `perfect` |
+| New best time | the time jumps, "Best time" floats from it | `.m-yes`, float | `star` |
+| Stars of a lesson | one after another, 170 ms apart | `.m-gain` | `star` |
+| Level up, learned for good | the medal turns in, its name floats from it | `.m-gain`, float | `milestone` |
+| Badge, title or frame | turns in, one at a time | `.m-gain`, float | `milestone` |
+| **Friends** | | | |
+| Message or invitation | the red number jumps in | `.m-gain` | `chat`, `invite` |
+| Friend comes online | the green dot jumps in once. The list does not jump | `.m-gain` | none |
 | Waiting for somebody | three dots, slowly | `.m-wait` | none |
+| **Everywhere** | | | |
+| Pointer over it | lighter, a card 3 px up | `--t-fast` | none |
+| Press | the button goes down onto its edge | `.btn`, `.m-press` | `tap`, only where nothing else sounds |
+| Copied, saved | "Copied" floats from the button | float | `tap` |
+| Menu opens | grows out of its button, from 96 % | `.m-pop` | none |
+| Window opens | 10 px up, out of nothing | `.m-rise` | none |
+| Drawer or sheet opens | comes from its edge | `.m-side`, `.m-sheet` | none |
+| Any of them closes | fades in `--t-fast` or is simply gone | `--ease-in` | none |
+| List appears | one after another, 30 ms apart, the first 8 only | `.m-list` | none |
+| Filter changes | what stays, stays. The new rows as above | `.m-list` | none |
+| Page changes | the new page is there at once, only its cards rise | `.m-list` | `page` for lessons |
 | Go here now | light that breathes, three times | `.m-glow` | none |
 | Background | stars drift, 90 s for one round | `.m-sky` | music |
 
