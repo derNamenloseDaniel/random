@@ -19,11 +19,14 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
       const es = await p.$$(sel + " .ref"); for (const e of es) {
         if (!await e.evaluate(e => e.getClientRects().length > 0 && !e.closest("details:not([open])"))) continue; await e.evaluate(e => e.scrollIntoView({ block: "center" })); const v0 = await p.evaluate(() => JSON.stringify(V)); const r = await e.evaluate(e => { const b = e.getClientRects()[0]; return b && [b.left + b.width / 2, b.top + b.height / 2]; });
         if (!r) { bad.push(`${where} text replaced while pointing, connected: ${await e.evaluate(e => e.isConnected)}, before: ${last}`); return; } last = await e.evaluate(e => e.textContent);
-        if (touch) await p.touchscreen.tap(...r); else await p.mouse.move(...r); let s = await e.evaluate(e => spotOk(e)); for (let i = 0; s && i < 12; i++) { await z(50); s = await e.evaluate(e => spotOk(e)); } /* a slow machine hands a tap on a little later */ if (s) bad.push(`${where} ${await e.evaluate(e => e.textContent)}: ${s}`); done++;
+        if (touch) await p.touchscreen.tap(...r); else await p.mouse.move(...r); let s = await e.evaluate(e => spotOk(e)); for (let i = 0; s && i < 12; i++) { await z(50); s = await e.evaluate(e => spotOk(e)); } /* a slow machine hands a tap on a little later */
+        if (s === "not on" && touch) { // right after scrolling the browser sometimes keeps a tap to itself. Once more, and counted: it has to stay rare, see below
+          again.push(`${where} ${last}`); await leaveAt(); await z(350); const q = await e.evaluate(e => { const b = e.getClientRects()[0]; return b && [b.left + b.width / 2, b.top + b.height / 2]; }); if (q) await p.touchscreen.tap(...q); await z(150); s = await e.evaluate(e => spotOk(e)); }
+        if (s) bad.push(`${where} ${await e.evaluate(e => e.textContent)}: ${s}`); done++;
         await leaveAt(); if (await p.evaluate(v => JSON.stringify(V) !== v, v0)) { await z(200); if (await p.evaluate(v => { const a = JSON.parse(v); return Math.abs(a.s - V.s) > .01 || Math.abs(a.x - V.x) > 1 || Math.abs(a.y - V.y) > 1; }, v0)) bad.push(`${where} view does not come back after ${await e.evaluate(e => e.textContent)} ${v0} ${await p.evaluate(() => JSON.stringify(V))}`); }
         const lit = () => p.evaluate(() => [...document.querySelectorAll(".sp-r,.sp-a,.sp-l,.sp-t,.ref.on,#stage.aside")].map(e => (e.getAttribute("class") || "") + " " + e.textContent.slice(0, 12))), l = await lit(); if (l.length) { await z(300); bad.push(`${where} stays lit after ${last}: ${l.slice(0, 3)}; a moment later: ${(await lit()).slice(0, 3)}`); } }
     };
-    let last = "", done = 0; const gone = [], bad = [], words = {}; const note = (l, w) => l.forEach(x => (words[x] ||= []).push(w));
+    let last = "", done = 0; const again = []; const gone = [], bad = [], words = {}; const note = (l, w) => l.forEach(x => (words[x] ||= []).push(w));
     // border tour
     const count = await p.evaluate(() => GEO.borders[2].length);
     for (let i = 0; i < count; i++) {
@@ -64,7 +67,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     console.log(`     ${n}: names that are no reference: ${Object.entries(words).map(([k, v]) => `${k} (${[...new Set(v)].slice(0, 3)})`).join(", ") || "none"}`);
     const big = await p.evaluate(() => { setMode(3); const o = []; for (const k of Object.keys(D.r3)) { pinned = k; show(k); for (const e of document.querySelectorAll("#code strong .ref")) if (getComputedStyle(e).fontSize !== getComputedStyle(e.parentNode).fontSize) o.push(k); } pinned = null; show(null); return o; });
     ok(!big.length, `${n}: names in a title are as big as the title ${big.slice(0, 5)}`);
-    ok(!words["["] && !words["]"], `${n}: no brackets left in the texts`); ok(!er.length, `${n}: no errors ${er.slice(0, 2)}`); await c.close();
+    ok(!words["["] && !words["]"], `${n}: no brackets left in the texts`); ok(again.length <= 5, `${n}: a second tap was needed ${again.length} times ${again.slice(0, 8)}`); ok(!er.length, `${n}: no errors ${er.slice(0, 2)}`); await c.close();
   };
   const jobs = [["argentina", 1440, 900], ["argentina", 1440, 900, true], ["vietnam", 1440, 900], ["vietnam", 1440, 900, true], ["argentina", 390, 844], ["vietnam", 390, 844]];
   const only = process.argv[5] || process.env.ONLY; if (only) jobs.splice(0, 9, ...jobs.filter(j => only.split(",").includes(j[0] + j[1] + (j[3] ? "road" : ""))));

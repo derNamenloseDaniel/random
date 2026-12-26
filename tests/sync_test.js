@@ -1,7 +1,7 @@
 // The same progress on several devices: connecting by link and by code, merging, removing a device, rescue link, file.
 // node sync_test.js <puppeteer> <base url> <outdir> [address of the store]     without an address the store of sync/ is started on this computer (npx wrangler)
-const [, , lib, base, out, given] = process.argv, pp = require(lib), path = require("path"), fs = require("fs"), os = require("os"), { spawn, execSync } = require("child_process");
-const sleep = ms => new Promise(r => setTimeout(r, ms)); const LIVE = /^https/.test(given || base); let fails = 0, server = null, dir = null; const ok = (v, t) => { if (!v) fails++; console.log(`${v ? "ok  " : "FAIL"} ${t}`); };
+const [, , lib, from, out, given] = process.argv, pp = require(lib), path = require("path"), fs = require("fs"), os = require("os"), { spawn, execSync } = require("child_process");
+const sleep = ms => new Promise(r => setTimeout(r, ms)); const LIVE = /^https/.test(given || from); let fails = 0, server = null, dir = null; const ok = (v, t) => { if (!v) fails++; console.log(`${v ? "ok  " : "FAIL"} ${t}`); };
 async function store() {
   if (given || LIVE) return given || "https://learnable-maps-sync.animekalender.workers.dev"; const port = 8700 + Math.floor(Math.random() * 90), at = `http://127.0.0.1:${port}`; dir = fs.mkdtempSync(path.join(os.tmpdir(), "sync-"));
   server = spawn(`npx -y wrangler@4.177.0 dev --config "${path.join(__dirname, "../sync/wrangler.jsonc")}" --ip 127.0.0.1 --port ${port} --inspector-port ${port + 200} --persist-to "${dir}" --var LOCAL:1 --show-interactive-dev-session=false`, { shell: true, cwd: dir, detached: process.platform !== "win32", env: { ...process.env, WRANGLER_SEND_METRICS: "false", WRANGLER_HIDE_BANNER: "true", CI: "1" } });
@@ -12,7 +12,7 @@ const HERE = `${process.platform === "win32" ? "win" : process.platform === "dar
 function end() { if (server) try { if (process.platform === "win32") execSync(`powershell -NoProfile -Command "function K($i){Get-CimInstance Win32_Process -Filter \\"ParentProcessId=$i\\"|%{K $_.ProcessId};Stop-Process -Id $i -Force -ErrorAction SilentlyContinue};K ${server.pid}"`, { stdio: "ignore" }); else process.kill(-server.pid); } catch {} try { if (dir) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {} }
 
 (async () => {
-  const API = await store(), b = await pp.launch(require("./browser.js")), PAGE = base + "learnable-overview.html", UA = { phone: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36", pad: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" };
+  const base = await require("./serve.js")(from), API = await store(), b = await pp.launch(require("./browser.js")), PAGE = base + "learnable-overview.html", UA = { phone: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36", pad: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" };
   const device = async (kind, data = {}) => { // each one has its own storage
     const c = await b.createBrowserContext(), d = { sent: [] }; d.open = async (url = PAGE) => {
       if (d.p) await d.p.close(); const p = d.p = await c.newPage(); p.on("pageerror", e => ok(false, `${kind}: error on the page: ${e.message}`)); p.on("dialog", x => x.accept()); p.on("request", r => { if (r.url().startsWith(API) && r.postData()) d.sent.push(r.postData()); });
