@@ -7,7 +7,7 @@ const used = { "arcodes.levels": { 11: 5, 22: 3, 351: 3, 261: 1 }, "arcodes.seen
 (async () => {
   const br = await pp.launch(require("./browser.js"));
   async function open(w, h, o = {}) {
-    const ctx = await br.createBrowserContext(), p = await ctx.newPage(), touch = w < 821; p.errs = []; p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => m.type() === "error" && p.errs.push(m.text())); p.on("requestfailed", r => /ERR_ABORTED/.test(r.failure()?.errorText) || p.errs.push("failed " + r.url()));
+    const ctx = await br.createBrowserContext(), p = await ctx.newPage(), touch = w < 821; p.errs = []; await require("./keep.js")(p); p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => m.type() === "error" && p.errs.push(m.text())); p.on("requestfailed", r => /ERR_ABORTED/.test(r.failure()?.errorText) || p.errs.push("failed " + r.url()));
     await p.setViewport({ width: w, height: h, isMobile: touch, hasTouch: touch }); await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: o.dark ? "dark" : "light" }, { name: "prefers-reduced-motion", value: "reduce" }]);
     if (o.langs) await p.evaluateOnNewDocument(l => Object.defineProperty(navigator, "languages", { get: () => l }), o.langs);
     if (o.store) await p.evaluateOnNewDocument(s => { if (sessionStorage.seeded) return; sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, o.store);

@@ -1,10 +1,10 @@
 // Lesson, third digit: the chosen area opens a section in its color, pointing at it shows only the shades. node zone_test.js <puppeteer> <base url> <outdir>
-const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], still = require("./still.js"), sleep = ms => new Promise(r => setTimeout(r, ms));
+const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], still = require("./still.js");
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
   const br = await pp.launch(require("./browser.js"));
   await Promise.all([["argentina", 1366, 860], ["argentina", 390, 844], ["argentina", 360, 640], ["vietnam", 1366, 860], ["vietnam", 390, 844]].map(async ([c, w, h]) => {
-    const n = c + " " + w, touch = w < 800, ctx = await br.createBrowserContext(), p = await ctx.newPage(), errs = []; p.on("pageerror", e => errs.push(e.message)); await p.setViewport({width:w, height:h, hasTouch:touch, isMobile:touch}); await p.evaluateOnNewDocument("window.tied = " + require("./tied.js")); await p.goto(base + `learnable-phone-codes-${c}.html`); await sleep(300);
+    const n = c + " " + w, touch = w < 800, ctx = await br.createBrowserContext(), p = await ctx.newPage(), sleep = ms => still(p, ms), errs = []; p.on("pageerror", e => errs.push(e.message)); await p.setViewport({width:w, height:h, hasTouch:touch, isMobile:touch}); await p.evaluateOnNewDocument("window.tied = " + require("./tied.js")); await p.goto(base + `learnable-phone-codes-${c}.html`); await sleep(300);
     const start = () => p.evaluate(() => { document.querySelector("#learn").click(); document.querySelectorAll("#teach [data-go]")[C.lesson.findIndex(s => s.zones)].click(); }); await start(); await sleep(700);
     const zs = await p.evaluate(() => C.lesson.find(s => s.zones).zones), hit = s => touch ? p.tap(s) : p.click(s), tab = z => `[data-zone="${z}"]`;
     const see = () => p.evaluate(() => { const shown = s => [...view.querySelectorAll(s)].filter(e => getComputedStyle(e).display !== "none" && e.getClientRects().length).length, t = document.querySelector("#teach [data-zone][aria-pressed=true]"), s = document.querySelector("#teach .zone"), a = t.getBoundingClientRect(), b = s.getBoundingClientRect(), i = s.querySelector(".zi").getBoundingClientRect(), r = view.querySelector(".r.has:not(.dim)");
