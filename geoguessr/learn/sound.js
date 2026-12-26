@@ -1,17 +1,37 @@
-/* Sounds and music for every page, made here with the Web Audio API. Only recorded music comes from files (TRACKS), and only when somebody wants music.
+/* Sounds and music for every page. The sounds are made here with the Web Audio API, the music comes from files (TRACKS).
      Sound.play("right", {n: streak})   one short sound. The names are in FX below. Never an error: unknown name, no audio or switched off = silence
-     Sound.mood("quiz")                 the music for what is done now, one of MOODS. One fades out, the next one starts. Normally found out by itself, see auto()
-     Sound.html()                       the options (sounds, music, mute) as html. They work wherever they are put
-   Effects are on at first, music is off until somebody wants it, with one switch for quizzes and duels and one for everything else: the maps are often open beside the game, which has its own.
+     Sound.mood("quiz")                 what is done now, one of CHOICE, or "" for silence. It plays what is chosen for it. Normally found out by itself, see auto()
+     Sound.html()                       the options (sounds, music for each situation, mute) as html. They work wherever they are put
+     Sound.tracks                       the music with its credits
+   Both are on at first. Music plays in quizzes, time rush, duels and lessons, nowhere else, only looking around on a map can have it, too.
    Browsers allow sound only after the first click or key, what comes before is dropped. Another tab in front: silence, only a duel calls (CALLS).
    The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js) and the lobby (live.js, beside nudge)
    All of it to listen to: tools/sounds.html. How it should sound, and why: tools/SOUND.md
    Every call also sends the event "sound" on the document, detail: {name, heard}. The tests listen to it. */
 "use strict";
 window.Sound = (() => {
-  const KEY = "learn.sound", FIRST = {fx:60, music:35, on:true, tune:false, calm:false, mute:false}, AC = window.AudioContext || window.webkitAudioContext; // fx, music: volumes in percent, on: effects, tune: music in quizzes, time rush and duels, calm: music everywhere else, in lessons and on a map
-  const read = () => { let o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch {} o = {...FIRST, ...(o && typeof o === "object" ? o : {})}; for (const k of ["fx", "music"]) o[k] = Math.max(5, Math.min(100, +o[k] || FIRST[k])); return o; };
-  let S = read(); const hz = m => 440 * 2 ** ((m - 69) / 12), rnd = (a, b) => a + Math.random() * (b - a), any = l => l[Math.random() * l.length | 0], loud = v => (v / 100) ** 1.6; // Math.random, not chance(): that one belongs to the duels
+  /* ================ the music, all of it free. files: the same piece again and again, the quietest first, one of them is heard at a time. What a file has to be like, and how to add one: tools/SOUND.md
+       bpm, bars   how long the loop is. The time comes from here, not from the length of the file
+       start       seconds in the file before the loop starts. The file goes on a little after it, too: that hides the seam in every browser
+       volume      10 ** ((-21.6 - loudness of the loudest file in LUFS) / 20)
+       turns       it does not climb with the round: after so many times round the next file comes, there and back
+       title, author, license, source   for the credits ================ */
+  const file = (k, n) => Array.from({length:n}, (_, i) => `${k}-${i + 1}.mp3`), CC0 = {author:"Abstraction (Tallbeard Studios)", license:"CC0 1.0", source:"https://tallbeard.itch.io/music-loop-bundle"};
+  const TRACKS = {
+    nevermiss:{name:"Never Miss", title:"Never Miss", files:file("nevermiss", 3), bpm:140, bars:16, start:.5, volume:.473, ...CC0},
+    pulse:{name:"Pulse", title:"Sketchbook 2025-12-11", files:file("pulse", 4), bpm:184, bars:16, start:.5, volume:.462, ...CC0},
+    cloak:{name:"Cloak of Darkness", title:"Cloak of Darkness", files:file("cloak", 3), bpm:140, bars:8, start:.5, volume:.501, ...CC0},
+    space:{name:"Lost in Space", title:"Lost in Space", files:file("space", 1), bpm:120, bars:24, start:.5, volume:.661, turns:1, ...CC0},
+    layers:{name:"Layers", title:"Sketchbook 2024-07-19", files:file("layers", 4), bpm:130, bars:32, start:.5, volume:.531, turns:2, ...CC0},
+    drift:{name:"Drift", title:"Sketchbook 2025-12-17", files:file("drift", 2), bpm:115, bars:16, start:.5, volume:.543, turns:3, ...CC0}
+  };
+  const GAME = ["nevermiss", "pulse", "cloak"], CHOICE = {quiz:GAME, rush:GAME, duel:GAME, learn:["space"], explore:["layers", "drift"]}; // what can be chosen for each situation, or "": silence
+  const KEY = "learn.sound", FIRST = {fx:60, music:35, on:true, mute:false, quiz:"pulse", rush:"nevermiss", duel:"cloak", learn:"space", explore:""}, AC = window.AudioContext || window.webkitAudioContext; // fx, music: volumes in percent, on: effects
+  function read() {
+    let o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch {} o = o && typeof o === "object" ? o : {}; if (o.tune === false) o = {quiz:"", rush:"", duel:"", ...o}; if (o.calm === false) o = {learn:"", ...o}; /* saved when there were two switches: off stays off */ o = {...FIRST, ...o}; delete o.tune; delete o.calm;
+    for (const k of ["fx", "music"]) o[k] = Math.max(5, Math.min(100, +o[k] || FIRST[k])); for (const m in CHOICE) if (o[m] !== "" && !CHOICE[m].includes(o[m])) o[m] = FIRST[m]; return o;
+  }
+  let S = read(); const hz = m => 440 * 2 ** ((m - 69) / 12), rnd = (a, b) => a + Math.random() * (b - a), loud = v => (v / 100) ** 1.6; // Math.random, not chance(): that one belongs to the duels
 
   /* ================ instruments. A desk is where sounds go in: dry, or with some room around them ================ */
   function room(c) { // the echo of a large soft room: noise that fades and gets darker
@@ -63,114 +83,28 @@ window.Sound = (() => {
   };
   const CALLS = ["match", "invite", "join", "knock"]; // also heard while another tab is in front
 
-  /* ================ the music. For every mood it comes from one of three places, the first one that is there:
-       TRACKS   recorded music, small files in learn/music/. Loaded when it is needed, not before. Until it is there, and if it cannot be loaded, one of the others plays
-       TUNES    small tunes of 8 bars that are written down here, in layers
-       WALKS    written while it plays, by chance
-     How it should sound, and what a file has to be like: tools/SOUND.md ================ */
-  /* mood:{files, how, bpm, bars, start, volume, title, author, license, source}
-       files    1 to 4 of the same piece, the quietest first. All of the same length and from the same start
-       how      "layers": with every step one more file is heard. "versions": one at a time. "rise": one file that starts muffled and opens. Without it: as it is
-       bpm, bars (beats: of a bar, 4)   how long the loop is. The time comes from here, not from the length of the file
-       start    seconds in the file before the loop starts. Then the file has to go on a little after the loop, too: the music before and after hides the seam in every browser. 0: the rest of the file rings on over the next time round
-       volume   10 ** ((-21.6 - loudness of the file in LUFS) / 20)
-       title, author, license, source   for the credits */
-  const TRACKS = {};
-  const GAME = ["quiz", "rush", "duel"]; // they have their own switch, and they climb: see heat()
-  /* bpm, gain: evens out how loud the tunes and the steps are, measured, swing: how late the second of two short notes comes
-     parts: [instrument, volume, bars, {pan, echo:[beats, volume, times]}]. Bars are divided by "|", the words in a bar share it evenly: e5 a note, c4+e4 a chord, - goes on, . silence. Drums: one letter each, x loud, o soft. Fewer than 8 bars come again
-     form: which parts play, one entry for each time round. steps: the same for 4 steps that climb with the round */
-  const TUNES = {
-    learn:{bpm:74, gain:1.65, parts:{
-      kal:["kal", .186, "c4 . e4 g4 . e4 . .|c4 . e4 a4 . e4 . .|c4 . f4 a4 . f4 . .|b3 . d4 g4 . d4 . .", {pan:-.15}],
-      low:["bass", .0911, "c3 - - - . . . .|a2 - - - . . . .|f2 - - - . . . .|g2 - - - . . . ."],
-      tune:["kal", .192, "g5 - - . . . . .|e5 - - . d5 - . .|c5 - - . . . . .|. . . . . . . .|g5 - - . . . . .|a5 - - . e5 - . .|d5 - - . . . . .|. . . . . . . .", {pan:.25, echo:[1.5, .35, 2]}]},
-      form:["kal", "kal+low", "kal+low+tune", "low+tune", "kal"]},
-    rush:{bpm:114, gain:[2.09, 1.52, 1.47, 1.29], parts:{
-      pulse:["mute", .298, "a3 . a4 . e4 . a3 g4 . a3 e4 . a4 . g4 e4|a3 . a4 . e4 . a3 g4 . a3 e4 . c5 . a4 e4|f3 . a4 . c4 . f3 g4 . f3 c4 . a4 . g4 c4|g3 . b4 . d4 . g3 a4 . g3 d4 . b4 . g4 d4|a3 . a4 . e4 . a3 g4 . a3 e4 . a4 . g4 e4|a3 . a4 . e4 . a3 g4 . a3 e4 . c5 . a4 e4|d3 . a4 . f4 . d3 g4 . d3 f4 . a4 . g4 f4|e3 . b4 . g4 . e3 a4 . e3 g4 . b4 . g4 e4", {pan:-.15}],
-      low:["bass", .0774, "a2 . a2 a2 . a2 . g2|a2 . a2 a2 . a2 . e2|f2 . f2 f2 . f2 . e2|g2 . g2 g2 . g2 . g2|a2 . a2 a2 . a2 . g2|a2 . a2 a2 . a2 . e2|d2 . d2 d2 . d2 . d2|e2 . e2 e2 . e2 . g2"],
-      stab:["keys", .0614, ". . . e4+g4+c5 . . . .|. . . e4+g4+c5 . . d4+g4 .|. . . c4+e4+a4 . . . .|. . . d4+g4+b4 . . . .|. . . e4+g4+c5 . . . .|. . . e4+g4+c5 . . d4+g4 .|. . . d4+f4+c5 . . . .|. . . d4+g4+b4 . . . .", {pan:.2}],
-      tune:["bell", .144, "d5 g5 e5 - . . . .|. . . . . . c5 d5|e5 - - - . . . .|. . . . d5 - b4 -|d5 g5 e5 - . . . .|. . . . . . a5 g5|f5 - - - . . . .|e5 - - - . . . .", {pan:.3, echo:[.75, .3, 2]}],
-      kick:["kick", .238, "x...x...x...x..."], hat:["hat", .0563, "..x...x...x...xo"], click:["click", .119, "....x.......x..o"]},
-      steps:["pulse+click", "pulse+low+click", "pulse+low+kick+hat", "pulse+low+kick+hat+click+stab+tune"]}
-  };
-  const NOTE = {c:0, d:2, e:4, f:5, g:7, a:9, b:11}, midi = s => 12 * (+s[1] + 1) + NOTE[s[0]], read1 = ([how, v, text, o = {}]) => ({how, v, ...o, bars:text.split("|").map(bar => { // "e5 - . ." → [{at, len, m:[76], v}], at and len in bars
-    if (/^(kick|tom|click|hat)$/.test(how)) return [...bar].map((x, i, l) => x === "." ? 0 : {at:i / l.length, len:0, m:[0], v:x === "x" ? 1 : .55}).filter(Boolean);
-    const l = bar.split(" "), out = []; let hold = 0; l.forEach((x, i) => { if (/^[a-g]/.test(x)) out.push({at:i / l.length, len:1 / l.length, m:x.split("+").map(midi), v:1}); else if (x === "-") { if (out.length) out.at(-1).len += 1 / l.length; else hold += 1 / l.length; } }); return Object.assign(out, {hold}); })}); // hold: how long the last note of the bar before goes on into this one
-  /* ---- the instruments. All of them soft at the start, dark at the top, and every note ends ---- */
-  const env = (g, t, v, soft, tau, end, gone = .07) => { g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + soft); g.gain.setTargetAtTime(v * .02, t + soft, tau); g.gain.setTargetAtTime(0, Math.max(end, t + soft), gone); return Math.max(end, t + soft) + gone * 7; }; // when it is over
-  const tape = t => 4 * Math.sin(t * 2.3) + 2 * Math.sin(t * 5.1); // cents: a little wobble
-  const BAND = {
-    keys(b, t, m, len, v, pan) { const c = b.c, f = hz(m), g = strip(b, .22, pan), end = env(g, t, v, .008, 1.1 - (m - 48) * .012, t + len, .09), tone = osc(c, g, "sine", f, t, end, tape(t)), k = c.createGain(); k.gain.setValueAtTime(f * 1.1, t); k.gain.setTargetAtTime(f * .22, t, .16); k.connect(tone.frequency); osc(c, k, "sine", f, t, end, tape(t)); if (f < 900) { const h = c.createGain(); h.connect(g); env(h, t, .07, .002, .05, t + .2, .03); osc(c, h, "sine", f * 4, t, t + .45); } },
-    bell(b, t, m, len, v, pan) { ping(b, t, m, {v, d:1.5 + len * .5, wet:.5, soft:.012, over:[[2, .16], [3, .05]], pan}); },
-    kal(b, t, m, len, v, pan) { ping(b, t, m, {v, d:m > 71 ? .8 : 1, wet:.22, soft:.004, over:[[3, .1], [5.4, .06]], pan}); },
-    mar(b, t, m, len, v, pan) { ping(b, t, m, {v, d:.42, wet:.12, soft:.004, over:[[4, .16]], pan}); },
-    mute(b, t, m, len, v, pan) { mellow(b, t, m, {v, d:.26, cut:1300, wet:.12, pan, type:"sawtooth"}); },
-    bass(b, t, m, len, v) { const c = b.c, f = hz(m), g = strip(b, .02), end = env(g, t, v, .012, .9, t + len * .92, .04); osc(c, g, "sine", f, t, end); for (const [k, a] of [[2, .3], [3, .1]]) { const h = c.createGain(); h.gain.value = a; h.connect(g); osc(c, h, "sine", f * k, t, end); } }, // the overtones are for small speakers
-    pad(b, t, m, len, v, pan) { const c = b.c, g = strip(b, .5, pan), l = curtain(c, .3), top = t + len * .4, end = t + len * 1.12; l.frequency.setValueAtTime(320, t); l.frequency.linearRampToValueAtTime(900, top); l.frequency.linearRampToValueAtTime(300, end); l.connect(g); g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, top); g.gain.linearRampToValueAtTime(0, end); for (const x of [-6, 6]) osc(c, l, "sawtooth", hz(m), t, end + .02, x + tape(t)); },
-    horn(b, t, m, len, v, pan) { const c = b.c, g = strip(b, .4, pan), l = curtain(c, .4), end = env(g, t, v, .09, 2.2, t + len, .14); l.frequency.setValueAtTime(350, t); l.frequency.linearRampToValueAtTime(1100, t + .16); l.frequency.setTargetAtTime(600, t + .16, .5); l.connect(g); for (const x of [-4, 4]) osc(c, l, "sawtooth", hz(m), t, end, x); },
-    kick(b, t, m, len, v) { pop(b, t, 115, 47, .11, v); }, tom(b, t, m, len, v) { pop(b, t, 135, 74, .2, v); pop(b, t, 270, 150, .05, v * .15); },
-    click(b, t, m, len, v, pan) { ping(b, t, 83, {v, d:.045, wet:.12, soft:.001, over:[[1.52, .5], [2.7, .2]], pan}); brush(b, t, v * .25, 2400); }, hat(b, t, m, len, v) { brush(b, t, v, 5600); }
-  };
+  /* ================ one piece of music. clip(i): its file number i, decoded, or null as long as it is not there. keep(i): the others are not needed any more.
+     run(from, until, step) starts the next time round. Another file comes in at the start of a bar, in step with the one before, and takes one bar. Without a step it only goes on ================ */
   let step = 0, pin = null; // 0 to 3: how far the round is, see heat(). pin: tools/sounds.html holds it
-  function sing(b, mood, still) { // one of TUNES. run(from, until) writes the bars of that time. still: a step that does not change, for draw()
-    const o = TUNES[mood], bar = 240 / o.bpm, parts = Object.fromEntries(Object.entries(o.parts).map(([k, p]) => [k, read1(p)])); let t = 0, i = 0, gain = 1;
-    function part({how, v, bars, pan = 0, echo:[gap, less, times] = [0, 0, 0]}, at) {
-      for (const n of bars[at % bars.length]) {
-        const len = n.len + (n.at + n.len > .999 && bars[(at + 1) % bars.length].hold || 0), late = o.swing && n.at * 16 % 2 === 1 ? o.swing * bar / 16 : 0; n.m.forEach((m, j) => { for (let e = 0; e <= times; e++) BAND[how](b, t + n.at * bar + late + j * .006 + e * gap * bar / 4, m, len * bar, gain * v * n.v * less ** e, e % 2 ? -pan : pan); }); }
+  function record(b, o, clip, keep) {
+    const c = b.c, bar = 240 / o.bpm, len = bar * o.bars, lap = .012, n = o.files.length, out = c.createGain(), all = new Set(), nth = k => o.turns ? 0 : Math.round(k * (n - 1) / 3); out.gain.value = o.volume; out.connect(b.dry);
+    let t0 = null, next = 0, laps = [], on = null, since = 0, busy = 0, way = 1; const voice = (i, buf, v) => { const g = c.createGain(); g.gain.value = v; g.connect(out); return {i, buf, g, all:new Set()}; };
+    function sound(v, p, t) { // one time round, which began at p, from t on
+      const s = c.createBufferSource(), g = c.createGain(), end = p + len; s.buffer = v.buf; s.connect(g); g.connect(v.g); g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + lap); g.gain.setValueAtTime(1, end); g.gain.linearRampToValueAtTime(0, end + lap);
+      s.start(t, o.start + t - p, end - t + lap); for (const l of [all, v.all]) l.add(s); s.onended = () => { all.delete(s); v.all.delete(s); g.disconnect(); if (v !== on && !v.all.size) v.g.disconnect(); };
     }
-    return {run(now, until) { if (t < now) t = now; while (t < until) { const at = i % 8, k = still ?? step, on = o.steps ? o.steps[k] : o.form[(i >> 3) % o.form.length]; gain = o.steps ? o.gain[k] : o.gain; for (const k of on.split("+")) part(parts[k], at); t += bar; i++; } }, bar};
-  }
-  /* WALKS: chords that lead on by chance, a few notes above them, long waves in how much happens.
-     bpm, keys: chords (steps of C major) and what may follow, bars: how many beats a chord stays, pad: its volume, cut: how bright, lead: notes above, [volume, eighths of silence between two phrases],
-     arp: [volume, how dense], bass: [volume, "slow" or "pulse"], brush: soft noise between the beats */
-  const CALM = {0:[5, 3, 1], 5:[3, 1, 0], 3:[0, 4, 1, 5], 1:[4, 3, 5], 4:[0, 5, 3]}, DARK = {5:[3, 1, 2, 5], 3:[4, 5, 1], 1:[2, 5, 4], 2:[5, 3], 4:[5, 3]};
-  const WALKS = {
-    explore:{bpm:54, keys:CALM, bars:16, pad:.05, cut:750, lead:[.05, 22]},
-    quiz:{bpm:78, keys:CALM, bars:16, pad:.042, cut:850, lead:[.04, 44], arp:[.08, .62], bass:[.13, "slow"]},
-    duel:{bpm:96, keys:DARK, bars:16, pad:.044, cut:900, lead:[.036, 50], arp:[.09, .72], bass:[.15, "pulse"], brush:.012},
-    result:{bpm:60, keys:CALM, bars:12, pad:.052, cut:950, lead:[.055, 14]}
-  };
-  const tone = d => 12 * Math.floor(d / 7) + [0, 2, 4, 5, 7, 9, 11][(d % 7 + 7) % 7];
-  const softer = (b, v) => { const [dry, wet] = [b.dry, b.wet].map(to => { const g = b.c.createGain(); g.gain.value = v; g.connect(to); return g; }); return {c:b.c, dry, wet}; };
-  function wander(b, mood) { // one of WALKS. run(from, until) writes the notes of that time
-    b = softer(b, .8); const o = WALKS[mood], c = b.c, e = 30 / o.bpm, from = +any(Object.keys(o.keys)), wave = rnd(0, 6), slow = rnd(60, 95); let t = 0, i = 0, d = from, voice = [55, 60, 64, 67], tones = [], pat = Array.from({length:8}, () => Math.random() * 5 | 0), rest = rnd(6, 14) | 0, left = 0, at = 5;
-    function pad(len) { // four voices, each goes to the nearest note of the new chord
-      const pcs = [d, d + 2, d + 4, d === 2 ? d + 6 : any([d + 6, d + 8])].map(k => (tone(k) % 12 + 12) % 12), mid = 61 + rnd(-2, 2); tones = pcs; voice = pcs.map((p, n) => { const goal = (voice[n] + mid) / 2; return p + 12 * Math.round((goal - p) / 12); });
-      const l = curtain(c, .3), g = strip(b, .55), k = o.cut * (1 + .3 * Math.sin(t / slow + wave)), end = t + len + 3.2; l.frequency.setValueAtTime(k * .6, t); l.frequency.linearRampToValueAtTime(k, t + len * .5); l.frequency.linearRampToValueAtTime(k * .55, end); l.connect(g);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.pad, t + Math.min(3, len * .4)); g.gain.setValueAtTime(o.pad, t + len * .8); g.gain.linearRampToValueAtTime(0, end); for (const m of voice) for (const x of [-5, 5]) osc(c, l, "triangle", hz(m), t, end + .05, x + rnd(-1.5, 1.5));
-    }
-    function eighth() {
-      const n = i % (o.bars * 2), life = .5 + .5 * Math.sin(t / slow * 2.2 + wave), s = t + rnd(0, .012); // life: how much happens right now, it comes and goes within minutes
-      if (!n) { if (i) d = any(o.keys[d]); pad(o.bars * 2 * e); } const root = 36 + tone(d);
-      if (o.bass) { const [v, how] = o.bass; if (how === "slow" ? n % 8 === 0 || n % 8 === 5 && life > .6 : n % 2 === 0 || n % 8 === 7 && life > .4) mellow(b, s, root + (root < 40 ? 12 : 0) + (n % 8 === 5 ? 7 : 0), {v:v * (n % 8 ? .62 : 1), d:how === "slow" ? 1.1 : .32, cut:how === "slow" ? 420 : 520, wet:.05}); }
-      if (o.arp) { if (n % 8 === 0) pat[Math.random() * 8 | 0] = Math.random() * 5 | 0; const [v, p] = o.arp, k = pat[i % 8]; if (k < 4 && Math.random() < p * (.45 + .55 * life)) mellow(b, s, tones[k] + 60 + (tones[k] < 4 && life > .5 ? 12 : 0), {v:v * rnd(.6, 1) * (n % 4 ? .8 : 1), d:.5, cut:1100 + 700 * life, wet:.35, pan:rnd(-.45, .45)}); }
-      if (o.brush && n % 2) brush(b, s, o.brush * rnd(.5, 1) * (.3 + .7 * life), 6000);
-      if (o.lead) { if (left) { if (Math.random() < .62) { at = Math.max(0, Math.min(9, at + any([-2, -1, -1, 1, 1, 2]))); ping(b, s + .02, five(at), {v:o.lead[0] * rnd(.6, 1), d:2.2, wet:.75, soft:.02, pan:rnd(-.35, .35), over:[[2, .14]]}); left--; } } else if (--rest <= 0) { left = 2 + (Math.random() * 4 | 0); rest = o.lead[1] * rnd(.6, 1.6) | 0; } }
-      t += e; i++;
-    }
-    return {run(now, until) { if (t < now) t = now; while (t < until) eighth(); }};
-  }
-  /* ---- a recorded track. bufs: its files, decoded. run(from, until) starts the next time round, all files on the same sample. The step changes at the start of a bar and takes one bar ---- */
-  const CUT = [700, 1800, 4500, 18000]; // "rise": how far it is open
-  function record(b, o, bufs) {
-    const c = b.c, bar = 60 / o.bpm * (o.beats || 4), len = bar * o.bars, from = o.start || 0, lap = from ? .012 : 0, all = new Set(), nth = k => o.how === "rise" ? k : Math.round(k * (bufs.length - 1) / 3), out = c.createGain(); out.gain.value = o.volume ?? 1;
-    const lid = o.how === "rise" ? curtain(c, .3) : null; if (lid) { lid.connect(b.dry); out.connect(lid); } else out.connect(b.dry);
-    const want = (i, k) => o.how === "layers" ? +(i <= k) : o.how === "versions" ? +(i === k) : 1, ways = bufs.map(() => { const g = c.createGain(); g.connect(out); return g; }); let t0 = null, next = 0, was = 0, busy = 0;
-    const round = (t, late) => bufs.forEach((buf, i) => { const s = c.createBufferSource(), g = c.createGain(); s.buffer = buf; s.connect(g); g.connect(ways[i]);
-      if (lap) { g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + lap); g.gain.setValueAtTime(1, t - late + len); g.gain.linearRampToValueAtTime(0, t - late + len + lap); s.start(t, from + late, len - late + lap); } else s.start(t, late); all.add(s); s.onended = () => { all.delete(s); g.disconnect(); }; });
-    return {bar, stop() { for (const s of all) try { s.stop(); } catch {} all.clear(); }, run(now, until, k = step) {
-      k = nth(k); if (t0 === null) { t0 = next = now; was = k; ways.forEach((g, i) => { g.gain.value = want(i, k); }); if (lid) lid.frequency.value = CUT[k]; }
-      while (next < until) { const late = Math.max(0, now - next); if (late < len - .1) round(next + late, late); next += len; } // late: the page was busy. It comes in at the right place
-      const at = t0 + Math.ceil((now - t0) / bar - 1e-6) * bar; if (k === was || at < busy - .01) return; // one change at a time
-      ways.forEach((g, i) => { g.gain.setValueAtTime(want(i, was), at); g.gain.linearRampToValueAtTime(want(i, k), at + bar); }); if (lid) { lid.frequency.setValueAtTime(CUT[was], at); lid.frequency.exponentialRampToValueAtTime(CUT[k], at + bar); } was = k; busy = at + bar;
+    const rounds = (now, until) => { while (next < until) { const t = Math.max(now, next); if (next + len - t > .1) { laps.push(next); sound(on, next, t); } next += len; } }; // the page was busy: it comes in at the right place
+    return {load(k) { clip(nth(k)); }, get at() { return t0; }, get i() { return on ? on.i : -1; }, stop() { for (const s of all) try { s.stop(); } catch {} all.clear(); }, run(now, until, k) {
+      const go = k !== undefined; if (!on) { const i = nth(k), buf = go && clip(i); if (!buf) return; on = voice(i, buf, 1); t0 = next = since = now; } rounds(now, until); laps = laps.filter(p => p + len > now); if (!go || now < busy || n < 2) return;
+      let i = o.turns ? on.i : nth(k); if (o.turns && now > since + (o.turns - .5) * len) { if (!o.files[i + way]) way = -way; i += way; } const buf = i !== on.i && clip(i); if (!buf) return; // the next file is loaded only now
+      const unit = o.turns ? len : bar, at = t0 + Math.ceil((now - t0) / unit - 1e-6) * unit, end = at + bar, was = on; rounds(now, at + .01); on = voice(i, buf, 0); for (const p of laps) if (p + len > at + .01) sound(on, p, Math.max(p, at));
+      for (const [v, x, y] of [[on, 0, 1], [was, 1, 0]]) { v.g.gain.setValueAtTime(x, at); v.g.gain.linearRampToValueAtTime(y, end); } for (const s of was.all) s.stop(end + .05); busy = end; since = at; if (o.turns) keep?.(i);
     }};
   }
-  const MOODS = ["explore", "learn", "quiz", "rush", "duel", "result"], score = (b, mood, still) => TUNES[mood] ? sing(b, mood, still) : wander(b, mood);
 
   /* ================ the machine ================ */
-  let ctx = null, fx = null, tune = null, fxOut = null, tuneOut = null, scenes = [], mood = "explore", back = null, pump = 0, last = {}, off = 0; const asleep = () => document.hidden;
-  const wanted = (m = mood) => GAME.includes(m) ? S.tune : S.calm, quiet = () => S.mute || !S.on && !S.tune && !S.calm, playing = () => wanted() && !S.mute && !asleep(), to = (p, v, s) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, s); };
+  let ctx = null, fx = null, fxOut = null, tuneOut = null, scenes = [], mood = "", trial = null, back = null, pump = 0, last = {}, off = 0; const asleep = () => document.hidden; // trial: a short listen, {name, s: seconds}
+  const track = () => trial?.name || S[mood] || "", quiet = () => S.mute || !S.on && !Object.keys(CHOICE).some(m => S[m]), playing = () => !!track() && !S.mute && !asleep(), to = (p, v, s) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, s); };
   function build() {
     ctx = new AC(); const lid = ctx.createDynamicsCompressor(); lid.threshold.value = -12; lid.ratio.value = 8; lid.attack.value = .004; lid.release.value = .2; lid.connect(ctx.destination); // many sounds at once stay soft
     fxOut = ctx.createGain(); tuneOut = ctx.createGain(); back = ctx.createGain(); back.connect(tuneOut); fxOut.connect(lid); tuneOut.connect(lid); fxOut.gain.value = S.on && !S.mute ? 1.5 * loud(S.fx) : 0; tuneOut.gain.value = 0; fx = desk(ctx, fxOut);
@@ -180,25 +114,25 @@ window.Sound = (() => {
     if (!AC || quiet() || !free()) return; try { if (!ctx) { if (navigator.audioSession) try { navigator.audioSession.type = "ambient"; } catch {} /* on an iPhone: own music goes on */ build(); } if (ctx.state !== "running" && !asleep()) ctx.resume().then(() => { level(); nap(); }, () => {}); else level(); } catch { ctx = null; }
   }
   function level() { // volumes, and whether there is music
-    if (!ctx) return; to(fxOut.gain, S.on && !S.mute ? 1.5 * loud(S.fx) : 0, .02); to(tuneOut.gain, playing() ? loud(S.music) : 0, playing() ? .3 : S.mute || asleep() ? .05 : .5);
-    if (playing() && ctx.state === "running") { if (!pump) { tune ||= desk(ctx, back); if (!scenes.length) scene(); pump = setInterval(run, 400); run(); } } else if (pump) { clearInterval(pump); pump = 0; if (!asleep()) { const k = S.mute ? .1 : .5; for (const s of scenes) { fade(s, k); setTimeout(over, k * 6000, s); } scenes = []; nap(); } }
+    if (!playing()) trial = null; if (!ctx) return; to(fxOut.gain, S.on && !S.mute ? 1.5 * loud(S.fx) : 0, .02); to(tuneOut.gain, playing() ? loud(S.music) : 0, playing() ? .3 : S.mute || asleep() ? .05 : .5);
+    if (playing() && ctx.state === "running") { if (scenes.at(-1)?.name !== track()) scene(); pump ||= setInterval(run, 400); run(); } else if (pump) { clearInterval(pump); pump = 0; if (!asleep()) { const k = S.mute ? .1 : .5; for (const s of scenes) { fade(s, k); setTimeout(over, k * 6000, s); } scenes = []; nap(); } }
   }
-  const over = s => { s.outs.forEach(g => g.disconnect()); s.score.stop?.(); };
-  const run = () => { const n = ctx.currentTime; step = heat(q()); const s = scenes.at(-1), f = kept.get(mood); if (s && !s.end && !s.file && f?.bufs && f.o === TRACKS[mood]) { if (!s.ran) over(scenes.pop()); scene(); } scenes = scenes.filter(s => { if (s.end && n > s.end + 3) { over(s); return false; } if ((!s.end || n < s.end) && n + .2 > s.from) { s.ran = true; s.score.run(Math.max(s.from, n) + .05, n + 1.6); } return true; }); };
-  const fade = (s, k) => { const n = ctx.currentTime; for (const {gain:g} of s.outs) { if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(n); else g.cancelScheduledValues(n); g.setTargetAtTime(0, n, k); } };
-  /* the files of a mood: null without a track, else {bufs: decoded, gone: they cannot be had, wait}. Only here something is loaded, and only the last two moods are kept: decoded music is large */
-  const HERE = (document.currentScript?.src || location.href).replace(/\/\w\w\/learn\//, "/learn/"), kept = new Map(); // the German pages use the same files
-  function files(m) {
-    const o = TRACKS[m]; if (!o) return null; let k = kept.get(m); if (k && k.o === o) { kept.delete(m); kept.set(m, k); return k; } k = {o, bufs:null, gone:false}; kept.set(m, k); for (const x of [...kept.keys()].slice(0, -2)) kept.delete(x);
-    k.wait = Promise.all(o.files.map(async f => { const u = new URL(f, new URL("music/", HERE)); if (u.protocol === "file:") throw 0; /* a browser does not read a file for a page that is one */ const a = await fetch(u); if (!a.ok) throw 0; return ctx.decodeAudioData(await a.arrayBuffer()); }))
-      .then(l => { const len = 60 / o.bpm * (o.beats || 4) * o.bars + (o.start || 0); if (l.some(b => b.duration < len - .02)) throw 0; k.bufs = l; }).catch(() => { k.gone = true; }); return k;
+  const over = s => { s.out.disconnect(); s.score.stop(); };
+  function run() {
+    const n = ctx.currentTime, r = q(), s = scenes.at(-1); step = heat(r); if (trial && s?.score.at && n > s.score.at + trial.s) { trial = null; return level(); }
+    scenes = scenes.filter(s => { if (s.end && n > s.end + 3) { over(s); return false; } const k = trial ? pin ?? 2 : step; if (!s.end && r?.lead && !trial && s.score.at === null) s.score.load(k); /* it starts when the countdown is over */ else if ((!s.end || n < s.end) && n + .2 > s.from) s.score.run(Math.max(s.from, n) + .05, n + 1.6, s.end ? undefined : k); return true; });
   }
-  function scene() { // the mood of now comes in, the one before goes out
-    const n = ctx.currentTime, more = scenes.length > 0; for (const s of scenes) if (!s.end) { s.end = n + 2; fade(s, .45); } // two tunes at once do not fit: the new one starts when the old one is nearly gone
-    const [dry, wet] = [tune.dry, tune.wet].map(to => { const g = ctx.createGain(); g.gain.value = 1; g.connect(to); return g; }), b = {c:ctx, dry, wet}, f = files(mood), s = {outs:[dry, wet], end:0, from:more ? n + 1.3 : n, file:!!f?.bufs}; scenes.push(s);
-    s.score = s.file ? record(b, TRACKS[mood], f.bufs) : score(b, mood); if (s.file || !f || f.gone) return;
-    s.from = Math.max(s.from, n + 1.5); f.wait.then(() => { if (pump) run(); }); // not decoded yet: it has a moment, then the other music starts, and the track takes over from it, see run()
+  const fade = (s, k) => { const n = ctx.currentTime, g = s.out.gain; if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(n); else g.cancelScheduledValues(n); g.setTargetAtTime(0, n, k); };
+  /* only here something is loaded: one file, when it is needed. Only the piece that plays is kept, a minute of music takes 21 MB once it is decoded. A file that cannot be had is silence */
+  const HERE = (document.currentScript?.src || location.href).replace(/\/\w\w\/learn\//, "/learn/"); let kept = {name:"", l:[]}; // the German pages use the same files
+  function load(o, i) {
+    const k = {buf:null, gone:false}; (async () => { const u = new URL(o.files[i], new URL("music/", HERE)); if (u.protocol === "file:") throw 0; /* a browser does not read a file for a page that is one */ const a = await fetch(u); if (!a.ok) throw 0; const b = await ctx.decodeAudioData(await a.arrayBuffer()); if (b.duration < 240 / o.bpm * o.bars + o.start) throw 0; return b; })().then(b => { k.buf = b; if (pump) run(); }, () => { k.gone = true; }); return k;
   }
+  function scene() { // the music of now comes in, the one before goes out
+    const n = ctx.currentTime, more = scenes.length > 0, name = track(), o = TRACKS[name], out = ctx.createGain(); for (const s of scenes) if (!s.end) { s.end = n + 2; fade(s, .45); } // two pieces at once do not fit: the new one starts when the old one is nearly gone
+    if (kept.name !== name) kept = {name, l:[]}; const {l} = kept; l.forEach((k, i) => { if (k.gone) delete l[i]; }); /* another try */ out.connect(back); scenes.push({name, out, end:0, from:more ? n + 1.3 : n, score:record({c:ctx, dry:out}, o, i => (l[i] ||= load(o, i)).buf, i => l.forEach((k, j) => { if (j !== i) delete l[j]; }))});
+  }
+  function listen(name, s = 9) { trial = Object.hasOwn(TRACKS, name) && name !== S[mood] ? {name, s} : null; wake(); if (ctx) level(); } // what plays anyway needs no trial
   const LOUDER = {count:1, go:.8, combo:.8, perfect:2.2, milestone:2, end:1.2, won:3, lost:2, match:1, rival:1.4}; // the music steps back for them, for so many seconds
   function stepBack(s, wait = 0) { if (!pump) return; const n = ctx.currentTime + wait, g = back.gain; if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(n); else g.cancelScheduledValues(n); g.setTargetAtTime(.35, n, .06); g.setTargetAtTime(1, n + s, .5); }
   function play(name, o = {}) {
@@ -207,34 +141,39 @@ window.Sound = (() => {
     document.dispatchEvent(new CustomEvent("sound", {detail:{name, heard, ...o}}));
   }
   const rest = () => { if (asleep() || !pump) ctx?.suspend().catch(() => {}); }, nap = (ms = 2e4) => { clearTimeout(off); off = setTimeout(rest, ms); }; // nothing to hear for a while: the machine stops. The next click starts it again before its sound comes
-  function setMood(m) { if (!MOODS.includes(m) || m === mood) return; mood = m; document.dispatchEvent(new CustomEvent("mood", {detail:m})); if (pump && playing()) scene(); else level(); }
+  function setMood(m) { if (m === mood || m && !Object.hasOwn(CHOICE, m)) return; mood = m; trial = null; document.dispatchEvent(new CustomEvent("mood", {detail:m})); level(); }
   document.addEventListener("visibilitychange", () => { clearTimeout(off); if (!ctx) return; level(); if (asleep()) nap(300); else wake(); });
   for (const k of ["pointerdown", "pointerup", "click", "keydown"]) addEventListener(k, () => { if (!ctx || ctx.state !== "running") wake(); }, {capture:true, passive:true});
 
   /* ================ the options: in the quiz options, in the profile, and at the small speaker in the corner of the map ================ */
   const icon = no => `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z" fill="currentColor"/>${no ? '<path d="M12.800 7.800l4.400 4.400M17.200 7.800l-4.400 4.400"/>' : '<path d="M12.300 7.500a3.600 3.600 0 0 1 0 5M14.600 5.200a6.800 6.800 0 0 1 0 9.600"/>'}</svg>`;
-  const html = () => `<div class="snd${S.mute ? " off" : ""}" role="group" aria-label="Sound"><label class="ck"><input type="checkbox" data-snd="on"${S.on ? " checked" : ""}> Sounds</label><input type="range" min="5" max="100" step="5" data-snd="fx" value="${S.fx}" aria-label="Volume of the sounds"><span class="ck">Music</span><input type="range" min="5" max="100" step="5" data-snd="music" value="${S.music}" aria-label="Volume of the music"><label class="ck wide"><input type="checkbox" data-snd="tune"${S.tune ? " checked" : ""} aria-label="Music in quizzes and duels"> In quizzes and duels</label><label class="ck wide"><input type="checkbox" data-snd="calm"${S.calm ? " checked" : ""} aria-label="Music while learning and looking around"> While learning and looking around</label><button type="button" class="mute" data-snd="mute" aria-pressed="${S.mute}" aria-label="Mute" title="Mute (M)">${icon(S.mute)}</button></div>`;
+  const WHERE = [["quiz", "Quiz"], ["rush", "Time rush"], ["duel", "Duel"], ["learn", "Lessons"], ["explore", "Looking around"]], pick = ([m, t]) => `<span class="ck">${t}</span><select data-snd="${m}" aria-label="Music: ${t}">${[["", "Off"], ...CHOICE[m].map(k => [k, TRACKS[k].name])].map(([k, n]) => `<option value="${k}"${S[m] === k ? " selected" : ""}>${n}</option>`).join("")}</select>`;
+  const html = () => `<div class="snd${S.mute ? " off" : ""}" role="group" aria-label="Sound"><label class="ck"><input type="checkbox" data-snd="on"${S.on ? " checked" : ""}> Sounds</label><input type="range" min="5" max="100" step="5" data-snd="fx" value="${S.fx}" aria-label="Volume of the sounds"><span class="ck">Music</span><input type="range" min="5" max="100" step="5" data-snd="music" value="${S.music}" aria-label="Volume of the music">${WHERE.map(pick).join("")}<button type="button" class="mute" data-snd="mute" aria-pressed="${quiet()}" aria-label="Mute" title="Mute (M)">${icon(quiet())}</button></div>`;
   function paint() {
-    for (const e of document.querySelectorAll("[data-snd]")) { const k = e.dataset.snd; if (k === "mute") { const no = quiet(); if (e.dataset.no !== String(no)) { e.dataset.no = no; e.innerHTML = icon(no); } e.setAttribute("aria-pressed", no); } else if (e.type === "checkbox") e.checked = S[k]; else if (+e.value !== S[k]) e.value = S[k]; }
+    for (const e of document.querySelectorAll("[data-snd]")) { const k = e.dataset.snd; if (k === "mute") { const no = quiet(); if (e.dataset.no !== String(no)) { e.dataset.no = no; e.innerHTML = icon(no); } e.setAttribute("aria-pressed", no); } else if (e.type === "checkbox") e.checked = S[k]; else if (e.value !== String(S[k])) e.value = S[k]; }
     for (const e of document.querySelectorAll(".snd")) e.classList.toggle("off", S.mute);
   }
   function set(o) { S = {...S, ...o}; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} paint(); if (quiet()) level(); else wake(); }
-  function mute(v = !quiet()) { set(v ? {mute:true} : {mute:false, ...(S.on || S.tune || S.calm ? {} : {on:true})}); if (!v) play("ready"); }
+  function mute(v = !quiet()) { set(v ? {mute:true} : {mute:false, ...(S.on || Object.keys(CHOICE).some(m => S[m]) ? {} : {on:true})}); if (!v) play("ready"); }
   addEventListener("storage", e => { if (e.key === KEY) { S = read(); paint(); level(); } }); // changed in another tab
   /* caught before anybody else: the profile takes every change for a new picture, and the arrow keys answer some quizzes */
   const own = e => e.target.closest?.("[data-snd]");
-  addEventListener("input", e => { const i = own(e), k = i?.dataset.snd; if (!i) return; e.stopPropagation(); if (i.type === "range") set({[k]:+i.value, ...(k === "fx" ? {on:true} : S.tune || S.calm ? {} : {tune:true}), mute:false}); }, true);
-  addEventListener("change", e => { const i = own(e), k = i?.dataset.snd; if (!i) return; e.stopPropagation(); if (i.type === "checkbox") set({[k]:i.checked, ...(i.checked ? {mute:false} : {})}); if (k === "fx" || k === "on" && i.checked) play("right"); }, true);
+  addEventListener("input", e => { const i = own(e), k = i?.dataset.snd; if (!i) return; e.stopPropagation(); if (i.type === "range") set({[k]:+i.value, ...(k === "fx" ? {on:true} : {}), mute:false}); }, true);
+  addEventListener("change", e => { const i = own(e), k = i?.dataset.snd; if (!i) return; e.stopPropagation(); if (i.type === "checkbox") set({[k]:i.checked, ...(i.checked ? {mute:false} : {})}); if (k === "fx" || k === "on" && i.checked) play("right");
+    if (k in CHOICE) { set({[k]:i.value, ...(i.value ? {mute:false} : {})}); listen(i.value); } if (k === "music" && !playing()) listen(Object.keys(CHOICE).map(m => S[m]).find(Boolean)); }, true); // a short listen
   document.addEventListener("click", e => { const b = own(e); if (b?.dataset.snd === "mute" && !b.closest("#snd>button")) mute(); });
   addEventListener("keydown", e => {
-    if (own(e)?.type === "range" && /^(Arrow|Page|Home|End)/.test(e.key)) return e.stopPropagation();
+    if (own(e)?.type === "range" && /^(Arrow|Page|Home|End)/.test(e.key) || own(e)?.matches("select") && e.key !== "Escape") return e.stopPropagation();
     if (e.key.toLowerCase() !== "m" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("select,textarea,[contenteditable],input:not([type=checkbox],[type=radio],[type=range])")) return; mute();
   }, true);
-  function corner() { // beside the version icon. The mouse: pointing at it shows the options, a click mutes. A finger: a tap shows the options
+  let place = () => {}; const busy = () => document.body.matches(".quiz,.teach,.watching");
+  function corner() { // beside the version icon, in a lesson at the bottom of its window. The mouse: pointing at it shows the options, a click mutes. A finger: a tap shows the options, during a quiz, a lesson and a duel it mutes, and holding it shows them
     const at = document.querySelector("#stage") || document.body, box = document.createElement("div"); box.id = "snd"; if (at === document.body) box.className = "left"; box.innerHTML = `<button type="button" data-snd="mute" aria-label="Mute" aria-keyshortcuts="M">${icon(quiet())}</button><div class="sndcard" hidden>${html()}</div>`;
-    const [b, card] = box.children; let wait = 0, by = "", keyed = false; const open = v => { clearTimeout(wait); card.hidden = !v; if (!v) keyed = false; }, soon = (v, ms) => { clearTimeout(wait); wait = setTimeout(open, ms, v); }; const ver = document.querySelector("#ver"); ver ? ver.before(box) : at.append(box);
-    box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") soon(true, 120); }); box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !keyed) soon(false, 260); }); b.addEventListener("pointerdown", e => { by = e.pointerType; });
-    b.onclick = e => { if (by === "touch" && e.detail) open(card.hidden); else mute(); by = ""; }; b.addEventListener("focus", () => { if (b.matches(":focus-visible")) { keyed = true; open(true); } }); box.addEventListener("focusout", e => { if (!box.contains(e.relatedTarget) && !box.matches(":hover")) open(false); });
+    const [b, card] = box.children; let wait = 0, by = "", keyed = false, held = 0; const open = v => { clearTimeout(wait); card.style.translate = ""; card.hidden = !v; if (!v) { keyed = false; return; } const r = card.getBoundingClientRect(); card.style.translate = Math.max(0, 8 - r.left) + Math.min(0, document.documentElement.clientWidth - 8 - r.right) + "px"; /* never past the edge */ }, soon = (v, ms) => { clearTimeout(wait); wait = setTimeout(open, ms, v); }, ver = document.querySelector("#ver"), chooses = () => card.contains(document.activeElement) && document.activeElement.matches("select"); // its list lies outside of the card
+    place = () => { const l = document.body.classList.contains("teach") && document.querySelector("#teach:not([hidden]) .tfoot #tb"), to = l ? l.parentNode : at; if (box.parentNode === to) return; card.hidden = true; l ? l.after(box) : ver ? ver.before(box) : at.append(box); }; place();
+    box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") soon(true, 120); }); box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !keyed && !chooses()) soon(false, 260); });
+    b.addEventListener("pointerdown", e => { by = e.pointerType; clearTimeout(held); held = by === "touch" ? setTimeout(() => { held = -1; open(true); }, 450) : 0; }); for (const k of ["pointerup", "pointercancel"]) b.addEventListener(k, () => { if (held > 0) clearTimeout(held); }); b.addEventListener("contextmenu", e => { if (by === "touch") e.preventDefault(); });
+    b.onclick = e => { if (held === -1) held = 0; else if (by === "touch" && e.detail && !busy()) open(card.hidden); else mute(); by = ""; }; b.addEventListener("focus", () => { if (b.matches(":focus-visible")) { keyed = true; open(true); } }); box.addEventListener("focusout", e => { if (!box.contains(e.relatedTarget) && !box.matches(":hover")) open(false); });
     addEventListener("pointerdown", e => { if (!card.hidden && !box.contains(e.target)) open(false); }, true); box.addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) { e.stopPropagation(); b.focus(); open(false); } }); paint();
   }
 
@@ -247,7 +186,7 @@ window.Sound = (() => {
     const left = r.rush >= 8 && r.at0 && !r.lead && !r.reveal ? r.rush - (now - r.at0) / 1000 : 1e3; return Math.max(0, Math.min(3, Math.floor(4 * Math.max(r.solved.size / n, theirs, time)) + (left < Math.max(4, r.rush * .4) ? 1 : 0)));
   }
   let done = null; const bell = r => { const v = r?.rival; if (v?.live && !v.team && v.ms && !r.over && done !== v) { done = v; play("rival"); } };
-  const auto = () => { const r = q(), c = document.body.classList; step = heat(r); bell(r); setMood(c.contains("watching") ? "duel" : r && !r.over ? r.rival ? "duel" : r.rush ? "rush" : "quiz" : c.contains("teach") ? "learn" : $("#hud:not([hidden]) .rsum") ? "result" : "explore"); };
+  const auto = () => { const r = q(), c = document.body.classList; step = heat(r); bell(r); setMood(c.contains("watching") ? "duel" : r && !r.over ? r.rival ? "duel" : r.rush ? "rush" : "quiz" : c.contains("teach") ? "learn" : !window.begin || $("#hud:not([hidden]) .rsum") || $("#duel") ? "" : "explore"); place(); }; // no music on the start page, at a result and in the lobby
   const right = n => play(n === 3 || n === 5 || n >= 10 && n % 10 === 0 ? "combo" : "right", {n});
   const verdict = () => { const v = $("#hud .versus"); return !v || v.querySelector("[data-w=go]") || v.parentNode.querySelector("[data-w=go]") ? "" : v.classList.contains("win") ? "won" : v.classList.contains("loss") ? "lost" : "end"; }; // of a duel. "": none, or the other one still plays
   const extra = at => { if ($(".mark-new")) play("milestone", {in:at}); else if ($("#hud .gain,#lend .gain")) play("points", {in:at}); };
@@ -276,16 +215,15 @@ window.Sound = (() => {
   function watch() {
     const kids = {childList:true, subtree:true}, flew = l => { if (l.some(m => [...m.addedNodes].some(e => e.className === "emofly"))) play("emote"); }, duel = new MutationObserver(l => { flew(l); later(); }), hud = $("#hud"), teach = $("#teach"); let slide = null, no = null;
     if (hud) new MutationObserver(auto).observe(hud, {...kids, attributes:true, attributeFilter:["hidden"]});
-    new MutationObserver(l => { flew(l); for (const m of l) for (const e of m.addedNodes) if (e.id === "duel" || e.id === "dpill") { duel.observe(e, {...kids, attributes:true, attributeFilter:["class"]}); later(); } }).observe(document.body, {childList:true});
+    new MutationObserver(l => { flew(l); auto(); for (const m of l) for (const e of m.addedNodes) if (e.id === "duel" || e.id === "dpill") { duel.observe(e, {...kids, attributes:true, attributeFilter:["class"]}); later(); } }).observe(document.body, {childList:true});
     new MutationObserver(auto).observe(document.body, {attributes:true, attributeFilter:["class"]});
-    if (teach) new MutationObserver(() => { const s = teach.querySelector("#tt"), n = teach.querySelector(".tmsg .no"); if (n && n !== no) play("wrong"); no = n; if (s && s !== slide && !test() && !$("#lend")) play("page"); if (s) slide = s; }).observe(teach, kids);
+    if (teach) new MutationObserver(() => { place(); const s = teach.querySelector("#tt"), n = teach.querySelector(".tmsg .no"); if (n && n !== no) play("wrong"); no = n; if (s && s !== slide && !test() && !$("#lend")) play("page"); if (s) slide = s; }).observe(teach, kids);
   }
   function start() { $("#qopts")?.insertAdjacentHTML("beforeend", html()); rounds(); watch(); paint(); auto(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   const loaded = () => setTimeout(corner); if (document.readyState === "complete") loaded(); else addEventListener("load", loaded); // after the version icon
 
-  return {play, mood:setMood, mute, set, html, names:Object.keys(FX), moods:MOODS, tracks:TRACKS, climbs:m => TRACKS[m] ? !!TRACKS[m].how : !!TUNES[m]?.steps, step(n) { pin = n; step = n ?? 0; }, get now() { return {...S, mood, step, file:!!scenes.at(-1)?.file, quiet:quiet(), state:ctx?.state || "none", music:!!pump, scenes:scenes.length, volume:S.music}; },
-    /* for the tests: writes a sound or some seconds of a mood into another context, without playing it. o: {volume, s: seconds, step}. Or a track: {bufs: decoded files, track: its line of TRACKS, steps:[[second, step], ...]} */
-    draw(c, what, o = {}) { const g = c.createGain(); g.gain.value = what in FX ? 1.5 * loud(o.volume ?? S.fx) : loud(o.volume ?? S.music); g.connect(c.destination); const b = desk(c, g); if (what in FX) FX[what](b, .02, o); else if (o.bufs) { const m = record(b, o.track || TRACKS[what], o.bufs), go = t => m.run(t, t + 1.6, (o.steps || [[0, 0]]).findLast(x => x[0] <= t)[1]); go(0); for (let t = .4; t < o.s; t += .4) c.suspend(t).then(() => { go(c.currentTime); c.resume(); }); }
-      else score(b, what, o.step).run(0, o.s || 30); }};
+  return {play, mood:setMood, listen, mute, set, html, names:Object.keys(FX), choice:CHOICE, first:FIRST, tracks:TRACKS, step(n) { pin = n; step = n ?? 0; if (pump) run(); }, get now() { const s = scenes.at(-1), on = !!s && !s.end && s.score.i >= 0; return {...S, volume:S.music, mood, step, quiet:quiet(), state:ctx?.state || "none", music:!!pump && on, piece:pump ? s?.name || "" : "", version:on ? s.score.i + 1 : 0, trial:!!trial, scenes:scenes.length, kept:kept.l.filter(k => k?.buf).length}; },
+    /* for the tests: writes a sound or some seconds of a piece into another context, without playing it. o: {volume}. A piece: {bufs: its decoded files, s: seconds, steps:[[second, step], ...], track: another line than the one of TRACKS} */
+    draw(c, what, o = {}) { const g = c.createGain(), T = o.track || TRACKS[what]; g.gain.value = T ? loud(o.volume ?? S.music) : 1.5 * loud(o.volume ?? S.fx); g.connect(c.destination); if (!T) return FX[what](desk(c, g), .02, o); const m = record({c, dry:g}, T, i => o.bufs[i]), go = t => m.run(t, t + 1.6, (o.steps || [[0, 0]]).findLast(x => x[0] <= t)[1]); go(0); for (let t = .4; t < o.s; t += .4) c.suspend(t).then(() => { go(c.currentTime); c.resume(); }); }};
 })();

@@ -1,6 +1,6 @@
 # Sound: how the maps should sound
 
-The example is GeoGuessr: its style, never its audio. No file, sample or melody of the game may be copied, traced or rebuilt here, this repository is public. What plays is made in `learn/sound.js`, or a file from its table `TRACKS`. Listen: `tools/sounds.html`.
+The example is GeoGuessr: its style, never its audio. No file, sample or melody of the game may be copied, traced or rebuilt here, this repository is public. The sounds are made in `learn/sound.js`, the music is free music from its table `TRACKS`. Listen: `tools/sounds.html`.
 
 Research of December 2026. **Read** = a public source says so, in our words. **Measured** = a number from a public listing. **Unknown** = not found, so the rule is our own choice.
 No audio of the game was heard or analyzed: the game's site, its changelog and the video servers could not be reached. So loudness, key, tempo, brightness and attack times are all unknown.
@@ -23,54 +23,61 @@ No audio of the game was heard or analyzed: the game's site, its changelog and t
 
 ## Rules
 
-1. **A tune, not a carpet.** Each mood is a fixed loop of 8 bars, 15 to 30 s, with one short idea that comes back. No notes by chance, no chord that only stands there.
-2. **Layers.** Every time round, other instruments play. A pass with very little belongs to it: the ear needs rest.
-3. **Calm alone:** electric piano, soft plucks, small wooden clicks, a little wobble as from an old tape. No drum in lessons.
-4. **Duel and time rush climb in 4 steps** with the progress of the round, always at the start of a bar. More instruments, not more volume.
-5. **Every note ends.** Long tones swell and go. Nothing harsh: little above 5 kHz, no bare saw or square wave.
-6. **Effects win.** At the volumes of the start music is about 10 dB below the sound of a right answer. It steps back for the countdown and for the end of a round.
-7. **One key.** C major and A minor, as the effects, so that no effect sounds wrong over the music.
-8. **Effects are short and rounded.** The last seconds build up, the end of a duel may ring longer than an answer.
-9. **Our own choice:** all music is off at first, effects are on. A quiz can be open beside the game, which has its own sound.
+1. **Music only where something is played or learned:** quiz, time rush, duel, lesson. Silent on the start page, in the profile, in the lobby and at the result, so that the sound of the result stands alone. Looking around on a map can have music, but only if somebody chooses it.
+2. **Quiz, time rush and duel climb** with the round, always at the start of a bar: another version of the same piece, fuller, only a little louder (1 to 3 dB).
+3. **Lessons are calm:** one piece that does not climb.
+4. **Loops of whole bars**, without a seam, 14 to 60 s.
+5. **Effects win.** At the volumes of the start (sounds 60, music 35) music is 8 to 9 dB below the sound of a right answer. It steps back by another 8 to 9 dB for the countdown and for the end of a round.
+6. **One loudness for all pieces.** `volume` in the table evens them out. The relation between the versions of one piece stays as it is in the files.
+7. **Effects fit each other:** C major without half steps, short and rounded, little above 5 kHz. The last seconds build up, the end of a duel may ring longer than an answer.
+8. **Music is on from the first visit**, at a moderate volume, and starts with the first click. So mute has to be one click or tap away, always: the speaker on the map, in a lesson between Back and Next, key M. Whoever has turned it off never hears it again by itself.
 
 ## What the owner decided (December 2026)
 
-- Generated music is not enough. Quizzes and duels get intense, motivating music that becomes more drastic with time, lessons something relaxed that helps to focus. Both as recorded tracks under a free license.
-- Until then: a map, a quiz, a duel and the result play `WALKS` (the first music), a lesson and time rush play `TUNES`. The rules above are for what is written here.
-- Music in quizzes and duels, and music while learning and looking around, are two switches. Both are off at first. The result belongs to the second one.
+- Six pieces by Abstraction, "Music Loop Bundle", CC0. The generated music is gone, if a file cannot be loaded it is silent.
+
+| Situation | At first | Can be |
+| --- | --- | --- |
+| Time rush | Never Miss | Never Miss, Pulse, Cloak of Darkness, Off |
+| Quiz | Pulse | the same |
+| Duel | Cloak of Darkness | the same |
+| Lessons | Lost in Space | Lost in Space, Off |
+| Looking around | Off | Layers, Drift, Off |
+
 - The bell in `won`, the ticks from 5 seconds on and `rival` stay.
 
-## Recorded tracks
+## The music
 
-**Where:** files in `learn/music/`, one line for each mood in `TRACKS` in `learn/sound.js`. The fields are explained there. The credits are in the same line, other pages read them as `Sound.tracks`.
+**Where:** files in `learn/music/`, one line for each piece in `TRACKS` in `learn/sound.js`, what can be chosen for which situation in `CHOICE`, the first choice in `FIRST`. The credits are in the same line (other pages read them as `Sound.tracks`) and in `learn/music/CREDITS.txt`.
 
-**How it plays:** all files of a track start on the same sample. The step (0 to 3) follows the furthest of three things: what I have solved, what the other one has done, the time. It changes at the start of a bar and takes one bar. With 2 or 3 files the steps are shared out. Effects push the music back by 8 to 9 dB.
+**How it plays:** one file at a time. The step (0 to 3) follows the furthest of three things: what I have solved, what the other one has done, the time. With 3 files the steps are shared out. The next version comes in at the start of a bar, in step with the one before, and takes one bar. Pieces with `turns` do not climb: after so many times round the next version comes, there and back (Layers after 2 minutes, Drift after 1:40).
 
-**What a file has to be like**
+**What is loaded:** nothing with the page, nothing while muted or off. The first file when the quiz or lesson starts (0.2 to 0.8 MB), every other one when its step is reached. Only the piece that plays stays in memory, of `turns` only the version that plays: 1 minute takes about 21 MB once decoded. A file that cannot be had is tried again with the next round.
+
+**A new piece**
 
 | | |
 | --- | --- |
-| Format | MP3, 44.1 kHz, stereo, 128 kbit/s: plays in every browser. Lessons can do with 96 kbit/s |
-| Length | whole bars, 8 or 16 of them, 15 to 40 s. Longer costs memory: 1 minute of one file takes about 21 MB once decoded |
-| Size | about 16 KB per second and file. 30 s are 0.5 MB, a duel with 4 files 2 MB |
+| License | CC0. Name, title, author, license and source go into the line |
+| Format | MP3, 44.1 kHz, stereo, 112 to 128 kbit/s: plays in every browser |
+| Length | whole bars, 15 to 60 s |
 | Tempo | the same from start to end, and known exactly. 0.1 bpm off is 25 ms too much or too little after 30 s at 120 bpm |
-| Versions | 2 to 4 files of the same piece, same tempo, length and start, the quietest first. Best are stems (`"layers"`), then mixes of different strength (`"versions"`). Only one file: `"rise"` opens a filter |
-| Around the loop | half a second of the music before the loop and half a second after it, `start:.5`. Measured in Chrome with MP3, Vorbis, Opus and AAC: no gap and no click. Without it Opus clicks, and other browsers cut the start of an MP3 differently |
-| Loudness | any, but the same relation between the files. `volume` evens it out |
+| Versions | 1 to 4 files of the same piece, same tempo, length and start, the quietest first. For quiz, time rush and duel at least 2 |
+| Around the loop | half a second of the music before the loop and at least 0.1 s after it, `start:.5`. Measured in Chrome with MP3, Vorbis, Opus and AAC: no gap and no click. Without it Opus clicks, and other browsers cut the start of an MP3 differently |
 
 From a loop of exactly 16 s (8 bars at 120 bpm) to such a file. 15.5 is its length minus half a second:
 
 ```bash
-ffmpeg -i loop.wav -filter_complex "[0]asplit=3[a][b][c];[a]atrim=start=15.5,asetpts=N/SR/TB[p];[c]atrim=end=0.5,asetpts=N/SR/TB[q];[p][b][q]concat=n=3:v=0:a=1" -ar 44100 -b:a 128k duel-1.mp3
+ffmpeg -i loop.wav -filter_complex "[0]asplit=3[a][b][c];[a]atrim=start=15.5,asetpts=N/SR/TB[p];[c]atrim=end=0.5,asetpts=N/SR/TB[q];[p][b][q]concat=n=3:v=0:a=1" -ar 44100 -b:a 128k name-1.mp3
 ```
 
-Loudness (`I:` in LUFS, of the fullest step), for `volume`:
+Loudness (`I:` in LUFS, of the loudest version), for `volume`:
 
 ```bash
-ffmpeg -i duel-1.mp3 -af ebur128 -f null -
+ffmpeg -i name-1.mp3 -af ebur128 -f null -
 ```
 
-**When it is not there:** not decoded within 1.5 s, the generated music starts and the track takes over later. A missing or too short file, or a page opened as a local file (browsers load nothing for it): the generated music stays. Nothing is loaded while the switch of that mood is off, and only the last two tracks stay in memory.
+A page opened as a local file has no music: browsers load nothing for it. Listen over a local server or on the published page.
 
 ## Sources
 
