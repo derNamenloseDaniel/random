@@ -16,7 +16,7 @@ window.Live = (() => {
   /* ---- the session is kept in this tab: every page connects again by itself ---- */
   let how = "", parted = false, entered = false, unread = 0, heardLast = "", taking = "", bye = ""; // how: "w" I watch, parted: I watch, but do something else right now, taking: the suggested quiz the host has said yes to
   const room = v => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem("learn.room")); if (v) sessionStorage.setItem("learn.room", JSON.stringify(v)); else sessionStorage.removeItem("learn.room"); } catch {} return null; };
-  const page = () => location.pathname.split("/").pop(), out = () => !!code && !d && !pick && !(how === "w" && !parted) && !busy(), mapOf = p => window.LEARN_CATALOG?.maps.find(m => m.page === p), nameQ = q => { const m = mapOf(q.page); return [m ? HIST.nameOf(m) : q.title, ...(!q.lang || q.lang === document.documentElement.lang ? q.what : [q.n])]; };
+  const page = () => LEARN_PAGE, out = () => !!code && !d && !pick && !(how === "w" && !parted) && !busy(), mapOf = p => window.LEARN_CATALOG?.maps.find(m => m.page === p), nameQ = q => { const m = mapOf(q.page); return [m ? HIST.nameOf(m) : q.title, ...(!q.lang || q.lang === document.documentElement.lang ? q.what : [q.n])]; };
   async function resume() {
     const r = room(); if (!r?.code || entered || /^#duel=/.test(location.hash)) return; const a = await ask("GET", `/d/${r.code}?id=${me()}`); if (entered || code) return; if (!a.quiz) { if (a.error !== "net" && a.error !== "slow") room(null); return; }
     code = r.code; how = r.how === "w" || a.watch ? "w" : ""; parted = how === "w"; connect(); tag();
@@ -29,9 +29,11 @@ window.Live = (() => {
   const doing = p => { if (!p.on) return "Offline"; if (p.ready) return "Bereit"; const [v, g] = p.at || [], m = g && mapOf(g), n = m ? HIST.nameOf(m) : ""; return v === "tab" ? "In einem anderen Tab" : v === "pick" ? "Wählt ein Quiz" : v === "play" ? "Spielt" : v === "over" ? "Sieht das Ergebnis an" : v === "home" ? "Auf der Startseite" : v === "learn" ? `Lernt: ${n}` : v === "quiz" ? `Spielt: ${n}` : v === "map" ? `Schaut an: ${n}` : "Nicht bereit"; };
 
   /* ---- the way back: a button at the edge of every page while the lobby is put aside ---- */
+  const edge = () => { const s = $e("#stage"), b = $e("#dpill"); if (b) b.style.setProperty("--edge", (s && innerWidth > 820 ? Math.max(0, Math.round(document.documentElement.clientWidth - s.getBoundingClientRect().right)) : 0) + "px"); }; // on the map beside the side panel: the chat is in there
+  addEventListener("load", () => { const s = $e("#stage"); if (s) new ResizeObserver(edge).observe(s); });
   function tag() {
     let b = $e("#dpill"); const on = out() && !(rival && !rival.ms && !rival.gone && !rival.left) || !!bye; if (!on) { b?.remove(); return; }
-    if (!b) { b = document.createElement("div"); b.id = "dpill"; b.innerHTML = `<button type="button" class="dback" title="Zurück zur Lobby">${Duel.SWORDS}<span><b></b><small></small></span><i hidden></i></button><button type="button" class="dend" aria-label="Lobby verlassen" title="Lobby verlassen">×</button>`; document.body.append(b); b.firstChild.onclick = back; b.lastChild.onclick = () => bye ? (bye = "", tag()) : quitting(); }
+    if (!b) { b = document.createElement("div"); b.id = "dpill"; b.innerHTML = `<button type="button" class="dback" title="Zurück zur Lobby">${Duel.SWORDS}<span><b></b><small></small></span><i hidden></i></button><button type="button" class="dend" aria-label="Lobby verlassen" title="Lobby verlassen">×</button>`; document.body.append(b); edge(); b.firstChild.onclick = back; b.lastChild.onclick = () => bye ? (bye = "", tag()) : quitting(); }
     const {me:i, you} = st || {}, o = st?.quiz, k = kit(), tip = i?.host && you?.tip, knocks = i?.host && st.wait?.length, call = !!tip || !!knocks || !!you?.ready, s = b.querySelector("small"), n = b.querySelector("i");
     b.querySelector("b").textContent = bye ? "Live-Duell" : "Zurück zur Lobby"; const t = bye || (!st || st.lost ? "Verbinde neu …" : knocks ? "Jemand möchte mitmachen" : tip ? `${you.name || "Dein Gegner"} schlägt vor: ${nameQ(tip)[0]}` : unread && heardLast ? heardLast : i?.tip ? `Vorgeschlagen: ${nameQ(i.tip)[0]}` : how === "w" ? (st.who || []).map(p => p.name).join(" – ") : you ? `${you.name || "Dein Gegner"}: ${doing(you)}` : "Warte auf den zweiten Spieler"); if (s.textContent !== t) s.textContent = t;
     n.hidden = !unread; n.textContent = Math.min(unread, 99); b.classList.toggle("call", call && !bye);
@@ -41,7 +43,7 @@ window.Live = (() => {
   const farewell = t => { if (out()) { drop(); bye = t; tag(); setTimeout(() => { if (bye === t) { bye = ""; tag(); } }, 9000); } else fail(t); };
 
   /* ---- the connection. It comes back by itself, the store tells everything once more ---- */
-  const dress = () => { const k = Cosmetics.mine(); send({t:"look", ...(k ? {k:{p:Sync.load("learn.avatar", "none"), ...k}} : {})}); }; // what the others see of me: only what I have chosen in the collection, and the picture with it. An older store does not know this and ignores it
+  const dress = () => { const k = Cosmetics.mine(), u = Cosmetics.gift("title:" + k?.t)?.honor ? Sync.load("learn.user", null) : null; send({t:"look", ...(u ? {u:[u[0], u[1]]} : {}), ...(k ? {k:{p:Sync.load("learn.avatar", "none"), ...k}} : {})}); }; // what the others see of me: only what I have chosen in the collection, and the picture with it. An older store does not know this and ignores it
   const send = o => { if (ws?.readyState === 1) ws.send(JSON.stringify(o)); };
   function connect() {
     clearTimeout(again); clearInterval(beat); Cosmetics.pictures(); const s = ws = new WebSocket(`${API.replace(/^http/, "ws")}/d/${code}/ws?id=${me()}&name=${encodeURIComponent(name())}${how === "w" ? "&watch=1" : ""}${User.id() ? "&u=" + User.id() : ""}`); let heard = Date.now();
@@ -71,7 +73,7 @@ window.Live = (() => {
     const q = quizOf(); if (!st.me.host) { send({t:"tip", q:{...q, lang:document.documentElement.lang}}); st.me.tip = q; return tag(); } if (st.phase === "play") { heardLast = `${st.you?.name || "Dein Gegner"} spielt noch.`; unread ||= 1; return tag(); }
     send({t:"pick", q, done:true}); st = {...st, quiz:q, phase:"lobby"}; joined = linkOf(q); rival = null; lobby();
   }
-  const maps = () => { const page = location.pathname.split("/").pop(), {maps, categories} = window.LEARN_CATALOG, by = {}; for (const m of maps) if (/^learnable-/.test(m.page)) (by[categories.find(c => c.id === m.cat)?.title || m.topic] ||= []).push(m); return `<label class="lmap"><span>Karte</span><select name="lmap">${Object.entries(by).map(([t, ms]) => `<optgroup label="${esc(t)}">${ms.map(m => `<option value="${m.page}"${m.page === page ? " selected" : ""}>${esc(HIST.nameOf(m))}</option>`).join("")}</optgroup>`).join("")}</select></label>`; };
+  const maps = () => { const page = LEARN_PAGE, {maps, categories} = window.LEARN_CATALOG, by = {}; for (const m of maps) if (/^learnable-/.test(m.page)) (by[categories.find(c => c.id === m.cat)?.title || m.topic] ||= []).push(m); return `<label class="lmap"><span>Karte</span><select name="lmap">${Object.entries(by).map(([t, ms]) => `<optgroup label="${esc(t)}">${ms.map(m => `<option value="${m.page}"${m.page === page ? " selected" : ""}>${esc(HIST.nameOf(m))}</option>`).join("")}</optgroup>`).join("")}</select></label>`; };
 
   /* ---- what the store says ---- */
   function news(m) {

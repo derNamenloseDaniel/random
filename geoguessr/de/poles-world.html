@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-poles-world.html" data-view="easy"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Strommasten: leicht</title>
+<meta name="description" content="Streifen, große Löcher, ein kleines blaues Schild: 14 Strommasten, die das Land schnell verraten.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Strommasten: leicht">
+<meta property="og:description" content="Streifen, große Löcher, ein kleines blaues Schild: 14 Strommasten, die das Land schnell verraten.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/poles-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/poles-world-easy.jpg?v=322382cf">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Strommasten: leicht, 14 Masten">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../poles-world.html">
+<script src="../learn/lang.js?v=4"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=934442"></script><script src="learn/sound.js?v=1b063f"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=13"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=9"><link rel="stylesheet" href="../learn/teach.css?v=13"><link rel="stylesheet" href="../learn/look.css?v=5">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=2">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/world-poles.js?v=1"></script><script src="learn/names/world-poles.js?v=0b9eee"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    easy:{title:"Strommasten: leicht", text:"Streifen, große Löcher, ein kleines blaues Schild: {n} Strommasten, die das Land schnell verraten."},
+    middle:{title:"Strommasten: mittel", text:"Leitern, Rillen, Aufkleber: {n} Strommasten, die ihr Land auf den zweiten Blick zeigen."},
+    hard:{title:"Strommasten: schwer", text:"Ein schlichter Mast? Schau an die Spitze. {n} Masten, die du an Isolatoren und Details unterscheidest."}
+  },
+  key:"world-poles", id:"wpoles", country:"Welt", placeholder:"z. B. Rumänien oder Löcher", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"easy", label:"Leicht", unit:["Mast", "Masten"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Mast", none:"Hier gibt es keinen leichten.",
+    marks:{
+      kr:[[65, 62.5, 20, 26.5, "Unten keine Streifen"], [22, 4.5, 6, 22, "Spitze ganz oben"]],
+      tw:[[65, 58.5, 20, 31, "Streifen bis zum Boden"], [69, 0, 12, 11, "Oft ein kleines blaues Schild"]],
+      jp:[[65, 23.5, 20, 46.5, "Kurze gestreifte Matte"], [65, 65.5, 20, 23.5, "Abstand zum Boden"], [61, 0, 7, 24.5, "Bolzen an der Seite"]],
+      co:[[65, 20, 20, 61, "Gerade Bänder, nicht schräg"]],
+      id:[[67, 31.5, 16, 34, "Rotes und weißes Band"]],
+      pl:[[66, 56, 18, 32, "Unten keine Löcher"], [70.5, 0.5, 9, 59, "Löcher nur weiter oben"]],
+      hu:[[71, 58.5, 8, 30, "Löcher bis zum Boden"], [71, 10.5, 8, 50, "Schmale Löcher"]],
+      ro:[[67, 17, 16, 46, "Breite Löcher"], [62, 64, 26, 24.5, "Löcher bis zum Boden"], [62, 34, 8.5, 15.5, "Oft ein gelber Aufkleber"]],
+      lk:[[68, 17, 14, 68, "Große Löcher, nur unten"], [19.5, 35.5, 11, 64.5, "Weiter oben ohne Löcher"]],
+      tr:[[65.5, 16, 19, 56.5, "Sehr große Löcher im Metall"]],
+      br:[[65.5, 13.5, 19, 75.5, "Drei oder mehr lange Stufen"], [22, 37, 6, 58.5, "Weiter oben kleine Löcher"]],
+      mx:[[63.5, 0, 7.5, 89, "Kante der acht Seiten"], [70, 22, 8, 36.5, "Oft eingedrückte Buchstaben"]],
+      fr:[[69.5, 23.5, 11, 22, "Kleines blaues Schild"]],
+      au:[[64, 0, 6.5, 87.5, "Stahlträger"], [79.5, 0, 6.5, 87.5, "Zweiter Stahlträger"], [70, 0, 10, 87, "Beton dazwischen"]]
+    },
+    groups:{
+      paint:{n:"Bemalt", h:46, s:84, k:"Welche Farben, und reichen sie bis zum Boden?"},
+      holes:{n:"Große Löcher", h:200, s:66, k:"Reichen die Löcher bis zum Boden?"},
+      own:{n:"Eigene Form", h:276, s:46, k:"Einmal gesehen, nie vergessen."},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }, {
+    id:"middle", label:"Mittel", unit:["Mast", "Masten"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Mast", none:"Hier gibt es keinen mittelschweren.",
+    marks:{
+      esfr:[[65.5, 4, 19, 71, "Viele kurze Stufen, keine Löcher"]],
+      pt:[[66, 23, 18, 39, "Sehr hohe Stufe"], [71.5, 35.5, 7, 12.5, "Kleines Loch in jeder Stufe"]],
+      kh:[[64, 54, 22, 34.5, "Unten glatt"], [66, 7.5, 18, 50.5, "Stufen nur weiter oben"]],
+      ec:[[67, 3.5, 16, 83, "Viele kleine Stufen"]],
+      cl:[[65.5, 16, 19, 63.5, "Ein oder zwei lange Stufen"], [22, 23, 6, 29.5, "Winzige Löcher weit oben"]],
+      thla:[[72, 0, 6, 88.5, "Winzige Löcher bis zum Boden"], [22, 21.5, 6, 77.5, "Und bis ganz nach oben"]],
+      be:[[64, 17.5, 22, 9.5, "Dünnes Metallband"], [64, 48, 22, 9.5, "Noch eins"], [72, 28.5, 6, 21, "Winzige Löcher"]],
+      vn:[[57, 0, 36, 89, "Oft zwei Masten"], [60.5, 16, 9, 56.5, "Löcher in der unteren Hälfte"]],
+      czsk:[[54, 0, 42, 89, "Zwei breite runde Masten"], [53.5, 54, 43, 11, "Zusammengebunden"]],
+      nz:[[63.5, 9.5, 23, 28, "Silbernes Band"], [70.5, 33.5, 9, 55, "Lange Rille"]],
+      my:[[68, 18, 14, 36.5, "Schwarzer Aufkleber, weiße Zeichen"]],
+      cr:[[65, 5.5, 20, 40, "Pinke Farbe"], [65, 41, 20, 48.5, "Oder grün, oder beides"]],
+      lb:[[61, 0, 27.5, 89.5, "Knallgelbes Gitter"]],
+      tn:[[64, 0, 22, 88.5, "Dünnes graues Gitter"]],
+      mn:[[76.5, 32.5, 14.5, 56, "Betonblock"], [67, 0, 15.5, 36.5, "Darüber ein Holzmast"]]
+    },
+    groups:{
+      ladder:{n:"Wie eine Leiter", h:24, s:80, k:"Wie hoch ist eine Stufe?"},
+      tiny:{n:"Löcher und Bänder", h:200, s:66, k:"Thailand und Belgien sehen ähnlich aus, nur Belgien hat Bänder."},
+      body:{n:"Der Mast selbst", h:330, s:50, k:"Farbe, Material oder ein Aufkleber reicht."},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }, {
+    id:"hard", label:"Schwer", unit:["Mast", "Masten"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Mast", none:"Hier gibt es keinen schweren.",
+    marks:{
+      uy:[[12.5, 12.5, 25, 25.5, "Drei Spitzen gerade nach oben"], [65.5, 0, 19, 88.5, "Rund und schlicht"]],
+      in:[[12.5, 22.5, 25, 16.5, "Zwei Spitzen am Querbalken"], [21.5, 12.5, 7, 13, "Eine in der Mitte"], [65, 0, 20, 88.5, "Eckiger Beton"]],
+      np:[[12, 30.5, 26, 25, "Dreieck unter dem Querbalken"], [11.5, 12.5, 27, 22.5, "Drei Spitzen"]],
+      al:[[9, 21.5, 32, 32.5, "Dreieck auf der Spitze"]],
+      bg:[[11, 18, 16, 19, "Haken links, nach oben gebogen"], [23.5, 33, 15.5, 18.5, "Haken rechts"], [11, 47.5, 16, 19, "Wieder ein Haken links"]],
+      ar:[[10, 18.5, 16.5, 16.5, "Gerader Arm links"], [23.5, 33, 16.5, 16.5, "Gerader Arm rechts"], [10, 47.5, 16.5, 16.5, "Wieder links"]],
+      it:[[8.5, 15, 33, 23.5, "Isolatoren hängen nach unten"]],
+      pa:[[9, 18.5, 7, 18, "Einer links"], [28, 18.5, 13.5, 18, "Zwei rechts"]],
+      do:[[20.5, 11.5, 22.5, 17.5, "Balken nur auf einer Seite"], [65.5, 36.5, 19, 52.5, "Fuß oft bemalt"]],
+      lv:[[11, 18.5, 16.5, 18.5, "Haken links"], [22.5, 33, 16.5, 18.5, "Haken rechts"], [11, 47.5, 16.5, 18.5, "Wieder ein Haken links"]],
+      north:[[19, 17, 12, 11, "Kleine Metallkappe"]],
+      gbie:[[69, 28, 12, 22.5, "Gelber Aufkleber"], [81, 10.5, 8, 47.5, "Metallstufen"]],
+      de:[[69, 26.5, 12, 14.5, "Kleiner weißer Aufkleber"]],
+      gr:[[29, 35, 13.5, 16, "Lampe mit rundem Schirm"], [17, 22.5, 7, 45.5, "Isolatoren übereinander"]],
+      usca:[[21.5, 10, 7, 15, "Einer ganz oben"], [9, 23, 7, 13, "Einer links"], [33.5, 23, 7.5, 13, "Einer rechts"]],
+      ghke:[[10, 25.5, 30, 6.5, "Querbalken aus Metall"], [10, 16, 30, 10.5, "Drei Isolatoren"]],
+      om:[[9.5, 0, 31, 24, "Metalldreieck ganz oben"]],
+      bo:[[60.5, 0, 27, 89, "Krummer Stamm"]],
+      lt:[[73.5, 0, 26.5, 89, "Schräge Stütze"], [15.5, 12, 19, 22, "Isolatoren auf kurzen Balken"]],
+      uakg:[[65.5, 34.5, 19, 54.5, "Weißer Fuß"]],
+      bt:[[68.5, 36.5, 13, 52.5, "Schwarzer Fuß"]]
+    },
+    groups:{
+      top:{n:"Schau auf die Spitze", h:276, s:46, k:"Wie viele Isolatoren, und wohin zeigen sie?"},
+      wood:{n:"Aus Holz", h:30, s:60, k:"Such nach einer Kappe, einem Aufkleber oder Stufen."},
+      plain:{n:"Schau auf den Fuß", h:170, s:46, k:"Farbe oder eine Stütze."},
+      africa:{n:"Afrika", h:36, s:40}, asia:{n:"Asien", h:4, s:34}, europe:{n:"Europa", h:214, s:36}, northam:{n:"Nordamerika", h:140, s:26}, southam:{n:"Südamerika", h:94, s:28}, oceania:{n:"Ozeanien", h:276, s:28}
+    }
+  }],
+  introTitle:"So nutzt du Masten",
+  intro:`<p>Auf den Bildern ist links die Spitze des Masts und rechts sein Fuß.</p><figure class="photo"><img src="../learn/img/intro-poles-world.webp" width="541" height="400" loading="lazy" alt="Betonmast mit großen Löchern neben einer Dorfstraße" style="width:300px;margin:0 auto"><figcaption>Beton mit <mark>großen Löchern bis zum Boden</mark> <span>Rumänien</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Dio%C8%99od_457168,_Romania_-_panoramio_(164).jpg" target="_blank" rel="noopener">Kulcsár Dávid</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, zugeschnitten</small></figure>
+    <p>Schau zuerst auf das Material: Holz, Beton oder Metall. Such dann am Fuß nach Löchern, Stufen und Farbe.</p>
+    <p>Ist der Fuß schlicht, schau auf die Spitze. Zähl die Isolatoren, die kleinen Glocken, die die Drähte halten.</p>
+    <p>Jedes Land hat mehrere Arten. Ein Mast von hier ist ein starker Hinweis, aber ein anderer Mast schließt das Land nicht aus.</p>`,
+  links:[["https://geomastr.com/utility-poles", "Geomastr: Strommasten", "Die Masten von 115 Ländern, gezeichnet."], ["https://metaspotter.com/en/utility-poles/", "MetaSpotter: Strommasten", "Fotos und Übungskarten."]],
+  about:`Verglichen: <a href="https://geomastr.com/utility-poles" target="_blank" rel="noopener">Geomastr</a>, <a href="https://geometas.com/metas/categories/poles" target="_blank" rel="noopener">Geometas</a>, <a href="https://metaspotter.com/en/utility-poles/" target="_blank" rel="noopener">MetaSpotter</a> und <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind eigene, vereinfachte Zeichnungen. Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Gelb und schwarz", en:"Yellow and black", ch:"leichte", keys:["kr", "tw", "jp", "co"], html:`In Asien schräg, in Kolumbien gerade. Nur in Taiwan reichen sie bis zum Boden.`},
+    {t:"Große Löcher", en:"Large holes", keys:["pl", "hu", "ro"], html:`In Polen ist der unterste Teil massiv. In Ungarn und Rumänien gehen die Löcher bis zum Boden.`},
+    {t:"Große Löcher in anderen Ländern", en:"Large holes, but not there", keys:["lk", "tr"], html:`Beton in Sri Lanka, Metall in der Türkei.`},
+    {t:"Leicht zu erkennen", en:"Easy to recognize", keys:["br", "mx", "fr", "au", "id"], play:["du kennst jetzt die leichten", "als Nächstes kommen die mittleren"]},
+    {layer:"middle", t:"Leitern: Wie hoch ist eine Stufe?", en:"Ladders: how tall is one step?", ch:"mittlere", keys:["esfr", "pt", "kh", "ec", "cl"], html:`In Spanien und Frankreich niedrig, in Portugal sehr hoch.`},
+    {layer:"middle", t:"Winzige Löcher und Doppelmasten", en:"Tiny holes and double poles", keys:["thla", "be", "vn", "czsk"]},
+    {layer:"middle", t:"Band, Aufkleber oder Farbe", en:"Band, sticker or color", keys:["nz", "my", "cr"]},
+    {layer:"middle", t:"Metallgitter und ein Betonblock", en:"Metal lattice and a concrete block", keys:["lb", "tn", "mn"], play:["du kennst jetzt die mittleren", "als Nächstes kommen die schweren"]},
+    {layer:"hard", t:"Dreizack oder Dreieck", en:"Trident or triangle", ch:"schwere", keys:["uy", "in", "np", "al"], html:`Drei Spitzen sind ein Dreizack. In Nepal sitzt darunter ein Dreieck, in Albanien ist das Dreieck die Spitze.`},
+    {layer:"hard", t:"Haken und Arme", en:"Hooks and arms", keys:["bg", "ar", "it"], html:`In Bulgarien zeigen Haken nach oben, in Argentinien sind die Arme gerade. In Italien hängt alles.`},
+    {layer:"hard", t:"Links und rechts verschieden", en:"Not the same on both sides", keys:["pa", "do"]},
+    {layer:"hard", t:"Holz in Europa", en:"Wood in Europe", keys:["lv", "north", "gbie", "de", "gr"], html:`Haken, eine Kappe, Stufen, ein Aufkleber oder eine Lampe.`},
+    {layer:"hard", t:"Holz im Rest der Welt", en:"Wood in the rest of the world", keys:["usca", "ghke", "om", "bo"]},
+    {layer:"hard", t:"Schau auf den Fuß", en:"Look at the foot", keys:["lt", "uakg", "bt"]},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit „Leicht“ an. Schon die bringen viele Punkte.", "Mach dann „Mittel“. Heb dir „Schwer“ für später auf.", "Schau im Spiel zuerst auf den Fuß eines Masts, dann auf die Spitze."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D[C.layers[0].id].items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=2bf0bd"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=a3e55a"></script><script src="learn/history.js?v=3f08b3"></script>
+<script src="learn/cosmetics.js?v=814981"></script><script src="learn/collection.js?v=631b36"></script><script src="learn/friends.js?v=43da90"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=886134"></script><script src="../learn/places/world-poles.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script><script src="learn/look.js?v=2b5617"></script>
+</body></html>

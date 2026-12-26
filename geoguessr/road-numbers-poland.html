@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-numbers-poland.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Poland</title>
+<meta name="description" content="Black on yellow, three digits: the first one tells you which of 9 parts of Poland you are in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Poland">
+<meta property="og:description" content="Black on yellow, three digits: the first one tells you which of 9 parts of Poland you are in.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/road-numbers-poland.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/road-numbers-poland-1.jpg?v=8bdf7f40">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Poland, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-numbers-poland.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=54"></script><script src="learn/sound.js?v=4"></script>
+<script src="learn/city-tips.js?v=2" data-cities="road-numbers-poland.js?v=870528"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=13"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=2">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/poland-roads.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Poland", text:"Black on yellow, three digits: the first one tells you which of {n} parts of Poland you are in."}
+  },
+  key:"poland-roads", id:"plroads", country:"Poland", placeholder:"e.g. 933 or Lublin", areaMap:"Digit map", search:"poland",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", rule:"The first digit decides.",
+    groups:{1:{n:"The northwest", h:350, s:66}, 2:{n:"The north, and a piece in the west", h:140, s:46}, 3:{n:"The southwest", h:46, s:84}, 4:{n:"From Poznań to Opole", h:214, s:72}, 5:{n:"From Toruń to Olsztyn", h:24, s:82}, 6:{n:"The northeast", h:276, s:50}, 7:{n:"The middle", h:184, s:56}, 8:{n:"The east", h:322, s:58}, 9:{n:"The south", h:92, s:50}},
+    hints:{2:"The piece in the west is around Zielona Góra: 27x to 29x."}
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Roads with <b>three digits</b> have black numbers on yellow. The first digit gives you the part of the country: <b>933</b> is in the south.</p><figure class="photo"><img src="learn/img/intro-road-numbers-poland.webp" width="640" height="354" loading="lazy" alt="Green sign for a roundabout with the road numbers 519, 527 and 528 on yellow" style="width:300px;margin:0 auto"><figcaption><mark>5</mark>19, <mark>5</mark>27, <mark>5</mark>28 <span>Morąg, the region of the 5</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Drogowskaz_rondo_Pa%C5%82acowe_Mor%C4%85g.jpg" target="_blank" rel="noopener">WikipedystaGA</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>About 1 road in 12 leads into the area next to it.</p>
+    <p>One or two digits on red are national roads. They do not follow this pattern.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads, the longest ones of each digit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/poland", "Plonk It guide: Poland", "All other clues for the country."]],
+  about:`Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Neighboring countries, rivers and lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The northern half", ch:"1 2 5 6", keys:["1", "2", "5", "6"], html:`Left to right: 1, 2, 5, 6.`},
+    {layer:"1", t:"The southern half", ch:"3 4 7 8 9", keys:["3", "4", "7", "8", "9"], html:`Left to right: 3, 4, 7, 8. The 9 is below 7.`},
+    {layer:"1", t:"All digits", ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/poland-roads.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=13"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=2"></script><script src="learn/collection.js?v=2"></script><script src="learn/friends.js?v=5"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/poland-roads.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

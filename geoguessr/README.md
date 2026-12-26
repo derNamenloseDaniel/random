@@ -28,7 +28,8 @@ Static pages without a build step. They also work when opened straight from disk
 | | Highlight province borders (option, key A): thick province borders, code areas only as colors |
 | `learn/refs.js` | 3-digit maps: places and codes named in the texts, lit up on the map |
 | `learn/mentions.js`, `learn/places/<key>.js` | The same for all other maps. Made by `learn/tools/mentions.py`, see "Names in texts" in `learn/QUIZ.md` |
-| `learn/preview/`, `go/` | Pictures for shared links, and a small page for every view so that its link has its own title and picture. Made by `node learn/tools/previews.js` from `views` in the pages, see "Link previews" in [`learn/QUIZ.md`](learn/QUIZ.md) |
+| `world.html`, `world-side.html`, ... | A copy of the real page for every view, so that its address has its own title and picture. Made by `learn/tools/translate.js`, never edited. `go/`: older shared links. See "The address of a view" in [`learn/QUIZ.md`](learn/QUIZ.md) |
+| `learn/preview/` | Pictures for shared links. Made by `node learn/tools/previews.js` from `views` in the pages, see "Link previews" in [`learn/QUIZ.md`](learn/QUIZ.md) |
 | `learn/fonts/` | Nunito (OFL), for the pictures |
 | `learn/theme.css` | Colors and buttons for all pages, light and dark |
 | `learn/data/<key>.js` | Region outlines, codes and towns |

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-states-usa.html" data-view="state"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>States of the USA</title>
+<meta name="description" content="All 50 states by name, outline, flag or two letters. Click them, or write them down from memory.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="States of the USA">
+<meta property="og:description" content="All 50 states by name, outline, flag or two letters. Click them, or write them down from memory.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/states-usa.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/states-usa-state.jpg?v=fa2a3a5b">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="States of the USA, 50 states">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/states-usa.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=54"></script><script src="learn/sound.js?v=4"></script>
+<script src="learn/city-tips.js?v=2" data-cities="states-usa.js?v=495039"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=13"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=2">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/usa-states.js?v=2"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    state:{title:"States of the USA", text:"All {n} states by name, outline, flag or two letters. Click them, or write them down from memory."},
+    capital:{title:"Capitals of the US states", text:"Often it is not the city you know best. Learn where the {n} state capitals are."}
+  },
+  key:"usa-states", id:"usstates", country:"USA", placeholder:"e.g. Texas, TX or Austin", search:"usa states",
+  layers:[{
+    id:"state", label:"States", unit:["state", "states"], ask:"name", show:"abbr", modes:["find", "flag", "shape", "abbr", "name"], write:true, thing:"flag",
+    groups:{
+      pacific:{n:"Pacific", h:200, s:72, k:"Down the coast: Washington, Oregon, California. Alaska and Hawaii are drawn as insets."},
+      mountain:{n:"Mountain", h:28, s:80, k:"Utah, Colorado, New Mexico and Arizona meet in one point, clockwise from the top left."},
+      plains:{n:"Plains", h:52, s:72, k:"One column from north to south: North Dakota, South Dakota, Nebraska, Kansas, Oklahoma, Texas."},
+      midwest:{n:"Midwest", h:150, s:48, k:"Minnesota, Iowa, Missouri from north to south. East of them, going east: Illinois, Indiana, Ohio."},
+      south:{n:"South", h:2, s:72, k:"Along the Gulf, going west: Florida, Alabama, Mississippi, Louisiana."},
+      midatlantic:{n:"Mid-Atlantic", h:256, s:60, k:"New York and Pennsylvania are the two big ones. The small ones on the coast from north to south: New Jersey, Delaware, Maryland."},
+      newengland:{n:"New England", h:322, s:60, k:"Vermont, New Hampshire, Maine from west to east. Massachusetts lies below, Connecticut and Rhode Island at the bottom."}
+    },
+    hints:{
+      AL:"The eastern one of the two lookalikes. Mississippi is the western one.",
+      MS:"The western one of the two lookalikes. Alabama is the eastern one.",
+      AR:"On top of Louisiana.",
+      AZ:"Between California and New Mexico.",
+      CO:"The southern one of the two rectangles. Wyoming is the northern one.",
+      WY:"The northern one of the two rectangles. Colorado is the southern one.",
+      CT:"The bigger one of the two below Massachusetts. Rhode Island is the small one next to it.",
+      DE:"The small strip on the east side of the peninsula it shares with Maryland.",
+      IA:"Between Minnesota and Missouri.",
+      ID:"Narrow in the north, wide in the south.",
+      IL:"The western one of two upright neighbors. Indiana is the eastern one.",
+      IN:"The eastern one of two upright neighbors. Illinois is the western one.",
+      KS:"A rectangle with a bite in the northeast corner, below Nebraska.",
+      KY:"On top of Tennessee.",
+      LA:"Shaped like a boot, with the toe at the mouth of the Mississippi.",
+      MA:"The hook in the east is Cape Cod.",
+      MD:"Wraps around a long bay, with a thin arm to the west.",
+      MI:"Two parts: the mitten, and a strip on top of Wisconsin.",
+      MN:"The small bump on its northern border sticks out into Canada.",
+      MO:"The boot heel hangs down in the southeast corner.",
+      MT:"The wide one on the Canadian border, on top of Wyoming.",
+      NE:"On top of Kansas, with a panhandle in the west.",
+      NV:"Straight on top, with a point at the bottom, next to California.",
+      NH:"Wide at the bottom. Its neighbor Vermont is wide at the top.",
+      VT:"Wide at the top, like the letter V. Its neighbor New Hampshire is wide at the bottom.",
+      NM:"Between Arizona and Texas. A small step in the southwest corner.",
+      OK:"A pan on top of Texas, with the handle to the west.",
+      PA:"Almost a rectangle, below New York.",
+      RI:"The smallest one, between Connecticut and Massachusetts.",
+      TN:"The long flat strip below Kentucky.",
+      UT:"A rectangle with the top right corner cut out.",
+      VA:"A triangle with its tip in the west.",
+      WV:"No coast. Two thin arms, one to the north and one to the east."
+    }
+  }, {
+    id:"capital", label:"Capitals", unit:["capital", "capitals"], areas:["state", "states"], ask:"name", show:"name", modes:["find", "name"], write:true, groups:{}, hints:{}
+  }],
+  links:[["https://www.plonkit.net/united-states", "Plonk It guide: USA", "All other clues for the country."]],
+  about:`Road map: roads, rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, towns <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Shapes: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html" target="_blank" rel="noopener">US Census Bureau</a>, 2023 (public domain). Capitals: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Flags: <a href="https://flagcdn.com" target="_blank" rel="noopener">Flagcdn</a>, from Wikimedia Commons (public domain), as of 2026. Alaska and Hawaii are not drawn to scale. Washington, D.C. is not a state and not part of the quiz.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {t:"Seven parts of the country", word:"part", parts:true, html:`50 states are a lot at once. Start with seven parts, then learn one after the other.`},
+    {g:"pacific", ch:"west"},
+    {g:"mountain"},
+    {g:"plains"},
+    {g:"midwest", play:["you know the west and the Midwest", "the east completes the map"]},
+    {g:"south", ch:"east"},
+    {g:"midatlantic"},
+    {g:"newengland"},
+    {t:"All 50 states", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {t:"Two letters", ch:"letters and flags", ask:"none", html:`<p>Mostly the first two letters. With two words, the first letter of each: <b>NC</b> is North Carolina.</p><p>Easy to mix up:</p><ul><li><b>MI</b> Michigan, <b>MN</b> Minnesota, <b>MS</b> Mississippi, <b>MO</b> Missouri</li><li><b>MA</b> Massachusetts, <b>MD</b> Maryland, <b>ME</b> Maine, <b>MT</b> Montana</li><li><b>AL</b> Alabama, <b>AK</b> Alaska, <b>AR</b> Arkansas, <b>AZ</b> Arizona</li></ul>`},
+    {t:"Flags that look alike", ch:"letters and flags", ask:"none", html:`<p>Many are blue with a seal. Look at what the seal shows.</p><table class="like"><tr><td><img src="learn/img/usa-states/al.webp" alt="Alabama" title="Alabama"><img src="learn/img/usa-states/fl.webp" alt="Florida" title="Florida"></td><td>Only the red cross: Alabama. With the seal in the middle: Florida.</td></tr><tr><td><img src="learn/img/usa-states/ia.webp" alt="Iowa" title="Iowa"><img src="learn/img/usa-states/mo.webp" alt="Missouri" title="Missouri"></td><td>Stripes upright: Iowa. Stripes lying down: Missouri.</td></tr><tr><td><img src="learn/img/usa-states/mi.webp" alt="Michigan" title="Michigan"><img src="learn/img/usa-states/pa.webp" alt="Pennsylvania" title="Pennsylvania"></td><td>An elk and a moose: Michigan. Two black horses: Pennsylvania.</td></tr><tr><td><img src="learn/img/usa-states/me.webp" alt="Maine" title="Maine"><img src="learn/img/usa-states/ny.webp" alt="New York" title="New York"><img src="learn/img/usa-states/wi.webp" alt="Wisconsin" title="Wisconsin"></td><td>A farmer and a sailor: Maine. Two women: New York. The name on top: Wisconsin.</td></tr><tr><td><img src="learn/img/usa-states/ne.webp" alt="Nebraska" title="Nebraska"><img src="learn/img/usa-states/nh.webp" alt="New Hampshire" title="New Hampshire"><img src="learn/img/usa-states/ky.webp" alt="Kentucky" title="Kentucky"></td><td>A golden seal: Nebraska. A ship: New Hampshire. Two men greet each other: Kentucky.</td></tr></table>`},
+    {layer:"capital", t:"Capitals: Pacific", ch:"capitals", pick:["pacific"], html:`Often it is not the city you know best. The dot shows where the capital is.`},
+    {layer:"capital", t:"Capitals: Mountain", ch:"capitals", pick:["mountain"]},
+    {layer:"capital", t:"Capitals: Plains", ch:"capitals", pick:["plains"]},
+    {layer:"capital", t:"Capitals: Midwest", ch:"capitals", pick:["midwest"]},
+    {layer:"capital", t:"Capitals: South", ch:"capitals", pick:["south"]},
+    {layer:"capital", t:"Capitals: Mid-Atlantic", ch:"capitals", pick:["midatlantic"]},
+    {layer:"capital", t:"Capitals: New England", ch:"capitals", pick:["newengland"]},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Find it\".", "Then outlines, letters and flags.", "Last, switch from \"Click\" to \"Write\". What you can write down, you really know."]}
+  ]
+};
+{ // the capitals use the outlines and groups of the states, see learn/tools/north_america_states.py
+  const [S, C] = window.LEARN.layers, D = window.LEARN_DATA.layers; C.groups = S.groups;
+  for (const [k, v] of Object.entries(D.capital.items)) { for (const p of "dlbc") v[p] = D.state.items[k][p]; C.hints[k] = v.hint; }
+}
+</script>
+<script src="learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=13"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=2"></script><script src="learn/collection.js?v=2"></script><script src="learn/friends.js?v=5"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/usa-states.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

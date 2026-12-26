@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-highways-usa.html" data-view="is"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>US Interstates</title>
+<meta name="description" content="Odd numbers run north to south, even ones east to west. Place 63 Interstates and one sign is half the way.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="US Interstates">
+<meta property="og:description" content="Odd numbers run north to south, even ones east to west. Place 63 Interstates and one sign is half the way.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/highways-usa.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/highways-usa-is.jpg?v=a9f369f1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="US Interstates, 63 Interstates">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/highways-usa.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=54"></script><script src="learn/sound.js?v=4"></script>
+<script src="learn/city-tips.js?v=2" data-cities="highways-usa.js?v=29460"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=13"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=9"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=2">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/usa-highways.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    is:{title:"US Interstates", text:"Odd numbers run north to south, even ones east to west. Place {n} Interstates and one sign is half the way."},
+    us:{title:"US Highways", text:"US 1 follows the east coast, US 101 the west coast. Learn where {n} US highways run."}
+  },
+  key:"usa-highways", id:"ushwy", country:"USA", placeholder:"e.g. I-80 or US 50",
+  search:"usa highways", filter:{examples:["I-80", "US 50", "US 8x"]},
+  layers:[{
+    id:"is", label:"Interstates", unit:["Interstate", "Interstates"], ask:"shield", show:"shield", shield:"is", modes:["find", "name", "towns"],
+    groups:{
+      nsw:{n:"North–south, west", h:22, s:80, k:"5 is the West Coast, 15 Las Vegas and Salt Lake City, 25 Denver, 35 Texas to Minnesota."},
+      nsm:{n:"North–south, middle", h:130, s:52, k:"45 is only in Texas. 55 follows the Mississippi, 65 runs from Mobile almost to Chicago."},
+      nse:{n:"North–south, east", h:336, s:70, k:"75 goes from Miami to Michigan, 81 along the Appalachians, 95 up the East Coast."},
+      ews:{n:"East–west, south", h:202, s:74, k:"10 is the southern edge, 20 Dallas to Atlanta, 40 California to North Carolina."},
+      ewn:{n:"East–west, north", h:264, s:60, k:"70 starts in Utah, 80 in San Francisco, 90 in Seattle. All three reach the East."}
+    },
+    hints:{
+      2:"The Rio Grande Valley, in the far south of Texas.",
+      4:"Across Florida through Orlando.",
+      5:"The West Coast: Los Angeles, Sacramento, Portland, Seattle.",
+      8:"Close to the Mexican border, through Yuma.",
+      10:"Los Angeles, Phoenix, El Paso, San Antonio, Houston, New Orleans.",
+      11:"Short, only around Las Vegas.",
+      12:"The way past New Orleans, north of Lake Pontchartrain.",
+      15:"Las Vegas, Salt Lake City, Idaho Falls, Great Falls.",
+      19:"Distances are signed in kilometers.",
+      20:"Dallas, Shreveport, Jackson, Birmingham, Atlanta, Columbia.",
+      22:"From the edge of Memphis to Birmingham.",
+      24:"Runs diagonally through Paducah and Nashville.",
+      25:"The east side of the Rockies: Albuquerque, Denver, Cheyenne.",
+      26:"Over the Appalachians: Asheville, Columbia, Charleston.",
+      29:"Kansas City, Omaha, Sioux Falls, Fargo.",
+      30:"Dallas, Texarkana, Little Rock.",
+      35:"San Antonio, Oklahoma City, Kansas City. Splits into E and W at Dallas and Minneapolis.",
+      39:"Rockford, Madison, Wausau.",
+      40:"Albuquerque, Oklahoma City, Memphis, Nashville, Raleigh.",
+      41:"Milwaukee to Green Bay, the inland way.",
+      43:"Milwaukee to Green Bay, the way along Lake Michigan.",
+      44:"Follows old Route 66: Oklahoma City, Tulsa, Springfield, St. Louis.",
+      45:"Only in Texas: Galveston, Houston, Dallas.",
+      49:"Two pieces: Louisiana, and the west edge of Arkansas and Missouri.",
+      55:"Jackson, Memphis, St. Louis, Chicago.",
+      57:"The length of Illinois. A second piece is in Arkansas.",
+      59:"Diagonal: Meridian, Birmingham, almost to Chattanooga.",
+      64:"St. Louis, Louisville, Charleston (West Virginia), Richmond, Norfolk.",
+      65:"Montgomery, Birmingham, Nashville, Louisville, Indianapolis.",
+      66:"Only the way west out of Washington.",
+      69:"Indianapolis, Fort Wayne, Lansing. The rest is short pieces further south.",
+      70:"Denver, Kansas City, St. Louis, Indianapolis, Columbus.",
+      71:"The three Cs of Ohio: Cincinnati, Columbus, Cleveland.",
+      72:"Through Springfield, Illinois.",
+      73:"Only in North Carolina.",
+      74:"Peoria, Indianapolis, Cincinnati. More pieces in North Carolina.",
+      75:"Tampa, Atlanta, Knoxville, Cincinnati, Detroit.",
+      76:"Two roads: Denver to Nebraska, and Akron, Pittsburgh, Philadelphia.",
+      77:"Charlotte, Charleston (West Virginia), Akron.",
+      78:"Through Allentown and Newark.",
+      79:"Through Pittsburgh.",
+      80:"Sacramento, Reno, Salt Lake City, Cheyenne, Omaha, Des Moines, Toledo.",
+      81:"The Appalachians: Roanoke, Harrisburg, Scranton, Syracuse.",
+      82:"Through Yakima.",
+      84:"Two roads: Portland to Utah through Boise, and Scranton to Massachusetts.",
+      85:"Atlanta, Greenville, Charlotte, Greensboro, Durham.",
+      86:"Two roads: a short one in Idaho, and the south edge of New York.",
+      87:"Two roads: New York City to Canada through Albany, and a short one at Raleigh.",
+      88:"Two roads: west of Chicago, and Binghamton to Schenectady.",
+      89:"Through Montpelier and Burlington.",
+      90:"The longest: Spokane, Billings, Sioux Falls, Chicago, Cleveland, Buffalo, Albany.",
+      91:"Up the Connecticut River: Hartford, Springfield.",
+      93:"Boston, Manchester, Concord, then the White Mountains.",
+      94:"Bismarck, Fargo, Minneapolis, Milwaukee, Chicago, Detroit.",
+      95:"Jacksonville, Richmond, Washington, Philadelphia, New York, Boston.",
+      96:"Grand Rapids and Lansing.",
+      99:"Two pieces. Out of order: it lies west of 81."
+    }
+  }, {
+    id:"us", label:"US Highways", unit:["US highway", "US highways"], ask:"shield", show:"shield", shield:"us", modes:["find", "name", "towns"],
+    groups:{
+      nse:{n:"North–south, 1 to 29", h:336, s:70, k:"1 is the East Coast. The numbers grow going inland."},
+      nsm:{n:"North–south, 31 to 71", h:130, s:52, k:"41 goes from Miami to Lake Superior, 61 follows the Mississippi, 71 goes through Kansas City."},
+      nsw:{n:"North–south, 75 to 101", h:22, s:80, k:"81 and 83 cross the Great Plains, 89 and 93 the Rockies. 101 is the Pacific coast."},
+      ewn:{n:"East–west, 2 to 36", h:264, s:60, k:"2 follows the Canadian border. 20 and 30 go from Oregon to the East Coast."},
+      ewm:{n:"East–west, 40 to 64", h:178, s:58, k:"50 cuts the country in half. 54 and 62 climb to the northeast."},
+      ews:{n:"East–west, 68 to 98", h:212, s:74, k:"70 and 80 cross the South, 90 and 98 follow the Gulf."}
+    },
+    hints:{
+      1:"Close to I-95: Miami, Richmond, Washington, New York, Boston.",
+      2:"Two roads near Canada: Washington to Michigan, and New York to Maine.",
+      3:"The length of New Hampshire.",
+      4:"Through Rutland, Vermont.",
+      5:"Beside I-91 along the Connecticut River.",
+      6:"Denver, Des Moines, Cleveland, Hartford, Cape Cod.",
+      7:"The west edge of New England: Pittsfield, Rutland, Burlington.",
+      8:"Across northern Wisconsin.",
+      9:"The New Jersey coast, then up the Hudson to Albany. A ferry leads to Delaware.",
+      10:"Crosses Lake Michigan by ferry.",
+      11:"Along the Appalachians: Birmingham, Knoxville, Roanoke, Harrisburg, Syracuse.",
+      12:"Helena, Minneapolis, Madison, Chicago, Detroit.",
+      13:"The length of the Delmarva Peninsula.",
+      14:"Rapid City, Pierre, Madison.",
+      15:"Durham, Frederick, Harrisburg.",
+      16:"Mostly Wyoming, over the Bighorn Mountains.",
+      17:"The coast: Jacksonville, Savannah, Charleston, Wilmington, Norfolk.",
+      18:"The south edge of South Dakota, then northern Iowa and Madison.",
+      19:"Clearwater, Atlanta, Asheville, Pittsburgh.",
+      20:"The longest: Boise, Sioux City, Chicago, Cleveland, Albany. A gap in Yellowstone.",
+      21:"Through Columbia and Charlotte.",
+      22:"Pittsburgh, Harrisburg, Allentown.",
+      23:"Atlanta, Asheville, Columbus, Toledo, then along Lake Huron.",
+      24:"Colorado Springs, Topeka, Kansas City, Peoria, Fort Wayne, Toledo.",
+      25:"Augusta, Greenville, Asheville, Lexington.",
+      26:"Portland, Boise, Idaho Falls, Casper.",
+      27:"The middle of Florida, then Chattanooga, Lexington, Cincinnati.",
+      29:"Atlanta, Greenville, Charlotte, Lynchburg, Washington.",
+      30:"The old Lincoln Highway: Boise, Cheyenne, Fort Wayne, Philadelphia.",
+      31:"Beside I-65, then up the east side of Lake Michigan.",
+      33:"Runs diagonally: Harrisonburg, Columbus, Fort Wayne.",
+      34:"Southern Nebraska and southern Iowa.",
+      35:"Runs diagonally through Dayton.",
+      36:"Straight across northern Kansas, then Springfield and Indianapolis.",
+      40:"Beside I-70: Denver, Kansas City, St. Louis, Indianapolis, Columbus, Baltimore.",
+      41:"Everglades, Tampa, Atlanta, Nashville, Chicago, Milwaukee.",
+      42:"Beside I-71 through Cincinnati.",
+      43:"The west of Alabama, through Tuscaloosa.",
+      44:"Out of order: far north for its number, through Hartford and Providence.",
+      45:"Eastern Mississippi and eastern Illinois, then up through Wisconsin.",
+      49:"Hattiesburg, Jackson, then the Mississippi Delta. E and W branches.",
+      50:"The Loneliest Road in Nevada, then Pueblo, St. Louis, Cincinnati, Washington.",
+      51:"Jackson, Memphis, the middle of Illinois and Wisconsin.",
+      52:"Runs diagonally: Fargo, Minneapolis, Indianapolis, Cincinnati, Winston-Salem.",
+      53:"Eau Claire and Duluth.",
+      54:"Runs diagonally: Tucumcari, Wichita, Jefferson City.",
+      56:"The old Santa Fe Trail through Dodge City.",
+      58:"The south edge of Virginia.",
+      59:"Houston, Texarkana, eastern Kansas, western Iowa and Minnesota.",
+      60:"Phoenix, Amarillo, Springfield, Louisville, Lexington, Richmond.",
+      61:"Along the Mississippi: Baton Rouge, Memphis, St. Louis, Davenport.",
+      62:"Runs diagonally: Lubbock, Oklahoma City, Columbus, Buffalo.",
+      63:"Pine Bluff, Jonesboro, Columbia, Waterloo, Rochester.",
+      64:"Tulsa, Memphis, Chattanooga, Raleigh, Outer Banks.",
+      65:"Little Rock, Springfield, Des Moines.",
+      67:"Dallas, Little Rock, St. Louis.",
+      68:"Through Bowling Green and Lexington.",
+      69:"Eastern Oklahoma, Kansas City, Des Moines.",
+      70:"Roswell, Little Rock, Memphis, Nashville, Knoxville, Asheville, Raleigh.",
+      71:"Shreveport, Texarkana, Kansas City, western Iowa and Minnesota.",
+      72:"The north edge of Alabama, through Huntsville.",
+      74:"Asheville, Charlotte, Wilmington.",
+      75:"Tulsa, Topeka, Omaha, then the west edge of Minnesota.",
+      76:"Northern Georgia, then Columbia.",
+      77:"Waco, Dallas, Oklahoma City, Lincoln.",
+      78:"Memphis, Birmingham, Atlanta, Augusta.",
+      79:"Runs diagonally: Shreveport, Pine Bluff, Memphis, Clarksville.",
+      80:"Shreveport, Jackson, Montgomery, Macon, Savannah.",
+      81:"The Plains: Wichita, Watertown, Fargo, Grand Forks.",
+      82:"Lubbock, Wichita Falls, Texarkana, Tuscaloosa, Montgomery.",
+      83:"The Plains further west: Laredo, Abilene, Garden City, Pierre, Bismarck.",
+      84:"Lubbock, Waco, Natchez, Dothan.",
+      85:"Denver, Cheyenne, the Black Hills, the west edge of North Dakota.",
+      87:"San Antonio, Lubbock, Amarillo, Denver, Casper, Billings.",
+      89:"Salt Lake City, Grand Teton, Yellowstone, Great Falls, Glacier National Park.",
+      90:"San Antonio, Houston, New Orleans, Mobile, Tallahassee.",
+      93:"Las Vegas, Twin Falls, Missoula, Kalispell.",
+      95:"Yuma, Las Vegas, the west edge of Idaho.",
+      97:"The dry side of the Cascades: Bend, Yakima, Wenatchee.",
+      98:"The Gulf coast of Florida: Pensacola, Panama City.",
+      101:"The Pacific coast, with a loop around the Olympic Peninsula."
+    }
+  }],
+  introTitle:"How the numbers work",
+  intro:`<p><b>Odd</b> numbers run north–south, <b>even</b> numbers east–west. The two systems count in opposite directions:</p>
+    <table><tr><th></th><th>Interstates</th><th>US highways</th></tr>
+      <tr><td>North–south</td><td><b>5</b> in the west to <b>95</b> in the east</td><td><b>1</b> in the east to <b>101</b> in the west</td></tr>
+      <tr><td>East–west</td><td><b>10</b> in the south to <b>90</b> in the north</td><td><b>2</b> in the north to <b>90</b> in the south</td></tr>
+      <tr><td>Main roads end in</td><td><b>0</b> or <b>5</b></td><td><b>0</b> or <b>1</b></td></tr></table><figure class="photo"><img src="learn/img/us-road-sign.webp" width="409" height="183" loading="lazy" alt="Freeway signs for Interstate 229 South and US 71 and 59 North"><figcaption><mark>I-229</mark> <mark>US 71</mark> <mark>US 59</mark></figcaption><small>Photo: <a href="https://kartaview.org/details/43/136" target="_blank" rel="noopener">Zebadiah Steeby</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p><b>3 digits</b> belong to the last two: I-405 to I-5, US 195 to US 95. On Interstates an even first digit is a loop around or through a city, an odd one a spur. US 101 is the exception, it is a main road.</p>`,
+  links:[["https://www.plonkit.net/united-states", "Plonk It guide: USA", "All other clues for the country."]],
+  about:`Roads: <a href="https://geodata.bts.gov/datasets/usdot::national-highway-planning-network/about" target="_blank" rel="noopener">National Highway Planning Network</a> and <a href="https://geodata.bts.gov/datasets/usdot::national-highway-system-nhs/about" target="_blank" rel="noopener">National Highway System</a>, US Department of Transportation (public domain), simplified. Lengths and ends compared with Wikipedia's lists of <a href="https://en.wikipedia.org/wiki/List_of_primary_Interstate_Highways" target="_blank" rel="noopener">Interstates</a> and <a href="https://en.wikipedia.org/wiki/List_of_United_States_Numbered_Highways" target="_blank" rel="noopener">US highways</a>. States and cities: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), some towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY). Not included: 3-digit roads except US 101, the short I-14, I-42 and I-97, and the short US 46, 48, 57, 73, 91, 92 and 96.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"is", t:"Interstates that end in 5", html:`The main roads from north to south. The numbers grow from the west coast to the east coast.`, keys:"5 15 25 35 45 55 65 75 85 95".split(" "), ch:"Interstates"},
+    {layer:"is", t:"Interstates that end in 0", html:`The main roads from west to east. The numbers grow from the south to the north.`, keys:"10 20 30 40 70 80 90".split(" "), play:["you know the main Interstates", "all the others lie between them"]},
+    {layer:"is", t:"All Interstates, part by part", ch:"all Interstates", pick:true, html:`Any other number lies between the main roads. I-81 is between I-75 and I-85.`},
+    {layer:"us", t:"US highways that end in 1", html:`Now the other way round: 1 is on the east coast, 101 on the west coast.`, keys:"1 11 21 31 41 51 61 71 81 101".split(" "), ch:"US highways"},
+    {layer:"us", t:"US highways that end in 0", html:`Also the other way round: small numbers are in the north, large ones in the south.`, keys:"10 20 30 40 50 60 70 80 90".split(" ")},
+    {layer:"us", t:"All US highways, part by part", ch:"all US", pick:true, html:`Two-digit numbers also lie between the main ones, but many roads run at an angle.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=13"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=2"></script><script src="learn/collection.js?v=2"></script><script src="learn/friends.js?v=5"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/usa-highways.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

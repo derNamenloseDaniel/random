@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-russia.html" data-view="2"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen Russland: 2 Ziffern</title>
+<meta name="description" content="Lass die 8 oder +7 weg: Die nächsten zwei Ziffern zeigen dir, in welchem von 18 Teilen Russlands du bist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen Russland: 2 Ziffern">
+<meta property="og:description" content="Lass die 8 oder +7 weg: Die nächsten zwei Ziffern zeigen dir, in welchem von 18 Teilen Russlands du bist.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/phone-codes-russia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/phone-codes-russia-2.jpg?v=499d4c95">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen Russland: 2 Ziffern, 18 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-russia.html">
+<script src="../learn/lang.js?v=4"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=934442"></script><script src="learn/sound.js?v=1b063f"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="phone-codes-russia.js?v=433701"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=13"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=9"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=2">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/russia-phone.js?v=2"></script><script src="learn/names/russia-phone.js?v=b36cb6"></script>
+<script>
+{
+const ZONES = { // first two digits
+  ural:{n:"Der Ural", h:150, s:52, ways:[["34 35", "Der Ural und der Norden, dann der Süden."]]},
+  sib:{n:"Sibirien", h:28, s:82, ways:[["38 39 30", "Von links nach rechts.", "39 ~824,770 *"]]},
+  mid:{n:"Rund um Moskau", h:350, s:70, ways:[["47 48 49", "Süden, Westen, dann Moskau und der Osten."]]},
+  east:{n:"Ferner Osten", h:262, s:55, ways:[["41 42", "Der Norden, dann die Pazifikküste.", "42 1366,828"]]},
+  nw:{n:"Nordwesten", h:214, s:72, ways:[["40", "Kaliningrad, ganz allein."], ["81 82", "Von links nach rechts."]]},
+  volga:{n:"Wolga", h:52, s:85, ways:[["83 84 85", "Die Wolga hinunter."]]},
+  south:{n:"Süden", h:190, s:60, ways:[["86 87", "Von der Ebene zum Kaukasus."]]}
+};
+const PARTS = { // all three digits. k = headline, ways = checked against the shapes
+  49:{n:"Moskau und östlich davon", h:350, s:70, k:"491 bis 494: gerade nach oben.",
+    ways:[["491 492 493 494", "Östlich von Moskau, von unten nach oben."], ["495 496", "Moskau und die Oblast drumherum."]]},
+  48:{n:"Rund um Moskau", h:30, s:84, k:"Oben ein Bogen, darunter ein Viereck.",
+    ways:[["481 482 485", "Smolensk, Twer, Jaroslawl: der Bogen."], ["483 484 487 486", "Brjansk, Kaluga, Tula, Orjol: das Viereck."]]},
+  47:{n:"Südlich von Moskau", h:104, s:46, k:"Eine Schleife: nach rechts, dann wieder hoch.",
+    ways:[["471 472 473 474 475", "Von Kursk an der Ukraine entlang, dann nach oben."]]},
+  81:{n:"Nordwesten", h:214, s:72, k:"811 bis 815: gerade hinauf nach Murmansk.",
+    ways:[["811 812 813 814 815", "Von Pskow hinauf nach Murmansk."], ["816 820 817 818 821", "Die zweite Reihe: nach rechts, dann nach oben.", "818 270,560"], ["401", "Kaliningrad, ganz allein."]]},
+  83:{n:"Nördlich der Wolga", h:262, s:55, k:"Eine Linie nach rechts oben.",
+    ways:[["834 831 835 836 833", "Von Mordwinien hinauf nach Kirow."]]},
+  84:{n:"Wolga", h:52, s:85, k:"Hinauf nach Kasan, dann die Wolga hinunter.",
+    ways:[["841 842 843 855", "Von Pensa hinauf nach Kasan, dann der Osten von Tatarstan."], ["848 846 845 844 847 851", "Von Toljatti hinunter zum Kaspischen Meer."]]},
+  86:{n:"Süden und Kaukasus", h:190, s:60, k:"Zwei Reihen: die Ebene, dann die Berge.",
+    ways:[["863 861 877 862", "Von Rostow hinunter nach Sotschi."], ["865 879 878 866 867 873 871 872", "Stawropol, dann der Kaukasus von links nach rechts."]]},
+  34:{n:"Der Ural", h:150, s:52, k:"Über den Ural, dann hinauf in den Norden.",
+    ways:[["341 342 343 345 346 349", "Ischewsk, über den Ural, hinauf in die Arktis."], ["352 351 347 353", "Der Süden, von rechts nach links."]]},
+  38:{n:"Westsibirien", h:28, s:82, k:"Von links nach rechts, dann nach unten.",
+    ways:[["381 382 383 384", "Von Omsk nach Kemerowo."], ["385 388", "Hinunter zur Mongolei."]]},
+  39:{n:"Mittelsibirien", h:322, s:58, k:"Von links nach rechts, um den Baikalsee.",
+    ways:[["390 391 394 395 301 302", "Von Abakan nach Tschita.", "391 859,721"]]},
+  41:{n:"Ferner Osten", h:285, s:50, k:"41x ist der Norden, 42x die Pazifikseite.",
+    ways:[["411 413 427 415", "Von Jakutien nach Tschukotka, dann hinunter nach Kamtschatka."], ["416", "An China, westlich von Chabarowsk."], ["424 421 426 423", "Sachalin, Chabarowsk, hinunter nach Wladiwostok."]]}
+};
+// area codes as on signs: big cities have 3 digits, most capitals 4, small towns 5
+const TOWNS = "3012 3022 3412 34145 342 342 3424 343 343 3435 3439 3452 3456 3462 3466 3463 347 347 3473 34783 3494 3496 34922 351 351 3519 3513 3522 3532 3537 3812 3822 3823 383 383 38341 3842 3843 3846 3852 3854 38822 3902 391 391 3919 39422 3952 3953 3955 4012 4112 4132 4152 4162 4212 4217 423 423 4234 4236 4242 42622 42722 4712 47148 4722 4725 473 4742 47467 4752 4812 4822 4832 4842 48439 4852 4855 4862 4872 48762 4912 4922 49232 4932 4942 495 495 495 499 4967 4966 498 8112 812 81371 8142 8152 8162 8172 8182 8184 8202 8212 831 831 8313 8332 8342 8352 8362 8412 8422 84235 843 843 84371 8442 8443 8452 8453 846 846 8464 84722 8482 8512 8552 8555 8553 861 861 8617 86137 862 863 863 8634 8636 8652 86554 8662 8672 8712 8722 87231 8732 8734 8772 8782 8793 87937".split(" ");
+const areaOf = d => d.replace(/^499/, "495").replace(/^498/, "496"), KNOWN = new Set(TOWNS.map(t => areaOf(t).slice(0, 3)));
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    2:{title:"Vorwahlen Russland: 2 Ziffern", text:"Lass die 8 oder +7 weg: Die nächsten zwei Ziffern zeigen dir, in welchem von {n} Teilen Russlands du bist."},
+    3:{title:"Vorwahlen Russland: 3 Ziffern", text:"Russland ist riesig, drei Ziffern machen es klein. Lern die {n} Vorwahlen und wohin sie gehören."}
+  },
+  key:"russia-phone", id:"rucodes", country:"Russland",
+  placeholder:"z. B. 8 (383) 223-45-67 oder Kasan", search:"russia phone",
+  layers:[
+    {id:"2", label:"2 Ziffern", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", beside:["40"], groups:ZONES, hints:{40:"Vom Rest abgetrennt, zwischen Polen und Litauen."}},
+    {id:"3", label:"3 Ziffern", shade:"digit", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"key", beside:["401"], groups:PARTS, hints:{
+      401:"Vom Rest abgetrennt, zwischen Polen und Litauen.", 301:"Burjatien, östlich des Baikalsees.", 343:"Die größte Stadt im Ural.", 383:"Die größte Stadt Sibiriens.", 391:"Vom Arktischen Ozean hinunter bis Tuwa.", 395:"Die Westseite des Baikalsees.",
+      812:"Die Stadt. Die Oblast drumherum ist 813.", 818:"Auch die Nenzen, weit rechts.", 820:"Der Westen der Oblast Wologda.", 848:"Der Teil der Oblast Samara um Toljatti.", 855:"Der Osten von Tatarstan.", 862:"Nur Sotschi und seine Küste.", 877:"Innerhalb von 861.", 879:"Die Kurorte unterhalb von Stawropol."
+    }}
+  ],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Ignoriere die <b>8</b> oder <b>+7</b>. Die nächsten drei Ziffern sind das Gebiet, auch wenn vier oder fünf in der Klammer stehen.</p><figure class="photo"><img src="../learn/img/ru-sign.webp" width="640" height="326" loading="lazy" alt="Banner für Wohnungen mit der Nummer 8 (3452) 94 01 95" style="width:300px;margin:0 auto"><figcaption>8 (<mark>345</mark>2) 94 01 95 <span>Tyumen</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Reklamo_de_apartamentoj_lueblaj_potage_(Tjumeno).jpg" target="_blank" rel="noopener">RG72</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>9xx ist eine Handynummer, 800 ist kostenlos: kein Ort. Auf alten Schildern steht statt der 4 eine 0: (095) ist Moskau, heute 495.</p>`,
+  // as on real signs: 10 digits after the 8 or +7, the last ones in pairs
+  formats(key, rnd) {
+    const fit = TOWNS.filter(t => areaOf(t).startsWith(key)), c = fit[rnd(0, fit.length - 1)], n = [rnd(2, 9), ...Array.from({length:9 - c.length}, () => rnd(0, 9))].join("");
+    const a = [n.slice(0, -4), n.slice(-4, -2), n.slice(-2)], s = a.join("-"), k = c.startsWith(key) ? "{}" + c.slice(key.length) : c;
+    return [`8 (${k}) ${s}`, `8 (${k}) ${s}`, `8 (${k}) ${s}`, `8 (${k}) ${a.join(" ")}`, `8(${k})${s}`, `+7 (${k}) ${s}`, `+7 (${k}) ${s}`, `+7 ${k} ${a.join(" ")}`, `8-${k}-${s}`, `тел. (${k}) ${s}`, `Тел.: 8 (${k}) ${s}`];
+  },
+  parse(text) { // without the 8 or +7, digits only. 499 is Moscow like 495, 498 the oblast like 496, (0xx) is an old 4xx
+    const d = text.replace(/\D/g, ""); let t = d;
+    if (/^\s*(\+\s*7|8\s*[(\-\s])/.test(text) || /^[78]\d{10}$/.test(d) || d[0] === "8" && d.length > 3 && !KNOWN.has(d.slice(0, 3)) && KNOWN.has(areaOf(d.slice(1, 4)))) t = d.slice(1);
+    return areaOf(t.replace(/^0(?=\d)/, "4"));
+  },
+  links:[["https://www.plonkit.net/russia", "Plonk It: Russland", "Alle anderen Hinweise zum Land."]],
+  about:`Grenzen: Regionen und Kreise von 2017, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL) über <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a>. Straßen: OpenStreetMap. Nachbarländer, Flüsse und Seen: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Vorwahlen: <a href="https://sudact.ru/law/prikaz-mintsifry-rossii-ot-31012022-n-75/" target="_blank" rel="noopener">Nummernplan von 2022</a>. Die besetzten Teile der Ukraine gehören nicht zum Quiz.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"2", t:"Die erste Ziffer", en:"The first digit", ch:"1. Ziffer", html:"3 ist der Ural und Sibirien, 8 der Westen. Nur die 4 gibt es an drei Stellen.", parts:{
+      3:{n:"3", t:"Der Ural und Sibirien", k:"34 35 38 39 30", h:28}, 47:{n:"47, 48, 49", t:"Rund um Moskau", k:"47 48 49", h:350}, 40:{n:"40", t:"Kaliningrad, vom Rest abgetrennt", k:"40", h:150}, 41:{n:"41, 42", t:"Der Ferne Osten", k:"41 42", h:262}, 8:{n:"8", t:"Der Rest des Westens", k:"81 82 83 84 85 86 87", h:214}}},
+    {layer:"2", t:"3x: der Ural und Sibirien", en:"3x: the Urals and Siberia", ch:"3x", g:["ural", "sib"]},
+    {layer:"2", t:"4x: Moskau, Kaliningrad, Ferner Osten", en:"4x: Moscow, Kaliningrad, Far East", ch:"4x", keys:["47", "48", "49", "40", "41", "42"]},
+    {layer:"2", t:"8x: Nordwesten, Wolga, Süden", en:"8x: northwest, Volga, south", ch:"8x", keys:["81", "82", "83", "84", "85", "86", "87"]},
+    {layer:"2", t:"Alle zwei Ziffern", en:"All two digits", ch:"xx", html:"Schon zwei Ziffern verraten dir den Teil des Landes.", play:["du erkennst den Teil Russlands an den ersten zwei Ziffern", "die dritte Ziffer verrät dir die Region"]},
+    {layer:"3", t:"Die großen Städte", en:"The big cities", ch:"groß", html:"Die größten Städte. Diese Vorwahlen siehst du am häufigsten.", keys:"495 812 383 343 843 391 831 351 846 347 863 861 381 473 342 844 401".split(" ")},
+    ...["49", "48", "47", "81", "83", "84", "86", "34", "38", "39", "41"].map(g => ({layer:"3", g, ch:g + "x"})),
+    {layer:"3", t:"Alle Vorwahlen", en:"All area codes", html:"Je 12 auf einmal. Was du findest, wird abgehakt.", ch:"alle"},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+}
+</script>
+<script src="../learn/geo/russia-phone.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=2bf0bd"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=a3e55a"></script><script src="learn/history.js?v=3f08b3"></script>
+<script src="learn/cosmetics.js?v=814981"></script><script src="learn/collection.js?v=631b36"></script><script src="learn/friends.js?v=43da90"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=886134"></script><script src="../learn/places/russia-phone.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script>
+</body></html>

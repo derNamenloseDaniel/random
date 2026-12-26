@@ -2740,10 +2740,6 @@ New version.
 = Neue Version.
 Reload
 = Neu laden
-Looking around
-= Umsehen
-Music: {0}
-= Musik: {0}
 # names of the music, the same in every language
 Never Miss
 =
@@ -3259,3 +3255,51 @@ Messages
 = Nachrichten
 Profile, new messages
 = Profil, neue Nachrichten
+Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see.
+= Zusammen spielen: Die Leiste zeigt, wie viel jeder von euch gelöst hat. Gegeneinander: Die Leiste des Gegners ist besser zu sehen.
+No music
+= Keine Musik
+Sound settings: the lists say that they are about songs.
+= Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht.
+The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture.
+= Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild.
+Links to a duel work on the maps of the biggest cities and of the French departments, too.
+= Duell-Links funktionieren auch bei den größten Städten und den Départements in Frankreich.
+The patch notes open in a window, from the corner at the top right.
+= Die Versionshinweise öffnen sich in einem Fenster, über die Ecke oben rechts.
+The sound button is with the zoom buttons on the left, all sound settings are there.
+= Der Ton-Knopf sitzt links bei den Zoom-Knöpfen, dort sind alle Toneinstellungen.
+Choosing a song: clearer, and with a button to listen to it.
+= Songs auswählen: verständlicher und mit einem Knopf zum Anhören.
+The way back to the lobby no longer covers the chat.
+= „Zurück zur Lobby“ verdeckt den Chat nicht mehr.
+in a quiz
+= im Quiz
+in Time Rush
+= im Time Rush
+in a duel
+= im Duell
+in a lesson
+= beim Lernen
+on the map
+= auf der Karte
+Song {0}
+= Song {0}
+Listen to it
+= Anhören
+Which song plays …
+= Welcher Song läuft …
+Patch notes
+= Versionshinweise
+Founder
+= Gründer
+Chief designer
+= Chefgestalter
+Only you have it
+= Hast nur du
+Special titles for the people behind Learnable maps.
+= Sondertitel für die Menschen hinter Learnable maps.
+List of friends: a space between you and your title.
+= Freundesliste: Abstand zwischen „Du“ und deinem Titel.
+The sound settings are only at the sound button now, no longer in the profile.
+= Die Toneinstellungen gibt es nur noch am Ton-Knopf, nicht mehr im Profil.

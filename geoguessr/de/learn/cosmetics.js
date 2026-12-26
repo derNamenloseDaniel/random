@@ -58,6 +58,7 @@ window.Cosmetics = (() => {
   const GIFTS = {}; for (const t in gifts) for (const id in gifts[t]) GIFTS[t + ":" + id] = {t, id, name:gifts[t][id]};
   for (const d of DEFS) for (const g in d.gifts) Object.assign(GIFTS[d.gifts[g]], {by:`${d.id}:${d.steps[g - 1]}`, d, g:+g, rare:rarity(d, +g)});
   for (const l of LANDS) if (l.l.length > 2) GIFTS["title:l-" + l.iso] = {t:"title", id:"l-" + l.iso, name:`${l.n}-Profi`, by:"land:" + l.iso, land:l, rare:3};
+  for (const [id, name] of [["founder", "Gründer"], ["chief", "Chefgestalter"]]) GIFTS["title:" + id] = {t:"title", id, name, by:"honor:" + id, honor:true, rare:5}; // only one person has it, the store knows who
   function rarity(d, g) { return d.secret ? 4 : d.steps.length === 1 ? 1 : d.steps.length === 2 ? g + 1 : g; } // 1 bronze, 2 silver, 3 gold, 4 secret
   for (const d of DEFS) MARKS[d.id] ||= [d.steps, n => `${d.name}: ${d.say(n)}`]; MARKS.land = [[], iso => { const l = LANDS.find(l => l.iso === iso); return l && `${l.n}-Profi`; }];
 
@@ -100,7 +101,7 @@ window.Cosmetics = (() => {
   const nextText = x => `${esc(x.d.left(x.n - x.v))} bis „${esc(x.d.name)}“${x.d.steps.length > 1 ? ["", " in Bronze", " in Silber", " in Gold"][rarity(x.d, x.step)] : ""}`;
 
   /* ---- what was reached ---- */
-  const gradeOf = (d, m = load("learn.marks", {})) => d.steps.reduce((g, n, i) => `${d.id}:${n}` in m ? i + 1 : g, 0), owns = (id, m = load("learn.marks", {})) => !!GIFTS[id] && GIFTS[id].by in m;
+  const gradeOf = (d, m = load("learn.marks", {})) => d.steps.reduce((g, n, i) => `${d.id}:${n}` in m ? i + 1 : g, 0), owns = (id, m = load("learn.marks", {})) => !!GIFTS[id] && (GIFTS[id].honor ? load("learn.friends", {}).honor === GIFTS[id].id : GIFTS[id].by in m);
   const isBadge = id => { const [k, n] = id.split(":"); return k === "land" ? true : !!byId[k]?.steps.includes(+n); };
 
   const ofMark = id => { const [k, n] = id.split(":"); return !isBadge(id) ? "" : k === "land" ? badge("l-" + n, 3) : badge(k, byId[k].steps.indexOf(+n) + 1); }; // the picture of a milestone, if it has one
@@ -108,6 +109,7 @@ window.Cosmetics = (() => {
   /* ---- the look: what I have chosen ---- */
   const chosen = () => load("learn.likes", {}).look || {}, pick = (k, v) => { const all = load("learn.likes", {}), l = all.look ||= {}, now = Date.now(); l[k] = [l[k]?.[0] || now, v, now]; save("learn.likes", all); window.Live?.look?.(); };
   const own = () => { const l = chosen(), m = load("learn.marks", {}), get = k => { const id = l[k]?.[1]; return id && owns(k + ":" + id, m) ? id : ""; }; return {frame:get("frame"), title:get("title"), color:get("color"), badges:String(l.badges?.[1] || "").split(",").filter(id => stamp(id) ? "land:" + id.slice(2) in m : byId[id] && gradeOf(byId[id], m)).slice(0, 3)}; };
+  const honored = id => { if (id && GIFTS["title:" + id]?.honor && chosen().honor?.[1] !== id) { pick("honor", id); pick("title", id); } }; // put on once, when it comes. After that it is my choice
   const stamp = id => /^l-[A-Z]{2}$/.test(id) && LANDS.find(l => l.iso === id.slice(2));
   const mine = () => { const l = own(), o = {}; if (l.frame) o.f = l.frame; if (l.title) o.t = l.title; if (l.color) o.n = l.color; if (l.badges.length) o.b = l.badges.map(id => stamp(id) ? id + ".3" : `${id}.${gradeOf(byId[id])}`); return Object.keys(o).length ? o : null; };
   const clean = k => { if (!k || typeof k !== "object") return {}; const o = {}; if (GIFTS["frame:" + k.f]) o.f = k.f; if (GIFTS["title:" + k.t]) o.t = k.t; if (GIFTS["color:" + k.n]) o.n = k.n; o.b = (Array.isArray(k.b) ? k.b : []).filter(b => typeof b === "string").map(b => b.split(".")).filter(([id, g]) => stamp(id) || byId[id]?.steps[g - 1]).slice(0, 3); return o; }; // what others send: a newer version may know more
@@ -219,6 +221,6 @@ window.Cosmetics = (() => {
 
   /* everything that was there before this version counts at once, without a word during a round. The start page tells it in one window */
   function begin() { const m = load("learn.marks", null); if (!m || told()) return; HIST.marks(true); first = Object.keys(load("learn.marks", {})).some(isBadge); }
-  return {DEFS, GROUPS, GIFTS, LANDS, EMOTES, FRAME, METAL, G, byId, counts, notice, value, next, nextText, urlOf, gradeOf, owns, isBadge, ofMark, small, big, dressed, boast, seat, rarity, own, pick, mine, clean, badge, framed, face, pictures, emote, gift, titleOf, pins, tint, nameOf, stamp, line, pop, hint, duel, begin, told, get first() { return first; }, set first(v) { first = v; }};
+  return {DEFS, GROUPS, GIFTS, LANDS, EMOTES, FRAME, METAL, G, byId, counts, notice, value, next, nextText, urlOf, gradeOf, owns, honored, isBadge, ofMark, small, big, dressed, boast, seat, rarity, own, pick, mine, clean, badge, framed, face, pictures, emote, gift, titleOf, pins, tint, nameOf, stamp, line, pop, hint, duel, begin, told, get first() { return first; }, set first(v) { first = v; }};
 })();
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", Cosmetics.begin) : Cosmetics.begin();

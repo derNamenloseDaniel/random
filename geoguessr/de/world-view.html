@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-world.html" data-view="view"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Länder in GeoGuessr</title>
+<meta name="description" content="Lern, welche Länder im Spiel vorkommen, und tipp nie mehr auf eines, das nicht dabei ist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Länder in GeoGuessr">
+<meta property="og:description" content="Lern, welche Länder im Spiel vorkommen, und tipp nie mehr auf eines, das nicht dabei ist.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/world-view.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/world-view.jpg?v=9eec4cc9">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Länder in GeoGuessr">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../world-view.html">
+<script src="../learn/lang.js?v=4"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=934442"></script><script src="learn/sound.js?v=1b063f"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="world.js?v=125731"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=13"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=9"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=2">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/world.js?v=3"></script><script src="learn/names/world.js?v=2eed50"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    country:{title:"Länder der Welt", text:"{n} Länder nach Name, Flagge oder Umriss. Wie viele findest du beim ersten Versuch?"},
+    capital:{title:"Hauptstädte der Welt", text:"Yamoussoukro, Naypyidaw, Canberra: Lern, wo die Hauptstädte liegen, einen Kontinent nach dem anderen."},
+    side:{title:"Fahrseite der Länder", text:"Autos auf der linken Seite? Dann fallen etwa drei Viertel aller Länder weg. Lern, wer auf welcher Seite fährt."},
+    view:{title:"Länder in GeoGuessr", text:"Lern, welche Länder im Spiel vorkommen, und tipp nie mehr auf eines, das nicht dabei ist.", count:false}
+  },
+  key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"Welt", placeholder:"z. B. Laos, Quito oder Holland", search:"world",
+  layers:[{
+    id:"country", label:"Länder", unit:["Land", "Länder"], ask:"name", show:"name", scope:true, modes:["find", "flag", "name"], write:true, dots:true, thing:"Flagge", terr:true,
+    same:[["ID", "MC"], ["RO", "TD"]], // the same flag
+    groups:{
+      africa:{n:"Afrika", h:36, s:72, k:"54 Länder. Fünf Regionen mit je etwa zehn sind leichter als alle auf einmal."},
+      asia:{n:"Asien", h:4, s:60, k:"48 Länder, von der Türkei bis Japan. Russland zählt hier zu Europa."},
+      europe:{n:"Europa", h:214, s:62, k:"46 Länder. Russland und Zypern gehören hier dazu."},
+      northam:{n:"Nordamerika", h:140, s:42, k:"23 Länder: drei große, sieben in Mittelamerika, dreizehn in der Karibik."},
+      southam:{n:"Südamerika", h:94, s:44, k:"Nur zwölf. Französisch-Guayana gehört zu Frankreich."},
+      oceania:{n:"Ozeanien", h:276, s:46, k:"14 Länder, die meisten davon winzige Inseln."}
+    }
+  }, {
+    id:"capital", label:"Hauptstädte", unit:["Hauptstadt", "Hauptstädte"], areas:["Land", "Länder"], ask:"name", show:"name", scope:true, modes:["find", "name"], write:true, dots:true, groups:{}
+  }, {
+    id:"side", label:"Straßenseite", unit:["Land", "Länder"], ask:"name", show:"name", modes:["two"], dots:true, scope:true, terr:true, quiet:true, groups:{},
+    by:"side", two:[["L", "Links", "links"], ["R", "Rechts", "rechts"]], task:"Auf welcher Straßenseite fährt man hier? Die Pfeiltasten gehen auch.", tints:{L:{h:212, s:68}, R:{h:34, s:76}},
+    facts:v => [["Man fährt", v.side === "L" ? "links" : "rechts"]],
+    note:`<ul class="key"><li><i style="background:hsl(212 68% 62%)"></i>Links: 54 Länder</li><li><i style="background:hsl(34 76% 62%)"></i>Rechts: 143 Länder</li></ul>`
+  }, {
+    id:"view", label:"In GeoGuessr", unit:["Land", "Länder"], ask:"name", show:"name", modes:["two"], dots:true, terr:true, quiet:true, groups:{},
+    by:"sv", two:[["2", "Ja", "in GeoGuessr"], ["0", "Nein", "nicht in GeoGuessr"]], task:"Kommt dieses Land in GeoGuessr vor?", tints:{0:{h:215, s:9}, 1:{h:48, s:72}, 2:{h:152, s:46}},
+    facts:v => [["In GeoGuessr", ["no", "nur wenige Orte, kommt im Quiz nicht vor", "yes"][v.sv]]],
+    note:`<p class="svn"><b>102 Länder</b> und 17 Gebiete sind offiziell abgedeckt.<br><span class="small soft">Letztes neues Land: Kosovo, Juli 2026</span></p><ul class="key"><li><i style="background:hsl(152 46% 62%)"></i>Offiziell</li><li><i style="background:hsl(48 72% 62%)"></i>Nur wenige Orte</li><li><i style="background:hsl(215 9% 62%)"></i>Gar nicht</li></ul>`
+  }],
+  intro:`<p>197 Länder: die 193 Mitglieder der Vereinten Nationen und Kosovo, Palästina, Taiwan und der Vatikan.</p><figure class="photo"><img src="../learn/img/intro-world.webp" width="640" height="357" loading="lazy" alt="Schild „Links fahren“ in vier Sprachen neben einer Straße" style="width:300px;margin:0 auto"><figcaption><mark>Links fahren</mark> <span>Australien. In etwas mehr als einem Viertel aller Länder fährt man links</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Keep_left_sign_on_Indian_Ocean_Drive_in_four_different_languages,_September_2021.jpg" target="_blank" rel="noopener">Calistemon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>Winzige Länder sind Punkte, bis du hineinzoomst. Das Meer um ihre Inseln zählt mit.</p>
+    <p>Gebiete wie Grönland gehören zu einem Land: Ein Klick darauf zählt für dieses Land. Mit einer Option in den Quiz-Einstellungen werden sie auch selbst abgefragt.</p>
+    <p>Zwölf Länder haben mehr als eine Hauptstadt, Südafrika zum Beispiel drei. Das Quiz sagt dir, welche gesucht ist. In den Quizoptionen kannst du es auf eine pro Land beschränken.</p>
+    <p>Beim Schreiben sind Akzente und kleine Tippfehler egal. Andere gängige Namen zählen auch, etwa Holland oder Burma.</p>`, introTitle:"Was als Land zählt",
+  about:`Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Die Krim ist als Teil der Ukraine gezeichnet, wie die Vereinten Nationen es sehen. Grenzen und Namen sind keine politische Aussage. Hauptstädte: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0). Flaggen: <a href="https://flagcdn.com" target="_blank" rel="noopener">Flagcdn</a>, von Wikimedia Commons (gemeinfrei). Straßen, Flüsse und Städte: Natural Earth. Street View: <a href="https://geohints.com/meta/countries" target="_blank" rel="noopener">GeoHints</a> und <a href="https://en.wikipedia.org/wiki/Google_Street_View_coverage" target="_blank" rel="noopener">Wikipedia</a>. Stand: Dezember 2026.`,
+  /* "Teach me", see learn/TEACH.md. k: the keys of a region */
+  regions:{
+    north:{g:"africa", n:"Nordafrika", t:"Von Marokko bis Ägypten, hinunter zum Sudan.", k:"MA DZ TN LY EG SD"},
+    west:{g:"africa", n:"Westafrika", t:"Von Mauretanien die Küste entlang bis Nigeria, dazu Niger.", k:"MR SN GM GW GN SL LR ML CI BF GH TG BJ NE NG CV"},
+    middle:{g:"africa", n:"Zentralafrika", t:"Um das Kongobecken, vom Tschad bis Angola.", k:"TD CM CF GQ GA CG CD ST AO"},
+    east:{g:"africa", n:"Ostafrika", t:"Von Eritrea bis Tansania, mit den Inseln im Indischen Ozean.", k:"SS ET ER DJ SO KE UG RW BI TZ SC KM MG MU"},
+    south:{g:"africa", n:"Südliches Afrika", t:"Von Sambia bis zum Kap.", k:"ZM MW MZ ZW BW NA ZA LS SZ"},
+    mideast:{g:"asia", n:"Naher Osten", t:"Von der Türkei bis Oman, dazu Iran.", k:"TR SY LB IL PS JO IQ IR SA YE OM AE QA BH KW"},
+    caucasus:{g:"asia", n:"Kaukasus und Zentralasien", t:"Drei Länder westlich des Kaspischen Meers, sechs östlich davon.", k:"GE AM AZ KZ UZ TM KG TJ AF"},
+    southasia:{g:"asia", n:"Südasien", t:"Indien und die Länder drumherum.", k:"PK IN NP BT BD LK MV"},
+    eastasia:{g:"asia", n:"Ostasien", t:"China und die Länder drumherum.", k:"CN MN KP KR JP TW"},
+    southeast:{g:"asia", n:"Südostasien", t:"Von Myanmar bis zu den Inseln im Osten.", k:"MM TH LA KH VN MY SG ID BN PH TL"},
+    nordic:{g:"europe", n:"Nordeuropa", t:"Island, Skandinavien und die baltischen Staaten.", k:"IS NO SE FI DK EE LV LT"},
+    westeurope:{g:"europe", n:"Westeuropa", t:"Die Britischen Inseln, Frankreich und die Benelux-Länder.", k:"GB IE FR BE NL LU MC"},
+    mideurope:{g:"europe", n:"Mitteleuropa", t:"Von Deutschland bis Ungarn, dazu die Alpen.", k:"DE CH AT LI PL CZ SK HU SI"},
+    southeurope:{g:"europe", n:"Südeuropa", t:"Spanien, Portugal, Italien und die Zwergstaaten.", k:"ES PT AD IT SM VA MT"},
+    balkans:{g:"europe", n:"Balkan und Zypern", t:"Von Kroatien bis Griechenland, hinauf nach Rumänien.", k:"HR BA RS ME XK AL MK GR BG RO CY"},
+    easteurope:{g:"europe", n:"Osteuropa", t:"Russland, Ukraine, Belarus und Moldau.", k:"RU UA BY MD"},
+    bigthree:{g:"northam", n:"Die drei großen", t:"Kanada, die USA und Mexiko.", k:"CA US MX"},
+    central:{g:"northam", n:"Mittelamerika", t:"Die Landbrücke von Guatemala bis Panama.", k:"GT BZ SV HN NI CR PA"},
+    caribbean:{g:"northam", n:"Die Karibik", t:"Große Inseln im Westen, eine Kette kleiner im Osten.", k:"CU JM HT DO BS KN AG DM LC VC BB GD TT"},
+    andes:{g:"southam", n:"Der Westen", t:"Entlang der Anden.", k:"CO VE EC PE BO CL"},
+    eastsouth:{g:"southam", n:"Der Osten", t:"Von Guyana bis Argentinien.", k:"GY SR BR PY UY AR"},
+    bigisles:{g:"oceania", n:"Die größeren", t:"Australien, Neuseeland und die Inseln nordöstlich davon.", k:"AU NZ PG SB VU FJ"},
+    smallisles:{g:"oceania", n:"Die kleinen Inseln", t:"Über den Pazifik verstreut.", k:"TV KI NR MH FM PW WS TO"}
+  }, regionOf:k => window.LEARN.of[k],
+  lesson:[
+    {intro:1},
+    {t:"Zuerst die Kontinente", en:"First the continents", ch:"Kontinente", word:"Kontinent", parts:true},
+    {t:"Europa", en:"Europe", ch:"Europa", pick:["europe"], html:`Wähle eine Region, dann einen Namen in der Liste, um zu sehen, wo er liegt.`},
+    {t:"Südamerika", en:"South America", ch:"Südamerika", pick:["southam"]},
+    {t:"Nordamerika", en:"North America", ch:"Nordamerika", pick:["northam"]},
+    {t:"Asien", en:"Asia", ch:"Asien", pick:["asia"]},
+    {t:"Afrika", en:"Africa", ch:"Afrika", pick:["africa"]},
+    {t:"Ozeanien", en:"Oceania", ch:"Ozeanien", pick:["oceania"], play:["du kennst jedes Land auf der Karte", "als Nächstes kommen Flaggen und Hauptstädte"]},
+    {t:"Flaggen, die sich ähneln", en:"Flags that look alike", ch:"Flaggen", ask:"none", html:`<table class="like"><tr><td><img src="../learn/img/world/id.webp" alt="Indonesien" title="Indonesien"><img src="../learn/img/world/mc.webp" alt="Monaco" title="Monaco"></td><td>Gleich. Die von Monaco ist nur etwas kürzer. Im Quiz zählen beide.</td></tr><tr><td><img src="../learn/img/world/ro.webp" alt="Rumänien" title="Rumänien"><img src="../learn/img/world/td.webp" alt="Tschad" title="Tschad"></td><td>Gleich. Das Blau des Tschad ist etwas dunkler. Im Quiz zählen beide.</td></tr><tr><td><img src="../learn/img/world/pl.webp" alt="Polen" title="Polen"><img src="../learn/img/world/id.webp" alt="Indonesien" title="Indonesien"></td><td>Weiß oben: Polen. Rot oben: Indonesien.</td></tr><tr><td><img src="../learn/img/world/ie.webp" alt="Irland" title="Irland"><img src="../learn/img/world/ci.webp" alt="Elfenbeinküste" title="Elfenbeinküste"></td><td>Grün am Mast: Irland. Orange am Mast: Elfenbeinküste.</td></tr><tr><td><img src="../learn/img/world/nl.webp" alt="Niederlande" title="Niederlande"><img src="../learn/img/world/lu.webp" alt="Luxemburg" title="Luxemburg"></td><td>Dunkelblau: Niederlande. Hellblau: Luxemburg.</td></tr><tr><td><img src="../learn/img/world/au.webp" alt="Australien" title="Australien"><img src="../learn/img/world/nz.webp" alt="Neuseeland" title="Neuseeland"></td><td>Weiße Sterne, ein großer: Australien. Vier rote Sterne: Neuseeland.</td></tr><tr><td><img src="../learn/img/world/no.webp" alt="Norwegen" title="Norwegen"><img src="../learn/img/world/is.webp" alt="Island" title="Island"></td><td>Blaues Kreuz auf Rot: Norwegen. Rotes Kreuz auf Blau: Island.</td></tr><tr><td><img src="../learn/img/world/ru.webp" alt="Russland" title="Russland"><img src="../learn/img/world/si.webp" alt="Slowenien" title="Slowenien"><img src="../learn/img/world/sk.webp" alt="Slowakei" title="Slowakei"></td><td>Kein Wappen: Russland. Drei Berggipfel: Slowenien. Weißes Kreuz: Slowakei.</td></tr><tr><td><img src="../learn/img/world/co.webp" alt="Kolumbien" title="Kolumbien"><img src="../learn/img/world/ec.webp" alt="Ecuador" title="Ecuador"><img src="../learn/img/world/ve.webp" alt="Venezuela" title="Venezuela"></td><td>Nichts: Kolumbien. Wappen: Ecuador. Bogen aus Sternen: Venezuela.</td></tr><tr><td><img src="../learn/img/world/ml.webp" alt="Mali" title="Mali"><img src="../learn/img/world/gn.webp" alt="Guinea" title="Guinea"><img src="../learn/img/world/sn.webp" alt="Senegal" title="Senegal"></td><td>Grün zuerst: Mali. Rot zuerst: Guinea. Mit Stern: Senegal.</td></tr><tr><td><img src="../learn/img/world/in.webp" alt="Indien" title="Indien"><img src="../learn/img/world/ne.webp" alt="Niger" title="Niger"></td><td>Blaues Rad: Indien. Orangefarbene Scheibe: Niger.</td></tr><tr><td><img src="../learn/img/world/sv.webp" alt="El Salvador" title="El Salvador"><img src="../learn/img/world/ni.webp" alt="Nicaragua" title="Nicaragua"><img src="../learn/img/world/hn.webp" alt="Honduras" title="Honduras"></td><td>Rundes Wappen mit Text: El Salvador. Dreieck: Nicaragua. Fünf Sterne: Honduras.</td></tr><tr><td><img src="../learn/img/world/qa.webp" alt="Katar" title="Katar"><img src="../learn/img/world/bh.webp" alt="Bahrain" title="Bahrain"></td><td>Dunkelrot, sehr lang: Katar. Rot: Bahrain.</td></tr><tr><td><img src="../learn/img/world/jo.webp" alt="Jordanien" title="Jordanien"><img src="../learn/img/world/ps.webp" alt="Palästina" title="Palästina"></td><td>Mit Stern: Jordanien. Ohne: Palästina.</td></tr></table>`},
+    {layer:"capital", t:"Europa", en:"Europe", ch:"Hauptstädte", pick:["europe"], html:`Der Punkt zeigt, wo die Hauptstadt liegt.`},
+    {layer:"capital", t:"Südamerika", en:"South America", ch:"Hauptstädte", pick:["southam"]},
+    {layer:"capital", t:"Nordamerika", en:"North America", ch:"Hauptstädte", pick:["northam"]},
+    {layer:"capital", t:"Asien", en:"Asia", ch:"Hauptstädte", pick:["asia"]},
+    {layer:"capital", t:"Afrika", en:"Africa", ch:"Hauptstädte", pick:["africa"]},
+    {layer:"capital", t:"Ozeanien", en:"Oceania", ch:"Hauptstädte", pick:["oceania"]},
+    {layer:"side", t:"Wer links fährt", en:"Who drives on the left", ch:"Straßenseite", html:`Etwas mehr als ein Viertel aller Länder. Die meisten waren einmal britisch oder richten sich nach einem Nachbarn. Alle anderen fahren rechts.`, parts:{
+      isles:{n:"Inseln in Europa", k:"GB IE MT CY", h:208, t:"Die Britischen Inseln, Malta und Zypern."},
+      africa:{n:"Süden und Osten von Afrika", k:"ZA LS SZ BW NA ZW ZM MW MZ TZ KE UG MU SC", h:32, t:"Ein Block von Kenia und Uganda bis zum Kap, dazu Mauritius und die Seychellen."},
+      india:{n:"Indien und seine Nachbarn", k:"IN PK BD LK MV NP BT", h:128, t:"Nicht Afghanistan und nicht Myanmar."},
+      sea:{n:"Südostasien", k:"TH MY SG BN ID TL", h:285, t:"Von Thailand bis Osttimor. Nicht Vietnam, Laos, Kambodscha oder die Philippinen."},
+      japan:{n:"Japan", k:"JP", h:350, t:"Auch Hongkong und Macau, aber nicht das übrige China."},
+      ocean:{n:"Australien und der Pazifik", k:"AU NZ PG FJ SB WS TO TV KI NR", h:58, t:"Nicht Vanuatu, Palau, Mikronesien und die Marshallinseln."},
+      carib:{n:"Die Karibik", k:"JM BS BB TT AG DM GD KN LC VC", h:178, t:"Nicht Kuba, Haiti und die Dominikanische Republik."},
+      guyana:{n:"Guyana und Suriname", k:"GY SR", h:20, t:"Die einzigen zwei in Südamerika."}}},
+    {layer:"side", t:"Leicht zu verwechseln", en:"Easy to get wrong", ch:"Straßenseite", ask:"none", keys:["JP", "TH", "ID", "MZ", "SR", "MM", "PH", "WS"], rows:{JP:"Links, war aber nie britisch.", TH:"Links, war aber nie eine Kolonie.", ID:"Links, war niederländisch.", MZ:"Links wie alle Nachbarn, war portugiesisch.", SR:"Links, war niederländisch.", MM:"Rechts seit 1970, war aber britisch.", PH:"Rechts, anders als die Inseln im Süden.", WS:"Links seit 2009, vorher rechts."}, html:`Früher britisch heißt oft links, aber nicht immer. Die Amerikanischen Jungferninseln sind der einzige Teil der USA mit Linksverkehr.`},
+    {layer:"view", t:"Wohin dich das Spiel führen kann", en:"Where the game can take you", ch:"in GeoGuessr", ask:"none", html:`Grüne Länder kommen im Spiel vor. Sie sind offiziell abgedeckt, insgesamt 102. Bei gelben sind es nur wenige Orte, zum Beispiel ein Museum oder ein Tempel. Ist ein Land grau, kannst du es ausschließen.`, plain:true},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit einem Kontinent und „Finden“ an.", "Dann Flaggen, dann „Benennen“.", "Zuletzt wechsle von „Klicken“ zu „Schreiben“. Was du schreiben kannst, weißt du wirklich."]}
+  ]
+};
+{ // the capitals use the outlines, groups and regions of the countries, hints come with the data. See learn/tools/world.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, A = D.country.items, B = D.capital.items; C.layers[1].groups = C.layers[0].groups;
+  for (const id of ["side", "view"]) { // the same countries once more, see learn/tools/world.py for side and sv
+    C.layers.find(l => l.id === id).groups = Object.fromEntries(Object.entries(C.layers[0].groups).map(([g, v]) => [g, {n:v.n, h:v.h, s:v.s}]));
+    D[id] = {items:Object.fromEntries(Object.entries(A).map(([k, {aka, once, hint, fh, city, ...v}]) => [k, id === "view" && v.sv === 1 ? {...v, skip:2} : v]))};
+  } C.of = {};
+  for (const l of C.layers) { l.hints = {}; const I = D[l.id].items; for (const k in I) { C.of[k] = I[k].r; if (I[k].hint) l.hints[k] = I[k].hint; } }
+  for (const k in A) if (A[k].t) B[k] = {n:A[k].n, a:k, g:A[k].g, t:A[k].t, skip:1}; // territories: a click on one counts for its country
+  for (const k in B) B[k].sv = A[B[k].on?.[0] || k].sv;
+  for (const k in B) if (A[k]) for (const p of "dlbciz") if (A[k][p] !== undefined) B[k][p] = A[k][p];
+}
+</script>
+<script src="../learn/geo/world.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=2bf0bd"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=a3e55a"></script><script src="learn/history.js?v=3f08b3"></script>
+<script src="learn/cosmetics.js?v=814981"></script><script src="learn/collection.js?v=631b36"></script><script src="learn/friends.js?v=43da90"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=886134"></script><script src="../learn/places/world.js?v=4"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script>
+</body></html>
