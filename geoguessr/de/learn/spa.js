@@ -26,7 +26,7 @@ window.SPA = (() => {
   const shell = () => host ? host.SPA : api; let leaving = false; // leaving: the browser does it now
   own.addEventListener("click", e => { // last of all, the page may have done something else with this click
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; const a = e.target.closest?.("a[href]"), t = a?.getAttribute("target"); if (!a || t && t !== "_self" || a.hasAttribute("download")) return;
-    let u; try { u = new URL(a.getAttribute("href"), document.baseURI); } catch { return; } if (!/^https?:$/.test(u.protocol) || !host && (!inside(u) || jump(u))) return; if (shell().go(u.href, bare(u) === bare(here()) && !jump(u) ? "replace" : "push", window)) e.preventDefault();
+    let u; try { u = new URL(a.getAttribute("href"), document.baseURI); } catch { return; } if (!/^https?:$/.test(u.protocol) || !host && (!inside(u) || jump(u) || document.readyState === "loading")) return; if (shell().go(u.href, bare(u) === bare(here()) && !jump(u) ? "replace" : "push", window)) e.preventDefault();
   });
   window.navigation?.addEventListener("navigate", e => { // location.assign(), location.reload() and the like in a script
     if (leaving || e.navigationType === "traverse" || !e.cancelable || e.downloadRequest != null || e.formData) return; const u = new URL(e.destination.url), type = e.navigationType; if (!/^https?:$/.test(u.protocol)) return;
@@ -83,8 +83,8 @@ window.SPA = (() => {
       } catch { leave(n); }
     },
     moved(w) { // address, title, icon and language of the page
-      if (w !== shown.win || !shown.frame || next) return; if (w.location.href !== location.href) mark(w.location.href); const d = w.document, i = d.querySelector("link[rel=icon]"), j = document.querySelector("link[rel=icon]");
-      if (document.title !== d.title) document.title = shown.frame.title = d.title; if (i && j && j.href !== i.href) j.href = i.href; root.lang = d.documentElement.lang;
+      if (w !== shown.win || !shown.frame || shown.over || popping()) return; if (w.location.href !== location.href) mark(w.location.href); const d = w.document, i = d.querySelector("link[rel=icon]"), j = document.querySelector("link[rel=icon]");
+      if (document.title !== d.title) document.title = d.title; if (shown.frame.title !== d.title) shown.frame.title = d.title; /* said by screen readers */ if (i && j && j.href !== i.href) j.href = i.href; root.lang = d.documentElement.lang;
     }
   };
   own.addEventListener("popstate", () => { // back and forward
