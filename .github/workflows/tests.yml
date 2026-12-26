@@ -39,7 +39,7 @@ jobs:
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: world, suites: road_lines writing plates bollards poles pairs lessons_6}
-          - {group: digits, suites: digits lessons_7 towntips version}
+          - {group: digits, suites: digits lessons_7 towntips version preview}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
           - {group: result, suites: result_1 result_2 result_3 result_4}

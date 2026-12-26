@@ -23,8 +23,8 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 <html lang="en"><head>
 <link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/lang.js?v=1"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable States USA</title>
-<meta name="description" content="One sentence.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/quiz.css?v=1">
 </head><body>
@@ -34,7 +34,10 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 <script>
 window.LEARN = {
   key:"usa-states", id:"usstates",            // id = prefix of the saved progress, never change it
-  country:"USA", title:"Learnable States USA",
+  country:"USA",
+  views:{                                      // one for each layer: title and text of the page, of shared links and of their picture
+    state:{title:"States of the USA", text:"One or two short sentences that make curious. {n} is the number of items."}
+  },
   placeholder:"e.g. Texas or TX",              // search box
   search:"usa states",                         // words for the GeoGuessr map search
   layers:[{
@@ -161,6 +164,20 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 ## Size
 
 `data` below 450 KB (400 districts: 700 KB). Simplify with shared borders kept together (`quizlib.simplify`).
+
+## Link previews
+
+Discord, WhatsApp and others show a title, a sentence and a picture for a shared link. `views` in `window.LEARN` holds title and text for every layer (`map-quiz.js`: for `2` and `3`). They are also the headline and the name of the browser tab.
+
+- **New quiz, new layer, new title or another number of items:** write `views` and the German lines in `tools/de/pages.txt`, then `node learn/tools/previews.js`. It makes what is missing: the pictures in `preview/`, the tags between `<!-- previews.js -->` and `<!-- /previews.js -->`, the small pages in `go/`, the German pages. Never edit these by hand.
+- **New shapes or colors:** `node learn/tools/previews.js <page> [layer]`, for example `node learn/tools/previews.js provinces-peru`. The tool does not notice this by itself.
+- It needs Chrome and `npm ci` in `tests/`. `node learn/tools/previews.js check` needs neither and writes nothing; `data_check.js` runs it too.
+- Titles: at most 36 letters, what the view asks, no "Learnable". After a colon comes what makes the view different ("Bollards: easy"), the picture shows that in yellow. Texts: at most 120 letters.
+- Extra in a view: `unit:"provinces and territories"` when the picture needs another word than the layer, `count:false` for no number.
+- Look at every new picture, also at 400 px, the width of a phone. `LOOK`, `PICK` (which six pictures), `VIEW` (which part of the map) and `FRAMED` (white ground) are at the top of `previews.js`. Photos are never used, because a preview has no room for the author. A picture with kanji needs a computer with a Japanese font.
+- Shapes come from our own data, the font is Nunito (`fonts/`, OFL). Never a logo, font or picture of GeoGuessr.
+
+**Why `go/`:** GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. So every layer except the first has a page `go/<name>-<layer>.html` with its own tags. It leads to the real page at once and keeps everything behind `?` and `#`. `HIST.address` makes these links for the share buttons and for challenges. An address copied from the browser shows the preview of the first layer.
 
 ## Links into a quiz
 
