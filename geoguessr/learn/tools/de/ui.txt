@@ -3951,3 +3951,7 @@ Vietnam: more exact outlines of the provinces.
 = Vietnam: genauere Umrisse der Provinzen.
 A page with all sources and licenses.
 = Eine Seite mit allen Quellen und Lizenzen.
+We are moving to learnablemaps.com. Your progress comes along.
+= Wir ziehen um auf learnablemaps.com. Dein Fortschritt kommt mit.
+Four answers to choose from: every button answers again.
+= Vier Antworten zur Auswahl: Jeder Knopf reagiert wieder.
