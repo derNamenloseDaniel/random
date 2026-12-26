@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-provinces-vietnam.html" data-view="province"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Provinces of Vietnam</title>
+<meta name="description" content="In 2025, 63 provinces were merged into 34. Learn the new map of Vietnam.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Provinces of Vietnam">
+<meta property="og:description" content="In 2025, 63 provinces were merged into 34. Learn the new map of Vietnam.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/provinces-vietnam.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/provinces-vietnam-province.jpg?v=6c29b04a">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Provinces of Vietnam, 34 provinces">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/provinces-vietnam.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=53"></script><script src="learn/sound.js?v=3"></script>
+<script src="learn/city-tips.js?v=2" data-cities="provinces-vietnam.js?v=630516"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=12"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=10"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/vietnam-provinces.js?v=2"></script>
+<script>
+const OLD = LEARN_DATA.layers.old.items, nowIn = k => (OLD[k].more.find(m => m[0] === "Now in") || [])[1]; // undefined: it did not change
+const WAS = Object.fromEntries(Object.keys(OLD).map(k => { // the line below an old name in the lesson: main town and what became of it
+  const o = OLD[k], n = nowIn(k), rest = Object.keys(OLD).filter(q => q !== k && n && nowIn(q) === n).map(q => OLD[q].n).join(" and ");
+  return [k, (o.city[0] === o.n ? "" : `Capital: ${o.city[0]}. `) + (!n ? "Unchanged." : n === o.n ? `Kept its name, now with ${rest}.` : `Now in ${n}.`)];
+}));
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    province:{title:"Provinces of Vietnam", text:"In 2025, 63 provinces were merged into {n}. Learn the new map of Vietnam."},
+    old:{title:"Old provinces of Vietnam", text:"Most signs still show the provinces from before 2025. Learn all {n} and read them like a map."}
+  },
+  key:"vietnam-provinces", id:"vnprov", country:"Vietnam",
+  placeholder:"e.g. Quảng Trị or QT", search:"vietnam provinces", openOptions:true,
+  layers:[{
+    id:"province", label:"Since 2025", unit:["province", "provinces"], ask:"name", show:"abbr",
+    groups:{
+      m:{n:"Northern mountains", h:28, s:80},
+      d:{n:"Red River Delta and Hạ Long Bay", h:62, s:58},
+      n:{n:"North-central coast", h:214, s:72, k:"Down the coast: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, Huế."},
+      c:{n:"Central coast and highlands", h:322, s:60, k:"Since the merger most of them run from the coast up into the highlands."},
+      s:{n:"South and Mekong Delta", h:150, s:48}
+    },
+    hints:{
+      GL:"Reaches the coast at Quy Nhơn since 2025.", DL:"Reaches the coast at Tuy Hòa since 2025.",
+      TQ:"Its north is former Hà Giang, the very top of Vietnam.", LD:"Goes from the border with Cambodia over Đà Lạt down to Phan Thiết on the coast.",
+      CM:"The southern tip."
+    }
+  }, {
+    id:"old", label:"Before 2025", unit:["old province", "old provinces"], ask:"name", show:"name", beside:true,
+    groups:{
+      w:{n:"Northwest", h:28, s:80, k:"Along the border: Lào Cai, Lai Châu, Điện Biên, Sơn La."},
+      e:{n:"Northeast", h:176, s:52, k:"Along the border with China: Hà Giang, Cao Bằng, Lạng Sơn, Quảng Ninh."},
+      d:{n:"Red River Delta", h:62, s:58, k:"Down the coast: Hải Phòng, Thái Bình, Nam Định, Ninh Bình."},
+      n:{n:"North-central coast", h:214, s:72, k:"Down the coast: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình, Quảng Trị, Thừa Thiên Huế."},
+      c:{n:"South-central coast", h:322, s:60, k:"Down the coast: Đà Nẵng, Quảng Nam, Quảng Ngãi, Bình Định, Phú Yên, Khánh Hòa, Ninh Thuận, Bình Thuận."},
+      h:{n:"Central Highlands", h:104, s:48, k:"From north to south: Kon Tum, Gia Lai, Đắk Lắk, Đắk Nông, Lâm Đồng. None of them has a coast."},
+      o:{n:"Southeast", h:256, s:62, k:"Around Hồ Chí Minh City. Only that city and Bà Rịa – Vũng Tàu are on the coast."},
+      s:{n:"Mekong Delta", h:150, s:48, k:"Along the coast: Tiền Giang, Bến Tre, Trà Vinh, Sóc Trăng, Bạc Liêu, Cà Mau, then Kiên Giang in the west."}
+    }
+  }],
+  introTitle:"Old and new provinces",
+  intro:`<p>In July 2025 the 63 provinces were merged into 34. Most signs and all phone codes still follow the old ones, so both are worth knowing. Switch between them at the top.</p><figure class="photo"><img src="learn/img/intro-provinces-vietnam.webp" width="640" height="360" loading="lazy" alt="Blue sign: Địa phận tỉnh Lào Cai, Area of Lao Cai Province" style="width:300px;margin:0 auto"><figcaption><mark>tỉnh</mark> = province <span>Lào Cai, in the north</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Tan_An_Rural_Commune_-_P1380757_-_leaving_Lao_Cai_Province.JPG" target="_blank" rel="noopener">Vmenkov</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, cropped</small></figure>`,
+  links:[["https://www.plonkit.net/vietnam", "Plonk It guide: Vietnam", "All other clues for the country."]],
+  about:`Outlines: <a href="https://github.com/nguyenduy1133/Free-GIS-Data" target="_blank" rel="noopener">Free-GIS-Data</a>, simplified, without the far-away islands. Road map: roads and towns &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers and countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Officially the capitals are wards now. The map shows the well-known town instead.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Five parts of the country", ch:"parts", word:"part", parts:true, html:`Know the part first. Then only a few provinces are left.`},
+    {g:"m", html:`Along the border from west to east: Điện Biên, Lai Châu, Lào Cai, Tuyên Quang, Cao Bằng, Lạng Sơn.`, ch:"north"},
+    {g:"d", html:`Down the coast: Quảng Ninh, Hải Phòng, Hưng Yên, Ninh Bình. Inland: Hà Nội and Bắc Ninh.`},
+    {g:"n", play:["you know the north of Vietnam", "the south completes the map"]},
+    {g:"c", html:`Down the coast: Đà Nẵng, Quảng Ngãi, Gia Lai, Đắk Lắk, Khánh Hòa, Lâm Đồng. Since the merger most of them run up into the highlands.`, ch:"south"},
+    {g:"s", html:`Only Tây Ninh and Đồng Nai have no coast.`},
+    {t:"All 34 provinces", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    /* the names from before July 2025 */
+    {layer:"old", t:"The old names on the signs", ch:"old", keys:"24 203 205 206 212 213 215 237 238 239 234".split(" "), html:`Until July 2025 there were 63 provinces. These 11 are easy: they still look the same today. Only Huế was called Thừa Thiên Huế.`},
+    {layer:"old", rows:WAS, g:"w", ch:"old north"},
+    {layer:"old", rows:WAS, g:"e"},
+    {layer:"old", rows:WAS, g:"d"},
+    {layer:"old", rows:WAS, g:"n", ch:"old coast"},
+    {layer:"old", rows:WAS, g:"c"},
+    {layer:"old", rows:WAS, g:"h"},
+    {layer:"old", rows:WAS, g:"o", ch:"old south"},
+    {layer:"old", rows:WAS, g:"s"},
+    {layer:"old", t:"All 63 old provinces", html:`12 at a time. What you find is ticked off.`, ch:"all old"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/vietnam-provinces.js?v=2"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=10"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=13"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/vietnam-provinces.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

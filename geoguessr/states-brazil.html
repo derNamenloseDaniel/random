@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-states-brazil.html" data-view="state"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>States of Brazil</title>
+<meta name="description" content="SP, MG, RS: two letters on a road sign give you the state. Learn the whole map of Brazil.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="States of Brazil">
+<meta property="og:description" content="SP, MG, RS: two letters on a road sign give you the state. Learn the whole map of Brazil.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/states-brazil.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/states-brazil-state.jpg?v=ebfe9a5f">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="States of Brazil, 27 states">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/states-brazil.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=53"></script><script src="learn/sound.js?v=3"></script>
+<script src="learn/city-tips.js?v=2" data-cities="phone-codes-brazil.js?v=157136"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=12"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=10"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/brazil-states.js?v=2"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    state:{title:"States of Brazil", text:"SP, MG, RS: two letters on a road sign give you the state. Learn the whole map of Brazil."}
+  },
+  key:"brazil-states", id:"brstates", country:"Brazil",
+  placeholder:"e.g. Bahia or BA", search:"brazil states",
+  layers:[{
+    id:"state", label:"States", unit:["state", "states"], ask:"name", show:"abbr",
+    groups:{
+      n:{n:"North (Norte)", h:150, s:48},
+      ne:{n:"Northeast (Nordeste)", h:32, s:80, k:"Down the coast from the corner: RN, PB, PE, AL, SE."},
+      co:{n:"Center-west (Centro-Oeste)", h:285, s:48},
+      se:{n:"Southeast (Sudeste)", h:214, s:70},
+      s:{n:"South (Sul)", h:350, s:68, k:"From north to south: PR, SC, RS."}
+    },
+    hints:{
+      MT:"T as in top: the northern one of two similar names.", MS:"S = Sul: the southern one of two similar names.",
+      RN:"N = Norte: at the northeast corner.", RS:"S = Sul: the southernmost state.",
+      PA:"The biggest of the states that start with P.", PR:"The southernmost of the states that start with P.",
+      SE:"The smallest state. SE does not mean southeast."
+    }
+  }],
+  introTitle:"Where to see the two letters",
+  intro:`<p>In front of the numbers of state roads (<b>SP</b>-310) and on older gray license plates (<b>SP</b> - CAMPINAS). BR roads are national.</p><figure class="photo"><img src="learn/img/intro-states-brazil.webp" width="640" height="352" loading="lazy" alt="Blue road sign with a white shield: MG 295" style="width:300px;margin:0 auto"><figcaption><mark>MG</mark>-295 <span>Minas Gerais</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:MG-295_em_Inconfidentes.jpg" target="_blank" rel="noopener">Py4nf</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>, cropped</small></figure>`,
+  links:[["https://www.plonkit.net/brazil", "Plonk It guide: Brazil", "All other clues for the country."]],
+  about:`Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, towns <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Borders: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE</a>, free use with attribution, simplified. City coordinates: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a> (MIT). Neighboring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Small and far-away islands are left out.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Five parts of the country", ch:"parts", word:"part", parts:true, html:`Know the part first. Then only a few states are left.`},
+    {g:"s", ch:"south"},
+    {g:"se", html:`Minas Gerais lies inland. The other three on the coast, from north to south: Espírito Santo, Rio de Janeiro, São Paulo.`},
+    {g:"co", html:`Mato Grosso on top, Mato Grosso do Sul below it. Goiás in the east, with the Distrito Federal inside.`, play:["you know the lower half of Brazil", "the north completes the map"]},
+    {g:"ne", ch:"north"},
+    {g:"n", html:`Amazonas in the middle, Roraima and Amapá at the top, Acre and Rondônia in the southwest, Pará and Tocantins in the east.`},
+    {t:"All 27 states", html:`Now all of them.`, ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/brazil-states.js?v=2"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=10"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=13"></script><script src="learn/history.js?v=21"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/brazil-states.js?v=4"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

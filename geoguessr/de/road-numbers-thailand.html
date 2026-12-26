@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-road-numbers-thailand.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Straßennummern in Thailand</title>
+<meta name="description" content="Die 1095 liegt im Norden. Eine Ziffer zeigt dir, in welchem von 4 Teilen Thailands du bist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Straßennummern in Thailand">
+<meta property="og:description" content="Die 1095 liegt im Norden. Eine Ziffer zeigt dir, in welchem von 4 Teilen Thailands du bist.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/road-numbers-thailand.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/road-numbers-thailand-1.jpg?v=15ccdb01">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straßennummern in Thailand, 4 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../road-numbers-thailand.html">
+<script src="../learn/lang.js?v=4"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=f8d51e"></script><script src="learn/sound.js?v=c0914a"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="road-numbers-thailand.js?v=666985"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=12"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=10"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=1">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/thailand-roads.js?v=1"></script><script src="learn/names/thailand-roads.js?v=f20fb7"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Straßennummern in Thailand", text:"Die 1095 liegt im Norden. Eine Ziffer zeigt dir, in welchem von {n} Teilen Thailands du bist."}
+  },
+  key:"thailand-roads", id:"throads", country:"Thailand", placeholder:"z. B. 1095 oder Phuket", areaMap:"Ziffernkarte", search:"thailand",
+  layers:[{
+    id:"1", label:"1. Ziffer", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", rule:"Die erste Ziffer entscheidet.",
+    groups:{1:{n:"Der Norden", h:350, s:66}, 2:{n:"Der Nordosten", h:140, s:46}, 3:{n:"Die Mitte, bis zu beiden Küsten", h:46, s:84}, 4:{n:"Der Süden", h:214, s:72}},
+    hints:{3:"Bangkok, die Küste bis Kambodscha und der Westen bis Hua Hin."}
+  }],
+  introTitle:"So liest du eine Straßennummer",
+  intro:`<p>Achte auf Straßen mit <b>drei oder vier Ziffern</b>. Die erste verrät den Landesteil: Die <b>1095</b> liegt im Norden.</p><figure class="photo"><img src="../learn/img/intro-road-numbers-thailand.webp" width="720" height="229" loading="lazy" alt="Grüne Schilder über einer Straße mit den Nummern 214 und 24" style="width:300px;margin:0 auto"><figcaption><mark>2</mark>14 <span>Surin, die Region der 2</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Thai_Highway_No.24.jpg" target="_blank" rel="noopener">Adirach Toumlamoon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>Darauf ist Verlass: Nur 1 von 50 Straßen führt in ein anderes Gebiet.</p>
+    <p>Eine und zwei Ziffern können durchs ganze Land führen. Nummern mit thailändischen Buchstaben davor sind örtliche Straßen, für sie gilt das Muster nicht.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads, the longest ones of each digit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/thailand", "Guide von Plonk It: Thailand", "Alle anderen Hinweise zum Land. Auf Englisch."]],
+  about:`Straßen: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, vereinfacht. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Nachbarländer, Flüsse und Seen: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Norden, Nordosten, Mitte, Süden", en:"North, northeast, middle, south", ch:"1. Ziffer", keys:["1", "2", "3", "4"], html:`Die Fernstraßen 1, 2, 3 und 4 führen in ihr Gebiet.`},
+    {t:"Bereit fürs Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/thailand-roads.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=d9daa5"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=842efa"></script><script src="learn/history.js?v=3f08b3"></script>
+<script src="learn/cosmetics.js?v=aa116a"></script><script src="learn/collection.js?v=0844eb"></script><script src="learn/friends.js?v=2590aa"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=886134"></script><script src="../learn/places/thailand-roads.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script>
+</body></html>
