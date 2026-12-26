@@ -214,7 +214,7 @@ The address bar follows every choice at once, without new entries for the back b
 - **The map shows the part** when an address with `set` is opened (`parted` in `quiz.js` and `map-quiz.js`), also without a page of its own. The rest steps back until the player closes it (× on the map, Esc), opens a place outside of it or goes to another view.
 - **Two kinds of address:** `learnable-world.html` opens with what the player used last. Links on the site go there. The page of a view is exact: what its address does not say is the default (all, find, area map, mixed, no time limit).
 - **One function:** `HIST.address(link)` in `history.js` makes the short address from a full link, for the address bar, the button "Copy link", results and challenges. A quiz page says with `openLink()` what is open, and `HIST.follow()` is called after each choice. A new choice needs both.
-- **In the address:** `set` (not when the page is that of the part), `type`, `order`, `rush`, `view=road`, `quiz` (the choice of a quiz is open, or a quiz runs), `find` (a road filter), `sv`, `terr`, `one` (0 or 1, only when changed), `land` (country, when `set` is a part). A running quiz keeps what was started. A duel has no `quiz`, it comes back by itself.
+- **In the address:** `set` (not when the page is that of the part), `type`, `order`, `rush`, `n` (only so many questions), `view=road`, `quiz` (the choice of a quiz is open, or a quiz runs), `find` (a road filter), `sv`, `terr`, `one` (0 or 1, only when changed), `land` (country, when `set` is a part). A running quiz keeps what was started. A duel has no `quiz`, it comes back by itself.
 - **The name of the page is `LEARN_PAGE`** (`lang.js`), never `location.pathname`. Progress, duels and friends always use the real name.
 - **The first view has no name in its address.** If another layer becomes the first one, shared links change their meaning.
 - `go/` holds the links that were shared before 1.56. They lead to these pages.
@@ -307,3 +307,9 @@ A list of countries at the end builds only their maps. After a change of the tex
 - Curve arrows: `python learn/tools/world_chevrons.py learn` after `world.py`. `SIGNS` lists the types and the source of every country, `UNKNOWN` the ones without solid evidence. A type is a short code (shape, colors, border) from which the drawing, its name and the rings of the large view are made. Tests: `chevrons_test.js` for "All", `clue_test.js` for the two other layers.
 - Road lines: `python learn/tools/road_lines.py learn` after `world.py`. All facts and their sources are in that file, the drawings are made by it too. `none` is the text for a country without a clue.
 - Tests: `lines_test.js`, and `clue_test.js` for the special lines.
+
+## How many questions
+
+- The choice of a quiz has a row for it: all, up to three fixed numbers that fit (`Round.amounts`), or a number of your own, 10 at least. It is remembered for each page (`learn.some`). A part with 10 questions or fewer is always asked as a whole.
+- `Round.cut(keys, seed)` draws the questions from the seed of the round, so both players of a duel get the same ones. `Q.some` is the number, 0 = all.
+- Such a round has a best time of its own (`.n20` behind the key) and stands in the list of rounds, but gives no points and no perfect round (`HIST.add`). The first button after it is the whole quiz.

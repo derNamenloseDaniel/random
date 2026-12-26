@@ -325,8 +325,8 @@ This is
 = : {0}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{2}
 {0} is not right.
 = {0} stimmt nicht.
-{0}. Click the right answer to go on.
-= {0}. Klick auf die richtige Antwort, um weiterzumachen.
+{0}{1}. Click the right answer to go on.
+= {0}{1}. Klick auf die richtige Antwort, um weiterzumachen.
 , not {0} (red)
 = , nicht {0} (rot)
 This {0} is {1} {2}. Click {3} to go on.
@@ -2319,8 +2319,8 @@ Introductions of the pole and clue maps start with real photos
 = Einführungen der Mast- und Hinweiskarten beginnen mit echten Fotos
 Picture from close up
 = Bild von nahem
-Picture. Zoom with the wheel, two fingers or a double click
-= Bild. Zoomen mit Mausrad, zwei Fingern oder Doppelklick
+Picture. A click zooms in, a right click out
+= Bild. Ein Klick zoomt hinein, ein Rechtsklick heraus
 Picture from close up
 = Bild von nahem
 Drawing and real photos
@@ -3989,3 +3989,57 @@ Your suggestion was declined: {0}
 = Dein Vorschlag wurde abgelehnt: {0}
 You take the suggestion back: {0}
 = Du nimmst den Vorschlag zurück: {0}
+Choose how many questions you play: all, a few, or a number of your own.
+= Wähle, wie viele Fragen du spielst: alle, ein paar oder eine eigene Zahl.
+In another tab, the page title counts what is new in your duel.
+= In einem anderen Tab zählt der Seitentitel, was es im Duell Neues gibt.
+Pictures: a click zooms in, a right click zooms out.
+= Bilder: Ein Klick zoomt hinein, ein Rechtsklick wieder heraus.
+A single emoji in the chat is shown larger.
+= Ein einzelnes Emoji im Chat wird größer gezeigt.
+Indonesia: the direction in the names is explained, for example Barat (west).
+= Indonesien: Die Himmelsrichtung im Namen wird erklärt, zum Beispiel Barat (West).
+{0} questions
+= {0} Fragen
+Questions
+= Fragen
+{0} Points come with all questions.
+= {0} Punkte gibt es mit allen Fragen.
+So few are always asked all together.
+= So wenige werden immer alle gefragt.
+Which ones is drawn anew each round. Points come with all questions.
+= Welche, wird jede Runde neu ausgelost. Punkte gibt es mit allen Fragen.
+A number of your own, from 10 on
+= Eine eigene Zahl, ab 10
+A number of your own
+= Eine eigene Zahl
+{0} suggests a quiz
+= {0} schlägt ein Quiz vor
+All right!
+= Alles richtig!
+(west)
+= (West)
+(east)
+= (Ost)
+(north)
+= (Nord)
+(south)
+= (Süd)
+(central)
+= (Mitte)
+(southeast)
+= (Südost)
+(southwest)
+= (Südwest)
+(highlands)
+= (Hochland)
+{0} of {1} at the first try.
+= {0} von {1} beim ersten Versuch.
+suggests a quiz
+= schlägt ein Quiz vor
+{0}. Look at the picture again
+= {0}. Bild noch einmal ansehen
+Pictures of clues have a title. After a right answer, point at the name to see the picture again.
+= Bilder von Hinweisen haben einen Titel. Zeig nach einer richtigen Antwort auf den Namen, um das Bild noch einmal zu sehen.
+Duel: a suggested quiz was announced in English on the German page.
+= Duell: Ein vorgeschlagenes Quiz wurde auf der deutschen Seite auf Englisch angekündigt.
