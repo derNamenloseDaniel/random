@@ -2559,3 +2559,11 @@ Real photos in the introductions of 28 more maps.
 = Echte Fotos in den Einführungen von 28 weiteren Karten.
 Peru in German: “Region” instead of “Departamento”.
 = Peru: „Region“ statt „Departamento“.
+Departments and their numbers
+= Départements und ihre Nummern
+13 regions, then all 96 departments, also by number.
+= Erst 13 Regionen, dann alle 96 Départements, auch nach Nummer.
+Names
+= Namen
+Numbers
+= Nummern

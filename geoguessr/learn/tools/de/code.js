@@ -5,7 +5,7 @@
    value    values in the data that follow a rule
    same     strings of the scripts that look like a text but are none */
 const NOUNS = { // noun: gender, plural
-  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Kennzeichen:"n Kennzeichen", Paar:"n Paare", Leitpfosten:"m Leitpfosten", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
+  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Département:"n Départements", Nummer:"f Nummern", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Kennzeichen:"n Kennzeichen", Paar:"n Paare", Leitpfosten:"m Leitpfosten", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
   Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte",
   Schild:"n Schilder", Abspannseil:"n Abspannseile", Mastspitze:"f Mastspitzen", Mast:"m Masten", Flagge:"f Flaggen", Kontinent:"m Kontinente", Teil:"m Teile", Ort:"m Orte", "Größte Stadt":"f größten Städte", Hauptort:"m Hauptorte", Form:"f Formen", Farbe:"f Farben", Sprache:"f Sprachen"
 };
@@ -37,6 +37,7 @@ const _de = (() => {
 const PLACES = { // towns and regions with a name of their own in German
   italy:{"Genoa":"Genua", "Milan":"Mailand", "Venice":"Venedig", "Florence":"Florenz", "Rome":"Rom", "Naples":"Neapel", "Trieste":"Triest", "Trento":"Trient", "Bolzano":"Bozen", "Merano":"Meran", "Bressanone":"Brixen", "Mantua":"Mantua", "Padua":"Padua", "Siracusa":"Syrakus", "Taranto":"Tarent", "Sicily":"Sizilien", "Calabria":"Kalabrien", "Sardinia":"Sardinien", "Lombardy":"Lombardei", "Lazio":"Latium", "Liguria":"Ligurien", "Piedmont":"Piemont", "Aosta Valley":"Aostatal", "Tuscany":"Toskana", "Friuli Venezia Giulia":"Friaul-Julisch Venetien", "Veneto":"Venetien", "Trentino-South Tyrol":"Trentino-Südtirol", "Marche":"Marken", "Umbria":"Umbrien", "Apulia":"Apulien", "Campania":"Kampanien", "Abruzzo":"Abruzzen"},
   france:{"Strasbourg":"Straßburg", "Nice":"Nizza", "Mulhouse":"Mülhausen", "Corsica":"Korsika"},
+  "departments-france":{"Strasbourg":"Straßburg", "Nice":"Nizza", "Mulhouse":"Mülhausen", "Corsica":"Korsika", "Channel":"Ärmelkanal", "Rhône":"Rhone", "Alsace":"Elsass", "High Alps":"Hochalpen", "Geneva":"Genf", "Lake Geneva":"Genfersee", "Swiss":"Schweizer", "Spain":"Spanien", "Italy":"Italien", "Belgium":"Belgien", "Germany":"Deutschland", "Luxembourg":"Luxemburg", "Belgian":"belgischen", "Loire and Haute-Loire":"Loire und Haute-Loire"},
   germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
 };
 module.exports = { NOUNS, NAMES, PLACES, words,

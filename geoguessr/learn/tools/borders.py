@@ -17,7 +17,7 @@ MAPS = {"russia-phone": ((18.8, 78.2, 11.6), "RUS"), "brazil-phone": (BR, "BRA")
         "south-africa-phone": (ZA, "ZAF"), "south-africa-highways": (ZA, "ZAF"), "germany-states": (DE, "DEU"), "germany-districts": (DE, "DEU"), "austria-states": ((9.52, 49.03, 100), "AUT"), "switzerland-cantons": ((5.95, 47.81, 172), "CHE"),
         "norway-highways": ((4.0, 71.4, 46), "NOR"), "indonesia-provinces": (ID, "IDN"), "indonesia-kabupaten": (ID, "IDN"), "indonesia-clues": (ID, "IDN"),
         "britain-roads": ((-8.8, 60.95, 40), "GBR"), "poland-roads": ((14.0, 54.95, 75), "POL"), "finland-roads": ((19.0, 70.15, 32), "FIN"), "thailand-roads": ((97.2, 20.6, 50), "THA"),
-        "turkey-phone": ((25.5, 42.3, 42), "TUR"), "thailand-phone": ((97.2, 20.6, 50), "THA"), "germany-phone": ((5.86, 55.06, 62), "DEU"), "france-phone": ((-5.3, 51.2, 52), "FRA"), "italy-phone": ((6.5, 47.2, 50), "ITA"),
+        "turkey-phone": ((25.5, 42.3, 42), "TUR"), "thailand-phone": ((97.2, 20.6, 50), "THA"), "germany-phone": ((5.86, 55.06, 62), "DEU"), "france-phone": ((-5.3, 51.2, 52), "FRA"), "france-departments": ((-5.3, 51.2, 52), "FRA"), "italy-phone": ((6.5, 47.2, 50), "ITA"),
         "philippines-provinces": ((116.7, 21.2, 60), "PHL")}
 SKIP = {"KAB", "USG", "CNM", "KAS"}  # leases and strips that no map of ours shows as a country
 

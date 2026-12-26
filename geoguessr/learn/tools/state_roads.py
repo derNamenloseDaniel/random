@@ -1,7 +1,7 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
 ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads,
-turkey-phone, thailand-phone, germany-phone, france-phone, italy-phone,
+turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
 indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
@@ -37,12 +37,13 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "turkey-phone": (q.Proj(25.5, 42.3, 42), "TUR", "TR", 5, .35, 45, (8, 26, 62, 50)),
        "thailand-phone": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
        "germany-phone": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .35, 45, (-9, 42, 30, 60)),
-       "france-phone": (q.Proj(-5.3, 51.2, 52), "FRA", "FR", 5, .35, 45, (-20, 36, 24, 56)),
+       "france-phone": (q.Proj(-5.3, 51.2, 52), "FRA", "FR", 5, .35, 45, (-20, 36, 24, 56)), "france-departments": (q.Proj(-5.3, 51.2, 52), "FRA", "FR", 5, .35, 45, (-20, 36, 24, 56)),
        "italy-phone": (q.Proj(6.5, 47.2, 50), "ITA", "IT", 5, .35, 45, (-9, 30, 34, 52)),
        "russia-phone": (q.Proj(18.8, 78.2, 11.6), "RUS", "RU", 4.5, .25, 45, (5, 28, 180, 80))}
+CLOSE = {"france-departments": 4}  # towns with that many thousand people may stand close to a bigger one, so the search finds Biarritz (next to Bayonne) and Arcachon
 P, A3, CC, LEAST, TOL, BIG, WORLD = SET[KEY]; rd = lambda f: json.load(open(f, encoding="utf-8"))
 def js(p): t = open(os.path.join(OUT, p), encoding="utf-8").read(); return t, json.JSONDecoder().raw_decode(t, t.index("{"))[0]
-D = js(f"data/{KEY}.js")[1]; ITEMS = (D["layers"].get("province") or D["layers"].get("3") or next(iter(D["layers"].values())))["items"]
+D = js(f"data/{KEY}.js")[1]; ITEMS = (D["layers"].get("province") or D["layers"].get("3") or D["layers"].get("department") or next(iter(D["layers"].values())))["items"]
 INSET = {}; FINE = min(1, P.s / 40)  # both carriageways are half a kilometer apart at most
 if KEY == "usa-states":
     from north_america_states import US_PLACE as INSET  # Alaska and Hawaii are drawn below the west
@@ -86,12 +87,12 @@ def towns(have):
         t = names.get(fold(n))
         if t and math.hypot(t[0] - x, t[1] - y) < P.s * .25: continue
         d = min(math.hypot(a - x, b - y) for a, b in seen)
-        if d < LEAST: continue
+        if d < (LEAST * .35 if w >= CLOSE.get(KEY, 1e9) else LEAST): continue
         seen.append((x, y)); keep.append([n, x, y, round(w) if w >= 10 else round(w, 1), round(d, 1)])
     return big, keep
 
 
-NAMES = {"New York City": "New York", "Montréal": "Montreal", "Québec": "Quebec", "Munich": "München", "Nuremberg": "Nürnberg", "Cologne": "Köln", "Hanover": "Hannover", "Vienna": "Wien", "Geneva": "Genève", "Lucerne": "Luzern", "Zurich": "Zürich",
+NAMES = {"Marne La Vallée": "Marne-la-Vallée", "New York City": "New York", "Montréal": "Montreal", "Québec": "Quebec", "Munich": "München", "Nuremberg": "Nürnberg", "Cologne": "Köln", "Hanover": "Hannover", "Vienna": "Wien", "Geneva": "Genève", "Lucerne": "Luzern", "Zurich": "Zürich",
          "Frankfurt am Main": "Frankfurt", "Brunswick": "Braunschweig", "Hamelin": "Hameln", "Constance": "Konstanz", "Sankt Pölten": "St. Pölten", "Biel/Bienne": "Biel", "Paranaque City": "Parañaque", "Legaspi": "Legazpi", "Magugpo Poblacion": "Tagum", "Davao": "Davao City", "NIA Valencia": "Valencia", "Bago City": "Bago", "Cabanatuan City": "Cabanatuan"}
 
 

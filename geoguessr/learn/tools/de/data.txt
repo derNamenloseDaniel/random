@@ -4405,3 +4405,13 @@ Chugoku and Shikoku
 = Chugoku und Shikoku
 Kyushu and Okinawa
 = Kyushu und Okinawa
+
+## departments-france
+Largest city
+= Größte Stadt
+Number
+= Nummer
+Numbers
+= Nummern
+Phone numbers
+= Telefonnummern

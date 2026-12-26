@@ -8653,6 +8653,11 @@ Guilhem Vellut
 = Guilhem Vellut
 CC BY 2.0
 = CC BY 2.0
+A postal code is more exact: its first two digits give the
+= Genauer ist eine Postleitzahl: Ihre ersten zwei Ziffern zeigen das
+department
+= Département
+
 ## phone-codes-italy
 Learnable Phone Codes Italy
 = Lernkarte: Vorwahlen Italien
@@ -10778,3 +10783,421 @@ Australia. A bit more than a quarter of all countries drive on the left
 = Australien. In etwas mehr als einem Viertel aller Länder fährt man links
 Calistemon
 = Calistemon
+
+## departments-france
+Learnable Departments France
+= Lernkarte: Départements Frankreich
+Learn the 13 regions and 96 departments of France and their numbers on a map, with a click quiz for GeoGuessr.
+= Lerne die 13 Regionen und 96 Départements Frankreichs mit ihren Nummern auf der Karte, mit Klick-Quiz für GeoGuessr.
+e.g. 33120, Gironde or Biarritz
+= z. B. 33120, Gironde, Biarritz
+Five in the north, from the Channel to Belgium.
+= Fünf im Norden, vom Ärmelkanal bis Belgien.
+The coast from Le Havre to Mont-Saint-Michel and the land behind it.
+= Die Küste von Le Havre bis Mont-Saint-Michel und das Land dahinter.
+Paris, three small ones around it, then four large ones.
+= Paris, drei kleine darum herum, dann vier große.
+The northeast, from Champagne to the Rhine.
+= Der Nordosten, von der Champagne bis zum Rhein.
+The peninsula in the west.
+= Die Halbinsel im Westen.
+Around Nantes, Angers and Le Mans.
+= Um Nantes, Angers und Le Mans.
+The flat land south of Paris, on both sides of the Loire.
+= Das flache Land südlich von Paris, auf beiden Seiten der Loire.
+From the vineyards around Dijon to the Swiss border.
+= Von den Weinbergen um Dijon bis zur Schweizer Grenze.
+The southwest, from Poitiers down to Spain.
+= Der Südwesten, von Poitiers bis Spanien.
+From old volcanoes to Mont Blanc, with Lyon in the middle.
+= Von alten Vulkanen bis zum Mont Blanc, mit Lyon in der Mitte.
+From Toulouse to the Mediterranean, with most of the Pyrenees.
+= Von Toulouse bis zum Mittelmeer, mit dem größten Teil der Pyrenäen.
+The southeast, from the Rhône to Italy.
+= Der Südosten, von der Rhone bis Italien.
+The island. 2A is the south, 2B the north.
+= Die Insel. 2A ist der Süden, 2B der Norden.
+Long, from Belgium down to Champagne.
+= Lang, von Belgien bis zur Champagne.
+The strip along the Belgian border, around Lille.
+= Der Streifen an der belgischen Grenze, um Lille.
+Just north of Paris, around Beauvais.
+= Gleich nördlich von Paris, um Beauvais.
+The tip closest to England, with Calais.
+= Die Spitze, die England am nächsten ist, mit Calais.
+Around Amiens, out to a bay on the Channel.
+= Um Amiens, bis zu einer Bucht am Ärmelkanal.
+The coast around Caen, with Omaha Beach.
+= Die Küste um Caen, mit Omaha Beach.
+Between Rouen and Paris, around Évreux.
+= Zwischen Rouen und Paris, um Évreux.
+The peninsula with Cherbourg, down to Mont-Saint-Michel.
+= Die Halbinsel mit Cherbourg, bis Mont-Saint-Michel.
+The south of the region, without a coast.
+= Der Süden der Region, ohne Küste.
+The coast with Le Havre and Dieppe.
+= Die Küste mit Le Havre und Dieppe.
+Only the city, the smallest one of all.
+= Nur die Stadt, das kleinste von allen.
+The whole east, half of the region.
+= Der ganze Osten, die Hälfte der Region.
+The west, around Versailles.
+= Der Westen, um Versailles.
+The south, around Évry.
+= Der Süden, um Évry.
+The west side of the capital, with La Défense.
+= Die Westseite der Hauptstadt, mit La Défense.
+Northeast of the capital, with the Stade de France.
+= Nordöstlich der Hauptstadt, mit dem Stade de France.
+Southeast of the capital, around Créteil.
+= Südöstlich der Hauptstadt, um Créteil.
+The north, around Cergy.
+= Der Norden, um Cergy.
+The north, next to Belgium.
+= Der Norden, neben Belgien.
+The southwest, around Troyes.
+= Der Südwesten, um Troyes.
+Champagne, around Reims.
+= Die Champagne, um Reims.
+The south, around Chaumont.
+= Der Süden, um Chaumont.
+Around Nancy, with a narrow arm up to Luxembourg.
+= Um Nancy, mit einem schmalen Arm bis Luxemburg.
+Long, from Belgium to the south, around Verdun.
+= Lang, von Belgien nach Süden, um Verdun.
+Around Metz, next to Luxembourg and Germany.
+= Um Metz, neben Luxemburg und Deutschland.
+The north of Alsace, around Strasbourg.
+= Der Norden vom Elsass, um Straßburg.
+The south of Alsace, around Mulhouse.
+= Der Süden vom Elsass, um Mülhausen.
+The west side of the mountains, around Épinal.
+= Die Westseite der Berge, um Épinal.
+The north coast, around Saint-Brieuc.
+= Die Nordküste, um Saint-Brieuc.
+The western tip, with Brest and Quimper.
+= Die Westspitze, mit Brest und Quimper.
+The east, around Rennes, up to Saint-Malo.
+= Der Osten, um Rennes, bis Saint-Malo.
+The south coast, with Lorient and Vannes.
+= Die Südküste, mit Lorient und Vannes.
+The mouth of the Loire, around Nantes.
+= Die Mündung der Loire, um Nantes.
+Around Angers.
+= Um Angers.
+Without a coast, between Rennes and Le Mans.
+= Ohne Küste, zwischen Rennes und Le Mans.
+Around Le Mans.
+= Um Le Mans.
+The coast south of Nantes.
+= Die Küste südlich von Nantes.
+The southeast, around Bourges.
+= Der Südosten, um Bourges.
+The north, around Chartres.
+= Der Norden, um Chartres.
+The south, around Châteauroux.
+= Der Süden, um Châteauroux.
+The west, around Tours.
+= Der Westen, um Tours.
+Between Tours and Orléans, around Blois.
+= Zwischen Tours und Orléans, um Blois.
+The northeast, around Orléans.
+= Der Nordosten, um Orléans.
+The vineyards around Dijon and Beaune.
+= Die Weinberge um Dijon und Beaune.
+Along the Swiss border, around Besançon.
+= Entlang der Schweizer Grenze, um Besançon.
+On the Swiss border, around Dole.
+= An der Schweizer Grenze, um Dole.
+The west, around Nevers.
+= Der Westen, um Nevers.
+The northeast, around Vesoul.
+= Der Nordosten, um Vesoul.
+The south, around Mâcon.
+= Der Süden, um Mâcon.
+The northwest, around Auxerre.
+= Der Nordwesten, um Auxerre.
+Tiny, right next to Alsace.
+= Winzig, direkt neben dem Elsass.
+Around Angoulême and Cognac.
+= Um Angoulême und Cognac.
+The coast around La Rochelle.
+= Die Küste um La Rochelle.
+The east, around Brive-la-Gaillarde.
+= Der Osten, um Brive-la-Gaillarde.
+The northeast, around Guéret. Hardly any people.
+= Der Nordosten, um Guéret. Kaum Menschen.
+Around Périgueux, with many castles.
+= Um Périgueux, mit vielen Burgen.
+Around Bordeaux. The largest one.
+= Um Bordeaux. Das größte von allen.
+Flat pine forest on the coast south of Bordeaux.
+= Flacher Kiefernwald an der Küste südlich von Bordeaux.
+Between Bordeaux and Toulouse, around Agen.
+= Zwischen Bordeaux und Toulouse, um Agen.
+The southwest corner, with Biarritz and Pau.
+= Die Südwestecke, mit Biarritz und Pau.
+Between La Rochelle and Poitiers, around Niort.
+= Zwischen La Rochelle und Poitiers, um Niort.
+Around Poitiers.
+= Um Poitiers.
+Around Limoges.
+= Um Limoges.
+Between Lyon and Geneva.
+= Zwischen Lyon und Genf.
+The northwest, around Vichy.
+= Der Nordwesten, um Vichy.
+The west side of the Rhône, across from Valence.
+= Die Westseite der Rhone, gegenüber von Valence.
+Old volcanoes around Aurillac.
+= Alte Vulkane um Aurillac.
+The east side of the Rhône, around Valence.
+= Die Ostseite der Rhone, um Valence.
+Around Grenoble, almost to Lyon.
+= Um Grenoble, fast bis Lyon.
+West of Lyon, around Saint-Étienne.
+= Westlich von Lyon, um Saint-Étienne.
+The south, around Le Puy-en-Velay.
+= Der Süden, um Le Puy-en-Velay.
+The volcanoes around Clermont-Ferrand.
+= Die Vulkane um Clermont-Ferrand.
+Small, around Lyon.
+= Klein, um Lyon.
+High Alps on the border with Italy, around Chambéry.
+= Hochalpen an der Grenze zu Italien, um Chambéry.
+Mont Blanc and Annecy, up to Lake Geneva.
+= Mont Blanc und Annecy, bis zum Genfersee.
+The Pyrenees next to Andorra.
+= Die Pyrenäen neben Andorra.
+Around Carcassonne, out to the coast at Narbonne.
+= Um Carcassonne, bis zur Küste bei Narbonne.
+Large and hilly, around Rodez, with the bridge of Millau.
+= Groß und hügelig, um Rodez, mit der Brücke von Millau.
+The east, around Nîmes.
+= Der Osten, um Nîmes.
+Around Toulouse, with a narrow arm into the Pyrenees.
+= Um Toulouse, mit einem schmalen Arm in die Pyrenäen.
+Fields west of Toulouse, around Auch.
+= Felder westlich von Toulouse, um Auch.
+The coast around Montpellier.
+= Die Küste um Montpellier.
+The north, around Cahors.
+= Der Norden, um Cahors.
+The northeast, around Mende. The fewest people of all.
+= Der Nordosten, um Mende. Die wenigsten Menschen von allen.
+The Pyrenees around Tarbes and Lourdes.
+= Die Pyrenäen um Tarbes und Lourdes.
+The coast next to Spain. Some signs are also in Catalan.
+= Die Küste neben Spanien. Manche Schilder sind auch auf Katalanisch.
+Northeast of Toulouse, around Albi.
+= Nordöstlich von Toulouse, um Albi.
+Small, north of Toulouse, around Montauban.
+= Klein, nördlich von Toulouse, um Montauban.
+Without a coast, around Manosque.
+= Ohne Küste, um Manosque.
+The high north, around Gap.
+= Der hohe Norden, um Gap.
+The corner next to Italy, around Nice.
+= Die Ecke neben Italien, um Nizza.
+Around Marseille, with the delta of the Rhône.
+= Um Marseille, mit dem Delta der Rhone.
+The coast around Toulon, with Saint-Tropez.
+= Die Küste um Toulon, mit Saint-Tropez.
+The northwest, around Avignon.
+= Der Nordwesten, um Avignon.
+The south, around Ajaccio.
+= Der Süden, um Ajaccio.
+The north, around Bastia.
+= Der Norden, um Bastia.
+The far north, around Lille.
+= Ganz im Norden, um Lille.
+The north coast, around Rouen.
+= Die Nordküste, um Rouen.
+Paris and around it.
+= Paris und Umgebung.
+The northeast, around Strasbourg and Reims.
+= Der Nordosten, um Straßburg und Reims.
+The peninsula in the west, around Rennes.
+= Die Halbinsel im Westen, um Rennes.
+The west, around Nantes.
+= Der Westen, um Nantes.
+South of Paris, around Orléans.
+= Südlich von Paris, um Orléans.
+The east, around Dijon.
+= Der Osten, um Dijon.
+The southwest, around Bordeaux.
+= Der Südwesten, um Bordeaux.
+The Alps and west of them, around Lyon.
+= Die Alpen und westlich davon, um Lyon.
+The south, around Toulouse.
+= Der Süden, um Toulouse.
+The southeast, around Marseille.
+= Der Südosten, um Marseille.
+The island in the Mediterranean.
+= Die Insel im Mittelmeer.
+Names
+= Namen
+Numbers
+= Nummern
+number
+= Nummer
+numbers
+= Nummern
+department
+= Département
+departments
+= Départements
+Capital
+= Hauptort
+First digit
+= Erste Ziffer
+01 to 09
+= 01 bis 09
+10 to 19
+= 10 bis 19
+2A to 29
+= 2A bis 29
+30 to 39
+= 30 bis 39
+40 to 49
+= 40 bis 49
+50 to 59
+= 50 bis 59
+60 to 69
+= 60 bis 69
+70 to 79
+= 70 bis 79
+80 to 89
+= 80 bis 89
+90 to 95
+= 90 bis 95
+Departments and their numbers
+= Départements und ihre Nummern
+France has 96 departments in Europe. Each has a number, mostly in the order of the alphabet. Corsica has 2A and 2B.
+= Frankreich hat in Europa 96 Départements. Jedes hat eine Nummer, meist nach dem Alphabet. Korsika hat 2A und 2B.
+Sign Bienvenue en Meuse at a road
+= Schild „Bienvenue en Meuse“ an einer Straße
+Welcome to Meuse
+= Willkommen in Meuse
+number 55
+= Nummer 55
+Djampa
+=
+Signs at the border
+= Schilder an der Grenze
+of a department show its name.
+= eines Départements zeigen seinen Namen.
+Postal codes
+= Postleitzahlen
+begin with the number:
+= beginnen mit der Nummer:
+120 is Arcachon in Gironde. In Corsica they begin with 20.
+= 120 ist Arcachon in Gironde. Auf Korsika beginnen sie mit 20.
+Number plates
+= Kennzeichen
+have one at the right end, but owners choose it freely.
+= haben rechts eine Nummer, aber der Halter sucht sie frei aus.
+Yellow D roads
+= Gelbe D-Straßen
+do not help: every department counts its own.
+= helfen nicht: Jedes Département zählt seine eigenen.
+Only a phone number in sight? Its
+= Nur eine Telefonnummer zu sehen? Ihre
+first two digits
+= ersten zwei Ziffern
+give one of five zones.
+= zeigen eine von fünf Zonen.
+Plonk It guide: France
+= Guide von Plonk It: Frankreich
+Not on the map: the overseas departments. Their numbers have three digits, for example 972 for Martinique and 974 for Réunion. 24 municipalities have the postal code of the department next to them. Borders:
+= Nicht auf der Karte: die Départements in Übersee. Ihre Nummern haben drei Ziffern, zum Beispiel 972 für Martinique und 974 für Réunion. 24 Gemeinden haben die Postleitzahl des Nachbar-Départements. Grenzen:
+(IGN Admin Express, 2022,
+=
+Licence Ouverte 2.0
+=
+), simplified. Postal codes:
+= ), vereinfacht. Postleitzahlen:
+La Poste
+=
+(Licence Ouverte 2.0). Numbers and capitals:
+= (Licence Ouverte 2.0). Nummern und Hauptorte:
+. Number plates:
+= . Kennzeichen:
+Service Public
+=
+you know every region of France
+= du kennst jede Region Frankreichs
+the departments are next
+= jetzt kommen die Départements
+Provence and Corsica
+= Provence und Korsika
+All departments
+= Alle Départements
+all departments
+= alle Départements
+All 96, 12 at a time. What you find is ticked off.
+= Alle 96, je 12 auf einmal. Was du findest, wird abgehakt.
+you know every department by name
+= du kennst jedes Département beim Namen
+the numbers are next
+= jetzt kommen die Nummern
+The ten largest cities
+= Die zehn größten Städte
+Start with these: Paris, Marseille, Lyon, Toulouse, Nice, Nantes, Montpellier, Strasbourg, Bordeaux and Lille.
+= Fang mit diesen an: Paris, Marseille, Lyon, Toulouse, Nizza, Nantes, Montpellier, Straßburg, Bordeaux und Lille.
+Next number, next door: the north
+= Nachbarn mit Nachbarnummern: der Norden
+Next number, next door: the south
+= Nachbarn mit Nachbarnummern: der Süden
+pair
+= Paar
+Click any of these two.
+= Klick eines der beiden an.
+The numbers follow the alphabet. Where two names share a word, they often lie side by side.
+= Die Nummern folgen dem Alphabet. Haben zwei Namen ein Wort gemeinsam, liegen sie oft nebeneinander.
+Eure and Eure-et-Loir
+= Eure und Eure-et-Loir
+Marne and Haute-Marne
+= Marne und Haute-Marne
+Bas-Rhin and Haut-Rhin
+= Bas-Rhin und Haut-Rhin
+Indre and Indre-et-Loire
+= Indre und Indre-et-Loire
+Vienne and Haute-Vienne
+= Vienne und Haute-Vienne
+Charente and Charente-Maritime
+= Charente und Charente-Maritime
+Savoie and Haute-Savoie
+= Savoie und Haute-Savoie
+Loire and Haute-Loire
+= Loire und Haute-Loire
+Lot and Lot-et-Garonne
+= Lot und Lot-et-Garonne
+Tarn and Tarn-et-Garonne
+= Tarn und Tarn-et-Garonne
+Pyrénées-Atlantiques and Hautes-Pyrénées
+= Pyrénées-Atlantiques und Hautes-Pyrénées
+Alpes-de-Haute-Provence and Hautes-Alpes
+= Alpes-de-Haute-Provence und Hautes-Alpes
+Numbers around Paris
+= Nummern um Paris
+91 to 95 go around the city: south, west, northeast, southeast, north.
+= 91 bis 95 liegen um die Stadt: Süden, Westen, Nordosten, Südosten, Norden.
+Numbers of the north
+= Nummern im Norden
+Choose a region, then learn its numbers.
+= Wähle eine Region, dann lern ihre Nummern.
+Numbers of the west
+= Nummern im Westen
+Numbers of the middle and the east
+= Nummern in der Mitte und im Osten
+Numbers of the south
+= Nummern im Süden
+All numbers
+= Alle Nummern
+all numbers
+= alle Nummern
+Start with the regions, then the names of one region at a time.
+= Fang mit den Regionen an, dann die Namen, immer eine Region.
+Then the numbers, by region or by their first digit in the map filter.
+= Dann die Nummern, nach Region oder im Kartenfilter nach der ersten Ziffer.
