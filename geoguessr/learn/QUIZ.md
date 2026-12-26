@@ -88,6 +88,7 @@ window.LEARN = {
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.
+`{955}` in a format is the code, too, but with other digits: another code of the same place, `parse` leads to the key. If `a` names several codes (`954/955`), the button of "Highlight" shows the key, and each of them can be typed.
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
@@ -198,6 +199,7 @@ Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was r
 - `by`, `two`: a question with two or three answers beside the map. The arrow keys left, right and down answer. `picture:true`: the picture of a country (`img`) is shown in its panel.
 - Writing on signs: `FONTS=... python learn/tools/world_writing.py learn` after `world.py`. The tables of clues with their sources are in that file, `world_clues.py` makes the data of such a page. `together:true` in `LEARN`: the panel of a country also shows its clues from the other layers.
 - License plates: `FONTS=... python learn/tools/world_plates.py learn` after `world.py`. The second layer shows a plate together with a second clue (land, script, driving side), so only one country is left.
+- Endings and calling codes: `FONTS=... PSL=<public_suffix_list.dat> python learn/tools/world_codes.py learn` after `world.py`. On this page the countries show their own ending or code (`a`), and in the second layer the color of its family. In the mixed layer a clue has more than one picture (`pics`), each question takes another one.
 - Bollards: `python learn/tools/world_bollards.py learn` after `world.py`. `POST` describes each post, front and back; three layers by difficulty.
 - Road lines: `python learn/tools/road_lines.py learn` after `world.py`. All facts and their sources are in that file, the drawings are made by it too. `none` is the text for a country without a clue.
 - Tests: `lines_test.js`, and `clue_test.js` for the special lines.

@@ -36,7 +36,8 @@ for p, cs in sorted(CODES.items(), key=lambda x: min(x[1].split())):
 CAP = {v["city"][0]: v["city"] for v in P.values()}; two = {}
 for z, n in ZONE.items():
     g = unary_union([s.buffer(.35, join_style=2) for s in shapes[z]]).buffer(-.35, join_style=2); inside = [v["n"] for v in three.values() if v["g"] == z]  # closes the hairlines between the provinces
-    two[z] = dict(n=n, a=z, g=z, c=0, d=q.area_path(g, .3), l=q._labels(g), b=[round(v, 1) for v in g.bounds], city=CAP[BIG[z]], more=[["Provinces", ", ".join(inside)]] if len(inside) > 1 else [])
+    more_l = [three["979"]["l"][0]] if z == "97" else []  # Palencia lies alone, so it gets its own number
+    two[z] = dict(n=n, a=z, g=z, c=0, d=q.area_path(g, .3), l=q._labels(g) + more_l, b=[round(v, 1) for v in g.bounds], city=CAP[BIG[z]], more=[["Provinces", ", ".join(inside)]] if len(inside) > 1 else [])
 out = {"fit": D["fit"], "layers": {"zone": {"items": two}, "code": {"items": three}}, "codes": {CODES[k].split()[0]: CODES[k] + "".join(" 8" + c[1:] for c in CODES[k].split() if "8" + c[1:] in EIGHT) for k in CODES}}
 q.write_js(f"{LEARN}/data/spain-phone.js", "window.LEARN_DATA", out)
 f = D["fit"]; s = 100 / max(f[2] - f[0], f[3] - f[1])

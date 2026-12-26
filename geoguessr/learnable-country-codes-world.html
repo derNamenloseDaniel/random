@@ -7,6 +7,7 @@
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
+<style>/* the drawings in the lists as wide as on the other maps with signs */ .clue:has(>img[src*="/world-codes/"]){grid-template-columns:92px 1fr} :is(.clue,.trow)>img[src*="/world-codes/"]{width:92px;height:auto;max-width:none;object-fit:contain;background:none;border-radius:0}</style>
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=3">
 </head><body>
@@ -55,7 +56,7 @@ window.LEARN = {
     }
   }],
   introTitle:"How to use endings and codes",
-  intro:`<p>Vans, shop signs and ads often show a web address, sometimes a phone number with a plus. Both give you the country: <b>.ch</b> and <b>+41</b> are Switzerland.</p><!--photo-->
+  intro:`<p>Vans, shop signs and ads often show a web address, sometimes a phone number with a plus. Both give you the country: <b>.ch</b> and <b>+41</b> are Switzerland.</p><figure class="photo"><img src="learn/img/intro-country-codes-world.webp" width="360" height="335" loading="lazy" alt="Parcel van with the address www.ppl.cz on its back door" style="width:min(300px,100%);margin:0 auto"><figcaption>www.ppl<mark>.cz</mark> <span>Czechia</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Nikolajka,_dod%C3%A1vka_PPL.jpg" target="_blank" rel="noopener">ŠJů</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, cropped</small></figure>
     <p>The first digit after the plus is the part of the world: 3 and 4 are Europe, 5 is Latin America, 2 is Africa.</p>
     <p>.com is everywhere, and so are foreign endings such as .tv or .io. Trust an address only when the language, the plates or the road fit, too.</p>`,
   links:[["https://www.iana.org/domains/root/db", "IANA: all endings", "The official list, with who runs each one."]],

@@ -16,20 +16,20 @@ window.mixUp = (list, row, id) => {
   lastMix[id] = key(best || []); return best || [];
 };
 /* "Highlight": all numbers of the round, always visible. One block for each group, the last digit decides the column, so every number keeps its place.
-   list: [{k, code, g (group), c (color)}]. mark() shows the state, key() takes typed digits and gives back the number they stand for */
+   list: [{k, code, more (other numbers for the same place, only typed), g (group), c (color)}]. mark() shows the state, key() takes typed digits and gives back the number they stand for */
 window.codeList = (box, list) => {
-  const few = list.length < 13, col = c => +c.at(-1) || 10, by = new Map(), bare = c => c.replace(/^0/, ""), esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let typed = "";
+  const few = list.length < 13, col = c => +c.at(-1) || 10, by = new Map(), bare = c => c.replace(/^0/, ""), ways = x => [x.code, ...x.more || []].map(bare), esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`); let typed = "";
   for (const x of list) by.set(few ? "" : x.g, [...(by.get(few ? "" : x.g) || []), x]);
   if (!few && (by.size > 13 || matchMedia("(max-width:820px)").matches)) { let to = null; for (const [g, l] of [...by]) if (l.length < 4) { by.delete(g); if (!to || to.length + l.length > 10) by.set("+" + g, to = []); to.push(...l); } } // phones and long lists: small blocks share a row, so everything has room
   const tight = !few && by.size > 12 && list.length < by.size * 6; if (tight) { by.clear(); [...list].sort((a, b) => a.code < b.code ? -1 : 1).forEach((x, i) => { const r = Math.floor(i / 10); by.set(r, [...(by.get(r) || []), x]); }); } // rows that would stay half empty, as for Turkey (222, 224, 226, 228): full rows in order
   const pen = document.createElement("canvas").getContext("2d"), ink = c => { pen.fillStyle = "#fff"; pen.fillStyle = c; const [r, g, b] = pen.fillStyle.match(/[\da-f]{2}/gi).map(v => parseInt(v, 16)); return r * .3 + g * .59 + b * .11 < 118 ? ";color:#fff" : ""; };
   box.className = "codes" + (few ? " few" : ""); box.innerHTML = [...by.values()].map(l => { const own = !few && !tight && new Set(l.map(x => col(x.code))).size === l.length && new Set(l.map(x => x.code.length)).size === 1; return `<div>${l.map(x => `<button type="button" data-p="${esc(x.k)}" style="--c:${x.c}${ink(x.c)}${own ? `;grid-column:${col(x.code)};grid-row:1` : ""}">${esc(x.code)}</button>`).join("")}</div>`; }).join("");
-  const btns = [...box.querySelectorAll("button")], pre = () => { for (const b of btns) b.classList.toggle("pre", !!typed && bare(b.textContent).startsWith(typed)); };
+  const btns = [...box.querySelectorAll("button")], pre = () => { for (const [i, x] of [...by.values()].flat().entries()) btns[i].classList.toggle("pre", !!typed && ways(x).some(w => w.startsWith(typed))); };
   return {
     mark(o = {}) { typed = ""; for (const b of btns) { const k = b.dataset.p; b.className = o.right === k ? "right" : o.wrong === k ? "wrong" : o.done?.has(k) ? "done" : o.off?.(k) ? "off" : ""; } },
     key(k) { // several digits one after the other, Backspace takes one back
-      const find = () => list.filter(x => bare(x.code).startsWith(typed)); if (k === "backspace") typed = typed.slice(0, -1); else if (k !== "enter") { if (!typed && k === "0") return null; typed += k; if (!find().length) typed = find((typed = k)).length ? k : ""; }
-      const l = typed ? find() : [], hit = l.find(x => bare(x.code) === typed); pre(); if (hit && (l.length === 1 || k === "enter")) { typed = ""; pre(); return hit.k; } return null;
+      const find = () => list.filter(x => ways(x).some(w => w.startsWith(typed))); if (k === "backspace") typed = typed.slice(0, -1); else if (k !== "enter") { if (!typed && k === "0") return null; typed += k; if (!find().length) typed = find((typed = k)).length ? k : ""; }
+      const l = typed ? find() : [], hit = l.find(x => ways(x).includes(typed)); pre(); if (hit && (l.length === 1 || k === "enter")) { typed = ""; pre(); return hit.k; } return null;
     },
     get typed() { return typed; }
   };

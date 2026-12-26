@@ -10780,7 +10780,7 @@ Calistemon
 = Calistemon
 ## country-codes-world
 Learnable Country Codes
-= Lernkarte: Endungen und Ländervorwahlen
+= Lernkarte: Ländercodes
 Learn which country an internet ending such as .ch or a calling code such as +41 belongs to. For every country in GeoGuessr.
 = Lern, zu welchem Land eine Internetendung wie .ch oder eine Vorwahl wie +41 gehört. Für jedes Land in GeoGuessr.
 e.g. Croatia, .hr or +385
@@ -10848,11 +10848,11 @@ From Turkey and the Middle East to India and Mongolia.
 Africa. Only South Africa and Egypt have two digits.
 = Afrika. Nur Südafrika und Ägypten haben zwei Ziffern.
 Mixed
-= Gemischt
+= Mix
 country code
-= Länderkennung
+= Ländercode
 country codes
-= Länderkennungen
+= Ländercodes
 No ending and no code of its own.
 = Weder eigene Endung noch eigene Vorwahl.
 How to use endings and codes
@@ -10947,6 +10947,12 @@ Then the calling codes, one first digit at a time.
 = Dann die Vorwahlen, eine Anfangsziffer nach der anderen.
 In the game, look at vans and shop windows. Several addresses with the same ending are a good sign.
 = Schau im Spiel auf Lieferwagen und Schaufenster. Mehrere Adressen mit derselben Endung sind ein gutes Zeichen.
+Parcel van with the address www.ppl.cz on its back door
+= Paketwagen mit der Adresse www.ppl.cz auf der Hecktür
+www.ppl
+= www.ppl
+ŠJů
+= ŠJů
 ## phone-codes-spain
 Learnable Phone Codes Spain
 = Lernkarte: Vorwahlen Spanien
@@ -11096,3 +11102,7 @@ big cities
 = große Städte
 Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma and Bilbao. You will see these most often.
 = Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma und Bilbao. Diese siehst du am häufigsten.
+Van of a winery with the number 957 53 74 45
+= Lieferwagen einer Weinkellerei mit der Nummer 957 53 74 45
+CFA1877
+= CFA1877
