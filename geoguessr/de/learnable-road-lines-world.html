@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="../learn/friends.css?v=1">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
-<script src="learn/words.js?v=136f18"></script><script src="learn/catalog.js?v=47d24f"></script><script src="learn/related.js?v=8040c0"></script>
+<script src="learn/words.js?v=136f18"></script><script src="learn/catalog.js?v=4cc726"></script><script src="learn/related.js?v=8040c0"></script>
 <script src="../learn/data/world-lines.js?v=1"></script><script src="learn/names/world-lines.js?v=e51b59"></script>
 <script>
 window.LEARN = {
@@ -234,7 +234,7 @@ window.LEARN = {
     },
     by:"m", two:[["W", "Weiß", "white"], ["Y", "Gelb", "yellow"], ["B", "Beides", "weiß und gelb, beides ist üblich"]], task:"Welche Farbe hat die Linie in der Mitte der Straße? Die Pfeiltasten gehen auch.",
     tints:{W:{h:46, s:42, l:26}, Y:{h:47, s:92}, B:{h:204, s:66}, 0:{h:215, s:7}},
-    facts:v => [["In der Mitte", {W:"white", Y:"yellow", B:"weiß oder gelb"}[v.m] || "unknown"], ...(v.e ? [["Am Rand", "yellow"]] : []), ...(v.sv === 2 ? [] : [["Street View", "no"]])],
+    facts:v => [["In der Mitte", {W:"white", Y:"yellow", B:"weiß oder gelb"}[v.m] || "unknown"], ...(v.e ? [["Am Rand", "yellow"]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "no"]])],
     note:`<p class="svn"><b>Die Linie in der Mitte der Straße</b></p><ul class="key"><li><i style="background:hsl(46 42% 90%);outline:1px solid var(--line)"></i>Weiß</li><li><i style="background:hsl(47 92% 62%)"></i>Gelb</li><li><i style="background:hsl(204 66% 62%)"></i>Beides üblich</li><li><i style="background:hsl(215 7% 62%)"></i>Nicht abgefragt</li></ul>`
   }, {
     id:"special", label:"Besondere", unit:["Linie", "Linien"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, thing:"Linie", none:"Hier gibt es keine besonderen Linien.",
@@ -273,13 +273,13 @@ window.LEARN = {
   intro:`<p>Schau zuerst auf die Mitte der Straße. Eine gelbe Linie schließt fast ganz Europa und den größten Teil Afrikas aus.</p><figure class="photo"><img src="../learn/img/intro-road-lines-world.webp" width="720" height="279" loading="lazy" alt="Straße in Brasilien mit gelber Strichlinie in der Mitte und weißen Linien am Rand" style="width:300px;margin:0 auto"><figcaption><mark>Gelb</mark> in der Mitte, weiß am Rand <span>Brasilien</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Rio-Santos,_dezembro_de_2011_-_panoramio.jpg" target="_blank" rel="noopener">Kell Kell</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, zugeschnitten</small></figure>
     <p>Schau dann auf den Rand: Gelbe, gestrichelte oder fehlende Linien lassen oft nur wenige Länder übrig.</p>
     <p>Jedes Land hat Ausnahmen, zum Beispiel an Baustellen, in Städten oder auf alten Straßen. Sieh dir zwei oder drei Stellen an, bevor du dich entscheidest.</p>
-    <p>Das Quiz fragt nur Länder ab, die es in Street View gibt. In den Quiz-Einstellungen kannst du auf alle Länder umstellen.</p>`,
+    <p>Das Quiz fragt nur Länder ab, die im Spiel vorkommen. In den Quiz-Einstellungen kannst du auf alle Länder umstellen.</p>`,
   links:[["https://geohints.com/meta/lines", "GeoHints: Straßenlinien", "Fotos der Linien aller Länder aus Street View."], ["https://geomastr.com/road-lines", "Geomastr: Straßenlinien", "Eine Karte mit Fotos."]],
-  about:`Für jedes Land verglichen: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">„Colours of Centre Line“</a> auf Wikimedia Commons, <a href="https://geohints.com/meta/lines" target="_blank" rel="noopener">GeoHints</a>, <a href="https://geomastr.com/road-lines" target="_blank" rel="noopener">Geomastr</a> und <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Länder ohne Street View stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
+  about:`Für jedes Land verglichen: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">„Colours of Centre Line“</a> auf Wikimedia Commons, <a href="https://geohints.com/meta/lines" target="_blank" rel="noopener">GeoHints</a>, <a href="https://geomastr.com/road-lines" target="_blank" rel="noopener">Geomastr</a> und <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Länder, die im Spiel nicht vorkommen, stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
-    {t:"Wo die Linie gelb ist", en:"Where the line is yellow", ch:"gelbe Linien", html:`Überall sonst in Street View ist sie weiß, oder beides ist üblich.`, parts:{
+    {t:"Wo die Linie gelb ist", en:"Where the line is yellow", ch:"gelbe Linien", html:`Überall sonst im Spiel ist sie weiß, oder beides ist üblich.`, parts:{
       north:{n:"Nord- und Mittelamerika", k:"CA US MX GT CR PA DO", h:140, t:"Alle, ohne Ausnahme."},
       south:{n:"Nördliches Südamerika", k:"CO EC PE BR PY", h:94, t:"Von Kolumbien bis Paraguay."},
       east:{n:"Ost- und Südostasien", k:"KR TW TH KH", h:4, t:"Südkorea, Taiwan, Thailand und Kambodscha."},
@@ -307,7 +307,7 @@ window.LEARN = {
   for (const [k, {img, m, e, ...v}] of Object.entries(D.mid.items)) I[k] = {...v, skip:v.skip || 1};
 }
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=e8a042"></script><script src="learn/round.js?v=082536"></script><script src="learn/picker.js?v=be05d5"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fa14bc"></script><script src="learn/history.js?v=8e396f"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=e8a042"></script><script src="learn/round.js?v=082536"></script><script src="learn/picker.js?v=a0cbf9"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fa14bc"></script><script src="learn/history.js?v=8e396f"></script>
 <script src="learn/friends.js?v=9f13ca"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=8ca446"></script><script src="../learn/places/world-lines.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=8cab8a"></script><script src="learn/look.js?v=2b5617"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=261343"></script><script src="../learn/places/world-lines.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=8cab8a"></script><script src="learn/look.js?v=2b5617"></script>
 </body></html>

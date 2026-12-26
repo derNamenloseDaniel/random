@@ -1497,12 +1497,12 @@ Also called
 = Auch genannt
 Former names
 = Frühere Namen
-In Street View
+In GeoGuessr
 =
 with territories
 = mit Gebieten
-Only what you can really get in the game.
-= Nur was im Spiel wirklich vorkommen kann.
+Only countries that come up in the game.
+= Nur Länder, die im Spiel vorkommen.
 All {0} territories
 = Alle {0} Gebiete
 That was {0}. It belongs to {1}, so it is a correct answer.
@@ -2303,8 +2303,8 @@ Like in the game.
 = Wie im Spiel.
 All countries
 = Alle Länder
-Also those without Street View.
-= Auch die ohne Street View.
+Also those that never come up.
+= Auch die, die nie vorkommen.
 {0} of {1} right
 = {0} von {1} richtig
 Here you always click: the name is the question.

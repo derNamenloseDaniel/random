@@ -75,7 +75,7 @@ const full = k => cur + "/" + k, kindOf = f => f.slice(0, f.indexOf("/")), keyOf
 const TYPES = {high:"Highlight", two:"Eins von zwei", find:"Finden", name:"Benennen", namew:"Benennen, schriftlich", flag:"Flagge", flagw:"Flagge, schriftlich", shape:"Umriss", shapew:"Umriss, geschrieben", abbr:"Kürzel", abbrw:"Kürzel, geschrieben", towns:"Orte"}; let type = "find"; // find: click it on the map, name: the reverse, towns: a road by the towns on it, flag: the country of a flag, shape: the name of an outline, abbr: the state of two letters. ...w: the answer is written (layer option `write`)
 const written = t => /w$/.test(t || ""), picked = t => t === "name" || t === "shape" /* four answers to choose from */ || t === "high" /* all of them: the number of a marked area */ || t === "two" /* one of two answers, see `two` of the layer */, marked = t => t === "two" || t === "name" || t === "namew" || t === "high", byFlag = t => t === "flag" || t === "flagw", typed = () => written(Q?.type);
 const typesOf = l => (l.modes || (l.ask === "number" ? ["find", "high"] : ["find"])).flatMap(t => l.write && TYPES[t + "w"] ? [t, t + "w"] : [t]).filter(t => TYPES[t] && (t !== "towns" || Object.values(D.layers[l.id].items).some(v => v.via?.length && !v.skip)));
-/* Territories (t: the country they belong to) are asked only with the option for it, a click on one counts for its country. sv 2: in Street View */
+/* Territories (t: the country they belong to) are asked only with the option for it, a click on one counts for its country. sv 2: official Street View, so it comes up in the game */
 const never = (v, t = type) => v.t ? !opt.terr || !L?.terr || v.skip > 1 || byFlag(t) && !v.img : v.skip, scoped = l => opt.sv && !!C.layers.find(q => q.id === l).scope;
 const idsOf = (l, t = type) => { const o = D.layers[l].items, sv = scoped(l); return Object.keys(o).filter(k => !never(o[k], t) && (!sv || o[k].sv === 2) && (t !== "towns" || o[k].via?.length) && !(opt.one && o[k].of && o[k].on)).map(k => l + "/" + k); }, all = () => idsOf(mode); // everything that can be asked
 const ofGroup = g => all().filter(f => itemOf(f).g === g), units = () => L.unit, hintOf = k => byFlag(Q?.type) ? I[k].fh : L.hints?.[k];
@@ -798,7 +798,7 @@ function layAside() { // filters make room for a quiz and come back after it
   if (filt) { const t = $("#find").value; before = null; setFilter(null, true); kept = t; } if (sel) { const id = sel.id; select(null); laid = id; } clearFind(true);
 }
 function putBack() { if (kept) { const t = kept; $("#find").value = t; runFilter(t); } if (laid) select(laid); }
-const scopeText = () => [scoped(mode) && "In Street View", opt.terr && L.terr && "mit Gebieten"].filter(Boolean);
+const scopeText = () => [scoped(mode) && "In GeoGuessr", opt.terr && L.terr && "mit Gebieten"].filter(Boolean);
 const tagsOf = q => [C.layers.length > 1 && L.label, q.label, ...scopeText(), typesOf(L).length > 1 && TYPES[q.type], q.row && "der Reihe nach", onRoad() && "Straßenkarte", Round.tag(q.rush)].filter(Boolean), nowText = () => tagsOf(Q).map(esc).join(" · "); // above the clock: which quiz is running
 function begin(only, row, from) { // only: just these, row: in order, from: the set they were missed in
   Duel.free(); const rival = Duel.take(), set = setId, keys = rival?.keys || only || keysFor(set); if (!keys.length) return; least = null; row = !!row && !!ORDER(); picker?.close(true); clearTimeout(wait); clearInterval(tick); layAside(); pinned = hov = Q = null; folded = false; show(null); $("#panel").scrollTop = 0;

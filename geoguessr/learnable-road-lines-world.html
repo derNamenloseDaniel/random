@@ -233,7 +233,7 @@ window.LEARN = {
     },
     by:"m", two:[["W", "White", "white"], ["Y", "Yellow", "yellow"], ["B", "Both", "white and yellow, both are common"]], task:"Which color is the line in the middle of the road? The arrow keys work too.",
     tints:{W:{h:46, s:42, l:26}, Y:{h:47, s:92}, B:{h:204, s:66}, 0:{h:215, s:7}},
-    facts:v => [["In the middle", {W:"white", Y:"yellow", B:"white or yellow"}[v.m] || "unknown"], ...(v.e ? [["At the edges", "yellow"]] : []), ...(v.sv === 2 ? [] : [["Street View", "no"]])],
+    facts:v => [["In the middle", {W:"white", Y:"yellow", B:"white or yellow"}[v.m] || "unknown"], ...(v.e ? [["At the edges", "yellow"]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "no"]])],
     note:`<p class="svn"><b>The line in the middle of the road</b></p><ul class="key"><li><i style="background:hsl(46 42% 90%);outline:1px solid var(--line)"></i>White</li><li><i style="background:hsl(47 92% 62%)"></i>Yellow</li><li><i style="background:hsl(204 66% 62%)"></i>Both are common</li><li><i style="background:hsl(215 7% 62%)"></i>Not asked</li></ul>`
   }, {
     id:"special", label:"Special", unit:["line", "lines"], clues:["country", "countries"], ask:"image", show:"name", dots:true, thing:"line", none:"No special lines here.",
@@ -272,13 +272,13 @@ window.LEARN = {
   intro:`<p>Look at the middle of the road first. A yellow line rules out nearly all of Europe and most of Africa.</p><figure class="photo"><img src="learn/img/intro-road-lines-world.webp" width="720" height="279" loading="lazy" alt="Road in Brazil with a yellow dashed line in the middle and white lines at the edges" style="width:300px;margin:0 auto"><figcaption><mark>Yellow</mark> in the middle, white at the edges <span>Brazil</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Rio-Santos,_dezembro_de_2011_-_panoramio.jpg" target="_blank" rel="noopener">Kell Kell</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, cropped</small></figure>
     <p>Then look at the edges: yellow, dashed or missing lines often leave just a few countries.</p>
     <p>Every country has exceptions, for example at road works, in cities or on old roads. Look at two or three places before you decide.</p>
-    <p>The quiz asks only for countries in Street View. You can switch to all countries in the quiz settings.</p>`,
+    <p>The quiz asks only for countries that come up in the game. You can switch to all countries in the quiz settings.</p>`,
   links:[["https://geohints.com/meta/lines", "GeoHints: road lines", "Street View photos of the lines of every country."], ["https://geomastr.com/road-lines", "Geomastr: road lines", "A map with photos."]],
-  about:`Compared for every country: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">"Colours of Centre Line"</a> on Wikimedia Commons, <a href="https://geohints.com/meta/lines" target="_blank" rel="noopener">GeoHints</a>, <a href="https://geomastr.com/road-lines" target="_blank" rel="noopener">Geomastr</a> and <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Countries without Street View come from the first map alone. Where the sources disagree, a country is gray and not asked. The source is linked below every special line. All drawings are our own. Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  about:`Compared for every country: <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">"Colours of Centre Line"</a> on Wikimedia Commons, <a href="https://geohints.com/meta/lines" target="_blank" rel="noopener">GeoHints</a>, <a href="https://geomastr.com/road-lines" target="_blank" rel="noopener">Geomastr</a> and <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. Countries that do not come up in the game come from the first map alone. Where the sources disagree, a country is gray and not asked. The source is linked below every special line. All drawings are our own. Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
-    {t:"Where the line is yellow", ch:"yellow lines", html:`Everywhere else in Street View it is white, or both are common.`, parts:{
+    {t:"Where the line is yellow", ch:"yellow lines", html:`Everywhere else in the game it is white, or both are common.`, parts:{
       north:{n:"North and Central America", k:"CA US MX GT CR PA DO", h:140, t:"All of them, without an exception."},
       south:{n:"Northern South America", k:"CO EC PE BR PY", h:94, t:"From Colombia to Paraguay."},
       east:{n:"East and Southeast Asia", k:"KR TW TH KH", h:4, t:"South Korea, Taiwan, Thailand and Cambodia."},

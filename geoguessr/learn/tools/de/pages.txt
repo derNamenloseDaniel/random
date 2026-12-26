@@ -1486,8 +1486,8 @@ Kota
 = : eine eigenständige Stadt, auf derselben Ebene wie ein Kabupaten.
 Some names are on the map twice: the city and the kabupaten around it, like
 = Manche Namen gibt es auf der Karte zweimal: die Stadt und den Kabupaten drumherum, etwa
-There is almost no Street View in Papua, so its kabupaten come last.
-= In Papua gibt es fast kein Street View, darum kommen die Kabupaten dort zuletzt.
+The game almost never comes to Papua, so its kabupaten come last.
+= Papua kommt im Spiel fast nie vor, darum kommen die Kabupaten dort zuletzt.
 Where to find the kabupaten
 = Wo der Kabupaten steht
 Borders:
@@ -1682,8 +1682,8 @@ Sumatra, the south
 = Sumatra, der Süden
 Sumatra, the north
 = Sumatra, der Norden
-There is almost no Street View here. Learn it last, or not at all.
-= Hier gibt es fast kein Street View. Lern es zuletzt oder gar nicht.
+The game almost never comes here. Learn it last, or not at all.
+= Kommt im Spiel fast nie vor. Lern es zuletzt oder gar nicht.
 all kabupaten
 = alle Kabupaten
 All 514, 12 at a time. What you find is ticked off, also during a break.
@@ -4757,7 +4757,7 @@ support pole
 next to it is painted. Poles differ within a province, so look at more than one.
 = daneben bemalt. Masten unterscheiden sich auch innerhalb einer Provinz, schau dir also mehr als einen an.
 Papua and the Maluku islands are left out, they have hardly any coverage.
-= Papua und die Molukken fehlen, dort gibt es kaum Street View.
+= Papua und die Molukken fehlen, sie kommen im Spiel kaum vor.
 video by Azuryne
 = Video von Azuryne
 (public domain), which draws East and North Kalimantan as one area.
@@ -4834,8 +4834,8 @@ Six provinces. Gorontalo is the only one without a direction in its name.
 = Sechs Provinzen. Gorontalo ist die einzige ohne Himmelsrichtung im Namen.
 The islands between Sulawesi and Papua.
 = Die Inseln zwischen Sulawesi und Papua.
-Six provinces since 2022. There is almost no Street View here, so learn it last.
-= Seit 2022 sechs Provinzen. Hier gibt es fast kein Street View, lern sie also zuletzt.
+Six provinces since 2022. The game almost never comes here, so learn it last.
+= Seit 2022 sechs Provinzen. Sie kommen im Spiel fast nie vor, lern sie also zuletzt.
 The northern tip of Sumatra.
 = Die Nordspitze von Sumatra.
 Around Lake Toba, with Nias in the west.
@@ -4918,8 +4918,8 @@ islands
 = Inseln
 The five big ones
 = Die fünf großen
-They have most of the Street View.
-= Hier gibt es das meiste Street View.
+Most places in the game are here.
+= Hier liegen die meisten Orte im Spiel.
 Around Sumatra and Java
 = Um Sumatra und Java
 West of Sumatra the islands are far from each other, east of it they lie close to the coast.
@@ -5441,28 +5441,28 @@ Right: 143 countries
 = Rechts: 143 Länder
 On which side of the road do they drive here? The arrow keys work too.
 = Auf welcher Straßenseite fährt man hier? Die Pfeiltasten gehen auch.
-Street View
+In GeoGuessr
 =
 Yes
 = Ja
-in Street View
+in GeoGuessr
 =
 No
 = Nein
-not in Street View
-= nicht in Street View
-Is this country in Street View?
-= Gibt es dieses Land in Street View?
+not in GeoGuessr
+= nicht in GeoGuessr
+Does this country come up in GeoGuessr?
+= Kommt dieses Land in GeoGuessr vor?
 yes
 = ja
-none
+no
 = nein
 only a few places, not asked in the quiz
 = nur wenige Orte, kommt im Quiz nicht vor
 102 countries
 = 102 Länder
-and 17 territories are officially in Street View.
-= und 17 Gebiete gibt es offiziell in Street View.
+and 17 territories have official coverage.
+= und 17 Gebiete sind offiziell abgedeckt.
 Last new country: Kosovo, July 2026
 = Letztes neues Land: Kosovo, Juli 2026
 Official
@@ -5523,8 +5523,8 @@ Being British once is a good guess, but not always right. The U.S. Virgin Island
 = Früher britisch heißt oft links, aber nicht immer. Die Amerikanischen Jungferninseln sind der einzige Teil der USA mit Linksverkehr.
 Where the game can take you
 = Wohin dich das Spiel führen kann
-Green countries are officially in Street View, 102 in all. Yellow ones have only a few places, for example a museum or a temple. If a country is gray, you can rule it out.
-= Grüne Länder gibt es offiziell in Street View, insgesamt 102. Bei gelben sind es nur wenige Orte, zum Beispiel ein Museum oder ein Tempel. Ist ein Land grau, kannst du es ausschließen.
+Green countries come up in the game. They have official coverage, 102 in all. Yellow ones have only a few places, for example a museum or a temple. If a country is gray, you can rule it out.
+= Grüne Länder kommen im Spiel vor. Sie sind offiziell abgedeckt, insgesamt 102. Bei gelben sind es nur wenige Orte, zum Beispiel ein Museum oder ein Tempel. Ist ein Land grau, kannst du es ausschließen.
 Tiny countries are dots until you zoom in. The sea around their islands counts too.
 = Winzige Länder sind Punkte, bis du hineinzoomst. Das Meer um ihre Inseln zählt mit.
 Territories such as Greenland belong to a country: a click on one counts for that country. An option in the quiz settings asks for them as well.
@@ -6647,8 +6647,8 @@ Then look at the edges: yellow, dashed or missing lines often leave just a few c
 = Schau dann auf den Rand: Gelbe, gestrichelte oder fehlende Linien lassen oft nur wenige Länder übrig.
 Every country has exceptions, for example at road works, in cities or on old roads. Look at two or three places before you decide.
 = Jedes Land hat Ausnahmen, zum Beispiel an Baustellen, in Städten oder auf alten Straßen. Sieh dir zwei oder drei Stellen an, bevor du dich entscheidest.
-The quiz asks only for countries in Street View. You can switch to all countries in the quiz settings.
-= Das Quiz fragt nur Länder ab, die es in Street View gibt. In den Quiz-Einstellungen kannst du auf alle Länder umstellen.
+The quiz asks only for countries that come up in the game. You can switch to all countries in the quiz settings.
+= Das Quiz fragt nur Länder ab, die im Spiel vorkommen. In den Quiz-Einstellungen kannst du auf alle Länder umstellen.
 GeoHints: road lines
 = GeoHints: Straßenlinien
 Street View photos of the lines of every country.
@@ -6665,16 +6665,16 @@ on Wikimedia Commons,
 = auf Wikimedia Commons,
 Geomastr
 = 
-. Countries without Street View come from the first map alone. Where the sources disagree, a country is gray and not asked. The source is linked below every special line. All drawings are our own. Outlines:
-= . Länder ohne Street View stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse:
+. Countries that do not come up in the game come from the first map alone. Where the sources disagree, a country is gray and not asked. The source is linked below every special line. All drawings are our own. Outlines:
+= . Länder, die im Spiel nicht vorkommen, stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse:
 (public domain), simplified. Borders and names are no political statement. As of December 2026.
 = (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
 Where the line is yellow
 = Wo die Linie gelb ist
 yellow lines
 = gelbe Linien
-Everywhere else in Street View it is white, or both are common.
-= Überall sonst in Street View ist sie weiß, oder beides ist üblich.
+Everywhere else in the game it is white, or both are common.
+= Überall sonst im Spiel ist sie weiß, oder beides ist üblich.
 North and Central America
 = Nord- und Mittelamerika
 All of them, without an exception.
@@ -10890,10 +10890,10 @@ Driving side by country
 = Fahrseite der Länder
 Cars on the left? Then about three quarters of all countries are out. Learn who drives on which side.
 = Autos auf der linken Seite? Dann fallen etwa drei Viertel aller Länder weg. Lern, wer auf welcher Seite fährt.
-Countries in Street View
-= Länder in Street View
-Learn which countries are in Street View, and stop guessing where the game cannot take you.
-= Lern, welche Länder in Street View sind, und tipp nie mehr auf eines, in dem das Spiel nicht sein kann.
+Countries in GeoGuessr
+= Länder in GeoGuessr
+Learn which countries come up in the game, and stop guessing where it does not take you.
+= Lern, welche Länder im Spiel vorkommen, und tipp nie mehr auf eines, das nicht dabei ist.
 Sign Keep left in four languages beside a road
 = Schild „Links fahren“ in vier Sprachen neben einer Straße
 Keep left
