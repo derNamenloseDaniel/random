@@ -12,6 +12,7 @@ import world_clues as wc
 from maplib import write_js
 LEARN = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# UY: the source names the two colors only, that the arrow is the black part was checked with https://www.plonkit.net/uruguay
 # country | types | source: wiki/<page>, commons/<file> or name = address | how it is there (at most 110 characters)
 SIGNS = """
 NO | sKO lKO | wiki/Road signs in Norway | The yellow is almost orange.
