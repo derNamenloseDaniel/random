@@ -530,11 +530,12 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
 }
 function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#vMap,#land,#ver,#snd>button" + (innerHeight <= 500 ? ",#tip:not([hidden])" : "")).map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
 function whole() {
-  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h, innerHeight <= 500 && $("#tip").hidden].join(); if (key === room.key) return room.v;
-  const beside = () => place([pad, pad, w - pad, h - pad], things()); let v;
+  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, all = things(), key = [cur, w, h, all].join(); if (key === room.key) return room.v;
+  const beside = () => place([pad, pad, w - pad, h - pad], all); let v;
   v = beside();
   room = {key, v:{s:v.s, x:v.x, y:v.y}}; return room.v;
 }
+window.mapButtons = () => { if (settled) fit(home(), true); }; // the sound button comes after everything else (sound.js): the map makes room for it, too
 function fitted(b) { // the view that shows box b in the free part of the map. Without a box: the whole country
   if (!b) return {...whole()};
   const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, max = fitted().s * (roads ? 16 : live() && marked(Q.type) ? 30 : 9) /* a tiny asked country has to be seen, too */, s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
