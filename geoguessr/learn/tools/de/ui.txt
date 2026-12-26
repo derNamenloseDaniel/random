@@ -2161,8 +2161,6 @@ Share my journey
 = Meine Reise teilen
 The more you know about a country, the brighter it is
 = Je mehr du über ein Land weißt, desto heller leuchtet es
-Next milestone
-= Nächster Meilenstein
 Show less
 = Weniger zeigen
 areas learned
@@ -2783,6 +2781,372 @@ Open pages notice a new version and load it, never during a quiz.
 = Offene Seiten bemerken eine neue Version und laden sie, nie während eines Quiz.
 Japan: seven more photos of pole plates.
 = Japan: sieben weitere Fotos von Mastschildern.
+Others see this badge
+= Andere sehen dieses Abzeichen
+Show this badge to others
+= Dieses Abzeichen anderen zeigen
+Play for {0}
+= Für {0} spielen
+Play for it
+= Dafür spielen
+Every quiz perfect
+= Alle Quiz perfekt
+Secret
+= Geheim
+You will find out
+= Finde es heraus
+Tap up to 3 badges to show them to others. A quiz counts when it is perfect as a whole.
+= Tippe bis zu 3 Abzeichen an, um sie anderen zu zeigen. Ein Quiz zählt, wenn es im Ganzen perfekt ist.
+Every quiz of {0} perfect
+= Alle Quiz perfekt: {0}
+Secret
+= Geheim
+Badges
+= Abzeichen
+No frame
+= Kein Rahmen
+Titles
+= Titel
+Secret
+= Geheim
+No title
+= Kein Titel
+Name color
+= Namensfarbe
+Emotes for live duels
+= Emotes für Live-Duelle
+Normal
+= Normal
+Collection
+= Sammlung
+Collection
+= Sammlung
+Your badges
+= Deine Abzeichen
+What you have learned so far counts.{0}
+= Alles, was du bisher gelernt hast, zählt.{0}
+Open the collection
+= Sammlung öffnen
+You already have 1 badge
+= Du hast schon 1 Abzeichen
+You already have {0} badges
+= Du hast schon {0} Abzeichen
+{0} waiting for you, too.
+= {0} auch auf dich.
+1 reward is
+= 1 Belohnung wartet
+{0} rewards are
+= {0} Belohnungen warten
+Collection
+= Sammlung
+Collection: {0} badges
+= Sammlung: {0} Abzeichen
+Next badge
+= Nächstes Abzeichen
+1 perfect quiz
+= 1 perfektes Quiz
+{0} perfect quizzes
+= {0} perfekte Quiz
+1 more quiz
+= Noch 1 Quiz
+{0} more quizzes
+= Noch {0} Quiz
+Countries, capitals and flags perfect
+= Länder, Hauptstädte und Flaggen perfekt
+2 of 3 perfect: countries, capitals, flags
+= 2 von 3 perfekt: Länder, Hauptstädte, Flaggen
+Countries, capitals or flags perfect
+= Länder, Hauptstädte oder Flaggen perfekt
+First steps
+= Erste Schritte
+1 perfect round
+= 1 perfekte Runde
+Student
+= Lernfuchs
+1 complete lesson
+= 1 ganze Lektion
+{0} complete lessons
+= {0} ganze Lektionen
+1 more lesson
+= Noch 1 Lektion
+{0} more lessons
+= Noch {0} Lektionen
+Map memory
+= Karte im Kopf
+1 more area
+= Noch 1 Gebiet
+{0} more areas
+= Noch {0} Gebiete
+Star collector
+= Sternesammlung
+1 more star
+= Noch 1 Stern
+{0} more stars
+= Noch {0} Sterne
+All-rounder
+= Allround-Talent
+1 perfect quiz of the level Pro
+= 1 perfektes Quiz der Stufe Profi
+{0} perfect quizzes of the level Pro
+= {0} perfekte Quiz der Stufe Profi
+Daredevil
+= Mutprobe
+Perfect with difficulty {0}
+= Perfekt bei Schwierigkeit {0}
+By hand
+= Von Hand
+1 perfect quiz with typed answers
+= 1 perfektes Quiz mit getippten Antworten
+{0} perfect quizzes with typed answers
+= {0} perfekte Quiz mit getippten Antworten
+Country expert
+= Länderprofi
+Every quiz of 1 country perfect
+= Alle Quiz von 1 Land perfekt
+Every quiz of {0} countries perfect
+= Alle Quiz von {0} Ländern perfekt
+1 more country
+= Noch 1 Land
+{0} more countries
+= Noch {0} Länder
+The whole world
+= Die ganze Welt
+All cities of 1 country perfect
+= Alle Städte von 1 Land perfekt
+All cities of {0} countries perfect
+= Alle Städte von {0} Ländern perfekt
+1 more country
+= Noch 1 Land
+{0} more countries
+= Noch {0} Länder
+Lookalikes
+= Doppelgänger
+Long memory
+= Langzeitgedächtnis
+Still got it
+= Immer noch da
+“Still got it?” proved {0} times
+= {0}-mal „Kannst du es noch?“ bestanden
+1 more proof
+= Noch 1 Beweis
+{0} more proofs
+= Noch {0} Beweise
+Evergreen
+= Immergrün
+1 quiz in the long-term memory
+= 1 Quiz im Langzeitgedächtnis
+{0} quizzes in the long-term memory
+= {0} Quiz im Langzeitgedächtnis
+Regular
+= Stammgast
+Learned on {0} days
+= An {0} Tagen gelernt
+On a roll
+= Gut dabei
+Learned {0} days in a row
+= {0} Tage in Folge gelernt
+1 quiz perfect with a time limit
+= 1 Quiz mit Zeitlimit perfekt
+{0} quizzes perfect with a time limit
+= {0} Quiz mit Zeitlimit perfekt
+Duelist
+= Duellfieber
+Duels in {0} different quizzes
+= Duelle in {0} verschiedenen Quiz
+Winner
+= Gewonnen
+Duels won in {0} different quizzes
+= Duelle in {0} verschiedenen Quiz gewonnen
+Team player
+= Teamwork
+{0} different quizzes solved together
+= {0} verschiedene Quiz gemeinsam gelöst
+Friends
+= Freunde
+Never gives up
+= Gibt nie auf
+1 quiz perfect after 3 failed rounds
+= 1 Quiz perfekt nach 3 Fehlversuchen
+{0} quizzes perfect after 3 failed rounds each
+= {0} Quiz perfekt nach je 3 Fehlversuchen
+So close
+= Ganz knapp
+Only 1 wrong out of 20 or more
+= Nur 1 Fehler bei mindestens 20 Fragen
+World trip
+= Weltreise
+4 continents on one day
+= 4 Kontinente an einem Tag
+Slow and steady
+= In aller Ruhe
+Perfect without any hurry
+= Perfekt, ganz ohne Eile
+Learning
+= Lernen
+Places
+= Orte
+Secret
+= Geheim
+Bronze ring
+= Bronzering
+Silver ring
+= Silberring
+Gold ring
+= Goldring
+Pencils
+= Buntstifte
+Contour lines
+= Höhenlinien
+Crown
+= Krone
+Compass
+= Kompass
+Orbit
+= Umlaufbahn
+Skyline
+= Skyline
+Reflectors
+= Reflektoren
+Dial
+= Wählscheibe
+Amber
+= Bernstein
+Laurel
+= Lorbeer
+Flames
+= Flammen
+Swords
+= Schwerter
+Chain
+= Kette
+Professor
+= Superhirn
+Walking atlas
+= Wandelnder Atlas
+Reaches for the stars
+= Greift nach den Sternen
+Fears nothing
+= Kennt keine Angst
+Never misspells
+= Verschreibt sich nie
+Knows Africa
+= Kennt Afrika
+Knows Asia
+= Kennt Asien
+Knows Europe
+= Kennt Europa
+Knows North America
+= Kennt Nordamerika
+Knows South America
+= Kennt Südamerika
+Knows Oceania
+= Kennt Ozeanien
+Knows the whole world
+= Kennt die ganze Welt
+City guide
+= Kennt jede Stadt
+Bollard expert
+= Leitpfosten-Profi
+Pole spotter
+= Kennt jeden Mast
+Plate reader
+= Liest Kennzeichen
+Line reader
+= Liest Straßenlinien
+King of the road
+= Kennt jede Straße
+Phone book
+= Telefonbuch
+Reads every script
+= Liest jede Schrift
+Never fooled
+= Fällt auf nichts rein
+Elephant memory
+= Vergisst nie etwas
+Still got it
+= Immer noch da
+Always here
+= Immer hier
+Unstoppable
+= Nicht zu stoppen
+Lightning fast
+= Blitzschnell
+Duelist
+= Duellfieber
+Champion
+= Champion
+Good friend
+= Beliebt
+Never gives up
+= Gibt nie auf
+So close
+= Ganz knapp
+Globetrotter
+= Auf Weltreise
+Slow and steady
+= In aller Ruhe
+Sea
+= Meer
+Leaf
+= Blatt
+Fire
+= Feuer
+Royal
+= Violett
+Gold
+= Gold
+Coffee
+= Kaffee
+Trophy
+= Pokal
+Heart
+= Herz
+Party
+= Party
+Knows all of {0}
+= {0}-Profi
+Knows all of {0}
+= {0}-Profi
+{0} to “{1}”{2}
+= {0} bis „{1}“{2}
+in bronze
+= in Bronze
+in silver
+= in Silber
+in gold
+= in Gold
+Knows all of {0}
+= {0}-Profi
+New badge
+= Neues Abzeichen
+{0} new badges
+= {0} neue Abzeichen
+{0} and {1} more
+= {0} und {1} weitere
+New frame
+= Neuer Rahmen
+New title
+= Neuer Titel
+New name color
+= Neue Namensfarbe
+New emote
+= Neues Emote
+{0} new rewards
+= {0} neue Belohnungen
+{0}You
+= {0}Du
+See all
+= Alle ansehen
+1 duel played
+= 1 Duell gespielt
+1 duel won
+= 1 Duell gewonnen
+1 quiz solved together
+= 1 Quiz gemeinsam gelöst
+1 friend made here
+= 1 Freund gefunden
+{0} friends made here
+= {0} Freunde gefunden
 Asked:
 = Gefragt:
 {0} has this flag:
@@ -2833,3 +3197,5 @@ Logo and name at the top left of every page lead to the start page.
 = Logo und Name oben links führen auf jeder Seite zur Startseite.
 The button to turn down an invitation says Decline.
 = Der Knopf gegen eine Einladung heißt jetzt Ablehnen.
+Achievements: earn badges, frames, titles and more by learning and playing, and show them to friends and in live duels. What you have learned so far counts.
+= Erfolge: Verdiene dir beim Lernen und Spielen Abzeichen, Rahmen, Titel und mehr und zeig sie Freunden und im Live-Duell. Alles, was du bisher gelernt hast, zählt.
