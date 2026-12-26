@@ -17,8 +17,10 @@ window.Friends = (() => {
   /* ---- my card. The light of the countries is only known on the start page, elsewhere it stays as it was. ---- */
   function card() {
     const t = HIST.tally(), sets = HIST.sets(), l = [0, 0, 0, 0]; for (const m of window.LEARN_CATALOG.maps) for (const o of m.modes) { const w = HIST.worth(m.store, o.id, sets); if (w?.p) l[w.lv - 1]++; }
-    return {n:User.name(), f:load("learn.avatar", "none"), p:Math.round(t.points), s:t.stars, l, c:window.Journey && document.body.dataset.ready ? Object.entries(Journey.light()).map(([k, v]) => k.toUpperCase() + Math.max(1, Math.min(9, Math.round(v * 9)))).join("") : load("learn.card", {}).c || ""};
+    return {n:User.name(), f:load("learn.avatar", "none"), p:Math.round(t.points), s:t.stars, l, c:window.Journey && document.body.dataset.ready ? Object.entries(Journey.light()).map(([k, v]) => k.toUpperCase() + Math.max(1, Math.min(9, Math.round(v * 9)))).join("") : load("learn.card", {}).c || "",
+      w:[HIST.weekOf(), Math.round(HIST.week())], b:Object.fromEntries(Object.entries(sets).filter(([k, e]) => HIST.counts(e) && e.best > 0 && e.best <= e.n && e.n <= 5000 && /^[a-z]+\|[\w:.-]{1,60}$/.test(k)).sort((a, b) => b[1].at - a[1].at).slice(0, 500).map(([k, e]) => [k, [e.best, e.n]]))};
   }
+  const weekly = c => c.w?.[0] === HIST.weekOf() ? c.w[1] : 0; // every Monday all start again
   let cardT = 0; const touched = () => { clearTimeout(cardT); cardT = setTimeout(() => { if (list("ok").length && JSON.stringify(card()) !== JSON.stringify(load("learn.card", null))) act("card"); }, 1500); }; addEventListener("touched", touched);
 
   /* ---- the store ---- */
@@ -35,7 +37,13 @@ window.Friends = (() => {
     s.onmessage = e => { heard = Date.now(); if (e.data === "pong" || ws !== s) return; const m = JSON.parse(e.data), p = m.no && pal(m.no); if (m.t === "all") return take(m); if (!p) return; if (m.t === "on") { if (m.at) p.on = m.at; else delete p.on; } else if (m.t === "card") { p.card = m.card; keep(); } paint(); };
     s.onclose = e => { if (ws !== s) return; gone(); for (const p of st.pals) delete p.on; paint(); if (e.code < 4000 && ++tries < 12) again = setTimeout(connect, Math.min(60000, 1000 * 2 ** tries)); }; // 4403: not my number, 4004: it was deleted
   }
-  const spot = (ms = 1500) => { ring(); clearTimeout(spotT); spotT = setTimeout(() => { if (ws?.readyState !== 1) return; const [v, p] = Live.where(), s = v + (p || ""); if (s === told) return; told = s; ws.send(JSON.stringify({t:"at", v, ...(/^learnable-/.test(p) ? {p} : {})})); }, ms); }; // where I am, for the friends
+  /* how good my friends are on this map, for the line in the result. Asked for before the round is over, so the result does not move */
+  let bests = {}, bestsAt = 0; const ahead = () => { const s = typeof C === "undefined" ? "" : C.id; if (!s || !list("ok").length || Date.now() - bestsAt < 60000) return; bestsAt = Date.now(); act("bests", {s}).then(r => { if (r.b) bests = r.b; else bestsAt = 0; }); };
+  function here() {
+    const r = HIST.last; if (!r || !HIST.counts(r)) return ""; const l = list("ok").map(p => [p, bests[p.no]?.[r.id]]).filter(([, b]) => b && b[1] === r.n).sort((a, b) => b[1][0] - a[1][0] || nameOf(a[0]).localeCompare(nameOf(b[0]))); if (!l.length) return "";
+    const [[p, b], ...more] = l; return `<p class="fhere">${icon("M16 20v-1.500a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.500 10.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M21 20v-1.500a4 4 0 0 0-3-3.850M15.500 3.650a3.500 3.500 0 0 1 0 6.700")}<span><b>${esc(nameOf(p))}</b> has ${b[0]} of ${b[1]} here${more.slice(0, 2).map(([p, b]) => `, <b>${esc(nameOf(p))}</b> ${b[0]}`).join("")}</span></p>`;
+  }
+  const spot = (ms = 1500) => { ring(); if (ws?.readyState === 1) ahead(); clearTimeout(spotT); spotT = setTimeout(() => { if (ws?.readyState !== 1) return; const [v, p] = Live.where(), s = v + (p || ""); if (s === told) return; told = s; ws.send(JSON.stringify({t:"at", v, ...(/^learnable-/.test(p) ? {p} : {})})); }, ms); }; // where I am, for the friends
   const begin = () => { if (mine() !== st.me) { st = fresh(); const s = ws; ws = null; s?.close(); } if (st.pals.length) connect(); else if (home && mine() && !quiet) act("get"); };
   addEventListener("online", () => { tries = 0; begin(); }); addEventListener("pageshow", e => { if (e.persisted) begin(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden && !ws && st.pals.length) { tries = 0; connect(); } }); addEventListener("synced", () => { if (mine() !== st.me) begin(); });
   addEventListener("storage", e => { if (e.key === "learn.friends" && !ws) { st = fresh(); begin(); paint(); } });
@@ -43,12 +51,16 @@ window.Friends = (() => {
   /* ---- the list in the profile ---- */
   const at = p => { const [v] = p.on || []; return !v ? "Offline" : v === "tab" ? "In another tab" : v === "home" ? "Online" : v === "lobby" ? "In the lobby of a duel" : v === "watch" ? "Watching a duel" : Live.doing({on:true, at:p.on}); }, dot = p => `<i class="fdot${!p.on ? "" : p.on[0] === "tab" ? " far" : " on"}"></i>`, who = (p, small) => `<span class="fface">${face(p.card)}${p.s === "ok" ? dot(p) : ""}</span><span class="what"><b>${esc(nameOf(p))}</b><small>${small}</small></span>`;
   const btn = (f, t, no, more = "") => `<button type="button" class="btn${more}" data-f="${f}"${no ? ` data-no="${no}"` : ""}>${t}</button>`, cross = (f, no, t) => `<button type="button" class="fx" data-f="${f}" data-no="${no}" aria-label="${t}" title="${t}">×</button>`;
-  const row = p => p.s === "in" ? `<li class="fask">${who(p, "wants to be your friend")}${btn("yes", "Accept", p.no, " main")}${cross("no", p.no, "Decline")}</li>` : p.s === "out" ? `<li class="fout">${who(p, "Has been asked")}${cross("no", p.no, "Take back")}</li>` : `<li><button type="button" class="frow" data-f="show" data-no="${p.no}">${who(p, at(p))}<span class="fpts"><b>${num(p.card.p)}</b><small>${p.card.p === 1 ? "Point" : "Points"}</small></span></button></li>`;
+  const row = p => p.s === "in" ? `<li class="fask">${who(p, "wants to be your friend")}${btn("yes", "Accept", p.no, " main")}${cross("no", p.no, "Decline")}</li>` : p.s === "out" ? `<li class="fout">${who(p, "Has been asked")}${cross("no", p.no, "Take back")}</li>` : rung(p);
+  const rung = p => { const n = p.w, t = `<span class="fno">${p.nth || ""}</span>${p.me ? `<span class="fface">${face(p.card)}</span><span class="what"><b>${esc(p.card.n || "You")}</b>${p.card.n ? "<small>You</small>" : ""}</span>` : who(p, at(p))}<span class="fpts"><b>${num(n)}</b><small>${n === 1 ? "Point" : "Points"}</small></span>`; return p.me ? `<li><div class="frow fself">${t}</div></li>` : `<li><button type="button" class="frow" data-f="show" data-no="${p.no}">${t}</button></li>`; };
+  function ranking() { // me and my friends, by the points of this week. The same points: the same place, without points no place
+    const ok = list("ok"); if (!ok.length) return []; const l = [...ok.map(p => ({...p, w:weekly(p.card)})), {me:true, s:"ok", w:Math.round(HIST.week()), card:{n:User.name(), f:load("learn.avatar", "none")}}].sort((a, b) => b.w - a.w || !!b.me - !!a.me || (b.card.p || 0) - (a.card.p || 0) || (a.card.n || "").localeCompare(b.card.n || "")); l.forEach((p, i) => { p.nth = !p.w ? 0 : i && l[i - 1].w === p.w ? l[i - 1].nth : i + 1; }); return l;
+  }
   const score = x => `${esc(nameOf(pal(x.no)))}: ${x.right} of ${x.q.n} in ${Duel.time(x.ms)}`, quizOf = q => Live.nameQ(q).filter(Boolean).map(esc).join(", ");
   const dare = x => `<li class="fask fvs"><span class="fface">${face(pal(x.no).card)}</span><span class="what"><b>${score(x)}</b><small>${quizOf(x.q)}</small></span><button type="button" class="btn main" data-f="play" data-no="${x.id}">Play</button>${cross("away", x.id, "Put away")}</li>`;
   function inner() {
-    const vs = box("vs"), l = [...list("in"), ...list("ok").sort((a, b) => b.card.p - a.card.p || nameOf(a).localeCompare(nameOf(b))), ...list("out")], max = Math.max(5, list("in").length), few = all || l.length <= max + 1 ? l : l.slice(0, max), n = count();
-    return `<h2>Friends${n ? `<i class="hot" aria-hidden="true">${n}</i>` : ""}${btn("add", icon(PLUS) + "Add")}</h2>${note ? `<p class="fnote" role="status">${note}</p>` : ""}${l.length ? `<ul>${vs.map(dare).join("")}${few.map(row).join("")}</ul>${few.length < l.length ? `<button type="button" class="link" data-f="all">Show all ${l.length}</button>` : ""}` : '<p class="soft small">See how far your friends are and challenge them.</p>'}`;
+    const vs = box("vs"), asks = list("in"), rank = ranking(), out = list("out"), full = all || rank.length + out.length <= 7, five = full ? rank : rank.filter((p, i) => i < 5 || p.me), n = count();
+    return `<h2>Friends${n ? `<i class="hot" aria-hidden="true">${n}</i>` : ""}${btn("add", icon(PLUS) + "Add")}</h2>${note ? `<p class="fnote" role="status">${note}</p>` : ""}${st.pals.length ? `${vs.length || asks.length ? `<ul>${vs.map(dare).join("")}${asks.map(row).join("")}</ul>` : ""}${rank.length ? `<p class="fweek" title="Starts again every Monday">This week</p><ol>${five.map(row).join("")}</ol>` : ""}${full && out.length ? `<ul>${out.map(row).join("")}</ul>` : ""}${full ? "" : `<button type="button" class="link" data-f="all">Show all ${rank.length + out.length}</button>`}` : '<p class="soft small">See how far your friends are and challenge them.</p>'}`;
   }
   const html = () => quiet && !st.pals.length ? "" : `<section class="friends">${inner()}</section>`, hints = () => list("in").slice(0, 3).map(p => `<li><button type="button" class="fhint" data-more>${who(p, "wants to be your friend")}</button></li>`).join("") + box("vs").slice(0, 3).map(x => `<li><button type="button" class="fhint" data-more><span class="fface">${face(pal(x.no).card)}</span><span class="what"><b>${esc(nameOf(pal(x.no)))} challenges you</b><small>${quizOf(x.q)}</small></span></button></li>`).join("");
   function put(e, h) { // only what is different, and the focus stays
@@ -100,12 +112,12 @@ window.Friends = (() => {
   const top = p => `<span class="fface">${face(p.card)}${dot(p)}</span><span class="what"><b>${esc(nameOf(p))}</b><small>${at(p)}</small><small>user#${p.no}</small></span>`;
   function show(no) {
     const p = pal(no); if (p?.s !== "ok") return; const c = p.card, e = open("fcard", nameOf(p)), lit = Object.fromEntries((c.c.match(/.{3}/g) || []).map(x => [x.slice(0, 2), x[2] / 9])), n = Object.keys(lit).length; e.no = p.no;
-    e.innerHTML = `<button type="button" class="x" data-f="close" aria-label="Close">×</button><div class="fhead">${top(p)}</div><div class="fnums"><div><b>${num(c.p)}</b><span>${c.p === 1 ? "Point" : "Points"}</span></div><div><b>${num(c.s)}</b><span>${c.s === 1 ? "Star" : "Stars"}</span></div></div>
+    e.innerHTML = `<button type="button" class="x" data-f="close" aria-label="Close">×</button><div class="fhead">${top(p)}</div><div class="fnums"><div><b>${num(c.p)}</b><span>${c.p === 1 ? "Point" : "Points"}</span></div><div><b>${num(c.s)}</b><span>${c.s === 1 ? "Star" : "Stars"}</span></div><div><b>${num(weekly(c))}</b><span>This week</span></div></div>
       <div class="flevs">${c.l.map((v, i) => { const [name] = HIST.LEVELS[i + 1], say = `${name}: ${v} completed`; return `<div class="l${i + 1}${v ? " got" : ""}" title="${say}" role="img" aria-label="${say}"><span class="medal">${HIST.rank(i + 1)}</span><b>${num(v)}</b></div>`; }).join("")}</div>
       <figure>${Journey.map(lit)}<figcaption><b>${num(n)}</b> ${n === 1 ? "country lit up" : "countries lit up"}</figcaption></figure>
       <footer>${btn("no", "Remove", p.no)}${btn("block", "Block", p.no)}</footer>`; e.showModal(); e.focus();
   }
-    function add() {
+  function add() {
     const e = open("fadd", "Add a friend"), send = navigator.share && matchMedia("(pointer:coarse)").matches; typed = "";
     e.innerHTML = `${head("Add a friend")}<div class="fme">Your name ${Duel.who()}</div><div class="fshow"><div class="fqr"></div><div><p>Your friend scans this code or opens your link.</p>${btn("send", send ? "Send link" : "Copy link", "", " main")}<p class="soft small">It works for 7 days, for several friends. <button type="button" class="link" data-f="renew">New link</button></p></div></div>
       <form><label for="fno">Or type the number of your friend</label><div class="frow2"><input id="fno" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="482913"><button class="btn">Ask</button></div><p class="fsay" role="status"></p></form><p class="fown">Your number: <b>${mine()}</b></p>
@@ -143,5 +155,5 @@ window.Friends = (() => {
 
   const clean = () => history.replaceState(null, "", location.pathname + location.search), start = () => { if (from) came(); begin(); touched(); }; if (from) document.readyState === "loading" ? addEventListener("DOMContentLoaded", clean) : clean(); /* before overview.js looks for it on the page */ if (document.readyState === "complete") setTimeout(start); else addEventListener("load", start); // all indexes are there then
   addEventListener("hashchange", () => { const h = home && /^#friend=([1-9]\d{5,30})\.([0-9a-f]{24})$/.exec(location.hash); if (h) { from = {no:h[1], k:h[2]}; clean(); came(); } });
-  return {html, hints, press, spot, duel, picks, sends, lobby, began, get count() { return count(); }, get pals() { return st.pals; }, get socket() { return ws; }};
+  return {html, hints, here, press, spot, duel, picks, sends, lobby, began, get count() { return count(); }, get pals() { return st.pals; }, get socket() { return ws; }};
 })();

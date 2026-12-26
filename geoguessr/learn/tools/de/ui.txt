@@ -2697,3 +2697,11 @@ Not now
 = Jetzt nicht
 {0} invites you to a duel
 = {0} lädt dich zum Duell ein
+has {0} of {1} here{2}
+= hat hier {0} von {1}{2}
+Starts again every Monday
+= Beginnt jeden Montag neu
+This week
+= Diese Woche
+This week
+= Diese Woche

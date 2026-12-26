@@ -11,9 +11,10 @@ const text = (v, max, min = 1) => typeof v === "string" && v.length >= min && v.
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
 const same = (a, b) => typeof a === "string" && typeof b === "string" && a.length === b.length && crypto.subtle.timingSafeEqual(new TextEncoder().encode(a), new TextEncoder().encode(b));
 
-/* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3") */
+/* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3"), w [week, points in it], b the best round of every whole quiz {"store|quiz": [right, of]}. b is only given out for one map at a time, see "bests" */
 const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, OPEN = 30 * 6e4, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
-const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c), cardOf = ({ n, f, p, s, l, c }) => ({ n, f, p, s, l, c });
+const pairOk = (v, max) => Array.isArray(v) && v.length === 2 && v.every(n => num(n, max)), bestOk = b => typeof b === "object" && !Array.isArray(b) && Object.keys(b).length <= 500 && Object.entries(b).every(([k, v]) => /^[a-z]+\|[\w:.-]{1,60}$/.test(k) && pairOk(v, 5000));
+const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c) && pairOk(c.w || [0, 0], 1e5) && bestOk(c.b || {}), cardOf = ({ n, f, p, s, l, c, w = [0, 0], b = {} }) => ({ n, f, p, s, l, c, w, b }), short = ({ b, ...c }) => c;
 const faceOf = c => ({ n: c?.n || "", f: c?.f || "none" }); // for somebody who is no friend yet
 
 export class Store extends DurableObject {
@@ -68,7 +69,7 @@ export class Store extends DurableObject {
   friends() { return Object.entries(this.pals()).filter(([, p]) => p[0] === "ok").map(([no]) => no); }
   each(list, f) { this.ctx.waitUntil(Promise.allSettled(list.map(no => f(this.other(no), no)))); }
   tell(o) { const s = JSON.stringify(o); for (const ws of this.ctx.getWebSockets()) try { ws.send(s); } catch {} }
-  all() { const on = this.kv.get("on") || {}; return { t: "all", pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: this.kv.get("c:" + no) || {}, ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent() }; }
+  all() { const on = this.kv.get("on") || {}; return { t: "all", pals: Object.entries(this.pals()).map(([no, [s, at]]) => ({ no, s, at, card: short(this.kv.get("c:" + no) || {}), ...(on[no] ? { on: on[no] } : {}) })), off: this.kv.get("off") || {}, inbox: this.inbox(), sent: this.sent() }; }
   done(o) { const a = this.all(); this.tell(a); return { ...a, ...o }; } // what I asked for has changed something: all my pages show it
 
   async mine(no, auth, b) { // what the owner of the number wants. b.t: what. Everything that shows me to somebody brings my card along
@@ -76,6 +77,7 @@ export class Store extends DurableObject {
     if (b.card !== undefined) { if (!cardOk(b.card)) return { error: "bad" }; const c = cardOf(b.card), changed = JSON.stringify(c) !== JSON.stringify(this.kv.get("card")); if (changed) { this.kv.put("card", c); this.each(this.friends(), o => o.carded(no, c)); } }
     const { t } = b, to = b.no, card = this.kv.get("card"), p = this.pals()[to]?.[0], open = this.friends().length < FRIENDS;
     if (t === "get" || t === "card") return this.all();
+    if (t === "bests") return { b: Object.fromEntries(this.friends().map(n => [n, Object.fromEntries(Object.entries(this.kv.get("c:" + n)?.b || {}).filter(([k]) => k.split("|")[0] === b.s))]).filter(([, v]) => Object.keys(v).length)) }; // how good my friends are on one map
     if (t === "link") { let l = this.kv.get("link"); if (!card) return { error: "bad" }; if (b.fresh || !l || l.until - Date.now() < WEEK / 7) this.kv.put("link", l = { k: Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join(""), until: Date.now() + WEEK }); return { link: l }; }
     if (t === "erase") { const l = Object.keys(this.pals()); await Promise.allSettled(l.map(n => this.other(n).parted(no, true))); for (const ws of this.ctx.getWebSockets()) try { ws.close(4004, "erased"); } catch {} await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); return {}; }
     if (t === "read") { const v = text(b.id, 20) && this.kv.get("v:" + b.id); return v ? { v } : { error: "gone" }; }
@@ -118,7 +120,7 @@ export class Store extends DurableObject {
   async heard(from, id, s) { const l = this.sent(); if (l[from]?.id !== id) return; l[from].s = s; this.kv.put("sent", l); this.tell(this.all()); } // the answer to an invitation
   async undone(from, id) { const x = this.inbox().find(x => x.id === id); if (x?.no === from && x.t === "duel") { this.drop(id); this.tell(this.all()); } }
   async parted(from, gone) { const p = this.pals()[from]?.[0]; if (p && (p !== "out" || gone)) { this.pal(from); this.tell(this.all()); } } // gone: the number does not exist any more
-  async carded(from, card) { if (this.pals()[from]?.[0] !== "ok") return; this.kv.put("c:" + from, card); this.tell({ t: "card", no: from, card }); }
+  async carded(from, card) { if (this.pals()[from]?.[0] !== "ok") return; this.kv.put("c:" + from, card); this.tell({ t: "card", no: from, card: short(card) }); }
   async known(k) { const l = this.kv.get("link"); return l && text(k, 40) && same(l.k, k) && l.until > Date.now() ? { card: faceOf(this.kv.get("card")) } : { error: "gone" }; } // whose link is this?
 
   /* ---- where everybody is. Only friends who have a page open themselves are told ---- */

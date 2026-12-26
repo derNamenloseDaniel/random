@@ -60,7 +60,7 @@ window.Round = (() => {
       <div class="rsay"><strong>${o.miss ? "Round finished" : `<i class="pstar">★</i> Perfect round`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>${Duel.verdict(o)}${HIST.markLine()}
       <div class="stats"><div><b>${time(o.ms)}</b>time</div><div title="Average time per question"><b>${secs(f.avg)}</b>average</div><div title="Half of the questions were faster than this. A break does not change it"><b>${secs(f.med)}</b>median</div></div>
       ${w && n > 1 ? `<p class="slow small">Longest: <button class="link" ${o.ref(w[0])}>${esc(o.name(w[0]))}</button> ${secs(w[1])}${late ? `<span class="late">${late} too slow</span>` : ""}</p>` : ""}
-      ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
+      ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.words && !Q.rival && window.Friends ? Friends.here() : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
   }
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
     o.Q.rival?.done?.(o); if (Duel.beat(o) && o.miss) confetti(1); const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;

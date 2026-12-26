@@ -1,6 +1,8 @@
 # Handover: friends for the learnable maps
 
-State on 2026-12-26, version 1.51. Nothing is built yet, this is the plan. Remove this file before the branch is merged.
+State on 2026-12-26, based on version 1.51. Steps 1 to 3 and the small checks from 1.50 are done, step 4 (cosmetics) is open. Remove this file before the branch is merged.
+
+Before the pages are published: deploy `sync/worker.js`. When merging: `?v=` for the changed files (`friends.js` loads `avatars.js?v=1` by itself, keep that number the same as in `learnable-overview.html`), a note in `version.js`, then `tools/release/german.sh`.
 
 ## Goal
 Friends see what the other one has reached and challenge each other with one click. No account, no email. Everybody already has a number and a name (`window.User` in `geoguessr/learn/sync.js`, `POST /u` in `sync/worker.js`): `user#482913` until it is changed. The number has no upper limit and stays the same for good.
@@ -17,10 +19,10 @@ Friends see what the other one has reached and challenge each other with one cli
 - No text messages between friends, no push notifications.
 
 ## Steps, each one can be published on its own
-1. **Friends:** add (link or QR code, number, button after a live duel), accept, remove, block, list in the profile, a card with points, levels and journey.
-2. **Challenges and invitations:** send a finished round straight to a friend (window "Challenge a friend"), "Invite" in the lobby, the notice on the page.
-3. **Week:** ranking, comparison in the result.
-4. **Cosmetics.**
+1. **Friends:** (done) add (link or QR code, number, button after a live duel), accept, remove, block, list in the profile, a card with points, levels and journey.
+2. **Challenges and invitations:** (done) send a finished round straight to a friend (window "Challenge a friend"), "Invite" in the lobby, the notice on the page.
+3. **Week:** (done) ranking, comparison in the result.
+4. **Cosmetics.** (open)
 
 ## Technical plan
 **Store.** The user objects `u:<number>` are in the class `Store` (field `user: {auth, at}`, no alarm, so they are never deleted). Extend them, no new class needed:
@@ -46,7 +48,7 @@ Friends see what the other one has reached and challenge each other with one cli
 - Tests: a suite `tests/friends_test.js` that starts the store on its own like `live_test.js` (wrangler dev), in `tests/run.js` and the workflow. The free account for the store is not available in the cloud: say in the report that `sync/worker.js` has to be deployed before the pages are published.
 - Other branches in progress: `feat/sounds`, `feat/france-departments`, `feat/biggest-cities`, `feat/link-previews`, and a redesign (`feat/redesign`) that restyles all css. Keep new styles in `friends.css` and use the variables of the page.
 
-## Also open from 1.50 (small, first)
+## Also open from 1.50 (small, first; done)
 On the slow machines of GitHub four checks failed that pass elsewhere:
 - `tests/duel_test.js`, "ahead" and "behind": the rival answers once a second by the clock, a slow machine is too late. Give the rival more time there.
 - `tests/live_test.js`, "highways-usa watching: the result": `came()` waits 3 s without the factor `SLOW`.
