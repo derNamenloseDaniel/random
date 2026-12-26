@@ -985,7 +985,7 @@ On road signs
 Other name
 = Anderer Name
 Department
-= Departamento
+= Region
 
 ## phone-codes-south-africa
 Cape Town
@@ -4382,6 +4382,14 @@ SPEED LIMIT
 = SPEED LIMIT
 MAXIMUM
 = MAXIMUM
+## prefectures-japan
+042, 044 to 046
+= 042, 044 bis 046
+092 to 094, 097
+= 092 bis 094, 097
+Kyushu and Okinawa
+= Kyushu und Okinawa
+
 ## phone-codes-japan
 Hokkaido and the far north
 = Hokkaido und der hohe Norden

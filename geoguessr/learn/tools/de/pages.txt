@@ -3819,21 +3819,21 @@ Then take the provinces, one region at a time.
 Learnable Provinces Peru
 = Provinzen von Peru lernen
 Learn the 25 departments and 196 provinces of Peru on a map, with a click quiz for GeoGuessr.
-= Lerne die 25 Departamentos und 196 Provinzen Perus auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
+= Lerne die 25 Regionen (Departamentos) und 196 Provinzen Perus auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
 Peru
 =
 e.g. Cusco, Juliaca or 084
 = z. B. Cusco, Juliaca oder 084
 Departments
-= Departamentos
+= Regionen
 department
-= Departamento
+= Region
 departments
-= Departamentos
+= Regionen
 Northern coast
 = Nordküste
 Four departments, from the border with Ecuador down to Trujillo.
-= Vier Departamentos, von der Grenze zu Ecuador bis hinunter nach Trujillo.
+= Vier Regionen, von der Grenze zu Ecuador bis hinunter nach Trujillo.
 Green mountains, from the coast to the edge of the jungle.
 = Grüne Berge, von der Küste bis zum Rand des Dschungels.
 Jungle
@@ -3847,7 +3847,7 @@ Dry coast on both sides of the capital. Tiny Callao is the port of Lima.
 Central mountains
 = Mittlere Berge
 Five departments in a row in the high Andes, from Huánuco to Ayacucho.
-= Fünf Departamentos hintereinander in den hohen Anden, von Huánuco bis Ayacucho.
+= Fünf Regionen hintereinander in den hohen Anden, von Huánuco bis Ayacucho.
 High mountains around Cusco and Lake Titicaca, dry coast from Arequipa to Chile.
 = Hohe Berge um Cusco und den Titicacasee, trockene Küste von Arequipa bis Chile.
 The small corner on the coast, next to Ecuador.
@@ -3901,9 +3901,9 @@ Narrow, between Arequipa and Tacna.
 The southern tip, next to Chile.
 = Die Südspitze, neben Chile.
 Departments and provinces
-= Departamentos und Provinzen
+= Regionen und Provinzen
 Peru has 24 departments and
-= Peru hat 24 Departamentos und
+= Peru hat 24 Regionen (Departamentos) und
 , the port of
 = , den Hafen von
 . Together they have 196 provinces.
@@ -3917,7 +3917,7 @@ Municipalidad Distrital de
 : only a district, too small to know.
 = : nur ein Distrikt, zu klein zum Merken.
 Regional roads begin with the letters of the department, like
-= Regionale Straßen beginnen mit den Buchstaben des Departamentos, zum Beispiel
+= Regionale Straßen beginnen mit den Buchstaben der Region, zum Beispiel
 . Roads with
 = . Straßen mit
 are national and found everywhere.
@@ -3933,11 +3933,11 @@ Plonk It guide: Peru
 OpenStreetMap Wiki
 =
 you know every department of Peru
-= du kennst alle Departamentos von Peru
+= du kennst alle Regionen von Peru
 phone numbers are next
 = als Nächstes kommen die Telefonnummern
 Click any department with this phone code.
-= Klicke auf ein Departamento mit dieser Vorwahl.
+= Klicke auf eine Region mit dieser Vorwahl.
 Landline numbers often have the area code in brackets, like (084) for
 = Festnetznummern haben die Vorwahl oft in Klammern, zum Beispiel (084) für
 . The first digit after the 0 already gives the part of the country. Numbers with nine digits that start with 9 are cell phones and do not help.
@@ -3963,7 +3963,7 @@ Many provinces have another name than their largest city. These are worth knowin
 Provinces of the northern coast
 = Provinzen der Nordküste
 Choose a department, then a name in the list to see where it is.
-= Wähle ein Departamento und dann einen Namen in der Liste, um zu sehen, wo er liegt.
+= Wähle eine Region und dann einen Namen in der Liste, um zu sehen, wo er liegt.
 Provinces of the northern mountains
 = Provinzen der nördlichen Berge
 Provinces of the central coast
@@ -5931,7 +5931,16 @@ directions
 = Himmelsrichtungen
 middle
 = Mitte
-
+Black wall with the words Kantor Gubernur Sumatera Utara
+= Schwarze Mauer mit den Worten Kantor Gubernur Sumatera Utara
+Sumatera
+= Sumatera
+= North Sumatra
+= = Nordsumatra
+short: Sumut
+= kurz: Sumut
+Christian Advs Sltg
+= Christian Advs Sltg
 ## poles-india
 Middle one on the pole
 = Der mittlere auf dem Mast
@@ -6156,7 +6165,7 @@ region
 The north: eight regions, one of them only islands.
 = Der Norden: acht Regionen, eine davon nur aus Inseln.
 Visayas
-=
+= 
 The islands in the middle: four regions.
 = Die Inseln in der Mitte: vier Regionen.
 The south: six regions.
@@ -6446,13 +6455,13 @@ Regions of Mindanao
 Many provinces have a direction in their name, mostly in Spanish. Point at a word to see them.
 = Viele Provinzen haben eine Himmelsrichtung im Namen, meist auf Spanisch. Zeig auf ein Wort, um sie zu sehen.
 Norte
-=
+= 
 Sur
-=
+= 
 Occidental
-=
+= 
 Oriental
-=
+= 
 Phone numbers
 = Telefonnummern
 phone numbers
@@ -6488,58 +6497,65 @@ Provinces of Mindanao
 The large islands
 = Die großen Inseln
 Ca
-=
+= 
 vite,
-=
+= 
 La
-=
+= 
 guna,
-=
+= 
 Ba
-=
+= 
 tangas,
-=
+= 
 izal, Que
-=
+= 
 zon
-=
+= 
 Mi
-=
+= 
 ndoro,
-=
+= 
 Ma
-=
+= 
 rinduque,
-=
+= 
 Ro
-=
+= 
 mblon,
-=
+= 
 Pa
-=
+= 
 lawan
-=
+= 
 So
-=
+= 
 uth
-=
+= 
 otabato,
-=
+= 
 ultan
-=
+= 
 udarat,
-=
+= 
 Sar
-=
+= 
 angani,
-=
+= 
 Gen
-=
+= 
 eral Santos
-=
+= 
 directions
 = Himmelsrichtungen
-
+Welcome sign: Municipality of Mabitac, Laguna
+= Begrüßungsschild: „Municipality of Mabitac, Laguna“
+Mabitac,
+= Mabitac,
+first the town, then the province
+= erst die Stadt, dann die Provinz
+Ramon FVelasquez
+= Ramon FVelasquez
 ## patch-notes
 Patch notes: learnable maps
 = Versionshinweise: Lernkarten
@@ -6559,8 +6575,6 @@ Small reflector in the gap
 = Kleiner Reflektor in der Lücke
 More short ones behind it
 = Dahinter weitere kurze
-White in the middle
-= Weiß in der Mitte
 Yellow in the middle
 = Gelb in der Mitte
 Yellow only at the edges
@@ -6710,7 +6724,7 @@ Compared for every country:
 on Wikimedia Commons,
 = auf Wikimedia Commons,
 Geomastr
-=
+= 
 . Countries without Street View come from the first map alone. Where the sources disagree, a country is gray and not asked. The source is linked below every special line. All drawings are our own. Outlines:
 = . Länder ohne Street View stammen allein von der ersten Karte. Wo sich die Quellen widersprechen, ist ein Land grau und wird nicht abgefragt. Unter jeder besonderen Linie ist die Quelle verlinkt. Alle Zeichnungen sind selbst gemacht. Umrisse:
 (public domain), simplified. Borders and names are no political statement. As of December 2026.
@@ -6797,7 +6811,12 @@ Then do \"Special\".
 = Mach dann „Besondere“.
 In the game, look at the middle first and at the edges second.
 = Schau im Spiel zuerst auf die Mitte und dann auf den Rand.
-
+Road in Brazil with a yellow dashed line in the middle and white lines at the edges
+= Straße in Brasilien mit gelber Strichlinie in der Mitte und weißen Linien am Rand
+in the middle, white at the edges
+= in der Mitte, weiß am Rand
+Kell Kell
+= Kell Kell
 ## writing-world
 Faroe Islands have this, too
 = Haben auch die Färöer
@@ -7195,10 +7214,15 @@ Geomastr
 = Geomastr
 GeoGuessr Note
 = GeoGuessr Note
-
+Blue road sign in the Georgian script and in Latin letters
+= Blaues Straßenschild in georgischer und lateinischer Schrift
+მარტვილი
+= მარტვილი
+this script is only used in Georgia
+= diese Schrift gibt es nur in Georgien
+Abkhazian1
+= Abkhazian1
 ## plates-world
-Blue strip in front
-= Vorne: blauer Streifen
 Blue strip in front
 = Vorne: blauer Streifen
 Blue strip at the back
@@ -7505,10 +7529,17 @@ GeoGuess
 = GeoGuess
 GeoGuessr Note
 = GeoGuessr Note
-
+Street in England: parked cars with yellow plates at the back and a van with a white plate in front
+= Straße in England: geparkte Autos mit gelbem Kennzeichen hinten und ein Transporter mit weißem Kennzeichen vorne
+at the back,
+= hinten,
+in front
+= vorne
+Acabashi
+= Acabashi
+, cropped, plates blurred
+= , zugeschnitten, Kennzeichen verwischt
 ## bollards-world
-Front: red
-= Vorne: rot
 Front: red
 = Vorne: rot
 Back: gray
@@ -7827,6 +7858,14 @@ In the game, look at a bollard from both sides before you guess.
 = Sieh dir im Spiel einen Leitpfosten von beiden Seiten an, bevor du rätst.
 Geomastr
 = Geomastr
+White roadside post with a black band and one long white reflector
+= Weißer Leitpfosten mit schwarzem Band und einem langen weißen Reflektor
+One long white reflector
+= Ein langer weißer Reflektor
+on a slanted black band
+= auf schrägem schwarzem Band
+Sebastian Rittau
+= Sebastian Rittau
 ## road-numbers-ireland
 Learnable Road Numbers Ireland
 = Lernkarte: Straßennummern Irland
@@ -7902,6 +7941,12 @@ Natural Earth
 = Natural Earth
 Ireland
 = Irland
+White direction signs in Irish and English with the road number R566
+= Weiße Wegweiser auf Irisch und Englisch mit der Nummer R566
+County Kerry, the southwest
+= County Kerry, der Südwesten
+N Chadwick
+= N Chadwick
 ## road-numbers-britain
 United Kingdom
 = Vereinigtes Königreich
@@ -7999,6 +8044,12 @@ GeoNames
 = (CC BY 4.0). Nachbarländer, Flüsse und Seen:
 Natural Earth
 = Natural Earth
+White direction sign: Looe 7, A387
+= Weißer Wegweiser: Looe 7, A387
+Cornwall, in the southwest
+= Cornwall, im Südwesten
+Bill Booth
+= Bill Booth
 ## road-numbers-poland
 Poland
 = Polen
@@ -8086,6 +8137,12 @@ GeoNames
 = (CC BY 4.0). Nachbarländer, Flüsse und Seen:
 Natural Earth
 = Natural Earth
+Green sign for a roundabout with the road numbers 519, 527 and 528 on yellow
+= Grünes Schild vor einem Kreisverkehr mit den Nummern 519, 527 und 528 auf Gelb
+Morąg, the region of the 5
+= Morąg, die Region der 5
+WikipedystaGA
+= WikipedystaGA
 ## road-numbers-finland
 Finland
 = Finnland
@@ -8181,6 +8238,14 @@ GeoNames
 = (CC BY 4.0). Nachbarländer, Flüsse und Seen:
 Natural Earth
 = Natural Earth
+Blue direction sign with the road numbers 851 and 849
+= Blauer Wegweiser mit den Nummern 851 und 849
+Yli-Ii, near Oulu
+= Yli-Ii, bei Oulu
+Konrad Zielinski
+= Konrad Zielinski
+CC BY-SA 1.0
+= CC BY-SA 1.0
 ## road-numbers-thailand
 Thailand
 = Thailand
@@ -8250,6 +8315,12 @@ GeoNames
 = (CC BY 4.0). Nachbarländer, Flüsse und Seen:
 Natural Earth
 = Natural Earth
+Green signs above a highway with the road numbers 214 and 24
+= Grüne Schilder über einer Straße mit den Nummern 214 und 24
+Surin, the region of the 2
+= Surin, die Region der 2
+Adirach Toumlamoon
+= Adirach Toumlamoon
 ## phone-codes-turkey
 Learnable Phone Codes Turkey
 = Lernkarte: Vorwahlen Türkei
@@ -8359,6 +8430,14 @@ The middle
 = Die Mitte
 The east
 = Der Osten
+Yellow sign in a shop window: Tel 0236 231 45 09, Cep 0532 553 29 28
+= Gelbes Schild in einem Schaufenster: Tel 0236 231 45 09, Cep 0532 553 29 28
+Tel: 0
+= Tel: 0
+Manisa. Below it, Cep 05… is a mobile phone
+= Manisa. Darunter, Cep 05… ist ein Handy
+balabanemlak
+= balabanemlak
 ## phone-codes-thailand
 Learnable Phone Codes Thailand
 = Lernkarte: Vorwahlen Thailand
@@ -8412,6 +8491,14 @@ Bangkok and around it
 = Bangkok und Umgebung
 The middle and the east coast
 = Die Mitte und die Ostküste
+Banners of a dormitory in Thailand with the phone numbers 02-759-2588 and 083-197-4436
+= Banner eines Wohnheims in Thailand mit den Nummern 02-759-2588 und 083-197-4436
+Bangkok. The big 083 is a mobile phone
+= Bangkok. Die große 083 ist ein Handy
+sincere32
+= sincere32
+CC BY 3.0
+= CC BY 3.0
 ## phone-codes-germany
 Learnable Phone Codes Germany
 = Lernkarte: Vorwahlen Deutschland
@@ -8503,6 +8590,12 @@ The south: München
 = Der Süden: München
 The north of Bavaria
 = Der Norden von Bayern
+Yellow breakdown car with the words Trier-Euren, Ottostr. 3, 0651-98211
+= Gelber Pannenwagen mit der Aufschrift Trier-Euren, Ottostr. 3, 0651-98211
+Trier. The 0180 on the left says nothing about the place
+= Trier. Die 0180 links sagt nichts über den Ort
+Reise Reise
+= Reise Reise
 ## phone-codes-france
 Learnable Phone Codes France
 = Lernkarte: Vorwahlen Frankreich
@@ -8554,6 +8647,12 @@ The southeast, with Corsica
 = Der Südosten, mit Korsika
 The southwest
 = Der Südwesten
+Awning of a restaurant with the number 01 44 59 31 22
+= Markise eines Restaurants mit der Nummer 01 44 59 31 22
+Guilhem Vellut
+= Guilhem Vellut
+CC BY 2.0
+= CC BY 2.0
 ## phone-codes-italy
 Learnable Phone Codes Italy
 = Lernkarte: Vorwahlen Italien
@@ -8643,9 +8742,13 @@ From Pescara to Naples and Bari
 = Von Pescara bis Neapel und Bari
 Sicily, Calabria, Taranto
 = Sizilien, Kalabrien, Tarent
+Sign of a Chinese restaurant with the number 06 630757
+= Schild eines chinesischen Restaurants mit der Nummer 06 630757
+罗布泊
+= 罗布泊
+CC BY 3.0
+= CC BY 3.0
 ## poles-world
-No stripes near the ground
-= Unten keine Streifen
 No stripes near the ground
 = Unten keine Streifen
 Spike on top
@@ -8960,6 +9063,14 @@ In the game, check the foot of a pole first, then its top.
 = Schau im Spiel zuerst auf den Fuß eines Masts, dann auf die Spitze.
 . The source is linked below every entry. All pictures are our own drawings, simplified. Outlines:
 = . Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind eigene, vereinfachte Zeichnungen. Umrisse:
+Concrete pole with large holes beside a village road
+= Betonmast mit großen Löchern neben einer Dorfstraße
+Concrete with
+= Beton mit
+large holes down to the ground
+= großen Löchern bis zum Boden
+Kulcsár Dávid
+= Kulcsár Dávid
 ## pairs-world
 Yellow with some orange
 = Gelb mit etwas Orange
@@ -9713,6 +9824,20 @@ Every clue is found in only one of the two. Other countries can have it, too.
 = Jeden Hinweis gibt es nur in einem der beiden Länder. Andere Länder können ihn auch haben.
 Start with \"Asia\": most of these pairs have different letters.
 = Fang mit „Asien“ an: Die meisten dieser Paare haben verschiedene Schriften.
+Yellow warning triangle with a moose beside a road
+= Gelbes Warndreieck mit einem Elch neben einer Straße
+Yellow
+= Gelbes
+warning sign
+= Warnschild
+Michal Klajban
+= Michal Klajban
+White warning triangle with a moose in front of a forest
+= Weißes Warndreieck mit einem Elch vor einem Wald
+White
+= Weißes
+LHOON
+= LHOON
 ## pole-plates-japan
 Small numbers on top
 = Kleine Zahlen oben
@@ -10276,6 +10401,8 @@ near Osaka
 Tokumeigakarinoaoshima
 = Tokumeigakarinoaoshima
 ## prefectures-japan
+Kyushu and Okinawa
+= Kyushu und Okinawa
 Learnable Prefectures Japan
 = Lernkarte: Präfekturen Japan
 Learn the 8 regions and 47 prefectures of Japan on a map, also in kanji, with a click quiz for GeoGuessr.
@@ -10570,3 +10697,84 @@ All kanji
 = Alle Kanji
 all kanji
 = alle Kanji
+White signs at a road: Gunma Pref. and Itakura Town in Japanese and in Latin letters
+= Weiße Schilder an einer Straße mit den Namen Gunma und Itakura auf Japanisch und in lateinischer Schrift
+= Gunma
+= = Gunma, eine
+below it the town
+= darunter die Stadt
+Ebiebi2
+= Ebiebi2
+## kabupaten-indonesia
+Sign of a village office: Pemerintah Kabupaten Sumedang, Kecamatan Sumedang Utara, Kantor Kepala Desa Jatihurip
+= Schild eines Dorfbüros: Pemerintah Kabupaten Sumedang, Kecamatan Sumedang Utara, Kantor Kepala Desa Jatihurip
+is the part you need. It lies in West Java.
+= ist der Teil, den du brauchst. Er liegt in West-Java.
+Nur Cholis
+= Nur Cholis
+## phone-codes-vietnam
+Door of a taxi in Hanoi with the phone number 024.32 32 32 32
+= Tür eines Taxis in Hanoi mit der Nummer 024.32 32 32 32
+a taxi in Hanoi
+= ein Taxi in Hanoi
+Martin Lewison
+= Martin Lewison
+CC BY 2.0
+= CC BY 2.0
+## provinces-peru
+Balcony with the words Municipalidad Provincial Concepcion
+= Balkon mit den Worten Municipalidad Provincial Concepcion
+Municipalidad Provincial:
+= Municipalidad Provincial:
+is a province in Junín
+= ist eine Provinz in Junín
+AgainErick
+= AgainErick
+## provinces-spain
+Green border sign: Castilla-La Mancha, Provincia de Guadalajara
+= Grünes Grenzschild: Castilla-La Mancha, Provincia de Guadalajara
+Region on top,
+= Oben die Region,
+below
+= unten
+on the N-211
+= an der N-211
+Robot8A
+= Robot8A
+## provinces-vietnam
+Blue sign: Địa phận tỉnh Lào Cai, Area of Lao Cai Province
+= Blaues Schild: „Địa phận tỉnh Lào Cai, Area of Lao Cai Province“
+tỉnh
+= tỉnh
+= province
+= = Provinz
+Lào Cai, in the north
+= Lào Cai, im Norden
+Vmenkov
+= Vmenkov
+## road-letters-spain
+Direction signs with the road numbers AS-211 and AS-212 on green
+= Wegweiser mit den Straßennummern AS-211 und AS-212 auf Grün
+Jandro33
+= Jandro33
+## states-brazil
+Blue road sign with a white shield: MG 295
+= Blaues Straßenschild mit weißem Wappen: MG 295
+Py4nf
+= Py4nf
+## states-mexico
+Street sign Avenida Presidente Masaryk with the postal code 11560 at the bottom
+= Straßenschild Avenida Presidente Masaryk, unten die Postleitzahl 11560
+Mexico City (01 to 16)
+= Mexiko-Stadt (01 bis 16)
+Eva Nejezchlebová
+= Eva Nejezchlebová
+## world
+Sign Keep left in four languages beside a road
+= Schild „Links fahren“ in vier Sprachen neben einer Straße
+Keep left
+= Links fahren
+Australia. A bit more than a quarter of all countries drive on the left
+= Australien. In etwas mehr als einem Viertel aller Länder fährt man links
+Calistemon
+= Calistemon

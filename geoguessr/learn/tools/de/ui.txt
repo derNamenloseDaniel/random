@@ -1718,15 +1718,15 @@ Highlight: long lists of codes need less room
 Russia: nothing jumps after a wrong answer
 = Russland: Nach einer falschen Antwort springt nichts mehr
 Departments and provinces
-= Departamentos und Provinzen
+= Regionen und Provinzen
 Peru
 =
 25 departments, then all 196 provinces.
-= Erst 25 Departamentos, dann alle 196 Provinzen.
+= Erst 25 Regionen, dann alle 196 Provinzen.
 Departments
-= Departamentos
+= Regionen
 Peru: 25 departments and 196 provinces, with phone codes
-= Peru: 25 Departamentos und 196 Provinzen, mit Vorwahlen
+= Peru: 25 Regionen (Departamentos) und 196 Provinzen, mit Vorwahlen
 More place names in German texts can be pointed at
 = Mehr Ortsnamen in deutschen Texten lassen sich antippen
 Russia: Kaliningrad (40 and 401) now has a label and its own row in Teach me
@@ -2555,3 +2555,7 @@ More room for the chat on phones.
 = Mehr Platz für den Chat auf dem Handy.
 Lessons about India: photos no longer push the texts out of view.
 = Lektionen zu Indien: Fotos schieben die Texte nicht mehr aus dem Bild.
+Real photos in the introductions of 28 more maps.
+= Echte Fotos in den Einführungen von 28 weiteren Karten.
+Peru in German: “Region” instead of “Departamento”.
+= Peru: „Region“ statt „Departamento“.
