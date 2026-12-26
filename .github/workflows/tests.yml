@@ -38,7 +38,7 @@ jobs:
           - {group: play, suites: sync live duel feel journey zoom nudge again}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
-          - {group: world, suites: road_lines writing plates bollards poles pairs lessons_6}
+          - {group: world, suites: road_lines writing plates bollards chevrons chevrons_all poles pairs lessons_6 lessons_chevrons}
           - {group: digits, suites: digits lessons_7 towntips version}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
