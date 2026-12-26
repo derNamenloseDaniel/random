@@ -10874,7 +10874,7 @@ Cities and places:
 = (CC0). Manche Zahlen gelten nur für die Stadt, andere für die ganze Gemeinde, auch die Jahre sind verschieden. Die Reihenfolge ist also ein Anhalt, keine Rangliste. Grenzen, Straßen, Flüsse und Seen:
 (public domain), simplified. Crimea is shown as part of Ukraine, as the United Nations see it. Borders and names are no political statement.
 = (gemeinfrei), vereinfacht. Die Krim ist als Teil der Ukraine gezeigt, so sehen es die Vereinten Nationen. Grenzen und Namen sind keine politische Aussage.
-the biggest cities
+big cities
 = große Städte
 The five biggest
 = Die fünf größten
@@ -10886,12 +10886,6 @@ Which one stands alone in its part of the country?
 = Welche steht allein in ihrem Teil des Landes?
 Number 11 to 20
 = Nummer 11 bis 20
-11 to 20
-= 11–20
-1 to 10
-= 1–10
-21 to 40
-= 21–40
 These are mostly on signs in their own region.
 = Diese stehen meist nur in ihrer eigenen Region auf Schildern.
 Number 21 to 30

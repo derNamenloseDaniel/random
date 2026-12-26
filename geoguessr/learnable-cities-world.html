@@ -31,7 +31,7 @@ const SOME = (l, a, b) => { const o = CITY.layers[l].items, ks = Object.keys(o).
 window.LEARN = {
   key:"world-cities", id:"cities", country:"World", title:"Learnable Cities World", placeholder:"Find a city", search:"world", areaMap:"City map",
   lands:LANDS.map(([n, o]) => [n, Object.entries(o)]),
-  layers:[{id:"top", label:"1 to 10", groups:GROUPS("top"), ...LEVEL}, {id:"next", label:"11 to 20", groups:GROUPS("next"), ...LEVEL}, {id:"more", label:"21 to 40", groups:GROUPS("more"), ...LEVEL}],
+  layers:[{id:"top", label:"1–10", groups:GROUPS("top"), ...LEVEL}, {id:"next", label:"11–20", groups:GROUPS("next"), ...LEVEL}, {id:"more", label:"21–40", groups:GROUPS("more"), ...LEVEL}],
   introTitle:"A city on a sign is a place on the map", intro:`<p>Direction signs name the next big cities. If you know where they are, one sign gives you the region.</p>
     <figure class="photo"><img src="learn/img/cities-sign.webp" width="500" height="324" loading="lazy" alt="Green sign on a freeway in Serbia: Šid 137 km, Novi Sad 107 km, Belgrade 25 km, in Cyrillic and Latin letters"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Beograd_in_25.jpg" target="_blank" rel="noopener">Jeff Attaway</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped</small></figure>
     <p>This one in Serbia names Šid, Novi Sad and Belgrade in both scripts. It stands just southeast of Belgrade.</p>
@@ -40,11 +40,11 @@ window.LEARN = {
     <p>The <b>road map</b> hides the dots in the quiz. Click where the city should be, the nearest one counts.</p>`,
   about:`Cities and places: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Population and names in other languages: GeoNames and <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0). Some figures count the city alone, others the whole municipality, and their years differ. So the order is a guide, not a ranking. Borders, roads, rivers and lakes: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Crimea is shown as part of Ukraine, as the United Nations see it. Borders and names are no political statement.`,
   lesson:[
-    {intro:1, ch:"the biggest cities"},
+    {intro:1, ch:"big cities"},
     {t:"The five biggest", html:"Start with these. They are on signs all over the country.", ...SOME("top", 0, 5)},
     {t:"Number 6 to 10", html:"Which one stands alone in its part of the country?", ...SOME("top", 5, 10)},
-    {t:"Number 11 to 20", ch:"11 to 20", html:"These are mostly on signs in their own region.", ...SOME("next", 0, 10)},
-    {t:"Number 21 to 30", ch:"21 to 40", html:"Smaller cities, so a sign with one of them tells you more.", ...SOME("more", 0, 10)},
+    {t:"Number 11 to 20", ch:"11–20", html:"These are mostly on signs in their own region.", ...SOME("next", 0, 10)},
+    {t:"Number 21 to 30", ch:"21–40", html:"Smaller cities, so a sign with one of them tells you more.", ...SOME("more", 0, 10)},
     {t:"Number 31 to 40", html:"The last ten.", ...SOME("more", 10, 20)},
     {t:"Ready for the quiz", end:1}
   ].filter(s => !s.keys || s.keys.length)
