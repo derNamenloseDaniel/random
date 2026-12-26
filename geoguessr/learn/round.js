@@ -8,20 +8,20 @@ window.Round = (() => {
   let cur = url.has("quiz") || url.has("start") ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
   const say = s => `${s.toLocaleString(lang, {maximumFractionDigits:1})} s`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  /* ---- the countdown: 3, 2, 1 over the whole page. Each number turns in twice on a spring, the next one pushes it out. o: {ms: all of it, sub: a line below, skip: a click or a key ends it, done}.
+  /* ---- the countdown: 3, 2, 1 over the whole page. Each number turns in twice on a spring, the next one pushes it out. o: {ms: all of it, sub: a line below, quiz: chips below, skip: a click or a key ends it, done}.
      A browser that is driven by a test starts at once, unless window.COUNT is set ---- */
   const K = 230, C = 23, LONG = 700, A = C / 2, W = Math.sqrt(K - A * A), spring = t => 1 - Math.exp(-A * t) * (Math.cos(W * t) + A / W * Math.sin(W * t));
   const turn = into => Array.from({length:36}, (_, i) => { const x = i === 35 ? 1 : spring(i / 35 * LONG / 1000), s = Math.max(0, into ? x : 1 - x); return {scale:s.toFixed(3), rotate:(into ? -720 * (1 - x) : 720 * x).toFixed(1) + "deg", opacity:Math.min(1, s)}; }); let IN, OUT, off = null;
   const calm = () => still() || document.body.classList.contains("still"), SHORT = 2100, leads = () => !navigator.webdriver || !!window.COUNT;
   function count(o) {
-    off?.(); const e = document.createElement("div"), end = performance.now() + o.ms, step = o.ms > 2500 ? 1000 : o.ms / 3; let was = 0, old = null, t = 0; e.id = "count"; e.innerHTML = `<div class="cnum" role="timer" aria-live="assertive"></div><p>${o.sub || ""}</p>`; document.body.append(e); IN ||= turn(true); OUT ||= turn(false);
+    off?.(); const e = document.createElement("div"), end = performance.now() + o.ms, step = o.ms > 2500 ? 1000 : o.ms / 3; let was = 0, old = null, t = 0; e.id = "count"; e.innerHTML = `<div class="cnum" role="timer" aria-live="assertive"></div><p>${o.sub || ""}</p>${o.quiz || ""}`; document.body.append(e); IN ||= turn(true); OUT ||= turn(false);
     const go = n => { const last = old; if (last) { if (calm()) last.remove(); else last.animate(OUT, {duration:LONG, fill:"forwards"}).onfinish = () => last.remove(); } old = document.createElement("b"); old.textContent = n; e.firstChild.append(old); if (!calm()) old.animate(IN, {duration:LONG}); window.Sound?.play?.("count", n); };
     const key = v => { if (/^(Shift|Control|Alt|Meta|Tab)$/.test(v.key) || v.ctrlKey || v.metaKey || v.altKey) return; if (v.repeat && v.key !== "Escape") return v.preventDefault(); if (v.key !== "Escape" || !o.skip) { v.preventDefault(); v.stopImmediatePropagation(); } if (o.skip) over(); };
     const gone = off = () => { clearInterval(t); removeEventListener("keydown", key, true); if (off === gone) off = null; e.classList.add("cout"); setTimeout(() => e.remove(), calm() ? 0 : 260); }, over = () => { if (off !== gone) return; gone(); window.Sound?.play?.("go"); o.done(); };
     const look = () => { const left = end - performance.now(), n = Math.min(3, Math.ceil(left / step)); if (left <= 0) return over(); if (n !== was) go(was = n); }; addEventListener("keydown", key, true); if (o.skip) e.onclick = () => { if (end - performance.now() < o.ms - 250) over(); }; else /* not the second half of a double click */ e.classList.add("cfix"); look(); t = setInterval(look, 30);
   }
   const lead = Q => { Q.lead = 0; if (Q.rival?.live || !leads()) return; Q.lead = SHORT; Q.t0 = performance.now() + SHORT; }; // before the first question: the clock of the round starts after the countdown
-  const start = (Q, sub) => { if (Q.lead) count({ms:SHORT, sub, skip:true, done() { Q.lead = 0; Q.t0 = performance.now(); if (!Q.log.length && Q.late0) { Q.at0 = 0; ask(Q, Q.late0); } }}); };
+  const start = (Q, quiz) => { if (Q.lead) count({ms:SHORT, quiz, skip:true, done() { Q.lead = 0; Q.t0 = performance.now(); if (!Q.log.length && Q.late0) { Q.at0 = 0; ask(Q, Q.late0); } }}); };
 
   /* ---- time rush. o: {type, road, all: places on the map} ---- */
   const choices = o => /.w$/.test(o.type || "") ? [8, 12, 20] : o.type === "two" ? [2, 3, 5] : o.road || o.type === "towns" ? [5, 10, 20] : o.all > 60 ? [4, 8, 15] : o.all > 15 ? [3, 5, 10] : [2, 5, 10];

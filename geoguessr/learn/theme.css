@@ -73,7 +73,7 @@ h1,h2,h3{font-weight:900;font-style:italic;letter-spacing:-.005em}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* the language: a flag, and the list that hangs on it in the same color. It lies above the page, nothing moves */
-header{position:relative}
+header{position:relative;z-index:var(--z-head)} /* a layer of its own: nothing in it can lie on a lesson or a window */
 .lang{position:relative;flex:none} .lang .flag{display:block;width:27px;height:18px;border-radius:4px;box-shadow:0 0 0 1px #0003}
 #lang{position:relative;z-index:calc(var(--z-pop) + 1);display:block;padding:9px 10px;border:2px solid transparent;border-radius:12px;background:none} #lang:hover{background:var(--bg)}
 .lang.open #lang{background:var(--panel);border-color:var(--rim);border-bottom-color:var(--panel);border-radius:12px 12px 0 0}
@@ -92,3 +92,13 @@ header{position:relative}
 @media (prefers-reduced-motion:no-preference){#bubble:popover-open{animation:bubble .12s} @keyframes bubble{from{opacity:0}}}
 /* the sky behind pages that are no map: glow and stars, drawn once, it stands still while the page scrolls */
 body:has(>.top)::before{content:"";position:fixed;inset:0;z-index:var(--z-sky);background:var(--stars),var(--sky)} body:has(>.top){background:none} html:has(>body>.top){background:var(--bg)}
+
+/* ---- what a quiz is about, in pictures (chips.js) ---- */
+.which{container-type:inline-size} #hud .which:has(>.qrow){gap:6px 8px;margin-bottom:8px;padding-bottom:10px} #hud .which:has(>.qrow)>b{flex:1 1 50%;min-width:0;line-height:1.25} .which>.qrow{order:1} #hud .which .diff i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .chips>div,.which>.qrow{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:6px;align-items:center;justify-content:inherit;container-type:inline-size} .which .qc,.qc{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;height:28px;padding:0 10px 0 7px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;line-height:1;white-space:nowrap}
+.qc svg,.qi svg,.qs svg{flex:none;width:17px;height:17px;stroke-width:2.2} :is(.qs,.qi,.qc) svg{fill:none;stroke:currentColor} .qs svg{width:17px!important;height:17px!important} .qs svg path{fill:none;stroke:currentColor} .qc svg{color:var(--soft)} .qc em{min-width:0;overflow:hidden;padding:4px 0;font-style:normal;text-overflow:ellipsis}
+.which .qc.how{height:32px;padding:0 13px 0 9px;border-color:#a98bff;background:var(--sel);color:#fff;font-size:15px;font-weight:900;font-style:italic} .qc.how svg{width:21px;height:21px;color:#fff} .qc.how em{padding-right:2px;font-style:italic}
+.qline{display:inline-flex;flex-wrap:wrap;gap:2px 6px;align-items:center} .qline:has(>.qs){flex-wrap:nowrap;align-items:flex-start} .qi{display:inline-flex;color:var(--accent)} .qs{display:inline-flex;vertical-align:-3px;color:var(--soft)} #which svg{width:16px;height:16px;margin-right:5px;vertical-align:-3px;color:var(--accent)} #which svg+svg{margin-left:-1px}
+.dteam button{display:flex;align-items:center;justify-content:center;gap:6px} .dteam svg{flex:none;width:18px;height:18px} #count .chips{width:100%;justify-content:center;margin:14px 0 0;padding:0;border:0} #count .chips>b{flex:1 0 100%;text-align:center} #count .qc:not(.how){background:#ffffff1f;border-color:#ffffff33;color:#fff} #count .qc:not(.how) svg{color:#fff}
+@container (max-width:420px){.which .qc.low{gap:0;padding:0 6px} .qc.low em{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%)}} /* no lonely second line: what is special keeps only its icon, the word is in the tooltip */
+@container (max-width:290px){.which .qc{padding:0 8px 0 6px;font-size:12.5px} .which .qc.how{padding:0 10px 0 7px;font-size:14px} .chips>div{gap:5px}}
+@container (max-width:370px){.which .qc.part:has(~.low){padding:0 9px} .which .qc.part:has(~.low) svg{display:none} .which .qc.how{padding:0 10px 0 8px}}

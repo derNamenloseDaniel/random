@@ -170,7 +170,10 @@ Nothing covers anything. A part gets a place of its own; if there is no room, it
 - **Tap areas** are 44 px, rows of a list 40 px. `@media (pointer:coarse)` in `theme.css` gives each button an invisible edge; two of them must not reach into each other.
 - **Heights of a whole screen** use `100svh` or `100dvh`, never `100vh`: the address bar of a phone covers the rest. Fixed parts at the bottom add `env(safe-area-inset-bottom)`.
 - **Rows that scroll sideways** fade out at the edge, so that one sees there is more. The page itself never scrolls sideways, from 320 px on.
+- **A button that stays while its list scrolls** (close, on top right) sits in a bar with a background as soon as the list has moved. Nothing is read below it.
 - **Texts** may be a third longer in German. They wrap or have room, they are not cut off.
+
+What a quiz is about is shown with icons from `chips.js`, the same everywhere: `Chips.html` for a row of chips, `Chips.line` inside a text, `Chips.read` for a link or an invitation. How you answer comes first and is the largest. A new icon goes into that file. On a narrow card the words of the special ones (in order, road map) stay in the tooltip.
 
 `tests/overlap_test.js` checks this on every kind of page and in every state, on eight sizes and in both languages: `node tests/run.js overlap_1` to `overlap_7` and `overlap_duel` (two players on a store on this computer). The German pages have to be up to date (`node learn/tools/translate.js`). For one page and size: `node tests/overlap_test.js puppeteer-core <url of geoguessr/> <folder for pictures> argentina 390x844 de ask,wrong`. A new window, bar or button gets a state in `PARTS`. What may lie on something else is in `MAY` with its reason, smaller tap areas are in `SMALL`. The part `proof` makes overlaps on purpose and fails when the test does not see them.
 

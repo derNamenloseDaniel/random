@@ -23,6 +23,7 @@ Static pages without a build step. They also work when opened straight from disk
 | | Highlight province borders (option, key A): thick province borders, code areas only as colors |
 | `learn/refs.js` | 3-digit maps: places and codes named in the texts, lit up on the map |
 | `learn/mentions.js`, `learn/places/<key>.js` | The same for all other maps. Made by `learn/tools/mentions.py`, see "Names in texts" in `learn/QUIZ.md` |
+| `learn/chips.js` | All icons for what a quiz asks and how you answer, and the chips made of them. Loaded after `catalog.js` on every map |
 | `learn/theme.css`, `learn/fonts/` | Colors, letters (Nunito, OFL), buttons and layers for all pages, light and dark. Its first comment names the variables: use these, never a color or `z-index` of your own. Where things may be on a page: "Layout" in [`learn/QUIZ.md`](learn/QUIZ.md) |
 | `learn/data/<key>.js` | Region outlines, codes and towns |
 | `learn/geo/<key>.js` | The road map: roads, rivers, lakes. For Argentina and Vietnam also what each border follows |

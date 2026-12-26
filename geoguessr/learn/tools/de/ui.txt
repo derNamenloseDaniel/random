@@ -1013,8 +1013,6 @@ is {0}{1}{2}
 = 3. Ziffer
 all {0}
 = alle {0}
-name it
-= benennen
 longest memory
 = längstes Gedächtnis
 in {0}
@@ -2559,3 +2557,9 @@ Real photos in the introductions of 28 more maps.
 = Echte Fotos in den Einführungen von 28 weiteren Karten.
 Peru in German: “Region” instead of “Departamento”.
 = Peru: „Region“ statt „Departamento“.
+{0} You write the answer.
+= {0} Die Antwort schreibst du.
+Time for each question
+= Zeit für jede Frage
+Two answers, one of them is right.
+= Zwei Antworten, eine davon stimmt.

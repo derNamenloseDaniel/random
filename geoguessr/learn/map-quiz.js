@@ -592,14 +592,15 @@ function makeNumber(k) { // a random number in one of the ways it is written on 
 function seat() { // the question never covers the map: in the side panel, on phones above the map
   const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) if (narrow()) to.prepend(h); else $("#lookup").after(h);
 }
-const tagsOf = q => [`${mode}-digit`, q.type !== "find" && TYPES[q.type], q.label, q.row && "in order", road && "road map", Round.tag(q.rush)].filter(Boolean), nowText = () => tagsOf(Q).map(esc).join(" · "); // above the clock: which quiz is running
+const infoNow = () => ({map:HIST.mapBy(C.id), mode, type:Q.type, set:Q.set, label:Q.label, row:Q.row, road, rush:Q.rush}), chipsNow = () => Chips.list(infoNow()).map(Chips.chip).join(""), howNow = () => Chips.list(infoNow())[0].i; // what is running, in pictures
+const tagsOf = q => [`${mode}-digit`, q.label, q.type !== "find" && TYPES[q.type], q.row && "in order", road && "road map", Round.tag(q.rush)].filter(Boolean), nowText = () => tagsOf(Q).map(esc).join(" · "); // above the clock: which quiz is running
 function begin(only, row, from) { // only: just these, row: in order, from: the set they were missed in
   picker?.close(true); row = !!row; leave2d();
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot", "missed"); guide = tour = pinned = null; $("#panel").scrollTop = 0;
   Duel.free(); const rival = Duel.take(), set = setId, t = kind(), keys = rival?.keys || only || asked(keysFor(set), t); if (!keys.length) return; Q = null; show(null);
   Q = {from:only && from, set:only ? "retry" : set, type:t, label:only ? `${keys.length} missed ${keys.length === 1 ? "code" : "codes"}` : set === "all" ? t === "split" ? `All ${keys.length} pieces` : `All ${keys.length} codes` : `${set === "due" ? "Review" : setList().find(o => o[0] === set)[1]} (${keys.length})`, row, keys, rival, seed:rival?.seed ?? Duel.seed(), queue:rival ? [...keys] : row ? inOrder(keys) : mixUp(keys, inOrder(keys), own(mode + set, t)), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, rush:Round.rush, log:[], t0:performance.now()};
   document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
-  $("#hud").innerHTML = `<p id="which">${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Duel.bar(Q)}${Round.bar(Q)}
+  $("#hud").innerHTML = `<p id="which">${howNow()}${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Duel.bar(Q)}${Round.bar(Q)}
     ${t === "find" ? `<div id="num"></div>` : `<div id="nums" role="group" aria-label="Answers"></div>`}<div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div><p id="msg" aria-live="polite"></p>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
   if (t !== "find") { // all numbers that can be right. After a round only the missed ones are asked, but the list stays complete
@@ -608,7 +609,7 @@ function begin(only, row, from) { // only: just these, row: in order, from: the 
   $("#info").innerHTML = "";
   tick = setInterval(() => { $("#clock").textContent = fmt(Math.max(0, performance.now() - Q.t0)); }, 200); Round.lead(Q);
   if (set in FAM && !only) { for (const k in D.r3) if (fam(k) !== set) cls(k, "dim"); fit(D.r2[set].b); } else fit();
-  chips(); ask(); Duel.run(Q); if (narrow()) { mapRoom(); fit(set in FAM ? D.r2[set].b : undefined, true); } Round.start(Q, nowText()); // phones: the question and the map on one screen
+  chips(); ask(); Duel.run(Q); if (narrow()) { mapRoom(); fit(set in FAM ? D.r2[set].b : undefined, true); } Round.start(Q, `<div class="which chips">${chipsNow()}</div>`); // phones: the question and the map on one screen
 }
 const inList = ks => [...ks].sort((a, b) => fam(a).localeCompare(fam(b)) || (+a.at(-1) || 10) - (+b.at(-1) || 10)), allDone = k => asked([k], Q.type).every(id => Q.solved.has(id)), marks = () => Q.list?.mark({done:new Set(opt.keep ? Q.keys.map(areaOf).filter(allDone) : []), right:Q.reveal && Q.key, wrong:Q.reveal && Q.wrong, off:k => Q.near && fam(k) !== Q.near});
 function goOn(k) { // right region clicked: the next number is there at once, the region stays green for a moment
@@ -656,7 +657,7 @@ function finish() {
   const fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? setId : Q.set === "due" ? "all" : Q.set);
   // a result is often shared as a picture: it says which quiz it was
   const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
-  const ways = picker.ways(over, miss, begin); const card = {like:HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>${C.country} phone codes</b><span>${mode}-digit</span>${Q.type === "find" ? "" : `<span>${TYPES[Q.type]}</span>`}<span>${esc(Q.label)}</span>${Q.row ? "<span>In order</span>" : ""}${road ? "<span>Road map</span>" : ""}${Q.rush ? `<span class="rtag">${Round.tag(Q.rush)}</span>` : ""}${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Look at these again:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
+  const ways = picker.ways(over, miss, begin); const card = {like:HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>${C.country} phone codes</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `New best time. Before: ${fmt(old)}.` : "First best time saved.") : `Best time: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Look at these again:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
     buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:areaOf, ref:id => `data-ref="k|${areaOf(id)}"`};
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0); if ($("#dare")) $("#dare").onclick = () => Duel.send({Q:over, ms, all:everything(over.type), title:Duel.kit.title, what:tagsOf({...over, label:name0}), link:linkTo(over), live() { setId = over.set; Live.host(); }});
