@@ -615,7 +615,7 @@ function goOn(k) { // right region clicked: the next number is there at once, th
   const done = Q.type === "find" ? describe() : `<b>${Q.key}</b>: ${describe()}`, was = Q.id; Q.at = performance.now(); ask(done); if (!live()) return; if (Q.type !== "find") { Q.flash = was; paint(); wait = setTimeout(() => { if (!live()) return; Q.flash = null; paint(); }, 700); return; } cls(k, "good"); wait = setTimeout(() => clearCls("good"), 700);
 }
 function ask(done) {
-  clearCls("good", "bad", "target"); if (!Q.queue.length) return finish();
+  clearCls("good", "bad", "target"); Duel.share(Q); if (!Q.queue.length) return finish();
   if (!Q.row && Q.queue.length > 1 && Q.queue[0] === Q.id) Q.queue.push(Q.queue.shift());
   Q.told = done ? Q.code : null; Q.id = Q.queue.shift(); Duel.deal(Q, Q.id); Q.key = areaOf(Q.id); Q.reveal = Q.hinted = false; Q.wrong = Q.near = Q.flash = null; const n = makeNumber(Q.key); Q.code = n.c;
   if ($("#num")) $("#num").innerHTML = `<span>${n.f}</span>`; else { marks(); const [x, y] = REG[mode][Q.key].l[nthOf(Q.id)]; if (!panes[0].sees(x, y)) fit(Q.set in FAM ? D.r2[Q.set].b : undefined); } $("#msg").className = ""; if (done) $("#msg").innerHTML = `<span class="yes">✓ ${done}</span>`; else $("#msg").textContent = Q.type !== "find" ? "Which number does the marked area have? Click or type it." : Q.asked ? "Where is this number from?" : `Click ${road ? "the place" : "the region"} this number is from. The first ${mode} digits of the area code decide.`;
@@ -650,9 +650,9 @@ function answer(k) {
   score(); chips(); paint(); if (k && !pick) leadTo(REG[mode][Q.key].l);
 }
 function finish() {
-  clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], codes = [...new Set(miss.map(areaOf))], id = bestKey(Q.set, Q.row, Q.type) + Round.key(Q.rush), fixed = !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
+  clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], codes = [...new Set(miss.map(areaOf))], id = bestKey(Q.set, Q.row, Q.type) + Round.key(Q.rush), team = Duel.own(Q), fixed = !team && !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
   if (rec) { BEST[id] = Math.round(ms); store.set("best", BEST); }
-  const name0 = Q.label.replace(/ \(\d+\)$/, ""), times = Round.facts(Q, {type:Q.type, road, all:Object.keys(REG[mode]).length}), h = Q.set === "retry" ? null : HIST.add({med:times.med, rate:times.rate, id:C.id + "|" + bestKey(Q.set, Q.row, Q.type), rush:Q.rush, store:C.id, mode, set:Q.set, type:Q.type, row:Q.row, road, label:name0, n:Q.keys.length, missed:miss.length, ms, hard:hardOf(Q.keys.length, Q.row, Q.type), show:showOf()}), over = {...Q, road};
+  const name0 = Q.label.replace(/ \(\d+\)$/, ""), times = Round.facts(Q, {type:Q.type, road, all:Object.keys(REG[mode]).length}), h = team || Q.set === "retry" ? null : HIST.add({med:times.med, rate:times.rate, id:C.id + "|" + bestKey(Q.set, Q.row, Q.type), rush:Q.rush, store:C.id, mode, set:Q.set, type:Q.type, row:Q.row, road, label:name0, n:Q.keys.length, missed:miss.length, ms, hard:hardOf(Q.keys.length, Q.row, Q.type), show:showOf()}), over = {...Q, road};
   const fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? setId : Q.set === "due" ? "all" : Q.set);
   // a result is often shared as a picture: it says which quiz it was
   const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
@@ -734,7 +734,7 @@ addEventListener("keydown", e => {
 });
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }
 addEventListener("resize", seat); let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : near2d ? box2d(near2d) : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
-Duel.kit = {title:HIST.nameOf(HIST.mapBy(C.id)), all:() => everything(kind()), keys:() => asked(keysFor(setId), kind()), row:() => ordered, inOrder, tags:() => tagsOf({label:setId === "all" ? kind() === "split" ? `All ${Duel.kit.keys().length} pieces` : `All ${Duel.kit.keys().length} codes` : setList().find(o => o[0] === setId)?.[1], type:kind(), row:ordered, rush:Round.rush}), link:() => linkTo({set:setId, type:kind(), row:ordered, road, rush:Round.rush, show:showOf()}), start() { begin(undefined, ordered); }, other() { picker.open(); }};
+Duel.kit = {title:HIST.nameOf(HIST.mapBy(C.id)), all:() => everything(kind()), keys:() => asked(keysFor(setId), kind()), row:() => ordered, inOrder, tags:() => tagsOf({label:setId === "all" ? kind() === "split" ? `All ${Duel.kit.keys().length} pieces` : `All ${Duel.kit.keys().length} codes` : setList().find(o => o[0] === setId)?.[1], type:kind(), row:ordered, rush:Round.rush}), link:() => linkTo({set:setId, type:kind(), row:ordered, road, rush:Round.rush, show:showOf()}), start() { begin(undefined, ordered); }, other() { picker.open(); }, got(id, who) { if (Q.id === id) { clearTimeout(wait); return ask(`<b>${areaOf(id)}</b>: ${esc(who)}`); } score(); paint(); }};
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
 if (url.get("set")) fillSets(url.get("set")); if (location.hash && url.has("quiz")) ordered = url.has("order"); if (Duel.invited(Duel.kit)) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (url.has("start") || url.has("quiz") || url.has("teach") || url.has("find")) history.replaceState(null, "", location.pathname);

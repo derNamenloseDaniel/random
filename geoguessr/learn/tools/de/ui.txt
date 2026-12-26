@@ -2109,8 +2109,6 @@ It starts when both are ready.
 = Es geht los, sobald beide bereit sind.
 You are ready.
 = Du bist bereit.
-Both press Ready, then it starts after 3 seconds.
-= Beide drücken Bereit, nach 3 Sekunden geht es los.
 Scan it with the other device, or type this code on the start page:
 = Scanne den Code mit dem anderen Gerät oder tippe ihn auf der Startseite ein:
 Live duel: {0}.
@@ -2139,3 +2137,23 @@ Live duel
 = Live-Duell
 Live duel on two devices: both press Ready, 3 seconds, go
 = Live-Duell auf zwei Geräten: beide drücken Bereit, 3 Sekunden, los
+Done together
+= Gemeinsam geschafft
+{0} in {1}
+= {0} in {1}
+Together with {0}
+= Zusammen mit {0}
+How to play
+= Wie ihr spielt
+Against each other
+= Gegeneinander
+Together
+= Gemeinsam
+You solve the quiz as a team, each from one end.
+= Ihr löst das Quiz im Team, jeder von einem Ende aus.
+Same questions for both. More right answers win.
+= Gleiche Fragen für beide. Mehr richtige Antworten gewinnen.
+Together again
+= Nochmal zusammen
+Play together: two devices solve one quiz as a team
+= Gemeinsam spielen: Zwei Geräte lösen ein Quiz im Team

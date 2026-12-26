@@ -14,3 +14,4 @@
 .count{padding:26px 0} .count b{display:block;font-size:130px;line-height:1;color:#e8590c;font-variant-numeric:tabular-nums} #duel .count p{margin:12px 0 0;font-size:18px}
 #dcode{width:210px;padding:9px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:inherit;font:700 30px/1.2 ui-monospace,Consolas,Menlo,monospace;text-align:center} #duel form .bad{min-height:20px;margin:6px 0;color:var(--bad,#d6303a)} #duel form .btn{min-width:150px;min-height:44px;margin-bottom:12px}
 @media (max-width:400px){.dinv{grid-template-columns:112px 1fr;gap:12px}}
+.dteam{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 12px;padding:4px;border-radius:12px;background:var(--bg)} .dteam button{min-height:38px;padding:4px 8px;border:0;border-radius:9px;background:none;color:var(--soft);font:inherit;font-weight:700;cursor:pointer} .dteam [aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px #0003}

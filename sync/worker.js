@@ -47,7 +47,7 @@ export class Store extends DurableObject {
 }
 
 /* A live duel, "d:<code>". Both connect with a WebSocket. Lobby until both are ready, three seconds, then everybody plays the same questions and hears what the other one has answered.
-   m: {quiz, phase: lobby | play | over, round, seed, start, who: [{id, name, ready, on, out, log: [[question, ms, how]], ms}]}. ms: 0 until all questions are answered */
+   m: {quiz, phase: lobby | play | over, round, seed, start, who: [{id, name, ready, on, out, log: [[question, ms, how]], got: [places in the list], ms}], team}. ms: 0 until all questions are answered. team: both solve one round together, got tells the other one what is solved */
 const HOW = ["ok", "hint", "no", "late"], LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const right = l => Array.isArray(l) && l.length === 3 && whole(l[0], 5000) && whole(l[1], 1e8) && HOW.includes(l[2]);
 export class Match extends DurableObject {
@@ -62,25 +62,29 @@ export class Match extends DurableObject {
     const i = m.who.findIndex(p => p.id === id); return i >= 0 ? i : m.who.length < 2 ? m.who.length : m.phase === "play" ? -1 : m.who.findIndex(p => !p.on);
   }
   tell(m) { // each one gets the whole state from the own side. The ids stay here
-    const side = p => p && { name: p.name, ready: p.ready, on: p.on, out: p.out, log: p.log, ms: p.ms };
+    const side = p => p && { name: p.name, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms };
     for (const ws of this.ctx.getWebSockets()) {
       const i = m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]); if (i < 0) continue;
-      try { ws.send(JSON.stringify({ t: "state", quiz: m.quiz, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), me: side(m.who[i]), you: side(m.who[1 - i]) })); } catch {}
+      try { ws.send(JSON.stringify({ t: "state", quiz: m.quiz, team: !!m.team, seat: i, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), me: side(m.who[i]), you: side(m.who[1 - i]) })); } catch {}
     }
   }
   async fetch(req) {
     const q = new URL(req.url).searchParams, id = q.get("id"), name = q.get("name").slice(0, 20), m = this.m, i = m ? this.seat(m, id) : -1; if (i < 0) return say({ error: m ? "busy" : "gone" }, 409);
     for (const ws of this.ctx.getWebSockets(id)) try { ws.close(4001, "again"); } catch {}
     const [client, server] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(server, [id]);
-    const old = m.who[i], same = old?.id === id; m.who[i] = same ? { ...old, on: true, name } : { id, name, ready: false, on: true, out: false, log: [], ms: 0 }; if (!same && m.phase === "over") m.phase = "lobby";
+    const old = m.who[i], same = old?.id === id; m.who[i] = same ? { ...old, on: true, name } : { id, name, ready: false, on: true, out: false, log: [], got: [], ms: 0 }; if (!same && m.phase === "over") m.phase = "lobby";
     this.m = m; await this.stay(); this.tell(m); return new Response(null, { status: 101, webSocket: client });
   }
   async webSocketMessage(ws, text) {
     let v; try { if (typeof text !== "string" || text.length > 60000) return; v = JSON.parse(text); } catch { return; }
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (i < 0 || !v) return; const p = m.who[i], you = m.who[1 - i], now = m.phase === "play" && v.r === m.round && !p.ms && !p.out;
     if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
+    if (v.t === "team" && m.phase !== "play") { m.team = !!v.v; for (const w of m.who) w.ready = false; this.m = m; return this.tell(m); }
+    if (v.t === "got" && now && m.team && Array.isArray(v.i) && v.i.length <= m.quiz.n && v.i.every(x => whole(x, m.quiz.n - 1))) {
+      p.got = [...new Set([...(p.got || []), ...v.i])]; this.m = m; if (you) for (const s of this.ctx.getWebSockets(you.id)) try { s.send(JSON.stringify({ t: "got", r: m.round, i: v.i })); } catch {} return;
+    }
     if (v.t === "ready" && m.phase !== "play") {
-      p.ready = !!v.v; if (p.ready && you?.ready && you.on) { Object.assign(m, { phase: "play", round: m.round + 1, seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e9, start: Date.now() + LEFT }); for (const w of m.who) Object.assign(w, { ready: false, out: false, log: [], ms: 0 }); await this.stay(); }
+      p.ready = !!v.v; if (p.ready && you?.ready && you.on) { Object.assign(m, { phase: "play", round: m.round + 1, seed: crypto.getRandomValues(new Uint32Array(1))[0] % 1e9, start: Date.now() + LEFT }); for (const w of m.who) Object.assign(w, { ready: false, out: false, log: [], got: [], ms: 0 }); await this.stay(); }
       this.m = m; return this.tell(m);
     }
     if (v.t === "a" && now && right(v.l) && p.log.length < m.quiz.n && !p.log.some(l => l[0] === v.l[0])) {

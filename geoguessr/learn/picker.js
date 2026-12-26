@@ -138,7 +138,7 @@ window.quizPicker = api => {
     /* after a round: the ways that make sense from here, the best one first. In order, then mixed, then the next part, then everything */
     ways(q, miss, begin) { // q: the round that is over
       const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
-      if (q.rival) add("rematch", "Rematch", () => { if (q.rival.live) return Live.lobby(); Duel.against(q.rival); begin(undefined, q.row); });
+      if (q.rival) add("rematch", q.rival.team ? "Together again" : "Rematch", () => { if (q.rival.live) return Live.lobby(); Duel.against(q.rival); begin(undefined, q.row); });
       if (miss.length) add("again", "Retry missed", () => begin(miss, q.row, from));
       if (q.set === "due") l.push({id:"maps", t:"All maps", href:"learnable-overview.html"});
       else {
