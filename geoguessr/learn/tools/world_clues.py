@@ -34,6 +34,7 @@ def build(learn, key, layers, SRC, img, names={}, extra=None):
             v = dict(n=r["n"], g=r["g"], on=on, img=img(lid, r), hint=r["hint"], src=source(r["src"], SRC, names), sv=0 if far else 2)
             if also: v["also"] = also
             if r.get("but"): v["but"] = r["but"]
+            if r.get("pics"): v["pics"] = r["pics"]  # more pictures of the same clue, each question another one
             o["items"][k] = v
         ix[lid] = [[k, v["n"], "", v["g"]] for k, v in o["items"].items() if v["sv"] == 2]
     for k, v in A.items():

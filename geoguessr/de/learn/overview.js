@@ -11,8 +11,8 @@ const index = m => (window.LEARN_INDEX || {})[m.key];
 const keysOf = (m, mode, g) => m.quiz ? (index(m)?.items[m.modes.find(o => o.id === mode)?.same || mode] || []).filter(x => (!g || x[3] === g) && !index(m).skip?.[mode]?.includes(x[0])).map(x => mode + "/" + x[0]) : [...new Set((index(m)?.codes || []).map(c => c[0].slice(0, mode)))];
 
 function progress(m, mode) {
-  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), ks = keysOf(m, mode), now = Date.now();
-  return {n:ks.length, done:ks.filter(k => lv[k] >= 3).length, part:ks.filter(k => lv[k] > 0 && lv[k] < 3).length, tried:ks.filter(k => k in lv).length,
+  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), ov = overallOf(m.store), ks = keysOf(m, mode), now = Date.now();
+  return {n:ks.length, done:ks.filter(k => ov[k] >= 3).length, part:ks.filter(k => ov[k] > 0 && ov[k] < 3).length, tried:ks.filter(k => k in ov).length,
     due:ks.filter(k => lv[k] > 0 && seen[k] && now - seen[k] >= GAP[Math.min(5, lv[k])] * DAY).length};
 }
 const href = (m, mode, extra) => `${m.page}?mode=${mode}${extra || ""}`;
@@ -45,7 +45,7 @@ const stats = () => {
   const log = load("learn.log", {}), sets = known(), learned = CAT.maps.reduce((s, m) => s + m.modes.reduce((s, o) => s + progress(m, o.id).done, 0), 0), days = Object.values(log).filter(Boolean).length, rounds = f => sets.filter(f).reduce((s, e) => s + (e.np || 0), 0), perfect = rounds(HIST.counts), parts = rounds(e => !HIST.counts(e)), lessons = CAT.maps.filter(m => HIST.lesson(m).p).length, keep = Math.max(0, ...sets.map(e => e.keep));
   return [[learned, "gelernt", "Gelernt"], [perfect, perfect === 1 ? "perfekte Runde" : "perfekte Runden", "Perfekt"], ...(parts ? [[parts, parts === 1 ? "perfekte Teilrunde" : "perfekte Teilrunden", "Teile", 1]] : []), ...(lessons ? [[lessons, lessons === 1 ? "Lektion geschafft" : "Lektionen geschafft", "Lektionen"]] : []), [days, days === 1 ? "Tag geübt" : "Tage geübt", "Tage", 2], ...(keep ? [[HIST.plural(keep, "Tag"), "längstes Gedächtnis", "Gedächtnis", 3]] : [])];
 };
-const thumb = (m, full) => { const ix = index(m), lv = load(m.store + ".levels", {}); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
+const thumb = (m, full) => { const ix = index(m), lv = overallOf(m.store); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
 function shareScore(e) {
   const m = mapBy(e.store), p = partOf(e); HIST.share(HIST.quizCard({title:nameOf(m), tags:[p || `Alle ${e.n}`], n:e.n, missed:0, ms:e.ms, kept:e.keep, hard:e.hard, map:thumb(m, true)}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfekte Runde, alle ${e.n} richtig${e.ms ? ` in ${HIST.time(e.ms)}` : ""}.${e.hard ? ` Schwierigkeit ${e.hard} von 10 ${HIST.meterText(e.hard)}` : ""} Schaffst du das auch?`, mapBy(e.store).page + HIST.link(e, true));
 }
@@ -60,7 +60,7 @@ function shareOf(m, lv, g) { // 0 to 1: how much of region g is learned
   const ks = new Set([g, ...keysOf(m, 3).filter(k => k.startsWith(g))]); let s = 0; ks.forEach(k => s += Math.min(3, lv[k] || 0) / 3); return Math.max(Math.min(3, lv[g] || 0) / 3 * .6, s / ks.size);
 }
 function picture(m) { // regions light up in color as their codes are learned
-  const ix = index(m); if (!ix) return ""; const lv = load(m.store + ".levels", {});
+  const ix = index(m); if (!ix) return ""; const lv = overallOf(m.store);
   return `<svg viewBox="0 0 ${ix.w} ${ix.h}" aria-hidden="true">${Object.entries(ix.thumb).map(([g, d]) => { const v = shareOf(m, lv, g), c = m.colours[g] || [214, 60]; return `<path d="${d}"${v ? ` style="fill:color-mix(in srgb,hsl(${c[0]} ${c[1]}% 62%) ${Math.round(25 + v * 75)}%,var(--plain))"` : ""}/>`; }).join("")}</svg>`;
 }
 const when = (m, o) => { // last practiced, last perfect
@@ -85,7 +85,7 @@ $("#cats").addEventListener("change", e => { place = e.target.value; sections();
 
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
-const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.filter(o => !o.same && !o.quiet).flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old]) => ({mode:o.id, k, old, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
+const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.filter(o => !o.same && !o.quiet).flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old, also]) => ({mode:o.id, k, old, also, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
 const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), iso:m.iso || x.k.slice(0, 2), r}); // iso: the country on the world map
 /* "phone", "cod", "phone vietnam", "vietnam phone": the maps of a category, of a country or continent in it. Every word has to be the beginning of a known one */
 const wordsOf = m => fold(`${CAT.categories.find(c => c.id === m.cat).words} ${m.topic}`).split(/\s+/).filter(w => w !== "and"), begins = (list, w, n) => w.length >= n && list.some(x => x.startsWith(w));
@@ -108,7 +108,7 @@ function search(t, maps = CAT.maps) {
     for (const m of maps.filter(m => m.cc)) {
       let x = d; if (intl) { if (!d.startsWith(m.cc)) { if (m.cc.startsWith(d)) out.push({m, code:"+" + m.cc, name:"Alle Vorwahlen", url:m.page}); continue; } x = d.slice(m.cc.length); if (m.cc === "54") x = x.replace(/^9/, ""); if (!x) { out.push({m, code:"+" + m.cc, name:"Alle Vorwahlen", url:m.page}); continue; } }
       x = x.replace(/^0/, ""); if (!x) continue; const cs = things(m);
-      const full = cs.filter(c => x.startsWith(c.k)).sort((a, b) => b.k.length - a.k.length).slice(0, 1), part = full.length ? [] : cs.filter(c => c.k.startsWith(x)).slice(0, 5);
+      const full = cs.filter(c => x.startsWith(c.k) || c.also?.split(" ").some(o => x.startsWith(o))).sort((a, b) => b.k.length - a.k.length).slice(0, 1), part = full.length ? [] : cs.filter(c => c.k.startsWith(x)).slice(0, 5);
       for (const c of [...full, ...part]) out.push(hit(m, c, full.length ? 0 : 1));
     }
   } else if (!road) {
@@ -154,5 +154,5 @@ const onwardHTML = () => { const x = onward(); return x ? `<a class="cont" href=
 function render() { HIST.marks(); Profile.draw(); Atlas.draw(); sections(); let e = $("#cont"); if (!e) { e = document.createElement("div"); e.id = "cont"; $("main").prepend(e); } e.innerHTML = `${onwardHTML()}<button class="btn djoin" data-join>${Duel.SWORDS}<span>Einem Duell beitreten</span></button>`; }
 addEventListener("click", e => { if (e.target.closest("[data-join]")) Live.enter(); });
 const again = () => { if (document.body.dataset.ready) render(); }; /* another tab can save something while this page still loads */ addEventListener("synced", again); Sync.on(() => { if (document.body.dataset.ready) Profile.draw(); }); // progress came from another device
-Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["britain-roads","finland-roads","france-phone","germany-phone","india-clues","india-languages","indonesia-clues","indonesia-poles","ireland-roads","italy-phone","japan-phone","japan-poles","japan-prefectures","poland-roads","russia-phone","south-africa-phone","spain-roads","thailand-phone","thailand-roads","turkey-phone","world-bollards","world-lines","world-pairs","world-plates","world-poles","world-writing","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
+Promise.all(CAT.maps.map(m => new Promise(r => { const s = document.createElement("script"); s.src = `${["britain-roads","finland-roads","france-phone","germany-phone","india-clues","india-languages","indonesia-clues","indonesia-poles","ireland-roads","italy-phone","japan-phone","japan-poles","japan-prefectures","poland-roads","russia-phone","south-africa-phone","spain-phone","spain-roads","thailand-phone","thailand-roads","turkey-phone","world-bollards","world-chevrons","world-lines","world-pairs","world-plates","world-poles","world-writing","world"].includes(m.key) ? "" : "../"}learn/index/${m.key}.js?v=5`; s.onload = s.onerror = r; document.head.append(s); })).concat(new Promise(r => { if (document.readyState === "loading") addEventListener("DOMContentLoaded", r); else r(); }))).then(() => { setView(view); render(); Atlas.back(); if ($("#q").value) hits(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); document.body.dataset.ready = 1; });
 addEventListener("pageshow", e => e.persisted && again()); addEventListener("storage", again);
