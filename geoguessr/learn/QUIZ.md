@@ -21,7 +21,7 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 ```html
 <!DOCTYPE html>
 <html lang="en"><head>
-<link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/lang.js?v=1"></script>
+<link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/lang.js?v=1"></script><script src="learn/tips.js?v=1"></script><script src="learn/version.js?v=1"></script><script src="learn/sound.js?v=1"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learnable States USA</title>
 <meta name="description" content="One sentence.">

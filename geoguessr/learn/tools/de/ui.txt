@@ -2559,3 +2559,17 @@ Real photos in the introductions of 28 more maps.
 = Echte Fotos in den Einführungen von 28 weiteren Karten.
 Peru in German: “Region” instead of “Departamento”.
 = Peru: „Region“ statt „Departamento“.
+Sound
+= Ton
+Sounds
+= Töne
+Music
+= Musik
+Volume of the sounds
+= Lautstärke der Töne
+Volume of the music
+= Lautstärke der Musik
+Mute
+= Stumm
+Mute (M)
+= Stumm (M)
