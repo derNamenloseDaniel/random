@@ -13035,3 +13035,351 @@ US license plates: front or back?
 = Kennzeichen der USA: vorn?
 22 states have no plate at the front of a car. One parked car rules out half of the country.
 = In 22 Staaten haben Autos vorn kein Kennzeichen. Ein geparktes Auto schließt das halbe Land aus.
+## country-codes-world
+e.g. Croatia, .hr or +385
+= z. B. Kroatien, .hr oder +385
+Endings
+= Endungen
+ending
+= Endung
+endings
+= Endungen
+No ending of its own.
+= Keine eigene Endung.
+Not the English name
+= Nicht vom englischen Namen
+The ending comes from the name in another language: .de is Deutschland.
+= Die Endung kommt vom Namen in einer anderen Sprache: .hr ist Hrvatska.
+Look-alikes
+= Zum Verwechseln
+One letter makes the difference: .sk or .si, .at or .au, .lt or .lv.
+= Ein Buchstabe macht den Unterschied: .sk oder .si, .at oder .au, .lt oder .lv.
+The rest of Europe. Most endings are the start of the English name.
+= Der Rest von Europa. Meist ist die Endung der Anfang des englischen Namens.
+From Turkey to Japan, without Southeast Asia.
+= Von der Türkei bis Japan, ohne Südostasien.
+Southeast Asia and the Pacific
+= Südostasien und Pazifik
+From Laos to New Zealand.
+= Von Laos bis Neuseeland.
+All but South Africa, that is .za.
+= Alle außer Südafrika, das ist .za.
+From Canada to Panama.
+= Von Kanada bis Panama.
+Often with .com in front: .com.br, .com.ar. Chile is just .cl.
+= Oft mit .com davor: .com.br, .com.ar. Chile hat nur .cl.
+code
+= Vorwahl
+codes
+= Vorwahlen
+No code of its own.
+= Keine eigene Vorwahl.
++1 and +7
+= +1 und +7
+Only one digit: +1 is North America, +7 Russia and Kazakhstan.
+= Nur eine Ziffer: +1 ist Nordamerika, +7 Russland und Kasachstan.
++30 to +39
+= +30 bis +39
+Seven countries, from the Netherlands to Greece.
+= Sieben Länder, von den Niederlanden bis Griechenland.
+From Portugal to Finland, most of them small.
+= Von Portugal bis Finnland, meist kleine Länder.
++37x and +38x
+= +37x und +38x
++370 to +372 are the Baltic states. Nearly all +38x were Yugoslavia once.
+= +370 bis +372 sind die baltischen Staaten. Fast alle +38x gehörten früher zu Jugoslawien.
+The middle and the north of Europe, the United Kingdom and Romania.
+= Die Mitte und der Norden Europas, Großbritannien und Rumänien.
+Latin America, from Mexico down to Argentina.
+= Lateinamerika, von Mexiko bis Argentinien.
+Southeast Asia, Australia and New Zealand.
+= Südostasien, Australien und Neuseeland.
+East Asia, Vietnam, Laos and Cambodia, and Bangladesh.
+= Ostasien, Vietnam, Laos und Kambodscha, dazu Bangladesch.
+From Turkey and the Middle East to India and Mongolia.
+= Von der Türkei und dem Nahen Osten bis Indien und zur Mongolei.
+Africa. Only South Africa and Egypt have two digits.
+= Afrika. Nur Südafrika und Ägypten haben zwei Ziffern.
+Mixed
+= Mix
+country code
+= Ländercode
+country codes
+= Ländercodes
+No ending and no code of its own.
+= Weder eigene Endung noch eigene Vorwahl.
+How to use endings and codes
+= So helfen Endungen und Vorwahlen
+Vans, shop signs and ads often show a web address, sometimes a phone number with a plus. Both give you the country:
+= Auf Lieferwagen, Ladenschildern und Werbung steht oft eine Webadresse, manchmal auch eine Telefonnummer mit Plus. Beides verrät dir das Land:
+are Switzerland.
+= sind die Schweiz.
+The first digit after the plus is the part of the world: 3 and 4 are Europe, 5 is Latin America, 2 is Africa.
+= Die erste Ziffer nach dem Plus steht für den Teil der Welt: 3 und 4 sind Europa, 5 ist Lateinamerika, 2 ist Afrika.
+.com is everywhere, and so are foreign endings such as .tv or .io. Trust an address only when the language, the plates or the road fit, too.
+= .com gibt es überall, fremde Endungen wie .tv oder .io auch. Verlass dich nur auf eine Adresse, wenn auch Sprache, Kennzeichen oder Straße passen.
+IANA: all endings
+= IANA: alle Endungen
+The official list, with who runs each one.
+= Die offizielle Liste, mit dem Betreiber jeder Endung.
+Endings:
+= Endungen:
+Public Suffix List
+= Public Suffix List
+. Calling codes:
+= . Vorwahlen:
+libphonenumber
+= libphonenumber
+, both after the list of the ITU. The source is linked below every entry. The signs are our own drawings. Font:
+= , beide nach der Liste der ITU. Die Quelle ist unter jedem Eintrag verlinkt. Die Schilder sind selbst gezeichnet. Schrift:
+(SIL Open Font License). Outlines:
+= (SIL Open Font License). Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+These are the hard ones. Each comes from the name in another language.
+= Das sind die schweren. Jede kommt vom Namen in einer anderen Sprache.
+Look-alikes: two of each
+= Zum Verwechseln: immer zwei
+Austria or Australia, Slovenia or Slovakia, Lithuania or Latvia, Poland or Portugal.
+= Österreich oder Australien, Slowenien oder Slowakei, Litauen oder Lettland, Polen oder Portugal.
+More look-alikes
+= Noch mehr zum Verwechseln
+Read both letters. The first one alone says nothing.
+= Lies beide Buchstaben. Der erste allein sagt nichts.
+Endings of Western and Northern Europe
+= Endungen: West- und Nordeuropa
+Endings of Central and Southeastern Europe
+= Endungen: Mittel- und Südosteuropa
+Endings of small countries in Europe
+= Endungen: kleine Länder in Europa
+Endings of Southeast Asia and New Zealand
+= Endungen: Südostasien und Neuseeland
+Endings of East and South Asia
+= Endungen: Ost- und Südasien
+Endings of the Middle East and Central Asia
+= Endungen: Naher Osten und Zentralasien
+Endings of the Americas
+= Endungen: Nord- und Mittelamerika
+Endings of South America
+= Endungen: Südamerika
+Often with .com in front, such as .com.br. Chile is just .cl.
+= Oft mit .com davor, wie .com.br. Chile hat nur .cl.
+Endings of Africa
+= Endungen: Afrika
+you know the endings now
+= die Endungen kennst du jetzt
+the calling codes are next
+= jetzt kommen die Vorwahlen
+calling codes
+= Vorwahlen
+It tells the part of the world: 1 North America, 2 Africa, 3 and 4 Europe, 5 Latin America, 6 Southeast Asia and Oceania, 7 Russia and Kazakhstan, 8 East Asia, 9 the rest of Asia.
+= Sie steht für den Teil der Welt: 1 Nordamerika, 2 Afrika, 3 und 4 Europa, 5 Lateinamerika, 6 Südostasien und Ozeanien, 7 Russland und Kasachstan, 8 Ostasien, 9 der Rest von Asien.
++4: from Romania to Norway
+= +4: von Rumänien bis Norwegen
++35: from Portugal to Finland
+= +35: von Portugal bis Finnland
++37 and +38
+= +37 und +38
++5: Latin America
+= +5: Lateinamerika
++6 and +8: from New Zealand to Japan
+= +6 und +8: von Neuseeland bis Japan
++9: from Turkey to Mongolia
+= +9: von der Türkei bis zur Mongolei
++2: Africa
+= +2: Afrika
+Endings and codes mixed
+= Endungen und Vorwahlen gemischt
+mixed
+= gemischt
+Each question shows the ending or the code.
+= Jede Frage zeigt die Endung oder die Vorwahl.
+Start with \"Endings\": first \"Not the English name\", then \"Look-alikes\".
+= Beginne mit „Endungen“: zuerst „Nicht vom englischen Namen“, dann „Zum Verwechseln“.
+Then the calling codes, one first digit at a time.
+= Dann die Vorwahlen, eine Anfangsziffer nach der anderen.
+In the game, look at vans and shop windows. Several addresses with the same ending are a good sign.
+= Schau im Spiel auf Lieferwagen und Schaufenster. Mehrere Adressen mit derselben Endung sind ein gutes Zeichen.
+Parcel van with the address www.ppl.cz on its back door
+= Paketwagen mit der Adresse www.ppl.cz auf der Hecktür
+www.ppl
+= www.ppl
+ŠJů
+= ŠJů
+Internet endings
+= Internet-Endungen
+Vans and shop signs show a web address: .ch is Switzerland, .hr is Croatia. Learn whose ending it is.
+= Lieferwagen und Schilder zeigen Webadressen: .ch ist die Schweiz, .hr Kroatien. Lerne, wem welche gehört.
+Country calling codes
+= Ländervorwahlen
+A phone number with a plus gives you the country: +41 is Switzerland, +56 is Chile. Learn them all.
+= Eine Nummer mit Plus verrät das Land: +41 ist die Schweiz, +56 ist Chile. Lerne sie alle.
+Country codes: endings and numbers
+= Endungen und Ländervorwahlen
+First .cz, then +420: endings and calling codes in turn, until you know every country by both.
+= Erst .cz, dann +420: Endungen und Vorwahlen im Wechsel, bis du jedes Land an beidem erkennst.
+## phone-codes-spain
+West of Madrid, Extremadura, Canarias
+= Westlich von Madrid, Extremadura, Canarias
+The north around Bilbao, and Guadalajara
+= Der Norden um Bilbao, dazu Guadalajara
+Aragón, the rest of Catalunya, Balears
+= Aragón, der Rest von Catalunya, Balears
+The northwest
+= Der Nordwesten
+e.g. 954 12 34 56 or Bilbao
+= z. B. 954 12 34 56 oder Bilbao
+First 2 digits
+= Erste 2 Ziffern
+Only the triangle around the capital.
+= Nur das Dreieck um die Hauptstadt.
+Nearly the whole west, down to the border with Portugal.
+= Fast der ganze Westen, bis zur Grenze zu Portugal.
+Only one province. The rest of Catalunya has 97.
+= Nur eine Provinz. Der Rest von Catalunya hat 97.
+The coast in the middle of the north, up to France.
+= Die Küste in der Mitte des Nordens, bis Frankreich.
+The whole south, and nothing else.
+= Der ganze Süden, sonst nichts.
+The coast in the east and what is behind it.
+= Die Küste im Osten und das Land dahinter.
+From the Pyrenees to the islands in the Mediterranean.
+= Von den Pyrenäen bis zu den Inseln im Mittelmeer.
+Galicia, Asturias and the land south of them.
+= Galicia, Asturias und das Land südlich davon.
+3rd digit
+= 3. Ziffer
+Capital
+= Hauptstadt
+920, 921 and 925 touch Madrid. 922 and 928 are the Canarias, far out in the Atlantic.
+= 920, 921 und 925 grenzen an Madrid. 922 und 928 sind die Canarias, weit draußen im Atlantik.
+941 to 948 are side by side in the north. 949 is Guadalajara, next to Madrid.
+= 941 bis 948 liegen im Norden nebeneinander. 949 ist Guadalajara, neben Madrid.
+The big cities have two codes: 954 and 955 are Sevilla, 951 and 952 Málaga.
+= Die großen Städte haben zwei Vorwahlen: 954 und 955 sind Sevilla, 951 und 952 Málaga.
+960 to 963 are Valencia, 964 is north of it, 965 and 966 are south. 967 and 969 have no coast.
+= 960 bis 963 sind Valencia, 964 liegt nördlich, 965 und 966 südlich davon. 967 und 969 haben keine Küste.
+972, 973 and 977 are Catalunya, 974, 976 and 978 Aragón. 971 is the islands.
+= 972, 973 und 977 sind Catalunya, 974, 976 und 978 Aragón. 971 sind die Inseln.
+981, 982, 986 and 988 are Galicia, 984 and 985 Asturias. The other three are Castilla y León.
+= 981, 982, 986 und 988 sind Galicia, 984 und 985 Asturias. Die anderen drei sind Castilla y León.
+Two digits are enough.
+= Zwei Ziffern reichen.
+West of Madrid.
+= Westlich von Madrid.
+North of Madrid.
+= Nördlich von Madrid.
+At the border with Portugal.
+= An der Grenze zu Portugal.
+The south of Extremadura.
+= Der Süden der Extremadura.
+The southwest of La Mancha.
+= Der Südwesten von La Mancha.
+Small, on the Ebro.
+= Klein, am Ebro.
+The coast next to France.
+= Die Küste neben Frankreich.
+The coast around Bilbao, often written 94.
+= Die Küste um Bilbao, oft nur als 94 geschrieben.
+The one of País Vasco without a coast.
+= Die einzige im País Vasco ohne Küste.
+From Cantabria down to Segovia.
+= Von Cantabria bis Segovia.
+The west of the Pyrenees.
+= Der Westen der Pyrenäen.
+The only 94 next to Madrid.
+= Die einzige 94 neben Madrid.
+The dry east.
+= Der trockene Osten.
+In the west, on the lower Guadalquivir.
+= Im Westen, am unteren Guadalquivir.
+Between Sevilla and Jaén.
+= Zwischen Sevilla und Jaén.
+The middle of the coast, often written 96.
+= Die Mitte der Küste, oft nur als 96 geschrieben.
+North of Valencia.
+= Nördlich von Valencia.
+South of Valencia.
+= Südlich von Valencia.
+Inland, next to Murcia.
+= Im Landesinneren, neben Murcia.
+The south.
+= Der Süden.
+Inland, east of Madrid.
+= Im Landesinneren, östlich von Madrid.
+The corner next to France.
+= Die Ecke neben Frankreich.
+Inland, up to the Pyrenees.
+= Im Landesinneren, bis zu den Pyrenäen.
+The north of Aragón, in the Pyrenees.
+= Der Norden von Aragón, in den Pyrenäen.
+Between Burgos and Zaragoza.
+= Zwischen Burgos und Zaragoza.
+The middle of Aragón, on the Ebro.
+= Die Mitte von Aragón, am Ebro.
+The south of Aragón.
+= Der Süden von Aragón.
+All alone: it touches no other 97.
+= Ganz allein: Sie grenzt an keine andere 97.
+At the northeast corner of Portugal.
+= An der Nordostecke von Portugal.
+The northwest tip.
+= Die Nordwestspitze.
+The middle of Castilla y León.
+= Die Mitte von Castilla y León.
+South of Asturias.
+= Südlich von Asturias.
+A number has nine digits, without a 0 in front. The first two give you the part of the country, the third one the province:
+= Eine Nummer hat neun Ziffern, ohne 0 davor. Die ersten zwei verraten den Teil des Landes, die dritte die Provinz:
+4 is Sevilla.
+= 4 ist Sevilla.
+Madrid and Barcelona need only two:
+= Madrid und Barcelona brauchen nur zwei:
+. Some provinces have more than one code, such as Sevilla with 954 and 955.
+= . Manche Provinzen haben mehrere Vorwahlen, etwa Sevilla mit 954 und 955.
+An 8 in front is rarer and means the same place:
+= Eine 8 am Anfang ist seltener und meint denselben Ort:
+is A Coruña like 981.
+= ist A Coruña wie 981.
+6 and 7 are cell phones and no hint. 800 and 900 to 902 say nothing about the place either.
+= 6 und 7 sind Handys und kein Hinweis. Auch 800 und 900 bis 902 sagen nichts über den Ort.
+, the same as in the list of Google's
+= , genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The second codes with 8:
+= . Die zweiten Vorwahlen mit 8:
+numbering guide of the ministry
+= Leitfaden des Ministeriums
+. Borders:
+= . Grenzen:
+. The Canarias are drawn in the corner.
+= . Die Canarias sind in der Ecke gezeichnet.
+The first two digits
+= Die ersten zwei Ziffern
+first 2 digits
+= erste 2 Ziffern
+Every number starts with 9. The second digit gives you the part of the country. Begin with the three easy ones: 91 Madrid, 93 Barcelona, 95 the south.
+= Jede Nummer beginnt mit 9. Die zweite Ziffer verrät den Teil des Landes. Beginne mit den drei leichten: 91 Madrid, 93 Barcelona, 95 der Süden.
+you already know the part of the country from two digits
+= den Teil des Landes erkennst du schon an zwei Ziffern
+the third digit gets you to the province
+= mit der dritten Ziffer kommst du zur Provinz
+The biggest cities
+= Die größten Städte
+big cities
+= große Städte
+Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma and Bilbao. You will see these most often.
+= Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma und Bilbao. Diese siehst du am häufigsten.
+Van of a winery with the number 957 53 74 45
+= Lieferwagen einer Weinkellerei mit der Nummer 957 53 74 45
+CFA1877
+= CFA1877
+Spain phone codes: 2 digits
+= Vorwahlen Spanien: 2 Ziffern
+91 is Madrid, 93 is Barcelona. The first two digits of a phone number split Spain into {n} zones.
+= 91 ist Madrid, 93 ist Barcelona. Die ersten zwei Ziffern einer Nummer teilen Spanien in {n} Zonen.
+Spain phone codes: provinces
+= Vorwahlen Spanien: Provinzen
+A phone number on a shop is enough: its first digits lead you to one of {n} provinces of Spain.
+= Eine Nummer an einem Laden reicht: Ihre ersten Ziffern führen dich zu einer von {n} Provinzen Spaniens.

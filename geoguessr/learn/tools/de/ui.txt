@@ -2811,3 +2811,15 @@ Old/new
 = Alt/neu
 Front
 = Vorn
+8 zones by the first two digits, then all 50 provinces.
+= 8 Zonen nach den ersten zwei Ziffern, dann alle 50 Provinzen.
+First 2 digits
+= Erste 2 Ziffern
+Internet endings and calling codes
+= Internetendungen und Ländervorwahlen
+Endings
+= Endungen
+Calling codes
+= Vorwahlen
+101 endings such as .ch and 99 calling codes such as +41, one by one and mixed.
+= 101 Endungen wie .ch und 99 Ländervorwahlen wie +41, einzeln und gemischt.

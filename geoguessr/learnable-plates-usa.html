@@ -32,9 +32,9 @@
 <script>
 window.LEARN = {
   views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
-    plate:{title:"US license plates", text:"The number is blurred, but the colors stay: learn the plates of all 50 states and Washington, D.C."},
-    second:{title:"US license plates: old and new", text:"States change their plates, and old pictures show old ones. {n} plates that you will see as well."},
-    front:{title:"US license plates: front or back?", text:"22 states have no plate at the front of a car. One parked car rules out half of the country."}
+    plate:{unit:"plates", title:"US license plates", text:"The number is blurred, but the colors stay: learn the plates of all 50 states and Washington, D.C."},
+    second:{unit:"plates", title:"US license plates: old and new", text:"States change their plates, and old pictures show old ones. {n} plates that you will see as well."},
+    front:{count:false, title:"US license plates: front or back?", text:"22 states have no plate at the front of a car. One parked car rules out half of the country."}
   },
   key:"usa-plates", id:"usplates", country:"USA", areaMap:"Plate map", placeholder:"e.g. Utah or UT", search:"usa states",
   layers:[{
