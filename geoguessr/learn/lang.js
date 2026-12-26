@@ -2,6 +2,7 @@
    The English pages are in geoguessr/, the others in geoguessr/<id>/ with the same names, see tools/translate.js. The progress is the same in every language.
    Add a language here once tools/<id>/ is there. flag: drawn 30 x 20 */
 "use strict";
+for (const f of ["", "-italic"]) { const l = document.createElement("link"); Object.assign(l, {rel:"preload", as:"font", type:"font/woff2", crossOrigin:"", href:new URL(`fonts/nunito-latin${f}.woff2`, document.currentScript.src).href}); document.head.append(l); } // the letters of theme.css: ready before the first text is drawn, so that nothing moves
 (() => {
   const stars = [0, 1, 2, 3, 4].flatMap(r => [...Array(r % 2 ? 4 : 5)].map((_, c) => `<circle cx="${((r % 2 ? 2.7 : 1.5) + c * 2.35).toFixed(2)}" cy="${(1.5 + r * 1.94).toFixed(2)}" r=".62"/>`)).join("");
   const LANGS = [

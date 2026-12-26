@@ -101,7 +101,7 @@
   const shownBy = ks => { const v = new URLSearchParams(location.search).get("show"); return v === null ? {} : Object.fromEntries(ks.map(k => [k, v.split(",").includes(k)])); }; // the helps of a shared quiz
 
   /* ---- the picture: 1200 x 630, always the same look, made in the browser ---- */
-  const W = 1200, H = 630, FONT = '"Segoe UI",system-ui,-apple-system,Roboto,sans-serif', C = {bg:"#141b25", card:"#1e2835", ink:"#f4f6f9", soft:"#a9b4c2", plain:"#3a4656", line:"#0d1219", good:"#46cf82", gold:"#ffd24a", bad:"#ff7377"};
+  const W = 1200, H = 630, FONT = 'Nunito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif', C = {bg:"#171235", card:"#2a2162", ink:"#f7f5ff", soft:"#bcb5ea", plain:"#4a4090", line:"#130f2d", good:"#7bd347", gold:"#ffc628", bad:"#ff7d8a"};
   function solid(css) { const p = document.createElement("i"); p.style.cssText = "display:none"; p.style.color = css; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; } // colors of the page may be written with variables
   function closer(paths, fit) { // a round about a small part: the picture shows that part
     const v = [1e9, 1e9, -1e9, -1e9]; for (const p of paths) { const q = p.match(/-?[\d.]+/g).map(Number); for (let i = 0; i + 1 < q.length; i += 2) { v[0] = Math.min(v[0], q[i]); v[1] = Math.min(v[1], q[i + 1]); v[2] = Math.max(v[2], q[i]); v[3] = Math.max(v[3], q[i + 1]); } }
@@ -109,14 +109,14 @@
   }
   function pen(cv) {
     const g = cv.getContext("2d"); return {g,
-      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w || 400} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
+      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w > 650 ? "italic 900" : o.w || 500} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
       box(x, y, w, h, r, col) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = col; g.fill(); },
       star(x, y, r, col) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = col; g.fill(); },
       /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads} */
       map(m, x, y, w, h) {
         const [a, b, c, d] = m.near ? closer(m.near, m.fit) : m.fit, s = Math.min(w / (c - a), h / (d - b)); g.save(); g.beginPath(); g.roundRect(x - 12, y - 12, w + 24, h + 24, 14); g.clip(); g.translate(x + (w - (c - a) * s) / 2 - a * s, y + (h - (d - b) * s) / 2 - b * s); g.scale(s, s); g.lineJoin = g.lineCap = "round";
         if (m.land) { const p = new Path2D(m.land); g.fillStyle = C.plain; g.fill(p, "evenodd"); }
-        const draw = (p, col, miss) => { if (m.lines) { g.strokeStyle = miss ? C.bad : col || "#5a687b"; g.lineWidth = (col || miss ? 4.5 : 1.6) / s; return g.stroke(p); } g.fillStyle = miss ? C.card : col || C.plain; g.fill(p, "evenodd"); g.strokeStyle = miss ? C.bad : C.line; g.lineWidth = (miss ? 3 : 1) / s; g.stroke(p); };
+        const draw = (p, col, miss) => { if (m.lines) { g.strokeStyle = miss ? C.bad : col || "#6d60c9"; g.lineWidth = (col || miss ? 4.5 : 1.6) / s; return g.stroke(p); } g.fillStyle = miss ? C.card : col || C.plain; g.fill(p, "evenodd"); g.strokeStyle = miss ? C.bad : C.line; g.lineWidth = (miss ? 3 : 1) / s; g.stroke(p); };
         const all = m.shapes.map(q => [new Path2D(q[0]), q[1], q[2]]); for (const q of all) if (!q[2]) draw(...q); for (const q of all) if (q[2]) draw(...q); g.restore(); // the missed ones on top, so that their outline is whole
       }};
   }
