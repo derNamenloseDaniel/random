@@ -8,6 +8,7 @@
    Browsers allow sound only after the first click or key, what comes before is dropped. Another tab in front: silence, only a duel calls (CALLS).
    The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js), the lobby (live.js, beside nudge) and the invitation of a friend (friends.js)
    All of it to listen to: tools/sounds.html. How it should sound, and why: tools/SOUND.md
+   The machine that plays lives in the page that was opened first, so it goes on from page to page (spa.js). A page in the frame has everything else of this file and hands on what is to be heard: ROOM below
    Every call also sends the event "sound" on the document, detail: {name, heard}. The tests listen to it. */
 "use strict";
 window.Sound = (() => {
@@ -103,7 +104,10 @@ window.Sound = (() => {
     }};
   }
 
-  /* ================ the machine ================ */
+  /* ================ the machine. ROOM: the one of the shell, if this page is in its frame. guest: the page in the frame, {S, mood, heat(), lead()}, as soon as it is ready ================ */
+  const ROOM = window.SPA?.host?.Sound?.room, sys = window.SPA?.own || window, me = {of:window, get S() { return S; }, get mood() { return mood; }, heat:() => heat(q()), lead:() => !!q()?.lead}; let guest = null;
+  function hand(g) { if (!g) return; guest = g; S = {...g.S}; if (g.mood !== mood) { mood = g.mood; trial = null; } }
+  const tried = () => ROOM ? ROOM.trial : trial?.name;
   let ctx = null, fx = null, fxOut = null, tuneOut = null, scenes = [], mood = "", trial = null, back = null, pump = 0, last = {}, off = 0; const asleep = () => document.hidden; // trial: a short listen, {name, s: seconds}
   const track = () => trial?.name || S[mood] || "", quiet = () => S.mute || !S.on && !Object.keys(CHOICE).some(m => S[m]), playing = () => !!track() && !S.mute && !asleep(), to = (p, v, s) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, s); };
   function build() {
@@ -111,39 +115,40 @@ window.Sound = (() => {
     fxOut = ctx.createGain(); tuneOut = ctx.createGain(); back = ctx.createGain(); back.connect(tuneOut); fxOut.connect(lid); tuneOut.connect(lid); fxOut.gain.value = S.on && !S.mute ? 1.5 * loud(S.fx) : 0; tuneOut.gain.value = 0; fx = desk(ctx, fxOut);
   }
   const free = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true; // the browser says when sound is allowed
-  function wake() { // with every click and key until it runs. Without anything to hear there is no machine at all
-    if (!AC || quiet() || !free()) return; try { if (!ctx) { if (navigator.audioSession) try { navigator.audioSession.type = "ambient"; } catch {} /* on an iPhone: own music goes on */ build(); } if (ctx.state !== "running" && !asleep()) ctx.resume().then(() => { level(); nap(); }, () => {}); else level(); } catch { ctx = null; }
+  function wake(g) { // with every click and key until it runs. Without anything to hear there is no machine at all
+    if (ROOM) return ROOM.wake(me); hand(g); if (!AC || quiet() || !free()) return; try { if (!ctx) { if (navigator.audioSession) try { navigator.audioSession.type = "ambient"; } catch {} /* on an iPhone: own music goes on */ build(); } if (ctx.state !== "running" && !asleep()) ctx.resume().then(() => { level(); nap(); }, () => {}); else level(); } catch { ctx = null; }
   }
-  function level() { // volumes, and whether there is music
-    if (!playing()) trial = null; if (!ctx) return; to(fxOut.gain, S.on && !S.mute ? 1.5 * loud(S.fx) : 0, .02); to(tuneOut.gain, playing() ? loud(S.music) : 0, playing() ? .3 : S.mute || asleep() ? .05 : .5);
-    if (playing() && ctx.state === "running") { if (scenes.at(-1)?.name !== track()) scene(); pump ||= setInterval(run, 400); run(); } else if (pump) { clearInterval(pump); pump = 0; if (!asleep()) { const k = S.mute ? .1 : .5; for (const s of scenes) { fade(s, k); setTimeout(over, k * 6000, s); } scenes = []; nap(); } }
+  function level(g) { // volumes, and whether there is music
+    if (ROOM) return ROOM.level(me); hand(g); if (!playing()) trial = null; if (!ctx) return; to(fxOut.gain, S.on && !S.mute ? 1.5 * loud(S.fx) : 0, .02); to(tuneOut.gain, playing() ? loud(S.music) : 0, playing() ? .3 : S.mute || asleep() ? .05 : .5);
+    if (playing() && ctx.state === "running") { if (scenes.at(-1)?.name !== track()) scene(); pump ||= sys.setInterval(run, 400); run(); } else if (pump) { clearInterval(pump); pump = 0; if (!asleep()) { const k = S.mute ? .1 : .5; for (const s of scenes) { fade(s, k); sys.setTimeout(over, k * 6000, s); } scenes = []; nap(); } }
   }
   const over = s => { s.out.disconnect(); s.score.stop(); };
   function run() {
-    const n = ctx.currentTime, r = q(), s = scenes.at(-1); step = heat(r); if (trial && s?.score.at && n > s.score.at + trial.s) { trial = null; return level(); }
-    scenes = scenes.filter(s => { if (s.end && n > s.end + 3) { over(s); return false; } const k = trial ? pin ?? 2 : step; if (!s.end && r?.lead && !trial && s.score.at === null) s.score.load(k); /* it starts when the countdown is over */ else if ((!s.end || n < s.end) && n + .2 > s.from) s.score.run(Math.max(s.from, n) + .05, n + 1.6, s.end ? undefined : k); return true; });
+    const n = ctx.currentTime, r = guest || me, s = scenes.at(-1); step = pin ?? r.heat(); if (trial && s?.score.at && n > s.score.at + trial.s) { trial = null; return level(); }
+    scenes = scenes.filter(s => { if (s.end && n > s.end + 3) { over(s); return false; } const k = trial ? pin ?? 2 : step; if (!s.end && !trial && r.lead() && s.score.at === null) s.score.load(k); /* it starts when the countdown is over */ else if ((!s.end || n < s.end) && n + .2 > s.from) s.score.run(Math.max(s.from, n) + .05, n + 1.6, s.end ? undefined : k); return true; });
   }
   const fade = (s, k) => { const n = ctx.currentTime, g = s.out.gain; if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(n); else g.cancelScheduledValues(n); g.setTargetAtTime(0, n, k); };
   /* only here something is loaded: one file, when it is needed. Only the piece that plays is kept, a minute of music takes 21 MB once it is decoded. A file that cannot be had is silence */
   const HERE = (document.currentScript?.src || location.href).replace(/\/\w\w\/learn\//, "/learn/"); let kept = {name:"", l:[]}; // the German pages use the same files
   function load(o, i) {
-    const k = {buf:null, gone:false}; (async () => { const u = new URL(o.files[i], new URL("music/", HERE)); if (u.protocol === "file:") throw 0; /* a browser does not read a file for a page that is one */ const a = await fetch(u); if (!a.ok) throw 0; const b = await ctx.decodeAudioData(await a.arrayBuffer()); if (b.duration < 240 / o.bpm * o.bars + o.start) throw 0; return b; })().then(b => { k.buf = b; if (pump) run(); }, () => { k.gone = true; }); return k;
+    const k = {buf:null, gone:false}; (async () => { const u = new URL(o.files[i], new URL("music/", HERE)); if (u.protocol === "file:") throw 0; /* a browser does not read a file for a page that is one */ const a = await sys.fetch(u); if (!a.ok) throw 0; const b = await ctx.decodeAudioData(await a.arrayBuffer()); if (b.duration < 240 / o.bpm * o.bars + o.start) throw 0; return b; })().then(b => { k.buf = b; if (pump) run(); }, () => { k.gone = true; }); return k;
   }
   function scene() { // the music of now comes in, the one before goes out
     const n = ctx.currentTime, more = scenes.length > 0, name = track(), o = TRACKS[name], out = ctx.createGain(); for (const s of scenes) if (!s.end) { s.end = n + 2; fade(s, .45); } // two pieces at once do not fit: the new one starts when the old one is nearly gone
     if (kept.name !== name) kept = {name, l:[]}; const {l} = kept; l.forEach((k, i) => { if (k.gone) delete l[i]; }); /* another try */ out.connect(back); scenes.push({name, out, end:0, from:more ? n + 1.3 : n, score:record({c:ctx, dry:out}, o, i => (l[i] ||= load(o, i)).buf, i => l.forEach((k, j) => { if (j !== i) delete l[j]; }))});
   }
-  function listen(name, s = 9) { trial = Object.hasOwn(TRACKS, name) && name !== S[mood] ? {name, s} : null; wake(); if (ctx) level(); } // what plays anyway needs no trial
+  function listen(name, s = 9, g = null) { if (ROOM) return ROOM.listen(name, s, me); hand(g); trial = Object.hasOwn(TRACKS, name) && name !== S[mood] ? {name, s} : null; wake(); if (ctx) level(); } // what plays anyway needs no trial
   const LOUDER = {count:1, go:.8, combo:.8, perfect:2.2, milestone:2, end:1.2, won:3, lost:2, match:1, rival:1.4}; // the music steps back for them, for so many seconds
   function stepBack(s, wait = 0) { if (!pump) return; const n = ctx.currentTime + wait, g = back.gain; if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(n); else g.cancelScheduledValues(n); g.setTargetAtTime(.35, n, .06); g.setTargetAtTime(1, n + s, .5); }
   function play(name, o = {}) {
+    if (ROOM) { const heard = ROOM.play(name, o); if (heard !== undefined) document.dispatchEvent(new CustomEvent("sound", {detail:{name, heard, ...o}})); return heard; }
     const f = Object.hasOwn(FX, name) && FX[name], now = performance.now(), call = asleep() && CALLS.includes(name); let heard = false; if (!f || now - (last[name] ?? -1e4) < 45) return; last[name] = now;
     if (ctx && S.on && !S.mute && (!asleep() || call)) { heard = true; const go = () => { try { f(fx, ctx.currentTime + .01 + (o.in || 0), o); if (LOUDER[name]) stepBack(LOUDER[name], o.in); } catch {} }; if (ctx.state === "running") go(); else ctx.resume().then(go, () => {}); nap(asleep() ? 2600 : undefined); }
     document.dispatchEvent(new CustomEvent("sound", {detail:{name, heard, ...o}})); return heard;
   }
-  const rest = () => { if (asleep() || !pump) ctx?.suspend().catch(() => {}); }, nap = (ms = 2e4) => { clearTimeout(off); off = setTimeout(rest, ms); }; // nothing to hear for a while: the machine stops. The next click starts it again before its sound comes
+  const rest = () => { if (asleep() || !pump) ctx?.suspend().catch(() => {}); }, nap = (ms = 2e4) => { clearTimeout(off); off = sys.setTimeout(rest, ms); }; // nothing to hear for a while: the machine stops. The next click starts it again before its sound comes
   function setMood(m) { if (m === mood || m && !Object.hasOwn(CHOICE, m)) return; mood = m; trial = null; document.dispatchEvent(new CustomEvent("mood", {detail:m})); level(); }
-  document.addEventListener("visibilitychange", () => { clearTimeout(off); if (!ctx) return; level(); if (asleep()) nap(300); else wake(); });
+  sys.addEventListener("visibilitychange", () => { clearTimeout(off); if (!ctx) return; level(); if (asleep()) nap(300); else wake(); }, true);
   for (const k of ["pointerdown", "pointerup", "click", "keydown"]) addEventListener(k, () => { if (!ctx || ctx.state !== "running") wake(); }, {capture:true, passive:true});
 
   /* ================ the options: at the speaker with the zoom buttons of the map ================ */
@@ -163,7 +168,7 @@ window.Sound = (() => {
   addEventListener("input", e => { const i = own(e), k = i?.dataset.snd; if (!i) return; e.stopPropagation(); if (i.type === "range") set({[k]:+i.value, ...(k === "fx" ? {on:true} : {}), mute:false}); }, true);
   addEventListener("change", e => { const i = own(e), k = i?.dataset.snd; if (!i) return; e.stopPropagation(); if (i.type === "checkbox") set({[k]:i.checked, ...(i.checked ? {mute:false} : {})}); if (k === "fx" || k === "on" && i.checked) play("right");
     if (k in CHOICE) { set({[k]:i.value, ...(i.value ? {mute:false} : {})}); listen(i.value); } if (k === "music" && !playing()) listen(Object.keys(CHOICE).map(m => S[m]).find(Boolean)); }, true); // a short listen
-  document.addEventListener("click", e => { const h = e.target.closest?.("[data-hear]"); if (h) { const n = S[h.dataset.hear]; if (S.mute) set({mute:false}); if (trial?.name === n) { trial = null; level(); } else listen(n); return; } const b = own(e); if (b?.dataset.snd === "mute" && !b.closest("#snd>button")) mute(); });
+  document.addEventListener("click", e => { const h = e.target.closest?.("[data-hear]"); if (h) { const n = S[h.dataset.hear]; if (S.mute) set({mute:false}); if (tried() === n) { trial = null; ROOM ? ROOM.hush() : level(); } else listen(n); return; } const b = own(e); if (b?.dataset.snd === "mute" && !b.closest("#snd>button")) mute(); });
   addEventListener("keydown", e => {
     if (own(e)?.type === "range" && /^(Arrow|Page|Home|End)/.test(e.key) || own(e)?.matches("select") && e.key !== "Escape") return e.stopPropagation();
     if (e.key.toLowerCase() !== "m" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("select,textarea,[contenteditable],input:not([type=checkbox],[type=radio],[type=range])")) return; mute();
@@ -221,11 +226,15 @@ window.Sound = (() => {
     new MutationObserver(auto).observe(document.body, {attributes:true, attributeFilter:["class"]});
     if (teach) new MutationObserver(() => { place(); const s = teach.querySelector("#tt"), n = teach.querySelector(".tmsg .no"); if (n && n !== no) play("wrong"); no = n; if (s && s !== slide && !test() && !$("#lend")) play("page"); if (s) slide = s; }).observe(teach, kids);
   }
-  function start() { rounds(); watch(); paint(); auto(); }
+  function start() { rounds(); watch(); paint(); auto(); if (ROOM) level(); /* also when the mood is the one of the start: silence */ }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   const loaded = () => setTimeout(corner); if (document.readyState === "complete") loaded(); else addEventListener("load", loaded); // after the version icon
 
-  return {play, mood:setMood, listen, mute, set, html, names:Object.keys(FX), choice:CHOICE, first:FIRST, tracks:TRACKS, step(n) { pin = n; step = n ?? 0; if (pump) run(); }, get now() { const s = scenes.at(-1), on = !!s && !s.end && s.score.i >= 0; return {...S, volume:S.music, mood, step, quiet:quiet(), state:ctx?.state || "none", music:!!pump && on, piece:pump ? s?.name || "" : "", version:on ? s.score.i + 1 : 0, trial:!!trial, scenes:scenes.length, kept:kept.l.filter(k => k?.buf).length}; },
+  const now = () => { const s = scenes.at(-1), on = !!s && !s.end && s.score.i >= 0; return {...S, volume:S.music, mood, step, quiet:quiet(), state:ctx?.state || "none", music:!!pump && on, piece:pump ? s?.name || "" : "", version:on ? s.score.i + 1 : 0, trial:!!trial, scenes:scenes.length, since:s?.score.at ?? null, kept:kept.l.filter(k => k?.buf).length}; };
+  const shared = {wake, level, listen, play, now, hush() { trial = null; level(); }, get trial() { return trial?.name; }, pin(n) { pin = n; step = n ?? 0; if (pump) run(); },
+    left(w) { if (guest?.of !== w) { guest = {of:w, S, mood:"", heat:() => 0, lead:() => false}; level(guest); } }}; // the page in the frame has no sounds of its own: silence
+
+  return {play, room:shared, mood:setMood, listen, mute, set, html, names:Object.keys(FX), choice:CHOICE, first:FIRST, tracks:TRACKS, step:n => (ROOM || shared).pin(n), get now() { return {...(ROOM || shared).now(), mood}; },
     /* for the tests: writes a sound or some seconds of a piece into another context, without playing it. o: {volume}. A piece: {bufs: its decoded files, s: seconds, steps:[[second, step], ...], track: another line than the one of TRACKS} */
     draw(c, what, o = {}) { const g = c.createGain(), T = o.track || TRACKS[what]; g.gain.value = T ? loud(o.volume ?? S.music) : 1.5 * loud(o.volume ?? S.fx); g.connect(c.destination); if (!T) return FX[what](desk(c, g), .02, o); const m = record({c, dry:g}, T, i => o.bufs[i]), go = t => m.run(t, t + 1.6, (o.steps || [[0, 0]]).findLast(x => x[0] <= t)[1]); go(0); for (let t = .4; t < o.s; t += .4) c.suspend(t).then(() => { go(c.currentTime); c.resume(); }); }};
 })();
