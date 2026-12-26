@@ -13,4 +13,7 @@ GitHub Pages serves `main`. Every push to `main` is a release, so each one gets 
 6. **Tests:** the suites that touch the change, `cd tests && npm ci && node run.js <suite ...>`. Everything runs on GitHub after the push, or by hand on a branch (`Tests` workflow, `workflow_dispatch`). A new push to `main` stops the run before it.
 7. **Store:** if `sync/worker.js` has changed, it has to be deployed before the pages (`sync/README.md`). That needs access to the Cloudflare account. Never commit a token.
 
+Open and cached pages renew themselves: `learn/version.js` asks for the newest version when a page is loaded or its tab comes to the front, and compares it with the note its own `?v=` belongs to. So every release needs a new version number and `build.sh`.
+GitHub Pages lets browsers keep a page for 10 minutes: the page is fetched past that cache and loaded again, then once more with `?fresh=<version>`, never more than these two times. A running quiz, lesson or duel is not interrupted (`fresh` suite).
+
 Before a commit, look at the diff for private data: this repository is public.

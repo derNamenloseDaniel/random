@@ -205,10 +205,10 @@ window.Live = (() => {
   const reset = () => { entered = true; bye = ""; pick = false; drop(); rival = null; mine = []; sent = []; ms = 0; };
   async function host() { // for the quiz that is chosen right now
     if (code && st?.me && how !== "w") return take();
-    reset(); lobby(); const e = d, o = quizOf(), [r] = await Promise.all([ask("POST", "/d", {...o, me:me()}), User.soon(900)]); if (d !== e) return; if (!r.code) return fail(WHY[r.error] || WHY.net); code = r.code; joined = linkOf(o); connect(); draw();
+    reset(); lobby(); const e = d, o = quizOf(); if (await window.LEARN_FRESH?.(kit().link(), {host:true}) || d !== e) return; /* a new version: the page loads again and then opens the lobby */ const [r] = await Promise.all([ask("POST", "/d", {...o, me:me()}), User.soon(900)]); if (d !== e) return; if (!r.code) return fail(WHY[r.error] || WHY.net); code = r.code; joined = linkOf(o); connect(); draw();
   }
   async function join(c, way = "") { // on a quiz, by its address
-    const mine = room()?.host !== false; reset(); if (!way) lobby(); const e = d, [r] = await Promise.all([ask("GET", `/d/${c}?id=${me()}`), User.soon(900)]); if (d !== e) return; if (r.error === "locked" && r.asks) { drop(); shut(); return knock(c); } if (!r.quiz) return fail(WHY[r.error] || WHY.net); if (way !== "p" && r.quiz.check !== Duel.check(kit().keys())) return fail("Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.");
+    const mine = room()?.host !== false; reset(); if (!way) lobby(); const e = d, to = `${kit().link()}#duel=${c}${way}`, [r, , newer] = await Promise.all([ask("GET", `/d/${c}?id=${me()}`), User.soon(900), window.LEARN_FRESH?.(to)]); if (newer || d !== e) return; if (r.error === "locked" && r.asks) { drop(); shut(); return knock(c); } if (!r.quiz) return fail(WHY[r.error] || WHY.net); if (way !== "p" && r.quiz.check !== Duel.check(kit().keys())) return fail("Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.");
     code = c; joined = linkOf(r.quiz); if (way === "p") { st = {quiz:r.quiz, phase:"lobby", me:{host:mine}}; pick = true; told = ""; kit().other(); } else if (way === "w" || r.watch) { shut(); how = "w"; eye = {own:false, off:false, at:0, p:[]}; } connect(); if (way === "p") ws.addEventListener("open", peeked);
   }
   /* ---- a locked lobby whose host allows it: ask to join. Only the name is sent, the host decides ---- */
