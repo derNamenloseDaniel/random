@@ -10778,3 +10778,618 @@ Australia. A bit more than a quarter of all countries drive on the left
 = Australien. In etwas mehr als einem Viertel aller Länder fährt man links
 Calistemon
 = Calistemon
+## phone-codes-usa
+States
+= Staaten
+Big cities
+= Städte
+Learnable Phone Codes USA
+= Lernkarte: Vorwahlen USA
+Learn the phone area codes of the USA step by step: states with only one code, big cities, then every area. Map, lesson and quiz for GeoGuessr.
+= Lern die Vorwahlen der USA Schritt für Schritt: Staaten mit nur einer Vorwahl, Großstädte, dann alle Gebiete. Karte, Lernmodus und Quiz für GeoGuessr.
+Only the southern tip with Las Vegas.
+= Nur die Südspitze mit Las Vegas.
+All of Nevada except Las Vegas.
+= Ganz Nevada ohne Las Vegas.
+A narrow strip from Ogden to Provo.
+= Ein schmaler Streifen von Ogden bis Provo.
+The rest of Utah, all around 801.
+= Der Rest von Utah, rund um 801.
+The northwest corner of Oregon.
+= Die Nordwestecke von Oregon.
+The rest of Oregon.
+= Der Rest von Oregon.
+The northwest of New Mexico.
+= Der Nordwesten von New Mexico.
+The south and the east of New Mexico.
+= Der Süden und der Osten von New Mexico.
+The east of Nebraska.
+= Der Osten von Nebraska.
+The west of Nebraska.
+= Der Westen von Nebraska.
+The corner toward New York.
+= Die Ecke zu New York hin.
+The north and the east of Connecticut.
+= Der Norden und der Osten von Connecticut.
+The west, and the suburbs of Washington DC.
+= Der Westen und die Vororte von Washington DC.
+Baltimore, and both sides of Chesapeake Bay.
+= Baltimore und beide Seiten der Chesapeake Bay.
+Only Phoenix and its suburbs.
+= Nur Phoenix und seine Vororte.
+The southeast of Arizona.
+= Der Südosten von Arizona.
+The north and the west of Arizona.
+= Der Norden und der Westen von Arizona.
+Denver, Boulder and the suburbs.
+= Denver, Boulder und die Vororte.
+The south and the east of Colorado.
+= Der Süden und der Osten von Colorado.
+The north and the west of Colorado.
+= Der Norden und der Westen von Colorado.
+The middle of Oklahoma.
+= Die Mitte von Oklahoma.
+The northeast of Oklahoma.
+= Der Nordosten von Oklahoma.
+The west and the south of Oklahoma.
+= Der Westen und der Süden von Oklahoma.
+The middle of Arkansas.
+= Die Mitte von Arkansas.
+The west edge, toward Oklahoma.
+= Der Westrand, zu Oklahoma hin.
+The rest of Arkansas: north, east and south.
+= Der Rest von Arkansas: Norden, Osten und Süden.
+The south of Mississippi, without the coast.
+= Der Süden von Mississippi ohne die Küste.
+Only the short coast of Mississippi.
+= Nur die kurze Küste von Mississippi.
+The north of Mississippi.
+= Der Norden von Mississippi.
+The middle of South Carolina.
+= Die Mitte von South Carolina.
+The coast of South Carolina.
+= Die Küste von South Carolina.
+The northwest corner of South Carolina.
+= Die Nordwestecke von South Carolina.
+Seattle and right next to it.
+= Seattle und direkt daneben.
+South of Seattle.
+= Südlich von Seattle.
+East and north of Seattle.
+= Östlich und nördlich von Seattle.
+The rest of the west, from Canada to Oregon.
+= Der Rest des Westens, von Kanada bis Oregon.
+All of Washington east of the Cascades.
+= Ganz Washington östlich der Kaskadenkette.
+San Francisco, and the land across the Golden Gate.
+= San Francisco und das Land jenseits vom Golden Gate.
+The east side of the bay.
+= Die Ostseite der Bucht.
+The peninsula south of San Francisco.
+= Die Halbinsel südlich von San Francisco.
+The south end of the bay, Silicon Valley.
+= Das Südende der Bucht, das Silicon Valley.
+Behind the hills east of Oakland.
+= Hinter den Hügeln östlich von Oakland.
+The coast north of San Francisco, up to Oregon.
+= Die Küste nördlich von San Francisco, bis nach Oregon.
+Sacramento and its suburbs.
+= Sacramento und seine Vororte.
+The valley between Sacramento and Fresno.
+= Das Tal zwischen Sacramento und Fresno.
+The northeast corner of California.
+= Die Nordostecke von Kalifornien.
+Around Monterey Bay.
+= Rund um die Monterey Bay.
+The middle of Los Angeles.
+= Die Mitte von Los Angeles.
+The west side of Los Angeles, on the coast.
+= Der Westen von Los Angeles, an der Küste.
+The San Fernando Valley, north of the hills.
+= Das San Fernando Valley, nördlich der Hügel.
+The San Gabriel Valley, east of Los Angeles.
+= Das San Gabriel Valley, östlich von Los Angeles.
+Between Los Angeles and Orange County.
+= Zwischen Los Angeles und Orange County.
+The north of Orange County.
+= Der Norden von Orange County.
+The south of Orange County.
+= Der Süden von Orange County.
+San Diego and its suburbs.
+= San Diego und seine Vororte.
+The desert in the east, and the coast north of San Diego.
+= Die Wüste im Osten und die Küste nördlich von San Diego.
+Around Riverside.
+= Rund um Riverside.
+Around San Bernardino.
+= Rund um San Bernardino.
+From Bakersfield to the edge of Los Angeles.
+= Von Bakersfield bis an den Rand von Los Angeles.
+The coast northwest of Los Angeles.
+= Die Küste nordwestlich von Los Angeles.
+The valley around Fresno.
+= Das Tal um Fresno.
+Dallas and its suburbs.
+= Dallas und seine Vororte.
+Fort Worth, west of Dallas.
+= Fort Worth, westlich von Dallas.
+Houston and its suburbs.
+= Houston und seine Vororte.
+Only San Antonio. 830 is around it.
+= Nur San Antonio. 830 liegt rundherum.
+Austin and around it.
+= Austin und Umgebung.
+The western tip.
+= Die Westspitze.
+The far west, without El Paso.
+= Der äußerste Westen ohne El Paso.
+The Panhandle, the square part in the north.
+= Der Panhandle, der eckige Teil im Norden.
+West of the middle.
+= Westlich der Mitte.
+The north, on the border with Oklahoma.
+= Der Norden, an der Grenze zu Oklahoma.
+The northeast corner.
+= Die Nordostecke.
+Between Dallas and Austin.
+= Zwischen Dallas und Austin.
+North of Houston.
+= Nördlich von Houston.
+The coast east of Houston.
+= Die Küste östlich von Houston.
+West of Houston, down to the coast.
+= Westlich von Houston, bis zur Küste.
+The middle of the coast.
+= Die Mitte der Küste.
+The southern tip, on the border with Mexico.
+= Die Südspitze, an der Grenze zu Mexiko.
+Around San Antonio, out to the border with Mexico.
+= Rund um San Antonio, bis zur Grenze zu Mexiko.
+Only Wichita and around it.
+= Nur Wichita und Umgebung.
+The south of Kansas, around 316.
+= Der Süden von Kansas, rund um 316.
+The north of Kansas.
+= Der Norden von Kansas.
+The suburbs of Kansas City.
+= Die Vororte von Kansas City.
+St. Louis and right next to it.
+= St. Louis und direkt daneben.
+The suburbs around 314.
+= Die Vororte rund um 314.
+The east of Missouri.
+= Der Osten von Missouri.
+The southwest corner of Missouri.
+= Die Südwestecke von Missouri.
+Kansas City and the northwest.
+= Kansas City und der Nordwesten.
+The north of Missouri.
+= Der Norden von Missouri.
+Minneapolis and right next to it.
+= Minneapolis und direkt daneben.
+St. Paul, and down the Mississippi River.
+= St. Paul und den Mississippi River abwärts.
+Northwest of Minneapolis.
+= Nordwestlich von Minneapolis.
+Southwest of Minneapolis.
+= Südwestlich von Minneapolis.
+The north of Minnesota.
+= Der Norden von Minnesota.
+The middle of Minnesota.
+= Die Mitte von Minnesota.
+The south of Minnesota.
+= Der Süden von Minnesota.
+The middle of Iowa, from north to south.
+= Die Mitte von Iowa, von Norden bis Süden.
+The east of Iowa, but not the edge.
+= Der Osten von Iowa, aber nicht der Rand.
+The east edge of Iowa, on the Mississippi River.
+= Der Ostrand von Iowa, am Mississippi River.
+On both sides of 515.
+= Auf beiden Seiten von 515.
+The west of Iowa.
+= Der Westen von Iowa.
+Milwaukee and right next to it.
+= Milwaukee und direkt daneben.
+Around Milwaukee.
+= Rund um Milwaukee.
+The southwest of Wisconsin.
+= Der Südwesten von Wisconsin.
+The east of Wisconsin.
+= Der Osten von Wisconsin.
+The north of Wisconsin.
+= Der Norden von Wisconsin.
+312 is the center, 773 the rest of the city.
+= 312 ist das Zentrum, 773 der Rest der Stadt.
+The suburbs south and west of Chicago.
+= Die Vororte südlich und westlich von Chicago.
+The suburbs north of Chicago.
+= Die Vororte nördlich von Chicago.
+The suburbs further west of Chicago.
+= Die Vororte weiter westlich von Chicago.
+The north of Illinois, outside of the suburbs.
+= Der Norden von Illinois, außerhalb der Vororte.
+The west of Illinois.
+= Der Westen von Illinois.
+The middle of Illinois.
+= Die Mitte von Illinois.
+The south of Illinois.
+= Der Süden von Illinois.
+Indianapolis and its suburbs.
+= Indianapolis und seine Vororte.
+The corner next to Chicago.
+= Die Ecke neben Chicago.
+The middle of the north.
+= Die Mitte des Nordens.
+The northeast corner of Indiana.
+= Die Nordostecke von Indiana.
+All around Indianapolis.
+= Rund um Indianapolis.
+The south of Indiana.
+= Der Süden von Indiana.
+Detroit and right next to it.
+= Detroit und direkt daneben.
+The suburbs northwest of Detroit.
+= Die Vororte nordwestlich von Detroit.
+The suburbs northeast of Detroit.
+= Die Vororte nordöstlich von Detroit.
+West and south of Detroit.
+= Westlich und südlich von Detroit.
+North of Detroit, around Flint.
+= Nördlich von Detroit, rund um Flint.
+The middle of the south.
+= Die Mitte des Südens.
+The southwest corner of Michigan.
+= Die Südwestecke von Michigan.
+Around Grand Rapids.
+= Rund um Grand Rapids.
+The northwest, on Lake Michigan.
+= Der Nordwesten, am Michigansee.
+The northeast, on Lake Huron.
+= Der Nordosten, am Huronsee.
+The Upper Peninsula, all of it.
+= Die ganze Upper Peninsula.
+Cleveland and right next to it.
+= Cleveland und direkt daneben.
+Both sides of Cleveland, along Lake Erie.
+= Auf beiden Seiten von Cleveland, am Eriesee entlang.
+South of Cleveland.
+= Südlich von Cleveland.
+The northwest of Ohio.
+= Der Nordwesten von Ohio.
+Only Columbus and its suburbs.
+= Nur Columbus und seine Vororte.
+The southeast, and around Columbus.
+= Der Südosten und rund um Columbus.
+Around Dayton.
+= Rund um Dayton.
+The southwest corner of Ohio.
+= Die Südwestecke von Ohio.
+New Orleans and right next to it.
+= New Orleans und direkt daneben.
+Around New Orleans, on both sides of the lake.
+= Rund um New Orleans, auf beiden Seiten des Sees.
+Around Baton Rouge.
+= Rund um Baton Rouge.
+The southwest of Louisiana.
+= Der Südwesten von Louisiana.
+The north of Louisiana.
+= Der Norden von Louisiana.
+Around Louisville.
+= Rund um Louisville.
+From Lexington to Cincinnati.
+= Von Lexington bis Cincinnati.
+The mountains in the east of Kentucky.
+= Die Berge im Osten von Kentucky.
+The west of Kentucky.
+= Der Westen von Kentucky.
+Nashville and around it.
+= Nashville und Umgebung.
+Only the southwest corner.
+= Nur die Südwestecke.
+The west of Tennessee, without Memphis.
+= Der Westen von Tennessee ohne Memphis.
+All around Nashville.
+= Rund um Nashville.
+Around Knoxville.
+= Rund um Knoxville.
+Two pieces in the east. Knoxville lies between them.
+= Zwei Stücke im Osten. Knoxville liegt dazwischen.
+The west of Alabama, with Birmingham.
+= Der Westen von Alabama mit Birmingham.
+The north of Alabama.
+= Der Norden von Alabama.
+The southeast of Alabama.
+= Der Südosten von Alabama.
+The southwest corner of Alabama.
+= Die Südwestecke von Alabama.
+Miami and the Florida Keys.
+= Miami und die Florida Keys.
+Between Miami and Palm Beach.
+= Zwischen Miami und Palm Beach.
+Around Palm Beach.
+= Rund um Palm Beach.
+The coast north of Palm Beach.
+= Die Küste nördlich von Palm Beach.
+Cape Canaveral. The number is the countdown of a rocket: 3, 2, 1.
+= Cape Canaveral. Die Nummer ist der Countdown einer Rakete: 3, 2, 1.
+Orlando and around it.
+= Orlando und Umgebung.
+The coast around Daytona Beach, and inland.
+= Die Küste um Daytona Beach und das Land dahinter.
+The northeast corner of Florida.
+= Die Nordostecke von Florida.
+The Panhandle, the long strip in the west.
+= Der Panhandle, der lange Streifen im Westen.
+The west side of Tampa Bay.
+= Die Westseite der Tampa Bay.
+Tampa and around it.
+= Tampa und Umgebung.
+Inland, south of Orlando.
+= Im Landesinneren, südlich von Orlando.
+The coast south of Tampa Bay.
+= Die Küste südlich der Tampa Bay.
+The southwest corner of Florida.
+= Die Südwestecke von Florida.
+404 is the center, 770 the suburbs.
+= 404 ist das Zentrum, 770 sind die Vororte.
+The north of Georgia, and down to Columbus.
+= Der Norden von Georgia und bis hinunter nach Columbus.
+The middle of Georgia.
+= Die Mitte von Georgia.
+The southwest of Georgia.
+= Der Südwesten von Georgia.
+The southeast of Georgia, with the coast.
+= Der Südosten von Georgia mit der Küste.
+Around Charlotte.
+= Rund um Charlotte.
+The northwest, but not the mountains.
+= Der Nordwesten, aber nicht die Berge.
+Around Raleigh.
+= Rund um Raleigh.
+The northeast, with the Outer Banks.
+= Der Nordosten mit den Outer Banks.
+The southeast of North Carolina.
+= Der Südosten von North Carolina.
+The mountains in the west.
+= Die Berge im Westen.
+The suburbs of Washington DC.
+= Die Vororte von Washington DC.
+The north and the west of Virginia.
+= Der Norden und der Westen von Virginia.
+The southwest tip of Virginia.
+= Die Südwestspitze von Virginia.
+The south of Virginia.
+= Der Süden von Virginia.
+Around Richmond.
+= Rund um Richmond.
+The southeast corner, on the coast.
+= Die Südostecke, an der Küste.
+Philadelphia and north of it.
+= Philadelphia und nördlich davon.
+Around Philadelphia.
+= Rund um Philadelphia.
+The northeast of Pennsylvania.
+= Der Nordosten von Pennsylvania.
+The northwest and the middle.
+= Der Nordwesten und die Mitte.
+The southwest corner of Pennsylvania.
+= Die Südwestecke von Pennsylvania.
+The strip across from Manhattan.
+= Der Streifen gegenüber von Manhattan.
+The north of New Jersey.
+= Der Norden von New Jersey.
+A band across the middle, west of 732.
+= Ein Band quer durch die Mitte, westlich von 732.
+The coast south of New York City.
+= Die Küste südlich von New York City.
+From Trenton to the southern coast.
+= Von Trenton bis zur Südküste.
+Across from Philadelphia.
+= Gegenüber von Philadelphia.
+917 is found in all of New York City.
+= 917 gibt es in ganz New York City.
+New York City without Manhattan. 917 is found in all of it.
+= New York City ohne Manhattan. 917 gibt es in der ganzen Stadt.
+The near half of Long Island.
+= Die nahe Hälfte von Long Island.
+The far half of Long Island.
+= Die ferne Hälfte von Long Island.
+Right north of New York City.
+= Direkt nördlich von New York City.
+The Hudson Valley, north of 914.
+= Das Hudson Valley, nördlich von 914.
+The northeast, up to Canada.
+= Der Nordosten, bis nach Kanada.
+The middle, up to Lake Ontario.
+= Die Mitte, bis zum Ontariosee.
+The south, on the border with Pennsylvania.
+= Der Süden, an der Grenze zu Pennsylvania.
+Around Rochester.
+= Rund um Rochester.
+The west end of New York.
+= Das Westende von New York.
+Boston and right next to it.
+= Boston und direkt daneben.
+Around Boston.
+= Rund um Boston.
+The north of Massachusetts.
+= Der Norden von Massachusetts.
+The south, with Cape Cod.
+= Der Süden mit Cape Cod.
+The west of Massachusetts.
+= Der Westen von Massachusetts.
+Same area
+= Gleiches Gebiet
+{0}Also {1}.
+= {0}Auch {1}.
+and $1
+= und $1
+e.g. (214) 555-0123 or Dallas
+= z. B. (214) 555-0123 oder Dallas
+One area, one state
+= Ein Gebiet, ein Staat
+Here the area code is the state. The old code always has a 0 in the middle.
+= Hier steht die Vorwahl für den ganzen Staat. Die alte Vorwahl hat immer eine 0 in der Mitte.
+Two areas
+= Zwei Gebiete
+Seven states. Mostly one area around the biggest city, and one for the rest.
+= Sieben Staaten. Meist ein Gebiet um die größte Stadt und eins für den Rest.
+Three areas
+= Drei Gebiete
+Six states. Mostly one area is in the middle, and the other two lie around it.
+= Sechs Staaten. Meist liegt ein Gebiet in der Mitte und die anderen zwei darum herum.
+From the Pacific to Denver and Albuquerque.
+= Vom Pazifik bis Denver und Albuquerque.
+Texas to Tennessee
+= Texas bis Tennessee
+Six of them are in Texas.
+= Sechs davon liegen in Texas.
+From Omaha to Cleveland. The three big cities of Ohio have a code each.
+= Von Omaha bis Cleveland. Die drei großen Städte in Ohio haben je eine eigene Vorwahl.
+New York City has two areas: Manhattan, and everything else.
+= New York City hat zwei Gebiete: Manhattan und alles andere.
+All codes
+= Alle
+Northwest, Alaska, Hawaii
+= Nordwesten, Alaska, Hawaii
+Washington has five areas, Oregon two, all others one.
+= Washington hat fünf Gebiete, Oregon zwei, alle anderen eins.
+Northern California
+= Nordkalifornien
+Five small areas around San Francisco, five large ones around them.
+= Fünf kleine Gebiete um San Francisco, fünf große drum herum.
+Southern California
+= Südkalifornien
+Los Angeles and Orange County have seven, all of them small. The large ones lie around them.
+= Los Angeles und Orange County haben sieben, alle klein. Die großen liegen drum herum.
+The big city has its own area: 702, 801, 303, 602, 505.
+= Die größte Stadt hat ihr eigenes Gebiet: 702, 801, 303, 602, 505.
+Five big cities first: 214, 713, 210, 512, 817. The rest lies around them.
+= Zuerst fünf Großstädte: 214, 713, 210, 512, 817. Der Rest liegt drum herum.
+Plains and Missouri
+= Plains und Missouri
+North Dakota to Oklahoma, and Missouri.
+= North Dakota bis Oklahoma, dazu Missouri.
+Minnesota, Iowa, Wisconsin
+= Minnesota, Iowa, Wisconsin
+612 Minneapolis, 515 Des Moines, 414 Milwaukee. Find these first.
+= 612 Minneapolis, 515 Des Moines, 414 Milwaukee. Such zuerst diese.
+Illinois and Indiana
+= Illinois und Indiana
+Around Chicago: 847 north, 630 west, 708 south, 219 in Indiana.
+= Um Chicago: 847 im Norden, 630 im Westen, 708 im Süden, 219 in Indiana.
+Michigan and Ohio
+= Michigan und Ohio
+313 Detroit, 216 Cleveland, 614 Columbus, 513 Cincinnati.
+= 313 Detroit, 216 Cleveland, 614 Columbus, 513 Cincinnati.
+Arkansas, Louisiana, Mississippi
+= Arkansas, Louisiana, Mississippi
+501 Little Rock, 504 New Orleans, 601 Jackson.
+= 501 Little Rock, 504 New Orleans, 601 Jackson.
+Kentucky, Tennessee, Alabama
+= Kentucky, Tennessee, Alabama
+502 Louisville, 615 Nashville, 205 Birmingham.
+= 502 Louisville, 615 Nashville, 205 Birmingham.
+On the east coast from south to north: 305, 954, 561, 772, 321, 386, 904.
+= An der Ostküste von Süden nach Norden: 305, 954, 561, 772, 321, 386, 904.
+Georgia and the Carolinas
+= Georgia und die Carolinas
+404 Atlanta, 704 Charlotte, 803 Columbia.
+= 404 Atlanta, 704 Charlotte, 803 Columbia.
+Virginia to Delaware
+= Virginia bis Delaware
+202 is Washington DC. 703 and 301 are the suburbs around it.
+= 202 ist Washington DC. 703 und 301 sind die Vororte drum herum.
+Pennsylvania and New Jersey
+= Pennsylvania und New Jersey
+215 Philadelphia and 412 Pittsburgh. 201 is across from Manhattan.
+= 215 Philadelphia und 412 Pittsburgh. 201 liegt gegenüber von Manhattan.
+212 and 718 are the city, 516 and 631 Long Island. The rest runs from 914 to 716.
+= 212 und 718 sind die Stadt, 516 und 631 Long Island. Der Rest reicht von 914 bis 716.
+617 Boston. Four of the six states have only one area.
+= 617 Boston. Vier der sechs Staaten haben nur ein Gebiet.
+The
+= Die
+first three digits
+= ersten drei Ziffern
+of ten are the area code: (
+= von zehn sind die Vorwahl: (
+) 555-0123 is Dallas.
+= ) 555-0123 ist Dallas.
+Ignore a
+= Ignoriere eine
+in front.
+= davor.
+are free of charge: no place.
+= sind kostenlose Nummern: kein Ort.
+Only seven digits? The area code is missing.
+= Nur sieben Ziffern? Dann fehlt die Vorwahl.
+The numbers have no order on the map. So start with the states that have only one, then the big cities.
+= Auf der Karte haben die Nummern keine Ordnung. Fang darum mit den Staaten an, die nur eine haben, dann kommen die Großstädte.
+Many areas have several codes. Here they are
+= Viele Gebiete haben mehrere Vorwahlen. Hier sind sie
+one answer
+= eine Antwort
+: 214, 469 and 972 are all Dallas.
+= : 214, 469 und 972 sind alle Dallas.
+Area codes in service in December 2026:
+= Vorwahlen in Betrieb, Stand Dezember 2026:
+, after the planning letters of
+= , nach den Planungsschreiben der
+NANPA
+= NANPA
+. Which town has which code:
+= . Welcher Ort welche Vorwahl hat:
+libphonenumber
+= libphonenumber
+(Apache 2.0), compared with a list of all ZIP codes.
+= (Apache 2.0), verglichen mit einer Liste aller Postleitzahlen.
+The lines are approximate
+= Die Grenzen sind ungefähr
+where a county has several codes. Codes from 2022 and later are named, but not asked: they are still rare on signs. Counties:
+= , wo ein County mehrere Vorwahlen hat. Vorwahlen ab 2022 werden genannt, aber nicht abgefragt: Auf Schildern sind sie noch selten. Countys:
+(public domain), simplified. Towns:
+= (gemeinfrei), vereinfacht. Orte:
+(CC BY 4.0). Road map: &copy;
+= (CC BY 4.0). Straßenkarte: &copy;
+easy states
+= einfache Staaten
+If you know the code, you know the state.
+= Kennst du die Vorwahl, kennst du den Staat.
+States with two areas
+= Staaten mit zwei Gebieten
+States with three areas
+= Staaten mit drei Gebieten
+you know the codes of 26 states now
+= du kennst jetzt die Vorwahlen von 26 Staaten
+the big cities are next
+= als Nächstes kommen die Großstädte
+Big cities in the West
+= Großstädte im Westen
+big cities
+= Großstädte
+Big cities from Texas to Tennessee
+= Großstädte von Texas bis Tennessee
+Big cities in the middle
+= Großstädte in der Mitte
+Big cities in the East
+= Großstädte im Osten
+you know the codes of the big cities now
+= du kennst jetzt die Vorwahlen der Großstädte
+The West, part by part
+= Der Westen, Teil für Teil
+all codes
+= alle Vorwahlen
+Texas and the Plains, part by part
+= Texas und die Plains, Teil für Teil
+Great Lakes to the Gulf, part by part
+= Große Seen bis zum Golf, Teil für Teil
+The East, part by part
+= Der Osten, Teil für Teil
+Start with \"States\", then \"Big cities\".
+= Fang mit „Staaten“ an, dann „Städte“.
+\"All codes\" is long: take one part at a time.
+= „Alle“ ist lang: Nimm dir immer einen Teil vor.
+Finish with \"Find it\" for all of them.
+= Zum Schluss alle zusammen mit „Finden“.

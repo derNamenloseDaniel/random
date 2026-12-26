@@ -314,7 +314,7 @@ def seeds(A, T):
 
 
 # the first two steps of the page ask some of the same areas: {layer: {group: codes}}
-STEPS = {"state": {"one":"907 808 208 406 307 701 605 304 202 302 401 603 802 207", "two":"702 775 801 435 503 541 505 575 402 308 203 860 301 410", "three":"602 520 928 303 719 970 405 918 580 501 479 870 601 228 662 803 843 864"},
+STEPS = {"state": {"s1":"907 808 208 406 307 701 605 304 202 302 401 603 802 207", "s2":"702 775 801 435 503 541 505 575 402 308 203 860 301 410", "s3":"602 520 928 303 719 970 405 918 580 501 479 870 601 228 662 803 843 864"},
          "city": {"west":"206 503 415 408 916 559 213 619 702 602 801 303 505", "south":"214 817 713 210 512 915 405 918 504 901 615", "middle":"612 414 312 317 313 216 614 513 314 816 402 502", "east":"404 704 919 904 407 813 305 757 804 202 410 215 412 212 718 716 617"}}
 CITY = {"757": "Virginia Beach, Norfolk", "718": "Brooklyn, Queens"}
 
@@ -378,7 +378,7 @@ if __name__ == "__main__":
     base = dict(lines=lines, states=[(STATE[s], s, st[s]) for s in ks if s != "DC"])
     D = q.write("usa-phone", learn, na.US_P, {"all": items}, place=place, base=base)
     for i, a in zip(items, A): D["layers"]["all"]["items"][a["key"]]["q"] = a["codes"]
-    B = {a["key"]: a for a in A}; name = lambda l, g, k: STATE[B[k]["st"]] if g == "one" else B[k]["n"] if l == "state" else CITY.get(k) or B[k]["n"].split(", ")[0]
+    B = {a["key"]: a for a in A}; name = lambda l, g, k: STATE[B[k]["st"]] if g == "s1" else B[k]["n"] if l == "state" else CITY.get(k) or B[k]["n"].split(", ")[0]
     D["steps"] = {l: {g: {k: name(l, g, k) for k in ks.split()} for g, ks in o.items()} for l, o in STEPS.items()}
     q.write_js(os.path.join(learn, "data", "usa-phone.js"), "window.LEARN_DATA", D)
     f = os.path.join(learn, "index", "usa-phone.js"); t = open(f, encoding="utf-8").read(); h, ix = t.split(" = ", 1); ix = json.loads(ix.rstrip().rstrip(";"))

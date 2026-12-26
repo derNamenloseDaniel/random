@@ -60,9 +60,9 @@ window.LEARN = {
   layers:[{
     id:"state", label:"States", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, modes:["find", "name", "high"],
     groups:{
-      one:{n:"One area, one state", h:214, s:72, k:"Here the area code is the state. The old code always has a 0 in the middle."},
-      two:{n:"Two areas", h:28, s:82, k:"Seven states. Mostly one area around the biggest city, and one for the rest."},
-      three:{n:"Three areas", h:140, s:46, k:"Six states. Mostly one area is in the middle, and the other two lie around it."}
+      s1:{n:"One area, one state", h:214, s:72, k:"Here the area code is the state. The old code always has a 0 in the middle."},
+      s2:{n:"Two areas", h:28, s:82, k:"Seven states. Mostly one area around the biggest city, and one for the rest."},
+      s3:{n:"Three areas", h:140, s:46, k:"Six states. Mostly one area is in the middle, and the other two lie around it."}
     }, hints:hints("state")
   }, {
     id:"city", label:"Big cities", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, dots:true, modes:["find", "name", "high"],
@@ -96,7 +96,7 @@ window.LEARN = {
   }],
   introTitle:"How to read a number",
   intro:`<p>The <b>first three digits</b> of ten are the area code: (<b>214</b>) 555-0123 is Dallas.</p>
-    <ul><li>A <b>1</b> in front does not count.</li><li><b>800</b>, <b>833</b>, <b>844</b>, <b>855</b>, <b>866</b>, <b>877</b> and <b>888</b> are free of charge: no place.</li><li>Only seven digits? The area code is missing.</li></ul>
+    <ul><li>Ignore a <b>1</b> in front.</li><li><b>800</b>, <b>833</b>, <b>844</b>, <b>855</b>, <b>866</b>, <b>877</b> and <b>888</b> are free of charge: no place.</li><li>Only seven digits? The area code is missing.</li></ul>
     <p>The numbers have no order on the map. So start with the states that have only one, then the big cities.</p>
     <p>Many areas have several codes. Here they are <b>one answer</b>: 214, 469 and 972 are all Dallas.</p>`,
   // as on signs, with the numbers 555-0100 to 555-0199 that nobody has. {} = the main code of the area, {469} = another one of the same area
@@ -112,9 +112,9 @@ window.LEARN = {
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
-    {layer:"state", t:"One area, one state", ch:"easy states", g:"one", html:`If you know the code, you know the state.`},
-    {layer:"state", t:"States with two areas", g:"two"},
-    {layer:"state", t:"States with three areas", g:"three", play:["you know the codes of 27 states now", "the big cities are next"]},
+    {layer:"state", t:"One area, one state", ch:"easy states", g:"s1", html:`If you know the code, you know the state.`},
+    {layer:"state", t:"States with two areas", g:"s2"},
+    {layer:"state", t:"States with three areas", g:"s3", play:["you know the codes of 26 states now", "the big cities are next"]},
     {layer:"city", t:"Big cities in the West", ch:"big cities", g:"west"},
     {layer:"city", t:"Big cities from Texas to Tennessee", g:"south"},
     {layer:"city", t:"Big cities in the middle", g:"middle"},
