@@ -1,9 +1,9 @@
 // The biggest cities: one page for many countries. Every country opens with its own map, the choice of the country, links, points and the road map.
 // node cities_test.js <puppeteer> <base url ending in /geoguessr/> <outdir>
-const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], PAGE = "learnable-cities-world.html", fs = require("fs"), path = require("path");
+const pp = require(process.argv[2]), from = process.argv[3], out = process.argv[4], PAGE = "learnable-cities-world.html", fs = require("fs"), path = require("path");
 const sleep = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
-  const br = await pp.launch(require("./browser.js"));
+  const base = await require("./serve.js")(from) /* over http: from a file the test browser sometimes comes to the next page with an empty localStorage */, br = await pp.launch(require("./browser.js"));
   async function open(q, o = {}) {
     const ctx = o.ctx || await br.createBrowserContext(), p = await ctx.newPage(); p.errs = []; p.asked = []; p.ctx = ctx; await require("./keep.js")(p);
     p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => m.type() === "error" && p.errs.push(m.text())); p.on("requestfailed", r => p.errs.push("failed " + r.url())); p.on("request", r => { const m = /learn\/lands\/(\w+)\.js/.exec(r.url()); if (m) p.asked.push(m[1]); });
