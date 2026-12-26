@@ -5,7 +5,9 @@
      node previews.js check              writes nothing, exit 1 if something is out of date (tests/data_check.js does this too, no browser needed)
    Texts: `views` in window.LEARN of the page, German as always in tools/de/pages.txt. Overview and patch notes: their own <title> and description.
    Pictures: preview/<lang>/<page>-<view>.jpg, drawn by previews.html from the shapes and colors of the page itself. preview/made.json says what each one was made from.
-   go/<page>-<view>.html: GitHub Pages sends the same file for every ?mode=, and who makes a preview runs no script. So every view but the first has a small page of its own with its tags, that leads to the real one.
+   <page>-<view>.html beside the real page, the first view without its name (world.html, world-side.html, de/world-side.html): GitHub Pages sends the same file for every ?mode=, and who makes a preview runs no script. So every view has a page of its own: a copy of
+   the real one with its own tags. The address bar and everything that is shared use them, see "the address" in history.js. translate.js writes them again whenever it runs, in every language. Never edit them, never link to them by hand.
+   go/<page>-<view>.html: links that were shared before 1.56 lead to these pages.
    Needs Chrome and the packages of tests/ (npm ci there), see tests/browser.js: CHROME=<path> chooses a browser. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), G = path.join(__dirname, "../.."), SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
 const LOOK = 1; // raise it when previews.html changes: all pictures are made again
@@ -25,7 +27,7 @@ function views(html, lang) {
     const n = v.count > 0 ? v.count : Object.values(C.layers ? D.layers[l.id].items : D["r" + l.id]).filter(x => !x.skip).length; return { id: String(l.id), title: v.title, text: v.text.replaceAll("{n}", n), n: v.count === false ? undefined : n, unit: v.unit || l.unit[1] };
   });
 }
-const picture = (page, v, lang) => `learn/preview/${lang}/${nameOf(page)}${v.id && "-" + v.id}.jpg`, go = (page, v, lang) => `go/${lang === "en" ? "" : lang + "/"}${nameOf(page)}-${v.id}.html`, of = (v, lang) => hash(JSON.stringify([LOOK, v.title, v.n, v.unit, ...(lang === "en" ? [] : [LANG[lang].site])]));
+const picture = (page, v, lang) => `learn/preview/${lang}/${nameOf(page)}${v.id && "-" + v.id}.jpg`, under = lang => lang === "en" ? "" : lang + "/", go = (page, v, lang) => `go/${under(lang)}${nameOf(page)}-${v.id}.html`, own = (page, v, first) => `${nameOf(page)}${first ? "" : "-" + v.id}.html`, of = (v, lang) => hash(JSON.stringify([LOOK, v.title, v.n, v.unit, ...(lang === "en" ? [] : [LANG[lang].site])]));
 
 /* the tags of one address. The number behind the picture is its content: the messengers keep pictures for a long time */
 function tags(page, v, lang, address) {
@@ -40,10 +42,19 @@ function put(html, page, lang) {
 }
 const bare = html => html.replace(MARK, "<!-- previews.js -->\n<!-- /previews.js -->\n"); // for translate.js: the English tags are no texts of the page
 function goPage(page, v, lang) {
-  const to = (lang === "en" ? "../" : `../../${lang}/`) + page; // no meta refresh: a robot could follow it and show the first view
+  const to = (lang === "en" ? "../" : `../../${lang}/`) + own(page, v); // no meta refresh: a robot could follow it and lose what is behind the ?
   return `<!DOCTYPE html>\n<!-- made by learn/tools/previews.js, do not edit -->\n<html lang="${lang}"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n${head(v)}${tags(page, v, lang, go(page, v, lang))}<meta name="robots" content="noindex">\n`
-    + `<script>{ const q = location.search.slice(1); location.replace("${to}?" + (/(^|&)mode=/.test(q) ? "" : "mode=${v.id}" + (q && "&")) + q + location.hash); }</script>\n</head><body>\n<h1>${esc(v.title)}</h1>\n<p>${esc(v.text)}</p>\n<p><a href="${to}?mode=${v.id}">${LANG[lang].open}</a></p>\n</body></html>\n`;
+    + `<script>location.replace("${to}" + location.search + location.hash);</script>\n</head><body>\n<h1>${esc(v.title)}</h1>\n<p>${esc(v.text)}</p>\n<p><a href="${to}">${LANG[lang].open}</a></p>\n</body></html>\n`;
 }
+/* the pages of all views in one language: {name: html}. html(page): the finished page in this language */
+const VIEWPAGE = "<!-- a view, made by learn/tools/previews.js, do not edit -->";
+function viewPages(lang, html) {
+  const out = {}; for (const page of PAGES()) { const t = html(page).replace(/\r\n/g, "\n"), all = views(t, lang); if (!all[0].id) continue; all.forEach((v, i) => { const f = own(page, v, !i); if (out[f] || /^(index|patch-notes|learnable-.*)\.html$/.test(f)) throw Error(`${f}: two pages with this name`);
+    out[f] = t.replace(/<!DOCTYPE html>\n(<!--.*-->\n)?/, `<!DOCTYPE html>\n${VIEWPAGE}\n`).replace(/<html lang="\w+">/, `<html lang="${lang}" data-page="${page}" data-view="${v.id}">`).replace(MARK, () => `<!-- previews.js -->\n${head(v)}${tags(page, v, lang, under(lang) + f)}<meta name="robots" content="noindex">\n<!-- /previews.js -->\n`).replace(/(<link rel="alternate"[^>]*href="(?:\w+|\.\.)\/)[^"]*/, (m, a) => a + f); }); }
+  return out;
+}
+const english = () => viewPages("en", page => put(file(page), page, "en")), written = () => fs.readdirSync(G).filter(f => f.endsWith(".html") && file(f).includes(VIEWPAGE)); // the English ones. The others belong to translate.js
+function saveViews() { const pages = english(); for (const f of written()) if (!pages[f]) fs.rmSync(path.join(G, f)); for (const f in pages) if (!fs.existsSync(path.join(G, f)) || file(f) !== pages[f]) { if (fs.existsSync(path.join(G, f)) && !file(f).includes(VIEWPAGE)) throw Error(`${f}: there is another page with this name`); fs.writeFileSync(path.join(G, f), pages[f]); } return Object.keys(pages).length; }
 /* every address with a preview, in every language: [{page, lang, v, first}] */
 function list() {
   const T = require("./translate.js"), out = []; for (const lang of ["en", ...T.LANGS]) { const made = lang === "en" ? null : T.build(lang).out; for (const page of PAGES()) views(made ? made[page] : file(page), lang).forEach((v, i) => out.push({ page, lang, v, first: !i })); } return out;
@@ -62,6 +73,7 @@ function check() {
   }
   for (const page of PAGES()) { const h = file(page); if (put(h, page, "en") !== h) bad.push(`${page}: tags out of date, ${run}`); }
   for (const f in pages) if (!fs.existsSync(path.join(G, f)) || file(f) !== pages[f]) bad.push(`${f}: missing or out of date, ${run}`);
+  const own = english(); for (const f in own) if (!fs.existsSync(path.join(G, f)) || file(f) !== own[f]) bad.push(`${f}: missing or out of date, run node learn/tools/translate.js`); for (const f of written()) if (!own[f]) bad.push(`${f}: nothing makes this file`);
   for (const f of files("go")) if (!pages[f]) bad.push(`${f}: nothing makes this file`); for (const f of files("learn/preview")) if (!pics.has(f) && f !== "learn/preview/made.json") bad.push(`${f}: nothing makes this file`); return bad;
 }
 
@@ -111,5 +123,5 @@ async function main([what, view]) {
   const pages = goPages(all); for (const f of files("go")) if (!pages[f]) fs.rmSync(path.join(G, f)); for (const f in pages) { const p = path.join(G, f); fs.mkdirSync(path.dirname(p), { recursive: true }); if (!fs.existsSync(p) || file(f) !== pages[f]) fs.writeFileSync(p, pages[f]); }
   console.log(`${todo.length} pictures made, ${all.length} in all, ${Object.keys(pages).length} pages in go/`); german();
 }
-module.exports = { put, bare, check, views, list, picture, go };
+module.exports = { put, bare, viewPages, saveViews, check, views, list, picture, go };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e); process.exit(1); });

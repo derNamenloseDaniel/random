@@ -8,7 +8,7 @@
 "use strict";
 window.Friends = (() => {
   const {load, save} = Sync, $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), quiet = navigator.webdriver && !window.SYNC_API; // robots have no friends
-  const root = location.protocol === "file:" ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href, home = /^learnable-overview/.test(location.pathname.split("/").pop());
+  const root = location.protocol === "file:" ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href, home = /^learnable-overview/.test(LEARN_PAGE);
   const mine = () => load("learn.user", [])[0] || "", fresh = () => { const c = load("learn.friends", null); return {pals:[], off:{}, inbox:[], sent:{}, ...(c && c.me === mine() ? c : {me:mine()})}; };
   let st = fresh(), ws = null, tries = 0, again = 0, beat = 0, told = "", spotT = 0, note = "", all = false; const list = s => st.pals.filter(p => p.s === s), pal = no => st.pals.find(p => p.no === String(no)), box = t => st.inbox.filter(x => x.t === t && pal(x.no)?.s === "ok"), count = () => list("in").length + box("vs").length;
   const nameOf = p => p.card?.n || `user#${p.no}`, file = document.currentScript.src, face = c => window.AVATARS ? AVATARS.svg(c?.f || "none") : (pictures(), ""), num = n => HIST.num(n || 0), icon = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, PLUS = "M12 5v14M5 12h14";

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-plates-world.html" data-view="both"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>License plates: two clues</title>
+<meta name="description" content="One plate fits several countries. Add a second clue and only one is left: 32 pairs to learn.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="License plates: two clues">
+<meta property="og:description" content="One plate fits several countries. Add a second clue and only one is left: 32 pairs to learn.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/plates-world-both.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/plates-world-both.jpg?v=50bd6dbc">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="License plates: two clues, 32 pairs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/plates-world-both.html">
+<script src="learn/lang.js?v=3"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=47"></script><script src="learn/sound.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=5">
+<link rel="stylesheet" href="learn/friends.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/world-plates.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    plate:{title:"License plates", text:"Plates are blurred in the game, but color, strips and shape stay visible. Learn what {n} plates tell you."},
+    both:{title:"License plates: two clues", text:"One plate fits several countries. Add a second clue and only one is left: {n} pairs to learn."}
+  },
+  key:"world-plates", id:"wplates", country:"World", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"plate", label:"Plates", unit:["plate", "plates"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"plate", none:"Nothing special here: most are white.",
+    marks:{
+      yellowstrip:[[19.5, 10.5, 8, 31.5, "Blue strip in front"], [19.5, 57, 8, 32, "Blue strip at the back"]],
+      yellow:[[32.5, 6, 7.5, 40.5, "No strip here"], [32.5, 53.5, 35, 40.5, "Back: yellow as well"]],
+      rear:[[20, 10.5, 60, 31.5, "Front: white"], [20, 57, 60, 32, "Back: yellow"]],
+      square:[[35, 51, 30, 45.5, "Back: yellow, nearly square"], [20, 10.5, 60, 31.5, "Front: long and white"]],
+      van:[[2.5, 59.5, 22.5, 29, "Only vans are yellow"], [30.5, 10.5, 8, 31.5, "Normal cars: blue strip"]],
+      fade:[[32.5, 30, 35, 14, "Pale yellow on top"], [32.5, 58, 35, 12, "White at the bottom"], [2.5, 35.5, 11.5, 18, "Only at the back"]],
+      orange:[[2.5, 58.5, 21.5, 30.5, "Taxis, buses and trucks"], [43, 53.5, 35.5, 40.5, "Orange plate"]],
+      green:[[2.5, 59.5, 22.5, 29.5, "Vans"], [30.5, 58, 60.5, 31.5, "Green plate"]],
+      blocks3:[[7.5, 35, 85, 30, "Three white blocks"]],
+      blocks2:[[7.5, 35, 85, 30, "Two white blocks"], [4, 27, 6.5, 46, "No strip"]],
+      dot:[[35.5, 28.5, 29, 42.5, "Black dot in the middle"]],
+      redfont:[[15.5, 35, 77, 31, "Number looks pink"], [4, 27, 11, 46, "Blue strip"]],
+      bluebar:[[9, 20, 82, 19.5, "Blue bar on top"]],
+      turqbar:[[32.5, 30, 35, 13.5, "Turquoise bar on top"], [2.5, 35.5, 11.5, 18, "Only at the back"]],
+      twostrips:[[4, 27, 11, 46, "Blue strip on the left"], [85, 27, 11, 46, "And on the right"]],
+      shortfront:[[29, 11.5, 42, 28.5, "Front: short"], [20, 58, 60, 31.5, "Back: long"]],
+      redstrip:[[4, 27, 11, 46, "Red strip on the left"]],
+      yellowright:[[85, 27, 11, 46, "Yellow strip on the right"], [4, 27, 11, 46, "Blue on the left"]],
+      uastrip:[[4, 27, 11, 25, "Blue on top"], [4, 47.5, 11, 25.5, "Yellow below"]],
+      maroon:[[4, 27, 15.5, 46, "Dark red with jagged edge"]],
+      nostrip:[[20, 10.5, 7, 31.5, "No strip in front"], [20, 57, 7, 32, "No strip at the back"]],
+      redblock:[[21.5, 39, 10.5, 22, "Small red block"]],
+      reddot:[[35.5, 38.5, 11.5, 23, "Red circle"], [4, 27, 11, 46, "Blue strip"]],
+      redlines:[[4, 28, 92, 10, "Red line above"], [4, 62, 92, 10, "Red line below"]],
+      redframe:[[3, 24.5, 94, 51, "Red all around"]],
+      greenframe:[[3, 24.5, 94, 51, "Green all around"], [6, 31, 8, 38, "Blue strip"]],
+      japan:[[2.5, 58.5, 22.5, 30.5, "Very small cars"], [43, 53.5, 35.5, 40.5, "Yellow, two lines"], [43, 6, 35.5, 40.5, "White, two lines"]],
+      nofront:[[40, 7, 20, 38, "None in front"], [2.5, 58.5, 11.5, 18, "Red lights: the back"]]
+    },
+    groups:{
+      yellow:{n:"Yellow and orange", h:46, s:88, k:"Look at both ends of the car, and at vans and taxis."},
+      color:{n:"Other colors", h:350, s:62, k:"Each of these colors is used by only a few countries."},
+      bar:{n:"Strips and bars", h:214, s:72, k:"A blue strip on the left is normal in Europe. Look for what is different."},
+      shape:{n:"Shape", h:262, s:56, k:"Long in Europe, short in America, small in Japan."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"both", label:"Two clues", unit:["pair", "pairs"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"pair", none:"No pair for this country.",
+    marks:{
+      nl:[[60.5, 53, 38.5, 43.5, "Flat, with a canal"], [3.5, 37, 7, 27, "Blue strip"]],
+      lu:[[60.5, 39, 38.5, 39.5, "Hills, not flat"], [3.5, 37, 7, 27, "Blue strip"]],
+      il:[[3.5, 37, 7, 27, "Blue strip"], [60.5, 44, 38.5, 52, "Dry land, not like Europe"]],
+      na:[[81.5, 6, 16.5, 42.5, "They drive on the left"], [3.5, 37, 51.5, 27, "Long, without a strip"]],
+      gb:[[3.5, 21.5, 50, 46.5, "Yellow at the back"], [61, 28, 37.5, 53.5, "Brick houses"]],
+      lk:[[3.5, 21.5, 50, 46.5, "Yellow at the back"], [62.5, 40.5, 34, 29.5, "Round letters"]],
+      ke:[[11.5, 28, 35.5, 53.5, "Back: nearly square"], [61.5, 39, 35, 35.5, "Savanna trees"]],
+      ie:[[81, 7, 17, 41.5, "They drive on the left"], [3.5, 36, 7, 27, "Blue strip"]],
+      mt:[[81, 7, 16.5, 40.5, "They drive on the left"], [61, 32.5, 37.5, 50, "Houses of yellow stone"], [3.5, 36, 7, 27, "Blue strip"]],
+      cy:[[81, 7, 16, 40.5, "They drive on the left"], [62.5, 50, 34, 22, "Greek letters"]],
+      fr:[[66.5, 35, 26, 30, "rue = street"], [3.5, 36, 7, 27, "Strip on the left"], [47.5, 36, 7.5, 27, "And on the right"]],
+      it:[[68, 35, 23, 30, "via = street"], [3.5, 36, 7, 27, "Strip on the left"], [47.5, 36, 7.5, 27, "And on the right"]],
+      al:[[62.5, 37.5, 34, 32, "rruga = street"], [3.5, 36, 7, 27, "Strip on the left"], [47.5, 36, 7.5, 27, "And on the right"]],
+      kg:[[3.5, 37, 7.5, 27, "Red strip"], [62.5, 43, 34, 24.5, "Cyrillic letters"]],
+      ch:[[3.5, 37, 6.5, 27, "No strip here"], [61, 18, 37.5, 59, "High mountains, the Alps"]],
+      ru:[[3.5, 37, 6.5, 27, "No strip here"], [62.5, 42, 34, 24.5, "Cyrillic letters"]],
+      is:[[3.5, 37, 6.5, 27, "No strip here"], [61, 68.5, 37.5, 26.5, "Moss and dark rock"]],
+      dk:[[71, 26.5, 17, 37.5, "The letter ø"], [16, 13, 26.5, 33.5, "Vans are yellow, not green"]],
+      hu:[[71.5, 14.5, 16.5, 48.5, "Two long strokes on top"], [16, 13, 26.5, 33.5, "Vans are yellow"]],
+      br:[[3.5, 30.5, 51.5, 13.5, "Blue bar on top"], [66, 35, 26.5, 29, "rua = Portuguese"]],
+      aruy:[[3.5, 30.5, 51.5, 13.5, "Blue bar on top"], [62.5, 33.5, 34, 30.5, "calle = Spanish"]],
+      np:[[62.5, 40.5, 34, 11.5, "Line on top of letters"]],
+      bt:[[62.5, 49, 34, 28, "Long tails below"]],
+      mg:[[80.5, 17.5, 11.5, 68, "They drive on the right"]],
+      rw:[[80.5, 17.5, 11.5, 68, "They drive on the right"], [3.5, 21.5, 50, 46.5, "Yellow at the back"]]
+    },
+    groups:{
+      yellow:{n:"Yellow", h:46, s:88, k:"Seven countries have yellow at both ends. The land around decides."},
+      rear:{n:"Yellow at the back", h:24, s:80, k:"Four countries that look very different."},
+      strip:{n:"White, with or without strips", h:214, s:72, k:"The side they drive on, or one word on a sign."},
+      other:{n:"Other colors", h:350, s:62, k:"Vans, taxis, bars, red and black."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }],
+  introTitle:"How to use license plates",
+  intro:`<p>The numbers are blurred, but color, strips and shape stay visible. That is why ours are blurred here, too.</p><figure class="photo"><img src="learn/img/intro-plates-world.webp" width="720" height="297" loading="lazy" alt="Street in England: parked cars with yellow plates at the back and a van with a white plate in front" style="width:300px;margin:0 auto"><figcaption><mark>Yellow</mark> at the back, <mark>white</mark> in front <span>United Kingdom</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Churchgate_Street,_Harlow,_Essex,_England.jpg" target="_blank" rel="noopener">Acabashi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped, plates blurred</small></figure>
+    <p>Look at several cars, in front and at the back. Vans, taxis and trucks often have their own color.</p>
+    <p>One plate can fit several countries. Together with the land around, the script or the side they drive on, it is only one.</p>
+    <p>Cars cross borders. Near a border or in a small country, many plates are from the neighbors.</p>`,
+  links:[["https://signlore.org/en/licence-plates", "Signlore: license plates", "Drawings of 268 plates, and the regions behind the letters and numbers."], ["https://metaspotter.com/en/license-plates", "MetaSpotter: license plates", "Photos and short notes for many countries."]],
+  about:`Compared: <a href="https://signlore.org/en/licence-plates" target="_blank" rel="noopener">Signlore</a>, <a href="https://metaspotter.com/en/license-plates" target="_blank" rel="noopener">MetaSpotter</a>, <a href="https://geometas.com/metas/categories/license_plate" target="_blank" rel="noopener">Geometas</a>, <a href="https://geoguess.com/guides/licence-plates-by-country" target="_blank" rel="noopener">GeoGuess</a>, <a href="https://dingyiyi0226.github.io/geoguessr-note/docs/license-plate" target="_blank" rel="noopener">GeoGuessr Note</a> and <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Plonk It</a>. The source is linked below every entry. All pictures are our own drawings. Font: <a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Noto</a> (SIL Open Font License). Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Yellow at both ends", ch:"the plates", keys:["yellowstrip", "yellow"], html:`The blue strip makes the difference.`},
+    {t:"Yellow at the back only", keys:["rear", "square"], html:`The quickest way to tell the United Kingdom from Ireland: Ireland is white at both ends.`},
+    {t:"Yellow and orange on vans, taxis and trucks", keys:["van", "orange", "fade"]},
+    {t:"Colors of very few countries", keys:["green", "turquoise", "red", "blue"], html:`Green, turquoise and blue are enough for an answer.`},
+    {t:"Black", keys:["blocks3", "blocks2", "black", "dot"], html:`Count the light blocks: three in Indonesia, two in Malaysia.`},
+    {t:"Bars on top", keys:["bluebar", "turqbar"], html:`Both are in Latin America.`},
+    {t:"Strips at both ends", keys:["twostrips", "shortfront", "yellowright"]},
+    {t:"Other strips, or none", keys:["redstrip", "uastrip", "maroon", "nostrip"]},
+    {t:"Small signs of red and green", keys:["redfont", "redblock", "reddot", "redlines", "redframe", "greenframe"], html:`Only visible on cars close to you.`},
+    {t:"Shape", keys:["small", "japan", "nofront"], play:["you know the important plates now", "two clues together are next"]},
+    {layer:"both", t:"Yellow in Europe and Israel", ch:"two clues", keys:["nl", "lu", "il"], html:`The same plate, three kinds of land.`},
+    {layer:"both", t:"Yellow in the rest of the world", keys:["co", "la", "na", "om"]},
+    {layer:"both", t:"Yellow at the back: which country?", keys:["gb", "lk", "ke", "rw"]},
+    {layer:"both", t:"White, but driving on the left", keys:["ie", "mt", "cy"], html:`Only four countries in Europe drive on the left. The United Kingdom is the one with yellow.`},
+    {layer:"both", t:"Two strips: read one word", keys:["fr", "it", "al"]},
+    {layer:"both", t:"White without a blue strip", keys:["ch", "ru", "is", "kg"]},
+    {layer:"both", t:"Vans and taxis", keys:["dk", "hu", "ec", "cl"]},
+    {layer:"both", t:"Blue bar: Portuguese or Spanish?", keys:["br", "aruy"]},
+    {layer:"both", t:"Red and black", keys:["np", "bt", "tn", "li"]},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Plates\", first the group \"Yellow and orange\".", "Then do \"Two clues\". That is how it works in the game.", "In the game, look for a parked car first. You often see both ends of it."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D[C.layers[0].id].items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
+}
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=70"></script><script src="learn/places/world-plates.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=39"></script><script src="learn/look.js?v=2"></script>
+</body></html>

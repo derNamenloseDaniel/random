@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-road-numbers-poland.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Straßennummern in Polen</title>
+<meta name="description" content="Schwarz auf Gelb, drei Ziffern: Die erste zeigt dir, in welchem von 9 Teilen Polens du bist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Straßennummern in Polen">
+<meta property="og:description" content="Schwarz auf Gelb, drei Ziffern: Die erste zeigt dir, in welchem von 9 Teilen Polens du bist.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/road-numbers-poland.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/road-numbers-poland-1.jpg?v=2c134389">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straßennummern in Polen, 9 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../road-numbers-poland.html">
+<script src="../learn/lang.js?v=3"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=d101dd"></script><script src="learn/sound.js?v=91ecc6"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="road-numbers-poland.js?v=870528"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=9"><link rel="stylesheet" href="../learn/quiz.css?v=48">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
+<link rel="stylesheet" href="../learn/duel.css?v=7"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=f6d53e"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/poland-roads.js?v=1"></script><script src="learn/names/poland-roads.js?v=1a7658"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Straßennummern in Polen", text:"Schwarz auf Gelb, drei Ziffern: Die erste zeigt dir, in welchem von {n} Teilen Polens du bist."}
+  },
+  key:"poland-roads", id:"plroads", country:"Polen", placeholder:"z. B. 933 oder Lublin", areaMap:"Ziffernkarte", search:"poland",
+  layers:[{
+    id:"1", label:"1. Ziffer", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", rule:"Die erste Ziffer entscheidet.",
+    groups:{1:{n:"Der Nordwesten", h:350, s:66}, 2:{n:"Der Norden und ein Stück im Westen", h:140, s:46}, 3:{n:"Der Südwesten", h:46, s:84}, 4:{n:"Von Posen bis Oppeln", h:214, s:72}, 5:{n:"Von Thorn bis Allenstein", h:24, s:82}, 6:{n:"Der Nordosten", h:276, s:50}, 7:{n:"Die Mitte", h:184, s:56}, 8:{n:"Der Osten", h:322, s:58}, 9:{n:"Der Süden", h:92, s:50}},
+    hints:{2:"Das Stück im Westen liegt um Zielona Góra: 27x bis 29x."}
+  }],
+  introTitle:"So liest du eine Straßennummer",
+  intro:`<p>Straßen mit <b>drei Ziffern</b> haben schwarze Nummern auf Gelb. Die erste Ziffer verrät den Landesteil: Die <b>933</b> liegt im Süden.</p><figure class="photo"><img src="../learn/img/intro-road-numbers-poland.webp" width="640" height="354" loading="lazy" alt="Grünes Schild vor einem Kreisverkehr mit den Nummern 519, 527 und 528 auf Gelb" style="width:300px;margin:0 auto"><figcaption><mark>5</mark>19, <mark>5</mark>27, <mark>5</mark>28 <span>Morąg, die Region der 5</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Drogowskaz_rondo_Pa%C5%82acowe_Mor%C4%85g.jpg" target="_blank" rel="noopener">WikipedystaGA</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
+    <p>Etwa 1 von 12 Straßen führt ins Nachbargebiet.</p>
+    <p>Eine oder zwei Ziffern auf Rot sind Landesstraßen. Für sie gilt das Muster nicht.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads, the longest ones of each digit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/poland", "Guide von Plonk It: Polen", "Alle anderen Hinweise zum Land. Auf Englisch."]],
+  about:`Straßen: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Dezember 2026. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen rundherum haben. Umriss des Landes: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, vereinfacht. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Nachbarländer, Flüsse und Seen: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Die nördliche Hälfte", en:"The northern half", ch:"1 2 5 6", keys:["1", "2", "5", "6"], html:`Von links nach rechts: 1, 2, 5, 6.`},
+    {layer:"1", t:"Die südliche Hälfte", en:"The southern half", ch:"3 4 7 8 9", keys:["3", "4", "7", "8", "9"], html:`Von links nach rechts: 3, 4, 7, 8. Die 9 liegt unter der 7.`},
+    {layer:"1", t:"Alle Ziffern", en:"All digits", ch:"alle"},
+    {t:"Bereit fürs Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/poland-roads.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=e8a042"></script><script src="learn/round.js?v=9272de"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=f1132a"></script><script src="learn/history.js?v=3145d9"></script>
+<script src="learn/friends.js?v=016622"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=ffb4ec"></script><script src="../learn/places/poland-roads.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script>
+</body></html>

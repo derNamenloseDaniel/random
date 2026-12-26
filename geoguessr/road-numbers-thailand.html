@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-numbers-thailand.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Thailand</title>
+<meta name="description" content="Road 1095 is in the north. One digit tells you which of 4 parts of Thailand you are in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Thailand">
+<meta property="og:description" content="Road 1095 is in the north. One digit tells you which of 4 parts of Thailand you are in.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/road-numbers-thailand.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/road-numbers-thailand-1.jpg?v=3c5e156f">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Thailand, 4 areas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-numbers-thailand.html">
+<script src="learn/lang.js?v=3"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=47"></script><script src="learn/sound.js?v=1"></script>
+<script src="learn/city-tips.js?v=2" data-cities="road-numbers-thailand.js?v=666985"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/thailand-roads.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Thailand", text:"Road 1095 is in the north. One digit tells you which of {n} parts of Thailand you are in."}
+  },
+  key:"thailand-roads", id:"throads", country:"Thailand", placeholder:"e.g. 1095 or Phuket", areaMap:"Digit map", search:"thailand",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", rule:"The first digit decides.",
+    groups:{1:{n:"The north", h:350, s:66}, 2:{n:"The northeast", h:140, s:46}, 3:{n:"The middle, to both coasts", h:46, s:84}, 4:{n:"The south", h:214, s:72}},
+    hints:{3:"Bangkok, the coast to Cambodia, and the west down to Hua Hin."}
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Look at roads with <b>three or four digits</b>. The first digit gives you the part of the country: <b>1095</b> is in the north.</p><figure class="photo"><img src="learn/img/intro-road-numbers-thailand.webp" width="720" height="229" loading="lazy" alt="Green signs above a highway with the road numbers 214 and 24" style="width:300px;margin:0 auto"><figcaption><mark>2</mark>14 <span>Surin, the region of the 2</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Thai_Highway_No.24.jpg" target="_blank" rel="noopener">Adirach Toumlamoon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>This is very reliable: only 1 road in 50 leads into another area.</p>
+    <p>One and two digits can cross the whole country. Numbers with Thai letters in front are local roads and do not follow this pattern.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads, the longest ones of each digit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/thailand", "Plonk It guide: Thailand", "All other clues for the country."]],
+  about:`Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), December 2026. The areas are no official borders: every place has the digit that most roads around it have. Country outline: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Neighboring countries, rivers and lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"North, northeast, middle, south", ch:"1st digit", keys:["1", "2", "3", "4"], html:`The highways 1, 2, 3 and 4 lead to their area.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/thailand-roads.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=70"></script><script src="learn/places/thailand-roads.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=39"></script>
+</body></html>
