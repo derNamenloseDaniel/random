@@ -2251,8 +2251,6 @@ Your name {0}
 = Dein Name {0}
 {0} is here
 = {0} ist da
-{0} is ready
-= {0} ist bereit
 Duels so far: {0} : {1}
 = Duelle bisher: {0} : {1}
 Stay
@@ -2391,3 +2389,39 @@ World quizzes with only Street View countries earn points, earlier rounds too
 = Welt-Quizze nur mit Street-View-Ländern bringen Punkte, auch frühere Runden
 Thai and Lao letters are drawn with their small circles
 = Thailändische und laotische Buchstaben haben jetzt ihre kleinen Kringel
+Duel: chat in the lobby and after the round, also for who watches
+= Duell: Chat in der Lobby und nach der Runde, auch für Zuschauer
+Duel: “Rematch” asks the other player with one click
+= Duell: „Revanche“ fragt den Gegner mit einem Klick
+Duel lobby: guests see what is chosen, without the buttons of the host
+= Duell-Lobby: Gäste sehen, was gewählt ist, ohne die Knöpfe des Gastgebers
+These patch notes can be scrolled again
+= Diese Versionshinweise lassen sich wieder scrollen
+is ready
+= ist bereit
+wants to play again
+= will noch mal spielen
+wants a rematch
+= will eine Revanche
+The same quiz, in a new order.
+= Dasselbe Quiz, neue Reihenfolge.
+Accept
+= Annehmen
+Later
+= Später
+Chat
+= Chat
+Write a message
+= Nachricht schreiben
+Message
+= Nachricht
+New message
+= Neue Nachricht
+Accept
+= Annehmen
+{0} is still playing.
+= {0} spielt noch.
+{0} has been asked.
+= {0} wurde gefragt.
+{0} is offline.
+= {0} ist offline.

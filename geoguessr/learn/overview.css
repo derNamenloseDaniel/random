@@ -33,7 +33,7 @@ footer{margin-top:40px} .link{border:0;background:none;padding:0;color:var(--acc
 #notes li a{display:flex;align-items:center;gap:11px;padding:7px 8px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35} #notes li a:hover{background:var(--bg)} #notes .th{width:38px;height:38px} #notes .th svg{width:30px;height:30px} .go{flex:none;margin-left:auto;color:var(--accent);font-weight:700} #notes .link{margin-top:6px}
 
 /* ---- world map ---- */
-body:not(.list){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body:has(#atlas):not(.list){display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 #atlas{--some:#f2b632;--full:#2fa65c;--new:#4d86d8;position:relative;flex:1;min-height:0;background:var(--sea)} #amap{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none} #amap>svg{position:absolute;inset:0;width:100%;height:100%} #amap.hand{cursor:pointer}
 #amap>svg path{fill:var(--plain);stroke:var(--sea);stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round} #amap>svg path{transition:fill .15s,opacity .15s}
 #amap>svg path.hot:not(.own){fill:color-mix(in srgb,var(--plain) 72%,var(--ink))} #amap>svg .new{fill:var(--new)} #amap>svg .done{fill:var(--full)} #amap>svg .own.hot{filter:brightness(1.14)} #amap>svg path.open{stroke:var(--ink);stroke-width:1.600}
@@ -94,7 +94,7 @@ body:not(.list){display:flex;flex-direction:column;height:100dvh;overflow:hidden
 @media (max-width:1050px){#views span{display:none} #views button{padding:7px 10px}}
 @media (max-width:820px){
   .top{padding:9px 14px} .top>div{flex-wrap:wrap;gap:8px 10px} h1{flex:1 0 100%;line-height:44px;font-size:23px} .search{max-width:none} .me{position:absolute;right:62px;top:5px} #me svg{width:34px;height:34px} .lang{top:9px} main{padding:4px 16px 40px}
-  body:not(.list){display:block;height:auto;overflow:visible} #atlas{background:none} #amap{position:relative;inset:auto;height:max(230px,58vw);background:var(--sea);touch-action:pan-y} #amap.near{touch-action:none} #amap>svg path{stroke-width:.4}
+  body:has(#atlas):not(.list){display:block;height:auto;overflow:visible} #atlas{background:none} #amap{position:relative;inset:auto;height:max(230px,58vw);background:var(--sea);touch-action:pan-y} #amap.near{touch-action:none} #amap>svg path{stroke-width:.4}
   #wquiz{position:static;width:auto;margin:12px 14px 0;box-shadow:none} #akey{left:8px;bottom:8px;padding:3px 9px;font-size:12px} #akey span+span{margin-left:9px} #azoom{right:8px;bottom:8px} #alabels button{padding:1px 6px;font-size:12px} #alabels small{display:none}
   #alist{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:12px 14px 24px;padding:0} #alist button{--c:var(--new);display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-weight:600;text-align:left} #alist button::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--c)} #alist .done{--c:var(--full)} #alist small{margin-left:auto;color:var(--soft)}
   #acard{position:fixed;z-index:30;left:0;right:0;bottom:0;width:auto;max-height:75dvh;padding:10px 18px 22px;border-width:2px 0 0;border-radius:18px 18px 0 0!important;box-shadow:0 -6px 30px #0006} .ahead{display:flex}

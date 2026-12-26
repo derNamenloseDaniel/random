@@ -92,6 +92,10 @@ export class Match extends DurableObject {
     let v; try { if (typeof msg !== "string" || msg.length > 60000) return; v = JSON.parse(msg); } catch { return; }
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m || !v) return;
     if (v.t === "emo") { const a = ws.deserializeAttachment() || {}, t = Date.now(); if (!whole(v.v, 5) || t - a.e < 500) return; ws.serializeAttachment({ ...a, e: t }); const s = JSON.stringify({ t: "emo", v: v.v, s: i, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return; }
+    if (v.t === "chat") { // only passed on, never stored
+      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = typeof v.v === "string" ? v.v.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").trim() : ""; if (!text(v1, 160) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
+      const s = JSON.stringify({ t: "chat", v: v1, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
+    }
     if (i < 0) return; const p = m.who[i], you = m.who[1 - i], now = m.phase === "play" && v.r === m.round && !p.ms && !p.out;
     if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
     if (["team", "lock", "kick", "swap", "pick"].includes(v.t)) { if (p.id !== m.host) return; } // only who opened the lobby
