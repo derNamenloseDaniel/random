@@ -571,7 +571,7 @@ function setList() { // everything there is to choose from: [id, text, codes]
   if (mode === 3) { o.push(["top", C.top.label, keysFor("top")]); for (const f in FAM) { const ks = keysFor(f); if (ks.length > 1) o.push([f, `${f}x ${FAM[f].n.split(":")[0]}`, ks]); } } return o;
 }
 function fillSets(want) { setId = "all"; if (want && (want === "due" ? dueKeys().length : setList().some(o => o[0] === want))) setId = want; } // all codes, unless something else is picked
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = chance() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function keysFor(set) {
   const all = Object.keys(REG[mode]);
   if (set === "due") return dueKeys().slice(0, 20);
@@ -582,10 +582,10 @@ function keysFor(set) {
 let Q = null, tick = 0, wait = 0;
 var lesson = null; // set by lesson.js while a lesson is open
 const fmt = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
-const rnd = (a, b) => a + Math.random() * (b - a + 1) | 0;
+const rnd = (a, b) => a + chance() * (b - a + 1) | 0;
 function makeNumber(k) { // a random number in one of the ways it is written on signs
   let cs = byKey[mode][k].filter(c => Q.set !== "top" || C.top.codes.includes(c)); if (Q.id.includes("#")) { const p = new Path2D(pieceOf(Q.id)), own = cs.filter(c => pieceCtx.isPointInPath(p, D.towns[c][1], D.towns[c][2])); if (own.length) cs = own; } // a town of this piece
-  const w = cs.map(c => Math.sqrt(D.towns[c][3] + 1)); let t = Math.random() * w.reduce((a, b) => a + b, 0), c = cs[0];
+  const w = cs.map(c => Math.sqrt(D.towns[c][3] + 1)); let t = chance() * w.reduce((a, b) => a + b, 0), c = cs[0];
   for (let i = 0; i < cs.length; i++) if ((t -= w[i]) <= 0) { c = cs[i]; break; }
   const f = C.formats(c, rnd), m = Math.min(mode, c.length);
   return {c, f:f[rnd(0, f.length - 1)].replace("{}", `<mark>${c.slice(0, m)}</mark>${c.slice(m)}`)};
@@ -593,14 +593,14 @@ function makeNumber(k) { // a random number in one of the ways it is written on 
 function seat() { // the question never covers the map: in the side panel, on phones above the map
   const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) if (narrow()) to.prepend(h); else $("#lookup").after(h);
 }
-const nowText = () => [`${mode}-stellig`, Q.type !== "find" && TYPES[Q.type], Q.label, Q.row && "der Reihe nach", road && "Straßenkarte", Round.tag(Q.rush)].filter(Boolean).map(esc).join(" · "); // above the clock: which quiz is running
+const tagsOf = q => [`${mode}-stellig`, q.type !== "find" && TYPES[q.type], q.label, q.row && "der Reihe nach", road && "Straßenkarte", Round.tag(q.rush)].filter(Boolean), nowText = () => tagsOf(Q).map(esc).join(" · "); // above the clock: which quiz is running
 function begin(only, row, from) { // only: just these, row: in order, from: the set they were missed in
   picker?.close(true); row = !!row; leave2d();
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot", "missed"); guide = tour = pinned = null; $("#panel").scrollTop = 0;
-  const set = setId, t = kind(), keys = only || asked(keysFor(set), t); if (!keys.length) return; Q = null; show(null);
-  Q = {from:only && from, set:only ? "retry" : set, type:t, label:only ? `${keys.length} ${keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}` : set === "all" ? t === "split" ? `Alle ${keys.length} Stücke` : `Alle ${keys.length} Vorwahlen` : `${set === "due" ? "Wiederholen" : setList().find(o => o[0] === set)[1]} (${keys.length})`, row, keys, queue:row ? inOrder(keys) : mixUp(keys, inOrder(keys), own(mode + set, t)), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, rush:Round.rush, log:[], t0:performance.now()};
+  Duel.free(); const rival = Duel.take(), set = setId, t = kind(), keys = rival?.keys || only || asked(keysFor(set), t); if (!keys.length) return; Q = null; show(null);
+  Q = {from:only && from, set:only ? "retry" : set, type:t, label:only ? `${keys.length} ${keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}` : set === "all" ? t === "split" ? `Alle ${keys.length} Stücke` : `Alle ${keys.length} Vorwahlen` : `${set === "due" ? "Wiederholen" : setList().find(o => o[0] === set)[1]} (${keys.length})`, row, keys, rival, seed:rival?.seed ?? Duel.seed(), queue:rival ? [...keys] : row ? inOrder(keys) : mixUp(keys, inOrder(keys), own(mode + set, t)), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, rush:Round.rush, log:[], t0:performance.now()};
   document.body.classList.add("quiz"); hideTip(); panel(); looks(); $("#go").textContent = "Beenden"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
-  $("#hud").innerHTML = `<p id="which">${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Round.bar(Q)}
+  $("#hud").innerHTML = `<p id="which">${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Duel.bar(Q)}${Round.bar(Q)}
     ${t === "find" ? `<div id="num"></div>` : `<div id="nums" role="group" aria-label="Antworten"></div>`}<div class="row"><button class="btn" id="hint" title="H">Tipp</button><button class="btn" id="skip" title="S">Zeigen</button></div><p id="msg" aria-live="polite"></p>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
   if (t !== "find") { // all numbers that can be right. After a round only the missed ones are asked, but the list stays complete
@@ -609,7 +609,7 @@ function begin(only, row, from) { // only: just these, row: in order, from: the 
   $("#info").innerHTML = "";
   tick = setInterval(() => { $("#clock").textContent = fmt(performance.now() - Q.t0); }, 200);
   if (set in FAM && !only) { for (const k in D.r3) if (fam(k) !== set) cls(k, "dim"); fit(D.r2[set].b); } else fit();
-  chips(); ask(); if (t !== "find" && narrow()) { document.body.style.setProperty("--used", $("#hud").offsetHeight + "px"); $("#stage").scrollIntoView({block:"start"}); fit(set in FAM ? D.r2[set].b : undefined, true); } // phones: the list and the map on one screen
+  chips(); ask(); Duel.run(Q); if (t !== "find" && narrow()) { document.body.style.setProperty("--used", $("#hud").offsetHeight + "px"); $("#stage").scrollIntoView({block:"start"}); fit(set in FAM ? D.r2[set].b : undefined, true); } // phones: the list and the map on one screen
 }
 const inList = ks => [...ks].sort((a, b) => fam(a).localeCompare(fam(b)) || (+a.at(-1) || 10) - (+b.at(-1) || 10)), allDone = k => asked([k], Q.type).every(id => Q.solved.has(id)), marks = () => Q.list?.mark({done:new Set(opt.keep ? Q.keys.map(areaOf).filter(allDone) : []), right:Q.reveal && Q.key, wrong:Q.reveal && Q.wrong, off:k => Q.near && fam(k) !== Q.near});
 function goOn(k) { // right region clicked: the next number is there at once, the region stays green for a moment
@@ -618,7 +618,7 @@ function goOn(k) { // right region clicked: the next number is there at once, th
 function ask(done) {
   clearCls("good", "bad", "target"); if (!Q.queue.length) return finish();
   if (!Q.row && Q.queue.length > 1 && Q.queue[0] === Q.id) Q.queue.push(Q.queue.shift());
-  Q.told = done ? Q.code : null; Q.id = Q.queue.shift(); Q.key = areaOf(Q.id); Q.reveal = Q.hinted = false; Q.wrong = Q.near = Q.flash = null; const n = makeNumber(Q.key); Q.code = n.c;
+  Q.told = done ? Q.code : null; Q.id = Q.queue.shift(); Duel.deal(Q, Q.id); Q.key = areaOf(Q.id); Q.reveal = Q.hinted = false; Q.wrong = Q.near = Q.flash = null; const n = makeNumber(Q.key); Q.code = n.c;
   if ($("#num")) $("#num").innerHTML = `<span>${n.f}</span>`; else { marks(); const [x, y] = REG[mode][Q.key].l[nthOf(Q.id)]; if (!panes[0].sees(x, y)) fit(Q.set in FAM ? D.r2[Q.set].b : undefined); } $("#msg").className = ""; if (done) $("#msg").innerHTML = `<span class="yes">✓ ${done}</span>`; else $("#msg").textContent = Q.type !== "find" ? "Welche Nummer hat das markierte Gebiet? Klick sie an oder tipp sie ein." : Q.asked ? "Woher kommt diese Nummer?" : `Klick auf ${road ? "den Ort" : "das Gebiet"}, aus dem diese Nummer kommt. Die ersten ${mode} Ziffern der Vorwahl entscheiden.`;
   $("#hint").disabled = $("#skip").disabled = false; score(); paint(); Round.ask(Q, () => answer(null));
 }
@@ -658,9 +658,9 @@ function finish() {
   // a result is often shared as a picture: it says which quiz it was
   const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
   const ways = picker.ways(over, miss, begin); const card = {like:HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>Vorwahlen: ${C.country}</b><span>${mode}-stellig</span>${Q.type === "find" ? "" : `<span>${TYPES[Q.type]}</span>`}<span>${esc(Q.label)}</span>${Q.row ? "<span>Der Reihe nach</span>" : ""}${road ? "<span>Straßenkarte</span>" : ""}${Q.rush ? `<span class="rtag">${Round.tag(Q.rush)}</span>` : ""}${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
-    buttons:ways.html, after:`${h ? HIST.button("hshare") : ""}${playBtn}`, name:areaOf, ref:id => `data-ref="k|${areaOf(id)}"`};
+    buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:areaOf, ref:id => `data-ref="k|${areaOf(id)}"`};
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
-  if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0);
+  if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0); if ($("#dare")) $("#dare").onclick = () => Duel.send({Q:over, ms, all:everything(over.type), title:`Vorwahlen: ${C.country}`, what:tagsOf({...over, label:name0}), link:linkTo(over)});
   $("#hud").querySelectorAll("[data-m]").forEach(e => e.onclick = () => { src = null; pinned = e.dataset.m; show(pinned); });
   ways.wire(); $("#close").onclick = stop;
   chips(codes); shown = null; show(null); $("#panel").scrollTop = 0; fit(); for (const k of codes) cls(k, "missed"); paint(); Round.replay(Q.log.map(l => areaOf(l[0]))); if (!miss.length && Q.set !== "retry") confetti(Q.set === "all" ? 1.5 : .85);
@@ -668,10 +668,11 @@ function finish() {
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
   const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), say = `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Schwierigkeit ${q.hard} von 10 ${HIST.meterText(q.hard)} ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;
   return HIST.share(HIST.quizCard({title, tags:[`${mode}-stellig`, q.type !== "find" && TYPES[q.type], what, q.row && "Der Reihe nach", q.road && "Straßenkarte", Round.tag(q.rush)].filter(Boolean), med:h.med, log:q.log, n:q.keys.length, missed:miss.length, ms, kept:h.kept, hard:q.hard, map:{fit:D.fit, near:[...mine].map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
-    location.pathname.split("/").pop() + HIST.link({mode, set:q.set, type:q.type === "find" ? "" : q.type, row:q.row, road:q.road, rush:q.rush, show:q.show}, true));
+    linkTo(q));
 }
+const linkTo = q => location.pathname.split("/").pop() + HIST.link({mode, set:q.set, type:q.type === "find" ? "" : q.type, row:q.row, road:q.road, rush:q.rush, show:q.show}, true), everything = t => asked(Object.keys(REG[mode]), t); // everything: what a challenge counts its questions by
 const goText = () => { const p = picking(); $("#go").textContent = p ? "Abbrechen" : "Quiz"; $("#go").classList.toggle("main", !p); $("#go").setAttribute("aria-expanded", p); };
-function idle() { Round.stop(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
+function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
 function stop() { Q = null; clearCls("missed"); idle(); shown = pinned = null; show(null); chips(); fit(); }
 $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 /* what makes a round harder or easier, see hardness in history.js. show: the helps that are on, a shared link brings them along */
@@ -735,5 +736,5 @@ addEventListener("keydown", e => {
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }
 addEventListener("resize", seat); let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : near2d ? box2d(near2d) : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
-if (url.get("set")) fillSets(url.get("set")); if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
+if (url.get("set")) fillSets(url.get("set")); if (Duel.invited({all:everything(kind()), title:`Vorwahlen: ${C.country}`, what:tagsOf({label:setId === "all" ? `Alle ${asked(keysFor("all"), kind()).length} ${kind() === "split" ? "pieces" : "codes"}` : (setList().find(o => o[0] === setId) || [])[1], type:kind(), row:url.has("order"), rush:Round.rush}), start() { ordered = url.has("order"); begin(undefined, ordered); }, other() { picker.open(); }})) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (url.has("start") || url.has("quiz") || url.has("teach") || url.has("find")) history.replaceState(null, "", location.pathname);

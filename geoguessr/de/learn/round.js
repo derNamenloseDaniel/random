@@ -43,13 +43,13 @@ window.Round = (() => {
     const R = rays(log), step = Math.min(28, 900 / Math.max(1, n));
     return `<div class="rtop"><h2>Ergebnis</h2>${o.like || ""}<button class="btn" id="close" title="Schließen (Esc)">Schließen</button></div><div class="which">${o.tags}</div>
       <div class="rsum${o.miss ? "" : " best"}"><div class="wheel"><svg viewBox="-102 -102 204 204" role="img" aria-label="${right} von ${n} beim ersten Versuch">${log.map((l, i) => `<path class="${l[2]}" d="${ray(R[i])}" data-i="${i}" ${o.ref(l[0])} style="--d:${Math.round(i * step)}ms"/>`).join("")}</svg><div class="hub"><b>${right}</b><small>von ${n}</small></div></div>
-      <div class="rsay"><strong>${o.miss ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>${HIST.markLine()}
+      <div class="rsay"><strong>${o.miss ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>${Duel.verdict(o)}${HIST.markLine()}
       <div class="stats"><div><b>${time(o.ms)}</b>Zeit</div><div title="Durchschnittliche Zeit pro Frage"><b>${secs(f.avg)}</b>Durchschnitt</div><div title="Die Hälfte der Fragen ging schneller. Eine Pause ändert daran nichts"><b>${secs(f.med)}</b>Median</div></div>
       ${w && n > 1 ? `<p class="slow small">Am längsten: <button class="link" ${o.ref(w[0])}>${esc(o.name(w[0]))}</button> ${secs(w[1])}${late ? `<span class="late">${late} zu langsam</span>` : ""}</p>` : ""}
       ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
   }
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
-    const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
+    if (Duel.beat(o) && o.miss) confetti(1); const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
     const to = e => { const p = e?.closest?.("path[data-i]") || null; if (p === on) return; on?.classList.remove("on"); on = p; if (!p) { hub.classList.remove("told"); hub.innerHTML = home; return; } p.classList.add("on"); const l = o.Q.log[p.dataset.i]; hub.classList.add("told"); hub.innerHTML = `<span>${esc(o.name(l[0]))}</span><small class="${l[2]}">${l[2] === "late" ? "zu langsam" : secs(l[1])}</small>`; };
     countUp($e("#hud .gain")); w.addEventListener("pointerover", e => to(e.target)); w.addEventListener("pointerleave", () => to(null)); w.addEventListener("click", e => to(e.target));
   }

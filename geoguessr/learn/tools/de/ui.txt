@@ -2013,3 +2013,55 @@ Start page: what to do next, and what you just learned lights up
 = Startseite: dein nächster Schritt, und Neugelerntes leuchtet auf
 Points and stars count up, confetti grows with the occasion
 = Punkte und Sterne zählen hoch, das Konfetti passt zum Anlass
+Your rival
+= Dein Gegner
+You
+= Du
+Same score, same time
+= Gleich viele richtig, gleiche Zeit
+More right answers
+= Mehr richtige Antworten
+{0} faster
+= {0} schneller
+{0} slower
+= {0} langsamer
+A draw
+= Unentschieden
+You win
+= Du gewinnst
+{0} wins
+= {0} gewinnt
+Your rival wins
+= Dein Gegner gewinnt
+{0} more right
+= {0} mehr richtig
+You
+= Du
+Challenge back
+= Zurück herausfordern
+Challenge a friend
+= Jemanden herausfordern
+Challenge a friend
+= Jemanden herausfordern
+Your friend gets the same questions and plays against your round.
+= Wer den Link öffnet, bekommt dieselben Fragen und spielt gegen deine Runde.
+Your name
+= Dein Name
+Send
+= Senden
+Can you beat me? {0}: {1} of {2} right in {3}.
+= Schlägst du mich? {0}: {1} von {2} richtig in {3}.
+This challenge is too old
+= Diese Herausforderung ist zu alt
+The map has changed since then. You can still play it on your own.
+= Die Karte hat sich seitdem geändert. Du kannst sie trotzdem allein spielen.
+Same questions, same order. More right answers win, then the faster time.
+= Gleiche Fragen, gleiche Reihenfolge. Mehr richtige Antworten gewinnen, dann die schnellere Zeit.
+{0} challenges you
+= {0} fordert dich heraus
+You are challenged
+= Du wirst herausgefordert
+Rematch
+= Revanche
+Challenge a friend: the same questions by link, against your round
+= Jemanden herausfordern: dieselben Fragen per Link, gegen deine Runde
