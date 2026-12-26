@@ -1961,3 +1961,13 @@ Lookalike countries: 42 pairs and what tells them apart
 = Ähnliche Länder: 42 Paare und was sie unterscheidet
 Road numbers of Britain: a hint in Highlight named the answer
 = Straßennummern Großbritannien: Ein Tipp bei Highlight verriet die Antwort
+Now mixed
+= Jetzt gemischt
+After a round: the ways that make sense, the best one first
+= Nach jeder Runde: die sinnvollen Wege, der beste zuerst
+Long phone numbers fit into their box on every map
+= Lange Telefonnummern passen auf jeder Karte in ihr Feld
+Teach me: the Next button moves after an exercise without mistakes
+= Lernmodus: Der Weiter-Knopf bewegt sich nach einer Übung ohne Fehler
+The Again button plays exactly the last round, not the whole map
+= „Noch mal“ spielt genau die letzte Runde, nicht die ganze Karte

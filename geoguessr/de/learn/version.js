@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.36", at:"2026-12-26T13:34+01:00", list:[["better", "Nach jeder Runde: die sinnvollen Wege, der beste zuerst"], ["better", "Lernmodus: Der Weiter-Knopf bewegt sich nach einer Übung ohne Fehler"], ["fixed", "„Noch mal“ spielt genau die letzte Runde, nicht die ganze Karte"], ["fixed", "Lange Telefonnummern passen auf jeder Karte in ihr Feld"]]},
     {v:"1.35", at:"2026-12-26T00:55+01:00", list:[["new", "Ähnliche Länder: 42 Paare und was sie unterscheidet"], ["fixed", "Straßennummern Großbritannien: Ein Tipp bei Highlight verriet die Antwort"]]},
     {v:"1.34", at:"2026-12-26T00:42+01:00", list:[["new", "50 Strommasten der Welt, mit Lernmodus"]]},
     {v:"1.33", at:"2026-12-26T00:26+01:00", list:[["new", "Vorwahlen: Türkei, Thailand, Deutschland, Frankreich und Italien"], ["fixed", "Leitpfosten, Kennzeichen und Schrift: Gelöste Länder bleiben grün"], ["fixed", "Nummern sind wieder da, wenn man auf der Straßenkarte die Gebiete ausgeblendet hatte"]]},

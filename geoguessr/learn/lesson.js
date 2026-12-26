@@ -161,7 +161,7 @@ if (C.lesson) (() => {
     if (S[i].all === 3 && m) store.set("all3", [...new Set([...left3(), ...t.missed])]); // they come again in the next round
     const more = S[i].all === 3 && left3().length > 0; result(0, [...t.missed], !more); if (!m && !more) confetti(); box.querySelector(".tdots").innerHTML = dots(); bindDots(); $("#ty").classList.toggle("fine", fine());
     $("#ask").innerHTML = `<p class="tdone">${S[i].all === 3 ? `${more ? count3() : "All " + all3.length} found. ` : ""}${m ? `${S[i].all === 3 ? "" : "Done. "}${[...t.missed].join(", ")} ${m === 1 ? "was" : "were"} tricky, have another look.` : more ? "No mistakes!" : "All correct!"}</p>${more ? "" : playNote(S[i].play, playBtn) + chapterEnd({saved:"Your progress is saved.", next:!m && S[i + 1]?.t ? esc(S[i + 1].t) : "", href:PLAY, apply:!S[i].play})}`; if ($("#tpause")) $("#tpause").onclick = () => close();
-    $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn").classList.toggle("main", !more); if (S[i].play) $("#ask").scrollIntoView({block:"nearest"}); if (more) return $("#ty").focus({preventScroll:true}); $("#tn").focus({preventScroll:true});
+    $("#ty").hidden = false; $("#ty").textContent = more ? "Next round" : "Again"; $("#ty").classList.toggle("try", more); $("#tn").classList.toggle("main", !more); $("#tn").classList.toggle("nudge", !more && !m); if (S[i].play) $("#ask").scrollIntoView({block:"nearest"}); if (more) return $("#ty").focus({preventScroll:true}); $("#tn").focus({preventScroll:true});
   }
 
   /* ---- place: in the middle, or beside the map (on phones below it) ---- */

@@ -1,6 +1,6 @@
 // Version icon and patch notes: on every page, free of other buttons, the last 24 hours in the bubble, a click opens the notes in a new tab. node version_test.js <puppeteer> <base url> <outdir>
 const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], z = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
-const AT = /at:"(\d{4})-(\d\d)-(\d\d)/.exec(require("fs").readFileSync(require("path").join(__dirname, "../geoguessr/learn/version.js"), "utf8")), DAY = Object.fromEntries(["de", "en"].map(l => [l, new Date(+AT[1], AT[2] - 1, +AT[3]).toLocaleDateString(l === "de" ? "de-DE" : "en-US", {day:"numeric", month:"short", year:"numeric"})])); // the day of the newest notes
+const AT = /at:"([^"]+)"/.exec(require("fs").readFileSync(require("path").join(__dirname, "../geoguessr/learn/version.js"), "utf8")), DAY = Object.fromEntries(["de", "en"].map(l => [l, new Date(AT[1]).toLocaleDateString(l === "de" ? "de-DE" : "en-US", {day:"numeric", month:"short", year:"numeric"})])); // the day of the newest notes
 (async () => {
   const br = await pp.launch(require("./browser.js"));
   const page = async (f, lang, w, h, now) => {

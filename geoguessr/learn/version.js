@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.36", at:"2026-12-26T13:34+01:00", list:[["better", "After a round: the ways that make sense, the best one first"], ["better", "Teach me: the Next button moves after an exercise without mistakes"], ["fixed", "The Again button plays exactly the last round, not the whole map"], ["fixed", "Long phone numbers fit into their box on every map"]]},
     {v:"1.35", at:"2026-12-26T00:55+01:00", list:[["new", "Lookalike countries: 42 pairs and what tells them apart"], ["fixed", "Road numbers of Britain: a hint in Highlight named the answer"]]},
     {v:"1.34", at:"2026-12-26T00:42+01:00", list:[["new", "50 utility poles of the world, with Teach me"]]},
     {v:"1.33", at:"2026-12-26T00:26+01:00", list:[["new", "Phone codes: Turkey, Thailand, Germany, France and Italy"], ["fixed", "Bollards, plates and writing: solved countries stay green"], ["fixed", "Numbers are back after hiding the areas on the road map"]]},

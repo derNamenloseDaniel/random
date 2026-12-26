@@ -117,6 +117,21 @@ window.quizPicker = api => {
     close(starts) { // starts: a quiz follows, the map does not have to be put back
       if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; if (opts) home.before(opts); box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed();
     },
+    /* after a round: the ways that make sense from here, the best one first. In order, then mixed, then the next part, then everything */
+    ways(q, miss, begin) { // q: the round that is over
+      const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
+      if (miss.length) add("again", "Fehler wiederholen", () => begin(miss, q.row, from));
+      if (q.set === "due") l.push({id:"maps", t:"Alle Karten", href:"learnable-overview.html"});
+      else {
+        const open = src?.group && all.slice(all.indexOf(src) + 1).concat(all).find(s => s.group && s !== src && s.done < s.n);
+        if (!miss.length && !retry) { if (q.row) add("mix", "Jetzt gemischt", set(src || whole, false)); else if (src?.group && open) add("onward", `Weiter: ${name(open)}`, set(open, false)); else if (from !== "all") add("all", name(whole), set(whole, false)); }
+        if (retry && src) add("whole", name(src), set(src, q.row));
+        if (!retry || miss.length < q.keys.length) add("next", "Noch mal", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
+        if (from !== "all" && !l.some(w => w.id === "all")) add("all", name(whole), set(whole, q.row));
+      }
+      if (l.length < 4) { const w = {id:"other", t:"Anderes Quiz", go:p.open}; if (!miss.length && !retry && !q.row && from === "all") l.unshift(w); else l.push(w); } // everything is right: something new
+      return {html:l.map((w, i) => { const c = `btn${i ? "" : " main"}${i || miss.length ? "" : " nudge"}`; return w.href ? `<a class="${c}" id="${w.id}" href="${w.href}">${w.t}</a>` : `<button class="${c}" id="${w.id}">${esc(w.t)}</button>`; }).join(""), wire() { for (const w of l) if (w.go) document.getElementById(w.id).onclick = () => w.go(); }};
+    },
     refresh() { if (p.on) { over = null; draw(); } }, // another layer was opened
     hover(k) { if (!p.on) return; const s = k && sets.find(s => s.group && s.has(k)), id = s ? s.id : null; if (id === over) return; look(id); if (s) show(row(id)); }, // pointing at the map works like pointing at the list
     take(k) { const s = k && sets.find(s => s.group && s.has(k)); if (s) { api.setSet(s.id); mark(); show(row(s.id)); } }
@@ -176,7 +191,7 @@ window.quizPicker = api => {
      o: part, n, miss (keys), other (right in the other part so far), name(key) (html), more (what else to do), note. partNext(o) = the part to do now, 0 = move on */
   /* the end of a chapter: first what comes next, then using it in a real round, a break only as the last and quiet choice. We never tell anybody to stop. saved: "Chapter saved, ...", next: title of the next chapter, apply: false = the slide already has its own button for the game */
   window.chapterEnd = ({saved = "", next = "", href = "", apply = true}) => `<div class="goon">${saved ? `<p class="tsaved">${saved}</p>` : ""}${next ? `<p>Weiter so! Als Nächstes: <b>${next}</b></p>` : ""}<p class="also">${apply ? `<a href="${href}" target="_blank" rel="noopener">In GeoGuessr anwenden</a>` : ""}<button id="tpause">Pause machen</button></p></div>`;
-  window.saidBtns = (miss, next, part) => `<div class="row">${next ? `<button class="btn${miss ? "" : " main"}" id="tgo">${next}</button>` : ""}<button class="btn${miss ? " main" : ""}" id="tre">${part ? `${PARTS[part - 1]} noch mal` : "Noch mal versuchen"}</button></div>`; // part: which of the two is repeated // below the sentence: the same part once more. The better choice stands out
+  window.saidBtns = (miss, next, part) => `<div class="row">${next ? `<button class="btn${miss ? "" : " main"}${miss ? "" : " nudge"}" id="tgo">${next}</button>` : ""}<button class="btn${miss ? " main" : ""}" id="tre">${part ? `${PARTS[part - 1]} noch mal` : "Noch mal versuchen"}</button></div>`; // part: which of the two is repeated // below the sentence: the same part once more. The better choice stands out
   window.partNext = o => o.miss.length ? o.part : o.part === 1 && o.other < o.n ? 2 : 0;
   window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `Falsch ${o.miss.length === 1 ? "war" : "waren"} ${listOf(o.miss.map(o.name))}. Schau auf der Karte nach und versuch es noch mal${o.part === 1 && !both ? ", mach gemischt weiter" : ""} oder ${o.more}.`
     : both ? "Beide Teile ohne Fehler. Dieses Gebiet kannst du jetzt!" : o.part === 2 ? "Gut gemacht! Dieses Gebiet kannst du jetzt." : o.other ? `Gut gemacht! Gemischt sind es bisher ${o.other} von ${o.n}, hol dir den Rest auch noch.` : "Gut gemacht! Versuch es jetzt gemischt, das ist schwerer."}</p>${o.note || ""}</div>`; };
