@@ -1,5 +1,5 @@
 /* Shared look of the learning pages: letters, colors, buttons, frames. A game at night: deep violet, bright green for "go", yellow for what counts. The light theme is the same by day.
-   Everything takes its colors from here. The roles:
+   Everything takes its colors from here. How it should look and move, and why: STYLE.md. The roles:
    --bg deep box and page, --panel raised surface, --pane the same as a gradient (side panel, windows), --rim its frame, --line quiet line, --ink / --soft text
    --accent link and choice, --sel a chosen button (white text), --go the main button (--go-ink), --plate any other button (--plate-line), --edge its depth
    --good / --bad text for right and wrong, --good-fill / --bad-fill the same as a surface or an area on the map, --done solved before, --ask the area a question is about, --mark the solution, digits to look at
@@ -35,12 +35,15 @@
 /* the bar at the top is night in both themes, and so is everything that hangs on it */
 body>header{
   --bg:#262048; --panel:#19143a; --ink:#f7f5ff; --soft:#bcb5ea; --line:#3f3680; --accent:#ad90ff; --accent-ink:#17103a; --rim:#6d60c9; --off:#3b3274; --good:#93e457; --bad:#ff7d8a; --shadow:0 12px 34px #0009;
-  --plate:linear-gradient(#51469f,#3b3182); --plate-line:#7a6ed3; --lift:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0000002e,0 3px 9px #00000047;
+  --plate:linear-gradient(#51469f,#3b3182); --plate-line:#7a6ed3; --lift:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0000002e,0 3px 9px #00000047; --edge-c:#282058; --edge-go:#3b7d24;
   color:var(--ink);color-scheme:dark}
 /* the layers, from below to above. No other file has a number of its own (tests/data_check.js looks). A modal dialog and #bubble lie above all of them
    sky: behind the page, map: buttons and names on a map, lens: enlarged area and card on the map, stick: bars that stay while the page scrolls, fly: the line from a wrong click to the right place, head: the header with all that hangs on it,
    lesson: "Teach me", sheet: what comes up from below on phones, pill: the way back to a lobby, pop: lists and bubbles that hang on a button, fx: what flies over everything, count: the countdown */
 :root{--z-sky:-1;--z-map:2;--z-lens:3;--z-stick:5;--z-fly:15;--z-head:20;--z-lesson:30;--z-sheet:40;--z-pill:50;--z-pop:60;--z-fx:90;--z-count:100}
+/* movement: how long and which curve, see "Movement" in STYLE.md. --edge-h: how far a button goes down */
+:root{--t-tap:80ms;--t-fast:140ms;--t-base:220ms;--t-slow:420ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.5,0,.9,.4);--ease-pop:cubic-bezier(.2,1.5,.4,1);--edge-h:3px;--edge-c:#9d8edb;--edge-go:#47902a}
+@media (prefers-color-scheme:dark){:root{--edge-c:#282058;--edge-go:#3b7d24}}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:500 15px/1.45 var(--font);font-variant-ligatures:no-contextual}
@@ -52,13 +55,13 @@ a{color:var(--accent)}
 input,select{accent-color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h1,h2,h3{font-weight:900;font-style:italic;letter-spacing:-.005em}
-.btn{display:inline-block;border:1px solid var(--plate-line);background:var(--plate);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:800;font-style:italic;text-decoration:none;box-shadow:var(--lift);transition:transform .15s,filter .15s}
-.btn:hover:not(:disabled){filter:brightness(1.12)} .btn:active:not(:disabled){transform:scale(.97)}
-.btn:disabled{opacity:.45;cursor:default}
+.btn{display:inline-block;border:1px solid var(--plate-line);background:var(--plate);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:800;font-style:italic;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff59,0 var(--edge-h) 0 var(--edge-c),0 5px 9px #0003;transition:transform var(--t-tap) var(--ease-out)}
+.btn:hover:not(:disabled){filter:brightness(1.12)} .btn:active:not(:disabled){transform:translateY(var(--edge-h));box-shadow:inset 0 1px 0 #ffffff59,0 0 0 var(--edge-c)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
 .btn[aria-pressed=true]{background:var(--sel);color:#fff;border-color:#a98bff}
-.btn.main{background:var(--go);border-color:#5fae3a;color:var(--go-ink);font-weight:900}
+.btn.main{--edge-c:var(--edge-go);background:var(--go);border-color:#5fae3a;color:var(--go-ink);font-weight:900}
 .btn.main:hover:not(:disabled){filter:brightness(1.06)}
-@media (hover:hover){.btn.main:hover:not(:disabled,:active){transform:scale(1.025)}}
+@media (hover:hover){.btn.main:hover:not(:disabled,:active){transform:translateY(-1px)}}
 /* fingers: at least 44 x 44 px for a tap, also where the drawn button is smaller. The margin lies behind the button and catches what falls beside it. Rows of a list are 40 px high (tests/overlap_test.js measures both) */
 @media (pointer:coarse){
   :where(button:not(dialog .x,#alabels *,.link,.kick,.emob,.trow,.plist *,#alist *,.codes *,#chips *,.c4 *),.btn,summary,header a:not(#hits *,#notes *),.back,.guide,.wmore,#cats a,#ver,.card h3 a){position:relative;isolation:isolate}
@@ -71,7 +74,23 @@ h1,h2,h3{font-weight:900;font-style:italic;letter-spacing:-.005em}
 .rel{display:grid;padding:2px 0 6px} .rel h4{margin:10px 0 2px;font-size:13.5px;color:var(--soft);font-weight:700;font-style:italic} .rel h4:first-child{margin-top:4px}
 .rel a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 10px;margin:0 -8px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:700} .rel a:hover{background:var(--bg)}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+/* ---- movement, ready to use (STYLE.md). Put the class on when the thing appears. Every one ends in the state without it, so nothing is missing when movement is off ---- */
+.m-press{transition:transform var(--t-tap) var(--ease-out)} .m-press:active{transform:translateY(2px)}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.still) :is(.m-pop,.m-rise,.m-side,.m-sheet,.m-list>*){animation:m-rise var(--t-base) var(--ease-out) backwards}
+  body:not(.still) .m-pop{animation-name:m-pop;animation-duration:var(--t-fast);transform-origin:var(--from,50% 0)} body:not(.still) .m-side{animation-name:m-side} body:not(.still) .m-sheet{animation-name:m-sheet}
+  body:not(.still) .m-list>*{animation-delay:calc(30ms*var(--i,7))} .m-list>:nth-child(1){--i:0} .m-list>:nth-child(2){--i:1} .m-list>:nth-child(3){--i:2} .m-list>:nth-child(4){--i:3} .m-list>:nth-child(5){--i:4} .m-list>:nth-child(6){--i:5} .m-list>:nth-child(7){--i:6}
+  body:not(.still) .m-yes{animation:m-yes .3s var(--ease-pop)} body:not(.still) .m-no{animation:m-no .3s ease-in-out} body:not(.still) .m-gain{animation:m-gain var(--t-slow) var(--ease-pop) backwards}
+  body:not(.still) .m-wait i{animation:m-wait 1.2s ease-in-out infinite} .m-wait i:nth-child(2){animation-delay:.16s!important} .m-wait i:nth-child(3){animation-delay:.32s!important}
+  body:not(.still) .m-glow::after{animation:m-glow 1.6s ease-in-out 3} body:not(.still) .m-sky::before{animation:m-sky 90s linear infinite}
+  @keyframes m-pop{from{opacity:0;transform:scale(.96) translateY(-6px)}} @keyframes m-rise{from{opacity:0;transform:translateY(10px)}} @keyframes m-side{from{opacity:0;transform:translateX(24px)}} @keyframes m-sheet{from{transform:translateY(100%)}}
+  @keyframes m-yes{40%{transform:translateY(-5px) scale(1.03)}} @keyframes m-no{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}} @keyframes m-gain{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
+  @keyframes m-wait{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-4px)}} @keyframes m-glow{50%{opacity:1}} @keyframes m-sky{to{transform:translate(-420px,-420px)}}
+}
+.m-wait{display:inline-flex;gap:5px;vertical-align:middle} .m-wait i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
+.m-glow{position:relative} .m-glow::after{content:"";position:absolute;inset:-5px;border-radius:inherit;box-shadow:0 0 0 3px var(--mark),0 0 22px 4px var(--mark);opacity:0;pointer-events:none} /* three breaths of light, then nothing is left */
+.m-sky{position:relative;overflow:hidden;isolation:isolate} .m-sky::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:calc(100% + 420px);height:calc(100% + 420px);background:var(--stars);pointer-events:none} /* the picture of the stars is 420 px wide: it ends where it began */
 /* the language: a flag, and the list that hangs on it in the same color. It lies above the page, nothing moves */
 header{position:relative;z-index:var(--z-head)} /* a layer of its own: nothing in it can lie on a lesson or a window */
 .lang{position:relative;flex:none} .lang .flag{display:block;width:27px;height:18px;border-radius:4px;box-shadow:0 0 0 1px #0003}
