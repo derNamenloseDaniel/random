@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.72", at:"2026-12-26T23:37+01:00", list:[["new", "Choose how many questions you play: all, a few, or a number of your own."], ["better", "In another tab, the page title counts what is new in your duel."], ["better", "Pictures: a click zooms in, a right click zooms out."], ["better", "A single emoji in the chat is shown larger."], ["better", "Indonesia: the direction in the names is explained, for example Barat (west)."], ["new", "Pictures of clues have a title. After a right answer, point at the name to see the picture again."], ["fixed", "Duel: a suggested quiz was announced in English on the German page."]]},
     {v:"1.71", at:"2026-12-26T22:53+01:00", list:[["new", "Sound and music go on when you move from page to page."]]},
     {v:"1.70", at:"2026-12-26T22:46+01:00", list:[["new", "New look for all maps. On phones, buttons and windows no longer cover each other."]]},
     {v:"1.69", at:"2026-12-26T22:23+01:00", list:[["fixed", "Move: getting your progress from the old address works, and with connected devices nothing counts twice."]]},

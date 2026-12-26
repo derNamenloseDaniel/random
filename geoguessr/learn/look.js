@@ -18,6 +18,7 @@ const Look = (() => {
   const PICS = ".trow img,.clue img,#info .pic img,#num img,.shots img,.lkcmp img";
   const small = (k, u = pic(k)) => u.includes("/thumb/") && u === pic(k) && photosOf(k).length > 0; // only a small copy of the first photo
   function about(e) { // {src, k, m, plain, photo}
+    if (e.dataset.seen) return {src:e.dataset.seen, k:null, plain:true, m:[], cap:e.textContent}; // the picture of the question before, without the others of its group: they are still asked
     const u = e.getAttribute("src"), row = e.closest("[data-row]")?.dataset.row, k = row?.startsWith("i:") ? row.slice(2) : e.closest("[data-clue]")?.dataset.clue || e.closest("[data-cmp]")?.dataset.cmp || (e.closest("#info") ? shown || pinned : null);
     const plain = !!e.closest("#num"), q = plain ? null : k && I[k] ? k : null, p = q && (photosOf(q).find(p => "learn/" + p.f === u) || small(q, u) && photosOf(q)[0]);
     return {src:p ? "learn/" + p.f : u, k:q, plain, p, m:p ? p.m || [] : q && picsOf(q).some(p => src(p) === u) ? marksOf(q, nth(q, u)) : [], cap:e.closest(".shots figure")?.querySelector("figcaption")?.textContent || ""};
@@ -39,7 +40,9 @@ const Look = (() => {
     const t = e.target; if (e.pointerType !== "mouse" || !t.matches?.(PICS)) return; clearTimeout(timer); const r = t.getBoundingClientRect(); if (r.height > 260 || document.querySelector("#look")) return;
     timer = setTimeout(() => t.isConnected && hover(t), 120);
   });
-  document.addEventListener("pointerout", e => { if (e.target.matches?.(PICS)) hide(); });
+  document.addEventListener("pointerover", e => { const t = e.pointerType === "mouse" && e.target.closest?.("[data-seen]"); if (t && !tip) hover(t); });
+  document.addEventListener("pointerout", e => { const t = e.target.closest?.("[data-seen]"); if (e.target.matches?.(PICS) || t && !t.contains(e.relatedTarget)) hide(); });
+  document.addEventListener("click", e => { const t = e.target.closest?.("[data-seen]"); if (t) { e.stopPropagation(); open(about(t)); } }, true);
   for (const n of ["pointerdown", "keydown", "wheel"]) addEventListener(n, hide, {capture:true, passive:true});
 
   /* ---- click or tap: the viewer ---- */
@@ -49,9 +52,9 @@ const Look = (() => {
     document.body.append(d); let k = a.k, at = 0, pics = [];
     const list = () => { pics = k ? [...(small(k) ? [] : picsOf(k)).map((u, n) => ({src:src(u), m:marksOf(k, n)})), ...photosOf(k).map(p => ({src:"learn/" + p.f, m:p.m || [], p}))] : [{src:a.src, m:a.m, cap:a.cap}]; };
     function draw(first) {
-      const x = pics[at], v = k && I[k], g = k ? groupOf(k) : [];
+      const x = pics[at], v = k && I[k], g = k ? groupOf(k) : [], alone = !(x.m?.length || x.p || pics.length > 1 || g.length > 1 || v && hintOf(k) && !(L.clues && !v.on)); // alone: nothing to say beside the picture, it gets the whole width
       d.innerHTML = `<header><h2>${v ? nameHTML(k) : esc(x.cap || "Picture from close up")}</h2><button class="x" data-look="x" aria-label="Close" title="Close (Esc)">×</button></header>
-        <div class="lkmain"><div class="lkstage" tabindex="0" aria-label="Picture. Zoom with the wheel, two fingers or a double click">${framed(x.src, v ? v.n : x.cap || Cap(THING()), x.m)}<div class="lkzoom"><button data-look="in" aria-label="Zoom in" title="Zoom in">+</button><button data-look="out" aria-label="Zoom out" title="Zoom out">−</button></div></div>
+        <div class="lkmain${alone ? " alone" : ""}"><div class="lkstage" tabindex="0" aria-label="Picture. A click zooms in, a right click out">${framed(x.src, v ? v.n : x.cap || Cap(THING()), x.m)}<div class="lkzoom"><button data-look="in" aria-label="Zoom in" title="Zoom in">+</button><button data-look="out" aria-label="Zoom out" title="Zoom out">−</button></div></div>
         <div class="lkside">${legend(x.m)}${v && hintOf(k) && !(L.clues && !v.on) ? `<p class="hook">${refs.text(hintOf(k), full(k))}</p>` : ""}${x.p?.d ? `<p>${refs.text(x.p.d)}</p>` : ""}${x.p ? `<p class="small soft">Photo: <a href="${esc(x.p.url)}" target="_blank" rel="noopener">${esc(x.p.by)}</a>, <a href="${esc(x.p.lu)}" target="_blank" rel="noopener">${esc(x.p.lic)}</a></p>` : ""}
         ${pics.length > 1 ? `<h3>${pics.every(p => p.p) ? "Real photos" : pics.some(p => p.p) ? "Drawing and real photos" : "More pictures"}</h3><div class="lkpics">${pics.map((p, n) => `<button data-pic="${n}" aria-pressed="${n === at}" aria-label="Picture ${n + 1} of ${pics.length}"><img src="${esc(p.src)}" alt=""></button>`).join("")}</div>` : ""}
         ${g.length > 1 ? `<h3>Compare</h3><div class="lkcmp">${g.map(q => `<button data-cmp="${esc(q)}" aria-pressed="${q === k}"><img src="${esc(pic(q))}" alt=""><span>${esc(I[q].n)}</span></button>`).join("")}</div>` : ""}</div></div>`;
@@ -67,15 +70,15 @@ const Look = (() => {
     list(); at = Math.max(0, pics.findIndex(p => p.src === a.src)); draw(true); d.showModal();
   }
 
-  /* ---- zoom of the viewer: wheel, buttons, two fingers, double click ---- */
+  /* ---- zoom of the viewer: click = in, right click = out, wheel, buttons, two fingers. A tap goes in and out again ---- */
   function zoomable(box) {
-    const pic = box.querySelector(".lk"), P = new Map(); let s = 1, x = 0, y = 0, far = null, last = 0;
+    const pic = box.querySelector(".lk"), P = new Map(); let s = 1, x = 0, y = 0, far = null, tap = null;
     const set = () => { const w = pic.offsetWidth, h = pic.offsetHeight, X = Math.max(0, (w * s - box.clientWidth) / 2), Y = Math.max(0, (h * s - box.clientHeight) / 2); x = Math.max(-X, Math.min(X, x)); y = Math.max(-Y, Math.min(Y, y)); pic.style.transform = `translate(${x}px,${y}px) scale(${s})`; pic.style.setProperty("--k", 1 / s); box.classList.toggle("in", s > 1); };
     const zoom = box.zoom = (f, cx, cy) => { const r = box.getBoundingClientRect(), px = (cx ?? r.left + r.width / 2) - r.left - r.width / 2, py = (cy ?? r.top + r.height / 2) - r.top - r.height / 2, n = Math.max(1, Math.min(6, s * f)); x = px - (px - x) * n / s; y = py - (py - y) * n / s; s = n; set(); };
     box.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.25 : .8, e.clientX, e.clientY); }, {passive:false});
-    box.onpointerdown = e => { if (e.target.closest("button")) return; e.preventDefault(); box.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); far = null; if (P.size === 1) { const t = performance.now(); if (t - last < 320) { zoom(s > 1 ? 1 / s : 2.5, e.clientX, e.clientY); last = 0; } else last = t; } };
-    box.onpointermove = e => { const o = P.get(e.pointerId); if (!o) return; if (Math.hypot(e.clientX - o[0], e.clientY - o[1]) > 6) last = 0; P.set(e.pointerId, [e.clientX, e.clientY]); const l = [...P.values()]; if (l.length === 1) { x += e.clientX - o[0]; y += e.clientY - o[1]; return set(); } const g = Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]); if (far) zoom(g / far, (l[0][0] + l[1][0]) / 2, (l[0][1] + l[1][1]) / 2); far = g; };
-    box.onpointerup = box.onpointercancel = e => { P.delete(e.pointerId); far = null; };
+    box.onpointerdown = e => { if (e.target.closest("button")) return; e.preventDefault(); box.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); far = null; tap = P.size === 1 && !e.button ? [e.clientX, e.clientY] : null; }; box.oncontextmenu = e => { e.preventDefault(); if (!P.size) zoom(1 / 1.8, e.clientX, e.clientY); };
+    box.onpointermove = e => { const o = P.get(e.pointerId); if (!o) return; if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) > 6) tap = null; P.set(e.pointerId, [e.clientX, e.clientY]); const l = [...P.values()]; if (l.length === 1) { x += e.clientX - o[0]; y += e.clientY - o[1]; return set(); } const g = Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]); if (far) zoom(g / far, (l[0][0] + l[1][0]) / 2, (l[0][1] + l[1][1]) / 2); far = g; };
+    box.onpointerup = box.onpointercancel = e => { const t = tap; P.delete(e.pointerId); far = tap = null; if (t && e.type === "pointerup") zoom(e.pointerType !== "touch" ? 1.8 : s > 1 ? 1 / s : 2.5, ...t); };
   }
 
   /* a picture in a row, in the panel, in a question or in an introduction opens the viewer. In a list of clues a click opens the clue itself */

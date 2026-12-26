@@ -7,6 +7,11 @@ window.Round = (() => {
   const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), url = new URLSearchParams(location.search), PAGE = window.LEARN_PAGE, KEY = "learn.rush", lang = document.documentElement.lang || "en";
   const all = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, clean = v => { v = Math.round(+String(v).replace(",", ".") * 2) / 2; return v > 0 ? Math.max(1, Math.min(120, v)) : 0; };
   let cur = url.has("quiz") || url.has("start") || document.documentElement.dataset.view ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
+  /* how many questions: 0 = all of them, or fewer (10 at least). Remembered for the page, a part that is smaller than that is asked as a whole. Which ones: drawn from the seed of the round, so both in a duel get the same */
+  const LEAST = 10, KEYN = "learn.some", few = () => { try { return JSON.parse(localStorage.getItem(KEYN)) || {}; } catch { return {}; } }, whole = v => { v = Math.round(+v); return v > 0 ? Math.max(LEAST, Math.min(5000, v)) : 0; };
+  let some = url.has("quiz") || url.has("start") || document.documentElement.dataset.view ? whole(url.get("n")) : whole(few()[PAGE]);
+  const part = n => some && some < n ? some : 0, amounts = n => n <= LEAST ? [] : (n > 120 ? [20, 50, 100] : n > 60 ? [10, 25, 50] : [10, 20, 30]).filter(c => c < n);
+  const cut = (keys, seed) => { const n = part(keys.length); if (!n) return keys; const r = Duel.from(seed ^ 0x2F6E2B1), a = [...keys]; for (let i = 0; i < n; i++) { const j = i + (r() * (a.length - i) | 0); [a[i], a[j]] = [a[j], a[i]]; } const on = new Set(a.slice(0, n)); return keys.filter(k => on.has(k)); };
   const say = s => `${s.toLocaleString(lang, {maximumFractionDigits:1})} s`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
   /* ---- the countdown: 3, 2, 1 over the whole page. Each number turns in twice on a spring, the next one pushes it out. o: {ms: all of it, sub: a line below, quiz: chips below, skip: a click or a key ends it, done}.
@@ -76,6 +81,8 @@ window.Round = (() => {
   return {
     count, lead, start, choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
     get rush() { return cur; }, set rush(v) { cur = clean(v); HIST.follow(); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
+    part, amounts, cut, LEAST, manyKey:n => n ? ".n" + n : "", many:n => n ? `${n} Fragen` : "",
+    get some() { return some; }, set some(v) { some = whole(v); HIST.follow(); const a = few(); if (some) a[PAGE] = some; else delete a[PAGE]; try { localStorage.setItem(KEYN, JSON.stringify(a)); } catch {} },
     bar:Q => Q.rush ? '<div id="rush" aria-hidden="true"></div>' : "", key:s => s ? ".r" + s : "", tag:s => s ? `${say(s)} pro Frage` : ""
   };
 })();

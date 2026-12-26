@@ -25,6 +25,7 @@ const SUITES = { // name: file, extra argument
   sync: ["sync_test.js"], // several devices, starts the store of sync/ on this computer
   friends: ["friends_test.js"], // the same with friends
   chat: ["chat_test.js"], // messages between friends
+  many: ["many_test.js"],
   emoji: ["emoji_test.js"], // in the chat of a live duel
   cosmetics: ["cosmetics_test.js"], // badges, frames and titles, and how others see them
   honors: ["honor_test.js"], // the titles that only one person has
