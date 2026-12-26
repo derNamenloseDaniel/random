@@ -42,6 +42,7 @@ const Look = (() => {
   });
   document.addEventListener("pointerover", e => { const t = e.pointerType === "mouse" && e.target.closest?.("[data-seen]"); if (t && !tip) hover(t); });
   document.addEventListener("pointerout", e => { const t = e.target.closest?.("[data-seen]"); if (e.target.matches?.(PICS) || t && !t.contains(e.relatedTarget)) hide(); });
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("[data-seen]")) { e.preventDefault(); e.stopPropagation(); open(about(e.target)); } }, true); // no real button: as text it can break between two lines
   document.addEventListener("click", e => { const t = e.target.closest?.("[data-seen]"); if (t) { e.stopPropagation(); open(about(t)); } }, true);
   for (const n of ["pointerdown", "keydown", "wheel"]) addEventListener(n, hide, {capture:true, passive:true});
 

@@ -206,7 +206,7 @@ export class Store extends DurableObject {
 /* A live duel, "d:<code>". Both connect with a WebSocket. Lobby until both are ready, three seconds, then everybody plays the same questions and hears what the other one has answered.
    m: {quiz, phase: lobby | play | over, round, seed, start, who: [{id, name, ready, on, out, log: [[question, ms, how]], got: [places in the list], ms, left}], team, host: id of who opened it, lock, no: ids that were removed, know: ids that have watched or were let in, asks: may others ask to join a locked lobby?, wait: who asks right now [{id, ip, name, no, at}], turned: who was turned down just now, off: who is ignored or was removed [{no, id, ip, name}], the host can take that back}. Only the host chooses the quiz, how to play, who stays and who plays. ms: 0 until all questions are answered. team: both solve one round together, got tells the other one what is solved.
    Who comes when both seats are taken watches: a socket with the tag "w", not in m. see: what somebody is asked and clicks, only passed on, to who watches */
-const AT = ["lobby", "tab", "pick", "learn", "quiz", "map", "home", "over", "play", "watch"], HOW = ["ok", "hint", "no", "late"], LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const AT = ["lobby", "tab", "pick", "learn", "quiz", "map", "home", "over", "play", "watch"], HOW = ["ok", "hint", "hint2", "no", "late"], WORTH = { ok: 3, hint: 2, hint2: 1 }, LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const quizOk = q => !!q && /^learnable-[a-z-]{1,60}\.html$/.test(q.page) && text(q.query, 400, 0) && text(q.title, 80) && Array.isArray(q.what) && q.what.length <= 8 && q.what.every(t => text(t, 80)) && whole(q.n, 5000) && q.n > 0 && text(q.check, 12), quizOf = ({ page, query, title, what, n, check }) => ({ page, query, title, what, n, check }), fresh = (id, name, u) => ({ id, name, ...(u ? { u } : {}), ready: false, on: true, out: false, log: [], got: [], ms: 0 });
 const right = l => Array.isArray(l) && l.length === 3 && whole(l[0], 5000) && whole(l[1], 1e8) && HOW.includes(l[2]);
 export class Match extends DurableObject {
@@ -316,7 +316,7 @@ export class Match extends DurableObject {
   }
   after(m) {
     if (m.phase === "play" && m.who.every(p => p.ms || p.out)) { // wins: of the duels these two had, the same rule as in duel.js
-      m.phase = "over"; const [a, b] = m.who, n = p => p.log.filter(l => l[2] === "ok" || l[2] === "hint").length, won = !b || m.team || a.out && b.out ? 0 : a.out ? -1 : b.out ? 1 : n(a) - n(b) || (Math.abs(a.ms - b.ms) < 100 ? 0 : b.ms - a.ms); if (won) { const p = won > 0 ? a : b; p.wins = (p.wins || 0) + 1; }
+      m.phase = "over"; const [a, b] = m.who, n = p => p.log.reduce((s, l) => s + (WORTH[l[2]] || 0), 0), won = !b || m.team || a.out && b.out ? 0 : a.out ? -1 : b.out ? 1 : n(a) - n(b) || (Math.abs(a.ms - b.ms) < 100 ? 0 : b.ms - a.ms); if (won) { const p = won > 0 ? a : b; p.wins = (p.wins || 0) + 1; }
     }
     this.m = m; this.tell(m);
   }

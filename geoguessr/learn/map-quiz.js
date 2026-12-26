@@ -602,7 +602,7 @@ function begin(only, row, from) { // only: just these, row: in order, from: the 
   Q = {some, from:only && from, set:only ? "retry" : set, type:t, label:only ? `${keys.length} missed ${keys.length === 1 ? "code" : "codes"}` : set === "all" ? t === "split" ? `All ${full.length} pieces` : `All ${full.length} codes` : `${set === "due" ? "Review" : setList().find(o => o[0] === set)[1]} (${full.length})`, row, keys, rival, seed, queue:rival ? [...keys] : row ? inOrder(keys) : mixUp(keys, inOrder(keys), own(mode + set, t)), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, rush:Round.rush, log:[], t0:performance.now()};
   document.body.classList.add("quiz"); HIST.follow(); hideTip(); panel(); looks(); $("#go").textContent = "Stop"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
   $("#hud").innerHTML = `<p id="which">${howNow()}${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Duel.bar(Q)}${Round.bar(Q)}
-    ${t === "find" ? `<div id="num"></div>` : `<div id="nums" role="group" aria-label="Answers"></div>`}<div class="row"><button class="btn" id="hint" title="H">Hint</button><button class="btn" id="skip" title="S">Show me</button></div><p id="msg" aria-live="polite"></p>`;
+    ${t === "find" ? `<div id="num"></div>` : `<div id="nums" role="group" aria-label="Answers"></div>`}<div class="row"><button class="btn" id="hint" title="H. Costs 1 point">Hint</button><button class="btn" id="skip" title="S">Show me</button></div><p id="msg" aria-live="polite"></p>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
   if (t !== "find") { // all numbers that can be right. After a round only the missed ones are asked, but the list stays complete
     const all = [...new Set((only || some ? keysFor(set) : keys).map(areaOf))]; Q.list = codeList($("#nums"), inList(all).map(k => ({k, code:k, g:fam(k), c:tint(k)}))); $("#nums").onclick = e => { const b = e.target.closest("[data-p]"); if (b && live() && !again2(e)) answer(b.dataset.p); };
@@ -619,14 +619,14 @@ function goOn(k) { // right region clicked: the next number is there at once, th
 function ask(done) {
   clearCls("good", "bad", "target"); Duel.share(Q); if (!Q.queue.length) return finish();
   if (!Q.row && Q.queue.length > 1 && Q.queue[0] === Q.id) Q.queue.push(Q.queue.shift());
-  Q.told = done ? Q.code : null; Q.id = Q.queue.shift(); Duel.deal(Q, Q.id); Q.key = areaOf(Q.id); Q.reveal = Q.hinted = false; Q.wrong = Q.near = Q.flash = null; const n = makeNumber(Q.key); Q.code = n.c;
+  Q.told = done ? Q.code : null; Q.id = Q.queue.shift(); Duel.deal(Q, Q.id); Q.key = areaOf(Q.id); Q.reveal = Q.hinted = 0; Q.wrong = Q.near = Q.flash = null; const n = makeNumber(Q.key); Q.code = n.c;
   if ($("#num")) $("#num").innerHTML = `<span>${n.f}</span>`; else { marks(); const [x, y] = REG[mode][Q.key].l[nthOf(Q.id)]; if (!panes[0].sees(x, y)) fit(Q.set in FAM ? D.r2[Q.set].b : undefined); } $("#msg").className = ""; if (done) $("#msg").innerHTML = `<span class="yes">✓ ${done}</span>`; else $("#msg").textContent = Q.type !== "find" ? "Which number does the marked area have? Click or type it." : Q.asked ? "Where is this number from?" : `Click ${road ? "the place" : "the region"} this number is from. The first ${mode} digits of the area code decide.`;
   $("#hint").disabled = $("#skip").disabled = false; score(); paint(); Round.ask(Q, () => answer(null));
 }
-function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Duel.part(Q) / Q.keys.length * 100 + "%"; }
+function score() { const n = Duel.points(Q.log); if (n > (Q.shown || 0)) plusOne($("#score"), "afterend", n - (Q.shown || 0)); Q.shown = n; $("#score").innerHTML = `${flame(Q.streak)}${Q.rival ? "" : `<span class="pts${n > 999 ? " big" : ""}">${HIST.pts(n).replace(/^[\d.,]+/, "$&<i>")}</i></span>`}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Duel.part(Q) / Q.keys.length * 100 + "%"; }
 const LONG = CODES.some(c => c.length > 3), isTown = c => `is ${esc(name(c))}${city(c) !== name(c) ? ` (${esc(city(c))})` : ""}${LONG && mode === 3 && c.length === 3 ? `<span class="small soft">, only 3 digits</span>` : ""}`, describe = () => `<b>0${Q.code}</b> ${isTown(Q.code)}`; // the town in brackets is the one on the map
 function hint() {
-  if (!live() || Q.reveal || Q.hinted) return; Q.hinted = true; $("#hint").disabled = true;
+  if (!live() || Q.reveal || Q.hinted) return; Q.hinted = 1; $("#hint").disabled = true;
   if (mode === 3 && !(Q.set in FAM)) { for (const k in D.r3) cls(k, "dim", fam(k) !== fam(Q.key)); Q.near = fam(Q.key); marks(); $("#msg").innerHTML = `Hint: it is in the <b>${fam(Q.key)}</b> area. ${esc(FAM[fam(Q.key)].n)}.`; }
   else if (mode === 3) $("#msg").innerHTML = `Hint: think of ${esc(city(Q.code))}.`;
   else $("#msg").innerHTML = `Hint: ${esc(andList(REG[2][Q.key].p.slice(0, 2).map(p => p[0])))}.`;

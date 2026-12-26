@@ -40,7 +40,7 @@ window.Round = (() => {
     const b = e.lastChild, show = () => { const s = Math.min(Q.rush, Math.max(0, (end - performance.now()) / 1000)); b.textContent = s.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}); }; show(); tick = setInterval(show, 100);
     timer = setTimeout(() => { if (q !== Q || Q.over || Q.reveal) return; stop(); b.textContent = "0"; Q.late = true; late(); Q.late = false; const m = $e("#msg"); if (m) { m.classList.add("bad"); m.insertAdjacentHTML("afterbegin", "<b>Die Zeit ist um.</b> "); } }, end - performance.now());
   }
-  const note = (Q, id, ok) => { stop(); if (Q.log.some(l => l[0] === id)) return; Q.log.push([id, Math.max(0, performance.now() - Q.at0), ok ? Q.hinted ? "hint" : "ok" : Q.late ? "late" : "no"]); Q.rival?.tell?.(Q.log.at(-1)); }; // the first answer to a question
+  const note = (Q, id, ok) => { stop(); if (Q.log.some(l => l[0] === id)) return; Q.log.push([id, Math.max(0, performance.now() - Q.at0), ok ? Q.hinted > 1 ? "hint2" : Q.hinted ? "hint" : "ok" : Q.late ? "late" : "no"]); Q.rival?.tell?.(Q.log.at(-1)); }; // the first answer to a question
 
   /* ---- the wheel: [[x, y, x, y, x, y, x, y], kind] for each question, inside a circle of 100 around 0/0 ---- */
   function rays(log) {
@@ -64,7 +64,7 @@ window.Round = (() => {
     return `<div class="rtop"><h2>Ergebnis</h2>${o.like || ""}<button class="btn" id="close" title="Schließen (Esc)">Schließen</button></div><div class="which">${o.tags}</div>
       <div class="rsum${o.miss ? "" : " best"}"><div class="wheel"><svg viewBox="-102 -102 204 204" role="img" aria-label="${right} von ${n} beim ersten Versuch">${log.map((l, i) => `<path class="${l[2]}" d="${ray(R[i])}" data-i="${i}" ${o.ref(l[0])} style="--d:${Math.round(i * step)}ms"/>`).join("")}</svg><div class="hub"><b>${right}</b><small>von ${n}</small></div></div>
       <div class="rsay"><strong>${o.miss ? "Runde beendet" : `<i class="pstar">★</i> Perfekte Runde`}</strong>${o.words ? `<p class="hsay">${o.words}</p>` : ""}${o.gain ? `<p class="gain">+${HIST.pts(o.gain)}</p>` : ""}${pace(f.rate)}</div></div>${Duel.verdict(o)}${Cosmetics.duel(o)}${HIST.markLine()}
-      <div class="stats"><div><b>${time(o.ms)}</b>Zeit</div><div title="Durchschnittliche Zeit pro Frage"><b>${secs(f.avg)}</b>Durchschnitt</div><div title="Die Hälfte der Fragen ging schneller. Eine Pause ändert daran nichts"><b>${secs(f.med)}</b>Median</div></div>
+      <div class="stats"><div title="3 für eine richtige Antwort, 1 weniger je Tipp. Höchstens ${3 * n}"><b>${Duel.points(log)}</b>Punkte</div><div><b>${time(o.ms)}</b>Zeit</div><div title="Durchschnittliche Zeit pro Frage"><b>${secs(f.avg)}</b>Schnitt</div><div title="Die Hälfte der Fragen ging schneller. Eine Pause ändert daran nichts"><b>${secs(f.med)}</b>Median</div></div>
       ${w && n > 1 ? `<p class="slow small">Am längsten: <button class="link" ${o.ref(w[0])}>${esc(o.name(w[0]))}</button> ${secs(w[1])}${late ? `<span class="late">${late} zu langsam</span>` : ""}</p>` : ""}
       ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.words && !Q.rival && window.Friends ? Friends.here() : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>${Q.rival ? "" : Cosmetics.hint()}`;
   }

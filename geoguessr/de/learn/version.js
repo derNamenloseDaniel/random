@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.73", at:"2026-12-26T23:57+01:00", list:[["new", "Eine richtige Antwort bringt 3 Punkte, jeder Tipp kostet 1, mindestens 1 bleibt. Im Duell gewinnen mehr Punkte."], ["new", "Zwei Hinweise zusammen: Zeig in der Antwort auf einen Hinweis, um seine Gebiete auf der Karte zu sehen."], ["fixed", "Tipps verraten die Antwort nicht mehr, auf rund 20 Karten."]]},
     {v:"1.72", at:"2026-12-26T23:37+01:00", list:[["new", "Wähle, wie viele Fragen du spielst: alle, ein paar oder eine eigene Zahl."], ["better", "In einem anderen Tab zählt der Seitentitel, was es im Duell Neues gibt."], ["better", "Bilder: Ein Klick zoomt hinein, ein Rechtsklick wieder heraus."], ["better", "Ein einzelnes Emoji im Chat wird größer gezeigt."], ["better", "Indonesien: Die Himmelsrichtung im Namen wird erklärt, zum Beispiel Barat (West)."], ["new", "Bilder von Hinweisen haben einen Titel. Zeig nach einer richtigen Antwort auf den Namen, um das Bild noch einmal zu sehen."], ["fixed", "Duell: Ein vorgeschlagenes Quiz wurde auf der deutschen Seite auf Englisch angekündigt."]]},
     {v:"1.71", at:"2026-12-26T22:53+01:00", list:[["new", "Töne und Musik laufen weiter, wenn du von Seite zu Seite wechselst."]]},
     {v:"1.70", at:"2026-12-26T22:46+01:00", list:[["new", "Neues Aussehen für alle Karten. Auf dem Handy verdecken sich Knöpfe und Fenster nicht mehr."]]},

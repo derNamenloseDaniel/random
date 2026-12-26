@@ -321,8 +321,8 @@ is {0} capital of
 = , gelb markiert
 This is
 = Das ist
-: {0}. Click {1} to go on.{2}
-= : {0}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{2}
+{0}{1}: {2}. Click {3} to go on.{4}
+= {0}{1}: {2}. Klick auf {=s ? "ein gelbes Gebiet" : "das gelbe Gebiet"}, um weiterzumachen.{4}
 {0} is not right.
 = {0} stimmt nicht.
 {0}{1}. Click the right answer to go on.
@@ -1604,7 +1604,7 @@ Lightning
 Average time per question
 = Durchschnittliche Zeit pro Frage
 average
-= Durchschnitt
+= Schnitt
 median
 = Median
 Half of the questions were faster than this. A break does not change it
@@ -2017,8 +2017,8 @@ You
 = Du
 Same score, same time
 = Gleich viele richtig, gleiche Zeit
-More right answers
-= Mehr richtige Antworten
+More points
+= Mehr Punkte
 {0} faster
 = {0} schneller
 {0} slower
@@ -2031,8 +2031,6 @@ You win
 = {0} gewinnt
 Your rival wins
 = Dein Gegner gewinnt
-{0} more right
-= {0} mehr richtig
 You
 = Du
 Challenge back
@@ -2053,8 +2051,8 @@ This challenge is too old
 = Diese Herausforderung ist zu alt
 The map has changed since then. You can still play it on your own.
 = Die Karte hat sich seitdem geändert. Du kannst sie trotzdem allein spielen.
-Same questions, same order. More right answers win, then the faster time.
-= Gleiche Fragen, gleiche Reihenfolge. Mehr richtige Antworten gewinnen, dann die schnellere Zeit.
+Same questions, same order. More points win, then the faster time.
+= Gleiche Fragen, gleiche Reihenfolge. Mehr Punkte gewinnen, dann die schnellere Zeit.
 {0} challenges you
 = {0} fordert dich heraus
 You are challenged
@@ -2151,8 +2149,8 @@ Together
 = Gemeinsam
 You solve the quiz as a team, each from one end.
 = Ihr löst das Quiz im Team, jeder von einem Ende aus.
-Same questions for both. More right answers win.
-= Gleiche Fragen für beide. Mehr richtige Antworten gewinnen.
+Same questions for both. More points win.
+= Gleiche Fragen für beide. Mehr Punkte gewinnen.
 Together again
 = Nochmal zusammen
 Play together: two devices solve one quiz as a team
@@ -4017,3 +4015,17 @@ Pictures of clues have a title. After a right answer, point at the name to see t
 = Bilder von Hinweisen haben einen Titel. Zeig nach einer richtigen Antwort auf den Namen, um das Bild noch einmal zu sehen.
 Duel: a suggested quiz was announced in English on the German page.
 = Duell: Ein vorgeschlagenes Quiz wurde auf der deutschen Seite auf Englisch angekündigt.
+H. Costs 1 point
+= H. Kostet 1 Punkt
+3 for a right answer, 1 less for each hint. {0} at most
+= 3 für eine richtige Antwort, 1 weniger je Tipp. Höchstens {0}
+{0} ahead
+= {0} Vorsprung
+points
+= Punkte
+A right answer is worth 3 points, each hint costs 1, at least 1 stays. In a duel, more points win.
+= Eine richtige Antwort bringt 3 Punkte, jeder Tipp kostet 1, mindestens 1 bleibt. Im Duell gewinnen mehr Punkte.
+Two clues together: point at each clue in the answer to see its areas on the map.
+= Zwei Hinweise zusammen: Zeig in der Antwort auf einen Hinweis, um seine Gebiete auf der Karte zu sehen.
+Hints no longer give the answer away, on about 20 maps.
+= Tipps verraten die Antwort nicht mehr, auf rund 20 Karten.

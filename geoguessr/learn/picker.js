@@ -79,10 +79,10 @@ window.wayLine = (ks, at, via, shape) => {
 window.drawWay = (ks, at, via, shape, el, g, all = ks) => { // all: every code of the line, so the colors stay while it grows
   const w = wayLine(ks, at, via, shape); el("path", {d:w.d, class:"route back"}, g); for (const [d, i] of w.steps) el("path", {d, class:i < 0 ? "step not" : "step", ...i < 0 ? {} : {style:"stroke:" + wayColour(all.indexOf(ks[i]), all.length), "data-w":ks[i]}}, g); el("path", {d:w.d, class:"route"}, g);
 };
-/* ---- a right answer: its line comes in with a small movement (.yes in picker.css) and a green +1 rises beside the score. One switch for all maps, in the quiz options ---- */
+/* ---- a right answer: its line comes in with a small movement (.yes in picker.css) and a green +3 (its points) rises beside the score. One switch for all maps, in the quiz options ---- */
 const lively = v => { try { if (v !== undefined) localStorage.setItem("learn.lively", v ? 1 : 0); return localStorage.getItem("learn.lively") !== "0"; } catch { return true; } };
-window.plusOne = (e, at = "afterend") => {
-  if (!e || !lively()) return; const p = document.createElement("i"), home = e.parentElement; p.className = "plus1"; p.textContent = "+1"; p.setAttribute("aria-hidden", "true"); if (getComputedStyle(home).position === "static") home.style.position = "relative";
+window.plusOne = (e, at = "afterend", n = 1) => {
+  if (!e || !lively()) return; const p = document.createElement("i"), home = e.parentElement; p.className = "plus1"; p.textContent = "+" + n; p.setAttribute("aria-hidden", "true"); if (getComputedStyle(home).position === "static") home.style.position = "relative";
   p.style.right = `${home.clientWidth - e.offsetLeft - (at === "end" ? e.offsetWidth : 0) + (at === "end" ? 0 : 8)}px`; p.style.top = `${e.offsetTop - (at === "end" ? 24 : 0)}px`; home.querySelectorAll(".plus1").forEach(q => q.remove()); home.append(p); p.onanimationend = () => p.remove(); setTimeout(() => p.remove(), 1500);
 };
 document.body.classList.toggle("still", !lively());

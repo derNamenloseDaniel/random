@@ -311,3 +311,9 @@ A list of countries at the end builds only their maps. After a change of the tex
 - The choice of a quiz has a row for it: all, up to three fixed numbers that fit (`Round.amounts`), or a number of your own, 10 at least. It is remembered for each page (`learn.some`). A part with 10 questions or fewer is always asked as a whole.
 - `Round.cut(keys, seed)` draws the questions from the seed of the round, so both players of a duel get the same ones. `Q.some` is the number, 0 = all.
 - Such a round has a best time of its own (`.n20` behind the key) and stands in the list of rounds, but gives no points and no perfect round (`HIST.add`). The first button after it is the whole quiz.
+
+## Points of a round and hints
+
+- 3 for a right answer at the first try, one less for each hint, 1 at least (`Duel.points(Q.log)`; kinds in the log: ok, hint, hint2, no, late). `sync/worker.js` counts the same way. They are for this round and for a duel, not the points of the profile.
+- A hint never holds the answer. `hintsFor` drops each one that names it, also a part of the country with its name in it or with only this one place. What is left on the map then is where to look: "south". `tests/hints_test.js` reads every hint of every quiz in both languages.
+- A combination of two clues: after the answer each clue can be pointed at and shows its areas (`cluesOf`).
