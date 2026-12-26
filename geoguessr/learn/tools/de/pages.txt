@@ -1849,7 +1849,7 @@ Learnable maps for GeoGuessr
 Phone codes, road signs, bollards, provinces: learn them on a map, play short quizzes and see how far you are.
 = Vorwahlen, Schilder, Leitpfosten, Provinzen: Lern sie auf der Karte, spiel kurze Quizrunden und sieh, wie weit du bist.
 Learnable maps
-= Lernkarten
+= Learnable maps
 Search a state, city, phone code, country or topic
 = Such einen Bundesstaat, eine Stadt, eine Vorwahl, ein Land oder ein Thema
 Search: Texas, I-80, +84 236, phone Vietnam
@@ -6495,12 +6495,12 @@ Ramon FVelasquez
 ## patch-notes
 Patch notes: learnable maps
 = Versionshinweise: Learnable maps
+All maps
+= Alle Karten
 What is new, better and fixed on the learnable maps for GeoGuessr.
 = Was auf den Lernkarten für GeoGuessr neu, besser und behoben ist.
 Patch notes
 = Versionshinweise
-← All maps
-= ← Alle Karten
 
 ## road-lines-world
 Road lines: color

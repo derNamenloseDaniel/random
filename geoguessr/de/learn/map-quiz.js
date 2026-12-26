@@ -6,7 +6,7 @@ const C = window.LEARN, D = window.LEARN_DATA, GEO = window.LEARN_GEO, FAM = C.f
 const playBtn = `<a class="gg" href="${PLAY}" target="_blank" rel="noopener" title="Vorwahlkarten für ${C.country} auf GeoGuessr"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C5.9 1 1 5.8 1 11.8 1 19.600 12 29 12 29s11-9.400 11-17.200C23 5.800 18.100 1 12 1z" fill="#e8323c" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11.500" r="4.200" fill="#fff"/></svg>Auf GeoGuessr spielen</a>`;
 document.body.innerHTML = `
 <header>
-  <div class="name"><a href="learnable-overview.html">← Alle Karten</a><h1 style="display:grid">${HIST.headline(C.views)}</h1></div>
+  <div class="name">${HIST.BRAND}<h1 style="display:grid">${HIST.headline(C.views)}</h1></div>
   ${focusTop}
   ${C.lesson ? '<button id="learn" title="Eine kurze geführte Lektion"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Lernen</button>' : ""}
   <div class="seg" role="group" aria-label="Ziffern zum Lernen"><button id="m2" title="Die ersten zwei Ziffern: große Gebiete (2)">2-stellig</button><button id="m3" title="Drei Ziffern: feinere Gebiete. Gleiche Farbe heißt gleiche erste zwei Ziffern (3)">3-stellig</button>${window.LEARN.other ? `<a href="${window.LEARN.other.page}" title="${window.LEARN.other.title}"><span>${window.LEARN.other.label}</span><span>${window.LEARN.other.short}</span></a>` : ""}</div>
@@ -622,7 +622,7 @@ function ask(done) {
   if ($("#num")) $("#num").innerHTML = `<span>${n.f}</span>`; else { marks(); const [x, y] = REG[mode][Q.key].l[nthOf(Q.id)]; if (!panes[0].sees(x, y)) fit(Q.set in FAM ? D.r2[Q.set].b : undefined); } $("#msg").className = ""; if (done) $("#msg").innerHTML = `<span class="yes">✓ ${done}</span>`; else $("#msg").textContent = Q.type !== "find" ? "Welche Nummer hat das markierte Gebiet? Klick sie an oder tipp sie ein." : Q.asked ? "Woher kommt diese Nummer?" : `Klick auf ${road ? "den Ort" : "das Gebiet"}, aus dem diese Nummer kommt. Die ersten ${mode} Ziffern der Vorwahl entscheiden.`;
   $("#hint").disabled = $("#skip").disabled = false; score(); paint(); Round.ask(Q, () => answer(null));
 }
-function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
+function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Duel.part(Q) / Q.keys.length * 100 + "%"; }
 const LONG = CODES.some(c => c.length > 3), isTown = c => `ist ${esc(name(c))}${city(c) !== name(c) ? ` (${esc(city(c))})` : ""}${LONG && mode === 3 && c.length === 3 ? `<span class="small soft">, nur 3 Ziffern</span>` : ""}`, describe = () => `<b>0${Q.code}</b> ${isTown(Q.code)}`; // the town in brackets is the one on the map
 function hint() {
   if (!live() || Q.reveal || Q.hinted) return; Q.hinted = true; $("#hint").disabled = true;
