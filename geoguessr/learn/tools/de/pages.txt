@@ -32,6 +32,8 @@ CC BY-SA 3.0
 =
 CC BY-SA 2.0
 =
+Nordengrün
+=
 Jana Olive joy
 =
 Ronyrules
@@ -404,13 +406,13 @@ In the north, some signs are in German and Sorbian.
 = Im Norden sind manche Schilder deutsch und sorbisch.
 Look for the yellow sign at the start of a town. The district is in the last line.
 = Such das gelbe Ortsschild am Ortseingang. Der Landkreis steht in der letzten Zeile.
-Yellow town sign: Waldacker, Stadt Rödermark, Kreis Offenbach
-= Gelbes Ortsschild: Waldacker, Stadt Rödermark, Kreis Offenbach
-Waldacker
+Yellow town sign: Neustadt, Stadt Titisee-Neustadt, Lkr. Breisgau-Hochschwarzwald
+= Gelbes Ortsschild: Neustadt, Stadt Titisee-Neustadt, Lkr. Breisgau-Hochschwarzwald
+Neustadt
 =
 : the part of town you are in (Stadtteil).
 = : der Stadtteil, in dem du bist.
-Stadt Rödermark
+Stadt Titisee-Neustadt
 =
 : the town it belongs to. Villages have
 = : die Stadt, zu der er gehört. Bei Dörfern steht hier
@@ -418,7 +420,7 @@ Gemeinde
 =
 here.
 = .
-Kreis Offenbach
+Lkr. Breisgau-Hochschwarzwald
 =
 : the district. Find this one on the map. Often written
 = : der Landkreis. Den suchst du auf der Karte. Oft steht dort
@@ -4240,10 +4242,10 @@ Ministry of Information and Communications
 = Ministerium für Information und Kommunikation
 . Each one covers one of the 63 provinces from before July 2025. Outlines:
 = . Jede gehört zu einer der 63 Provinzen von vor Juli 2025. Umrisse:
-Free-GIS-Data
+geoBoundaries
 =
-, simplified. Road map: roads and towns &copy;
-= , vereinfacht. Straßenkarte: Straßen und Orte &copy;
+(OCHA and Government of Viet Nam, 2020, CC BY 3.0 IGO), simplified. Road map: roads and towns &copy;
+= (OCHA und Regierung von Vietnam, 2020, CC BY 3.0 IGO), vereinfacht. Straßenkarte: Straßen und Orte &copy;
 (ODbL), rivers, lakes and countries
 = (ODbL), Flüsse, Seen und Länder
 . The dashed lines there are today's 34 provinces.
@@ -4534,8 +4536,8 @@ No area code starts like this. For codes from before 2017 see the switch at the 
 = Keine Vorwahl beginnt so. Für Vorwahlen von vor 2017 gibt es den Umschalter oben.
 Each code covers one of the 63 provinces from before July 2025. The dashed lines show today's 34 provinces. Outlines:
 = Jede Vorwahl gehört zu einer der 63 Provinzen von vor Juli 2025. Die gestrichelten Linien zeigen die heutigen 34 Provinzen. Umrisse:
-. Outlines are simplified, so close to a line they can be slightly off.
-= . Die Umrisse sind vereinfacht und können nahe an einer Linie leicht abweichen.
+(OCHA and Government of Viet Nam, 2020, CC BY 3.0 IGO), simplified, so close to a line they can be slightly off.
+= (OCHA und Regierung von Vietnam, 2020, CC BY 3.0 IGO), vereinfacht und nahe an einer Linie manchmal leicht daneben.
 
 # pole-plates-japan
 Learnable Pole Plates Japan
@@ -5193,8 +5195,8 @@ In July 2025 the 63 provinces were merged into 34. Most signs and all phone code
 = Im Juli 2025 wurden die 63 Provinzen zu 34 zusammengelegt. Die meisten Schilder und alle Vorwahlen folgen noch den alten, beide lohnen sich also. Oben kannst du umschalten.
 Outlines:
 = Umrisse:
-, simplified, without the far-away islands. Road map: roads and towns &copy;
-= , vereinfacht, ohne die weit entfernten Inseln. Straßenkarte: Straßen und Orte &copy;
+(OCHA and Government of Viet Nam, 2020, CC BY 3.0 IGO), simplified, without the far-away islands. Road map: roads and towns &copy;
+= (OCHA und Regierung von Vietnam, 2020, CC BY 3.0 IGO), vereinfacht, ohne die weit entfernten Inseln. Straßenkarte: Straßen und Orte &copy;
 (ODbL), rivers and countries
 = (ODbL), Flüsse und Länder
 . Officially the capitals are wards now. The map shows the well-known town instead.

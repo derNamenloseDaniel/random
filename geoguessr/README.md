@@ -102,6 +102,6 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 - Philippines: provinces from geoBoundaries (NAMRIA, PSA, OCHA), brought up to date in `learn/tools/philippines_regions.py` (Maguindanao split in 2022, Negros Island Region 2024, Sulu in Region IX since 2025). Phone codes: Wikipedia. Roads: OpenStreetMap.
 - Indonesia: provinces and kabupaten from OpenStreetMap. Regional clues of Indonesia and India: guides of the GeoGuessr community, checked against photos on Wikimedia Commons and KartaView; every photo names its author and license.
 - Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.
-- Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.
+- Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from geoBoundaries, put together from the districts (`learn/tools/vietnam_outlines.py`).
 - Road map: roads and Vietnamese towns © OpenStreetMap contributors (ODbL), rivers, lakes and countries from Natural Earth.
 - City sizes: GeoNames (CC BY 4.0) and Natural Earth, added by `learn/tools/population.py`. They decide which cities show at which zoom and how big the dot is. Capitals of states and provinces get a second ring; the list is in `learn/towns.js`.
