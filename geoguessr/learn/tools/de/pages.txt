@@ -4544,20 +4544,20 @@ Two-digit numbers below each other: Hokkaido. Lines between the numbers: Okinawa
 = Zweistellige Zahlen untereinander: Hokkaido. Striche zwischen den Zahlen: Okinawa.
 Tall and full of two-digit numbers, the small ones on top.
 = Hoch und voller zweistelliger Zahlen, die kleinen oben.
-One wide plate with a line name and a large number.
-= Ein breites Schild mit dem Namen der Leitung und einer großen Zahl.
-Kanji from left to right, one large number, a date at the bottom. Some plates are dark.
-= Kanji von links nach rechts, eine große Zahl, unten ein Datum. Manche Schilder sind dunkel.
-The only plate with round ends.
-= Das einzige Schild mit runden Enden.
+One wide plate with a line name and a large number, white or yellow.
+= Ein breites Schild mit dem Namen der Leitung und einer großen Zahl, weiß oder gelb.
+Kanji from left to right, one large number, often a date at the bottom. Some plates are dark.
+= Kanji von links nach rechts, eine große Zahl, unten oft ein Datum. Manche Schilder sind dunkel.
+The only plate with round ends. Large digits, sometimes a katakana letter. Often cream.
+= Das einzige Schild mit runden Enden. Große Ziffern, manchmal ein Katakana-Zeichen. Oft cremefarben.
 Several wide, flat plates. A line with four digits, then a letter and a long number.
 = Mehrere breite, flache Schilder. Eine Zeile mit vier Ziffern, dann ein Buchstabe und eine lange Zahl.
-The name runs from top to bottom, in kanji or katakana.
-= Der Name läuft von oben nach unten, in Kanji oder Katakana.
-Katakana moved to the right. Often an orange arrow above.
-= Katakana nach rechts gerückt. Oft ein orangefarbener Pfeil darüber.
-Katakana moved to the left, a logo on top.
-= Katakana nach links gerückt, oben ein Logo.
+The name runs from top to bottom, in kanji or katakana. Parts of Chugoku have such plates too.
+= Der Name läuft von oben nach unten, in Kanji oder Katakana. Auch Teile von Chugoku haben solche Schilder.
+Katakana moved to the right. Often an orange arrow above. Some parts have plates like Kansai or Shikoku.
+= Katakana nach rechts gerückt. Oft ein orangefarbener Pfeil darüber. Manche Teile haben Schilder wie Kansai oder Shikoku.
+Katakana moved to the left, a logo on top. Parts of Chugoku have such plates too.
+= Katakana nach links gerückt, oben ein Logo. Auch Teile von Chugoku haben solche Schilder.
 One large katakana letter, then numbers from top to bottom.
 = Ein großes Katakana-Zeichen, dann Zahlen von oben nach unten.
 Short lines between the numbers, usually three plates.
@@ -9853,8 +9853,8 @@ Kanji from left to right
 = Kanji von links nach rechts
 One large number
 = Eine große Zahl
-Date at the bottom
-= Datum ganz unten
+Often a date
+= Oft ein Datum
 Dark plate, the number runs down
 = Dunkles Schild, Zahl von oben nach unten
 Round ends
@@ -9919,7 +9919,8 @@ Thin rod
 = Dünner Stab
 Wide orange box
 = Breiter orangefarbener Kasten
-
+Large digits
+= Große Ziffern
 ## clues-india
 Spike on top
 = Spitze ganz oben
