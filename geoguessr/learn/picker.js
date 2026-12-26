@@ -127,18 +127,19 @@ window.quizPicker = api => {
     },
     /* after a round: the ways that make sense from here, the best one first. In order, then mixed, then the next part, then everything */
     ways(q, miss, begin) { // q: the round that is over
-      const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
+      const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => Round.part(s.n) ? Round.many(Round.part(s.n)) : s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
       if (q.rival) add("rematch", q.rival.team ? "Together again" : "Rematch", () => { if (q.rival.live) return Live.rematch(); Duel.against(q.rival); begin(undefined, q.row); });
       if (miss.length) add("again", "Retry missed", () => begin(miss, q.row, from));
       if (q.set === "due") l.push({id:"maps", t:"All maps", href:"learnable-overview.html"});
       else {
         const open = src?.group && all.slice(all.indexOf(src) + 1).concat(all).find(s => s.group && s !== src && s.done < s.n);
-        if (!miss.length && !retry) { if (q.row) add("mix", "Now mixed", set(src || whole, false)); else if (src?.group && open) add("onward", `Next: ${name(open)}`, set(open, false)); else if (from !== "all") add("all", name(whole), set(whole, false)); }
+        if (q.some && !q.rival && src) add("full", src.id === "all" || !src.group ? src.label : `${src.label} (${src.n})`, () => { Round.some = 0; begin(undefined, q.row); }); // some of them are done: now everything
+        else if (!miss.length && !retry) { if (q.row) add("mix", "Now mixed", set(src || whole, false)); else if (src?.group && open) add("onward", `Next: ${name(open)}`, set(open, false)); else if (from !== "all") add("all", name(whole), set(whole, false)); }
         if (retry && src) add("whole", name(src), set(src, q.row));
         if (!retry || miss.length < q.keys.length) add("next", "Again", () => retry ? begin(q.keys, q.row, from) : begin(undefined, q.row));
-        if (from !== "all" && !l.some(w => w.id === "all")) add("all", name(whole), set(whole, q.row));
+        if (from !== "all" && !q.some && !l.some(w => w.id === "all")) add("all", name(whole), set(whole, q.row));
       }
-      if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Suggest a quiz" : "Other quiz", go:duel ? Live.choose : p.open}; if (!miss.length && !retry && !q.row && from === "all") l.unshift(w); else l.push(w); } // everything is right: something new
+      if (l.length < 4) { const duel = q.rival?.live && Live.within, w = {id:"other", t:duel && Live.guest ? "Suggest a quiz" : "Other quiz", go:duel ? Live.choose : p.open}; if (!miss.length && !retry && !q.row && !q.some && from === "all") l.unshift(w); else l.push(w); } // everything is right: something new
       return {html:l.map((w, i) => { const c = `btn${i ? "" : " main"}${i || miss.length ? "" : " nudge"}`; return w.href ? `<a class="${c}" id="${w.id}" href="${w.href}">${w.t}</a>` : `<button class="${c}" id="${w.id}">${esc(w.t)}</button>`; }).join(""), wire() { for (const w of l) if (w.go) document.getElementById(w.id).onclick = () => w.go(); }};
     },
     refresh() { if (p.on) { over = null; draw(); } }, // another layer was opened
@@ -150,13 +151,16 @@ window.quizPicker = api => {
     p.keys = sets.find(q => q.id === (id || now().id)).keys(); p.line = !!api.order() && api.ordered(); api.show(!id);
   }
   function mark() { // what is selected, in words. The button says what will start
-    const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; if (Live.pick) { $("#pgo").disabled = $("#plive").disabled; Live.peeked(); } // what only this player has to repeat
+    const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; const n = Round.part(s.n) || s.n, many = $(".pmany"); if (many.dataset.n !== String(s.n)) many.outerHTML = amount(s); if (Live.pick) { $("#pgo").disabled = $("#plive").disabled; Live.peeked(); } // what only this player has to repeat
     const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} of ${s.n} right` : "", s.best ? `best time ${s.best}` : ""].filter(Boolean).join(" · ");
-    $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard(s)) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc([TYPE[api.type().replace(/w$/, "")]?.[1], s.note].filter(Boolean).join(" "))}</p>`;
-    $("#pgo").innerHTML = `${Live.pick ? Live.guest ? "Suggest this quiz" : "Take this quiz" : "Start"} <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
+    $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard({...s, n})) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc([TYPE[api.type().replace(/w$/, "")]?.[1], s.note].filter(Boolean).join(" "))}</p>`;
+    $("#pgo").innerHTML = `${Live.pick ? Live.guest ? "Suggest this quiz" : "Take this quiz" : "Start"} <span>${esc(api.count(n))}${api.order() && api.ordered() ? " in order" : ""}</span>`; look(null);
   }
   function times() { // time rush: no limit, three times that fit this quiz, or a time of your own
     const o = Round.choices(api.rush()), v = Round.rush, own = v && !o.includes(v); return `<fieldset class="pseg prush" title="Answer each question within this time."><legend class="vh">Time rush</legend><div><b aria-hidden="true">Time rush</b>${[0, ...o].map(s => `<label><input type="radio" name="rush" value="${s || ""}"${s === v ? " checked" : ""}><span>${s ? Round.say(s) : "Off"}</span></label>`).join("")}<label class="own${own ? " on" : ""}" title="A time of your own, 1 to 120 seconds"><input id="rushown" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="…" aria-label="A time of your own in seconds" value="${own ? v.toLocaleString(document.documentElement.lang) : ""}"><span>s</span></label></div></fieldset>`;
+  }
+  function amount(s) { // how many questions: all, a few numbers that fit what is chosen, or a number of your own. A small part is always asked as a whole: the row stays, so nothing moves
+    const v = Round.part(s.n), o = Round.amounts(s.n), own = v && !o.includes(v), off = s.n <= Round.LEAST; return `<fieldset class="pseg prush pmany" data-n="${s.n}"${off ? " disabled" : ""} title="${off ? "So few are always asked all together." : "Which ones is drawn anew each round. Points come with all questions."}"><legend class="vh">Questions</legend><div><b aria-hidden="true">Questions</b>${[0, ...o].map(c => `<label><input type="radio" name="many" value="${c || ""}"${c === v ? " checked" : ""}><span>${c || "All"}</span></label>`).join("")}<label class="own${own ? " on" : ""}" title="A number of your own, from 10 on"><input id="manyown" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="…" aria-label="A number of your own" value="${own ? v : ""}"></label></div></fieldset>`;
   }
   function draw() {
     sets = api.sets(); const types = api.types(), kind = t => /w$/.test(t) ? t.slice(0, -1) : t, kinds = types.filter(t => kind(t) === t), own = t => types.filter(q => kind(q) === t), me = kind(api.type()), o = api.order(), at = $(".pbody")?.scrollTop || 0, ty = [api.type()], maps = api.maps() ? [false, true] : [false], row = [!!o && api.ordered()];
@@ -166,14 +170,14 @@ window.quizPicker = api => {
       ${o ? `<fieldset class="pseg"><legend class="vh">Order</legend><div>${choice("order", "", !api.ordered(), MIX, "Mixed", behind(ty, [false], maps), "Like in the game.")}${choice("order", "1", api.ordered(), LINE, "In order", behind(ty, [true], maps), `${o} Good for learning.`)}</div></fieldset>` : ""}
       ${api.maps() ? `<fieldset class="pseg"><legend class="vh">Map</legend><div>${choice("map", "", !api.road(), AREAS, api.areaMap || "Code map", behind(ty, row, [false]), "The areas are drawn. Good to start with.")}${choice("map", "1", api.road(), ROADS, "Road map", behind(ty, row, [true]), "Harder, like in the game: only towns, borders and roads.")}</div></fieldset>` : ""}
       ${api.scope?.() ? `<fieldset class="pseg"><legend class="vh">Countries</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "All countries", api.scope()[2](false), "Also those that never come up.")}${choice("scope", "1", api.scope()[0], EYE, "In GeoGuessr", api.scope()[2](true), "Only countries that come up in the game.")}</div></fieldset>` : ""}
-      ${times()}
+      ${times()}${amount(now())}
       <fieldset class="plist"><legend class="vh">What</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || (s.id in {all:1, due:1, short:1, top:1} ? ICON[s.id] : "")}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
       <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live duel: both play at the same time, on two devices">${Duel.SWORDS}<span>Duel</span></button></div></div>`; $("#plive").hidden = Live.pick; if (Live.within) { const g = Live.guest; $("#plive span").textContent = g ? "Suggest" : "For the duel"; $("#plive").title = g ? "Suggest this quiz to the host" : "Play this quiz in the lobby"; }
     if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); $("#plive").onclick = () => { p.close(); Live.host(); }; mark(); $(".pbody").scrollTop = at;
   }
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {
-    if (opts?.contains(e.target)) return setTimeout(mark); const {name, value} = e.target; if (name === "lmap") return Live.map(value); if (e.target.id === "rushown" || name === "rush") { Round.rush = value; draw(); return name ? $("input[name=rush]:checked")?.focus({preventScroll:true}) : undefined; } if (name === "set") { fresh = true; api.setSet(value); return mark(); }
+    if (opts?.contains(e.target)) return setTimeout(mark); const {name, value} = e.target; if (name === "lmap") return Live.map(value); if (e.target.id === "rushown" || name === "rush") { Round.rush = value; draw(); return name ? $("input[name=rush]:checked")?.focus({preventScroll:true}) : undefined; } if (e.target.id === "manyown" || name === "many") { Round.some = +value >= now().n ? 0 : value; draw(); return name ? $("input[name=many]:checked")?.focus({preventScroll:true}) : undefined; } if (name === "set") { fresh = true; api.setSet(value); return mark(); }
     if (name === "type") api.setType(api.types().includes(value + "w") && writes ? value + "w" : value); else if (name === "write") { writes = !!value; api.setType(api.type().replace(/w$/, "") + value); } else if (name === "map") api.setRoad(!!value); else if (name === "scope") api.scope()[1](!!value); else api.setOrdered(!!value); draw(); $(`input[name=${name}]:checked`)?.focus({preventScroll:true});
   });
   box.addEventListener("submit", e => { e.preventDefault(); if (p.on && Live.pick) return Live.picked(true); if (p.on) { p.close(true); api.start(); } });
