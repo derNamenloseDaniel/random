@@ -1,3 +1,16 @@
+# Task for the session that goes on here
+
+1. Merge `origin/main` (1.51). Both sides changed `teach.css`, `map-quiz.css`, `look.css`, `quiz.js`, `map-quiz.js` since 1.49, keep both. 1.50 brought a countdown before every quiz and a lobby button (`#count`, `#dpill` in `duel.css`).
+2. Overlaps, the owner's most important point: on phones the app is hard or impossible to use in places because parts of the interface cover each other. Find all of them, on every kind of page and in every state, at 320, 360, 390 and 430 px, landscape, tablet and desktop, English and German, including duel windows, chat, countdown, notes, search, profile and points window. Fix the cause, not each case alone. Set layout rules (proposals below), write them into `geoguessr/learn/QUIZ.md`, put the layers into variables in `theme.css`, build `tests/overlap_test.js` and list it in `tests/run.js` and `.github/workflows/tests.yml`. Prove once that it finds an overlap made on purpose.
+3. Finish the look: `duel.css` (now part of this branch), `icon.svg` in the new colors, the failing check in `tips_test.js`, the ring boxes in the picture viewer, contrast measured again.
+4. Run every suite through the `Tests` workflow on this branch and fix what fails.
+
+Do not change behavior in `live.js`, `duel.js`, `picker.js`, `sync/worker.js` beyond what an overlap needs, other branches work there. `redesign-tools/` goes at the end, too.
+
+Rules for all branches: English and German (`tools/release/README.md` on `main`), 0 German problems. Commit and push to this branch after every finished step, never to `main`; no merge into `main`, no pull request. Generated German files, the version note and `?v=` numbers stay out of the commits, they come at the merge; propose the note line (EN and DE) in the report. No personal data, this repository is public. Compare failing suites with the latest run of `main`. Answer the owner in German, short. At the end remove this file and report: what changed, test results, what is open.
+
+---
+
 # Handover: redesign of the learnable maps in a game look
 
 Branch `feat/redesign`, 3 commits on top of f06a985 (version 1.49), nothing pushed. Written on 2026-12-26, when the work moved from the local PC to the cloud.
