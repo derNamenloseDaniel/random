@@ -1058,14 +1058,10 @@ Almost blank: only the shape gives it away.
 = Fast leer: Nur die Form verrät es.
 Outline of a digit
 = Umriss einer Ziffer
-Three small, flat plates with space between them.
-= Drei kleine, flache Schilder mit Abstand dazwischen.
 Four digits, then letter and number
 = Vier Ziffern, dann Buchstabe und Zahl
 Yellow extra plate
 = Gelbes Zusatzschild
-One more flat plate
-= Noch ein flaches Schild
 The name is in kanji.
 = Der Name steht in Kanji.
 Name from top to bottom
@@ -1104,6 +1100,8 @@ Very plain: no date at the bottom.
 = Sehr schlicht: unten kein Datum.
 Kanji from left to right
 = Kanji von links nach rechts
+Small, flat plates with space between them. The yellow one is extra.
+= Kleine, flache Schilder mit Abstand dazwischen. Das gelbe ist ein Zusatz.
 ## poles-indonesia
 East and North Kalimantan
 = Ost- und Nordkalimantan

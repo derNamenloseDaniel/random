@@ -9919,7 +9919,8 @@ Thin rod
 = Dünner Stab
 Wide orange box
 = Breiter orangefarbener Kasten
-
+Large digits
+= Große Ziffern
 ## clues-india
 Spike on top
 = Spitze ganz oben

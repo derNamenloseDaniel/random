@@ -24,6 +24,9 @@ const Look = (() => {
     return {src:p ? "../learn/" + p.f : u, k:q, plain, p, m:p ? p.m || [] : q && picsOf(q).some(p => src(p) === u) ? marksOf(q, nth(q, u)) : [], cap:e.closest(".shots figure")?.querySelector("figcaption")?.textContent || ""};
   }
 
+  /* the box of a picture gets exactly its shape (--r in look.css), so the rings lie where they belong on wide ones too */
+  const shaped = (img, then) => { const f = () => { img.style.setProperty("--r", img.naturalWidth / img.naturalHeight || 1); then?.(); }; img.complete && img.naturalWidth ? f() : img.onload = f; };
+
   /* ---- mouse: large beside the small one ---- */
   let tip = null, timer = 0;
   function hide() { clearTimeout(timer); tip?.remove(); tip = null; }
@@ -31,7 +34,7 @@ const Look = (() => {
     const a = about(e), r = e.getBoundingClientRect(); hide(); tip = document.createElement("div"); tip.id = "lktip"; tip.setAttribute("aria-hidden", true);
     tip.innerHTML = `${framed(a.src, "", a.m)}${a.k ? `<strong>${esc(I[a.k].n)}</strong>` : a.cap ? `<strong>${esc(a.cap)}</strong>` : ""}${legend(a.m)}`; document.body.append(tip);
     const img = tip.querySelector("img"), put = () => { if (!tip) return; const W = innerWidth, H = innerHeight, w = tip.offsetWidth, h = tip.offsetHeight, x = r.left - w - 14 > 6 ? r.left - w - 14 : Math.min(W - w - 6, r.right + 14), y = Math.max(6, Math.min(H - h - 6, r.top + r.height / 2 - h / 2)); tip.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; tip.classList.add("on"); };
-    img.complete && img.naturalWidth ? put() : img.onload = put;
+    shaped(img, put);
   }
   document.addEventListener("pointerover", e => {
     const t = e.target; if (e.pointerType !== "mouse" || !t.matches?.(PICS)) return; clearTimeout(timer); const r = t.getBoundingClientRect(); if (r.height > 260 || document.querySelector("#look")) return;
@@ -53,7 +56,7 @@ const Look = (() => {
         <div class="lkside">${legend(x.m)}${v && hintOf(k) && !(L.clues && !v.on) ? `<p class="hook">${refs.text(hintOf(k), full(k))}</p>` : ""}${x.p?.d ? `<p>${refs.text(x.p.d)}</p>` : ""}${x.p ? `<p class="small soft">Foto: <a href="${esc(x.p.url)}" target="_blank" rel="noopener">${esc(x.p.by)}</a>, <a href="${esc(x.p.lu)}" target="_blank" rel="noopener">${esc(x.p.lic)}</a></p>` : ""}
         ${pics.length > 1 ? `<h3>${pics.every(p => p.p) ? "Echte Fotos" : pics.some(p => p.p) ? "Zeichnung und echte Fotos" : "Weitere Bilder"}</h3><div class="lkpics">${pics.map((p, n) => `<button data-pic="${n}" aria-pressed="${n === at}" aria-label="Bild ${n + 1} von ${pics.length}"><img src="${esc(p.src)}" alt=""></button>`).join("")}</div>` : ""}
         ${g.length > 1 ? `<h3>Vergleichen</h3><div class="lkcmp">${g.map(q => `<button data-cmp="${esc(q)}" aria-pressed="${q === k}"><img src="${esc(pic(q))}" alt=""><span>${esc(I[q].n)}</span></button>`).join("")}</div>` : ""}</div></div>`;
-      zoomable(d.querySelector(".lkstage")); if (first) d.querySelector(".x").focus();
+      shaped(d.querySelector(".lkstage img")); zoomable(d.querySelector(".lkstage")); if (first) d.querySelector(".x").focus();
       for (const li of d.querySelectorAll(".lklist li")) { const n = [...li.parentNode.children].indexOf(li), r = d.querySelectorAll(".lkstage i")[n]; li.onpointerenter = () => r.classList.add("on"); li.onpointerleave = () => r.classList.remove("on"); }
     }
     d.onclick = e => {
