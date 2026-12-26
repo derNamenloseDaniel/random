@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- Every sound and every piece of music of sound.js to listen to, played by the same code as in the quizzes. Linked nowhere, no part of the maps: open it by its address.
+     English and German in one page (translate.js does not come here). Sounds that WHEN does not know get a button all the same, below "Others". Nothing is saved: the settings of the maps stay as they are. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Sounds and music</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../theme.css">
+<style>
+  main{max-width:900px;margin:0 auto;padding:20px 18px 80px} h1{margin:0;font-size:26px} h2{margin:30px 0 8px;font-size:19px} .top{display:flex;justify-content:space-between;align-items:start;gap:16px}
+  .vol{display:grid;grid-template-columns:auto minmax(80px,300px) 3.5em auto;gap:6px 14px;justify-content:start;align-items:center;margin-top:16px} .vol input{width:100%;accent-color:var(--accent)} .vol .btn{grid-row:1/3;grid-column:4}
+  .one{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line)} .one .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:end} .one .code{margin-right:8px} .steps{display:flex;flex-wrap:wrap;gap:6px;justify-content:end;align-items:center;padding:0 0 10px} .steps.idle{opacity:.6} .btn.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  #snd{display:none} @media (max-width:560px){.one{grid-template-columns:1fr} .one .row,.steps{justify-content:start} .vol{grid-template-columns:auto minmax(80px,1fr) 4em} .vol .btn{grid-row:auto;grid-column:1/-1;justify-self:start}}
+</style>
+<script>Storage.prototype.setItem = () => {}; // before sound.js: it would save the volumes for the maps</script>
+<script src="../sound.js"></script>
+</head><body><main></main>
+<script>
+"use strict";
+const FIRST = Sound.first, $ = s => document.querySelector(s); let vol = {fx:60, music:35};
+let lang = ""; try { lang = localStorage.getItem("learn.lang") || ""; } catch {} if (!/^(en|de)$/.test(lang)) lang = /^de/i.test(navigator.language) ? "de" : "en";
+const say = ([en, de]) => lang === "de" ? de : en;
+
+const TEXT = {
+  title:["Sounds and music", "Töne und Musik"], lead:["Played as in the quizzes. The word in front is the name of a sound, use it to say what should change. Nothing here changes your own settings.", "So klingt es im Quiz. Das Wort vor der Beschreibung ist der Name des Tons, damit lässt sich sagen, was anders werden soll. Deine eigenen Einstellungen bleiben, wie sie sind."],
+  music2:["What can be chosen in the options. Where it plays at first is in brackets.", "Das lässt sich in den Optionen wählen. Wo es zu Beginn spielt, steht in Klammern."],
+  file:["No music here: a page opened as a file cannot load it.", "Hier gibt es keine Musik: Eine als Datei geöffnete Seite kann sie nicht laden."],
+  climbs:["Builds up during the round:", "Steigert sich in der Runde:"], step:["Step", "Stufe"], turns:["{0} versions, one after the other", "{0} Fassungen, eine nach der anderen"], from:["Music:", "Musik:"],
+  fx:["Sounds", "Töne"], music:["Music", "Musik"], reset:["Defaults", "Vorgaben"], play:["Play", "Anhören"], all:["Play all sounds", "Alle Töne abspielen"], stop:["Stop", "Stopp"], other:["Others", "Weitere"], lang:["Deutsch", "English"], none:["This browser plays no sound.", "Dieser Browser spielt keinen Ton."]
+};
+/* name: [when it is heard, [text of the button, options of the call] for each kind of it]. No kinds: one button */
+const n = (...l) => l.map(n => [String(n), {n}]);
+const WHEN = [
+  [["In a quiz", "Im Quiz"], {
+    count:[["Countdown: 3, 2, 1", "Countdown: 3, 2, 1"]], go:[["The countdown is over", "Der Countdown ist vorbei"]], start:[["A round starts without a countdown", "Eine Runde startet ohne Countdown"]],
+    right:[["Right. Higher with every right answer in a row", "Richtig. Höher mit jeder richtigen Antwort in Folge"], n(1, 2, 4, 6, 8)], combo:[["3, 5, 10, 20 … right in a row", "3, 5, 10, 20 … richtige in Folge"], n(3, 5, 10, 20)], helped:[["Right, but with a hint", "Richtig, aber mit Tipp"]],
+    wrong:[["Wrong. Soft: wrong once more at the same question", "Falsch. Leise: noch einmal falsch bei derselben Frage"], [[["first", "zuerst"], {}], [["soft", "leise"], {soft:true}]]], next:[["The right place is clicked after a miss", "Nach einem Fehler die richtige Stelle angeklickt"]], hint:[["A hint", "Ein Tipp"]], show:[["“Show me”", "„Zeigen“"]],
+    tick:[["Time rush: the last seconds", "Time Rush: die letzten Sekunden"], [3, 2, 1].map(left => [String(left), {left}])], late:[["Time is up", "Die Zeit ist um"]], end:[["The round is over", "Die Runde ist vorbei"]], perfect:[["A perfect round", "Eine perfekte Runde"]]}],
+  [["Points and lessons", "Punkte und Lektionen"], {
+    points:[["Points after a round", "Punkte nach einer Runde"]], milestone:[["A milestone is reached", "Ein Meilenstein ist erreicht"]], star:[["Stars after an exercise", "Sterne nach einer Übung"], n(1, 2, 3)], like:[["A map gets a like", "Eine Karte bekommt ein Like"]], page:[["The next page of a lesson", "Die nächste Seite einer Lektion"]], tap:[["A click on an area of the map", "Ein Klick auf ein Gebiet der Karte"]]}],
+  [["Live duel", "Live-Duell"], {
+    join:[["Somebody comes into the lobby", "Jemand kommt in die Lobby"]], knock:[["Somebody asks to join", "Jemand möchte beitreten"]], ready:[["Somebody is ready", "Jemand ist bereit"]], invite:[["A guest suggests a quiz, a friend invites you", "Ein Gast schlägt ein Quiz vor, ein Freund lädt dich ein"]], match:[["The duel starts while another tab is in front", "Das Duell startet, während ein anderer Tab vorne ist"]],
+    chat:[["A message", "Eine Nachricht"]], emote:[["An emote, a little different every time", "Ein Emote, jedes Mal ein wenig anders"]], rival:[["The other one has finished, you have not", "Der andere ist fertig, du noch nicht"]], won:[["Won", "Gewonnen"]], lost:[["Lost", "Verloren"]]}]
+];
+const WHERE = {quiz:["quiz", "Quiz"], rush:["time rush", "Time Rush"], duel:["duel", "Duell"], learn:["lessons", "Lektionen"], explore:["looking around", "Umsehen"]};
+/* several sounds as they follow each other: [seconds, name, options] */
+const ROWS = [
+  [["Countdown and start", "Countdown und Start"], [[0, "count"], [.7, "count"], [1.4, "count"], [2.1, "go"]]],
+  [["Five right in a row, then a miss", "Fünf richtige in Folge, dann ein Fehler"], [[0, "right", {n:1}], [1, "right", {n:2}], [2, "combo", {n:3}], [3, "right", {n:4}], [4, "combo", {n:5}], [5.2, "wrong"], [6, "next"]]],
+  [["A perfect round with points", "Eine perfekte Runde mit Punkten"], [[0, "right", {n:8}], [.35, "perfect"], [1.7, "points"]]],
+  [["Lobby: somebody comes, writes, is ready", "Lobby: jemand kommt, schreibt, ist bereit"], [[0, "join"], [1.2, "chat"], [2.4, "emote"], [3.4, "ready"]]]
+];
+
+let piece = "", timers = [], step = 0;
+const esc2 = t => String(t || "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), esc = o => JSON.stringify(o).replace(/"/g, "&quot;"), one = (name, text, buttons) => `<div class="one"><div>${name ? `<span class="code">${name}</span>` : ""}${text}</div><div class="row">${buttons}</div></div>`;
+function draw() {
+  document.documentElement.lang = lang; document.title = say(TEXT.title); const known = new Set(WHEN.flatMap(g => Object.keys(g[1]))), rest = Sound.names.filter(k => !known.has(k));
+  const groups = [...WHEN.map(([t, l]) => [t, Object.entries(l).filter(([k]) => Sound.names.includes(k))]), ...(rest.length ? [[TEXT.other, rest.map(k => [k, [["", ""]]])]] : [])];
+  $("main").innerHTML = `<div class="top"><h1>${say(TEXT.title)}</h1><button class="btn" id="tongue">${say(TEXT.lang)}</button></div><p class="soft">${say(TEXT.lead)}</p>${window.AudioContext || window.webkitAudioContext ? "" : `<p><b>${say(TEXT.none)}</b></p>`}
+    <div class="vol">${["fx", "music"].map(k => `<label for="v-${k}">${say(TEXT[k])}</label><input type="range" id="v-${k}" min="5" max="100" step="5" value="${vol[k]}"><output id="o-${k}">${vol[k]} %</output>`).join("")}<button class="btn" id="reset">${say(TEXT.reset)}</button></div>
+    <h2>${say(TEXT.music)}</h2><p class="soft">${say(TEXT.music2)}</p>${location.protocol === "file:" ? `<p><b>${say(TEXT.file)}</b></p>` : ""}${Object.entries(Sound.tracks).map(([k, o]) => { const at = Object.keys(WHERE).filter(m => FIRST[m] === k).map(m => say(WHERE[m])), n = o.files.length; return one(k, `${esc2(o.name)}${at.length ? ` (${at.join(", ")})` : ""}${o.turns && n > 1 ? ` <span class="soft">${say(TEXT.turns).replace("{0}", n)}</span>` : ""}`, `<button class="btn" data-piece="${k}"></button>`)
+      + (o.turns ? "" : `<div class="steps" data-of="${k}">${say(TEXT.climbs)} ${o.files.map((f, i) => `<button class="btn" data-step="${Math.round(i * 3 / (n - 1))}">${say(TEXT.step)} ${i + 1}</button>`).join("")}</div>`); }).join("")}
+    <p class="soft">${say(TEXT.from)} ${[...new Set(Object.values(Sound.tracks).map(o => `<a href="${esc2(o.source)}">${esc2(o.author)}</a>, ${esc2(o.license)}`))].join("; ")}</p>
+    <h2>${say(["One after the other", "Nacheinander"])}</h2>${ROWS.map(([t], i) => one("", say(t), `<button class="btn" data-row="${i}">${say(TEXT.play)}</button>`)).join("")}${one("", "", `<button class="btn" id="all">${say(TEXT.all)}</button>`)}
+    ${groups.map(([t, l]) => `<h2>${say(t)}</h2>${l.map(([k, [when, kinds]]) => one(k, say(when), (kinds || [[TEXT.play, {}]]).map(([b, o]) => `<button class="btn" data-play="${k}" data-o="${esc(o)}">${typeof b === "string" ? b : say(b)}</button>`).join(""))).join("")}`).join("")}`;
+  paint();
+}
+function paint() {
+  for (const b of document.querySelectorAll("[data-piece]")) { const on = b.dataset.piece === piece; b.setAttribute("aria-pressed", on); b.textContent = say(on ? TEXT.stop : TEXT.play); }
+  for (const l of document.querySelectorAll(".steps")) { const on = piece === l.dataset.of; l.classList.toggle("idle", !on); for (const b of l.querySelectorAll("button")) { const is = on && +b.dataset.step === step; b.setAttribute("aria-pressed", is); b.classList.toggle("on", is); } }
+}
+function music(k) { piece = piece === k ? "" : k; Sound.step(step = 0); set(); Sound.listen(piece, 1e9); paint(); } // the same button again: stop
+const quiet = () => { timers.forEach(clearTimeout); timers = []; document.querySelectorAll(".btn.on:not([data-step])").forEach(b => b.classList.remove("on")); };
+const set = o => Sound.set({on:true, mute:false, ...vol, ...o});
+const row = l => { quiet(); for (const [s, name, o, b] of l) timers.push(setTimeout(() => { document.querySelectorAll(".btn.on:not([data-step])").forEach(b => b.classList.remove("on")); b?.classList.add("on"); b?.scrollIntoView({block:"nearest"}); Sound.play(name, o || {}); }, s * 1000)); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const {play, o, piece:m, row:r, step:n} = b.dataset;
+  if (b.id === "tongue") { quiet(); lang = lang === "de" ? "en" : "de"; return draw(); } if (b.id === "reset") { vol = {fx:60, music:35}; set(); quiet(); return draw(); }
+  if (m) return music(m);
+  if (n) { const {of} = b.parentNode.dataset; if (piece !== of) music(of); Sound.step(step = +n); return paint(); } // heard from the next bar on
+  set(); if (play) { quiet(); Sound.play(play, JSON.parse(o)); } if (r) row(ROWS[r][1]); if (b.id === "all") { let t = 0; row([...document.querySelectorAll("[data-play]")].map(b => [(t += 1.6) - 1.6, b.dataset.play, JSON.parse(b.dataset.o), b])); }
+});
+document.addEventListener("input", e => { const k = e.target.id.slice(2); if (!(k in vol)) return; vol[k] = +e.target.value; $("#o-" + k).textContent = vol[k] + " %"; set(); });
+document.addEventListener("change", e => { if (e.target.id === "v-fx") Sound.play("right"); });
+draw(); set();
+</script></body></html>

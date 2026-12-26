@@ -5,8 +5,8 @@
    value    values in the data that follow a rule
    same     strings of the scripts that look like a text but are none */
 const NOUNS = { // noun: gender, plural
-  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Kennzeichen:"n Kennzeichen", Paar:"n Paare", Leitpfosten:"m Leitpfosten", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
-  Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte",
+  Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Département:"n Départements", Nummer:"f Nummern", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Kennzeichen:"n Kennzeichen", Paar:"n Paare", Leitpfosten:"m Leitpfosten", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
+  Straße:"f Straßen", Provinzstraße:"f Provinzstraßen", Stadtstraße:"f Stadtstraßen", Straßenschild:"n Straßenschilder", Präfektur:"f Präfekturen", "US Highway":"m US Highways", Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte", Stadt:"f Städte",
   Schild:"n Schilder", Abspannseil:"n Abspannseile", Mastspitze:"f Mastspitzen", Mast:"m Masten", Flagge:"f Flaggen", Kontinent:"m Kontinente", Teil:"m Teile", Ort:"m Orte", "Größte Stadt":"f größten Städte", Hauptort:"m Hauptorte", Form:"f Formen", Farbe:"f Farben", Sprache:"f Sprachen"
 };
 /* names in the texts that are written differently on the English pages. Together with data.txt: English name -> German name */
@@ -37,6 +37,7 @@ const _de = (() => {
 const PLACES = { // towns and regions with a name of their own in German
   italy:{"Genoa":"Genua", "Milan":"Mailand", "Venice":"Venedig", "Florence":"Florenz", "Rome":"Rom", "Naples":"Neapel", "Trieste":"Triest", "Trento":"Trient", "Bolzano":"Bozen", "Merano":"Meran", "Bressanone":"Brixen", "Mantua":"Mantua", "Padua":"Padua", "Siracusa":"Syrakus", "Taranto":"Tarent", "Sicily":"Sizilien", "Calabria":"Kalabrien", "Sardinia":"Sardinien", "Lombardy":"Lombardei", "Lazio":"Latium", "Liguria":"Ligurien", "Piedmont":"Piemont", "Aosta Valley":"Aostatal", "Tuscany":"Toskana", "Friuli Venezia Giulia":"Friaul-Julisch Venetien", "Veneto":"Venetien", "Trentino-South Tyrol":"Trentino-Südtirol", "Marche":"Marken", "Umbria":"Umbrien", "Apulia":"Apulien", "Campania":"Kampanien", "Abruzzo":"Abruzzen"},
   france:{"Strasbourg":"Straßburg", "Nice":"Nizza", "Mulhouse":"Mülhausen", "Corsica":"Korsika"},
+  "departments-france":{"Strasbourg":"Straßburg", "Nice":"Nizza", "Mulhouse":"Mülhausen", "Corsica":"Korsika", "Channel":"Ärmelkanal", "Rhône":"Rhone", "Alsace":"Elsass", "High Alps":"Hochalpen", "Geneva":"Genf", "Lake Geneva":"Genfersee", "Swiss":"Schweizer", "Spain":"Spanien", "Italy":"Italien", "Belgium":"Belgien", "Germany":"Deutschland", "Luxembourg":"Luxemburg", "Belgian":"belgischen", "Loire and Haute-Loire":"Loire und Haute-Loire"},
   germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
 };
 module.exports = { NOUNS, NAMES, PLACES, words,
@@ -48,7 +49,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
       [`"written"`, `"geschrieben"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[
-      [`SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/"`, `SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/de/"`], [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(w.left, "day")`, `plural(w.left, "Tag")`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],
+      [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(w.left, "day")`, `plural(w.left, "Tag")`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],
       [/plural = \(n, w\) => [^,;]+/, "plural = (n, w) => `${n} ${w}${n === 1 ? \"\" : \"e\"}`"],
       ["`${m.country} ${/^[A-Z][a-z]/.test(m.topic) ? m.topic[0].toLowerCase() + m.topic.slice(1) : m.topic}`", "`${m.country}: ${m.topic}`"]
     ],
@@ -56,7 +57,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     towns:[[`Cape Town`, `Kapstadt`]],
     related:[["m.topic.toLowerCase()", "m.topic"], [`n + " learned "`, `n + " gelernt "`], [`cat.title + " elsewhere"`, `cat.title + " anderswo"`]],
     teach:[[`" , wo es das gibt"`, `", wo es das gibt"`]],
-    quiz:[[`" , wo es das gibt"`, `", wo es das gibt"`],
+    quiz:[[`" , wo es das gibt"`, `", wo es das gibt"`], [`["northwest", "north", "northeast", "west", "center", "east", "southwest", "south", "southeast"]`, `["Nordwesten", "Norden", "Nordosten", "Westen", "Mitte", "Osten", "Südwesten", "Süden", "Südosten"]`],
       [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [`L.thing || "sign"`, `L.thing || "Schild"`], [`C.stateWord || "state"`, `C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")`], [`Cap(C.layers[0].unit[0]) + " map"`, `Cap(C.layers[0].unit[0]) + "karte"`], [`Cap(C.layers[0].clues[0]) + " map"`, `Cap(C.layers[0].clues[0]) + "karte"`], [`["1st", "2nd", "3rd"][n - 1] + " digit"`, `n + ". Ziffer"`],
       ["Quiz<i> me</i>", "Quiz"], ['["Von", v.from]', '["From", v.from]'], ['["Über", ', '["Via", '], ['["Nach", v.to]', '["To", v.to]'], // the names of the rows are ids, see mentions.js
       ["<td>${esc(a)}</td><td>${b.h ?", "<td>${esc(_de.label(a))}</td><td>${b.h ?"], ["`${name}: ${part}`", "`${_de.label(name)}: ${part}`"]
@@ -88,5 +89,5 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     if (/^[NR]\d+ (north|south|east|west) of |^[NR]\d+ near /.test(v)) return v.replace(/(north|south|east|west) of/, (m, a) => ({ north:"nördlich", south:"südlich", east:"östlich", west:"westlich" })[a] + " von").replace(" near ", " bei ");
   },
   keep:(t, f) => f === "mentions" && t.key === "Official capital",
-  same:(k, f) => f === "sync" && /^(AES-GCM|Bearer|Chrome|ECDH|Edge|Firefox|HKDF|Opera|PUT|SHA-256|Safari|Samsung Internet|deriveBits)$/.test(k) || /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
+  same:(k, f) => f === "sync" && /^(AES-GCM|Bearer|Chrome|ECDH|Edge|Firefox|HKDF|Opera|PUT|SHA-256|Safari|Samsung Internet|deriveBits)$/.test(k) || /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}( [A-Z]{2})*$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
 };

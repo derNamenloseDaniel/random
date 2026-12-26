@@ -33,5 +33,5 @@ window.Journey = (() => {
     const l = light(), t = HIST.tally(), n = lit(l), stats = [[n, places(n)], [t.areas, "areas learned"], [t.perfect, t.perfect === 1 ? "perfect round" : "perfect rounds"], [t.stars, "stars"], [t.points, "points"]].filter(s => s[0]).map(([v, w]) => [num(v), w]), tone = v => `hsl(98 ${Math.round(34 + 26 * v)}% ${Math.round(34 + 20 * v)}%)`;
     HIST.share(HIST.journeyCard({face:await Profile.image(), stats, map:{fit:A.fit, shapes:Object.keys(A.items).map(k => [A.items[k][0], l[k] ? tone(l[k]) : ""])}}), `My GeoGuessr journey: ${stats.map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
   }
-  return {html, share, light};
+  return {html, share, light, map};
 })();

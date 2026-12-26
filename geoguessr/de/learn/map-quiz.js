@@ -6,7 +6,7 @@ const C = window.LEARN, D = window.LEARN_DATA, GEO = window.LEARN_GEO, FAM = C.f
 const playBtn = `<a class="gg" href="${PLAY}" target="_blank" rel="noopener" title="Vorwahlkarten für ${C.country} auf GeoGuessr"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C5.9 1 1 5.8 1 11.8 1 19.600 12 29 12 29s11-9.400 11-17.200C23 5.800 18.100 1 12 1z" fill="#e8323c" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11.500" r="4.200" fill="#fff"/></svg>Auf GeoGuessr spielen</a>`;
 document.body.innerHTML = `
 <header>
-  <div class="name"><a href="learnable-overview.html">← Alle Karten</a><h1>${C.title}</h1></div>
+  <div class="name"><a href="learnable-overview.html">← Alle Karten</a><h1 style="display:grid">${HIST.headline(C.views)}</h1></div>
   ${focusTop}
   ${C.lesson ? '<button id="learn" title="Eine kurze geführte Lektion"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Lernen</button>' : ""}
   <div class="seg" role="group" aria-label="Ziffern zum Lernen"><button id="m2" title="Die ersten zwei Ziffern: große Gebiete (2)">2-stellig</button><button id="m3" title="Drei Ziffern: feinere Gebiete. Gleiche Farbe heißt gleiche erste zwei Ziffern (3)">3-stellig</button>${window.LEARN.other ? `<a href="${window.LEARN.other.page}" title="${window.LEARN.other.title}"><span>${window.LEARN.other.label}</span><span>${window.LEARN.other.short}</span></a>` : ""}</div>
@@ -20,13 +20,13 @@ document.body.innerHTML = `
     <div id="style"${GEO ? "" : " hidden"}><button id="vMap" title="Karte umschalten (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button></div>
     <p id="tip" hidden></p>
     <button id="unfold" aria-controls="panel" hidden><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div id="zoom"><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zr" aria-label="Ganzes Land zeigen" title="Ganzes Land zeigen (0)">⤢</button></div>
+    <div id="zoom"><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zr" aria-label="Ganzes Land zeigen" title="Ganzes Land zeigen (0)">⤢</button>${HIST.linkButton}</div>
   </div>
   <aside id="panel">
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Nummer oder Stadt suchen" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div>
-      <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Nach 3 richtigen Antworten gilt eine Vorwahl als gelernt.</p></details></section>
+      <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.</p></details></section>
     <section id="do">${GEO ? '<button class="card" id="tour"><b>Grenztour</b><span class="small soft">Sieh, wo eine Vorwahl endet und die nächste beginnt</span></button>' : ""}
       ${playBtn}${window.linksHTML(C.links)}</section>
     <section id="more">${window.relatedHTML?.(C.key) || ""}
@@ -556,7 +556,7 @@ $("#find").addEventListener("input", e => {
 /* ---- progress ---- */
 addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!Q && !lesson) chips(); }); // progress came from another device (sync.js)
 function chips(missed = []) {
-  const ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
+  const ov = overall(LV, RIGHT), lv = k => ov[k] || 0, ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
   $("#ptext").textContent = `${done} von ${ks.length} gelernt`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; $("#csum").textContent = `Alle ${ks.length} Vorwahlen`;
   $("#chips").innerHTML = ks.map(k => `<button data-c="${k}" class="${missed.includes(k) ? "miss" : ""}" style="--lv:${Math.min(3, lv(k))}" ${live() ? "disabled" : ""} aria-label="${k}, ${Math.min(3, lv(k))} von 3">${k}</button>`).join("");
 }
@@ -700,7 +700,7 @@ function scale() { // legend of the shades, 3-digit only
   $("#scale").hidden = mode === 2; $("#scale").innerHTML = "<span>3. Ziffer</span>" + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${56 + 3.7 * step(d) - (dark.matches ? 6 : 0)}%)">${d}</i>`).join("");
 }
 function setMode(m) {
-  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); shown = pinned = hov = null;
+  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); shown = pinned = hov = null;
   $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); $("#ph").textContent = `${m}-stellige Vorwahlen`; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
   fillSets(); scale(); draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh();
 }
@@ -733,6 +733,7 @@ addEventListener("keydown", e => {
   if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } else closeUp(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") $("#zr").click();
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
+{ const c = document.createElement("canvas").getContext("2d"); c.font = "700 100px ui-monospace,Consolas,Menlo,monospace"; document.body.style.setProperty("--digit", (c.measureText("0").width / 100 || .61).toFixed(3)); } // for #num, see map-quiz.css
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }
 addEventListener("resize", seat); let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : near2d ? box2d(near2d) : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
 function lookOn() { // colors of a round that is watched, see live.js

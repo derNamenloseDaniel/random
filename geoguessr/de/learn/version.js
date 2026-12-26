@@ -4,6 +4,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.53", at:"2026-12-26T19:57+01:00", list:[["better", "Der Fortschritt zählt alles, was du richtig hattest, egal in welcher Art von Quiz und in welchem Teil."]]},
+    {v:"1.52", at:"2026-12-26T19:52+01:00", list:[["new", "Freunde: per Link oder Nummer hinzufügen, sehen, wie weit sie sind, und direkt zum Duell einladen."], ["new", "Frankreich: alle 96 Départements mit ihren Nummern. Und die größten Städte von 93 Ländern."], ["new", "Geteilte Links zeigen ein Bild der Karte und nennen die Ansicht, die du geteilt hast."], ["new", "Musik: Sie steigert sich in Quiz, Time Rush und Duell und ist in Lektionen ruhig. Die Stücke wählst du in den Optionen."], ["new", "Töne für Antworten, Serien und Duelle, mit eigener Lautstärke."], ["better", "Offene Seiten bemerken eine neue Version und laden sie, nie während eines Quiz."], ["better", "Japan: sieben weitere Fotos von Mastschildern."]]},
     {v:"1.51", at:"2026-12-26T16:51+01:00", list:[["new", "Echte Fotos in den Einführungen von 28 weiteren Karten."], ["better", "Peru: „Region“ statt „Departamento“."]]},
     {v:"1.50", at:"2026-12-26T16:38+01:00", list:[["new", "Das Duell bleibt bei dir: Lobby beiseitelegen, umsehen, jederzeit zurück. Alle sehen, was die anderen gerade machen."], ["new", "Gäste können ein Quiz vorschlagen, der Host entscheidet."], ["new", "Jedes Quiz startet mit einem Countdown. Klick oder Taste überspringt ihn, die Uhr läuft erst danach."], ["better", "Mehr Platz für den Chat auf dem Handy."], ["fixed", "Lektionen zu Indien: Fotos schieben die Texte nicht mehr aus dem Bild."]]},
     {v:"1.49", at:"2026-12-26T16:18+01:00", list:[["new", "Japan: 8 Regionen und 47 Präfekturen, auch in Kanji."], ["new", "Japan: Vorwahlen mit 1, 2 und 3 Ziffern."], ["better", "Orte zeigen ihre Vorwahl mit der 0 davor, wie auf Schildern."], ["fixed", "„Markiert“: Enter klappt auch nach einem Klick auf eine Nummer."]]},
@@ -73,4 +75,59 @@
     a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); }); a.addEventListener("pointerleave", hide); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) show(); }); a.addEventListener("blur", hide);
   }
   if (document.readyState === "complete") start(); else addEventListener("load", start); // the pages build themselves first
+
+  /* ---- every page notices that it is old: when it is loaded and when its tab comes to the front (then every 10 minutes at most, by one tab for all). NOTES[0] says how old the page is, because the ?v= of this file belongs to its HTML.
+     Just opened and not touched yet, or nothing is going on: it loads again by itself. Something is going on: when that is over, a small button in a free part of the header. Silent without a network and on file://
+     Two tries for every page and version, so it never loops: 1. fetched past the cache of the browser and into it (GitHub Pages lets it keep a page for 10 minutes), then reload. 2. with ?fresh=<version>, which is taken out of the address again.
+     Before that the page is looked at: if the server itself still has the old one, nothing happens until the next time ---- */
+  const FRESH = /([?&])fresh=[\d.]+(&|$)/; if (FRESH.test(location.search)) history.replaceState(history.state, "", location.pathname + location.search.replace(FRESH, (m, a, b) => b ? a : "") + location.hash);
+  const mine = NOTES[0].v, src = document.currentScript.src, came = location.href, EVERY = 6e5, $ = s => document.querySelector(s), above = (a, b) => { const [p, q] = [a, b].map(v => v.split(".").map(Number)); return p[0] - q[0] || p[1] - q[1]; };
+  const kept = (box, k, v) => { try { if (v === undefined) return JSON.parse(box().getItem(k)); box().setItem(k, JSON.stringify(v)); } catch {} return null; }, news = v => kept(() => localStorage, "learn.newest", v), tab = v => kept(() => sessionStorage, "learn.fresh", v);
+  const tries = v => { const o = tab(); return o?.v === v ? o.pages?.[location.pathname] || 0 : 0; };
+  let newer = "", waited = false, timer = 0, going = null, pill = null, touched = /^#(join|key)=/.test(location.hash), first = true, hold = 0, was = null; // touched: the player has done something here. A code to connect a device works only once, so that page stays, too. was: what is to be brought back
+  { const hand = () => { touched = true; }, o = {capture:true, passive:true, once:true}; addEventListener("pointerdown", hand, o); addEventListener("keydown", hand, o); addEventListener("wheel", hand, o); }
+  async function ask(now, ms = 8000) { // the newest version there is, past every cache. "": this is it
+    if (!/^http/.test(location.protocol) || navigator.onLine === false) return ""; const l = news(); let v = l?.v || "";
+    if (now || !l || Math.abs(Date.now() - l.at) > EVERY) { news({v, at:Date.now()}); try { const r = await fetch(src.split("?")[0], {cache:"no-store", signal:AbortSignal.timeout(ms)}), t = r.ok ? await r.text() : ""; v = /\bv:"(\d+\.\d+)"/.exec(t)?.[1] || v; news({v, at:Date.now()}); } catch {} }
+    return v && above(v, mine) > 0 && tries(v) < 2 ? v : "";
+  }
+  const field = e => !!e.matches?.("textarea,input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit])") && !!e.value && e.value !== e.defaultValue && !!e.offsetWidth, lobby = () => window.Live;
+  const busy = () => document.body.matches(".quiz,.teach,.picking") || !!$("#count,dialog[open]") || !!lobby()?.pick || field(document.activeElement || document.body); // now is not the moment
+  const left = () => !!$("#hud")?.offsetHeight || !!lobby()?.code || !!lobby()?.waiting || typeof guide !== "undefined" && !!guide || [...document.querySelectorAll("input,textarea")].some(field); // a result, a duel put aside, the tour along the borders, a search: only when the player says so
+  const seen = () => { const o = {y:scrollY}; if (typeof V !== "undefined" && typeof mode !== "undefined") Object.assign(o, {mode, pin:pinned || "", at:[V.x, V.y, V.s], road:typeof street !== "undefined" ? street : road}); return o; };
+  /* loads the page again. to: its address, sure(): asked once more right before. False: the new page cannot be had yet */
+  const renew = (v, to, keep, sure = () => true) => going ||= (async () => {
+    const at = new URL(to, location.href), [path, hash] = at.href.split(/(?=#)/), N = /version\.js\?v=(\w+)/, old = /\?v=(\w+)/.exec(src)?.[1];
+    for (let n = tries(v) + 1; n < 3; n++) try {
+      const url = n < 2 ? path : `${path}${at.search ? "&" : "?"}fresh=${v}`, r = await fetch(url, {cache:"reload", signal:AbortSignal.timeout(6000)}), has = N.exec(r.ok ? await r.text() : "")?.[1]; if (!has || has === old) continue; if (!sure()) return false;
+      const o = tab(); tab({v, pages:{...(o?.v === v ? o.pages : {}), [location.pathname]:n}, ...keep}); if (n < 2 && at.pathname + at.search === location.pathname + location.search) { history.replaceState(history.state, "", at); location.reload(); } else location.replace(url + (hash || "")); return true;
+    } catch {}
+    hold = Date.now() + EVERY; return false;
+  })().finally(() => { going = null; });
+  const rest = () => { newer = ""; waited = false; clearInterval(timer); timer = 0; button(false); };
+  async function look() {
+    if (!newer || document.hidden || going) return; const opened = () => !touched && performance.now() < 2e4; if (opened()) { if (!await renew(newer, came, was || {}, opened) && opened()) rest(); return; } // just opened: again with its whole address, also with a quiz or a duel in it
+    if (busy()) { waited = true; return button(false); } if (waited || left()) return button(true); if (!await renew(newer, location.href, {back:seen()}, () => !busy()) && !busy()) rest();
+  }
+  async function front() { if (document.hidden) return; if (!newer) { if (Date.now() < hold) return; const now = first; first = false; newer = await ask(now); if (!newer) return; timer ||= setInterval(look, 1000); } look(); }
+  document.addEventListener("visibilitychange", front); addEventListener("focus", () => { if (!first) front(); });
+  /* before a live duel. True: the page is about to load again with this address, and goes on by itself with what was wanted */
+  window.LEARN_FRESH = async (to, more = {}) => { const v = await ask(true, 1500); return !!v && renew(v, to, more); };
+
+  function button(on) {
+    if (!on) { pill?.remove(); pill = null; return; }
+    if (!pill) { pill = document.createElement("button"); pill.type = "button"; pill.id = "fresh"; pill.innerHTML = `<span>Neue Version.</span> <b>Neu laden</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.500 8a5.500 5.500 0 1 1-1.700-4M12.300 1.200v3.100H9.200"/></svg>`; pill.title = pill.textContent; pill.onclick = async () => { pill.disabled = true; if (!await renew(newer, location.href, {back:seen()})) rest(); }; ($("header") || document.body).append(pill); }
+    place();
+  }
+  function place() { // a gap in the header, from the middle up and down and from right to left, that is free of buttons and text. Nothing is moved for it
+    const head = $("header"), H = head?.getBoundingClientRect(); if (!H) return; const taken = [], walk = document.createTreeWalker(head, NodeFilter.SHOW_TEXT), range = document.createRange(); for (const e of head.querySelectorAll("a,button,input,svg,img,select")) if (!pill.contains(e)) taken.push(e.getBoundingClientRect()); for (let n; n = walk.nextNode();) if (n.data.trim() && !pill.contains(n) && getComputedStyle(n.parentElement).visibility !== "hidden") { range.selectNodeContents(n); taken.push(...range.getClientRects()); }
+    const l = taken.filter(r => r.width && r.height), fits = () => { const w = pill.offsetWidth, h = pill.offsetHeight, mid = (H.top + H.bottom - h) / 2, m = pill.className === "icon" ? 0 : 6; for (let i = 0, y; i < H.height; i++) if ((y = mid + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 2) >= H.top + 4 && y + h <= H.bottom - 3) for (let x = Math.min(H.right, innerWidth) - w - 8; x >= 8; x -= m ? 4 : 1) if (!l.some(r => r.left < x + w + m && r.right > x - m && r.top < y + h + 2 && r.bottom > y - 2)) return [x, y]; return null; };
+    let at = null; for (const c of ["", "small", "two", "icon"]) { pill.className = c; at = fits(); if (at) break; } pill.style.visibility = at ? "" : "hidden"; if (at) { pill.style.left = pill.style.top = "0px"; const r = pill.getBoundingClientRect(); pill.style.left = at[0] - r.left + "px"; pill.style.top = at[1] - r.top + "px"; }
+  }
+  addEventListener("resize", () => { if (pill) place(); });
+
+  addEventListener("load", () => { // loaded again: everything as it was
+    const o = tab(), b = o?.back; if (b || o?.host) { was = b ? {back:b} : {host:true}; tab({v:o.v, pages:o.pages}); } setTimeout(front, 50); if (o?.host) return setTimeout(() => $("#plive")?.click(), 60); if (!b) return;
+    try { if (b.at && typeof mode !== "undefined") { if (b.mode !== mode) (typeof setLayer === "function" ? setLayer : setMode)(b.mode); if (b.road !== (typeof street !== "undefined" ? street : road)) setRoad(b.road); if (b.pin) { pinned = b.pin; show(b.pin); } setTimeout(() => moveTo({x:b.at[0], y:b.at[1], s:b.at[2]}, true), 200); } } catch {} scrollTo(0, b.y); setTimeout(() => { if (!scrollY) scrollTo(0, b.y); }, 220);
+  });
 })();

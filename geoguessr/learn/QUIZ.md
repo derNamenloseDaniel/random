@@ -21,10 +21,10 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 ```html
 <!DOCTYPE html>
 <html lang="en"><head>
-<link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/lang.js?v=1"></script>
+<link rel="alternate" hreflang="de" href="de/learnable-<name>.html"><script src="learn/lang.js?v=1"></script><script src="learn/tips.js?v=1"></script><script src="learn/version.js?v=1"></script><script src="learn/sound.js?v=1"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable States USA</title>
-<meta name="description" content="One sentence.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/quiz.css?v=1">
 </head><body>
@@ -34,7 +34,10 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 <script>
 window.LEARN = {
   key:"usa-states", id:"usstates",            // id = prefix of the saved progress, never change it
-  country:"USA", title:"Learnable States USA",
+  country:"USA",
+  views:{                                      // one for each layer: title and text of the page, of shared links and of their picture
+    state:{title:"States of the USA", text:"One or two short sentences that make curious. {n} is the number of items."}
+  },
   placeholder:"e.g. Texas or TX",              // search box
   search:"usa states",                         // words for the GeoGuessr map search
   layers:[{
@@ -80,6 +83,8 @@ window.LEARN = {
 | `scope:true` | layer | Choice "only countries with official Street View" (`sv` in the data), with a best time of its own. |
 | `terr:true` | layer | Quiz option for territories (`t` in the data): they are only asked when it is on, with a best time of its own. |
 | `quiet:true` | layer | The search only looks here while the layer is open. |
+| `o:"20A"` | item, layer with `ask:"number"` | Its place in the order for a code that is no number: 2A in France comes after 19. |
+| `also:["Mainz"]` | page | Cities that are written although a bigger one is close, as soon as the name fits. Names as in the `cities` of the map. |
 | `roadCities:true` | page | Cities only on the road map. `cities:false` on a layer: never there, for example a layer that shows only islands. |
 | `fit` | layer in the data (`fits` of `quizlib.write`) | The layer shows only this part of the map. |
 | `modes:["two"]`, `two:[[id, name, text], ...]`, `by` | layer | One of two answers, for example left or right: `by` names the field of the data that decides, `task` is the question. |
@@ -181,6 +186,20 @@ What a quiz is about is shown with icons from `chips.js`, the same everywhere: `
 
 `data` below 450 KB (400 districts: 700 KB). Simplify with shared borders kept together (`quizlib.simplify`).
 
+## Link previews
+
+Discord, WhatsApp and others show a title, a sentence and a picture for a shared link. `views` in `window.LEARN` holds title and text for every layer (`map-quiz.js`: for `2` and `3`). They are also the headline and the name of the browser tab.
+
+- **New quiz, new layer, new title or another number of items:** write `views` and the German lines in `tools/de/pages.txt`, then `node learn/tools/previews.js`. It makes what is missing: the pictures in `preview/`, the tags between `<!-- previews.js -->` and `<!-- /previews.js -->`, the small pages in `go/`, the German pages. Never edit these by hand.
+- **New shapes or colors:** `node learn/tools/previews.js <page> [layer]`, for example `node learn/tools/previews.js provinces-peru`. The tool does not notice this by itself.
+- It needs Chrome and `npm ci` in `tests/`. `node learn/tools/previews.js check` needs neither and writes nothing; `data_check.js` runs it too.
+- Titles: at most 36 letters, what the view asks, no "Learnable". After a colon comes what makes the view different ("Bollards: easy"), the picture shows that in yellow. Texts: at most 120 letters.
+- Extra in a view: `unit:"provinces and territories"` when the picture needs another word than the layer, `count:false` for no number.
+- Look at every new picture, also at 400 px, the width of a phone. `LOOK`, `PICK` (which six pictures), `VIEW` (which part of the map) and `FRAMED` (white ground) are at the top of `previews.js`. Photos are never used, because a preview has no room for the author. A picture with kanji needs a computer with a Japanese font.
+- Shapes come from our own data, the font is Nunito (`fonts/`, OFL). Never a logo, font or picture of GeoGuessr.
+
+**Why `go/`:** GitHub Pages sends the same file for every `?mode=`, and the programs that make previews run no scripts. So every layer except the first has a page `go/<name>-<layer>.html` with its own tags. It leads to the real page at once and keeps everything behind `?` and `#`. `HIST.address` makes these links for the share buttons and for challenges. An address copied from the browser shows the preview of the first layer. So the map has a button "Copy link" with the zoom buttons (`linkButton` in `history.js`): the open view, its road map and a road filter. In the pictures, below a title, the map shows all its shapes, also what the quiz leaves out in the far north.
+
 ## Links into a quiz
 
 `?mode=<layer>&set=<group>` chooses the level and the part. `&quiz` opens "Choose a quiz" with it, nothing runs yet; `&start` starts at once. `&order` = in order, `&type=<type>`, `&view=road` or `&view=code` = which map. `&show=<keep,cities,…>` = the quiz options that are on, only in shared links.
@@ -209,6 +228,33 @@ Names to go by (big cities, states) are on at first. They never show in focus mo
 After a group was added or renamed: `node learn/tools/parts.js`, the overview needs the names.
 
 Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too.
+
+## One map for many countries
+
+`learnable-cities-world.html` shows one country at a time. The choice is on the map, `?set=FR` opens a country, without it the last one opens again.
+
+- `LEARN_DATA.lands` = `{code:version of its file}`, `LEARN_DATA.land` = the chosen one. The data file has the items of all countries (`g` = the country), so the overview knows the progress of each. It loads only the chosen map, `learn/lands/<code>.js`, before the page goes on. German and English names are in the same files (`English~German`), so `translate.js` leaves them alone.
+- `lands:[["Europe", [["AL", "Albania"], …]], …]` in `LEARN`: the choice. `quiz.js` keeps only the items of the chosen country (`LAND`) and hides levels it does not have. "Everything" is saved under its code instead of `all`.
+- `lands:"AL AT …"` in `catalog.js`: a perfect round with all cities of one country counts, and the other maps of a country link here (`related.js`, `atlas.js`).
+- `points:true` | layer: items are places, `l:[[x, y, .5]]` without `d`. They are dots of the same size at every zoom. On the road map they are hidden in the quiz and the nearest one to the click counts. `w` = name in the local script, `x` = other name; both are shown with the question. `r` = rank by population, used as a hint.
+- `base.own` = outline of the country, the ground of the map.
+- `learn/tools/biggest_cities.py` makes all files. The versions in `lands` change by themselves, no `?v=` to count up.
+- Tests: `cities_test.js` opens every country.
+
+Which cities: 1 to 10, 11 to 20, 21 to 40 by population, fewer in small countries. One close to a bigger one is left out. GeoNames and Wikidata together: if they differ by less than 1.7 times, Wikidata from 2017 or later, else GeoNames; if by more, the smaller one, the other often is a whole region. Corrections by hand and their sources: `learn/tools/biggest_cities.txt`. The last ones (December 2026) were put into the made files directly, not by a full build.
+
+To build again, in `learn/tools`, with numpy and shapely 2.1 or newer (figures may then differ a little):
+
+- `cities500.txt`: https://download.geonames.org/export/dump/cities500.zip (GeoNames, CC BY 4.0).
+- Folder `ne`: Natural Earth 1:10m from https://github.com/nvkelso/natural-earth-vector/tree/master/geojson (public domain), renamed: `ne_10m_admin_0_countries` = `countries.geojson`, `ne_10m_admin_1_states_provinces_lines` = `lines.geojson`, `ne_10m_populated_places` = `places.geojson`, `ne_10m_rivers_lake_centerlines` = `rivers.geojson`, `ne_10m_lakes` = `lakes.geojson`, `ne_10m_roads` = `roads.geojson`.
+
+```
+python biggest_cities_fetch.py cities500.txt wikidata
+python biggest_cities_labels.py cities500.txt wikidata ne/places.geojson
+python biggest_cities.py cities500.txt wikidata ne .. [FR,DE]
+```
+
+A list of countries at the end builds only their maps. After a change of the texts of the page: `node mention_texts.js`, and the new id of `world-cities` goes into `learn/places/world-cities.js`.
 
 ## Maps of the whole world
 

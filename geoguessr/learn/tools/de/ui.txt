@@ -1,6 +1,18 @@
 # German for the scripts. Two lines per text: the English one as in the script, then "= " and the German one. See tools/translate.js
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
+Biggest cities
+= Größte Städte
+The 10 to 40 biggest cities of 93 countries.
+= Die 10 bis 40 größten Städte von 93 Ländern.
+Choose a country
+= Land wählen
+it is number
+= sie ist Nummer
+by population.
+= nach Einwohnern.
+look here:
+= schau hier:
 Search GeoGuessr for maps: {0}
 = Auf GeoGuessr nach Karten suchen: {0}
 Play on GeoGuessr
@@ -167,8 +179,6 @@ All {0} {1}
 = Alle {0} {1}
 {0}, {1} of 3
 = {0}, {1} von 3
-{0} of {1} learned{2}
-= {0} von {1} gelernt{2}
 20 you know least
 = Deine 20 schwächsten
 Due for review
@@ -224,7 +234,7 @@ The {0} is marked on the map. Write the name{1}.
 of its {0}
 = der {0}
 {0} is marked on the map.{1}
-= {=L.areas ? _de.Der(L.areas[0]) : "Das Gebiet"} ist auf der Karte markiert.{1}
+= {=L.areas ? _de.Der(L.areas[0]) : L.points ? _de.Der(L.unit[0]) : "Das Gebiet"} ist auf der Karte markiert.{1}
 Keys 1 to 4 work too.
 = Die Tasten 1 bis 4 gehen auch.
 Click the {0} that links these towns.
@@ -367,10 +377,8 @@ Learned before. Refresh them before you forget.
 = Schon gelernt. Frisch sie auf, bevor du sie vergisst.
 A quick round.
 = Eine schnelle Runde.
-{0} counts as learned after 3 correct answers.{1}
-= Nach 3 richtigen Antworten gilt etwas als gelernt.{1}
-Each type of quiz has its own progress.
-= Jede Quizart hat ihren eigenen Fortschritt.
+{0} counts as learned once you got it right, in any kind of quiz.
+= Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.
 Ask with real photos{0}
 = Mit echten Fotos fragen{0}
 ({0} of {1} {2} have one)
@@ -707,8 +715,8 @@ Map of {0}'s phone code regions
 = Karte der Vorwahlgebiete: {0}
 Look up a number or city
 = Nummer oder Stadt suchen
-A code counts as learned after 3 correct answers.
-= Nach 3 richtigen Antworten gilt eine Vorwahl als gelernt.
+A code counts as learned once you got it right, in any kind of quiz.
+= Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.
 How to read a number
 = So liest du eine Nummer
 Only the phone code areas and their numbers
@@ -1483,12 +1491,12 @@ Also called
 = Auch genannt
 Former names
 = Frühere Namen
-In Street View
+In GeoGuessr
 =
 with territories
 = mit Gebieten
-Only what you can really get in the game.
-= Nur was im Spiel wirklich vorkommen kann.
+Only countries that come up in the game.
+= Nur Länder, die im Spiel vorkommen.
 All {0} territories
 = Alle {0} Gebiete
 That was {0}. It belongs to {1}, so it is a correct answer.
@@ -2289,8 +2297,8 @@ Like in the game.
 = Wie im Spiel.
 All countries
 = Alle Länder
-Also those without Street View.
-= Auch die ohne Street View.
+Also those that never come up.
+= Auch die, die nie vorkommen.
 {0} of {1} right
 = {0} von {1} richtig
 Here you always click: the name is the question.
@@ -2563,3 +2571,219 @@ Time for each question
 = Zeit für jede Frage
 Two answers, one of them is right.
 = Zwei Antworten, eine davon stimmt.
+Sound
+= Ton
+Sounds
+= Töne
+Music
+= Musik
+Volume of the sounds
+= Lautstärke der Töne
+Volume of the music
+= Lautstärke der Musik
+Mute
+= Stumm
+Mute (M)
+= Stumm (M)
+Departments and their numbers
+= Départements und ihre Nummern
+13 regions, then all 96 departments, also by number.
+= Erst 13 Regionen, dann alle 96 Départements, auch nach Nummer.
+Names
+= Namen
+Numbers
+= Nummern
+This number does not exist.
+= Diese Nummer gibt es nicht.
+This is your own number.
+= Das ist deine eigene Nummer.
+One of you already has too many friends or open requests.
+= Einer von euch hat schon zu viele Freunde oder offene Anfragen.
+Too many wrong numbers. Please wait 15 minutes.
+= Zu viele falsche Nummern. Bitte warte 15 Minuten.
+Online
+= Online
+In the lobby of a duel
+= In der Lobby eines Duells
+Watching a duel
+= Sieht bei einem Duell zu
+wants to be your friend
+= möchte dein Freund sein
+Decline
+= Ablehnen
+Has been asked
+= Wurde gefragt
+Friends{0}{1}
+= Freunde{0}{1}
+Add a friend
+= Freund hinzufügen
+See how far your friends are and challenge them.
+= Sieh, wie weit deine Freunde sind, und fordere sie heraus.
+wants to be your friend
+= möchte dein Freund sein
+You are friends now
+= Ihr seid jetzt Freunde
+{0} has been asked
+= {0} wurde gefragt
+Accept as a friend
+= Als Freund annehmen
+Add as a friend
+= Als Freund hinzufügen
+Star
+= Stern
+Stars
+= Sterne
+{0}: {1} completed
+= {0}: {1} geschafft
+Block
+= Blockieren
+Add a friend
+= Freund hinzufügen
+Your friend scans this code or opens your link.
+= Dein Freund scannt diesen Code oder öffnet deinen Link.
+It works for 7 days, for several friends.
+= Er gilt 7 Tage, auch für mehrere Freunde.
+New link
+= Neuer Link
+Or type the number of your friend
+= Oder tippe die Nummer deines Freundes
+Ask
+= Fragen
+Your number:
+= Deine Nummer:
+More
+= Mehr
+Delete my number and all friends
+= Meine Nummer und alle Freunde löschen
+Add a friend
+= Freund hinzufügen
+Blocked
+= Blockiert
+Unblock
+= Freigeben
+You are friends now.
+= Ihr seid jetzt Freunde.
+Be my friend on the learnable maps.
+= Werde mein Freund bei den Lernkarten.
+Add a friend
+= Freund hinzufügen
+Add a friend
+= Freund hinzufügen
+Add a friend
+= Freund hinzufügen
+This link is no longer valid. Ask your friend for a new one.
+= Dieser Link gilt nicht mehr. Frag deinen Freund nach einem neuen.
+Too many wrong links. Please wait 15 minutes.
+= Zu viele falsche Links. Bitte warte 15 Minuten.
+wants to be your friend
+= möchte dein Freund sein
+You then see each other’s points, stars and countries, and where the other one is playing.
+= Ihr seht dann gegenseitig eure Punkte, Sterne und Länder und wo der andere gerade spielt.
+Add a friend
+= Freund hinzufügen
+Remove {0} from your friends?
+= {0} aus deinen Freunden entfernen?
+Block {0}? You are no longer friends then, and requests from this number do not reach you.
+= {0} blockieren? Ihr seid dann keine Freunde mehr, und Anfragen von dieser Nummer kommen nicht bei dir an.
+Delete your number, your card and all friends? Your progress stays. This cannot be undone.
+= Deine Nummer, deine Karte und alle Freunde löschen? Dein Fortschritt bleibt. Das lässt sich nicht rückgängig machen.
+This link is no longer valid. Ask your friend for a new one.
+= Dieser Link gilt nicht mehr. Frag deinen Freund nach einem neuen.
+Profile, a friend has asked
+= Profil, ein Freund hat gefragt
+Add
+= Hinzufügen
+{0}: {1} of {2} in {3}
+= {0}: {1} von {2} in {3}
+Put away
+= Weglegen
+Send it straight to a friend
+= Direkt an einen Freund schicken
+Has enough challenges
+= Hat genug Herausforderungen
+Not possible right now
+= Geht gerade nicht
+Sent
+= Geschickt
+Not possible right now
+= Geht gerade nicht
+Invited
+= Eingeladen
+After the round
+= Nach der Runde
+Is coming
+= Kommt gleich
+Not now
+= Jetzt nicht
+Invite a friend
+= Freund einladen
+{0} invites you to a duel. The answer can wait until after the round
+= {0} lädt dich zum Duell ein. Die Antwort hat Zeit bis nach der Runde
+{0} invites you to a duel. After the round
+= {0} lädt dich zum Duell ein. Nach der Runde
+After the round
+= Nach der Runde
+invites you
+= lädt dich ein
+{0} invites you to a duel
+= {0} lädt dich zum Duell ein
+Not now
+= Jetzt nicht
+{0} invites you to a duel
+= {0} lädt dich zum Duell ein
+has {0} of {1} here{2}
+= hat hier {0} von {1}{2}
+Starts again every Monday
+= Beginnt jeden Montag neu
+This week
+= Diese Woche
+This week
+= Diese Woche
+# a newer version of the pages
+New version.
+= Neue Version.
+Reload
+= Neu laden
+Looking around
+= Umsehen
+Music: {0}
+= Musik: {0}
+# names of the music, the same in every language
+Never Miss
+=
+Pulse
+=
+Sketchbook 2025-12-11
+=
+Cloak of Darkness
+=
+Lost in Space
+=
+Layers
+=
+Sketchbook 2024-07-19
+=
+Drift
+=
+Sketchbook 2025-12-17
+=
+Abstraction (Tallbeard Studios)
+=
+CC0 1.0
+=
+Friends: add them by link or number, see how they are doing, invite them straight to a duel.
+= Freunde: per Link oder Nummer hinzufügen, sehen, wie weit sie sind, und direkt zum Duell einladen.
+France: all 96 departments with their numbers. And the biggest cities of 93 countries.
+= Frankreich: alle 96 Départements mit ihren Nummern. Und die größten Städte von 93 Ländern.
+Shared links show a picture of the map and name the view you shared.
+= Geteilte Links zeigen ein Bild der Karte und nennen die Ansicht, die du geteilt hast.
+Music: it builds up in quizzes, time rush and duels, and is calm in lessons. Choose the tracks in the options.
+= Musik: Sie steigert sich in Quiz, Time Rush und Duell und ist in Lektionen ruhig. Die Stücke wählst du in den Optionen.
+Sounds for answers, streaks and duels, with their own volume.
+= Töne für Antworten, Serien und Duelle, mit eigener Lautstärke.
+Open pages notice a new version and load it, never during a quiz.
+= Offene Seiten bemerken eine neue Version und laden sie, nie während eines Quiz.
+Japan: seven more photos of pole plates.
+= Japan: sieben weitere Fotos von Mastschildern.
+Progress counts everything you got right, in any kind of quiz and in every part.
+= Der Fortschritt zählt alles, was du richtig hattest, egal in welcher Art von Quiz und in welchem Teil.

@@ -5,7 +5,7 @@ const C = window.LEARN, D = window.LEARN_DATA, GEO = window.LEARN_GEO, FAM = C.f
 const playBtn = `<a class="gg" href="${PLAY}" target="_blank" rel="noopener" title="Phone code maps for ${C.country} on GeoGuessr"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C5.9 1 1 5.8 1 11.8 1 19.600 12 29 12 29s11-9.400 11-17.200C23 5.800 18.100 1 12 1z" fill="#e8323c" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11.500" r="4.200" fill="#fff"/></svg>Play on GeoGuessr</a>`;
 document.body.innerHTML = `
 <header>
-  <div class="name"><a href="learnable-overview.html">← All maps</a><h1>${C.title}</h1></div>
+  <div class="name"><a href="learnable-overview.html">← All maps</a><h1 style="display:grid">${HIST.headline(C.views)}</h1></div>
   ${focusTop}
   ${C.lesson ? '<button id="learn" title="A short guided lesson"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Teach me</button>' : ""}
   <div class="seg" role="group" aria-label="Digits to learn"><button id="m2" title="The first two digits: big regions (2)">2-digit</button><button id="m3" title="Three digits: finer regions. Same color means same first two digits (3)">3-digit</button>${window.LEARN.other ? `<a href="${window.LEARN.other.page}" title="${window.LEARN.other.title}"><span>${window.LEARN.other.label}</span><span>${window.LEARN.other.short}</span></a>` : ""}</div>
@@ -19,13 +19,13 @@ document.body.innerHTML = `
     <div id="style"${GEO ? "" : " hidden"}><button id="vMap" title="Switch the map (R)"><svg class="t-code" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="t-road" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span></span></button></div>
     <p id="tip" hidden></p>
     <button id="unfold" aria-controls="panel" hidden><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole country" title="Show whole country (0)">⤢</button></div>
+    <div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole country" title="Show whole country (0)">⤢</button>${HIST.linkButton}</div>
   </div>
   <aside id="panel">
     <section id="lookup"><input id="find" type="search" inputmode="tel" autocomplete="off" aria-label="Look up a number or city" placeholder="${C.placeholder}"><p class="small soft" id="found" aria-live="polite"></p></section>
     <section id="info" aria-live="polite"></section>
     <section id="prog"><div class="prow"><b id="ph"></b><span class="soft" id="ptext"></span></div><div class="bar"><i id="pbar"></i></div><div id="scale" hidden></div>
-      <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned after 3 correct answers.</p></details></section>
+      <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">A code counts as learned once you got it right, in any kind of quiz.</p></details></section>
     <section id="do">${GEO ? '<button class="card" id="tour"><b>Border tour</b><span class="small soft">See where one code ends and the next begins</span></button>' : ""}
       ${playBtn}${window.linksHTML(C.links)}</section>
     <section id="more">${window.relatedHTML?.(C.key) || ""}
@@ -114,12 +114,12 @@ function openLens() {
   const wide = pick ? 2.4 : 1.3, bw = (q[2] - q[0]) * wide, bh = (q[3] - q[1]) * wide, ar = Math.max(.75, Math.min(1.45, bw / bh)), vw = Math.max(bw, bh * ar), vh = vw / ar;
   // where it covers least: never the region itself; quiz box and other regions only if nothing else is free; smaller if it does not fit
   const g = 16, cy = src && !pinned && !ask ? curY : (r[1] + r[3]) / 2, cx = (r[0] + r[2]) / 2, N = panes[0].root.getScreenCTM(), land = Object.values(REG[mode]).flatMap(v => v.l.map(([x, y]) => [x * N.a + N.e, y * N.d + N.f]));
-  const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style,#ver")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
+  const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style,#ver,#snd")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
   let best = null, w, h; for (const max of narrow() ? [180, 140, 110] : st.width < 500 || st.height < 400 ? [170, 135, 110, 90] : [330, 270, 210]) {
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); const W = w + 4, H = h + 4, over = (x, y, o) => Math.max(0, Math.min(x + W, o[2]) - Math.max(x, o[0])) * Math.max(0, Math.min(y + H, o[3]) - Math.max(y, o[1]));
-    const far = max < 100; /* a small window: the corners, too */ best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2, ...(far ? [st.right, st.left + 70] : [])].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g, ...(far ? [st.top, st.bottom] : [])].entries()) {
+    const far = max < 100 /* a small window: everywhere */, all = (a, n) => far ? Array.from({length:14}, (_, i) => a + i * n / 13) : []; best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2, ...all(st.left + 8, st.width - W - 16)].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g, ...all(st.top + 8, st.height - H - 16)].entries()) {
       const x = Math.max(st.left + 8, Math.min(st.right - W - 8, x0)), y = Math.max(st.top + 8, Math.min(st.bottom - H - 8, y0)), hit = over(x, y, r) * 1e3 + ins.reduce((s, o) => s + over(x, y, o), 0);
-      const c = hit * 100 + land.filter(l => l[0] > x && l[0] < x + W && l[1] > y && l[1] < y + H).length * 4 + i * 9 + j * 5; if (!best || c < best[0]) best = [c, x, y, hit];
+      const c = hit * 100 + land.filter(l => l[0] > x && l[0] < x + W && l[1] > y && l[1] < y + H).length * 4 + Math.min(i, 3) * 9 + Math.min(j, 3) * 5; if (!best || c < best[0]) best = [c, x, y, hit];
     }
     if (!best[3]) break;
   }
@@ -555,7 +555,7 @@ $("#find").addEventListener("input", e => {
 /* ---- progress ---- */
 addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!Q && !lesson) chips(); }); // progress came from another device (sync.js)
 function chips(missed = []) {
-  const ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
+  const ov = overall(LV, RIGHT), lv = k => ov[k] || 0, ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
   $("#ptext").textContent = `${done} of ${ks.length} learned`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; $("#csum").textContent = `All ${ks.length} codes`;
   $("#chips").innerHTML = ks.map(k => `<button data-c="${k}" class="${missed.includes(k) ? "miss" : ""}" style="--lv:${Math.min(3, lv(k))}" ${live() ? "disabled" : ""} aria-label="${k}, ${Math.min(3, lv(k))} of 3">${k}</button>`).join("");
 }
@@ -700,7 +700,7 @@ function scale() { // legend of the shades, 3-digit only
   $("#scale").hidden = mode === 2; $("#scale").innerHTML = "<span>3rd digit</span>" + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(d => `<i style="background:hsl(212 62% ${56 + 3.7 * step(d) - (dark.matches ? 6 : 0)}%)">${d}</i>`).join("");
 }
 function setMode(m) {
-  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); shown = pinned = hov = null;
+  if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); shown = pinned = hov = null;
   $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); $("#ph").textContent = `${m}-digit codes`; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
   fillSets(); scale(); draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh();
 }
@@ -733,6 +733,7 @@ addEventListener("keydown", e => {
   if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } else closeUp(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r") setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") $("#zr").click();
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
+{ const c = document.createElement("canvas").getContext("2d"); c.font = "700 100px ui-monospace,Consolas,Menlo,monospace"; document.body.style.setProperty("--digit", (c.measureText("0").width / 100 || .61).toFixed(3)); } // for #num, see map-quiz.css
 { const m = mode; mode = 0; setMode(m); setRoad(road); setBare(bare, !folded); setAlt(alt); fit(undefined, true); }
 addEventListener("resize", seat); let rs, first = true; new ResizeObserver(() => { if (first) { first = false; folding = false; return; } if (folding) { folding = false; return; } clearTimeout(rs); rs = setTimeout(() => { if (lesson) lesson.resize(); else if (guide) fit(tour.box, true); else fit(Q && Q.set in FAM ? D.r2[Q.set].b : near2d ? box2d(near2d) : undefined, true); refs.again(); }, 80); }).observe($("#stage"));
 function lookOn() { // colors of a round that is watched, see live.js

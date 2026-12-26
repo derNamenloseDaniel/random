@@ -1,23 +1,42 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Indonesia</title>
-<meta name="description" content="Learn the 38 provinces and the main islands of Indonesia on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Provinces of Indonesia</title>
+<meta name="description" content="Sumut, Jabar, Kalteng: learn to read the short names on signs and place all 38 provinces.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Provinces of Indonesia">
+<meta property="og:description" content="Sumut, Jabar, Kalteng: learn to read the short names on signs and place all 38 provinces.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-provinces-indonesia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/provinces-indonesia-province.jpg?v=3ceedc01">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Provinces of Indonesia, 38 provinces">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-indonesia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
-<script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=45"></script><script src="learn/sound.js?v=1"></script>
+<script src="learn/city-tips.js?v=2" data-cities="kabupaten-indonesia.js?v=853461"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
-<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=47">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=26"></script><script src="learn/chips.js?v=1"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/catalog.js?v=27"></script><script src="learn/chips.js?v=1"></script><script src="learn/related.js?v=5"></script>
 <script src="learn/data/indonesia-provinces.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    province:{title:"Provinces of Indonesia", text:"Sumut, Jabar, Kalteng: learn to read the short names on signs and place all {n} provinces."},
+    island:{title:"Islands of Indonesia", text:"Java you know. But Sumbawa, Flores and Alor? Learn {n} islands of Indonesia on the map."}
+  },
   key:"indonesia-provinces", id:"idprov",
-  country:"Indonesia", title:"Learnable Provinces Indonesia",
+  country:"Indonesia",
   placeholder:"e.g. Kalbar, Lombok or Makassar",
   search:"indonesia",
   layers:[{
@@ -29,7 +48,7 @@ window.LEARN = {
       kalimantan:{n:"Kalimantan", h:46, s:80, k:"The Indonesian part of Borneo. The five provinces are named after directions."},
       sulawesi:{n:"Sulawesi", h:208, s:70, k:"Six provinces. Gorontalo is the only one without a direction in its name."},
       maluku:{n:"Maluku", h:268, s:50, k:"The islands between Sulawesi and Papua."},
-      papua:{n:"Papua", h:184, s:48, k:"Six provinces since 2022. There is almost no Street View here, so learn it last."}
+      papua:{n:"Papua", h:184, s:48, k:"Six provinces since 2022. The game almost never comes here, so learn it last."}
     },
     hints:{
       AC:"The northern tip of Sumatra.", SU:"Around Lake Toba, with Nias in the west.", SB:"The west coast, with the Mentawai islands.", RI:"The flat east coast, across from Malaysia.", KR:"The islands around Batam, next to Singapore.",
@@ -44,7 +63,7 @@ window.LEARN = {
   },{
     id:"island", label:"Islands", unit:["island", "islands"], ask:"name", show:"name", beside:true,
     groups:{
-      big:{n:"The five big ones", h:140, s:44, k:"They have most of the Street View."},
+      big:{n:"The five big ones", h:140, s:44, k:"Most places in the game are here."},
       west:{n:"Around Sumatra and Java", h:24, s:76, k:"West of Sumatra the islands are far from each other, east of it they lie close to the coast."},
       nusa:{n:"From Bali to Timor", h:326, s:58, k:"From west to east: Bali, Lombok, Sumbawa, Flores, Lembata, Alor. Sumba and Timor lie south of that line."},
       east:{n:"Sulawesi to Papua", h:262, s:52, k:"Halmahera has the same shape as Sulawesi, only smaller."}
@@ -69,6 +88,7 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
-<script src="learn/quiz.js?v=67"></script><script src="learn/places/indonesia-provinces.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
+<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=44"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=69"></script><script src="learn/places/indonesia-provinces.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=38"></script>
 </body></html>

@@ -1,23 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Kabupaten Indonesia</title>
-<meta name="description" content="Learn all 514 kabupaten and kota of Indonesia on a map, province by province, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Kabupaten of Indonesia</title>
+<meta name="description" content="Signs of schools and mosques often name the kabupaten. There are 514: start with one province.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Kabupaten of Indonesia">
+<meta property="og:description" content="Signs of schools and mosques often name the kabupaten. There are 514: start with one province.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-kabupaten-indonesia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/kabupaten-indonesia-kabupaten.jpg?v=e10f1191">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kabupaten of Indonesia, 514 kabupaten">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-kabupaten-indonesia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
-<script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=45"></script><script src="learn/sound.js?v=1"></script>
+<script src="learn/city-tips.js?v=2" data-cities="kabupaten-indonesia.js?v=853461"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
-<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=47">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
 <link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=26"></script><script src="learn/chips.js?v=1"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/catalog.js?v=27"></script><script src="learn/chips.js?v=1"></script><script src="learn/related.js?v=5"></script>
 <script src="learn/data/indonesia-kabupaten.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    kabupaten:{title:"Kabupaten of Indonesia", text:"Signs of schools and mosques often name the kabupaten. There are {n}: start with one province."}
+  },
   key:"indonesia-kabupaten", id:"idkab",
-  country:"Indonesia", title:"Learnable Kabupaten Indonesia",
+  country:"Indonesia",
   placeholder:"e.g. Wonosobo, Sleman or Rantepao",
   search:"indonesia kabupaten",
   layers:[{
@@ -67,7 +85,7 @@ window.LEARN = {
   intro:`<p>Signs of schools, village offices and mosques often have the whole address. The kabupaten is the part you need.</p><figure class="photo"><img src="learn/img/intro-kabupaten-indonesia.webp" width="499" height="355" loading="lazy" alt="Sign of a village office: Pemerintah Kabupaten Sumedang, Kecamatan Sumedang Utara, Kantor Kepala Desa Jatihurip" style="width:300px;margin:0 auto"><figcaption><mark>Kabupaten</mark> Sumedang <span>is the part you need. It lies in West Java.</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Kantor_Desa_Jatihurip,_Sumedang.jpg" target="_blank" rel="noopener">Nur Cholis</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, cropped</small></figure>
     <ul><li><b>Desa</b> or <b>Kelurahan</b>: the village. Too small to know.</li><li><b>Kecamatan</b> or <b>Kec.</b>: the subdistrict. Also too small.</li><li><b>Kabupaten</b> or <b>Kab.</b>: find this one on the map.</li><li><b>Kota</b>: a city of its own, on the same level as a kabupaten.</li></ul>
     <p>Some names are on the map twice: the city and the kabupaten around it, like <b>Kota Magelang</b> and <b>Kabupaten Magelang</b>.</p>
-    <p>There is almost no Street View in Papua, so its kabupaten come last.</p>`, introTitle:"Where to find the kabupaten",
+    <p>The game almost never comes to Papua, so its kabupaten come last.</p>`, introTitle:"Where to find the kabupaten",
   links:[["https://www.plonkit.net/indonesia", "Plonk It guide: Indonesia", "All other clues for the country."]],
   about:`Borders: <a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries</a> (BPS and OCHA, CC BY 3.0 IGO), simplified. Seats: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0) and <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. All 416 kabupaten and 98 kota.`,
   /* "Teach me", see learn/TEACH.md. k: the keys of a region */
@@ -136,13 +154,14 @@ window.LEARN = {
     {t:"Kalimantan", ch:"Kalimantan", pick:["KB", "KT", "KS", "KI", "KU"]},
     {t:"Sulawesi", ch:"Sulawesi", pick:["SN", "SR", "ST", "GO", "SA", "SG"]},
     {t:"Maluku", ch:"Maluku", pick:["MU", "MA"]},
-    {t:"Papua", ch:"Papua", pick:["PD", "PB", "PT", "PE", "PA", "PS"], html:`There is almost no Street View here. Learn it last, or not at all.`},
+    {t:"Papua", ch:"Papua", pick:["PD", "PB", "PT", "PE", "PA", "PS"], html:`The game almost never comes here. Learn it last, or not at all.`},
     {t:"Now without help", ch:"all kabupaten", html:`All 514, 12 at a time. What you find is ticked off, also during a break.`, plain:1},
     {t:"Ready for the quiz", end:1, steps:['Start with one province: "Quiz me" lets you choose it.', "Come back tomorrow. The quiz then offers what is due for review.", "In the game, look for Kab. or Kabupaten on the signs of schools and offices."]}
   ]
 };
 window.LEARN.of = Object.fromEntries(Object.entries(window.LEARN.regions).flatMap(([id, r]) => r.k.split(" ").map(k => [k, id])));
 </script>
-<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
-<script src="learn/quiz.js?v=67"></script><script src="learn/places/indonesia-kabupaten.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script>
+<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=44"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=69"></script><script src="learn/places/indonesia-kabupaten.js?v=4"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=38"></script>
 </body></html>

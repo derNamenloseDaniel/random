@@ -51,8 +51,8 @@ window.Atlas = (() => {
   }
   function show(k, focus) {
     const old = open; open = k; card.hidden = !k; if (old && old !== k) { E[old].classList.remove("open"); } if (!k) { draw(); return; }
-    const ms = mine(k), n = nameIn(k); card.setAttribute("aria-label", n); try { sessionStorage.setItem("learn.country", k); } catch {}
-    card.innerHTML = `<div class="ahead"><b>${esc(n)}</b><button id="aclose" aria-label="Schließen">×</button></div>${ms.length ? `<ul>${ms.map(row).join("")}</ul>` : `<p>Noch keine eigene Karte. <a href="learnable-world.html?mode=country&find=${encodeURIComponent(n)}">Im Welt-Quiz zeigen</a></p>`}`;
+    const ms = mine(k), n = nameIn(k), many = CAT.maps.find(m => m.lands?.includes(k)); /* one map for many countries, opened at this one */ card.setAttribute("aria-label", n); try { sessionStorage.setItem("learn.country", k); } catch {}
+    card.innerHTML = `<div class="ahead"><b>${esc(n)}</b><button id="aclose" aria-label="Schließen">×</button></div>${ms.length || many ? `<ul>${ms.map(row).join("")}${many ? `<li><a class="amain" href="${many.page}?set=${k}"><b>${esc(many.topic)}</b></a></li>` : ""}</ul>` : ""}${ms.length ? "" : `<p>Noch keine eigene Karte. <a href="learnable-world.html?mode=country&find=${encodeURIComponent(n)}">Im Welt-Quiz zeigen</a></p>`}`;
     $("#aclose").onclick = () => shut(); card.style.setProperty("--c", ms.length ? getComputedStyle(E[k]).fill : "var(--soft)"); draw(); if (focus) card.querySelector("a").focus({preventScroll:true});
   }
   function shut() { const k = open; if (!k) return; const inside = card.contains(document.activeElement); try { sessionStorage.removeItem("learn.country"); } catch {} show(null); if (inside) (narrow() ? $(`#alist [data-k="${k}"]`) : tags[k])?.focus({preventScroll:true}); }

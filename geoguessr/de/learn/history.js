@@ -7,7 +7,7 @@
    learn.likes   {store: {"<mode>.<type>": [first result seen, liked 0 or 1, changed]}}, only what was played since there are likes */
 "use strict";
 (() => {
-  const $e = s => document.querySelector(s), KEEP = 40, SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/de/";
+  const $e = s => document.querySelector(s), KEEP = 40, SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} window.Sync?.touch(); };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
   /* a perfect round after a break makes the next break longer. Days are calendar days: evening and next morning are one day apart */
@@ -18,8 +18,11 @@
   const time = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
 
   /* r: {store, mode, set, type, row, road, label, n, missed, ms, med: median ms per question, rate: 1 to 5, see round.js}. "due" and "short" ask something else each time, they are only kept in the list of rounds. Gives back {say, kept, gain: points} */
+  /* ---- the points of this week, for the ranking among friends: {week: points}. Weeks begin on Monday and are counted from 1970 ---- */
+  const weekOf = (t = Date.now()) => Math.floor((dayOf(t) + 3) / 7), week = () => load("learn.week", {})[weekOf()] || 0; let last = null;
+  function earn(n) { if (n > 0) { const w = load("learn.week", {}), now = weekOf(); w[now] = (w[now] || 0) + n; for (const k in w) if (k < now - 3) delete w[k]; save("learn.week", w); } return n; }
   function add(r) {
-    window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0]); save("learn.rounds", rounds.slice(-KEEP));
+    last = r;     window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0]); save("learn.rounds", rounds.slice(-KEEP));
     if (r.set === "due" || r.set === "short") return {say:r.missed ? "Gut, dass du es geprüft hast. Was falsch war, kommt bald wieder." : "Alles richtig! Durch Wiederholen bleibt es hängen.", kept:0, med:r.med};
     const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
     Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
@@ -35,12 +38,12 @@
       if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
       say = before && gone ? `${r.missed} vergessen nach ${gone === 1 ? "einem Tag" : gone + " Tagen"}. Das ist normal, und beim zweiten Mal geht es schneller.` : r.missed < 4 && r.n > 4 ? `Ganz knapp: Nur ${r.missed} ${r.missed === 1 ? "fehlte" : "fehlten"} zur perfekten Runde.` : was && e.best > was ? `Dein bisher bestes Ergebnis: ${e.best} von ${r.n} beim ersten Versuch.` : `${r.n - r.missed} von ${r.n} beim ersten Versuch. Mit jeder Runde werden es mehr.`;
     }
-    save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:(w?.now || 0) - had, med:r.med};
+    save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:earn((w?.now || 0) - had), med:r.med};
   }
 
   /* ---- points: a perfect round with everything (not in order, not only a part) earns them. Without another one they lose value, the harder the sooner. [name, points, what is left of them, days]. Every round that proves it after that time adds one day ---- */
   const LEVELS = [null, ["Einsteiger", 1, .5, 7], ["Fortgeschritten", 3, 1.5, 5], ["Könner", 5, 2.5, 4], ["Profi", 15, 5, 2]], num = n => n.toLocaleString(document.documentElement.lang || "en");
-  const counts = e => e.set === "all" && !e.row; // the whole quiz, all countries or those in Street View. e.x: days won by proving it
+  const counts = e => !e.row && (e.set === "all" || !!mapBy(e.store)?.lands && /^[A-Z]{2}$/.test(e.set)); // the whole quiz, all countries or those in Street View. A map of many countries (lands in the catalog): all cities of one country. e.x: days won by proving it
   function worth(store, mode, sets = load("learn.sets", {})) {
     const lv = mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv; if (!lv) return null; const [name, max, low, least] = LEVELS[lv], own = Object.values(sets).filter(e => e.store === store && String(e.mode) === String(mode) && counts(e)), extra = Math.max(0, ...own.map(e => e.x || 0)), days = least + extra;
     const p = Math.max(0, ...own.map(e => e.p || 0)), left = days - (Date.now() - p) / 864e5; return {lv, name, max, days, extra, p, total:p ? max : 0, now:!p ? 0 : left > 0 ? max : low, left:Math.ceil(left)};
@@ -72,7 +75,7 @@
   const starsIn = store => ["lesson", "steps"].reduce((s, k) => { const o = load(store + "." + k, {}), a = {...Object.fromEntries(Object.keys(o.did || {}).map(q => [q, 3])), ...o.stars}; return s + Object.values(a).reduce((x, y) => x + (+y || 0), 0); }, 0);
   function tally() { // how much there is of everything
     const maps = window.LEARN_CATALOG?.maps || [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), sum = (l, f) => l.reduce((s, x) => s + f(x), 0);
-    return {areas:sum(maps, m => Object.values(load(m.store + ".levels", {})).filter(v => v >= 3).length), perfect:sum(own, e => counts(e) && e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => lesson(m).total + sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0)};
+    return {areas:sum(maps, m => Object.values(overallOf(m.store)).filter(v => v >= 3).length), perfect:sum(own, e => counts(e) && e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => lesson(m).total + sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0)};
   }
   function marks() { // writes down what is new and gives it back, the best first
     if (!window.LEARN_CATALOG) return []; const old = load("learn.marks", null), m = {...old}, t = tally(), now = Date.now(), fresh = [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), once = own.every(e => !e.p || e.np === 1) && own.filter(e => e.p).map(e => e.p).sort((a, b) => a - b); let n = 0; const days = Object.entries(load("learn.log", {})).sort().map(([d, v]) => [n += v || 0, d]);
@@ -153,8 +156,24 @@
   }
 
   /* ---- the window with the picture ---- */
+  /* the views of a page have a title each (`views` in window.LEARN). All of them stand in the headline on top of each other, so it always has the same size and nothing moves when the view changes */
+  const headline = views => Object.entries(views).map(([k, v]) => `<span data-head="${esc(k)}" style="grid-area:1/1;visibility:hidden">${esc(v.title)}</span>`).join("");
+  function headed(m) { for (const e of document.querySelectorAll("[data-head]")) { const on = e.dataset.head === String(m); e.style.visibility = on ? "" : "hidden"; if (on) document.title = e.textContent; } }
+  /* address(link): where a link to a quiz is shared. The first view and the overview are previewed by their page, every other view by its own small page in go/ (tools/previews.js), all in the language of the sender */
+  function address(link) {
+    const [, page, mode] = /^([\w-]+\.html)(?:\?mode=([\w-]+))?/.exec(link) || [], m = window.LEARN_CATALOG?.maps.find(m => m.page === page), i = m ? m.modes.findIndex(o => String(o.id) === mode) : -1, lang = document.documentElement.lang, at = lang === "en" ? "" : lang + "/";
+    return i > 0 ? `go/${at}${page.replace(/^learnable-|\.html$/g, "")}-${mode}.html${link.slice(page.length)}` : at + link;
+  }
+  /* the button that copies the link of the open view, last of the buttons on the map. The address bar shows what is open, but a messenger would preview the first view */
+  const LINK = '<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/>', drawn = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const linkButton = `<button id="clink" aria-label="Link kopieren" title="Link kopieren">${drawn(LINK)}</button>`;
+  const here = () => { const m = [...document.querySelectorAll("[data-head]")].find(e => e.style.visibility !== "hidden")?.dataset.head, find = new URLSearchParams(location.search).get("find"); return SITE + address(`${location.pathname.split("/").pop()}?mode=${m}${document.body.classList.contains("road") ? "&view=road" : ""}${window.LEARN_DATA?.land ? "&set=" + LEARN_DATA.land : ""}${find ? "&find=" + encodeURIComponent(find) : ""}`); };
+  let told = 0; document.addEventListener("click", e => {
+    const b = e.target.closest?.("#clink"); if (!b) return; const say = (t, d) => { b.innerHTML = drawn(d); b.setAttribute("aria-label", t); b.title = t; window.LEARN_TIP?.show(b.getBoundingClientRect(), t); clearTimeout(told); told = setTimeout(() => { b.innerHTML = drawn(LINK); b.setAttribute("aria-label", "Link kopieren"); b.title = "Link kopieren"; window.LEARN_TIP?.hide(); }, 1600); };
+    (navigator.clipboard ? navigator.clipboard.writeText(here()) : Promise.reject()).then(() => say("Kopiert", '<path d="m5 12.500 4.500 4.500L19 7.500"/>'), () => say("Hier nicht möglich", LINK));
+  });
   function share(cv, text, url) {
-    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Teilen"); const words = `${text} ${SITE}${url || ""}`;
+    $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Teilen"); const words = `${text} ${SITE}${address(url || "")}`;
     d.innerHTML = `<img alt="${esc(text)}"><p class="small soft">Das Bild entsteht in deinem Browser. Nichts wird hochgeladen.</p><div class="row"><button class="btn main" data-s="share" hidden>Teilen</button><button class="btn main" data-s="save">Bild speichern</button><button class="btn" data-s="copy" hidden>Bild kopieren</button><button class="btn" data-s="text">Text und Link kopieren</button><button class="btn" data-s="close">Schließen</button></div>`;
     document.body.append(d); const q = s => d.querySelector(`[data-s=${s}]`), say = (e, t) => { const w = e.textContent; e.textContent = t; setTimeout(() => e.textContent = w, 1600); };
     const back = document.activeElement; d.onclose = () => { d.remove(); back?.focus?.({preventScroll:true}); }; d.onclick = e => { if (clickedBeside(d, e)) d.close(); }; d.onkeydown = e => e.stopPropagation(); q("close").onclick = () => d.close();
@@ -175,10 +194,13 @@
      Before, both maps shared one: only a perfect round on the road map that is in the history is taken over. keysOf(entry) = what was asked */
   window.scoresOf = (saved, lv, id, keysOf) => { const s = saved || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1])), order:{}};
     if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return s; };
+  /* What somebody knows, over all kinds of quizzes: {"country/PL": 3}. 3 = learned: right at the first try when it was last asked in any of them, or level 3 there. 1 and 2 = on the way */
+  window.overall = (lv, right) => { const o = {}, put = (k, v) => { const q = k.replace(/^[a-z]+:/, ""); o[q] = Math.max(o[q] || 0, v); }; for (const k in lv) put(k, right ? Math.min(3, lv[k]) : lv[k] > 0 ? 3 : 0); for (const s of ["mixed", "mixed.road"]) for (const k in right?.[s] || {}) put(k, 3); return o; };
+  window.overallOf = store => overall(load(store + ".levels", {}), load(store + ".right", null));
   window.scoreAt = (row, road) => (row ? "order" : "mixed") + (road ? ".road" : "");
   /* is this a click beside a window? Its own edge counts as the window, and so does a press that began inside. The first click after coming back from another tab only wakes the page */
   let beside = false, woke = -1e9; const off = (d, e) => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom); };
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
-  window.HIST = {marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, address, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

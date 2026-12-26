@@ -2,22 +2,43 @@
 <!-- made by learn/tools/translate.js from learnable-world.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Welt</title>
-<meta name="description" content="Lern alle Länder der Welt, ihre Flaggen und ihre Hauptstädte auf einer Karte: Klick sie an oder schreib ihre Namen, für die ganze Welt oder einen Kontinent.">
+<!-- previews.js -->
+<title>Länder der Welt</title>
+<meta name="description" content="197 Länder nach Name, Flagge oder Umriss. Wie viele findest du beim ersten Versuch?">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lernkarten">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Länder der Welt">
+<meta property="og:description" content="197 Länder nach Name, Flagge oder Umriss. Wie viele findest du beim ersten Versuch?">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/learnable-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/world-country.jpg?v=28408bcd">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Länder der Welt, 197 Länder">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-world.html">
-<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
-<script src="learn/city-tips.js?v=4959d8" data-cities="world.js?v=125731"></script>
+<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=8d8f36"></script><script src="learn/sound.js?v=91ecc6"></script>
+<script src="learn/city-tips.js?v=41fa99" data-cities="world.js?v=125731"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=8"><link rel="stylesheet" href="../learn/quiz.css?v=46">
-<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=5">
+<link rel="stylesheet" href="../learn/theme.css?v=9"><link rel="stylesheet" href="../learn/quiz.css?v=47">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=6">
 <link rel="stylesheet" href="../learn/duel.css?v=7"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
-<script src="learn/words.js?v=9e5165"></script><script src="learn/catalog.js?v=aca4d7"></script><script src="learn/related.js?v=d68015"></script>
+<script src="learn/words.js?v=da7ee2"></script><script src="learn/catalog.js?v=4cc726"></script><script src="learn/related.js?v=6bc442"></script>
 <script src="../learn/data/world.js?v=3"></script><script src="learn/names/world.js?v=322cac"></script>
 <script>
 window.LEARN = {
-  key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"Welt", title:"Lernkarte: Welt", placeholder:"z. B. Laos, Quito oder Holland", search:"world",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    country:{title:"Länder der Welt", text:"{n} Länder nach Name, Flagge oder Umriss. Wie viele findest du beim ersten Versuch?"},
+    capital:{title:"Hauptstädte der Welt", text:"Yamoussoukro, Naypyidaw, Canberra: Lern, wo die Hauptstädte liegen, einen Kontinent nach dem anderen."},
+    side:{title:"Fahrseite der Länder", text:"Autos auf der linken Seite? Dann fallen etwa drei Viertel aller Länder weg. Lern, wer auf welcher Seite fährt."},
+    view:{title:"Länder in GeoGuessr", text:"Lern, welche Länder im Spiel vorkommen, und tipp nie mehr auf eines, das nicht dabei ist.", count:false}
+  },
+  key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"Welt", placeholder:"z. B. Laos, Quito oder Holland", search:"world",
   layers:[{
     id:"country", label:"Länder", unit:["Land", "Länder"], ask:"name", show:"name", scope:true, modes:["find", "flag", "name"], write:true, dots:true, thing:"Flagge", terr:true,
     same:[["ID", "MC"], ["RO", "TD"]], // the same flag
@@ -37,10 +58,10 @@ window.LEARN = {
     facts:v => [["Man fährt", v.side === "L" ? "links" : "rechts"]],
     note:`<ul class="key"><li><i style="background:hsl(212 68% 62%)"></i>Links: 54 Länder</li><li><i style="background:hsl(34 76% 62%)"></i>Rechts: 143 Länder</li></ul>`
   }, {
-    id:"view", label:"Street View", unit:["Land", "Länder"], ask:"name", show:"name", modes:["two"], dots:true, terr:true, quiet:true, groups:{},
-    by:"sv", two:[["2", "Ja", "in Street View"], ["0", "Nein", "nicht in Street View"]], task:"Gibt es dieses Land in Street View?", tints:{0:{h:215, s:9}, 1:{h:48, s:72}, 2:{h:152, s:46}},
-    facts:v => [["Street View", ["none", "nur wenige Orte, kommt im Quiz nicht vor", "yes"][v.sv]]],
-    note:`<p class="svn"><b>102 Länder</b> und 17 Gebiete gibt es offiziell in Street View.<br><span class="small soft">Letztes neues Land: Kosovo, Juli 2026</span></p><ul class="key"><li><i style="background:hsl(152 46% 62%)"></i>Offiziell</li><li><i style="background:hsl(48 72% 62%)"></i>Nur wenige Orte</li><li><i style="background:hsl(215 9% 62%)"></i>Gar nicht</li></ul>`
+    id:"view", label:"In GeoGuessr", unit:["Land", "Länder"], ask:"name", show:"name", modes:["two"], dots:true, terr:true, quiet:true, groups:{},
+    by:"sv", two:[["2", "Ja", "in GeoGuessr"], ["0", "Nein", "nicht in GeoGuessr"]], task:"Kommt dieses Land in GeoGuessr vor?", tints:{0:{h:215, s:9}, 1:{h:48, s:72}, 2:{h:152, s:46}},
+    facts:v => [["In GeoGuessr", ["no", "nur wenige Orte, kommt im Quiz nicht vor", "yes"][v.sv]]],
+    note:`<p class="svn"><b>102 Länder</b> und 17 Gebiete sind offiziell abgedeckt.<br><span class="small soft">Letztes neues Land: Kosovo, Juli 2026</span></p><ul class="key"><li><i style="background:hsl(152 46% 62%)"></i>Offiziell</li><li><i style="background:hsl(48 72% 62%)"></i>Nur wenige Orte</li><li><i style="background:hsl(215 9% 62%)"></i>Gar nicht</li></ul>`
   }],
   intro:`<p>197 Länder: die 193 Mitglieder der Vereinten Nationen und Kosovo, Palästina, Taiwan und der Vatikan.</p><figure class="photo"><img src="../learn/img/intro-world.webp" width="640" height="357" loading="lazy" alt="Schild „Links fahren“ in vier Sprachen neben einer Straße" style="width:300px;margin:0 auto"><figcaption><mark>Links fahren</mark> <span>Australien. In etwas mehr als einem Viertel aller Länder fährt man links</span></figcaption><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Keep_left_sign_on_Indian_Ocean_Drive_in_four_different_languages,_September_2021.jpg" target="_blank" rel="noopener">Calistemon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
     <p>Winzige Länder sind Punkte, bis du hineinzoomst. Das Meer um ihre Inseln zählt mit.</p>
@@ -100,7 +121,7 @@ window.LEARN = {
       carib:{n:"Die Karibik", k:"JM BS BB TT AG DM GD KN LC VC", h:178, t:"Nicht Kuba, Haiti und die Dominikanische Republik."},
       guyana:{n:"Guyana und Suriname", k:"GY SR", h:20, t:"Die einzigen zwei in Südamerika."}}},
     {layer:"side", t:"Leicht zu verwechseln", en:"Easy to get wrong", ch:"Straßenseite", ask:"none", keys:["JP", "TH", "ID", "MZ", "SR", "MM", "PH", "WS"], rows:{JP:"Links, war aber nie britisch.", TH:"Links, war aber nie eine Kolonie.", ID:"Links, war niederländisch.", MZ:"Links wie alle Nachbarn, war portugiesisch.", SR:"Links, war niederländisch.", MM:"Rechts seit 1970, war aber britisch.", PH:"Rechts, anders als die Inseln im Süden.", WS:"Links seit 2009, vorher rechts."}, html:`Früher britisch heißt oft links, aber nicht immer. Die Amerikanischen Jungferninseln sind der einzige Teil der USA mit Linksverkehr.`},
-    {layer:"view", t:"Wohin dich das Spiel führen kann", en:"Where the game can take you", ch:"Street View", ask:"none", html:`Grüne Länder gibt es offiziell in Street View, insgesamt 102. Bei gelben sind es nur wenige Orte, zum Beispiel ein Museum oder ein Tempel. Ist ein Land grau, kannst du es ausschließen.`, plain:true},
+    {layer:"view", t:"Wohin dich das Spiel führen kann", en:"Where the game can take you", ch:"in GeoGuessr", ask:"none", html:`Grüne Länder kommen im Spiel vor. Sie sind offiziell abgedeckt, insgesamt 102. Bei gelben sind es nur wenige Orte, zum Beispiel ein Museum oder ein Tempel. Ist ein Land grau, kannst du es ausschließen.`, plain:true},
     {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit einem Kontinent und „Finden“ an.", "Dann Flaggen, dann „Benennen“.", "Zuletzt wechsle von „Klicken“ zu „Schreiben“. Was du schreiben kannst, weißt du wirklich."]}
   ]
 };
@@ -116,6 +137,7 @@ window.LEARN = {
   for (const k in B) if (A[k]) for (const p of "dlbciz") if (A[k][p] !== undefined) B[k][p] = A[k][p];
 }
 </script>
-<script src="../learn/geo/world.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script>
+<script src="../learn/geo/world.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=e8a042"></script><script src="learn/round.js?v=082536"></script><script src="learn/picker.js?v=e143f6"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=2cbfcc"></script><script src="learn/history.js?v=bde94b"></script>
+<script src="learn/friends.js?v=9f13ca"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=303d45"></script><script src="../learn/places/world.js?v=4"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=8cab8a"></script>
 </body></html>

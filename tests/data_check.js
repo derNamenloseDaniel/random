@@ -10,8 +10,8 @@ for (const { f, t } of pages) {
   const C = box.window.LEARN, k = C.key; if (want.length && !want.includes(k)) continue; seen.push(k); cfgs[k] = { C, f };
   const dt = read(path.join(L, "data", k + ".js")), it = read(path.join(L, "index", k + ".js")); if (!dt || !it) { fail(k, "data or index file is missing"); continue; }
   if (!box.window.LEARN_DATA && !run(dt, "data") || !run(it, "index")) continue; /* not twice: a page may add to the data */ const D = box.window.LEARN_DATA, I = (box.window.LEARN_INDEX || {})[k]; if (!I) { fail(k, "index has another key"); continue; }
-  for (const w of ["key", "id", "country", "title", "placeholder", "search", "layers", "about"]) if (!C[w]) fail(k, "setting missing: " + w);
-  if (!t.includes(`learn/data/${k}.js`)) fail(k, "page loads other data"); if (!t.includes(`<title>${C.title}</title>`)) fail(k, "title differs from <title>");
+  for (const w of ["key", "id", "country", "views", "placeholder", "search", "layers", "about"]) if (!C[w]) fail(k, "setting missing: " + w);
+  if (!t.includes(`learn/data/${k}.js`)) fail(k, "page loads other data"); if (!t.includes(`<title>${C.views?.[C.layers[0].id]?.title}</title>`)) fail(k, "title of the first view differs from <title>, run tools/previews.js");
   const kb = dt.length / 1024, [x0, y0, x1, y1] = D.fit; let n = 0; if (kb > (Object.values(D.layers).some(l => Object.keys(l.items).length > 300) ? 700 : C.layers[0].dots ? 560 : 450)) fail(k, `data is ${kb | 0} KB`); if (it.length > 60000) fail(k, `index is ${it.length / 1024 | 0} KB`);
   if (!(x1 > x0 && y1 > y0) || Math.max(x1 - x0, y1 - y0) < 150 || Math.max(x1 - x0, y1 - y0) > (/^world/.test(k) ? 2600 : 2000)) fail(k, "size of the map: " + D.fit);
   if (D.base?.land && D.base.names?.length > 1 && !D.base.borders && !/^usa/.test(k)) fail(k, "no borders between the neighbors, run tools/borders.py");
@@ -29,7 +29,7 @@ for (const { f, t } of pages) {
     if ((l.quiet ? I.items.country.length - (I.skip?.[l.id]?.length || 0) : I.items[l.id]?.length) !== ks.filter(q => !S.items[q].skip && !(C.sv && l.scope && S.items[q].sv !== 2)).length) fail(k, "index has another number of items: " + l.id);
     for (const q of ks) {
       const v = S.items[q], w = `${l.id}/${q}`; if (!/^[A-Za-z0-9]+$/.test(q)) fail(k, w + " key"); if (!v.n) fail(k, w + " has no name");
-      const own = l.ask === "name" ? v.n : q; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
+      const own = (l.ask === "name" ? v.n : q) + (C.lands ? " in " + v.g : "") /* one country at a time */; if (names.has(own)) fail(k, w + " asks for the same as another one: " + own); names.add(own);
       if (!l.groups[v.g]) fail(k, w + " unknown group " + v.g); if (v.on && !l.clues) { // a second capital: asked at the same country as the first one, with what it is the capital of
         const m = S.items[v.on[0]]; if (v.on.length !== 1 || !m || m.on || m.of !== v.of || !v.role || !m.role) fail(k, w + " second capital"); continue; }
       if (v.on) { // a clue: known areas, and a pair fits only what both clues have in common
@@ -75,5 +75,6 @@ if (!want.length) { const run = read(path.join(__dirname, "run.js")), groups = r
   for (const [, k] of read(path.join(L, "version.js")).matchAll(/\["(\w+)", "/g)) if (!/^(new|better|fixed)$/.test(k)) fail("version.js", `unknown kind ${k}`); }
 if (!want.length) { const T = require("../geoguessr/learn/tools/translate.js"); for (const l of T.LANGS) for (const m of T.check(l)) fail(l, m); } // the pages in other languages
 if (!want.length) for (const f of fs.readdirSync(L).filter(f => f.endsWith(".css"))) for (const [, v] of read(path.join(L, f)).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/z-index:\s*([^;}]+)/g)) if (!/^(auto|var\(--z-[a-z]+\)|calc\(var\(--z-[a-z]+\) \+ 1\)|-1|0)(\s*!important)?$/.test(v.trim())) fail(f, `z-index:${v} has to be one of the layers in theme.css`); // see "Layout" in learn/QUIZ.md
+if (!want.length) for (const m of require("../geoguessr/learn/tools/previews.js").check()) fail("link previews", m); // pictures, tags and the pages in go/
 for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");
 console.log(bad ? bad + " FAILED" : "ALL PASSED"); process.exit(bad ? 1 : 0);

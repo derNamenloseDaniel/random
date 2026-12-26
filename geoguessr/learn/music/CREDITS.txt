@@ -1,0 +1,9 @@
+Music by Abstraction (Tallbeard Studios), "Music Loop Bundle", CC0 1.0 (public domain): https://tallbeard.itch.io/music-loop-bundle
+Cut to whole bars, volume evened out, saved as MP3.
+
+cloak      Cloak of Darkness (stages 1 to 3)            140 bpm,  8 bars
+pulse      Sketchbook 2025-12-11 (4 versions)           184 bpm, 16 bars
+nevermiss  Never Miss (take aim, steady, fire)          140 bpm, 16 bars
+space      Lost in Space                                120 bpm, 24 bars
+layers     Sketchbook 2024-07-19 (4 versions)           130 bpm, 32 bars
+drift      Sketchbook 2025-12-17 (soft, chill)          115 bpm, 16 bars

@@ -1,22 +1,40 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Clues Indonesia</title>
-<meta name="description" content="Learn the regional clues of Indonesia on a map: roofs, fences, poles and landscapes that only a few provinces have, with a photo quiz for GeoGuessr.">
+<!-- previews.js -->
+<title>Regional clues of Indonesia</title>
+<meta name="description" content="A roof, a fence, a pole: 60 clues that you find in only one part of Indonesia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Regional clues of Indonesia">
+<meta property="og:description" content="A roof, a fence, a pole: 60 clues that you find in only one part of Indonesia.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-clues-indonesia.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/clues-indonesia-clue.jpg?v=50a2de9c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regional clues of Indonesia, 60 clues">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-clues-indonesia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
-<script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=45"></script><script src="learn/sound.js?v=1"></script>
+<script src="learn/city-tips.js?v=2" data-cities="kabupaten-indonesia.js?v=853461"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/quiz.css?v=46">
-<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=3">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=47">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=4">
+<link rel="stylesheet" href="learn/friends.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=26"></script><script src="learn/chips.js?v=1"></script><script src="learn/related.js?v=3"></script>
+<script src="learn/catalog.js?v=27"></script><script src="learn/chips.js?v=1"></script><script src="learn/related.js?v=5"></script>
 <script src="learn/data/indonesia-clues.js?v=3"></script><script src="learn/data/indonesia-clues-photos.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"indonesia-clues", id:"idclues", country:"Indonesia", title:"Learnable Clues Indonesia", placeholder:"e.g. Bali, painted fence or Siger", search:"indonesia",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    clue:{title:"Regional clues of Indonesia", text:"A roof, a fence, a pole: {n} clues that you find in only one part of Indonesia."}
+  },
+  key:"indonesia-clues", id:"idclues", country:"Indonesia", placeholder:"e.g. Bali, painted fence or Siger", search:"indonesia",
   layers:[{
     id:"clue", label:"Clues", unit:["clue", "clues"], clues:["province", "provinces"], ask:"image", show:"abbr", beside:true, thing:"clue",
     marks:{
@@ -94,6 +112,7 @@ window.LEARN = {
   for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; }
 }
 </script>
-<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=6"></script><script src="learn/round.js?v=7"></script><script src="learn/picker.js?v=43"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=7"></script><script src="learn/history.js?v=15"></script>
-<script src="learn/quiz.js?v=67"></script><script src="learn/places/indonesia-clues.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
+<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=44"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=69"></script><script src="learn/places/indonesia-clues.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=38"></script><script src="learn/look.js?v=2"></script>
 </body></html>

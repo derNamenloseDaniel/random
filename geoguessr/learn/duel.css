@@ -48,7 +48,7 @@ body.watching :is(#hud>:not(.watch),#panel>:not(#hud)){display:none!important} .
 body:has(#dpill):not(:has(#wquiz)) aside{padding-bottom:76px}
 @media (max-width:559px),(max-width:820px) and (min-height:501px){body:has(#dpill):not(.quiz,.teach){padding-bottom:76px} body:has(#dpill):not(.quiz,.teach) #pane{max-height:calc(100svh - 290px)}} @media (min-width:560px) and (max-height:500px){#dpill{right:8px;bottom:8px;max-width:calc(clamp(250px,42vw,340px) - 16px)}}
 body:is(.quiz,.teach) #dpill{right:auto;bottom:auto;left:12px;top:72px} @media (min-width:560px) and (max-height:500px){body:is(.quiz,.teach) #dpill{left:8px;top:54px}}
-@media (max-width:559px),(max-width:820px) and (min-height:501px){body:is(.quiz,.teach) #dpill{left:108px;top:auto;bottom:4px} body.teach #dpill{top:calc(var(--half) - 52px);bottom:auto}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){body:is(.quiz,.teach) #dpill{left:108px;top:auto;bottom:4px} body.teach #dpill{top:calc(var(--half) - 52px);bottom:auto} @media (max-width:359px){body:is(.quiz,.teach) #dpill{left:92px} body:is(.quiz,.teach) #dpill:not(.call) .dback{padding:5px 8px}}}
 body:has(#teach.mid) #dpill:not(.call){display:none} /* a window in the middle has no free place beside it */
 body:is(.quiz,.teach) #dpill:not(.call) :is(span,.dend){display:none} body:is(.quiz,.teach) #dpill:not(.call) .dback{padding:5px 11px} @media print{#dpill{display:none}}
 @media (prefers-reduced-motion:no-preference){body:not(.still) #dpill.call{animation:dcall 1.6s ease-in-out infinite} @keyframes dcall{50%{transform:scale(1.045)}}}
