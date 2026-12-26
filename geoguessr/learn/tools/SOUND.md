@@ -23,12 +23,12 @@ No audio of the game was heard or analyzed: the game's site, its changelog and t
 
 ## Rules
 
-1. **A tune, not a carpet.** Each mood is a fixed loop of 8 bars, about 20 to 36 s, with one short idea that comes back. No notes by chance, no chord that only stands there.
+1. **A tune, not a carpet.** Each mood is a fixed loop of 8 bars, 15 to 30 s, with one short idea that comes back. No notes by chance, no chord that only stands there.
 2. **Layers.** Every time round, other instruments play. A pass with very little belongs to it: the ear needs rest.
 3. **Calm alone:** electric piano, soft plucks, small wooden clicks, a little wobble as from an old tape. No drum in lessons.
 4. **Duel and time rush climb in 4 steps** with the progress of the round, always at the start of a bar. More instruments, not more volume.
 5. **Every note ends.** Long tones swell and go. Nothing harsh: little above 5 kHz, no bare saw or square wave.
-6. **Effects win.** Music is at least 12 dB below them and steps back for the countdown and for the end of a round.
+6. **Effects win.** At the volumes of the start music is about 10 dB below the sound of a right answer. It steps back for the countdown and for the end of a round.
 7. **One key.** C major and A minor, as the effects, so that no effect sounds wrong over the music.
 8. **Effects are short and rounded.** The last seconds build up, the end of a duel may ring longer than an answer.
 9. **Our own choice:** music is off at first, effects are on. A quiz can be open beside the game, which has its own sound.
