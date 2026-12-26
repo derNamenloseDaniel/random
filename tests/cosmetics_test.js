@@ -18,7 +18,7 @@ const much = every => {
   for (const [mo, t] of [["country"], ["capital"], ["country", "flag"]]) sets[`world|${mo}.africa${t || ""}`] = { store: "world", mode: mo, set: "africa", type: t, n: 50, c: 1, np: 1, lv: 1, best: 50, keep: 0, p: now - day, at: now - day, due: today + 9 };
   for (let d = 1; d < 13; d++) { const t = new Date(now - d * day); log[`${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`] = 40; }
   for (const m of maps.slice(0, 6)) put(m.store + ".lesson", { done: now - day, stars: { a: 3, b: 3, c: 3, d: 3 } }); for (const m of maps) if (m.iso && m.cc) put(m.store + ".levels", Object.fromEntries([...Array(20)].map((_, i) => ["k" + i, 3])));
-  put("learn.sets", sets); put("learn.log", log); put("learn.avatar", "fox"); put("learn.marks", { "areas:10": now - day }); put("learn.rounds", [[now - day, "brcodes", 1, "All", 30, 1, 60000, "all", 2000, 3]]);
+  sets["gone|1.all"] = { store: "gone", mode: 1, set: "all", n: 5, c: 1, np: 1, lv: 1, best: 5, keep: 0, p: now - 9 * day, at: now - 9 * day, due: today - 1, l: "x" }; /* a map that is not there any more */ put("learn.sets", sets); put("learn.log", log); put("learn.avatar", "fox"); put("learn.marks", { "areas:10": now - day }); put("learn.rounds", [[now - day, "brcodes", 1, "All", 30, 1, 60000, "all", 2000, 3]]);
 };
 (async () => {
   const SLOW = +process.env.SLOW || (process.env.GITHUB_ACTIONS ? 3 : 1), br = await pp.launch(require("./browser.js")), HOME = "learnable-overview.html", QUIZ = "learnable-states-germany.html"; let API = "";
