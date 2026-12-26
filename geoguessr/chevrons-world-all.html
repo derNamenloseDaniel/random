@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-chevrons-world.html" data-view="all"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Curve arrows of the world</title>
+<meta name="description" content="Yellow and black, red and white, or blue? Learn the arrow signs in the curves of 78 countries.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Curve arrows of the world">
+<meta property="og:description" content="Yellow and black, red and white, or blue? Learn the arrow signs in the curves of 78 countries.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/chevrons-world-all.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/chevrons-world-all.jpg?v=a36f8842">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Curve arrows of the world, 78 countries">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/chevrons-world-all.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=51"></script><script src="learn/sound.js?v=2"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=11"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=8"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=5">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/world-chevrons.js?v=1"></script><script src="learn/data/world-chevrons-photos.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    easy:{title:"Curve arrows: easy", text:"White on blue, yellow on black, a gap at the tip: {n} arrow signs that leave only a few countries."},
+    pairs:{title:"Curve arrows: pairs", text:"Norway or Sweden? Chile or Argentina? {n} arrow signs that tell apart what looks alike."},
+    all:{title:"Curve arrows of the world", text:"Yellow and black, red and white, or blue? Learn the arrow signs in the curves of {n} countries."}
+  },
+  key:"world-chevrons", id:"wchevrons", country:"World", placeholder:"e.g. Chile or blue", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"easy", label:"Easy", unit:["sign", "signs"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"arrow sign", none:"No easy sign here. Look under \"All\".",
+    groups:{
+      blue:{n:"Blue", h:214, s:72, k:"The best ones: only six countries have blue arrow signs."},
+      red:{n:"Red and white", h:350, s:66, k:"Is the arrow red or white? Is there a border?"},
+      black:{n:"Black and white", h:262, s:30, k:"Is the arrow black or white? One arrow or a long board?"},
+      yellow:{n:"Yellow and black", h:46, s:84, k:"Black on yellow is common. These are the special ones."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"pairs", label:"Pairs", unit:["sign", "signs"], clues:["country", "countries"], ask:"image", show:"name", modes:["two"], task:"Which of the two countries is it?", dots:true, scope:true, thing:"arrow sign", none:"This country is not in a pair here.",
+    groups:{
+      nordic:{n:"Nordic countries", h:200, s:50, k:"Blue is Sweden, red is Denmark, black with yellow arrows is Norway or Finland."},
+      baltic:{n:"Baltic states", h:276, s:42, k:"White arrows on red are Estonia. Latvia and Lithuania look the same."},
+      west:{n:"West", h:24, s:70, k:"The United Kingdom is black and white, Ireland black and yellow."},
+      middle:{n:"Middle and southeast", h:140, s:40, k:"Color of the arrow first, then the background."},
+      america:{n:"South America", h:94, s:44, k:"Red is Argentina, black with a yellow arrow is Brazil."},
+      south:{n:"Southeast Asia and Oceania", h:4, s:52, k:"Mostly yellow, so look at the border."},
+      africa:{n:"Africa", h:36, s:40}, asia:{n:"Asia", h:4, s:34}, europe:{n:"Europe", h:214, s:36}, northam:{n:"North America", h:140, s:26}, southam:{n:"South America", h:94, s:28}, oceania:{n:"Oceania", h:276, s:28}
+    }
+  }, {
+    id:"all", label:"All", unit:["country", "countries"], ask:"name", show:"name", modes:["two"], dots:true, scope:true, picture:true, thing:"arrow sign",
+    groups:{
+      africa:{n:"Africa", h:36, s:72, k:"Red and white in the south, yellow in Uganda."},
+      asia:{n:"Asia", h:4, s:60, k:"Mostly yellow and black. Red and white in the Philippines, Turkey and the Emirates."},
+      europe:{n:"Europe", h:214, s:62, k:"Red and white in the middle and the east, black and white in the south, yellow and black at the west and north edge."},
+      northam:{n:"North America", h:140, s:42, k:"All yellow with a black arrow."},
+      southam:{n:"South America", h:94, s:44, k:"Yellow and black, only Argentina is red and white."},
+      oceania:{n:"Oceania", h:276, s:46, k:"New Zealand is yellow. Australia has black and white signs, too."}
+    },
+    by:"m", two:[["Y", "Yellow and black", "yellow and black"], ["R", "Red and white", "red and white"], ["O", "Other colors", "black and white, blue, or two kinds"]], task:"Which colors do most arrow signs in curves have here? The arrow keys work too.",
+    tints:{Y:{h:47, s:92}, R:{h:352, s:72}, O:{h:212, s:58}, 0:{h:215, s:7}},
+    facts:v => { const kinds = [...new Set((v.types || []).map(t => t.slice(1, 3)))].map(t => ({YK:"black on yellow", KY:"yellow on black", KO:"orange-yellow on black", WR:"red on white", RW:"white on red", WK:"black on white", KW:"white on black", BW:"white on blue", BY:"yellow on blue", WB:"blue on white"})[t]), forms = [...new Set((v.types || []).map(t => t[0]))].map(t => ({s:"square", t:"tall", l:"long board"})[t]);
+      return [["Arrow", kinds[0] || "unknown"], ...(kinds.length > 1 ? [["Also", kinds.slice(1).join(", ")]] : []), ...(forms.length ? [["Shape", forms.join(", ")]] : []), ...(v.sv === 2 ? [] : [["In GeoGuessr", "no"]]), ...(v.src ? [["Source", {h:`<a href="${v.src[1]}" target="_blank" rel="noopener">${v.src[0]}</a>`}]] : [])]; },
+    note:`<p class="svn"><b>The most common arrow signs in curves</b></p><ul class="key"><li><i style="background:hsl(47 92% 62%)"></i>Yellow and black</li><li><i style="background:hsl(352 72% 62%)"></i>Red and white</li><li><i style="background:hsl(212 58% 62%)"></i>Other colors</li><li><i style="background:hsl(215 7% 62%)"></i>Not asked</li></ul>`
+  }],
+  introTitle:"The arrows in the curve",
+  intro:`<p>Sharp curves have signs with arrows. Every country picks its own colors, so one curve can tell you where you are.</p><figure class="photo"><img src="learn/img/intro-chevrons-world.webp" width="640" height="368" loading="lazy" alt="Black board with yellow arrows beside an empty road" style="width:min(300px,100%);margin:0 auto"><figcaption><mark>Yellow</mark> on black <span>Ireland</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:R244_at_Barnan_More_-_geograph.org.uk_-_1380398.jpg" target="_blank" rel="noopener">Kenneth Allen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>, cropped</small></figure><figure class="photo"><img src="learn/img/intro-chevrons-world-2.webp" width="640" height="368" loading="lazy" alt="Blue signs with one white arrow each, in a curve" style="width:min(300px,100%);margin:0 auto"><figcaption><mark>White</mark> on blue <span>France</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:4_balises_J4_monochevron.jpg" target="_blank" rel="noopener">Marc Mongenet</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>Look at three things: the color of the arrow, the color behind it, and the border.</p>
+    <p>Signs at road works have other colors. Do not count those.</p>`,
+  links:[["https://commons.wikimedia.org/wiki/Category:Chevron_warning_road_signs_by_country", "Wikimedia Commons: photos by country", "Free photos of the same signs."], ["https://www.plonkit.net/guide", "Plonk It: guide", "Every country with all its clues."]],
+  about:`Signs: the road sign rules of each country and photos, the source is linked below every entry. Not asked, because there was no solid source: Bhutan, Bolivia, Bulgaria, Dominican Republic, Ghana, Jordan, Kenya, Kosovo, Kyrgyzstan, Laos, Lebanon, Malta, Monaco, Mongolia, Nigeria, Palestine, Panama, Paraguay, Rwanda, San Marino, Senegal, Sri Lanka, São Tomé and Príncipe and Tunisia. All drawings are our own, simplified. The photos are cropped. Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  lesson:[
+    {intro:1},
+    {t:"Blue signs", ch:"rare colors", keys:["se", "fr", "es"], html:`One arrow per sign is France, several on one board are Spain.`},
+    {t:"Red with something special", keys:["ltred", "zared", "arred", "phred"], html:`A red border, a gap at the tip, or taller than wide.`},
+    {t:"White arrows on red", keys:["hured", "uaframe"], html:`Most countries have it the other way round: a red arrow on white.`},
+    {t:"Black and white", keys:["siblack", "chblack", "gbblack"], html:`Black arrow: Slovenia to North Macedonia. White arrow: Italy, Switzerland, Albania and Greece.`},
+    {t:"Yellow and black", keys:["ieblack", "brblack", "nzspeed", "kzyellow", "myborder"], html:`A yellow arrow on black is rare. In most countries it is a black arrow on yellow.`, play:["you know the special signs now", "pairs that look alike are next"]},
+    {layer:"pairs", t:"Norway, Sweden, Finland or Denmark?", ch:"pairs", keys:["noseNOsKO", "noseSEsBYi", "sefiFIsKY", "nodkDKsWR"], html:`Four neighbors, three colors. Norway and Finland are both yellow on black, only the yellow of Norway is more orange.`},
+    {layer:"pairs", t:"Estonia or its neighbors?", keys:["eelvEElRW", "eelvLVlWRr", "eeltLTsWRr"], html:`White arrows on red are Estonia. Latvia and Lithuania cannot be told apart.`},
+    {layer:"pairs", t:"United Kingdom or Ireland?", keys:["gbieGBlKW", "gbieIEsKY", "gbieIElKY"], html:`White is the United Kingdom, yellow is Ireland.`},
+    {layer:"pairs", t:"France and its neighbors", keys:["fresFRsBWw", "fresESlBW", "ptesPTsKYi", "fritITsKW"], html:`Blue in France and Spain, yellow on black in Portugal, white on black in Italy.`},
+    {layer:"pairs", t:"Belgium or Luxembourg?", keys:["beluBElWR", "beluLUlKY5", "beluLUsBYw"], html:`Luxembourg changes from black to blue, but the arrows stay yellow.`},
+    {layer:"pairs", t:"Around the Alps", keys:["chdeCHtKW", "chdeDEsWRk", "chatATsWR", "itsiSIsWKk"], html:`Red is Germany or Austria. Italy and Slovenia are each other's opposite.`},
+    {layer:"pairs", t:"Hungary and the Balkans", keys:["huroHUsRW", "huroROsWR", "hrrsHRsWRk", "hrrsRSsWKk", "grmkGRsKW", "grmkMKsWKk"], html:`Hungary and Romania have the same colors, only swapped.`},
+    {layer:"pairs", t:"Chile, Argentina, Uruguay or Brazil?", keys:["clarCLtYK", "clarARtWRk", "aruyUYtYK", "brarBRtKY"], html:`Red is Argentina. A yellow arrow on black is Brazil.`},
+    {layer:"pairs", t:"Australia or New Zealand?", keys:["aunzAUsKWi", "aunzAUtYK", "aunzNZtYKn", "aunzNZlYKnv2"], html:`A yellow sign can be both. The one of New Zealand has a thin black line inside the edge.`},
+    {layer:"pairs", t:"Southeast Asia", keys:["mysgMYtYKb", "mysgSGtYK", "idphPHtWR", "thkhTHtYK", "thkhKHlKY"], html:`Malaysia and Indonesia have a thick black border. Cambodia is yellow on black.`, play:["you can tell these pairs apart now", "the rest of the world is next"]},
+    {layer:"all", t:"Where they are yellow and black", ch:"all countries", html:`The Americas, most of Asia, and the edge of Europe.`, parts:{
+      america:{n:"The Americas", k:"US CA MX GT CR CO EC PE BR CL UY", h:140, t:"Only Argentina is different. In Québec they are red and white."},
+      asia:{n:"Asia", k:"KZ OM IN KR TW TH KH VN MY SG ID", h:4, t:"From Kazakhstan to Indonesia."},
+      europe:{n:"Edge of Europe", k:"IS NO FI IE PT LU", h:214, t:"Yellow arrows on black: Iceland, Norway, Finland, Ireland, Portugal and Luxembourg."},
+      rest:{n:"Uganda and New Zealand", k:"UG NZ", h:276, t:"Square in Uganda, with a thin black line in New Zealand."}}},
+    {layer:"all", t:"Where they are red and white", html:`Mostly between Belgium and Russia, and in southern Africa.`, parts:{
+      middle:{n:"Most of Europe", k:"DK BE NL DE AT PL CZ SK HU RO HR BA CY", h:350, t:"A red arrow on white. Only Hungary has a white arrow on red."},
+      east:{n:"East of Europe", k:"EE LV LT RU UA GE TR", h:276, t:"White arrows on red, except for Latvia, Lithuania and Turkey."},
+      africa:{n:"Southern Africa and the Emirates", k:"ZA BW NA LS SZ AE", h:36, t:"The arrow stops before the edge."},
+      far:{n:"Philippines and Argentina", k:"PH AR", h:94, t:"The countries around them are yellow and black."}}},
+    {layer:"all", t:"Where they have other colors", html:`Black and white, blue, or two kinds side by side.`, parts:{
+      black:{n:"Black and white", k:"GB CH LI IT AL GR SI RS ME MK IL", h:262, t:"The United Kingdom, Switzerland, Italy, the Balkans and Israel."},
+      blue:{n:"Blue", k:"FR AD ES SE QA", h:214, t:"France, Andorra, Spain, Sweden and Qatar."},
+      two:{n:"Two kinds", k:"AU JP NP BD", h:46, t:"Australia, Japan, Nepal and Bangladesh use yellow signs next to others."}}},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Easy\": these signs leave only a few countries.", "Then do \"Pairs\", one part of the world after the other.", "In the game, say the colors out loud: arrow first, background second."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_chevrons.py
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D.all.items);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } if (l.id !== "all") for (const [k, {img, pics, m, types, src, hint, ...v}] of all) I[k] = {...v, skip:v.skip || 1}; }
+  // the rings of the large view follow the type of the sign, which is the name of its picture: shape, colors, options
+  const BOX = {s:[8, 7.7, 40, 61.5], t:[12.8, 7.7, 30.4, 61.5], l:[6, 17, 88, 46], l2:[17, 17, 66, 51], l4:[4, 23, 92, 37], l5:[4, 23, 92, 32.5]};
+  const EDGE = {w:"Thin white rim", r:"Thin red border", b:"Thick black border", n:"Thin black line inside", f:"Bright yellow-green frame", k:"Thin black border"};
+  const ARROW = {YK:"Black on yellow", KY:"Yellow on black", KO:"Yellow, almost orange", WR:"Red on white", RW:"White on red", WK:"Black on white", KW:"White on black", BW:"White on blue", BY:"Yellow on blue", WB:"Blue on white"};
+  const marks = u => { const [, s, c, o, n] = /([stl])([WKRYBO]{2})([a-z]*)(\d?)\.svg$/.exec(u), v = o.includes("v"), b = BOX[v ? "l" : s + n] || BOX[s], e = Object.keys(EDGE).find(q => o.includes(q)), out = [];
+    out.push(s === "l" ? [b[0] + b[2] * (v ? .47 : .02), b[1] + 4, b[2] * (v ? .51 : .96), b[3] - 8, ARROW[c]] : [b[0] + 2.5, b[1] + 4, b[2] - 5, b[3] - 8, ARROW[c]]);
+    if (v) out.push([b[0] + 5, b[1] + 8, 34, b[3] - 16, "Safe speed for the curve"]);
+    if (e) out.push([b[0] - 1.5, b[1] - 2.5, b[2] + 3, b[3] + 5, EDGE[e]]); else if (s === "t" && /YK|WR/.test(c)) out.push([b[0] - 1.5, b[1] - 2.5, b[2] + 3, b[3] + 5, "No border"]);
+    if (o.includes("i") && s === "s") out.push([b[0] + b[2] - 8.5, b[1] + b[3] / 2 - 9, 10, 18, "Tip stops before the edge"]);
+    return out; };
+  for (const l of C.layers) { l.marks = {}; for (const [k, v] of Object.entries(D[l.id].items)) if (v.img && !v.skip) [v.img, ...(v.pics || [])].forEach((u, n) => { l.marks[n ? `${k}/${n + 1}` : k] = marks(u); }); }
+}
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=11"></script><script src="learn/history.js?v=20"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/world-chevrons.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script><script src="learn/look.js?v=2"></script>
+</body></html>

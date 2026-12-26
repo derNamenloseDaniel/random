@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-thailand.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Thailand phone codes: 1st digit</title>
+<meta name="description" content="02 is Bangkok, 07 the south. The first digit after the 0 splits Thailand into 5 zones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Thailand phone codes: 1st digit">
+<meta property="og:description" content="02 is Bangkok, 07 the south. The first digit after the 0 splits Thailand into 5 zones.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/phone-codes-thailand.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-thailand-1.jpg?v=8e9e68c3">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thailand phone codes: 1st digit, 5 zones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-thailand.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=51"></script><script src="learn/sound.js?v=2"></script>
+<script src="learn/city-tips.js?v=2" data-cities="phone-codes-thailand.js?v=749228"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=11"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=8"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/thailand-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Thailand phone codes: 1st digit", text:"02 is Bangkok, 07 the south. The first digit after the 0 splits Thailand into {n} zones."},
+    2:{title:"All area codes of Thailand", text:"053 is Chiang Mai, 076 is Phuket. Learn the {n} area codes of Thailand and a shop sign shows you the place."}
+  },
+  key:"thailand-phone", id:"thcodes", country:"Thailand", placeholder:"e.g. 044-213456 or Phuket", search:"thailand phone",
+  layers:[{
+    id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr",
+    groups:{
+      2:{n:"Bangkok and around it", h:140, s:46},
+      3:{n:"The middle and the east coast", h:46, s:84},
+      4:{n:"The northeast", h:214, s:72},
+      5:{n:"The north", h:24, s:82},
+      7:{n:"The south", h:184, s:56}
+    }
+  }, {
+    id:"2", label:"Area codes", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{
+      3:{n:"Bangkok, the middle, the east coast", h:46, s:84, k:"02 is Bangkok. 032 and 034 are west of it, 035 and 036 north, 037 to 039 east."},
+      4:{n:"The northeast", h:214, s:72, k:"042 is the north, 044 the southwest, 045 the southeast. 043 is in between."},
+      5:{n:"The north", h:24, s:82, k:"053 and 054 are the top. 055 is below them, then 056."},
+      7:{n:"The south", h:184, s:56, k:"Down the coast: 077, 076 with Phuket, 075, 074, 073."}
+    }, hints:{53:"New numbers can also have 052.", 38:"Pattaya and Rayong.", 73:"On the border with Malaysia."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>Bangkok is <b>02</b>. Everywhere else the first three digits are the area code: <b>044</b>-213456.</p><figure class="photo"><img src="learn/img/intro-phone-codes-thailand.webp" width="720" height="318" loading="lazy" alt="Banners of a dormitory in Thailand with the phone numbers 02-759-2588 and 083-197-4436" style="width:300px;margin:0 auto"><figcaption><mark>02</mark>-759-2588 <span>Bangkok. The big 083 is a mobile phone</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%AD%E0%B8%9E%E0%B8%B1%E0%B8%81%E0%B8%A8%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%A7%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B9%8C_-_panoramio.jpg" target="_blank" rel="noopener">sincere32</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>, cropped</small></figure>
+    <p>The same number can be written as 0-4421-3456. Only the digits count.</p>
+    <p>06, 08 and 09 are mobile phones. They say nothing about the place.</p>`,
+  // as on real signs, with real codes. {} = the digits that are asked
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, 9)).join("");
+    const r = LEARN_DATA.codes[key]?.split(" ") || [""], end = () => { const e = r[rnd(0, r.length - 1)]; return e === "-" ? "" : e; };
+    const e = end(key), one = (key + e)[0] === "2", c = "0{}" + e, a = d(3), b = d(one ? 4 : 3);
+    return [`${c}-${a}-${b}`, `${c}-${a}${b}`, `${c}-${a}${b}`, `${c} ${a} ${b}`, `(${c}) ${a}${b}`, `โทร. ${c}-${a}${b}`, `โทร. ${c}-${a}-${b}`, `Tel. ${c} ${a} ${b}`, `+66 ${c.slice(1)} ${a} ${b}`];
+  },
+  parse(text) { // without +66 and the 0, digits only
+    const d = text.replace(/^\D*(\+|00)\s*66/, "").replace(/\D/g, ""); return d.replace(/^0/, "");
+  },
+  links:[["https://www.plonkit.net/thailand", "Plonk It guide: Thailand", "All other clues for the country."]],
+  about:`Codes belong to whole provinces. A few districts have the code of the province next to them, that is left out here. Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Thailand" target="_blank" rel="noopener">Wikipedia</a>. Provinces: <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). Neighboring countries, rivers and lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The first digit", ch:"1st digit", keys:["2", "3", "4", "5", "7"], html:`The digit after the 0 gives you the part of the country.`, play:["you already know the part of the country from the first digit", "the second digit gets you much closer"]},
+    {layer:"2", g:"3", ch:"02, 03x"},
+    {layer:"2", g:"4", ch:"04x"},
+    {layer:"2", g:"5", ch:"05x"},
+    {layer:"2", g:"7", ch:"07x"},
+    {layer:"2", t:"All area codes", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/thailand-phone.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=11"></script><script src="learn/history.js?v=20"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/thailand-phone.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

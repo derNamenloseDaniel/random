@@ -3207,3 +3207,5 @@ No music
 = Keine Musik
 Sound settings: the lists say that they are about songs.
 = Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht.
+The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture.
+= Die Adresse im Browser folgt deiner Auswahl. Kopier sie, und Freunde landen genau dort, mit dem passenden Bild.

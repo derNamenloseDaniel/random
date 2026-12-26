@@ -4,9 +4,9 @@
    Result      the screen after a round. Every question is a ray of the wheel: its color says how it went, its length how long it took */
 "use strict";
 window.Round = (() => {
-  const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), url = new URLSearchParams(location.search), PAGE = location.pathname.split("/").pop(), KEY = "learn.rush", lang = document.documentElement.lang || "en";
+  const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), url = new URLSearchParams(location.search), PAGE = window.LEARN_PAGE, KEY = "learn.rush", lang = document.documentElement.lang || "en";
   const all = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, clean = v => { v = Math.round(+String(v).replace(",", ".") * 2) / 2; return v > 0 ? Math.max(1, Math.min(120, v)) : 0; };
-  let cur = url.has("quiz") || url.has("start") ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
+  let cur = url.has("quiz") || url.has("start") || document.documentElement.dataset.view ? clean(url.get("rush")) : clean(all()[PAGE]); // a shared quiz brings its own limit along, or none
   const say = s => `${s.toLocaleString(lang, {maximumFractionDigits:1})} s`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
   /* ---- the countdown: 3, 2, 1 over the whole page. Each number turns in twice on a spring, the next one pushes it out. o: {ms: all of it, sub: a line below, skip: a click or a key ends it, done}.
@@ -75,7 +75,7 @@ window.Round = (() => {
   }
   return {
     count, lead, start, choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
-    get rush() { return cur; }, set rush(v) { cur = clean(v); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
+    get rush() { return cur; }, set rush(v) { cur = clean(v); HIST.follow(); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
     bar:Q => Q.rush ? '<div id="rush" aria-hidden="true"></div>' : "", key:s => s ? ".r" + s : "", tag:s => s ? `${say(s)} pro Frage` : ""
   };
 })();

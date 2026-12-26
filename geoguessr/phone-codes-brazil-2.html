@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-brazil.html" data-view="2"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Brazil phone codes: 2 digits</title>
+<meta name="description" content="A number on a shop sign is all you need. Learn the 67 area codes of Brazil and pin down the place.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Brazil phone codes: 2 digits">
+<meta property="og:description" content="A number on a shop sign is all you need. Learn the 67 area codes of Brazil and pin down the place.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/phone-codes-brazil-2.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-brazil-2.jpg?v=1c0dd7cd">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brazil phone codes: 2 digits, 67 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-brazil-2.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=51"></script><script src="learn/sound.js?v=2"></script>
+<script src="learn/city-tips.js?v=2" data-cities="phone-codes-brazil.js?v=157136"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=11"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=8"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/brazil-phone.js?v=3"></script>
+<script>
+{
+const ZONES = { // both layers use the same colors. k = how the second digit is laid out
+  1:{n:"São Paulo", h:214, s:72, k:"The coast first, then inland, then across the top.",
+    ways:[["11 12 13", "The capital, then the coast from right to left."], ["14 15 16 17 18 19", "Inland: down, across the top, back to the capital."]]},
+  2:{n:"Rio de Janeiro, Espírito Santo", h:350, s:70, k:"Rio de Janeiro right and left, Espírito Santo top and bottom.",
+    ways:[["21 22 24", "Rio de Janeiro: the capital, right, left.", "21 ~606,581 *"], ["27 28", "Espírito Santo: top, then bottom."]]},
+  3:{n:"Minas Gerais", h:46, s:80, k:"Up the right side, then the left, then the big north.",
+    ways:[["31 32 33 34", "The capital, up the right side, then far left."], ["35 37 38", "From the bottom up to the whole north."]]},
+  4:{n:"Paraná, Santa Catarina", h:285, s:50, k:"Two spirals: 42 to 46 and 47 to 49.",
+    ways:[["41 42 43 44 45 46", "Paraná: the capital, up, then left and down."], ["47 48 49", "Santa Catarina: down the coast, then inland.", "48 * ~490,711; 49 * ~418,664"]]},
+  5:{n:"Rio Grande do Sul", h:24, s:80, k:"Bottom, top, left.",
+    ways:[["51 53 54 55", "The capital, bottom, top, left."]]},
+  6:{n:"Center-west, Tocantins, Acre, Rondônia", h:104, s:46, k:"Around Brasília, then Mato Grosso, then the far left.",
+    ways:[["61 62 63 64", "The capital of Brazil, then Goiás, Tocantins above it and Goiás again."], ["65 66 67 68 69", "Mato Grosso, down to Mato Grosso do Sul, far left to Acre and Rondônia."]]},
+  7:{n:"Bahia, Sergipe", h:186, s:58, k:"Bottom, top, right, left. 79 is Sergipe.",
+    ways:[["71 73 74 75 77", "Bahia: the capital, bottom, top, right, left."], ["79", "All of Sergipe."]]},
+  8:{n:"Northeast: Pernambuco to Piauí", h:256, s:58, k:"Around the coast, then back through the inland.",
+    ways:[["81 82 83 84 85 86", "Around the coast, one state each."], ["87 88 89", "Inland, the rest of Pernambuco, Ceará and Piauí.", "87 ~738,281 ~708,276 *"]]},
+  9:{n:"North, Maranhão", h:322, s:60, k:"Two capitals, the middle, the top, then both edges.",
+    ways:[["91 92 93 94", "The capitals: Belém right, Manaus left. Then Pará, left to right."], ["95 96 97 98 99", "The two tops, far left, then down the right edge."]]}
+};
+const SECOND = {1:"123456789", 2:"12478", 3:"1234578", 4:"123456789", 5:"1345", 6:"123456789", 7:"134579", 8:"123456789", 9:"123456789"}; // second digits in use
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Brazil phone codes: 1st digit", text:"The first digit of an area code splits Brazil into {n} zones. One look at a number gives you the region."},
+    2:{title:"Brazil phone codes: 2 digits", text:"A number on a shop sign is all you need. Learn the {n} area codes of Brazil and pin down the place."}
+  },
+  key:"brazil-phone", id:"brcodes", country:"Brazil",
+  placeholder:"e.g. (11) 3456-7890 or Santos", search:"brazil phone",
+  altStyle:true,
+  layers:[
+    {id:"1", label:"1st digit", whole:true, unit:["zone", "zones"], ask:"number", show:"key", groups:Object.fromEntries(Object.entries(ZONES).map(([z, g]) => [z, {n:g.n, h:g.h, s:g.s}]))},
+    {id:"2", label:"2 digits", shade:"digit", unit:["area code", "area codes"], ask:"number", show:"key", groups:ZONES, hints:{
+      11:"The capital and its suburbs.", 12:"The coast northeast of the capital, and inland along the Rio de Janeiro border.", 13:"The south coast.", 14:"The middle of the state.", 15:"The southwest.",
+      16:"Across the north, going west: the first.", 17:"Across the north, going west: the second.", 18:"Across the north, going west: the last.", 19:"Just northwest of the capital.",
+      41:"The capital and the coast.", 42:"The middle of Paraná.", 43:"Counter-clockwise through Paraná: the north.", 44:"Counter-clockwise through Paraná: the northwest.", 45:"Counter-clockwise through Paraná: the west.", 46:"Counter-clockwise through Paraná: the southwest.",
+      47:"The north coast of Santa Catarina.", 48:"The south coast of Santa Catarina.", 49:"Inland Santa Catarina.",
+      61:"Not only the capital: also the towns around it in Goiás.", 63:"The only code of Tocantins.", 67:"The only code of Mato Grosso do Sul.", 68:"The only code of Acre.", 69:"The only code of Rondônia.",
+      74:"Juazeiro in Bahia, not Juazeiro do Norte.", 79:"The only code of Sergipe.",
+      82:"The only code of Alagoas.", 83:"The only code of Paraíba.", 84:"The only code of Rio Grande do Norte.", 88:"All of Ceará except the area around Fortaleza.", 95:"The only code of Roraima.", 96:"The only code of Amapá."
+    }}
+  ],
+  introTitle:"How to read a number",
+  intro:`<p>The two-digit area code (<b>DDD</b>) comes first, usually in brackets.</p>
+    <figure class="photo"><img src="learn/img/br-sign.webp?v=2" width="578" height="240" loading="lazy" alt="Pickup of an upholstery firm with the number (11) 3275-2019"><figcaption>(<mark>11</mark>) 3275-2019 <span>São Paulo</span></figcaption><small>Photo: <a href="https://kartaview.org/details/1183105/308" target="_blank" rel="noopener">marcio-sampaio</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>8 digits follow for a landline, 9 digits starting with 9 for a mobile. Both carry the area code. Many signs leave it out.</p>
+    <p>The first digit never cuts through a state. A code that ends in 1 is always the area of a big capital, such as 21 Rio de Janeiro or 71 Salvador.</p>`,
+  // as on real signs: mostly the code in brackets
+  formats(key, rnd) {
+    const s = SECOND[key], c = "{}" + (s ? s[rnd(0, s.length - 1)] : ""), four = () => "" + rnd(0, 9) + rnd(0, 9) + rnd(0, 9) + rnd(0, 9), land = () => "3" + four().slice(1) + "-" + four(), mob = () => "9" + rnd(6, 9) + four().slice(1) + "-" + four();
+    return [`(${c}) ${land()}`, `(${c}) ${land()}`, `(${c}) ${land()}`, `(${c}) ${mob()}`, `(${c}) ${mob()}`, `(${c}) ${mob()}`, `${c} ${land()}`, `${c} ${mob()}`, `0xx${c} ${land()}`, `(0xx${c}) ${land()}`, `0${c} ${land()}`, `+55 ${c} ${mob()}`];
+  },
+  parse(text) { // without +55, 0, 0xx and a carrier code (0 15 11 ...), digits only
+    if (/^\s*9?\d{4}[-\s.]\d{4}\s*$/.test(text)) return ""; // local number without area code
+    let t = text.replace(/^[\s(]*(\+|00)\s*55/, ""); const plus = t !== text; t = t.replace(/^[\s(]*0\s*[x*.]{2}/i, "");
+    let d = t.replace(/\D/g, ""); if (!plus && /^55\d{10,11}$/.test(d)) d = d.slice(2);
+    return /^0\d{12,13}$/.test(d) ? d.slice(3) : d.replace(/^0/, "");
+  },
+  links:[["https://www.plonkit.net/brazil", "Plonk It guide: Brazil", "All other clues for the country."]],
+  about:`Road map: federal roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Codes per municipality: <a href="https://informacoes.anatel.gov.br/paineis/areas-tarifarias/pgcn" target="_blank" rel="noopener">Anatel, Plano Geral de Códigos Nacionais</a> (public domain), December 2026. Borders: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE</a>, population: <a href="https://sidra.ibge.gov.br/tabela/4709" target="_blank" rel="noopener">IBGE census 2022</a>, free use with attribution, borders simplified. City coordinates: <a href="https://github.com/kelvins/municipios-brasileiros" target="_blank" rel="noopener">municipios-brasileiros</a> (MIT). Neighboring countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Small and far-away islands are left out.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The first digit", ch:"1st digit", html:`It gives you the part of the country and never cuts through a state.`, keys:"1 2 3 4 5 6 7 8 9".split(" "), play:["you already know the part of the country from the first digit", "the second digit gets you much closer"]},
+    {layer:"2", t:"Ends in 1: a capital", ch:"x1", html:"Every zone starts at a big capital. Learn these 9 first.", keys:"11 21 31 41 51 61 71 81 91".split(" ")},
+    {layer:"2", g:"1", ch:"1x"},
+    {layer:"2", g:"2", ch:"2x"},
+    {layer:"2", g:"3", ch:"3x"},
+    {layer:"2", g:"4", ch:"4x"},
+    {layer:"2", g:"5", ch:"5x"},
+    {layer:"2", g:"6", ch:"6x"},
+    {layer:"2", g:"7", ch:"7x"},
+    {layer:"2", g:"8", ch:"8x"},
+    {layer:"2", g:"9", ch:"9x"},
+    {layer:"2", t:"All 67 area codes", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+}
+</script>
+<script src="learn/geo/brazil-phone.js?v=4"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=11"></script><script src="learn/history.js?v=20"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/brazil-phone.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

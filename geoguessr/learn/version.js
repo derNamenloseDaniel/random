@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.59", at:"2026-12-26T20:28+01:00", list:[["better", "The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture."]]},
     {v:"1.58", at:"2026-12-26T20:25+01:00", list:[["better", "Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see."], ["better", "Sound settings: the lists say that they are about songs."]]},
     {v:"1.57", at:"2026-12-26T20:20+01:00", list:[["new", "Achievements: earn badges, frames, titles and more by learning and playing, and show them to friends and in live duels. What you have learned so far counts."]]},
     {v:"1.56", at:"2026-12-26T20:16+01:00", list:[["better", "Logo and name at the top left of every page lead to the start page."], ["better", "The button to turn down an invitation says Decline."]]},
@@ -87,7 +88,7 @@
   const FRESH = /([?&])fresh=[\d.]+(&|$)/; if (FRESH.test(location.search)) history.replaceState(history.state, "", location.pathname + location.search.replace(FRESH, (m, a, b) => b ? a : "") + location.hash);
   const mine = NOTES[0].v, src = document.currentScript.src, came = location.href, EVERY = 6e5, $ = s => document.querySelector(s), above = (a, b) => { const [p, q] = [a, b].map(v => v.split(".").map(Number)); return p[0] - q[0] || p[1] - q[1]; };
   const kept = (box, k, v) => { try { if (v === undefined) return JSON.parse(box().getItem(k)); box().setItem(k, JSON.stringify(v)); } catch {} return null; }, news = v => kept(() => localStorage, "learn.newest", v), tab = v => kept(() => sessionStorage, "learn.fresh", v);
-  const tries = v => { const o = tab(); return o?.v === v ? o.pages?.[location.pathname] || 0 : 0; };
+  const tries = (v, path = location.pathname) => { const o = tab(); return o?.v === v ? o.pages?.[path] || 0 : 0; };
   let newer = "", waited = false, timer = 0, going = null, pill = null, touched = /^#(join|key)=/.test(location.hash), first = true, hold = 0, was = null; // touched: the player has done something here. A code to connect a device works only once, so that page stays, too. was: what is to be brought back
   { const hand = () => { touched = true; }, o = {capture:true, passive:true, once:true}; addEventListener("pointerdown", hand, o); addEventListener("keydown", hand, o); addEventListener("wheel", hand, o); }
   async function ask(now, ms = 8000) { // the newest version there is, past every cache. "": this is it
@@ -102,9 +103,9 @@
   /* loads the page again. to: its address, sure(): asked once more right before. False: the new page cannot be had yet */
   const renew = (v, to, keep, sure = () => true) => going ||= (async () => {
     const at = new URL(to, location.href), [path, hash] = at.href.split(/(?=#)/), N = /version\.js\?v=(\w+)/, old = /\?v=(\w+)/.exec(src)?.[1];
-    for (let n = tries(v) + 1; n < 3; n++) try {
+    for (let n = tries(v, at.pathname) + 1; n < 3; n++) try {
       const url = n < 2 ? path : `${path}${at.search ? "&" : "?"}fresh=${v}`, r = await fetch(url, {cache:"reload", signal:AbortSignal.timeout(6000)}), has = N.exec(r.ok ? await r.text() : "")?.[1]; if (!has || has === old) continue; if (!sure()) return false;
-      const o = tab(); tab({v, pages:{...(o?.v === v ? o.pages : {}), [location.pathname]:n}, ...keep}); if (n < 2 && at.pathname + at.search === location.pathname + location.search) { history.replaceState(history.state, "", at); location.reload(); } else location.replace(url + (hash || "")); return true;
+      const o = tab(); tab({v, pages:{...(o?.v === v ? o.pages : {}), [at.pathname]:n}, ...keep}); if (n < 2 && at.pathname + at.search === location.pathname + location.search) { history.replaceState(history.state, "", at); location.reload(); } else location.replace(url + (hash || "")); return true;
     } catch {}
     hold = Date.now() + EVERY; return false;
   })().finally(() => { going = null; });

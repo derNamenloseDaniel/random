@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-japan.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Japan phone codes: 1st digit</title>
+<meta name="description" content="03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into 9 areas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Japan phone codes: 1st digit">
+<meta property="og:description" content="03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into 9 areas.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/phone-codes-japan.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-japan-1.jpg?v=91955094">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japan phone codes: 1st digit, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-japan.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=51"></script><script src="learn/sound.js?v=2"></script>
+<script src="learn/city-tips.js?v=2" data-cities="phone-codes-japan.js?v=130509"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=11"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=8"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/japan-phone.js?v=1"></script>
+<script>
+{
+const ZONES = { // first digit after the 0
+  1:{n:"Hokkaido and the north", h:206, s:66, k:"011 to 016 is Hokkaido, 017 to 019 the north of the main island."},
+  2:{n:"Tohoku to Tokyo", h:150, s:46, k:"022 to 024 Tohoku, 025 Niigata, 026 Nagano, 027 to 029 north of Tokyo."},
+  3:{n:"Tokyo", h:350, s:70, k:"Only the inner part of Tokyo."},
+  4:{n:"Around Tokyo", h:28, s:82, k:"043 and 047 Chiba, 044 to 046 Kanagawa, 048 and 049 Saitama."},
+  5:{n:"The middle", h:52, s:85, k:"052 and 056 around Nagoya, 053 to 055 the coast up to Mount Fuji."},
+  6:{n:"Osaka", h:322, s:60, k:"Only Osaka and what is right next to it."},
+  7:{n:"Around Osaka", h:285, s:46, k:"076 is the coast of the Sea of Japan, the rest is around Osaka."},
+  8:{n:"Chugoku and Shikoku", h:92, s:46, k:"082 to 086 is the main island, 087 to 089 is Shikoku."},
+  9:{n:"Kyushu and Okinawa", h:12, s:78, k:"092 to 094 is the north, 099 the south. 098 is Okinawa and Miyazaki."}
+};
+const TWO = LEARN_DATA.layers["2"].items, PARTS = {}; // three digits: one group for each area with two, named after its largest city
+for (const k in TWO) { const z = ZONES[k[0]], i = Object.keys(TWO).filter(q => q[0] === k[0]).indexOf(k); PARTS[k] = {n:TWO[k].n.split(",")[0], h:(z.h + [0, 26, -26, 13, -13, 39, -39, 52][i % 8] + 360) % 360, s:z.s}; }
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Japan phone codes: 1st digit", text:"03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into {n} areas."},
+    2:{title:"Japan phone codes: 2 digits", text:"Two digits after the 0 lead you to one of {n} areas of Japan. Numbers you can read, even without kanji."},
+    3:{title:"Japan phone codes: 3 digits", text:"026 is Nagano, 0263 is Matsumoto. Go for all {n} area codes of Japan, one region after the other."}
+  },
+  key:"japan-phone", id:"jpcodes", country:"Japan",
+  placeholder:"e.g. 0263-32-1234 or Matsumoto", search:"japan phone",
+  layers:[
+    {id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"abbr", groups:ZONES, hints:{3:"Only the inner part of Tokyo.", 6:"Only Osaka and what is right next to it."}},
+    {id:"2", label:"2 digits", shade:"digit", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, groups:ZONES, hints:{
+      3:"The inner part of Tokyo.", 4:"Two small areas around Tokyo.", 6:"Osaka and what is right next to it.", 11:"Around Sapporo, the largest city of the north.", 25:"The long coast of Niigata, with Sado.", 26:"The high mountains around Nagano.", 42:"The west of Tokyo.", 44:"Only Kawasaki.", 45:"Only Yokohama.", 52:"Nagoya.", 55:"Both sides of Mount Fuji.", 75:"Kyoto.", 76:"The coast of the Sea of Japan around Kanazawa.", 78:"Kobe.", 82:"Around Hiroshima.", 92:"Fukuoka, and islands on the way to Korea.", 98:"Two places: Okinawa and Miyazaki.", 99:"The southern tip of Kyushu."
+    }},
+    {id:"3", label:"3 digits", modes:["find"], shade:"digit", unit:["area code", "area codes"], ask:"number", show:"abbr", beside:true, groups:PARTS, hints:{}}
+  ],
+  introTitle:"How to read a number",
+  intro:`<p>The digits after the first <b>0</b> are the area. <b>0</b>26 is Nagano, <b>0</b>263 is Matsumoto. The number has 10 digits in all.</p><figure class="photo"><img src="learn/img/jp-sign.webp" width="720" height="378" loading="lazy" alt="Banner of a learning center with the number 072-980-7890" style="width:300px;margin:0 auto"><figcaption><mark>072</mark>-980-7890 <span>near Osaka</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:ChocoZAP_Hy%C5%8Dtanyama_shop.jpg" target="_blank" rel="noopener">Tokumeigakarinoaoshima</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <ul><li><b>03</b> is Tokyo and <b>06</b> is Osaka, all others are longer.</li><li><b>070</b>, <b>080</b>, <b>090</b> are mobile, <b>0120</b> and <b>0800</b> free of charge: no place.</li><li>Small signs often leave the area code out.</li></ul>
+    <p>No number? The <a href="learnable-pole-plates-japan.html">plates on the poles</a> show the region, too.</p>`,
+  // as on real signs: 10 digits with the 0, the last block has four
+  formats(key, rnd) {
+    const all = Object.keys(LEARN_DATA.layers["3"].items).filter(k => k.startsWith(key)), c = all[rnd(0, all.length - 1)] || key, rest = c.slice(key.length), code = `0{}${rest}`, a = [rnd(2, 9), ...Array.from({length:Math.max(0, 4 - c.length)}, () => rnd(0, 9))].join(""), b = Array.from({length:4}, () => rnd(0, 9)).join("");
+    return [`${code}-${a}-${b}`, `${code}-${a}-${b}`, `${code}-${a}-${b}`, `${code}(${a})${b}`, `(${code}) ${a}-${b}`, `☎ ${code}-${a}-${b}`, `TEL ${code}-${a}-${b}`, `TEL.${code}-${a}-${b}`, `電話 ${code}-${a}-${b}`, `+81 {}${rest}-${a}-${b}`];
+  },
+  parse(text) { // without +81 and the 0, digits only. Mobile and free numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*81/, "").replace(/\D/g, "").replace(/^0/, ""); return /^([789]0\d|120|800|570)/.test(d) && d.length > 5 ? "" : d;
+  },
+  links:[["https://www.plonkit.net/japan", "Plonk It guide: Japan", "All other clues for the country."]],
+  about:`Area codes: list of the <a href="https://www.soumu.go.jp/main_sosiki/joho_tsusin/top/tel_number/shigai_list.html" target="_blank" rel="noopener">Ministry of Internal Affairs and Communications</a>, for every town. Borders and towns: <a href="https://nlftp.mlit.go.jp/ksj/" target="_blank" rel="noopener">National Land Numerical Information</a> (MLIT Japan), simplified. Largest cities: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Road map: roads &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), rivers, lakes and neighboring countries <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The first digit", ch:"1st digit", html:"The digits run from north to south. Only Tokyo and Osaka have one of their own."},
+    {layer:"2", t:"01x: Hokkaido and the north", ch:"01x", g:"1"},
+    {layer:"2", t:"02x: Tohoku to Tokyo", ch:"02x", g:"2"},
+    {layer:"2", t:"03, 04x: Tokyo and around it", ch:"04x", g:["3", "4"]},
+    {layer:"2", t:"05x: the middle", ch:"05x", g:"5", play:["you know the first two digits of the whole north and middle", "the west is next"]},
+    {layer:"2", t:"06, 07x: Osaka and around it", ch:"07x", g:["6", "7"]},
+    {layer:"2", t:"08x: Chugoku and Shikoku", ch:"08x", g:"8"},
+    {layer:"2", t:"09x: Kyushu and Okinawa", ch:"09x", g:"9"},
+    {layer:"2", t:"All two digits", html:"Two digits already give you the prefecture, or two of them.", ch:"all"},
+    {layer:"3", t:"The big cities", ch:"big", html:"Cities with three digits of their own. You will see these most often.", keys:"166 138 154 178 246 258 263 276 532 564 565 568 742 776 798 823 852 857 942 952 956 985".split(" ")},
+    ...Object.keys(ZONES).filter(z => z !== "3" && z !== "6").map(z => ({layer:"3", t:`0${z}x: three digits`, ch:`0${z}xx`, pick:Object.keys(PARTS).filter(k => k[0] === z && k.length > 1 && Object.keys(LEARN_DATA.layers["3"].items).filter(q => q.startsWith(k)).length > 1)})),
+    {layer:"3", t:"All area codes", html:"12 at a time. What you find is ticked off.", ch:"all codes"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+}
+</script>
+<script src="learn/geo/japan-prefectures.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=11"></script><script src="learn/history.js?v=20"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/japan-phone.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body></html>

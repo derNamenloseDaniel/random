@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-mexico.html" data-view="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Mexico phone codes: 1st digit</title>
+<meta name="description" content="The first digit of a phone number splits Mexico into 8 zones. Learn them and you know where to start.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mexico phone codes: 1st digit">
+<meta property="og:description" content="The first digit of a phone number splits Mexico into 8 zones. Learn them and you know where to start.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/phone-codes-mexico.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/phone-codes-mexico-1.jpg?v=85ebea3f">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mexico phone codes: 1st digit, 8 zones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-mexico.html">
+<script src="learn/lang.js?v=4"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=51"></script><script src="learn/sound.js?v=2"></script>
+<script src="learn/city-tips.js?v=2" data-cities="phone-codes-mexico.js?v=800045"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=11"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=8"><link rel="stylesheet" href="learn/teach.css?v=13">
+<link rel="stylesheet" href="learn/friends.css?v=1"><link rel="stylesheet" href="learn/cosmetics.css?v=1">
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/mexico-phone.js?v=3"></script>
+<script>
+// third digits in use for the first two, most numbers first (Plan Nacional de Numeración). 33, 55 and 81 are complete with 2 digits
+const TH = {"22":"219873654","23":"8123657","24":"68194753","27":"12438695","28":"7825134","29":"467","31":"12435796","32":"253741986","34":"186724359","35":"132465897","37":"84356127","38":"469827351","39":"25314","41":"85129743","42":"789514326","43":"46812357","44":"243915687","45":"236897145","46":"124689537","47":"729346851","48":"18793562","49":"2365489","58":"8","59":"57413269","61":"482635","62":"425796381","63":"198763524","64":"642879513","65":"6371298","66":"47298351","67":"3267514","68":"67","69":"54867","71":"235479816","72":"296871453","73":"543268197","74":"471562893","75":"35674891","76":"264758193","77":"715326948","78":"2436915","79":"71","82":"6184539","83":"341652","84":"42165","86":"8761429","87":"18723","89":"94712","91":"967843","92":"1234","93":"783246","95":"1384","96":"123768549","97":"12","98":"41327568","99":"983716245"};
+const BIG2 = ["33", "55", "81"];
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Mexico phone codes: 1st digit", text:"The first digit of a phone number splits Mexico into {n} zones. Learn them and you know where to start."},
+    2:{title:"Mexico phone codes: 2 digits", text:"Two digits of a phone number lead you to one of {n} areas of Mexico. Can you place them all?"}
+  },
+  key:"mexico-phone", id:"mxcodes", country:"Mexico",
+  placeholder:"e.g. 951 123 4567 or Oaxaca",
+  search:"mexico phone",
+  altStyle:true,
+  layers:[{
+    whole:true, id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"key",
+    groups:{
+      2:{n:"East", h:214, s:72}, 3:{n:"West", h:28, s:82}, 4:{n:"Center-north", h:104, s:48}, 5:{n:"Mexico City", h:2, s:78},
+      6:{n:"Northwest", h:256, s:62}, 7:{n:"Southwest", h:46, s:84}, 8:{n:"Northeast", h:322, s:62}, 9:{n:"Southeast", h:176, s:52}
+    },
+    hints:{
+      2:"From Puebla to the Gulf coast.",
+      3:"The Pacific side around Guadalajara.",
+      4:"From Zacatecas and San Luis Potosí down to Morelia.",
+      5:"Only Mexico City and the towns around it.",
+      6:"The largest zone, from Tijuana to Mazatlán and Durango.",
+      7:"A belt around Mexico City, from Acapulco to the Gulf coast.",
+      8:"From Torreón and Monterrey to the Gulf coast.",
+      9:"From Oaxaca to Yucatán."
+    }
+  }, {
+    id:"2", label:"2 digits", shade:"digit", unit:["area", "areas"], ask:"number", show:"key",
+    groups:{
+      2:{n:"East", h:214, s:72},
+      3:{n:"West", h:28, s:82, k:"33 is Guadalajara. 31 and 32 are mostly the Pacific side."},
+      4:{n:"Center-north", h:104, s:48, k:"44 is four state capitals. 48 is the east, 49 the north."},
+      5:{n:"Mexico City", h:2, s:78, k:"55 is the city, 58 and 59 are the towns around it."},
+      6:{n:"Northwest", h:256, s:62, k:"66 is big cities only: Tijuana, Hermosillo, Los Mochis, Culiacán, Mazatlán."},
+      7:{n:"Southwest", h:46, s:84},
+      8:{n:"Northeast", h:322, s:62, k:"81 is Monterrey, 82 lies around it. In Tamaulipas 83 is the south and 89 the north."},
+      9:{n:"Southeast", h:176, s:52, k:"Mostly one region each: 92 southern Veracruz, 93 Tabasco, 95 Oaxaca, 96 Chiapas, 98 the Yucatán peninsula."}
+    },
+    hints:{
+      22:"Three separate areas, each around a big city.", 23:"Two areas: around Tehuacán, and further north near the Gulf coast.", 24:"Three areas around the city of Puebla.", 29:"Three spots along the Gulf coast.",
+      31:"Has the capitals of Nayarit and Colima.", 33:"Complete with 2 digits, so 8 digits follow.",
+      42:"Scattered in several pieces.", 43:"Scattered in several pieces.", 44:"Four state capitals. The fourth is Morelia.", 45:"Scattered in several pieces.", 46:"Scattered in several pieces.",
+      48:"Most of San Luis Potosí, but not the capital.", 49:"The center of Zacatecas, with the capital.",
+      55:"Complete with 2 digits, so 8 digits follow.", 58:"One small area northwest of Mexico City.", 59:"North and southeast of Mexico City.",
+      61:"Three state capitals, far apart.", 62:"Also Los Cabos, the southern tip of the Baja California peninsula.", 64:"Ensenada and the land south of it, plus the south of Sonora and of Chihuahua.", 65:"Mostly along the US border.", 66:"Also Los Mochis and Mazatlán.", 67:"Most of Durango, but not the capital.", 69:"Sinaloa without its big cities.",
+      76:"Scattered in several pieces.", 77:"Cuernavaca is a small island. The main area is Hidalgo.",
+      81:"Complete with 2 digits, so 8 digits follow.", 82:"Around Monterrey.", 83:"The south of Tamaulipas.", 86:"Matamoros and Nuevo Laredo are small spots. The main area is Coahuila.", 87:"Torreón in the south, the other two far north on the US border.", 89:"Along the US border.",
+      92:"The southeastern end of Veracruz.", 95:"Most of Oaxaca.", 96:"The center and south of Chiapas.", 97:"The Isthmus of Tehuantepec, the narrowest part of Mexico.", 98:"Most of the Yucatán peninsula, but not Mérida and Cancún.", 99:"The three big cities, plus pieces of Oaxaca and Chiapas."
+    }
+  }],
+  introTitle:"How to read a number",
+  intro:`<p><b>10 digits.</b> The first 2 or 3 are the area code, e.g. <b>951</b> 123 4567. The first digit alone gives you the zone.</p><figure class="photo"><img src="learn/img/mx-sign.webp" width="487" height="296" loading="lazy" alt="Banner of a taco stand with the number 33 15 76 95 72"><figcaption><mark>33</mark> 15 76 95 72 <span>Guadalajara</span></figcaption><small>Photo: <a href="https://kartaview.org/details/1253025/660" target="_blank" rel="noopener">gerardo-segura</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>Skip in front: <b>01</b>, <b>044</b>, <b>045</b>, <b>+52</b>, <b>+52 1</b>. <b>800</b> numbers are toll-free and can be from anywhere.</p>
+    <p>Only 7 digits? The area code is missing. Only <b>8 digits</b>? Also missing, but then it is Mexico City, Guadalajara or Monterrey.</p>
+    <p>Doubled digits are big cities: <b>22</b> Puebla, <b>33</b> Guadalajara, <b>44</b> Querétaro, <b>55</b> Mexico City, <b>66</b> Tijuana, <b>77</b> Cuernavaca, <b>99</b> Mérida.</p>`,
+  // random numbers as on signs: 10 digits, the older ones with 01 in front. {} = the digits that are asked
+  formats(key, rnd) {
+    const pick = s => s[Math.min(rnd(0, s.length - 1), rnd(0, s.length - 1))], n = k => { let s = String(rnd(1, 9)); while (s.length < k) s += rnd(0, 9); return s; };
+    let code = String(key);
+    if (code.length === 1) { const all = [...Object.keys(TH), ...BIG2].filter(k => k[0] === code); code = code === "5" && rnd(0, 9) < 7 ? "55" : all[rnd(0, all.length - 1)]; }
+    const big = BIG2.includes(code), c = "{}" + (big ? code : code + pick(TH[code])).slice(String(key).length);
+    if (big) { const a = n(4), b = n(4); return [`${c} ${a} ${b}`, `(${c}) ${a} ${b}`, `(${c}) ${a}-${b}`, `${c}-${a}-${b}`, `${c}${a}${b}`, `Tel. 01 (${c}) ${a} ${b}`, `+52 ${c} ${a} ${b}`]; }
+    const a = n(3), b = n(4), d = b.slice(0, 2), e = b.slice(2);
+    return [`${c} ${a} ${b}`, `(${c}) ${a} ${b}`, `(${c}) ${a}-${b}`, `${c}-${a}-${b}`, `${c} ${a} ${d} ${e}`, `(${c}) ${a.slice(0, 2)} ${a[2]} ${d} ${e}`, `${c}${a}${b}`, `Tel. 01 (${c}) ${a} ${b}`, `01 ${c} ${a} ${b}`, `+52 ${c} ${a} ${b}`];
+  },
+  parse(text) {
+    let d = text.replace(/\D/g, "");
+    if (/^\s*(\+|00)/.test(text)) d = d.replace(/^(00)?52/, "").replace(/^1/, ""); else if (d.length >= 12) d = d.replace(/^521?/, "");
+    return d.replace(/^(01|044|045)/, "").replace(/^56/, "55");
+  },
+  links:[["https://www.plonkit.net/mexico", "Plonk It guide: Mexico", "All other clues for the country."]],
+  about:`Road map: federal roads, rivers and lakes <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>. Zones: official list by municipality, <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5522390" target="_blank" rel="noopener">Diario Oficial, 11 May 2018</a>. Two digits: area codes of 7,400 places in the <a href="https://sns.ift.org.mx/sns-frontend/planes-numeracion/descarga-publica.xhtml" target="_blank" rel="noopener">Plan Nacional de Numeración</a> of the regulator IFT (edition of November 2020), gaps filled with the <a href="https://downloads.telmex.com/pdf/cvesLADANacional.pdf" target="_blank" rel="noopener">list of Telmex</a> and, where both have nothing, with the neighboring code. <b>The lines are approximate:</b> each municipality has the code of most of its people, and very small islands are left out. Since 2025 new numbers are given out by zone, so on recent signs the second digit can be off. Borders and populations: <a href="https://www.inegi.org.mx/temas/mg/" target="_blank" rel="noopener">INEGI</a>, Marco Geoestadístico 2025 and Census 2020 (<a href="https://www.inegi.org.mx/contenidos/inegi/doc/terminos_info.pdf" target="_blank" rel="noopener">free use with attribution</a>), simplified and combined for this page. Neighbor countries: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The first digit", ch:"1st digit", html:`It gives you the part of the country. 5 is only Mexico City and the towns around it.`, keys:"2 3 4 5 6 7 8 9".split(" "), play:["you already know the part of the country from the first digit", "the second digit gets you much closer"]},
+    {layer:"2", g:"2", html:`22 has the big cities: Puebla, Veracruz and Xalapa.`, ch:"2x"},
+    {layer:"2", g:"3", ch:"3x"},
+    {layer:"2", g:"4", ch:"4x"},
+    {layer:"2", g:"5", ch:"5x"},
+    {layer:"2", g:"6", ch:"6x"},
+    {layer:"2", g:"7", html:`72 is Toluca, 74 Acapulco, 77 Cuernavaca and Pachuca.`, ch:"7x"},
+    {layer:"2", g:"8", ch:"8x"},
+    {layer:"2", g:"9", ch:"9x"},
+    {layer:"2", t:"All 2-digit areas", html:`12 at a time. What you find is ticked off.`, ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/mexico-phone.js?v=3"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=9"></script><script src="learn/round.js?v=10"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=11"></script><script src="learn/history.js?v=20"></script>
+<script src="learn/cosmetics.js?v=1"></script><script src="learn/collection.js?v=1"></script><script src="learn/friends.js?v=4"></script>
+<script src="learn/quiz.js?v=73"></script><script src="learn/places/mexico-phone.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=40"></script>
+</body>
+</html>
