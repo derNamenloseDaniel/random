@@ -1076,12 +1076,18 @@ Numbers from top to bottom
 = Zahlen von oben nach unten
 Small numbers on the left
 = Kleine Zahlen links
-Two plates instead of three. The lower one has the name in kanji.
-= Zwei Schilder statt drei. Auf dem unteren steht der Name in Kanji.
+Three plates. Only the middle one has lines between the numbers.
+= Drei Schilder. Nur das mittlere hat Striche zwischen den Zahlen.
 Lines between the numbers
 = Striche zwischen den Zahlen
-Second plate with a place name
-= Zweites Schild mit Ortsname
+Place name in kanji
+= Ortsname in Kanji
+Almost empty, only a date
+= Fast leer, nur ein Datum
+Two more plates below
+= Darunter zwei weitere Schilder
+As you see it from the road: small, but three plates one above the other.
+= So sieht man es von der Straße: klein, aber drei Schilder übereinander.
 Yellow instead of white. Shape and content are the same.
 = Gelb statt weiß. Form und Inhalt sind gleich.
 One wide plate
