@@ -218,7 +218,7 @@ export class Match extends DurableObject {
     if (v.t === "emo") { const a = ws.deserializeAttachment() || {}, t = Date.now(); if (!whole(v.v, 9) /* six for everybody, the others are earned */ || t - a.e < 500) return; ws.serializeAttachment({ ...a, e: t }); const s = JSON.stringify({ t: "emo", v: v.v, s: i, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return; }
     if (v.t === "chat") { // only passed on, never stored
       const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = typeof v.v === "string" ? v.v.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").trim() : ""; if (!spoken(v1) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
-      const s = JSON.stringify({ t: "chat", v: v1, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
+      const s = JSON.stringify({ t: "chat", v: v1, s: i, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
     }
     if (v.t === "at") { // where somebody is right now. p: the page. Kept with the connection only
       if (!AT.includes(v.v) || v.p !== undefined && !/^learnable-[a-z-]{1,60}\.html$/.test(v.p)) return; ws.serializeAttachment({ ...(ws.deserializeAttachment() || {}), at: v.p ? [v.v, v.p] : [v.v] }); return this.tell(m);

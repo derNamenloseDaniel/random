@@ -32,7 +32,7 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 - `POST /d` opens a lobby and gives back six digits, `GET /d/<code>?id=<player>` tells which quiz it is, `/d/<code>/ws` is the WebSocket (hibernating, so waiting costs nothing).
 - Players send `ready`, `name`, `a` (one answer), `log` (all answers, at the end or after a lost connection) and `quit`. They get `state` (everything, from their own side) or `a` (an answer of the other one). Together: `team` and `got` (what is solved).
 - Only the host is listened to for `team`, `lock`, `kick`, `swap` and `pick` (another quiz, first as a preview, then `done`). If the host leaves, the other player is host. Nobody left: the lobby is gone.
-- `chat` is passed on to everybody and not stored. The host can hide a message (`hide`, by its number) and show it again.
+- `chat` is passed on to everybody and not stored. `s` is the seat it comes from, -1 for somebody who watches. At most 160 characters, an emoji counts as one (and 640 UTF-16 units): `chat: 640` in the state tells the page that this store counts like that. The host can hide a message (`hide`, by its number) and show it again.
 - A locked lobby: with `asks` on, others may ask to join. The host gets `wait` and answers with `let` (yes, no, ignore) and takes an "ignore" or a removal back with `back`. At most five requests at once, two per address.
 - `at` says where a player is (lobby, another tab, choosing, playing, learning, looking at a map; with the page). It is kept in the connection only.
 - `tip` is a quiz a guest suggests. An empty one takes it back or declines it, a new quiz clears it.

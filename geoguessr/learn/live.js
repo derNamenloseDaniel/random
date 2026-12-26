@@ -18,7 +18,7 @@ window.Live = (() => {
   const page = () => location.pathname.split("/").pop(), out = () => !!code && !d && !pick && !(how === "w" && !parted) && !busy(), mapOf = p => window.LEARN_CATALOG?.maps.find(m => m.page === p), nameQ = q => { const m = mapOf(q.page); return [m ? HIST.nameOf(m) : q.title, ...(!q.lang || q.lang === document.documentElement.lang ? q.what : [q.n])]; };
   async function resume() {
     const r = room(); if (!r?.code || entered || /^#duel=/.test(location.hash)) return; const a = await ask("GET", `/d/${r.code}?id=${me()}`); if (entered || code) return; if (!a.quiz) { if (a.error !== "net" && a.error !== "slow") room(null); return; }
-    code = r.code; how = r.how === "w" || a.watch ? "w" : ""; parted = how === "w"; connect(); tag();
+    code = r.code; how = r.how === "w" || a.watch ? "w" : ""; parted = how === "w"; const said = talks().findLast(m => !m.own); unread = said && talk.un || 0; heardLast = said ? `${said.name}: ${said.v}` : ""; connect(); tag();
   }
 
   /* ---- where I am, for the others ---- */
@@ -35,7 +35,7 @@ window.Live = (() => {
     b.querySelector("b").textContent = bye ? "Live duel" : "Back to the lobby"; const t = bye || (!st || st.lost ? "Connecting again…" : knocks ? "Somebody wants to join" : tip ? `${you.name || "Your rival"} suggests: ${nameQ(tip)[0]}` : unread && heardLast ? heardLast : i?.tip ? `Suggested: ${nameQ(i.tip)[0]}` : how === "w" ? (st.who || []).map(p => p.name).join(" – ") : you ? `${you.name || "Your rival"}: ${doing(you)}` : "Waiting for a second player"); if (s.textContent !== t) s.textContent = t;
     n.hidden = !unread; n.textContent = Math.min(unread, 99); b.classList.toggle("call", call && !bye);
   }
-  let soon = false; function back() { if (bye) { bye = ""; return tag(); } unread = 0; soon = !st; if (soon) return; /* clicked before the store has answered: opens as soon as it has */ if (how === "w") return kit()?.link() === linkOf(st?.quiz || {page:"", query:""}) ? join(code, "w") : go(linkOf(st.quiz), "w"); lobby(); }
+  let soon = false; function back() { if (bye) { bye = ""; return tag(); } fresh(0); soon = !st; if (soon) return; /* clicked before the store has answered: opens as soon as it has */ if (how === "w") return kit()?.link() === linkOf(st?.quiz || {page:"", query:""}) ? join(code, "w") : go(linkOf(st.quiz), "w"); lobby(); }
   const quitting = () => { const end = () => { send({t:"quit"}); const e = d; d = null; drop(); e?.close(); tag(); }; if (!others() && how !== "w") return end(); sure("Leave the lobby?", st?.me?.host && st.you ? `${esc(st.you.name || "Your rival")} becomes the host then.` : "You can come back with the code.", "Leave", end); };
   const farewell = t => { if (out()) { drop(); bye = t; tag(); setTimeout(() => { if (bye === t) { bye = ""; tag(); } }, 9000); } else fail(t); };
 
@@ -97,11 +97,15 @@ window.Live = (() => {
   const others = () => !!st?.you || !!st?.crowd?.length, away = () => d?.close(); // only put aside, see "the way back"
   const busy = () => !!rival && !ms && !rival.gone && !rival.left && document.body.classList.contains("quiz"), give = go => sure("Give up?", `The duel is running. ${rival.team || !rival.name ? "It ends for you then." : `${esc(rival.name)} wins then.`}`, "Give up", go); let free = false;
   document.addEventListener("click", e => { const b = !free && busy() && e.target.closest?.("header a,header button"); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); give(() => { free = true; if (b.id !== "go") $e("#go").click(); b.click(); free = false; }); }, true);
+  addEventListener("keydown", e => { // the chat of a running round: Enter opens it, unless Enter is for the answer. Then Escape closes it, before it asks to give up
+    if (e.key === "Tab") tabbed = true; if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || $e("dialog[open]")) return;
+    if (desk ? e.key !== "Escape" || window.Emoji?.on : e.key !== "Enter" || e.repeat || !busy() || $e("#wr,#nums,#foe .emos") || tabbed && e.target !== document.body || e.target.closest?.("input,select,textarea,a,summary")) return; e.preventDefault(); e.stopImmediatePropagation(); desk ? shutDesk() : openDesk();
+  }, true);
   addEventListener("keydown", e => { if (e.key === "Escape" && busy() && !window.Emoji?.on && !$e("dialog[open]")) { e.preventDefault(); e.stopImmediatePropagation(); give(() => { free = true; $e("#go").click(); free = false; }); } }, true); addEventListener("beforeunload", e => { if (busy()) e.preventDefault(); });
   function count(m) { // both are ready
     nudge("The duel starts"); if (document.hidden) window.Sound?.play("match");
     round = m.round; mine = []; sent = []; ms = 0; at = null; const end = performance.now() + m.in, k = kit(); list = order(m.seed); rival = {live:true, team:m.team, first:!m.seat, list, got:new Set(), mine:new Set(), name:m.you?.name || "", look:m.you?.k, seed:m.seed, keys:m.team && m.seat ? [...list].reverse() : list, /* together: one starts from the end */ solved(ks) { ks.forEach(k => rival.mine.add(k)); const is = ks.map(k => list.indexOf(k)).filter(i => i >= 0); if (is.length) { sent.push(...is); send({t:"got", r:round, i:is}); } }, log:[], right:0, ms:0, tell(l) { mine.push([mine.length, Math.round(l[1]), l[2]]); send({t:"a", r:round, l:mine.at(-1)}); }, done(o) { ms = Math.max(1, Math.round(o.ms)); send({t:"log", r:round, l:mine, ms}); }, quit() { rival.left = true; send({t:"quit"}); }, see(f, w) { const k = list.indexOf(f); if (k >= 0) send({t:"see", r:round, ...(at = {k, w})}); /* what I am asked, and what I clicked instead */ }};
-    clearInterval(clock); shut(); const who = esc(rival.name); Round.count({ms:end - performance.now(), sub:Cosmetics.big(rival.look) + (!rival.name ? "Get ready" : rival.team ? `Together with ${who}` : `Against ${who}`) + Cosmetics.titleOf(rival.look), done() { Duel.against(rival); k.start(); }});
+    clearInterval(clock); shut(); const who = esc(rival.name); Round.count({ms:end - performance.now(), sub:Cosmetics.big(rival.look) + (!rival.name ? "Get ready" : rival.team ? `Together with ${who}` : `Against ${who}`) + Cosmetics.titleOf(rival.look), done() { Duel.against(rival); k.start(); badge(); choice(); }});
   }
 
   /* ---- watching. eye: {own: I have finished and watch the other one, off: stopped, still connected, at: which player, p: [{name, log, ms, out, now: the question, bad: what was clicked instead, ok, no: right and wrong at the first try}]} ---- */
@@ -154,7 +158,7 @@ window.Live = (() => {
   });
   document.addEventListener("pointerdown", e => { if (e.target.closest?.("#foe [data-e]")) e.preventDefault(); }); // the cursor stays in the field
 
-  /* ---- chat: in the lobby, after the round and for who watches. During a round nothing is shown, it waits for the end. Kept in this tab only, the store passes it on ---- */
+  /* ---- chat: in the lobby, during and after the round and for who watches. Kept in this tab only, the store passes it on ---- */
   let talk = null, draft = "", spoke = 0; const SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4v6l11 2-11 2z" fill="currentColor"/></svg>';
   const talks = () => { if (talk?.code !== code) { try { talk = JSON.parse(sessionStorage.getItem("learn.chat")); } catch {} if (!talk || talk.code !== code || !Array.isArray(talk.list)) talk = {code, list:[]}; } return talk.list; };
   const self = document.currentScript.src; let got = null; const emojis = () => got ||= new Promise((r, no) => { const s = document.createElement("script"); s.src = self.replace(/learn\/live\.js.*/, "learn/emoji.js?v=1"); s.onload = r; s.onerror = () => { got = null; s.remove(); no(); }; document.head.append(s); }); // only for those who write, or get a flag
@@ -164,19 +168,42 @@ window.Live = (() => {
   const bottom = () => document.querySelectorAll(".llog").forEach(e => { e.scrollTop = 1e6; });
   function heardSay(m, own) {
     talks().push({name:String(m.name || "Guest").slice(0, 20), v:String(m.v).slice(0, 640), ...(m.n ? {n:String(m.n).slice(0, 12)} : {}), ...(own ? {own:1} : {})}); talk.list = talk.list.slice(-40); keepTalk();
-    relog(); bottom(); if (!own) { nudge("New message"); if (!busy()) window.Sound?.play("chat"); if (out()) { unread++; heardLast = `${m.name || "Guest"}: ${m.v}`; tag(); } }
+    relog(); bottom(); if (!own) { nudge("New message"); if (!busy()) window.Sound?.play("chat"); if (out() || !$e(".lchat")) { heardLast = `${m.name || "Guest"}: ${m.v}`; fresh(unread + 1); } if (document.body.classList.contains("quiz")) bubble(m); }
   }
-  const keepTalk = () => { try { sessionStorage.setItem("learn.chat", JSON.stringify(talk)); } catch {} }, relog = () => { const h = lines(); document.querySelectorAll(".llog").forEach(e => { if (e.dataset.was !== h) { e.dataset.was = h; e.innerHTML = h; } }); };
-  function hide(n, v) { const m = talks().find(m => m.n === n); if (!m || !!m.hid === !!v) return; if (v) m.hid = 1; else delete m.hid; keepTalk(); relog(); } // by the host, who can show it again
+  const keepTalk = () => { try { sessionStorage.setItem("learn.chat", JSON.stringify(talk)); } catch {} }, relog = () => { const h = lines(); document.querySelectorAll(".llog").forEach(e => { if (e.dataset.was !== h) { e.dataset.was = h; e.innerHTML = h; } }); if (bub) bub.querySelector("span").innerHTML = worded(bub.m.v); };
+  function hide(n, v) { const m = talks().find(m => m.n === n); if (!m || !!m.hid === !!v) return; if (v) { m.hid = 1; if (bub?.m.n === n) hush(); } else delete m.hid; keepTalk(); relog(); } // by the host, who can show it again
   document.addEventListener("click", e => { const b = e.target.closest?.("[data-hide]"); if (!b) return; const n = b.dataset.hide, v = b.getAttribute("aria-pressed") !== "true"; send({t:"hide", n, v}); hide(n, v); });
   document.addEventListener("input", e => { if (e.target.closest?.(".lchat")) draft = e.target.value; });
   document.addEventListener("submit", e => {
-    if (!e.target.closest(".lchat")) return; e.preventDefault(); const f = e.target.querySelector("input"), v = (window.Emoji ? Emoji.put(f.value) : f.value).trim(), t = Date.now(); f.focus(); if (!v || ws?.readyState !== 1 || t - spoke < 500) return; spoke = t; const n = Sync.random(8); send({t:"chat", v, n}); f.value = draft = ""; heardSay({name:name(), v, n}, true);
+    if (!e.target.closest(".lchat")) return; e.preventDefault(); const f = e.target.querySelector("input"), v = (window.Emoji ? Emoji.put(f.value) : f.value).trim(), t = Date.now(); f.focus(); if (!v && desk) return shutDesk(); if (!v || ws?.readyState !== 1 || t - spoke < 500) return; spoke = t; const n = Sync.random(8); send({t:"chat", v, n}); f.value = draft = ""; heardSay({name:name(), v, n}, true); if (desk) shutDesk();
   });
+
+  /* ---- the same chat during a round: a button beside the emotes, a card that never lies over the question, the answers or the map, and what somebody writes as a bubble above the names ---- */
+  let desk = null, was = null, bub = null, fade = 0, tabbed = false; const sized = new ResizeObserver(() => seatDesk()), ended = new MutationObserver(() => { if (desk && !$e("#foe")) { shutDesk(false); $e("#hud .lchat input")?.focus({preventScroll:true}); } }), loud = () => localStorage.getItem("learn.bubbles") !== "0"; // was: what had the focus
+  function fresh(n) { unread = n; if (code) { talks(); talk.un = n; keepTalk(); } tag(); badge(); }
+  function badge() { const b = $e("#foe .chatb"); if (!b) return; const i = b.querySelector("i"); i.hidden = !unread; i.textContent = Math.min(unread, 99); b.setAttribute("aria-label", unread ? `Chat, ${unread} new` : "Chat"); b.title = $e("#wr,#nums") ? "" : "Enter"; }
+  function choice() { if ($e("#oBubbles")) return; $e("#qopts")?.insertAdjacentHTML("beforeend", '<label class="ck"><input type="checkbox" id="oBubbles"> Show messages during a duel</label>'); const c = $e("#oBubbles"); if (c) { c.checked = loud(); c.onchange = () => { localStorage.setItem("learn.bubbles", c.checked ? "1" : "0"); hush(); }; } }
+  function openDesk() {
+    if (desk || !$e("#foe .chatb")) return; hush(); $e("#foe .emos")?.remove(); was = document.activeElement; desk = document.createElement("div"); desk.className = "cdesk"; desk.setAttribute("role", "dialog"); desk.setAttribute("aria-label", "Chat"); desk.innerHTML = chat(); desk.querySelector("form").insertAdjacentHTML("beforeend", '<button type="button" class="btn" data-chat aria-label="Close" title="Close">×</button>');
+    desk.addEventListener("keydown", e => e.stopPropagation()); /* the keys of the quiz rest */ document.body.append(desk); if (desk.showPopover) { desk.popover = "manual"; desk.showPopover(); } sized.observe($e("#hud")); ended.observe($e("#hud"), {childList:true}); seatDesk(); fresh(0); bottom(); desk.querySelector("input").focus({preventScroll:true});
+  }
+  function shutDesk(back = true) { if (!desk) return; const e = desk; desk = null; sized.disconnect(); ended.disconnect(); e.remove(); if (back && was?.isConnected && was !== document.body) was.focus({preventScroll:true}); was = null; }
+  function seatDesk() { // below the question where the side panel is empty, else above it: over the clock and the bars, on phones also over the header
+    const foe = $e("#foe"); if (!desk || !foe) return; const h = $e("#hud").getBoundingClientRect(), top = (window.visualViewport?.offsetTop || 0) + 4, s = desk.style; let next = foe.nextElementSibling; while (next && !next.offsetHeight) next = next.nextElementSibling;
+    const free = $e("#panel")?.contains(foe) ? Math.min(innerHeight, $e("#more")?.getBoundingClientRect().top || innerHeight) - h.bottom - 12 : 0, end = (next || foe).getBoundingClientRect().top - 4; s.left = Math.max(6, h.left - 6) + "px"; s.width = Math.min(innerWidth - 12, h.width + 12) + "px"; s.maxHeight = (free > 170 ? Math.min(320, free) : Math.max(104, end - top)) + "px"; s.top = free > 170 ? h.bottom + "px" : Math.max(top, end - desk.offsetHeight) + "px"; bottom();
+  }
+  function hush() { clearTimeout(fade); bub?.remove(); bub = null; }
+  function bubble(m) { // above the bars, so the names, the question and the answers stay free. Who only watches is named
+    const foe = $e("#foe"), bar = $e("#hud .bar"); if (!foe || !bar || desk || !loud() || $e("dialog[open]")) return; hush(); const guest = m.s === -1 || m.s === undefined && m.name !== rival?.name; bub = document.createElement("div"); bub.className = "cbub" + (guest ? " guest" : ""); bub.setAttribute("role", "status"); bub.m = m; bub.innerHTML = `<div>${guest ? `<b>${esc(m.name || "Guest")}</b> ` : ""}<span>${worded(m.v)}</span></div>`;
+    document.body.append(bub); if (bub.showPopover) { bub.popover = "manual"; bub.showPopover(); } const r = foe.getBoundingClientRect(), s = bub.style; s.maxWidth = r.width * .8 + "px"; s.left = (guest ? r.left + (r.width - bub.offsetWidth) / 2 : r.right - bub.offsetWidth) + "px"; s.top = Math.max(4, bar.getBoundingClientRect().top - 7 - bub.offsetHeight) + "px"; fade = setTimeout(hush, Math.min(8000, 3500 + m.v.length * 45));
+  }
+  document.addEventListener("click", e => { if (e.target.closest?.("[data-chat]")) desk ? shutDesk() : openDesk(); });
+  document.addEventListener("pointerdown", e => { tabbed = false; if (e.target.closest?.("#foe [data-chat]")) e.preventDefault(); else if (desk && !desk.contains(e.target)) shutDesk(false); }, true); // the click itself counts as an answer
+  for (const t of ["scroll", "resize"]) { addEventListener(t, () => seatDesk()); window.visualViewport?.addEventListener(t, () => seatDesk()); }
 
   /* ---- the lobby ---- */
   const address = () => `${root}learnable-overview.html#duel=${code}`, shut = () => { const e = d; d = null; e?.close(); };
-  function open() { shut(); const e = Duel.box(""); e.classList.add("lobby"); e.addEventListener("close", () => { if (d !== e) return; d = null; want = wish = false; if (!code) return drop(); if (st?.me?.ready) send({t:"ready", v:false}); if (st?.phase !== "play") rival = null; here(); tag(); }); d = e; unread = 0; here(); tag(); return e; }
+  function open() { shut(); const e = Duel.box(""); e.classList.add("lobby"); e.addEventListener("close", () => { if (d !== e) return; d = null; want = wish = false; if (!code) return drop(); if (st?.me?.ready) send({t:"ready", v:false}); if (st?.phase !== "play") rival = null; here(); tag(); }); d = e; fresh(0); here(); return e; }
   function lobby() {
     const k = kit(); if (st && k?.link() !== linkOf(st.quiz)) return go(linkOf(st.quiz)); // something else was played in between: back to the quiz of this duel
     open().innerHTML = `<button class="x" data-l="close" aria-label="Put aside" title="Look around, the lobby stays open">×</button><h2>${Duel.SWORDS}<span>Live duel</span></h2><p class="lask" role="status" hidden></p><div class="lquiz"><div><small></small><p class="which"></p><p class="lmode" hidden></p></div><button class="btn" data-l="quiz" hidden>Change</button></div><div class="ltip" role="status"></div><div class="dinv" hidden></div>
@@ -232,5 +259,5 @@ window.Live = (() => {
   }
   const begin = () => { const c = /^#duel=(\d{6})[wp]?$/.exec(location.hash); if (c && !Duel.kit) { history.replaceState(null, "", location.pathname + location.search); enter(c[1]); } }; // a quiz asks for it itself, see Duel.invited
   const first = () => { begin(); setTimeout(resume, 60); }; if (document.readyState === "loading") addEventListener("DOMContentLoaded", first); else setTimeout(first); addEventListener("hashchange", begin);
-  return {look:dress, paint() { draw(); if (eye && st) look(true); }, where, doing, nameQ, nudge, choose, aside, get guest() { return !!st?.me && !st.me.host; }, get within() { return !!code && !!st?.me && how !== "w"; }, series, host, join, lobby, rematch, enter, reset, watch, leave, faces, chat, bottom, maps, peeked, picked, map(page) { pick = false; go(page, "p"); }, get pick() { return pick; }, get eyes() { return st?.eyes || 0; }, get seen() { return eye && !eye.off && st?.phase !== "lobby" ? eye.p[eye.at] || null : null; }, get socket() { return ws; }, get state() { return st; }, get code() { return code; }, get waiting() { return !!code && !st || !code && !!room(); }};
+  return {look:dress, paint() { draw(); if (eye && st) look(true); }, where, doing, nameQ, nudge, choose, aside, get guest() { return !!st?.me && !st.me.host; }, get within() { return !!code && !!st?.me && how !== "w"; }, series, host, join, lobby, rematch, enter, reset, watch, leave, faces, chat() { setTimeout(fresh, 0, 0); return chat(); }, bottom, maps, peeked, picked, map(page) { pick = false; go(page, "p"); }, get pick() { return pick; }, get eyes() { return st?.eyes || 0; }, get seen() { return eye && !eye.off && st?.phase !== "lobby" ? eye.p[eye.at] || null : null; }, get socket() { return ws; }, get state() { return st; }, get code() { return code; }, get waiting() { return !!code && !st || !code && !!room(); }};
 })();

@@ -3817,3 +3817,7 @@ No music
 = Keine Musik
 Sound settings: the lists say that they are about songs.
 = Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht.
+Chat, {0} new
+= Chat, {0} neu
+Show messages during a duel
+= Nachrichten im Duell zeigen
