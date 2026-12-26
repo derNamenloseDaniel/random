@@ -103,7 +103,7 @@ body:has(#atlas):not(.list){display:flex;flex-direction:column;height:100dvh;ove
 }
 @media (max-height:500px){#cats{position:static} .cat{scroll-margin-top:8px}} /* a phone on its side has no room for a bar that stays */
 @media (hover:none){#notes{display:none}}
-@media (prefers-color-scheme:dark){#atlas{--some:#ffc628;--full:#6cc444;--new:#7a58ee}}
+@media (prefers-color-scheme:dark){#atlas{--some:#ffc628;--full:#6cc444;--new:#7a58ee;background:none}} /* the earth hangs in the sky of the page, its stars drift behind it */
 /* connecting devices: the line in the profile and its window */
 .synced .btn{display:flex;align-items:center;gap:10px;text-align:left} .synced svg{flex:none;width:24px;height:21px;color:var(--accent)} .synced small{display:block;font-weight:400;font-size:13.5px}
 #connect{width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:20px 24px 22px;border:2px solid var(--rim);border-radius:24px;background:var(--pane);color:var(--ink);box-shadow:var(--shadow)} #connect::backdrop{background:var(--veil)} #connect:focus{outline:none}

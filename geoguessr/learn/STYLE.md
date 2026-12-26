@@ -119,7 +119,7 @@ A movement and its sound start in the same moment. There is no sound without som
 2. At most one loud thing at a time: a reward waits until the last one is gone.
 3. Never in the way: nothing blocks a click, nothing has to be waited for. What goes away can already be clicked through.
 4. 60 frames on a weak computer. Endless movement only for one thing on a page, and it stops when it cannot be seen.
-5. All of it is off with "reduce motion" of the system and with the class `still` on `body` (every rule respects it, no option sets it yet). The end state is always the state without movement: nothing may be visible only because of an animation.
+5. All of it is off with "reduce motion" of the system and with the class `still` on `body` (menu, "Animations", or the option of the same name in a quiz). The end state is always the state without movement: nothing may be visible only because of an animation.
 6. A page never appears twice: the movement belongs to opening it, not to each redraw.
 
 All classes in `theme.css` keep to these limits. A new movement gets a name in this table first.

@@ -88,6 +88,21 @@ h1,h2,h3{font-weight:900;font-style:italic;letter-spacing:-.005em}
   @keyframes m-yes{40%{transform:translateY(-5px) scale(1.03)}} @keyframes m-no{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}} @keyframes m-gain{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
   @keyframes m-wait{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-4px)}} @keyframes m-glow{50%{opacity:1}} @keyframes m-sky{to{transform:translate(-420px,-420px)}}
 }
+/* ---- and where it is used: things that open, lists that somebody asked for, the result, the sky behind the pages between two rounds ---- */
+:where(header button,header .flag,.nent>button,#azoom button,#views button,#cats button,.x,.seg button){transition:scale var(--t-tap) var(--ease-out)} :where(header button,.nent>button,#azoom button,#views button,#cats button,.x,.seg button):active:not(:disabled){scale:.93}
+@media (prefers-reduced-motion:no-preference){
+  :where(body:not(.still)) :is(#hits,#notes,#langs,#acard){animation:m-pop var(--t-fast) var(--ease-out)} #hits{transform-origin:50% 0} #notes,#langs{transform-origin:100% 0} #acard{transform-origin:0 0}
+  :where(body:not(.still)) dialog[open]:where(:not(#profile)){animation:m-rise var(--t-base) var(--ease-out)} :where(body:not(.still)) dialog[open]::backdrop{animation:m-fade var(--t-fast) linear} @keyframes m-fade{from{opacity:0}}
+  :where(body:not(.still)) #msg.bad{animation:m-no .3s ease-in-out}
+  body:not(.still) #hud .rsay>strong .pstar{display:inline-block;animation:m-gain var(--t-slow) .5s var(--ease-pop) backwards} body:not(.still) #hud .rsum~:is(.stats,.row,.after,.again){animation:m-rise var(--t-base) .12s var(--ease-out) backwards} body:not(.still) #hud .rsum~.stats>div{animation:m-rise var(--t-base) .16s var(--ease-out) backwards} body:not(.still) #hud .rsum~.stats>div:nth-child(2){animation-delay:.22s} body:not(.still) #hud .rsum~.stats>div:nth-child(3){animation-delay:.28s}
+  body:not(.still) .m-list>.card .pic svg{animation:m-map var(--t-slow) var(--ease-out) backwards} @keyframes m-map{from{transform:scale(.86)}}
+  body:not(.still) .m-in :is(.levs,.nums)>*{animation:m-gain2 var(--t-slow) calc(.1s + 45ms*var(--i,4)) var(--ease-pop) backwards} .m-in :is(.levs,.nums)>:nth-child(1){--i:0} .m-in :is(.levs,.nums)>:nth-child(2){--i:1} .m-in :is(.levs,.nums)>:nth-child(3){--i:2} .m-in :is(.levs,.nums)>:nth-child(4){--i:3} @keyframes m-gain2{from{opacity:0;transform:scale(.7)}}
+  body:not(.still) .m-in>section{animation:m-rise var(--t-base) .14s var(--ease-out) backwards}
+  @media (prefers-color-scheme:dark){body:not(.still):has(>.top)::after{animation:m-sky 90s linear infinite}} /* by day there are no stars */
+  @media (hover:hover){ /* the figures react to the pointer */
+    :is(.card .pic svg,.nrow>svg,.logo,#me svg,.cont .th,.cont .go){transition:transform var(--t-base) var(--ease-pop)} body:not(.still) .card:hover .pic svg{transform:scale(1.05)} body:not(.still) .nrow:hover>svg{transform:rotate(-6deg) scale(1.08)} body:not(.still) .brand:hover .logo{transform:translateY(-2px)} body:not(.still) #me:hover svg{transform:rotate(-5deg)} body:not(.still) .cont:hover .go{transform:translateX(4px)}
+  }
+}
 .m-wait{display:inline-flex;gap:5px;vertical-align:middle} .m-wait i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
 .m-glow{position:relative} .m-glow::after{content:"";position:absolute;inset:-5px;border-radius:inherit;box-shadow:0 0 0 3px var(--mark),0 0 22px 4px var(--mark);opacity:0;pointer-events:none} /* three breaths of light, then nothing is left */
 .m-sky{position:relative;overflow:hidden;isolation:isolate} .m-sky::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:calc(100% + 420px);height:calc(100% + 420px);background:var(--stars);pointer-events:none} /* the picture of the stars is 420 px wide: it ends where it began */
@@ -113,7 +128,7 @@ dialog button.x{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-ite
 #bubble kbd{display:inline-block;background:none;color:inherit;box-shadow:none;margin-left:3px;padding:0 5px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:5px;font:700 11px/1.5 inherit;font-family:inherit}
 @media (prefers-reduced-motion:no-preference){#bubble:popover-open{animation:bubble .12s} @keyframes bubble{from{opacity:0}}}
 /* the sky behind pages that are no map: glow and stars, drawn once, it stands still while the page scrolls */
-body:has(>.top)::before{content:"";position:fixed;inset:0;z-index:var(--z-sky);background:var(--stars),var(--sky)} body:has(>.top){background:none} html:has(>body>.top){background:var(--bg)}
+body:has(>.top)::before{content:"";position:fixed;inset:0;z-index:var(--z-sky);background:var(--sky)} body:has(>.top)::after{content:"";position:fixed;z-index:var(--z-sky);left:0;top:0;width:calc(100% + 420px);height:calc(100% + 420px);background:var(--stars);pointer-events:none} /* the stars drift, the light stays */ body:has(>.top){background:none} html:has(>body>.top){background:var(--bg)}
 
 /* ---- what a quiz is about, in pictures (chips.js) ---- */
 .which{container-type:inline-size} #hud .which:has(>.qrow){gap:6px 8px;margin-bottom:8px;padding-bottom:10px} #hud .which:has(>.qrow)>b{flex:1 1 50%;min-width:0;line-height:1.25} .which>.qrow{order:1} #hud .which .diff i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .chips>div,.which>.qrow{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:6px;align-items:center;justify-content:inherit;container-type:inline-size} .which .qc,.qc{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;height:28px;padding:0 10px 0 7px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;line-height:1;white-space:nowrap}

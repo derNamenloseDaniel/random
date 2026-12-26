@@ -30,7 +30,7 @@ window.Collection = (() => {
   function fill(keep) {
     tally = HIST.tally(); marks = HIST.load("learn.marks", {}); const b = e.querySelector(".cbody"), top = b?.scrollTop, at = document.activeElement?.dataset, sel = at?.wear ? `[data-wear="${at.wear}"]` : at?.pick ? `[data-pick="${at.pick}"][data-id="${at.id}"]` : at?.tab ? `[data-tab="${at.tab}"]` : "", got = {badges:DEFS.filter(d => Cosmetics.gradeOf(d, marks)).length + LANDS.filter(l => "land:" + l.iso in marks).length};
     e.innerHTML = `<header><h2>Sammlung</h2><button type="button" class="x" data-x="1" aria-label="Schließen">×</button></header><div class="cshow">${show()}</div><div class="ctabs">${Object.entries(TABS).map(([k, [t]]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${t}${got[k] ? ` <em>${got[k]}</em>` : ""}</button>`).join("")}</div><div class="cbody" tabindex="-1">${TABS[tab][1]()}</div>`;
-    if (keep) e.querySelector(".cbody").scrollTop = top; if (sel) e.querySelector(sel)?.focus({preventScroll:true});
+    if (keep) e.querySelector(".cbody").scrollTop = top; else window.NAV?.move([...e.querySelectorAll(".cbody ul")].slice(0, 3), "m-list"); if (sel) e.querySelector(sel)?.focus({preventScroll:true});
   }
   function press(v) {
     if (clickedBeside(e, v)) return e.close(); const b = v.target.closest("button"), d = b?.dataset; if (!b) return; if (d.x) return e.close(); if (d.tab) { tab = d.tab; return fill(); }

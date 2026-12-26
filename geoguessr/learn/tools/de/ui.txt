@@ -1507,8 +1507,6 @@ All {0} territories
 = Alle {0} Gebiete
 That was {0}. It belongs to {1}, so it is a correct answer.
 = Das war {0}. Es gehört zu {1}, also ist die Antwort richtig.
-Animate right answers
-= Richtige Antworten animieren
 World: which side they drive on
 = Welt: Auf welcher Seite man fährt
 World: only countries in Street View
@@ -4081,3 +4079,13 @@ Pictures of clues have a title. After a right answer, point at the name to see t
 = Bilder von Hinweisen haben einen Titel. Zeig nach einer richtigen Antwort auf den Namen, um das Bild noch einmal zu sehen.
 Duel: a suggested quiz was announced in English on the German page.
 = Duell: Ein vorgeschlagenes Quiz wurde auf der deutschen Seite auf Englisch angekündigt.
+Animations: on
+= Animationen: an
+Animations: off
+= Animationen: aus
+Animations: on
+= Animationen: an
+Animations: off
+= Animationen: aus
+Animations
+= Animationen

@@ -74,15 +74,15 @@ function card(m) {
 }
 let place = "", level = 0; // what the list shows
 const fits = m => (!place || m.place === place) && (!level || m.modes.some(o => o.lv === level));
-function sections() {
+function sections(asked) { // asked: somebody chose something, so the cards come in one after another
   const cats = CAT.categories.filter(c => CAT.maps.some(m => m.cat === c.id && fits(m))), places = [...new Set(CAT.maps.map(m => m.place))].sort(), filter = CAT.maps.length > 8 && places.length > 1;
   $("#cats").hidden = false; $("#cats").innerHTML = `<span class="lvf" role="group" aria-label="How hard">${[1, 2, 3, 4].map(l => `<button class="l${l}" data-lv="${l}" aria-pressed="${l === level}" title="${HIST.LEVELS[l][0]}" aria-label="${HIST.LEVELS[l][0]}">${HIST.rank(l)}</button>`).join("")}</span>` + `<div class="topics">${cats.length > 1 ? cats.map(c => `<a href="#${c.id}">${esc(c.title)}</a>`).join("") : ""}</div>` + (filter ? `<select id="place" aria-label="Part of the world">${["", ...places].map(p => `<option value="${esc(p)}"${p === place ? " selected" : ""}>${esc(p || "Everywhere")}</option>`).join("")}</select>` : "");
-  $("#sections").innerHTML = cats.map(c => { const ms = CAT.maps.filter(m => m.cat === c.id && fits(m)); return ms.length ? `<section class="cat" id="${c.id}"><h2>${esc(c.title)} <span class="what">${esc(c.what)}</span></h2>
-    <details class="about"><summary>How to learn this</summary><p>${esc(c.why)}</p><ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details><div class="cards">${ms.map(card).join("")}</div></section>` : ""; }).join("") || `<p class="soft">No quiz of this kind here yet.</p>`;
+  $("#sections").innerHTML = cats.map((c, i) => { const ms = CAT.maps.filter(m => m.cat === c.id && fits(m)); return ms.length ? `<section class="cat" id="${c.id}"><h2>${esc(c.title)} <span class="what">${esc(c.what)}</span></h2>
+    <details class="about"><summary>How to learn this</summary><p>${esc(c.why)}</p><ol>${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details><div class="cards${asked && i < 3 ? " m-list" : ""}">${ms.map(card).join("")}</div></section>` : ""; }).join("") || `<p class="soft">No quiz of this kind here yet.</p>`;
   $("#refs").innerHTML = CAT.references.length ? `<h2>For looking things up</h2><ul>${CAT.references.map(r => `<li><a href="${r.page}">${esc(r.title)}</a><br><span class="soft">${esc(r.text)}</span></li>`).join("")}</ul>` : "";
 }
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; level = +b.dataset.lv === level ? 0 : +b.dataset.lv; sections(); $(`[data-lv="${b.dataset.lv}"]`).focus({preventScroll:true}); });
-$("#cats").addEventListener("change", e => { place = e.target.value; sections(); $("#place").focus({preventScroll:true}); });
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-lv]"); if (!b) return; level = +b.dataset.lv === level ? 0 : +b.dataset.lv; sections(true); $(`[data-lv="${b.dataset.lv}"]`).focus({preventScroll:true}); });
+$("#cats").addEventListener("change", e => { place = e.target.value; sections(true); $("#place").focus({preventScroll:true}); });
 
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
@@ -144,7 +144,7 @@ function setView(v, kept) {
   view = v; document.body.classList.toggle("list", v === "list"); for (const b of document.querySelectorAll("#views button")) b.setAttribute("aria-pressed", b.dataset.v === v);
   $("#atlas").hidden = v === "list"; $("main").hidden = v !== "list"; if (kept) try { localStorage.setItem("learn.view", JSON.stringify(v)); } catch {}
 }
-$("#views").onclick = e => { const b = e.target.closest("button"); if (b) { setView(b.dataset.v, true); scrollTo(0, 0); } };
+$("#views").onclick = e => { const b = e.target.closest("button"); if (b) { if (b.dataset.v !== view) NAV.move(b.dataset.v === "list" ? [...document.querySelectorAll("#cont,.cards")].slice(0, 4) : $("#atlas"), b.dataset.v === "list" ? "m-list" : "m-rise"); setView(b.dataset.v, true); scrollTo(0, 0); } };
 /* one suggestion: the lesson that was open last, what is due at the first visit of a day, else the quiz that was played last. New here: a good first map */
 function onward() {
   const path = load("learn.path", null), m = path && mapOf(path.map), last = HIST.rounds().at(-1), n = Profile.notes(), today = !!load("learn.log", {})[day(new Date())];

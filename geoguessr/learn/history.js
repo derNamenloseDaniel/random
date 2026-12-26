@@ -190,13 +190,13 @@
   const linkButton = `<button id="clink" aria-label="Copy link" title="Copy link">${drawn(LINK)}</button>`;
   const here = () => HOME + address(state?.() || open);
   let told = 0; document.addEventListener("click", e => {
-    const b = e.target.closest?.("#clink"); if (!b) return; const say = (t, d) => { b.innerHTML = drawn(d); b.setAttribute("aria-label", t); b.title = t; window.LEARN_TIP?.show(b.getBoundingClientRect(), t); clearTimeout(told); told = setTimeout(() => { b.innerHTML = drawn(LINK); b.setAttribute("aria-label", "Copy link"); b.title = "Copy link"; window.LEARN_TIP?.hide(); }, 1600); };
+    const b = e.target.closest?.("#clink"); if (!b) return; const say = (t, d) => { b.innerHTML = drawn(d); window.NAV?.move(b.firstChild, "m-yes"); b.setAttribute("aria-label", t); b.title = t; window.LEARN_TIP?.show(b.getBoundingClientRect(), t); clearTimeout(told); told = setTimeout(() => { b.innerHTML = drawn(LINK); b.setAttribute("aria-label", "Copy link"); b.title = "Copy link"; window.LEARN_TIP?.hide(); }, 1600); };
     (navigator.clipboard ? navigator.clipboard.writeText(here()) : Promise.reject()).then(() => say("Copied", '<path d="m5 12.500 4.500 4.500L19 7.500"/>'), () => say("Not possible here", LINK));
   });
   function share(cv, text, url) {
     $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Share"); const words = `${text} ${HOME}${address(url || "")}`;
     d.innerHTML = `<img alt="${esc(text)}"><p class="small soft">The picture is made in your browser. Nothing is uploaded.</p><div class="row"><button class="btn main" data-s="share" hidden>Share</button><button class="btn main" data-s="save">Save picture</button><button class="btn" data-s="copy" hidden>Copy picture</button><button class="btn" data-s="text">Copy text and link</button><button class="btn" data-s="close">Close</button></div>`;
-    document.body.append(d); const q = s => d.querySelector(`[data-s=${s}]`), say = (e, t) => { const w = e.textContent; e.textContent = t; setTimeout(() => e.textContent = w, 1600); };
+    document.body.append(d); const q = s => d.querySelector(`[data-s=${s}]`), say = (e, t) => { const w = e.textContent; e.textContent = t; window.NAV?.move(e, "m-yes"); setTimeout(() => e.textContent = w, 1600); };
     const back = document.activeElement; d.onclose = () => { d.remove(); back?.focus?.({preventScroll:true}); }; d.onclick = e => { if (clickedBeside(d, e)) d.close(); }; d.onkeydown = e => e.stopPropagation(); q("close").onclick = () => d.close();
     q("text").onclick = e => navigator.clipboard?.writeText(words).then(() => say(e.target, "Copied"), () => say(e.target, "Not possible here"));
     d.showModal(); return new Promise(done => cv.toBlob(b => {

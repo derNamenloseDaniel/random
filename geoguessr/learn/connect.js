@@ -73,7 +73,7 @@ window.Connect = (() => {
     if (f) f.onsubmit = e => { e.preventDefault(); const c = typed.replace(/\D/g, ""); if (c.length !== 6) return i.focus(); typed = ""; attempt(() => digits(c), "show"); };
     const c = q("#cfile"); if (c) c.onchange = async () => { try { S.open(await c.files[0].text()); note = "Loaded. Your progress here was kept."; } catch { note = "This file does not fit here."; } go(view); };
   }
-  const said = (b, t) => { const w = b.textContent; b.textContent = t; setTimeout(() => b.textContent = w, 1800); };
+  const said = (b, t) => { const w = b.textContent; b.textContent = t; window.NAV?.move(b, "m-yes"); setTimeout(() => b.textContent = w, 1800); };
   async function send(b, url, text) { if (navigator.share) try { return await navigator.share({title:"Learnable maps", text, url}); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(url); said(b, "Copied"); } catch { prompt("Copy this link:", url); } }
   const DO = {
     close:() => d.close(), show:() => go("show"), yes:() => allow(true).catch(e => { note = why(e); go("again"); }), no:() => allow(false),

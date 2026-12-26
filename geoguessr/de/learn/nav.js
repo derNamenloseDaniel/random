@@ -43,6 +43,7 @@ window.NAV = (() => {
     medal:p(B, "M12 3h9l6 15-7 4z") + p(R, "M36 3h-9l-6 15 7 4z") + c("#c98a00", 24, 32, 13) + c(Y, 24, 31, 13) + p(W, "M24 22l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100-5.600 3.100 1.200-6.200-4.600-4.300 6.300-.8z"),
     device:b(L, 3, 8, 34, 24, 4) + b(D, 6, 11, 28, 18, 2) + b(S, 12, 33, 16, 4, 2) + b(W, 28, 17, 17, 27, 4) + b(V, 30.500, 20.500, 12, 18, 1.500) + c(S, 36.500, 41.300, 1.300),
     sound:p(V, "M4 18h8L24 7v34L12 30H4z") + p("#9c80ff", "M4 18h8L24 7v8L6 22z") + l(Y, 4, "M31 17c4 4 4 10 0 14M37 11c7 7 7 19 0 26"),
+    move:p(Y, "M27 9l4.600 9.800 10.600 1.400-7.800 7.400 2 10.600L27 33l-9.400 5.200 2-10.600-7.800-7.400 10.600-1.400z") + l(V, 3.600, "M4 16h7M3 25h6M5 34h7"),
     lang:p(B, "M9 5h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H18l-7 7v-7H9a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z") + p(Y, "M25 19h14a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-2v6l-7-6h-5a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6z") + l(W, 2.800, "M10 20l5-10 5 10M12 16.500h6") + l(D, 2.800, "M27 27h10M27 33h6")
   };
   const pic = k => `<svg class="npic" viewBox="0 0 48 48" aria-hidden="true">${PIC[k]}</svg>`;
@@ -76,11 +77,14 @@ window.NAV = (() => {
       ["news", "Versionshinweise", "", "patch-notes.html", act("news")], ["chat", "Discord", "", DISCORD, {out:1}], ["book", "Quellen und Lizenzen", "", "sources.html"], ["who", "Impressum", "", "imprint.html", {own:1}], ["shield", "Datenschutz", "", "privacy.html", {own:1}]]},
     {id:"you", name:"Du", small:true, sheet:true, rows:[ // in the bar this is the picture on the right
       ["me", "Profil", "", at("me"), act("me")], ["medal", "Sammlung", "", at("collection"), act("collection")], ["friends", "Freunde", "", at("friends"), act("friends")], ["device", "Geräte verbinden", "", at("devices"), act("devices")],
-      ...(window.Sound?.html ? [["sound", "Ton", "", "", act("sound")]] : []), ...(other() ? [["lang", other().textContent.trim(), "", "", act("lang", {lang:other().lang})]] : [])]}
+      ...(window.Sound?.html ? [["sound", "Ton", "", "", act("sound")]] : []), ["move", moves() ? "Animationen: an" : "Animationen: aus", "", "", act("move")], ...(other() ? [["lang", other().textContent.trim(), "", "", act("lang", {lang:other().lang})]] : [])]}
   ];
 
   /* ================ what a row does if this page can do it. false: follow the link ================ */
   const home = () => !!$e("#views"), ready = f => { if (document.body.dataset.ready) return f(); const t = setInterval(() => { if (document.body.dataset.ready) { clearInterval(t); f(); } }, 50); }, here = f => () => home() && (ready(f), true);
+  /* movement: on or off for the whole site, the same switch as "Animations" in the options of a quiz (picker.js) */
+  const moves = () => { try { return localStorage.getItem("learn.lively") !== "0"; } catch { return true; } }, still = () => document.body.classList.toggle("still", !moves());
+  const move = (list, c, ms = 900) => { for (const e of !list ? [] : list.nodeType ? [list] : list) { if (e.classList.contains(c)) { e.classList.remove(c); void e.offsetWidth; } e.classList.add(c); clearTimeout(e.moved); e.moved = setTimeout(() => e.classList.remove(c), ms); } }; // once: the class goes away again, so drawing the same thing later is calm
   const DO = {
     maps:here(() => { setView("list", true); scrollTo(0, 0); }), next:here(() => { const x = onward(); if (x) location.assign(x.url); }), due:here(() => Profile.open()), me:here(() => Profile.open()), collection:here(() => Collection.open()), devices:here(() => Connect.show()),
     friends:here(() => { Profile.open(); $e("#profile .friends")?.scrollIntoView({block:"start"}); }),
@@ -161,16 +165,17 @@ window.NAV = (() => {
   /* a click on a row, in a card or in the window */
   addEventListener("click", v => {
     const a = v.target.closest?.(".nrow"); if (!a) return; if (v.button || v.ctrlKey || v.metaKey || v.shiftKey || v.altKey) return; const k = a.dataset.nav, inWin = win?.contains(a), run = f => { if (inWin) { after = f; shut(); } else { put(null); f(); } };
+    if (k === "move") { v.preventDefault(); try { localStorage.setItem("learn.lively", moves() ? 0 : 1); } catch {} still(); const o = $e("#oLively"); if (o) o.checked = moves(); $e("b", a).textContent = moves() ? "Animationen: an" : "Animationen: aus"; return; } // stays open: one sees what it does
     if (k) { v.preventDefault(); const u = a.getAttribute("href"); run(() => { if (!DO[k]?.() && u) location.assign(u); }); } else if (inWin && kept && !a.target) { v.preventDefault(); const u = a.href; run(() => location.assign(u)); } else if (a.target) run(() => {}); else if (!inWin) put(null);
   }, true);
 
   /* ================ into the page ================ */
   const resting = () => document.body.classList.contains("quiz") || document.body.classList.contains("teach"); // a round or a lesson runs: nothing may lead away by accident. The logo is still the way back
   function start() {
-    const h = $e("body>header"); if (!h || h.dataset.nav) return; h.dataset.nav = 1; const row = $e(":scope>div", h), top = h.classList.contains("top");
+    const h = $e("body>header"); if (!h || h.dataset.nav) return; h.dataset.nav = 1; still(); const row = $e(":scope>div", h), top = h.classList.contains("top");
     if (!$e("#navb", h)) { const t = document.createElement("template"); t.innerHTML = button; (top && row || h).append(t.content); } const b = $e("#navb", h); b.onclick = open;
     if (top) { h.classList.add("hasbar"); makeBar($e("h1", h)); } const look = () => { b.disabled = resting(); }; look(); new MutationObserver(look).observe(document.body, {attributes:true, attributeFilter:["class"]});
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
-  return {button, start, open, shut, words, groups:GROUPS, pic};
+  return {button, move, start, open, shut, words, groups:GROUPS, pic};
 })();

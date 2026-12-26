@@ -111,7 +111,7 @@ window.quizPicker = api => {
   const {TYPE, ICON} = Chips, {view:EYE, mix:MIX, areas:AREAS, road:ROADS, click:CLICK, write:WRITE, row:LINE} = ICON;
   box.id = "pick"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Wähle ein Quiz"); document.querySelector("#panel").prepend(box);
   const opts = document.querySelector("#qopts"), home = opts?.nextElementSibling; // the quiz options: here while choosing, in the side panel during a quiz
-  if (opts) { opts.insertAdjacentHTML("beforeend", '<label class="ck"><input type="checkbox" id="oLively"> Richtige Antworten animieren</label>'); const c = opts.querySelector("#oLively"); c.checked = lively(); c.onchange = () => { lively(c.checked); document.body.classList.toggle("still", !c.checked); }; }
+  if (opts) { opts.insertAdjacentHTML("beforeend", '<label class="ck"><input type="checkbox" id="oLively"> Animationen</label>'); const c = opts.querySelector("#oLively"); c.checked = lively(); c.onchange = () => { lively(c.checked); document.body.classList.toggle("still", !c.checked); }; }
   let sets = [], over = null, fresh = false, writes = /w$/.test(api.type?.() || ""); // writes: stays when another kind of question is chosen
   const now = () => sets.find(s => s.id === api.set()) || sets[0], row = id => box.querySelector(`[data-set="${CSS.escape(id)}"]`), show = e => e?.scrollIntoView({block:"nearest"});
   const bar = (done, n) => done ? `<i class="pbar" style="--w:${Math.max(3, Math.floor(done / n * 100))}%"></i>` : "";
@@ -121,7 +121,7 @@ window.quizPicker = api => {
   const p = {
     on:false, keys:null, line:false, // keys: what the map shows in color, line: draw the way from one to the next
     open() { Duel.free();
-      if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
+      if (p.on) return; p.on = true; box.hidden = false; document.body.classList.add("picking"); api.opened(); draw(); window.NAV?.move(box.querySelector(".pbody"), "m-list"); $("input[name=set]:checked")?.focus({preventScroll:true}); show(row(now().id));
     },
     close(starts) { // starts: a quiz follows, the map does not have to be put back
       if (!p.on) return; p.on = false; p.keys = over = null; p.line = false; if (opts) home.before(opts); box.hidden = true; box.innerHTML = ""; document.body.classList.remove("picking"); if (!starts) api.closed(); if (Live.pick) Live.picked(false);
