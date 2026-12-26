@@ -105,7 +105,7 @@ body:not(.quiz,.picking) #qopts,#opts:not(:has(label:not([hidden]))){display:non
   @keyframes flame{from{transform:scale(.8) translateY(2px)}50%{transform:scale(1.15) translateY(-1px)}} @keyframes flameup{from{transform:scale(.3) rotate(-14deg)}45%{transform:scale(1.7) rotate(7deg)}} @keyframes lead{from{transform:scaleX(0)}} @keyframes leadring{from{opacity:0;transform:scale(2.2)}} @keyframes leadoff{to{opacity:0}} @keyframes earned{50%{transform:scale(1.22)}}}
 .pgos{display:flex;gap:8px} .pgos #pgo{flex:1;min-width:0} #plive{display:inline-flex;gap:7px;align-items:center;flex:none} #plive svg{width:19px;height:19px;color:var(--hot)} #plive:disabled{opacity:.45}
 .pgos{height:50px} .pgos .btn{padding:0 9px;line-height:1.2} /* room for two lines, so nothing moves with a longer text */
-@media (pointer:coarse){.pseg label{min-height:40px} .plist label{min-height:41px}}
+@media (pointer:coarse){.pseg label{min-height:40px} .plist label{min-height:41px} .prush label{min-height:44px} #pick #rushown{height:40px} .trow{min-height:44px} .phead{position:relative;z-index:var(--z-map)}}
 
 /* ---- where things are on a map page. The rules behind it: "Layout" in QUIZ.md ----
    phone (narrow() in the scripts): question, map, a bar with the buttons of the map, the hint, the panel, one below the other. Nothing lies on the map */
@@ -116,8 +116,8 @@ body:not(.quiz,.picking) #qopts,#opts:not(:has(label:not([hidden]))){display:non
   #hud{order:0;margin:0;padding:10px 14px;background:var(--panel);position:sticky;top:0;z-index:var(--z-stick)} .result #hud{position:static}
   header .name{padding-right:54px} header:has(.seg button:nth-of-type(4)) .name{padding-right:0}
   #pane{order:1} .quiz #pane{height:max(240px,calc(100svh - var(--used,300px) - var(--bar)))}
-  #style,#zoom,#ver{position:static} #style{order:2;display:flex;align-items:center;height:var(--bar);padding-left:10px} #vMap{width:96px;height:44px} #vMap span{padding:14px 0 3px;font-size:11.5px}
-  #ver{order:3;width:44px;height:44px;margin:0 2px 0 auto;background:none;box-shadow:none} #zoom{order:4;display:flex;gap:8px;align-items:center;height:var(--bar);margin-left:auto;padding-right:10px} #stage:has(>#ver) #zoom{margin-left:0} #zoom button{width:44px;height:44px;box-shadow:var(--edge)}
+  #style,#zoom{position:static} #style{order:2;display:flex;align-items:center;height:var(--bar);padding-left:10px} #vMap{width:96px;height:44px} #vMap span{padding:14px 0 3px;font-size:11.5px}
+  #ver{order:3;position:relative;inset:auto;width:44px;height:44px;margin:0 2px 0 auto;background:none;box-shadow:none} #zoom{order:4;display:flex;gap:8px;align-items:center;height:var(--bar);margin-left:auto;padding-right:10px} #stage:has(>#ver) #zoom{margin-left:0} #zoom button{width:44px;height:44px;box-shadow:var(--edge)}
   #tip{order:5;position:static;transform:none;padding:8px 14px;border-width:1px 0;border-radius:0;box-shadow:none;text-align:center;white-space:normal}
   #unfold{order:6;position:static;transform:none;height:44px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none} #unfold svg{transform:rotate(-90deg)} #unfold[aria-expanded=true] svg{transform:rotate(90deg)}
 }
