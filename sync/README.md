@@ -32,7 +32,7 @@ Every change has an id, sent along with it (`w`) and listed in the encrypted pro
 - `POST /d` opens a lobby and gives back six digits, `GET /d/<code>?id=<player>` tells which quiz it is, `/d/<code>/ws` is the WebSocket (hibernating, so waiting costs nothing).
 - Players send `ready`, `name`, `a` (one answer), `log` (all answers, at the end or after a lost connection) and `quit`. They get `state` (everything, from their own side) or `a` (an answer of the other one). Together: `team` and `got` (what is solved).
 - Only the host is listened to for `team`, `lock`, `kick`, `swap` and `pick` (another quiz, first as a preview, then `done`). If the host leaves, the other player is host. Nobody left: the lobby is gone.
-- `chat` is passed on to everybody and not stored. The host can hide a message (`hide`, by its number) and show it again.
+- `chat` is passed on to everybody and not stored. `s` is the seat it comes from, -1 for somebody who watches. At most 160 characters, an emoji counts as one (and 640 UTF-16 units): `chat: 640` in the state tells the page that this store counts like that. The host can hide a message (`hide`, by its number) and show it again.
 - A locked lobby: with `asks` on, others may ask to join. The host gets `wait` and answers with `let` (yes, no, ignore) and takes an "ignore" or a removal back with `back`. At most five requests at once, two per address.
 - `at` says where a player is (lobby, another tab, choosing, playing, learning, looking at a map; with the page). It is kept in the connection only.
 - `tip` is a quiz a guest suggests. An empty one takes it back or declines it, a new quiz clears it.
@@ -64,7 +64,7 @@ The object `u:<number>` in `worker.js` (class `Store`, "friends") keeps, next to
 Friends can write to each other without a duel. The browser part is `geoguessr/learn/chat.js` (the window) and `friends.js` (numbers, notice, button). The messages are **not encrypted end to end**: the store can read them, so they are never logged and are thrown away early.
 
 - Each of the two has a copy, `t:<number>`: `{i: id, v: text, at, o: 1 my own}`. `chats` has for each friend `n` (unread), `r` (read until) and `m` (muted), `mute` is set when friends may not write, `said` counts against flooding, `sweep` is when the next old message has to go.
-- Only between accepted friends, at most 200 characters, the last 100 per pair, 30 days. An alarm deletes old ones even if nobody comes back; it is the same alarm that tells the friends "offline" (`rest`, `sweep`).
+- Only between accepted friends, at most 200 characters (an emoji is one, as in the lobby), the last 100 per pair, 30 days. An alarm deletes old ones even if nobody comes back; it is the same alarm that tells the friends "offline" (`rest`, `sweep`).
 - Removing, blocking and `erase` delete the conversation on both sides at once.
 - `talk` with `no` gives the conversation (and marks it as read), `write` (`v`, `i`: 12 hex digits made by the page, so a repeated request is not a second message), `unwrite` (`i`, an own message, gone for both), `clear` (the conversation, only for oneself), `mute` (`v: false` takes it back; the friend is not told), `mail` (`v: false`: friends may not write to me; they get the error `shut`).
 - At most 15 messages a minute (`many`) and 300 a day (`day`), to all friends together. Control characters and those that turn the direction of a text are replaced by spaces, as in the chat of the lobby.

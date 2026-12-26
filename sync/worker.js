@@ -7,6 +7,7 @@ import { DurableObject } from "cloudflare:workers";
 const MIN = 60e3, WINDOW = 30 * MIN, YEAR = 365 * 864e5, MAX = 600000; // MAX: characters of one progress
 const HEAD = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,DELETE", "Access-Control-Allow-Headers": "Authorization,Content-Type", "Access-Control-Max-Age": "86400", "Cache-Control": "no-store" };
 const say = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...HEAD, "Content-Type": "application/json" } });
+const ONE = /\p{Regional_Indicator}{2}|[^](?:[\p{M}\u{1f3fb}-\u{1f3ff}\u{e0020}-\u{e007f}]|\u200d[^])*/gu, spoken = (v, max = 160) => text(v, max * 4) && v.match(ONE).length <= max; // a message in the chat: an emoji counts as one character, also a family or a flag (the same in geoguessr/learn/emoji.js)
 const text = (v, max, min = 1) => typeof v === "string" && v.length >= min && v.length <= max;
 const plain = v => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff]+/g, " ").trim() : ""; // what somebody writes: without control characters and without those that turn the direction of the text
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -167,7 +168,7 @@ export class Store extends DurableObject {
     if (t === "clear") { this.hold(to, []); this.tell({ t: "talk", no: to, n: 0, x: "all" }); return {}; } // only for me
     if (typeof i !== "string" || !/^[0-9a-f]{12}$/.test(i)) return { error: "bad" }; const old = this.talk(to).find(m => m.o && m.i === i);
     if (t === "unwrite") { if (!old) return {}; await this.other(to).unsaid(no, i); this.tell({ t: "talk", no: to, n: this.hold(to, this.talk(to).filter(m => !m.o || m.i !== i)), x: i }); return {}; }
-    const v = plain(b.v); if (!text(v, SAY)) return { error: "bad" }; if (old) return { m: old }; if (this.kv.get("mute")) return { error: "off" }; const f = this.flood(); if (f) return { error: f }; // the answer got lost and the page asks again: old
+    const v = plain(b.v); if (!spoken(v, SAY)) return { error: "bad" }; if (old) return { m: old }; if (this.kv.get("mute")) return { error: "off" }; const f = this.flood(); if (f) return { error: f }; // the answer got lost and the page asks again: old
     const m = { i, v, at: Date.now() }, r = await this.other(to).said(no, m); if (r.error) return r; if (this.pals()[to]?.[0] !== "ok") return { error: "gone" }; return { m: this.talk(to).find(m => m.o && m.i === i) || await this.add(to, { ...m, o: 1 }) };
   }
   async said(from, m) { if (this.pals()[from]?.[0] !== "ok") return { error: "gone" }; if (this.kv.get("mute")) return { error: "shut" }; if (!this.talk(from).some(x => !x.o && x.i === m.i)) await this.add(from, m); return {}; }
@@ -241,7 +242,7 @@ export class Match extends DurableObject {
     const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { at: at(live(p)), tip: p.tip, name: p.name, k: p.k, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, k: a.k, at: a.at }; });
     for (const ws of this.ctx.getWebSockets()) {
       const [id, watch] = this.ctx.getTags(ws), i = watch ? -1 : m.who.findIndex(p => p.id === id); if (ws === gone || i < 0 && !watch) continue;
-      try { ws.send(JSON.stringify({ t: "state", look: 1, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) })); } catch {}
+      try { ws.send(JSON.stringify({ t: "state", look: 1, chat: 640, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) })); } catch {}
     }
   }
   async fetch(req) {
@@ -260,8 +261,8 @@ export class Match extends DurableObject {
     const m = this.m, i = m ? m.who.findIndex(p => p.id === this.ctx.getTags(ws)[0]) : -1; if (!m || !v) return;
     if (v.t === "emo") { const a = ws.deserializeAttachment() || {}, t = Date.now(); if (!whole(v.v, 9) /* six for everybody, the others are earned */ || t - a.e < 500) return; ws.serializeAttachment({ ...a, e: t }); const s = JSON.stringify({ t: "emo", v: v.v, s: i, name: i < 0 ? a.name : m.who[i].name }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return; }
     if (v.t === "chat") { // only passed on, never stored
-      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = plain(v.v); if (!text(v1, 160) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
-      const s = JSON.stringify({ t: "chat", v: v1, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
+      const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = plain(v.v); if (!spoken(v1) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
+      const s = JSON.stringify({ t: "chat", v: v1, s: i, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
     }
     if (v.t === "at") { // where somebody is right now. p: the page. Kept with the connection only
       if (!AT.includes(v.v) || v.p !== undefined && !/^learnable-[a-z-]{1,60}\.html$/.test(v.p)) return; ws.serializeAttachment({ ...(ws.deserializeAttachment() || {}), at: v.p ? [v.v, v.p] : [v.v] }); return this.tell(m);

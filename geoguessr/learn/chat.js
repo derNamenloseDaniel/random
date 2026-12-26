@@ -8,10 +8,10 @@ window.Chat = K => {
   const time = t => new Date(t).toLocaleTimeString(lang, {hour:"2-digit", minute:"2-digit"}), dayOf = t => { const d = new Date(t), n = new Date(), k = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return k === 0 ? "Today" : k === 1 ? "Yesterday" : d.toLocaleDateString(lang, {weekday:"short", day:"numeric", month:"short"}); };
   const put = (s, h) => { const x = q(s); if (x && x.was !== h) x.innerHTML = x.was = h; };
 
-  /* ---- the field to write in. One function, so that another one can take its place: it gets the box, the text so far, and what to call with a finished text (gives back true if the field may be emptied) and with every change ---- */
+  /* ---- the field to write in, with the emojis of emoji.js. One function, so that another one can take its place: it gets the box, the text so far, and what to call with a finished text (gives back true if the field may be emptied) and with every change ---- */
   function field(box, start, send, change) {
-    box.innerHTML = `<form><input type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Write a message" aria-label="Message"><button class="btn main" aria-label="Send" title="Send">${icon(SEND)}</button></form>`; const f = box.firstChild, i = f.firstChild; i.value = start; i.oninput = () => change(i.value);
-    f.onsubmit = v => { v.preventDefault(); i.focus(); if (i.value.trim() && send(i.value.trim())) { i.value = ""; change(""); } }; return {focus:() => i.focus({preventScroll:true})};
+    box.innerHTML = `<form><input type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Write a message" aria-label="Message"><button class="btn main" aria-label="Send" title="Send">${icon(SEND)}</button></form>`; const f = box.firstChild, i = f.firstChild; i.value = start; i.addEventListener("input", () => change(i.value)); Live.emojis().then(() => i.isConnected && Emoji.attach(i, () => 800, 200), () => {});
+    f.onsubmit = v => { v.preventDefault(); i.focus(); const t = (window.Emoji ? Emoji.put(i.value) : i.value).trim(); if (t && send(t)) { i.value = ""; change(""); } }; return {focus:() => i.focus({preventScroll:true})};
   }
 
   /* ---- the window ---- */
@@ -41,7 +41,8 @@ window.Chat = K => {
     if (!e || !no) return; const to = no, w = e; asked = to; late = []; const r = await act("talk", {no:to}); if (asked === to) asked = ""; if (!r.l) { if (e === w && no === to && !talks[to]) say(K.why(r)); return; }
     const mine = [...(talks[to] || []).filter(m => m.wait || m.bad), ...late].filter((m, i, l) => !r.l.some(x => x.i === m.i) && l.indexOf(m) === i); talks[to] = [...r.l, ...mine]; K.seen(to); if (e === w && no === to) { log(); bottom(); }
   }
-  const text = m => `<p class="fm${m.o ? " own" : ""}${m.wait ? " wait" : ""}${m.bad ? " bad" : ""}">${m.o && !m.wait ? `<button type="button" class="fmx" data-c="del" data-i="${m.i}" aria-label="Delete message" title="Delete message">×</button>` : ""}<span>${esc(m.v)}<small>${m.bad ? `<button type="button" class="link" data-c="retry" data-i="${m.i}">Not sent. Try again</button>` : time(m.at)}</small></span></p>`;
+  const worded = v => { const h = esc(v); if (!/\p{Regional_Indicator}{2}/u.test(v)) return h; if (window.Emoji) return Emoji.show(h); Live.emojis().then(() => { if (e && no) log(); }, () => {}); return h; }; // flags are pictures: Windows has only letters for them
+  const text = m => `<p class="fm${m.o ? " own" : ""}${m.wait ? " wait" : ""}${m.bad ? " bad" : ""}">${m.o && !m.wait ? `<button type="button" class="fmx" data-c="del" data-i="${m.i}" aria-label="Delete message" title="Delete message">×</button>` : ""}<span>${worded(m.v)}<small>${m.bad ? `<button type="button" class="link" data-c="retry" data-i="${m.i}">Not sent. Try again</button>` : time(m.at)}</small></span></p>`;
   function log() { let day = ""; const l = talks[no]; put(".fclog", !l ? "" : !l.length ? `<p class="fcno">No messages yet. They are deleted after 30 days.</p>` : l.map(m => { const d = dayOf(m.at), h = d === day ? "" : `<p class="fcday">${d}</p>`; day = d; return h + text(m); }).join("")); }
   const bottom = () => { const l = q(".fclog"); if (l) l.scrollTop = 1e7; }, low = () => { const l = q(".fclog"); return !l || l.scrollHeight - l.scrollTop - l.clientHeight < 60; };
   function say(t) { note = t; clearTimeout(noteT); if (t) noteT = setTimeout(() => say(""), 7000); const x = q(".fcnote"); if (x) x.textContent = t; }
