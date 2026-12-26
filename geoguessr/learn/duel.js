@@ -31,10 +31,11 @@ window.Duel = (() => {
 
   /* ---- during the round: who has how many right, and how far the other one is ---- */
   const bar = Q => Q.rival ? `${Q.rival.team ? "" : '<div class="bar foe" aria-hidden="true"><i></i></div>'}<p id="foe"><span>${Cosmetics.small(Cosmetics.dressed())}You <b>0</b></span>${Q.rival.live ? '<i class="emo1"><button type="button" class="emob" data-e="open" aria-label="Emotes"></button></i>' : ""}<span><b>0</b> <i class="cname${Cosmetics.tint(Q.rival.look)}">${esc(title(Q.rival))}</i>${Cosmetics.small(Q.rival.look)}</span></p>` : "";
+  const part = Q => Q.solved.size - (Q.rival?.team ? Q.rival.got.size : 0); // together there is one bar for both: the own part grows from the left, the other one's from the right, until they meet
   function run(Q) {
-    clearInterval(timer); if (!Q.rival) return; cur = Q; const r = Q.rival, n = r.keys.length, now = () => {
-      const f = $e("#foe"); if (!f || Q.over) return clearInterval(timer); const t = performance.now() - Q.t0, k = r.live ? r.log.length : r.at.filter(a => a <= t).length, a = r.team ? Q.solved.size - r.got.size : mine(Q), b = r.team ? r.got.size : r.log.slice(0, k).filter(good).length;
-      $e(".foe i")?.style.setProperty("--k", k / n); [[f.firstChild, a, a > b], [f.lastChild, b, b > a]].forEach(([e, v, up]) => { const s = e.querySelector("b"); if (s.textContent !== String(v)) { s.textContent = v; s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); } e.classList.toggle("up", up && !r.team); }); if (r.live) { f.lastChild.classList.toggle("far", !!r.away); f.lastChild.title = r.away === "tab" ? "In another tab" : r.away ? "Offline" : ""; }
+    clearInterval(timer); if (!Q.rival) return; cur = Q; const r = Q.rival, n = r.keys.length; if (r.team && !$e(".bar .mate")) $e("#fillbar")?.insertAdjacentHTML("afterend", '<i class="mate"></i>'); const now = () => {
+      const f = $e("#foe"); if (!f || Q.over) return clearInterval(timer); const t = performance.now() - Q.t0, k = r.live ? r.log.length : r.at.filter(a => a <= t).length, a = r.team ? part(Q) : mine(Q), b = r.team ? r.got.size : r.log.slice(0, k).filter(good).length;
+      $e(".foe i")?.style.setProperty("--k", k / n); if (r.team) { $e(".bar .mate")?.style.setProperty("--k", b / n); const o = $e("#fillbar"); if (o) o.style.width = a / n * 100 + "%"; } [[f.firstChild, a, a > b], [f.lastChild, b, b > a]].forEach(([e, v, up]) => { const s = e.querySelector("b"); if (s.textContent !== String(v)) { s.textContent = v; s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); } e.classList.toggle("up", up && !r.team); }); if (r.live) { f.lastChild.classList.toggle("far", !!r.away); f.lastChild.title = r.away === "tab" ? "In another tab" : r.away ? "Offline" : ""; }
     }; now(); timer = setInterval(now, 100);
   }
 
@@ -90,5 +91,5 @@ window.Duel = (() => {
     e.querySelector("[data-d=no]").onclick = () => e.close(); e.querySelector("[data-d=go]").onclick = () => { e.close(); window.Friends?.began(s[1]); against(r); o.start(); }; e.querySelector("[data-d=go]").focus(); return true;
   }
   const against = r => { waiting = r; }; // the next round is played against this one
-  return {who, named, kit:null, sets, won, time:fmt, share, got, own, box, tags, clean, good, from, check, redo, free, seed, take, deal, bar, run, verdict, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
+  return {part, who, named, kit:null, sets, won, time:fmt, share, got, own, box, tags, clean, good, from, check, redo, free, seed, take, deal, bar, run, verdict, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
 })();

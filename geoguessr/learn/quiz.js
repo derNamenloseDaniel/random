@@ -841,7 +841,7 @@ function ask(done) {
 function goOn(k, land) { // right: the next question is there at once, the place stays green for a moment
   const note = land ? `That was ${esc(I[land].n)}. It belongs to ${esc(ownerOf(land))}, so it is a correct answer.` : sameNote(k), c = I[Q.key], name = label(c.on ? Q.key : k); Q.at = performance.now(); Q.flash = land || k; Q.told = k; ask(L.clues ? `<b>${esc(c.n)}</b>: ${areaList(c.on)}` : `<b>${esc(name)}</b>${note ? `. <span class="small soft">${note}</span>` : ""}`); if (live()) wait = setTimeout(() => { if (!live()) return; Q.flash = null; restyle(); frame(); }, 700);
 }
-function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Q.solved.size / Q.keys.length * 100 + "%"; }
+function score() { if (Q.solved.size > (Q.shown || 0)) plusOne($("#score")); Q.shown = Q.solved.size; $("#score").innerHTML = `${flame(Q.streak)}${Q.solved.size} / ${Q.keys.length}`; $("#fillbar").style.width = Duel.part(Q) / Q.keys.length * 100 + "%"; }
 function hint() { if (!live() || Q.reveal || !Q.hints.length) return; Q.hinted = true; const h = Q.hints.shift(); if (h.g) Q.narrow = h.g; $("#msg").className = ""; $("#msg").innerHTML = "Hint: " + h.t; $("#hint").disabled = !Q.hints.length; if (Q.list) markPicks(); restyle(); frame(); }
 function answer(k) {
   answerTo(k); if (live() && picked(Q.type)) markPicks();

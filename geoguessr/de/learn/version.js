@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.58", at:"2026-12-26T20:25+01:00", list:[["better", "Zusammen spielen: Die Leiste zeigt, wie viel jeder von euch gelöst hat. Gegeneinander: Die Leiste des Gegners ist besser zu sehen."], ["better", "Toneinstellungen: Bei den Auswahllisten steht jetzt, dass es um Musiktitel geht."]]},
     {v:"1.57", at:"2026-12-26T20:20+01:00", list:[["new", "Erfolge: Verdiene dir beim Lernen und Spielen Abzeichen, Rahmen, Titel und mehr und zeig sie Freunden und im Live-Duell. Alles, was du bisher gelernt hast, zählt."]]},
     {v:"1.56", at:"2026-12-26T20:16+01:00", list:[["better", "Logo und Name oben links führen auf jeder Seite zur Startseite."], ["better", "Der Knopf gegen eine Einladung heißt jetzt Ablehnen."]]},
     {v:"1.55", at:"2026-12-26T20:12+01:00", list:[["better", "Geteilte Links zeigen auch auf Deutsch den Namen Learnable maps."]]},

@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.58", at:"2026-12-26T20:25+01:00", list:[["better", "Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see."], ["better", "Sound settings: the lists say that they are about songs."]]},
     {v:"1.57", at:"2026-12-26T20:20+01:00", list:[["new", "Achievements: earn badges, frames, titles and more by learning and playing, and show them to friends and in live duels. What you have learned so far counts."]]},
     {v:"1.56", at:"2026-12-26T20:16+01:00", list:[["better", "Logo and name at the top left of every page lead to the start page."], ["better", "The button to turn down an invitation says Decline."]]},
     {v:"1.55", at:"2026-12-26T20:12+01:00", list:[["better", "Shared links in German carry the name Learnable maps."]]},
