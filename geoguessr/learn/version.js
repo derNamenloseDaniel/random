@@ -1,8 +1,9 @@
-/* Version and patch notes: a small icon in a corner of every page. Pointing at it: version, date and what changed in the last 24 hours. A click opens patch-notes.html in a new tab.
+/* Version and patch notes: a small icon in a corner of every page. Pointing at it: version, date and what changed in the last 24 hours. A click opens all notes in a window on the same page, patch-notes.html is the address to share.
    Every publish that people can see gets an entry at the top: {v, at, list:[[kind, text], ...]}, kind: new, better or fixed. Short texts, the most important one first. German: tools/de/ui.txt */
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.61", at:"2026-12-26T20:36+01:00", list:[["better", "The patch notes open in a window, from the corner at the top right."], ["better", "The sound button is with the zoom buttons on the left, all sound settings are there."], ["better", "Choosing a song: clearer, and with a button to listen to it."], ["fixed", "The way back to the lobby no longer covers the chat."]]},
     {v:"1.60", at:"2026-12-26T20:32+01:00", list:[["fixed", "Links to a duel work on the maps of the biggest cities and of the French departments, too."]]},
     {v:"1.59", at:"2026-12-26T20:28+01:00", list:[["better", "The address in the browser follows what you choose. Copy it, and friends land exactly there, with the right picture."]]},
     {v:"1.58", at:"2026-12-26T20:25+01:00", list:[["better", "Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see."], ["better", "Sound settings: the lists say that they are about songs."]]},
@@ -73,10 +74,15 @@
     const now = Date.now(), vs = NOTES.filter(n => now - new Date(n.at) < 864e5), list = vs.flatMap(n => n.list), top = []; for (let i = 0; top.length < Math.min(4, list.length); i++) for (const n of vs) if (n.list[i] && top.length < 4) top.push(n.list[i]);
     return `<b>Version ${NOTES[0].v}</b><span class="nday">Last update: ${day(NOTES[0].at)}</span>${list.length ? `<span class="nday">The last 24 hours:</span>${bars(list)}${rows(top)}${list.length > top.length ? `<span class="nday">and ${list.length - top.length} more, click to read</span>` : ""}` : `<span class="nday">Nothing new in the last 24 hours</span>`}`;
   }
+  const every = () => NOTES.map((n, i) => `<section><h2>${`Version ${n.v}`}${i ? "" : ` <em>current</em>`}</h2><time datetime="${n.at}">${day(n.at)}</time>${bars(n.list)}${rows(n.list)}</section>`).join("");
+  function open() { // closes with the cross, Escape or a click beside it
+    LEARN_TIP.hide(); const x = document.createElement("dialog"); x.id = "vnotes"; x.setAttribute("aria-label", "Patch notes"); x.innerHTML = `<header><h2>Patch notes</h2><button type="button" class="x" aria-label="Close" title="Close">×</button></header><div class="patches" tabindex="0">${every()}</div>`;
+    x.onclose = () => x.remove(); x.onclick = e => { if (e.target === x || e.target.closest(".x")) x.close(); }; x.addEventListener("keydown", e => e.stopPropagation()); /* the arrow keys scroll here and answer no quiz */ document.body.append(x); x.showModal();
+  }
   function start() {
-    const page = document.querySelector("#patches"); if (page) { page.innerHTML = NOTES.map((n, i) => `<section><h2>${`Version ${n.v}`}${i ? "" : ` <em>current</em>`}</h2><time datetime="${n.at}">${day(n.at)}</time>${bars(n.list)}${rows(n.list)}</section>`).join(""); return; }
-    const at = document.querySelector("#stage") || document.body, a = document.createElement("a"); a.id = "ver"; a.href = all; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", `Version ${NOTES[0].v}, patch notes`); if (at === document.body) a.className = "left";
-    a.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 11.800 8.200 17.500 10l-5.700 1.800L10 17.500 8.200 11.800 2.500 10l5.700-1.800z"/></svg>`; at.append(a);
+    const page = document.querySelector("#patches"); if (page) { page.innerHTML = every(); return; }
+    const a = document.createElement("a"); a.id = "ver"; a.href = all; a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(wait); open(); }; a.setAttribute("aria-label", `Version ${NOTES[0].v}, patch notes`);
+    a.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 11.800 8.200 17.500 10l-5.700 1.800L10 17.500 8.200 11.800 2.500 10l5.700-1.800z"/></svg>`; document.body.append(a);
     let wait = 0; const show = () => { clearTimeout(wait); wait = setTimeout(() => LEARN_TIP.show(a.getBoundingClientRect(), short(), "notes"), 150); }, hide = () => { clearTimeout(wait); LEARN_TIP.hide(); };
     a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); }); a.addEventListener("pointerleave", hide); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) show(); }); a.addEventListener("blur", hide);
   }
