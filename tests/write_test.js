@@ -29,7 +29,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
       const s = await p.evaluate(() => { const i = document.querySelector("#num img"), r = i.getBoundingClientRect(); return { ok: i.complete && i.naturalWidth > 100, h: r.height, w: r.width, alt: i.alt }; }); say(s.ok && s.w > 60 && s.alt === "Flag", "the flag is there and its text gives nothing away " + JSON.stringify(s));
       for (const [k, o] of [["ID", "MC"], ["RO", "TD"]]) { if (!await ask(k)) continue; const a = await at(); await p.evaluate(o => answer(o), o); await sleep(700); const b = await at(); say(b.good === a.good + 1, `${k} and ${o} have the same flag, both are right`); }
       { const t = await p.evaluate(() => { const i = I.MC; return sameNote("MC"); }); say(/Indonesia/.test(t), "the note names the country with the same flag"); }
-      if (await ask("PL")) { await p.evaluate(() => answer("CZ")); say(/Not Czech.*flag of Poland/s.test(await msg()), "wrong: " + await msg()); await p.evaluate(() => answer("PL")); await sleep(600); }
+      if (await ask("PL")) { await p.evaluate(() => answer("CZ")); say(/Not Czech.*This is Poland, marked in yellow/s.test(await msg()), "wrong: " + await msg()); await p.evaluate(() => answer("PL")); await sleep(600); }
     });
     await part("capitals", w, "?mode=capital&type=find&set=africa&start", async ({ p, say, msg, ask, at }) => {
       for (const k of ["ZA", "ZA2", "ZA3"]) { say(await ask(k), k + " is asked"); const a = await at(), t = await p.$eval("#num", e => e.innerText); await p.evaluate(() => answer("ZA")); await sleep(700); const b = await at(); say(b.good === a.good + 1 && b.solved === a.solved + 1, `${t}: South Africa is right`); }

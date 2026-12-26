@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Internet endings</title>
+<meta name="description" content="Vans and shop signs show a web address: .ch is Switzerland, .hr is Croatia. Learn whose ending it is.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Internet endings">
+<meta property="og:description" content="Vans and shop signs show a web address: .ch is Switzerland, .hr is Croatia. Learn whose ending it is.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/learnable-country-codes-world.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/en/country-codes-world-end.jpg?v=a47bf5e6">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Internet endings">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-country-codes-world.html">
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=46"></script><script src="learn/sound.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=9"><link rel="stylesheet" href="learn/quiz.css?v=48">
+<style>/* the drawings in the lists as wide as on the other maps with signs */ .clue:has(>img[src*="/world-codes/"]){grid-template-columns:92px 1fr} :is(.clue,.trow)>img[src*="/world-codes/"]{width:92px;height:auto;max-width:none;object-fit:contain;background:none;border-radius:0}</style>
+<link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=6">
+<link rel="stylesheet" href="learn/duel.css?v=7"><link rel="stylesheet" href="learn/teach.css?v=13"><link rel="stylesheet" href="learn/look.css?v=5">
+<link rel="stylesheet" href="learn/friends.css?v=1">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=28"></script><script src="learn/related.js?v=5"></script>
+<script src="learn/data/world-codes.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    end:{count:false, title:"Internet endings", text:"Vans and shop signs show a web address: .ch is Switzerland, .hr is Croatia. Learn whose ending it is."},
+    call:{count:false, title:"Country calling codes", text:"A phone number with a plus gives you the country: +41 is Switzerland, +56 is Chile. Learn them all."},
+    mix:{count:false, title:"Country codes: endings and numbers", text:"First .cz, then +420: endings and calling codes in turn, until you know every country by both."}
+  },
+  key:"world-codes", id:"wcodes", country:"World", placeholder:"e.g. Croatia, .hr or +385", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  layers:[{
+    id:"end", label:"Endings", unit:["ending", "endings"], clues:["country", "countries"], ask:"image", show:"abbr", dots:true, scope:true, thing:"ending", none:"No ending of its own.",
+    groups:{
+      own:{n:"Not the English name", h:46, s:88, k:"The ending comes from the name in another language: .de is Deutschland."},
+      twin:{n:"Look-alikes", h:322, s:62, k:"One letter makes the difference: .sk or .si, .at or .au, .lt or .lv."},
+      europe:{n:"Europe", h:214, s:62, k:"The rest of Europe. Most endings are the start of the English name."},
+      asia:{n:"Asia", h:4, s:60, k:"From Turkey to Japan, without Southeast Asia."},
+      sea:{n:"Southeast Asia and the Pacific", h:168, s:52, k:"From Laos to New Zealand."},
+      africa:{n:"Africa", h:36, s:72, k:"All but South Africa, that is .za."},
+      northam:{n:"North America", h:140, s:42, k:"From Canada to Panama."},
+      southam:{n:"South America", h:94, s:44, k:"Often with .com in front: .com.br, .com.ar. Chile is just .cl."},
+      oceania:{n:"Oceania", h:276, s:46}
+    }
+  }, {
+    id:"call", label:"Codes", unit:["code", "codes"], clues:["country", "countries"], ask:"image", show:"abbr", dots:true, scope:true, thing:"code", none:"No code of its own.",
+    groups:{
+      one:{n:"+1 and +7", h:140, s:42, k:"Only one digit: +1 is North America, +7 Russia and Kazakhstan."},
+      f3:{n:"+30 to +39", h:214, s:72, k:"Seven countries, from the Netherlands to Greece."},
+      f35:{n:"+35x", h:186, s:56, k:"From Portugal to Finland, most of them small."},
+      f37:{n:"+37x and +38x", h:248, s:54, k:"+370 to +372 are the Baltic states. Nearly all +38x were Yugoslavia once."},
+      f4:{n:"+4x", h:268, s:48, k:"The middle and the north of Europe, the United Kingdom and Romania."},
+      f5:{n:"+5x", h:94, s:44, k:"Latin America, from Mexico down to Argentina."},
+      f6:{n:"+6x", h:46, s:84, k:"Southeast Asia, Australia and New Zealand."},
+      f8:{n:"+8x", h:350, s:62, k:"East Asia, Vietnam, Laos and Cambodia, and Bangladesh."},
+      f9:{n:"+9x", h:20, s:78, k:"From Turkey and the Middle East to India and Mongolia."},
+      f2:{n:"+2x", h:36, s:48, k:"Africa. Only South Africa and Egypt have two digits."}
+    }
+  }, {
+    id:"mix", label:"Mixed", unit:["country code", "country codes"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"country code", none:"No ending and no code of its own.",
+    groups:{
+      africa:{n:"Africa", h:36, s:72},
+      asia:{n:"Asia", h:4, s:60},
+      europe:{n:"Europe", h:214, s:62},
+      northam:{n:"North America", h:140, s:42},
+      southam:{n:"South America", h:94, s:44},
+      oceania:{n:"Oceania", h:276, s:46}
+    }
+  }],
+  introTitle:"How to use endings and codes",
+  intro:`<p>Vans, shop signs and ads often show a web address, sometimes a phone number with a plus. Both give you the country: <b>.ch</b> and <b>+41</b> are Switzerland.</p><figure class="photo"><img src="learn/img/intro-country-codes-world.webp" width="360" height="335" loading="lazy" alt="Parcel van with the address www.ppl.cz on its back door" style="width:min(300px,100%);margin:0 auto"><figcaption>www.ppl<mark>.cz</mark> <span>Czechia</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Nikolajka,_dod%C3%A1vka_PPL.jpg" target="_blank" rel="noopener">ŠJů</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, cropped</small></figure>
+    <p>The first digit after the plus is the part of the world: 3 and 4 are Europe, 5 is Latin America, 2 is Africa.</p>
+    <p>.com is everywhere, and so are foreign endings such as .tv or .io. Trust an address only when the language, the plates or the road fit, too.</p>`,
+  links:[["https://www.iana.org/domains/root/db", "IANA: all endings", "The official list, with who runs each one."]],
+  about:`Endings: <a href="https://publicsuffix.org" target="_blank" rel="noopener">Public Suffix List</a> and <a href="https://en.wikipedia.org/wiki/Country_code_top-level_domain" target="_blank" rel="noopener">Wikipedia</a>. Calling codes: <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a> and <a href="https://en.wikipedia.org/wiki/List_of_telephone_country_codes" target="_blank" rel="noopener">Wikipedia</a>, both after the list of the ITU. The source is linked below every entry. The signs are our own drawings. Font: <a href="https://fonts.google.com/noto" target="_blank" rel="noopener">Noto</a> (SIL Open Font License). Outlines: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (public domain), simplified. Borders and names are no political statement. As of December 2026.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Not the English name", ch:"endings", keys:["de", "es", "ch", "hr", "ee", "is", "za", "kh"], html:`These are the hard ones. Each comes from the name in another language.`},
+    {t:"Look-alikes: two of each", keys:["at", "au", "si", "sk", "lt", "lv", "pl", "pt"], html:`Austria or Australia, Slovenia or Slovakia, Lithuania or Latvia, Poland or Portugal.`},
+    {t:"More look-alikes", keys:["ie", "il", "in", "id", "ro", "rs", "ru", "lu", "li"], html:`Read both letters. The first one alone says nothing.`},
+    {t:"Endings of Western and Northern Europe", keys:["uk", "fr", "be", "nl", "it", "no", "se", "dk", "fi"]},
+    {t:"Endings of Central and Southeastern Europe", keys:["cz", "hu", "ba", "me", "mk", "al", "bg", "gr", "tr", "ua"]},
+    {t:"Endings of small countries in Europe", keys:["ad", "mc", "sm", "mt", "cy"]},
+    {t:"Endings of Southeast Asia and New Zealand", keys:["th", "la", "vn", "my", "sg", "ph", "nz"]},
+    {t:"Endings of East and South Asia", keys:["jp", "kr", "tw", "mn", "np", "bt", "bd", "lk"]},
+    {t:"Endings of the Middle East and Central Asia", keys:["ge", "kz", "kg", "lb", "ps", "jo", "ae", "qa", "om"]},
+    {t:"Endings of the Americas", keys:["us", "ca", "mx", "gt", "cr", "pa", "do"]},
+    {t:"Endings of South America", keys:["co", "ec", "pe", "bo", "cl", "br", "py", "uy", "ar"], html:`Often with .com in front, such as .com.br. Chile is just .cl.`},
+    {t:"Endings of Africa", keys:["tn", "sn", "gh", "ng", "st", "ke", "ug", "rw", "bw", "na", "ls", "sz"], play:["you know the endings now", "the calling codes are next"]},
+    {layer:"call", t:"The first digit", ch:"calling codes", keys:["c1", "c27", "c39", "c49", "c55", "c61", "c7", "c81", "c91"], html:`It tells the part of the world: 1 North America, 2 Africa, 3 and 4 Europe, 5 Latin America, 6 Southeast Asia and Oceania, 7 Russia and Kazakhstan, 8 East Asia, 9 the rest of Asia.`},
+    {layer:"call", g:"f3", t:"+30 to +39"}, {layer:"call", g:"f4", t:"+4: from Romania to Norway"}, {layer:"call", g:"f35", t:"+35: from Portugal to Finland"}, {layer:"call", g:"f37", t:"+37 and +38"},
+    {layer:"call", g:"f5", t:"+5: Latin America"}, {layer:"call", g:["f6", "f8"], t:"+6 and +8: from New Zealand to Japan"}, {layer:"call", g:"f9", t:"+9: from Turkey to Mongolia"}, {layer:"call", g:"f2", t:"+2: Africa"},
+    {layer:"mix", t:"Endings and codes mixed", ch:"mixed", keys:["c1", "c7", "mCH", "mAT", "mDE", "mES", "mHR", "mEE", "mSI", "mSK", "mAU", "mZA"], html:`Each question shows the ending or the code.`},
+    {t:"Ready for the quiz", end:1, steps:["Start with \"Endings\": first \"Not the English name\", then \"Look-alikes\".", "Then the calling codes, one first digit at a time.", "In the game, look at vans and shop windows. Several addresses with the same ending are a good sign."]}
+  ]
+};
+{ // every layer needs the countries, too: the same outlines, never asked themselves. See learn/tools/world_clues.py. On the map they show their own ending or code, and the color of its family
+  const C = window.LEARN, D = window.LEARN_DATA.layers, all = Object.entries(D.end.items).filter(([, v]) => !v.on);
+  for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] = {...v, a:l.id === "end" ? v.e || "\u2013" : l.id === "call" ? v.cc : v.a, g:l.id === "call" ? v.f : v.g}; }
+}
+</script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=7"></script><script src="learn/round.js?v=8"></script><script src="learn/picker.js?v=45"></script><script src="learn/sync.js?v=6"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=8"></script><script src="learn/history.js?v=17"></script>
+<script src="learn/friends.js?v=1"></script>
+<script src="learn/quiz.js?v=70"></script><script src="learn/places/world-codes.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=39"></script><script src="learn/look.js?v=2"></script>
+</body></html>

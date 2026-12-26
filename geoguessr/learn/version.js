@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.54", at:"2026-12-26T20:00+01:00", list:[["new", "Five new maps: curve arrows, US license plates, phone codes of the USA and of Spain, internet endings with calling codes."], ["better", "After a wrong answer you see what your pick really looks like, right beside the question."]]},
     {v:"1.53", at:"2026-12-26T19:57+01:00", list:[["better", "Progress counts everything you got right, in any kind of quiz and in every part."]]},
     {v:"1.52", at:"2026-12-26T19:52+01:00", list:[["new", "Friends: add them by link or number, see how they are doing, invite them straight to a duel."], ["new", "France: all 96 departments with their numbers. And the biggest cities of 93 countries."], ["new", "Shared links show a picture of the map and name the view you shared."], ["new", "Music: it builds up in quizzes, time rush and duels, and is calm in lessons. Choose the tracks in the options."], ["new", "Sounds for answers, streaks and duels, with their own volume."], ["better", "Open pages notice a new version and load it, never during a quiz."], ["better", "Japan: seven more photos of pole plates."]]},
     {v:"1.51", at:"2026-12-26T16:51+01:00", list:[["new", "Real photos in the introductions of 28 more maps."], ["better", "Peru in German: “Region” instead of “Departamento”."]]},
