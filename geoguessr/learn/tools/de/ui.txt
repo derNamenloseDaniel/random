@@ -1811,6 +1811,12 @@ Bollards
 = Leitpfosten
 48 bollards from the front and the back: easy, medium and hard.
 = 48 Leitpfosten von vorne und hinten: leicht, mittel und schwer.
+Curve arrows
+= Pfeiltafeln
+The arrow signs in curves: 17 rare ones, 23 pairs that are easily mixed up, then 78 countries.
+= Die Pfeiltafeln in Kurven: 17 seltene, 23 Paare zum Verwechseln, dann 78 Länder.
+Pairs
+= Paare
 48 bollards of the world, with Teach me
 = 48 Leitpfosten der Welt, mit Lernmodus
 Easy
@@ -1861,8 +1867,8 @@ Utility poles
 = 50 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
 50 utility poles of the world, with Teach me
 = 50 Strommasten der Welt, mit Lernmodus
-road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference
-= straße linie linien markierung markierungen mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos leitpfosten pfosten poller reflektor verwechslung ähnlich paar paare unterschied
+road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference arrow arrows chevron chevrons curve curves turn
+= straße linie linien markierung markierungen mitte rand gelb weiß kennzeichen nummernschild nummernschilder auto autos leitpfosten pfosten poller reflektor verwechslung ähnlich paar paare unterschied pfeil pfeile pfeiltafel pfeiltafeln kurventafel kurventafeln kurve kurven
 Lookalike countries
 = Ähnliche Länder
 42 pairs that are easily mixed up, and what tells them apart.

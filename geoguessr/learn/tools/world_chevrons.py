@@ -23,7 +23,7 @@ EE | lRW | wiki/Road signs in Estonia | White arrows on red. Latvia and Lithuani
 LV | sWRr lWRr | wiki/Road signs in Latvia | The thin border is red. The signs of Lithuania look the same.
 LT | sWRr lWRr | wiki/Road signs in Lithuania | The thin border is red. The signs of Latvia look the same.
 GB | lKW | wiki/Road signs in the United Kingdom |
-IE | sKY lKY2 lKY | wiki/Road signs in the Republic of Ireland | One, two or three arrows.
+IE | sKY lKY2 lKY | wiki/Road signs in the Republic of Ireland | One arrow, or several on a long board.
 FR | sBWw | wiki/Road signs in France | One arrow per sign, always several signs in a row.
 AD | sBWw lWB | wiki/Road signs in Andorra |
 ES | lBW sBW | BOE: Norma 8.1-IC = https://www.boe.es/buscar/act.php?id=BOE-A-2014-3654 | More arrows mean a sharper curve.
@@ -102,7 +102,7 @@ se | blue | Yellow arrow on blue | SE LU | | Sweden and new signs in Luxembourg.
 fr | blue | White arrow on blue, white rim | FR AD | | One arrow on each sign, and a thin white rim. | sBWw
 es | blue | White arrows on a blue board | ES QA | | Up to four arrows on one board: the more, the sharper the curve. | lBW
 zared | red | Red arrow on white with a gap | ZA BW NA LS SZ AE TR | | The tip stops before the edge. In most of Europe it touches the edge. | sWRki
-arred | red | Tall, red arrow, dark border | AR | | The only red one in the Americas. All neighbors use yellow and black. | tWRk
+arred | red | Tall, red arrow, dark border | AR | | The only red one in the Americas. Chile, Brazil and Uruguay use yellow and black. | tWRk
 phred | red | Tall, red arrow, no border | PH | | The countries around it have black arrows on yellow. | tWR
 ltred | red | Red arrow with a thin red border | LV LT | | Other countries have a black border or none. | sWRr
 hured | red | White arrow on red | HU GE RU UA | QA EE | The other way round: most countries have a red arrow on white. | sRW
@@ -194,11 +194,19 @@ def source(s, names):
     n, u = s.split(" = "); return [n, u]
 
 
-if __name__ == "__main__":
-    A = wc.read(f"{LEARN}/data/world.js")["layers"]["country"]["items"]; names = {k: v["n"] for k, v in A.items()}; out = f"{LEARN}/img/world-chevrons"; os.makedirs(out, exist_ok=True)
+def signs(names):
     S = {}
     for l in SIGNS.strip().split("\n"):
         c, t, src, hint = [x.strip() for x in l.split("|")]; assert c not in S and len(hint) <= 110, c; S[c] = (t.split(), source(src, names), hint)
+    return S
+
+
+def near(t): return re.sub(r"[ik\d]", "", t)  # what a player sees from the car: a thin black border, a gap and the number of arrows do not count
+
+
+if __name__ == "__main__":
+    A = wc.read(f"{LEARN}/data/world.js")["layers"]["country"]["items"]; names = {k: v["n"] for k, v in A.items()}; out = f"{LEARN}/img/world-chevrons"; os.makedirs(out, exist_ok=True)
+    S = signs(names)
     cover = {k for k, v in A.items() if v["sv"] == 2 and not v.get("t")}; assert set(S) | set(UNKNOWN.split()) == cover and not set(S) & set(UNKNOWN.split()), cover ^ (set(S) | set(UNKNOWN.split()))
     used = {t for v in S.values() for t in v[0]}
     for f in os.listdir(out):
@@ -206,7 +214,6 @@ if __name__ == "__main__":
     for t in used:
         back, s, _ = draw(t); open(f"{out}/{t}.svg", "w", encoding="utf-8", newline="\n").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{back}{s}</svg>')
     assert len({t.lower() for t in used}) == len(used), "two pictures with the same name on Windows"; img = lambda t: f"img/world-chevrons/{t}.svg"
-    near = lambda t: re.sub(r"[ik\d]", "", t)  # what a player sees from the car: a thin line and the number of arrows do not count
     easy = []
     for l in EASY.strip().split("\n"):
         k, g, n, on, also, hint, t = [x.strip() for x in l.split("|")]; assert t in used, t; easy.append(dict(id=k, g=g, n=n, on=on, also=also, hint=hint, src="x", but="", pic=t))
