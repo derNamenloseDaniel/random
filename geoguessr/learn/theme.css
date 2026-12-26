@@ -11,6 +11,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 button,select,input{font:inherit;color:inherit}
+@media (pointer:coarse){html input:not([type=checkbox]):not([type=radio]):not(#wr),html select,html textarea{font-size:16px!important}} /* Safari on the iPhone enlarges the page for smaller letters and leaves it like that */
 button{cursor:pointer}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}

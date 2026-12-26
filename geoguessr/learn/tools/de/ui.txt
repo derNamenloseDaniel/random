@@ -425,8 +425,6 @@ Try it
 = Probier es
 Next
 = Weiter
-Chapters
-= Kapitel
 Every chapter helps in the next round. Your progress is saved, also during a break.
 = Jedes Kapitel hilft dir in der nächsten Runde. Dein Fortschritt bleibt gespeichert, auch wenn du mal Pause machst.
 Click the area this number is from.
@@ -447,28 +445,8 @@ It is in
 = Es liegt in
 That is {0}. This {1} is {2}
 = Das ist {0}. Gesucht ist
-go on to the next chapter
-= weiter zum nächsten Kapitel
-Your progress is saved.
-= Dein Fortschritt ist gespeichert.
-Chapter saved, {0} of {1} done.
-= Kapitel gespeichert, {0} von {1} geschafft.
-Next chapter{0}
-= Nächstes Kapitel{0}
-{0} found.
-= {0} gefunden.
-{0}{1} {2} tricky, have another look.
-= {0}{1} {=/war/.test($2) ? $2 : m.length === 1 ? "war" : "waren"} knifflig, schau noch mal hin.
 and {0} more
 = und {0} weitere
-No mistakes!
-= Keine Fehler!
-All correct!
-= Alles richtig!
-Keep it up! Next:
-= Weiter so! Als Nächstes:
-Try it in GeoGuessr
-= In GeoGuessr anwenden
 Take a break
 = Pause machen
 Show pattern
@@ -533,8 +511,6 @@ The areas are drawn. Good to start with.
 = Die Gebiete sind eingezeichnet. Gut für den Anfang.
 Yay, {0}!
 = Super, {0}!
-How about a real round before you go on? Come back afterwards: {0}.
-= Wie wäre es mit einer echten Runde, bevor du weitermachst? Komm danach wieder: {0}.
 last try had mistakes
 = letzter Versuch mit Fehlern
 not done yet
@@ -553,18 +529,6 @@ Part {0} of 2
 = ✓ {0} von {1}
 Try again
 = Noch mal versuchen
-You missed {0}. Look at {1} on the map, then try again{2} or {3}.
-= Falsch {=o.miss.length === 1 ? "war" : "waren"} {0}. Schau auf der Karte nach und versuch es noch mal{2} oder {3}.
-, go on to mixed
-= , mach gemischt weiter
-Both parts without a mistake. You know this area now!
-= Beide Teile ohne Fehler. Dieses Gebiet kannst du jetzt!
-Nicely done! You know this area now.
-= Gut gemacht! Dieses Gebiet kannst du jetzt.
-Nicely done! Mixed is at {0} of {1} so far, get the rest too.
-= Gut gemacht! Gemischt sind es bisher {0} von {1}, hol dir den Rest auch noch.
-Nicely done! Now try mixed for a greater challenge.
-= Gut gemacht! Versuch es jetzt gemischt, das ist schwerer.
 New
 = Neu
 Growing
@@ -735,32 +699,14 @@ Any order now{0}.
 = {0}Klick dorthin, wo diese Nummer herkommt.
 {0}: every piece comes up once.
 = {0}: Jedes Stück kommt einmal dran.
-You missed {0}. Look at {1} on the map, then try again or go on.
-= Falsch {=m === 1 ? "war" : "waren"} {0}. Schau auf der Karte nach, dann versuch es noch mal oder mach weiter.
-Nicely done, no mistakes! {0}
-= Gut gemacht, keine Fehler! {0}
-Now everything together.
-= Jetzt alles zusammen.
-Next: all {0}
-= Weiter: alle {0}
 Next: {0}
 = Weiter: {0}
-Next: mixed
-= Weiter: Gemischt
-{0} again
-= {0} noch mal
 {0} codes
 = {0} Vorwahlen
 , only 3 digits
 = , nur 3 Ziffern
-pick another area
-= wähle ein anderes Gebiet
-Next area: {0}
-= Nächstes Gebiet: {0}
 Next step
 = Nächster Schritt
-Done.
-= Geschafft.
 Phone code maps for {0} on GeoGuessr
 = Vorwahlkarten für {0} auf GeoGuessr
 Digits to learn
@@ -1065,8 +1011,6 @@ Quiz
 =
 3-digit quiz
 = Quiz mit 3 Ziffern
-and $1
-= und $1
 {0} code{1}
 = {0} {=$0 === 1 ? "Vorwahl" : "Vorwahlen"}
 About
@@ -1971,3 +1915,63 @@ Teach me: the Next button moves after an exercise without mistakes
 = Lernmodus: Der Weiter-Knopf bewegt sich nach einer Übung ohne Fehler
 The Again button plays exactly the last round, not the whole map
 = „Noch mal“ spielt genau die letzte Runde, nicht die ganze Karte
+Now everything together
+= Jetzt alles zusammen
+The numbers come in any order.
+= Die Nummern kommen gemischt.
+Next area
+= Nächstes Gebiet
+{0} of 3 stars
+= {0} von 3 Sternen
+{0} of {1} stars
+= {0} von {1} Sternen
+Keep it up!
+= Weiter so!
+Again in the next round: {0}
+= In der nächsten Runde noch mal: {0}
+Only 1 is missing for 100%
+= Nur 1 fehlt zu 100 %
+{0} are missing for 100%
+= {0} fehlen zu 100 %
+Once more
+= Noch einmal
+Repeating makes it stick.
+= Wiederholen festigt es.
+Ready for the real thing?
+= Bereit fürs echte Spiel?
+Try it in a real round.
+= Probier es in einer echten Runde.
+GeoGuessr
+= GeoGuessr
+Back to the lesson
+= Zurück zur Lektion
+Back to the lesson (Esc)
+= Zurück zur Lektion (Esc)
+Good round!
+= Gute Runde!
+All in order!
+= Der Reihe nach geschafft!
+Perfect!
+= Perfekt!
+Almost perfect!
+= Fast perfekt!
+A good start!
+= Guter Anfang!
+{0} found
+= {0} gefunden
+of {0} right
+= von {0} richtig
+Chapters {0}
+= Kapitel {0}
+The numbers come in any order.
+= Die Nummern kommen gemischt.
+{0} of {1} done here
+= Hier {0} von {1} geschafft
+Next chapter
+= Nächstes Kapitel
+After an exercise in Teach me: stars and your next step in a window of its own
+= Nach einer Übung beim Lernen: Sterne und der nächste Schritt in einem eigenen Fenster
+Up to 3 stars per step, collected in the list of chapters
+= Bis zu 3 Sterne pro Schritt, gesammelt in der Kapitelliste
+The heart is round again, and iPhones no longer zoom in when you type
+= Das Herz ist wieder rund, und iPhones zoomen beim Tippen nicht mehr hinein

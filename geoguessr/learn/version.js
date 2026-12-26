@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.37", at:"2026-12-26T13:46+01:00", list:[["new", "After an exercise in Teach me: stars and your next step in a window of its own"], ["new", "Up to 3 stars per step, collected in the list of chapters"], ["fixed", "The heart is round again, and iPhones no longer zoom in when you type"]]},
     {v:"1.36", at:"2026-12-26T13:34+01:00", list:[["better", "After a round: the ways that make sense, the best one first"], ["better", "Teach me: the Next button moves after an exercise without mistakes"], ["fixed", "The Again button plays exactly the last round, not the whole map"], ["fixed", "Long phone numbers fit into their box on every map"]]},
     {v:"1.35", at:"2026-12-26T00:55+01:00", list:[["new", "Lookalike countries: 42 pairs and what tells them apart"], ["fixed", "Road numbers of Britain: a hint in Highlight named the answer"]]},
     {v:"1.34", at:"2026-12-26T00:42+01:00", list:[["new", "50 utility poles of the world, with Teach me"]]},

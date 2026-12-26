@@ -99,7 +99,7 @@ window.Profile = (() => {
   }
   function forget() {
     if (!confirm(Sync.me() ? "Delete all progress, best times and the history of every map, on all connected devices? This cannot be undone." : "Delete all progress, best times and the history of every map? This cannot be undone.")) return;
-    try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best", "right"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); } catch {} HIST.clear(); Sync.touch(true); render();
+    try { for (const m of CAT.maps) for (const k of ["levels", "seen", "best", "right", "steps", "lesson", "taught", "step", "all3", "halves", "bite"]) localStorage.removeItem(m.store + "." + k); localStorage.removeItem("learn.log"); localStorage.removeItem("learn.last"); } catch {} HIST.clear(); Sync.touch(true); render();
   }
   /* the picture as an image, to draw it on the card that is shared */
   const image = () => mine() === "none" ? Promise.resolve(null) : new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = "data:image/svg+xml," + encodeURIComponent(AVATARS.svg(mine(), 160)); });

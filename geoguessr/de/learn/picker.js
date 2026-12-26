@@ -36,9 +36,9 @@ window.codeList = (box, list) => {
   };
 };
 /* Confetti over the whole screen for a perfect round: one canvas for about two seconds, it takes no clicks. Not for people who switched animations off */
-window.confetti = () => {
+window.confetti = (size = 1) => { // size: how big the occasion is
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; document.querySelector("#confetti")?.remove();
-  const cv = document.createElement("canvas"), g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, END = 2300, HUE = [354, 28, 48, 145, 205, 280, 325], n = Math.round(Math.min(170, 70 + W / 13)), up = Math.sqrt(2 * 1.7 * H * H); cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv);
+  const cv = document.createElement("canvas"), g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, END = 2300, HUE = [354, 28, 48, 145, 205, 280, 325], n = Math.round(Math.min(170, 70 + W / 13) * size), up = Math.sqrt(2 * 1.7 * H * H); cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); (document.querySelector("dialog[open]") || document.body).append(cv); /* above an open dialog */
   const bits = Array.from({length:n}, (_, i) => { const left = i % 2, v = .45 + Math.random() * .6; return {x:left ? -8 : W + 8, y:H * (.72 + Math.random() * .2), vx:(left ? 1 : -1) * W * (.12 + Math.random() * .95), vy:-up * v * .82, s:6 + Math.random() * 6, r:Math.random() * 6, w:(Math.random() - .5) * 14, c:`hsl(${HUE[i % HUE.length]} 88% 60%)`, round:i % 5 === 0}; });
   let t0 = 0; const end = () => cv.remove(); setTimeout(end, END + 700); // also when the tab is in the background
   const draw = now => { t0 ||= now; const t = (now - t0) / 1000; if (!cv.isConnected) return; if (now - t0 > END) return end(); g.clearRect(0, 0, W, H); g.globalAlpha = Math.min(1, (END - (now - t0)) / 500);
@@ -178,8 +178,6 @@ window.quizPicker = api => {
 
 /* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */
 {
-  /* halfway through a lesson: an invitation to use it in a real round. play: [what the learner can do now, what comes next] */
-  window.playNote = (play, btn) => !play ? "" : `<div class="goplay"><p><b>Super, ${play[0]}!</b> Wie wäre es mit einer echten Runde, bevor du weitermachst? Komm danach wieder: ${play[1]}.</p>${btn}</div>`;
   /* the steps of a lesson. state: "ok" done without a mistake, "bad" the last try had mistakes, "todo" seen but not tried, "" not opened yet. The current one gets a ring, never a color of its own */
   const STATE = {ok:"geschafft", bad:"letzter Versuch mit Fehlern", todo:"noch nicht gemacht", "":"noch nicht geöffnet"};
   window.stepDots = (states, i, names) => states.map((s, n) => `<button data-go="${n}" class="${[s, n === i ? "is" : ""].filter(Boolean).join(" ")}"${n === i ? ' aria-current="step"' : ""} title="${names[n]} (${STATE[s]})" aria-label="Schritt ${n + 1} von ${states.length}: ${names[n]}, ${STATE[s]}"></button>`).join("");
@@ -187,14 +185,30 @@ window.quizPicker = api => {
   const PARTS = ["Der Reihe nach", "Gemischt"], listOf = a => a.length < 2 ? a.join("") : a.length > 6 ? a.slice(0, 5).join(", ") + ` und ${a.length - 5} weitere` : a.slice(0, -1).join(", ") + " und " + a.at(-1);
   window.partTag = n => `<p class="part p${n}"><b>Teil ${n} von 2</b>${PARTS[n - 1]}</p>`;
   window.partList = (best, n, now) => now === undefined && !best.some(Boolean) ? "" : `<div class="twice thide">${PARTS.map((t, i) => { const r = best[i]; return `<button data-part="${i + 1}" class="${!r ? "new" : r === n ? "full" : "some"}${now === i + 1 ? " go" : ""}"><i>${i + 1}</i><span>${t}</span><small${r === n ? ' class="all"' : ""}>${!r ? "Starten" : r === n ? `✓ ${r} von ${n}` : `${r} von ${n}`}</small></button>`; }).join("")}</div>`; // the scores, the same as in the list of quizzes. The border: blue = not started, yellow = not all right yet, green = all right. A click repeats that part. now: the part to do next, it stands out
-  /* after a part the slide is back, so the lines can be looked at again, with one sentence below the scores.
-     o: part, n, miss (keys), other (right in the other part so far), name(key) (html), more (what else to do), note. partNext(o) = the part to do now, 0 = move on */
-  /* the end of a chapter: first what comes next, then using it in a real round, a break only as the last and quiet choice. We never tell anybody to stop. saved: "Chapter saved, ...", next: title of the next chapter, apply: false = the slide already has its own button for the game */
-  window.chapterEnd = ({saved = "", next = "", href = "", apply = true}) => `<div class="goon">${saved ? `<p class="tsaved">${saved}</p>` : ""}${next ? `<p>Weiter so! Als Nächstes: <b>${next}</b></p>` : ""}<p class="also">${apply ? `<a href="${href}" target="_blank" rel="noopener">In GeoGuessr anwenden</a>` : ""}<button id="tpause">Pause machen</button></p></div>`;
-  window.saidBtns = (miss, next, part) => `<div class="row">${next ? `<button class="btn${miss ? "" : " main"}${miss ? "" : " nudge"}" id="tgo">${next}</button>` : ""}<button class="btn${miss ? " main" : ""}" id="tre">${part ? `${PARTS[part - 1]} noch mal` : "Noch mal versuchen"}</button></div>`; // part: which of the two is repeated // below the sentence: the same part once more. The better choice stands out
+  /* after a part the slide is back, so the lines can be looked at again.
+     o: part, n, miss (keys), other (right in the other part so far), partNext(o) = the part to do now, 0 = move on */
+  /* stars of an exercise: 3 = no mistake, 2 = one or at most a fifth missed, 1 = done. The best result stays */
+  const STAR = "M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z", star = c => `<svg viewBox="0 0 24 24" aria-hidden="true"${c}><path d="${STAR}"/></svg>`;
+  window.starsFor = (n, miss) => !miss ? 3 : miss < n && miss <= Math.max(1, n / 5) ? 2 : 1;
+  window.starRow = (n, was = n) => `<span class="stars" role="img" aria-label="${n} von 3 Sternen">${[1, 2, 3].map(i => star(` style="--i:${i}" class="${i <= n ? "on" : ""}${i <= n && i > was ? " new" : ""}"`)).join("")}</span>`;
+  window.starSum = ([got, of]) => `<span class="stars one" title="${got} von ${of} Sternen">${star(' class="on"')}<b>${got}</b>/${of}</span>`;
+  /* the end of an exercise: a dialog above the map, the answers stay visible behind it. First what was reached, then the ways on, each with a reason and a button. The best one is on top.
+     o: n, miss (html), part (1 in order, 2 mixed), stars [now, before] or null, sum [stars, of], found ("12 of 80", a big set in rounds), left (something is left), again(), next {t, why, b, go}, play (text of the slide or ""), playBtn, href, quit() */
+  window.lessonEnd = o => {
+    lessonEnd.close(); const k = o.miss.length, d = document.createElement("dialog"), l = [], s = o.stars; d.id = "lend"; d.setAttribute("aria-labelledby", "lt");
+    const next = o.next && {id:"tgo", t:o.next.t, why:o.next.why || "", b:o.next.b || "Weiter", go:o.next.go};
+    if (o.left) l.push({id:"tre", t:"Weiter so!", why:k ? `In der nächsten Runde noch mal: ${listOf(o.miss)}` : "", b:"Nächste Runde", go:o.again});
+    else if (k) l.push({id:"tre", t:k === 1 ? "Nur 1 fehlt zu 100 %" : `${k} fehlen zu 100 %`, why:listOf(o.miss), b:"Noch mal versuchen", go:o.again});
+    if (next) l.push(next); if (!o.left && !k) l.push({id:"tre", t:"Noch einmal", why:"Wiederholen festigt es.", b:"Noch mal", go:o.again});
+    if (!o.left && o.part !== 1 && o.href) l.push({t:o.play ? `Super, ${o.play}!` : "Bereit fürs echte Spiel?", why:o.play ? "Probier es in einer echten Runde." : "", html:o.play ? o.playBtn : `<a class="btn" href="${o.href}" target="_blank" rel="noopener">GeoGuessr</a>`});
+    d.innerHTML = `<button class="x" aria-label="Zurück zur Lektion" title="Zurück zur Lektion (Esc)">×</button><div class="lhead">${s ? starRow(...s) : ""}<h2 id="lt">${o.left ? "Gute Runde!" : !k ? o.part === 1 ? "Der Reihe nach geschafft!" : "Perfekt!" : s?.[0] === 2 ? "Fast perfekt!" : "Guter Anfang!"}</h2><p>${o.found ? `${o.found} gefunden` : `<b>${o.n - k}</b> von ${o.n} richtig`}</p></div>
+      <div class="lways">${l.map((w, i) => `<div class="lway${i ? "" : " best"}${w.html && o.play ? " tall" : ""}"><p><b>${w.t}</b>${w.why ? `<span>${w.why}</span>` : ""}</p>${w.html || `<button class="btn${i ? "" : " main"}${i || k && !o.left ? "" : " nudge"}" id="${w.id}">${w.b}</button>`}</div>`).join("")}</div>
+      <div class="lfoot">${o.sum ? `${starSum(o.sum)}<span class="lbar"><i style="width:${o.sum[0] / o.sum[1] * 100}%"></i></span>` : ""}<button id="tpause">Pause machen</button></div>`;
+    document.body.append(d); d.showModal(); for (const w of l) if (w.go) d.querySelector("#" + w.id).onclick = () => { lessonEnd.close(); w.go(); }; d.querySelector("#tpause").onclick = () => { lessonEnd.close(); o.quit(); };
+    d.querySelector(".x").onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); d.addEventListener("keydown", e => e.stopPropagation()); /* the keys of the map rest */ d.querySelector(".best .btn")?.focus({preventScroll:true}); if (!k && !o.left) confetti(o.part === 1 ? .35 : .6);
+  };
+  lessonEnd.close = () => { const d = document.querySelector("#lend"); if (d) { d.onclose = null; d.remove(); } };
   window.partNext = o => o.miss.length ? o.part : o.part === 1 && o.other < o.n ? 2 : 0;
-  window.partSay = o => { const both = o.other === o.n, ok = !o.miss.length; return `<div class="said${ok ? " good" : ""}"><p>${!ok ? `Falsch ${o.miss.length === 1 ? "war" : "waren"} ${listOf(o.miss.map(o.name))}. Schau auf der Karte nach und versuch es noch mal${o.part === 1 && !both ? ", mach gemischt weiter" : ""} oder ${o.more}.`
-    : both ? "Beide Teile ohne Fehler. Dieses Gebiet kannst du jetzt!" : o.part === 2 ? "Gut gemacht! Dieses Gebiet kannst du jetzt." : o.other ? `Gut gemacht! Gemischt sind es bisher ${o.other} von ${o.n}, hol dir den Rest auch noch.` : "Gut gemacht! Versuch es jetzt gemischt, das ist schwerer."}</p>${o.note || ""}</div>`; };
 }
 /* Focus mode: the button in the map options, and an icon in the header that is only there while it is on */
 const FOCUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 7V4a1.500 1.500 0 0 1 1.500-1.500h3M13 2.500h3A1.500 1.500 0 0 1 17.500 4v3M17.500 13v3a1.500 1.500 0 0 1-1.500 1.500h-3M7 17.500H4A1.500 1.500 0 0 1 2.500 16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="3" fill="currentColor"/></svg>`;

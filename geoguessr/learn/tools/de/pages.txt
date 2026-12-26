@@ -3085,9 +3085,9 @@ Banner for apartments with the number 8 (3452) 94 01 95
 RG72
 =
 Skip the
-= Lass die
+= Ignoriere die
 . The next three digits are the area, even when the brackets hold four or five.
-= weg. Die nächsten drei Ziffern sind das Gebiet, auch wenn vier oder fünf in der Klammer stehen.
+= . Die nächsten drei Ziffern sind das Gebiet, auch wenn vier oder fünf in der Klammer stehen.
 9xx is a mobile number, 800 is free of charge: no place. On old signs a 0 stands for the 4: (095) is Moscow, today 495.
 = 9xx ist eine Handynummer, 800 ist kostenlos: kein Ort. Auf alten Schildern steht statt der 4 eine 0: (095) ist Moskau, heute 495.
 Plonk It guide: Russia

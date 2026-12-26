@@ -30,8 +30,8 @@ const pp = require(process.argv[2]), base = process.argv[3], z = ms => new Promi
       await p.evaluate(() => document.querySelector("[data-half='0']").click()); let marks = 0, wrong = 0;
       for (let i = 0; i < 60 && await p.evaluate(() => !!lesson.test); i++) { await hit(); const s = await p.evaluate(() => { const t = lesson.test; if (!t) return null; const left = [t.ask, ...t.queue].map(q => q.replace(/^=(...).*/, "$1")); return [t.once.size, view.querySelectorAll(".once").length, [...t.once].every(k => left.includes(k))]; }); if (s) { marks = Math.max(marks, s[0]); if (s[0] !== s[1] || !s[2]) wrong++; } }
       ok(marks > 0 && !wrong, `right once and asked again: a green border, up to ${marks}`); await z(100);
-      await p.evaluate(() => document.querySelector("[data-half='2']").click()); await all(); const say = await p.evaluate(() => [document.querySelector("#tgo")?.innerText, document.querySelector("#tre").innerText, document.activeElement.id, document.querySelector("#teach .twice .go") ? "two" : "one"].join("|"));
-      ok(say === "Next: mixed|In order again|tgo|one", "after a perfect first part: " + say); await p.evaluate(() => document.querySelector("#tgo").click()); ok(await p.evaluate(() => lesson.test.stage) === 2, "the button starts the mixed part"); await all();
+      await p.evaluate(() => document.querySelector("[data-half='2']").click()); await all(); const say = await p.evaluate(() => [document.querySelector("#tgo")?.closest(".lway").querySelector("b").innerText, document.querySelector("#tre").innerText, document.activeElement.id, document.querySelector("#teach .twice .go") ? "two" : "one"].join("|"));
+      ok(say === "Now mixed|Again|tgo|one", "after a perfect first part: " + say); await p.evaluate(() => document.querySelector("#tgo").click()); ok(await p.evaluate(() => lesson.test.stage) === 2, "the button starts the mixed part"); await all();
       ok(await p.evaluate(() => [...document.querySelectorAll(".twice small")].every(e => /10 of 10/.test(e.innerText))), "both parts count"); ok(!p.er.length, "no errors " + p.er);
     })(),
   ]);
