@@ -2559,3 +2559,13 @@ Real photos in the introductions of 28 more maps.
 = Echte Fotos in den Einführungen von 28 weiteren Karten.
 Peru in German: “Region” instead of “Departamento”.
 = Peru: „Region“ statt „Departamento“.
+8 zones by the first two digits, then all 50 provinces.
+= 8 Zonen nach den ersten zwei Ziffern, dann alle 50 Provinzen.
+First 2 digits
+= Erste 2 Ziffern
+Internet endings and calling codes
+= Internetendungen und Ländervorwahlen
+Endings
+= Endungen
+Calling codes
+= Vorwahlen

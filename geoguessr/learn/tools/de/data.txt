@@ -4405,3 +4405,176 @@ Chugoku and Shikoku
 = Chugoku und Shikoku
 Kyushu and Okinawa
 = Kyushu und Okinawa
+## country-codes-world
+Mostly .com.ar.
+= Meist .com.ar.
+The country in the Alps. Australia is .au.
+= Das Land in den Alpen. Australien ist .au.
+Often .com.au. Austria is .at.
+= Oft .com.au. Österreich ist .at.
+Often .com.bd.
+= Oft .com.bd.
+Also .com.bo.
+= Auch .com.bo.
+Mostly .com.br.
+= Meist .com.br.
+Often .co.bw.
+= Oft .co.bw.
+Confoederatio Helvetica, the Latin name.
+= Confoederatio Helvetica, der lateinische Name.
+Often .com.co.
+= Oft .com.co.
+Also .co.cr.
+= Auch .co.cr.
+Also .com.cy.
+= Auch .com.cy.
+Deutschland.
+= Deutschland.
+Also .com.do.
+= Auch .com.do.
+Also .com.ec.
+= Auch .com.ec.
+Eesti.
+= Eesti.
+España.
+= España.
+Also .com.gh.
+= Auch .com.gh.
+Often .com.gt.
+= Oft .com.gt.
+Hrvatska.
+= Hrvatska.
+Also .co.id. India is .in.
+= Auch .co.id. Indien ist .in.
+The island west of Great Britain. Iceland is .is.
+= Die Insel westlich von Großbritannien. Island ist .is.
+Often .co.il. The Middle East, not Italy.
+= Oft .co.il. Der Nahe Osten, nicht Italien.
+Also .co.in. Indonesia is .id.
+= Auch .co.in. Indonesien ist .id.
+Often .co.jp.
+= Oft .co.jp.
+Often .co.ke.
+= Oft .co.ke.
+From Khmer, the people and their language.
+= Von den Khmer und ihrer Sprache.
+Often .co.kr.
+= Oft .co.kr.
+Often .com.lb.
+= Oft .com.lb.
+Tiny, between Switzerland and Austria.
+= Winzig, zwischen der Schweiz und Österreich.
+Often .co.ls.
+= Oft .co.ls.
+The south of the three Baltic states. Latvia is .lv.
+= Der südlichste der drei baltischen Staaten. Lettland ist .lv.
+Small, next to Belgium, Germany and France.
+= Klein, neben Belgien, Deutschland und Frankreich.
+The middle of the three Baltic states. Lithuania is .lt.
+= Der mittlere der drei baltischen Staaten. Litauen ist .lt.
+Montenegro. North Macedonia is .mk.
+= Montenegro. Nordmazedonien ist .mk.
+From Makedonija. Montenegro is .me.
+= Von Makedonija. Montenegro ist .me.
+Often .com.mx.
+= Oft .com.mx.
+Often .com.my.
+= Oft .com.my.
+Also .com.na.
+= Auch .com.na.
+Often .com.ng.
+= Oft .com.ng.
+Often .com.np.
+= Oft .com.np.
+Often .co.nz.
+= Oft .co.nz.
+Often .com.pe.
+= Oft .com.pe.
+Often .com.ph.
+= Oft .com.ph.
+Between Germany and Ukraine. Portugal is .pt.
+= Zwischen Deutschland und der Ukraine. Portugal ist .pt.
+The west of the Iberian Peninsula. Poland is .pl.
+= Der Westen der Iberischen Halbinsel. Polen ist .pl.
+Often .com.py.
+= Oft .com.py.
+Southeastern Europe. Serbia is .rs, Russia .ru.
+= Südosteuropa. Serbien ist .rs, Russland .ru.
+Republika Srbija. Russia is .ru, Romania .ro.
+= Republika Srbija. Russland ist .ru, Rumänien .ro.
+The largest country. Serbia is .rs, Romania .ro.
+= Das größte Land. Serbien ist .rs, Rumänien .ro.
+Often .com.sg.
+= Oft .com.sg.
+South of Austria. Slovakia is .sk.
+= Südlich von Österreich. Die Slowakei ist .sk.
+East of Austria. Slovenia is .si.
+= Östlich von Österreich. Slowenien ist .si.
+Often .co.sz.
+= Oft .co.sz.
+Often .co.th.
+= Oft .co.th.
+Often .com.tr.
+= Oft .com.tr.
+Often .com.tw.
+= Oft .com.tw.
+Also .com.ua.
+= Auch .com.ua.
+Often .co.ug.
+= Oft .co.ug.
+Often .co.uk. Ireland is .ie.
+= Oft .co.uk. Irland ist .ie.
+Often .com.uy.
+= Oft .com.uy.
+Zuid-Afrika, the Dutch name. Often .co.za.
+= Zuid-Afrika, der niederländische Name. Oft .co.za.
+Also .com.cn.
+= Auch .com.cn.
+Often .com.eg.
+= Oft .com.eg.
+Often .com.hk.
+= Oft .com.hk.
+Often .com.ni.
+= Oft .com.ni.
+Often .com.pk.
+= Oft .com.pk.
+Also .com.sa.
+= Auch .com.sa.
+Often .com.sv.
+= Oft .com.sv.
+Often .co.tz.
+= Oft .co.tz.
+Often .com.ve.
+= Oft .com.ve.
+Often .co.zw.
+= Oft .co.zw.
+The three digits behind it tell the state, province or island.
+= Die drei Ziffern danach verraten Bundesstaat, Provinz oder Insel.
+Two countries. In Kazakhstan the next digit is 6 or 7.
+= Zwei Länder. In Kasachstan folgt eine 6 oder 7.
+Two digits. Nearly all of Africa has three.
+= Zwei Ziffern. Fast ganz Afrika hat drei.
+The Vatican has it, too.
+= Der Vatikan hat sie auch.
++45, +46, +47: Scandinavia.
+= +45, +46, +47: Skandinavien.
+Next to +60, only one city.
+= Neben +60, nur eine Stadt.
+Its two neighbors in the west are +855 and +856.
+= Die beiden Nachbarn im Westen haben +855 und +856.
++370, +371, +372: the Baltic states from south to north.
+= +370, +371, +372: die baltischen Staaten von Süden nach Norden.
+The only +38 that was never a part of Yugoslavia.
+= Die einzige +38, die nie zu Jugoslawien gehörte.
++381 to +389 were all Yugoslavia once.
+= +381 bis +389 waren früher alle Jugoslawien.
++42 was Czechoslovakia, now it is +420 and +421.
+= +42 war die Tschechoslowakei, heute sind es +420 und +421.
+Between +41 and +43, on the map and by number.
+= Zwischen +41 und +43, auf der Karte und nach der Zahl.
++855 and +856 are neighbors, and both border on +84.
+= +855 und +856 sind Nachbarn, beide grenzen an +84.
+Next to +972, on the map and by number.
+= Neben +972, auf der Karte und nach der Zahl.
+Next to +970, on the map and by number.
+= Neben +970, auf der Karte und nach der Zahl.
