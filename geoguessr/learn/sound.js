@@ -4,7 +4,8 @@
      Sound.html()                       the options (sounds, music, mute) as html. They work wherever they are put
    Effects are on at first, music is off until somebody wants it: the maps are often open beside the game, which has its own.
    Browsers allow sound only after the first click or key, what comes before is dropped. Another tab in front: silence, only a duel calls (CALLS).
-   The other scripts do not have to know about this one: the part "what happens on the page" listens from outside. A place that needs its own call: window.Sound?.play("...")
+   The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js) and the lobby (live.js, beside nudge)
+   All of it to listen to: tools/sounds.html
    Every call also sends the event "sound" on the document, detail: {name, heard}. The tests listen to it. */
 "use strict";
 window.Sound = (() => {
@@ -158,29 +159,28 @@ window.Sound = (() => {
     around(window, {answer:[() => { const r = q(); return {r, streak:r.streak, open:r.reveal, helped:r.hinted}; }, (w, k) => {
       const r = w.r; if (r.streak > w.streak) w.helped ? play("helped") : right(r.streak); else if (!w.open && r.reveal) play(r.late ? "late" : k ? "wrong" : "show"); else if (w.open && !r.reveal) play("next"); else if (w.open && k) play("wrong", {soft:true}); }]});
     around(window, {hint:[() => { const r = q(); return [r?.hinted, r?.hints?.length].join(); }, w => { const r = q(); if ([r?.hinted, r?.hints?.length].join() !== w) play("hint"); }]});
-    around(window, {begin:[() => q(), w => { const r = q(); if (r && r !== w && !r.over) play(r.rival?.live ? "go" : "start"); auto(); }]});
+    around(window, {begin:[() => q(), w => { const r = q(); if (r && r !== w && !r.over && !r.lead && !r.rival?.live) play("start"); /* else the countdown has said it, see Round.count */ auto(); }]});
     around(window, {finish:[() => q(), r => { const v = verdict(), all = !r.missed.size; play(v && v !== "end" ? v : all ? "perfect" : "end", {in:.35}); extra(all || v ? 1.7 : 1.05); auto(); }]});
     around(window.Duel, {redo:[verdict, was => { const v = verdict(); if (v && v !== was) play(v); }]}); // the other one has finished, too
     let clock = []; around(window.Round, {ask:[() => {}, (w, r) => { // the last seconds of a question
-      clock.forEach(clearTimeout); clock = []; if (!r.rush) return; const n = r.log.length, end = r.at0 + r.rush * 1000 - performance.now(); for (const left of [3, 2, 1]) if (left <= r.rush * .45) clock.push(setTimeout(() => { if (q() === r && !r.over && !r.reveal && r.log.length === n && !asleep()) play("tick", {left}); }, end - left * 1000)); }]});
+      clock.forEach(clearTimeout); clock = []; if (!r.rush || r.lead) return; /* after the countdown it asks again */ const n = r.log.length, end = r.at0 + r.rush * 1000 - performance.now(); for (const left of [3, 2, 1]) if (left <= r.rush * .45) clock.push(setTimeout(() => { if (q() === r && !r.over && !r.reveal && r.log.length === n && !asleep()) play("tick", {left}); }, end - left * 1000)); }]});
     around(window.Round, {stop:[() => {}, () => { clock.forEach(clearTimeout); }]});
     around(window, {plusOne:[() => {}, (w, e, at) => { if (at === "end") { const n = test()?.streak; n ? right(n) : play("next"); } }]}); // the exercises of a lesson
     around(window, {lessonEnd:[() => {}, (w, o) => { const s = o.stars?.[0], all = !o.miss.length; play(all && !o.left ? "perfect" : "end"); if (s) play("star", {n:s, in:all && !o.left ? 1.1 : .5}); extra(1.7); }]});
     document.addEventListener("liked", () => { if ($("[data-like].pop[aria-pressed=true]")) play("like"); });
     document.addEventListener("click", e => { const r = q(); if ((!r || r.over) && !document.body.matches(".teach,.quiz,.picking") && e.target.closest?.("#map [data-k],#amap [data-k]")) play("tap"); }, true);
   }
-  /* the lobby, the chat and the lesson have no functions one could wrap: what they show is compared with what they showed before */
+  /* join, ready, chat and the start of a duel are called by live.js, the countdown by round.js. The rest of the lobby is compared with what it was before, in the open window and while it is put aside (#dpill):
+     my own Ready, somebody more who watches, somebody who asks to join, a quiz a guest suggests */
   let had = {}, tell = 0; function look() {
-    tell = 0; const n = s => document.querySelectorAll(s).length, seat = $("#duel .seats .seat:nth-child(2)"), log = $(".llog"), said = log?.querySelectorAll("p"), end = said?.length ? said[said.length - 1] : null, count = $("#duel .count b")?.textContent || "";
-    const now = {lobby:!!$("#duel .seats"), count, here:seat && !seat.classList.contains("none") ? 1 : 0, yes:n("#duel .seat span.yes"), crowd:n(".lcrowd .wchip"), wait:n(".lwait .lknock"), log, said:said?.length || 0, end:end?.textContent || ""}, w = had; had = now;
-    if (count && count !== w.count) play(asleep() ? w.count ? "" : "match" : "count", {left:+count}); if (now.lobby && w.lobby) { if (now.here > w.here || now.crowd > w.crowd) play("join"); else if (now.yes > w.yes) play("ready"); if (now.wait > w.wait) play("knock"); }
-    if (log && w.log && now.said && (now.said > w.said || now.said === w.said && now.said > 39 && now.end !== w.end) && !end.matches(".own")) play("chat");
+    tell = 0; const l = window.Live?.state, host = !!l?.me?.host, w = had, now = had = {on:!!l?.me, ready:!!l?.me?.ready, crowd:l?.crowd?.length || 0, wait:host && l.wait?.length || 0, tip:host && l.you?.tip ? JSON.stringify(l.you.tip) : ""}; if (!now.on || !w.on || l.phase === "play") return;
+    if (now.wait > w.wait) play("knock"); if (now.tip && now.tip !== w.tip) play("invite"); if (now.crowd > w.crowd) play("join"); if (now.ready && !w.ready) play("ready");
   }
   const later = () => { tell ||= 1; queueMicrotask(() => { if (tell) look(); }); };
   function watch() {
     const kids = {childList:true, subtree:true}, flew = l => { if (l.some(m => [...m.addedNodes].some(e => e.className === "emofly"))) play("emote"); }, duel = new MutationObserver(l => { flew(l); later(); }), hud = $("#hud"), teach = $("#teach"); let slide = null, no = null;
-    if (hud) new MutationObserver(() => { auto(); if (hud.querySelector(".llog") || had.log) later(); }).observe(hud, {...kids, attributes:true, attributeFilter:["hidden"]});
-    new MutationObserver(l => { flew(l); for (const m of l) for (const e of m.addedNodes) if (e.id === "duel") { duel.observe(e, {...kids, attributes:true, attributeFilter:["class"]}); later(); } }).observe(document.body, {childList:true});
+    if (hud) new MutationObserver(auto).observe(hud, {...kids, attributes:true, attributeFilter:["hidden"]});
+    new MutationObserver(l => { flew(l); for (const m of l) for (const e of m.addedNodes) if (e.id === "duel" || e.id === "dpill") { duel.observe(e, {...kids, attributes:true, attributeFilter:["class"]}); later(); } }).observe(document.body, {childList:true});
     new MutationObserver(auto).observe(document.body, {attributes:true, attributeFilter:["class"]});
     if (teach) new MutationObserver(() => { const s = teach.querySelector("#tt"), n = teach.querySelector(".tmsg .no"); if (n && n !== no) play("wrong"); no = n; if (s && s !== slide && !test() && !$("#lend")) play("page"); if (s) slide = s; }).observe(teach, kids);
   }
