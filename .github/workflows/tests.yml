@@ -26,6 +26,7 @@ jobs:
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
+          - {group: moving, suites: moving}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card score zone eye bars four bubbles dots pointer move}
           - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}
@@ -36,7 +37,6 @@ jobs:
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
           - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write world rush level likes pictures hard mix high fit_codes fit_roads}
           - {group: play, suites: sync live duel feel journey zoom nudge again}
-          - {group: moving, suites: moving}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: world, suites: road_lines writing plates bollards poles pairs lessons_6}
