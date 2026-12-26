@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.66", at:"2026-12-26T21:20+01:00", list:[["new", "Chat: write to your friends, even while they are offline. With mute and block."], ["fixed", "Phones: the share button no longer touches the title."]]},
     {v:"1.65", at:"2026-12-26T21:07+01:00", list:[["new", "Chat during a live duel: a button beside the emotes, or Enter. New messages show up as a bubble, a number counts what is unread."], ["new", "Emojis in the chat: type :lol: or pick one from the list."]]},
     {v:"1.64", at:"2026-12-26T20:59+01:00", list:[["better", "The sound button is at the top left of the map and stays there in a quiz and in a lesson. The button to share is beside the title."]]},
     {v:"1.63", at:"2026-12-26T20:52+01:00", list:[["new", "A new logo: the pin with the cap. For some weeks it dresses for the season."], ["better", "A click on a place that is green already is no mistake any more."], ["better", "A shared link to a continent, or to a country on the map of the biggest cities, says so in its preview, and the map shows the chosen part when it opens."]]},

@@ -3815,6 +3815,66 @@ The button to turn down an invitation says Decline.
 = Der Knopf gegen eine Einladung heißt jetzt Ablehnen.
 Achievements: earn badges, frames, titles and more by learning and playing, and show them to friends and in live duels. What you have learned so far counts.
 = Erfolge: Verdiene dir beim Lernen und Spielen Abzeichen, Rahmen, Titel und mehr und zeig sie Freunden und im Live-Duell. Alles, was du bisher gelernt hast, zählt.
+Today
+= Heute
+Yesterday
+= Gestern
+Messages
+= Nachrichten
+Messages
+= Nachrichten
+All friends
+= Alle Freunde
+All friends
+= Alle Freunde
+· Muted
+= · Stumm
+Delete conversation
+= Unterhaltung löschen
+Unmute
+= Stumm aus
+Messages
+= Nachrichten
+You have turned messages off.
+= Du hast Nachrichten ausgeschaltet.
+Turn on
+= Einschalten
+Delete message
+= Nachricht löschen
+Delete message
+= Nachricht löschen
+Not sent. Try again
+= Nicht gesendet. Nochmal versuchen
+No messages yet. They are deleted after 30 days.
+= Noch keine Nachrichten. Sie werden nach 30 Tagen gelöscht.
+{0} does not want any messages at the moment.
+= {0} möchte gerade keine Nachrichten.
+That was a lot at once. Please wait a minute.
+= Das war viel auf einmal. Bitte warte eine Minute.
+That is enough for today. Please write again tomorrow.
+= Für heute reicht es. Bitte schreib morgen weiter.
+Delete this message for both of you?
+= Diese Nachricht für euch beide löschen?
+Delete the conversation with {0}? Only for you, {1} keeps it.
+= Unterhaltung mit {0} löschen? Nur bei dir, {1} behält sie.
+No friends yet.
+= Noch keine Freunde.
+1 new message
+= 1 neue Nachricht
+{0} new messages
+= {0} neue Nachrichten
+Write to {0}{1}
+= {0} schreiben{1}
+Friends may write to me
+= Freunde dürfen mir schreiben
+Messages, 1 new
+= Nachrichten, 1 neue
+Messages, {0} new
+= Nachrichten, {0} neue
+Messages
+= Nachrichten
+Profile, new messages
+= Profil, neue Nachrichten
 Playing together: the bar shows how much each of you has solved. Against each other: the bar of the other player is easier to see.
 = Zusammen spielen: Die Leiste zeigt, wie viel jeder von euch gelöst hat. Gegeneinander: Die Leiste des Gegners ist besser zu sehen.
 No music
@@ -3879,3 +3939,7 @@ Chat during a live duel: a button beside the emotes, or Enter. New messages show
 = Chat im laufenden Live-Duell: über den Knopf neben den Emotes oder mit Enter. Neue Nachrichten erscheinen als Blase, eine Zahl zählt die ungelesenen.
 Emojis in the chat: type :lol: or pick one from the list.
 = Emojis im Chat: :lol: tippen oder aus der Liste wählen.
+Chat: write to your friends, even while they are offline. With mute and block.
+= Chat: Schreib deinen Freunden, auch wenn sie gerade offline sind. Mit Stummschalten und Blockieren.
+Phones: the share button no longer touches the title.
+= Handy: Der Teilen-Knopf berührt den Titel nicht mehr.
