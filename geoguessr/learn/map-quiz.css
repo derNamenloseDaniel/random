@@ -115,7 +115,7 @@ body.road .r.sel{stroke-width:3.5}
 /* map switch like in Google Maps: a preview of the other map, next to it what can be shown on the road map */
 #style{position:absolute;left:14px;bottom:14px;z-index:var(--z-map);display:flex;gap:8px;align-items:flex-end} #style[hidden]{display:none}
 #style button{border:0;padding:0;cursor:pointer;box-shadow:var(--shadow);font-weight:600}
-#vMap{position:relative;width:78px;height:78px;border-radius:14px;overflow:hidden;background:var(--sea)} #vMap:hover svg{transform:scale(1.07)}
+#vMap{position:relative;width:96px;height:78px;border-radius:14px;overflow:hidden;background:var(--sea)} #vMap:hover svg{transform:scale(1.07)}
 #vMap svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .2s} .road #vMap .t-road,body:not(.road) #vMap .t-code{display:none}
 #vMap .t-road{background:#8fd8ea} #vMap .base{display:block} #vMap .b-case{display:none} #vMap .b-road{stroke:#94a3b8;stroke-width:1} #vMap .t-code path{stroke:#1c2430;stroke-width:1;vector-effect:non-scaling-stroke}
 #vMap::after{content:"";position:absolute;inset:0;border:3px solid #fff;border-radius:14px}

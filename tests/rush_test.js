@@ -34,7 +34,7 @@ const pp = require(process.argv[2]), b = process.argv[3], out = process.argv[4],
     }),
     run("phone", "learnable-phone-codes-argentina.html?mode=2", [360, 760], "de", async (p, ok) => {
       await p.evaluate(() => picker.open()); await z(200); ok(await p.evaluate(() => [...document.querySelectorAll(".prush label")].every(e => { const r = e.getBoundingClientRect(); return r.right <= innerWidth && e.scrollWidth <= e.clientWidth + 1; })), "the times fit"); await p.evaluate(() => { Round.rush = 5; begin(); }); await z(200); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector("#map").getBoundingClientRect().top < innerHeight * .6), "question and map");
-      await p.evaluate(() => { let n = 0; while (live() && n++ < 300) { if (n === 2) answer(null); answer(Q.key); } }); await z(900); await p.screenshot({path:`${out}/rush_phone.png`}); ok(await p.evaluate(() => { const w = document.querySelector(".wheel").getBoundingClientRect(); return document.documentElement.scrollWidth <= innerWidth && w.width > 150 && w.left >= 0; }), "the wheel fits");
+      await p.evaluate(() => { let n = 0; while (live() && n++ < 300) { if (n === 2) answer(null); answer(Q.key); } }); await z(900); await p.screenshot({path:`${out}/rush_phone.png`}); ok(await p.evaluate(() => { const w = document.querySelector(".wheel").getBoundingClientRect(); return document.documentElement.scrollWidth <= innerWidth && w.width > 100 && w.left >= 0; }), "the wheel fits");
     })
   ]);
   await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);

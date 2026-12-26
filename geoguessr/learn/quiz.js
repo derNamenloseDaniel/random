@@ -470,14 +470,15 @@ function openLens() {
   const box = $("#lens"), ask = live() && Q.reveal && !marked(Q.type), k = lens.k = ask ? Q.key : !live() && !bare && shown; box.classList.toggle("ask", !!ask); if (!k) return false;
   const st = map.getBoundingClientRect(), o0 = $("#stage").getBoundingClientRect(), q = near(k), a = [q[0] * V.s + V.x, q[1] * V.s + V.y, q[2] * V.s + V.x, q[3] * V.s + V.y], W = st.width, H = st.height;
   if (a[2] < 0 || a[3] < 0 || a[0] > W || a[1] > H || Math.max(a[2] - a[0], a[3] - a[1]) > (ask ? 90 : 54) || ask && !Q.right.every(small)) return false; // out of view, or big enough already
-  const things = $$("#hud:not([hidden]),#zoom button,#vMap,#ver,#unfold:not([hidden])").map(e => { const b = e.getBoundingClientRect(); return [b.left - st.left, b.top - st.top, b.right - st.left, b.bottom - st.top]; });
+  const things = $$("#hud:not([hidden]),#zoom button,#vMap,#ver,#unfold:not([hidden])").map(e => { const b = e.getBoundingClientRect(); const m = e.id === "ver" ? 7 : 0 /* its tap area is larger than the drawing */; return [b.left - st.left - m, b.top - st.top - m, b.right - st.left + m, b.bottom - st.top + m]; });
   if (ask) for (const n of [Q.wrong, ...Q.right]) if (n) for (const [x, y] of n === k ? isles(k) : [I[n].l[0]]) { const u = x * V.s + V.x, v = y * V.s + V.y; things.push([u - 26, v - 26, u + 26, v + 26]); } // what was clicked stays visible
   const key = [full(k), ask, V.x, V.y, V.s, W, H].join(); if (key === lens.key && !(ask && things.some(t => hits(t, lens.at)))) return fillLens(); // it must not jump away from the mouse
   const r = ask ? [a[0] - 34, a[1] - 34, a[2] + 34, a[3] + 34] : a, bw = (q[2] - q[0]) * 1.9, bh = (q[3] - q[1]) * 1.9, ar = clamp(.8, bw / bh, 1.4), vw = Math.max(bw, bh * ar, 24 / V.s), g = 16, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
   const pts = KS.map(n => [I[n].l[0][0] * V.s + V.x, I[n].l[0][1] * V.s + V.y]), each = Math.min(4, 200 / KS.length); let best = null, w, h;
   for (const max of narrow() ? [170, 135, 110] : W < 500 || H < 400 ? [170, 135, 110, 90] : [280, 230, 180]) { // where it covers least, never the area itself; smaller if it does not fit
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); best = null; const bw = w + 4, bh = h + 4, over = (x, y, t) => Math.max(0, Math.min(x + bw, t[2]) - Math.max(x, t[0])) * Math.max(0, Math.min(y + bh, t[3]) - Math.max(y, t[1]));
-    for (const [i, x0] of [r[2] + g, r[0] - g - bw, cx - bw / 2].entries()) for (const [j, y0] of [cy - bh / 2, r[1] - g - bh, r[3] + g].entries()) {
+    for (const [i, x0] of [r[2] + g, r[0] - g - bw, cx - bw / 2, ...max < 111 ? [8, W] : []].entries()) for (const [j, y0] of [cy - bh / 2, r[1] - g - bh, r[3] + g, ...max < 111 ? [8, H] : []].entries()) { // on a small map also in its corners
+     
       const x = clamp(8, x0, W - bw - 8), y = clamp(8, y0, H - bh - 8), hit = over(x, y, r) * 1e3 + things.reduce((s, t) => s + over(x, y, t), 0), c = hit * 100 + pts.filter(([u, v]) => u > x && u < x + bw && v > y && v < y + bh).length * each + i * 9 + j * 5; if (!best || c < best[0]) best = [c, x, y, hit];
     }
     if (!best[3]) break;
