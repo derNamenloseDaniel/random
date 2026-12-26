@@ -4,7 +4,7 @@
      Sound.html()                       the options (sounds, music, mute) as html. They work wherever they are put
    Effects are on at first, music is off until somebody wants it: the maps are often open beside the game, which has its own.
    Browsers allow sound only after the first click or key, what comes before is dropped. Another tab in front: silence, only a duel calls (CALLS).
-   The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js) and the lobby (live.js, beside nudge)
+   The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js) the lobby (live.js, beside nudge) and the invitation of a friend (friends.js)
    All of it to listen to: tools/sounds.html
    Every call also sends the event "sound" on the document, detail: {name, heard}. The tests listen to it. */
 "use strict";
@@ -114,7 +114,7 @@ window.Sound = (() => {
   function play(name, o = {}) {
     const f = Object.hasOwn(FX, name) && FX[name], now = performance.now(), call = asleep() && CALLS.includes(name); let heard = false; if (!f || now - (last[name] ?? -1e4) < 45) return; last[name] = now;
     if (ctx && S.on && !S.mute && (!asleep() || call)) { heard = true; const go = () => { try { f(fx, ctx.currentTime + .01 + (o.in || 0), o); } catch {} }; if (ctx.state === "running") go(); else ctx.resume().then(go, () => {}); nap(asleep() ? 2600 : undefined); }
-    document.dispatchEvent(new CustomEvent("sound", {detail:{name, heard, ...o}}));
+    document.dispatchEvent(new CustomEvent("sound", {detail:{name, heard, ...o}})); return heard;
   }
   const rest = () => { if (asleep() || !pump) ctx?.suspend().catch(() => {}); }, nap = (ms = 2e4) => { clearTimeout(off); off = setTimeout(rest, ms); }; // nothing to hear for a while: the machine stops. The next click starts it again before its sound comes
   function setMood(m) { if (!Object.hasOwn(MOODS, m) || m === mood) return; mood = m; document.dispatchEvent(new CustomEvent("mood", {detail:m})); if (pump) scene(); }

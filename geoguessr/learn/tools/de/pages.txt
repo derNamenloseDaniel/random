@@ -7903,8 +7903,8 @@ Ireland
 = Irland
 White direction signs in Irish and English with the road number R566
 = Weiße Wegweiser auf Irisch und Englisch mit der Nummer R566
-County Kerry, the southwest
-= County Kerry, der Südwesten
+County Kerry, west of Killarney
+= County Kerry, westlich von Killarney
 N Chadwick
 = N Chadwick
 ## road-numbers-britain
@@ -8006,8 +8006,8 @@ Natural Earth
 = Natural Earth
 White direction sign: Looe 7, A387
 = Weißer Wegweiser: Looe 7, A387
-Cornwall, in the southwest
-= Cornwall, im Südwesten
+Cornwall, near Plymouth
+= Cornwall, nahe Plymouth
 Bill Booth
 = Bill Booth
 ## road-numbers-poland
@@ -10809,8 +10809,8 @@ Region on top,
 = Oben die Region,
 below
 = unten
-on the N-211
-= an der N-211
+Guadalajara, on the N-211
+= Guadalajara, an der N-211
 Robot8A
 = Robot8A
 ## provinces-vietnam
