@@ -1845,11 +1845,11 @@ World map
 List
 = Liste
 Learnable maps for GeoGuessr
-= Lernkarten für GeoGuessr
+= Learnable maps für GeoGuessr
 Phone codes, road signs, bollards, provinces: learn them on a map, play short quizzes and see how far you are.
 = Vorwahlen, Schilder, Leitpfosten, Provinzen: Lern sie auf der Karte, spiel kurze Quizrunden und sieh, wie weit du bist.
 Learnable maps
-= Lernkarten
+= Learnable maps
 Search a state, city, phone code, country or topic
 = Such einen Bundesstaat, eine Stadt, eine Vorwahl, ein Land oder ein Thema
 Search: Texas, I-80, +84 236, phone Vietnam
@@ -6494,13 +6494,13 @@ Ramon FVelasquez
 = Ramon FVelasquez
 ## patch-notes
 Patch notes: learnable maps
-= Versionshinweise: Lernkarten
+= Versionshinweise: Learnable maps
+All maps
+= Alle Karten
 What is new, better and fixed on the learnable maps for GeoGuessr.
 = Was auf den Lernkarten für GeoGuessr neu, besser und behoben ist.
 Patch notes
 = Versionshinweise
-← All maps
-= ← Alle Karten
 
 ## road-lines-world
 Road lines: color
@@ -9077,6 +9077,30 @@ Lookalike countries: America
 = Ähnliche Länder: Amerika
 Mexico or Guatemala? Chile or Argentina? {n} clues that settle it when two countries look alike.
 = Mexiko oder Guatemala? Chile oder Argentinien? {n} Hinweise, die zwischen ähnlichen Ländern entscheiden.
+Black on yellow
+= Schwarz auf Gelb
+Yellow on black
+= Gelb auf Schwarz
+Red on white
+= Rot auf Weiß
+White on red
+= Weiß auf Rot
+Black on white
+= Schwarz auf Weiß
+White on black
+= Weiß auf Schwarz
+White on blue
+= Weiß auf Blau
+Yellow on blue
+= Gelb auf Blau
+Yellow, almost orange
+= Gelb, fast orange
+Thin red border
+= Dünner roter Rand
+Thin white rim
+= Dünner weißer Rand
+Thin black line inside
+= Innen dünne schwarze Linie
 Yellow with some orange
 = Gelb mit etwas Orange
 Long dash at the edge
@@ -9549,10 +9573,6 @@ Straight arm, right
 = Gerader Arm rechts
 Left again
 = Wieder links
-Red arrow on white
-= Roter Pfeil auf Weiß
-Black arrow on yellow
-= Schwarzer Pfeil auf Gelb
 Three lines in the middle
 = Drei Linien in der Mitte
 White dashes between the yellow
@@ -9581,8 +9601,6 @@ Back: gray
 = Hinten: grau
 They drive on the left
 = Hier fährt man links
-Black arrow on white
-= Schwarzer Pfeil auf Weiß
 Steel beam
 = Stahlträger
 Second steel beam
@@ -11554,3 +11572,1814 @@ Cantons of Switzerland
 = Kantone der Schweiz
 French, Italian or German on the sign? Learn where the {n} cantons are and which language they speak.
 = Französisch, Italienisch oder Deutsch auf dem Schild? Lern die {n} Kantone und ihre Sprachen.
+## chevrons-world
+e.g. Chile or blue
+= z. B. Chile oder blau
+Easy
+= Leicht
+arrow sign
+= Pfeiltafel
+No easy sign here. Look under \"All\".
+= Hier gibt es keine leichte. Schau unter „Alle“ nach.
+Blue
+= Blau
+The best ones: only six countries have blue arrow signs.
+= Die besten: Nur sechs Länder haben blaue Pfeiltafeln.
+Red and white
+= Rot und weiß
+Is the arrow red or white? Is there a border?
+= Ist der Pfeil rot oder weiß? Gibt es einen Rand?
+Black and white
+= Schwarz und weiß
+Is the arrow black or white? One arrow or a long board?
+= Ist der Pfeil schwarz oder weiß? Ein Pfeil oder eine lange Tafel?
+Yellow and black
+= Gelb und schwarz
+Black on yellow is common. These are the special ones.
+= Schwarz auf Gelb gibt es oft. Das hier sind die besonderen.
+Pairs
+= Paare
+Which of the two countries is it?
+= Welches der beiden Länder ist es?
+This country is not in a pair here.
+= Dieses Land kommt hier in keinem Paar vor.
+Nordic countries
+= Nordische Länder
+Blue is Sweden, red is Denmark, black with yellow arrows is Norway or Finland.
+= Blau ist Schweden, Rot ist Dänemark, Schwarz mit gelben Pfeilen ist Norwegen oder Finnland.
+Baltic states
+= Baltikum
+White arrows on red are Estonia. Latvia and Lithuania look the same.
+= Weiße Pfeile auf Rot sind Estland. Lettland und Litauen sehen gleich aus.
+The United Kingdom is black and white, Ireland black and yellow.
+= Das Vereinigte Königreich ist schwarz-weiß, Irland schwarz-gelb.
+Middle and southeast
+= Mitte und Südosten
+Color of the arrow first, then the background.
+= Erst die Farbe des Pfeils, dann der Hintergrund.
+Red is Argentina, black with a yellow arrow is Brazil.
+= Rot ist Argentinien, Schwarz mit gelbem Pfeil ist Brasilien.
+Southeast Asia and Oceania
+= Südostasien und Ozeanien
+Mostly yellow, so look at the border.
+= Meistens gelb, also achte auf den Rand.
+All
+= Alle
+Red and white in the south, yellow in Uganda.
+= Rot-weiß im Süden, gelb in Uganda.
+Mostly yellow and black. Red and white in the Philippines, Turkey and the Emirates.
+= Meistens gelb-schwarz. Rot-weiß auf den Philippinen, in der Türkei und in den Emiraten.
+Red and white in the middle and the east, black and white in the south, yellow and black at the west and north edge.
+= Rot-weiß in der Mitte und im Osten, schwarz-weiß im Süden, gelb-schwarz am westlichen und nördlichen Rand.
+All yellow with a black arrow.
+= Alle gelb mit schwarzem Pfeil.
+Yellow and black, only Argentina is red and white.
+= Gelb-schwarz, nur Argentinien ist rot-weiß.
+New Zealand is yellow. Australia has black and white signs, too.
+= Neuseeland ist gelb. Australien hat auch schwarz-weiße.
+yellow and black
+= gelb und schwarz
+red and white
+= rot und weiß
+Other colors
+= Andere Farben
+black and white, blue, or two kinds
+= schwarz-weiß, blau oder zwei Arten
+Which colors do most arrow signs in curves have here? The arrow keys work too.
+= Welche Farben haben die meisten Pfeiltafeln hier? Die Pfeiltasten gehen auch.
+black on yellow
+= Schwarz auf Gelb
+yellow on black
+= Gelb auf Schwarz
+orange-yellow on black
+= Orangegelb auf Schwarz
+red on white
+= Rot auf Weiß
+white on red
+= Weiß auf Rot
+black on white
+= Schwarz auf Weiß
+white on black
+= Weiß auf Schwarz
+white on blue
+= Weiß auf Blau
+yellow on blue
+= Gelb auf Blau
+blue on white
+= Blau auf Weiß
+long board
+= lange Tafel
+Arrow
+= Pfeil
+Source
+= Quelle
+The most common arrow signs in curves
+= Die häufigsten Pfeiltafeln in Kurven
+Not asked
+= Nicht abgefragt
+The arrows in the curve
+= Die Pfeile in der Kurve
+Sharp curves have signs with arrows. Every country picks its own colors, so one curve can tell you where you are.
+= In scharfen Kurven stehen Tafeln mit Pfeilen. Jedes Land hat seine eigenen Farben, also kann dir eine einzige Kurve verraten, wo du bist.
+Black board with yellow arrows beside an empty road
+= Schwarze Tafel mit gelben Pfeilen an einer leeren Straße
+on black
+= auf Schwarz
+Kenneth Allen
+= 
+Blue signs with one white arrow each, in a curve
+= Blaue Tafeln mit je einem weißen Pfeil in einer Kurve
+on blue
+= auf Blau
+Marc Mongenet
+= 
+Look at three things: the color of the arrow, the color behind it, and the border.
+= Achte auf drei Dinge: die Farbe des Pfeils, die Farbe dahinter und den Rand.
+Signs at road works have other colors. Do not count those.
+= An Baustellen haben die Tafeln andere Farben. Die zählen nicht.
+Wikimedia Commons: photos by country
+= Wikimedia Commons: Fotos nach Land
+Free photos of the same signs.
+= Freie Fotos von diesen Tafeln.
+Plonk It: guide
+= Plonk It: Guide
+Every country with all its clues.
+= Jedes Land mit allen Hinweisen.
+Signs: the road sign rules of each country and photos, the source is linked below every entry. Not asked, because there was no solid source: Bhutan, Bolivia, Bulgaria, Dominican Republic, Ghana, Jordan, Kenya, Kosovo, Kyrgyzstan, Laos, Lebanon, Malta, Monaco, Mongolia, Nigeria, Palestine, Panama, Paraguay, Rwanda, San Marino, Senegal, Sri Lanka, São Tomé and Príncipe and Tunisia. All drawings are our own, simplified. The photos are cropped. Outlines:
+= Tafeln: die Verkehrszeichen-Regeln der Länder und Fotos, die Quelle ist unter jedem Eintrag verlinkt. Nicht abgefragt, weil es keine sichere Quelle gab: Bhutan, Bolivien, Bulgarien, Dominikanische Republik, Ghana, Jordanien, Kenia, Kirgisistan, Kosovo, Laos, Libanon, Malta, Monaco, Mongolei, Nigeria, Palästina, Panama, Paraguay, Ruanda, San Marino, São Tomé und Príncipe, Senegal, Sri Lanka und Tunesien. Alle Zeichnungen sind von uns und vereinfacht. Die Fotos sind zugeschnitten. Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+Blue signs
+= Blaue Tafeln
+rare colors
+= seltene Farben
+One arrow per sign is France, several on one board are Spain.
+= Ein Pfeil pro Tafel ist Frankreich, mehrere auf einer Tafel sind Spanien.
+Red with something special
+= Rot mit einer Besonderheit
+A red border, a gap at the tip, or taller than wide.
+= Ein roter Rand, eine Lücke an der Spitze oder höher als breit.
+White arrows on red
+= Weiße Pfeile auf Rot
+Most countries have it the other way round: a red arrow on white.
+= In den meisten Ländern ist es umgekehrt: ein roter Pfeil auf Weiß.
+Black arrow: Slovenia to North Macedonia. White arrow: Italy, Switzerland, Albania and Greece.
+= Schwarzer Pfeil: Slowenien bis Nordmazedonien. Weißer Pfeil: Italien, Schweiz, Albanien und Griechenland.
+A yellow arrow on black is rare. In most countries it is a black arrow on yellow.
+= Ein gelber Pfeil auf Schwarz ist selten. In den meisten Ländern ist es ein schwarzer Pfeil auf Gelb.
+you know the special signs now
+= du kennst jetzt die besonderen Tafeln
+pairs that look alike are next
+= als Nächstes kommen Paare, die sich ähneln
+Norway, Sweden, Finland or Denmark?
+= Norwegen, Schweden, Finnland oder Dänemark?
+pairs
+= Paare
+Four neighbors, three colors. Norway and Finland are both yellow on black, only the yellow of Norway is more orange.
+= Vier Nachbarn, drei Farben. Norwegen und Finnland haben beide Gelb auf Schwarz, nur ist das Gelb in Norwegen eher orange.
+Estonia or its neighbors?
+= Estland oder die Nachbarn?
+White arrows on red are Estonia. Latvia and Lithuania cannot be told apart.
+= Weiße Pfeile auf Rot sind Estland. Lettland und Litauen kann man nicht unterscheiden.
+United Kingdom or Ireland?
+= Vereinigtes Königreich oder Irland?
+White is the United Kingdom, yellow is Ireland.
+= Weiß ist das Vereinigte Königreich, Gelb ist Irland.
+France and its neighbors
+= Frankreich und seine Nachbarn
+Blue in France and Spain, yellow on black in Portugal, white on black in Italy.
+= Blau in Frankreich und Spanien, Gelb auf Schwarz in Portugal, Weiß auf Schwarz in Italien.
+Belgium or Luxembourg?
+= Belgien oder Luxemburg?
+Luxembourg changes from black to blue, but the arrows stay yellow.
+= Luxemburg wechselt von Schwarz zu Blau, aber die Pfeile bleiben gelb.
+Around the Alps
+= Rund um die Alpen
+Red is Germany or Austria. Italy and Slovenia are each other's opposite.
+= Rot ist Deutschland oder Österreich. Italien und Slowenien sind genau umgekehrt.
+Hungary and the Balkans
+= Ungarn und der Balkan
+Hungary and Romania have the same colors, only swapped.
+= Ungarn und Rumänien haben dieselben Farben, nur vertauscht.
+Chile, Argentina, Uruguay or Brazil?
+= Chile, Argentinien, Uruguay oder Brasilien?
+Red is Argentina. A yellow arrow on black is Brazil.
+= Rot ist Argentinien. Ein gelber Pfeil auf Schwarz ist Brasilien.
+Australia or New Zealand?
+= Australien oder Neuseeland?
+A yellow sign can be both. The one of New Zealand has a thin black line inside the edge.
+= Eine gelbe Tafel kann beides sein. In Neuseeland hat sie innen am Rand eine dünne schwarze Linie.
+Malaysia and Indonesia have a thick black border. Cambodia is yellow on black.
+= Malaysia und Indonesien haben einen dicken schwarzen Rand. Kambodscha ist gelb auf schwarz.
+you can tell these pairs apart now
+= du kannst diese Paare jetzt unterscheiden
+the rest of the world is next
+= als Nächstes kommt der Rest der Welt
+Where they are yellow and black
+= Wo sie gelb und schwarz sind
+all countries
+= alle Länder
+The Americas, most of Asia, and the edge of Europe.
+= Amerika, der größte Teil Asiens und der Rand Europas.
+The Americas
+= Amerika
+Only Argentina is different. In Québec they are red and white.
+= Nur Argentinien ist anders. In Québec sind sie rot-weiß.
+From Kazakhstan to Indonesia.
+= Von Kasachstan bis Indonesien.
+Edge of Europe
+= Rand von Europa
+Yellow arrows on black: Iceland, Norway, Finland, Ireland, Portugal and Luxembourg.
+= Gelbe Pfeile auf Schwarz: Island, Norwegen, Finnland, Irland, Portugal und Luxemburg.
+Uganda and New Zealand
+= Uganda und Neuseeland
+Square in Uganda, with a thin black line in New Zealand.
+= In Uganda quadratisch, in Neuseeland mit einer dünnen schwarzen Linie.
+Where they are red and white
+= Wo sie rot und weiß sind
+Mostly between Belgium and Russia, and in southern Africa.
+= Vor allem zwischen Belgien und Russland und im südlichen Afrika.
+Most of Europe
+= Der größte Teil Europas
+A red arrow on white. Only Hungary has a white arrow on red.
+= Ein roter Pfeil auf Weiß. Nur Ungarn hat einen weißen Pfeil auf Rot.
+East of Europe
+= Osten von Europa
+White arrows on red, except for Latvia, Lithuania and Turkey.
+= Weiße Pfeile auf Rot, außer in Lettland, Litauen und der Türkei.
+Southern Africa and the Emirates
+= Südliches Afrika und die Emirate
+The arrow stops before the edge.
+= Der Pfeil endet vor dem Rand.
+Philippines and Argentina
+= Philippinen und Argentinien
+The countries around them are yellow and black.
+= Die Länder ringsum sind gelb-schwarz.
+Where they have other colors
+= Wo sie andere Farben haben
+Black and white, blue, or two kinds side by side.
+= Schwarz-weiß, blau oder zwei Arten nebeneinander.
+The United Kingdom, Switzerland, Italy, the Balkans and Israel.
+= Vereinigtes Königreich, Schweiz, Italien, der Balkan und Israel.
+France, Andorra, Spain, Sweden and Qatar.
+= Frankreich, Andorra, Spanien, Schweden und Katar.
+Two kinds
+= Zwei Arten
+Australia, Japan, Nepal and Bangladesh use yellow signs next to others.
+= Australien, Japan, Nepal und Bangladesch haben neben anderen auch gelbe.
+Start with \"Easy\": these signs leave only a few countries.
+= Fang mit „Leicht“ an: Bei diesen Tafeln bleiben nur wenige Länder übrig.
+Then do \"Pairs\", one part of the world after the other.
+= Mach dann „Paare“, einen Teil der Welt nach dem anderen.
+In the game, say the colors out loud: arrow first, background second.
+= Sag im Spiel die Farben laut: erst der Pfeil, dann der Hintergrund.
+Thick black border
+= Dicker schwarzer Rand
+Bright yellow-green frame
+= Leuchtend gelbgrüner Rahmen
+Thin black border
+= Dünner schwarzer Rand
+Safe speed for the curve
+= Sicheres Tempo für die Kurve
+No border
+= Kein Rand
+Tip stops before the edge
+= Spitze endet vor dem Rand
+Yellow, almost orange
+= Gelb, fast orange
+Thin red border
+= Dünner roter Rand
+Thin white rim
+= Dünner weißer Rand
+Thin black line inside
+= Innen dünne schwarze Linie
+Yellow
+= Gelb
+White
+= Weiß
+Blue on white
+= Blau auf Weiß
+Black on yellow
+= Schwarz auf Gelb
+Yellow on black
+= Gelb auf Schwarz
+Red on white
+= Rot auf Weiß
+White on red
+= Weiß auf Rot
+Black on white
+= Schwarz auf Weiß
+White on black
+= Weiß auf Schwarz
+White on blue
+= Weiß auf Blau
+Yellow on blue
+= Gelb auf Blau
+Curve arrows: easy
+= Kurvenpfeile: leicht
+White on blue, yellow on black, a gap at the tip: {n} arrow signs that leave only a few countries.
+= Weiß auf Blau, Gelb auf Schwarz, Lücke an der Spitze: {n} Pfeilschilder, die nur wenige Länder übrig lassen.
+Curve arrows: pairs
+= Kurvenpfeile: Paare
+Norway or Sweden? Chile or Argentina? {n} arrow signs that tell apart what looks alike.
+= Norwegen oder Schweden? Chile oder Argentinien? {n} Pfeilschilder, die ähnliche Länder trennen.
+Curve arrows of the world
+= Kurvenpfeile der Welt
+Yellow and black, red and white, or blue? Learn the arrow signs in the curves of {n} countries.
+= Gelb und Schwarz, Rot und Weiß oder Blau? Lerne die Pfeile in den Kurven von {n} Ländern.
+## phone-codes-usa
+States
+= Staaten
+Big cities
+= Städte
+Only the southern tip with Las Vegas.
+= Nur die Südspitze mit Las Vegas.
+All of Nevada except Las Vegas.
+= Ganz Nevada ohne Las Vegas.
+A narrow strip from Ogden to Provo.
+= Ein schmaler Streifen von Ogden bis Provo.
+The rest of Utah, all around 801.
+= Der Rest von Utah, rund um 801.
+The northwest corner of Oregon.
+= Die Nordwestecke von Oregon.
+The rest of Oregon.
+= Der Rest von Oregon.
+The northwest of New Mexico.
+= Der Nordwesten von New Mexico.
+The south and the east of New Mexico.
+= Der Süden und der Osten von New Mexico.
+The east of Nebraska.
+= Der Osten von Nebraska.
+The west of Nebraska.
+= Der Westen von Nebraska.
+The corner toward New York.
+= Die Ecke zu New York hin.
+The north and the east of Connecticut.
+= Der Norden und der Osten von Connecticut.
+The west, and the suburbs of Washington DC.
+= Der Westen und die Vororte von Washington DC.
+Baltimore, and both sides of Chesapeake Bay.
+= Baltimore und beide Seiten der Chesapeake Bay.
+Only Phoenix and its suburbs.
+= Nur Phoenix und seine Vororte.
+The southeast of Arizona.
+= Der Südosten von Arizona.
+The north and the west of Arizona.
+= Der Norden und der Westen von Arizona.
+Denver, Boulder and the suburbs.
+= Denver, Boulder und die Vororte.
+The south and the east of Colorado.
+= Der Süden und der Osten von Colorado.
+The north and the west of Colorado.
+= Der Norden und der Westen von Colorado.
+The middle of Oklahoma.
+= Die Mitte von Oklahoma.
+The northeast of Oklahoma.
+= Der Nordosten von Oklahoma.
+The west and the south of Oklahoma.
+= Der Westen und der Süden von Oklahoma.
+The middle of Arkansas.
+= Die Mitte von Arkansas.
+The west edge, toward Oklahoma.
+= Der Westrand, zu Oklahoma hin.
+The rest of Arkansas: north, east and south.
+= Der Rest von Arkansas: Norden, Osten und Süden.
+The south of Mississippi, without the coast.
+= Der Süden von Mississippi ohne die Küste.
+Only the short coast of Mississippi.
+= Nur die kurze Küste von Mississippi.
+The north of Mississippi.
+= Der Norden von Mississippi.
+The middle of South Carolina.
+= Die Mitte von South Carolina.
+The coast of South Carolina.
+= Die Küste von South Carolina.
+The northwest corner of South Carolina.
+= Die Nordwestecke von South Carolina.
+Seattle and right next to it.
+= Seattle und direkt daneben.
+South of Seattle.
+= Südlich von Seattle.
+East and north of Seattle.
+= Östlich und nördlich von Seattle.
+The rest of the west, from Canada to Oregon.
+= Der Rest des Westens, von Kanada bis Oregon.
+All of Washington east of the Cascades.
+= Ganz Washington östlich der Kaskadenkette.
+San Francisco, and the land across the Golden Gate.
+= San Francisco und das Land jenseits vom Golden Gate.
+The east side of the bay.
+= Die Ostseite der Bucht.
+The peninsula south of San Francisco.
+= Die Halbinsel südlich von San Francisco.
+The south end of the bay, Silicon Valley.
+= Das Südende der Bucht, das Silicon Valley.
+Behind the hills east of Oakland.
+= Hinter den Hügeln östlich von Oakland.
+The coast north of San Francisco, up to Oregon.
+= Die Küste nördlich von San Francisco, bis nach Oregon.
+Sacramento and its suburbs.
+= Sacramento und seine Vororte.
+The valley between Sacramento and Fresno.
+= Das Tal zwischen Sacramento und Fresno.
+The northeast corner of California.
+= Die Nordostecke von Kalifornien.
+Around Monterey Bay.
+= Rund um die Monterey Bay.
+The middle of Los Angeles.
+= Die Mitte von Los Angeles.
+The west side of Los Angeles, on the coast.
+= Der Westen von Los Angeles, an der Küste.
+The San Fernando Valley, north of the hills.
+= Das San Fernando Valley, nördlich der Hügel.
+The San Gabriel Valley, east of Los Angeles.
+= Das San Gabriel Valley, östlich von Los Angeles.
+Between Los Angeles and Orange County.
+= Zwischen Los Angeles und Orange County.
+The north of Orange County.
+= Der Norden von Orange County.
+The south of Orange County.
+= Der Süden von Orange County.
+San Diego and its suburbs.
+= San Diego und seine Vororte.
+The desert in the east, and the coast north of San Diego.
+= Die Wüste im Osten und die Küste nördlich von San Diego.
+Around Riverside.
+= Rund um Riverside.
+Around San Bernardino.
+= Rund um San Bernardino.
+From Bakersfield to the edge of Los Angeles.
+= Von Bakersfield bis an den Rand von Los Angeles.
+The coast northwest of Los Angeles.
+= Die Küste nordwestlich von Los Angeles.
+The valley around Fresno.
+= Das Tal um Fresno.
+Dallas and its suburbs.
+= Dallas und seine Vororte.
+Fort Worth, west of Dallas.
+= Fort Worth, westlich von Dallas.
+Houston and its suburbs.
+= Houston und seine Vororte.
+Only San Antonio. 830 is around it.
+= Nur San Antonio. 830 liegt rundherum.
+Austin and around it.
+= Austin und Umgebung.
+The western tip.
+= Die Westspitze.
+The far west, without El Paso.
+= Der äußerste Westen ohne El Paso.
+The Panhandle, the square part in the north.
+= Der Panhandle, der eckige Teil im Norden.
+West of the middle.
+= Westlich der Mitte.
+The north, on the border with Oklahoma.
+= Der Norden, an der Grenze zu Oklahoma.
+The northeast corner.
+= Die Nordostecke.
+Between Dallas and Austin.
+= Zwischen Dallas und Austin.
+North of Houston.
+= Nördlich von Houston.
+The coast east of Houston.
+= Die Küste östlich von Houston.
+West of Houston, down to the coast.
+= Westlich von Houston, bis zur Küste.
+The middle of the coast.
+= Die Mitte der Küste.
+The southern tip, on the border with Mexico.
+= Die Südspitze, an der Grenze zu Mexiko.
+Around San Antonio, out to the border with Mexico.
+= Rund um San Antonio, bis zur Grenze zu Mexiko.
+Only Wichita and around it.
+= Nur Wichita und Umgebung.
+The south of Kansas, around 316.
+= Der Süden von Kansas, rund um 316.
+The north of Kansas.
+= Der Norden von Kansas.
+The suburbs of Kansas City.
+= Die Vororte von Kansas City.
+St. Louis and right next to it.
+= St. Louis und direkt daneben.
+The suburbs around 314.
+= Die Vororte rund um 314.
+The east of Missouri.
+= Der Osten von Missouri.
+The southwest corner of Missouri.
+= Die Südwestecke von Missouri.
+Kansas City and the northwest.
+= Kansas City und der Nordwesten.
+The north of Missouri.
+= Der Norden von Missouri.
+Minneapolis and right next to it.
+= Minneapolis und direkt daneben.
+St. Paul, and down the Mississippi River.
+= St. Paul und den Mississippi River abwärts.
+Northwest of Minneapolis.
+= Nordwestlich von Minneapolis.
+Southwest of Minneapolis.
+= Südwestlich von Minneapolis.
+The north of Minnesota.
+= Der Norden von Minnesota.
+The middle of Minnesota.
+= Die Mitte von Minnesota.
+The south of Minnesota.
+= Der Süden von Minnesota.
+The middle of Iowa, from north to south.
+= Die Mitte von Iowa, von Norden bis Süden.
+The east of Iowa, but not the edge.
+= Der Osten von Iowa, aber nicht der Rand.
+The east edge of Iowa, on the Mississippi River.
+= Der Ostrand von Iowa, am Mississippi River.
+On both sides of 515.
+= Auf beiden Seiten von 515.
+The west of Iowa.
+= Der Westen von Iowa.
+Milwaukee and right next to it.
+= Milwaukee und direkt daneben.
+Around Milwaukee.
+= Rund um Milwaukee.
+The southwest of Wisconsin.
+= Der Südwesten von Wisconsin.
+The east of Wisconsin.
+= Der Osten von Wisconsin.
+The north of Wisconsin.
+= Der Norden von Wisconsin.
+312 is the center, 773 the rest of the city.
+= 312 ist das Zentrum, 773 der Rest der Stadt.
+The suburbs south and west of Chicago.
+= Die Vororte südlich und westlich von Chicago.
+The suburbs north of Chicago.
+= Die Vororte nördlich von Chicago.
+The suburbs further west of Chicago.
+= Die Vororte weiter westlich von Chicago.
+The north of Illinois, outside of the suburbs.
+= Der Norden von Illinois, außerhalb der Vororte.
+The west of Illinois.
+= Der Westen von Illinois.
+The middle of Illinois.
+= Die Mitte von Illinois.
+The south of Illinois.
+= Der Süden von Illinois.
+Indianapolis and its suburbs.
+= Indianapolis und seine Vororte.
+The corner next to Chicago.
+= Die Ecke neben Chicago.
+The middle of the north.
+= Die Mitte des Nordens.
+The northeast corner of Indiana.
+= Die Nordostecke von Indiana.
+All around Indianapolis.
+= Rund um Indianapolis.
+The south of Indiana.
+= Der Süden von Indiana.
+Detroit and right next to it.
+= Detroit und direkt daneben.
+The suburbs northwest of Detroit.
+= Die Vororte nordwestlich von Detroit.
+The suburbs northeast of Detroit.
+= Die Vororte nordöstlich von Detroit.
+West and south of Detroit.
+= Westlich und südlich von Detroit.
+North of Detroit, around Flint.
+= Nördlich von Detroit, rund um Flint.
+The middle of the south.
+= Die Mitte des Südens.
+The southwest corner of Michigan.
+= Die Südwestecke von Michigan.
+Around Grand Rapids.
+= Rund um Grand Rapids.
+The northwest, on Lake Michigan.
+= Der Nordwesten, am Michigansee.
+The northeast, on Lake Huron.
+= Der Nordosten, am Huronsee.
+The Upper Peninsula, all of it.
+= Die ganze Upper Peninsula.
+Cleveland and right next to it.
+= Cleveland und direkt daneben.
+Both sides of Cleveland, along Lake Erie.
+= Auf beiden Seiten von Cleveland, am Eriesee entlang.
+South of Cleveland.
+= Südlich von Cleveland.
+The northwest of Ohio.
+= Der Nordwesten von Ohio.
+Only Columbus and its suburbs.
+= Nur Columbus und seine Vororte.
+The southeast, and around Columbus.
+= Der Südosten und rund um Columbus.
+Around Dayton.
+= Rund um Dayton.
+The southwest corner of Ohio.
+= Die Südwestecke von Ohio.
+New Orleans and right next to it.
+= New Orleans und direkt daneben.
+Around New Orleans, on both sides of the lake.
+= Rund um New Orleans, auf beiden Seiten des Sees.
+Around Baton Rouge.
+= Rund um Baton Rouge.
+The southwest of Louisiana.
+= Der Südwesten von Louisiana.
+The north of Louisiana.
+= Der Norden von Louisiana.
+Around Louisville.
+= Rund um Louisville.
+From Lexington to Cincinnati.
+= Von Lexington bis Cincinnati.
+The mountains in the east of Kentucky.
+= Die Berge im Osten von Kentucky.
+The west of Kentucky.
+= Der Westen von Kentucky.
+Nashville and around it.
+= Nashville und Umgebung.
+Only the southwest corner.
+= Nur die Südwestecke.
+The west of Tennessee, without Memphis.
+= Der Westen von Tennessee ohne Memphis.
+All around Nashville.
+= Rund um Nashville.
+Around Knoxville.
+= Rund um Knoxville.
+Two pieces in the east. Knoxville lies between them.
+= Zwei Stücke im Osten. Knoxville liegt dazwischen.
+The west of Alabama, with Birmingham.
+= Der Westen von Alabama mit Birmingham.
+The north of Alabama.
+= Der Norden von Alabama.
+The southeast of Alabama.
+= Der Südosten von Alabama.
+The southwest corner of Alabama.
+= Die Südwestecke von Alabama.
+Miami and the Florida Keys.
+= Miami und die Florida Keys.
+Between Miami and Palm Beach.
+= Zwischen Miami und Palm Beach.
+Around Palm Beach.
+= Rund um Palm Beach.
+The coast north of Palm Beach.
+= Die Küste nördlich von Palm Beach.
+Cape Canaveral. The number is the countdown of a rocket: 3, 2, 1.
+= Cape Canaveral. Die Nummer ist der Countdown einer Rakete: 3, 2, 1.
+Orlando and around it.
+= Orlando und Umgebung.
+The coast around Daytona Beach, and inland.
+= Die Küste um Daytona Beach und das Land dahinter.
+The northeast corner of Florida.
+= Die Nordostecke von Florida.
+The Panhandle, the long strip in the west.
+= Der Panhandle, der lange Streifen im Westen.
+The west side of Tampa Bay.
+= Die Westseite der Tampa Bay.
+Tampa and around it.
+= Tampa und Umgebung.
+Inland, south of Orlando.
+= Im Landesinneren, südlich von Orlando.
+The coast south of Tampa Bay.
+= Die Küste südlich der Tampa Bay.
+The southwest corner of Florida.
+= Die Südwestecke von Florida.
+404 is the center, 770 the suburbs.
+= 404 ist das Zentrum, 770 sind die Vororte.
+The north of Georgia, and down to Columbus.
+= Der Norden von Georgia und bis hinunter nach Columbus.
+The middle of Georgia.
+= Die Mitte von Georgia.
+The southwest of Georgia.
+= Der Südwesten von Georgia.
+The southeast of Georgia, with the coast.
+= Der Südosten von Georgia mit der Küste.
+Around Charlotte.
+= Rund um Charlotte.
+The northwest, but not the mountains.
+= Der Nordwesten, aber nicht die Berge.
+Around Raleigh.
+= Rund um Raleigh.
+The northeast, with the Outer Banks.
+= Der Nordosten mit den Outer Banks.
+The southeast of North Carolina.
+= Der Südosten von North Carolina.
+The mountains in the west.
+= Die Berge im Westen.
+The suburbs of Washington DC.
+= Die Vororte von Washington DC.
+The north and the west of Virginia.
+= Der Norden und der Westen von Virginia.
+The southwest tip of Virginia.
+= Die Südwestspitze von Virginia.
+The south of Virginia.
+= Der Süden von Virginia.
+Around Richmond.
+= Rund um Richmond.
+The southeast corner, on the coast.
+= Die Südostecke, an der Küste.
+Philadelphia and north of it.
+= Philadelphia und nördlich davon.
+Around Philadelphia.
+= Rund um Philadelphia.
+The northeast of Pennsylvania.
+= Der Nordosten von Pennsylvania.
+The northwest and the middle.
+= Der Nordwesten und die Mitte.
+The southwest corner of Pennsylvania.
+= Die Südwestecke von Pennsylvania.
+The strip across from Manhattan.
+= Der Streifen gegenüber von Manhattan.
+The north of New Jersey.
+= Der Norden von New Jersey.
+A band across the middle, west of 732.
+= Ein Band quer durch die Mitte, westlich von 732.
+The coast south of New York City.
+= Die Küste südlich von New York City.
+From Trenton to the southern coast.
+= Von Trenton bis zur Südküste.
+Across from Philadelphia.
+= Gegenüber von Philadelphia.
+917 is found in all of New York City.
+= 917 gibt es in ganz New York City.
+New York City without Manhattan. 917 is found in all of it.
+= New York City ohne Manhattan. 917 gibt es in der ganzen Stadt.
+The near half of Long Island.
+= Die nahe Hälfte von Long Island.
+The far half of Long Island.
+= Die ferne Hälfte von Long Island.
+Right north of New York City.
+= Direkt nördlich von New York City.
+The Hudson Valley, north of 914.
+= Das Hudson Valley, nördlich von 914.
+The northeast, up to Canada.
+= Der Nordosten, bis nach Kanada.
+The middle, up to Lake Ontario.
+= Die Mitte, bis zum Ontariosee.
+The south, on the border with Pennsylvania.
+= Der Süden, an der Grenze zu Pennsylvania.
+Around Rochester.
+= Rund um Rochester.
+The west end of New York.
+= Das Westende von New York.
+Boston and right next to it.
+= Boston und direkt daneben.
+Around Boston.
+= Rund um Boston.
+The north of Massachusetts.
+= Der Norden von Massachusetts.
+The south, with Cape Cod.
+= Der Süden mit Cape Cod.
+The west of Massachusetts.
+= Der Westen von Massachusetts.
+{0}Also {1}.
+= {0}Auch {1}.
+and $1
+= und $1
+e.g. (214) 555-0123 or Dallas
+= z. B. (214) 555-0123 oder Dallas
+One area, one state
+= Ein Gebiet, ein Staat
+Here the area code is the state. The old code always has a 0 in the middle.
+= Hier steht die Vorwahl für den ganzen Staat. Die alte Vorwahl hat immer eine 0 in der Mitte.
+Two areas
+= Zwei Gebiete
+Seven states. Mostly one area around the biggest city, and one for the rest.
+= Sieben Staaten. Meist ein Gebiet um die größte Stadt und eins für den Rest.
+Three areas
+= Drei Gebiete
+Six states. Mostly one area is in the middle, and the other two lie around it.
+= Sechs Staaten. Meist liegt ein Gebiet in der Mitte und die anderen zwei darum herum.
+From the Pacific to Denver and Albuquerque.
+= Vom Pazifik bis Denver und Albuquerque.
+Texas to Tennessee
+= Texas bis Tennessee
+Six of them are in Texas.
+= Sechs davon liegen in Texas.
+From Omaha to Cleveland. The three big cities of Ohio have a code each.
+= Von Omaha bis Cleveland. Die drei großen Städte in Ohio haben je eine eigene Vorwahl.
+New York City has two areas: Manhattan, and everything else.
+= New York City hat zwei Gebiete: Manhattan und alles andere.
+All codes
+= Alle
+Northwest, Alaska, Hawaii
+= Nordwesten, Alaska, Hawaii
+Washington has five areas, Oregon two, all others one.
+= Washington hat fünf Gebiete, Oregon zwei, alle anderen eins.
+Northern California
+= Nordkalifornien
+Five small areas around San Francisco, five large ones around them.
+= Fünf kleine Gebiete um San Francisco, fünf große drum herum.
+Southern California
+= Südkalifornien
+Los Angeles and Orange County have seven, all of them small. The large ones lie around them.
+= Los Angeles und Orange County haben sieben, alle klein. Die großen liegen drum herum.
+The big city has its own area: 702, 801, 303, 602, 505.
+= Die größte Stadt hat ihr eigenes Gebiet: 702, 801, 303, 602, 505.
+Five big cities first: 214, 713, 210, 512, 817. The rest lies around them.
+= Zuerst fünf Großstädte: 214, 713, 210, 512, 817. Der Rest liegt drum herum.
+Plains and Missouri
+= Plains und Missouri
+North Dakota to Oklahoma, and Missouri.
+= North Dakota bis Oklahoma, dazu Missouri.
+Minnesota, Iowa, Wisconsin
+= Minnesota, Iowa, Wisconsin
+612 Minneapolis, 515 Des Moines, 414 Milwaukee. Find these first.
+= 612 Minneapolis, 515 Des Moines, 414 Milwaukee. Such zuerst diese.
+Illinois and Indiana
+= Illinois und Indiana
+Around Chicago: 847 north, 630 west, 708 south, 219 in Indiana.
+= Um Chicago: 847 im Norden, 630 im Westen, 708 im Süden, 219 in Indiana.
+Michigan and Ohio
+= Michigan und Ohio
+313 Detroit, 216 Cleveland, 614 Columbus, 513 Cincinnati.
+= 313 Detroit, 216 Cleveland, 614 Columbus, 513 Cincinnati.
+Arkansas, Louisiana, Mississippi
+= Arkansas, Louisiana, Mississippi
+501 Little Rock, 504 New Orleans, 601 Jackson.
+= 501 Little Rock, 504 New Orleans, 601 Jackson.
+Kentucky, Tennessee, Alabama
+= Kentucky, Tennessee, Alabama
+502 Louisville, 615 Nashville, 205 Birmingham.
+= 502 Louisville, 615 Nashville, 205 Birmingham.
+On the east coast from south to north: 305, 954, 561, 772, 321, 386, 904.
+= An der Ostküste von Süden nach Norden: 305, 954, 561, 772, 321, 386, 904.
+Georgia and the Carolinas
+= Georgia und die Carolinas
+404 Atlanta, 704 Charlotte, 803 Columbia.
+= 404 Atlanta, 704 Charlotte, 803 Columbia.
+Virginia to Delaware
+= Virginia bis Delaware
+202 is Washington DC. 703 and 301 are the suburbs around it.
+= 202 ist Washington DC. 703 und 301 sind die Vororte drum herum.
+Pennsylvania and New Jersey
+= Pennsylvania und New Jersey
+215 Philadelphia and 412 Pittsburgh. 201 is across from Manhattan.
+= 215 Philadelphia und 412 Pittsburgh. 201 liegt gegenüber von Manhattan.
+212 and 718 are the city, 516 and 631 Long Island. The rest runs from 914 to 716.
+= 212 und 718 sind die Stadt, 516 und 631 Long Island. Der Rest reicht von 914 bis 716.
+617 Boston. Four of the six states have only one area.
+= 617 Boston. Vier der sechs Staaten haben nur ein Gebiet.
+The
+= Die
+first three digits
+= ersten drei Ziffern
+of ten are the area code: (
+= von zehn sind die Vorwahl: (
+) 555-0123 is Dallas.
+= ) 555-0123 ist Dallas.
+Ignore a
+= Ignoriere eine
+in front.
+= davor.
+are free of charge: no place.
+= sind kostenlose Nummern: kein Ort.
+The numbers have no order on the map. So start with the states that have only one, then the big cities.
+= Auf der Karte haben die Nummern keine Ordnung. Fang darum mit den Staaten an, die nur eine haben, dann kommen die Großstädte.
+Many areas have several codes. Here they are
+= Viele Gebiete haben mehrere Vorwahlen. Hier sind sie
+one answer
+= eine Antwort
+: 214, 469 and 972 are all Dallas.
+= : 214, 469 und 972 sind alle Dallas.
+Area codes in service in December 2026:
+= Vorwahlen in Betrieb, Stand Dezember 2026:
+, after the planning letters of
+= , nach den Planungsschreiben der
+NANPA
+= NANPA
+. Which town has which code:
+= . Welcher Ort welche Vorwahl hat:
+libphonenumber
+= libphonenumber
+(Apache 2.0), compared with a list of all ZIP codes.
+= (Apache 2.0), verglichen mit einer Liste aller Postleitzahlen.
+The lines are approximate
+= Die Grenzen sind ungefähr
+where a county has several codes. Codes from 2022 and later are named, but not asked: they are still rare on signs. Counties:
+= , wo ein County mehrere Vorwahlen hat. Vorwahlen ab 2022 werden genannt, aber nicht abgefragt: Auf Schildern sind sie noch selten. Countys:
+(public domain), simplified. Towns:
+= (gemeinfrei), vereinfacht. Orte:
+(CC BY 4.0). Road map: &copy;
+= (CC BY 4.0). Straßenkarte: &copy;
+easy states
+= einfache Staaten
+If you know the code, you know the state.
+= Kennst du die Vorwahl, kennst du den Staat.
+States with two areas
+= Staaten mit zwei Gebieten
+States with three areas
+= Staaten mit drei Gebieten
+you know the codes of 26 states now
+= du kennst jetzt die Vorwahlen von 26 Staaten
+the big cities are next
+= als Nächstes kommen die Großstädte
+Big cities in the West
+= Großstädte im Westen
+big cities
+= Großstädte
+Big cities from Texas to Tennessee
+= Großstädte von Texas bis Tennessee
+Big cities in the middle
+= Großstädte in der Mitte
+Big cities in the East
+= Großstädte im Osten
+you know the codes of the big cities now
+= du kennst jetzt die Vorwahlen der Großstädte
+The West, part by part
+= Der Westen, Teil für Teil
+all codes
+= alle Vorwahlen
+Texas and the Plains, part by part
+= Texas und die Plains, Teil für Teil
+Great Lakes to the Gulf, part by part
+= Große Seen bis zum Golf, Teil für Teil
+The East, part by part
+= Der Osten, Teil für Teil
+Start with \"States\", then \"Big cities\".
+= Fang mit „Staaten“ an, dann „Städte“.
+\"All codes\" is long: take one part at a time.
+= „Alle“ ist lang: Nimm dir immer einen Teil vor.
+Finish with \"Find it\" for all of them.
+= Zum Schluss alle zusammen mit „Finden“.
+Shop window at night with the phone number 636-9884
+= Schaufenster bei Nacht mit der Telefonnummer 636-9884
+only seven digits: the area code is missing. This is Indianapolis, 317
+= nur sieben Ziffern: Die Vorwahl fehlt. Das ist Indianapolis, 317
+Daniel Schwen
+= Daniel Schwen
+US area codes: easy states
+= Vorwahlen der USA: leicht
+406 is Montana, all of it. Start with the {n} area codes of states that have only one, two or three.
+= 406 ist ganz Montana. Fang mit den {n} Vorwahlen der Staaten an, die nur eine, zwei oder drei haben.
+US area codes: big cities
+= Vorwahlen der USA: Großstädte
+305 is Miami, 214 is Dallas. Learn the area codes of {n} big-city areas, from coast to coast.
+= 305 ist Miami, 214 ist Dallas. Lerne die Vorwahlen von {n} Großstadtgebieten, von Küste zu Küste.
+US area codes: all of them
+= Vorwahlen der USA: alle
+A phone number on a truck tells you where you are. All {n} areas of the USA, one part after the other.
+= Eine Nummer auf einem Lkw verrät, wo du bist. Alle {n} Gebiete der USA, eins nach dem anderen.
+## plates-usa
+Plate map
+= Schilder
+Plates
+= Schilder
+License plate
+= Kennzeichen
+only at the back
+= nur hinten
+front and back
+= vorn und hinten
+Small blue flag
+= Kleine blaue Flagge
+Gold down to the edge
+= Gelb bis zum Rand
+Yellow on top
+= Oben gelb
+Nearly white below
+= Unten fast weiß
+Dark blue bar
+= Dunkelblauer Balken
+Gold on dark blue
+= Gold auf Dunkelblau
+Jagged border of the state
+= Zackige Grenze des Staates
+Red and yellow sun
+= Rot-gelbe Sonne
+Three stars in a circle
+= Drei Sterne im Kreis
+Thin white frame
+= Dünner weißer Rahmen
+Purple hills
+= Lila Hügel
+Red rock arch
+= Roter Felsbogen
+Rainbow
+= Regenbogen
+Colorful, pointed mountains
+= Bunte, spitze Berge
+Large white bird
+= Großer weißer Vogel
+White mountains on green
+= Weiße Berge auf Grün
+Cowboy on a horse
+= Cowboy auf Pferd
+Flat mountain top
+= Flacher Berggipfel
+Red on top
+= Oben rot
+Blue mountains and trees
+= Blaue Berge und Bäume
+Four heads of stone
+= Vier Köpfe aus Stein
+Orange land
+= Oranges Land
+White skyline on blue
+= Weiße Skyline auf Blau
+Green grass
+= Grünes Gras
+Wheat
+= Weizen
+Rays of the sun
+= Sonnenstrahlen
+Red covered bridge
+= Rote überdachte Brücke
+Light beach
+= Heller Strand
+Blue water
+= Blaues Wasser
+Blue on top
+= Oben blau
+Yellow at the bottom
+= Unten gelb
+Dark blue bar, gold line
+= Dunkelblauer Balken, goldene Linie
+Thin lines
+= Dünne Linien
+Blue wave
+= Blaue Welle
+Palm tree
+= Palme
+Black and yellow
+= Schwarz und gelb
+Red and white
+= Rot und weiß
+Red wave
+= Rote Welle
+Blue waves
+= Blaue Wellen
+Three stars, two bars
+= Drei Sterne, zwei Balken
+Small farm in color
+= Kleiner bunter Bauernhof
+White at the bottom
+= Unten weiß
+Round seal
+= Rundes Siegel
+White on top
+= Oben weiß
+Blue at the bottom
+= Unten blau
+Head of Abraham Lincoln
+= Kopf von Abraham Lincoln
+Red number
+= Rote Nummer
+Pale blue wave
+= Hellblaue Welle
+Snow on Mount Rainier
+= Schnee auf dem Mount Rainier
+Dark line of trees
+= Dunkle Baumreihe
+Two oranges
+= Zwei Orangen
+One peach
+= Ein Pfirsich
+Green fir tree
+= Grüne Tanne
+Round gold seal
+= Rundes goldenes Siegel
+Pale diamond
+= Blasse Raute
+Round picture
+= Rundes Bild
+Small bird
+= Kleiner Vogel
+Green number
+= Grüne Nummer
+Red handwriting
+= Rote Schreibschrift
+Red name below
+= Unten roter Name
+Pale old plane
+= Blasses altes Flugzeug
+Pelican
+= Pelikan
+Black star
+= Schwarzer Stern
+Yellow and gold
+= Gelb und Gold
+Only three states. All of them are easy to see from far away.
+= Nur drei Staaten, alle schon von Weitem gut zu erkennen.
+Dark, with light letters
+= Dunkel mit heller Schrift
+The whole plate has one strong color.
+= Das ganze Kennzeichen hat eine kräftige Farbe.
+Pictures in strong colors
+= Kräftige Bilder
+Pictures of the state itself, most of them in the West.
+= Bilder aus dem Staat selbst, die meisten im Westen.
+Pale pictures
+= Blasse Bilder
+From far away you only see light blue on top and another color below.
+= Von Weitem sieht man oben nur Hellblau und unten eine andere Farbe.
+Bars, waves and stripes
+= Balken, Wellen und Streifen
+Look at the upper and the lower edge.
+= Achte auf den oberen und den unteren Rand.
+Light blue
+= Hellblau
+Where is the blue: on top, at the bottom or all over?
+= Wo ist das Blau: oben, unten oder überall?
+Something in the middle
+= Etwas in der Mitte
+The number has a gap, or starts further right. Look at what is there.
+= Die Nummer hat eine Lücke oder beginnt weiter rechts. Schau, was dort ist.
+White, only letters in color
+= Weiß, nur die Schrift ist farbig
+These tell the least. The color of the number is all you have.
+= Diese verraten am wenigsten. Es bleibt nur die Farbe der Nummer.
+Strong gold all over, with a small blue flag in the middle.
+= Überall kräftiges Gelb, in der Mitte eine kleine blaue Flagge.
+Yellow on top, fading to nearly white. In Alaska the gold goes down to the edge.
+= Oben gelb, nach unten fast weiß. In Alaska ist es bis zum Rand gelb.
+Gold with a dark blue bar on top. Plates since 2020 are white, both are common.
+= Gelb mit dunkelblauem Balken oben. Seit 2020 sind neue weiß, beide sind häufig.
+Dark blue with gold letters. The same since 1969.
+= Dunkelblau mit goldener Schrift. Unverändert seit 1969.
+Blue with white letters. The white line is the border of the state.
+= Blau mit weißer Schrift. Die weiße Linie ist die Grenze des Staates.
+Turquoise with a sun. There is also a yellow plate with the same sun.
+= Türkis mit einer Sonne. Es gibt auch ein gelbes mit derselben Sonne.
+Dark blue with a red circle in the middle. Before 2022 it had green hills.
+= Dunkelblau mit rotem Kreis in der Mitte. Vor 2022 waren es grüne Hügel.
+Green all over, with white letters. In Colorado only the top is green.
+= Ganz grün mit weißer Schrift. In Colorado ist nur der obere Rand grün.
+Purple hills and cactuses under an orange sky.
+= Lila Hügel und Kakteen unter orangem Himmel.
+A red rock arch under a blue sky. Another plate of Utah shows a skier.
+= Ein roter Felsbogen unter blauem Himmel. Ein anderes aus Utah zeigt einen Skifahrer.
+A rainbow on white.
+= Ein Regenbogen auf Weiß.
+Orange, yellow and green mountains along the bottom.
+= Unten Berge in Orange, Gelb und Grün.
+A large white bird on blue. New plates since 2024 are red.
+= Ein großer weißer Vogel auf Blau. Seit 2024 sind neue rot.
+White mountains on green along the top, light below.
+= Oben weiße Berge auf Grün, darunter hell.
+A mountain, a lake and a cowboy on a bucking horse. New plates are dark blue.
+= Ein Berg, ein See und ein Cowboy auf bockendem Pferd. Neue sind dunkelblau.
+Red on top, white in the middle, blue at the bottom.
+= Oben rot, in der Mitte weiß, unten blau.
+Mount Rushmore in gray, on pale blue.
+= Mount Rushmore in Grau auf Hellblau.
+Blue sky, orange land and a bison at the bottom right.
+= Blauer Himmel, oranges Land und rechts unten ein Bison.
+A blue strip on top, green grass at the bottom.
+= Oben ein blauer Streifen, unten grünes Gras.
+Rays of the sun on top, yellow wheat at the bottom.
+= Oben Sonnenstrahlen, unten gelber Weizen.
+A red covered bridge, green on both sides.
+= Eine rote überdachte Brücke, links und rechts Grün.
+Blue sky, blue water and a light beach.
+= Blauer Himmel, blaues Wasser und heller Strand.
+Blue on top, white, yellow at the bottom. New plates since 2025 are cream.
+= Oben blau, dann weiß, unten gelb. Seit 2025 sind neue cremefarben.
+A dark blue bar on top with a gold line below it.
+= Oben ein dunkelblauer Balken, darunter eine goldene Linie.
+White with a blue wave at the bottom. Older ones have a blue bar on top.
+= Weiß mit blauer Welle unten. Ältere haben oben einen blauen Balken.
+Gray fading to white, a dark blue bar and a palm tree.
+= Von Grau zu Weiß, dazu ein dunkelblauer Balken und eine Palme.
+The state flag along the bottom.
+= Unten die Flagge des Staates.
+A red wave on top, blue waves at the bottom.
+= Oben eine rote Welle, unten blaue Wellen.
+Red stars and bars in the middle, as on the flag of the city.
+= In der Mitte rote Sterne und Balken wie auf der Flagge der Stadt.
+White, with a small farm at the top right.
+= Weiß mit einem kleinen Bauernhof rechts oben.
+Blue on top, white at the bottom. Kentucky is the other way around.
+= Oben blau, unten weiß. In Kentucky ist es umgekehrt.
+Light blue all over, with a pale round seal.
+= Ganz hellblau mit einem blassen runden Siegel.
+White on top, blue at the bottom. Connecticut is the other way around.
+= Oben weiß, unten blau. In Connecticut ist es umgekehrt.
+Blue on top, a gray head on the left and red numbers.
+= Oben blau, links ein grauer Kopf und rote Nummern.
+White with a pale blue wave. New plates since 2023 are light blue.
+= Weiß mit hellblauer Welle. Seit 2023 sind neue hellblau.
+A pale blue mountain with snow behind the number.
+= Hinter der Nummer ein hellblauer Berg mit Schnee.
+Blue on top and at the bottom, white between.
+= Oben und unten blau, dazwischen weiß.
+Two oranges on the green outline of the state. Green letters.
+= Zwei Orangen auf dem grünen Umriss des Staates. Grüne Schrift.
+A peach. Florida has two oranges and green letters.
+= Ein Pfirsich. Florida hat zwei Orangen und grüne Schrift.
+A green fir tree, pale purple mountains behind it.
+= Eine grüne Tanne, dahinter blasse lila Berge.
+Light brown with a round seal. New plates since 2024 are white.
+= Hellbraun mit rundem Siegel. Seit 2024 sind neue weiß.
+A large pale diamond behind the number. Red name on top.
+= Eine große blasse Raute hinter der Nummer. Oben der Name in Rot.
+A round picture in pale blue, from the floor of the State Capitol.
+= Ein rundes Bild in Hellblau, vom Boden des Kapitols in Lincoln.
+A small bird on the left, a chickadee. New plates since 2025 have a pine tree.
+= Links ein kleiner Vogel, eine Meise. Neue haben seit 2025 eine Kiefer.
+White with red numbers. Blue letters above and below.
+= Weiß mit roter Nummer. Darüber und darunter blaue Schrift.
+White with green letters.
+= Weiß mit grüner Schrift.
+White with blue numbers. Louisiana has the same red handwriting and a pelican.
+= Weiß mit blauer Nummer. Louisiana hat dieselbe rote Schreibschrift und einen Pelikan.
+White with dark blue letters and nothing else.
+= Weiß mit dunkelblauer Schrift, sonst nichts.
+White with blue numbers, the name in red at the bottom.
+= Weiß mit blauer Nummer, unten der Name in Rot.
+Red handwriting as in California, but a pelican in the middle.
+= Rote Schreibschrift wie in Kalifornien, aber in der Mitte ein Pelikan.
+Black on white, with a black star at the top left.
+= Schwarz auf Weiß mit einem schwarzen Stern links oben.
+Old/new
+= Alt/neu
+Blue skyline of landmarks
+= Blaue Skyline
+Pale Liberty Bell
+= Blasse Freiheitsglocke
+White palm on dark blue
+= Weiße Palme auf Dunkelblau
+White star
+= Weißer Stern
+Dark skyline
+= Dunkle Skyline
+Red border
+= Roter Rand
+Pine tree and star
+= Kiefer und Stern
+White flower in a circle
+= Weiße Blüte im Kreis
+Waves
+= Wellen
+Green hills
+= Grüne Hügel
+Abraham Lincoln in the middle
+= Abraham Lincoln in der Mitte
+Farm
+= Bauernhof
+Pale skyline
+= Blasse Skyline
+Blue bar on top
+= Oben blauer Balken
+Small coat of arms
+= Kleines Wappen
+Yellow sky
+= Gelber Himmel
+Red bar on top
+= Oben roter Balken
+Blue bar below
+= Unten blauer Balken
+White star on red
+= Weißer Stern auf Rot
+Blue mountains
+= Blaue Berge
+Red sun
+= Rote Sonne
+Turquoise pattern
+= Türkises Muster
+Yellow on black
+= Gelb auf Schwarz
+New plates
+= Neue Kennzeichen
+Issued since 2020 or later. The newer the picture, the more of them you see.
+= Es gibt sie erst seit 2020 oder später. Je neuer das Bild, desto mehr davon siehst du.
+Older plates
+= Ältere Kennzeichen
+Older designs. Many of them are still allowed, all of them are in older pictures.
+= Ältere Designs. Viele sind noch erlaubt, und auf älteren Bildern sieht man sie alle.
+White with a blue skyline along the bottom. Since 2020.
+= Weiß mit einer blauen Skyline am unteren Rand. Seit 2020.
+Cream with a pale bell and a red name. Since May 2025.
+= Cremefarben mit blasser Glocke und rotem Namen. Seit Mai 2025.
+White with a dark blue square on the left. Since January 2026.
+= Weiß mit einem dunkelblauen Quadrat links. Seit Januar 2026.
+Red with a white star. Since September 2024.
+= Rot mit weißem Stern. Seit September 2024.
+Dark blue with a red border. Replaces the mountain since 2025.
+= Dunkelblau mit rotem Rand. Ersetzt seit 2025 das mit dem Berg.
+Blue on top, yellow at the bottom. Since August 2024.
+= Oben blau, unten gelb. Seit August 2024.
+A green pine tree and a blue star on the left. Since May 2025.
+= Links eine grüne Kiefer und ein blauer Stern. Seit Mai 2025.
+White, with a white flower in a dark circle. Since January 2024.
+= Weiß, mit einer weißen Blüte in einem dunklen Kreis. Seit Januar 2024.
+Light blue all over, with waves. Since January 2023.
+= Ganz hellblau mit Wellen. Seit Januar 2023.
+Green hills below a light sky. From 2006 until 2022.
+= Grüne Hügel unter hellem Himmel. Von 2006 bis 2022.
+Green with white mountains on top: today's plate upside down. Until 2000.
+= Grün, oben weiß: genau umgekehrt wie heute. Bis 2000.
+Abraham Lincoln is in the middle, not on the left. From 2001 to 2017.
+= Abraham Lincoln ist in der Mitte, nicht links. Von 2001 bis 2017.
+Pale blue all over, with a farm in black. From 1997 to 2018.
+= Ganz hellblau mit einem Bauernhof in Schwarz. Von 1997 bis 2018.
+White with a blue bar on top. From 2007 to 2013.
+= Weiß mit blauem Balken oben. Von 2007 bis 2013.
+White with a small coat of arms in the middle. Until 2010.
+= Weiß mit einem kleinen Wappen in der Mitte. Bis 2010.
+Yellow sky, white mountains, blue below. From 2001 to 2017.
+= Gelber Himmel, weiße Berge, unten blau. Von 2001 bis 2017.
+A red bar on top and a blue bar at the bottom. From 2004 to 2010.
+= Oben ein roter, unten ein blauer Balken. Von 2004 bis 2010.
+Blue sky and mountains, a white star at the top left. From 2009 to 2012.
+= Blauer Himmel und Berge, links oben ein weißer Stern. Von 2009 bis 2012.
+Yellow with a red number and a red sun. Still issued next to the turquoise one.
+= Gelb mit roter Nummer und roter Sonne. Gibt es weiterhin neben dem türkisen.
+Black with yellow letters, as in the 1960s. On sale again since 2015.
+= Schwarz mit gelber Schrift wie in den 1960ern. Seit 2015 wieder zu haben.
+Front
+= Vorn
+Front and back
+= Vorn und hinten
+at both ends of the car
+= vorn und hinten
+Only at the back
+= Nur hinten
+Where does a car need a license plate in this state? The arrow keys work too.
+= Wo braucht ein Auto in diesem Staat ein Kennzeichen? Die Pfeiltasten gehen auch.
+No front plate since July 2020. In older pictures cars still have one.
+= Seit Juli 2020 vorn keins mehr. Auf älteren Bildern haben Autos noch eins.
+No front plate since August 2022. In older pictures cars still have one.
+= Seit August 2022 vorn keins mehr. Auf älteren Bildern haben Autos noch eins.
+No front plate since January 2025. In most pictures cars still have one.
+= Seit Januar 2025 vorn keins mehr. Auf den meisten Bildern haben Autos noch eins.
+Since July 2025 only for cars that have a holder for it in front.
+= Seit Juli 2025 nur noch für Autos mit einer Halterung vorn.
+Not for cars that were built without a holder in front.
+= Nicht für Autos, die ohne Halterung vorn gebaut wurden.
+Since June 2026 not for cars that were built without a holder in front.
+= Seit Juni 2026 nicht mehr für Autos, die ohne Halterung vorn gebaut wurden.
+Not for cars that were built without any way to mount one.
+= Nicht für Autos, an denen vorn keins angebracht werden kann.
+One plate is enough from 2029 on.
+= Ab 2029 reicht eins hinten.
+Only the very old white plates with green letters are just at the back.
+= Nur die ganz alten weißen mit grüner Schrift sind allein hinten.
+How to use license plates
+= So helfen Kennzeichen
+The number is blurred, and so is the name of the state. Colors, bars and large pictures stay visible, and that is what you learn here.
+= Nummer und Name des Staates sind verpixelt. Farben, Balken und große Bilder erkennt man trotzdem, und genau die lernst du hier.
+Two real plates with a blurred number: turquoise with a red and yellow sun, and green
+= Zwei echte Kennzeichen mit unscharfer Nummer: türkis mit rot-gelber Sonne, und grün
+Turquoise
+= Türkis
+with a sun
+= mit Sonne
+green
+= grün
+all over
+= überall
+DodgeCaravan17
+= DodgeCaravan17
+, and
+= , und
+Jaycarlcooper
+= Jaycarlcooper
+, plates blurred
+= , Kennzeichen unscharf gemacht
+Front or back?
+= Vorn oder hinten?
+22 states have no plate in front. They form one large block from Pennsylvania to Florida and Arizona, plus Alaska.
+= In 22 Staaten gibt es vorn kein Kennzeichen. Sie bilden einen großen Block von Pennsylvania bis Florida und Arizona, dazu kommt Alaska.
+Look at several cars. Many states have special plates for clubs and universities, and cars travel: what most cars have is what counts.
+= Schau dir mehrere Autos an. Viele Staaten haben Sonderkennzeichen für Vereine und Universitäten, und Autos sind unterwegs: Es zählt, was die meisten haben.
+A white plate alone says little. Use it together with other clues.
+= Ein weißes Kennzeichen allein sagt wenig. Nimm andere Hinweise dazu.
+Wikipedia: US license plates
+= Wikipedia: Kennzeichen der USA
+Photos and dates of every plate.
+= Fotos und Jahreszahlen zu jedem Kennzeichen, auf Englisch.
+All plates are our own simplified drawings, as seen from some distance. Designs and dates:
+= Alle Kennzeichen sind eigene, vereinfachte Zeichnungen, so wie man sie aus einiger Entfernung sieht. Aussehen und Jahreszahlen:
+, photos on
+= , Fotos auf
+and news of the states, for example
+= und Meldungen der Staaten, zum Beispiel
+. "Plates" shows the current plate. If it started in 2023 or later, it is the one before, because Street View has only few of the new ones yet. Nebraska already has the new one, New York the older one. Front plates: the law of every state, checked in December 2026, for example
+= . „Schilder“ zeigt das aktuelle Kennzeichen. Gibt es das erst seit 2023 oder später, ist es das davor, weil Street View von den neuen noch wenige zeigt. Bei Nebraska ist es schon das neue, bei New York das ältere. Kennzeichen vorn: das Gesetz jedes Staates, geprüft im Dezember 2026, zum Beispiel
+. It counts for normal cars. Shapes:
+= . Es gilt für normale Autos. Umrisse:
+(public domain). Road map:
+= (gemeinfrei). Straßenkarte:
+(CC BY 4.0). Alaska and Hawaii are not drawn to scale.
+= (CC BY 4.0). Alaska und Hawaii sind nicht im gleichen Maßstab.
+you know the plates that are easiest to spot
+= du kennst jetzt die auffälligsten Kennzeichen
+now the ones where you have to look closer
+= jetzt kommen die, bei denen man genauer hinsehen muss
+look closer
+= genauer hinsehen
+look-alikes
+= ähnliche
+Easy to mix up
+= Leicht zu verwechseln
+Blue on top.
+= Oben blau.
+Blue at the bottom.
+= Unten blau.
+Red handwriting, nothing in the middle.
+= Rote Schreibschrift, in der Mitte nichts.
+Red handwriting and a pelican.
+= Rote Schreibschrift und ein Pelikan.
+Two oranges, green letters.
+= Zwei Orangen, grüne Schrift.
+One peach, black letters.
+= Ein Pfirsich, schwarze Schrift.
+Blue on top, yellow at the bottom.
+= Oben blau, unten gelb.
+Blue on top, white at the bottom.
+= Oben blau, unten weiß.
+Four pairs that look the same at first.
+= Vier Paare, die auf den ersten Blick gleich aussehen.
+All plates
+= Alle Kennzeichen
+old and new
+= alt und neu
+front plate
+= vorn
+22 states, and 21 of them touch each other. Everywhere else cars have a plate in front, too.
+= 22 Staaten, und 21 davon hängen zusammen. Überall sonst haben Autos auch vorn ein Kennzeichen.
+The South
+= Der Süden
+From Oklahoma to the Atlantic. Not Texas and not Virginia.
+= Von Oklahoma bis zum Atlantik. Nicht Texas und nicht Virginia.
+From Indiana to Delaware
+= Von Indiana bis Delaware
+Not Illinois, New York, New Jersey and Maryland.
+= Nicht Illinois, New York, New Jersey und Maryland.
+From Kansas to Arizona
+= Von Kansas bis Arizona
+Not Colorado, Nevada and California.
+= Nicht Colorado, Nevada und Kalifornien.
+Hawaii needs both.
+= Hawaii braucht beide.
+It depends on the year
+= Es kommt auf das Jahr an
+None since July 2020.
+= Keins mehr seit Juli 2020.
+None since August 2022.
+= Keins mehr seit August 2022.
+None since January 2025.
+= Keins mehr seit Januar 2025.
+Since July 2025 only with a holder in front.
+= Seit Juli 2025 nur mit Halterung vorn.
+Look at the date of the picture. Before that, these states had plates in front, too.
+= Achte auf das Datum des Bildes. Vorher hatten Autos dort auch vorn ein Kennzeichen.
+Start with \"Plates\" and the group \"Dark, with light letters\".
+= Beginne mit „Schilder“ und der Gruppe „Dunkel mit heller Schrift“.
+Then do \"Front\": one look at a parked car rules out half of the country.
+= Dann kommt „Vorn“: Ein Blick auf ein parkendes Auto schließt das halbe Land aus.
+\"Old/new\" is the last step.
+= „Alt/neu“ ist der letzte Schritt.
+US license plates
+= Kennzeichen der USA
+The number is blurred, but the colors stay: learn the plates of all 50 states and Washington, D.C.
+= Die Nummer ist verwischt, die Farben bleiben: Lerne die Kennzeichen aller 50 Staaten und von Washington, D.C.
+US license plates: old and new
+= Kennzeichen der USA: alt und neu
+States change their plates, and old pictures show old ones. {n} plates that you will see as well.
+= Staaten wechseln ihre Kennzeichen, alte Bilder zeigen alte. {n} weitere, die du auch sehen wirst.
+US license plates: front or back?
+= Kennzeichen der USA: vorn?
+22 states have no plate at the front of a car. One parked car rules out half of the country.
+= In 22 Staaten haben Autos vorn kein Kennzeichen. Ein geparktes Auto schließt das halbe Land aus.
+## country-codes-world
+e.g. Croatia, .hr or +385
+= z. B. Kroatien, .hr oder +385
+Endings
+= Endungen
+ending
+= Endung
+endings
+= Endungen
+No ending of its own.
+= Keine eigene Endung.
+Not the English name
+= Nicht vom englischen Namen
+The ending comes from the name in another language: .de is Deutschland.
+= Die Endung kommt vom Namen in einer anderen Sprache: .hr ist Hrvatska.
+Look-alikes
+= Zum Verwechseln
+One letter makes the difference: .sk or .si, .at or .au, .lt or .lv.
+= Ein Buchstabe macht den Unterschied: .sk oder .si, .at oder .au, .lt oder .lv.
+The rest of Europe. Most endings are the start of the English name.
+= Der Rest von Europa. Meist ist die Endung der Anfang des englischen Namens.
+From Turkey to Japan, without Southeast Asia.
+= Von der Türkei bis Japan, ohne Südostasien.
+Southeast Asia and the Pacific
+= Südostasien und Pazifik
+From Laos to New Zealand.
+= Von Laos bis Neuseeland.
+All but South Africa, that is .za.
+= Alle außer Südafrika, das ist .za.
+From Canada to Panama.
+= Von Kanada bis Panama.
+Often with .com in front: .com.br, .com.ar. Chile is just .cl.
+= Oft mit .com davor: .com.br, .com.ar. Chile hat nur .cl.
+code
+= Vorwahl
+codes
+= Vorwahlen
+No code of its own.
+= Keine eigene Vorwahl.
++1 and +7
+= +1 und +7
+Only one digit: +1 is North America, +7 Russia and Kazakhstan.
+= Nur eine Ziffer: +1 ist Nordamerika, +7 Russland und Kasachstan.
++30 to +39
+= +30 bis +39
+Seven countries, from the Netherlands to Greece.
+= Sieben Länder, von den Niederlanden bis Griechenland.
+From Portugal to Finland, most of them small.
+= Von Portugal bis Finnland, meist kleine Länder.
++37x and +38x
+= +37x und +38x
++370 to +372 are the Baltic states. Nearly all +38x were Yugoslavia once.
+= +370 bis +372 sind die baltischen Staaten. Fast alle +38x gehörten früher zu Jugoslawien.
+The middle and the north of Europe, the United Kingdom and Romania.
+= Die Mitte und der Norden Europas, Großbritannien und Rumänien.
+Latin America, from Mexico down to Argentina.
+= Lateinamerika, von Mexiko bis Argentinien.
+Southeast Asia, Australia and New Zealand.
+= Südostasien, Australien und Neuseeland.
+East Asia, Vietnam, Laos and Cambodia, and Bangladesh.
+= Ostasien, Vietnam, Laos und Kambodscha, dazu Bangladesch.
+From Turkey and the Middle East to India and Mongolia.
+= Von der Türkei und dem Nahen Osten bis Indien und zur Mongolei.
+Africa. Only South Africa and Egypt have two digits.
+= Afrika. Nur Südafrika und Ägypten haben zwei Ziffern.
+Mixed
+= Mix
+country code
+= Ländercode
+country codes
+= Ländercodes
+No ending and no code of its own.
+= Weder eigene Endung noch eigene Vorwahl.
+How to use endings and codes
+= So helfen Endungen und Vorwahlen
+Vans, shop signs and ads often show a web address, sometimes a phone number with a plus. Both give you the country:
+= Auf Lieferwagen, Ladenschildern und Werbung steht oft eine Webadresse, manchmal auch eine Telefonnummer mit Plus. Beides verrät dir das Land:
+are Switzerland.
+= sind die Schweiz.
+The first digit after the plus is the part of the world: 3 and 4 are Europe, 5 is Latin America, 2 is Africa.
+= Die erste Ziffer nach dem Plus steht für den Teil der Welt: 3 und 4 sind Europa, 5 ist Lateinamerika, 2 ist Afrika.
+.com is everywhere, and so are foreign endings such as .tv or .io. Trust an address only when the language, the plates or the road fit, too.
+= .com gibt es überall, fremde Endungen wie .tv oder .io auch. Verlass dich nur auf eine Adresse, wenn auch Sprache, Kennzeichen oder Straße passen.
+IANA: all endings
+= IANA: alle Endungen
+The official list, with who runs each one.
+= Die offizielle Liste, mit dem Betreiber jeder Endung.
+Endings:
+= Endungen:
+Public Suffix List
+= Public Suffix List
+. Calling codes:
+= . Vorwahlen:
+libphonenumber
+= libphonenumber
+, both after the list of the ITU. The source is linked below every entry. The signs are our own drawings. Font:
+= , beide nach der Liste der ITU. Die Quelle ist unter jedem Eintrag verlinkt. Die Schilder sind selbst gezeichnet. Schrift:
+(SIL Open Font License). Outlines:
+= (SIL Open Font License). Umrisse:
+(public domain), simplified. Borders and names are no political statement. As of December 2026.
+= (gemeinfrei), vereinfacht. Grenzen und Namen sind keine politische Aussage. Stand: Dezember 2026.
+These are the hard ones. Each comes from the name in another language.
+= Das sind die schweren. Jede kommt vom Namen in einer anderen Sprache.
+Look-alikes: two of each
+= Zum Verwechseln: immer zwei
+Austria or Australia, Slovenia or Slovakia, Lithuania or Latvia, Poland or Portugal.
+= Österreich oder Australien, Slowenien oder Slowakei, Litauen oder Lettland, Polen oder Portugal.
+More look-alikes
+= Noch mehr zum Verwechseln
+Read both letters. The first one alone says nothing.
+= Lies beide Buchstaben. Der erste allein sagt nichts.
+Endings of Western and Northern Europe
+= Endungen: West- und Nordeuropa
+Endings of Central and Southeastern Europe
+= Endungen: Mittel- und Südosteuropa
+Endings of small countries in Europe
+= Endungen: kleine Länder in Europa
+Endings of Southeast Asia and New Zealand
+= Endungen: Südostasien und Neuseeland
+Endings of East and South Asia
+= Endungen: Ost- und Südasien
+Endings of the Middle East and Central Asia
+= Endungen: Naher Osten und Zentralasien
+Endings of the Americas
+= Endungen: Nord- und Mittelamerika
+Endings of South America
+= Endungen: Südamerika
+Often with .com in front, such as .com.br. Chile is just .cl.
+= Oft mit .com davor, wie .com.br. Chile hat nur .cl.
+Endings of Africa
+= Endungen: Afrika
+you know the endings now
+= die Endungen kennst du jetzt
+the calling codes are next
+= jetzt kommen die Vorwahlen
+calling codes
+= Vorwahlen
+It tells the part of the world: 1 North America, 2 Africa, 3 and 4 Europe, 5 Latin America, 6 Southeast Asia and Oceania, 7 Russia and Kazakhstan, 8 East Asia, 9 the rest of Asia.
+= Sie steht für den Teil der Welt: 1 Nordamerika, 2 Afrika, 3 und 4 Europa, 5 Lateinamerika, 6 Südostasien und Ozeanien, 7 Russland und Kasachstan, 8 Ostasien, 9 der Rest von Asien.
++4: from Romania to Norway
+= +4: von Rumänien bis Norwegen
++35: from Portugal to Finland
+= +35: von Portugal bis Finnland
++37 and +38
+= +37 und +38
++5: Latin America
+= +5: Lateinamerika
++6 and +8: from New Zealand to Japan
+= +6 und +8: von Neuseeland bis Japan
++9: from Turkey to Mongolia
+= +9: von der Türkei bis zur Mongolei
++2: Africa
+= +2: Afrika
+Endings and codes mixed
+= Endungen und Vorwahlen gemischt
+mixed
+= gemischt
+Each question shows the ending or the code.
+= Jede Frage zeigt die Endung oder die Vorwahl.
+Start with \"Endings\": first \"Not the English name\", then \"Look-alikes\".
+= Beginne mit „Endungen“: zuerst „Nicht vom englischen Namen“, dann „Zum Verwechseln“.
+Then the calling codes, one first digit at a time.
+= Dann die Vorwahlen, eine Anfangsziffer nach der anderen.
+In the game, look at vans and shop windows. Several addresses with the same ending are a good sign.
+= Schau im Spiel auf Lieferwagen und Schaufenster. Mehrere Adressen mit derselben Endung sind ein gutes Zeichen.
+Parcel van with the address www.ppl.cz on its back door
+= Paketwagen mit der Adresse www.ppl.cz auf der Hecktür
+www.ppl
+= www.ppl
+ŠJů
+= ŠJů
+Internet endings
+= Internet-Endungen
+Vans and shop signs show a web address: .ch is Switzerland, .hr is Croatia. Learn whose ending it is.
+= Lieferwagen und Schilder zeigen Webadressen: .ch ist die Schweiz, .hr Kroatien. Lerne, wem welche gehört.
+Country calling codes
+= Ländervorwahlen
+A phone number with a plus gives you the country: +41 is Switzerland, +56 is Chile. Learn them all.
+= Eine Nummer mit Plus verrät das Land: +41 ist die Schweiz, +56 ist Chile. Lerne sie alle.
+Country codes: endings and numbers
+= Endungen und Ländervorwahlen
+First .cz, then +420: endings and calling codes in turn, until you know every country by both.
+= Erst .cz, dann +420: Endungen und Vorwahlen im Wechsel, bis du jedes Land an beidem erkennst.
+## phone-codes-spain
+West of Madrid, Extremadura, Canarias
+= Westlich von Madrid, Extremadura, Canarias
+The north around Bilbao, and Guadalajara
+= Der Norden um Bilbao, dazu Guadalajara
+Aragón, the rest of Catalunya, Balears
+= Aragón, der Rest von Catalunya, Balears
+The northwest
+= Der Nordwesten
+e.g. 954 12 34 56 or Bilbao
+= z. B. 954 12 34 56 oder Bilbao
+First 2 digits
+= Erste 2 Ziffern
+Only the triangle around the capital.
+= Nur das Dreieck um die Hauptstadt.
+Nearly the whole west, down to the border with Portugal.
+= Fast der ganze Westen, bis zur Grenze zu Portugal.
+Only one province. The rest of Catalunya has 97.
+= Nur eine Provinz. Der Rest von Catalunya hat 97.
+The coast in the middle of the north, up to France.
+= Die Küste in der Mitte des Nordens, bis Frankreich.
+The whole south, and nothing else.
+= Der ganze Süden, sonst nichts.
+The coast in the east and what is behind it.
+= Die Küste im Osten und das Land dahinter.
+From the Pyrenees to the islands in the Mediterranean.
+= Von den Pyrenäen bis zu den Inseln im Mittelmeer.
+Galicia, Asturias and the land south of them.
+= Galicia, Asturias und das Land südlich davon.
+3rd digit
+= 3. Ziffer
+Capital
+= Hauptstadt
+920, 921 and 925 touch Madrid. 922 and 928 are the Canarias, far out in the Atlantic.
+= 920, 921 und 925 grenzen an Madrid. 922 und 928 sind die Canarias, weit draußen im Atlantik.
+941 to 948 are side by side in the north. 949 is Guadalajara, next to Madrid.
+= 941 bis 948 liegen im Norden nebeneinander. 949 ist Guadalajara, neben Madrid.
+The big cities have two codes: 954 and 955 are Sevilla, 951 and 952 Málaga.
+= Die großen Städte haben zwei Vorwahlen: 954 und 955 sind Sevilla, 951 und 952 Málaga.
+960 to 963 are Valencia, 964 is north of it, 965 and 966 are south. 967 and 969 have no coast.
+= 960 bis 963 sind Valencia, 964 liegt nördlich, 965 und 966 südlich davon. 967 und 969 haben keine Küste.
+972, 973 and 977 are Catalunya, 974, 976 and 978 Aragón. 971 is the islands.
+= 972, 973 und 977 sind Catalunya, 974, 976 und 978 Aragón. 971 sind die Inseln.
+981, 982, 986 and 988 are Galicia, 984 and 985 Asturias. The other three are Castilla y León.
+= 981, 982, 986 und 988 sind Galicia, 984 und 985 Asturias. Die anderen drei sind Castilla y León.
+Two digits are enough.
+= Zwei Ziffern reichen.
+West of Madrid.
+= Westlich von Madrid.
+North of Madrid.
+= Nördlich von Madrid.
+At the border with Portugal.
+= An der Grenze zu Portugal.
+The south of Extremadura.
+= Der Süden der Extremadura.
+The southwest of La Mancha.
+= Der Südwesten von La Mancha.
+Small, on the Ebro.
+= Klein, am Ebro.
+The coast next to France.
+= Die Küste neben Frankreich.
+The coast around Bilbao, often written 94.
+= Die Küste um Bilbao, oft nur als 94 geschrieben.
+The one of País Vasco without a coast.
+= Die einzige im País Vasco ohne Küste.
+From Cantabria down to Segovia.
+= Von Cantabria bis Segovia.
+The west of the Pyrenees.
+= Der Westen der Pyrenäen.
+The only 94 next to Madrid.
+= Die einzige 94 neben Madrid.
+The dry east.
+= Der trockene Osten.
+In the west, on the lower Guadalquivir.
+= Im Westen, am unteren Guadalquivir.
+Between Sevilla and Jaén.
+= Zwischen Sevilla und Jaén.
+The middle of the coast, often written 96.
+= Die Mitte der Küste, oft nur als 96 geschrieben.
+North of Valencia.
+= Nördlich von Valencia.
+South of Valencia.
+= Südlich von Valencia.
+Inland, next to Murcia.
+= Im Landesinneren, neben Murcia.
+The south.
+= Der Süden.
+Inland, east of Madrid.
+= Im Landesinneren, östlich von Madrid.
+The corner next to France.
+= Die Ecke neben Frankreich.
+Inland, up to the Pyrenees.
+= Im Landesinneren, bis zu den Pyrenäen.
+The north of Aragón, in the Pyrenees.
+= Der Norden von Aragón, in den Pyrenäen.
+Between Burgos and Zaragoza.
+= Zwischen Burgos und Zaragoza.
+The middle of Aragón, on the Ebro.
+= Die Mitte von Aragón, am Ebro.
+The south of Aragón.
+= Der Süden von Aragón.
+All alone: it touches no other 97.
+= Ganz allein: Sie grenzt an keine andere 97.
+At the northeast corner of Portugal.
+= An der Nordostecke von Portugal.
+The northwest tip.
+= Die Nordwestspitze.
+The middle of Castilla y León.
+= Die Mitte von Castilla y León.
+South of Asturias.
+= Südlich von Asturias.
+A number has nine digits, without a 0 in front. The first two give you the part of the country, the third one the province:
+= Eine Nummer hat neun Ziffern, ohne 0 davor. Die ersten zwei verraten den Teil des Landes, die dritte die Provinz:
+4 is Sevilla.
+= 4 ist Sevilla.
+Madrid and Barcelona need only two:
+= Madrid und Barcelona brauchen nur zwei:
+. Some provinces have more than one code, such as Sevilla with 954 and 955.
+= . Manche Provinzen haben mehrere Vorwahlen, etwa Sevilla mit 954 und 955.
+An 8 in front is rarer and means the same place:
+= Eine 8 am Anfang ist seltener und meint denselben Ort:
+is A Coruña like 981.
+= ist A Coruña wie 981.
+6 and 7 are cell phones and no hint. 800 and 900 to 902 say nothing about the place either.
+= 6 und 7 sind Handys und kein Hinweis. Auch 800 und 900 bis 902 sagen nichts über den Ort.
+, the same as in the list of Google's
+= , genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The second codes with 8:
+= . Die zweiten Vorwahlen mit 8:
+numbering guide of the ministry
+= Leitfaden des Ministeriums
+. Borders:
+= . Grenzen:
+. The Canarias are drawn in the corner.
+= . Die Canarias sind in der Ecke gezeichnet.
+The first two digits
+= Die ersten zwei Ziffern
+first 2 digits
+= erste 2 Ziffern
+Every number starts with 9. The second digit gives you the part of the country. Begin with the three easy ones: 91 Madrid, 93 Barcelona, 95 the south.
+= Jede Nummer beginnt mit 9. Die zweite Ziffer verrät den Teil des Landes. Beginne mit den drei leichten: 91 Madrid, 93 Barcelona, 95 der Süden.
+you already know the part of the country from two digits
+= den Teil des Landes erkennst du schon an zwei Ziffern
+the third digit gets you to the province
+= mit der dritten Ziffer kommst du zur Provinz
+The biggest cities
+= Die größten Städte
+big cities
+= große Städte
+Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma and Bilbao. You will see these most often.
+= Madrid, Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Murcia, Palma und Bilbao. Diese siehst du am häufigsten.
+Van of a winery with the number 957 53 74 45
+= Lieferwagen einer Weinkellerei mit der Nummer 957 53 74 45
+CFA1877
+= CFA1877
+Spain phone codes: 2 digits
+= Vorwahlen Spanien: 2 Ziffern
+91 is Madrid, 93 is Barcelona. The first two digits of a phone number split Spain into {n} zones.
+= 91 ist Madrid, 93 ist Barcelona. Die ersten zwei Ziffern einer Nummer teilen Spanien in {n} Zonen.
+Spain phone codes: provinces
+= Vorwahlen Spanien: Provinzen
+A phone number on a shop is enough: its first digits lead you to one of {n} provinces of Spain.
+= Eine Nummer an einem Laden reicht: Ihre ersten Ziffern führen dich zu einer von {n} Provinzen Spaniens.

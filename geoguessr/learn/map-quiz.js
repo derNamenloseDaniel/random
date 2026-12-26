@@ -5,7 +5,7 @@ const C = window.LEARN, D = window.LEARN_DATA, GEO = window.LEARN_GEO, FAM = C.f
 const playBtn = `<a class="gg" href="${PLAY}" target="_blank" rel="noopener" title="Phone code maps for ${C.country} on GeoGuessr"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1C5.9 1 1 5.8 1 11.8 1 19.600 12 29 12 29s11-9.400 11-17.200C23 5.800 18.100 1 12 1z" fill="#e8323c" stroke="#fff" stroke-width="2"/><circle cx="12" cy="11.500" r="4.200" fill="#fff"/></svg>Play on GeoGuessr</a>`;
 document.body.innerHTML = `
 <header>
-  <div class="name"><a href="learnable-overview.html">← All maps</a><h1 style="display:grid">${HIST.headline(C.views)}</h1></div>
+  <div class="name">${HIST.BRAND}<h1 style="display:grid">${HIST.headline(C.views)}</h1></div>
   ${focusTop}
   ${C.lesson ? '<button id="learn" title="A short guided lesson"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2 1 8.500 14 15l13-6.500z" fill="#fff"/><path d="M6 12.500v5.300c0 1.900 3.600 3.700 8 3.700s8-1.800 8-3.700v-5.300l-8 4z" fill="#fff" opacity=".85"/><path d="M25.500 9.500v7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="25.500" cy="18" r="1.800" fill="#fff"/></svg>Teach me</button>' : ""}
   <div class="seg" role="group" aria-label="Digits to learn"><button id="m2" title="The first two digits: big regions (2)">2-digit</button><button id="m3" title="Three digits: finer regions. Same color means same first two digits (3)">3-digit</button>${window.LEARN.other ? `<a href="${window.LEARN.other.page}" title="${window.LEARN.other.title}"><span>${window.LEARN.other.label}</span><span>${window.LEARN.other.short}</span></a>` : ""}</div>

@@ -86,7 +86,7 @@ $("#cats").addEventListener("change", e => { place = e.target.value; sections();
 
 /* ---- search over all maps ---- */
 /* every searchable thing of a map: mode, key, shown code, name, second name */
-const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.filter(o => !o.same && !o.quiet).flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old]) => ({mode:o.id, k, old, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
+const things = m => { const ix = index(m); return !ix ? [] : m.quiz ? m.modes.filter(o => !o.same && !o.quiet).flatMap(o => (ix.items[o.id] || []).map(([k, n, a, , old, also]) => ({mode:o.id, k, old, also, code:m.cc ? m.trunk + k : a && a.length < 6 ? a : /^\d+$/.test(k) ? k : "", name:n, city:a && a.length > 5 ? a : ""}))) : ix.codes.map(([k, n, c]) => ({mode:k.length > 2 ? 3 : 2, k, code:m.trunk + k, name:n, city:c})); };
 const hit = (m, x, r) => ({m, code:x.code, name:x.name, city:x.city, url:href(m, x.mode, "&find=" + encodeURIComponent(m.cc ? m.trunk + x.k : x.name)), iso:m.iso || x.k.slice(0, 2), r}); // iso: the country on the world map
 /* "phone", "cod", "phone vietnam", "vietnam phone": the maps of a category, of a country or continent in it. Every word has to be the beginning of a known one */
 const wordsOf = m => fold(`${CAT.categories.find(c => c.id === m.cat).words} ${m.topic}`).split(/\s+/).filter(w => w !== "and"), begins = (list, w, n) => w.length >= n && list.some(x => x.startsWith(w));
@@ -109,7 +109,7 @@ function search(t, maps = CAT.maps) {
     for (const m of maps.filter(m => m.cc)) {
       let x = d; if (intl) { if (!d.startsWith(m.cc)) { if (m.cc.startsWith(d)) out.push({m, code:"+" + m.cc, name:"All codes", url:m.page}); continue; } x = d.slice(m.cc.length); if (m.cc === "54") x = x.replace(/^9/, ""); if (!x) { out.push({m, code:"+" + m.cc, name:"All codes", url:m.page}); continue; } }
       x = x.replace(/^0/, ""); if (!x) continue; const cs = things(m);
-      const full = cs.filter(c => x.startsWith(c.k)).sort((a, b) => b.k.length - a.k.length).slice(0, 1), part = full.length ? [] : cs.filter(c => c.k.startsWith(x)).slice(0, 5);
+      const full = cs.filter(c => x.startsWith(c.k) || c.also?.split(" ").some(o => x.startsWith(o))).sort((a, b) => b.k.length - a.k.length).slice(0, 1), part = full.length ? [] : cs.filter(c => c.k.startsWith(x)).slice(0, 5);
       for (const c of [...full, ...part]) out.push(hit(m, c, full.length ? 0 : 1));
     }
   } else if (!road) {

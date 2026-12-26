@@ -75,7 +75,7 @@ window.Connect = (() => {
     const c = q("#cfile"); if (c) c.onchange = async () => { try { S.open(await c.files[0].text()); note = "Geladen. Dein Fortschritt hier ist geblieben."; } catch { note = "Diese Datei passt hier nicht."; } go(view); };
   }
   const said = (b, t) => { const w = b.textContent; b.textContent = t; setTimeout(() => b.textContent = w, 1800); };
-  async function send(b, url, text) { if (navigator.share) try { return await navigator.share({title:"Lernkarten", text, url}); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(url); said(b, "Kopiert"); } catch { prompt("Kopiere diesen Link:", url); } }
+  async function send(b, url, text) { if (navigator.share) try { return await navigator.share({title:"Learnable maps", text, url}); } catch (e) { if (e.name === "AbortError") return; } try { await navigator.clipboard.writeText(url); said(b, "Kopiert"); } catch { prompt("Kopiere diesen Link:", url); } }
   const DO = {
     close:() => d.close(), show:() => go("show"), yes:() => allow(true).catch(e => { note = why(e); go("again"); }), no:() => allow(false),
     link:b => send(b, linkOf(pairing()), "Öffne das auf dem anderen Gerät. Der Link geht einmal, 30 Minuten lang."), rescue:b => { S.save("learn.sync", {...S.me(), kept:1}); send(b, rescue(), "Mein Rettungslink für die Lernkarten. Nicht weitergeben."); },
