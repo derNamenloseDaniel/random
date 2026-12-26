@@ -315,8 +315,6 @@ That was {0}.
 = Das war {0}.
 Not {0}.
 = Nicht {0}.
-This is the flag of
-= Das ist die Flagge von
 , marked in yellow.
 = , gelb markiert.
 is {0} capital of
@@ -2785,3 +2783,17 @@ Open pages notice a new version and load it, never during a quiz.
 = Offene Seiten bemerken eine neue Version und laden sie, nie während eines Quiz.
 Japan: seven more photos of pole plates.
 = Japan: sieben weitere Fotos von Mastschildern.
+Asked:
+= Gefragt:
+{0} has this flag:
+= {0} {=_de.hat(I[p[0]].n)} diese Flagge:
+{0} has this outline:
+= {0} {=_de.hat(I[p[0]].n)} diesen Umriss:
+{0} has this:
+= {0} {=_de.hat(I[p[0]].n)} das hier:
+{0} has this one:
+= {0} {=_de.hat(I[p[0]].n)} das hier:
+has this {0} too, but is not asked here. Which other {1} has it?
+= {=_de.hat(I[k].n)} {=_de.diesen(THING())} auch, ist hier aber nicht gefragt. Wo gibt es das noch?
+These are
+= Das sind
