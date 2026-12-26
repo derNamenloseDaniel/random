@@ -10868,9 +10868,9 @@ Long, from Belgium to the south, around Verdun.
 Around Metz, next to Luxembourg and Germany.
 = Um Metz, neben Luxemburg und Deutschland.
 The north of Alsace, around Strasbourg.
-= Der Norden vom Elsass, um Straßburg.
+= Der Norden des Elsass, um Straßburg.
 The south of Alsace, around Mulhouse.
-= Der Süden vom Elsass, um Mülhausen.
+= Der Süden des Elsass, um Mülhausen.
 The west side of the mountains, around Épinal.
 = Die Westseite der Berge, um Épinal.
 The north coast, around Saint-Brieuc.
@@ -10925,10 +10925,10 @@ The coast around La Rochelle.
 = Die Küste um La Rochelle.
 The east, around Brive-la-Gaillarde.
 = Der Osten, um Brive-la-Gaillarde.
-The northeast, around Guéret. Hardly any people.
-= Der Nordosten, um Guéret. Kaum Menschen.
+The northeast, around Guéret. The second fewest people.
+= Der Nordosten, um Guéret. Die zweitwenigsten Einwohner.
 Around Périgueux, with many castles.
-= Um Périgueux, mit vielen Burgen.
+= Um Périgueux, mit vielen Burgen und Schlössern.
 Around Bordeaux. The largest one.
 = Um Bordeaux. Das größte von allen.
 Flat pine forest on the coast south of Bordeaux.
@@ -10957,8 +10957,8 @@ Around Grenoble, almost to Lyon.
 = Um Grenoble, fast bis Lyon.
 West of Lyon, around Saint-Étienne.
 = Westlich von Lyon, um Saint-Étienne.
-The south, around Le Puy-en-Velay.
-= Der Süden, um Le Puy-en-Velay.
+Southwest of Saint-Étienne, around Le Puy-en-Velay.
+= Südwestlich von Saint-Étienne, um Le Puy-en-Velay.
 The volcanoes around Clermont-Ferrand.
 = Die Vulkane um Clermont-Ferrand.
 Small, around Lyon.
@@ -10971,8 +10971,8 @@ The Pyrenees next to Andorra.
 = Die Pyrenäen neben Andorra.
 Around Carcassonne, out to the coast at Narbonne.
 = Um Carcassonne, bis zur Küste bei Narbonne.
-Large and hilly, around Rodez, with the bridge of Millau.
-= Groß und hügelig, um Rodez, mit der Brücke von Millau.
+Large, around Rodez, with the bridge of Millau.
+= Groß, um Rodez, mit der Brücke von Millau.
 The east, around Nîmes.
 = Der Osten, um Nîmes.
 Around Toulouse, with a narrow arm into the Pyrenees.
@@ -10984,7 +10984,7 @@ The coast around Montpellier.
 The north, around Cahors.
 = Der Norden, um Cahors.
 The northeast, around Mende. The fewest people of all.
-= Der Nordosten, um Mende. Die wenigsten Menschen von allen.
+= Der Nordosten, um Mende. Die wenigsten Einwohner von allen.
 The Pyrenees around Tarbes and Lourdes.
 = Die Pyrenäen um Tarbes und Lourdes.
 The coast next to Spain. Some signs are also in Catalan.
@@ -10995,8 +10995,8 @@ Small, north of Toulouse, around Montauban.
 = Klein, nördlich von Toulouse, um Montauban.
 Without a coast, around Manosque.
 = Ohne Küste, um Manosque.
-The high north, around Gap.
-= Der hohe Norden, um Gap.
+The mountains in the north, around Gap.
+= Die Berge im Norden, um Gap.
 The corner next to Italy, around Nice.
 = Die Ecke neben Italien, um Nizza.
 Around Marseille, with the delta of the Rhône.
@@ -11151,7 +11151,7 @@ Next number, next door: the south
 = Nachbarn mit Nachbarnummern: der Süden
 pair
 = Paar
-Click any of these two.
+Click either of the two.
 = Klick eines der beiden an.
 The numbers follow the alphabet. Where two names share a word, they often lie side by side.
 = Die Nummern folgen dem Alphabet. Haben zwei Namen ein Wort gemeinsam, liegen sie oft nebeneinander.
