@@ -28,7 +28,7 @@ window.Journey = (() => {
       <div class="jside">${all.length ? `<ol class="jlist">${show.map(entry).join("")}</ol>${all.length > FEW ? `<button class="link" id="jall" aria-expanded="${!!open}">${open ? "Weniger zeigen" : `Alle ${all.length} zeigen`}</button>` : ""}` : ""}</div></div></section>`;
   }
   async function share() {
-    const l = light(), t = HIST.tally(), n = lit(l), stats = [[n, places(n)], [t.areas, "Gebiete gelernt"], [t.perfect, t.perfect === 1 ? "perfekte Runde" : "perfekte Runden"], [t.stars, "Sterne"], [t.points, "Punkte"]].filter(s => s[0]).map(([v, w]) => [num(v), w]), tone = v => `hsl(146 ${Math.round(34 + 30 * v)}% ${Math.round(30 + 28 * v)}%)`;
+    const l = light(), t = HIST.tally(), n = lit(l), stats = [[n, places(n)], [t.areas, "Gebiete gelernt"], [t.perfect, t.perfect === 1 ? "perfekte Runde" : "perfekte Runden"], [t.stars, "Sterne"], [t.points, "Punkte"]].filter(s => s[0]).map(([v, w]) => [num(v), w]), tone = v => `hsl(98 ${Math.round(34 + 26 * v)}% ${Math.round(34 + 20 * v)}%)`;
     HIST.share(HIST.journeyCard({face:await Profile.image(), stats, map:{fit:A.fit, shapes:Object.keys(A.items).map(k => [A.items[k][0], l[k] ? tone(l[k]) : ""])}}), `Meine GeoGuessr-Reise: ${stats.map(([v, w]) => `${v} ${w}`).join(", ")}.`, "learnable-overview.html");
   }
   return {html, share, light, map};

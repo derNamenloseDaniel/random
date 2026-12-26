@@ -30,7 +30,7 @@ jobs:
           - {group: moving, suites: moving}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card score zone eye bars four bubbles dots pointer move}
-          - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}
+          - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 close glide area same told steps tips old}
           - {group: quiz-1, suites: data codes fourth quiz_usa quiz_usa_roads quiz_phone_1 quiz_phone_2 quiz_phone_3}
           - {group: quiz-2, suites: quiz_america quiz_europe quiz_roads quiz_roads_no}
           - {group: quiz-3, suites: quiz_asia names_1 names_2 names_3}
@@ -38,7 +38,7 @@ jobs:
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
           - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write world rush level likes pictures hard mix high fit_codes fit_roads}
           - {group: play, suites: sync live live_countries duel feel journey zoom nudge again sound picks_1 picks_2}
-          - {group: friends, suites: friends chat cosmetics honor emoji}
+          - {group: friends, suites: friends chat cosmetics honors emoji}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: france, suites: quiz_france lessons_france}
@@ -50,14 +50,18 @@ jobs:
           - {group: codes, suites: codes_spain codes_world lessons_codes}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
           - {group: result, suites: result_1 result_2 result_3 result_4}
+          - {group: overlap-1, suites: overlap_1 overlap_2 overlap_3 overlap_4}
+          - {group: overlap-2, suites: overlap_5 overlap_6 overlap_7 overlap_duel}
     defaults:
       run:
         working-directory: tests
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
-      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'moving') || contains(matrix.suites, 'address')
+      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'overlap_duel') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'moving') || contains(matrix.suites, 'address')
         run: npx -y wrangler@4.177.0 --version
+      - if: contains(matrix.suites, 'overlap') # the German pages as they will be published
+        run: node ../geoguessr/learn/tools/translate.js
       - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suites }}
       - if: failure()
         uses: actions/upload-artifact@v7

@@ -1,18 +1,18 @@
 /* Layout and map styles of the click quiz (quiz.js). Same look as map-quiz.css. */
 html,body{height:100%}
-body{display:flex;flex-direction:column;--land:#ece9e0;--land-line:#c9c4b6;--net:#66758a;--casing:#fff}
-@media (prefers-color-scheme:dark){body{--land:#232b35;--land-line:#3d4856;--net:#8794a7;--casing:#0c1015}}
-header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
-header .name{margin-right:auto} header .name a{font-size:13px;text-decoration:none} header .name a:hover{text-decoration:underline}
-h1{font-size:18px;line-height:1.25;margin:0;letter-spacing:-.01em} @media (max-width:400px){h1{font-size:clamp(14px,5vw - 1.5px,18px);line-height:22.5px}}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
-.seg button{border:0;background:none;padding:8px 13px;font-weight:600;color:var(--soft)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)} .seg button:focus-visible{outline-offset:-3px}
-select{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px;max-width:230px}
+body{display:flex;flex-direction:column;--land:#ebe7fb;--land-line:#b8aee4;--net:#6a5fa8;--casing:#fff}
+@media (prefers-color-scheme:dark){body{--land:#1f1948;--land-line:#43398a;--net:#9a91de;--casing:#130f2d}}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 18px;background:linear-gradient(#16122e,#100d21);border-bottom:1px solid #ffffff1f}
+header .name{margin-right:auto} header .name a{font-size:13px;text-decoration:none;font-weight:700} header .name a:hover{text-decoration:underline}
+h1{font-size:20px;line-height:1.25;margin:0;letter-spacing:-.01em;color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;background:#0b081a;padding:2px}
+.seg button{border:0;background:none;padding:7px 14px;font-weight:800;color:var(--soft);border-radius:99px;font-style:italic}
+.seg button[aria-pressed=true]{background:var(--sel);color:#fff} .seg button:focus-visible{outline-offset:-2px}
+select{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 12px;max-width:230px;font-weight:700}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 
 /* map */
-#stage{position:relative;overflow:hidden;background:var(--sea)}
+#stage{position:relative;overflow:hidden;background:radial-gradient(75% 65% at 50% 42%,color-mix(in srgb,var(--accent) 17%,var(--sea)),var(--sea))}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #map.hand{cursor:pointer} #map.drag{cursor:grabbing}
 #view path,#lens path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;fill-rule:evenodd}
@@ -24,19 +24,19 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 350px}
 .areas .r,#lens .r{fill:var(--plain);stroke:var(--stroke);stroke-width:.8} .many .areas .r{stroke-width:.5} .quiz .areas .r,.quiz #lens .r{stroke-width:1.3} .quiz.many .areas .r{stroke-width:.8} .quiz.many .lines.top{stroke-width:1.8}
 body.alt:not(.quiz) .areas .r,body.alt:not(.quiz) #lens .r{stroke-width:1} .alt.quiz .areas .r,.alt.quiz #lens .r{stroke:color-mix(in srgb,var(--stroke) var(--faint,45%),var(--plain));stroke-width:1.2} @media (prefers-color-scheme:dark){body.alt{--faint:72%}}
 .areas .r.dim{opacity:.25} .quiz .areas .r.hot{stroke:var(--stroke);stroke-width:3;filter:brightness(1.07)} #stage.focus .r:not(.hot,.good,.bad,.target,.done,.dim){opacity:.68} body:not(.many) .areas .r{transition:opacity .15s}
-.areas .r.done,#lens .r.done{fill:color-mix(in srgb,var(--good) 45%,var(--plain))} .quiz .areas .r.once{stroke:var(--good);stroke-width:4} .areas .r.good,#lens .r.good{fill:var(--good)} .areas .r.bad,#lens .r.bad{fill:var(--bad)}
-.quiz .areas .r.asked{fill:var(--accent);stroke:var(--stroke);stroke-width:3}
+.areas .r.done,#lens .r.done{fill:var(--done)} .quiz .areas .r.once{stroke:var(--good-fill);stroke-width:4} .areas .r.good,#lens .r.good{fill:var(--good-fill)} .areas .r.bad,#lens .r.bad{fill:var(--bad-fill)}
+.quiz .areas .r.asked{fill:var(--ask);stroke:var(--stroke);stroke-width:3}
 .quiz .areas .r.target,.quiz #lens .r.target{fill:var(--mark);stroke:var(--stroke);stroke-width:3;animation:pulse .8s steps(8) 6 alternate} @keyframes pulse{to{fill:#ff9d2e}}
 .net path,.edge,.mark{fill:none;pointer-events:none} .net .case{stroke:var(--casing);stroke-width:5.5} .net .r{stroke:var(--net);stroke-width:3.2}
-.net .r.dim{opacity:.18} .net .r.done{stroke:var(--good)}
-.edge{stroke:#141a22;stroke-width:10} .mark{stroke-width:6} .mark.asked{stroke:var(--accent);stroke-width:7} .edge:has(+.asked){stroke:#fff;stroke-width:12} .mark.good{stroke:var(--good)} .mark.bad{stroke:var(--bad)} .mark.target{stroke:var(--mark);animation:line .8s steps(8) 6 alternate} @keyframes line{to{stroke:#ff9d2e}}
+.net .r.dim{opacity:.18} .net .r.done{stroke:var(--good-fill)}
+.edge{stroke:#141a22;stroke-width:10} .mark{stroke-width:6} .mark.asked{stroke:var(--ask);stroke-width:7} .edge:has(+.asked){stroke:#fff;stroke-width:12} .mark.good{stroke:var(--good-fill)} .mark.bad{stroke:var(--bad-fill)} .mark.target{stroke:var(--mark);animation:line .8s steps(8) 6 alternate} @keyframes line{to{stroke:#ff9d2e}}
 /* the item that is pointed at or open: a strong outline, the others keep their colors */
-.zone{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-opacity:.5;stroke-width:1;cursor:pointer;color:var(--soft)} .zone:hover,.zone.hot{fill-opacity:.24;stroke-opacity:.9} .zone.off{opacity:.3} .zone.dim{opacity:.25} .zone:is(.asked,.target,.good,.bad){fill-opacity:.4;stroke-opacity:1;stroke-width:2} .zone.asked{color:var(--accent)} .zone.target{color:var(--mark)} .zone.good,.zone.done,.zone.once{color:var(--good)} .zone.bad{color:var(--bad)} body.road .zone:not(.asked,.target,.good,.bad){fill-opacity:0;stroke-opacity:0}
+.zone{fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-opacity:.5;stroke-width:1;cursor:pointer;color:var(--soft)} .zone:hover,.zone.hot{fill-opacity:.24;stroke-opacity:.9} .zone.off{opacity:.3} .zone.dim{opacity:.25} .zone:is(.asked,.target,.good,.bad){fill-opacity:.4;stroke-opacity:1;stroke-width:2} .zone.asked{color:var(--ask)} .zone.target{color:var(--mark)} .zone.good,.zone.done,.zone.once{color:var(--good-fill)} .zone.bad{color:var(--bad-fill)} body.road .zone:not(.asked,.target,.good,.bad){fill-opacity:0;stroke-opacity:0}
 body.road .areas .r.tiny:not(.asked,.target,.good,.bad){stroke-width:1;stroke-opacity:.6} .areas .r.own{fill-opacity:.65} .quiz .areas .r.own{fill-opacity:1}
 .hl{fill:none;pointer-events:none} .hl.back{stroke:#fff;stroke-width:5} .hl.front{stroke:#141a22;stroke-width:2.2} .hl.core{display:none}
-@media (prefers-color-scheme:dark){body:not(.road,.roads) .hl.back{stroke:#0c1015;stroke-width:5.5} body:not(.road,.roads) .hl.front{stroke:#fff;stroke-width:2.6} body:not(.road,.roads).quiz .areas .r:is(.hot,.asked,.target){stroke:#fff;stroke-width:2.4}} /* black would vanish in the dark sea */
+@media (prefers-color-scheme:dark){body:not(.road,.roads) .hl.back{stroke:#130f2d;stroke-width:5.5} body:not(.road,.roads) .hl.front{stroke:#fff;stroke-width:2.6} body:not(.road,.roads).quiz .areas .r:is(.hot,.asked,.target){stroke:#fff;stroke-width:2.4}} /* black would vanish in the dark sea */
 .roads .hl.back{stroke-width:12} .roads .hl.front{stroke-width:8.5} .roads .hl.core{display:block;stroke:#fff;stroke-width:4}
-.over{pointer-events:none} .over text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.over{pointer-events:none} .over text{font-family:var(--font)}
 .lab,.far{text-anchor:middle;dominant-baseline:central;font-weight:700;paint-order:stroke;stroke-linejoin:round;fill:#141a22;stroke:#ffffffb8;stroke-width:3px}
 .lab.on{fill:#000;stroke:#fff;stroke-width:4px}
 .quiz.states .lines.top{stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
@@ -48,9 +48,9 @@ body.road .areas .r.tiny:not(.asked,.target,.good,.bad){stroke-width:1;stroke-op
 body.road .areas .r{fill-opacity:.3;stroke:#5a2ca0;stroke-width:2;filter:none} body.road.blind .areas .r:not(.good,.bad,.target,.done,.asked){fill-opacity:0;stroke:none} body.road .areas :is(.good,.bad,.target,.asked){fill-opacity:.5;stroke-width:3} body.road.blind .areas .r.done{fill-opacity:.3;stroke-width:1.2} body.road .hl.front{stroke:#5a2ca0;stroke-width:3.5}
 body.road #map .town{fill:#3b3f46;stroke:#fffd} body.road #map .dot{fill:#fff;stroke:#4a4f57} body.road #map .lab.st{fill:#6b6675;stroke:#fffa} body.road #map .far{fill:#20242b;stroke:#fffb;stroke-width:3px;paint-order:stroke}
 .lab.st{font-weight:600;letter-spacing:.05em;fill:#33303f;stroke:#ffffffa6;stroke-width:2.5px}
-@media (prefers-color-scheme:dark){.quiz:not(.road,.teach) #map .town{fill:#f2f5f9;stroke:#1b222ccc} .quiz:not(.road,.teach) #map .lab.st{fill:#b9c3d0;stroke:#1b222c99}}
+@media (prefers-color-scheme:dark){.quiz:not(.road,.teach) #map .town{fill:#fff;stroke:#1d1645d9} .quiz:not(.road,.teach) #map .lab.st{fill:#d3cdf7;stroke:#1d164599}}
 .isle{text-anchor:middle;dominant-baseline:central;font-style:italic;font-weight:600;fill:#1f5f74;stroke:#ffffffd9;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
-@media (prefers-color-scheme:dark){body:not(.road) .isle{fill:#a9dbe8;stroke:#10161dd9}}
+@media (prefers-color-scheme:dark){body:not(.road) .isle{fill:#a9dbe8;stroke:#130f2dd9}}
 .far{fill:var(--soft);stroke:none;font-weight:600;letter-spacing:.03em}
 #map .town.told.told{fill:#0b5c31!important;stroke:#fff!important;font-weight:800} #map .dot.told{fill:#0b5c31!important;stroke:#fff} .town{fill:#141a22;stroke:#ffffffd9;stroke-width:3.5px;font-weight:600;paint-order:stroke;stroke-linejoin:round} .dot{fill:#141a22;stroke:#fff;stroke-width:1.5} .cap{fill:#fff;stroke:#141a22;stroke-width:1.4} .dot.in{stroke:none} body.road #map .cap{stroke:#4a4f57} body.road #map .dot.in{fill:#4a4f57;stroke:none}
 .ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4} .ring.back{fill:none;stroke:#141a22;stroke-width:8}
@@ -58,7 +58,7 @@ body.road #map .town{fill:#3b3f46;stroke:#fffd} body.road #map .dot{fill:#fff;st
 body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.roads) .land,body.pure:not(.roads) .nb,body.pure #tip{display:none}
 
 /* zoom window next to a tiny area; the mouse passes through it */
-#lens{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:var(--sea);border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+#lens{position:absolute;left:0;top:0;z-index:var(--z-lens);pointer-events:none;background:var(--sea);border:2px solid var(--rim);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 #lens b{position:absolute;left:0;top:0;max-width:100%;padding:3px 9px;border-radius:0 0 9px 0;color:#141a22;font-weight:800;font-size:16px;line-height:1.35}
 #lens *{pointer-events:none!important} #lens svg{display:block}
 #lens.ask{pointer-events:auto;cursor:pointer;border-color:#ffd84d}
@@ -67,147 +67,142 @@ body.pure .lines:not(.top),body.pure:has(#altrow) .lines.top,body.pure:not(.road
 #side-r{display:none}
 #hud{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)} #hud:not([hidden])~#do .gg{display:none} /* the result has this button already */
 .result #hud{border-bottom:0} #hud .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums}
-#which{margin:0 0 4px;color:var(--soft);font-size:13.5px;line-height:1.35} #clock{font-size:22px;font-weight:700;color:var(--ink)}
-#num{display:grid;place-items:center;gap:7px;margin:12px 0 10px;padding:14px 8px;min-height:62px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-weight:700;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
-#num.number{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;white-space:nowrap;padding:14px 6px} @supports (width:1cqw){#num.number{container-type:inline-size} #num.number>span{display:block;font-size:min(1em,calc(100cqw / (var(--chars) + 1.4) / .61))}} /* a letter is at most .61 wide */ #num mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px} 
+#which{margin:0 0 4px;color:var(--soft);font-size:13.5px;line-height:1.35;font-weight:700} #clock{font-size:24px;font-weight:900;color:var(--ink);font-style:italic}
+#num{display:grid;place-items:center;gap:7px;margin:12px 0 10px;padding:14px 8px;min-height:62px;text-align:center;border:2px solid var(--rim);border-radius:16px;background:var(--bg);font-weight:900;font-size:23px;line-height:1.25;overflow-wrap:anywhere;box-shadow:0 0 0 3px color-mix(in srgb,var(--rim) 26%,transparent),inset 0 -14px 26px -16px color-mix(in srgb,var(--accent) 60%,transparent);font-style:italic}
+#num.number{font:800 clamp(20px,2vw,26px)/1.25 var(--num);white-space:nowrap;padding:14px 6px} @supports (width:1cqw){#num.number{container-type:inline-size} #num.number>span{display:block;font-size:min(1em,calc(100cqw / (var(--chars) + 1.4) / .61))}} /* a letter is at most .61 wide */ #num mark{background:var(--mark);color:var(--mark-ink);border-radius:6px;padding:1px 2px} 
 #num.image,.pic{background:#aab4bf}
 /* a drawn view of a road fills its box */
 .pic:has(>[src*="/world-lines/"]){padding:0;overflow:hidden} .pic>[src*="/world-lines/"]{width:100%;max-width:none;height:auto}
-@media (min-width:821px){#num.image:has(>[src*="/world-lines/"]){padding:0;overflow:hidden} #num.image>[src*="/world-lines/"]{width:100%;max-width:none;height:auto;aspect-ratio:240/156}}
-@media (max-width:820px){#num.image:has(>[src*="/world-lines/"]){padding:0} #num.image>[src*="/world-lines/"]{height:140px}} #num img,.pic img{display:block;max-width:86%;height:150px;object-fit:contain} #num.image{padding:12px 8px}
-.shot{display:grid;gap:4px;justify-items:center;margin:0;min-width:0;max-width:100%} .shot figcaption{font:400 11px/1.3 "Segoe UI",system-ui,sans-serif;color:#26303a;overflow-wrap:anywhere} .shot a{color:inherit} .shot img{border-radius:6px}
+@media (min-width:821px),(min-width:560px) and (max-height:500px){#num.image:has(>[src*="/world-lines/"]){padding:0;overflow:hidden} #num.image>[src*="/world-lines/"]{width:100%;max-width:none;height:auto;aspect-ratio:240/156}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#num.image:has(>[src*="/world-lines/"]){padding:0} #num.image>[src*="/world-lines/"]{height:140px}} #num img,.pic img{display:block;max-width:86%;height:150px;object-fit:contain} #num.image{padding:12px 8px}
+.shot{display:grid;gap:4px;justify-items:center;margin:0;min-width:0;max-width:100%} .shot figcaption{font:400 11px/1.3 var(--font);color:#26303a;overflow-wrap:anywhere} .shot a{color:inherit} .shot img{border-radius:6px}
 #num.image .shot img{height:200px;max-width:100%} #num.photos{height:264px;align-content:center} #num.photos .shot figcaption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} #num.both{grid-template-columns:3fr 2fr} #num.both .shot img{height:200px;object-fit:contain;width:auto;max-width:100%} #num.both>img{height:150px;max-width:100%}
 #num#num.wide .shot img{width:100%;height:auto;max-height:200px;object-fit:contain} #num#num.wide.both{grid-template-columns:1fr} #num#num.wide.both .shot img{max-height:118px} #num#num.wide.both>img{height:84px}
 #num>*{animation:pop .2s ease-out} @keyframes pop{from{transform:scale(1.1)}}
 
 #hud p{margin:0 0 10px} #hud #msg{min-height:44px} #msg.bad{color:var(--bad)} #msg .yes{color:var(--good)}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px} .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .25s}
-.row{display:flex;flex-wrap:wrap;gap:8px} .row .btn{padding:6px 11px;font-size:14px}
-.which{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:13px} .which b{flex:1 0 100%;font-size:16px} .which span{padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px} .stats div{font-size:13px;color:var(--soft)} .stats b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:3px;background:var(--off);overflow:hidden;margin-top:8px;transform:skewX(-24deg)} .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5cbb33,#8fe04f);transition:width .25s}
+.row{display:flex;flex-wrap:wrap;gap:8px} .row .btn{padding:6px 13px;font-size:14px}
+.which{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:13px} .which b{flex:1 0 100%;font-size:18px;font-weight:900;font-style:italic} .which span{padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px} .stats div{font-size:13px;color:var(--soft);font-weight:600} .stats b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:900}
 .again{margin:0 0 12px;max-height:128px;overflow:auto} .again .btn{display:inline-flex;align-items:center;gap:6px} .again img{height:26px;width:36px;object-fit:contain} .again .btn:has(.shield){padding:3px 7px} .again small{font-weight:500;color:var(--soft)}
-#zoom{position:absolute;left:14px;bottom:104px;display:grid;gap:6px} #zoom button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:19px;line-height:1}
-#style{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px;align-items:flex-end}
-#vMap{position:relative;flex:none;width:78px;height:78px;padding:0;border:0;border-radius:11px;overflow:hidden;background:var(--sea);box-shadow:var(--shadow);font-weight:600} #vMap:hover svg{transform:scale(1.07)} #vMap[hidden],#style[hidden]{display:none} body:has(#style[hidden]) #zoom{bottom:14px}
+#zoom{position:absolute;left:14px;bottom:104px;display:grid;gap:6px} #zoom button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:19px;line-height:1;font-weight:800;box-shadow:0 2px 8px #00000038}
+#style{position:absolute;left:14px;bottom:14px;z-index:var(--z-map);display:flex;gap:8px;align-items:flex-end}
+#vMap{position:relative;flex:none;width:96px;height:78px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--sea);box-shadow:var(--shadow);font-weight:600} #vMap:hover svg{transform:scale(1.07)} #vMap[hidden],#style[hidden]{display:none} body:has(#style[hidden]) #zoom{bottom:14px}
 #vMap svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .2s} #vMap path{vector-effect:non-scaling-stroke;stroke-linejoin:round} .road #vMap .t-road,body:not(.road) #vMap .t-code{display:none}
 #vMap .t-road{background:#8fd8ea} #vMap .base{display:block} #vMap .b-case{display:none} #vMap .b-road{stroke:#94a3b8;stroke-width:1} #vMap .t-code path{stroke:#1c2430;stroke-width:1}
-#vMap::after{content:"";position:absolute;inset:0;border:3px solid #fff;border-radius:11px} #vMap span{position:absolute;left:3px;right:3px;bottom:3px;padding:12px 0 4px;font-size:12px;line-height:1.1;color:#fff;background:linear-gradient(#0000,#000b);border-radius:0 0 8px 8px}
-#tip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:8px 15px;border-radius:20px;background:var(--ink);color:var(--panel);font-size:14px;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow)}
+#vMap::after{content:"";position:absolute;inset:0;border:3px solid #fff;border-radius:14px} #vMap:hover::after{border-color:var(--accent)} #vMap span{position:absolute;left:3px;right:3px;bottom:3px;padding:12px 0 4px;font-size:12px;line-height:1.1;color:#fff;background:linear-gradient(#0000,#000b);border-radius:0 0 8px 8px}
+#tip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:8px 15px;border-radius:20px;background:var(--tip);color:var(--tip-ink);font-size:14px;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow);border:1px solid #6d60c9;font-weight:600}
 /* focus mode closes the side panel, a tab at the edge of the map opens it again */
 body.folded main{grid-template-columns:minmax(0,1fr)}
-#unfold{position:absolute;right:0;top:50%;z-index:2;transform:translateY(-50%);width:28px;height:60px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--panel);box-shadow:var(--shadow)}
+#unfold{position:absolute;right:0;top:50%;z-index:var(--z-map);transform:translateY(-50%);width:28px;height:60px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--panel);box-shadow:var(--shadow);border-color:var(--rim)}
 #unfold:hover{background:var(--bg)} #unfold svg{width:10px;height:16px} #unfold[aria-expanded=true] svg{transform:scaleX(-1)}
 
 /* side panel */
-aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:18px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent} aside:hover{scrollbar-color:var(--soft) transparent}
-aside section{margin:0 0 18px} aside section:empty{display:none} aside p{margin:0 0 8px} aside h2{font-size:15px;margin:0 0 8px}
+aside{background:var(--pane);border-left:1px solid var(--line);overflow:auto;padding:18px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent} aside:hover{scrollbar-color:var(--soft) transparent}
+aside section{margin:0 0 18px} aside section:empty{display:none} aside p{margin:0 0 8px} aside h2{font-size:18px;margin:0 0 8px}
 body.detail :is(#prog,#do,#more,#mfil),body.result #panel>:not(#hud),body.quiz :is(#prog,#do,#related,#about){display:none}
-#find{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px 9px 36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808a98' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px 50%/16px no-repeat}
+#find{width:100%;border:1px solid var(--line);border-radius:99px;padding:9px 11px 9px 36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808a98' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 12px 50%/16px no-repeat;font-weight:600}
 #fbox{position:relative} #lookup label{display:block;font-weight:600;margin:0 0 6px} #fx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:21px;line-height:1} #fx:hover{color:var(--ink)} #fx[hidden]{display:none} #fbox:has(#fx) #find{padding-right:38px} #fbox:has(#fx) #find::-webkit-search-cancel-button{display:none}
-#fhelp{margin:7px 0 6px} #fhelp b{color:var(--ink)} #fex{display:flex;flex-wrap:wrap;gap:6px} #fex button{padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:600;font-size:13.5px} #fex button:hover{border-color:var(--soft)}
+#fhelp{margin:7px 0 6px} #fhelp b{color:var(--ink)} #fex{display:flex;flex-wrap:wrap;gap:6px} #fex button{padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:700;font-size:13.5px} #fex button:hover{border-color:var(--soft)}
 #found{margin:6px 0 0} #found b{color:var(--ink);font-size:15px} #found:empty{display:none}
-#hits{list-style:none;margin:6px 0 0;padding:4px;border:1px solid var(--line);border-radius:9px;max-height:260px;overflow:auto} #hits li{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;cursor:pointer} #hits [aria-selected=true]{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)} #hits .code{min-width:28px} #hits .small{margin-left:auto;text-align:right} #hits svg{flex:none}
+#hits{list-style:none;margin:6px 0 0;padding:4px;border:1px solid var(--line);border-radius:14px;max-height:260px;overflow:auto} #hits li{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:9px;cursor:pointer;font-weight:600} #hits [aria-selected=true]{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)} #hits .code{min-width:28px} #hits .small{margin-left:auto;text-align:right} #hits svg{flex:none}
 .prow{display:flex;justify-content:space-between;align-items:baseline}
 #do{display:grid;gap:8px}
-.gg{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;border-radius:26px;background:linear-gradient(#8a63f0,#5a34c4);box-shadow:inset 0 1px 0 #ffffff59,0 3px 10px #2a145c4d;color:#fff;font:italic 800 16.5px/1.2 "Segoe UI",system-ui,sans-serif;text-decoration:none;text-shadow:0 1px 2px #1a0b40} .gg:hover{filter:brightness(1.1)} .gg svg{width:19px;height:24px;flex:none}
+.gg{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;border-radius:99px;background:linear-gradient(#8258ec,#5a34c4);box-shadow:inset 0 1px 0 #ffffff59,inset 0 -2px 0 #0000002e,0 3px 10px #2a145c4d;color:#fff;font:italic 900 16.5px/1.2 var(--font);text-decoration:none;text-shadow:0 1px 2px #1a0b40} .gg:hover{filter:brightness(1.1)} .gg svg{width:19px;height:24px;flex:none}
 aside details{margin-top:8px} aside details p:last-child{margin-bottom:0}
-summary{cursor:pointer;padding:7px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px} summary::-webkit-details-marker{display:none}
+summary{cursor:pointer;padding:7px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px} summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:7px;height:7px;margin:5px 4px 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)} details[open]>summary::after{transform:rotate(225deg);margin-top:9px}
 #more{border-top:1px solid var(--line)} #more details{margin:0;border-bottom:1px solid var(--line)} #more summary{padding:11px 0} #more details[open]{padding-bottom:13px}
 #prog details{margin-top:0} #prog details:first-of-type{margin-top:8px} #prog summary{font-weight:400;color:var(--soft);font-size:13.5px;padding:3px 0} #chips{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 8px} #chips p{flex:1 0 100%;margin:4px 0 0}
-#chips button{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:3px 7px 7px;font-weight:600;font-size:13px;line-height:1.3;overflow:hidden} #chips button:hover{border-color:var(--soft)} #chips button::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--lv)*33.34%);background:var(--good)} #chips button.miss{border-color:var(--bad)} #chips .code{font-weight:600}
-.sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px;border:1px solid #0003}
-#code{display:flex;align-items:center;gap:12px;margin:0 0 6px} #code>span{flex:none;font:800 34px/1 ui-monospace,Consolas,Menlo,monospace;padding:7px 11px;border-radius:9px;color:#141a22} #code strong{font-size:17px;line-height:1.25;overflow-wrap:anywhere} #code .shield{flex:none}
-.pic{display:grid;place-items:center;border-radius:11px;padding:14px 8px;margin:10px 0} .pic img{height:170px} .pic.many{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px} .pic.many .shot img{max-height:170px;max-width:100%;width:auto} .pic.many img{height:auto;max-height:120px;width:100%;max-width:150px}
-.x{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--soft);font-size:22px;line-height:1} .x:hover{background:var(--bg);color:var(--ink)}
+#chips button{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:3px 7px 7px;font-weight:700;font-size:13px;line-height:1.3;overflow:hidden} #chips button:hover{border-color:var(--soft)} #chips button::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--lv)*33.34%);background:var(--good-fill)} #chips button.miss{border-color:var(--bad)} #chips .code{font-weight:600}
+.sw{display:inline-block;width:12px;height:12px;border-radius:5px;margin-right:8px;vertical-align:-1px;border:1px solid #0003}
+#code{display:flex;align-items:center;gap:12px;margin:0 0 6px} #code>span{flex:none;font:800 34px/1 var(--num);padding:7px 11px;border-radius:12px;color:#141a22} #code strong{font-size:20px;line-height:1.25;overflow-wrap:anywhere;font-weight:900;font-style:italic} #code .shield{flex:none}
+.pic{display:grid;place-items:center;border-radius:16px;padding:14px 8px;margin:10px 0} .pic img{height:170px} .pic.many{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px} .pic.many .shot img{max-height:170px;max-width:100%;width:auto} .pic.many img{height:auto;max-height:120px;width:100%;max-width:150px}
+.x{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--soft);font-size:22px;line-height:1} .x:hover{background:var(--off);color:var(--ink)}
 table{border-collapse:collapse;width:100%;margin:10px 0 8px} td{padding:3px 0;vertical-align:baseline} #info td:first-child{width:108px;color:var(--soft);font-size:13.5px;padding-right:10px} #info td+td{font-weight:600}
 .src{margin:12px 0 0;font-size:13px;color:var(--soft)} .but p{margin:6px 0 0}
-.hook{border-radius:9px;background:var(--bg);padding:9px 12px} aside .hook{margin:10px 0} #drill{width:100%;margin:12px 0 2px}
+.hook{border-radius:14px;background:var(--bg);padding:9px 12px} aside .hook{margin:10px 0} #drill{width:100%;margin:12px 0 2px}
 label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 
 @media (max-width:1150px){header{gap:8px;padding:10px 14px} header .btn,.seg button{padding:8px 10px}}
 /* nothing moves while the quiz runs: the text comes last and has room to grow, the sections stay at the bottom */
-@media (min-width:821px){.quiz #panel{display:flex;flex-direction:column} .quiz #panel>*{flex:none} .quiz #hud{margin:0;border-bottom:0} .quiz #more{margin:auto 0 0;border-top:1px solid var(--line)}}
+@media (min-width:821px),(min-width:560px) and (max-height:500px){.quiz #panel{display:flex;flex-direction:column} .quiz #panel>*{flex:none} .quiz #hud{margin:0;border-bottom:0} .quiz #more{margin:auto 0 0;border-top:1px solid var(--line)}}
 /* a photo with numbers on it, the list below explains them */
-.photo figcaption{margin:6px 0 2px;text-align:center;font:700 17px/1.4 ui-monospace,Consolas,Menlo,monospace} .photo figcaption span:not(.ref){font:500 14px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--soft);margin-left:6px} .photo mark{background:var(--mark);color:var(--mark-ink,#1b1300);border-radius:4px;padding:0 3px} .photo small{display:block;text-align:center;font-size:11.5px;color:var(--soft)} .photo small a{color:inherit}
-.shots{display:flex;flex-wrap:wrap;gap:4px 8px;max-width:calc(210px*var(--s) + 16px);margin:4px auto 12px} .shots figure{min-width:0;margin:0} .shots img{display:block;width:100%;height:auto;border-radius:8px} .shots figcaption{margin-top:4px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.25} .shots small{flex:1 0 100%;text-align:center;font-size:11.5px;color:var(--soft)} .shots small a{color:inherit}
-.photo{position:relative;margin:4px 0 10px} .photo img{display:block;width:100%;height:auto;border-radius:8px} .photo b{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff} .photo b,.parts li::before{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1c2430;color:#fff;font:700 12.5px/1 "Segoe UI",system-ui,sans-serif}
-.parts{list-style:none;counter-reset:n;margin:0 0 10px;padding:0;display:grid;gap:7px} .parts li{position:relative;counter-increment:n;padding-left:29px} .parts li::before{content:counter(n);position:absolute;left:0;top:1px;box-shadow:0 0 0 1px var(--line)} .photo b:last-child,.parts .key::before{background:#1f63d6}
+.photo figcaption{margin:6px 0 2px;text-align:center;font:700 17px/1.4 var(--num)} .photo figcaption span:not(.ref){font:500 14px/1.4 var(--font);color:var(--soft);margin-left:6px} .photo mark{background:var(--mark);color:var(--mark-ink,#1b1300);border-radius:4px;padding:0 3px} .photo small{display:block;text-align:center;font-size:11.5px;color:var(--soft)} .photo small a{color:inherit}
+.shots{display:flex;flex-wrap:wrap;gap:4px 8px;max-width:calc(210px*var(--s) + 16px);margin:4px auto 12px} .shots figure{min-width:0;margin:0} .shots img{display:block;width:100%;height:auto;border-radius:12px} .shots figcaption{margin-top:4px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.25} .shots small{flex:1 0 100%;text-align:center;font-size:11.5px;color:var(--soft)} .shots small a{color:inherit}
+.photo{position:relative;margin:4px 0 10px} .photo img{display:block;width:100%;height:auto;border-radius:12px} .photo b{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff} .photo b,.parts li::before{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1c1545;color:#fff;font:800 12.5px/1 var(--font)}
+.parts{list-style:none;counter-reset:n;margin:0 0 10px;padding:0;display:grid;gap:7px} .parts li{position:relative;counter-increment:n;padding-left:29px} .parts li::before{content:counter(n);position:absolute;left:0;top:1px;box-shadow:0 0 0 1px var(--line)} .photo b:last-child,.parts .key::before{background:#6a3fe0}
 #hud .row+#msg{margin:12px 0 0}
-@media (min-width:821px) and (max-height:760px){.quiz #hud .row{height:36px} .quiz #hud .row>button{height:100%} .quiz #hud .row:has(#skip:disabled)+#msg:has(.small){font-size:14px;line-height:1.4} .quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{min-height:91px} .quiz #hud .codes button{min-height:21px}} /* low windows: after a miss the text takes the place of the buttons, so nothing below moves */
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){.quiz #hud .row:has(#skip:disabled)+#msg:has(.small){font-size:14px;line-height:1.4} .quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{min-height:91px} .quiz #hud .codes button{min-height:21px}} /* low windows: after a miss the text takes the place of the buttons, so nothing below moves */
 @media (max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px}}
-@media (min-width:821px) and (max-height:760px){#num#num.shape{height:112px;padding:8px} #num#num.shape svg{height:92px} #num img{height:110px} #num.photos{height:196px} #num.image .shot img,#num.both .shot img{height:130px} #num#num.wide .shot img{max-height:130px} #num#num.wide.both .shot img{max-height:92px} #num#num.wide.both>img{height:64px}}
-@media (max-width:820px){
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){#num#num.shape{height:112px;padding:8px} #num#num.shape svg{height:92px} #num img{height:110px} #num.photos{height:196px} #num.image .shot img,#num.both .shot img{height:130px} #num#num.wide .shot img{max-height:130px} #num#num.wide.both .shot img{max-height:92px} #num#num.wide.both>img{height:64px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){
   html,body{height:auto} main{display:block} header .name{width:100%}
-  #stage{display:flex;flex-direction:column;overflow:visible}
-  #side-r{display:contents} #hud{order:0;margin:0;background:var(--panel);position:sticky;top:0;z-index:5;padding:10px 14px} #hud:has(.rsum){position:relative} /* the result is higher than the screen: it would stay and hide its buttons */
-  #pane{order:2;height:clamp(50vh,calc(100vw*var(--tall) + 130px),66vh)} .quiz #pane{height:max(300px,calc(100svh - var(--used,300px)))}
-  #tip{order:2;position:static;transform:none;padding:8px 88px 8px 12px;border-radius:0;box-shadow:none;font-size:clamp(13px,3.9vw,14px);white-space:normal} /* on its right: speaker and version */
+  #pane{height:clamp(50vh,calc(100vw*var(--tall) + 130px),66vh)}
   #num{margin:6px 0;padding:7px;min-height:46px;font-size:20px;gap:4px} #num.number{padding:8px} #num.image{padding:6px} #num img{height:88px} #num.image .shot img,#num.both .shot img{height:120px} #num.photos{height:172px} #num.both>img{height:110px} #num#num.wide .shot img{max-height:120px} #num#num.wide.both .shot img{max-height:70px} #num#num.wide.both>img{height:56px} #hud #msg{min-height:42px;margin-bottom:6px;font-size:14px}
-  #zoom{order:1;position:relative;align-self:flex-start;height:0;z-index:2;left:10px;bottom:auto;top:10px;grid-auto-flow:column}
-  #style{order:2;position:relative;left:10px;bottom:10px;width:0;height:0} #style #vMap{position:absolute;left:0;bottom:0;width:66px;height:66px} #vMap span{font-size:10.5px}
-  #unfold{order:3;position:static;transform:none;width:100%;height:40px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none} #unfold svg{transform:rotate(-90deg)} #unfold[aria-expanded=true] svg{transform:rotate(90deg)}
   .quiz #hud .row{height:36px;flex-wrap:nowrap} .quiz #hud #msg{height:44px;min-height:0;margin:6px 0 0;overflow:auto} .quiz #hud .row:has(#skip:disabled){display:none} .quiz #hud .row:has(#skip:disabled)+#msg{height:86px;margin:0}
   @media (max-width:480px){.quiz #hud #msg{font-size:13px;line-height:1.28;height:52px} .quiz #hud .row:has(#skip:disabled)+#msg{height:94px}} /* after a miss the text takes the place of the buttons, so the map stays where it is */
   aside{border-left:0;border-top:1px solid var(--line)} .pic img{height:140px}
 }
 @media (max-width:480px){header:has(.seg button:nth-of-type(4)) .name{width:auto;flex:1 1 0} header:has(.seg button:nth-of-type(4)) #learn{margin-right:46px;align-self:center}} @media (max-width:380px){header .seg:has(button:nth-of-type(4)) button{padding:8px 4px;font-size:12px;letter-spacing:-.01em}} /* four buttons: "Teach me" stands beside the title, so the head stays as high as on other maps */
-@media (max-width:480px){header{gap:8px 6px} header .btn,.seg button{padding:8px 9px;font-size:14px}} @media (max-width:400px){header{padding-left:10px;padding-right:10px;column-gap:5px} header .btn,.seg button{padding:8px 7px;font-size:13px} header .seg:has(button:nth-of-type(3):last-of-type) button{padding:8px 5px}} /* three: "Quiz" stays in the same line, also with wider letters */
+@media (max-width:480px){header{gap:8px 6px} header .btn,.seg button{padding:8px 9px;font-size:14px}} @media (max-width:400px){h1{font-size:18.5px} header{padding-left:10px;padding-right:10px;column-gap:5px} header .btn,.seg button{padding:8px 7px;font-size:13px}} @media (max-width:400px){header .seg:has(button:nth-of-type(3):last-of-type) button{padding:8px 5px}} /* three: "Quiz" stays in the same line, also with wider letters */
 #scale{display:flex;gap:2px;align-items:center;font-size:12px;color:var(--soft);margin:8px 0} #scale[hidden]{display:none} #scale span{margin-right:6px;white-space:nowrap}
 #scale i{flex:1;font-style:normal;font-weight:600;text-align:center;border-radius:4px;padding:1px 0;color:#141a22}
 /* type of quiz, and the answer buttons of "Name it" */
-#picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px} #picks button{position:relative;display:grid;place-items:center;min-height:max(62px,var(--ph,0px));padding:6px 15px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:15px;line-height:1.2;overflow-wrap:anywhere} #picks button:hover{border-color:var(--soft);background:var(--bg)}
-#picks.two button{font-size:18px} #picks.two button:nth-child(3){grid-column:1/-1} #picks.two .right,#picks.two .right:hover{background:var(--good);border-color:var(--good);color:#fff;box-shadow:none} .key{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:8px 0;padding:0} .key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px} .svn{margin:0 0 6px}
-#picks i{position:absolute;left:7px;top:4px;font:600 12px/1.3 "Segoe UI",system-ui,sans-serif;color:var(--soft)} #picks img{height:46px;max-width:100%;object-fit:contain}
-#picks .wrong,#picks .wrong:hover{background:var(--bad);border-color:var(--bad);color:#fff} #picks .right,#picks .right:hover{background:var(--mark);border-color:#ff9d2e;color:var(--mark-ink);box-shadow:0 0 0 3px #ff9d2e66} #picks :is(.wrong,.right) i{color:inherit}
+#picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px} #picks button{position:relative;display:grid;place-items:center;min-height:max(62px,var(--ph,0px));padding:6px 15px;border:2px solid var(--plate-line);border-radius:16px;background:var(--plate);color:var(--ink);font-size:15px;line-height:1.2;overflow-wrap:anywhere;font-weight:800;box-shadow:var(--lift);transition:filter .15s} #picks button:hover{border-color:var(--accent);background:var(--plate);filter:brightness(1.1)}
+#picks.two button{font-size:18px} #picks.two button:nth-child(3){grid-column:1/-1} #picks.two .right,#picks.two .right:hover{background:var(--go);border-color:#5fae3a;color:var(--go-ink);box-shadow:none} .key{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:8px 0;padding:0} .key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px} .svn{margin:0 0 6px}
+#picks i{position:absolute;left:7px;top:4px;font:700 12px/1.3 var(--font);color:var(--soft)} #picks img{height:46px;max-width:100%;object-fit:contain}
+#picks .wrong,#picks .wrong:hover{background:var(--bad-fill);border-color:var(--bad-fill);color:#fff} #picks .right,#picks .right:hover{background:var(--mark);border-color:#ff9d2e;color:var(--mark-ink);box-shadow:0 0 0 3px #ff9d2e66} #picks :is(.wrong,.right) i{color:inherit}
 #num.name{min-height:0;padding:9px 8px;font-size:18px} #num.towns{font-size:18px;line-height:1.4} .stop{white-space:nowrap}
-@media (max-width:820px){#picks{margin:6px 0} #picks button{min-height:max(54px,var(--ph,0px));padding:3px 18px} #picks .shield{height:42px;width:auto} #num.name,#num.towns{font-size:16.500px;min-height:0}}
-@media (max-width:820px){#picks i{display:none}}
-@media (min-width:821px) and (max-height:760px){#picks button{min-height:max(50px,var(--ph,0px));padding-block:4px}} /* room for the facts after a miss */
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#picks{margin:6px 0} #picks button{min-height:max(54px,var(--ph,0px));padding:3px 18px} #picks .shield{height:42px;width:auto} #num.name,#num.towns{font-size:16.500px;min-height:0}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#picks i{display:none}}
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){#picks button{min-height:max(50px,var(--ph,0px));padding-block:4px}} /* room for the facts after a miss */
 /* road filter */
 .found path{fill:none;pointer-events:none} .found .case{stroke:var(--casing);stroke-width:9} .found .way{stroke-width:5.5} body.filter:not(.quiz) .net{opacity:.3} body.quiz .found{display:none}
 .lead{stroke:var(--ink);stroke-width:3;fill:none} .lead.thin{stroke:#141a22;stroke-width:1} .over .tip{fill:#141a22}
-#matches{display:grid;gap:2px;margin:0 -6px} #matches button{display:flex;align-items:center;gap:10px;padding:5px 6px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;line-height:1.3} #matches button:hover,#matches .on{background:var(--bg)} #matches .shield{flex:none;width:37px} #matches span{overflow-wrap:anywhere}
-@media (max-width:820px){#fx{width:40px;height:40px;right:0} #fex button{padding:7px 13px} #matches button{min-height:44px}}
+#matches{display:grid;gap:2px;margin:0 -6px} #matches button{display:flex;align-items:center;gap:10px;padding:5px 6px;border:0;border-radius:10px;background:none;text-align:left;font-size:14px;line-height:1.3;font-weight:600} #matches button:hover,#matches .on{background:var(--bg)} #matches .shield{flex:none;width:37px} #matches span{overflow-wrap:anywhere}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#fx{width:40px;height:40px;right:0} #fex button{padding:7px 13px} #matches button{min-height:44px}}
 @media (max-width:480px){.seg{max-width:100%} .seg button{min-width:0}}
 /* map filter: name, options and below them the button that starts a quiz. All of it keeps its size, so nothing moves on a click */
 .areas .r.off,#lens .r.off{opacity:.3} .net .r.off{opacity:.18} .over g.off{opacity:.16}
 .quiz #mfil{display:none} #hud:not([hidden])~#mfil details{border-top:0;margin-top:-18px} #mfil details{margin:0;border:solid var(--line);border-width:1px 0} #mfil summary{padding:9px 0} #mfil em{font-style:normal;font-weight:500;font-size:13px;color:var(--accent);margin-left:8px}
 .mhead{margin:0 0 6px} #mfil [data-go]{display:block;width:100%;margin:0 0 14px}
-.mopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px} .mopts button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 2px 6px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:600;font-size:12px;line-height:1.2} .mopts button:hover{border-color:var(--soft)}
-.mopts svg{width:30px;height:30px;fill:currentColor} .mopts [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.mopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px} .mopts button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:7px 2px 6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-weight:700;font-size:12px;line-height:1.2} .mopts button:hover{border-color:var(--soft)}
+.mopts svg{width:30px;height:30px;fill:currentColor} .mopts [aria-pressed=true]{background:var(--sel);border-color:#a98bff;color:#fff}
 body.road .areas .r.off{fill-opacity:0;stroke:none} .picking .areas .r.off,.picking .net .r.off{opacity:.2} .picking #hud{display:none!important}
 .whole .areas .r,.whole #lens .r,.whole.quiz .areas .r{stroke-width:2.2;stroke-linejoin:round} .whole .lines.top,.whole.quiz .lines.top{stroke:var(--stroke);stroke-width:1;stroke-dasharray:4 4;opacity:.55} /* zones over several states: the zone is what counts */
-.seg a{padding:8px 13px;font-weight:600;color:var(--soft);text-decoration:none;border-left:1px solid var(--line);white-space:nowrap} .seg a span+span{display:none} .seg a:hover{color:var(--ink)} .seg a:focus-visible{outline-offset:-3px} @media (max-width:1150px){.seg a{padding:8px 10px}} @media (max-width:480px){.seg a{padding:8px 7px;font-size:14px;line-height:normal} .seg a span{display:none} .seg a span+span{display:inline}}
+.seg a{padding:7px 14px;font-weight:800;color:var(--soft);text-decoration:none;border-left:0;white-space:nowrap;font-style:italic;border-radius:99px} .seg a span+span{display:none} .seg a:hover{color:var(--ink)} .seg a:focus-visible{outline-offset:-3px} @media (max-width:1150px){.seg a{padding:8px 10px}} @media (max-width:480px){.seg a{padding:8px 7px;font-size:14px;line-height:normal} .seg a span{display:none} .seg a span+span{display:inline}}
 #stage.spot #lens{opacity:0} #stage.spot #map text:not(.sp-t){opacity:.45}
 /* clue pages: the clues of an area as a list, two photos side by side for a pair */
-.clues{display:grid;gap:6px;margin:10px 0} .clue{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:6px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit;line-height:1.3;cursor:pointer} .clue:hover,.clue:focus-visible{border-color:var(--accent)} .clue img{width:64px;height:48px;object-fit:cover;border-radius:6px}
+.clues{display:grid;gap:6px;margin:10px 0} .clue{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:6px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:inherit;font:inherit;line-height:1.3;cursor:pointer} .clue:hover,.clue:focus-visible{border-color:var(--accent)} .clue img{width:64px;height:48px;object-fit:cover;border-radius:9px}
 .duo{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;width:100%} .duo>b{font-size:20px;color:#26303a} #num#num .duo img{width:100%;height:auto;max-height:190px;object-fit:contain;max-width:100%}
-@media (max-width:820px){#num#num .duo img{max-height:112px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#num#num .duo img{max-height:112px}}
 
 /* a written answer, the question with a flag, the dots of tiny countries */
-#write{display:flex;gap:8px;margin:0 0 10px} #wr{flex:1;min-width:0;height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 17px/1 inherit;font-family:inherit} #wr:focus{outline:none;border-color:var(--accent)} #write .btn{min-width:56px}
-#num.flag{background:#aab4bf;padding:12px 8px;height:178px} #num.flag img{box-shadow:0 0 0 1px #0003;height:auto;max-height:150px;max-width:86%} #num.name small{font-size:14px;font-weight:600} #num.shape{height:178px;padding:12px 8px} #num.shape svg{height:150px;max-width:86%;fill:var(--ink)} #num.abbr{font-size:34px;letter-spacing:.06em}
+#write{display:flex;gap:8px;margin:0 0 10px} #wr{flex:1;min-width:0;height:44px;padding:0 18px;border:2px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:700 17px/1 inherit;font-family:inherit;border-color:var(--rim)} #wr:focus{outline:none;border-color:var(--accent)} #write .btn{min-width:56px}
+#num.flag{background:#aab4bf;padding:12px 8px;height:178px} #num.flag img{box-shadow:0 0 0 1px #0003;height:auto;max-height:150px;max-width:86%} #num.name small{font-size:14px;font-weight:700} #num.shape{height:178px;padding:12px 8px} #num.shape svg{height:150px;max-width:86%;fill:var(--ink)} #num.abbr{font-size:34px;letter-spacing:.06em}
 .tiny{vector-effect:non-scaling-stroke;cursor:pointer} .quiz .areas .r.tiny:is(.target,.asked),.quiz #lens .r.tiny{stroke-width:1.2} .quiz #onerow{display:none}
-@media (max-width:820px){#write{margin:6px 0} #num.flag{padding:6px;height:104px} #num.flag img{max-height:88px} #num.shape{padding:6px;height:104px} #num.shape svg{height:88px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#write{margin:6px 0} #num.flag{padding:6px;height:104px} #num.flag img{max-height:88px} #num.shape{padding:6px;height:104px} #num.shape svg{height:88px}}
 /* after a miss: what was clicked beside what was asked, both as large. #num keeps its height, see beside() in quiz.js */
 #num#num#num.mine{display:grid;grid-template:auto minmax(0,1fr) auto/repeat(2,minmax(0,1fr));gap:4px 8px;padding:6px 8px;overflow:hidden} #num#num#num.mine.both{grid-template-columns:repeat(3,minmax(0,1fr))} #num#num#num.mine.both:has(>.has){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)}
 #num.mine>small{grid-area:1/1;place-self:end start;font-size:12.5px;line-height:1.2;font-weight:600;text-align:left} #num.mine>small~small{grid-area:1/-2;justify-self:end;text-align:right;width:max-content;max-width:calc(200% - 54px)} #num.mine.both>small~small{max-width:calc(300% - 48px)} #num:is(.image,.flag).mine>small{color:#141a22}
 #num#num#num.mine :is(.shot img,.own:not(small)),#num#num#num.mine>:is(img,svg){grid-row:2;width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;aspect-ratio:auto} #num#num#num.mine.flag>img{width:auto;height:auto}
-#num.mine .shot{display:contents} #num#num.mine .shot figcaption{grid-area:3/1/4/-1;display:block;max-width:100%;white-space:nowrap;text-overflow:ellipsis} #num.mine>.lk{grid-row:2} #num#num#num.mine>.lk>img{width:auto;height:auto;max-width:100%;max-height:170px} @media (max-width:820px){#num#num#num.mine>.lk>img{max-height:110px} #num.mine>small{font-size:12px}}
+#num.mine .shot{display:contents} #num#num.mine .shot figcaption{grid-area:3/1/4/-1;display:block;max-width:100%;white-space:nowrap;text-overflow:ellipsis} #num.mine>.lk{grid-row:2} #num#num#num.mine>.lk>img{width:auto;height:auto;max-width:100%;max-height:170px} @media (max-width:559px),(max-width:820px) and (min-height:501px){#num#num#num.mine>.lk>img{max-height:110px} #num.mine>small{font-size:12px}}
 /* number plates of roads inside a text */
 .pl{display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:.9em;color:#fff;box-shadow:0 0 0 1px #0004}.pl.o{background:#f39200;color:#111}.pl.g{background:#0a7a3e}.pl.y{background:#ffd500;color:#111}.pl.b{background:#1257a8}.pl.r{background:#c8102e}
 ul.plates{list-style:none;padding:0}ul.plates li{margin:7px 0}
 .pic.plates{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.pic.plates img{width:100%;height:44px;max-height:none;object-fit:contain}.clue img[src^="data:"]{object-fit:contain;background:none}
-@media (max-width:820px){#teach #num.image>[src*="/world-lines/"]{height:104px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){#teach #num.image>[src*="/world-lines/"]{height:104px}}
 .clue:has(>img:is([src*="/world-writing/"],[src*="/world-plates/"],[src*="/world-bollards/"])){grid-template-columns:92px 1fr} :is(.clue,.trow)>img:is([src*="/world-writing/"],[src*="/world-plates/"],[src*="/world-bollards/"]){width:92px;height:auto;max-width:none;object-fit:contain;background:none;border-radius:0}
 .trow>img[src*="/world-lines/"]{width:84px;height:55px;max-width:none;object-fit:cover;border-radius:6px}
 /* pictures of several maps on one page: all as high, whatever their shape */
 .vs #num#num.image{height:178px;padding:12px 8px;box-sizing:border-box;overflow:hidden} .vs #num#num.image>img{width:auto;max-width:96%;height:150px;aspect-ratio:auto}
-@media (min-width:821px) and (max-height:760px){.vs #num#num.image{height:138px} .vs #num#num.image>img{height:110px}}
-@media (max-width:820px){.vs #num#num.image{height:104px;padding:6px} .vs #num#num.image>img{height:88px}}
+@media (min-width:821px) and (max-height:760px),(min-width:560px) and (max-height:500px){.vs #num#num.image{height:138px} .vs #num#num.image>img{height:110px}}
+@media (max-width:559px),(max-width:820px) and (min-height:501px){.vs #num#num.image{height:104px;padding:6px} .vs #num#num.image>img{height:88px}}
+@media (max-width:345px){h1{font-size:16.5px} header .seg:has(button:nth-of-type(4)) button{padding:8px 3px;font-size:11px}}
 /* places in a country (layer option `points`): the country is only the ground, every place is a dot. One page for many countries: the choice is on the map */
 .home{fill:var(--plain);stroke:var(--stroke);stroke-width:1;pointer-events:none} .pond{fill:var(--sea);stroke:none;pointer-events:none} body.road .home,body.road .pond{display:none}
 .points .areas .r.tiny{stroke-width:1.6} .quiz.points .areas .r.tiny{stroke-width:1.8} .quiz.points .areas .r.tiny:not(.asked,.target,.good,.bad,.done,.dim){fill:var(--panel);stroke:var(--ink)} .points .lines.top{opacity:.55} .aka{display:block;margin-top:2px;font-size:.62em;font-weight:500;color:var(--soft)}
-#land{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:9px;max-width:60%;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow);font-weight:700;font-size:16px;line-height:1.2} #land:hover{background:var(--bg)} #land:focus-within{outline:2px solid var(--accent);outline-offset:2px} #land svg{flex:none;width:12px;height:8px}
-#land select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px} .quiz #land,.docked #land{display:none} @media (max-width:820px){#land{left:auto;right:10px;top:10px;max-width:calc(100% - 156px) /* beside the zoom buttons */;padding:8px 11px;font-size:15px}}
+#land{position:absolute;left:14px;top:14px;z-index:var(--z-map);display:flex;align-items:center;gap:9px;max-width:60%;padding:9px 13px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--lift);font-weight:800;font-size:16px;font-style:italic;line-height:1.2} #land:hover{background:var(--bg)} #land:focus-within{outline:2px solid var(--accent);outline-offset:2px} #land svg{flex:none;width:12px;height:8px}
+#land select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px} .quiz #land,.docked #land{display:none} /* on phones: picker.css */

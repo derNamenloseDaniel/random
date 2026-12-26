@@ -115,12 +115,12 @@ function openLens() {
   const wide = pick ? 2.4 : 1.3, bw = (q[2] - q[0]) * wide, bh = (q[3] - q[1]) * wide, ar = Math.max(.75, Math.min(1.45, bw / bh)), vw = Math.max(bw, bh * ar), vh = vw / ar;
   // where it covers least: never the region itself; quiz box and other regions only if nothing else is free; smaller if it does not fit
   const g = 16, cy = src && !pinned && !ask ? curY : (r[1] + r[3]) / 2, cx = (r[0] + r[2]) / 2, N = panes[0].root.getScreenCTM(), land = Object.values(REG[mode]).flatMap(v => v.l.map(([x, y]) => [x * N.a + N.e, y * N.d + N.f]));
-  const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
-  let best = null, w, h; for (const max of narrow() ? [180, 140] : [330, 270, 210]) {
+  const ins = [...document.querySelectorAll("#hud:not([hidden]),#zoom,#style,#ver,#snd")].map(e => { const o = e.getBoundingClientRect(); return [o.left, o.top, o.right, o.bottom]; });
+  let best = null, w, h; for (const max of narrow() ? [180, 140, 110] : st.width < 500 || st.height < 400 ? [170, 135, 110, 90] : [330, 270, 210]) {
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); const W = w + 4, H = h + 4, over = (x, y, o) => Math.max(0, Math.min(x + W, o[2]) - Math.max(x, o[0])) * Math.max(0, Math.min(y + H, o[3]) - Math.max(y, o[1]));
-    best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g].entries()) {
+    const far = max < 100 /* a small window: everywhere */, all = (a, n) => far ? Array.from({length:14}, (_, i) => a + i * n / 13) : []; best = null; for (const [i, x0] of [r[2] + g, r[0] - g - W, cx - W / 2, ...all(st.left + 8, st.width - W - 16)].entries()) for (const [j, y0] of [cy - H / 2, r[1] - g - H, r[3] + g, ...all(st.top + 8, st.height - H - 16)].entries()) {
       const x = Math.max(st.left + 8, Math.min(st.right - W - 8, x0)), y = Math.max(st.top + 8, Math.min(st.bottom - H - 8, y0)), hit = over(x, y, r) * 1e3 + ins.reduce((s, o) => s + over(x, y, o), 0);
-      const c = hit * 100 + land.filter(l => l[0] > x && l[0] < x + W && l[1] > y && l[1] < y + H).length * 4 + i * 9 + j * 5; if (!best || c < best[0]) best = [c, x, y, hit];
+      const c = hit * 100 + land.filter(l => l[0] > x && l[0] < x + W && l[1] > y && l[1] < y + H).length * 4 + Math.min(i, 3) * 9 + Math.min(j, 3) * 5; if (!best || c < best[0]) best = [c, x, y, hit];
     }
     if (!best[3]) break;
   }
@@ -395,19 +395,13 @@ function moveTo(t, quick) {
   const a = {...V}, t0 = performance.now();
   (function step(n) { const p = Math.max(0, Math.min(1, (n - t0) / 350)), e = 1 - (1 - p) ** 3; V = {x:a.x + (t.x - a.x) * e, y:a.y + (t.y - a.y) * e, s:a.s + (t.s - a.s) * e}; if (p >= 1) goal = null; apply(); if (p < 1) anim = requestAnimationFrame(step); })(t0);
 }
-const narrow = () => innerWidth <= 820;
+const narrow = () => innerWidth < 560 || innerWidth <= 820 && innerHeight > 500;
 function fitted(b = D.fit, max = 14) { // the view that shows box b in the free part of the stage
   const w = map.clientWidth, h = map.clientHeight, pad = 22;
   const s = Math.min((w - 2 * pad) / (b[2] - b[0]), (h - 2 * pad) / (b[3] - b[1]), max);
   let x = (w - (b[0] + b[2]) * s) / 2; if (!narrow() && b === D.fit) x = Math.max(x, Math.min((innerWidth < 1250 ? 122 : 212) - b[0] * s, w - b[2] * s)); // keep clear of the map switch
-  const v = {s, x, y:(h - (b[1] + b[3]) * s) / 2}; return b === D.fit && narrow() ? clear(v, w, h) : v;
+  return {s, x, y:(h - (b[1] + b[3]) * s) / 2};
 }
-let room = {}; function clear(v, w, h) { // on a phone the buttons lie on the map: no area may have its middle below one. The map moves aside first, then it gets smaller
-  const st = map.getBoundingClientRect(), q = [...document.querySelectorAll("#zoom button,#vMap")].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 5, r.top - st.top - 5, r.right - st.left + 5, r.bottom - st.top + 5]), key = [mode, w, h, q].join(); if (key === room.key) return {...room.v}; const pts = Object.values(REG[mode]).map(r => r.l[0]), f = D.fit; let best = null;
-  for (let k = 1; k > .75 && !best; k -= .03) { const s = v.s * k, dx = Math.max(0, w - 12 - (f[2] - f[0]) * s) / 2, dy = Math.max(0, h - 12 - (f[3] - f[1]) * s) / 2; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const t = {s, x:(w - (f[0] + f[2]) * s) / 2 + dx * i / 5, y:(h - (f[1] + f[3]) * s) / 2 + dy * j / 5}, far = Math.hypot(dx * i, dy * j); if ((!best || far < best[0]) && !pts.some(([x, y]) => q.some(r => x * s + t.x > r[0] && x * s + t.x < r[2] && y * s + t.y > r[1] && y * s + t.y < r[3]))) best = [far, t]; } }
-  room = {key, v:best ? best[1] : v}; return {...room.v};
-}
-window.mapButtons = () => { const t = goal || V, was = room.v; if (narrow() && was && t.s === was.s && t.x === was.x && t.y === was.y) fit(undefined, true); }; // the sound button comes after everything else (sound.js)
 function fit(b, quick) { moveTo(fitted(b), quick); }
 const coast = Object.values(D.r2).flatMap(r => r.d.split("M").filter(Boolean).map(d => d.match(/[\d.-]+,[\d.-]+/g).map(v => v.split(",").map(Number))).filter(v => { const s = i => Math.max(...v.map(q => q[i])) - Math.min(...v.map(q => q[i])); return s(0) * s(1) > 60; }).flat()) // without small islands
   .filter(([x, y]) => x >= D.fit[0] && x <= D.fit[2] && y >= D.fit[1] && y <= D.fit[3]);
@@ -600,14 +594,15 @@ function makeNumber(k) { // a random number in one of the ways it is written on 
 function seat() { // the question never covers the map: in the side panel, on phones above the map
   const h = $("#hud"), to = $(narrow() ? "#side-r" : "#panel"); if (h.parentNode !== to) if (narrow()) to.prepend(h); else $("#lookup").after(h);
 }
-const tagsOf = q => [`${mode}-stellig`, q.type !== "find" && TYPES[q.type], q.label, q.row && "der Reihe nach", road && "Straßenkarte", Round.tag(q.rush)].filter(Boolean), nowText = () => tagsOf(Q).map(esc).join(" · "); // above the clock: which quiz is running
+const infoNow = () => ({map:HIST.mapBy(C.id), mode, type:Q.type, set:Q.set, label:Q.label, row:Q.row, road, rush:Q.rush}), chipsNow = () => Chips.list(infoNow()).map(Chips.chip).join(""), howNow = () => Chips.list(infoNow())[0].i; // what is running, in pictures
+const tagsOf = q => [`${mode}-stellig`, q.label, q.type !== "find" && TYPES[q.type], q.row && "der Reihe nach", road && "Straßenkarte", Round.tag(q.rush)].filter(Boolean), nowText = () => tagsOf(Q).map(esc).join(" · "); // above the clock: which quiz is running
 function begin(only, row, from) { // only: just these, row: in order, from: the set they were missed in
   picker?.close(true); row = !!row; leave2d();
   clearTimeout(wait); clearInterval(tick); clearCls("good", "bad", "target", "done", "dim", "sel", "hot", "missed"); guide = tour = pinned = null; $("#panel").scrollTop = 0;
   Duel.free(); const rival = Duel.take(), set = setId, t = kind(), keys = rival?.keys || only || asked(keysFor(set), t); if (!keys.length) return; Q = null; show(null);
   Q = {from:only && from, set:only ? "retry" : set, type:t, label:only ? `${keys.length} ${keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}` : set === "all" ? t === "split" ? `Alle ${keys.length} Stücke` : `Alle ${keys.length} Vorwahlen` : `${set === "due" ? "Wiederholen" : setList().find(o => o[0] === set)[1]} (${keys.length})`, row, keys, rival, seed:rival?.seed ?? Duel.seed(), queue:rival ? [...keys] : row ? inOrder(keys) : mixUp(keys, inOrder(keys), own(mode + set, t)), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, rush:Round.rush, log:[], t0:performance.now()};
   document.body.classList.add("quiz"); HIST.follow(); hideTip(); panel(); looks(); $("#go").textContent = "Beenden"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
-  $("#hud").innerHTML = `<p id="which">${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Duel.bar(Q)}${Round.bar(Q)}
+  $("#hud").innerHTML = `<p id="which">${howNow()}${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Duel.bar(Q)}${Round.bar(Q)}
     ${t === "find" ? `<div id="num"></div>` : `<div id="nums" role="group" aria-label="Antworten"></div>`}<div class="row"><button class="btn" id="hint" title="H">Tipp</button><button class="btn" id="skip" title="S">Zeigen</button></div><p id="msg" aria-live="polite"></p>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
   if (t !== "find") { // all numbers that can be right. After a round only the missed ones are asked, but the list stays complete
@@ -616,7 +611,7 @@ function begin(only, row, from) { // only: just these, row: in order, from: the 
   $("#info").innerHTML = "";
   tick = setInterval(() => { $("#clock").textContent = fmt(Math.max(0, performance.now() - Q.t0)); }, 200); Round.lead(Q);
   if (set in FAM && !only) { for (const k in D.r3) if (fam(k) !== set) cls(k, "dim"); fit(D.r2[set].b); } else fit();
-  chips(); ask(); Duel.run(Q); if (t !== "find" && narrow()) { document.body.style.setProperty("--used", $("#hud").offsetHeight + "px"); $("#stage").scrollIntoView({block:"start"}); fit(set in FAM ? D.r2[set].b : undefined, true); } Round.start(Q, nowText()); // phones: the list and the map on one screen
+  chips(); ask(); Duel.run(Q); if (narrow()) { mapRoom(); fit(set in FAM ? D.r2[set].b : undefined, true); } Round.start(Q, `<div class="which chips">${chipsNow()}</div>`); // phones: the question and the map on one screen
 }
 const inList = ks => [...ks].sort((a, b) => fam(a).localeCompare(fam(b)) || (+a.at(-1) || 10) - (+b.at(-1) || 10)), allDone = k => asked([k], Q.type).every(id => Q.solved.has(id)), marks = () => Q.list?.mark({done:new Set(opt.keep ? Q.keys.map(areaOf).filter(allDone) : []), right:Q.reveal && Q.key, wrong:Q.reveal && Q.wrong, off:k => Q.near && fam(k) !== Q.near});
 function goOn(k) { // right region clicked: the next number is there at once, the region stays green for a moment
@@ -665,7 +660,7 @@ function finish() {
   const fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? setId : Q.set === "due" ? "all" : Q.set);
   // a result is often shared as a picture: it says which quiz it was
   const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
-  const ways = picker.ways(over, miss, begin); const card = {like:HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>Vorwahlen: ${C.country}</b><span>${mode}-stellig</span>${Q.type === "find" ? "" : `<span>${TYPES[Q.type]}</span>`}<span>${esc(Q.label)}</span>${Q.row ? "<span>Der Reihe nach</span>" : ""}${road ? "<span>Straßenkarte</span>" : ""}${Q.rush ? `<span class="rtag">${Round.tag(Q.rush)}</span>` : ""}${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
+  const ways = picker.ways(over, miss, begin); const card = {like:HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>Vorwahlen: ${C.country}</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
     buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:areaOf, ref:id => `data-ref="k|${areaOf(id)}"`};
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0); if ($("#dare")) $("#dare").onclick = () => Duel.send({Q:over, ms, all:everything(over.type), title:Duel.kit.title, what:tagsOf({...over, label:name0}), link:linkTo(over), live() { setId = over.set; Live.host(); }});

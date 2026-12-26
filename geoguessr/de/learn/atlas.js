@@ -3,8 +3,8 @@
    Uses the functions of overview.js, the outlines of atlas-data.js (made by tools/atlas.py) and the names of learn/index/world.js. */
 "use strict";
 window.Atlas = (() => {
-  const box = $("#atlas"), A = window.LEARN_ATLAS, NS = "http://www.w3.org/2000/svg", clamp = (a, v, b) => Math.max(a, Math.min(v, b)), narrow = () => innerWidth < 821;
-  box.innerHTML = `<div id="amap"><svg aria-hidden="true"><g></g></svg><div id="alabels"></div><p id="akey" class="small"></p>
+  const box = $("#atlas"), A = window.LEARN_ATLAS, NS = "http://www.w3.org/2000/svg", clamp = (a, v, b) => Math.max(a, Math.min(v, b)), narrow = () => innerWidth < 821 || innerHeight <= 500; // also a phone on its side
+  box.innerHTML = `<div id="amap"><svg aria-hidden="true"><g></g></svg><div id="alabels"></div></div><div id="abar"><p id="akey" class="small"></p>
     <div id="azoom"><button id="ain" aria-label="Vergrößern">+</button><button id="aout" aria-label="Verkleinern">−</button></div></div><div id="wquiz"></div><ul id="alist"></ul><div id="acard" role="dialog" hidden></div>`;
   const map = $("#amap"), svg = map.querySelector("svg"), g = svg.firstChild, labels = $("#alabels"), card = $("#acard"), E = {}, B = {}; let V = {s:1, x:0, y:0}, settled = true, open = null, hover = null, found = [], now = null, tags = {};
   for (const k in A.items) { const e = document.createElementNS(NS, "path"); e.setAttribute("d", A.items[k][0]); e.dataset.k = k; g.append(e); E[k] = e; }
@@ -33,7 +33,7 @@ window.Atlas = (() => {
     for (const k of all.sort((a, b) => first(a) - first(b) || size(a) - size(b))) {
       const t = tags[k], w = t.offsetWidth, h = t.offsetHeight, b = at(k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, big = b[2] - b[0] > w * .7 && b[3] - b[1] > h * .9;
       const q = (x, y) => [x, y, x + w, y + h], tries = [...big ? [q(cx - w / 2, cy - h / 2), q(cx - w / 2, cy + 4), q(cx - w / 2, cy - h - 4)] : [], q(b[2] + 5, cy - h / 2), q(b[0] - w - 5, cy - h / 2), q(cx - w / 2, b[1] - h - 4), q(cx - w / 2, b[3] + 4), q(b[2] + 3, b[1] - h), q(b[0] - w - 3, b[1] - h), q(b[2] + 3, b[3]), q(b[0] - w - 3, b[3])];
-      const small = withMaps.filter(o => o !== k && size(o) < 9000).map(at), free = r => r[0] > 2 && r[1] > 2 && r[2] < W - 2 && r[3] < H - 2 && !taken.some(o => hit(r, o)) && !small.some(o => hit(r, o)), spot = tries.find(free), r = spot || k === open && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, cy - h / 2, H - h - 4)) || k === hover && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, b[1] - h - 6, H - h - 4)); t.tight = !spot; // no room, as for Austria: the name comes when you zoom in or point at the country
+      const small = withMaps.filter(o => o !== k && size(o) < 9000).map(at), bare = narrow() && settled && first(k) > 2 /* a small map as a whole: names would cover the countries, the list below has them all. They come when one zooms in */, free = r => r[0] > 2 && r[1] > 2 && r[2] < W - 2 && r[3] < H - 2 && !taken.some(o => hit(r, o)) && !small.some(o => hit(r, o)), spot = !bare && tries.find(free), r = bare ? null : spot || k === open && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, cy - h / 2, H - h - 4)) || k === hover && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, b[1] - h - 6, H - h - 4)); t.tight = !spot; // no room, as for Austria: the name comes when you zoom in or point at the country
       t.style.visibility = r ? "" : "hidden"; if (r) { t.style.transform = `translate(${Math.round(r[0])}px,${Math.round(r[1])}px)`; t.at = r; if (spot || k === open) taken.push([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3]); }
     }
   }

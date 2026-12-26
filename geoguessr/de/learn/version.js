@@ -4,6 +4,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.70", at:"2026-12-26T22:46+01:00", list:[["new", "Neues Aussehen für alle Karten. Auf dem Handy verdecken sich Knöpfe und Fenster nicht mehr."]]},
+    {v:"1.69", at:"2026-12-26T22:23+01:00", list:[["fixed", "Umzug: Fortschritt von der alten Adresse holen geht jetzt, und mit verbundenen Geräten zählt nichts doppelt."]]},
     {v:"1.68", at:"2026-12-26T22:16+01:00", list:[["new", "Wir ziehen um auf learnablemaps.com. Dein Fortschritt kommt mit."], ["fixed", "Vier Antworten zur Auswahl: Jeder Knopf reagiert wieder."]]},
     {v:"1.67", at:"2026-12-26T21:31+01:00", list:[["better", "Vietnam: genauere Umrisse der Provinzen."], ["new", "Eine Seite mit allen Quellen und Lizenzen."]]},
     {v:"1.66", at:"2026-12-26T21:20+01:00", list:[["new", "Chat: Schreib deinen Freunden, auch wenn sie gerade offline sind. Mit Stummschalten und Blockieren."], ["fixed", "Handy: Der Teilen-Knopf berührt den Titel nicht mehr."]]},
@@ -148,6 +150,6 @@
 
   addEventListener("load", () => { // loaded again: everything as it was
     const o = tab(), b = o?.back; if (b || o?.host) { was = b ? {back:b} : {host:true}; tab({v:o.v, pages:o.pages}); } setTimeout(front, 50); if (o?.host) return setTimeout(() => $("#plive")?.click(), 60); if (!b) return;
-    try { if (b.at && typeof mode !== "undefined") { if (b.mode !== mode) (typeof setLayer === "function" ? setLayer : setMode)(b.mode); if (b.road !== (typeof street !== "undefined" ? street : road)) setRoad(b.road); if (b.pin) { pinned = b.pin; show(b.pin); } setTimeout(() => moveTo({x:b.at[0], y:b.at[1], s:b.at[2]}, true), 200); } } catch {} scrollTo(0, b.y); setTimeout(() => { if (!scrollY) scrollTo(0, b.y); }, 220);
+    try { if (b.at && typeof mode !== "undefined") { if (b.mode !== mode) (typeof setLayer === "function" ? setLayer : setMode)(b.mode); if (b.road !== (typeof street !== "undefined" ? street : road)) setRoad(b.road); if (b.pin) { pinned = b.pin; show(b.pin); } setTimeout(() => moveTo({x:b.at[0], y:b.at[1], s:b.at[2]}, true), 200); } } catch {} scrollTo(0, b.y); setTimeout(() => { if (!scrollY) scrollTo(0, b.y); }, 220); const fonts = () => document.fonts?.ready.then(() => { if (Math.abs(scrollY - b.y) < 40) scrollTo(0, b.y); }); document.readyState === "complete" ? fonts() : addEventListener("load", fonts); /* the text grows a little with its font */
   });
 })();

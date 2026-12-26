@@ -12,12 +12,12 @@
    The # part goes before anything else is loaded, so that it stays neither in the address nor in the history */
 window.CAME = location.hash; if (CAME) history.replaceState(null, "", location.pathname + location.search);
 </script>
-<script src="learn/lang.js?v=7"></script>
+<script src="learn/lang.js?v=8"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="learn/theme.css?v=15"><link rel="stylesheet" href="learn/legal.css?v=1">
+<link rel="stylesheet" href="learn/theme.css?v=16"><link rel="stylesheet" href="learn/legal.css?v=2">
 </head><body class="note">
 <main id="move"><noscript>This page needs JavaScript.</noscript></main>
-<script src="learn/catalog.js?v=29"></script><script src="learn/sync.js?v=7"></script>
+<script src="learn/catalog.js?v=29"></script><script src="learn/sync.js?v=8"></script>
 <script>
 "use strict";
 (async () => {
@@ -54,7 +54,7 @@ window.CAME = location.hash; if (CAME) history.replaceState(null, "", location.p
   const fits = f => f && f.app === "learnable-maps" && (!f.key || /^[\w-]{43}$/.test(f.key.k) && /^[\w-]{0,40}$/.test(f.key.id || ""));
   const speak = f => { const l = f.set?.["learn.lang"]; if (/^(en|de)$/.test(l)) lang = l; };
   async function take(f) { // the better value counts, so it makes no difference how often the same comes
-    show("wait"); Sync.setup(f.set || {}); if (f.progress) Sync.open(JSON.stringify(f)); if (f.key) await Sync.move({k:f.key.k, id:f.key.id, kept:f.key.kept}); Sync.save("learn.moved", {at:Date.now()});
+    show("wait"); Sync.setup(f.set || {}); const copy = !!f.progress; if (copy && f.key && Sync.me()?.k === f.key.k) await Sync.run(); /* connected already: first what the devices have */ if (copy) Sync.open(JSON.stringify(f)); if (f.key) await Sync.move({k:f.key.k, id:f.key.id, kept:f.key.kept, copy}); Sync.save("learn.moved", {at:Date.now()});
     if (Sync.problem === "full") throw Error("full"); return Sync.problem;
   }
   const failed = e => show("broken", e.message === "full" ? "full" : "brokent", [["again", old], ["on", go]]);

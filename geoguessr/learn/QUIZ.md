@@ -166,6 +166,25 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 - `tests/mention_test.js` points at every name of a page: `node tests/run.js names_1 names_2 names_3`.
 - The 3-digit maps (Argentina, Vietnam) do the same with `learn/refs.js`; only landscapes and neighbors come from `learn/places/`.
 
+## Layout
+
+Nothing covers anything. A part gets a place of its own; if there is no room, it becomes smaller, scrolls or is left out. The rules for map pages are at the end of `learn/picker.css` ("where things are on a map page"), for windows in the file of the window.
+
+- **Phone** (`max-width:559px`, or up to 820 px when higher than 500 px; `narrow()` in the scripts): question, map, a bar of 56 px with the buttons of the map, hint, panel, one below the other. No button lies on the map. A new button for the map goes into this bar.
+- **Phone on its side** (from 560 px wide, up to 500 px high): one flat header, map on the left, panel on the right. Name of the page or button texts are left out before anything overlaps.
+- **Tablet and desktop**: buttons lie in the corners of the map, and the areas are fitted between them: `things()` in `quiz.js` lists what the map keeps free. A new part on the map belongs into that list.
+- **Layers** are the variables `--z-...` in `theme.css`: map, magnifier, sticky, flying, header, lesson, sheet, lobby button, window, effects, countdown. No bare number anywhere else, `data_check.js` looks for it.
+- **Bars that stay** while the page scrolls take at most 35 % of the height together. While a question is open, the map keeps at least 35 %, a list to choose from at least 118 px.
+- **Tap areas** are 44 px, rows of a list 40 px. `@media (pointer:coarse)` in `theme.css` gives each button an invisible edge; two of them must not reach into each other.
+- **Heights of a whole screen** use `100svh` or `100dvh`, never `100vh`: the address bar of a phone covers the rest. Fixed parts at the bottom add `env(safe-area-inset-bottom)`.
+- **Rows that scroll sideways** fade out at the edge, so that one sees there is more. The page itself never scrolls sideways, from 320 px on.
+- **A button that stays while its list scrolls** (close, on top right) sits in a bar with a background as soon as the list has moved. Nothing is read below it.
+- **Texts** may be a third longer in German. They wrap or have room, they are not cut off.
+
+What a quiz is about is shown with icons from `chips.js`, the same everywhere: `Chips.html` for a row of chips, `Chips.line` inside a text, `Chips.read` for a link or an invitation. How you answer comes first and is the largest. A new icon goes into that file. On a narrow card the words of the special ones (in order, road map) stay in the tooltip.
+
+`tests/overlap_test.js` checks this on every kind of page and in every state, on nine sizes and in both languages: `node tests/run.js overlap_1` to `overlap_7` and `overlap_duel` (two players on a store on this computer). The German pages have to be up to date (`node learn/tools/translate.js`). For one page and size: `node tests/overlap_test.js puppeteer-core <url of geoguessr/> <folder for pictures> argentina 390x844 de ask,wrong`. A new window, bar or button gets a state in `PARTS`. What may lie on something else is in `MAY` with its reason, smaller tap areas are in `SMALL`. The part `proof` makes overlaps on purpose and fails when the test does not see them.
+
 ## Size
 
 `data` below 450 KB (400 districts: 700 KB). Simplify with shared borders kept together (`quizlib.simplify`).

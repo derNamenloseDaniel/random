@@ -75,6 +75,7 @@ if (!want.length) { const run = read(path.join(__dirname, "run.js")), groups = r
   for (const [, k] of read(path.join(L, "version.js")).matchAll(/\["(\w+)", "/g)) if (!/^(new|better|fixed)$/.test(k)) fail("version.js", `unknown kind ${k}`); }
 if (!want.length) for (const m of require("../geoguessr/learn/tools/sources.js").check()) fail("sources", m); // the list of all sources and licenses
 if (!want.length) { const T = require("../geoguessr/learn/tools/translate.js"); for (const l of T.LANGS) for (const m of T.check(l)) fail(l, m); } // the pages in other languages
+if (!want.length) for (const f of fs.readdirSync(L).filter(f => f.endsWith(".css"))) for (const [, v] of read(path.join(L, f)).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/z-index:\s*([^;}]+)/g)) if (!/^(auto|var\(--z-[a-z]+\)|calc\(var\(--z-[a-z]+\) \+ 1\)|-1|0)(\s*!important)?$/.test(v.trim())) fail(f, `z-index:${v} has to be one of the layers in theme.css`); // see "Layout" in learn/QUIZ.md
 if (!want.length) for (const m of require("../geoguessr/learn/tools/previews.js").check()) fail("link previews", m); // pictures, tags and the pages in go/
 for (const f of fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f))) { // everything the engine of a quiz calls while it starts has to be there before it, or links to a duel break
   const s = [...read(path.join(G, f)).matchAll(/<script src="learn\/([\w/.-]+)/g)].map(m => m[1]), at = s.findIndex(x => /^(map-)?quiz\.js$/.test(x)); if (at < 0) continue;
