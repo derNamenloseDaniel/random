@@ -475,7 +475,7 @@ function openLens() {
   const key = [full(k), ask, V.x, V.y, V.s, W, H].join(); if (key === lens.key && !(ask && things.some(t => hits(t, lens.at)))) return fillLens(); // it must not jump away from the mouse
   const r = ask ? [a[0] - 34, a[1] - 34, a[2] + 34, a[3] + 34] : a, bw = (q[2] - q[0]) * 1.9, bh = (q[3] - q[1]) * 1.9, ar = clamp(.8, bw / bh, 1.4), vw = Math.max(bw, bh * ar, 24 / V.s), g = 16, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
   const pts = KS.map(n => [I[n].l[0][0] * V.s + V.x, I[n].l[0][1] * V.s + V.y]), each = Math.min(4, 200 / KS.length); let best = null, w, h;
-  for (const max of narrow() ? [170, 135, 110] : W < 500 || H < 400 ? [170, 135, 110, 90] : [280, 230, 180]) { // where it covers least, never the area itself; smaller if it does not fit
+  for (const max of narrow() ? [170, 135, 110] : W < 500 || H < 400 ? [170, 135, 110, 90, 72] : [280, 230, 180]) { // where it covers least, never the area itself; smaller if it does not fit
     w = Math.round(ar > 1 ? max : max * ar); h = Math.round(w / ar); best = null; const bw = w + 4, bh = h + 4, over = (x, y, t) => Math.max(0, Math.min(x + bw, t[2]) - Math.max(x, t[0])) * Math.max(0, Math.min(y + bh, t[3]) - Math.max(y, t[1]));
     for (const [i, x0] of [r[2] + g, r[0] - g - bw, cx - bw / 2, ...max < 111 ? [8, W] : []].entries()) for (const [j, y0] of [cy - bh / 2, r[1] - g - bh, r[3] + g, ...max < 111 ? [8, H] : []].entries()) { // on a small map also in its corners
      

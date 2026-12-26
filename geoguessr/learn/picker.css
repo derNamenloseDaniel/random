@@ -110,7 +110,7 @@ body:not(.quiz,.picking) #qopts,#opts:not(:has(label:not([hidden]))){display:non
 /* ---- where things are on a map page. The rules behind it: "Layout" in QUIZ.md ----
    phone (narrow() in the scripts): question, map, a bar with the buttons of the map, the hint, the panel, one below the other. Nothing lies on the map */
 @media (max-width:559px),(max-width:820px) and (min-height:501px){
-  body{--bar:56px} #stage{display:flex;flex-flow:row wrap;align-items:center;overflow:visible;background:var(--panel)} #side-r{display:contents}
+  body{--bar:56px;--half:calc(52dvh + clamp(0px,(100dvh - 700px)/6,30px)) /* map with its bar in a lesson, the card has the rest */} #stage{display:flex;flex-flow:row wrap;align-items:center;overflow:visible;background:var(--panel)} #side-r{display:contents}
   #pane{background:radial-gradient(75% 65% at 50% 42%,color-mix(in srgb,var(--accent) 17%,var(--sea)),var(--sea))} body.road #pane{background:#8fd8ea} body.road #stage{background:var(--panel)}
   #hud,#pane,#tip,#unfold{flex:0 0 100%;min-width:0;max-width:100%}
   #hud{order:0;margin:0;padding:10px 14px;background:var(--panel);position:sticky;top:0;z-index:var(--z-stick)} .result #hud{position:static}
