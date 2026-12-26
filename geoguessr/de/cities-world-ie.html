@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-cities-world.html" data-view="top" data-set="IE"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Größte Städte: Irland</title>
+<meta name="description" content="Wegweiser nennen die nächsten großen Städte. Lern, wo die 10 größten liegen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Größte Städte: Irland">
+<meta property="og:description" content="Wegweiser nennen die nächsten großen Städte. Lern, wo die 10 größten liegen.">
+<meta property="og:url" content="https://dernamenlosedaniel.github.io/random/geoguessr/de/cities-world-ie.html">
+<meta property="og:image" content="https://dernamenlosedaniel.github.io/random/geoguessr/learn/preview/de/cities-world-top-lands.jpg?v=e7eecfe6">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Größte Städte, 93 Länder">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../cities-world-ie.html">
+<script src="../learn/lang.js?v=5"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=32a09a"></script><script src="learn/sound.js?v=18fa6d"></script>
+<script src="learn/city-tips.js?v=41fa99"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=15"><link rel="stylesheet" href="../learn/quiz.css?v=49">
+<link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=7">
+<link rel="stylesheet" href="../learn/duel.css?v=9"><link rel="stylesheet" href="../learn/teach.css?v=13">
+<link rel="stylesheet" href="../learn/friends.css?v=1"><link rel="stylesheet" href="../learn/cosmetics.css?v=2">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=1b93b6"></script><script src="learn/related.js?v=6bc442"></script>
+<script src="../learn/data/world-cities.js?v=3"></script>
+<script>
+/* One page for many countries: the data file loads the map of the chosen one, see "One map for many countries" in learn/QUIZ.md */
+const LANDS = [
+  ["Europa", {AL:"Albanien", AT:"Österreich", BE:"Belgien", BA:"Bosnien und Herzegowina", BG:"Bulgarien", HR:"Kroatien", CY:"Zypern", CZ:"Tschechien", DK:"Dänemark", EE:"Estland", FI:"Finnland", FR:"Frankreich", DE:"Deutschland", GR:"Griechenland", HU:"Ungarn", IS:"Island", IE:"Irland", IT:"Italien", XK:"Kosovo", LV:"Lettland", LT:"Litauen", LU:"Luxemburg", ME:"Montenegro", NL:"Niederlande", MK:"Nordmazedonien", NO:"Norwegen", PL:"Polen", PT:"Portugal", RO:"Rumänien", RU:"Russland", RS:"Serbien", SK:"Slowakei", SI:"Slowenien", ES:"Spanien", SE:"Schweden", CH:"Schweiz", UA:"Ukraine", GB:"Vereinigtes Königreich"}],
+  ["Asien", {BD:"Bangladesch", BT:"Bhutan", KH:"Kambodscha", GE:"Georgien", IN:"Indien", ID:"Indonesien", IL:"Israel", JP:"Japan", JO:"Jordanien", KZ:"Kasachstan", KG:"Kirgisistan", LA:"Laos", LB:"Libanon", MY:"Malaysia", MN:"Mongolei", NP:"Nepal", OM:"Oman", PH:"Philippinen", KR:"Südkorea", LK:"Sri Lanka", TW:"Taiwan", TH:"Thailand", TR:"Türkei", AE:"Vereinigte Arabische Emirate", VN:"Vietnam"}],
+  ["Afrika", {BW:"Botsuana", SZ:"Eswatini", GH:"Ghana", KE:"Kenia", LS:"Lesotho", NA:"Namibia", NG:"Nigeria", RW:"Ruanda", SN:"Senegal", ZA:"Südafrika", TN:"Tunesien", UG:"Uganda"}],
+  ["Nordamerika", {CA:"Kanada", CR:"Costa Rica", DO:"Dominikanische Republik", GT:"Guatemala", MX:"Mexiko", PA:"Panama", US:"USA"}],
+  ["Südamerika", {AR:"Argentinien", BO:"Bolivien", BR:"Brasilien", CL:"Chile", CO:"Kolumbien", EC:"Ecuador", PY:"Paraguay", PE:"Peru", UY:"Uruguay"}],
+  ["Ozeanien", {AU:"Australien", NZ:"Neuseeland"}]
+];
+const CITY = window.LEARN_DATA, FROM = CITY.land || "DE", NAMES = Object.assign({}, ...LANDS.map(l => l[1])), PEOPLE = n => new Intl.NumberFormat(document.documentElement.lang, n < 1e6 ? {maximumSignificantDigits:3} : {notation:"compact", compactDisplay:"long", maximumSignificantDigits:3}).format(n);
+const GROUPS = l => { const has = new Set(Object.values(CITY.layers[l].items).map(v => v.g)); return Object.fromEntries(Object.entries(NAMES).filter(([c]) => has.has(c)).map(([c, n]) => [c, {n, h:212, s:66}])); };
+const LEVEL = {unit:["Stadt", "Städte"], ask:"name", show:"name", points:true, dots:true, modes:["find", "name"], write:true, facts:v => [["Einwohner", `${PEOPLE(v.p)} (Nummer ${v.r})`], ...(v.w ? [["Schrift vor Ort", v.w]] : []), ...(v.x ? [["Auf Deutsch", v.x]] : []), ...(v.cap ? [["Hauptstadt von", v.cap]] : []), ...(v.known ? [["Bekannt für", v.known]] : [])]};
+const SOME = (l, a, b) => { const o = CITY.layers[l].items, ks = Object.keys(o).filter(k => o[k].g === FROM).slice(a, b); return {layer:l, keys:ks, rows:CITY.land ? Object.fromEntries(ks.map(k => [k, PEOPLE(o[k].p) + (o[k].known ? `. ${o[k].known[0].toUpperCase()}${o[k].known.slice(1)}` : "")])) : {}}; }; // a step of the lesson
+window.LEARN = {
+  views:{
+    top:{title:"Größte Städte: Platz 1 bis 10", text:"Wegweiser nennen die nächsten großen Städte. Lern, wo in {n} Ländern die zehn größten liegen.", count:Object.keys(GROUPS("top")).length, unit:"Länder", part:{title:"Größte Städte: {part}", text:"Wegweiser nennen die nächsten großen Städte. Lern, wo die {n} größten liegen."}},
+    next:{title:"Größte Städte: Platz 11 bis 20", text:"Sie stehen meist auf Schildern in ihrer eigenen Region. Lern in {n} Ländern, wo sie liegen.", count:Object.keys(GROUPS("next")).length, unit:"Länder"},
+    more:{title:"Größte Städte: Platz 21 bis 40", text:"Je kleiner die Stadt auf dem Schild, desto mehr verrät sie. Lern die nächsten in {n} großen Ländern.", count:Object.keys(GROUPS("more")).length, unit:"Länder"}
+  },
+  key:"world-cities", id:"cities", country:"Welt", placeholder:"Stadt suchen", search:"world", areaMap:"Städtekarte",
+  lands:LANDS.map(([n, o]) => [n, Object.entries(o)]),
+  layers:[{id:"top", label:"1–10", groups:GROUPS("top"), ...LEVEL}, {id:"next", label:"11–20", groups:GROUPS("next"), ...LEVEL}, {id:"more", label:"21–40", groups:GROUPS("more"), ...LEVEL}],
+  introTitle:"Eine Stadt auf dem Schild ist ein Ort auf der Karte", intro:`<p>Wegweiser nennen die nächsten großen Städte. Weißt du, wo sie liegen, verrät dir ein Schild die Region.</p>
+    <figure class="photo"><img src="../learn/img/cities-sign.webp" width="500" height="324" loading="lazy" alt="Grünes Schild an einer Autobahn in Serbien: Šid 137 km, Novi Sad 107 km, Belgrad 25 km, in kyrillischen und lateinischen Buchstaben"><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Beograd_in_25.jpg" target="_blank" rel="noopener">Jeff Attaway</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, zugeschnitten</small></figure>
+    <p>Dieser in Serbien nennt Šid, Novi Sad und Belgrad in beiden Schriften. Er steht kurz vor Belgrad, südöstlich davon.</p>
+    <p>Jedes Land hat hier seine 10 bis 40 größten Städte, die größten zuerst. Das Land wählst du auf der Karte.</p>
+    <p>Eine Stadt nah an einer größeren fehlt: Von weit her nennen Schilder die größere.</p>
+    <p>Die <b>Straßenkarte</b> zeigt im Quiz keine Punkte. Klick dorthin, wo die Stadt liegen müsste, die nächste zählt.</p>`,
+  about:`Städte und Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Einwohner und Namen in anderen Sprachen: GeoNames und <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0). Manche Zahlen gelten nur für die Stadt, andere für die ganze Gemeinde, auch die Jahre sind verschieden. Die Reihenfolge ist also ein Anhalt, keine Rangliste. Grenzen, Straßen, Flüsse und Seen: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a> (gemeinfrei), vereinfacht. Die Krim ist als Teil der Ukraine gezeigt, so sehen es die Vereinten Nationen. Grenzen und Namen sind keine politische Aussage.`,
+  lesson:[
+    {intro:1, ch:"große Städte"},
+    {t:"Die fünf größten", en:"The five biggest", html:"Fang mit diesen an. Sie stehen im ganzen Land auf Schildern.", ...SOME("top", 0, 5)},
+    {t:"Nummer 6 bis 10", en:"Number 6 to 10", html:"Welche steht allein in ihrem Teil des Landes?", ...SOME("top", 5, 10)},
+    {t:"Nummer 11 bis 20", en:"Number 11 to 20", ch:"11–20", html:"Diese stehen meist nur in ihrer eigenen Region auf Schildern.", ...SOME("next", 0, 10)},
+    {t:"Nummer 21 bis 30", en:"Number 21 to 30", ch:"21–40", html:"Kleinere Städte: Ein Schild mit einer davon verrät dir mehr.", ...SOME("more", 0, 10)},
+    {t:"Nummer 31 bis 40", en:"Number 31 to 40", html:"Die letzten zehn.", ...SOME("more", 10, 20)},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ].filter(s => !s.keys || s.keys.length)
+};
+</script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=2bf0bd"></script><script src="learn/round.js?v=44ab86"></script><script src="learn/picker.js?v=d25e5b"></script><script src="learn/sync.js?v=3d01e0"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=a3e55a"></script><script src="learn/history.js?v=b7ed7b"></script>
+<script src="learn/cosmetics.js?v=814981"></script><script src="learn/collection.js?v=631b36"></script><script src="learn/friends.js?v=43da90"></script>
+<script src="learn/quiz.js?v=547eef"></script><script src="../learn/places/world-cities.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=ce0a1b"></script>
+</body></html>

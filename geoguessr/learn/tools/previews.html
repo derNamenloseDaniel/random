@@ -18,7 +18,7 @@ h1{font-weight:900;font-style:italic;line-height:1.04;letter-spacing:-.015em;tex
 h1 span{display:block;background:linear-gradient(#fff 35%,#cfcff2);-webkit-background-clip:text;color:transparent;padding:0 .12em .06em 0}
 h1 span+span{background:none;color:#ffc628;font-size:.8em}
 .pill{background:#97e851;color:#14210a;font-weight:900;font-style:italic;font-size:40px;line-height:1;padding:13px 26px 15px;border-radius:99px;white-space:nowrap}
-.site{position:absolute;left:52px;bottom:30px;font-weight:800;font-size:29px;color:#d5d5f3;display:flex;gap:12px;align-items:center} .site svg{width:34px;height:34px}
+.site{position:absolute;left:52px;bottom:30px;font-weight:800;font-size:29px;color:#d5d5f3;display:flex;gap:12px;align-items:center} .site svg{display:block;width:auto;height:40px}
 .wide h1{line-height:1} .wide h1 span{display:inline} .wide h1 span+span{font-size:1em;margin-left:.1em}
 .pics{position:absolute;display:grid;gap:20px} .pics div{background:#fff;border-radius:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 10px 26px #0b083066,0 0 0 4px #a685ff66;padding:10px} .pics img{width:100%;height:100%;object-fit:contain}
 .pics b{font:900 88px "Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic","WenQuanYi Zen Hei",sans-serif;color:#171235} .pics.free div{background:none;box-shadow:none;padding:0;overflow:visible} .pics.free img{border-radius:16px;box-shadow:0 8px 22px #0b0830aa}
@@ -62,7 +62,7 @@ async function draw(o) {
     const e = add("", i.shield); e.style.cssText = `position:absolute;left:${a[0]}px;top:${a[1]}px;transform:translate(-50%,-50%);line-height:0`; break;
   }
 
-  const site = add("site", `${o.icon}<span>${esc(o.site)}</span>`), text = add("text", `<h1><span>${esc(main)}</span>${sub ? (wide ? " " : "") + `<span>${esc(sub)}</span>` : ""}</h1>${pill}`), H = text.firstChild;
+  const site = add("site", o.icon), text = add("text", `<h1><span>${esc(main)}</span>${sub ? (wide ? " " : "") + `<span>${esc(sub)}</span>` : ""}</h1>${pill}`), H = text.firstChild;
   if (wide) {
     document.body.className = "wide"; Object.assign(text.style, {left:PAD + "px", right:"44px", top:"34px", height:"86px", flexDirection:"row", alignItems:"center", justifyContent:"space-between"}); H.style.whiteSpace = "nowrap";
     let f = 80; do H.style.fontSize = --f + "px"; while (f > 40 && text.scrollWidth > text.clientWidth);

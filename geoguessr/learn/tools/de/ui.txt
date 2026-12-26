@@ -31,6 +31,8 @@ Zoom out
 = Verkleinern
 Show the whole map
 = Ganze Karte zeigen
+Show everything again (Esc)
+= Alles wieder zeigen (Esc)
 Show the whole map (0)
 = Ganze Karte zeigen (0)
 Show whole country
@@ -3303,3 +3305,11 @@ List of friends: a space between you and your title.
 = Freundesliste: Abstand zwischen „Du“ und deinem Titel.
 The sound settings are only at the sound button now, no longer in the profile.
 = Die Toneinstellungen gibt es nur noch am Ton-Knopf, nicht mehr im Profil.
+A new logo: the pin with the cap. For some weeks it dresses for the season.
+= Ein neues Logo: der Pin mit dem Hut. Ein paar Wochen lang kleidet er sich passend zur Jahreszeit.
+A click on a place that is green already is no mistake any more.
+= Ein Klick auf ein Gebiet, das schon grün ist, zählt nicht mehr als Fehler.
+A shared link to a continent, or to a country on the map of the biggest cities, says so in its preview, and the map shows the chosen part when it opens.
+= Ein geteilter Link zu einem Kontinent oder zu einem Land auf der Karte der größten Städte nennt ihn in der Vorschau, und die Karte zeigt beim Öffnen den gewählten Teil.
+The sound button is at the top left of the map and stays there in a quiz and in a lesson. The button to share is beside the title.
+= Der Ton-Knopf sitzt oben links auf der Karte und bleibt dort auch im Quiz und beim Lernen. Der Knopf zum Teilen steht neben dem Titel.
