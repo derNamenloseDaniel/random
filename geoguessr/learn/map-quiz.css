@@ -99,7 +99,7 @@ body.road .r.sel{stroke-width:3.5}
 #hud{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)} #hud:not([hidden])~#do .gg{display:none} /* the result has this button already */
 .result #hud{border-bottom:0} #hud .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums}
 #which{margin:0 0 4px;color:var(--soft);font-size:13.5px;line-height:1.35} #clock{font-size:22px;font-weight:700;color:var(--ink)}
-#num{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;margin:12px 0 10px;padding:14px 6px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);white-space:nowrap}
+#num{font:700 clamp(20px,2vw,26px)/1.25 ui-monospace,Consolas,Menlo,monospace;margin:12px 0 10px;padding:14px 6px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--bg);white-space:nowrap} @supports (width:1cqw){#num:has(>span){container-type:inline-size} #num>span{font-size:min(1em,calc(100cqw / 20.5 / var(--digit,.61)))}} /* the longest number has 20 letters. --digit: how wide one is in the font of this device, see map-quiz.js */
 #num mark{background:var(--mark);color:var(--mark-ink);border-radius:4px;padding:1px 2px}
 #msg{min-height:44px;margin:0 0 10px}
 #msg.good{color:var(--good)} #msg.bad{color:var(--bad)}
