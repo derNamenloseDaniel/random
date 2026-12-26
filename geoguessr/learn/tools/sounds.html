@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<!-- To compare: the music of before and the two takes of every mood, and the changed sounds. Below them every sound of sound.js to listen to, played by the same code as in the quizzes. Linked nowhere, no part of the maps: open it by its address.
+<!-- Every sound and every mood of sound.js to listen to, played by the same code as in the quizzes. Linked nowhere, no part of the maps: open it by its address.
      English and German in one page (translate.js does not come here). Sounds that WHEN does not know get a button all the same, below "Others". Nothing is saved: the settings of the maps stay as they are. -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Sounds and music</title>
@@ -13,67 +13,6 @@
 </style>
 <script>Storage.prototype.setItem = () => {}; // before sound.js: it would save the volumes for the maps</script>
 <script src="../sound.js"></script>
-<script>
-/* What was there before, to compare: the first music (written by chance while it plays) and the old version of every sound that has changed. Only here, the maps do not load it. A copy of sound.js before December 2026.
-   Old.mood("quiz"), Old.play("won"), Old.stop(). Once the choice is made all of this can go */
-"use strict";
-window.Old = (() => {
-  const AC = window.AudioContext || window.webkitAudioContext, hz = m => 440 * 2 ** ((m - 69) / 12), rnd = (a, b) => a + Math.random() * (b - a), any = l => l[Math.random() * l.length | 0], loud = v => (v / 100) ** 1.6;
-  function room(c) { // the echo of a large soft room: noise that fades and gets darker
-    const n = c.sampleRate * 2.4 | 0, b = c.createBuffer(2, n, c.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); let y = 0; for (let i = 0; i < n; i++) { const t = i / n, k = .35 * (1 - t) ** 2 + .03; y += k * (Math.random() * 2 - 1 - y); d[i] = y * (1 - t) ** 3.2 * Math.min(1, i / 400); } } return b;
-  }
-  function desk(c, to) { const dry = c.createGain(), wet = c.createGain(), rev = c.createConvolver(); rev.buffer = room(c); dry.connect(to); wet.connect(rev); rev.connect(to); return {c, dry, wet}; }
-  function strip(b, wet, pan = 0) { // one way in, for one note
-    const c = b.c, g = c.createGain(); let e = g; if (pan && c.createStereoPanner) { e = c.createStereoPanner(); e.pan.value = pan; g.connect(e); } e.connect(b.dry); if (wet) { const s = c.createGain(); s.gain.value = wet; e.connect(s); s.connect(b.wet); } return g;
-  }
-  function osc(c, to, type, f, t, end, tune = 0) { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = tune; o.connect(to); o.start(t); o.stop(end); return o; }
-  function ping(b, t, m, {v = .25, d = .5, wet = .2, soft = .005, over = [[2, .22], [3.98, .06]], pan = 0} = {}) { // a soft bell or marimba: the overtones are gone first
-    const c = b.c, to = strip(b, wet, pan); for (const [k, a] of [[1, 1], ...over]) { const f = hz(m) * k, g = c.createGain(), len = d / Math.sqrt(k); if (f > 9000) continue; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + soft); g.gain.exponentialRampToValueAtTime(1e-4, t + soft + len); g.connect(to); osc(c, g, "sine", f, t, t + soft + len + .02); }
-  }
-  const wood = (b, t, m, v = .2) => ping(b, t, m, {v, d:.09, wet:.08, soft:.002, over:[[2.76, .25]]});
-  function pop(b, t, f, to, d, v) { const c = b.c, g = strip(b, .06), o = osc(c, g, "sine", f, t, t + d + .05); o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(1e-4, t + d + .04); }
-  const curtain = (c, q) => { const l = c.createBiquadFilter(); l.type = "lowpass"; l.Q.value = q; try { l.frequency.automationRate = l.Q.automationRate = l.gain.automationRate = l.detune.automationRate = "k-rate"; } catch {} return l; }; // k-rate: less work for the processor
-  function mellow(b, t, m, {v = .2, d = .4, cut = 900, wet = .15, pan = 0, type = "triangle"} = {}) { // a plucked string behind a curtain
-    const c = b.c, g = strip(b, wet, pan), l = curtain(c, .4); l.frequency.setValueAtTime(cut, t); l.frequency.exponentialRampToValueAtTime(Math.max(120, cut * .3), t + d); l.connect(g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(1e-4, t + d); osc(c, l, type, hz(m), t, t + d + .02);
-  }
-  let hiss = null; function brush(b, t, v, f = 5200) { const c = b.c; if (hiss?.sampleRate !== c.sampleRate) { hiss = c.createBuffer(1, c.sampleRate / 5 | 0, c.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(), l = c.createBiquadFilter(), g = strip(b, .1); s.buffer = hiss; l.type = "bandpass"; l.frequency.value = f; l.Q.value = .8; s.connect(l); l.connect(g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(1e-4, t + .08); s.start(t); s.stop(t + .1); }
-  const FIVE = [0, 2, 4, 7, 9], five = i => 72 + 12 * Math.floor(i / 5) + FIVE[(i % 5 + 5) % 5], row = (b, t, l, gap, o) => l.forEach((m, i) => ping(b, t + i * gap, m, o)), chord = (b, t, l, o) => l.forEach((m, i) => ping(b, t + i * .012, m, {...o, pan:(i / (l.length - 1) - .5) * .6}));
-  const FX = {
-    tick(b, t, {left = 1} = {}) { wood(b, t, 79 + 5 * Math.max(0, 3 - left), .13); },
-    won(b, t) { [67, 67, 72].forEach((m, i) => ping(b, t + [0, .12, .24][i], m, {v:.2, d:.3})); chord(b, t + .42, [72, 76, 79, 84], {v:.15, d:1.8, wet:.5}); row(b, t + .6, [84, 88, 91], .09, {v:.06, d:.7, wet:.6}); }
-  };
-  const CALM = {0:[5, 3, 1], 5:[3, 1, 0], 3:[0, 4, 1, 5], 1:[4, 3, 5], 4:[0, 5, 3]}, DARK = {5:[3, 1, 2, 5], 3:[4, 5, 1], 1:[2, 5, 4], 2:[5, 3], 4:[5, 3]};
-  const MOODS = {
-    explore:{bpm:54, keys:CALM, bars:16, pad:.05, cut:750, lead:[.05, 22]}, learn:{bpm:50, keys:CALM, bars:18, pad:.05, cut:620, lead:[.036, 34]},
-    quiz:{bpm:78, keys:CALM, bars:16, pad:.042, cut:850, lead:[.04, 44], arp:[.08, .62], bass:[.13, "slow"]}, rush:{bpm:108, keys:DARK, bars:16, pad:.042, cut:950, arp:[.1, .8], bass:[.16, "pulse"], brush:.016}, duel:{bpm:96, keys:DARK, bars:16, pad:.044, cut:900, lead:[.036, 50], arp:[.09, .72], bass:[.15, "pulse"], brush:.012},
-    result:{bpm:60, keys:CALM, bars:12, pad:.052, cut:950, lead:[.055, 14]}
-  };
-  const step = d => 12 * Math.floor(d / 7) + [0, 2, 4, 5, 7, 9, 11][(d % 7 + 7) % 7];
-  function score(b, mood) { // one mood. run(from, until) writes the notes of that time
-    const o = MOODS[mood], c = b.c, e = 30 / o.bpm, from = +any(Object.keys(o.keys)), wave = rnd(0, 6), slow = rnd(60, 95); let t = 0, i = 0, d = from, voice = [55, 60, 64, 67], tones = [], pat = Array.from({length:8}, () => Math.random() * 5 | 0), rest = rnd(6, 14) | 0, left = 0, at = 5;
-    function pad(len) { // four voices, each goes to the nearest note of the new chord
-      const pcs = [d, d + 2, d + 4, d === 2 ? d + 6 : any([d + 6, d + 8])].map(k => (step(k) % 12 + 12) % 12), mid = 61 + rnd(-2, 2); tones = pcs; voice = pcs.map((p, n) => { const goal = (voice[n] + mid) / 2; return p + 12 * Math.round((goal - p) / 12); });
-      const l = curtain(c, .3), g = strip(b, .55), k = o.cut * (1 + .3 * Math.sin(t / slow + wave)), end = t + len + 3.2; l.frequency.setValueAtTime(k * .6, t); l.frequency.linearRampToValueAtTime(k, t + len * .5); l.frequency.linearRampToValueAtTime(k * .55, end); l.connect(g);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.pad, t + Math.min(3, len * .4)); g.gain.setValueAtTime(o.pad, t + len * .8); g.gain.linearRampToValueAtTime(0, end); for (const m of voice) for (const x of [-5, 5]) osc(c, l, "triangle", hz(m), t, end + .05, x + rnd(-1.5, 1.5));
-    }
-    function eighth() {
-      const n = i % (o.bars * 2), life = .5 + .5 * Math.sin(t / slow * 2.2 + wave), s = t + rnd(0, .012); // life: how much happens right now, it comes and goes within minutes
-      if (!n) { if (i) d = any(o.keys[d]); pad(o.bars * 2 * e); } const root = 36 + step(d);
-      if (o.bass) { const [v, how] = o.bass; if (how === "slow" ? n % 8 === 0 || n % 8 === 5 && life > .6 : n % 2 === 0 || n % 8 === 7 && life > .4) mellow(b, s, root + (root < 40 ? 12 : 0) + (n % 8 === 5 ? 7 : 0), {v:v * (n % 8 ? .62 : 1), d:how === "slow" ? 1.1 : .32, cut:how === "slow" ? 420 : 520, wet:.05}); }
-      if (o.arp) { if (n % 8 === 0) pat[Math.random() * 8 | 0] = Math.random() * 5 | 0; const [v, p] = o.arp, k = pat[i % 8]; if (k < 4 && Math.random() < p * (.45 + .55 * life)) mellow(b, s, tones[k] + 60 + (tones[k] < 4 && life > .5 ? 12 : 0), {v:v * rnd(.6, 1) * (n % 4 ? .8 : 1), d:.5, cut:1100 + 700 * life, wet:.35, pan:rnd(-.45, .45)}); }
-      if (o.brush && n % 2) brush(b, s, o.brush * rnd(.5, 1) * (.3 + .7 * life), 6000);
-      if (o.lead) { if (left) { if (Math.random() < .62) { at = Math.max(0, Math.min(9, at + any([-2, -1, -1, 1, 1, 2]))); ping(b, s + .02, five(at), {v:o.lead[0] * rnd(.6, 1), d:2.2, wet:.75, soft:.02, pan:rnd(-.35, .35), over:[[2, .14]]}); left--; } } else if (--rest <= 0) { left = 2 + (Math.random() * 4 | 0); rest = o.lead[1] * rnd(.6, 1.6) | 0; } }
-      t += e; i++;
-    }
-    return {run(now, until) { if (t < now) t = now; while (t < until) eighth(); }};
-  }
-  let ctx = null, fx = null, out = null, now = null, pump = 0, vol = {fx:60, music:35};
-  function wake() { if (!AC) return false; if (!ctx) { ctx = new AC(); const lid = ctx.createDynamicsCompressor(); lid.threshold.value = -12; lid.ratio.value = 8; lid.attack.value = .004; lid.release.value = .2; lid.connect(ctx.destination); out = ctx.createGain(); out.connect(lid); fx = desk(ctx, out); } out.gain.value = 1.5 * loud(vol.fx); ctx.resume(); return true; }
-  function stop() { clearInterval(pump); if (now) { const g = now; g.gain.setTargetAtTime(0, ctx.currentTime, .1); setTimeout(() => g.disconnect(), 800); } now = null; }
-  function mood(m) { if (!wake()) return; stop(); now = ctx.createGain(); now.gain.value = loud(vol.music); now.connect(ctx.destination); const s = score(desk(ctx, now), m), run = () => s.run(ctx.currentTime + .05, ctx.currentTime + 1.6); run(); pump = setInterval(run, 400); }
-  return {mood, stop, play(k, o = {}) { if (wake() && FX[k]) FX[k](fx, ctx.currentTime + .02, o); }, has:k => k in FX, moods:Object.keys(MOODS), volume(v) { vol = {...v}; if (ctx) { out.gain.value = 1.5 * loud(vol.fx); now?.gain.setTargetAtTime(loud(vol.music), ctx.currentTime, .05); } }, get on() { return !!now; }};
-})();
-</script>
 </head><body><main></main>
 <script>
 "use strict";
@@ -83,8 +22,9 @@ const say = ([en, de]) => lang === "de" ? de : en;
 
 const TEXT = {
   title:["Sounds and music", "Töne und Musik"], lead:["Played as in the quizzes. The word in front is the name of a sound, use it to say what should change. Nothing here changes your own settings.", "So klingt es im Quiz. Das Wort vor der Beschreibung ist der Name des Tons, damit lässt sich sagen, was anders werden soll. Deine eigenen Einstellungen bleiben, wie sie sind."],
-  music2:["Every situation has two new tunes, A and B, beside the old music. Answer with the name and the letter, such as “quiz B”. A tune takes 15 to 30 seconds, then other instruments play it. Listen for a minute.", "Jede Situation hat zwei neue Stücke, A und B, daneben die alte Musik. Antworte mit dem Namen und dem Buchstaben, etwa „quiz B“. Ein Stück dauert 15 bis 30 Sekunden, dann spielen andere Instrumente. Am besten eine Minute hören."],
-  climbs:["Gets fuller during the round:", "Wird während der Runde voller:"], step:["Step", "Stufe"], old:["Old", "Alt"], neu:["New", "Neu"], changed:["Changed sounds", "Geänderte Töne"], now:["now", "jetzt"],
+  music2:["This is what the maps play now. Lessons, a map and the result have their own switch, away from quizzes and duels.", "Das spielen die Karten jetzt. Lektion, Karte und Ergebnis haben einen eigenen Schalter, getrennt von Quiz und Duell."],
+  file:["The recorded tracks are not heard here: a page opened as a file cannot load them. The generated music plays instead.", "Die aufgenommenen Stücke sind hier nicht zu hören: Eine als Datei geöffnete Seite kann sie nicht laden. Stattdessen spielt die erzeugte Musik."],
+  climbs:["Gets fuller during the round:", "Wird während der Runde voller:"], step:["Step", "Stufe"],
   fx:["Sounds", "Töne"], music:["Music", "Musik"], reset:["Defaults", "Vorgaben"], play:["Play", "Anhören"], all:["Play all sounds", "Alle Töne abspielen"], stop:["Stop", "Stopp"], other:["Others", "Weitere"], lang:["Deutsch", "English"], none:["This browser plays no sound.", "Dieser Browser spielt keinen Ton."]
 };
 /* name: [when it is heard, [text of the button, options of the call] for each kind of it]. No kinds: one button */
@@ -102,7 +42,6 @@ const WHEN = [
     chat:[["A message", "Eine Nachricht"]], emote:[["An emote, a little different every time", "Ein Emote, jedes Mal ein wenig anders"]], rival:[["The other one has finished, you have not", "Der andere ist fertig, du noch nicht"]], won:[["Won", "Gewonnen"]], lost:[["Lost", "Verloren"]]}]
 ];
 const MOOD = {explore:["Looking around on a map", "Auf einer Karte umsehen"], learn:["A lesson", "Eine Lektion"], quiz:["A quiz", "Ein Quiz"], rush:["Time rush", "Time Rush"], duel:["A duel", "Ein Duell"], result:["The result", "Das Ergebnis"]};
-const TUNE = {explore:{a:["Dawn", "Morgenlicht"], b:["Footprints", "Fußspuren"]}, learn:{a:["Reading lamp", "Leselampe"], b:["Window seat", "Fensterplatz"]}, quiz:{a:["Compass", "Kompass"], b:["Paper boat", "Papierboot"]}, rush:{a:["Last train", "Letzter Zug"], b:["Clockwork", "Uhrwerk"]}, duel:{a:["Night shift", "Nachtschicht"], b:["Arena", "Arena"]}, result:{a:["Harbor", "Hafen"], b:["Postcard", "Postkarte"]}};
 /* several sounds as they follow each other: [seconds, name, options] */
 const ROWS = [
   [["Countdown and start", "Countdown und Start"], [[0, "count"], [.7, "count"], [1.4, "count"], [2.1, "go"]]],
@@ -111,42 +50,32 @@ const ROWS = [
   [["Lobby: somebody comes, writes, is ready", "Lobby: jemand kommt, schreibt, ist bereit"], [[0, "join"], [1.2, "chat"], [2.4, "emote"], [3.4, "ready"]]]
 ];
 
-/* the changed sounds: [name to answer with, what has changed, [name, options, seconds] in a row, there was an old one] */
-const CHANGED = [
-  ["won", ["The end of a won duel. New: a bell on top that rings on", "Das Ende eines gewonnenen Duells. Neu: darüber eine Glocke, die nachklingt"], [["won", {}, 0]], [["won", {}, 0]]],
-  ["tick", ["The last seconds of a question in time rush. New: from 5 seconds on instead of 3, first quietly. 5 only if a question has 12 seconds or more", "Die letzten Sekunden einer Frage in Time Rush. Neu: ab 5 statt 3 Sekunden, erst leise. 5 nur, wenn eine Frage 12 Sekunden oder mehr hat"], [5, 4, 3, 2, 1].map((left, i) => ["tick", {left}, i]), [3, 2, 1].map((left, i) => ["tick", {left}, i + 2])],
-  ["rival", ["Live duel: the other one has finished, you have not. There was no sound before", "Live-Duell: Der andere ist fertig, du noch nicht. Vorher war da kein Ton"], [["rival", {}, 0]], null]
-];
-let mood = "", timers = []; // mood: "quiz a", "quiz old" or ""
-const esc = o => JSON.stringify(o).replace(/"/g, "&quot;"), one = (name, text, buttons) => `<div class="one"><div>${name ? `<span class="code">${name}</span>` : ""}${text}</div><div class="row">${buttons}</div></div>`;
+let mood = "", timers = [], step = 0;
+const esc2 = t => String(t || "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), esc = o => JSON.stringify(o).replace(/"/g, "&quot;"), one = (name, text, buttons) => `<div class="one"><div>${name ? `<span class="code">${name}</span>` : ""}${text}</div><div class="row">${buttons}</div></div>`;
 function draw() {
   document.documentElement.lang = lang; document.title = say(TEXT.title); const known = new Set(WHEN.flatMap(g => Object.keys(g[1]))), rest = Sound.names.filter(k => !known.has(k));
   const groups = [...WHEN.map(([t, l]) => [t, Object.entries(l).filter(([k]) => Sound.names.includes(k))]), ...(rest.length ? [[TEXT.other, rest.map(k => [k, [["", ""]]])]] : [])];
   $("main").innerHTML = `<div class="top"><h1>${say(TEXT.title)}</h1><button class="btn" id="tongue">${say(TEXT.lang)}</button></div><p class="soft">${say(TEXT.lead)}</p>${window.AudioContext || window.webkitAudioContext ? "" : `<p><b>${say(TEXT.none)}</b></p>`}
     <div class="vol">${["fx", "music"].map(k => `<label for="v-${k}">${say(TEXT[k])}</label><input type="range" id="v-${k}" min="5" max="100" step="5" value="${vol[k]}"><output id="o-${k}">${vol[k]} %</output>`).join("")}<button class="btn" id="reset">${say(TEXT.reset)}</button></div>
-    <h2>${say(TEXT.music)}</h2><p class="soft">${say(TEXT.music2)}</p>${Sound.moods.map(m => { const l = Sound.takes(m); return one(m, MOOD[m] ? say(MOOD[m]) : "", `${Old.moods.includes(m) ? `<button class="btn" data-mood="${m}" data-take="old">${say(TEXT.old)}</button>` : ""}${l.map(t => `<button class="btn" data-mood="${m}" data-take="${t.k}">${t.k.toUpperCase()}${TUNE[m]?.[t.k] ? ": " + say(TUNE[m][t.k]) : ""}</button>`).join("")}`)
-      + (l[0].steps ? `<div class="steps" data-of="${m}">${say(TEXT.climbs)} ${Array.from({length:l[0].steps}, (_, i) => `<button class="btn" data-step="${i}">${say(TEXT.step)} ${i + 1}</button>`).join("")}</div>` : ""); }).join("")}
-    <h2>${say(TEXT.changed)}</h2>${CHANGED.map(([k, t, , old], i) => one(k, say(t), `${old ? `<button class="btn" data-change="${i}" data-old="1">${say(TEXT.old)}</button>` : ""}<button class="btn" data-change="${i}">${say(TEXT.neu)}</button>`)).join("")}
+    <h2>${say(TEXT.music)}</h2><p class="soft">${say(TEXT.music2)}</p>${location.protocol === "file:" && Object.keys(Sound.tracks).length ? `<p><b>${say(TEXT.file)}</b></p>` : ""}${Sound.moods.map(m => { const t = Sound.tracks[m]; return one(m, (MOOD[m] ? say(MOOD[m]) : "") + (t ? ` <span class="soft">${esc2(t.title)}, ${esc2(t.author)}, ${esc2(t.license)}</span>` : ""), `<button class="btn" data-mood="${m}"></button>`)
+      + (Sound.climbs(m) ? `<div class="steps" data-of="${m}">${say(TEXT.climbs)} ${[0, 1, 2, 3].map(i => `<button class="btn" data-step="${i}">${say(TEXT.step)} ${i + 1}</button>`).join("")}</div>` : ""); }).join("")}
     <h2>${say(["One after the other", "Nacheinander"])}</h2>${ROWS.map(([t], i) => one("", say(t), `<button class="btn" data-row="${i}">${say(TEXT.play)}</button>`)).join("")}${one("", "", `<button class="btn" id="all">${say(TEXT.all)}</button>`)}
     ${groups.map(([t, l]) => `<h2>${say(t)}</h2>${l.map(([k, [when, kinds]]) => one(k, say(when), (kinds || [[TEXT.play, {}]]).map(([b, o]) => `<button class="btn" data-play="${k}" data-o="${esc(o)}">${typeof b === "string" ? b : say(b)}</button>`).join(""))).join("")}`).join("")}`;
   paint();
 }
-let step = 0; function paint() { // the names stay, the pressed button has a frame: nothing moves
-  for (const b of document.querySelectorAll("[data-mood]")) { const on = mood === `${b.dataset.mood} ${b.dataset.take}`; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); }
-  for (const l of document.querySelectorAll(".steps")) { const on = mood.split(" ")[0] === l.dataset.of && !mood.endsWith("old"); l.classList.toggle("idle", !on); for (const b of l.querySelectorAll("button")) { const is = on && +b.dataset.step === step; b.setAttribute("aria-pressed", is); b.classList.toggle("on", is); } }
+function paint() {
+  for (const b of document.querySelectorAll("[data-mood]")) { const on = b.dataset.mood === mood; b.setAttribute("aria-pressed", on); b.textContent = say(on ? TEXT.stop : TEXT.play); }
+  for (const l of document.querySelectorAll(".steps")) { const on = mood === l.dataset.of; l.classList.toggle("idle", !on); for (const b of l.querySelectorAll("button")) { const is = on && +b.dataset.step === step; b.setAttribute("aria-pressed", is); b.classList.toggle("on", is); } }
 }
-function music(m, k) { // the same button again: stop
-  mood = mood === `${m} ${k}` ? "" : `${m} ${k}`; Old.stop(); step = 0; Sound.step(0); if (mood && k !== "old") { Sound.take(m, k); Sound.mood(m); } set(); if (mood && k === "old") Old.mood(m); paint();
-}
-const quiet = () => { timers.forEach(clearTimeout); timers = []; document.querySelectorAll(".btn.on:not([data-mood],[data-step])").forEach(b => b.classList.remove("on")); };
-const set = o => { Old.volume(vol); Sound.set({on:true, mute:false, tune:!!mood && !mood.endsWith("old"), ...vol, ...o}); };
-const row = l => { quiet(); for (const [s, name, o, b] of l) timers.push(setTimeout(() => { document.querySelectorAll(".btn.on:not([data-mood],[data-step])").forEach(b => b.classList.remove("on")); b?.classList.add("on"); b?.scrollIntoView({block:"nearest"}); Sound.play(name, o || {}); }, s * 1000)); };
+function music(m) { mood = mood === m ? "" : m; Sound.step(step = 0); if (mood) Sound.mood(m); set(); paint(); } // the same button again: stop
+const quiet = () => { timers.forEach(clearTimeout); timers = []; document.querySelectorAll(".btn.on:not([data-step])").forEach(b => b.classList.remove("on")); };
+const set = o => Sound.set({on:true, mute:false, tune:!!mood, calm:!!mood, ...vol, ...o});
+const row = l => { quiet(); for (const [s, name, o, b] of l) timers.push(setTimeout(() => { document.querySelectorAll(".btn.on:not([data-step])").forEach(b => b.classList.remove("on")); b?.classList.add("on"); b?.scrollIntoView({block:"nearest"}); Sound.play(name, o || {}); }, s * 1000)); };
 document.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return; const {play, o, mood:m, take, row:r, change, step:n} = b.dataset;
+  const b = e.target.closest("button"); if (!b) return; const {play, o, mood:m, row:r, step:n} = b.dataset;
   if (b.id === "tongue") { quiet(); lang = lang === "de" ? "en" : "de"; return draw(); } if (b.id === "reset") { vol = {...FIRST}; set(); quiet(); return draw(); }
-  if (m) return music(m, take);
-  if (n) { const of = b.parentNode.dataset.of; if (!mood.startsWith(of + " ") || mood.endsWith("old")) music(of, Sound.takes(of).find(t => t.on).k); step = +n; Sound.step(step); return paint(); } // heard from the next bar on
-  if (change) { quiet(); set(); const [, , neu, old] = CHANGED[change]; for (const [k, o, s] of b.dataset.old ? old : neu) timers.push(setTimeout(() => (b.dataset.old ? Old : Sound).play(k, o), s * 1000)); return; }
+  if (m) return music(m);
+  if (n) { const {of} = b.parentNode.dataset; if (mood !== of) music(of); Sound.step(step = +n); return paint(); } // heard from the next bar on
   set(); if (play) { quiet(); Sound.play(play, JSON.parse(o)); } if (r) row(ROWS[r][1]); if (b.id === "all") { let t = 0; row([...document.querySelectorAll("[data-play]")].map(b => [(t += 1.6) - 1.6, b.dataset.play, JSON.parse(b.dataset.o), b])); }
 });
 document.addEventListener("input", e => { const k = e.target.id.slice(2); if (!(k in vol)) return; vol[k] = +e.target.value; $("#o-" + k).textContent = vol[k] + " %"; set(); });

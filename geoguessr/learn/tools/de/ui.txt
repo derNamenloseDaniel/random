@@ -2573,3 +2573,11 @@ Mute
 = Stumm
 Mute (M)
 = Stumm (M)
+In quizzes and duels
+= In Quiz und Duell
+While learning and looking around
+= Beim Lernen und Umsehen
+Music in quizzes and duels
+= Musik in Quiz und Duell
+Music while learning and looking around
+= Musik beim Lernen und Umsehen
