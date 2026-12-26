@@ -23,8 +23,6 @@ stands for any digit:
 = steht für eine beliebige Ziffer:
 shows {0} to {1}.
 = zeigt {0} bis {1}.
-← All maps
-= ← Alle Karten
 Map of {0}
 = Karte: {0}
 Zoom in
@@ -2829,3 +2827,9 @@ A file that fails to load no longer leaves an empty page.
 = Lädt eine Datei nicht, bleibt die Seite nicht mehr leer.
 Shared links in German carry the name Learnable maps.
 = Geteilte Links zeigen auch auf Deutsch den Namen Learnable maps.
+Learnable maps
+= Learnable maps
+Logo and name at the top left of every page lead to the start page.
+= Logo und Name oben links führen auf jeder Seite zur Startseite.
+The button to turn down an invitation says Decline.
+= Der Knopf gegen eine Einladung heißt jetzt Ablehnen.
