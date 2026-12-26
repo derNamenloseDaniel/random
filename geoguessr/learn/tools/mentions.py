@@ -90,7 +90,7 @@ ID_WORDS = {w: False for w in "Utara Selatan Barat Timur Tengah Tenggara Kota Ka
 HAND = {
     "switzerland-cantons": {"Basels": item("canton/BS canton/BL"), "Appenzells": item("canton/AI canton/AR"), "Rhine": riv("Rhein", "Rhine"), "Lake Lucerne": lake("Vierwaldstättersee") if LAKE.get(fold("Vierwaldstättersee")) else spot(8.45, 46.99, 14), "Lake Zug": spot(8.49, 47.13, 6), "Lake Constance": lake("Bodensee"), "Biel/Bienne": town("Biel")},
     "germany-districts": {"Lake Constance": lake("Bodensee"), "North Sea": mar("North Sea"), "Netherlands": land("Netherlands"), "Luxembourg": land("Luxembourg"), "Austria": land("Austria"), "Czechia": land("Czechia"), "Black Forest": spot(8.2, 48.2, 60), "Sauerland": spot(8.15, 51.25, 38), "Lower Rhine": spot(6.45, 51.6, 32), "Ruhr": spot(7.2, 51.5, 32),
-        "Oberpfalz": spot(12.1, 49.35, 48), "Saterland": spot(7.72, 53.08, 9), "Harz": reg("Harz"), "Waldacker": spot(8.83, 49.99), "Rödermark": spot(8.83, 49.98), "Kreis Offenbach": item("district/D06438"), "Stadt Rödermark": spot(8.83, 49.98), "Hamburg": sib("Hamburg"), "Bremen": sib("Bremen"),
+        "Oberpfalz": spot(12.1, 49.35, 48), "Saterland": spot(7.72, 53.08, 9), "Harz": reg("Harz"), "Neustadt": spot(8.21, 47.91), "Stadt Titisee-Neustadt": spot(8.21, 47.91), "Lkr. Breisgau-Hochschwarzwald": item("district/D08315"), "Hamburg": sib("Hamburg"), "Bremen": sib("Bremen"),
         "French": False, "Danish": False},
     "canada-signs": {**NA, "Northwest Territories": item("sign/NT"), "B.C.": item("sign/BC"), "Trans-Canada": False, "Atlantic provinces": item("sign/NB sign/NS sign/PE sign/NL"), "Nunavut": sib("Nunavut")},
     "canada-provinces": {**NA, "Alaska": spot(-142.5, 65), "Labrador": reg("LABRADOR")},

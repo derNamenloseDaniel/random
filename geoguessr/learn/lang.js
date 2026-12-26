@@ -33,7 +33,7 @@ window.LEARN_LOGO = (() => {
   const to = l => (now.id === "en" ? "" : "../") + (l.id === "en" ? "" : l.id + "/") + file() + location.search + location.hash; // the same page with the same address
   let chosen = null; try { chosen = localStorage.getItem("learn.lang"); } catch {}
   const want = LANGS.find(l => l.id === chosen) || (navigator.languages || [navigator.language || ""]).map(s => LANGS.find(l => l.id === s.slice(0, 2).toLowerCase())).find(Boolean); // nothing chosen yet: the first language of the browser that is there. A choice with the flag always wins
-  if (want && want !== now) { root.style.visibility = "hidden"; location.replace(to(want)); return; }
+  if (want && want !== now && !("both" in root.dataset)) { /* data-both: one page for all languages (move.html) */ root.style.visibility = "hidden"; location.replace(to(want)); return; }
 
   const flag = l => `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${l.flag}</svg>`;
   function start() {
@@ -50,3 +50,11 @@ window.LEARN_LOGO = (() => {
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* The one place for the address of the site. Everything else reads it from here: the scripts, the tools (tools/site.js) and the tests. How to move: MOVE.md
+   at: where the site is now. The move is this one value: at:"https://learnablemaps.com/"
+   old: where it was before, progress may only come from there. It stays the same for good
+   next: where it goes   notice: true = the old site says that it is going to move (notice.js) */
+window.SITE = {at:"https://dernamenlosedaniel.github.io/random/geoguessr/", old:"https://dernamenlosedaniel.github.io/random/geoguessr/", next:"https://learnablemaps.com/", notice:false};
+document.documentElement.dataset.site = SITE.at === SITE.old ? "old" : "new";
+if (SITE.notice && SITE.at === SITE.old) addEventListener("DOMContentLoaded", () => { const s = document.createElement("script"); s.src = "learn/notice.js"; document.head.append(s); });

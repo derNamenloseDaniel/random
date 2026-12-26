@@ -20,8 +20,10 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/profile.js`, `learn/avatars.js` | Profile at the top right: pointing at it lists reminders (the number counts only these), a click opens statistics, perfect scores, last rounds and the pictures to choose from. Own drawings |
 | `learn/history.js`, `.css` | Finished rounds on every map: `learn.sets` (last perfect round, when to ask again: after 1, 3, 7, 16, 35, 90 days), `learn.rounds` (the last 40), `learn.week` (points gained per week, for the ranking among friends), the sentence after a round, and the pictures to share (drawn in the browser). A break takes nothing away: a streak of days is only a badge once it is reached |
 | `learn/cosmetics.js`, `.css` | Achievements and what they give (badge, frame, title, name color, emote), all drawings, and how a player looks to others. See "Achievements" in `learn/QUIZ.md` |
+| `learn/emoji.js` | Emojis in the chat of a live duel: the list with names in both languages, `Emoji.attach(input)` for shortcodes and the list above a field, flags as pictures from `learn/img/world`. Loaded when somebody goes into the chat |
 | `learn/collection.js` | The window "Collection": everything there is, how to get it, the choice with a preview, and the part of it in the profile |
 | `learn/friends.js`, `.css` | Friends: add by link, QR code or number, the weekly ranking in the profile, the card of a friend, challenges, invitations into a lobby and the notice about them on every page. Needs the store, see `sync/README.md`. |
+| `learn/chat.js` | Messages between friends: the window with the list and one conversation. Loaded by `friends.js` when it is opened; the unread numbers, the button in the header of the maps and the notice are over there. `field()` is the only place that knows the input, with the emojis of `emoji.js`. Test: `node tests/run.js chat`. |
 | `learn/parts.js` | Names of the quiz parts for the overview. Made from the pages: `node learn/tools/parts.js` after a group was added or renamed |
 | | One switch on the map: code map (theory) or road map (practice, key R). Everything else is in "Map options" in the side panel; "Quiz options" shows where a quiz is chosen and while it runs. The digits to look at are always yellow. Focus mode (option, key F) leaves only areas and codes, without highlight or zoom window; the border tour, the lesson and the road map ignore it |
 | | Highlight province borders (option, key A): thick province borders, code areas only as colors |
@@ -94,6 +96,12 @@ Every push to `main` is published by `.github/workflows/pages.yml`.
 
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 
+## Address of the site
+
+- `window.SITE` in `learn/lang.js` is the only place for it. Pages use `SITE.at`, tools and tests `learn/tools/site.js`. The move to an own domain is prepared, not switched on: `MOVE.md`.
+- `imprint.html` and `privacy.html` have placeholders on purpose. The real name and address never go into this repository. If a page or the store keeps something new, `privacy.html` has to say so.
+- `sources.html` is made by `learn/tools/sources.js` from the `about` texts, the photo lists and the credits. Never edit it by hand.
+
 ## Sources
 
 - World: outlines from Natural Earth, capitals from Wikidata, flags from flagcdn.com (public domain). Borders as the United Nations see them; 193 members, Kosovo, Palestine, Taiwan and the Vatican.
@@ -109,6 +117,6 @@ After changing a shared file, raise `?v=` in the pages so browsers load the new 
 - Philippines: provinces from geoBoundaries (NAMRIA, PSA, OCHA), brought up to date in `learn/tools/philippines_regions.py` (Maguindanao split in 2022, Negros Island Region 2024, Sulu in Region IX since 2025). Phone codes: Wikipedia. Roads: OpenStreetMap.
 - Indonesia: provinces and kabupaten from OpenStreetMap. Regional clues of Indonesia and India: guides of the GeoGuessr community, checked against photos on Wikimedia Commons and KartaView; every photo names its author and license.
 - Argentina: area codes from ENACOM, town codes from a public list, coordinates and province borders from Georef Argentina. Borders are estimated from about 2,900 towns.
-- Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from github.com/nguyenduy1133/Free-GIS-Data.
+- Vietnam: the 63 area codes follow the provinces from before July 2025, outlines from geoBoundaries, put together from the districts (`learn/tools/vietnam_outlines.py`).
 - Road map: roads and Vietnamese towns © OpenStreetMap contributors (ODbL), rivers, lakes and countries from Natural Earth.
 - City sizes: GeoNames (CC BY 4.0) and Natural Earth, added by `learn/tools/population.py`. They decide which cities show at which zoom and how big the dot is. Capitals of states and provinces get a second ring; the list is in `learn/towns.js`.

@@ -22,7 +22,8 @@ window.SPA = (() => {
 
   /* ================ where a click or a script wants to go ================ */
   const history = window.history, write = history.replaceState.bind(history), push = history.pushState.bind(history), BASE = new URL(document.currentScript.src).pathname.replace(/(\/\w\w)?\/learn\/[^/]*$/, "/"), bare = u => u.origin + u.pathname + u.search;
-  const inside = u => u.origin === location.origin && u.pathname.startsWith(BASE) && /\.html$/.test(u.pathname) && !u.pathname.startsWith(BASE + "learn/"), here = () => new URL(location.href), jump = u => u.hash && bare(u) === bare(here());
+  const ALONE = /\/(index|moved?|imprint|privacy|sources|vietnam-provinces)\.html$/; // pages without this script. move.html hands over the progress, it must not even begin in a frame
+  const inside = u => !ALONE.test(u.pathname) && u.origin === location.origin && u.pathname.startsWith(BASE) && /\.html$/.test(u.pathname) && !u.pathname.startsWith(BASE + "learn/"), here = () => new URL(location.href), jump = u => u.hash && bare(u) === bare(here());
   const shell = () => host ? host.SPA : api; let leaving = false; // leaving: the browser does it now
   own.addEventListener("click", e => { // last of all, the page may have done something else with this click
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; const a = e.target.closest?.("a[href]"), t = a?.getAttribute("target"); if (!a || t && t !== "_self" || a.hasAttribute("download")) return;

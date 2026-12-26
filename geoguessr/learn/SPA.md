@@ -20,7 +20,8 @@ Every map stays a real file with its own address and preview. Only a click insid
 Sound: `Sound` of a framed page has the same functions and hands them on. What it wants to hear is told when it is ready. Same mood, same song: nothing happens to the music. Else it crossfades.
 
 ## When it is an ordinary page load
-- no hello: not found, no network, a page without `spa.js`
+- a page without `spa.js` (legal pages, `move.html`, `vietnam-provinces.html`, see `ALONE`)
+- no hello: not found, no network
 - another version than the shell (`LEARN_VERSION`), so shell and page always belong together
 - `file://`, a page inside somebody else's frame, a first page without `Sound` (patch notes)
 - a browser without the Navigation API (before Chrome 102, Safari 26.2, Firefox 147): links work as above, only scripts that go to another page load it the ordinary way

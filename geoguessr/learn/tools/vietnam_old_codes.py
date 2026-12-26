@@ -19,7 +19,7 @@ V = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assig
 assert len(C) == 63 and {n for n, _ in C.values()} == set(V) and all(V[n][1] == p for n, p in C.values()), [(o, n, p, V.get(n, "??")[1]) for o, (n, p) in C.items() if n not in V or V[n][1] != p]
 assert not [(a, b) for a in C for b in C if a != b and b.startswith(a)]  # no code is the beginning of another one
 def near(g):  # as in vietnam_provinces.py: without far islands and specks
-    ps = [p for p in q._polys(g.buffer(0)) if p.bounds[0] < 109.6]; big = max(ps, key=lambda p: p.area); return q.MultiPolygon([p for p in ps if p is big or p.area > .0025])
+    ps = [p for p in q._polys(g.buffer(0)) if p.bounds[0] < 109.4]; big = max(ps, key=lambda p: p.area); return q.MultiPolygon([p for p in ps if p is big or p.area > .0025])
 G = {f["properties"]["p"]: near(q.shape(f["geometry"])) for f in q.rd(SRC)["features"]}
 group = lambda o: "c" if o in "48" else ("w" if o[1] in "01239" else "e") if o[0] == "2" else o[0]  # 2x is large: 20 to 23 and 29 in the west, 24 to 28 in the east
 ORDER = "we3c567"; full = [dict(key=o, n=V[n][2], g=group(o), geom=G[n], city=(V[n][2], V[n][4], V[n][3]), more=[["Province", p], ["Since 2017", "0" + n if n != o else "the same"]]) for o, (n, p) in C.items()]

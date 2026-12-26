@@ -1,0 +1,33 @@
+# For the old repository only, on the day of the move: takes the place of .github/workflows/pages.yml there. See MOVE.md
+# Publishes one small page for every old one. It hands the progress over and leads to the new address. To go back: put the old pages.yml in its place again.
+# Never set a custom domain here, never rename, delete or hide this repository: then nobody reaches their old progress any more.
+name: Publish pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The new address has to answer first
+        run: |
+          next=$(node -p 'require("./geoguessr/learn/tools/site.js").next')
+          curl -fsS --retry 3 "${next}move.html" | grep -q "data-both"
+      - run: node tools/move/old-site.js "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,6 +1,6 @@
 """Vietnam: the 34 provinces since July 2025 and the 63 before, for learnable-provinces-vietnam.html.
 python vietnam_provinces.py <s3.json> <learn dir>
-s3.json = the 63 old provinces, written by vietnam_phone.py (source: https://github.com/nguyenduy1133/Free-GIS-Data). The new ones are the old ones put together,
+s3.json = the 63 old provinces, written by vietnam_phone.py (source: geoBoundaries, see vietnam_outlines.py). The new ones are the old ones put together,
 so the borders match. City = the well-known town of the capital: officially the capitals are wards now."""
 import ast, json, re
 import os, sys
@@ -43,7 +43,7 @@ V = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assig
 page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "vietnam-provinces.html"), encoding="utf-8").read()
 INFO = {p["id"]: p for p in json.loads(re.search(r"const DATA = (\[.*?\]);\n", page, re.S).group(1))}; assert set(INFO) == {v[0] for v in P.values()}  # official capital and phone codes, gathered for the archived page
 def near(g):  # without Hoàng Sa, Trường Sa and specks
-    ps = [p for p in q._polys(g.buffer(0)) if p.bounds[0] < 109.6]; big = max(ps, key=lambda p: p.area); return q.MultiPolygon([p for p in ps if p is big or p.area > .0025])
+    ps = [p for p in q._polys(g.buffer(0)) if p.bounds[0] < 109.4]; big = max(ps, key=lambda p: p.area); return q.MultiPolygon([p for p in ps if p is big or p.area > .0025])
 old = {f["properties"]["p"]: near(q.shape(f["geometry"])) for f in q.rd(SRC)["features"]}; assert set(old) == set(V)
 new, before = [], []
 def facts(a, town, cs):

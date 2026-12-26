@@ -23,7 +23,7 @@ const filterHelp = () => { // what x means, explained with the example that has 
 
 document.body.innerHTML = `
 <header>
-  <div class="name">${HIST.BRAND}<h1 style="display:grid">${HIST.headline(C.views)}</h1></div>
+  <div class="name">${HIST.BRAND}<div class="htop"><h1 style="display:grid">${HIST.headline(C.views)}</h1>${HIST.linkButton}</div></div>
   ${focusTop}
   ${C.layers.length > 1 ? `<div class="seg" role="group" aria-label="Was lernen">${C.layers.map((l, i) => `<button data-layer="${l.id}" title="${esc(Cap(l.unit[1]))} (${i + 1})">${esc(l.label)}</button>`).join("")}${C.other ? `<a href="${C.other.page}" title="${esc(C.other.title)}"><span>${esc(C.other.label)}</span><span>${esc(C.other.short)}</span></a>` : ""}</div>` : ""}
   <button class="btn main" id="go">Quiz</button>
@@ -37,7 +37,7 @@ document.body.innerHTML = `
     <p id="tip" hidden></p>
     <button id="part" title="Alles wieder zeigen (Esc)" hidden><span></span><b aria-hidden="true">×</b></button>
     <button id="unfold" aria-controls="panel" hidden><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div id="zoom"><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zr" aria-label="Ganze Karte zeigen" title="Ganze Karte zeigen (0)">⤢</button>${HIST.linkButton}</div>
+    <div id="zoom"><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zr" aria-label="Ganze Karte zeigen" title="Ganze Karte zeigen (0)">⤢</button></div>
   </div>
   <aside id="panel">
     <section id="lookup">${C.filter ? `<label for="find">Straßen filtern</label>` : ""}<div id="fbox"><input id="find" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" ${C.filter ? `aria-describedby="fhelp"` : `aria-label="Ort suchen"`} placeholder="${esc(C.placeholder)}">${C.filter ? `<button id="fx" aria-label="Filter löschen" title="Löschen (Esc)" hidden>×</button>` : ""}</div>${C.filter ? filterHelp() : ""}<ul id="hits" role="listbox" aria-label="Treffer" hidden></ul><p class="small soft" id="found" aria-live="polite"></p></section>

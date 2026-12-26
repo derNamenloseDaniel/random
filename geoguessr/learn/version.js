@@ -3,6 +3,10 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.67", at:"2026-12-26T21:31+01:00", list:[["better", "Vietnam: more exact outlines of the provinces."], ["new", "A page with all sources and licenses."]]},
+    {v:"1.66", at:"2026-12-26T21:20+01:00", list:[["new", "Chat: write to your friends, even while they are offline. With mute and block."], ["fixed", "Phones: the share button no longer touches the title."]]},
+    {v:"1.65", at:"2026-12-26T21:07+01:00", list:[["new", "Chat during a live duel: a button beside the emotes, or Enter. New messages show up as a bubble, a number counts what is unread."], ["new", "Emojis in the chat: type :lol: or pick one from the list."]]},
+    {v:"1.64", at:"2026-12-26T20:59+01:00", list:[["better", "The sound button is at the top left of the map and stays there in a quiz and in a lesson. The button to share is beside the title."]]},
     {v:"1.63", at:"2026-12-26T20:52+01:00", list:[["new", "A new logo: the pin with the cap. For some weeks it dresses for the season."], ["better", "A click on a place that is green already is no mistake any more."], ["better", "A shared link to a continent, or to a country on the map of the biggest cities, says so in its preview, and the map shows the chosen part when it opens."]]},
     {v:"1.62", at:"2026-12-26T20:47+01:00", list:[["new", "Special titles for the people behind Learnable maps."], ["fixed", "List of friends: a space between you and your title."], ["better", "The sound settings are only at the sound button now, no longer in the profile."]]},
     {v:"1.61", at:"2026-12-26T20:36+01:00", list:[["better", "The patch notes open in a window, from the corner at the top right."], ["better", "The sound button is with the zoom buttons on the left, all sound settings are there."], ["better", "Choosing a song: clearer, and with a button to listen to it."], ["fixed", "The way back to the lobby no longer covers the chat."]]},

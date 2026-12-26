@@ -1,11 +1,11 @@
 """Vietnam: 63 area codes, one per pre-2025 province. python vietnam_phone.py <workdir> <learn dir>
-workdir needs old.geojson = Free-GIS-Data "Pre-2025/Provinces_included_Paracel_SpratlyIslands_combine.geojson"; MAPSHAPER env = mapshaper binary."""
+workdir needs old.geojson, written by vietnam_outlines.py; MAPSHAPER env = mapshaper binary."""
 import sys, os, json, subprocess, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from maplib import *
 sys.stdout.reconfigure(encoding="utf-8")
 W, OUT = sys.argv[1:3]
-# code: (name in source file, name, main city, lat, lon, province since July 2025, population 2019 in thousands - only used to order practice)
+# code: (name without accents, name, main city, lat, lon, province since July 2025, population 2019 in thousands - only used to order practice)
 V = {
  "203": ("Quang Ninh", "Quảng Ninh", "Hạ Long", 20.955, 107.085, "Quảng Ninh", 1320), "204": ("Bac Giang", "Bắc Giang", "Bắc Giang", 21.273, 106.194, "Bắc Ninh", 1804),
  "205": ("Lang Son", "Lạng Sơn", "Lạng Sơn", 21.853, 106.761, "Lạng Sơn", 782), "206": ("Cao Bang", "Cao Bằng", "Cao Bằng", 22.666, 106.258, "Cao Bằng", 530),
@@ -42,11 +42,10 @@ V = {
  "297": ("Kien Giang", "Kiên Giang", "Rạch Giá", 10.012, 105.090, "An Giang", 1723), "299": ("Soc Trang", "Sóc Trăng", "Sóc Trăng", 9.603, 105.980, "Cần Thơ", 1200),
 }
 assert len(V) == 63 and len({v[5] for v in V.values()}) == 34
-by = {v[0]: c for c, v in V.items()}
 src = rd(os.path.join(W, "old.geojson")); feats = []
 for f in src["features"]:
-    c = by[f["properties"]["Name"]]
-    feats.append(dict(type="Feature", properties=dict(p=c, f=c[:2], now=V[c][5], isl=1 if f["properties"]["Note"] else 0), geometry=f["geometry"]))
+    c = f["properties"]["code"]
+    feats.append(dict(type="Feature", properties=dict(p=c, f=c[:2], now=V[c][5], isl=1 if f["properties"]["far"] else 0), geometry=f["geometry"]))
 assert {f["properties"]["p"] for f in feats} == set(V)
 at = lambda n: os.path.join(W, n)
 json.dump(dict(type="FeatureCollection", features=feats), open(at("in.geojson"), "w"))

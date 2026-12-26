@@ -27,6 +27,7 @@ jobs:
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
+          - {group: moving, suites: moving}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card score zone eye bars four bubbles dots pointer move}
           - {group: map, suites: refs_1 refs_2 cities sizes hover clicks_1 clicks_2 zoom glide area same told steps tips old}
@@ -37,7 +38,7 @@ jobs:
           - {group: rounds, suites: history pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
           - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write world rush level likes pictures hard mix high fit_codes fit_roads}
           - {group: play, suites: sync live live_countries duel feel journey zoom nudge again sound picks_1 picks_2}
-          - {group: friends, suites: friends cosmetics spa}
+          - {group: friends, suites: friends chat cosmetics emoji spa}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: france, suites: quiz_france lessons_france}
@@ -55,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci --no-audit --no-fund
-      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'address')
+      - if: contains(matrix.suites, 'sync') || contains(matrix.suites, 'friends') || contains(matrix.suites, 'moving') || contains(matrix.suites, 'address')
         run: npx -y wrangler@4.177.0 --version
       - run: node run.js ${{ inputs.live && '--live' || '' }} ${{ matrix.suites }}
       - if: failure()
