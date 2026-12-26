@@ -1,4 +1,4 @@
-"""Raises ?v= of every file below learn/ that differs from the published commit, in all pages and scripts. Safe to repeat: counts from the published number. Not the pictures in learn/preview/: theirs is a hash, made by previews.js"""
+"""Raises ?v= of every file below learn/ that differs from the published commit, in all pages and scripts. Safe to repeat: counts from the published number. The pictures of the link previews have a code of their own there, it stays"""
 import subprocess, re, glob, sys
 import os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')) + '/'
@@ -8,7 +8,7 @@ old = {}
 for f in git("ls-tree", "-r", "--name-only", "origin/main", "geoguessr").splitlines():
     if f.startswith("geoguessr/de/"): continue
     if f.endswith(".html") or re.match(r"geoguessr/learn/[\w-]+\.js$", f):
-        for p, v in re.findall(r"learn/([\w/.-]+)\?v=(\d+)", git("show", "origin/main:" + f)): old[p] = max(old.get(p, 0), int(v))
+        for p, v in re.findall(r"learn/(?!preview/)([\w/.-]+)\?v=(\d+)", git("show", "origin/main:" + f)): old[p] = max(old.get(p, 0), int(v))
 n = 0
 for f in glob.glob(S + "/geoguessr/*.html") + glob.glob(S + "/geoguessr/learn/*.js"):
     t = open(f, encoding="utf-8", newline="").read(); u = re.sub(r"(learn/(?!preview/)([\w/.-]+)\?v=)(\d+)", lambda m: m[1] + str(old.get(m[2], 0) + (m[2] in ch or m[2] not in old)) , t)

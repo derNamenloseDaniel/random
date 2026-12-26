@@ -1,11 +1,11 @@
 // The start page as a world map, the profile with its reminders, and the language it opens in. node atlas_test.js <puppeteer> <base url> <outdir>
-const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[4], still = require("./still.js"), sleep = ms => new Promise(r => setTimeout(r, ms)), OV = "learnable-overview.html";
+const pp = require(process.argv[2]), from = process.argv[3], out = process.argv[4], still = require("./still.js"), sleep = ms => new Promise(r => setTimeout(r, ms)), OV = "learnable-overview.html";
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; }, J = JSON.stringify, DAY = 864e5, now = Date.now(), dn = t => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY; };
 const states = Object.fromEntries("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ").map(k => ["state/" + k, 3]));
 const used = { "arcodes.levels": { 11: 5, 22: 3, 351: 3, 261: 1 }, "arcodes.seen": { 11: now, 22: now - 9 * DAY }, "brstates.levels": states, "atstates.levels": Object.fromEntries("V T S O N W B St K".split(" ").map(k => ["state/" + k, 3])), "learn.last": { map: "argentina-phone", mode: 3 },
   "learn.sets": { "brstates|state.all": { store: "brstates", mode: "state", set: "all", l: "All 27 states", n: 27, c: 2, np: 2, lv: 2, best: 27, keep: 3, ms: 30000, at: now - 8 * DAY, p: now - 8 * DAY, s: dn(now - 8 * DAY), due: dn(now - 5 * DAY) } } };
 (async () => {
-  const br = await pp.launch(require("./browser.js"));
+  const base = await require("./serve.js")(from), br = await pp.launch(require("./browser.js"));
   async function open(w, h, o = {}) {
     const ctx = await br.createBrowserContext(), p = await ctx.newPage(), touch = w < 821; p.errs = []; await require("./keep.js")(p); p.on("pageerror", e => p.errs.push(e.message)); p.on("console", m => m.type() === "error" && p.errs.push(m.text())); p.on("requestfailed", r => /ERR_ABORTED/.test(r.failure()?.errorText) || p.errs.push("failed " + r.url()));
     await p.setViewport({ width: w, height: h, isMobile: touch, hasTouch: touch }); await p.emulateMediaFeatures([{ name: "prefers-color-scheme", value: o.dark ? "dark" : "light" }, { name: "prefers-reduced-motion", value: "reduce" }]);
