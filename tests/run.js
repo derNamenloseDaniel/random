@@ -25,6 +25,7 @@ const SUITES = { // name: file, extra argument
   friends: ["friends_test.js"], // the same with friends
   chat: ["chat_test.js"], // messages between friends
   emoji: ["emoji_test.js"], // in the chat of a live duel
+  float: ["float_test.js"], // floating texts, and what becomes of a suggestion in a live duel
   cosmetics: ["cosmetics_test.js"], // badges, frames and titles, and how others see them
   honors: ["honor_test.js"], // the titles that only one person has
   data: ["data_check.js"], fourth: ["fourth_check.js"], tips: ["fourth_test.js"], old: ["old_test.js"], // data of the pages with quiz.js, no browser

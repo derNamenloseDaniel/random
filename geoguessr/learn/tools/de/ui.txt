@@ -3963,3 +3963,29 @@ New look for all maps. On phones, buttons and windows no longer cover each other
 = Neues Aussehen für alle Karten. Auf dem Handy verdecken sich Knöpfe und Fenster nicht mehr.
 Sound and music go on when you move from page to page.
 = Töne und Musik laufen weiter, wenn du von Seite zu Seite wechselst.
+Suggestion of {0} taken: {1}
+= Vorschlag von {0} angenommen: {1}
+Suggestion of {0} declined: {1}
+= Vorschlag von {0} abgelehnt: {1}
+{0} takes the suggestion back: {1}
+= {0} nimmt den Vorschlag zurück: {1}
+The host
+= Der Host
+Suggestion sent
+= Vorschlag gesendet
+Suggests a quiz
+= Schlägt ein Quiz vor
+Taken back
+= Zurückgezogen
+{0} takes your suggestion
+= {0} nimmt deinen Vorschlag an
+Suggestion taken
+= Vorschlag angenommen
+You suggest: {0}
+= Du schlägst vor: {0}
+Your suggestion was taken: {0}
+= Dein Vorschlag wurde angenommen: {0}
+Your suggestion was declined: {0}
+= Dein Vorschlag wurde abgelehnt: {0}
+You take the suggestion back: {0}
+= Du nimmst den Vorschlag zurück: {0}

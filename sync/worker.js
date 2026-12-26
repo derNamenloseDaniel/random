@@ -244,9 +244,10 @@ export class Match extends DurableObject {
     const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { at: at(live(p)), tip: p.tip, name: p.name, k: p.k, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, k: a.k, at: a.at }; });
     for (const ws of this.ctx.getWebSockets()) {
       const [id, watch] = this.ctx.getTags(ws), i = watch ? -1 : m.who.findIndex(p => p.id === id); if (ws === gone || i < 0 && !watch) continue;
-      try { ws.send(JSON.stringify({ t: "state", look: 1, chat: 640, emo: 150, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) })); } catch {}
+      try { ws.send(JSON.stringify({ t: "state", look: 1, chat: 640, emo: 150, said: m.said ? { ...m.said, at: undefined, ago: Date.now() - m.said.at } : null, quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: m.who[1 - i] && { ...side(m.who[1 - i]), u: m.who[1 - i].u } }) })); } catch {}
     }
   }
+  said(m, p, v) { m.said = { no: (m.said?.no || 0) + 1, v, s: m.who.indexOf(p), name: p.name, q: p.tip, at: Date.now() }; } // what has become of the last suggestion: new, yes, no, back. In the state, so that a page that is just loading hears it, too
   async fetch(req) {
     const q = new URL(req.url).searchParams, id = q.get("id"), u = q.get("u"), name = q.get("name").slice(0, 20), m = this.m, i = !m || q.get("watch") ? -1 : this.seat(m, id); if (!m || i < 0 && this.eyes().length >= 20) return say({ error: m ? "busy" : "gone" }, 409);
     const no = this.shut(m, id); if (no) return say({ error: no }, 409);
@@ -276,7 +277,7 @@ export class Match extends DurableObject {
     if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
     if (["team", "lock", "kick", "swap", "pick", "asks", "let", "back", "hide"].includes(v.t)) { if (p.id !== m.host) return; } // only who opened the lobby
     if (v.t === "tip") { // a guest suggests a quiz, without q: taken back. The host says no: v 0. Yes is "pick"
-      if (p.id === m.host) { if (!you?.tip) return; delete you.tip; } else if (v.q) { if (!quizOk(v.q)) return; p.tip = { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" }; } else delete p.tip; this.m = m; return this.tell(m);
+      if (p.id === m.host) { if (!you?.tip) return; this.said(m, you, "no"); delete you.tip; } else if (v.q) { if (!quizOk(v.q)) return; p.tip = { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" }; this.said(m, p, "new"); } else { if (!p.tip) return; this.said(m, p, "back"); delete p.tip; } this.m = m; return this.tell(m);
     }
     if (v.t === "lock") { m.lock = !!v.v; if (!m.lock) { m.asks = false; m.wait = []; } this.m = m; return this.tell(m); }
     if (v.t === "asks") { m.asks = !!v.v && m.lock; if (!m.asks) m.wait = []; this.m = m; return this.tell(m); }
@@ -294,7 +295,7 @@ export class Match extends DurableObject {
       try { s.send('{"t":"role"}'); } catch {} if (you) for (const o of this.ctx.getWebSockets(you.id)) try { o.send('{"t":"role","watch":true}'); } catch {} return this.tell(m);
     }
     if (v.t === "pick" && m.phase !== "play") { // the quiz: q while the host is still looking around, done: this one
-      if (v.q && !quizOk(v.q)) return; if (v.done && v.q) { m.quiz = quizOf(v.q); m.phase = "lobby"; for (const w of m.who) { w.ready = false; delete w.tip; } this.m = m; await this.stay(); }
+      if (v.q && !quizOk(v.q)) return; if (v.done && v.q) { m.quiz = quizOf(v.q); m.phase = "lobby"; for (const w of m.who) { w.ready = false; if (w.tip) this.said(m, w, w.tip.page === m.quiz.page && w.tip.query === m.quiz.query ? "yes" : "no"); delete w.tip; } this.m = m; await this.stay(); }
       const s = JSON.stringify({ t: "pick", q: v.q && !v.done ? { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" } : null }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return v.done && this.tell(m);
     }
     if (v.t === "team" && m.phase !== "play") { m.team = !!v.v; for (const w of m.who) w.ready = false; this.m = m; return this.tell(m); }
