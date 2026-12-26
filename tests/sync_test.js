@@ -1,14 +1,8 @@
 // The same progress on several devices: connecting by link and by code, merging, removing a device, rescue link, file.
 // node sync_test.js <puppeteer> <base url> <outdir> [address of the store]     without an address the store of sync/ is started on this computer (npx wrangler)
-const [, , lib, base, out, given] = process.argv, pp = require(lib), path = require("path"), fs = require("fs"), os = require("os"), { spawn, execSync } = require("child_process");
-const sleep = ms => new Promise(r => setTimeout(r, ms)); const LIVE = /^https/.test(given || base); let fails = 0, server = null, dir = null; const ok = (v, t) => { if (!v) fails++; console.log(`${v ? "ok  " : "FAIL"} ${t}`); };
-async function store() {
-  if (given || LIVE) return given || "https://learnable-maps-sync.animekalender.workers.dev"; const port = 8700 + Math.floor(Math.random() * 90), at = `http://127.0.0.1:${port}`; dir = fs.mkdtempSync(path.join(os.tmpdir(), "sync-"));
-  server = spawn(`npx -y wrangler@4.177.0 dev --config "${path.join(__dirname, "../sync/wrangler.jsonc")}" --ip 127.0.0.1 --port ${port} --inspector-port ${port + 200} --persist-to "${dir}" --var LOCAL:1 --show-interactive-dev-session=false`, { shell: true, cwd: dir, detached: process.platform !== "win32", env: { ...process.env, WRANGLER_SEND_METRICS: "false", WRANGLER_HIDE_BANNER: "true", CI: "1" } });
-  let log = ""; server.stdout.on("data", d => log += d); server.stderr.on("data", d => log += d);
-  for (let i = 0; i < 180; i++) { try { if ((await (await fetch(at + "/x")).json()).error) return at; } catch {} await sleep(500); } throw Error("the store did not start: " + log.slice(-600));
-}
-function end() { if (server) try { if (process.platform === "win32") execSync(`powershell -NoProfile -Command "function K($i){Get-CimInstance Win32_Process -Filter \\"ParentProcessId=$i\\"|%{K $_.ProcessId};Stop-Process -Id $i -Force -ErrorAction SilentlyContinue};K ${server.pid}"`, { stdio: "ignore" }); else process.kill(-server.pid); } catch {} try { if (dir) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {} }
+const [, , lib, base, out, given] = process.argv, pp = require(lib), path = require("path");
+const sleep = ms => new Promise(r => setTimeout(r, ms)); const LIVE = /^https/.test(given || base); let fails = 0; const ok = (v, t) => { if (!v) fails++; console.log(`${v ? "ok  " : "FAIL"} ${t}`); };
+const { start, end } = require("./store.js"), store = () => given || LIVE ? given || "https://learnable-maps-sync.animekalender.workers.dev" : start();
 
 (async () => {
   const API = await store(), b = await pp.launch(require("./browser.js")), PAGE = base + "learnable-overview.html", UA = { phone: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36", pad: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" };

@@ -1457,6 +1457,10 @@ Transfer and sync progress
 = Fortschritt übertragen und synchronisieren
 This device was disconnected
 = Dieses Gerät wurde getrennt
+Get my progress from the old address
+= Meinen Fortschritt von der alten Adresse holen
+In case you played before the site moved
+= Falls du schon vor dem Umzug gespielt hast
 To a phone, tablet or another browser
 = Auf Handy, Tablet oder einen anderen Browser
 Delete all progress, best times and the history of every map, on all connected devices? This cannot be undone.

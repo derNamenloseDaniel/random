@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-both><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learnable maps</title>
+<meta name="robots" content="noindex">
+<script>
+/* Takes over the progress from the old address (MOVE.md). One page for both languages: the language arrives together with the progress.
+   #p=<0 or 1><progress>&to=<page>   sent by leave.js on the old site. 1 = packed. to: where the visitor wanted to go, with ? and #
+   #none&to=<page>                   there was nothing at the old address
+   ?window                           opened by the old site, because there is too much for an address: it comes with postMessage
+   nothing                           somebody wants to get the progress from the old address
+   The # part goes before anything else is loaded, so that it stays neither in the address nor in the history */
+window.CAME = location.hash; if (CAME) history.replaceState(null, "", location.pathname + location.search);
+</script>
+<script src="learn/lang.js?v=2"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=8"><link rel="stylesheet" href="learn/legal.css?v=1">
+</head><body class="note">
+<main id="move"><noscript>This page needs JavaScript.</noscript></main>
+<script src="learn/catalog.js?v=26"></script><script src="learn/sync.js?v=5"></script>
+<script>
+"use strict";
+(async () => {
+  const BASE = new URL(".", location.href), START = "learnable-overview.html", q = new URLSearchParams(CAME.slice(1)), box = document.querySelector("#move"), OLD = new URL(SITE.old);
+  let lang = ""; try { lang = localStorage.getItem("learn.lang") || ""; } catch {} lang ||= (navigator.languages || [navigator.language || ""]).map(l => l.slice(0, 2)).find(l => /^(en|de)$/.test(l)) || "en";
+  const T = {
+    wait:["One moment…", "Einen Moment…"],
+    ask:["Take over this progress?", "Diesen Fortschritt übernehmen?"],
+    askt:["Your browser does not say where it comes from. Only say yes if you just came from the old address.", "Dein Browser verrät nicht, woher er kommt. Sag nur Ja, wenn du gerade von der alten Adresse kommst."],
+    yes:["Yes, take it over", "Ja, übernehmen"], no:["No", "Nein"],
+    foreign:["Nothing was taken over", "Nichts wurde übernommen"],
+    foreignt:["This link does not come from the old address of the learnable maps.", "Dieser Link kommt nicht von der alten Adresse der Lernkarten."],
+    broken:["That did not work", "Das hat nicht geklappt"],
+    brokent:["Your progress is still at the old address.", "Dein Fortschritt ist noch an der alten Adresse."],
+    full:["The storage of this browser is full. Your progress is still at the old address.", "Der Speicher dieses Browsers ist voll. Dein Fortschritt ist noch an der alten Adresse."],
+    offline:["No connection", "Keine Verbindung"], offlinet:["The progress of your devices follows by itself.", "Der Fortschritt deiner Geräte kommt von allein nach."],
+    get:["Get your progress", "Fortschritt holen"],
+    gett:["The learnable maps used to be at another address. If you played there in this browser, your progress comes along.", "Die Lernkarten hatten früher eine andere Adresse. Wenn du dort in diesem Browser gespielt hast, kommt dein Fortschritt mit."],
+    getb:["Get my progress from the old address", "Meinen Fortschritt von der alten Adresse holen"],
+    none:["Nothing found", "Nichts gefunden"], nonet:["There is no progress at the old address in this browser.", "In diesem Browser gibt es an der alten Adresse keinen Fortschritt."],
+    on:["To the maps", "Zu den Karten"], again:["Try again", "Noch einmal"]
+  }, t = k => T[k][lang === "de" ? 1 : 0];
+  function show(head, text, buttons = []) { // [[label, what it does], ...], the first one is the main one
+    document.documentElement.lang = lang; document.title = t(head); box.innerHTML = `<h1>${t(head)}</h1>${text ? `<p>${t(text)}</p>` : ""}<div class="row"></div>`;
+    buttons.forEach(([k, f], i) => { const b = document.createElement("button"); b.className = "btn" + (i ? "" : " main"); b.textContent = t(k); b.dataset.b = k; b.onclick = f; box.lastChild.append(b); });
+  }
+  /* only pages of this site, whatever the link says */
+  const inside = to => { try { const u = new URL(to || START, BASE); if (u.origin === location.origin && u.pathname.startsWith(BASE.pathname) && u.pathname !== location.pathname) return u.href; } catch {} return new URL(START, BASE).href; };
+  let to = inside(q.get("to")); const go = () => location.replace(to), old = () => location.assign(`${SITE.old}moved.html?get=${encodeURIComponent(to.slice(BASE.href.length))}`);
+  if (SITE.at === SITE.old || top !== window) return go(); // not moved yet, or inside another page
+  /* another # on the open page is ignored on purpose: a stranger who has this window could send it, and the sender (document.referrer) would still be the old address */
+
+  async function unpack(p) { const u = Sync.un64(p.slice(1)); return JSON.parse(await new Response(p[0] === "1" ? new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip")) : u).text()); }
+  const fits = f => f && f.app === "learnable-maps" && (!f.key || /^[\w-]{43}$/.test(f.key.k) && /^[\w-]{0,40}$/.test(f.key.id || ""));
+  const speak = f => { const l = f.set?.["learn.lang"]; if (/^(en|de)$/.test(l)) lang = l; };
+  async function take(f) { // the better value counts, so it makes no difference how often the same comes
+    show("wait"); Sync.setup(f.set || {}); if (f.progress) Sync.open(JSON.stringify(f)); if (f.key) await Sync.move({k:f.key.k, id:f.key.id, kept:f.key.kept}); Sync.save("learn.moved", {at:Date.now()});
+    if (Sync.problem === "full") throw Error("full"); return Sync.problem;
+  }
+  const failed = e => show("broken", e.message === "full" ? "full" : "brokent", [["again", old], ["on", go]]);
+
+  if (location.search === "?window") { // only the old address gets an answer, and only it is listened to
+    show("wait"); const from = window.opener; if (!from) return go(); let busy = false;
+    addEventListener("message", async e => {
+      if (e.origin !== OLD.origin || e.source !== from || e.data?.t !== "progress" || busy) return; busy = true;
+      try { const f = JSON.parse(e.data.f); if (!fits(f)) throw Error("other"); to = inside(e.data.to); speak(f); await take(f); from.postMessage({t:"done"}, OLD.origin); close(); setTimeout(go, 800); } catch (x) { busy = false; failed(x); }
+    });
+    return from.postMessage({t:"ready"}, OLD.origin);
+  }
+  if (q.has("none")) return show("none", "nonet", [["on", go]]);
+  if (!q.has("p")) return show("get", "gett", [["getb", old], ["on", go]]);
+  let f; try { f = await unpack(q.get("p")); if (!fits(f)) throw Error("other"); } catch (e) { return failed(e); } speak(f);
+  const came = document.referrer ? new URL(document.referrer).origin : "", start = async () => { try { if (await take(f) === "offline") return show("offline", "offlinet", [["on", go]]); go(); } catch (e) { failed(e); } };
+  if (came === OLD.origin) return start();
+  if (came && came !== location.origin || /</.test(JSON.stringify(f))) return show("foreign", "foreignt", [["on", go]]); // progress has no HTML in it
+  show("ask", "askt", [["yes", start], ["no", go]]);
+})();
+</script>
+</body></html>
