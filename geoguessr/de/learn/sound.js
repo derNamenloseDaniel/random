@@ -77,7 +77,7 @@ window.Sound = (() => {
     chat(b, t) { pop(b, t, 520, 760, .05, .17); pop(b, t + .085, 640, 980, .05, .14); }, emote(b, t) { const f = rnd(380, 560); pop(b, t, f, f * 1.8, .08, .17); }, like(b, t) { pop(b, t, 560, 1150, .07, .14); ping(b, t + .09, 88, {v:.07, d:.5, wet:.4}); },
     join(b, t) { row(b, t, [67, 72, 76], .1, {v:.2, d:.45, wet:.3}); }, ready(b, t) { ping(b, t, 72, {v:.16, d:.2}); ping(b, t + .08, 79, {v:.18, d:.4}); }, knock(b, t) { [0, .16].forEach(k => { wood(b, t + k, 57, .34); wood(b, t + k, 69, .1); }); },
     match(b, t) { row(b, t, [60, 67, 72, 79], .1, {v:.24, d:.5, wet:.3}); }, invite(b, t) { [0, .62].forEach(k => row(b, t + k, [76, 72, 79], .11, {v:.2, d:.6, wet:.35})); }, // invite: for invitations that come later
-    won(b, t) { [67, 67, 72].forEach((m, i) => ping(b, t + [0, .12, .24][i], m, {v:.2, d:.3})); chord(b, t + .42, [72, 76, 79, 84], {v:.15, d:1.8, wet:.5}); row(b, t + .6, [84, 88, 91], .09, {v:.06, d:.7, wet:.6}); ding(b, t + .42, 72, .05, 2.8); }, // over it a bell that rings on
+    won(b, t) { [67, 67, 72].forEach((m, i) => ping(b, t + [0, .12, .24][i], m, {v:.2, d:.3})); chord(b, t + .42, [72, 76, 79, 84], {v:.14, d:1.8, wet:.5}); row(b, t + .6, [84, 88, 91], .09, {v:.06, d:.7, wet:.6}); ding(b, t + .42, 72, .05, 2.8); }, // over it a bell that rings on
     rival(b, t) { [0, .2].forEach(k => ding(b, t + k, 79, .1, 1.3)); }, // the other one of a duel has finished, I have not
     lost(b, t) { [72, 69, 67].forEach((m, i) => mellow(b, t + i * .16, m, {v:.2, d:.4, cut:1300, wet:.3})); [60, 64].forEach(m => mellow(b, t + .5, m, {v:.17, d:1.1, cut:1000, wet:.4})); },
     page(b, t) { brush(b, t, .05, 2600); ping(b, t + .015, 60, {v:.05, d:.12}); }, tap(b, t) { ping(b, t, 72, {v:.06, d:.1, wet:.1}); }
