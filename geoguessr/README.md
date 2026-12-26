@@ -85,6 +85,12 @@ Every push to `main` is published by `.github/workflows/pages.yml`.
 
 After changing a shared file, raise `?v=` in the pages so browsers load the new version.
 
+## Address of the site
+
+- `window.SITE` in `learn/lang.js` is the only place for it. Pages use `SITE.at`, tools and tests `learn/tools/site.js`. The move to an own domain is prepared, not switched on: `MOVE.md`.
+- `imprint.html` and `privacy.html` have placeholders on purpose. The real name and address never go into this repository. If a page or the store keeps something new, `privacy.html` has to say so.
+- `sources.html` is made by `learn/tools/sources.js` from the `about` texts, the photo lists and the credits. Never edit it by hand.
+
 ## Sources
 
 - World: outlines from Natural Earth, capitals from Wikidata, flags from flagcdn.com (public domain). Borders as the United Nations see them; 193 members, Kosovo, Palestine, Taiwan and the Vatican.
