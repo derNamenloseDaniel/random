@@ -11,7 +11,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.j
 try { require("acorn"); } catch { process.env.NODE_PATH = [process.env.NODE_PATH, TESTS].filter(Boolean).join(path.delimiter); require("module").Module._initPaths(); }
 const T = require("./texts.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
 const SHARED = { quiz: [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
-const SCRIPTS = ["atlas", "avatars", "catalog", "city-tips", "connect", "duel", "history", "lesson", "live", "map-quiz", "mentions", "overview", "picker", "profile", "quiz", "refs", "related", "round", "teach", "towns", "version"];
+const NO_TEXT = ["atlas-data", "lang", "parts"], SCRIPTS = fs.readdirSync(path.join(G, "learn")).filter(f => /\.js$/.test(f)).map(f => f.slice(0, -3)).filter(f => !NO_TEXT.includes(f)); // every script, so a new one cannot be forgotten. Without texts: outlines, the switch of the language, names of parts (parts.js makes the German ones)
 const PAGES = fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f)), nameOf = f => f.replace(/^learnable-|\.html$/g, "");
 const NOTE = (what, lang) => `made by learn/tools/translate.js from ${what} and learn/tools/${lang}/, do not edit`;
 

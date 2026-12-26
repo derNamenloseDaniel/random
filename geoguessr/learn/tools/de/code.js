@@ -41,13 +41,14 @@ const PLACES = { // towns and regions with a name of their own in German
 };
 module.exports = { NOUNS, NAMES, PLACES, words,
   scripts:{
+    journey:[[`: "earlier"`, `: "früher"`], [`[t.stars, "stars"]`, `[t.stars, "Sterne"]`], [`[t.points, "points"]`, `[t.points, "Punkte"]`]],
     catalog:[[/topic:"Bundesstaaten"(?=, country:"(?:Deutschland|Österreich)")/g, `topic:"Bundesländer"`], ["2-digit", "2-stellig"], ["3-digit", "3-stellig"]],
     profile:[[`toLocaleDateString("en"`, `toLocaleDateString("de"`]],
     overview:[[`[learned, "learned"]`, `[learned, "gelernt"]`], 
       [`"written"`, `"geschrieben"`], [`e.type === "towns" && "towns"`, `e.type === "towns" && "Orte"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[
-      [`SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/"`, `SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/de/"`], [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],
+      [`SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/"`, `SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/de/"`], [`"today"`, `"heute"`], [`"yesterday"`, `"gestern"`], [`"tomorrow"`, `"morgen"`], [`time(o.ms), "time"`, `time(o.ms), "Zeit"`], [`plural(w.left, "day")`, `plural(w.left, "Tag")`], [`plural(o.kept, "day"), "remembered"`, `plural(o.kept, "Tag"), "gemerkt"`],
       [/plural = \(n, w\) => [^,;]+/, "plural = (n, w) => `${n} ${w}${n === 1 ? \"\" : \"e\"}`"],
       ["`${m.country} ${/^[A-Z][a-z]/.test(m.topic) ? m.topic[0].toLowerCase() + m.topic.slice(1) : m.topic}`", "`${m.country}: ${m.topic}`"]
     ],
@@ -87,5 +88,5 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     if (/^[NR]\d+ (north|south|east|west) of |^[NR]\d+ near /.test(v)) return v.replace(/(north|south|east|west) of/, (m, a) => ({ north:"nördlich", south:"südlich", east:"östlich", west:"westlich" })[a] + " von").replace(" near ", " bei ");
   },
   keep:(t, f) => f === "mentions" && t.key === "Official capital",
-  same:(k, f) => /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
+  same:(k, f) => f === "sync" && /^(AES-GCM|Bearer|Chrome|ECDH|Edge|Firefox|HKDF|Opera|PUT|SHA-256|Safari|Samsung Internet|deriveBits)$/.test(k) || /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
 };

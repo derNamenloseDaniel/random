@@ -46,7 +46,7 @@
   const RANK = ['<path d="M5 15l7-6 7 6"/>', '<path d="M5 11l7-6 7 6M5 19l7-6 7 6"/>', '<path d="M5 9l7-5.500 7 5.500M5 15l7-5.500 7 5.500M5 21l7-5.500 7 5.500"/>', '<path class="f" d="M3 7l4.500 4L12 4l4.500 7L21 7l-2 12H5z"/>'], rank = lv => `<svg viewBox="0 0 24 24" aria-hidden="true">${RANK[lv - 1]}</svg>`;
   const pts = n => n === 1 ? "1 Punkt" : `${num(n)} Punkte`;
   function badge(store, mode) { // the label of a quiz: how hard, how many points, whether they are earned. The words are in the tooltip
-    const w = worth(store, mode); if (!w) return ""; const say = !w.p ? `${w.name}: ${pts(w.max)} für eine perfekte Runde mit allem` : w.left > 0 ? `${w.name}: ${pts(w.max)} verdient. Voller Wert noch für ${plural(w.left, "day")}` : `${w.name}: Jetzt noch ${num(w.now)} von ${num(w.max)} Punkten wert. Eine perfekte Runde holt sie zurück`;
+    const w = worth(store, mode); if (!w) return ""; const say = !w.p ? `${w.name}: ${pts(w.max)} für eine perfekte Runde mit allem` : w.left > 0 ? `${w.name}: ${pts(w.max)} verdient. Voller Wert noch für ${plural(w.left, "Tag")}` : `${w.name}: Jetzt noch ${num(w.now)} von ${num(w.max)} Punkten wert. Eine perfekte Runde holt sie zurück`;
     return `<span class="lvb l${w.lv}${w.p ? " got" : ""}${w.p && w.left <= 0 ? " low" : ""}" role="img" title="${say}" aria-label="${say}">${rank(w.lv)}<b>${w.max}</b></span>`;
   }
 

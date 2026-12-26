@@ -162,6 +162,7 @@ label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
 #num.name{min-height:0;padding:9px 8px;font-size:18px} #num.towns{font-size:18px;line-height:1.4} .stop{white-space:nowrap}
 @media (max-width:820px){#picks{margin:6px 0} #picks button{min-height:max(54px,var(--ph,0px));padding:3px 18px} #picks .shield{height:42px;width:auto} #num.name,#num.towns{font-size:16.500px;min-height:0}}
 @media (max-width:820px){#picks i{display:none}}
+@media (min-width:821px) and (max-height:760px){#picks button{min-height:max(50px,var(--ph,0px));padding-block:4px}} /* room for the facts after a miss */
 /* road filter */
 .found path{fill:none;pointer-events:none} .found .case{stroke:var(--casing);stroke-width:9} .found .way{stroke-width:5.5} body.filter:not(.quiz) .net{opacity:.3} body.quiz .found{display:none}
 .lead{stroke:var(--ink);stroke-width:3;fill:none} .lead.thin{stroke:#141a22;stroke-width:1} .over .tip{fill:#141a22}

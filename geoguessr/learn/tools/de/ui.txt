@@ -2157,3 +2157,29 @@ Together again
 = Nochmal zusammen
 Play together: two devices solve one quiz as a team
 = Gemeinsam spielen: Zwei Geräte lösen ein Quiz im Team
+country lit up
+= Land leuchtet
+countries lit up
+= Länder leuchten
+My journey
+= Meine Reise
+Share my journey
+= Meine Reise teilen
+Share my journey
+= Meine Reise teilen
+The more you know about a country, the brighter it is
+= Je mehr du über ein Land weißt, desto heller leuchtet es
+Next milestone
+= Nächster Meilenstein
+Show less
+= Weniger zeigen
+areas learned
+= Gebiete gelernt
+My GeoGuessr journey: {0}.
+= Meine GeoGuessr-Reise: {0}.
+QR code
+= QR-Code
+German: the profile was partly in English
+= Deutsch: Das Profil war zum Teil auf Englisch
+List on phones: the choice of the region covered the topics
+= Liste auf dem Handy: Die Auswahl der Region verdeckte die Themen
