@@ -1,3 +1,16 @@
+# Task for the session that goes on here
+
+The map is built. Check and finish it:
+1. Merge `origin/main` if it has moved on.
+2. Look at the whole German page and lesson on phone (390, 320) and desktop, fix wording and anything cramped.
+3. Check facts that came from general knowledge (landscape hints such as "many castles", how often postal codes can be read in Street View) against sources, drop or correct what cannot be confirmed.
+4. Run the suites named below, then the whole `Tests` workflow on this branch, fix what this branch causes.
+5. A real photo with a free license in the introduction, if slow, single requests find one.
+
+Rules for all branches: English and German (`tools/release/README.md` on `main`), 0 German problems. Commit and push to this branch after every finished step, never to `main`; no merge into `main`, no pull request. Generated German files, the version note and `?v=` numbers stay out of the commits, they come at the merge; propose the note line (EN and DE) in the report. No personal data, this repository is public. Compare failing suites with the latest run of `main`. Answer the owner in German, short. At the end remove this file and report: what changed, test results, what is open.
+
+---
+
 # Handover: Learnable Departments France
 
 Remove this file before the branch is merged.
