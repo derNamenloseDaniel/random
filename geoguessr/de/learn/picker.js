@@ -139,7 +139,7 @@ window.quizPicker = api => {
     /* after a round: the ways that make sense from here, the best one first. In order, then mixed, then the next part, then everything */
     ways(q, miss, begin) { // q: the round that is over
       const retry = q.set === "retry", from = retry ? q.from : q.set, all = api.sets(), of = id => all.find(s => s.id === id), src = of(from), whole = of("all"), name = s => s.id === "all" || !s.group ? s.label : `${s.label} (${s.n})`, l = [], add = (id, t, go) => l.push({id, t, go}), set = (s, row) => () => { api.setSet(s.id); begin(undefined, row); };
-      if (q.rival) add("rematch", "Revanche", () => { Duel.against(q.rival); begin(undefined, q.row); });
+      if (q.rival) add("rematch", "Revanche", () => { if (q.rival.live) return Live.lobby(); Duel.against(q.rival); begin(undefined, q.row); });
       if (miss.length) add("again", "Fehler wiederholen", () => begin(miss, q.row, from));
       if (q.set === "due") l.push({id:"maps", t:"Alle Karten", href:"learnable-overview.html"});
       else {
@@ -161,7 +161,7 @@ window.quizPicker = api => {
     p.keys = sets.find(q => q.id === (id || now().id)).keys(); p.line = !!api.order() && api.ordered(); api.show(!id);
   }
   function mark() { // what is selected, in words. The button says what will start
-    const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true;
+    const s = now(), e = row(s.id)?.querySelector("input"); if (e) e.checked = true; $("#plive").disabled = s.id === "due" || s.id === "short"; // what only this player has to repeat
     const facts = [s.done ? `${s.done === s.n ? "✓ " : ""}${s.done} von ${s.n} richtig` : "", s.best ? `Bestzeit ${s.best}` : ""].filter(Boolean).join(" · ");
     $("#pnow").innerHTML = `${api.hard ? HIST.meter(api.hard(s)) : ""}<b>${esc(s.label)}</b>${facts ? ` <span class="small soft">${facts}</span>` : ""}${s.pics?.length ? `<div class="ppics">${s.pics.map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>` : ""}<p class="small soft">${esc(s.note || "")}</p>`;
     $("#pgo").innerHTML = `Starten <span>${esc(api.count(s.n))}${api.order() && api.ordered() ? " der Reihe nach" : ""}</span>`; look(null);
@@ -179,8 +179,8 @@ window.quizPicker = api => {
       ${api.scope?.() ? `<fieldset class="pseg"><legend>Länder</legend><div>${choice("scope", "", !api.scope()[0], AREAS, "Alle", api.scope()[2](false))}${choice("scope", "1", api.scope()[0], EYE, "In Street View", api.scope()[2](true))}</div><p class="small soft">${api.scope()[0] ? "Nur was im Spiel wirklich vorkommen kann." : "Jedes Land, auch die ohne Street View."}</p></fieldset>` : ""}
       ${times()}
       <fieldset class="plist"><legend>Was</legend>${sets.map(s => `<label data-set="${esc(s.id)}"><input type="radio" name="set" value="${esc(s.id)}">${s.icon || ICON[s.id] || ""}<span>${esc(s.label)}</span><small${s.done === s.n ? ' class="full"' : ""}>${s.done === s.n ? "✓ " : ""}${s.n}</small>${bar(s.done, s.n)}</label>`).join("")}</fieldset></div>
-      <div class="pfoot"><div id="pnow"></div><button class="btn main" id="pgo"></button></div>`;
-    if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); mark(); $(".pbody").scrollTop = at;
+      <div class="pfoot"><div id="pnow"></div><div class="pgos"><button class="btn main" id="pgo"></button><button type="button" class="btn" id="plive" title="Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten">${Duel.SWORDS}<span>Duell</span></button></div></div>`;
+    if (opts) $(".pbody").append(opts); box.classList.toggle("haspics", sets.some(s => s.pics?.length)); $("#pclose").onclick = () => leave(); $("#plive").onclick = () => { p.close(); Live.host(); }; mark(); $(".pbody").scrollTop = at;
   }
   const leave = () => { p.close(); document.querySelector("#go").focus({preventScroll:true}); };
   box.addEventListener("change", e => {

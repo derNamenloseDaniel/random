@@ -167,6 +167,13 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 
 Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3. In order -1, road map +2, written +2, choice of names -1, more than 30 or 100 questions +1 or +2, every help switched off +1.
 
+## Against somebody
+
+- `Duel.kit` (end of `quiz.js` and `map-quiz.js`) is what a page tells about the chosen quiz: title, tags, questions, link, start.
+- Every random choice during a round uses `chance()`, never `Math.random()`. At each question it starts again from the seed of the round, so both players get the same question. New code in `ask` has to stick to that.
+- `#vs=<round>` is a challenge, the whole round is in the link (`duel.js`). Its questions are counted by their place in `kit.all()` with a check number: after items were added to a map, older links say that they are too old.
+- `#duel=<code>` opens the lobby of a live duel (`live.js`, `sync/worker.js`).
+
 ## Patch notes
 
 Every publish that people can see gets an entry at the top of `NOTES` in `learn/version.js`, with the German texts in `tools/de/ui.txt`.

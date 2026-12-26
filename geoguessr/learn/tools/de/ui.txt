@@ -1469,8 +1469,6 @@ This device was disconnected
 = Dieses Gerät wurde getrennt
 To a phone, tablet or another browser
 = Auf Handy, Tablet oder einen anderen Browser
-QR code
-= QR-Code
 Delete all progress, best times and the history of every map, on all connected devices? This cannot be undone.
 = Den ganzen Fortschritt, die Bestzeiten und den Verlauf aller Karten löschen, auf allen verbundenen Geräten? Das lässt sich nicht rückgängig machen.
 Profile: the same progress on phone, tablet and PC
@@ -2065,3 +2063,79 @@ Rematch
 = Revanche
 Challenge a friend: the same questions by link, against your round
 = Jemanden herausfordern: dieselben Fragen per Link, gegen deine Runde
+Join a duel
+= Einem Duell beitreten
+{0} has left
+= {0} ist gegangen
+Still playing
+= Spielt noch
+Waiting for {0}
+= Warte auf {0}
+Waiting for your rival
+= Warte auf deinen Gegner
+Live duel
+= Live-Duell
+Both play at the same time, on two devices.
+= Beide spielen gleichzeitig, auf zwei Geräten.
+This duel is over. Open a new one.
+= Dieses Duell ist vorbei. Eröffne ein neues.
+This code is not valid. A lobby is open for 30 minutes.
+= Dieser Code gilt nicht. Eine Lobby ist 30 Minuten offen.
+Two players are already in this duel.
+= In diesem Duell sind schon zwei Spieler.
+Against {0}
+= Gegen {0}
+Get ready
+= Mach dich bereit
+Live duel
+= Live-Duell
+Ready
+= Bereit
+Ready
+= Bereit
+Not ready
+= Nicht bereit
+Offline
+= Offline
+Waiting for a second player
+= Warte auf den zweiten Spieler
+Not ready
+= Nicht bereit
+Ready
+= Bereit
+Connecting again…
+= Verbinde neu …
+It starts when both are ready.
+= Es geht los, sobald beide bereit sind.
+You are ready.
+= Du bist bereit.
+Both press Ready, then it starts after 3 seconds.
+= Beide drücken Bereit, nach 3 Sekunden geht es los.
+Scan it with the other device, or type this code on the start page:
+= Scanne den Code mit dem anderen Gerät oder tippe ihn auf der Startseite ein:
+Live duel: {0}.
+= Live-Duell: {0}.
+Live duel
+= Live-Duell
+The two devices have different versions of this map. Please reload the page on both.
+= Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.
+Join a duel
+= Einem Duell beitreten
+Type the six digits from the other device.
+= Tippe die sechs Ziffern vom anderen Gerät ein.
+Code
+= Code
+Join
+= Beitreten
+To open a duel: choose a quiz and press “Duel”.
+= Duell eröffnen: Quiz wählen und „Duell“ drücken.
+Duel
+= Duell
+Join a duel
+= Einem Duell beitreten
+Live duel: both play at the same time, on two devices
+= Live-Duell: Beide spielen gleichzeitig, auf zwei Geräten
+Live duel
+= Live-Duell
+Live duel on two devices: both press Ready, 3 seconds, go
+= Live-Duell auf zwei Geräten: beide drücken Bereit, 3 Sekunden, los

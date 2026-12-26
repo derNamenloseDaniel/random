@@ -126,5 +126,5 @@ window.Sync = (() => {
   const file = () => JSON.stringify({app:"learnable-maps", at:new Date().toISOString(), progress:collect()});
   function open(text) { const f = JSON.parse(text); if (f.app !== "learnable-maps" || !isMap(f.progress)) throw Error("other"); sum = false; try { const p = Object.fromEntries(Object.entries(f.progress).filter(([k]) => mine(k))); store(merge({}, collect(), p)); } finally { sum = true; } fresh(); touch(true); }
 
-  return {me, run, touch, refill, start, stop, remove, file, open, device, call, seal, unseal, derive, un64, bytes, hex, random, pair, give, take, merge, collect, load, save, on:f => listeners.push(f), devices:() => load("learn.base", {}).devs || {}, get problem() { return problem; }, get busy() { return !!busy; }};
+  return {API, me, run, touch, refill, start, stop, remove, file, open, device, call, seal, unseal, derive, un64, bytes, hex, random, pair, give, take, merge, collect, load, save, on:f => listeners.push(f), devices:() => load("learn.base", {}).devs || {}, get problem() { return problem; }, get busy() { return !!busy; }};
 })();

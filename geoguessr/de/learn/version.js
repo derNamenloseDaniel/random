@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.41", at:"2026-12-26T14:18+01:00", list:[["new", "Live-Duell auf zwei Geräten: beide drücken Bereit, 3 Sekunden, los"]]},
     {v:"1.40", at:"2026-12-26T14:06+01:00", list:[["new", "Jemanden herausfordern: dieselben Fragen per Link, gegen deine Runde"]]},
     {v:"1.39", at:"2026-12-26T13:58+01:00", list:[["new", "Richtige Antworten in Folge entzünden eine Flamme"], ["new", "Nach einem falschen Klick zeigt eine Linie den Weg zur Lösung"], ["new", "Startseite: dein nächster Schritt, und Neugelerntes leuchtet auf"], ["better", "Punkte und Sterne zählen hoch, das Konfetti passt zum Anlass"]]},
     {v:"1.38", at:"2026-12-26T13:53+01:00", list:[["new", "Profil: Eine Weltkarte, die mit deinem Wissen aufleuchtet"], ["new", "Meilensteine mit Datum"]]},

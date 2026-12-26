@@ -9,7 +9,7 @@ window.Duel = (() => {
   const $e = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), good = l => l[2] === "ok" || l[2] === "hint", fmt = ms => { const s = ms / 1000 | 0; return `${s / 60 | 0}:${String(s % 60).padStart(2, "0")}`; };
   const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }, from = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.chance = Math.random; let timer = 0, waiting = null, d = null;
-  const free = () => { clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
+  const free = () => { if (cur && !cur.over) cur.rival.quit?.(); cur = null; clearInterval(timer); timer = 0; window.chance = Math.random; }, seed = () => Math.random() * 1e9 | 0, take = () => { const r = waiting; waiting = null; return r; };
   function deal(Q, id) { const n = (Q.dealt ||= {})[id] = (Q.dealt?.[id] || 0) + 1; window.chance = from(hash(`${Q.seed} ${id} ${n}`)); }
 
   /* ---- a round as text: 1.<check>.<seed>.<ms>.<name>.<questions>, five letters for each question: three for which one and how it went, two for its time in tenths of a second ---- */
@@ -27,13 +27,13 @@ window.Duel = (() => {
   function timed(r) { // when each answer was there. What a round takes on top of its answers is spent on the missed ones
     const sum = r.log.reduce((a, l) => a + l[1], 0), bad = r.log.filter(l => !good(l)).length, more = Math.max(0, r.ms - sum) / (bad || r.log.length); let t = 0; r.at = r.log.map(l => t += l[1] + (bad && good(l) ? 0 : more)); r.right = r.log.length - bad; return r;
   }
-  const mine = Q => Q.log.filter(good).length, title = r => r.name || "Your rival";
+  let cur = null, last = null; const mine = Q => Q.log.filter(good).length, title = r => r.name || "Your rival";
 
   /* ---- during the round: who has how many right, and how far the other one is ---- */
   const bar = Q => Q.rival ? `<div class="bar foe" aria-hidden="true"><i></i></div><p id="foe"><span>You <b>0</b></span><span><b>0</b> ${esc(title(Q.rival))}</span></p>` : "";
   function run(Q) {
-    clearInterval(timer); if (!Q.rival) return; const r = Q.rival, n = r.log.length, now = () => {
-      const f = $e("#foe"); if (!f || Q.over) return clearInterval(timer); const t = performance.now() - Q.t0, k = r.at.filter(a => a <= t).length, a = mine(Q), b = r.log.slice(0, k).filter(good).length;
+    clearInterval(timer); if (!Q.rival) return; cur = Q; const r = Q.rival, n = r.keys.length, now = () => {
+      const f = $e("#foe"); if (!f || Q.over) return clearInterval(timer); const t = performance.now() - Q.t0, k = r.live ? r.log.length : r.at.filter(a => a <= t).length, a = mine(Q), b = r.log.slice(0, k).filter(good).length;
       $e(".foe i").style.setProperty("--k", k / n); [[f.firstChild, a, a > b], [f.lastChild, b, b > a]].forEach(([e, v, up]) => { const s = e.querySelector("b"); if (s.textContent !== String(v)) { s.textContent = v; s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); } e.classList.toggle("up", up); });
     }; now(); timer = setInterval(now, 100);
   }
@@ -41,13 +41,14 @@ window.Duel = (() => {
   /* ---- after it ---- */
   const won = (r, right, ms) => right !== r.right ? right > r.right ? 1 : -1 : Math.abs(ms - r.ms) < 100 ? 0 : ms < r.ms ? 1 : -1;
   function verdict(o) { // o as in Round.result
-    const r = o.Q.rival; if (!r) return ""; const right = o.Q.keys.length - o.miss, w = won(r, right, o.ms), gap = Round.secs(Math.abs(o.ms - r.ms)), side = (who, n, ms, on) => `<div class="${on ? "won" : ""}"><small>${who}</small><b>${n}</b><span>${fmt(ms)}</span></div>`;
+    const r = o.Q.rival; last = o; if (!r) return ""; if (r.live && !r.ms) return r.gone ? `<div class="versus win"><p><strong>You win</strong><small>${esc(title(r))} has left</small></p></div>` : `<div class="versus"><p><strong>${r.name ? `Waiting for ${esc(r.name)}` : "Waiting for your rival"}</strong><small>Still playing</small></p></div>`; const right = o.Q.keys.length - o.miss, w = won(r, right, o.ms), gap = Round.secs(Math.abs(o.ms - r.ms)), side = (who, n, ms, on) => `<div class="${on ? "won" : ""}"><small>${who}</small><b>${n}</b><span>${fmt(ms)}</span></div>`;
     const why = !w ? "Same score, same time" : right !== r.right ? "More right answers" : w > 0 ? `${gap} faster` : `${gap} slower`, head = !w ? "A draw" : w > 0 ? "You win" : r.name ? `${esc(r.name)} wins` : "Your rival wins";
     return `<div class="versus ${w > 0 ? "win" : w ? "loss" : ""}"><p><strong>${head}</strong><small>${w < 0 && right !== r.right ? `${r.right - right} more right` : why}</small></p>${side("You", right, o.ms, w > 0)}<i>:</i>${side(esc(title(r)), r.right, r.ms, w < 0)}</div>`;
   }
-  const beat = o => !!o.Q.rival && won(o.Q.rival, o.Q.keys.length - o.miss, o.ms) > 0;
+  const redo = () => { const e = $e("#hud .versus"); if (!e || !last) return; e.outerHTML = verdict(last); if (beat(last)) confetti(1); }; // a live duel: the other one has finished, too
+  const beat = o => !!o.Q.rival && (!o.Q.rival.live || o.Q.rival.ms > 0) && won(o.Q.rival, o.Q.keys.length - o.miss, o.ms) > 0;
   const SWORDS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.500 11.500M12 18.500l6.500-6.500M16 16l4 4M20 4L8.500 15.500M12 18.500L5.500 12M8 16l-4 4"/></svg>';
-  const fits = Q => !["retry", "due", "short"].includes(Q.set) && Q.log.length === Q.keys.length, button = Q => fits(Q) ? `<button class="btn share" id="dare">${SWORDS}${Q.rival ? "Challenge back" : "Challenge a friend"}</button>` : ""; // what only this player has to repeat is nothing for others
+  const fits = Q => !Q.rival?.live && !["retry", "due", "short"].includes(Q.set) && Q.log.length === Q.keys.length, button = Q => fits(Q) ? `<button class="btn share" id="dare">${SWORDS}${Q.rival ? "Challenge back" : "Challenge a friend"}</button>` : ""; // what only this player has to repeat is nothing for others
 
   /* ---- the windows ---- */
   function box(html) {
@@ -57,20 +58,21 @@ window.Duel = (() => {
   /* o: {Q, ms, all: every question of the map, title, what: tags, link: address of this quiz} */
   function send(o) {
     const r = timed({seed:o.Q.seed, ms:o.ms, log:o.Q.log, keys:o.Q.keys}), root = location.protocol === "file:" ? "https://dernamenlosedaniel.github.io/random/geoguessr/" : new URL(document.documentElement.lang === "en" ? "." : "..", location.href).href; let name = ""; try { name = clean(localStorage.getItem("learn.name")); } catch {}
-    const e = box(`<button class="x" data-d="close" aria-label="Close">×</button><h2>${SWORDS}<span>Challenge a friend</span></h2>${tags([o.title, ...o.what])}${score(r)}<p>Your friend gets the same questions and plays against your round.</p><label>Your name <input id="dname" type="text" maxlength="20" autocomplete="nickname" placeholder="optional" value="${esc(name)}"></label><div class="row"><button class="btn main" data-d="send" hidden>Send</button><button class="btn main" data-d="copy">Copy link</button></div>`), q = s => e.querySelector(`[data-d=${s}]`), field = e.querySelector("#dname");
+    const e = box(`<button class="x" data-d="close" aria-label="Close">×</button><h2>${SWORDS}<span>Challenge a friend</span></h2>${tags([o.title, ...o.what])}${score(r)}<p>Your friend gets the same questions and plays against your round.</p><label>Your name <input id="dname" type="text" maxlength="20" autocomplete="nickname" placeholder="optional" value="${esc(name)}"></label><div class="row"><button class="btn main" data-d="send" hidden>Send</button><button class="btn main" data-d="copy">Copy link</button></div>${navigator.onLine ? `<p class="dor">or</p><div class="row"><button class="btn" data-d="live">Live duel</button></div><p class="small soft">Both play at the same time, on two devices.</p>` : ""}`), q = s => e.querySelector(`[data-d=${s}]`), field = e.querySelector("#dname");
     const words = () => { r.name = clean(field.value); try { localStorage.setItem("learn.name", r.name); } catch {} const url = `${root}${o.link}#vs=${pack(r, o.all)}`; return {url, text:`Can you beat me? ${[o.title, ...o.what].filter(Boolean).join(", ")}: ${r.right} of ${r.log.length} right in ${fmt(r.ms)}.`}; };
-    q("close").onclick = () => e.close(); field.onkeydown = v => { if (v.key === "Enter") (q("send").hidden ? q("copy") : q("send")).click(); };
+    if (q("live")) q("live").onclick = () => { words(); e.close(); o.live(); }; q("close").onclick = () => e.close(); field.onkeydown = v => { if (v.key === "Enter") (q("send").hidden ? q("copy") : q("send")).click(); };
     q("copy").onclick = () => { const w = words(), b = q("copy"), t = b.textContent, say = s => { b.textContent = s; setTimeout(() => b.textContent = t, 1600); }; (navigator.clipboard ? navigator.clipboard.writeText(`${w.text} ${w.url}`) : Promise.reject()).then(() => say("Copied"), () => say("Not possible here")); };
     if (navigator.share && matchMedia("(pointer:coarse)").matches) { q("send").hidden = false; q("copy").classList.remove("main"); q("send").onclick = () => navigator.share(words()).then(() => e.close(), () => {}); }
     q("send").hidden ? q("copy").focus() : q("send").focus();
   }
-  /* at the start of a page. o: {all, title, what, start(), other()}. True: the address had a challenge, its window is open */
+  /* at the start of a page. o = Duel.kit, what a page can do for a duel: {title, all(): every question of the map, tags(): what is chosen, in words, keys(): its questions, row(): in order, inOrder(keys), link(): its address, start(), other(): the choice of a quiz}. True: the address had a challenge, its window is open */
   function invited(o) {
-    const s = /^#vs=(.+)$/.exec(location.hash); if (!s) return false; history.replaceState(null, "", location.pathname + location.search); const r = unpack(s[1], o.all); if (!r) return false;
+    const c = /^#duel=(\d{6})$/.exec(location.hash); if (c) { history.replaceState(null, "", location.pathname + location.search); Live.join(c[1]); return true; }
+    const s = /^#vs=(.+)$/.exec(location.hash); if (!s) return false; history.replaceState(null, "", location.pathname + location.search); const r = unpack(s[1], o.all()); if (!r) return false;
     if (r === "old") { const e = box(`<h2>${SWORDS}<span>This challenge is too old</span></h2><p>The map has changed since then. You can still play it on your own.</p><div class="row"><button class="btn main">OK</button></div>`); e.querySelector("button").onclick = () => e.close(); e.addEventListener("close", o.other); return true; }
-    const e = box(`<button class="x" data-d="no" aria-label="Close">×</button><h2>${SWORDS}<span>${r.name ? `${esc(r.name)} challenges you` : "You are challenged"}</span></h2>${tags([o.title, ...o.what])}${score(r)}<p>Same questions, same order. More right answers win, then the faster time.</p><div class="row"><button class="btn main nudge" data-d="go">Start</button></div>`);
+    const e = box(`<button class="x" data-d="no" aria-label="Close">×</button><h2>${SWORDS}<span>${r.name ? `${esc(r.name)} challenges you` : "You are challenged"}</span></h2>${tags([o.title, ...o.tags()])}${score(r)}<p>Same questions, same order. More right answers win, then the faster time.</p><div class="row"><button class="btn main nudge" data-d="go">Start</button></div>`);
     e.querySelector("[data-d=no]").onclick = () => e.close(); e.querySelector("[data-d=go]").onclick = () => { e.close(); against(r); o.start(); }; e.querySelector("[data-d=go]").focus(); return true;
   }
   const against = r => { waiting = r; }; // the next round is played against this one
-  return {free, seed, take, deal, bar, run, verdict, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
+  return {kit:null, box, tags, clean, good, from, check, redo, free, seed, take, deal, bar, run, verdict, beat, button, send, invited, against, pack, unpack, timed, SWORDS};
 })();

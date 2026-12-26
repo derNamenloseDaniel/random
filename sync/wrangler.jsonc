@@ -6,7 +6,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }, { "name": "MATCH", "class_name": "Match" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }, { "tag": "v2", "new_sqlite_classes": ["Match"] }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "7301", "simple": { "limit": 150, "period": 60 } }]
 }

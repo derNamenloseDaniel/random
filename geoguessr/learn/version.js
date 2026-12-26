@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.41", at:"2026-12-26T14:18+01:00", list:[["new", "Live duel on two devices: both press Ready, 3 seconds, go"]]},
     {v:"1.40", at:"2026-12-26T14:06+01:00", list:[["new", "Challenge a friend: the same questions by link, against your round"]]},
     {v:"1.39", at:"2026-12-26T13:58+01:00", list:[["new", "Right answers in a row light a flame"], ["new", "After a wrong click a line shows the way to the right place"], ["new", "Start page: what to do next, and what you just learned lights up"], ["better", "Points and stars count up, confetti grows with the occasion"]]},
     {v:"1.38", at:"2026-12-26T13:53+01:00", list:[["new", "Profile: a world map that lights up with what you know"], ["new", "Milestones with their date"]]},

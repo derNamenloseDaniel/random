@@ -12,6 +12,7 @@ Static pages without a build step. They also work when opened straight from disk
 | `learn/teach.js`, `.css` | "Teach me", the guided lesson on the pages with `quiz.js`. How to write one: [`learn/TEACH.md`](learn/TEACH.md) |
 | `learn/map-quiz.js`, `.css` | Shared map of the detailed phone code pages (Argentina, Vietnam): study view, border guide, road map, quiz, progress |
 | `learn/picker.js`, `.css` | "Quiz me" on every map: how (find, name, towns), mixed or in order, and which part. Opens beside the map, which shows what a choice contains. Nothing starts before the button at the bottom. Both engines hand over what they can do in their call of `quizPicker` |
+| `learn/duel.js`, `live.js`, `duel.css` | Playing against somebody: a challenge by link without a server, and live duels on two devices with a lobby (store: `../sync/`) |
 | `learn/related.js` | "More about <country>" on every map: jumps to its other maps. Comes from `catalog.js` |
 | `learn/overview.js`, `.css` | Progress, the list and the search of the start page. Its buttons: Review (something is due), Continue (the next part that is not all right yet, from `learn/parts.js`), Again (all perfect), Explore (never tried: only opens the map). They open "Choose a quiz", the clock starts with the button there |
 | `learn/atlas.js`, `learn/atlas-data.js` | The start page as a world map: a country belongs to every map with its `iso` in `catalog.js`, its color is the progress of all of them, a click lists them at its name. Outlines made by `tools/atlas.py` |

@@ -19,7 +19,7 @@ window.Round = (() => {
     const b = e.lastChild, show = () => { const s = Math.min(Q.rush, Math.max(0, (end - performance.now()) / 1000)); b.textContent = s.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}); }; show(); tick = setInterval(show, 100);
     timer = setTimeout(() => { if (q !== Q || Q.over || Q.reveal) return; stop(); b.textContent = "0"; Q.late = true; late(); Q.late = false; const m = $e("#msg"); if (m) { m.classList.add("bad"); m.insertAdjacentHTML("afterbegin", "<b>Time is up.</b> "); } }, end - performance.now());
   }
-  const note = (Q, id, ok) => { stop(); if (!Q.log.some(l => l[0] === id)) Q.log.push([id, Math.max(0, performance.now() - Q.at0), ok ? Q.hinted ? "hint" : "ok" : Q.late ? "late" : "no"]); }; // the first answer to a question
+  const note = (Q, id, ok) => { stop(); if (Q.log.some(l => l[0] === id)) return; Q.log.push([id, Math.max(0, performance.now() - Q.at0), ok ? Q.hinted ? "hint" : "ok" : Q.late ? "late" : "no"]); Q.rival?.tell?.(Q.log.at(-1)); }; // the first answer to a question
 
   /* ---- the wheel: [[x, y, x, y, x, y, x, y], kind] for each question, inside a circle of 100 around 0/0 ---- */
   function rays(log) {
@@ -48,7 +48,7 @@ window.Round = (() => {
       ${o.best ? `<p class="small soft">${o.best}</p>` : ""}${o.again}<div class="row">${o.buttons}</div><div class="after">${o.after}</div>`;
   }
   function wire(o) { // pointing at a ray: which question it was and how long it took. refs.js or quiz.js light it up on the map
-    if (Duel.beat(o) && o.miss) confetti(1); const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
+    o.Q.rival?.done?.(o); if (Duel.beat(o) && o.miss) confetti(1); const w = $e("#hud .wheel"), hub = w?.querySelector(".hub"); if (!w) return; const home = hub.innerHTML; let on = null;
     const to = e => { const p = e?.closest?.("path[data-i]") || null; if (p === on) return; on?.classList.remove("on"); on = p; if (!p) { hub.classList.remove("told"); hub.innerHTML = home; return; } p.classList.add("on"); const l = o.Q.log[p.dataset.i]; hub.classList.add("told"); hub.innerHTML = `<span>${esc(o.name(l[0]))}</span><small class="${l[2]}">${l[2] === "late" ? "too slow" : secs(l[1])}</small>`; };
     countUp($e("#hud .gain")); w.addEventListener("pointerover", e => to(e.target)); w.addEventListener("pointerleave", () => to(null)); w.addEventListener("click", e => to(e.target));
   }
