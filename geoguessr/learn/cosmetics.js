@@ -197,6 +197,12 @@ window.Cosmetics = (() => {
   const titleOf = k => { const g = GIFTS["title:" + clean(k).t]; return g ? `<span class="ctitle r${g.rare}">${esc(g.name)}</span>` : ""; }, nameOf = b => stamp(b) ? `Knows all of ${stamp(b).n}` : byId[b].name;
   const pins = k => { const b = clean(k).b || []; return b.length ? `<span class="cpins">${b.map(([id, g]) => `<i title="${esc(nameOf(id))}">${badge(id, +g)}</i>`).join("")}</span>` : ""; }, tint = k => { const c = clean(k).n; return c ? ` c-${c}` : ""; };
 
+  /* where somebody is shown in a duel. k has the picture (p) with it, who has chosen nothing is only a name as before */
+  const pic = k => k?.p && /^[a-z-]{1,20}$/.test(k.p) ? face(k.p, k) : "", held = (c, k) => { if (!k?.p) return ""; const h = pic(k); return `<i class="${c}"${h ? "" : ` data-look="${esc(JSON.stringify(k))}"`}>${h}</i>`; }, small = k => held("cmini", k), big = k => held("cbig", k), dressed = () => { const k = mine(); return k && {p:load("learn.avatar", "none"), ...k}; };
+  const boast = (k, name) => titleOf(k) || pins(k) ? `<p class="cboast"><b class="${tint(k)}">${esc(name)}</b>${titleOf(k)}${pins(k)}</p>` : "";
+  function seat(e, k) { const i = e.querySelector(".cpic"), w = e.nextElementSibling, h = pic(k), t = titleOf(k) + pins(k), n = e.querySelector("b"); i.hidden = !k?.p; if (i.was !== h) i.innerHTML = i.was = h; w.hidden = !t; if (w.was !== t) w.innerHTML = w.was = t; if (n) for (const c in gifts.color) n.classList.toggle("c-" + c, clean(k).n === c); } // one place in the lobby
+  document.addEventListener("pictures", () => { for (const e of document.querySelectorAll("[data-look]")) { e.innerHTML = pic(JSON.parse(e.dataset.look)); delete e.dataset.look; } window.Live?.paint?.(); });
+
   /* ---- the moment: after a round one line in the result, everything new in it. "milestone" of sound.js plays because of its class ---- */
   const told = v => v ? pick("told", 1) : !!chosen().told?.[1]; let first = false; // first: something was there already when this version came
   const names = l => { const by = new Map(); for (const id of l) { const [k, n] = id.split(":"), i = k === "land" ? 3 : byId[k].steps.indexOf(+n) + 1; if (k === "land") by.set("l-" + n, i); else if (i > (by.get(k) || 0)) by.set(k, i); } return [...by]; };
@@ -212,6 +218,6 @@ window.Cosmetics = (() => {
 
   /* everything that was there before this version counts at once, without a word during a round. The start page tells it in one window */
   function begin() { const m = load("learn.marks", null); if (!m || told()) return; HIST.marks(true); first = Object.keys(load("learn.marks", {})).some(isBadge); }
-  return {DEFS, GROUPS, GIFTS, LANDS, EMOTES, FRAME, METAL, G, byId, counts, notice, value, next, nextText, urlOf, gradeOf, owns, isBadge, ofMark, rarity, own, pick, mine, clean, badge, framed, face, pictures, emote, gift, titleOf, pins, tint, nameOf, stamp, line, pop, hint, duel, begin, told, get first() { return first; }, set first(v) { first = v; }};
+  return {DEFS, GROUPS, GIFTS, LANDS, EMOTES, FRAME, METAL, G, byId, counts, notice, value, next, nextText, urlOf, gradeOf, owns, isBadge, ofMark, small, big, dressed, boast, seat, rarity, own, pick, mine, clean, badge, framed, face, pictures, emote, gift, titleOf, pins, tint, nameOf, stamp, line, pop, hint, duel, begin, told, get first() { return first; }, set first(v) { first = v; }};
 })();
 document.readyState === "loading" ? addEventListener("DOMContentLoaded", Cosmetics.begin) : Cosmetics.begin();
