@@ -2,6 +2,8 @@
 # {0} = the code at that place. "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages. The lines with # only say where a text comes from.
 
 ## *
+Discord
+=
 Not affiliated with GeoGuessr. A separate project from Learnable Meta.
 = Nicht mit GeoGuessr verbunden. Ein anderes Projekt als Learnable Meta.
 Sources and licenses
@@ -6627,6 +6629,10 @@ GitHub's privacy statement
 = Datenschutzerklärung von GitHub
 The pages load nothing from anybody else. Links to other sites only open when you click them.
 = Die Seiten laden nichts von anderen Anbietern. Links zu anderen Seiten öffnen sich nur, wenn du sie anklickst.
+Our Discord server is an external link, too. If you open it, Discord (Discord Inc., USA) processes your data under its own rules. More:
+= Auch unser Discord-Server ist ein externer Link. Wenn du ihn öffnest, verarbeitet Discord (Discord Inc., USA) deine Daten nach eigenen Regeln. Mehr dazu:
+Discord's privacy policy
+= Datenschutzerklärung von Discord
 What is stored in your browser
 = Was in deinem Browser gespeichert wird
 Your answers, scores, settings, name, picture and user number are kept in the storage of your browser. They stay until you delete them: in the profile, or with the data of this site in the browser. While you are in a live duel, its code and the last chat messages are kept until you close the tab.

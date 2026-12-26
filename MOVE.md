@@ -26,22 +26,39 @@ GitHub then redirects before our page can run. Nobody reaches their old progress
 - **More than 30,000 characters:** a button opens a window, and the progress goes from window to window.
 - **What gets published:** `tools/move/new-site.js` copies `geoguessr/`, adds `canonical`, `sitemap.xml` and `robots.txt`, and fills in the imprint.
 
+## Decisions
+
+Passed on by the orchestrating session on December 26, 2026:
+- **Imprint:** own name with the address of an imprint service. The values are entered as secrets at the move, never in the repository.
+- **Legal check** of imprint and privacy: goes to the owner separately.
+- **Imprint and privacy** are linked only at the new address, so only with the move.
+- **Notice** at the old address: one week before.
+- **New repository:** `learnable-maps`.
+- **Learnable Meta** is not asked about the name. The line in the footer stays: both are separate projects.
+- **Discord:** https://discord.gg/FCsgAk5pZg, in the footer of the new address and in the privacy page.
+
+Still open, with the recommendation:
+- **Photo of the German town sign** (`learn/img/de-town-sign.webp`): the only one without author and license. Name them, or replace it with a free photo.
+- **Outlines of Vietnam** (GitHub "Free-GIS-Data"): no clear license. Replace them with geoBoundaries or OpenStreetMap.
+- **Files made from OpenStreetMap:** the ODbL asks for the same license for derived databases. Add a sentence that says so to `sources.html`.
+- **User numbers** are never deleted. Keep it like that and delete on request, or delete after some years without use (needs a change in the worker).
+
 ## The order
 
 ### 1. Before
-1. **Owner:** wait for the answer from Learnable Meta. Decide. Answer `QUESTIONS.md`.
+1. **Owner:** give the OK for the move. Have imprint and privacy checked (see "Decisions").
 2. Merge all branches, `bash tools/release/build.sh`, release as always. The version from then on is the one that moves.
 3. **Owner:** verify the domain for the account: GitHub, your picture, Settings, Pages, Add a domain. It asks for a TXT entry at the domain provider. This moves nothing. It stops others from using the domain at GitHub.
-4. About a week before: in the old repository set `notice:true` in `learn/lang.js` and release. The notice shows on the start page until it is closed.
+4. One week before: in the old repository set `notice:true` in `learn/lang.js` and release. The notice shows on the start page until it is closed.
 
 ### 2. The new repository
-1. **Owner:** create a new public, empty repository (suggestion: `learnable-maps`). Push `main` of the old one into it. The folders stay as they are.
+1. **Owner:** create a new public, empty repository `learnable-maps`. Push `main` of the old one into it. The folders stay as they are.
 2. In the **new** repository only, in one commit:
    - `geoguessr/learn/lang.js`: `at:"https://learnablemaps.com/"` and `notice:false`
    - `tools/move/publish-new.yml` replaces `.github/workflows/pages.yml`
    - with link previews merged: run `node geoguessr/learn/tools/previews.js`, the address is in every page
    - `bash tools/release/build.sh`
-3. **Owner:** Settings, Secrets and variables, Actions: `OWNER_NAME`, `OWNER_STREET`, `OWNER_CITY`, `OWNER_EMAIL`. Without them nothing gets published. They are in no commit, but on the page everybody can read them.
+3. **Orchestrating session or owner:** Settings, Secrets and variables, Actions: `OWNER_NAME`, `OWNER_STREET`, `OWNER_CITY`, `OWNER_EMAIL`. Without them nothing gets published. They are in no commit, but on the page everybody can read them.
 4. **Owner:** in the **new** repository: Settings, Pages, Source "GitHub Actions", Custom domain `learnablemaps.com`. Look twice at the name of the repository.
 5. **Owner:** at the domain provider:
 
