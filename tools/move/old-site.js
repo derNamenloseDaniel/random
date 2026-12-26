@@ -1,10 +1,11 @@
 /* Makes what the old address serves after the move: one small page for every page there is today, English and German, the pages behind shared links (go/) too. Each hands the progress over and leads to the same page at the new address.
+     node tools/move/old-site.js <folder> --page   only moved.html, the page that hands the progress over, and its script. Beside the whole old site while both are online (tools/move/publish-parallel.yml), or alone once nothing else is wanted there (publish-page.yml)
      node tools/move/old-site.js <folder>          run on the last state of the old repository, by its publish workflow (tools/move/publish-old.yml)
    The folder is what gets published. It is never committed. Nothing in the browser of a visitor is deleted, see leave.js */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), ROOT = path.join(__dirname, "../.."), G = path.join(ROOT, "geoguessr"), site = require("../../geoguessr/learn/tools/site.js");
 const SKIP = /^(learn\/|notes\/|move\.html$)/; // no pages for visitors
 
-function build(out, addresses = {}) { // addresses: other ones for a test
+function build(out, addresses = {}, only = false) { // addresses: other ones for a test, only: just the page that hands the progress over
   const S = { ...site.read(), ...addresses }, NEW = S.next, base = new URL(S.old).pathname, read = f => fs.readFileSync(path.join(G, f), "utf8"), esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const walk = d => fs.readdirSync(path.join(G, d), { withFileTypes: true }).flatMap(e => { const f = d ? `${d}/${e.name}` : e.name; return SKIP.test(f + (e.isDirectory() ? "/" : "")) ? [] : e.isDirectory() ? walk(f) : /\.html$/.test(f) ? [f] : []; });
   const put = (f, t) => { f = path.join(out, f); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
@@ -20,10 +21,10 @@ function build(out, addresses = {}) { // addresses: other ones for a test
   }
   const keep = html => (html.match(/<meta (?:name="description"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>/g) || []).map(m => m.replaceAll(S.old, NEW) + "\n").join(""); // what messengers show for links that are out there already
   const german = h => h.replace("</script>\n<script src", ' try { if (/^de/.test(localStorage.getItem("learn.lang") || navigator.language)) PAGE.lang = document.documentElement.lang = "de"; } catch {}</script>\n<script src'); // one page for both languages
-  const pages = walk(""), sub = base.replace(/^\//, "").split("/").slice(1).join("/"); // the repository is the first part of the address, the rest are folders in it
+  const pages = only ? [] : walk(""), sub = base.replace(/^\//, "").split("/").slice(1).join("/"); // the repository is the first part of the address, the rest are folders in it
   for (const f of pages) { const html = read(f), lang = /<html lang="(\w+)"/.exec(html)?.[1] === "de" ? "de" : "en"; put(sub + f, page(f === "index.html" ? "learnable-overview.html" : f, lang, { title: /<title>(.*?)<\/title>/.exec(html)?.[1], head: keep(html) })); }
   put(sub + "moved.html", german(page("", "en", { hub: 1, head: '<meta name="robots" content="noindex">\n' })));
-  put("404.html", german(page("learnable-overview.html", "en", { lost: 1 }))); put(sub + "leave.js", js); put(".nojekyll", ""); return pages;
+  if (!only) put("404.html", german(page("learnable-overview.html", "en", { lost: 1 }))); put(sub + "leave.js", js); put(".nojekyll", ""); return pages;
 }
 module.exports = { build };
-if (require.main === module) { const out = process.argv[2]; if (!out) { console.error("node tools/move/old-site.js <folder>"); process.exit(2); } console.log(`${build(path.resolve(out)).length} pages lead to ${site.read().next}`); }
+if (require.main === module) { const a = process.argv.slice(2), page = a.includes("--page"), out = a.find(x => !x.startsWith("--")); if (!out) { console.error("node tools/move/old-site.js <folder>"); process.exit(2); } const n = build(path.resolve(out), {}, page).length; console.log(page ? `moved.html hands the progress over to ${site.read().next}` : `${n} pages lead to ${site.read().next}`); }
