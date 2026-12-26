@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
+      max-parallel: 6 # the machines are shared with other repositories of the account
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
