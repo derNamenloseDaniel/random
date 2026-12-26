@@ -52,7 +52,7 @@ export class Store extends DurableObject {
 /* A live duel, "d:<code>". Both connect with a WebSocket. Lobby until both are ready, three seconds, then everybody plays the same questions and hears what the other one has answered.
    m: {quiz, phase: lobby | play | over, round, seed, start, who: [{id, name, ready, on, out, log: [[question, ms, how]], got: [places in the list], ms, left}], team, host: id of who opened it, lock, no: ids that were removed, know: ids that have watched or were let in, asks: may others ask to join a locked lobby?, wait: who asks right now [{id, ip, name, no, at}], turned: who was turned down just now, off: who is ignored or was removed [{no, id, ip, name}], the host can take that back}. Only the host chooses the quiz, how to play, who stays and who plays. ms: 0 until all questions are answered. team: both solve one round together, got tells the other one what is solved.
    Who comes when both seats are taken watches: a socket with the tag "w", not in m. see: what somebody is asked and clicks, only passed on, to who watches */
-const HOW = ["ok", "hint", "no", "late"], LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const AT = ["lobby", "tab", "pick", "learn", "quiz", "map", "home", "over", "play", "watch"], HOW = ["ok", "hint", "no", "late"], LEFT = 3400, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const quizOk = q => !!q && /^learnable-[a-z-]{1,60}\.html$/.test(q.page) && text(q.query, 400, 0) && text(q.title, 80) && Array.isArray(q.what) && q.what.length <= 8 && q.what.every(t => text(t, 80)) && whole(q.n, 5000) && q.n > 0 && text(q.check, 12), quizOf = ({ page, query, title, what, n, check }) => ({ page, query, title, what, n, check }), fresh = (id, name) => ({ id, name, ready: false, on: true, out: false, log: [], got: [], ms: 0 });
 const right = l => Array.isArray(l) && l.length === 3 && whole(l[0], 5000) && whole(l[1], 1e8) && HOW.includes(l[2]);
 export class Match extends DurableObject {
@@ -60,8 +60,9 @@ export class Match extends DurableObject {
   get m() { return this.ctx.storage.kv.get("m"); }
   set m(v) { this.ctx.storage.kv.put("m", v); }
   async stay() { await this.ctx.storage.setAlarm(Date.now() + WINDOW); }
-  async alarm() { for (const ws of this.ctx.getWebSockets()) try { ws.close(4000, "over"); } catch {} await this.ctx.storage.deleteAll(); }
-  async open(quiz, host) { if (this.m) return false; this.m = { quiz, host, lock: false, no: [], know: [], phase: "lobby", round: 0, seed: 0, start: 0, who: [] }; await this.stay(); return true; }
+  async alarm() { if (this.m && this.ctx.getWebSockets().some(s => s.readyState === 1) && Date.now() - (this.m.born || 0) < 12 * 3600e3) return this.stay(); /* somebody is still there, only somewhere else on the site */ await this.end(); }
+  async end() { for (const ws of this.ctx.getWebSockets()) try { ws.close(4000, "over"); } catch {} await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
+  async open(quiz, host) { if (this.m) return false; this.m = { born: Date.now(), quiz, host, lock: false, no: [], know: [], phase: "lobby", round: 0, seed: 0, start: 0, who: [] }; await this.stay(); return true; }
   shut(m, id) { return m.no?.includes(id) ? "kicked" : m.lock && !m.who.some(p => p.id === id) && !m.know?.includes(id) ? "locked" : ""; } // may this one come in?
   waits(m) { return (m.wait || []).filter(a => Date.now() - a.at < 12000); } // who still asks. They look again every few seconds
   off(m, id, ip) { return (m.off || []).some(o => o.ip && (o.ip === ip || o.id === id)); }
@@ -84,7 +85,7 @@ export class Match extends DurableObject {
     const i = m.who.findIndex(p => p.id === id); return i >= 0 ? i : m.who.length < 2 ? m.who.length : m.phase === "play" ? -1 : m.who.findIndex(p => !p.on && Date.now() - (p.left || 0) > 20000); // not at once: another quiz means another page
   }
   tell(m, gone) { // each one gets the whole state from the own side. The ids stay here
-    const side = p => p && { name: p.name, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name }; });
+    const at = s => s?.deserializeAttachment()?.at, live = p => this.ctx.getWebSockets(p.id).find(s => s !== gone && s.readyState === 1), side = p => p && { at: at(live(p)), tip: p.tip, name: p.name, ready: p.ready, on: p.on, out: p.out, log: p.log, got: p.got || [], ms: p.ms, wins: p.wins || 0, host: p.id === m.host }, seen = this.eyes(gone), eyes = seen.length, crowd = seen.map(s => { const a = s.deserializeAttachment() || {}; return { no: a.no, name: a.name, at: a.at }; });
     for (const ws of this.ctx.getWebSockets()) {
       const [id, watch] = this.ctx.getTags(ws), i = watch ? -1 : m.who.findIndex(p => p.id === id); if (ws === gone || i < 0 && !watch) continue;
       try { ws.send(JSON.stringify({ t: "state", quiz: m.quiz, team: !!m.team, phase: m.phase, round: m.round, seed: m.seed, in: Math.max(0, m.start - Date.now()), lock: !!m.lock, asks: !!m.asks, eyes, crowd, ...(!watch && id === m.host ? { wait: this.waits(m).map(a => ({ no: a.no, name: a.name })), off: (m.off || []).map(o => ({ no: o.no, name: o.name })) } : {}), ...(watch ? { watch: true, who: m.who.map(side) } : { seat: i, me: side(m.who[i]), you: side(m.who[1 - i]) }) })); } catch {}
@@ -107,9 +108,15 @@ export class Match extends DurableObject {
       const a = ws.deserializeAttachment() || {}, t = Date.now(), v1 = typeof v.v === "string" ? v.v.replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, " ").trim() : ""; if (!text(v1, 160) || t - (a.c || 0) < 400) return; ws.serializeAttachment({ ...a, c: t });
       const s = JSON.stringify({ t: "chat", v: v1, name: i < 0 ? a.name : m.who[i].name, ...(text(v.n, 12) ? { n: v.n } : {}) }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return;
     }
+    if (v.t === "at") { // where somebody is right now. p: the page. Kept with the connection only
+      if (!AT.includes(v.v) || v.p !== undefined && !/^learnable-[a-z-]{1,60}\.html$/.test(v.p)) return; ws.serializeAttachment({ ...(ws.deserializeAttachment() || {}), at: v.p ? [v.v, v.p] : [v.v] }); return this.tell(m);
+    }
     if (i < 0) return; const p = m.who[i], you = m.who[1 - i], now = m.phase === "play" && v.r === m.round && !p.ms && !p.out;
     if (v.t === "name") { p.name = String(v.v).slice(0, 20); this.m = m; return this.tell(m); }
     if (["team", "lock", "kick", "swap", "pick", "asks", "let", "back", "hide"].includes(v.t)) { if (p.id !== m.host) return; } // only who opened the lobby
+    if (v.t === "tip") { // a guest suggests a quiz, without q: taken back. The host says no: v 0. Yes is "pick"
+      if (p.id === m.host) { if (!you?.tip) return; delete you.tip; } else if (v.q) { if (!quizOk(v.q)) return; p.tip = { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" }; } else delete p.tip; this.m = m; return this.tell(m);
+    }
     if (v.t === "lock") { m.lock = !!v.v; if (!m.lock) { m.asks = false; m.wait = []; } this.m = m; return this.tell(m); }
     if (v.t === "asks") { m.asks = !!v.v && m.lock; if (!m.asks) m.wait = []; this.m = m; return this.tell(m); }
     if (v.t === "back") { const o = m.off?.find(o => o.no === v.w); if (!o) return; m.off = m.off.filter(x => x !== o); m.no = (m.no || []).filter(x => x !== o.id); this.m = m; return this.tell(m); } // ignored or removed: taken back
@@ -126,7 +133,7 @@ export class Match extends DurableObject {
       try { s.send('{"t":"role"}'); } catch {} if (you) for (const o of this.ctx.getWebSockets(you.id)) try { o.send('{"t":"role","watch":true}'); } catch {} return this.tell(m);
     }
     if (v.t === "pick" && m.phase !== "play") { // the quiz: q while the host is still looking around, done: this one
-      if (v.q && !quizOk(v.q)) return; if (v.done && v.q) { m.quiz = quizOf(v.q); m.phase = "lobby"; for (const w of m.who) w.ready = false; this.m = m; await this.stay(); }
+      if (v.q && !quizOk(v.q)) return; if (v.done && v.q) { m.quiz = quizOf(v.q); m.phase = "lobby"; for (const w of m.who) { w.ready = false; delete w.tip; } this.m = m; await this.stay(); }
       const s = JSON.stringify({ t: "pick", q: v.q && !v.done ? { ...quizOf(v.q), lang: text(v.q.lang, 5) ? v.q.lang : "" } : null }); for (const o of this.ctx.getWebSockets()) if (o !== ws) try { o.send(s); } catch {} return v.done && this.tell(m);
     }
     if (v.t === "team" && m.phase !== "play") { m.team = !!v.v; for (const w of m.who) w.ready = false; this.m = m; return this.tell(m); }
@@ -145,7 +152,7 @@ export class Match extends DurableObject {
     }
     if (v.t === "log" && now && Array.isArray(v.l) && v.l.length <= m.quiz.n && v.l.length >= p.log.length && v.l.every(right)) { p.log = v.l; if (whole(v.ms, 1e8)) p.ms = v.ms; this.after(m); if (p.ms) this.ask(m, p.id); return; } // everything at once: at the end, and when the connection was lost
     if (v.t === "quit") {
-      if (m.phase === "play") { p.out = true; return this.after(m); } m.who.splice(i, 1); if (!m.who.length) return this.alarm(); if (p.id === m.host) m.host = m.who[0].id; for (const w of m.who) { w.ready = false; w.wins = 0; } if (m.phase === "over") m.phase = "lobby"; this.m = m; this.tell(m); try { ws.close(4002, "bye"); } catch {}
+      if (m.phase === "play") { p.out = true; return this.after(m); } m.who.splice(i, 1); if (!m.who.length) return this.end(); if (p.id === m.host) m.host = m.who[0].id; for (const w of m.who) { w.ready = false; w.wins = 0; } if (m.phase === "over") m.phase = "lobby"; this.m = m; this.tell(m); try { ws.close(4002, "bye"); } catch {}
     }
   }
   after(m) {

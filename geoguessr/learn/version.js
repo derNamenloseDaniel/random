@@ -3,6 +3,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.51", at:"2026-12-26T16:51+01:00", list:[["new", "Real photos in the introductions of 28 more maps."], ["better", "Peru in German: “Region” instead of “Departamento”."]]},
+    {v:"1.50", at:"2026-12-26T16:38+01:00", list:[["new", "The duel stays with you: put the lobby aside, look around, come back anytime. Everybody sees what the others are doing."], ["new", "Guests can suggest a quiz, the host decides."], ["new", "Every quiz starts with a countdown. A click or a key skips it, the clock starts afterwards."], ["better", "More room for the chat on phones."], ["fixed", "Lessons about India: photos no longer push the texts out of view."]]},
     {v:"1.49", at:"2026-12-26T16:18+01:00", list:[["new", "Japan: 8 regions and 47 prefectures, also in kanji."], ["new", "Japan: phone codes with 1, 2 and 3 digits."], ["better", "Towns show their phone code with the 0 in front, as on signs."], ["fixed", "“Highlight”: Enter works after a click on a number."]]},
     {v:"1.48", at:"2026-12-26T15:59+01:00", list:[["new", "Locked duel: others may ask to join if the host allows it. Let in, deny or ignore, all of it can be taken back"], ["new", "Duel chat: the host can hide messages and show them again"], ["fixed", "After a miss, photo and drawing fit into the box again (languages of India)"]]},
     {v:"1.47", at:"2026-12-26T15:51+01:00", list:[["new", "Duel: chat in the lobby and after the round, also for who watches"], ["better", "Duel: “Rematch” asks the other player with one click"], ["better", "Duel lobby: guests see what is chosen, without the buttons of the host"], ["fixed", "These patch notes can be scrolled again"]]},
