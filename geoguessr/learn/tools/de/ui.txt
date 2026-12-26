@@ -2485,3 +2485,17 @@ Towns show their phone code with the 0 in front, as on signs.
 = Orte zeigen ihre Vorwahl mit der 0 davor, wie auf Schildern.
 “Highlight”: Enter works after a click on a number.
 = „Markiert“: Enter klappt auch nach einem Klick auf eine Nummer.
+Sound
+= Ton
+Sounds
+= Töne
+Music
+= Musik
+Volume of the sounds
+= Lautstärke der Töne
+Volume of the music
+= Lautstärke der Musik
+Mute
+= Stumm
+Mute (M)
+= Stumm (M)
