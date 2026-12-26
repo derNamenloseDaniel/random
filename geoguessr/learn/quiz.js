@@ -130,7 +130,8 @@ function loadPictures() { for (const k of KS) { const u = I[k].img; if (!u || as
 /* ---- colors: hue and saturation of the group, the shade keeps neighbors apart ---- */
 const dark = matchMedia("(prefers-color-scheme:dark)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
 const shade = (k, l) => { const g = L.tints?.[C.sv && scoped(mode) && I[k].sv !== 2 ? 0 : I[k][L.by] ?? 0] || G(k); return `hsl(${g.h} ${g.s}% ${Math.min(l + (g.l || 0), 92)}%)`; }, byDigit = d => (dark.matches ? 40 : 44) + (dark.matches ? 38 : 40) / 9 * ((+d + 9) % 10), area = k => L.shade === "digit" ? byDigit(String(k).at(-1)) : 61 + (I[k].c || 0) * 7 - (dark.matches ? 6 : 0); // shade "digit": the last digit, 1 is the darkest, then 9 and 0 the lightest
-const tint = k => shade(k, roads ? (dark.matches ? 58 : 44) + (I[k].c || 0) * 5 : area(k)), paper = k => shade(k, roads ? 70 : area(k)), inkOn = k => roads || area(k) > 57 ? "" : "#fff"; // paper: behind text, inkOn: the color of that text
+const tint = k => shade(k, roads ? (dark.matches ? 58 : 44) + (I[k].c || 0) * 5 : area(k)), paper = k => shade(k, roads ? 70 : area(k)), inkOn = k => roads || area(k) > 57 || light(paper(k)) > .2 ? "" : "#fff"; // paper: behind text, inkOn: the color of that text, whichever is easier to read
+function light(hsl) { const [h, s, l] = hsl.match(/[\d.]+/g).map(Number), f = n => { const q = (n + h / 30) % 12, v = l / 100 - s / 100 * Math.min(l, 100 - l) / 100 * Math.max(-1, Math.min(q - 3, 9 - q, 1)); return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(0) + .7152 * f(8) + .0722 * f(4); }
 
 /* ---- shapes ---- */
 const ringsOf = d => (d || "").split("M").filter(Boolean).map(r => { const v = r.match(/-?[\d.]+/g).map(Number), o = []; for (let i = 0; i + 1 < v.length; i += 2) o.push([v[i], v[i + 1]]); return o; });
