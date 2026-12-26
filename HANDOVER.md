@@ -1,3 +1,14 @@
+# Task for the session that goes on here
+
+1. Do the next steps below in their order. In `live.js` only short calls beside the existing `nudge(...)` calls, `feat/friends` works in that file.
+2. `duel_test.js` ("ahead", "behind") also failed on `main` 1.50 and 1.51 on GitHub's slow machines, so the sounds are probably not the reason: confirm it. `feat/friends` fixes that test.
+3. Nobody has listened yet. Make it easy for the owner: a page `geoguessr/learn/tools/sounds.html`, linked nowhere, with a button for every sound and mood.
+4. The whole `Tests` workflow on this branch.
+
+Rules for all branches: English and German (`tools/release/README.md` on `main`), 0 German problems. Commit and push to this branch after every finished step, never to `main`; no merge into `main`, no pull request. Generated German files, the version note and `?v=` numbers stay out of the commits, they come at the merge; propose the note line (EN and DE) in the report. No personal data, this repository is public. Compare failing suites with the latest run of `main`. Answer the owner in German, short. At the end remove this file and report: what changed, test results, what is open.
+
+---
+
 # Hand-over: sounds and music (`feat/sounds`)
 
 Delete this file before the branch goes into `main`.
