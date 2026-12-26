@@ -34,7 +34,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok
   }
   { // the choice of the country
     const p = await open("?set=FR"); ok(await p.$eval("#land span", e => e.textContent) === "France", "the chosen country is on the map");
-    await Promise.all([p.waitForNavigation(), p.select("#land select", "GR")]); await sleep(200); ok(await p.evaluate(() => D.land === "GR" && location.search.includes("set=GR") && Object.keys(I).every(k => k.startsWith("GR")) && C.layers.length === 2), "another country: its map, its cities, only the levels it has");
+    await Promise.all([p.waitForNavigation(), p.select("#land select", "GR")]); await sleep(200); ok(await p.evaluate(() => D.land === "GR" && (location.pathname.endsWith("/cities-world-gr.html") || location.search.includes("set=GR")) && Object.keys(I).every(k => k.startsWith("GR")) && C.layers.length === 2), "another country: its map, its cities, only the levels it has");
     await p.goto(base + PAGE); await sleep(200); ok(await p.evaluate(() => D.land) === "GR", "the page opens the last country again");
     await p.goto(base + PAGE + "?mode=next&find=Rennes"); await sleep(200); ok(await p.evaluate(() => D.land === "FR" && document.querySelector("#info strong")?.textContent === "Rennes"), "a city from the search of the overview opens in its country");
     await p.goto(base + PAGE + "?set=GR&start"); await sleep(200); const q = await p.evaluate(() => { const o = []; while (live()) { o.push(document.querySelector("#num").innerText.includes(I[Q.key].w)); answer(Q.key); if (o.length > 20) break; } return {all:o.every(Boolean), n:o.length, sets:JSON.parse(localStorage.getItem("learn.sets") || "{}")}; });

@@ -528,8 +528,8 @@ function place([x0, y0, x1, y1], things) { // the largest view of the country in
 }
 function things() { const st = map.getBoundingClientRect(); return $$("#zoom button,#snd>button,#vMap,#land").map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 7, r.top - st.top - 7, r.right - st.left + 7, r.bottom - st.top + 7]); } // the buttons on the map
 function whole() {
-  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, key = [cur, w, h, !!$("#stage #snd")].join(); if (key === room.key) return room.v;
-  const beside = () => place([pad, pad, w - pad, h - pad], things()); let v;
+  const w = map.clientWidth, h = map.clientHeight, pad = narrow() ? 12 : 22, all = things(), key = [cur, w, h, all].join(); if (key === room.key) return room.v;
+  const beside = () => place([pad, pad, w - pad, h - pad], all); let v;
   v = beside();
   room = {key, v:{s:v.s, x:v.x, y:v.y}}; return room.v;
 }

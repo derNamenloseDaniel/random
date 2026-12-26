@@ -23,7 +23,7 @@ const SUITES = { // name: file, extra argument
   friends: ["friends_test.js"], // the same with friends
   chat: ["chat_test.js"], // messages between friends
   emoji: ["emoji_test.js"], // in the chat of a live duel
-  cosmetics: ["cosmetics_test.js", "honor_test.js"], // badges, frames and titles, and how others see them
+  cosmetics: ["cosmetics_test.js"], honor: ["honor_test.js"], // badges, frames and titles, and how others see them. The titles that only the owner gives
   data: ["data_check.js"], fourth: ["fourth_check.js"], tips: ["fourth_test.js"], old: ["old_test.js"], // data of the pages with quiz.js, no browser
   german_flag: ["lang_test.js", "flag,windows"], german_1: ["lang_test.js", "overview,states,cantons,canada,districts"], german_2: ["lang_test.js", "phone,world"], german_3: ["lang_test.js", "road-l,clues,pole,languages,writing,plates-w,plates-u,country-codes,bollards,chevrons,poles-w,pairs-w,road-numbers"], german_4: ["lang_test.js", "highway,departments,provinces-i,provinces-p,provinces-v,kabupaten"], // the pages in another language
   quiz_usa: ["quiz_test.js", "learnable-states-usa.html", "learnable-highway-signs-usa.html"], quiz_usa_roads: ["quiz_test.js", "learnable-highways-usa.html"],

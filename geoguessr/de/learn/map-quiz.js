@@ -403,8 +403,7 @@ function fitted(b = D.fit, max = 14) { // the view that shows box b in the free 
   const v = {s, x, y:(h - (b[1] + b[3]) * s) / 2}; return b === D.fit && narrow() ? clear(v, w, h) : v;
 }
 let room = {}; function clear(v, w, h) { // on a phone the buttons lie on the map: no area may have its middle below one. The map moves aside first, then it gets smaller
-  const key = [mode, w, h, !!$("#stage #snd")].join(); if (key === room.key) return {...room.v};
-  const st = map.getBoundingClientRect(), q = [...document.querySelectorAll("#zoom button,#vMap")].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 5, r.top - st.top - 5, r.right - st.left + 5, r.bottom - st.top + 5]), pts = Object.values(REG[mode]).map(r => r.l[0]), f = D.fit; let best = null;
+  const st = map.getBoundingClientRect(), q = [...document.querySelectorAll("#zoom button,#vMap")].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - st.left - 5, r.top - st.top - 5, r.right - st.left + 5, r.bottom - st.top + 5]), key = [mode, w, h, q].join(); if (key === room.key) return {...room.v}; const pts = Object.values(REG[mode]).map(r => r.l[0]), f = D.fit; let best = null;
   for (let k = 1; k > .75 && !best; k -= .03) { const s = v.s * k, dx = Math.max(0, w - 12 - (f[2] - f[0]) * s) / 2, dy = Math.max(0, h - 12 - (f[3] - f[1]) * s) / 2; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const t = {s, x:(w - (f[0] + f[2]) * s) / 2 + dx * i / 5, y:(h - (f[1] + f[3]) * s) / 2 + dy * j / 5}, far = Math.hypot(dx * i, dy * j); if ((!best || far < best[0]) && !pts.some(([x, y]) => q.some(r => x * s + t.x > r[0] && x * s + t.x < r[2] && y * s + t.y > r[1] && y * s + t.y < r[3]))) best = [far, t]; } }
   room = {key, v:best ? best[1] : v}; return {...room.v};
 }

@@ -12,7 +12,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
     const click = async k => { const q = await p.evaluate(k => { const l = REG[3][k].l[0], m = view.getScreenCTM(); return [l[0] * m.a + m.e, l[1] * m.d + m.f]; }, k); await p.mouse.click(...q); await z(15); };
     let rounds = 0, asked = 0, bad = []; const seen = new Set();
     while (rounds < 9) {
-      await p.click("#ty"); await z(120); rounds++; if (rounds === 1) { ok(await p.evaluate(() => !document.querySelector("#view .lab") && document.body.classList.contains("quiz")), `${n}: no codes while asking`); await p.screenshot({ path: `${out}/a3_${W}_${w}_try.png` }); }
+      await p.click("#ty"); const on = await p.waitForFunction(() => !!lesson.test, {timeout:4000}).then(() => true, () => false); await z(120); rounds++; if (!on) { ok(false, `${n}: round ${rounds} starts`); break; } if (rounds === 1) { ok(await p.evaluate(() => !document.querySelector("#view .lab") && document.body.classList.contains("quiz")), `${n}: no codes while asking`); await p.screenshot({ path: `${out}/a3_${W}_${w}_try.png` }); }
       let first = rounds === 1;
       for (let i = 0; i < 40; i++) {
         const k = await p.evaluate(() => lesson.test?.key); if (!k) break; asked++;
@@ -25,7 +25,7 @@ const pp = require(process.argv[2]), base = process.argv[3], out = process.argv[
       }
       const e = await p.evaluate(() => ({ t: document.querySelector("#lend .lhead p").innerText.trim(), b: document.querySelector("#tre").innerText, left: store.get("all3", []).length }));
       if (rounds === 1) { ok(/^\d+ of \d+ found/.test(e.t) && e.b === "Next round" && e.left === N - parseInt(e.t), `${n}: after round 1: "${e.t}" ${e.b}`); await p.screenshot({ path: `${out}/a3_${W}_${w}_done.png` }); await p.click("#tpause"); await z(200); await p.reload(); await z(300); ok(await p.$eval("#learn", e => e.innerText.includes("(3 digits)")), "  chapter remembered"); await p.click("#learn"); await z(400); await go(); const q = await p.evaluate(() => [document.querySelector("#ask").innerText.trim(), document.querySelector("#ty").innerText]); ok(q[0] === `${parseInt(e.t)} of ${N} found so far.` && q[1] === "Next round", `  after a reload: ${q}`); }
-      else await p.click("#lend .x"); if (e.b !== "Next round") { ok(e.t === `${N} of ${N} found` && e.b === "Again" && !e.left, `${n}: ${rounds} rounds, ${asked} questions, end: "${e.t}"`); break; }
+      else { await p.$eval("#lend", e => Promise.all(e.getAnimations({subtree:true}).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => 0)))); /* it slides in: only then the cross is where it was measured */ await p.click("#lend .x"); await p.waitForFunction(() => !document.querySelector("#lend"), {timeout:3000}).catch(() => ok(false, `${n}: × closes the result`)); } if (e.b !== "Next round") { ok(e.t === `${N} of ${N} found` && e.b === "Again" && !e.left, `${n}: ${rounds} rounds, ${asked} questions, end: "${e.t}"`); break; }
     }
     ok(await p.evaluate(s => Object.keys(D.r3).every(k => s.includes(k)), [...seen]), `${n}: every one of the ${N} codes was asked`); ok(!bad.length, `${n}: every area can be clicked without zooming in ${bad}`); ok(!er.length, `${n} no errors ${er.slice(0, 2)}`); await c.close();
   };
