@@ -10,8 +10,8 @@ const index = m => (window.LEARN_INDEX || {})[m.key];
 const keysOf = (m, mode, g) => m.quiz ? (index(m)?.items[m.modes.find(o => o.id === mode)?.same || mode] || []).filter(x => (!g || x[3] === g) && !index(m).skip?.[mode]?.includes(x[0])).map(x => mode + "/" + x[0]) : [...new Set((index(m)?.codes || []).map(c => c[0].slice(0, mode)))];
 
 function progress(m, mode) {
-  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), ks = keysOf(m, mode), now = Date.now();
-  return {n:ks.length, done:ks.filter(k => lv[k] >= 3).length, part:ks.filter(k => lv[k] > 0 && lv[k] < 3).length, tried:ks.filter(k => k in lv).length,
+  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), ov = overallOf(m.store), ks = keysOf(m, mode), now = Date.now();
+  return {n:ks.length, done:ks.filter(k => ov[k] >= 3).length, part:ks.filter(k => ov[k] > 0 && ov[k] < 3).length, tried:ks.filter(k => k in ov).length,
     due:ks.filter(k => lv[k] > 0 && seen[k] && now - seen[k] >= GAP[Math.min(5, lv[k])] * DAY).length};
 }
 const href = (m, mode, extra) => `${m.page}?mode=${mode}${extra || ""}`;
@@ -44,7 +44,7 @@ const stats = () => {
   const log = load("learn.log", {}), sets = known(), learned = CAT.maps.reduce((s, m) => s + m.modes.reduce((s, o) => s + progress(m, o.id).done, 0), 0), days = Object.values(log).filter(Boolean).length, rounds = f => sets.filter(f).reduce((s, e) => s + (e.np || 0), 0), perfect = rounds(HIST.counts), parts = rounds(e => !HIST.counts(e)), lessons = CAT.maps.filter(m => HIST.lesson(m).p).length, keep = Math.max(0, ...sets.map(e => e.keep));
   return [[learned, "learned", "Learned"], [perfect, perfect === 1 ? "perfect round" : "perfect rounds", "Perfect"], ...(parts ? [[parts, parts === 1 ? "perfect round of a part" : "perfect rounds of a part", "Parts", 1]] : []), ...(lessons ? [[lessons, lessons === 1 ? "lesson completed" : "lessons completed", "Lessons"]] : []), [days, days === 1 ? "day practiced" : "days practiced", "Days", 2], ...(keep ? [[HIST.plural(keep, "day"), "longest memory", "Memory", 3]] : [])];
 };
-const thumb = (m, full) => { const ix = index(m), lv = load(m.store + ".levels", {}); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
+const thumb = (m, full) => { const ix = index(m), lv = overallOf(m.store); return {fit:[0, 0, ix.w, ix.h], shapes:Object.entries(ix.thumb).map(([g, d]) => { const c = m.colours[g] || [214, 60], v = full ? 1 : shareOf(m, lv, g); return [d, v ? `hsl(${c[0]} ${Math.round(c[1] * (.3 + .7 * v))}% ${Math.round(34 + 26 * v)}%)` : "", false]; })}; };
 function shareScore(e) {
   const m = mapBy(e.store), p = partOf(e); HIST.share(HIST.quizCard({title:nameOf(m), tags:[p || `All ${e.n}`], n:e.n, missed:0, ms:e.ms, kept:e.keep, hard:e.hard, map:thumb(m, true)}), `${nameOf(m)}${p ? `, ${p}` : ""}: perfect round, all ${e.n} right${e.ms ? ` in ${HIST.time(e.ms)}` : ""}.${e.hard ? ` Difficulty ${e.hard} of 10 ${HIST.meterText(e.hard)}` : ""} Can you do it too?`, mapBy(e.store).page + HIST.link(e, true));
 }
@@ -59,7 +59,7 @@ function shareOf(m, lv, g) { // 0 to 1: how much of region g is learned
   const ks = new Set([g, ...keysOf(m, 3).filter(k => k.startsWith(g))]); let s = 0; ks.forEach(k => s += Math.min(3, lv[k] || 0) / 3); return Math.max(Math.min(3, lv[g] || 0) / 3 * .6, s / ks.size);
 }
 function picture(m) { // regions light up in color as their codes are learned
-  const ix = index(m); if (!ix) return ""; const lv = load(m.store + ".levels", {});
+  const ix = index(m); if (!ix) return ""; const lv = overallOf(m.store);
   return `<svg viewBox="0 0 ${ix.w} ${ix.h}" aria-hidden="true">${Object.entries(ix.thumb).map(([g, d]) => { const v = shareOf(m, lv, g), c = m.colours[g] || [214, 60]; return `<path d="${d}"${v ? ` style="fill:color-mix(in srgb,hsl(${c[0]} ${c[1]}% 62%) ${Math.round(25 + v * 75)}%,var(--plain))"` : ""}/>`; }).join("")}</svg>`;
 }
 const when = (m, o) => { // last practiced, last perfect

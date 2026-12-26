@@ -74,7 +74,7 @@
   const starsIn = store => ["lesson", "steps"].reduce((s, k) => { const o = load(store + "." + k, {}), a = {...Object.fromEntries(Object.keys(o.did || {}).map(q => [q, 3])), ...o.stars}; return s + Object.values(a).reduce((x, y) => x + (+y || 0), 0); }, 0);
   function tally(m = load("learn.marks", {})) { // how much there is of everything. m: the milestones so far, some kinds of cosmetics.js count them
     const maps = window.LEARN_CATALOG?.maps || [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), sum = (l, f) => l.reduce((s, x) => s + f(x), 0);
-    return {areas:sum(maps, m => Object.values(load(m.store + ".levels", {})).filter(v => v >= 3).length), perfect:sum(own, e => counts(e) && e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => lesson(m).total + sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0), ...window.Cosmetics?.counts(m, own)};
+    return {areas:sum(maps, m => Object.values(overallOf(m.store)).filter(v => v >= 3).length), perfect:sum(own, e => counts(e) && e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => lesson(m).total + sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0), ...window.Cosmetics?.counts(m, own)};
   }
   function marks(quiet) { // writes down what is new and gives it back, the best first. quiet: it was reached before anybody counted it
     if (!window.LEARN_CATALOG) return []; const old = load("learn.marks", null), m = {...old}, now = Date.now(), fresh = [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), once = own.every(e => !e.p || e.np === 1) && own.filter(e => e.p).map(e => e.p).sort((a, b) => a - b); let n = 0; const days = Object.entries(load("learn.log", {})).sort().map(([d, v]) => [n += v || 0, d]);
@@ -194,6 +194,9 @@
      Before, both maps shared one: only a perfect round on the road map that is in the history is taken over. keysOf(entry) = what was asked */
   window.scoresOf = (saved, lv, id, keysOf) => { const s = saved || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1])), order:{}};
     if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return s; };
+  /* What somebody knows, over all kinds of quizzes: {"country/PL": 3}. 3 = learned: right at the first try when it was last asked in any of them, or level 3 there. 1 and 2 = on the way */
+  window.overall = (lv, right) => { const o = {}, put = (k, v) => { const q = k.replace(/^[a-z]+:/, ""); o[q] = Math.max(o[q] || 0, v); }; for (const k in lv) put(k, right ? Math.min(3, lv[k]) : lv[k] > 0 ? 3 : 0); for (const s of ["mixed", "mixed.road"]) for (const k in right?.[s] || {}) put(k, 3); return o; };
+  window.overallOf = store => overall(load(store + ".levels", {}), load(store + ".right", null));
   window.scoreAt = (row, road) => (row ? "order" : "mixed") + (road ? ".road" : "");
   /* is this a click beside a window? Its own edge counts as the window, and so does a press that began inside. The first click after coming back from another tab only wakes the page */
   let beside = false, woke = -1e9; const off = (d, e) => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom); };
