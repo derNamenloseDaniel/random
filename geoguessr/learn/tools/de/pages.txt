@@ -6561,8 +6561,8 @@ Who is responsible
 = Wer verantwortlich ist
 Opening the site
 = Aufruf der Seite
-The pages are hosted at GitHub Pages (GitHub, Inc., USA). To send you a page, GitHub gets your IP address, the time, the page and what your browser says about itself. It logs the IP address for security. GitHub does not say for how long, and we do not see these logs. More:
-= Die Seiten liegen bei GitHub Pages (GitHub, Inc., USA). Um dir eine Seite zu schicken, erhält GitHub deine IP-Adresse, die Uhrzeit, die Seite und die Angaben deines Browsers über sich. Die IP-Adresse wird zur Sicherheit protokolliert. Wie lange, sagt GitHub nicht, und wir sehen diese Protokolle nicht. Mehr dazu:
+The pages are hosted at GitHub Pages (GitHub, Inc., USA). To send you a page, GitHub gets your IP address, the time, the page and what your browser says about itself. It logs the IP address for security. We do not see these logs and do not know how long GitHub keeps them. More:
+= Die Seiten liegen bei GitHub Pages (GitHub, Inc., USA). Um dir eine Seite zu schicken, erhält GitHub deine IP-Adresse, die Uhrzeit, die Seite und die Angaben deines Browsers über sich. Die IP-Adresse wird zur Sicherheit protokolliert. Wir sehen diese Protokolle nicht und wissen nicht, wie lange GitHub sie behält. Mehr dazu:
 GitHub's privacy statement
 = Datenschutzerklärung von GitHub
 The connection is encrypted (HTTPS). The pages load nothing from anybody else. Links to other sites only open when you click them. Then the rules of that site count.
