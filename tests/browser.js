@@ -9,4 +9,4 @@ function shell() {
   return found.sort((a, b) => a.localeCompare(b, "en", {numeric:true})).at(-1);
 }
 const own = process.env.CHROME ? null : shell();
-module.exports = {executablePath:process.env.CHROME || own || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless:own ? "shell" : true, args:["--lang=en-US", "--accept-lang=en-US,en", ...own ? [] : ["--disable-features=CalculateNativeWinOcclusion"]]}; // the pages open in the language of the browser
+module.exports = {executablePath:process.env.CHROME || own || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless:own ? "shell" : true, args:["--lang=en-US", "--accept-lang=en-US,en", ...(process.env.CHROME_ARGS || "").split(" ").filter(Boolean), ...own ? [] : ["--disable-features=CalculateNativeWinOcclusion"]]}; // the pages open in the language of the browser

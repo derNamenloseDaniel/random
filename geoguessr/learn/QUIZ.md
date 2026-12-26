@@ -72,6 +72,7 @@ window.LEARN = {
 | `data/<key>-photos.js` | page, loaded before `quiz.js` | Real photos (`window.LEARN_PHOTOS`), made by `tools/photos_build.py` from chosen pictures with a free license. The quiz asks with them (option "Ask with real photos", on at first) and with the drawing where there is none; after a miss the drawing stands beside the photo. A layer with `mixPhotos:true` asks with photo and drawing by turns (for wide signs, where the drawings show more samples than the photos). Author and license are always shown. |
 | `ask:"image"` | layer | Pages with pictures get the quiz option "Show ... names on the map", off at first. |
 | `thing:"plate"`, `rel:"in"` | layer, `ask:"image"` | What the picture shows, for the texts ("Click the area with this plate", "This sign is in Tamil"). Default `"sign"` and `"from"`. |
+| `marks:{item:[[x, y, w, h, "what to look at"]]}` | layer with pictures | Numbered rings of the large view (`look.js`), in percent of the picture. `"item/2"` means its second picture. At most 3, texts of 5 words. A photo can have its own: `m` in `<key>-photos.js`. A page with pictures loads `look.css` and `look.js`. |
 | `icons:true` | layer, `ask:"image"` | `img` is only the small picture on the map, the questions and the panel use `pics`. |
 | `also:{tokyo:["kansai"]}` | layer, `ask:"image"` | Where the picture of an item is seen too, but less often. A click there is no mistake: it says so and the question stays. |
 | `title="..."` | any element | Shown by `tips.js` in our own bubble on free space, never by the browser. Leave it out when the element says the same itself. Test: `tips_test.js`. |
@@ -83,7 +84,7 @@ window.LEARN = {
 | `fit` | layer in the data (`fits` of `quizlib.write`) | The layer shows only this part of the map. |
 | `modes:["two"]`, `two:[[id, name, text], ...]`, `by` | layer | One of two answers, for example left or right: `by` names the field of the data that decides, `task` is the question. |
 | `green:["85", ...]` | page with `shield:"no"` | Norwegian roads with a green sign, all others are white. |
-| `lv:1` to `4` | each mode in `catalog.js` | How hard it is: beginner 1 point, intermediate 3, advanced 5, pro 15. The points shrink again after some days without a perfect round (`LEVELS` in `history.js`). |
+| `lv:1` to `4` | each mode in `catalog.js` | How hard it is: beginner 1 point, intermediate 3, advanced 5, pro 15. A complete lesson: 10, 20, 30 or 50 by the hardest quiz of the map (`SCHOOL`). The points of a quiz shrink again after some days without a perfect round (`LEVELS` in `history.js`). |
 | `cityLabel:"..."` | layer | Name of the line with `city` in the panel. Without it "Capital", with `ask:"number"` "Main city". |
 
 With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"011"`): on the map, in the panel, in answers and results. In a format like `"0{} 555 1234"` the 0 is marked with the code, in `"+27 {} ..."` it is not. `parse` has to give the digits of the key for both.

@@ -10,7 +10,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm"), G = path.join(__dirname, "../.."), TESTS = path.join(G, "../tests/node_modules");
 try { require("acorn"); } catch { process.env.NODE_PATH = [process.env.NODE_PATH, TESTS].filter(Boolean).join(path.delimiter); require("module").Module._initPaths(); }
 const T = require("./texts.js"), read = f => fs.readFileSync(path.join(G, f), "utf8").replace(/\r\n/g, "\n"), hash = s => require("crypto").createHash("sha1").update(s).digest("hex").slice(0, 6);
-const SHARED = { quiz: [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
+const PICTURES = [[/(["`]|src=")learn\/(?=" \+|\$\{)/g, "$1../learn/"]], SHARED = { quiz: PICTURES, teach: PICTURES, look: PICTURES, overview: [['`learn/index/${m.key}.js', '`${OWN_INDEX.includes(m.key) ? "" : "../"}learn/index/${m.key}.js']] }; // the pictures and the other lists stay where they are
 const NO_TEXT = ["atlas-data", "lang", "parts"], SCRIPTS = fs.readdirSync(path.join(G, "learn")).filter(f => /\.js$/.test(f)).map(f => f.slice(0, -3)).filter(f => !NO_TEXT.includes(f)); // every script, so a new one cannot be forgotten. Without texts: outlines, the switch of the language, names of parts (parts.js makes the German ones)
 const PAGES = fs.readdirSync(G).filter(f => /^(learnable-.*|patch-notes)\.html$/.test(f)), nameOf = f => f.replace(/^learnable-|\.html$/g, "");
 const NOTE = (what, lang) => `made by learn/tools/translate.js from ${what} and learn/tools/${lang}/, do not edit`;
@@ -29,7 +29,7 @@ const run = (code, w) => vm.runInContext(code, w), world = () => { const w = {};
 /* strings of a page that are no text: ids, search words, addresses */
 const IDS = /^(key|id|search|ask|show|shade|layer|keys|page|url|store|on|on2|modes|same|options\.items|items|pick|zones|shield|also|g|href|src|altStyle|task2|formats|near2|about2)$/;
 const ofWorld = name => /-world$/.test(name); // other maps of the world: the countries are translated once, for the world quiz
-const isId = ps => ps.some((x, i) => IDS.test(x) && !/^(groups|parts)$/.test(ps[i - 1])); // a group may be called "g"
+const isId = ps => ps.some((x, i) => IDS.test(x) && !/^(groups|parts|marks)$/.test(ps[i - 1])); // a group may be called "g"
 const SAME = new Set("Belarus,Belize,Chile,Ecuador,Eswatini,Guatemala,Guyana,Lesotho,Malaysia,Namibia,Peru,Suriname,Taiwan,Ukraine,Uruguay".split(",")); // countries with the same name in German
 const readable = (t, names) => { const ps = t.prop.split("."), p = ps.at(-1), k = t.key;
   return !(isId(ps) || !t.prop && !/ /.test(k) || names.has(k) && !/^(North|South|East|West|Center|Middle|State|Capital)/.test(k) || /^(https?:|width=|learn\/)/.test(k) || /^([A-Z]{2}\d? ?)+$/.test(k) || !/\p{L}{2}/u.test(k.replace(/&\w+;/g, ""))

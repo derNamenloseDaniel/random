@@ -20,7 +20,7 @@ function end() { if (server) try { if (process.platform === "win32") execSync(`p
       await p.goto(url); await p.waitForFunction(() => window.Sync && (!window.Connect || document.querySelector("#me svg")), { timeout: 20000 }); await sleep(200); return p; };
     d.get = k => d.p.evaluate(k => Sync.load(k, null), k); d.view = () => d.p.evaluate(() => document.querySelector("#connect")?.innerText || ""); d.see = (t, ms = 15000) => d.p.waitForFunction(t => document.querySelector("#connect")?.innerText.includes(t), { timeout: ms, polling: 100 }, t).then(() => true, () => false);
     d.click = s => d.p.evaluate(s => document.querySelector("#connect " + s).click(), s); d.sync = () => d.p.evaluate(() => Sync.run()); d.shot = n => d.p.screenshot({ path: path.join(out, `sync_${n}.png`) }); d.names = () => d.p.evaluate(() => Object.values(Sync.devices()).map(x => x.n).sort().join(" "));
-    d.begin = async () => { await d.p.evaluate(() => Profile.open()); await d.p.click("#profile [data-connect]"); }; await d.open(); return d;
+    d.begin = async () => { await d.p.evaluate(() => Profile.open()); await sleep(120); await d.p.click("#profile [data-connect]").catch(async () => { await sleep(400); await d.p.click("#profile [data-connect]"); }); }; await d.open(); return d;
   };
   const T0 = Date.now() - 5 * 864e5, day = "2026-12-20", set = (o) => ({ store: "world", mode: "country", set: "all", l: "All", n: 197, c: 2, np: 1, lv: 1, best: 190, keep: 0, at: T0, p: T0, due: 1, s: 1, ...o });
   try {

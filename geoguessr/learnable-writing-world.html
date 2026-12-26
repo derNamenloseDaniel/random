@@ -4,20 +4,30 @@
 <title>Learnable Writing on Signs</title>
 <meta name="description" content="Learn to tell the country from the writing on signs: the script, special letters such as ł or ő, and the word for street. For every country in GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-writing-world.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=37"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=38"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=7"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12">
+<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12"><link rel="stylesheet" href="learn/look.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
-<script src="learn/data/world-writing.js?v=1"></script>
+<script src="learn/data/world-writing.js?v=2"></script>
 <script>
 window.LEARN = {
   key:"world-writing", id:"wwriting", country:"World", title:"Learnable Writing on Signs", placeholder:"e.g. Lithuania or gatvė", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"script", label:"Scripts", unit:["script", "scripts"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"script", none:"Only our own letters here.",
+    marks:{
+      khmer:[[67.5, 19.5, 10, 62, "Signs above and below"], [6.5, 32.5, 27.5, 18, "Small hooks on top"]],
+      korean:[[29, 25, 21.5, 49.5, "Circle inside a block"]],
+      japanese:[[52, 40.5, 43.5, 33, "Simple, curved letters"], [5.5, 39, 44, 34.5, "Dense Chinese ones"]],
+      devanagari:[[14.5, 34.5, 71, 10, "Line on top"], [48, 40, 7.5, 30.5, "Vertical strokes"]],
+      bengali:[[12, 34, 76, 10, "Line on top"], [17, 39, 14.5, 32.5, "Triangle"]],
+      tibetan:[[23.5, 50, 16.5, 34.5, "Long tail below"], [58, 50, 18.5, 44, "Another long tail"]],
+      greek:[[5, 42, 10.5, 30, "Greek: Σ"], [70, 42, 13, 30, "Greek: Δ"], [82.5, 42, 13, 30, "Greek: Λ"]],
+      cyrillic:[[67, 41.5, 12.5, 29.5, "Mirrored R"], [81.5, 41.5, 13, 29.5, "Mirrored N"]]
+    },
     groups:{
       sea:{n:"Southeast Asia", h:36, s:80, k:"Thailand, Cambodia and Laos each have their own script."},
       east:{n:"East Asia", h:350, s:62, k:"Korea has circles, Japan curved letters between the dense ones, Taiwan only dense ones."},
@@ -27,6 +37,41 @@ window.LEARN = {
     }
   }, {
     id:"letter", label:"Letters", unit:["letter group", "letter groups"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"letter group", none:"No special letters here.",
+    marks:{
+      lt:[[6.5, 36, 12, 37, "Dot on the e"], [41, 42.5, 13.5, 38, "Small hook below"]],
+      lv:[[6.5, 37, 12, 36, "Line on top"], [46.5, 35.5, 13, 44.5, "Comma below"]],
+      ee:[[6.5, 31.5, 14.5, 41.5, "Wave on the o"]],
+      fi:[[32, 40.5, 20, 32.5, "Double letters"], [5.5, 42, 20.5, 31, "ä, also double"]],
+      se:[[13, 19.5, 15.5, 53.5, "Ring on the a"], [41.5, 24.5, 46, 48.5, "Together with ä and ö"]],
+      dkno:[[8.5, 35, 25, 38, "a and e in one"], [45.5, 32, 17.5, 43, "Line through the o"]],
+      is:[[6.5, 33.5, 14, 48.5, "Only Iceland has this"], [29.5, 33.5, 13.5, 39.5, "Faroe Islands have this, too"]],
+      cy:[[6, 36, 36.5, 45.5, "Roof on w and y"]],
+      pl:[[5.5, 34, 9, 38, "Line through the l"], [21.5, 35.5, 30.5, 36.5, "Dot or stroke on z"], [60, 41, 33.5, 39.5, "Hook below"]],
+      cz:[[14.5, 21.5, 13.5, 50.5, "Hook on the r"], [39, 21.5, 16, 50.5, "Hook on the e"], [68.5, 19.5, 16, 52.5, "Ring on the u"]],
+      sk:[[6.5, 31.5, 24.5, 40.5, "Mark on the l"], [38.5, 23, 11, 49, "Stroke on the r"], [57.5, 32, 14.5, 40, "Roof on the o"]],
+      hu:[[28, 21.5, 15, 18.5, "Two long strokes on top"], [57.5, 21.5, 15, 18.5, "On the u as well"]],
+      nl:[[5.5, 41, 11.5, 37.5, "i and j together"], [22.5, 46, 71.5, 27.5, "Double vowels"]],
+      fr:[[6.5, 37.5, 21, 35.5, "o and e in one"], [82, 37.5, 12.5, 44.5, "Small tail below the c"]],
+      hr:[[6.5, 35.5, 13.5, 37.5, "Line through the d"], [27.5, 35, 11, 38, "Stroke on the c"]],
+      al:[[28.5, 24.5, 16, 48.5, "Two dots on the e"]],
+      ro:[[6, 39, 11.5, 42.5, "Comma below the s"], [25.5, 39, 10.5, 42.5, "Comma below the t"]],
+      tr:[[7, 35.5, 7.5, 36.5, "i without a dot"], [82.5, 14.5, 11.5, 57.5, "Capital İ with a dot"]],
+      mt:[[5.5, 29, 16, 43, "Line through the h"]],
+      es:[[19, 25, 16.5, 47, "Wave on the n"], [47.5, 35, 14, 47, "Question mark upside down"]],
+      pt:[[14, 25, 16, 48, "Wave on the a"], [42.5, 25, 16.5, 48, "Wave on the o"]],
+      cat:[[46, 41, 8, 16.5, "Dot between two l"]],
+      vn:[[64.5, 37.5, 11.5, 34.5, "Two marks on top"], [82, 39.5, 12.5, 39.5, "One above, one below"]],
+      ua:[[19, 24.5, 9.5, 47.5, "i with two dots"]],
+      kz:[[42.5, 45.5, 13, 33.5, "Small hook below"], [24, 45.5, 10.5, 26.5, "Line across"]],
+      mn:[[28, 35.5, 16.5, 36.5, "o with a line inside"], [56.5, 35.5, 16.5, 50, "Like a Latin Y"]],
+      bg:[[21.5, 35.5, 18.5, 36.5, "Little flag at top left"]],
+      rs:[[25.5, 23, 18, 62.5, "Tail below"], [55.5, 23, 18, 49, "Like it, but no tail"]],
+      mk:[[17, 23, 13.5, 49, "Stroke on top"], [43, 23, 16, 49, "Stroke on top as well"]],
+      by:[[31, 25, 17, 60.5, "Bow on the y"]],
+      az:[[6.5, 34, 15.5, 38, "Upside-down e"]],
+      uz:[[36.5, 25.5, 8.5, 20, "Small mark after the o"], [71.5, 25.5, 8, 20, "And after the g"]],
+      tm:[[31.5, 29, 15.5, 43, "Hook on the n"], [56.5, 29, 15.5, 53, "Stroke on the y"]]
+    },
     groups:{
       north:{n:"Northern Europe", h:200, s:70, k:"The Baltic states, the Nordic countries and Wales."},
       middle:{n:"Central and Western Europe", h:46, s:84, k:"One letter is often enough: ł, ř, ő or ß."},
@@ -37,6 +82,45 @@ window.LEARN = {
     }
   }, {
     id:"street", label:"Street", unit:["word", "words"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"word", none:"No special word for street here, or it is English.",
+    marks:{
+      gatve:[[78.5, 39.5, 16, 33.5, "Small g. behind the name"]],
+      iela:[[63, 34, 30.5, 33.5, "iela = street"]],
+      tee:[[48.5, 36, 46, 31.5, "tänav = street"]],
+      tie:[[54.5, 33.5, 37, 30.5, "katu at the end"]],
+      vagen:[[43.5, 34.5, 47.5, 37, "-gatan at the end"]],
+      vei:[[50.5, 35, 42, 28.5, "vei, with an i"]],
+      vej:[[59.5, 34.5, 24.5, 38, "vej, with a j"]],
+      braut:[[48.5, 32.5, 46, 32.5, "braut at the end"]],
+      stryd:[[5.5, 37.5, 36, 33.5, "Stryd = street"]],
+      sraid:[[5.5, 35.5, 33, 30.5, "Sráid = street"]],
+      strasse:[[72.5, 35, 12, 31.5, "ß, not ss"]],
+      schweiz:[[71, 42.5, 14.5, 23, "ss, not ß"]],
+      gasse:[[49, 41.5, 44, 30, "-gasse at the end"]],
+      straat:[[51.5, 36, 43, 30, "-straat with double a"]],
+      rue:[[6, 39, 27, 27, "Rue in front"]],
+      carrer:[[5.5, 41, 35.5, 25.5, "Carrer, not Calle"]],
+      kalea:[[54, 35, 40, 31, "kalea behind the name"]],
+      via:[[5.5, 40.5, 20.5, 26, "Via in front"]],
+      triq:[[5.5, 35.5, 31, 36, "Triq = street"]],
+      ulice:[[60, 41.5, 10, 23, "Ends in e, not a"]],
+      utca:[[57.5, 35.5, 36.5, 30.5, "utca behind the name"]],
+      strada:[[5.5, 35.5, 48.5, 30.5, "Strada in front"]],
+      rruga:[[5.5, 41, 34.5, 28.5, "Rruga, with double r"]],
+      sokak:[[45.5, 33.5, 49, 32.5, "Sokak = small street"]],
+      odos:[[5.5, 37.5, 33, 29, "Οδός in front"]],
+      vul:[[5.5, 40.5, 28.5, 31, "Starts with a в"]],
+      koshesi:[[52, 39.5, 42.5, 26.5, "көшесі behind the name"]],
+      kochosu:[[52, 39.5, 42.5, 31.5, "көчөсү behind the name"]],
+      calle:[[5.5, 42, 25, 24.5, "Calle in front"]],
+      carrera:[[7, 32.5, 63, 34, "Carrera in front"], [71.5, 32.5, 22, 34, "A number, not a name"]],
+      rua:[[5.5, 39, 24.5, 27, "Rua in front"]],
+      jalan:[[5, 37.5, 35.5, 33.5, "Jalan in front"]],
+      duong:[[5.5, 41, 33, 32, "Đường in front"], [6.5, 45, 7.5, 20.5, "Often just this Đ"]],
+      soi:[[25, 30.5, 27, 36, "Soi = side street"], [54, 30.5, 21.5, 36, "Often with a number"]],
+      mawatha:[[45, 41, 49.5, 25.5, "Mawatha behind the name"]],
+      lam:[[59.5, 35, 35, 31, "Lam behind the name"]],
+      kn:[[18, 32, 26.5, 34, "KN, KG or KK"], [45.5, 32, 12, 34, "Then a number"]]
+    },
     groups:{
       north:{n:"Northern Europe", h:200, s:70, k:"Often one word with the name in front of it."},
       west:{n:"Western Europe", h:46, s:84, k:"German, Dutch, French, Italian and some regional languages."},
@@ -84,6 +168,6 @@ window.LEARN = {
   for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
 }
 </script>
-<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=40"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=14"></script>
-<script src="learn/quiz.js?v=64"></script><script src="learn/places/world-writing.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=36"></script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=41"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/quiz.js?v=65"></script><script src="learn/places/world-writing.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>

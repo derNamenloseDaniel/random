@@ -188,5 +188,5 @@ if (C.lesson) (() => {
     blind = before.blind; if (before.mode !== mode) setMode(before.mode); setRoad(before.road); recolour(); show(null); chips(); fit(); button(); $("#learn").focus({preventScroll:true});
   }
   addEventListener("resize", () => { if (lesson) lesson.resize(); });
-  $("#learn").onclick = open; button(); if (url.has("teach")) open();
+  $("#learn").onclick = open; button(); setTimeout(() => HIST.learned(C.id, "steps", starsOf(S))); /* completed before lessons had points */ if (url.has("teach")) open();
 })();

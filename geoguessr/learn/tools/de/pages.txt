@@ -39,7 +39,7 @@ OpenStreetView
 mario-tenlima
 =
 Assam, West Bengal
-= Assam, Westbengalen
+= Assam, West Bengal
 Plates on a pole
 = Schilder am Mast
 One plate
@@ -5933,12 +5933,134 @@ middle
 = Mitte
 
 ## poles-india
+Middle one on the pole
+= Der mittlere auf dem Mast
+Concrete pole
+= Betonmast
+All metal
+= Alles aus Metall
+Even the pole is metal
+= Auch der Mast ist aus Metall
+Tip bent to the side
+= Spitze zur Seite gebogen
+Triangle, point down
+= Dreieck, Spitze nach unten
+Flat upside-down A
+= Flaches A, auf dem Kopf
+Often one more below
+= Oft darunter noch eins
+Flat below, no point
+= Unten flach, keine Spitze
+Below the crossbar
+= Unter dem Querbalken
+Small window on top
+= Kleines Fenster ganz oben
+Tall, narrow rectangle
+= Hohes, schmales Rechteck
+First crossbar
+= Erster Querbalken
+Second crossbar
+= Zweiter Querbalken
+Linked at the sides
+= An den Seiten verbunden
+Two slanted bars, an arrow
+= Zwei schräge Stangen, ein Pfeil
+Two insulators on each bar
+= Zwei Isolatoren pro Balken
+More bars, the same length
+= Weitere Balken, gleich lang
+Short bar
+= Kurzer Balken
+Longer bar right below
+= Direkt darunter ein längerer
+Long hole, right through
+= Langes Loch, ganz durch
+Long dent, not a hole
+= Lange Vertiefung, kein Loch
+Round holes in metal
+= Runde Löcher im Metall
+Small orange or yellow sign
+= Kleines Schild, orange oder gelb
+Thin and gray
+= Dünn und grau
+Sometimes several together
+= Manchmal mehrere zusammen
+White
+= Weiß
+Black
+= Schwarz
+White again
+= Wieder weiß
+Five or more thin stripes
+= Fünf oder mehr dünne Streifen
+Exactly four thick stripes
+= Genau vier dicke Streifen
+Four stripes, red and white
+= Vier Streifen, rot und weiß
+Black sticker
+= Schwarzer Aufkleber
+White arrow
+= Weißer Pfeil
 pole
 = Mast
 paint
 = Farbe
 
 ## poles-indonesia
+Small, narrower at the bottom
+= Klein, nach unten schmaler
+The middle one stands higher
+= Der mittlere steht höher
+Small rectangle below the bar
+= Kleines Rechteck unter dem Balken
+One very long support
+= Eine sehr lange Stütze
+Out to the end
+= Bis ganz ans Ende
+Short bar holds both supports
+= Kurzer Balken hält beide Stützen
+One on this side
+= Einer auf dieser Seite
+Two on the other
+= Zwei auf der anderen
+Flat beam below
+= Flacher Balken unten
+Steep support
+= Steile Stütze
+Another steep one
+= Noch eine steile
+Pole goes on far above
+= Mast geht weit darüber hinaus
+Only one support, long side
+= Nur eine Stütze, lange Seite
+One support here
+= Hier eine Stütze
+And one on this side
+= Und eine auf dieser Seite
+Light blue
+= Hellblau
+Gap between the colors
+= Lücke zwischen den Farben
+Green
+= Grün
+Light purple
+= Helllila
+Green right below, no gap
+= Direkt darunter Grün, keine Lücke
+Pink
+= Pink
+Gray right below, no gap
+= Direkt darunter Grau, keine Lücke
+One yellow stripe
+= Ein gelber Streifen
+Nothing at the very top
+= Ganz oben nichts
+Yellow at the very top
+= Gelb ganz oben
+And in the middle
+= Und in der Mitte
+Dark blue with white text
+= Dunkelblau mit weißer Schrift
 paint
 = Farbe
 
@@ -6429,6 +6551,82 @@ Patch notes
 = ← Alle Karten
 
 ## road-lines-world
+White in the middle
+= Weiß in der Mitte
+Or yellow, both occur
+= Oder gelb, beides kommt vor
+Small reflector in the gap
+= Kleiner Reflektor in der Lücke
+More short ones behind it
+= Dahinter weitere kurze
+White in the middle
+= Weiß in der Mitte
+Yellow in the middle
+= Gelb in der Mitte
+Yellow only at the edges
+= Gelb nur am Rand
+Yellow in the middle, double
+= Gelb in der Mitte, doppelt
+Orange-yellow in the middle
+= Orangegelb in der Mitte
+Two yellow lines
+= Zwei gelbe Linien
+Only one yellow line
+= Nur eine gelbe Linie
+Yellow with some orange
+= Gelb mit etwas Orange
+Yellow line
+= Gelbe Linie
+White dashes beside it
+= Daneben weiße Striche
+Three lines in the middle
+= Drei Linien in der Mitte
+White dashes between the yellow
+= Weiße Striche zwischen den gelben
+Yellow at the edges, too
+= Auch am Rand gelb
+Two white lines
+= Zwei weiße Linien
+Long dash
+= Langer Strich
+Two shifted blocks
+= Zwei versetzte Blöcke
+Very short yellow dash
+= Sehr kurzer gelber Strich
+Green between two white lines
+= Grün zwischen zwei weißen Linien
+Three white lines
+= Drei weiße Linien
+Yellow at the edge
+= Gelb am Rand
+And on the other side
+= Und auf der anderen Seite
+Yellow dashes at the edge
+= Gelbe Striche am Rand
+Long dash at the edge
+= Langer Strich am Rand
+No line in the middle
+= Keine Linie in der Mitte
+Very long dash
+= Sehr langer Strich
+Wide gap
+= Große Lücke
+Short dash
+= Kurzer Strich
+Small white squares
+= Kleine weiße Quadrate
+Nothing in the middle
+= Nichts in der Mitte
+White line at the edge
+= Weiße Linie am Rand
+Red line at the edge
+= Rote Linie am Rand
+Zigzag in the middle
+= Zickzack in der Mitte
+Zigzag at the edge
+= Zickzack am Rand
+Thick yellow bars across
+= Dicke gelbe Balken quer
 Learnable Road Lines
 = Lernkarte: Straßenlinien
 Learn which countries have white or yellow lines on the road, and which lines only one country has. For every country in GeoGuessr.
@@ -6601,6 +6799,232 @@ In the game, look at the middle first and at the edges second.
 = Schau im Spiel zuerst auf die Mitte und dann auf den Rand.
 
 ## writing-world
+Faroe Islands have this, too
+= Haben auch die Färöer
+Ends in e, not a
+= e am Ende, nicht a
+Signs above and below
+= Zeichen darüber und darunter
+Small hooks on top
+= Kleine Haken oben
+Circle inside a block
+= Kreis in einem Block
+Simple, curved letters
+= Einfache, runde Zeichen
+Dense Chinese ones
+= Dichte chinesische Zeichen
+Line on top
+= Strich oben
+Vertical strokes
+= Senkrechte Striche
+Triangle
+= Dreieck
+Long tail below
+= Langer Strich nach unten
+Another long tail
+= Noch ein langer Strich
+Greek: Σ
+= Griechisch: Σ
+Greek: Δ
+= Griechisch: Δ
+Greek: Λ
+= Griechisch: Λ
+Mirrored R
+= Gespiegeltes R
+Mirrored N
+= Gespiegeltes N
+Dot on the e
+= Punkt auf dem e
+Small hook below
+= Kleiner Haken unten
+Comma below
+= Komma unten
+Double letters
+= Doppelte Buchstaben
+ä, also double
+= ä, auch doppelt
+Ring on the a
+= Ring auf dem a
+Together with ä and ö
+= Zusammen mit ä und ö
+a and e in one
+= a und e in einem
+Line through the o
+= Strich durch das o
+Only Iceland has this
+= Hat nur Island
+Roof on w and y
+= Dach auf w und y
+Line through the l
+= Strich durch das l
+Dot or stroke on z
+= Punkt oder Strich auf z
+Hook below
+= Haken unten
+Hook on the r
+= Haken auf dem r
+Hook on the e
+= Haken auf dem e
+Ring on the u
+= Ring auf dem u
+Mark on the l
+= Zeichen am l
+Stroke on the r
+= Strich auf dem r
+Roof on the o
+= Dach auf dem o
+Two long strokes on top
+= Zwei lange Striche oben
+On the u as well
+= Auch auf dem u
+i and j together
+= i und j zusammen
+Double vowels
+= Doppelte Vokale
+o and e in one
+= o und e in einem
+Small tail below the c
+= Häkchen unter dem c
+Line through the d
+= Strich durch das d
+Stroke on the c
+= Strich auf dem c
+Two dots on the e
+= Zwei Punkte auf dem e
+Comma below the s
+= Komma unter dem s
+Comma below the t
+= Komma unter dem t
+i without a dot
+= i ohne Punkt
+Capital İ with a dot
+= Großes İ mit Punkt
+Line through the h
+= Strich durch das h
+Wave on the n
+= Welle auf dem n
+Question mark upside down
+= Fragezeichen auf dem Kopf
+Wave on the a
+= Welle auf dem a
+Wave on the o
+= Welle auf dem o
+Dot between two l
+= Punkt zwischen zwei l
+Two marks on top
+= Zwei Zeichen oben
+One above, one below
+= Eins oben, eins unten
+i with two dots
+= i mit zwei Punkten
+Line across
+= Strich hindurch
+o with a line inside
+= o mit Strich in der Mitte
+Like a Latin Y
+= Wie ein Ypsilon
+Little flag at top left
+= Fähnchen oben links
+Tail below
+= Haken nach unten
+Like it, but no tail
+= Genauso, aber ohne Haken
+Stroke on top
+= Strich oben
+Stroke on top as well
+= Auch hier Strich oben
+Bow on the y
+= Bogen auf dem y
+Upside-down e
+= e auf dem Kopf
+Small mark after the o
+= Kleines Zeichen nach dem o
+And after the g
+= Und nach dem g
+Hook on the n
+= Haken auf dem n
+Stroke on the y
+= Strich auf dem y
+Small g. behind the name
+= Kleines g. hinter dem Namen
+iela = street
+= iela = Straße
+tänav = street
+= tänav = Straße
+katu at the end
+= katu am Ende
+-gatan at the end
+= -gatan am Ende
+vei, with an i
+= vei, mit i
+vej, with a j
+= vej, mit j
+braut at the end
+= braut am Ende
+Stryd = street
+= Stryd = Straße
+Sráid = street
+= Sráid = Straße
+ß, not ss
+= ß, nicht ss
+ss, not ß
+= ss, nicht ß
+-gasse at the end
+= -gasse am Ende
+-straat with double a
+= -straat mit doppeltem a
+Rue in front
+= Rue davor
+Carrer, not Calle
+= Carrer, nicht Calle
+kalea behind the name
+= kalea hinter dem Namen
+Via in front
+= Via davor
+Triq = street
+= Triq = Straße
+utca behind the name
+= utca hinter dem Namen
+Strada in front
+= Strada davor
+Rruga, with double r
+= Rruga, mit doppeltem r
+Sokak = small street
+= Sokak = kleine Straße
+Οδός in front
+= Οδός davor
+Starts with a в
+= Beginnt mit einem в
+көшесі behind the name
+= көшесі hinter dem Namen
+көчөсү behind the name
+= көчөсү hinter dem Namen
+Calle in front
+= Calle davor
+Carrera in front
+= Carrera davor
+A number, not a name
+= Eine Zahl, kein Name
+Rua in front
+= Rua davor
+Jalan in front
+= Jalan davor
+Đường in front
+= Đường davor
+Often just this Đ
+= Oft nur dieses Đ
+Soi = side street
+= Soi = Nebenstraße
+Often with a number
+= Oft mit einer Zahl
+Mawatha behind the name
+= Mawatha hinter dem Namen
+Lam behind the name
+= Lam hinter dem Namen
+KN, KG or KK
+= KN, KG oder KK
+Then a number
+= Dann eine Zahl
 Learnable Writing on Signs
 = Lernkarte: Schrift auf Schildern
 Learn to tell the country from the writing on signs: the script, special letters such as ł or ő, and the word for street. For every country in GeoGuessr.
@@ -6773,6 +7197,160 @@ GeoGuessr Note
 = GeoGuessr Note
 
 ## plates-world
+Blue strip in front
+= Vorne: blauer Streifen
+Blue strip in front
+= Vorne: blauer Streifen
+Blue strip at the back
+= Hinten: blauer Streifen
+No strip here
+= Hier kein Streifen
+Back: yellow as well
+= Hinten: auch gelb
+Front: white
+= Vorne: weiß
+Back: yellow
+= Hinten: gelb
+Back: yellow, nearly square
+= Hinten: gelb, fast quadratisch
+Front: long and white
+= Vorne: lang und weiß
+Only vans are yellow
+= Nur Transporter sind gelb
+Normal cars: blue strip
+= Normale Autos: blauer Streifen
+Pale yellow on top
+= Oben blassgelb
+White at the bottom
+= Unten weiß
+Only at the back
+= Nur hinten am Auto
+Taxis, buses and trucks
+= Taxis, Busse und Lkw
+Orange plate
+= Oranges Kennzeichen
+Vans
+= Transporter
+Green plate
+= Grünes Kennzeichen
+Three white blocks
+= Drei weiße Blöcke
+Two white blocks
+= Zwei weiße Blöcke
+No strip
+= Kein Streifen
+Black dot in the middle
+= Schwarzer Fleck in der Mitte
+Number looks pink
+= Nummer wirkt rosa
+Blue strip
+= Blauer Streifen
+Blue bar on top
+= Blauer Balken oben
+Turquoise bar on top
+= Türkiser Balken oben
+Blue strip on the left
+= Blauer Streifen links
+And on the right
+= Und rechts
+Front: short
+= Vorne: kurz
+Back: long
+= Hinten: lang
+Red strip on the left
+= Roter Streifen links
+Yellow strip on the right
+= Gelber Streifen rechts
+Blue on the left
+= Links blau
+Blue on top
+= Oben blau
+Yellow below
+= Unten gelb
+Dark red with jagged edge
+= Dunkelrot mit gezacktem Rand
+No strip in front
+= Vorne kein Streifen
+No strip at the back
+= Hinten kein Streifen
+Small red block
+= Kleiner roter Block
+Red circle
+= Roter Kreis
+Red line above
+= Rote Linie oben
+Red line below
+= Rote Linie unten
+Red all around
+= Ringsum rot
+Green all around
+= Ringsum grün
+Very small cars
+= Sehr kleine Autos
+Yellow, two lines
+= Gelb, zwei Zeilen
+White, two lines
+= Weiß, zwei Zeilen
+None in front
+= Vorne keins
+Red lights: the back
+= Rote Lichter: hinten
+Flat, with a canal
+= Flach, mit Kanal
+Hills, not flat
+= Hügel, nicht flach
+Dry land, not like Europe
+= Trocken, nicht wie Europa
+They drive on the left
+= Hier fährt man links
+Long, without a strip
+= Lang, ohne Streifen
+Brick houses
+= Backsteinhäuser
+Round letters
+= Runde Buchstaben
+Back: nearly square
+= Hinten: fast quadratisch
+Savanna trees
+= Bäume der Savanne
+Houses of yellow stone
+= Häuser aus gelbem Stein
+Greek letters
+= Griechische Buchstaben
+rue = street
+= rue = Straße
+Strip on the left
+= Streifen links
+via = street
+= via = Straße
+rruga = street
+= rruga = Straße
+Red strip
+= Roter Streifen
+Cyrillic letters
+= Kyrillische Buchstaben
+High mountains, the Alps
+= Hohe Berge, die Alpen
+Moss and dark rock
+= Moos und dunkler Fels
+The letter ø
+= Der Buchstabe ø
+Vans are yellow, not green
+= Transporter gelb, nicht grün
+Two long strokes on top
+= Zwei lange Striche oben
+Vans are yellow
+= Transporter sind gelb
+rua = Portuguese
+= rua = Portugiesisch
+calle = Spanish
+= calle = Spanisch
+Line on top of letters
+= Linie oben auf den Buchstaben
+Long tails below
+= Lange Striche nach unten
+They drive on the right
+= Hier fährt man rechts
 Learnable License Plates
 = Lernkarte: Kennzeichen
 Learn to tell the country from license plates: colors, strips and shapes, and what to look for when several countries have the same one. For every country in GeoGuessr.
@@ -6929,6 +7507,178 @@ GeoGuessr Note
 = GeoGuessr Note
 
 ## bollards-world
+Front: red
+= Vorne: rot
+Front: red
+= Vorne: rot
+Back: gray
+= Hinten: grau
+They drive on the left
+= Hier fährt man links
+Back: nothing at all
+= Hinten: gar nichts
+They drive on the right
+= Hier fährt man rechts
+Red up to the edge
+= Rot bis zum Rand
+Red goes around the post
+= Rot geht um den Pfosten
+Red band, straight
+= Rotes Band, gerade
+Small tip
+= Kleine Spitze
+Slanted red band
+= Schräges rotes Band
+Dark red reflector inside
+= Dunkelroter Reflektor darin
+First red ring
+= Erster roter Ring
+Second red ring
+= Zweiter roter Ring
+Two red bands
+= Zwei rote Bänder
+Wide foot
+= Breiter Fuß
+Slanted white reflector
+= Schräger weißer Reflektor
+Yellow post
+= Gelber Pfosten
+Black top
+= Oben schwarz
+Large red reflector
+= Großer roter Reflektor
+Black foot
+= Schwarzer Fuß
+Light ring near the top
+= Heller Ring weit oben
+One side: white
+= Eine Seite: weiß
+Other side: orange
+= Andere Seite: orange
+White top, short and wide
+= Oben weiß, kurz und breit
+Orange dots on black
+= Orange Punkte auf Schwarz
+Other side: red dots
+= Andere Seite: rote Punkte
+Yellow and black stripes
+= Gelb-schwarze Streifen
+Two orange reflectors
+= Zwei orange Reflektoren
+Back: one white reflector
+= Hinten: ein weißer Reflektor
+Black up to the top
+= Schwarz bis ganz oben
+Back: white
+= Hinten: weiß
+Red reflector, no black
+= Roter Reflektor, kein Schwarz
+Flat dome
+= Flache Kuppel
+Front: orange, no black
+= Vorne: orange, kein Schwarz
+Orange across the whole post
+= Orange über die ganze Breite
+Back: black band only
+= Hinten: nur schwarzes Band
+Almost square and red
+= Fast quadratisch und rot
+Slanted black band, high up
+= Schräges schwarzes Band, weit oben
+Black band
+= Schwarzes Band
+Pointed top
+= Spitzes Ende
+Red top
+= Oben rot
+Red on top
+= Oben rot
+More red stripes below
+= Darunter weitere rote Streifen
+One thin slanted stripe
+= Ein dünner schräger Streifen
+Yellow top
+= Oben gelb
+One side is all yellow
+= Eine Seite ganz gelb
+Front: white
+= Vorne: weiß
+Two boards, one corner
+= Zwei Bretter, eine Ecke
+One side: red
+= Eine Seite: rot
+Other side: white
+= Andere Seite: weiß
+Round, white on one side
+= Rund, eine Seite weiß
+Yellow on the other side
+= Andere Seite gelb
+Black bands on lower half
+= Schwarze Bänder unten
+Shape can show the state
+= Form kann den Staat verraten
+Thin metal post
+= Dünner Metallpfosten
+Red and white arrows
+= Rot-weiße Pfeile
+Thin post
+= Dünner Pfosten
+Two thin black rings
+= Zwei dünne schwarze Ringe
+Orange stripe
+= Oranger Streifen
+Yellow reflector
+= Gelber Reflektor
+Black right at the top
+= Schwarz bis ganz oben
+White reflector in the black
+= Weißer Reflektor im Schwarz
+Back: two dots
+= Hinten: zwei Punkte
+White above the black
+= Weiß über dem Schwarz
+Narrow gray reflector
+= Schmaler grauer Reflektor
+Tall white reflector
+= Hoher weißer Reflektor
+Tall, slanted black band
+= Hohes, schräges schwarzes Band
+Straight black band
+= Gerades schwarzes Band
+Round top
+= Rundes Ende
+Number below the band
+= Nummer unter dem Band
+Front: one reflector
+= Vorne: ein Reflektor
+Back: rectangle, no dots
+= Hinten: Rechteck, keine Punkte
+Front: orange
+= Vorne: orange
+White with two screws
+= Weiß mit zwei Schrauben
+White with three screws
+= Weiß mit drei Schrauben
+Dome on top
+= Oben eine Kuppel
+Dark red
+= Dunkelrot
+Back: dark gray
+= Hinten: dunkelgrau
+Often a small knob
+= Oft ein kleiner Knopf
+Bright red
+= Knallrot
+Sharp top, little white
+= Spitz, wenig Weiß darüber
+Rounded top, more white
+= Abgerundet, mehr Weiß darüber
+Red, off the middle
+= Rot, nicht in der Mitte
+Small and red, no black
+= Klein und rot, kein Schwarz
+Slanted top
+= Schräges Ende
 Learnable Bollards
 = Lernkarte: Leitpfosten
 Learn to tell the country from bollards, the posts beside the road: easy ones such as Australia first, then the hard ones such as Norway and Sweden. For every country in GeoGuessr.
@@ -7894,6 +8644,184 @@ From Pescara to Naples and Bari
 Sicily, Calabria, Taranto
 = Sizilien, Kalabrien, Tarent
 ## poles-world
+No stripes near the ground
+= Unten keine Streifen
+No stripes near the ground
+= Unten keine Streifen
+Spike on top
+= Spitze ganz oben
+Stripes down to the ground
+= Streifen bis zum Boden
+Often a small blue plate
+= Oft ein kleines blaues Schild
+Short striped pad
+= Kurze gestreifte Matte
+Gap above the ground
+= Abstand zum Boden
+Bolts up the side
+= Bolzen an der Seite
+Straight bands, not slanted
+= Gerade Bänder, nicht schräg
+Red and white bands
+= Rotes und weißes Band
+No holes near the ground
+= Unten keine Löcher
+Holes only further up
+= Löcher nur weiter oben
+Holes down to the ground
+= Löcher bis zum Boden
+Narrow holes
+= Schmale Löcher
+Wide holes
+= Breite Löcher
+Often a yellow sticker
+= Oft ein gelber Aufkleber
+Large holes, lower half only
+= Große Löcher, nur unten
+Solid further up
+= Weiter oben ohne Löcher
+Very large holes in metal
+= Sehr große Löcher im Metall
+Three or more long steps
+= Drei oder mehr lange Stufen
+Small holes further up
+= Weiter oben kleine Löcher
+Edge of the eight sides
+= Kante der acht Seiten
+Often letters pressed in
+= Oft eingedrückte Buchstaben
+Small blue plate
+= Kleines blaues Schild
+Steel beam
+= Stahlträger
+Second steel beam
+= Zweiter Stahlträger
+Concrete between
+= Beton dazwischen
+Many short steps, no holes
+= Viele kurze Stufen, keine Löcher
+Very tall step
+= Sehr hohe Stufe
+Small hole in each step
+= Kleines Loch in jeder Stufe
+Smooth at the foot
+= Unten glatt
+Steps only above
+= Stufen nur weiter oben
+Many small steps
+= Viele kleine Stufen
+One or two long steps
+= Ein oder zwei lange Stufen
+Tiny holes near the top
+= Winzige Löcher weit oben
+Tiny holes to the ground
+= Winzige Löcher bis zum Boden
+And up to the top
+= Und bis ganz nach oben
+Thin metal band
+= Dünnes Metallband
+Another one
+= Noch eins
+Tiny holes
+= Winzige Löcher
+Often two poles
+= Oft zwei Masten
+Holes in the lower half
+= Löcher in der unteren Hälfte
+Two wide round poles
+= Zwei breite runde Masten
+Tied together
+= Zusammengebunden
+Silver band
+= Silbernes Band
+Long groove
+= Lange Rille
+Black sticker, white letters
+= Schwarzer Aufkleber, weiße Zeichen
+Pink paint
+= Pinke Farbe
+Or green, or both
+= Oder grün, oder beides
+Bright yellow lattice
+= Knallgelbes Gitter
+Thin gray lattice
+= Dünnes graues Gitter
+Block of concrete
+= Betonblock
+Wooden pole above
+= Darüber ein Holzmast
+Three tips straight up
+= Drei Spitzen gerade nach oben
+Round and plain
+= Rund und schlicht
+Two tips on the crossbar
+= Zwei Spitzen am Querbalken
+One in the middle
+= Eine in der Mitte
+Square concrete
+= Eckiger Beton
+Triangle below the crossbar
+= Dreieck unter dem Querbalken
+Three tips
+= Drei Spitzen
+Triangle standing on its point
+= Dreieck auf der Spitze
+Hook left, bent up
+= Haken links, nach oben gebogen
+Hook right
+= Haken rechts
+Hook left again
+= Wieder ein Haken links
+Straight arm, left
+= Gerader Arm links
+Straight arm, right
+= Gerader Arm rechts
+Left again
+= Wieder links
+Insulators hang down
+= Isolatoren hängen nach unten
+One on the left
+= Einer links
+Two on the right
+= Zwei rechts
+Bar to one side only
+= Balken nur auf einer Seite
+Foot often painted
+= Fuß oft bemalt
+Hook left
+= Haken links
+Small metal cap
+= Kleine Metallkappe
+Yellow sticker
+= Gelber Aufkleber
+Metal steps
+= Metallstufen
+Small white sticker
+= Kleiner weißer Aufkleber
+Lamp with a round shade
+= Lampe mit rundem Schirm
+Insulators above each other
+= Isolatoren übereinander
+One on top
+= Einer ganz oben
+One on the right
+= Einer rechts
+Metal crossbar
+= Querbalken aus Metall
+Three insulators
+= Drei Isolatoren
+Metal triangle on top
+= Metalldreieck ganz oben
+Crooked trunk
+= Krummer Stamm
+Slanted support
+= Schräge Stütze
+Insulators on short bars
+= Isolatoren auf kurzen Balken
+White foot
+= Weißer Fuß
+Black foot
+= Schwarzer Fuß
 Geomastr: utility poles
 = Geomastr: Strommasten
 MetaSpotter: utility poles
@@ -8033,6 +8961,526 @@ In the game, check the foot of a pole first, then its top.
 . The source is linked below every entry. All pictures are our own drawings, simplified. Outlines:
 = . Die Quelle ist unter jedem Eintrag verlinkt. Alle Bilder sind eigene, vereinfachte Zeichnungen. Umrisse:
 ## pairs-world
+Yellow with some orange
+= Gelb mit etwas Orange
+Long dash at the edge
+= Langer Strich am Rand
+No line in the middle
+= Keine Linie in der Mitte
+Black right at the top
+= Schwarz bis ganz oben
+White reflector in the black
+= Weißer Reflektor im Schwarz
+Back: two dots
+= Hinten: zwei Punkte
+White inside, not yellow
+= Innen weiß, nicht gelb
+Short dash
+= Kurzer Strich
+More short ones behind it
+= Dahinter weitere kurze
+White above the black
+= Weiß über dem Schwarz
+Narrow gray reflector
+= Schmaler grauer Reflektor
+Yellow inside, not white
+= Innen gelb, nicht weiß
+Only one name
+= Nur ein Name
+katu at the end
+= katu am Ende
+Tall white reflector
+= Hoher weißer Reflektor
+Tall, slanted black band
+= Hohes, schräges schwarzes Band
+Finnish name
+= Finnischer Name
+Swedish name below
+= Darunter der schwedische Name
+vei, with an i
+= vei, mit i
+Orange stripe
+= Oranger Streifen
+Yellow reflector
+= Gelber Reflektor
+vej, with a j
+= vej, mit j
+Small white squares
+= Kleine weiße Quadrate
+And on the other side
+= Und auf der anderen Seite
+Wave on the o
+= Welle auf dem o
+tänav = street
+= tänav = Straße
+Straight black band
+= Gerades schwarzes Band
+Round top
+= Rundes Ende
+Line on top
+= Linie oben
+Comma below
+= Komma unten
+iela = street
+= iela = Straße
+Number below the band
+= Nummer unter dem Band
+Front: one reflector
+= Vorne: ein Reflektor
+Dot on the e
+= Punkt auf dem e
+Small hook below
+= Kleiner Haken unten
+Small g. behind the name
+= Kleines g. hinter dem Namen
+Back: rectangle, no dots
+= Hinten: Rechteck, keine Punkte
+Front: orange
+= Vorne: orange
+Hook on the r
+= Haken auf dem r
+Hook on the e
+= Haken auf dem e
+Ring on the u
+= Ring auf dem u
+White number on red
+= Weiße Nummer auf Rot
+Or on blue
+= Oder auf Blau
+Ends in e, not a
+= e am Ende, nicht a
+Mark on the l
+= Zeichen am l
+Stroke on the r
+= Strich auf dem r
+Roof on the o
+= Dach auf dem o
+Dark number on white
+= Dunkle Nummer auf Weiß
+Thin border
+= Dünner Rand
+Two wide round poles
+= Zwei breite runde Masten
+Tied together
+= Zusammengebunden
+Two orange reflectors
+= Zwei orange Reflektoren
+Back: one white reflector
+= Hinten: ein weißer Reflektor
+Line through the l
+= Strich durch das l
+Dot or stroke on z
+= Punkt oder Strich auf z
+Hook below
+= Haken unten
+No holes near the ground
+= Unten keine Löcher
+Holes only further up
+= Löcher nur weiter oben
+Slanted red band
+= Schräges rotes Band
+Dark red reflector inside
+= Dunkelroter Reflektor darin
+White with two screws
+= Weiß mit zwei Schrauben
+Small white sticker
+= Kleiner weißer Aufkleber
+Dark red
+= Dunkelrot
+Back: dark gray
+= Hinten: dunkelgrau
+Often a small knob
+= Oft ein kleiner Knopf
+Red line above
+= Rote Linie oben
+Red line below
+= Rote Linie unten
+ss, not ß
+= ss, nicht ß
+No strip in front
+= Vorne kein Streifen
+No strip at the back
+= Hinten kein Streifen
+Dome on top
+= Oben eine Kuppel
+Two long strokes on top
+= Zwei lange Striche oben
+On the u as well
+= Auch auf dem u
+utca behind the name
+= utca hinter dem Namen
+Rounded top, more white
+= Abgerundet, mehr Weiß darüber
+Red reflector
+= Roter Reflektor
+Comma below the s
+= Komma unter dem s
+Comma below the t
+= Komma unter dem t
+Strada in front
+= Strada davor
+Green all around
+= Ringsum grün
+Blue strip
+= Blauer Streifen
+Bright red
+= Knallrot
+Back: white
+= Hinten: weiß
+Black up to the top
+= Schwarz bis ganz oben
+Line through the d
+= Strich durch das d
+Stroke on the c
+= Strich auf dem c
+Sharp top, little white
+= Spitz, wenig Weiß darüber
+Yellow dashes at the edge
+= Gelbe Striche am Rand
+White in the middle
+= Weiß in der Mitte
+Yellow, stands on its tip
+= Gelb, steht auf der Spitze
+Front: white
+= Vorne: weiß
+Back: yellow
+= Hinten: gelb
+Small reflector in the gap
+= Kleiner Reflektor in der Lücke
+Long dash
+= Langer Strich
+Black top
+= Oben schwarz
+Large red reflector
+= Großer roter Reflektor
+Black foot
+= Schwarzer Fuß
+Number looks pink
+= Nummer wirkt rosa
+Front: orange, no black
+= Vorne: orange, kein Schwarz
+Thin metal band
+= Dünnes Metallband
+Another one
+= Noch eins
+Tiny holes
+= Winzige Löcher
+Blue strip in front
+= Vorne: blauer Streifen
+Blue strip at the back
+= Hinten: blauer Streifen
+Green between two white lines
+= Grün zwischen zwei weißen Linien
+Red reflector, no black
+= Roter Reflektor, kein Schwarz
+Flat dome
+= Flache Kuppel
+Very long dash
+= Sehr langer Strich
+Wide gap
+= Große Lücke
+Red band, straight
+= Rotes Band, gerade
+Small tip
+= Kleine Spitze
+Small blue plate
+= Kleines blaues Schild
+Wave on the a
+= Welle auf dem a
+Yellow strip on the right
+= Gelber Streifen rechts
+Blue on the left
+= Links blau
+Very tall step
+= Sehr hohe Stufe
+Small hole in each step
+= Kleines Loch in jeder Stufe
+Wave on the n
+= Welle auf dem n
+Question mark upside down
+= Fragezeichen auf dem Kopf
+Calle in front
+= Calle davor
+Many short steps, no holes
+= Viele kurze Stufen, keine Löcher
+i with two dots
+= i mit zwei Punkten
+Blue on top
+= Oben blau
+Yellow below
+= Unten gelb
+Starts with a в
+= Beginnt mit einem в
+Line across
+= Strich hindurch
+Two boards, one corner
+= Zwei Bretter, eine Ecke
+One side: red
+= Eine Seite: rot
+Other side: white
+= Andere Seite: weiß
+көшесі behind the name
+= көшесі hinter dem Namen
+Tail below
+= Haken nach unten
+Like it, but no tail
+= Genauso, aber ohne Haken
+Red, off the middle
+= Rot, nicht in der Mitte
+Little flag at top left
+= Fähnchen oben links
+Hook left, bent up
+= Haken links, nach oben gebogen
+Hook right
+= Haken rechts
+Hook left again
+= Wieder ein Haken links
+Stroke on top
+= Strich oben
+Stroke on top as well
+= Auch hier Strich oben
+Small red block
+= Kleiner roter Block
+Cars ahead on the right
+= Autos vor dir rechts
+Oncoming cars on the left
+= Gegenverkehr links
+Almost square and red
+= Fast quadratisch und rot
+Slanted black band, high up
+= Schräges schwarzes Band, weit oben
+Cars ahead on the left
+= Autos vor dir links
+Oncoming cars on the right
+= Gegenverkehr rechts
+Small and red, no black
+= Klein und rot, kein Schwarz
+Slanted top
+= Schräges Ende
+No strip here
+= Hier kein Streifen
+Back: yellow as well
+= Hinten: auch gelb
+Tiny holes to the ground
+= Winzige Löcher bis zum Boden
+And up to the top
+= Und bis ganz nach oben
+Signs above and below
+= Zeichen darüber und darunter
+Small hooks on top
+= Kleine Haken oben
+Smooth at the foot
+= Unten glatt
+Steps only above
+= Stufen nur weiter oben
+Two white blocks
+= Zwei weiße Blöcke
+No strip
+= Kein Streifen
+Thick yellow bars across
+= Dicke gelbe Balken quer
+Black sticker, white letters
+= Schwarzer Aufkleber, weiße Zeichen
+Three white blocks
+= Drei weiße Blöcke
+Red and white bands
+= Rotes und weißes Band
+Circle inside a block
+= Kreis in einem Block
+No stripes near the ground
+= Unten keine Streifen
+Spike on top
+= Spitze ganz oben
+Simple, curved letters
+= Einfache, runde Zeichen
+Dense Chinese ones
+= Dichte chinesische Zeichen
+Short striped pad
+= Kurze gestreifte Matte
+Gap above the ground
+= Abstand zum Boden
+Bolts up the side
+= Bolzen an der Seite
+Stripes down to the ground
+= Streifen bis zum Boden
+Often a small blue plate
+= Oft ein kleines blaues Schild
+Red line at the edge
+= Rote Linie am Rand
+Round, white on one side
+= Rund, eine Seite weiß
+Yellow on the other side
+= Andere Seite gelb
+One thin slanted stripe
+= Ein dünner schräger Streifen
+Red strip on the left
+= Roter Streifen links
+көчөсү behind the name
+= көчөсү hinter dem Namen
+Two red bands
+= Zwei rote Bänder
+Wide foot
+= Breiter Fuß
+Block of concrete
+= Betonblock
+Wooden pole above
+= Darüber ein Holzmast
+Vertical strokes
+= Senkrechte Striche
+Two tips on the crossbar
+= Zwei Spitzen am Querbalken
+One in the middle
+= Eine in der Mitte
+Square concrete
+= Eckiger Beton
+Red on top
+= Oben rot
+More red stripes below
+= Darunter weitere rote Streifen
+Large holes, lower half only
+= Große Löcher, nur unten
+Solid further up
+= Weiter oben ohne Löcher
+White top, short and wide
+= Oben weiß, kurz und breit
+Triangle below the crossbar
+= Dreieck unter dem Querbalken
+Three tips
+= Drei Spitzen
+Lam behind the name
+= Lam hinter dem Namen
+Arabic on top
+= Oben Arabisch
+English below, no Hebrew
+= Darunter Englisch, kein Hebräisch
+Back: yellow, nearly square
+= Hinten: gelb, fast quadratisch
+Front: long and white
+= Vorne: lang und weiß
+KN, KG or KK
+= KN, KG oder KK
+Then a number
+= Dann eine Zahl
+The words SPEED LIMIT
+= Die Wörter SPEED LIMIT
+The word MAXIMUM
+= Das Wort MAXIMUM
+Kilometers, not miles
+= Kilometer, nicht Meilen
+ARRÊT, not STOP
+= ARRÊT, nicht STOP
+Light ring near the top
+= Heller Ring weit oben
+Edge of the eight sides
+= Kante der acht Seiten
+Often letters pressed in
+= Oft eingedrückte Buchstaben
+Two thin black rings
+= Zwei dünne schwarze Ringe
+Pink paint
+= Pinke Farbe
+Or green, or both
+= Oder grün, oder beides
+Turquoise bar on top
+= Türkiser Balken oben
+Only at the back
+= Nur hinten am Auto
+One on the left
+= Einer links
+Two on the right
+= Zwei rechts
+Taxis, buses and trucks
+= Taxis, Busse und Lkw
+Orange plate
+= Oranges Kennzeichen
+Many small steps
+= Viele kleine Stufen
+First red ring
+= Erster roter Ring
+Second red ring
+= Zweiter roter Ring
+Straight bands, not slanted
+= Gerade Bänder, nicht schräg
+Carrera in front
+= Carrera davor
+A number, not a name
+= Eine Zahl, kein Name
+Nothing in the middle
+= Nichts in der Mitte
+White line at the edge
+= Weiße Linie am Rand
+Yellow top
+= Oben gelb
+Yellow line
+= Gelbe Linie
+White dashes beside it
+= Daneben weiße Striche
+Crooked trunk
+= Krummer Stamm
+Yellow in the middle
+= Gelb in der Mitte
+Yellow at the edges, too
+= Auch am Rand gelb
+One or two long steps
+= Ein oder zwei lange Stufen
+Tiny holes near the top
+= Winzige Löcher weit oben
+Black dot in the middle
+= Schwarzer Fleck in der Mitte
+Straight arm, left
+= Gerader Arm links
+Straight arm, right
+= Gerader Arm rechts
+Left again
+= Wieder links
+Red arrow on white
+= Roter Pfeil auf Weiß
+Black arrow on yellow
+= Schwarzer Pfeil auf Gelb
+Three lines in the middle
+= Drei Linien in der Mitte
+White dashes between the yellow
+= Weiße Striche zwischen den gelben
+Three tips straight up
+= Drei Spitzen gerade nach oben
+Round and plain
+= Rund und schlicht
+One side is all yellow
+= Eine Seite ganz gelb
+Two yellow lines
+= Zwei gelbe Linien
+Blue bar on top
+= Blauer Balken oben
+Three or more long steps
+= Drei oder mehr lange Stufen
+Small holes further up
+= Weiter oben kleine Löcher
+Orange across the whole post
+= Orange über die ganze Breite
+Back: black band only
+= Hinten: nur schwarzes Band
+Front: red
+= Vorne: rot
+Back: gray
+= Hinten: grau
+They drive on the left
+= Hier fährt man links
+Black arrow on white
+= Schwarzer Pfeil auf Weiß
+Steel beam
+= Stahlträger
+Second steel beam
+= Zweiter Stahlträger
+Concrete between
+= Beton dazwischen
+Red up to the edge
+= Rot bis zum Rand
+Red goes around the post
+= Rot geht um den Pfosten
+Silver band
+= Silbernes Band
+Long groove
+= Lange Rille
 Learnable Lookalike Countries
 = Lernkarte: Ähnliche Länder
 Learn to tell countries apart that look alike in GeoGuessr: Norway or Sweden, Czechia or Slovakia, Argentina or Uruguay. 42 pairs, each with its differences.
@@ -8265,3 +9713,422 @@ Every clue is found in only one of the two. Other countries can have it, too.
 = Jeden Hinweis gibt es nur in einem der beiden Länder. Andere Länder können ihn auch haben.
 Start with \"Asia\": most of these pairs have different letters.
 = Fang mit „Asien“ an: Die meisten dieser Paare haben verschiedene Schriften.
+## pole-plates-japan
+Small numbers on top
+= Kleine Zahlen oben
+Two-digit numbers below each other
+= Zweistellige Zahlen untereinander
+One wide plate
+= Ein breites Schild
+Name of the line
+= Name der Leitung
+Large number
+= Große Zahl
+Kanji from left to right
+= Kanji von links nach rechts
+One large number
+= Eine große Zahl
+Date at the bottom
+= Datum ganz unten
+Dark plate, the number runs down
+= Dunkles Schild, Zahl von oben nach unten
+Round ends
+= Runde Enden
+Katakana, then numbers
+= Katakana, dann Zahlen
+Several wide, flat plates
+= Mehrere breite, flache Schilder
+Four digits
+= Vier Ziffern
+A letter and a long number
+= Buchstabe und lange Zahl
+Name from top to bottom
+= Name von oben nach unten
+Number below it
+= Zahl darunter
+Katakana from top to bottom
+= Katakana von oben nach unten
+Often an orange arrow
+= Oft ein orangefarbener Pfeil
+Katakana on the right
+= Katakana rechts
+Number on the right
+= Zahl rechts
+Logo on top
+= Logo ganz oben
+Katakana on the left
+= Katakana links
+Number on the left
+= Zahl links
+One large katakana letter
+= Ein großes Katakana-Zeichen
+Numbers from top to bottom
+= Zahlen von oben nach unten
+Small numbers on the left
+= Kleine Zahlen links
+Lines between the numbers
+= Striche zwischen den Zahlen
+Two more plates below
+= Zwei weitere Schilder darunter
+The same width all the way
+= Überall gleich breit
+Black joint
+= Schwarzes Zwischenstück
+Thicker below it
+= Darunter dicker
+Long black block
+= Langer schwarzer Block
+Long yellow block
+= Langer gelber Block
+Both again, thicker
+= Beides noch mal, dicker
+Thin on top
+= Oben dünn
+Thick below
+= Unten dick
+Orange, no stripes
+= Orange, keine Streifen
+Bulb near the bottom
+= Knolle weit unten
+Thin rod
+= Dünner Stab
+Wide orange box
+= Breiter orangefarbener Kasten
+
+## clues-india
+Spike on top
+= Spitze ganz oben
+Large, steep metal roof
+= Großes, steiles Metalldach
+White squares, thin dark beams
+= Weiße Quadrate, dünne dunkle Balken
+Large dome
+= Große Kuppel
+Small domes at the corners
+= Kleine Kuppeln an den Ecken
+Black roof
+= Schwarzes Dach
+Yellow body
+= Unten gelb
+Yellow roof
+= Gelbes Dach
+Black body
+= Unten schwarz
+Green body
+= Unten grün
+Small and open, often blue
+= Klein und offen, oft blau
+Yellow hood
+= Gelbe Motorhaube
+White, black, white
+= Weiß, schwarz, weiß
+Same on the next tree
+= Am nächsten Baum genauso
+Four red and white bands
+= Vier rot-weiße Streifen
+Fence of thin bamboo sticks
+= Zaun aus dünnen Bambusstäben
+Rows of small flags
+= Reihen kleiner Fahnen
+Tall narrow ones on poles
+= Hohe, schmale an Stangen
+Mint green box
+= Mintgrüner Kasten
+Small window
+= Kleines Fenster
+One tall chimney
+= Ein hoher Schornstein
+Rider on a horse
+= Reiter auf einem Pferd
+Hammer and sickle
+= Hammer und Sichel
+Black on top
+= Oben schwarz
+Red below
+= Unten rot
+White block, blue edge
+= Weißer Block, blauer Rand
+Upright: red, pink or orange
+= Senkrecht: rot, rosa oder orange
+Flat: white
+= Waagerecht: weiß
+Five or more thin stripes
+= Fünf oder mehr dünne Streifen
+Middle one on the pole
+= Der mittlere auf dem Mast
+Concrete pole
+= Betonmast
+Flat upside-down A
+= Flaches A, auf dem Kopf
+Often one more below
+= Oft darunter noch eins
+Triangle, point down
+= Dreieck, Spitze nach unten
+Flat below, no point
+= Unten flach, keine Spitze
+Below the crossbar
+= Unter dem Querbalken
+Small window on top
+= Kleines Fenster ganz oben
+Tall, narrow rectangle
+= Hohes, schmales Rechteck
+Short bar
+= Kurzer Balken
+Longer bar right below
+= Direkt darunter ein längerer
+Long hole, right through
+= Langes Loch, ganz durch
+Long dent, not a hole
+= Lange Vertiefung, kein Loch
+Round holes in metal
+= Runde Löcher im Metall
+Thin and gray
+= Dünn und grau
+Sometimes several together
+= Manchmal mehrere zusammen
+Exactly four thick stripes
+= Genau vier dicke Streifen
+
+## clues-indonesia
+Tall, pointed spire
+= Hohe, spitze Zacke
+Several more beside it
+= Daneben noch mehrere
+Crown of four gables
+= Krone aus vier Giebeln
+Very steep roof
+= Sehr steiles Dach
+Thick posts below
+= Unten dicke Pfosten
+Small crossed boards
+= Kleine gekreuzte Bretter
+Richly carved gable
+= Reich geschnitzter Giebel
+Red tiles along the edges
+= Rote Ziegel an den Kanten
+Gray sheets between them
+= Dazwischen graues Blech
+Steep hat in the middle
+= Steiler Hut in der Mitte
+Flat roof around it
+= Ringsum flaches Dach
+One half
+= Eine Hälfte
+Its mirror image
+= Das Spiegelbild
+Nothing above the gap
+= Nichts über der Lücke
+Tall narrow peak
+= Hohe, schmale Spitze
+Flat steps in the gable
+= Flache Stufen im Giebel
+Low, white with blue, red
+= Niedrig, weiß mit Blau, Rot
+Yellow on top
+= Oben gelb
+White in the middle
+= Mitte weiß
+Black at the bottom
+= Unten schwarz
+Bright green footpath
+= Knallgrüner Gehweg
+Yellow rail
+= Gelbes Geländer
+Crown with many points
+= Krone mit vielen Zacken
+Low sticks in a row
+= Niedrige Stäbe in einer Reihe
+Four metal legs
+= Vier Beine aus Metall
+Big satellite dish
+= Große Satellitenschüssel
+Strip for the wheels
+= Streifen für die Räder
+Second strip
+= Zweiter Streifen
+Grass between them
+= Dazwischen Gras
+Tall bamboo that bends over
+= Hoher Bambus, oben gebogen
+Decorated
+= Geschmückt
+Yellow and blue bollard
+= Gelb-blauer Poller
+Fence in the same colors
+= Zaun in denselben Farben
+Long flat groove
+= Lange flache Rille
+Barge with black heaps
+= Lastkahn mit schwarzen Haufen
+White heap of salt
+= Weißer Salzhaufen
+Flat pond
+= Flaches Becken
+Short bar holds both supports
+= Kurzer Balken hält beide Stützen
+Small, narrower at the bottom
+= Klein, nach unten schmaler
+The middle one stands higher
+= Der mittlere steht höher
+Pole goes on far above
+= Mast geht weit darüber hinaus
+Small rectangle below the bar
+= Kleines Rechteck unter dem Balken
+One very long support
+= Eine sehr lange Stütze
+Out to the end
+= Bis ganz ans Ende
+Flat beam below
+= Flacher Balken unten
+Steep support
+= Steile Stütze
+Another steep one
+= Noch eine steile
+One support here
+= Hier eine Stütze
+And one on this side
+= Und eine auf dieser Seite
+Only one support, long side
+= Nur eine Stütze, lange Seite
+Light blue
+= Hellblau
+Gap between the colors
+= Lücke zwischen den Farben
+Green
+= Grün
+Light purple
+= Helllila
+Green right below, no gap
+= Direkt darunter Grün, keine Lücke
+Pink
+= Pink
+Gray right below, no gap
+= Direkt darunter Grau, keine Lücke
+One yellow stripe
+= Ein gelber Streifen
+Nothing at the very top
+= Ganz oben nichts
+
+## highway-signs-canada
+Name in handwriting
+= Name in Schreibschrift
+Provincial arms on top
+= Wappen der Provinz oben
+B.C. below
+= B.C. ganz unten
+Name in block letters
+= Name in Druckbuchstaben
+The letters NB
+= Die Buchstaben NB
+Outline of the province
+= Umriss der Provinz
+The word ROUTE
+= Das Wort ROUTE
+Polar bear
+= Eisbär
+Crown on top
+= Oben eine Krone
+Trees on green
+= Bäume auf Grün
+Three lilies
+= Drei Lilien
+Three bundles of wheat
+= Drei Weizengarben
+
+## highway-signs-usa
+Small foot, bottom left
+= Kleiner Fuß unten links
+The Big Dipper
+= Der Große Wagen
+The North Star
+= Der Polarstern
+Corner cut off
+= Ecke abgeschnitten
+Name on top
+= Name oben
+Slanted right side
+= Schräge rechte Seite
+Small notch
+= Kleine Kerbe
+State flag, red C
+= Flagge des Staats, rotes C
+Sharp corner, thick border
+= Spitze Ecke, dicker Rand
+Long coast on the right
+= Lange Küste rechts
+Right side bulges out
+= Rechte Seite wölbt sich vor
+Straight left side
+= Gerade linke Seite
+Narrow at the top
+= Oben schmal
+Wide at the bottom
+= Unten breit
+Black shape on white
+= Schwarzer Umriss auf Weiß
+Read the name
+= Lies den Namen
+The letters LA
+= Die Buchstaben LA
+Toe of the boot
+= Spitze des Stiefels
+Thin black line
+= Dünne schwarze Linie
+Line below it
+= Linie darunter
+M on top
+= M oben
+Yellow bar on top
+= Gelber Balken oben
+Boot heel hangs down
+= Stiefelabsatz hängt nach unten
+Thick black border
+= Dicker schwarzer Rand
+Covered wagon with oxen
+= Planwagen mit Ochsen
+Point at the bottom
+= Unten eine Spitze
+Name inside
+= Name darin
+Face looking left
+= Gesicht, schaut nach links
+Red sun symbol
+= Rotes Sonnenzeichen
+Round bump on top
+= Oben eine runde Beule
+Wide point below
+= Unten eine breite Spitze
+No M on top
+= Oben kein M
+Wavy right side
+= Wellige rechte Seite
+Wavy top
+= Oben wellig
+Handle of the pan
+= Stiel der Pfanne
+The pan
+= Die Pfanne
+Round top
+= Oben rund
+Flat top
+= Oben flach
+R.I. on top
+= R.I. ganz oben
+Palm tree and moon
+= Palme und Mond
+Long flat strip with name
+= Langer flacher Streifen mit Namen
+Name below the number
+= Name unter der Nummer
+Face of George Washington
+= Gesicht von George Washington
+Rounded corner
+= Runde Ecke
+Notch in the corner
+= Kerbe in der Ecke
+And on the other side
+= Und auf der anderen Seite
+Small point
+= Kleine Spitze
+Cowboy on a bucking horse
+= Cowboy auf bockendem Pferd

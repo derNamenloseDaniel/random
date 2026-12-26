@@ -4,12 +4,12 @@
 <title>Learnable Pole Plates Japan</title>
 <meta name="description" content="Learn the pole plates and guy wire covers of Japan's ten power companies on a map, with a click quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-pole-plates-japan.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=37"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=38"></script>
 <script src="learn/city-tips.js?v=1" data-cities="pole-plates-japan.js?v=948035"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=7"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12">
+<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12"><link rel="stylesheet" href="learn/look.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
@@ -24,6 +24,20 @@ window.LEARN = {
       kanji:{n:"Place name in kanji", h:322, s:60, k:"Written from left to right: Tokyo. From top to bottom: Kansai."},
       kana:{n:"Katakana", h:214, s:72, k:"Text on the right: Chugoku. On the left: Shikoku. One letter and many numbers: Kyushu."},
       num:{n:"Almost only numbers", h:150, s:48, k:"Two-digit numbers below each other: Hokkaido. Lines between the numbers: Okinawa."}
+    },
+    marks:{
+      hokkaido:[[33, 11, 34, 16.5, "Small numbers on top"], [33, 28.5, 34, 63, "Two-digit numbers below each other"]],
+      tohoku:[[16, 29, 69, 42, "One wide plate"], [20, 32, 62, 11, "Name of the line"], [30, 48, 40, 19, "Large number"]],
+      tokyo:[[29, 15, 42, 16, "Kanji from left to right"], [37, 41, 26, 21, "One large number"], [28, 80, 44, 10, "Date at the bottom"]],
+      "tokyo/2":[[29, 15, 42, 15, "Kanji from left to right"], [39, 30, 22, 47, "Dark plate, the number runs down"]],
+      chubu:[[31, 4, 38, 13, "Round ends"], [36, 18, 28, 66, "Katakana, then numbers"]],
+      hokuriku:[[9, 13, 82, 32, "Several wide, flat plates"], [18, 16, 27, 10, "Four digits"], [11, 27, 78, 15, "A letter and a long number"]],
+      kansai:[[36, 10, 28, 56, "Name from top to bottom"], [36, 67, 28, 13, "Number below it"]],
+      "kansai/2":[[36, 10, 28, 56, "Katakana from top to bottom"], [32, 67, 36, 13, "Number below it"]],
+      chugoku:[[33, 0, 34, 21, "Often an orange arrow"], [29, 33, 45, 22, "Katakana on the right"], [47, 60, 27, 15, "Number on the right"]],
+      shikoku:[[42, 3, 16, 11, "Logo on top"], [26, 21, 47, 23, "Katakana on the left"], [26, 48, 24, 16, "Number on the left"]],
+      kyushu:[[45, 21, 25, 18, "One large katakana letter"], [47, 40, 21, 47, "Numbers from top to bottom"], [30, 49, 10, 21, "Small numbers on the left"]],
+      okinawa:[[30, 2, 40, 45, "Lines between the numbers"], [30, 48, 40, 50, "Two more plates below"]]
     },
     hints:{
       hokkaido:"Tall and full of two-digit numbers, the small ones on top.",
@@ -44,6 +58,14 @@ window.LEARN = {
     groups:{
       striped:{n:"Yellow and black", h:46, s:86, k:"Thin all the way: the north. Thick at the bottom: the west. Long blocks: Chubu."},
       plain:{n:"Yellow or orange", h:14, s:80, k:"Black joint: Tokyo. Bulb: Chugoku. Wide box: Kyushu."}
+    },
+    marks:{
+      hokkaido:[[28, 7, 44, 83, "The same width all the way"]], tohoku:[[28, 7, 44, 83, "The same width all the way"]],
+      tokyo:[[37, 44, 27, 14, "Black joint"], [27, 58, 33, 33, "Thicker below it"]],
+      chubu:[[48, 7, 22, 27, "Long black block"], [44, 33, 21, 17, "Long yellow block"], [27, 48, 35, 42, "Both again, thicker"]],
+      hokuriku:[[44, 7, 27, 38, "Thin on top"], [22, 50, 43, 41, "Thick below"]], kansai:[[44, 7, 27, 38, "Thin on top"], [22, 50, 43, 41, "Thick below"]],
+      chugoku:[[44, 6, 24, 50, "Orange, no stripes"], [23, 57, 44, 28, "Bulb near the bottom"]],
+      kyushu:[[45, 6, 26, 38, "Thin rod"], [21, 44, 48, 48, "Wide orange box"]]
     },
     hints:{
       hokkaido:"Black tape around thin yellow, often very long.",
@@ -80,6 +102,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=40"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=14"></script>
-<script src="learn/quiz.js?v=64"></script><script src="learn/places/japan-poles.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=36"></script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=41"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/quiz.js?v=65"></script><script src="learn/places/japan-poles.js?v=2"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>

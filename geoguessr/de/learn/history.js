@@ -21,15 +21,16 @@
   function add(r) {
     window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0]); save("learn.rounds", rounds.slice(-KEEP));
     if (r.set === "due" || r.set === "short") return {say:r.missed ? "Gut, dass du es geprüft hast. Was falsch war, kommt bald wieder." : "Alles richtig! Durch Wiederholen bleibt es hängen.", kept:0, med:r.med};
-    const had = worth(r.store, r.mode)?.now || 0, sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
+    const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
     Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
-    const gone = before ? today - dayOf(before) : 0; let say;
+    const gone = before ? today - dayOf(before) : 0; let say; const proof = !r.missed && was0?.p && was0.left <= 0 && counts(e); // it was due and still known: full points, and one day more until the next time
+    if (proof) e.x = was0.extra + 1;
     if (!r.missed) {
       e.np++; e.p = now; e.hard = r.hard; e.show = r.show; e.keep = Math.max(e.keep, gone); if (r.ms && (!e.ms || r.ms < e.ms)) e.ms = Math.round(r.ms);
       if (!e.lv) { e.lv = 1; e.s = today; } else if (today - e.s >= GAP[e.lv]) { e.lv = Math.min(GAP.length - 1, e.lv + 1); e.s = today; }
       e.due = today + GAP[e.lv];
       if (r.set === "all") for (const q in sets) { const o = sets[q]; if (o !== e && o.p && o.store === e.store && o.mode === e.mode && o.type === e.type && !o.row === !e.row) o.due = Math.max(o.due, e.due); } // the whole map includes its parts
-      say = !before ? `Deine erste perfekte Runde hier. Schaffst du es ${inDays(GAP[1])} noch mal?` : gone ? `Nach ${gone === 1 ? "einem Tag" : gone + " Tagen"} immer noch perfekt! Nächste Prüfung ${inDays(GAP[e.lv])}.` : `Wieder perfekt. Am besten bleibt es hängen, wenn du ${inDays(GAP[e.lv])} wiederkommst.`;
+      say = !before ? `Deine erste perfekte Runde hier. Schaffst du es ${inDays(GAP[1])} noch mal?` : proof ? `Nach ${plural(gone, "day")} immer noch perfekt! Wieder volle Punkte, jetzt für ${plural(was0.days + 1, "day")}.` : gone ? `Nach ${gone === 1 ? "einem Tag" : gone + " Tagen"} immer noch perfekt! Nächste Prüfung ${inDays(GAP[e.lv])}.` : `Wieder perfekt. Am besten bleibt es hängen, wenn du ${inDays(GAP[e.lv])} wiederkommst.`;
     } else {
       if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
       say = before && gone ? `${r.missed} vergessen nach ${gone === 1 ? "einem Tag" : gone + " Tagen"}. Das ist normal, und beim zweiten Mal geht es schneller.` : r.missed < 4 && r.n > 4 ? `Ganz knapp: Nur ${r.missed} ${r.missed === 1 ? "fehlte" : "fehlten"} zur perfekten Runde.` : was && e.best > was ? `Dein bisher bestes Ergebnis: ${e.best} von ${r.n} beim ersten Versuch.` : `${r.n - r.missed} von ${r.n} beim ersten Versuch. Mit jeder Runde werden es mehr.`;
@@ -37,11 +38,18 @@
     save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:(w?.now || 0) - had, med:r.med};
   }
 
-  /* ---- points: a perfect round with everything (not in order, not only a part) earns them. Without another one they lose value, the harder the sooner. [name, points, what is left of them, days] ---- */
+  /* ---- points: a perfect round with everything (not in order, not only a part) earns them. Without another one they lose value, the harder the sooner. [name, points, what is left of them, days]. Every round that proves it after that time adds one day ---- */
   const LEVELS = [null, ["Einsteiger", 1, .5, 7], ["Fortgeschritten", 3, 1.5, 5], ["Könner", 5, 2.5, 4], ["Profi", 15, 5, 2]], num = n => n.toLocaleString(document.documentElement.lang || "en");
+  const counts = e => e.set === "all" && !e.row; // the whole quiz, all countries or those in Street View. e.x: days won by proving it
   function worth(store, mode, sets = load("learn.sets", {})) {
-    const lv = mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv; if (!lv) return null; const [name, max, low, days] = LEVELS[lv], own = Object.entries(sets).filter(([k, e]) => e.store === store && String(e.mode) === String(mode) && e.set === "all" && !e.row && !/\.sv(\.|$)/.test(k));
-    const p = Math.max(0, ...own.map(([, e]) => e.p || 0)), left = days - (Date.now() - p) / 864e5; return {lv, name, max, days, p, total:p ? max : 0, now:!p ? 0 : left > 0 ? max : low, left:Math.ceil(left)};
+    const lv = mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv; if (!lv) return null; const [name, max, low, least] = LEVELS[lv], own = Object.values(sets).filter(e => e.store === store && String(e.mode) === String(mode) && counts(e)), extra = Math.max(0, ...own.map(e => e.x || 0)), days = least + extra;
+    const p = Math.max(0, ...own.map(e => e.p || 0)), left = days - (Date.now() - p) / 864e5; return {lv, name, max, days, extra, p, total:p ? max : 0, now:!p ? 0 : left > 0 ? max : low, left:Math.ceil(left)};
+  }
+  /* a whole lesson: every exercise in it was done without a mistake once. It is worth more than a quiz and never fades. As hard as the hardest quiz of the map */
+  const SCHOOL = [0, 10, 20, 30, 50];
+  function lesson(m) { const lv = Math.max(...m.modes.map(o => o.lv)), path = load("learn.path", null), p = load(m.store + ".lesson", {}).done || load(m.store + ".steps", {}).done || (path?.map === m.key && path.of && path.got === path.of ? path.at : 0); return {lv, max:SCHOOL[lv], p, total:p ? SCHOOL[lv] : 0}; }
+  function learned(store, kind, [got, of]) { // writes down that the lesson is complete, gives back the points. kind: where the page keeps its lesson
+    const m = mapBy(store), o = load(store + "." + kind, {}); if (!m || !of || got < of || o.done) return 0; o.done = Date.now(); save(store + "." + kind, o); window.Sync?.touch(true); return lesson(m).max;
   }
   const RANK = ['<path d="M5 15l7-6 7 6"/>', '<path d="M5 11l7-6 7 6M5 19l7-6 7 6"/>', '<path d="M5 9l7-5.500 7 5.500M5 15l7-5.500 7 5.500M5 21l7-5.500 7 5.500"/>', '<path class="f" d="M3 7l4.500 4L12 4l4.500 7L21 7l-2 12H5z"/>'], rank = lv => `<svg viewBox="0 0 24 24" aria-hidden="true">${RANK[lv - 1]}</svg>`;
   const pts = n => n === 1 ? "1 Punkt" : `${num(n)} Punkte`;
@@ -64,7 +72,7 @@
   const starsIn = store => ["lesson", "steps"].reduce((s, k) => { const o = load(store + "." + k, {}), a = {...Object.fromEntries(Object.keys(o.did || {}).map(q => [q, 3])), ...o.stars}; return s + Object.values(a).reduce((x, y) => x + (+y || 0), 0); }, 0);
   function tally() { // how much there is of everything
     const maps = window.LEARN_CATALOG?.maps || [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), sum = (l, f) => l.reduce((s, x) => s + f(x), 0);
-    return {areas:sum(maps, m => Object.values(load(m.store + ".levels", {})).filter(v => v >= 3).length), perfect:sum(own, e => e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0)};
+    return {areas:sum(maps, m => Object.values(load(m.store + ".levels", {})).filter(v => v >= 3).length), perfect:sum(own, e => counts(e) && e.np || 0), stars:sum(maps, m => starsIn(m.store)), points:sum(maps, m => lesson(m).total + sum(m.modes, o => worth(m.store, o.id, sets)?.total || 0)), memory:Math.max(0, ...own.map(e => e.keep || 0)), answers:sum(Object.values(load("learn.log", {})), v => v || 0)};
   }
   function marks() { // writes down what is new and gives it back, the best first
     if (!window.LEARN_CATALOG) return []; const old = load("learn.marks", null), m = {...old}, t = tally(), now = Date.now(), fresh = [], sets = load("learn.sets", {}), own = Object.values(sets).filter(e => mapBy(e.store)), once = own.every(e => !e.p || e.np === 1) && own.filter(e => e.p).map(e => e.p).sort((a, b) => a - b); let n = 0; const days = Object.entries(load("learn.log", {})).sort().map(([d, v]) => [n += v || 0, d]);
@@ -172,5 +180,5 @@
   let beside = false, woke = -1e9; const off = (d, e) => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom); };
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
-  window.HIST = {marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, profileCard, share, button, solid, ICON, clear() { try { localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

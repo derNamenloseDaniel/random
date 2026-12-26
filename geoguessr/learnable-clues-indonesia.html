@@ -4,12 +4,12 @@
 <title>Learnable Clues Indonesia</title>
 <meta name="description" content="Learn the regional clues of Indonesia on a map: roofs, fences, poles and landscapes that only a few provinces have, with a photo quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-clues-indonesia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=37"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=38"></script>
 <script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=7"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12">
+<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12"><link rel="stylesheet" href="learn/look.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
@@ -19,6 +19,44 @@ window.LEARN = {
   key:"indonesia-clues", id:"idclues", country:"Indonesia", title:"Learnable Clues Indonesia", placeholder:"e.g. Bali, painted fence or Siger", search:"indonesia",
   layers:[{
     id:"clue", label:"Clues", unit:["clue", "clues"], clues:["province", "provinces"], ask:"image", show:"abbr", beside:true, thing:"clue",
+    marks:{
+      gadang:[[45, 28, 18, 48.5, "Tall, pointed spire"], [20.5, 45, 21, 36, "Several more beside it"]],
+      karo:[[9.5, 6.5, 54, 37, "Crown of four gables"]],
+      nias:[[16, 2.5, 56.5, 55, "Very steep roof"], [43.5, 81.5, 36.5, 17.5, "Thick posts below"]],
+      riauhorn:[[49, 21, 13.5, 16, "Small crossed boards"], [30, 38.5, 51, 57, "Richly carved gable"]],
+      bangka:[[28.5, 14.5, 43, 9, "Red tiles along the edges"], [29.5, 21, 41, 33, "Gray sheets between them"]],
+      joglo:[[35, 20, 22, 31, "Steep hat in the middle"], [1, 44.5, 99, 22.5, "Flat roof around it"]],
+      candibentar:[[23.5, 3.5, 19.5, 68.5, "One half"], [54, 3.5, 20, 68.5, "Its mirror image"], [40.5, 0, 16, 31.5, "Nothing above the gap"]],
+      sumba:[[1.5, 20, 14.5, 46.5, "Tall narrow peak"]],
+      banjar:[[43.5, 6.5, 37, 34, "Very steep roof"]],
+      bugis:[[17.5, 13, 27.5, 26.5, "Flat steps in the gable"]],
+      fence:[[0, 45.5, 100, 41.5, "Low, white with blue, red"]],
+      bollard:[[11, 26, 16.5, 21, "Yellow on top"], [11, 46.5, 16.5, 21, "White in the middle"], [11, 67, 16.5, 20.5, "Black at the bottom"]],
+      greenbridge:[[0, 49.5, 32, 45.5, "Bright green footpath"], [43.5, 45.5, 56.5, 25, "Yellow rail"]],
+      siger:[[28, 15, 43.5, 37.5, "Crown with many points"]],
+      sticks:[[4, 44.5, 55.5, 51.5, "Low sticks in a row"]],
+      quadpod:[[25, 48.5, 49, 45, "Four metal legs"], [20.5, 0, 57.5, 57, "Big satellite dish"]],
+      strips:[[20.5, 44.5, 27.5, 55.5, "Strip for the wheels"], [52, 44.5, 28, 55.5, "Second strip"], [42, 54, 12, 46, "Grass between them"]],
+      penjor:[[49, 19, 21, 56.5, "Tall bamboo that bends over"], [14.5, 0, 11.5, 39.5, "Decorated"]],
+      blueyellow:[[7.5, 34.5, 17.5, 65.5, "Yellow and blue bollard"], [22.5, 46, 28.5, 27, "Fence in the same colors"]],
+      indent:[[44, 8, 12, 85.5, "Long flat groove"]],
+      coal:[[53.5, 47.5, 31, 17, "Barge with black heaps"]],
+      salt:[[18, 82.5, 23, 17.5, "White heap of salt"], [49.5, 54, 26.5, 19, "Flat pond"]],
+      channel:[[32.5, 56.5, 35, 9, "Short bar holds both supports"]],
+      triangle:[[38.5, 40.5, 23, 19, "Small, narrower at the bottom"]],
+      trident:[[44, 7.5, 12, 41, "The middle one stands higher"]],
+      extended:[[26, 7, 14, 31.5, "Pole goes on far above"]],
+      boxpole:[[39.5, 40.5, 21, 21.5, "Small rectangle below the bar"]],
+      longpole:[[47, 37, 44, 51.5, "One very long support"], [81, 35.5, 10.5, 10, "Out to the end"]],
+      steep:[[31, 63.5, 38, 8.5, "Flat beam below"], [26.5, 40, 16, 26.5, "Steep support"], [57, 40, 16.5, 26.5, "Another steep one"]],
+      twopole:[[9.5, 37, 24.5, 32, "One support here"], [31.5, 37, 32.5, 32, "And one on this side"]],
+      onepole:[[30.5, 37, 33.5, 34.5, "Only one support, long side"]],
+      west:[[30, 36.5, 61, 53.5, "One very long support"], [80.5, 35, 11, 10.5, "Out to the end"]],
+      paintst:[[58, 23.5, 20.5, 15, "Light blue"], [59, 38, 18.5, 8.5, "Gap between the colors"], [58, 46, 20.5, 15, "Green"]],
+      paintki:[[58.5, 24, 19.5, 15, "Light purple"], [58.5, 38.5, 19.5, 15.5, "Green right below, no gap"]],
+      paintkt:[[58.5, 24, 19.5, 15, "Pink"], [58.5, 38.5, 19.5, 15.5, "Gray right below, no gap"]],
+      paintsr:[[57, 42.5, 22.5, 16.5, "One yellow stripe"], [57.5, 6.5, 21.5, 17, "Nothing at the very top"]]
+    },
     groups:{
       house:{n:"Roofs and houses", h:18, s:74, k:"The roof shows it first: its shape, then what it is made of."},
       road:{n:"Beside the road", h:212, s:70, k:"Fences, bollards, bridges and signs that only a few places have."},
@@ -56,6 +94,6 @@ window.LEARN = {
   for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; }
 }
 </script>
-<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=40"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=14"></script>
-<script src="learn/quiz.js?v=64"></script><script src="learn/places/indonesia-clues.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=36"></script>
+<script src="learn/geo/indonesia-provinces.js?v=1"></script><script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=41"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/quiz.js?v=65"></script><script src="learn/places/indonesia-clues.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>

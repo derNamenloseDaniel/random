@@ -2640,8 +2640,8 @@ Tiny circles in most letters.
 = Winzige Kreise in den meisten Buchstaben.
 Small hooks on top, and more signs below the letters.
 = Oben kleine Haken, unter den Buchstaben weitere Zeichen.
-Like Thai, but rounder and with fewer circles.
-= Wie Thai, aber runder und mit weniger Kreisen.
+Like Thai, but rounder, with more curves.
+= Wie Thai, aber runder und geschwungener.
 Circles and straight strokes, put together in blocks.
 = Kreise und gerade Striche, zu Blöcken zusammengesetzt.
 Simple, curved letters between the dense Chinese ones.
@@ -3932,8 +3932,8 @@ No black, white at the back. In Turkey the post is flat.
 = Kein Schwarz, hinten weiß. In der Türkei ist der Pfosten flach.
 Tiny circles in most letters.
 = Winzige Kreise in den meisten Buchstaben.
-Like Thai, but rounder and with fewer circles.
-= Wie Thai, aber runder und mit weniger Kreisen.
+Like Thai, but rounder, with more curves.
+= Wie Thai, aber runder und geschwungener.
 At both ends of the car. The first two are short, in Namibia they are long.
 = Vorne und hinten am Auto. Meist kurz, in Namibia lang.
 One row from the bottom to the top.

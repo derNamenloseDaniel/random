@@ -44,7 +44,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     journey:[[`: "earlier"`, `: "früher"`], [`[t.stars, "stars"]`, `[t.stars, "Sterne"]`], [`[t.points, "points"]`, `[t.points, "Punkte"]`]],
     catalog:[[/topic:"Bundesstaaten"(?=, country:"(?:Deutschland|Österreich)")/g, `topic:"Bundesländer"`], ["2-digit", "2-stellig"], ["3-digit", "3-stellig"]],
     profile:[[`toLocaleDateString("en"`, `toLocaleDateString("de"`]],
-    overview:[[`[learned, "learned"]`, `[learned, "gelernt"]`], 
+    overview:[[`[learned, "learned", `, `[learned, "gelernt", `], 
       [`"written"`, `"geschrieben"`], [`e.type === "towns" && "towns"`, `e.type === "towns" && "Orte"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[

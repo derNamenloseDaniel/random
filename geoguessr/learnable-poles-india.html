@@ -4,12 +4,12 @@
 <title>Learnable Poles India</title>
 <meta name="description" content="Learn the pole tops, pole shapes and pole paint of India's states on a map, with a click quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-poles-india.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=37"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=38"></script>
 <script src="learn/city-tips.js?v=1" data-cities="poles-india.js?v=853725"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=7"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12">
+<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12"><link rel="stylesheet" href="learn/look.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
@@ -21,6 +21,22 @@ window.LEARN = {
     id:"top", label:"Pole tops", unit:["state", "states"], ask:"image", show:"image", thing:"pole top",
     same:[["PB", "HR"], ["ML", "AR"]],
     also:{MH:["CT", "MP"], MZ:["AS", "ML"]},
+    marks:{
+      KA:[[44, 9.5, 12, 19, "Middle one on the pole"], [42, 56.5, 16, 43.5, "Concrete pole"]],
+      MN:[[14.5, 18.5, 71, 38.5, "All metal"], [45.5, 54.5, 9, 45.5, "Even the pole is metal"]],
+      AS:[[46.5, 6.5, 16.5, 47, "Tip bent to the side"]],
+      MH:[[11.5, 36, 77, 41.5, "Triangle, point down"]],
+      MP:[[19, 21, 62, 26, "Flat upside-down A"], [19, 54.5, 62, 26, "Often one more below"]],
+      CT:[[24.5, 38.5, 51, 33.5, "Flat below, no point"], [11.5, 35.5, 77, 6, "Below the crossbar"]],
+      PB:[[40.5, 17, 19, 26, "Small window on top"]],
+      WB:[[39.5, 17, 21, 65.5, "Tall, narrow rectangle"]],
+      "WB/2":[[16.5, 22.5, 67, 8.5, "First crossbar"], [7.5, 47, 85, 8, "Second crossbar"], [19.5, 27.5, 7, 22.5, "Linked at the sides"]],
+      ML:[[27.5, 19.5, 45, 45.5, "Two slanted bars, an arrow"]],
+      MZ:[[18.5, 10.5, 63, 23.5, "Two insulators on each bar"], [18.5, 50.5, 63, 32, "More bars, the same length"]],
+      GA:[[31, 29, 38, 8, "Short bar"], [11.5, 50, 77, 8.5, "Longer bar right below"]],
+      HR:[[40.5, 17, 19, 26, "Small window on top"]],
+      AR:[[27.5, 19.5, 45, 45.5, "Two slanted bars, an arrow"]]
+    },
     groups:{
       pins:{n:"Tridents", h:150, s:48, k:"Three insulators, the middle one higher. All metal: Manipur. Middle tip bent: Assam."},
       frame:{n:"Frames", h:214, s:72, k:"A shape at the crossbar: triangle, A, trapezoid, window or rectangle."},
@@ -35,6 +51,20 @@ window.LEARN = {
   }, {
     id:"body", label:"Poles and paint", unit:["state", "states"], ask:"image", show:"image", thing:"pole",
     same:[["AP", "TG"], ["HP", "UT"]],
+    marks:{
+      GJ:[[40, 24, 20, 42, "Long hole, right through"]],
+      AP:[[38, 23, 24.5, 43, "Long dent, not a hole"]],
+      KL:[[44, 18.5, 17, 28.5, "Round holes in metal"]],
+      "KL/2":[[35, 32.5, 33.5, 23.5, "Small orange or yellow sign"]],
+      HP:[[26, 0, 15.5, 100, "Thin and gray"], [57.5, 0, 15.5, 100, "Sometimes several together"]],
+      TN:[[31, 28.5, 38, 15, "White"], [31, 43, 38, 15, "Black"], [31, 57.5, 38, 15, "White again"]],
+      DL:[[29.5, 17, 41, 76.5, "Five or more thin stripes"]],
+      BR:[[29.5, 21, 41, 60.5, "Exactly four thick stripes"]],
+      "BR/2":[[30.5, 33, 39.5, 58.5, "Four stripes, red and white"]],
+      AN:[[31, 23, 33, 54, "Black sticker"], [36.5, 38, 22, 23.5, "White arrow"]],
+      TG:[[38, 23, 24.5, 43, "Long dent, not a hole"]],
+      UT:[[26, 0, 15.5, 100, "Thin and gray"], [57.5, 0, 15.5, 100, "Sometimes several together"]]
+    },
     groups:{
       shape:{n:"Shape of the pole", h:285, s:48, k:"Holes: Gujarat, in metal Kerala. Long dents: Andhra Pradesh and Telangana. Mesh: Sikkim."},
       paint:{n:"Paint and stickers", h:46, s:84, k:"White, black, white: Tamil Nadu. Yellow and black: many thin stripes in Delhi, four thick ones in Bihar."}
@@ -66,6 +96,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=40"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=14"></script>
-<script src="learn/quiz.js?v=64"></script><script src="learn/places/india-poles.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=36"></script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=41"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/quiz.js?v=65"></script><script src="learn/places/india-poles.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>

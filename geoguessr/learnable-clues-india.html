@@ -4,12 +4,12 @@
 <title>Learnable Clues India</title>
 <meta name="description" content="Learn the regional clues of India on a map: roofs, rickshaws, bridges, poles and plants that only a few states have, with a photo quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-clues-india.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=37"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=38"></script>
 <script src="learn/city-tips.js?v=1" data-cities="poles-india.js?v=853725"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=7"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12">
+<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12"><link rel="stylesheet" href="learn/look.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
@@ -19,6 +19,41 @@ window.LEARN = {
   key:"india-clues", id:"inclues", country:"India", title:"Learnable Clues India", placeholder:"e.g. Kerala, rickshaw or prayer flags", search:"india",
   layers:[{
     id:"clue", label:"Clues", unit:["clue", "clues"], clues:["state", "states"], ask:"image", show:"abbr", thing:"clue",
+    marks:{
+      tinhip:[[40.5, 0, 8, 6.5, "Spike on top"], [0, 2, 83.5, 24.5, "Large, steep metal roof"]],
+      panel:[[4.5, 17, 27, 53.5, "White squares, thin dark beams"]],
+      gurdwara:[[57, 19.5, 23, 42, "Large dome"], [4.5, 48, 13, 24.5, "Small domes at the corners"]],
+      tuktuk:[[39, 18.5, 46.5, 19.5, "Black roof"], [26.5, 44, 59, 35.5, "Yellow body"]],
+      nagatuk:[[22, 16.5, 58.5, 20.5, "Yellow roof"], [17, 49, 65, 28.5, "Black body"]],
+      greentuk:[[0, 9, 68.5, 17, "Yellow roof"], [0, 48, 83.5, 44, "Green body"]],
+      erick:[[3, 26.5, 48.5, 60.5, "Small and open, often blue"]],
+      blacktaxi:[[22.5, 23.5, 48, 21.5, "Yellow roof"], [0, 39.5, 100, 36.5, "Black body"]],
+      sikkimtaxi:[[11.5, 50, 23.5, 16, "Yellow hood"]],
+      treewbw:[[30, 65, 8, 19.5, "White, black, white"], [37, 65, 7.5, 16.5, "Same on the next tree"]],
+      treered:[[9, 53, 16.5, 45, "Four red and white bands"]],
+      bamboo:[[19, 62.5, 71.5, 36, "Fence of thin bamboo sticks"]],
+      prayer:[[34.5, 42, 49.5, 16.5, "Rows of small flags"], [5, 13.5, 33.5, 42, "Tall narrow ones on poles"]],
+      meter:[[24, 13.5, 20, 34, "Mint green box"], [51, 18, 16.5, 14.5, "Small window"]],
+      kiln:[[31.5, 6, 9.5, 54, "One tall chimney"]],
+      shivaji:[[11.5, 11, 42, 46.5, "Rider on a horse"]],
+      communist:[[76, 14, 17, 35, "Hammer and sickle"]],
+      dmk:[[28, 10.5, 56.5, 24.5, "Black on top"], [28, 34, 56.5, 24.5, "Red below"]],
+      bluebridge:[[18, 33.5, 17, 49.5, "White block, blue edge"]],
+      pinkbridge:[[25, 32.5, 11.5, 55.5, "Upright: red, pink or orange"], [34, 40.5, 17.5, 11.5, "Flat: white"]],
+      polestripes:[[29.5, 17, 41, 76.5, "Five or more thin stripes"]],
+      indtrident:[[44, 9.5, 12, 19, "Middle one on the pole"], [42, 56.5, 16, 43.5, "Concrete pole"]],
+      mptop:[[19, 21, 62, 26, "Flat upside-down A"], [19, 54.5, 62, 26, "Often one more below"]],
+      mhtop:[[11.5, 36, 77, 41.5, "Triangle, point down"]],
+      cttop:[[24.5, 38.5, 51, 33.5, "Flat below, no point"], [11.5, 35.5, 77, 6, "Below the crossbar"]],
+      window:[[40.5, 17, 19, 26, "Small window on top"]],
+      wbtop:[[39.5, 17, 21, 65.5, "Tall, narrow rectangle"]],
+      goatop:[[31, 29, 38, 8, "Short bar"], [11.5, 50, 77, 8.5, "Longer bar right below"]],
+      holes:[[40, 24, 20, 42, "Long hole, right through"]],
+      dents:[[38, 23, 24.5, 43, "Long dent, not a hole"]],
+      klpole:[[44, 18.5, 17, 28.5, "Round holes in metal"]],
+      hppole:[[26, 0, 15.5, 100, "Thin and gray"], [57.5, 0, 15.5, 100, "Sometimes several together"]],
+      brpole:[[29.5, 21, 41, 60.5, "Exactly four thick stripes"]]
+    },
     groups:{
       house:{n:"Roofs and houses", h:18, s:74, k:"Look at the tiles first, then at the walls."},
       road:{n:"Beside the road", h:212, s:70, k:"Rickshaws, paint on trees, fences and bridges."},
@@ -56,6 +91,6 @@ window.LEARN = {
   for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; }
 }
 </script>
-<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=40"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=14"></script>
-<script src="learn/quiz.js?v=64"></script><script src="learn/places/india-clues.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=36"></script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=41"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/quiz.js?v=65"></script><script src="learn/places/india-clues.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>

@@ -5,20 +5,30 @@
 <title>Lernkarte: Schrift auf Schildern</title>
 <meta name="description" content="Lern, das Land an der Schrift auf Schildern zu erkennen: an der Schriftart, an besonderen Buchstaben wie ł oder ő und am Wort für Straße. Für alle Länder in GeoGuessr.">
 <link rel="alternate" hreflang="en" href="../learnable-writing-world.html">
-<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=55c9b9"></script>
+<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=9fe6cb"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=7"><link rel="stylesheet" href="../learn/quiz.css?v=46">
 <link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=5">
-<link rel="stylesheet" href="../learn/duel.css?v=4"><link rel="stylesheet" href="../learn/teach.css?v=12">
+<link rel="stylesheet" href="../learn/duel.css?v=4"><link rel="stylesheet" href="../learn/teach.css?v=12"><link rel="stylesheet" href="../learn/look.css?v=1">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="learn/words.js?v=2d539e"></script><script src="learn/catalog.js?v=805224"></script><script src="learn/related.js?v=d68015"></script>
-<script src="../learn/data/world-writing.js?v=1"></script><script src="learn/names/world-writing.js?v=363b93"></script>
+<script src="../learn/data/world-writing.js?v=2"></script><script src="learn/names/world-writing.js?v=ca2271"></script>
 <script>
 window.LEARN = {
   key:"world-writing", id:"wwriting", country:"Welt", title:"Lernkarte: Schrift auf Schildern", placeholder:"z. B. Litauen oder gatvė", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"script", label:"Schriften", unit:["Schrift", "Schriften"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Schrift", none:"Hier gibt es nur unsere eigenen Buchstaben.",
+    marks:{
+      khmer:[[67.5, 19.5, 10, 62, "Zeichen darüber und darunter"], [6.5, 32.5, 27.5, 18, "Kleine Haken oben"]],
+      korean:[[29, 25, 21.5, 49.5, "Kreis in einem Block"]],
+      japanese:[[52, 40.5, 43.5, 33, "Einfache, runde Zeichen"], [5.5, 39, 44, 34.5, "Dichte chinesische Zeichen"]],
+      devanagari:[[14.5, 34.5, 71, 10, "Strich oben"], [48, 40, 7.5, 30.5, "Senkrechte Striche"]],
+      bengali:[[12, 34, 76, 10, "Strich oben"], [17, 39, 14.5, 32.5, "Dreieck"]],
+      tibetan:[[23.5, 50, 16.5, 34.5, "Langer Strich nach unten"], [58, 50, 18.5, 44, "Noch ein langer Strich"]],
+      greek:[[5, 42, 10.5, 30, "Griechisch: Σ"], [70, 42, 13, 30, "Griechisch: Δ"], [82.5, 42, 13, 30, "Griechisch: Λ"]],
+      cyrillic:[[67, 41.5, 12.5, 29.5, "Gespiegeltes R"], [81.5, 41.5, 13, 29.5, "Gespiegeltes N"]]
+    },
     groups:{
       sea:{n:"Südostasien", h:36, s:80, k:"Thailand, Kambodscha und Laos haben jeweils eine eigene Schrift."},
       east:{n:"Ostasien", h:350, s:62, k:"Korea hat Kreise, Japan geschwungene Zeichen zwischen den dichten, Taiwan nur dichte."},
@@ -28,6 +38,41 @@ window.LEARN = {
     }
   }, {
     id:"letter", label:"Buchstaben", unit:["Buchstabengruppe", "Buchstabengruppen"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Buchstabengruppe", none:"Hier gibt es keine besonderen Buchstaben.",
+    marks:{
+      lt:[[6.5, 36, 12, 37, "Punkt auf dem e"], [41, 42.5, 13.5, 38, "Kleiner Haken unten"]],
+      lv:[[6.5, 37, 12, 36, "Strich oben"], [46.5, 35.5, 13, 44.5, "Komma unten"]],
+      ee:[[6.5, 31.5, 14.5, 41.5, "Welle auf dem o"]],
+      fi:[[32, 40.5, 20, 32.5, "Doppelte Buchstaben"], [5.5, 42, 20.5, 31, "ä, auch doppelt"]],
+      se:[[13, 19.5, 15.5, 53.5, "Ring auf dem a"], [41.5, 24.5, 46, 48.5, "Zusammen mit ä und ö"]],
+      dkno:[[8.5, 35, 25, 38, "a und e in einem"], [45.5, 32, 17.5, 43, "Strich durch das o"]],
+      is:[[6.5, 33.5, 14, 48.5, "Hat nur Island"], [29.5, 33.5, 13.5, 39.5, "Haben auch die Färöer"]],
+      cy:[[6, 36, 36.5, 45.5, "Dach auf w und y"]],
+      pl:[[5.5, 34, 9, 38, "Strich durch das l"], [21.5, 35.5, 30.5, 36.5, "Punkt oder Strich auf z"], [60, 41, 33.5, 39.5, "Haken unten"]],
+      cz:[[14.5, 21.5, 13.5, 50.5, "Haken auf dem r"], [39, 21.5, 16, 50.5, "Haken auf dem e"], [68.5, 19.5, 16, 52.5, "Ring auf dem u"]],
+      sk:[[6.5, 31.5, 24.5, 40.5, "Zeichen am l"], [38.5, 23, 11, 49, "Strich auf dem r"], [57.5, 32, 14.5, 40, "Dach auf dem o"]],
+      hu:[[28, 21.5, 15, 18.5, "Zwei lange Striche oben"], [57.5, 21.5, 15, 18.5, "Auch auf dem u"]],
+      nl:[[5.5, 41, 11.5, 37.5, "i und j zusammen"], [22.5, 46, 71.5, 27.5, "Doppelte Vokale"]],
+      fr:[[6.5, 37.5, 21, 35.5, "o und e in einem"], [82, 37.5, 12.5, 44.5, "Häkchen unter dem c"]],
+      hr:[[6.5, 35.5, 13.5, 37.5, "Strich durch das d"], [27.5, 35, 11, 38, "Strich auf dem c"]],
+      al:[[28.5, 24.5, 16, 48.5, "Zwei Punkte auf dem e"]],
+      ro:[[6, 39, 11.5, 42.5, "Komma unter dem s"], [25.5, 39, 10.5, 42.5, "Komma unter dem t"]],
+      tr:[[7, 35.5, 7.5, 36.5, "i ohne Punkt"], [82.5, 14.5, 11.5, 57.5, "Großes İ mit Punkt"]],
+      mt:[[5.5, 29, 16, 43, "Strich durch das h"]],
+      es:[[19, 25, 16.5, 47, "Welle auf dem n"], [47.5, 35, 14, 47, "Fragezeichen auf dem Kopf"]],
+      pt:[[14, 25, 16, 48, "Welle auf dem a"], [42.5, 25, 16.5, 48, "Welle auf dem o"]],
+      cat:[[46, 41, 8, 16.5, "Punkt zwischen zwei l"]],
+      vn:[[64.5, 37.5, 11.5, 34.5, "Zwei Zeichen oben"], [82, 39.5, 12.5, 39.5, "Eins oben, eins unten"]],
+      ua:[[19, 24.5, 9.5, 47.5, "i mit zwei Punkten"]],
+      kz:[[42.5, 45.5, 13, 33.5, "Kleiner Haken unten"], [24, 45.5, 10.5, 26.5, "Strich hindurch"]],
+      mn:[[28, 35.5, 16.5, 36.5, "o mit Strich in der Mitte"], [56.5, 35.5, 16.5, 50, "Wie ein Ypsilon"]],
+      bg:[[21.5, 35.5, 18.5, 36.5, "Fähnchen oben links"]],
+      rs:[[25.5, 23, 18, 62.5, "Haken nach unten"], [55.5, 23, 18, 49, "Genauso, aber ohne Haken"]],
+      mk:[[17, 23, 13.5, 49, "Strich oben"], [43, 23, 16, 49, "Auch hier Strich oben"]],
+      by:[[31, 25, 17, 60.5, "Bogen auf dem y"]],
+      az:[[6.5, 34, 15.5, 38, "e auf dem Kopf"]],
+      uz:[[36.5, 25.5, 8.5, 20, "Kleines Zeichen nach dem o"], [71.5, 25.5, 8, 20, "Und nach dem g"]],
+      tm:[[31.5, 29, 15.5, 43, "Haken auf dem n"], [56.5, 29, 15.5, 53, "Strich auf dem y"]]
+    },
     groups:{
       north:{n:"Nordeuropa", h:200, s:70, k:"Das Baltikum, die nordischen Länder und Wales."},
       middle:{n:"Mittel- und Westeuropa", h:46, s:84, k:"Oft reicht ein Buchstabe: ł, ř, ő oder ß."},
@@ -38,6 +83,45 @@ window.LEARN = {
     }
   }, {
     id:"street", label:"Straße", unit:["Wort", "Wörter"], clues:["Land", "Länder"], ask:"image", show:"name", dots:true, scope:true, thing:"Wort", none:"Hier gibt es kein besonderes Wort für Straße oder es ist englisch.",
+    marks:{
+      gatve:[[78.5, 39.5, 16, 33.5, "Kleines g. hinter dem Namen"]],
+      iela:[[63, 34, 30.5, 33.5, "iela = Straße"]],
+      tee:[[48.5, 36, 46, 31.5, "tänav = Straße"]],
+      tie:[[54.5, 33.5, 37, 30.5, "katu am Ende"]],
+      vagen:[[43.5, 34.5, 47.5, 37, "-gatan am Ende"]],
+      vei:[[50.5, 35, 42, 28.5, "vei, mit i"]],
+      vej:[[59.5, 34.5, 24.5, 38, "vej, mit j"]],
+      braut:[[48.5, 32.5, 46, 32.5, "braut am Ende"]],
+      stryd:[[5.5, 37.5, 36, 33.5, "Stryd = Straße"]],
+      sraid:[[5.5, 35.5, 33, 30.5, "Sráid = Straße"]],
+      strasse:[[72.5, 35, 12, 31.5, "ß, nicht ss"]],
+      schweiz:[[71, 42.5, 14.5, 23, "ss, nicht ß"]],
+      gasse:[[49, 41.5, 44, 30, "-gasse am Ende"]],
+      straat:[[51.5, 36, 43, 30, "-straat mit doppeltem a"]],
+      rue:[[6, 39, 27, 27, "Rue davor"]],
+      carrer:[[5.5, 41, 35.5, 25.5, "Carrer, nicht Calle"]],
+      kalea:[[54, 35, 40, 31, "kalea hinter dem Namen"]],
+      via:[[5.5, 40.5, 20.5, 26, "Via davor"]],
+      triq:[[5.5, 35.5, 31, 36, "Triq = Straße"]],
+      ulice:[[60, 41.5, 10, 23, "e am Ende, nicht a"]],
+      utca:[[57.5, 35.5, 36.5, 30.5, "utca hinter dem Namen"]],
+      strada:[[5.5, 35.5, 48.5, 30.5, "Strada davor"]],
+      rruga:[[5.5, 41, 34.5, 28.5, "Rruga, mit doppeltem r"]],
+      sokak:[[45.5, 33.5, 49, 32.5, "Sokak = kleine Straße"]],
+      odos:[[5.5, 37.5, 33, 29, "Οδός davor"]],
+      vul:[[5.5, 40.5, 28.5, 31, "Beginnt mit einem в"]],
+      koshesi:[[52, 39.5, 42.5, 26.5, "көшесі hinter dem Namen"]],
+      kochosu:[[52, 39.5, 42.5, 31.5, "көчөсү hinter dem Namen"]],
+      calle:[[5.5, 42, 25, 24.5, "Calle davor"]],
+      carrera:[[7, 32.5, 63, 34, "Carrera davor"], [71.5, 32.5, 22, 34, "Eine Zahl, kein Name"]],
+      rua:[[5.5, 39, 24.5, 27, "Rua davor"]],
+      jalan:[[5, 37.5, 35.5, 33.5, "Jalan davor"]],
+      duong:[[5.5, 41, 33, 32, "Đường davor"], [6.5, 45, 7.5, 20.5, "Oft nur dieses Đ"]],
+      soi:[[25, 30.5, 27, 36, "Soi = Nebenstraße"], [54, 30.5, 21.5, 36, "Oft mit einer Zahl"]],
+      mawatha:[[45, 41, 49.5, 25.5, "Mawatha hinter dem Namen"]],
+      lam:[[59.5, 35, 35, 31, "Lam hinter dem Namen"]],
+      kn:[[18, 32, 26.5, 34, "KN, KG oder KK"], [45.5, 32, 12, 34, "Dann eine Zahl"]]
+    },
     groups:{
       north:{n:"Nordeuropa", h:200, s:70, k:"Oft ein einziges Wort mit dem Namen davor."},
       west:{n:"Westeuropa", h:46, s:84, k:"Deutsch, Niederländisch, Französisch, Italienisch und einige Regionalsprachen."},
@@ -85,6 +169,6 @@ window.LEARN = {
   for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
 }
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=8d60cb"></script><script src="learn/round.js?v=fdddd4"></script><script src="learn/picker.js?v=0eeef2"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fe548b"></script><script src="learn/history.js?v=a95b66"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=9fd1ea"></script><script src="../learn/places/world-writing.js?v=1"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f66630"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=8d60cb"></script><script src="learn/round.js?v=fdddd4"></script><script src="learn/picker.js?v=ee143b"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fe548b"></script><script src="learn/history.js?v=aa6b83"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=f75c20"></script><script src="../learn/places/world-writing.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
 </body></html>

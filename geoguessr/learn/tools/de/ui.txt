@@ -1623,16 +1623,12 @@ Speed {0} of 5, {1} s per question
 = Tempo {0} von 5, {1} s pro Frage
 Speed {0} of 5
 = Tempo {0} von 5
-What your points are worth today. They fade until you repeat the quiz, hard ones sooner
-= So viel sind deine Punkte heute wert. Sie verblassen, bis du das Quiz wiederholst, schwere früher
 Effective score
 = Aktuelle Punkte
 Every quiz you completed, at full value
 = Jedes geschaffte Quiz mit vollem Wert
 Total score
 = Punkte gesamt
-A perfect round with everything earns points, hard quizzes more
-= Eine perfekte Runde mit allem bringt Punkte, schwere Quizze mehr
 Points
 = Punkte
 Perfect
@@ -2307,3 +2303,91 @@ Quiz settings fit on one screen: less text, every button explains itself
 = Quiz-Einstellungen passen auf einen Blick: weniger Text, jeder Knopf erklärt sich selbst
 Introductions of the pole and clue maps start with real photos
 = Einführungen der Mast- und Hinweiskarten beginnen mit echten Fotos
+Picture from close up
+= Bild von nahem
+Picture. Zoom with the wheel, two fingers or a double click
+= Bild. Zoomen mit Mausrad, zwei Fingern oder Doppelklick
+Picture from close up
+= Bild von nahem
+Drawing and real photos
+= Zeichnung und echte Fotos
+More pictures
+= Weitere Bilder
+Picture {0} of {1}
+= Bild {0} von {1}
+Compare
+= Vergleichen
+Photo
+= Foto
+Real photos
+= Echte Fotos
+Still perfect after {0}! Full points again, now for {1}.
+= Nach {0} immer noch perfekt! Wieder volle Punkte, jetzt für {1}.
+Your points now
+= Deine aktuellen Punkte
+The harder the quiz, the more points.
+= Je schwerer das Quiz, desto mehr Punkte.
+After a few days,
+= Nach ein paar Tagen fragt dich
+“Still got it?”
+= „Kannst du es noch?“
+asks you. Do the quiz perfectly again and it counts
+= Schaffst du das Quiz wieder perfekt, zählt es
+in full
+= voll
+, and next time you have
+= , und du hast beim nächsten Mal
+1 day longer
+= 1 Tag länger
+before it asks again.
+= Zeit.
+Level
+= Stufe
+In full for
+= Zählt voll für
+Then still
+= Danach noch
+You have collected this much. Keep playing:
+= So viel hast du schon gesammelt. Spiel weiter:
+Perfect rounds earn points.
+= Perfekte Runden bringen Punkte.
+{0} days
+= {0} Tage
+perfect round of a part
+= perfekte Teilrunde
+perfect rounds of a part
+= perfekte Teilrunden
+lesson completed
+= Lektion geschafft
+lessons completed
+= Lektionen geschafft
+Lessons
+= Lektionen
+Lesson complete!
+= Lektion geschafft!
+A complete lesson earns the most.
+= Am meisten bringt eine ganze Lektion.
+Lesson
+= Lektion
+Perfect, but only a part
+= Perfekt, aber nur ein Teil
+Play the whole quiz to earn its points:
+= Spiel das ganze Quiz, dann gibt es Punkte:
+You already have the points for all of these quizzes.
+= Die Punkte für diese Quizze hast du schon alle.
+{0}. Why no points?
+= {0}. Warum keine Punkte?
+These rounds asked only a part of the quiz, or went in order. {0}
+= Diese Runden fragten nur einen Teil des Quiz ab oder liefen der Reihe nach. {0}
+Every picture opens large: zoom, numbered rings around what counts, comparison with the others. On a computer pointing at it is enough
+= Jedes Bild öffnet sich groß: Zoom, nummerierte Rahmen um das Wichtige, Vergleich mit den anderen. Am Computer reicht es, darauf zu zeigen
+Complete lessons earn 10 to 50 points and never fade
+= Ganze Lektionen bringen 10 bis 50 Punkte und verfallen nicht
+Passing “Still got it?” keeps a quiz at full value for 1 day longer, every time
+= Wer „Kannst du es noch?“ besteht, behält die vollen Punkte jedes Mal 1 Tag länger
+Profile: what the points mean, with a table. Perfect rounds of only a part are counted apart, the “!” shows how to earn their points
+= Profil: Was die Punkte bedeuten, mit Tabelle. Perfekte Teilrunden zählen getrennt, das „!“ zeigt, wie es dafür Punkte gibt
+World quizzes with only Street View countries earn points, earlier rounds too
+= Welt-Quizze nur mit Street-View-Ländern bringen Punkte, auch frühere Runden
+Thai and Lao letters are drawn with their small circles
+= Thailändische und laotische Buchstaben haben jetzt ihre kleinen Kringel

@@ -4,12 +4,12 @@
 <title>Learnable Poles Indonesia</title>
 <meta name="description" content="Learn the pole tops and pole paint of Indonesia's provinces on a map, with a click quiz for GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-poles-indonesia.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=37"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=38"></script>
 <script src="learn/city-tips.js?v=1" data-cities="poles-indonesia.js?v=483756"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=7"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12">
+<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12"><link rel="stylesheet" href="learn/look.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
@@ -21,6 +21,34 @@ window.LEARN = {
     id:"top", label:"Pole tops", unit:["province", "provinces"], ask:"image", show:"image", thing:"pole top",
     same:[["BT", "JK", "JB", "RI", "KR"], ["JT", "YO"], ["NB", "NT"], ["SA", "GO", "ST"], ["KT", "KS", "KI"], ["AC", "SS", "LA", "BE", "JA", "SN"]],
     also:{KT:["JI"], KS:["JI"], KI:["JI"]},
+    marks:{
+      BT:[[38.5, 40.5, 23, 19, "Small, narrower at the bottom"]],
+      JT:[[44, 7.5, 12, 41, "The middle one stands higher"]],
+      BA:[[39.5, 40.5, 21, 21.5, "Small rectangle below the bar"]],
+      NB:[[47, 37, 44, 51.5, "One very long support"], [81, 35.5, 10.5, 10, "Out to the end"]],
+      SA:[[32.5, 56.5, 35, 9, "Short bar holds both supports"]],
+      SU:[[11, 19.5, 12, 19, "One on this side"], [64, 19.5, 27.5, 19, "Two on the other"]],
+      SB:[[31, 63.5, 38, 8.5, "Flat beam below"], [26.5, 40, 16, 26.5, "Steep support"], [57, 40, 16.5, 26.5, "Another steep one"]],
+      JI:[[26, 7, 14, 31.5, "Pole goes on far above"]],
+      KT:[[30.5, 37, 33.5, 34.5, "Only one support, long side"]],
+      AC:[[9.5, 37, 24.5, 32, "One support here"], [31.5, 37, 32.5, 32, "And one on this side"]],
+      SR:[[30, 36.5, 61, 53.5, "One very long support"], [80.5, 35, 11, 10.5, "Out to the end"]],
+      JK:[[38.5, 40.5, 23, 19, "Small, narrower at the bottom"]],
+      JB:[[38.5, 40.5, 23, 19, "Small, narrower at the bottom"]],
+      RI:[[38.5, 40.5, 23, 19, "Small, narrower at the bottom"]],
+      KR:[[38.5, 40.5, 23, 19, "Small, narrower at the bottom"]],
+      YO:[[44, 7.5, 12, 41, "The middle one stands higher"]],
+      NT:[[47, 37, 44, 51.5, "One very long support"], [81, 35.5, 10.5, 10, "Out to the end"]],
+      GO:[[32.5, 56.5, 35, 9, "Short bar holds both supports"]],
+      ST:[[32.5, 56.5, 35, 9, "Short bar holds both supports"]],
+      KS:[[30.5, 37, 33.5, 34.5, "Only one support, long side"]],
+      KI:[[30.5, 37, 33.5, 34.5, "Only one support, long side"]],
+      SS:[[9.5, 37, 24.5, 32, "One support here"], [31.5, 37, 32.5, 32, "And one on this side"]],
+      LA:[[9.5, 37, 24.5, 32, "One support here"], [31.5, 37, 32.5, 32, "And one on this side"]],
+      BE:[[9.5, 37, 24.5, 32, "One support here"], [31.5, 37, 32.5, 32, "And one on this side"]],
+      JA:[[9.5, 37, 24.5, 32, "One support here"], [31.5, 37, 32.5, 32, "And one on this side"]],
+      SN:[[9.5, 37, 24.5, 32, "One support here"], [31.5, 37, 32.5, 32, "And one on this side"]]
+    },
     groups:{
       even:{n:"Pole in the middle", h:214, s:72, k:"The pole meets the crossbar in its middle. Look at the part below the crossbar."},
       uneven:{n:"Pole off-center", h:28, s:82, k:"One side of the crossbar is longer. Count the supports: one is Kalimantan, two is Sumatra or South Sulawesi."}
@@ -39,6 +67,14 @@ window.LEARN = {
     }
   }, {
     id:"paint", label:"Paint", unit:["province", "provinces"], ask:"image", show:"image", thing:"paint",
+    marks:{
+      ST:[[58, 23.5, 20.5, 15, "Light blue"], [59, 38, 18.5, 8.5, "Gap between the colors"], [58, 46, 20.5, 15, "Green"]],
+      KI:[[58.5, 24, 19.5, 15, "Light purple"], [58.5, 38.5, 19.5, 15.5, "Green right below, no gap"]],
+      KT:[[58.5, 24, 19.5, 15, "Pink"], [58.5, 38.5, 19.5, 15.5, "Gray right below, no gap"]],
+      SR:[[57, 42.5, 22.5, 16.5, "One yellow stripe"], [57.5, 6.5, 21.5, 17, "Nothing at the very top"]],
+      KB:[[57, 6, 22.5, 14.5, "Yellow at the very top"], [57, 42.5, 22.5, 16.5, "And in the middle"]],
+      BA:[[27.5, 33, 45, 30.5, "Dark blue with white text"]]
+    },
     groups:{
       two:{n:"Two colors", h:285, s:50, k:"Light blue and green with a gap: Central Sulawesi. Purple on green: East Kalimantan. Pink on gray: Central Kalimantan."},
       one:{n:"One color", h:46, s:84, k:"One yellow stripe: West Sulawesi. A second one at the very top: West Kalimantan. Dark blue: Bali."}
@@ -69,6 +105,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=40"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=14"></script>
-<script src="learn/quiz.js?v=64"></script><script src="learn/places/indonesia-poles.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=36"></script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=41"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/quiz.js?v=65"></script><script src="learn/places/indonesia-poles.js?v=3"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>

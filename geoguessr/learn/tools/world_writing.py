@@ -19,7 +19,7 @@ AR = "EG MA DZ LY SD MR SA KW BH YE IQ SY"  # Arabic without Street View
 SCRIPT = f"""
 thai | sea | Thai | TH | | Tiny circles in most letters. | plonkit/thailand | | โรงเรียน
 khmer | sea | Khmer | KH | | Small hooks on top, and more signs below the letters. | plonkit/thailand | | សាលារៀន
-lao | sea | Lao | LA | | Like Thai, but rounder and with fewer circles. | academy | | ໂຮງຮຽນ
+lao | sea | Lao | LA | | Like Thai, but rounder, with more curves. | academy | | ໂຮງຮຽນ
 korean | east | Korean | KR | | Circles and straight strokes, put together in blocks. | academy | | 초등학교
 japanese | east | Japanese | JP | | Simple, curved letters between the dense Chinese ones. | academy | | NotoSansJP:小学校 とまれ
 chinese | east | Chinese, traditional | TW | HK MO | Only dense characters. In Hong Kong with English, in Macau with Portuguese. | academy | | NotoSansTC:國民小學
@@ -121,7 +121,7 @@ lam | far | lam | BT | | Behind the name. | streets | | Norzin Lam
 kn | far | KN, KG or KK with a number | RW | | The start tells the part of Kigali. | streets | | KN 5 Rd
 """
 W, H = 240, 110
-for a, b, n in [(0xE00, 0xE7F, "NotoSansThai"), (0x1780, 0x17FF, "NotoSansKhmer"), (0xE80, 0xEFF, "NotoSansLao"), (0xAC00, 0xD7A3, "NotoSansKR"), (0x10A0, 0x10FF, "NotoSansGeorgian"), (0x590, 0x5FF, "NotoSansHebrew"),
+for a, b, n in [(0xE00, 0xE7F, "NotoSansThaiLooped"), (0x1780, 0x17FF, "NotoSansKhmer"), (0xE80, 0xEFF, "NotoSansLaoLooped"), (0xAC00, 0xD7A3, "NotoSansKR"), (0x10A0, 0x10FF, "NotoSansGeorgian"), (0x590, 0x5FF, "NotoSansHebrew"),
                 (0xD80, 0xDFF, "NotoSansSinhala"), (0x530, 0x58F, "NotoSansArmenian"), (0x1000, 0x109F, "NotoSansMyanmar"), (0x1200, 0x137F, "NotoSansEthiopic")]: glyphs.RANGES.append((a, b, n))
 RANGES = list(glyphs.RANGES)
 plate = lambda fill, line: f'<rect x="3" y="3" width="{W - 6}" height="{H - 6}" rx="9" fill="{fill}" stroke="{line}" stroke-width="3"/>'

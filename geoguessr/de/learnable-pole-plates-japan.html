@@ -5,12 +5,12 @@
 <title>Lernkarte: Mastschilder in Japan</title>
 <meta name="description" content="Lern die Mastschilder und Abspannseil-Hüllen der zehn japanischen Stromversorger auf einer Karte, mit einem Klick-Quiz für GeoGuessr.">
 <link rel="alternate" hreflang="en" href="../learnable-pole-plates-japan.html">
-<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=55c9b9"></script>
+<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=9fe6cb"></script>
 <script src="learn/city-tips.js?v=4959d8" data-cities="pole-plates-japan.js?v=948035"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=7"><link rel="stylesheet" href="../learn/quiz.css?v=46">
 <link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=5">
-<link rel="stylesheet" href="../learn/duel.css?v=4"><link rel="stylesheet" href="../learn/teach.css?v=12">
+<link rel="stylesheet" href="../learn/duel.css?v=4"><link rel="stylesheet" href="../learn/teach.css?v=12"><link rel="stylesheet" href="../learn/look.css?v=1">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="learn/words.js?v=2d539e"></script><script src="learn/catalog.js?v=805224"></script><script src="learn/related.js?v=d68015"></script>
@@ -25,6 +25,20 @@ window.LEARN = {
       kanji:{n:"Ortsname in Kanji", h:322, s:60, k:"Von links nach rechts geschrieben: Tokyo. Von oben nach unten: Kansai."},
       kana:{n:"Katakana", h:214, s:72, k:"Text rechts: Chugoku. Links: Shikoku. Ein Zeichen und viele Ziffern: Kyushu."},
       num:{n:"Fast nur Ziffern", h:150, s:48, k:"Zweistellige Zahlen untereinander: Hokkaido. Striche zwischen den Zahlen: Okinawa."}
+    },
+    marks:{
+      hokkaido:[[33, 11, 34, 16.5, "Kleine Zahlen oben"], [33, 28.5, 34, 63, "Zweistellige Zahlen untereinander"]],
+      tohoku:[[16, 29, 69, 42, "Ein breites Schild"], [20, 32, 62, 11, "Name der Leitung"], [30, 48, 40, 19, "Große Zahl"]],
+      tokyo:[[29, 15, 42, 16, "Kanji von links nach rechts"], [37, 41, 26, 21, "Eine große Zahl"], [28, 80, 44, 10, "Datum ganz unten"]],
+      "tokyo/2":[[29, 15, 42, 15, "Kanji von links nach rechts"], [39, 30, 22, 47, "Dunkles Schild, Zahl von oben nach unten"]],
+      chubu:[[31, 4, 38, 13, "Runde Enden"], [36, 18, 28, 66, "Katakana, dann Zahlen"]],
+      hokuriku:[[9, 13, 82, 32, "Mehrere breite, flache Schilder"], [18, 16, 27, 10, "Vier Ziffern"], [11, 27, 78, 15, "Buchstabe und lange Zahl"]],
+      kansai:[[36, 10, 28, 56, "Name von oben nach unten"], [36, 67, 28, 13, "Zahl darunter"]],
+      "kansai/2":[[36, 10, 28, 56, "Katakana von oben nach unten"], [32, 67, 36, 13, "Zahl darunter"]],
+      chugoku:[[33, 0, 34, 21, "Oft ein orangefarbener Pfeil"], [29, 33, 45, 22, "Katakana rechts"], [47, 60, 27, 15, "Zahl rechts"]],
+      shikoku:[[42, 3, 16, 11, "Logo ganz oben"], [26, 21, 47, 23, "Katakana links"], [26, 48, 24, 16, "Zahl links"]],
+      kyushu:[[45, 21, 25, 18, "Ein großes Katakana-Zeichen"], [47, 40, 21, 47, "Zahlen von oben nach unten"], [30, 49, 10, 21, "Kleine Zahlen links"]],
+      okinawa:[[30, 2, 40, 45, "Striche zwischen den Zahlen"], [30, 48, 40, 50, "Zwei weitere Schilder darunter"]]
     },
     hints:{
       hokkaido:"Hoch und voller zweistelliger Zahlen, die kleinen oben.",
@@ -45,6 +59,14 @@ window.LEARN = {
     groups:{
       striped:{n:"Gelb und schwarz", h:46, s:86, k:"Durchgehend dünn: der Norden. Unten dick: der Westen. Lange Blöcke: Chubu."},
       plain:{n:"Gelb oder orange", h:14, s:80, k:"Schwarzes Gelenk: Tokyo. Knolle: Chugoku. Breiter Kasten: Kyushu."}
+    },
+    marks:{
+      hokkaido:[[28, 7, 44, 83, "Überall gleich breit"]], tohoku:[[28, 7, 44, 83, "Überall gleich breit"]],
+      tokyo:[[37, 44, 27, 14, "Schwarzes Zwischenstück"], [27, 58, 33, 33, "Darunter dicker"]],
+      chubu:[[48, 7, 22, 27, "Langer schwarzer Block"], [44, 33, 21, 17, "Langer gelber Block"], [27, 48, 35, 42, "Beides noch mal, dicker"]],
+      hokuriku:[[44, 7, 27, 38, "Oben dünn"], [22, 50, 43, 41, "Unten dick"]], kansai:[[44, 7, 27, 38, "Oben dünn"], [22, 50, 43, 41, "Unten dick"]],
+      chugoku:[[44, 6, 24, 50, "Orange, keine Streifen"], [23, 57, 44, 28, "Knolle weit unten"]],
+      kyushu:[[45, 6, 26, 38, "Dünner Stab"], [21, 44, 48, 48, "Breiter orangefarbener Kasten"]]
     },
     hints:{
       hokkaido:"Schwarzes Band um dünnes Gelb, oft sehr lang.",
@@ -81,6 +103,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=8d60cb"></script><script src="learn/round.js?v=fdddd4"></script><script src="learn/picker.js?v=0eeef2"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fe548b"></script><script src="learn/history.js?v=a95b66"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=9fd1ea"></script><script src="../learn/places/japan-poles.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f66630"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=8d60cb"></script><script src="learn/round.js?v=fdddd4"></script><script src="learn/picker.js?v=ee143b"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fe548b"></script><script src="learn/history.js?v=aa6b83"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=f75c20"></script><script src="../learn/places/japan-poles.js?v=2"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
 </body></html>

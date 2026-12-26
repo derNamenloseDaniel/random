@@ -5,12 +5,12 @@
 <title>Lernkarte: Masten in Indien</title>
 <meta name="description" content="Lern die Mastspitzen, Mastformen und Mastfarben der indischen Bundesstaaten auf einer Karte, mit einem Klick-Quiz für GeoGuessr.">
 <link rel="alternate" hreflang="en" href="../learnable-poles-india.html">
-<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=55c9b9"></script>
+<script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=9fe6cb"></script>
 <script src="learn/city-tips.js?v=4959d8" data-cities="poles-india.js?v=853725"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=7"><link rel="stylesheet" href="../learn/quiz.css?v=46">
 <link rel="stylesheet" href="../learn/picker.css?v=35"><link rel="stylesheet" href="../learn/history.css?v=5">
-<link rel="stylesheet" href="../learn/duel.css?v=4"><link rel="stylesheet" href="../learn/teach.css?v=12">
+<link rel="stylesheet" href="../learn/duel.css?v=4"><link rel="stylesheet" href="../learn/teach.css?v=12"><link rel="stylesheet" href="../learn/look.css?v=1">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="learn/words.js?v=2d539e"></script><script src="learn/catalog.js?v=805224"></script><script src="learn/related.js?v=d68015"></script>
@@ -22,6 +22,22 @@ window.LEARN = {
     id:"top", label:"Mastspitzen", unit:["Bundesstaat", "Bundesstaaten"], ask:"image", show:"image", thing:"Mastspitze",
     same:[["PB", "HR"], ["ML", "AR"]],
     also:{MH:["CT", "MP"], MZ:["AS", "ML"]},
+    marks:{
+      KA:[[44, 9.5, 12, 19, "Der mittlere auf dem Mast"], [42, 56.5, 16, 43.5, "Betonmast"]],
+      MN:[[14.5, 18.5, 71, 38.5, "Alles aus Metall"], [45.5, 54.5, 9, 45.5, "Auch der Mast ist aus Metall"]],
+      AS:[[46.5, 6.5, 16.5, 47, "Spitze zur Seite gebogen"]],
+      MH:[[11.5, 36, 77, 41.5, "Dreieck, Spitze nach unten"]],
+      MP:[[19, 21, 62, 26, "Flaches A, auf dem Kopf"], [19, 54.5, 62, 26, "Oft darunter noch eins"]],
+      CT:[[24.5, 38.5, 51, 33.5, "Unten flach, keine Spitze"], [11.5, 35.5, 77, 6, "Unter dem Querbalken"]],
+      PB:[[40.5, 17, 19, 26, "Kleines Fenster ganz oben"]],
+      WB:[[39.5, 17, 21, 65.5, "Hohes, schmales Rechteck"]],
+      "WB/2":[[16.5, 22.5, 67, 8.5, "Erster Querbalken"], [7.5, 47, 85, 8, "Zweiter Querbalken"], [19.5, 27.5, 7, 22.5, "An den Seiten verbunden"]],
+      ML:[[27.5, 19.5, 45, 45.5, "Zwei schräge Stangen, ein Pfeil"]],
+      MZ:[[18.5, 10.5, 63, 23.5, "Zwei Isolatoren pro Balken"], [18.5, 50.5, 63, 32, "Weitere Balken, gleich lang"]],
+      GA:[[31, 29, 38, 8, "Kurzer Balken"], [11.5, 50, 77, 8.5, "Direkt darunter ein längerer"]],
+      HR:[[40.5, 17, 19, 26, "Kleines Fenster ganz oben"]],
+      AR:[[27.5, 19.5, 45, 45.5, "Zwei schräge Stangen, ein Pfeil"]]
+    },
     groups:{
       pins:{n:"Dreizacke", h:150, s:48, k:"Drei Isolatoren, der mittlere höher. Ganz aus Metall: Manipur. Mittlere Spitze gebogen: Assam."},
       frame:{n:"Rahmen", h:214, s:72, k:"Eine Form am Querbalken: Dreieck, A, Trapez, Fenster oder Rechteck."},
@@ -36,6 +52,20 @@ window.LEARN = {
   }, {
     id:"body", label:"Masten und Farbe", unit:["Bundesstaat", "Bundesstaaten"], ask:"image", show:"image", thing:"Mast",
     same:[["AP", "TG"], ["HP", "UT"]],
+    marks:{
+      GJ:[[40, 24, 20, 42, "Langes Loch, ganz durch"]],
+      AP:[[38, 23, 24.5, 43, "Lange Vertiefung, kein Loch"]],
+      KL:[[44, 18.5, 17, 28.5, "Runde Löcher im Metall"]],
+      "KL/2":[[35, 32.5, 33.5, 23.5, "Kleines Schild, orange oder gelb"]],
+      HP:[[26, 0, 15.5, 100, "Dünn und grau"], [57.5, 0, 15.5, 100, "Manchmal mehrere zusammen"]],
+      TN:[[31, 28.5, 38, 15, "Weiß"], [31, 43, 38, 15, "Schwarz"], [31, 57.5, 38, 15, "Wieder weiß"]],
+      DL:[[29.5, 17, 41, 76.5, "Fünf oder mehr dünne Streifen"]],
+      BR:[[29.5, 21, 41, 60.5, "Genau vier dicke Streifen"]],
+      "BR/2":[[30.5, 33, 39.5, 58.5, "Vier Streifen, rot und weiß"]],
+      AN:[[31, 23, 33, 54, "Schwarzer Aufkleber"], [36.5, 38, 22, 23.5, "Weißer Pfeil"]],
+      TG:[[38, 23, 24.5, 43, "Lange Vertiefung, kein Loch"]],
+      UT:[[26, 0, 15.5, 100, "Dünn und grau"], [57.5, 0, 15.5, 100, "Manchmal mehrere zusammen"]]
+    },
     groups:{
       shape:{n:"Form des Masts", h:285, s:48, k:"Löcher: Gujarat, in Metall Kerala. Lange Vertiefungen: Andhra Pradesh und Telangana. Gitter: Sikkim."},
       paint:{n:"Farbe und Aufkleber", h:46, s:84, k:"Weiß, schwarz, weiß: Tamil Nadu. Gelb und schwarz: viele dünne Streifen in Delhi, vier dicke in Bihar."}
@@ -67,6 +97,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=8d60cb"></script><script src="learn/round.js?v=fdddd4"></script><script src="learn/picker.js?v=0eeef2"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fe548b"></script><script src="learn/history.js?v=a95b66"></script>
-<script src="learn/quiz.js?v=9fd1ea"></script><script src="../learn/places/india-poles.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f66630"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=8d60cb"></script><script src="learn/round.js?v=fdddd4"></script><script src="learn/picker.js?v=ee143b"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=fe548b"></script><script src="learn/history.js?v=aa6b83"></script>
+<script src="learn/quiz.js?v=f75c20"></script><script src="../learn/places/india-poles.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
 </body></html>

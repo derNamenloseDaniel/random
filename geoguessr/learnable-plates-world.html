@@ -4,11 +4,11 @@
 <title>Learnable License Plates</title>
 <meta name="description" content="Learn to tell the country from license plates: colors, strips and shapes, and what to look for when several countries have the same one. For every country in GeoGuessr.">
 <link rel="alternate" hreflang="de" href="de/learnable-plates-world.html">
-<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=37"></script>
+<script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=38"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=7"><link rel="stylesheet" href="learn/quiz.css?v=46">
 <link rel="stylesheet" href="learn/picker.css?v=35"><link rel="stylesheet" href="learn/history.css?v=5">
-<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12">
+<link rel="stylesheet" href="learn/duel.css?v=4"><link rel="stylesheet" href="learn/teach.css?v=12"><link rel="stylesheet" href="learn/look.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
 <script src="learn/catalog.js?v=25"></script><script src="learn/related.js?v=3"></script>
@@ -18,6 +18,36 @@ window.LEARN = {
   key:"world-plates", id:"wplates", country:"World", title:"Learnable License Plates", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"plate", label:"Plates", unit:["plate", "plates"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"plate", none:"Nothing special here: most are white.",
+    marks:{
+      yellowstrip:[[19.5, 10.5, 8, 31.5, "Blue strip in front"], [19.5, 57, 8, 32, "Blue strip at the back"]],
+      yellow:[[32.5, 6, 7.5, 40.5, "No strip here"], [32.5, 53.5, 35, 40.5, "Back: yellow as well"]],
+      rear:[[20, 10.5, 60, 31.5, "Front: white"], [20, 57, 60, 32, "Back: yellow"]],
+      square:[[35, 51, 30, 45.5, "Back: yellow, nearly square"], [20, 10.5, 60, 31.5, "Front: long and white"]],
+      van:[[2.5, 59.5, 22.5, 29, "Only vans are yellow"], [30.5, 10.5, 8, 31.5, "Normal cars: blue strip"]],
+      fade:[[32.5, 30, 35, 14, "Pale yellow on top"], [32.5, 58, 35, 12, "White at the bottom"], [2.5, 35.5, 11.5, 18, "Only at the back"]],
+      orange:[[2.5, 58.5, 21.5, 30.5, "Taxis, buses and trucks"], [43, 53.5, 35.5, 40.5, "Orange plate"]],
+      green:[[2.5, 59.5, 22.5, 29.5, "Vans"], [30.5, 58, 60.5, 31.5, "Green plate"]],
+      blocks3:[[7.5, 35, 85, 30, "Three white blocks"]],
+      blocks2:[[7.5, 35, 85, 30, "Two white blocks"], [4, 27, 6.5, 46, "No strip"]],
+      dot:[[35.5, 28.5, 29, 42.5, "Black dot in the middle"]],
+      redfont:[[15.5, 35, 77, 31, "Number looks pink"], [4, 27, 11, 46, "Blue strip"]],
+      bluebar:[[9, 20, 82, 19.5, "Blue bar on top"]],
+      turqbar:[[32.5, 30, 35, 13.5, "Turquoise bar on top"], [2.5, 35.5, 11.5, 18, "Only at the back"]],
+      twostrips:[[4, 27, 11, 46, "Blue strip on the left"], [85, 27, 11, 46, "And on the right"]],
+      shortfront:[[29, 11.5, 42, 28.5, "Front: short"], [20, 58, 60, 31.5, "Back: long"]],
+      redstrip:[[4, 27, 11, 46, "Red strip on the left"]],
+      yellowright:[[85, 27, 11, 46, "Yellow strip on the right"], [4, 27, 11, 46, "Blue on the left"]],
+      uastrip:[[4, 27, 11, 25, "Blue on top"], [4, 47.5, 11, 25.5, "Yellow below"]],
+      maroon:[[4, 27, 15.5, 46, "Dark red with jagged edge"]],
+      nostrip:[[20, 10.5, 7, 31.5, "No strip in front"], [20, 57, 7, 32, "No strip at the back"]],
+      redblock:[[21.5, 39, 10.5, 22, "Small red block"]],
+      reddot:[[35.5, 38.5, 11.5, 23, "Red circle"], [4, 27, 11, 46, "Blue strip"]],
+      redlines:[[4, 28, 92, 10, "Red line above"], [4, 62, 92, 10, "Red line below"]],
+      redframe:[[3, 24.5, 94, 51, "Red all around"]],
+      greenframe:[[3, 24.5, 94, 51, "Green all around"], [6, 31, 8, 38, "Blue strip"]],
+      japan:[[2.5, 58.5, 22.5, 30.5, "Very small cars"], [43, 53.5, 35.5, 40.5, "Yellow, two lines"], [43, 6, 35.5, 40.5, "White, two lines"]],
+      nofront:[[40, 7, 20, 38, "None in front"], [2.5, 58.5, 11.5, 18, "Red lights: the back"]]
+    },
     groups:{
       yellow:{n:"Yellow and orange", h:46, s:88, k:"Look at both ends of the car, and at vans and taxis."},
       color:{n:"Other colors", h:350, s:62, k:"Each of these colors is used by only a few countries."},
@@ -27,6 +57,33 @@ window.LEARN = {
     }
   }, {
     id:"both", label:"Two clues", unit:["pair", "pairs"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"pair", none:"No pair for this country.",
+    marks:{
+      nl:[[60.5, 53, 38.5, 43.5, "Flat, with a canal"], [3.5, 37, 7, 27, "Blue strip"]],
+      lu:[[60.5, 39, 38.5, 39.5, "Hills, not flat"], [3.5, 37, 7, 27, "Blue strip"]],
+      il:[[3.5, 37, 7, 27, "Blue strip"], [60.5, 44, 38.5, 52, "Dry land, not like Europe"]],
+      na:[[81.5, 6, 16.5, 42.5, "They drive on the left"], [3.5, 37, 51.5, 27, "Long, without a strip"]],
+      gb:[[3.5, 21.5, 50, 46.5, "Yellow at the back"], [61, 28, 37.5, 53.5, "Brick houses"]],
+      lk:[[3.5, 21.5, 50, 46.5, "Yellow at the back"], [62.5, 40.5, 34, 29.5, "Round letters"]],
+      ke:[[11.5, 28, 35.5, 53.5, "Back: nearly square"], [61.5, 39, 35, 35.5, "Savanna trees"]],
+      ie:[[81, 7, 17, 41.5, "They drive on the left"], [3.5, 36, 7, 27, "Blue strip"]],
+      mt:[[81, 7, 16.5, 40.5, "They drive on the left"], [61, 32.5, 37.5, 50, "Houses of yellow stone"], [3.5, 36, 7, 27, "Blue strip"]],
+      cy:[[81, 7, 16, 40.5, "They drive on the left"], [62.5, 50, 34, 22, "Greek letters"]],
+      fr:[[66.5, 35, 26, 30, "rue = street"], [3.5, 36, 7, 27, "Strip on the left"], [47.5, 36, 7.5, 27, "And on the right"]],
+      it:[[68, 35, 23, 30, "via = street"], [3.5, 36, 7, 27, "Strip on the left"], [47.5, 36, 7.5, 27, "And on the right"]],
+      al:[[62.5, 37.5, 34, 32, "rruga = street"], [3.5, 36, 7, 27, "Strip on the left"], [47.5, 36, 7.5, 27, "And on the right"]],
+      kg:[[3.5, 37, 7.5, 27, "Red strip"], [62.5, 43, 34, 24.5, "Cyrillic letters"]],
+      ch:[[3.5, 37, 6.5, 27, "No strip here"], [61, 18, 37.5, 59, "High mountains, the Alps"]],
+      ru:[[3.5, 37, 6.5, 27, "No strip here"], [62.5, 42, 34, 24.5, "Cyrillic letters"]],
+      is:[[3.5, 37, 6.5, 27, "No strip here"], [61, 68.5, 37.5, 26.5, "Moss and dark rock"]],
+      dk:[[71, 26.5, 17, 37.5, "The letter ø"], [16, 13, 26.5, 33.5, "Vans are yellow, not green"]],
+      hu:[[71.5, 14.5, 16.5, 48.5, "Two long strokes on top"], [16, 13, 26.5, 33.5, "Vans are yellow"]],
+      br:[[3.5, 30.5, 51.5, 13.5, "Blue bar on top"], [66, 35, 26.5, 29, "rua = Portuguese"]],
+      aruy:[[3.5, 30.5, 51.5, 13.5, "Blue bar on top"], [62.5, 33.5, 34, 30.5, "calle = Spanish"]],
+      np:[[62.5, 40.5, 34, 11.5, "Line on top of letters"]],
+      bt:[[62.5, 49, 34, 28, "Long tails below"]],
+      mg:[[80.5, 17.5, 11.5, 68, "They drive on the right"]],
+      rw:[[80.5, 17.5, 11.5, 68, "They drive on the right"], [3.5, 21.5, 50, 46.5, "Yellow at the back"]]
+    },
     groups:{
       yellow:{n:"Yellow", h:46, s:88, k:"Seven countries have yellow at both ends. The land around decides."},
       rear:{n:"Yellow at the back", h:24, s:80, k:"Four countries that look very different."},
@@ -72,6 +129,6 @@ window.LEARN = {
   for (const l of C.layers) { const I = D[l.id].items; l.hints = {}; l.also = {}; for (const k in I) { if (I[k].hint) l.hints[k] = I[k].hint; if (I[k].also) l.also[k] = I[k].also; } for (const [k, v] of all) I[k] ||= {...v}; }
 }
 </script>
-<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=40"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=14"></script>
-<script src="learn/quiz.js?v=64"></script><script src="learn/places/world-plates.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=36"></script>
+<script src="learn/towns.js?v=3"></script><script src="learn/duel.js?v=4"></script><script src="learn/round.js?v=6"></script><script src="learn/picker.js?v=41"></script><script src="learn/sync.js?v=5"></script><script src="learn/qr.js?v=1"></script><script src="learn/live.js?v=4"></script><script src="learn/history.js?v=15"></script>
+<script src="learn/quiz.js?v=65"></script><script src="learn/places/world-plates.js?v=1"></script><script src="learn/mentions.js?v=6"></script><script src="learn/teach.js?v=37"></script><script src="learn/look.js?v=1"></script>
 </body></html>
