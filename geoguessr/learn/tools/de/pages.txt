@@ -6503,6 +6503,10 @@ Patch notes
 = Versionshinweise
 
 ## road-lines-world
+Road line colors: {part}
+= Linienfarben: {part}
+White or yellow, in the middle and at the edge? Learn the road lines of {n} countries in {part}.
+= Weiß oder gelb, in der Mitte und am Rand? Lern die Straßenlinien von {n} Ländern in {part}.
 Road lines: color
 = Straßenlinien: Farbe
 A yellow line in the middle rules out nearly all of Europe. Learn the line colors country by country.
@@ -10896,6 +10900,22 @@ Mexico City (01 to 16)
 Eva Nejezchlebová
 = Eva Nejezchlebová
 ## world
+Countries: {part}
+= Länder: {part}
+{n} countries in {part} by name, flag or outline. How many do you find at the first try?
+= {n} Länder in {part} nach Name, Flagge oder Umriss. Wie viele findest du beim ersten Versuch?
+Capitals: {part}
+= Hauptstädte: {part}
+How many of the {n} capitals in {part} do you find at the first try?
+= Wie viele der {n} Hauptstädte in {part} findest du beim ersten Versuch?
+Driving side by country: {part}
+= Fahrseite der Länder: {part}
+Left or right? Learn who drives on which side in {part}: {n} countries.
+= Links oder rechts? Lern, wo man in {part} auf welcher Seite fährt: {n} Länder.
+Countries in GeoGuessr: {part}
+= Länder in GeoGuessr: {part}
+Learn which countries in {part} come up in the game, and stop guessing where it does not take you.
+= Lern, welche Länder in {part} im Spiel vorkommen, und tipp nie mehr auf eines, das nicht dabei ist.
 Countries of the world
 = Länder der Welt
 {n} countries by name, flag or outline. How many do you find at the first try?
@@ -11348,6 +11368,10 @@ Then the numbers, by region or by their first digit in the map filter.
 = Dann die Nummern, nach Region oder im Kartenfilter nach der ersten Ziffer.
 
 ## cities-world
+Biggest cities: {part}
+= Größte Städte: {part}
+Direction signs name the next big cities. Learn where the {n} biggest are.
+= Wegweiser nennen die nächsten großen Städte. Lern, wo die {n} größten liegen.
 Kosovo
 = Kosovo
 Montenegro
@@ -11573,6 +11597,10 @@ Cantons of Switzerland
 French, Italian or German on the sign? Learn where the {n} cantons are and which language they speak.
 = Französisch, Italienisch oder Deutsch auf dem Schild? Lern die {n} Kantone und ihre Sprachen.
 ## chevrons-world
+Curve arrows: {part}
+= Kurvenpfeile: {part}
+Yellow and black, red and white, or blue? Learn the arrow signs in the curves of {n} countries in {part}.
+= Gelb und Schwarz, Rot und Weiß oder Blau? Lern die Pfeile in den Kurven von {n} Ländern in {part}.
 e.g. Chile or blue
 = z. B. Chile oder blau
 Easy
@@ -13036,6 +13064,10 @@ US license plates: front or back?
 22 states have no plate at the front of a car. One parked car rules out half of the country.
 = In 22 Staaten haben Autos vorn kein Kennzeichen. Ein geparktes Auto schließt das halbe Land aus.
 ## country-codes-world
+Country codes: {part}
+= Länderkennungen: {part}
+First .cz, then +420: learn the internet endings and calling codes in {part}.
+= Erst .cz, dann +420: Lern die Internetendungen und Ländervorwahlen in {part}.
 e.g. Croatia, .hr or +385
 = z. B. Kroatien, .hr oder +385
 Endings

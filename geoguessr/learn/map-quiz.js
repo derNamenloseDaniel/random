@@ -177,13 +177,14 @@ const townOf = {}; for (const k in D.r3) for (const c of byKey[3][k]) townOf[D.t
 /* 3-digit map, one 2-digit area by itself. near2d: seen from close up, until it is left again. hov2d: pointed at in the list of the side panel */
 let open2d = true; // the section of the open area in the list
 let at4 = null; // the 4-digit code pointed at on the map
+let parted = false; // the page was opened with one 2-digit area (?set=37): it is open until the player closes it
 let near2d = null, hov2d = null, back2d = null; const only2d = () => hov2d || near2d, off2d = k => !!only2d() && k?.slice(0, 2) !== only2d();
 const box2d = f => Object.keys(D.r3).filter(k => fam(k) === f).map(core).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
 const leave2d = () => { near2d = hov2d = back2d = null; flat2d(); simpleView(false); hideLines(false); };
 function flat2d() { for (const k in REG[mode]) { cls(k, "flat", mode === 3 && !!near2d && fam(k) !== near2d); cls(k, "away", mode === 3 && !!hov2d && fam(k) !== hov2d); } }
 function closeUp(f, stay) { // f: the area, null: back to where the map was. stay: the map is moved by something else
   if (f === near2d) return; if (f && !near2d) back2d = {...(goal || V)}; near2d = f; hov2d = null; flat2d(); simpleView(false); hideLines(quiet(f));
-  if (!stay) { if (f) fit(box2d(f)); else if (back2d) moveTo(keep(back2d)); } if (!f) back2d = null; if (shown) nearBtn(); else if (!live() && !lesson && !guide) show(null); paint();
+  if (!stay) { if (f) fit(box2d(f)); else if (back2d) moveTo(keep(back2d)); } if (!f) back2d = null; if (parted && f !== setId) { parted = false; setId = "all"; HIST.follow(); } if (shown) nearBtn(); else if (!live() && !lesson && !guide) show(null); paint();
 }
 function nearBtn() { const b = $("#near"); if (!b || !shown) return; const f = fam(shown), on = f === near2d; b.textContent = on ? "Back to the whole map" : `Zoom in on ${f}x`; b.setAttribute("aria-pressed", on); b.onclick = () => { closeUp(on ? null : f); if (narrow()) scrollTo(0, 0); }; } // on a phone the map is above
 /* a 2-digit area in its own color: which provinces, which big cities */
@@ -743,4 +744,5 @@ function lookOn() { // colors of a round that is watched, see live.js
 Duel.kit = {seat, look:lookOn, what:areaOf, spot:k => Object.hasOwn(REG[mode], k) ? k : "", title:HIST.nameOf(HIST.mapBy(C.id)), all:() => everything(kind()), keys:() => asked(keysFor(setId), kind()), row:() => ordered, inOrder, tags:() => tagsOf({label:setId === "all" ? kind() === "split" ? `All ${Duel.kit.keys().length} pieces` : `All ${Duel.kit.keys().length} codes` : setList().find(o => o[0] === setId)?.[1], type:kind(), row:ordered, rush:Round.rush}), link:() => linkTo({set:setId, type:kind(), row:ordered, road, rush:Round.rush, show:showOf()}), start() { begin(undefined, ordered); }, other() { picker.open(); }, got(id, who) { if (Q.id === id) { clearTimeout(wait); return ask(`<b>${areaOf(id)}</b>: ${esc(who)}`); } score(); paint(); }};
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
 if (url.get("set")) fillSets(url.get("set")); if (location.hash && url.has("quiz") || HIST.exact) ordered = url.has("order"); if (Duel.invited(Duel.kit)) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
+if (mode === 3 && setId in FAM && !Q && !picking() && !pinned && !document.querySelector("#duel")) { closeUp(setId, true); fit(box2d(setId), true); parted = true; }
 HIST.follow(openLink);

@@ -32,10 +32,10 @@
 <script>
 window.LEARN = {
   views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
-    country:{title:"Countries of the world", text:"{n} countries by name, flag or outline. How many do you find at the first try?"},
-    capital:{title:"Capitals of the world", text:"Yamoussoukro, Naypyidaw, Canberra: learn where the capitals are, one continent after the other."},
-    side:{title:"Driving side by country", text:"Cars on the left? Then about three quarters of all countries are out. Learn who drives on which side."},
-    view:{title:"Countries in GeoGuessr", text:"Learn which countries come up in the game, and stop guessing where it does not take you.", count:false}
+    country:{title:"Countries of the world", text:"{n} countries by name, flag or outline. How many do you find at the first try?", part:{title:"Countries: {part}", text:"{n} countries in {part} by name, flag or outline. How many do you find at the first try?"}},
+    capital:{title:"Capitals of the world", text:"Yamoussoukro, Naypyidaw, Canberra: learn where the capitals are, one continent after the other.", part:{title:"Capitals: {part}", text:"How many of the {n} capitals in {part} do you find at the first try?"}},
+    side:{title:"Driving side by country", text:"Cars on the left? Then about three quarters of all countries are out. Learn who drives on which side.", part:{title:"Driving side by country: {part}", text:"Left or right? Learn who drives on which side in {part}: {n} countries."}},
+    view:{title:"Countries in GeoGuessr", text:"Learn which countries come up in the game, and stop guessing where it does not take you.", count:false, part:{title:"Countries in GeoGuessr: {part}", text:"Learn which countries in {part} come up in the game, and stop guessing where it does not take you."}}
   },
   key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"World", placeholder:"e.g. Laos, Quito or Holland", search:"world",
   layers:[{

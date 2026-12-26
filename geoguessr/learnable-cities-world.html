@@ -45,7 +45,7 @@ const LEVEL = {unit:["city", "cities"], ask:"name", show:"name", points:true, do
 const SOME = (l, a, b) => { const o = CITY.layers[l].items, ks = Object.keys(o).filter(k => o[k].g === FROM).slice(a, b); return {layer:l, keys:ks, rows:CITY.land ? Object.fromEntries(ks.map(k => [k, PEOPLE(o[k].p) + (o[k].known ? `. ${o[k].known[0].toUpperCase()}${o[k].known.slice(1)}` : "")])) : {}}; }; // a step of the lesson
 window.LEARN = {
   views:{
-    top:{title:"Biggest cities: number 1 to 10", text:"Direction signs name the next big cities. Learn where the ten biggest of {n} countries are.", count:Object.keys(GROUPS("top")).length, unit:"countries"},
+    top:{title:"Biggest cities: number 1 to 10", text:"Direction signs name the next big cities. Learn where the ten biggest of {n} countries are.", count:Object.keys(GROUPS("top")).length, unit:"countries", part:{title:"Biggest cities: {part}", text:"Direction signs name the next big cities. Learn where the {n} biggest are."}},
     next:{title:"Biggest cities: number 11 to 20", text:"These are mostly on signs in their own region. Learn where they are in {n} countries.", count:Object.keys(GROUPS("next")).length, unit:"countries"},
     more:{title:"Biggest cities: number 21 to 40", text:"The smaller the city on the sign, the more it tells you. Learn the next ones of {n} large countries.", count:Object.keys(GROUPS("more")).length, unit:"countries"}
   },

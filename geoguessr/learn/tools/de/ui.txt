@@ -31,6 +31,8 @@ Zoom out
 = Verkleinern
 Show the whole map
 = Ganze Karte zeigen
+Show everything again (Esc)
+= Alles wieder zeigen (Esc)
 Show the whole map (0)
 = Ganze Karte zeigen (0)
 Show whole country

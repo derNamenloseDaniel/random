@@ -166,18 +166,22 @@
      asked()        what the address asks for, with the defaults of such a page
      address(link)  the short address for the full link of a quiz or a view, for everything that is shared and for the address bar
      follow(state)  a quiz page says once how to get the full link of what is open ("" = the address stays), and calls follow() after every choice. No new entry for the back button ---- */
-  const EXACT = !!document.documentElement.dataset.view, asked = () => { const q = new URLSearchParams(location.search); if (EXACT) for (const [k, v] of [["mode", document.documentElement.dataset.view], ["set", "all"], ["view", "code"]]) if (!q.has(k)) q.set(k, v); return q; };
+  const EXACT = !!document.documentElement.dataset.view, asked = () => { const q = new URLSearchParams(location.search); if (EXACT) for (const [k, v] of [["mode", document.documentElement.dataset.view], ["set", document.documentElement.dataset.set || "all"], ["view", "code"]]) if (!q.has(k)) q.set(k, v); return q; };
   const short = q => { const s = String(q).replace(/=(?=&|$)/g, "").replace(/%2C/g, ","); return s && "?" + s; };
   function address(link) {
     const [page, rest] = link.split("?"), q = new URLSearchParams(rest), mode = q.get("mode"), m = window.LEARN_CATALOG?.maps.find(m => m.page === page), i = m ? m.modes.findIndex(o => String(o.id) === mode) : -1, lang = document.documentElement.lang, at = lang === "en" ? "" : lang + "/"; if (i < 0) return at + link;
     q.delete("mode"); for (const [k, v] of [["set", ["all"]], ["type", ["find", "two"]], ["view", ["code"]]]) if (v.includes(q.get(k))) q.delete(k); // two: such a view has no other kind of quiz
-    const land = page === LEARN_PAGE && window.LEARN_DATA?.land; if (land && q.get("set") !== land) q.set("land", land); // one map for many countries: a part is chosen, so the country has to be said, too
-    return at + page.replace(/^learnable-|\.html$/g, "") + (i ? "-" + mode : "") + ".html" + short(q);
+    const own = m.modes[i].parts, parts = own === "lands" ? m.lands.split(" ") : LEARN_CATALOG[own] || [], land = page === LEARN_PAGE && window.LEARN_DATA?.land; let part = ""; // parts that have a page of their own, too
+    if (land && q.get("set") !== land) { if (parts.includes(land)) part = land; else q.set("land", land); } else if (parts.includes(q.get("set"))) { part = q.get("set"); q.delete("set"); } // one map for many countries: with "the 20 you know least" the country has to be said, too
+    return at + page.replace(/^learnable-|\.html$/g, "") + (i ? "-" + mode : "") + (part && "-" + part.toLowerCase()) + ".html" + short(q);
   }
   let state = null, open = "", late = false; // open: the full link of what the address bar shows
   function follow(f) { if (f) state = f; if (late || !state) return; late = true; queueMicrotask(write); }
+  function named(link) { // the browser tab says the part, like the preview does. The headline stays as it is, so nothing moves
+    const q = new URLSearchParams(link.split("?")[1]), v = window.LEARN?.views?.[q.get("mode")], n = v?.part && LEARN.layers?.find(l => l.id === q.get("mode"))?.groups[q.get("set")]?.n; if (v) document.title = n ? v.part.title.replace("{part}", n) : v.title;
+  }
   function write() {
-    late = false; const link = state(); if (!link || link === open) return; open = link; const to = address(link).split("/").pop(), at = u => history.replaceState(history.state, "", u + location.hash);
+    late = false; const link = state(); if (!link || link === open) return; open = link; named(link); const to = address(link).split("/").pop(), at = u => history.replaceState(history.state, "", u + location.hash);
     try { if (to + location.hash !== location.pathname.split("/").pop() + location.search + location.hash) at(to); } catch { // file://: only the page itself can be in the address. It keeps what cannot be remembered
       const q = new URLSearchParams(to.split("?")[1]), k = new URLSearchParams(); for (const n of ["find", "land", "set"]) if (q.has(n) && (n !== "set" || window.LEARN_DATA?.land)) k.set(n, q.get(n)); try { at(location.pathname + short(k)); } catch {} }
   }
