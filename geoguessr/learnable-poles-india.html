@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Poles India</title>
-<meta name="description" content="Learn the pole tops, pole shapes and pole paint of India's states on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-poles-india.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="poles-india.js?v=853725"></script>
@@ -16,7 +16,11 @@
 <script src="learn/data/india-poles.js?v=1"></script><script src="learn/data/india-poles-photos.js?v=4"></script>
 <script>
 window.LEARN = {
-  key:"india-poles", id:"inpoles", country:"India", title:"Learnable Poles India", placeholder:"e.g. Kerala or Mumbai", search:"india",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    top:{title:"Pole tops of India", text:"Trident or frame? The top of a pole narrows India down to a few states. Learn the {n} that stand out."},
+    body:{title:"Poles and paint of India", text:"Holes, dents, paint, stickers: learn what a pole tells you about {n} states of India."}
+  },
+  key:"india-poles", id:"inpoles", country:"India", placeholder:"e.g. Kerala or Mumbai", search:"india",
   layers:[{
     id:"top", label:"Pole tops", unit:["state", "states"], ask:"image", show:"image", thing:"pole top",
     same:[["PB", "HR"], ["ML", "AR"]],

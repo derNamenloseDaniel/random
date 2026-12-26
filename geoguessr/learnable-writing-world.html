@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Writing on Signs</title>
-<meta name="description" content="Learn to tell the country from the writing on signs: the script, special letters such as ł or ő, and the word for street. For every country in GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-writing-world.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
@@ -15,7 +15,12 @@
 <script src="learn/data/world-writing.js?v=2"></script>
 <script>
 window.LEARN = {
-  key:"world-writing", id:"wwriting", country:"World", title:"Learnable Writing on Signs", placeholder:"e.g. Lithuania or gatvė", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    script:{title:"Scripts on signs", text:"Many scripts are used in only one country. Tell {n} of them apart without reading a word."},
+    letter:{title:"Special letters on signs", text:"One ł means Poland, one ő means Hungary. Learn the letters that give a country away."},
+    street:{title:"The word for street", text:"iela is Latvia, utca is Hungary: {n} words for street that lead you to the country."}
+  },
+  key:"world-writing", id:"wwriting", country:"World", placeholder:"e.g. Lithuania or gatvė", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"script", label:"Scripts", unit:["script", "scripts"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"script", none:"Only our own letters here.",
     marks:{

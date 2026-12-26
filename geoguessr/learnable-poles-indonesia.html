@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Poles Indonesia</title>
-<meta name="description" content="Learn the pole tops and pole paint of Indonesia's provinces on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-poles-indonesia.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="poles-indonesia.js?v=483756"></script>
@@ -16,7 +16,11 @@
 <script src="learn/data/indonesia-poles.js?v=1"></script><script src="learn/data/indonesia-poles-photos.js?v=4"></script>
 <script>
 window.LEARN = {
-  key:"indonesia-poles", id:"idpoles", country:"Indonesia", title:"Learnable Poles Indonesia", placeholder:"e.g. Bali or Medan", search:"indonesia",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    top:{title:"Pole tops of Indonesia", text:"The top of a pole narrows Indonesia down to a few provinces. Learn what to look for."},
+    paint:{title:"Pole paint of Indonesia", text:"Paint on a pole points to one of {n} areas of Indonesia. Learn which colors belong where."}
+  },
+  key:"indonesia-poles", id:"idpoles", country:"Indonesia", placeholder:"e.g. Bali or Medan", search:"indonesia",
   layers:[{
     id:"top", label:"Pole tops", unit:["province", "provinces"], ask:"image", show:"image", thing:"pole top",
     same:[["BT", "JK", "JB", "RI", "KR"], ["JT", "YO"], ["NB", "NT"], ["SA", "GO", "ST"], ["KT", "KS", "KI"], ["AC", "SS", "LA", "BE", "JA", "SN"]],

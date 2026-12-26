@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Cantons Switzerland</title>
-<meta name="description" content="Learn the 26 cantons of Switzerland on a map, grouped by language, with capitals and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-cantons-switzerland.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="cantons-switzerland.js?v=804518"></script>
@@ -16,8 +16,11 @@
 <script src="learn/data/switzerland-cantons.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    canton:{title:"Cantons of Switzerland", text:"French, Italian or German on the sign? Learn where the {n} cantons are and which language they speak."}
+  },
   key:"switzerland-cantons", id:"chkant",
-  country:"Switzerland", title:"Learnable Cantons Switzerland",
+  country:"Switzerland",
   placeholder:"e.g. Valais, Wallis or VS",
   search:"switzerland cantons",
   layers:[{

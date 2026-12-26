@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Vietnam</title>
-<meta name="description" content="Learn Vietnam's 34 provinces since the 2025 merger and the 63 old ones that are still on most signs, with a road map, short lessons and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-vietnam.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="provinces-vietnam.js?v=630516"></script>
@@ -21,7 +21,11 @@ const WAS = Object.fromEntries(Object.keys(OLD).map(k => { // the line below an 
   return [k, (o.city[0] === o.n ? "" : `Capital: ${o.city[0]}. `) + (!n ? "Unchanged." : n === o.n ? `Kept its name, now with ${rest}.` : `Now in ${n}.`)];
 }));
 window.LEARN = {
-  key:"vietnam-provinces", id:"vnprov", country:"Vietnam", title:"Learnable Provinces Vietnam",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    province:{title:"Provinces of Vietnam", text:"In 2025, 63 provinces were merged into {n}. Learn the new map of Vietnam."},
+    old:{title:"Old provinces of Vietnam", text:"Most signs still show the provinces from before 2025. Learn all {n} and read them like a map."}
+  },
+  key:"vietnam-provinces", id:"vnprov", country:"Vietnam",
   placeholder:"e.g. Quảng Trị or QT", search:"vietnam provinces", openOptions:true,
   layers:[{
     id:"province", label:"Since 2025", unit:["province", "provinces"], ask:"name", show:"abbr",

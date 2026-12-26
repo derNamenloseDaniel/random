@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Prefectures Japan</title>
-<meta name="description" content="Learn the 8 regions and 47 prefectures of Japan on a map, also in kanji, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-prefectures-japan.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-japan.js?v=130509"></script>
@@ -16,8 +16,13 @@
 <script src="learn/data/japan-prefectures.js?v=1"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    region:{title:"Regions of Japan", text:"From Hokkaido to Kyushu: learn the {n} regions first, then the prefectures are much easier."},
+    prefecture:{title:"Prefectures of Japan", text:"Signs at the borders name the prefecture. Learn all {n} and you know where you are."},
+    kanji:{title:"Prefectures of Japan in kanji", text:"Recognize the {n} prefectures as they are written on the signs. You do not need any Japanese."}
+  },
   key:"japan-prefectures", id:"jppref",
-  country:"Japan", title:"Learnable Prefectures Japan",
+  country:"Japan",
   placeholder:"e.g. Nagano, 長野 or Sapporo",
   search:"japan",
   layers:[{

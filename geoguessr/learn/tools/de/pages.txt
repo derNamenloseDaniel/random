@@ -52,10 +52,6 @@ Holes
 = Löcher
 
 # cantons-switzerland
-Learnable Cantons Switzerland
-= Lernkarte: Kantone der Schweiz
-Learn the 26 cantons of Switzerland on a map, grouped by language, with capitals and a click quiz for GeoGuessr.
-= Lern die 26 Kantone der Schweiz auf einer Karte, nach Sprache geordnet, mit Hauptorten und einem Klick-Quiz für GeoGuessr.
 This page needs JavaScript.
 = Diese Seite braucht JavaScript.
 e.g. Valais, Wallis or VS
@@ -148,10 +144,6 @@ Ready for the quiz
 = Bereit für das Quiz
 
 # clues-india
-Learnable Clues India
-= Lernkarte: Hinweise in Indien
-Learn the regional clues of India on a map: roofs, rickshaws, bridges, poles and plants that only a few states have, with a photo quiz for GeoGuessr.
-= Lern die regionalen Hinweise Indiens auf einer Karte: Dächer, Rikschas, Brücken, Masten und Pflanzen, die es nur in wenigen Bundesstaaten gibt, mit Foto-Quiz für GeoGuessr.
 India
 = Indien
 e.g. Kerala, rickshaw or prayer flags
@@ -278,10 +270,6 @@ Come back tomorrow. The quiz then offers what is due for review.
 = Komm morgen wieder. Das Quiz bietet dann an, was zu wiederholen ist.
 
 # clues-indonesia
-Learnable Clues Indonesia
-= Lernkarte: Hinweise in Indonesien
-Learn the regional clues of Indonesia on a map: roofs, fences, poles and landscapes that only a few provinces have, with a photo quiz for GeoGuessr.
-= Lern die regionalen Hinweise Indonesiens auf einer Karte: Dächer, Zäune, Masten und Landschaften, die es nur in wenigen Provinzen gibt, mit Foto-Quiz für GeoGuessr.
 Indonesia
 = Indonesien
 e.g. Bali, painted fence or Siger
@@ -352,10 +340,6 @@ Each clue alone leaves several places. Look at what both have in common.
 = Jeder Hinweis allein lässt mehrere Orte übrig. Schau, was beide gemeinsam haben.
 
 # districts-germany
-Learnable Districts Germany
-= Lernkarte: Landkreise in Deutschland
-Learn the 401 districts of Germany and their number plate codes on a map, state by state, with a click quiz for GeoGuessr.
-= Lern die 401 Kreise Deutschlands und ihre Kennzeichen auf einer Karte, Land für Land, mit einem Klick-Quiz für GeoGuessr.
 e.g. Harz, HZ or Halberstadt
 = z. B. Harz, HZ oder Halberstadt
 Districts
@@ -586,10 +570,6 @@ In the game, look for the yellow town sign and read its last line.
 = Such im Spiel das gelbe Ortsschild und lies die letzte Zeile.
 
 # highway-signs-canada
-Learnable Highway Signs Canada
-= Lernkarte: Straßenschilder in Kanada
-Learn the highway signs of Canada's provinces and territories on a map, with what to look at on each sign and a click quiz for GeoGuessr.
-= Lern die Highway-Schilder der kanadischen Provinzen und Territorien auf einer Karte, mit den Merkmalen jedes Schilds und einem Klick-Quiz für GeoGuessr.
 e.g. Alberta or AB
 = z. B. Alberta oder AB
 Highway signs
@@ -668,10 +648,6 @@ Now all of them mixed.
 = Jetzt alle gemischt.
 
 # highway-signs-usa
-Learnable Highway Signs USA
-= Lernkarte: Straßenschilder in den USA
-Learn the state highway signs of all 50 US states on a map, with what to look at on each sign and a click quiz for GeoGuessr.
-= Lern die State-Highway-Schilder aller 50 US-Bundesstaaten auf einer Karte, mit den Merkmalen jedes Schilds und einem Klick-Quiz für GeoGuessr.
 USA
 =
 e.g. Utah or UT
@@ -852,10 +828,6 @@ All signs
 = Alle Schilder
 
 # highways-south-africa
-Learnable Highways South Africa
-= Lernkarte: Fernstraßen in Südafrika
-Learn the N and R roads of South Africa on a map: type a number like R565 or R56x to see where it runs, then take the quiz for GeoGuessr.
-= Lern die N- und R-Straßen Südafrikas auf einer Karte: Gib eine Nummer wie R565 oder R56x ein, um zu sehen, wo sie verläuft, und mach dann das Quiz für GeoGuessr.
 South Africa
 = Südafrika
 e.g. N1 or R62
@@ -1068,10 +1040,6 @@ Too many to learn one by one, but the first digit gives the region.
 = Zu viele, um sie einzeln zu lernen, aber die erste Ziffer verrät die Region.
 
 # highways-usa
-Learnable Highways USA
-= Lernkarte: Highways in den USA
-Learn the US Interstates and US highways on a map: how the numbers work, where each road runs and a click quiz for GeoGuessr.
-= Lern die Interstates und US Highways auf einer Karte: wie die Nummern funktionieren, wo jede Straße verläuft, und ein Klick-Quiz für GeoGuessr.
 e.g. I-80 or US 50
 = z. B. I-80 oder US 50
 US 8x
@@ -1488,10 +1456,6 @@ Two-digit numbers also lie between the main ones, but many roads run at an angle
 = Auch zweistellige Nummern liegen zwischen den Hauptstraßen, aber viele Straßen verlaufen schräg.
 
 # kabupaten-indonesia
-Learnable Kabupaten Indonesia
-= Lernkarte: Kabupaten in Indonesien
-Learn all 514 kabupaten and kota of Indonesia on a map, province by province, with a click quiz for GeoGuessr.
-= Lern alle 514 Kabupaten und Kota Indonesiens auf einer Karte, Provinz für Provinz, mit einem Klick-Quiz für GeoGuessr.
 e.g. Wonosobo, Sleman or Rantepao
 = z. B. Wonosobo, Sleman oder Rantepao
 Kabupaten
@@ -1730,10 +1694,6 @@ In the game, look for Kab. or Kabupaten on the signs of schools and offices.
 = Such im Spiel auf Schildern von Schulen und Ämtern nach Kab. oder Kabupaten.
 
 # languages-india
-Learnable Languages India
-= Lernkarte: Sprachen in Indien
-Learn to tell the languages of India apart on signs, and the Bengali of West Bengal, Tripura, Assam and Bangladesh, with a click quiz for GeoGuessr.
-= Lern, die Sprachen Indiens auf Schildern zu unterscheiden, und das Bengalisch von West Bengal, Tripura, Assam und Bangladesch, mit einem Klick-Quiz für GeoGuessr.
 e.g. Tamil or Kerala
 = z. B. Tamil oder Kerala
 All languages
@@ -1902,10 +1862,6 @@ Delete my progress
 = Meinen Fortschritt löschen
 
 # phone-codes-argentina
-Learnable Phone Codes Argentina
-= Lernkarte: Vorwahlen in Argentinien
-Learn Argentina's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.
-= Lern Argentiniens Vorwahlen auf einer Karte: Gebiete mit 2 und 3 Ziffern, wo die Grenzen verlaufen, eine Straßenkarte ohne Grenzen und ein Klick-Quiz auf Zeit für GeoGuessr.
 e.g. 0351 412-3456 or Bariloche
 = z. B. 0351 412-3456 oder Bariloche
 area code
@@ -2628,10 +2584,6 @@ Georef Argentina
 =
 
 # phone-codes-brazil
-Learnable Phone Codes Brazil
-= Lernkarte: Vorwahlen in Brasilien
-Learn Brazil's phone area codes (DDD) on a map: the 9 zones of the first digit, all 67 two-digit codes and a click quiz for GeoGuessr.
-= Lern Brasiliens Vorwahlen (DDD) auf einer Karte: die 9 Zonen der ersten Ziffer, alle 67 zweistelligen Vorwahlen und ein Klick-Quiz für GeoGuessr.
 The coast first, then inland, then across the top.
 = Erst die Küste, dann das Landesinnere, dann oben entlang.
 The capital, then the coast from right to left.
@@ -2818,10 +2770,6 @@ All 67 area codes
 = Alle 67 Vorwahlen
 
 # phone-codes-mexico
-Learnable Phone Codes Mexico
-= Lernkarte: Vorwahlen in Mexiko
-Learn Mexico's phone area codes on a map: the 8 zones of the first digit and the areas of the first two digits, with a click quiz for GeoGuessr.
-= Lern Mexikos Vorwahlen auf einer Karte: die 8 Zonen der ersten Ziffer und die Gebiete der ersten zwei Ziffern, mit einem Klick-Quiz für GeoGuessr.
 e.g. 951 123 4567 or Oaxaca
 = z. B. 951 123 4567 oder Oaxaca
 Center-north
@@ -2994,10 +2942,6 @@ All 2-digit areas
 = Alle 2-stelligen Gebiete
 
 # phone-codes-russia
-Learnable Phone Codes Russia
-= Lernkarte: Vorwahlen in Russland
-Learn Russia's phone area codes on a map: the first two digits, all 87 areas from 301 to 879 and a click quiz for GeoGuessr.
-= Lern Russlands Vorwahlen auf einer Karte: die ersten zwei Ziffern, alle 87 Gebiete von 301 bis 879 und ein Klick-Quiz für GeoGuessr.
 The Urals
 = Der Ural
 Siberia
@@ -3188,10 +3132,6 @@ The largest cities. You will see these codes most often.
 = Die größten Städte. Diese Vorwahlen siehst du am häufigsten.
 
 # highways-norway
-Learnable Highways Norway
-= Lernkarte: Straßen in Norwegen
-Learn the numbered roads of Norway on a map: type a number like E6, 85 or 8xx to see where it runs, then take the quiz for GeoGuessr.
-= Lern Norwegens nummerierte Straßen auf einer Karte: Tipp eine Nummer wie E6, 85 oder 8xx ein und sieh, wo sie verläuft. Danach kommt das Quiz für GeoGuessr.
 e.g. E6 or 85
 = z. B. E6 oder 85
 8xx
@@ -3428,10 +3368,6 @@ phone numbers
 = Telefonnummern
 Click any province with this phone code.
 = Klicke auf eine Provinz mit dieser Vorwahl.
-Learnable Provinces Spain
-= Provinzen von Spanien lernen
-Learn the 17 regions and 50 provinces of Spain on a map, with a click quiz for GeoGuessr.
-= Lerne die 17 Regionen und 50 Provinzen Spaniens auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
 Spain
 = Spanien
 e.g. Aragón, Teruel or Sevilla
@@ -3642,10 +3578,6 @@ Regions
 = Regionen
 region
 = Region
-Learnable Road Letters Spain
-= Straßenbuchstaben von Spanien lernen
-Learn what the letters and colors of Spanish road signs tell you: region, province or city, with a click quiz for GeoGuessr.
-= Lerne, was Buchstaben und Farben auf spanischen Straßenschildern verraten: Region, Provinz oder Stadt, mit einem Klick-Quiz für GeoGuessr.
 e.g. CL, Teruel or A-92
 = z. B. CL, Teruel oder A-92
 road sign
@@ -3816,10 +3748,6 @@ Then take the provinces, one region at a time.
 = Nimm danach die Provinzen, eine Region nach der anderen.
 
 # provinces-peru
-Learnable Provinces Peru
-= Provinzen von Peru lernen
-Learn the 25 departments and 196 provinces of Peru on a map, with a click quiz for GeoGuessr.
-= Lerne die 25 Regionen (Departamentos) und 196 Provinzen Perus auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
 Peru
 =
 e.g. Cusco, Juliaca or 084
@@ -3978,10 +3906,6 @@ All 196, 12 at a time. What you find is ticked off, also during a break.
 = Alle 196, immer 12 auf einmal. Was du findest, bleibt abgehakt, auch wenn du mal Pause machst.
 
 # phone-codes-south-africa
-Learnable Phone Codes South Africa
-= Lernkarte: Vorwahlen in Südafrika
-Learn South Africa's phone area codes on a map: the 5 zones 01 to 05, all 36 areas from 011 to 058 and a click quiz for GeoGuessr.
-= Lern Südafrikas Vorwahlen auf einer Karte: die 5 Zonen 01 bis 05, alle 36 Gebiete von 011 bis 058 und ein Klick-Quiz für GeoGuessr.
 Gauteng in the middle, then clockwise around it.
 = Gauteng in der Mitte, dann im Uhrzeigersinn drumherum.
 Gauteng: middle, top, bottom.
@@ -4100,10 +4024,6 @@ All area codes
 = Alle Vorwahlen
 
 # phone-codes-vietnam-old
-Learnable Old Phone Codes Vietnam
-= Lernkarte: Alte Vorwahlen in Vietnam
-Learn Vietnam's old phone area codes on a map: all 63 codes from before 2017, still on many signs in Street View, with a click quiz for GeoGuessr.
-= Lern Vietnams alte Vorwahlen auf einer Karte: alle 63 Vorwahlen von vor 2017, die in Street View noch auf vielen Schildern stehen, mit einem Klick-Quiz für GeoGuessr.
 Vietnam
 =
 e.g. 0511 3821 234 or Da Nang
@@ -4240,10 +4160,6 @@ All old codes
 = Alle alten Vorwahlen
 
 # phone-codes-vietnam
-Learnable Phone Codes Vietnam
-= Lernkarte: Vorwahlen in Vietnam
-Learn Vietnam's phone area codes on a map: 2-digit and 3-digit regions, where the borders run, a road map without borders and a timed click quiz for GeoGuessr.
-= Lern Vietnams Vorwahlen auf einer Karte: Gebiete mit 2 und 3 Ziffern, wo die Grenzen verlaufen, eine Straßenkarte ohne Grenzen und ein Klick-Quiz auf Zeit für GeoGuessr.
 e.g. 0236 3821 234 or Da Nang
 = z. B. 0236 3821 234 oder Da Nang
 Before 2017
@@ -4516,10 +4432,6 @@ Each code covers one of the 63 provinces from before July 2025. The dashed lines
 = . Die Umrisse sind vereinfacht und können nahe an einer Linie leicht abweichen.
 
 # pole-plates-japan
-Learnable Pole Plates Japan
-= Lernkarte: Mastschilder in Japan
-Learn the pole plates and guy wire covers of Japan's ten power companies on a map, with a click quiz for GeoGuessr.
-= Lern die Mastschilder und Abspannseil-Hüllen der zehn japanischen Stromversorger auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
 e.g. Kansai or Osaka
 = z. B. Kansai oder Osaka
 Plates
@@ -4648,10 +4560,6 @@ all guy wires
 = alle Abspannseile
 
 # poles-india
-Learnable Poles India
-= Lernkarte: Masten in Indien
-Learn the pole tops, pole shapes and pole paint of India's states on a map, with a click quiz for GeoGuessr.
-= Lern die Mastspitzen, Mastformen und Mastfarben der indischen Bundesstaaten auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
 e.g. Kerala or Mumbai
 = z. B. Kerala oder Mumbai
 Pole tops
@@ -4762,10 +4670,6 @@ all poles
 = alle Masten
 
 # poles-indonesia
-Learnable Poles Indonesia
-= Lernkarte: Masten in Indonesien
-Learn the pole tops and pole paint of Indonesia's provinces on a map, with a click quiz for GeoGuessr.
-= Lern die Mastspitzen und Mastfarben der indonesischen Provinzen auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
 e.g. Bali or Medan
 = z. B. Bali oder Medan
 Pole in the middle
@@ -4884,10 +4788,6 @@ Six provinces paint their poles. Two colors: is there a gap? One color: where is
 = Sechs Provinzen bemalen ihre Masten. Zwei Farben: Gibt es eine Lücke? Eine Farbe: Wo sitzt der Streifen?
 
 # provinces-canada
-Learnable Provinces Canada
-= Lernkarte: Provinzen in Kanada
-Learn the 10 provinces and 3 territories of Canada on a map, with capitals, abbreviations and a click quiz for GeoGuessr.
-= Lern die 10 Provinzen und 3 Territorien Kanadas auf einer Karte, mit Hauptstädten, Abkürzungen und einem Klick-Quiz für GeoGuessr.
 Provinces
 = Provinzen
 From west to east: British Columbia, Alberta, Saskatchewan, Manitoba.
@@ -4920,10 +4820,6 @@ The triangle next to Alaska.
 = (gemeinfrei). Die Karte endet bei etwa 71° Nord, die arktischen Inseln dahinter fehlen.
 
 # provinces-indonesia
-Learnable Provinces Indonesia
-= Lernkarte: Provinzen in Indonesien
-Learn the 38 provinces and the main islands of Indonesia on a map, with a click quiz for GeoGuessr.
-= Lern die 38 Provinzen und die Hauptinseln Indonesiens auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
 e.g. Kalbar, Lombok or Makassar
 = z. B. Kalbar, Lombok oder Makassar
 Ten provinces: eight on the island, two on the islands east of it.
@@ -5105,10 +5001,6 @@ the kabupaten narrow it down to one valley
 = die Kabupaten grenzen es auf ein Tal ein
 
 # provinces-vietnam
-Learnable Provinces Vietnam
-= Lernkarte: Provinzen in Vietnam
-Learn Vietnam's 34 provinces since the 2025 merger and the 63 old ones that are still on most signs, with a road map, short lessons and a click quiz for GeoGuessr.
-= Lern Vietnams 34 Provinzen seit der Zusammenlegung 2025 und die 63 alten, die noch auf den meisten Schildern stehen, mit Straßenkarte, kurzen Lektionen und einem Klick-Quiz für GeoGuessr.
 Now in
 = Heute in
 Capital: {0}.
@@ -5211,10 +5103,6 @@ all old
 = alle alten
 
 # states-austria
-Learnable States Austria
-= Lernkarte: Bundesländer in Österreich
-Learn the 9 states of Austria on a map, with capitals and a click quiz for GeoGuessr.
-= Lern die 9 Bundesländer Österreichs auf einer Karte, mit Hauptstädten und einem Klick-Quiz für GeoGuessr.
 e.g. Tirol, Tyrol or Innsbruck
 = z. B. Tirol oder Innsbruck
 States
@@ -5239,10 +5127,6 @@ CC BY 4.0
 = © swisstopo. Neusiedler See und Nachbarländer:
 
 # states-brazil
-Learnable States Brazil
-= Lernkarte: Bundesstaaten in Brasilien
-Learn Brazil's 26 states and the Distrito Federal on a map, with their two-letter codes and capitals, and a click quiz for GeoGuessr.
-= Lern Brasiliens 26 Bundesstaaten und den Distrito Federal auf einer Karte, mit ihren zwei Buchstaben und Hauptstädten und einem Klick-Quiz für GeoGuessr.
 e.g. Bahia or BA
 = z. B. Bahia oder BA
 North (Norte)
@@ -5299,10 +5183,6 @@ All 27 states
 = Alle 27 Bundesstaaten
 
 # states-germany
-Learnable States Germany
-= Lernkarte: Bundesländer in Deutschland
-Learn the 16 states of Germany on a map, with capitals and a click quiz for GeoGuessr.
-= Lern die 16 Bundesländer Deutschlands auf einer Karte, mit Hauptstädten und einem Klick-Quiz für GeoGuessr.
 e.g. Bayern, Bavaria or BY
 = z. B. Bayern, München oder BY
 In the northwest, many town signs also have a North Frisian name.
@@ -5325,10 +5205,6 @@ Now all of them together.
 = Jetzt alle zusammen.
 
 # states-mexico
-Learnable States Mexico
-= Lernkarte: Bundesstaaten in Mexiko
-Learn the 32 states of Mexico on a map: names, abbreviations on road signs, capitals and postal codes, with a click quiz for GeoGuessr.
-= Lern die 32 Bundesstaaten Mexikos auf einer Karte: Namen, Abkürzungen auf Straßenschildern, Hauptstädte und Postleitzahlen, mit einem Klick-Quiz für GeoGuessr.
 e.g. Jalisco or JAL
 = z. B. Jalisco oder JAL
 All three border Texas.
@@ -5415,8 +5291,6 @@ All 32 states
 = Alle 32 Bundesstaaten
 
 # states-usa
-Learnable States USA
-= Lernkarte: Bundesstaaten der USA
 Pacific
 = Pazifik
 Down the coast: Washington, Oregon, California. Alaska and Hawaii are drawn as insets.
@@ -5519,10 +5393,6 @@ All 50 states
 = Alle 50 Bundesstaaten
 
 # world
-Learnable World
-= Lernkarte: Welt
-Learn all countries of the world, their flags and their capitals on a map: click them or write their names, for the whole world or one continent.
-= Lern alle Länder der Welt, ihre Flaggen und ihre Hauptstädte auf einer Karte: Klick sie an oder schreib ihre Namen, für die ganze Welt oder einen Kontinent.
 World
 = Welt
 e.g. Laos, Quito or Holland
@@ -5901,6 +5771,10 @@ landscape
 = Landschaft
 
 ## states-austria
+States of Austria
+= Bundesländer in Österreich
+Only {n} states, from Vorarlberg to Burgenland. Learn them with their capitals in one short round.
+= Nur {n} Bundesländer, von Vorarlberg bis zum Burgenland. Lern sie mit Hauptstadt in einer kurzen Runde.
 States
 = Bundesländer
 state
@@ -5909,6 +5783,10 @@ states
 = Bundesländer
 
 ## states-germany
+States of Germany
+= Bundesländer in Deutschland
+Where does Hessen end, where does Thüringen begin? Learn the {n} states of Germany and their capitals.
+= Wo hört Hessen auf, wo fängt Thüringen an? Lern die {n} Bundesländer und ihre Hauptstädte.
 States
 = Bundesländer
 state
@@ -5917,12 +5795,24 @@ states
 = Bundesländer
 
 ## districts-germany
+Districts of Germany
+= Landkreise in Deutschland
+The yellow town sign names the district. Learn all {n}, state by state, with their plate codes.
+= Auf dem gelben Ortsschild steht der Kreis. Lern alle {n}, Land für Land, mit ihren Kennzeichen.
 state
 = Bundesland
 states
 = Bundesländer
 
 ## provinces-indonesia
+Provinces of Indonesia
+= Provinzen von Indonesien
+Sumut, Jabar, Kalteng: learn to read the short names on signs and place all {n} provinces.
+= Sumut, Jabar, Kalteng: Lern, die Kurznamen auf Schildern zu lesen, und finde alle {n} Provinzen.
+Islands of Indonesia
+= Inseln von Indonesien
+Java you know. But Sumbawa, Flores and Alor? Learn {n} islands of Indonesia on the map.
+= Java kennst du. Aber Sumbawa, Flores und Alor? Lern {n} Inseln Indonesiens auf der Karte.
 west
 = Westen
 east
@@ -5942,6 +5832,14 @@ short: Sumut
 Christian Advs Sltg
 = Christian Advs Sltg
 ## poles-india
+Pole tops of India
+= Mastspitzen in Indien
+Trident or frame? The top of a pole narrows India down to a few states. Learn the {n} that stand out.
+= Dreizack oder Rahmen? Die Mastspitze grenzt Indien auf wenige Staaten ein. Lern {n} mit eigener Form.
+Poles and paint of India
+= Masten und Farben in Indien
+Holes, dents, paint, stickers: learn what a pole tells you about {n} states of India.
+= Löcher, Dellen, Farbe, Aufkleber: Lern, was dir ein Mast über {n} Bundesstaaten Indiens verrät.
 Middle one on the pole
 = Der mittlere auf dem Mast
 Concrete pole
@@ -6016,6 +5914,14 @@ paint
 = Farbe
 
 ## poles-indonesia
+Pole tops of Indonesia
+= Mastspitzen in Indonesien
+The top of a pole narrows Indonesia down to a few provinces. Learn what to look for.
+= Die Spitze eines Masts grenzt Indonesien auf wenige Provinzen ein. Lern, worauf du achten musst.
+Pole paint of Indonesia
+= Mastfarben in Indonesien
+Paint on a pole points to one of {n} areas of Indonesia. Learn which colors belong where.
+= Farbe am Mast deutet auf eines von {n} Gebieten Indonesiens. Lern, welche Farben wohin gehören.
 Small, narrower at the bottom
 = Klein, nach unten schmaler
 The middle one stands higher
@@ -6074,16 +5980,38 @@ paint
 = Farbe
 
 ## phone-codes-vietnam-old
+Old Vietnam phone codes: 1st digit
+= Alte Vorwahlen Vietnam: 1. Ziffer
+Many signs still show the codes from before 2017. The first digit gives you the part of Vietnam.
+= Viele Schilder zeigen noch die Vorwahlen von vor 2017. Die erste Ziffer verrät dir den Teil Vietnams.
+All old phone codes of Vietnam
+= Alle alten Vorwahlen von Vietnam
+0511 on a sign is Đà Nẵng. Learn the {n} old codes that many signs in Street View still show.
+= 0511 auf einem Schild ist Đà Nẵng. Lern die {n} alten Vorwahlen, die in Street View noch oft zu sehen sind.
 New
 = Neu
 
 ## highways-usa
+US Interstates
+= Interstates der USA
+Odd numbers run north to south, even ones east to west. Place {n} Interstates and one sign is half the way.
+= Ungerade Nummern führen von Nord nach Süd, gerade von Ost nach West. Lern, wo {n} Interstates verlaufen.
+US Highways
+=
+US 1 follows the east coast, US 101 the west coast. Learn where {n} US highways run.
+= US 1 folgt der Ostküste, US 101 der Westküste. Lern, wo {n} US Highways verlaufen.
 even
 = gerade
 
 ## states-usa
-Learn the 50 states of the USA by name, flag, outline or letters, and their capitals. Click them or write the names.
-= Lerne die 50 Bundesstaaten der USA nach Name, Flagge, Umriss oder Kürzel, und ihre Hauptstädte. Klick sie an oder schreib die Namen.
+States of the USA
+= Bundesstaaten der USA
+All {n} states by name, outline, flag or two letters. Click them, or write them down from memory.
+= Alle {n} Bundesstaaten nach Name, Umriss, Flagge oder Kürzel. Klick sie an oder schreib sie aus dem Kopf.
+Capitals of the US states
+= Hauptstädte der US-Staaten
+Often it is not the city you know best. Learn where the {n} state capitals are.
+= Oft ist es nicht die Stadt, die du am besten kennst. Lern, wo die {n} Hauptstädte liegen.
 e.g. Texas, TX or Austin
 = z. B. Texas, TX oder Austin
 (public domain). Flags:
@@ -6152,10 +6080,18 @@ Then outlines, letters and flags.
 = Dann Umrisse, Kürzel und Flaggen.
 
 ## provinces-philippines
-Learnable Provinces Philippines
-= Lernkarte: Provinzen der Philippinen
-Learn the regions, provinces and islands of the Philippines on a map, with a click quiz for GeoGuessr.
-= Lern die Regionen, Provinzen und Inseln der Philippinen auf einer Karte, mit einem Klick-Quiz für GeoGuessr.
+Regions of the Philippines
+= Regionen der Philippinen
+CALABARZON, MIMAROPA, SOCCSKSARGEN: learn the {n} regions and what is behind the names.
+= CALABARZON, MIMAROPA, SOCCSKSARGEN: Lern die {n} Regionen und was hinter den Namen steckt.
+Provinces of the Philippines
+= Provinzen der Philippinen
+Signs often name the province, the map in the game does not. Learn where they are and find the town faster.
+= Schilder nennen oft die Provinz, die Karte im Spiel nicht. Lern, wo sie liegt, und finde den Ort schneller.
+Islands of the Philippines
+= Inseln der Philippinen
+Luzon, Mindanao and then? Learn {n} islands and island groups of the Philippines.
+= Luzon, Mindanao und dann? Lern {n} Inseln und Inselgruppen der Philippinen.
 e.g. Bicol, Cebu or Tacloban
 = z. B. Bicol, Cebu oder Tacloban
 Regions
@@ -6567,6 +6503,14 @@ Patch notes
 = ← Alle Karten
 
 ## road-lines-world
+Road lines: color
+= Straßenlinien: Farbe
+A yellow line in the middle rules out nearly all of Europe. Learn the line colors country by country.
+= Eine gelbe Mittellinie schließt fast ganz Europa aus. Lern die Linienfarben Land für Land.
+Road lines: special ones
+= Straßenlinien: besondere
+Red edges, zigzags, dashes of shifted blocks: {n} road lines that narrow the world down.
+= Rote Ränder, Zickzack, versetzte Blöcke: {n} Straßenlinien, die die Welt klein machen.
 White in the middle
 = Weiß in der Mitte
 Or yellow, both occur
@@ -6641,10 +6585,6 @@ Zigzag at the edge
 = Zickzack am Rand
 Thick yellow bars across
 = Dicke gelbe Balken quer
-Learnable Road Lines
-= Lernkarte: Straßenlinien
-Learn which countries have white or yellow lines on the road, and which lines only one country has. For every country in GeoGuessr.
-= Lern, welche Länder weiße oder gelbe Linien auf der Straße haben und welche Linien nur ein Land hat. Für alle Länder in GeoGuessr.
 e.g. Norway or zigzag
 = z. B. Norwegen oder Zickzack
 Color
@@ -6818,6 +6758,18 @@ in the middle, white at the edges
 Kell Kell
 = Kell Kell
 ## writing-world
+Scripts on signs
+= Schriften auf Schildern
+Many scripts are used in only one country. Tell {n} of them apart without reading a word.
+= Viele Schriften gibt es nur in einem Land. Unterscheide {n} davon, ohne ein Wort zu lesen.
+Special letters on signs
+= Besondere Buchstaben
+One ł means Poland, one ő means Hungary. Learn the letters that give a country away.
+= Ein ł heißt Polen, ein ő heißt Ungarn. Lern die Buchstaben, die ein Land verraten.
+The word for street
+= Das Wort für Straße
+iela is Latvia, utca is Hungary: {n} words for street that lead you to the country.
+= iela ist Lettland, utca ist Ungarn: {n} Wörter für Straße, die dich zum Land führen.
 Faroe Islands have this, too
 = Haben auch die Färöer
 Ends in e, not a
@@ -7044,10 +6996,6 @@ KN, KG or KK
 = KN, KG oder KK
 Then a number
 = Dann eine Zahl
-Learnable Writing on Signs
-= Lernkarte: Schrift auf Schildern
-Learn to tell the country from the writing on signs: the script, special letters such as ł or ő, and the word for street. For every country in GeoGuessr.
-= Lern, das Land an der Schrift auf Schildern zu erkennen: an der Schriftart, an besonderen Buchstaben wie ł oder ő und am Wort für Straße. Für alle Länder in GeoGuessr.
 e.g. Lithuania or gatvė
 = z. B. Litauen oder gatvė
 Scripts
@@ -7223,6 +7171,14 @@ this script is only used in Georgia
 Abkhazian1
 = Abkhazian1
 ## plates-world
+License plates
+= Kennzeichen
+Plates are blurred in the game, but color, strips and shape stay visible. Learn what {n} plates tell you.
+= Kennzeichen sind im Spiel unscharf, aber Farbe, Streifen und Form bleiben. Lern, was {n} davon verraten.
+License plates: two clues
+= Kennzeichen: zwei Hinweise
+One plate fits several countries. Add a second clue and only one is left: {n} pairs to learn.
+= Ein Kennzeichen passt zu mehreren Ländern. Mit einem zweiten Hinweis bleibt nur eins: {n} Paare zum Lernen.
 Blue strip in front
 = Vorne: blauer Streifen
 Blue strip at the back
@@ -7375,10 +7331,6 @@ Long tails below
 = Lange Striche nach unten
 They drive on the right
 = Hier fährt man rechts
-Learnable License Plates
-= Lernkarte: Kennzeichen
-Learn to tell the country from license plates: colors, strips and shapes, and what to look for when several countries have the same one. For every country in GeoGuessr.
-= Lern, das Land am Kennzeichen zu erkennen: an Farbe, Streifen und Form, und worauf du achten musst, wenn mehrere Länder das gleiche haben. Für alle Länder in GeoGuessr.
 e.g. Norway or yellow
 = z. B. Norwegen oder gelb
 Plates
@@ -7540,6 +7492,18 @@ Acabashi
 , cropped, plates blurred
 = , zugeschnitten, Kennzeichen verwischt
 ## bollards-world
+Bollards: easy
+= Leitpfosten: leicht
+A bowling pin in Mongolia, two red rings in Ecuador: {n} bollards that you will not mix up.
+= Ein Kegel in der Mongolei, zwei rote Ringe in Ecuador: {n} Leitpfosten, die du nicht verwechselst.
+Bollards: medium
+= Leitpfosten: mittel
+Reflector, shape, the back of the post: {n} bollards that give their country away at a second look.
+= Reflektor, Form, Rückseite: {n} Leitpfosten, die ihr Land auf den zweiten Blick verraten.
+Bollards: hard
+= Leitpfosten: schwer
+Norway or Sweden? Germany or Luxembourg? {n} bollards where the small details decide.
+= Norwegen oder Schweden? Deutschland oder Luxemburg? {n} Leitpfosten, bei denen Details entscheiden.
 Front: red
 = Vorne: rot
 Back: gray
@@ -7710,10 +7674,6 @@ Small and red, no black
 = Klein und rot, kein Schwarz
 Slanted top
 = Schräges Ende
-Learnable Bollards
-= Lernkarte: Leitpfosten
-Learn to tell the country from bollards, the posts beside the road: easy ones such as Australia first, then the hard ones such as Norway and Sweden. For every country in GeoGuessr.
-= Lern, das Land an den Leitpfosten neben der Straße zu erkennen: zuerst leichte wie Australien, dann schwere wie Norwegen und Schweden. Für alle Länder in GeoGuessr.
 e.g. Australia or yellow
 = z. B. Australien oder gelb
 Easy
@@ -7867,10 +7827,10 @@ on a slanted black band
 Sebastian Rittau
 = Sebastian Rittau
 ## road-numbers-ireland
-Learnable Road Numbers Ireland
-= Lernkarte: Straßennummern Irland
-Learn which part of Ireland a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
-= Lern, zu welchem Teil von Irland eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
+Road numbers of Ireland
+= Straßennummern in Irland
+R639 is in the south. The first digit of an R road tells you which of {n} parts of Ireland you are in.
+= R639 liegt im Süden. Die erste Ziffer einer R-Straße zeigt dir, in welchem von {n} Teilen Irlands du bist.
 e.g. R639 or Cork
 = z. B. R639 oder Cork
 The first digit decides.
@@ -7948,12 +7908,12 @@ County Kerry, the southwest
 N Chadwick
 = N Chadwick
 ## road-numbers-britain
+Road numbers of the UK
+= Straßennummern in Großbritannien
+A38 and B3217 are both in the southwest. One digit tells you which of {n} parts of Britain you are in.
+= A38 und B3217 liegen beide im Südwesten. Eine Ziffer zeigt dir, in welchem von {n} Teilen du bist.
 United Kingdom
 = Vereinigtes Königreich
-Learnable Road Numbers UK
-= Lernkarte: Straßennummern Vereinigtes Königreich
-Learn which part of the UK a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
-= Lern, zu welchem Teil des Vereinigten Königreichs eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
 e.g. A38, B3217 or Leeds
 = z. B. A38, B3217 oder Leeds
 The first digit decides.
@@ -8051,12 +8011,12 @@ Cornwall, in the southwest
 Bill Booth
 = Bill Booth
 ## road-numbers-poland
+Road numbers of Poland
+= Straßennummern in Polen
+Black on yellow, three digits: the first one tells you which of {n} parts of Poland you are in.
+= Schwarz auf Gelb, drei Ziffern: Die erste zeigt dir, in welchem von {n} Teilen Polens du bist.
 Poland
 = Polen
-Learnable Road Numbers Poland
-= Lernkarte: Straßennummern Polen
-Learn which part of Poland a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
-= Lern, zu welchem Teil von Polen eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
 e.g. 933 or Lublin
 = z. B. 933 oder Lublin
 The first digit decides.
@@ -8144,12 +8104,12 @@ Morąg, the region of the 5
 WikipedystaGA
 = WikipedystaGA
 ## road-numbers-finland
+Road numbers of Finland
+= Straßennummern in Finnland
+955 and 9552 are both in Lapland. The first digit tells you which of {n} parts of Finland you are in.
+= 955 und 9552 liegen beide in Lappland. Die erste Ziffer zeigt dir, in welchem von {n} Teilen Finnlands du bist.
 Finland
 = Finnland
-Learnable Road Numbers Finland
-= Lernkarte: Straßennummern Finnland
-Learn which part of Finland a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
-= Lern, zu welchem Teil von Finnland eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
 e.g. 9552 or Oulu
 = z. B. 9552 oder Oulu
 The first digit decides.
@@ -8247,12 +8207,12 @@ Konrad Zielinski
 CC BY-SA 1.0
 = CC BY-SA 1.0
 ## road-numbers-thailand
+Road numbers of Thailand
+= Straßennummern in Thailand
+Road 1095 is in the north. One digit tells you which of {n} parts of Thailand you are in.
+= Die 1095 liegt im Norden. Eine Ziffer zeigt dir, in welchem von {n} Teilen Thailands du bist.
 Thailand
 = Thailand
-Learnable Road Numbers Thailand
-= Lernkarte: Straßennummern Thailand
-Learn which part of Thailand a road number belongs to: the first digit is enough. Map, lesson and quiz for GeoGuessr.
-= Lern, zu welchem Teil von Thailand eine Straßennummer gehört: Die erste Ziffer reicht. Karte, Lernmodus und Quiz für GeoGuessr.
 e.g. 1095 or Phuket
 = z. B. 1095 oder Phuket
 The first digit decides.
@@ -8322,10 +8282,18 @@ Surin, the region of the 2
 Adirach Toumlamoon
 = Adirach Toumlamoon
 ## phone-codes-turkey
-Learnable Phone Codes Turkey
-= Lernkarte: Vorwahlen Türkei
-Learn which part of Turkey a phone number is from. Map, lesson and quiz for GeoGuessr.
-= Lern, aus welchem Teil der Türkei eine Telefonnummer kommt. Karte, Lernmodus und Quiz für GeoGuessr.
+Turkey phone codes: 1st digit
+= Vorwahlen Türkei: 1. Ziffer
+2, 3 or 4? The first digit of a phone number tells you: the west, the middle or the east of Turkey.
+= 2, 3 oder 4? Die erste Ziffer einer Nummer zeigt dir: Westen, Mitte oder Osten der Türkei.
+Turkey phone codes: 2 digits
+= Vorwahlen Türkei: 2 Ziffern
+Two digits of a phone number narrow Turkey down to one of {n} areas. Learn where they are.
+= Zwei Ziffern einer Nummer grenzen die Türkei auf eines von {n} Gebieten ein. Lern, wo sie liegen.
+All area codes of Turkey
+= Alle Vorwahlen der Türkei
+Every province has its own code, only Istanbul has two. Learn all {n} and a number gives you the province.
+= Jede Provinz hat ihre Vorwahl, nur Istanbul hat zwei. Lern alle {n}, und eine Nummer zeigt dir die Provinz.
 Turkey
 = Türkei
 e.g. 0312 213 29 65 or Ankara
@@ -8439,10 +8407,14 @@ Manisa. Below it, Cep 05… is a mobile phone
 balabanemlak
 = balabanemlak
 ## phone-codes-thailand
-Learnable Phone Codes Thailand
-= Lernkarte: Vorwahlen Thailand
-Learn which part of Thailand a phone number is from. Map, lesson and quiz for GeoGuessr.
-= Lern, aus welchem Teil von Thailand eine Telefonnummer kommt. Karte, Lernmodus und Quiz für GeoGuessr.
+Thailand phone codes: 1st digit
+= Vorwahlen Thailand: 1. Ziffer
+02 is Bangkok, 07 the south. The first digit after the 0 splits Thailand into {n} zones.
+= 02 ist Bangkok, 07 der Süden. Die erste Ziffer nach der 0 teilt Thailand in {n} Zonen.
+All area codes of Thailand
+= Alle Vorwahlen von Thailand
+053 is Chiang Mai, 076 is Phuket. Learn the {n} area codes of Thailand and a shop sign shows you the place.
+= 053 ist Chiang Mai, 076 ist Phuket. Lern die {n} Vorwahlen von Thailand, und ein Schild zeigt dir den Ort.
 e.g. 044-213456 or Phuket
 = z. B. 044-213456 oder Phuket
 Bangkok, the middle, the east coast
@@ -8500,10 +8472,14 @@ sincere32
 CC BY 3.0
 = CC BY 3.0
 ## phone-codes-germany
-Learnable Phone Codes Germany
-= Lernkarte: Vorwahlen Deutschland
-Learn which part of Germany a phone number is from. Map, lesson and quiz for GeoGuessr.
-= Lern, aus welchem Teil von Deutschland eine Telefonnummer kommt. Karte, Lernmodus und Quiz für GeoGuessr.
+Germany phone codes: 1st digit
+= Vorwahlen Deutschland: 1. Ziffer
+02 is the Rhine and Ruhr, 03 the east. The first digit after the 0 splits Germany into {n} zones.
+= 02 ist Rhein und Ruhr, 03 der Osten. Die erste Ziffer nach der 0 teilt Deutschland in {n} Zonen.
+Germany phone codes: 2 digits
+= Vorwahlen Deutschland: 2 Ziffern
+A phone number on a van or a shop is enough: two digits after the 0 lead you to one of {n} areas.
+= Eine Nummer auf dem Lieferwagen genügt: Zwei Ziffern nach der 0 führen dich zu einem von {n} Gebieten.
 e.g. 0211 123456 or Kiel
 = z. B. 0211 123456 oder Kiel
 020 is Essen, 021 Düsseldorf, 022 Köln, 023 Dortmund. 025 is north of them, 026 south.
@@ -8597,10 +8573,10 @@ Trier. The 0180 on the left says nothing about the place
 Reise Reise
 = Reise Reise
 ## phone-codes-france
-Learnable Phone Codes France
-= Lernkarte: Vorwahlen Frankreich
-Learn which part of France a phone number is from. Map, lesson and quiz for GeoGuessr.
-= Lern, aus welchem Teil von Frankreich eine Telefonnummer kommt. Karte, Lernmodus und Quiz für GeoGuessr.
+France phone codes
+= Vorwahlen Frankreich
+01 is Paris and around it, 05 the southwest. Learn the {n} zones and a phone number gives you the region.
+= 01 ist Paris mit Umgebung, 05 der Südwesten. Lern die {n} Zonen, und eine Nummer zeigt dir die Gegend.
 e.g. 04 91 12 34 56 or Lyon
 = z. B. 04 91 12 34 56 oder Lyon
 The smallest zone: only the region of Paris.
@@ -8654,10 +8630,14 @@ Guilhem Vellut
 CC BY 2.0
 = CC BY 2.0
 ## phone-codes-italy
-Learnable Phone Codes Italy
-= Lernkarte: Vorwahlen Italien
-Learn which part of Italy a phone number is from. Map, lesson and quiz for GeoGuessr.
-= Lern, aus welchem Teil von Italien eine Telefonnummer kommt. Karte, Lernmodus und Quiz für GeoGuessr.
+Italy phone codes: 1st digit
+= Vorwahlen Italien: 1. Ziffer
+02 is Milan, 06 is Rome. The first digit after the 0 splits Italy into {n} zones.
+= 02 ist Mailand, 06 ist Rom. Die erste Ziffer nach der 0 teilt Italien in {n} Zonen.
+Italy phone codes: 2 digits
+= Vorwahlen Italien: 2 Ziffern
+Two digits after the 0 lead you to one of {n} areas of Italy: 011 is Turin, 041 is Venice.
+= Zwei Ziffern nach der 0 führen dich zu einem von {n} Gebieten Italiens: 011 ist Turin, 041 ist Venedig.
 e.g. 055 123456 or Bari
 = z. B. 055 123456 oder Bari
 010 is Genoa, 011 Turin. 018 and 019 are the coast on both sides of Genoa.
@@ -8749,6 +8729,18 @@ Sign of a Chinese restaurant with the number 06 630757
 CC BY 3.0
 = CC BY 3.0
 ## poles-world
+Utility poles: easy
+= Strommasten: leicht
+Stripes, large holes, a small blue plate: {n} utility poles that quickly give the country away.
+= Streifen, große Löcher, ein kleines blaues Schild: {n} Strommasten, die das Land schnell verraten.
+Utility poles: medium
+= Strommasten: mittel
+Ladders, grooves, stickers: {n} utility poles that show their country at a second look.
+= Leitern, Rillen, Aufkleber: {n} Strommasten, die ihr Land auf den zweiten Blick zeigen.
+Utility poles: hard
+= Strommasten: schwer
+A plain pole? Look at the top. {n} poles that you tell apart by insulators and small details.
+= Ein schlichter Mast? Schau an die Spitze. {n} Masten, die du an Isolatoren und Details unterscheidest.
 No stripes near the ground
 = Unten keine Streifen
 Spike on top
@@ -8929,10 +8921,6 @@ Geomastr: utility poles
 = Geomastr: Strommasten
 MetaSpotter: utility poles
 = MetaSpotter: Strommasten
-Learnable Utility Poles
-= Lernkarte: Strommasten
-Learn to tell the country from utility poles: stripes, holes and ladders first, then the insulators at the top. For the countries in GeoGuessr.
-= Lern, das Land am Strommast zu erkennen: zuerst Streifen, Löcher und Leitern, dann die Isolatoren an der Spitze. Für die Länder in GeoGuessr.
 e.g. Romania or holes
 = z. B. Rumänien oder Löcher
 Easy
@@ -9072,6 +9060,18 @@ large holes down to the ground
 Kulcsár Dávid
 = Kulcsár Dávid
 ## pairs-world
+Lookalike countries: Asia
+= Ähnliche Länder: Asien
+Thailand or Laos? Japan or South Korea? {n} clues that settle it when two countries look alike.
+= Thailand oder Laos? Japan oder Südkorea? {n} Hinweise, die entscheiden, wenn zwei Länder ähnlich aussehen.
+Lookalike countries: Europe
+= Ähnliche Länder: Europa
+Norway or Sweden? Estonia or Latvia? {n} clues that settle it when two countries look alike.
+= Norwegen oder Schweden? Estland oder Lettland? {n} Hinweise, die zwischen ähnlichen Ländern entscheiden.
+Lookalike countries: America
+= Ähnliche Länder: Amerika
+Mexico or Guatemala? Chile or Argentina? {n} clues that settle it when two countries look alike.
+= Mexiko oder Guatemala? Chile oder Argentinien? {n} Hinweise, die zwischen ähnlichen Ländern entscheiden.
 Yellow with some orange
 = Gelb mit etwas Orange
 Long dash at the edge
@@ -9592,10 +9592,6 @@ Silver band
 = Silbernes Band
 Long groove
 = Lange Rille
-Learnable Lookalike Countries
-= Lernkarte: Ähnliche Länder
-Learn to tell countries apart that look alike in GeoGuessr: Norway or Sweden, Czechia or Slovakia, Argentina or Uruguay. 42 pairs, each with its differences.
-= Lerne Länder zu unterscheiden, die in GeoGuessr ähnlich aussehen: Norwegen oder Schweden, Tschechien oder Slowakei, Argentinien oder Uruguay. 42 Paare mit ihren Unterschieden.
 e.g. Norway or yellow
 = z. B. Norwegen oder gelb
 Asia
@@ -9839,6 +9835,14 @@ White
 LHOON
 = LHOON
 ## pole-plates-japan
+Pole plates of Japan
+= Mastschilder in Japan
+Every power company in Japan has its own plates. Look at a pole and you know which of {n} regions it is.
+= Jeder Stromversorger in Japan hat eigene Schilder. Ein Blick auf den Mast zeigt dir eine von {n} Regionen.
+Guy wires of Japan
+= Abspannseile in Japan
+The yellow covers of the guy wires differ by region. Learn the patterns of {n} regions of Japan.
+= Die gelben Hüllen der Abspannseile sind je nach Region anders. Lern die Muster von {n} Regionen Japans.
 Small numbers on top
 = Kleine Zahlen oben
 Two-digit numbers below each other
@@ -9921,6 +9925,10 @@ Wide orange box
 = Breiter orangefarbener Kasten
 
 ## clues-india
+Regional clues of India
+= Hinweise in Indien
+A rickshaw, a bridge, a roof: {n} clues that you find in only one part of India.
+= Eine Rikscha, eine Brücke, ein Dach: {n} Hinweise, die es nur in einem Teil Indiens gibt.
 Spike on top
 = Spitze ganz oben
 Large, steep metal roof
@@ -10015,6 +10023,10 @@ Exactly four thick stripes
 = Genau vier dicke Streifen
 
 ## clues-indonesia
+Regional clues of Indonesia
+= Hinweise in Indonesien
+A roof, a fence, a pole: {n} clues that you find in only one part of Indonesia.
+= Ein Dach, ein Zaun, ein Mast: {n} Hinweise, die es nur in einem Teil Indonesiens gibt.
 Tall, pointed spire
 = Hohe, spitze Zacke
 Several more beside it
@@ -10135,6 +10147,10 @@ Nothing at the very top
 = Ganz oben nichts
 
 ## highway-signs-canada
+Highway signs of Canada
+= Highway-Schilder in Kanada
+The highway number tells you the way, the shape of the sign tells you the province. Learn all {n} signs.
+= Die Nummer zeigt den Weg, die Form des Schilds zeigt dir die Provinz. Lern alle {n} Schilder.
 Name in handwriting
 = Name in Schreibschrift
 Provincial arms on top
@@ -10161,6 +10177,10 @@ Three bundles of wheat
 = Drei Weizengarben
 
 ## highway-signs-usa
+US state highway signs
+= Highway-Schilder der US-Staaten
+The beehive is Utah. Every state has its own highway sign: learn all {n} and name the state at a glance.
+= Der Bienenkorb ist Utah. Jeder Staat hat sein eigenes Schild: Lern alle {n} und erkenn den Staat sofort.
 Small foot, bottom left
 = Kleiner Fuß unten links
 The Big Dipper
@@ -10258,10 +10278,18 @@ Small point
 Cowboy on a bucking horse
 = Cowboy auf bockendem Pferd
 ## phone-codes-japan
-Learnable Phone Codes Japan
-= Lernkarte: Vorwahlen Japan
-Learn Japan's phone area codes on a map: the first digit, all 60 two-digit areas and 347 area codes, with a click quiz for GeoGuessr.
-= Lerne Japans Vorwahlen auf der Karte: die erste Ziffer, alle 60 Gebiete mit zwei Ziffern und 347 Vorwahlen, mit Klick-Quiz für GeoGuessr.
+Japan phone codes: 1st digit
+= Vorwahlen Japan: 1. Ziffer
+03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into {n} areas.
+= 03 ist Tokio, 06 ist Osaka. Die erste Ziffer nach der 0 teilt Japan in {n} Gebiete.
+Japan phone codes: 2 digits
+= Vorwahlen Japan: 2 Ziffern
+Two digits after the 0 lead you to one of {n} areas of Japan. Numbers you can read, even without kanji.
+= Zwei Ziffern nach der 0 führen dich zu einem von {n} Gebieten Japans. Ziffern liest du auch ohne Kanji.
+Japan phone codes: 3 digits
+= Vorwahlen Japan: 3 Ziffern
+026 is Nagano, 0263 is Matsumoto. Go for all {n} area codes of Japan, one region after the other.
+= 026 ist Nagano, 0263 ist Matsumoto. Hol dir alle {n} Vorwahlen von Japan, eine Region nach der anderen.
 Hokkaido and the north
 = Hokkaido und der Norden
 Chugoku and Shikoku
@@ -10401,12 +10429,20 @@ near Osaka
 Tokumeigakarinoaoshima
 = Tokumeigakarinoaoshima
 ## prefectures-japan
+Regions of Japan
+= Regionen von Japan
+From Hokkaido to Kyushu: learn the {n} regions first, then the prefectures are much easier.
+= Von Hokkaido bis Kyushu: Lern zuerst die {n} Regionen, dann fallen dir die Präfekturen viel leichter.
+Prefectures of Japan
+= Präfekturen von Japan
+Signs at the borders name the prefecture. Learn all {n} and you know where you are.
+= Schilder an den Grenzen nennen die Präfektur. Lern alle {n}, und du weißt, wo du bist.
+Prefectures of Japan in kanji
+= Präfekturen Japans in Kanji
+Recognize the {n} prefectures as they are written on the signs. You do not need any Japanese.
+= Erkenn die {n} Präfekturen so, wie sie auf den Schildern stehen. Japanisch musst du dafür nicht können.
 Kyushu and Okinawa
 = Kyushu und Okinawa
-Learnable Prefectures Japan
-= Lernkarte: Präfekturen Japan
-Learn the 8 regions and 47 prefectures of Japan on a map, also in kanji, with a click quiz for GeoGuessr.
-= Lerne die 8 Regionen und 47 Präfekturen Japans auf der Karte, auch in Kanji, mit Klick-Quiz für GeoGuessr.
 e.g. Nagano, 長野 or Sapporo
 = z. B. Nagano, 長野 oder Sapporo
 Largest city
@@ -10706,6 +10742,10 @@ below it the town
 Ebiebi2
 = Ebiebi2
 ## kabupaten-indonesia
+Kabupaten of Indonesia
+= Kabupaten von Indonesien
+Signs of schools and mosques often name the kabupaten. There are {n}: start with one province.
+= Schilder von Schulen und Moscheen nennen oft das Kabupaten. Es gibt {n}: Fang mit einer Provinz an.
 Sign of a village office: Pemerintah Kabupaten Sumedang, Kecamatan Sumedang Utara, Kantor Kepala Desa Jatihurip
 = Schild eines Dorfbüros: Pemerintah Kabupaten Sumedang, Kecamatan Sumedang Utara, Kantor Kepala Desa Jatihurip
 is the part you need. It lies in West Java.
@@ -10713,6 +10753,14 @@ is the part you need. It lies in West Java.
 Nur Cholis
 = Nur Cholis
 ## phone-codes-vietnam
+Vietnam phone codes: 2 digits
+= Vorwahlen Vietnam: 2 Ziffern
+Two digits after the 0 tell you which of {n} parts of Vietnam you are in. A good first step.
+= Zwei Ziffern nach der 0 zeigen dir, in welchem von {n} Teilen Vietnams du bist. Ein guter Anfang.
+Vietnam phone codes: 3 digits
+= Vorwahlen Vietnam: 3 Ziffern
+The third digit gives you the province. Learn all {n} area codes of Vietnam on the map.
+= Die dritte Ziffer zeigt dir die Provinz. Lern alle {n} Vorwahlen von Vietnam auf der Karte.
 Door of a taxi in Hanoi with the phone number 024.32 32 32 32
 = Tür eines Taxis in Hanoi mit der Nummer 024.32 32 32 32
 a taxi in Hanoi
@@ -10722,6 +10770,14 @@ Martin Lewison
 CC BY 2.0
 = CC BY 2.0
 ## provinces-peru
+Departments of Peru
+= Regionen von Peru
+CU on a road sign is Cusco. Learn the {n} departments of Peru and read more from every sign.
+= CU auf dem Schild ist Cusco. Lern die {n} Regionen (Departamentos) von Peru und lies mehr aus jedem Schild.
+Provinces of Peru
+= Provinzen von Peru
+A town hall names its province. Learn all {n} of them, one department after the other.
+= Am Rathaus steht oft die Provinz. Lern alle {n}, eine Region nach der anderen.
 Balcony with the words Municipalidad Provincial Concepcion
 = Balkon mit den Worten Municipalidad Provincial Concepcion
 Municipalidad Provincial:
@@ -10731,6 +10787,14 @@ is a province in Junín
 AgainErick
 = AgainErick
 ## provinces-spain
+Regions of Spain
+= Regionen von Spanien
+From Galicia to Andalucía: learn the {n} regions of Spain. Many road signs carry their letters.
+= Von Galicia bis Andalucía: Lern die {n} Regionen Spaniens. Viele Straßenschilder tragen ihre Buchstaben.
+Provinces of Spain
+= Provinzen von Spanien
+Zamora, Teruel or Jaén? Learn the {n} provinces and a name on a sign becomes a place on the map.
+= Zamora, Teruel oder Jaén? Lern die {n} Provinzen, und ein Name auf dem Schild wird zum Ort auf der Karte.
 Green border sign: Castilla-La Mancha, Provincia de Guadalajara
 = Grünes Grenzschild: Castilla-La Mancha, Provincia de Guadalajara
 Region on top,
@@ -10742,6 +10806,14 @@ on the N-211
 Robot8A
 = Robot8A
 ## provinces-vietnam
+Provinces of Vietnam
+= Provinzen von Vietnam
+In 2025, 63 provinces were merged into {n}. Learn the new map of Vietnam.
+= 2025 wurden aus 63 Provinzen {n}. Lern die neue Karte von Vietnam.
+Old provinces of Vietnam
+= Alte Provinzen von Vietnam
+Most signs still show the provinces from before 2025. Learn all {n} and read them like a map.
+= Die meisten Schilder zeigen noch die Provinzen von vor 2025. Lern alle {n} und lies sie wie eine Karte.
 Blue sign: Địa phận tỉnh Lào Cai, Area of Lao Cai Province
 = Blaues Schild: „Địa phận tỉnh Lào Cai, Area of Lao Cai Province“
 tỉnh
@@ -10753,16 +10825,44 @@ Lào Cai, in the north
 Vmenkov
 = Vmenkov
 ## road-letters-spain
+Spanish road signs: regions
+= Schilder in Spanien: Regionen
+AS is Asturias, CL is Castilla y León. The letters and colors of a road sign give you the region.
+= AS ist Asturias, CL ist Castilla y León. Buchstaben und Farben auf dem Schild zeigen dir die Region.
+Spanish road signs: islands
+= Schilder in Spanien: Inseln
+Ma is Mallorca, GC is Gran Canaria. The letters of a road sign tell you the island.
+= Ma ist Mallorca, GC ist Gran Canaria. Die Buchstaben auf dem Schild verraten dir die Insel.
+Spanish road signs: national
+= Schilder in Spanien: National
+The A-4 runs south from Madrid, the N-340 along the coast. Learn where {n} national roads run.
+= Die A-4 führt von Madrid nach Süden, die N-340 an der Küste entlang. Lern, wo {n} Nationalstraßen verlaufen.
+Spanish road signs: provinces
+= Schilder in Spanien: Provinzen
+TE is Teruel, SA is Salamanca. Learn {n} letter codes and a small road gives you the province.
+= TE ist Teruel, SA ist Salamanca. Lern {n} Kürzel, und eine kleine Straße zeigt dir die Provinz.
+Spanish road signs: cities
+= Schilder in Spanien: Städte
+SE-30 is Seville. Blue, two digits and letters: learn which city {n} of these signs belong to.
+= SE-30 ist Sevilla. Blau, zwei Ziffern und Buchstaben: Lern, zu welcher Stadt {n} solche Schilder gehören.
 Direction signs with the road numbers AS-211 and AS-212 on green
 = Wegweiser mit den Straßennummern AS-211 und AS-212 auf Grün
 Jandro33
 = Jandro33
 ## states-brazil
+States of Brazil
+= Bundesstaaten von Brasilien
+SP, MG, RS: two letters on a road sign give you the state. Learn the whole map of Brazil.
+= SP, MG, RS: Zwei Buchstaben auf dem Straßenschild zeigen dir den Bundesstaat. Lern die ganze Karte.
 Blue road sign with a white shield: MG 295
 = Blaues Straßenschild mit weißem Wappen: MG 295
 Py4nf
 = Py4nf
 ## states-mexico
+States of Mexico
+= Bundesstaaten von Mexiko
+JAL on a road sign is Jalisco. Learn the {n} states with the letters and postal codes from the signs.
+= JAL auf einem Straßenschild ist Jalisco. Lern die {n} Bundesstaaten mit Kürzeln und Postleitzahlen.
 Street sign Avenida Presidente Masaryk with the postal code 11560 at the bottom
 = Straßenschild Avenida Presidente Masaryk, unten die Postleitzahl 11560
 Mexico City (01 to 16)
@@ -10770,6 +10870,22 @@ Mexico City (01 to 16)
 Eva Nejezchlebová
 = Eva Nejezchlebová
 ## world
+Countries of the world
+= Länder der Welt
+{n} countries by name, flag or outline. How many do you find at the first try?
+= {n} Länder nach Name, Flagge oder Umriss. Wie viele findest du beim ersten Versuch?
+Capitals of the world
+= Hauptstädte der Welt
+Yamoussoukro, Naypyidaw, Canberra: learn where the capitals are, one continent after the other.
+= Yamoussoukro, Naypyidaw, Canberra: Lern, wo die Hauptstädte liegen, einen Kontinent nach dem anderen.
+Driving side by country
+= Fahrseite der Länder
+Cars on the left? Then about three quarters of all countries are out. Learn who drives on which side.
+= Autos auf der linken Seite? Dann fallen etwa drei Viertel aller Länder weg. Lern, wer auf welcher Seite fährt.
+Countries in Street View
+= Länder in Street View
+Learn which countries are in Street View, and stop guessing where the game cannot take you.
+= Lern, welche Länder in Street View sind, und tipp nie mehr auf eines, in dem das Spiel nicht sein kann.
 Sign Keep left in four languages beside a road
 = Schild „Links fahren“ in vier Sprachen neben einer Straße
 Keep left
@@ -10778,3 +10894,99 @@ Australia. A bit more than a quarter of all countries drive on the left
 = Australien. In etwas mehr als einem Viertel aller Länder fährt man links
 Calistemon
 = Calistemon
+
+## phone-codes-argentina
+Argentina phone codes: 2 digits
+= Vorwahlen Argentinien: 2 Ziffern
+A phone number on a sign? Two digits tell you which of {n} parts of Argentina you are in.
+= Eine Telefonnummer auf dem Schild? Zwei Ziffern zeigen dir, in welchem von {n} Teilen Argentiniens du bist.
+Argentina phone codes: 3 digits
+= Vorwahlen Argentinien: 3 Ziffern
+Three digits narrow Argentina down to one of {n} areas. Learn where each of them is.
+= Drei Ziffern grenzen Argentinien auf eines von {n} Gebieten ein. Lern, wo jedes davon liegt.
+
+## phone-codes-brazil
+Brazil phone codes: 1st digit
+= Vorwahlen Brasilien: 1. Ziffer
+The first digit of an area code splits Brazil into {n} zones. One look at a number gives you the region.
+= Die erste Ziffer der Vorwahl teilt Brasilien in {n} Zonen. Ein Blick auf die Nummer, und du kennst die Gegend.
+Brazil phone codes: 2 digits
+= Vorwahlen Brasilien: 2 Ziffern
+A number on a shop sign is all you need. Learn the {n} area codes of Brazil and pin down the place.
+= Eine Nummer am Ladenschild genügt dir. Lern die {n} Vorwahlen von Brasilien und grenz den Ort ein.
+
+## phone-codes-mexico
+Mexico phone codes: 1st digit
+= Vorwahlen Mexiko: 1. Ziffer
+The first digit of a phone number splits Mexico into {n} zones. Learn them and you know where to start.
+= Die erste Ziffer einer Nummer teilt Mexiko in {n} Zonen. Lern sie, und du weißt, wo du anfangen musst.
+Mexico phone codes: 2 digits
+= Vorwahlen Mexiko: 2 Ziffern
+Two digits of a phone number lead you to one of {n} areas of Mexico. Can you place them all?
+= Zwei Ziffern einer Nummer führen dich zu einem von {n} Gebieten in Mexiko. Kannst du alle zuordnen?
+
+## phone-codes-russia
+Russia phone codes: 2 digits
+= Vorwahlen Russland: 2 Ziffern
+Skip the 8 or +7: the next two digits tell you which of {n} parts of Russia you are in.
+= Lass die 8 oder +7 weg: Die nächsten zwei Ziffern zeigen dir, in welchem von {n} Teilen Russlands du bist.
+Russia phone codes: 3 digits
+= Vorwahlen Russland: 3 Ziffern
+Russia is huge, three digits make it small. Learn the {n} area codes and where they belong.
+= Russland ist riesig, drei Ziffern machen es klein. Lern die {n} Vorwahlen und wohin sie gehören.
+
+## phone-codes-south-africa
+South Africa phone codes: 1st digit
+= Vorwahlen Südafrika: 1. Ziffer
+02 is the west, 03 is KwaZulu-Natal. The first digit after the 0 splits South Africa into {n} zones.
+= 02 ist der Westen, 03 ist KwaZulu-Natal. Die erste Ziffer nach der 0 teilt Südafrika in {n} Zonen.
+All area codes of South Africa
+= Alle Vorwahlen von Südafrika
+011 is Johannesburg, 021 is Cape Town. Learn all {n} area codes and a number shows you the place.
+= 011 ist Johannesburg, 021 ist Kapstadt. Lern alle {n} Vorwahlen, und eine Nummer zeigt dir den Ort.
+
+## languages-india
+Languages of India
+= Sprachen in Indien
+You do not have to read a word: one typical letter is enough to tell {n} languages of India apart.
+= Du musst kein Wort lesen: Ein typischer Buchstabe genügt, um {n} Sprachen Indiens zu unterscheiden.
+Bengali: India or Bangladesh?
+= Bengalisch: Indien, Bangladesch?
+Bengali is written in India and in Bangladesh. Small differences on signs tell you which of {n} areas it is.
+= Bengalisch steht in Indien und Bangladesch auf Schildern. Feine Unterschiede zeigen dir eines von {n} Gebieten.
+
+## highways-south-africa
+South Africa: national roads (N)
+= Südafrika: Nationalstraßen (N)
+From the N1 to the N18: learn where the {n} national roads run and a road sign becomes a line on the map.
+= Von der N1 bis zur N18: Lern, wo die {n} Nationalstraßen verlaufen, und ein Schild wird zur Linie auf der Karte.
+South Africa: regional roads (R)
+= Südafrika: Regionalstraßen (R)
+An R with two digits is a main road between towns. Learn where {n} of them run.
+= Ein R mit zwei Ziffern ist eine Hauptstraße zwischen Städten. Lern, wo {n} davon verlaufen.
+South Africa: R roads, 3 digits
+= Südafrika: R-Straßen, 3 Ziffern
+The 5 of R565 already gives you the region. Learn the pattern first, then {n} roads.
+= Die 5 in R565 zeigt dir schon die Region. Lern zuerst das Muster, dann {n} Straßen.
+
+## highways-norway
+Norway: E roads and 2 digits
+= Norwegen: E-Straßen, 2 Ziffern
+The numbers count up from the southeast around the coast to the far north. Place {n} roads of Norway.
+= Die Nummern zählen vom Südosten um die Küste bis in den hohen Norden. Finde {n} Straßen in Norwegen.
+Norway: roads with 3 digits
+= Norwegen: Straßen mit 3 Ziffern
+1 is around Oslo, 8 the north: the first digit gives you the region. {n} roads to find on the map.
+= 1 ist rund um Oslo, 8 der Norden: Die erste Ziffer zeigt die Region. {n} Straßen warten auf der Karte.
+
+## provinces-canada
+Provinces of Canada
+= Provinzen von Kanada
+10 provinces and 3 territories, from Yukon to Newfoundland. Learn them once and Canada feels smaller.
+= 10 Provinzen und 3 Territorien, von Yukon bis Neufundland. Lern sie, und Kanada wirkt gleich kleiner.
+
+## cantons-switzerland
+Cantons of Switzerland
+= Kantone der Schweiz
+French, Italian or German on the sign? Learn where the {n} cantons are and which language they speak.
+= Französisch, Italienisch oder Deutsch auf dem Schild? Lern die {n} Kantone und ihre Sprachen.

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Indonesia</title>
-<meta name="description" content="Learn the 38 provinces and the main islands of Indonesia on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-indonesia.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="kabupaten-indonesia.js?v=853461"></script>
@@ -16,8 +16,12 @@
 <script src="learn/data/indonesia-provinces.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    province:{title:"Provinces of Indonesia", text:"Sumut, Jabar, Kalteng: learn to read the short names on signs and place all {n} provinces."},
+    island:{title:"Islands of Indonesia", text:"Java you know. But Sumbawa, Flores and Alor? Learn {n} islands of Indonesia on the map."}
+  },
   key:"indonesia-provinces", id:"idprov",
-  country:"Indonesia", title:"Learnable Provinces Indonesia",
+  country:"Indonesia",
   placeholder:"e.g. Kalbar, Lombok or Makassar",
   search:"indonesia",
   layers:[{

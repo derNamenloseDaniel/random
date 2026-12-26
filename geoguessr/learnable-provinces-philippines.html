@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Provinces Philippines</title>
-<meta name="description" content="Learn the regions, provinces and islands of the Philippines on a map, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-provinces-philippines.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="provinces-philippines.js?v=155086"></script>
@@ -16,8 +16,13 @@
 <script src="learn/data/philippines-provinces.js?v=2"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    region:{title:"Regions of the Philippines", text:"CALABARZON, MIMAROPA, SOCCSKSARGEN: learn the {n} regions and what is behind the names."},
+    province:{title:"Provinces of the Philippines", text:"Signs often name the province, the map in the game does not. Learn where they are and find the town faster."},
+    island:{title:"Islands of the Philippines", text:"Luzon, Mindanao and then? Learn {n} islands and island groups of the Philippines."}
+  },
   key:"philippines-provinces", id:"phprov",
-  country:"Philippines", title:"Learnable Provinces Philippines",
+  country:"Philippines",
   placeholder:"e.g. Bicol, Cebu or Tacloban",
   search:"philippines",
   layers:[{

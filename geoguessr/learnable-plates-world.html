@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable License Plates</title>
-<meta name="description" content="Learn to tell the country from license plates: colors, strips and shapes, and what to look for when several countries have the same one. For every country in GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-plates-world.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
@@ -15,7 +15,11 @@
 <script src="learn/data/world-plates.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"world-plates", id:"wplates", country:"World", title:"Learnable License Plates", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    plate:{title:"License plates", text:"Plates are blurred in the game, but color, strips and shape stay visible. Learn what {n} plates tell you."},
+    both:{title:"License plates: two clues", text:"One plate fits several countries. Add a second clue and only one is left: {n} pairs to learn."}
+  },
+  key:"world-plates", id:"wplates", country:"World", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"plate", label:"Plates", unit:["plate", "plates"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"plate", none:"Nothing special here: most are white.",
     marks:{

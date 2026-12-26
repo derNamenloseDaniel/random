@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes South Africa</title>
-<meta name="description" content="Learn South Africa's phone area codes on a map: the 5 zones 01 to 05, all 36 areas from 011 to 058 and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-south-africa.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-south-africa.js?v=503093"></script>
@@ -30,7 +30,11 @@ const ZONES = { // both layers use the same colors. k = where the codes are, che
 };
 const SECOND = {1:"12345678", 2:"12378", 3:"1234569", 4:"0123456789", 5:"134678"}; // second digits in use
 window.LEARN = {
-  key:"south-africa-phone", id:"zacodes", country:"South Africa", title:"Learnable Phone Codes South Africa",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"South Africa phone codes: 1st digit", text:"02 is the west, 03 is KwaZulu-Natal. The first digit after the 0 splits South Africa into {n} zones."},
+    2:{title:"All area codes of South Africa", text:"011 is Johannesburg, 021 is Cape Town. Learn all {n} area codes and a number shows you the place."}
+  },
+  key:"south-africa-phone", id:"zacodes", country:"South Africa",
   placeholder:"e.g. 021 123 4567 or Durban", search:"south africa phone",
   altStyle:true, stateWord:"province",
   layers:[

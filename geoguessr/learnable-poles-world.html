@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Utility Poles</title>
-<meta name="description" content="Learn to tell the country from utility poles: stripes, holes and ladders first, then the insulators at the top. For the countries in GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-poles-world.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
@@ -15,7 +15,12 @@
 <script src="learn/data/world-poles.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"world-poles", id:"wpoles", country:"World", title:"Learnable Utility Poles", placeholder:"e.g. Romania or holes", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    easy:{title:"Utility poles: easy", text:"Stripes, large holes, a small blue plate: {n} utility poles that quickly give the country away."},
+    middle:{title:"Utility poles: medium", text:"Ladders, grooves, stickers: {n} utility poles that show their country at a second look."},
+    hard:{title:"Utility poles: hard", text:"A plain pole? Look at the top. {n} poles that you tell apart by insulators and small details."}
+  },
+  key:"world-poles", id:"wpoles", country:"World", placeholder:"e.g. Romania or holes", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"easy", label:"Easy", unit:["pole", "poles"], clues:["country", "countries"], ask:"image", show:"name", dots:true, scope:true, thing:"pole", none:"No easy one here.",
     marks:{

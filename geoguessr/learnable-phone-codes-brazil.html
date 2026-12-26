@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Brazil</title>
-<meta name="description" content="Learn Brazil's phone area codes (DDD) on a map: the 9 zones of the first digit, all 67 two-digit codes and a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-brazil.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-brazil.js?v=157136"></script>
@@ -38,7 +38,11 @@ const ZONES = { // both layers use the same colors. k = how the second digit is 
 };
 const SECOND = {1:"123456789", 2:"12478", 3:"1234578", 4:"123456789", 5:"1345", 6:"123456789", 7:"134579", 8:"123456789", 9:"123456789"}; // second digits in use
 window.LEARN = {
-  key:"brazil-phone", id:"brcodes", country:"Brazil", title:"Learnable Phone Codes Brazil",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Brazil phone codes: 1st digit", text:"The first digit of an area code splits Brazil into {n} zones. One look at a number gives you the region."},
+    2:{title:"Brazil phone codes: 2 digits", text:"A number on a shop sign is all you need. Learn the {n} area codes of Brazil and pin down the place."}
+  },
+  key:"brazil-phone", id:"brcodes", country:"Brazil",
   placeholder:"e.g. (11) 3456-7890 or Santos", search:"brazil phone",
   altStyle:true,
   layers:[

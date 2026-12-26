@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Road Letters Spain</title>
-<meta name="description" content="Learn what the letters and colors of Spanish road signs tell you: region, province or city, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-road-letters-spain.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="provinces-spain.js?v=965477"></script>
@@ -16,8 +16,15 @@
 <script src="learn/data/spain-roads.js?v=1"></script>
 <script>
 window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    r:{title:"Spanish road signs: regions", text:"AS is Asturias, CL is Castilla y León. The letters and colors of a road sign give you the region."},
+    i:{title:"Spanish road signs: islands", text:"Ma is Mallorca, GC is Gran Canaria. The letters of a road sign tell you the island."},
+    n:{title:"Spanish road signs: national", text:"The A-4 runs south from Madrid, the N-340 along the coast. Learn where {n} national roads run."},
+    p:{title:"Spanish road signs: provinces", text:"TE is Teruel, SA is Salamanca. Learn {n} letter codes and a small road gives you the province."},
+    c:{title:"Spanish road signs: cities", text:"SE-30 is Seville. Blue, two digits and letters: learn which city {n} of these signs belong to."}
+  },
   key:"spain-roads", id:"esroads",
-  country:"Spain", title:"Learnable Road Letters Spain",
+  country:"Spain",
   placeholder:"e.g. CL, Teruel or A-92",
   search:"spain",
   layers:[{

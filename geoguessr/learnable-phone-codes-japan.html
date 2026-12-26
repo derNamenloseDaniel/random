@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Japan</title>
-<meta name="description" content="Learn Japan's phone area codes on a map: the first digit, all 60 two-digit areas and 347 area codes, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-japan.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-japan.js?v=130509"></script>
@@ -30,7 +30,12 @@ const ZONES = { // first digit after the 0
 const TWO = LEARN_DATA.layers["2"].items, PARTS = {}; // three digits: one group for each area with two, named after its largest city
 for (const k in TWO) { const z = ZONES[k[0]], i = Object.keys(TWO).filter(q => q[0] === k[0]).indexOf(k); PARTS[k] = {n:TWO[k].n.split(",")[0], h:(z.h + [0, 26, -26, 13, -13, 39, -39, 52][i % 8] + 360) % 360, s:z.s}; }
 window.LEARN = {
-  key:"japan-phone", id:"jpcodes", country:"Japan", title:"Learnable Phone Codes Japan",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Japan phone codes: 1st digit", text:"03 is Tokyo, 06 is Osaka. The first digit after the 0 splits Japan into {n} areas."},
+    2:{title:"Japan phone codes: 2 digits", text:"Two digits after the 0 lead you to one of {n} areas of Japan. Numbers you can read, even without kanji."},
+    3:{title:"Japan phone codes: 3 digits", text:"026 is Nagano, 0263 is Matsumoto. Go for all {n} area codes of Japan, one region after the other."}
+  },
+  key:"japan-phone", id:"jpcodes", country:"Japan",
   placeholder:"e.g. 0263-32-1234 or Matsumoto", search:"japan phone",
   layers:[
     {id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"abbr", groups:ZONES, hints:{3:"Only the inner part of Tokyo.", 6:"Only Osaka and what is right next to it."}},

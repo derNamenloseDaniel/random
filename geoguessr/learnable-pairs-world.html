@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Lookalike Countries</title>
-<meta name="description" content="Learn to tell countries apart that look alike in GeoGuessr: Norway or Sweden, Czechia or Slovakia, Argentina or Uruguay. 42 pairs, each with its differences.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-pairs-world.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
@@ -15,7 +15,12 @@
 <script src="learn/data/world-pairs.js?v=2"></script>
 <script>
 window.LEARN = {
-  key:"world-pairs", id:"wpairs", country:"World", title:"Learnable Lookalike Countries", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    asia:{title:"Lookalike countries: Asia", text:"Thailand or Laos? Japan or South Korea? {n} clues that settle it when two countries look alike."},
+    europe:{title:"Lookalike countries: Europe", text:"Norway or Sweden? Estonia or Latvia? {n} clues that settle it when two countries look alike."},
+    america:{title:"Lookalike countries: America", text:"Mexico or Guatemala? Chile or Argentina? {n} clues that settle it when two countries look alike."}
+  },
+  key:"world-pairs", id:"wpairs", country:"World", placeholder:"e.g. Norway or yellow", search:"world", sv:true, together:true, /* only countries in Street View, all others are an option */
   layers:[{
     id:"asia", label:"Asia", unit:["clue", "clues"], clues:["country", "countries"], ask:"image", show:"name", modes:["two"], task:"Which of the two countries is it?", dots:true, scope:true, thing:"clue", none:"This country is not in a pair here.",
     marks:{

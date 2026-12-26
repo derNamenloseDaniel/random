@@ -2,8 +2,8 @@
 <!-- made by learn/tools/translate.js from learnable-poles-indonesia.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Masten in Indonesien</title>
-<meta name="description" content="Lern die Mastspitzen und Mastfarben der indonesischen Provinzen auf einer Karte, mit einem Klick-Quiz für GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-poles-indonesia.html">
 <script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
 <script src="learn/city-tips.js?v=4959d8" data-cities="poles-indonesia.js?v=483756"></script>
@@ -17,7 +17,11 @@
 <script src="../learn/data/indonesia-poles.js?v=1"></script><script src="learn/names/indonesia-poles.js?v=49884e"></script><script src="../learn/data/indonesia-poles-photos.js?v=4"></script>
 <script>
 window.LEARN = {
-  key:"indonesia-poles", id:"idpoles", country:"Indonesien", title:"Lernkarte: Masten in Indonesien", placeholder:"z. B. Bali oder Medan", search:"indonesia",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    top:{title:"Mastspitzen in Indonesien", text:"Die Spitze eines Masts grenzt Indonesien auf wenige Provinzen ein. Lern, worauf du achten musst."},
+    paint:{title:"Mastfarben in Indonesien", text:"Farbe am Mast deutet auf eines von {n} Gebieten Indonesiens. Lern, welche Farben wohin gehören."}
+  },
+  key:"indonesia-poles", id:"idpoles", country:"Indonesien", placeholder:"z. B. Bali oder Medan", search:"indonesia",
   layers:[{
     id:"top", label:"Mastspitzen", unit:["Provinz", "Provinzen"], ask:"image", show:"image", thing:"Mastspitze",
     same:[["BT", "JK", "JB", "RI", "KR"], ["JT", "YO"], ["NB", "NT"], ["SA", "GO", "ST"], ["KT", "KS", "KI"], ["AC", "SS", "LA", "BE", "JA", "SN"]],
@@ -106,6 +110,6 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/indonesia-poles.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
+<script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=a87b1d"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=c4e9fe"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=455907"></script><script src="../learn/places/indonesia-poles.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script><script src="learn/look.js?v=706616"></script>
 </body></html>

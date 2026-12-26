@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable World</title>
-<meta name="description" content="Learn all countries of the world, their flags and their capitals on a map: click them or write their names, for the whole world or one continent.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-world.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="world.js?v=125731"></script>
@@ -16,7 +16,13 @@
 <script src="learn/data/world.js?v=3"></script>
 <script>
 window.LEARN = {
-  key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"World", title:"Learnable World", placeholder:"e.g. Laos, Quito or Holland", search:"world",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    country:{title:"Countries of the world", text:"{n} countries by name, flag or outline. How many do you find at the first try?"},
+    capital:{title:"Capitals of the world", text:"Yamoussoukro, Naypyidaw, Canberra: learn where the capitals are, one continent after the other."},
+    side:{title:"Driving side by country", text:"Cars on the left? Then about three quarters of all countries are out. Learn who drives on which side."},
+    view:{title:"Countries in Street View", text:"Learn which countries are in Street View, and stop guessing where the game cannot take you."}
+  },
+  key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"World", placeholder:"e.g. Laos, Quito or Holland", search:"world",
   layers:[{
     id:"country", label:"Countries", unit:["country", "countries"], ask:"name", show:"name", scope:true, modes:["find", "flag", "name"], write:true, dots:true, thing:"flag", terr:true,
     same:[["ID", "MC"], ["RO", "TD"]], // the same flag

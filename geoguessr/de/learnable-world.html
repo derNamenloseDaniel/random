@@ -2,8 +2,8 @@
 <!-- made by learn/tools/translate.js from learnable-world.html and learn/tools/de/, do not edit -->
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lernkarte: Welt</title>
-<meta name="description" content="Lern alle Länder der Welt, ihre Flaggen und ihre Hauptstädte auf einer Karte: Klick sie an oder schreib ihre Namen, für die ganze Welt oder einen Kontinent.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../learnable-world.html">
 <script src="../learn/lang.js?v=2"></script><script src="learn/tips.js?v=81bac3"></script><script src="learn/version.js?v=fb3623"></script>
 <script src="learn/city-tips.js?v=4959d8" data-cities="world.js?v=125731"></script>
@@ -17,7 +17,13 @@
 <script src="../learn/data/world.js?v=3"></script><script src="learn/names/world.js?v=322cac"></script>
 <script>
 window.LEARN = {
-  key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"Welt", title:"Lernkarte: Welt", placeholder:"z. B. Laos, Quito oder Holland", search:"world",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    country:{title:"Länder der Welt", text:"{n} Länder nach Name, Flagge oder Umriss. Wie viele findest du beim ersten Versuch?"},
+    capital:{title:"Hauptstädte der Welt", text:"Yamoussoukro, Naypyidaw, Canberra: Lern, wo die Hauptstädte liegen, einen Kontinent nach dem anderen."},
+    side:{title:"Fahrseite der Länder", text:"Autos auf der linken Seite? Dann fallen etwa drei Viertel aller Länder weg. Lern, wer auf welcher Seite fährt."},
+    view:{title:"Länder in Street View", text:"Lern, welche Länder in Street View sind, und tipp nie mehr auf eines, in dem das Spiel nicht sein kann."}
+  },
+  key:"world", id:"world", roadCities:true, /* cities only on the road map */ country:"Welt", placeholder:"z. B. Laos, Quito oder Holland", search:"world",
   layers:[{
     id:"country", label:"Länder", unit:["Land", "Länder"], ask:"name", show:"name", scope:true, modes:["find", "flag", "name"], write:true, dots:true, thing:"Flagge", terr:true,
     same:[["ID", "MC"], ["RO", "TD"]], // the same flag
@@ -116,6 +122,6 @@ window.LEARN = {
   for (const k in B) if (A[k]) for (const p of "dlbciz") if (A[k][p] !== undefined) B[k][p] = A[k][p];
 }
 </script>
-<script src="../learn/geo/world.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=fb4585"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=aa6b83"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=4c3737"></script><script src="../learn/places/world.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script>
+<script src="../learn/geo/world.js?v=1"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=a87b1d"></script><script src="learn/round.js?v=c7b29d"></script><script src="learn/picker.js?v=9e0eb0"></script><script src="learn/sync.js?v=a577c3"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/live.js?v=c092dd"></script><script src="learn/history.js?v=c4e9fe"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=455907"></script><script src="../learn/places/world.js?v=3"></script><script src="learn/mentions.js?v=53db6a"></script><script src="learn/teach.js?v=f7683f"></script>
 </body></html>

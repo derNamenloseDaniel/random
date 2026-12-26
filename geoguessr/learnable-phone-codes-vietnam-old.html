@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Old Phone Codes Vietnam</title>
-<meta name="description" content="Learn Vietnam's old phone area codes on a map: all 63 codes from before 2017, still on many signs in Street View, with a click quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-vietnam-old.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-vietnam-old.js?v=827876"></script>
@@ -18,7 +18,11 @@
 {
 const REST = {2:["0", "2", "5", "6", "7", "9", "10", "11", "18", "19", "30", "31", "40", "41", "80", "81"], 3:["0", "1", "3", "6", "7", "8", "9", "20", "21", "50", "51"], 5:["2", "3", "4", "5", "6", "7", "8", "9", "00", "01", "10", "11"], 6:["0", "1", "2", "3", "4", "6", "7", "8", "50", "51"], 7:["0", "2", "3", "4", "5", "6", "7", "9", "10", "11", "80", "81"]}; // what follows the first digit
 window.LEARN = {
-  key:"vietnam-phone-old", id:"vnold", country:"Vietnam", title:"Learnable Old Phone Codes Vietnam",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Old Vietnam phone codes: 1st digit", text:"Many signs still show the codes from before 2017. The first digit gives you the part of Vietnam."},
+    2:{title:"All old phone codes of Vietnam", text:"0511 on a sign is Đà Nẵng. Learn the {n} old codes that many signs in Street View still show."}
+  },
+  key:"vietnam-phone-old", id:"vnold", country:"Vietnam",
   placeholder:"e.g. 0511 3821 234 or Da Nang", search:"vietnam phone",
   other:{label:"Since 2017", short:"New", page:"learnable-phone-codes-vietnam.html", title:"The area codes in use today"},
   layers:[

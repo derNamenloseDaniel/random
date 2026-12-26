@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learnable Phone Codes Thailand</title>
-<meta name="description" content="Learn which part of Thailand a phone number is from. Map, lesson and quiz for GeoGuessr.">
+<!-- previews.js -->
+<!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/learnable-phone-codes-thailand.html">
 <script src="learn/lang.js?v=2"></script><script src="learn/tips.js?v=2"></script><script src="learn/version.js?v=43"></script>
 <script src="learn/city-tips.js?v=1" data-cities="phone-codes-thailand.js?v=749228"></script>
@@ -16,7 +16,11 @@
 <script src="learn/data/thailand-phone.js?v=1"></script>
 <script>
 window.LEARN = {
-  key:"thailand-phone", id:"thcodes", country:"Thailand", title:"Learnable Phone Codes Thailand", placeholder:"e.g. 044-213456 or Phuket", search:"thailand phone",
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Thailand phone codes: 1st digit", text:"02 is Bangkok, 07 the south. The first digit after the 0 splits Thailand into {n} zones."},
+    2:{title:"All area codes of Thailand", text:"053 is Chiang Mai, 076 is Phuket. Learn the {n} area codes of Thailand and a shop sign shows you the place."}
+  },
+  key:"thailand-phone", id:"thcodes", country:"Thailand", placeholder:"e.g. 044-213456 or Phuket", search:"thailand phone",
   layers:[{
     id:"1", label:"1st digit", unit:["zone", "zones"], ask:"number", show:"abbr",
     groups:{
