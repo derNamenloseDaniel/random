@@ -869,7 +869,7 @@ Center
 N1 crosses the whole country. N5, N6 and N8 meet it in the Free State.
 = Die N1 durchquert das ganze Land. N5, N6 und N8 treffen sie im Free State.
 N2 follows the coast, N3 links Durban and Johannesburg, N4 crosses from Botswana to Mozambique.
-= Die N2 folgt der Küste, die N3 verbindet Durban und Johannesburg, die N4 führt von Botswana nach Mosambik.
+= Die N2 folgt der Küste, die N3 verbindet Durban und Johannesburg, die N4 führt von Botsuana nach Mosambik.
 Through the Karoo to Bloemfontein, then Johannesburg, Pretoria and Polokwane.
 = Durch die Karoo nach Bloemfontein, dann Johannesburg, Pretoria und Polokwane.
 The coast road: Garden Route, Gqeberha, KuGompo City, Durban, then inland to Ermelo.
@@ -889,7 +889,7 @@ Through Robert Sobukwe in the Karoo.
 Diagonal through De Aar and Upington to Namibia.
 = Schräg durch De Aar und Upington nach Namibia.
 East of Johannesburg, from Ladysmith to Botswana.
-= Östlich von Johannesburg, von Ladysmith nach Botswana.
+= Östlich von Johannesburg, von Ladysmith nach Botsuana.
 Runs west of N1 between Beaufort West and Johannesburg, through Kimberley.
 = Verläuft westlich der N1 zwischen Beaufort West und Johannesburg, durch Kimberley.
 The dry northwest: Upington, Kuruman, Vryburg.
@@ -897,7 +897,7 @@ The dry northwest: Upington, Kuruman, Vryburg.
 From Johannesburg to Eswatini.
 = Von Johannesburg nach Eswatini.
 Vryburg and Mahikeng, up to Botswana.
-= Vryburg und Mahikeng, hinauf nach Botswana.
+= Vryburg und Mahikeng, hinauf nach Botsuana.
 regional road
 = Regionalstraße
 regional roads
@@ -941,7 +941,7 @@ Hermanus and Worcester.
 Stellenbosch and Wellington.
 = Stellenbosch und Wellington.
 From Mahikeng to Botswana.
-= Von Mahikeng nach Botswana.
+= Von Mahikeng nach Botsuana.
 South of Lesotho: Matatiele and Kokstad.
 = Südlich von Lesotho: Matatiele und Kokstad.
 Aliwal North and Barkly East, just south of Lesotho.
@@ -2809,11 +2809,11 @@ The Pacific side around Guadalajara.
 From Zacatecas and San Luis Potosí down to Morelia.
 = Von Zacatecas und San Luis Potosí hinunter nach Morelia.
 Only Mexico City and the towns around it.
-= Nur Mexico City und die Orte drumherum.
+= Nur Mexiko-Stadt und die Orte drumherum.
 The largest zone, from Tijuana to Mazatlán and Durango.
 = Die größte Zone, von Tijuana bis Mazatlán und Durango.
 A belt around Mexico City, from Acapulco to the Gulf coast.
-= Ein Gürtel um Mexico City, von Acapulco bis zur Golfküste.
+= Ein Gürtel um Mexiko-Stadt, von Acapulco bis zur Golfküste.
 From Torreón and Monterrey to the Gulf coast.
 = Von Torreón und Monterrey bis zur Golfküste.
 From Oaxaca to Yucatán.
@@ -2849,9 +2849,9 @@ Most of San Luis Potosí, but not the capital.
 The center of Zacatecas, with the capital.
 = Die Mitte von Zacatecas, mit der Hauptstadt.
 One small area northwest of Mexico City.
-= Ein kleines Gebiet nordwestlich von Mexico City.
+= Ein kleines Gebiet nordwestlich von Mexiko-Stadt.
 North and southeast of Mexico City.
-= Nördlich und südöstlich von Mexico City.
+= Nördlich und südöstlich von Mexiko-Stadt.
 Three state capitals, far apart.
 = Drei Hauptstädte von Bundesstaaten, weit auseinander.
 Also Los Cabos, the southern tip of the Baja California peninsula.
@@ -2909,7 +2909,7 @@ Only 7 digits? The area code is missing. Only
 8 digits
 = 8 Ziffern
 ? Also missing, but then it is Mexico City, Guadalajara or Monterrey.
-= ? Sie fehlt auch, aber dann ist es Mexico City, Guadalajara oder Monterrey.
+= ? Sie fehlt auch, aber dann ist es Mexiko-Stadt, Guadalajara oder Monterrey.
 Doubled digits are big cities:
 = Doppelte Ziffern sind große Städte:
 Puebla,
@@ -2919,7 +2919,7 @@ Guadalajara,
 Querétaro,
 = Querétaro,
 Mexico City,
-= Mexico City,
+= Mexiko-Stadt,
 Tijuana,
 = Tijuana,
 Cuernavaca,
@@ -2957,7 +2957,7 @@ free use with attribution
 ), simplified and combined for this page. Neighbor countries:
 = ), vereinfacht und für diese Seite zusammengefasst. Nachbarländer:
 It gives you the part of the country. 5 is only Mexico City and the towns around it.
-= Sie verrät dir den Teil des Landes. 5 ist nur Mexico City und die Orte drumherum.
+= Sie verrät dir den Teil des Landes. 5 ist nur Mexiko-Stadt und die Orte drumherum.
 22 has the big cities: Puebla, Veracruz and Xalapa.
 = 22 hat die großen Städte: Puebla, Veracruz und Xalapa.
 72 is Toluca, 74 Acapulco, 77 Cuernavaca and Pachuca.
@@ -3557,7 +3557,7 @@ The dry east, with greenhouses on the coast.
 The eastern islands: Gran Canaria, Fuerteventura and Lanzarote.
 = Die östlichen Inseln: Gran Canaria, Fuerteventura und Lanzarote.
 The western islands: Tenerife, La Palma, La Gomera and El Hierro.
-= Die westlichen Inseln: Tenerife, La Palma, La Gomera und El Hierro.
+= Die westlichen Inseln: Teneriffa, La Palma, La Gomera und El Hierro.
 Regions and provinces
 = Regionen und Provinzen
 Spain has 17 regions, the "comunidades autónomas". They are made of 50 provinces. Seven regions have only one province: Asturias, Cantabria, Navarra, La Rioja, Madrid, Murcia and the Illes Balears.
@@ -4013,7 +4013,7 @@ Also Colesberg in the Northern Cape.
 The largest area. It reaches into North West and the Free State.
 = Das größte Gebiet. Es reicht bis nach North West und in den Free State.
 The Kalahari, between Namibia and Botswana.
-= Die Kalahari, zwischen Namibia und Botswana.
+= Die Kalahari, zwischen Namibia und Botsuana.
 The Goldfields.
 = Die Goldfields.
 North of Lesotho.
@@ -5238,7 +5238,7 @@ All four lie on the Pacific.
 None of the five has a coast.
 = Keiner der fünf hat eine Küste.
 Small states packed around Mexico City.
-= Kleine Bundesstaaten dicht um Mexico City.
+= Kleine Bundesstaaten dicht um Mexiko-Stadt.
 The Pacific coast from Acapulco to Guatemala.
 = Die Pazifikküste von Acapulco bis Guatemala.
 Gulf and Yucatán
@@ -5268,9 +5268,9 @@ Very dark fields are common.
 Taxis are pink on top and white below.
 = Taxis sind oben rosa und unten weiß.
 Wraps around Mexico City on three sides.
-= Umschließt Mexico City auf drei Seiten.
+= Umschließt Mexiko-Stadt auf drei Seiten.
 Directly south of Mexico City.
-= Direkt südlich von Mexico City.
+= Direkt südlich von Mexiko-Stadt.
 Streets paved with three stripes of cobblestones.
 = Straßenpflaster mit drei Streifen aus Kopfsteinen.
 Most of the border with Guatemala. Oil palm plantations.
@@ -5296,7 +5296,7 @@ state roads usually have the initials of the state at the top, e.g.
 Postal codes:
 = Postleitzahlen:
 often at the bottom of street signs. The first two digits give the state, from 20 (Aguascalientes) to 99 (Zacatecas) in alphabetical order. Mexico City is 01 to 16.
-= oft unten auf Straßennamensschildern. Die ersten zwei Ziffern verraten den Bundesstaat, von 20 (Aguascalientes) bis 99 (Zacatecas) in alphabetischer Reihenfolge. Mexico City ist 01 bis 16.
+= oft unten auf Straßennamensschildern. Die ersten zwei Ziffern verraten den Bundesstaat, von 20 (Aguascalientes) bis 99 (Zacatecas) in alphabetischer Reihenfolge. Mexiko-Stadt ist 01 bis 16.
 (CC BY 4.0). Borders, names and populations:
 = (CC BY 4.0). Grenzen, Namen und Einwohner:
 ), simplified and combined for this page. Small islands far from the coast are left out. Neighbor countries:
@@ -5479,10 +5479,6 @@ In GeoGuessr?
 =
 Does this country come up in GeoGuessr?
 = Kommt dieses Land in GeoGuessr vor?
-yes
-= ja
-no
-= nein
 only a few places, not asked in the quiz
 = nur wenige Orte, kommt im Quiz nicht vor
 102 countries
@@ -5936,8 +5932,6 @@ White arrow
 = Weißer Pfeil
 pole
 = Mast
-paint
-= Farbe
 
 ## poles-indonesia
 Pole tops of Indonesia
@@ -11120,6 +11114,10 @@ Mexico City (01 to 16)
 Eva Nejezchlebová
 = Eva Nejezchlebová
 ## world
+no
+= nein
+yes
+= ja
 Countries: {part}
 = Länder: {part}
 {n} countries in {part} by name, flag or outline. How many do you find at the first try?
@@ -13674,3 +13672,52 @@ questions
 ## overview
 Quiz of the day
 = Quiz des Tages
+## provinces-vietnam
+Unchanged.
+= Unverändert.
+## writing-world
+Cyrillic
+= Kyrillisch
+## states-usa
+Plains
+= Great Plains
+New England
+= Neuengland
+## plates-usa
+Plains
+= Great Plains
+New England
+= Neuengland
+Cactus
+= Kaktus
+Bison
+= Bison
+## phone-codes-usa
+New England
+= Neuengland
+## phone-codes-mexico
+Mexico City
+= Mexiko-Stadt
+## languages-india
+Bengali
+= Bengalisch
+line
+= Linie
+## road-lines-world
+white
+= weiß
+yellow
+= gelb
+unknown
+= unbekannt
+no
+= nein
+## chevrons-world
+unknown
+= unbekannt
+square
+= quadratisch
+tall
+= hochkant
+no
+= nein

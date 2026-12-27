@@ -1,0 +1,2299 @@
+# Strings that nobody reads on the pages although their place in the code does not tell: classes, ids, keys, messages to the store. And names that stay as they are. See tools/translate.js and "Languages" in QUIZ.md
+# "## friends.js" or "## states-usa" (its page) or "## data states-usa" (its names in learn/data/ and learn/geo/) = where they stand, then one string per line, sorted by code. "3x done" = it stands there three times. Longer ones are cut, with a sum of the whole
+
+## atlas.js
+#acard
+#aclose
+#ain
+2x #akey
+#alabels
+2x #alist
+#alist [data-k="{0}"]
+#amap
+2x #aout
+#atlas
+#azoom
+2x #wquiz
+bollard
+chevron
+city
+code
+color-mix(in oklab,var(--full) {0}%,var(--some))
+data-gain="{0}"
+2x done
+fresh
+lines
+new
+pairs
+part
+plate
+pointercancel
+pointerup
+pole
+script
+some
+touch
+tried
+world
+
+## avatars.js
+#6b8fc9
+#79bd8f
+#7fb069
+#8a6cc4
+#8ec5e8
+astronaut
+explorer
+fox
+ninja
+none
+panda
+pilot
+pirate
+robot
+tourist
+viking
+wizard
+
+## catalog.js
+AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
+africa
+116x all
+argentina-phone
+asia
+7x continents
+2x country
+dark
+europe
+lands
+northam
+oceania
+own
+plate
+southam
+usa-signs
+usa-states
+
+## chat.js
+2x 2-digit
+all
+clear
+mail
+mute
+numeric
+resize
+scroll
+2x short
+talk
+unwrite
+write
+
+## chips.js
+all
+capital
+clue
+country
+how
+island
+2x letters
+2x lines
+num
+pairs
+part
+phone
+3x plate
+2x pole
+post
+region
+road
+row
+scope
+2x shield
+team
+time
+view
+what
+wheel
+
+## city-tips.js
+/learn/
+cities/
+city
+compact
+en
+keydown
+long
+pointerdown
+wheel
+
+## collection.js
+[data-pick="{0}"][data-id="{1}"]
+[data-tab="{0}"]
+[data-wear="{0}"]
+2x badges
+ccolor
+cfirst
+cframes
+collection
+color
+ctitles
+frame
+3x i cok
+m-list
+milestone
+none
+title
+
+## connect.js
+2x /p/{0}/answer
+/p/{0}/answer?id={1}
+/p/{0}/ask
+/p/{0}/claim
+8x again
+2x ask
+asking
+2x box
+confirm
+gone
+learnable-maps-{0}.json
+6x list
+m-yes
+no
+6x show
+2x ticket
+4x wait
+{0}learnable-overview.html#join={1}.{2}
+{0}learnable-overview.html#key={1}
+
+## cosmetics.js
+#2f7fd6
+#6d44ab
+#8a5bd0
+#a57bea
+#ad2e49
+#e2d0ff
+#f0bf95
+#f2f6fb
+#f5bf3a
+#ffeaa0
+?teach
+AU
+BR
+DE
+ES
+2x FR
+GB
+IT
+JP
+M1.5 11.1L2.2 13.8L2 14.6L2.5 15.1L7.2 13.8L8 14L8.7 15.1L9.3 14.6L9 15.5L9.4 15...#2df575
+M1.5 9.3L1.9 10.2L3.2 10.3L3 12L4.6 14.8L7.1 13.7L7.5 13.1L6.9 12.4L8.5 12.5L9.2...#9a60c2
+M3 7.5L2.8 9.1L4 10.4L5.3 11.2L8.6 10.7L9 11.3L9.7 11.2L10 11.5L9.8 12.6L10.6 13...#beb62d
+MX
+US
+again
+3x all
+areas
+avatars.js?v=1
+bollard
+bollards
+bolt
+calendar
+cap
+capital
+chief
+chili
+2x cities
+city
+close
+coffee
+color:fire
+color:gold
+color:leaf
+color:royal
+color:sea
+country
+crown
+2x cup
+days
+did:rush:{0}:{1}
+did:tough:{0}:{1}
+did:{0}:{1}:{2}
+2x duel
+elephant
+emote:coffee
+emote:cup
+emote:heart
+emote:party
+evergreen
+2x flag
+flame
+founder
+frame:amber
+frame:bollard
+frame:bolt
+frame:city
+frame:compass
+frame:contour
+frame:crown
+frame:dial
+frame:flame
+frame:globe
+frame:laurel
+frame:links
+frame:pencil
+frame:ring1
+frame:ring2
+frame:ring3
+frame:road
+frame:stars
+frame:swords
+friend
+friends
+globe
+grid
+hard
+heart
+highways
+honor:
+hsl({0} 58% 40%)
+5x keep
+2x land:
+lands
+8x learn
+letters
+2x lines
+manual
+map
+memory
+milestone
+mountain
+2x none
+pairs
+party
+passport
+pencil
+perfect
+2x phone
+phone-codes
+4x places
+plane
+plate
+plates
+6x play
+pole
+2x poles
+pro
+proofs
+puzzle
+quizzes
+8x road
+road-signs
+roads
+run
+rush
+school
+3x secret
+shield
+slow
+star
+stars
+stroke-dasharray="40 14 20 60"
+stroke-dasharray="60 208" stroke-dashoffset="-118" stroke-linecap="round"
+stroke-dasharray="9 5.310"
+swords
+target
+2x team
+2x title
+title:
+title:atlas
+title:bollards
+title:cities
+title:close
+title:daredevil
+title:days
+title:duel
+title:explorer
+title:friend
+title:lines
+title:memory
+title:pairs
+title:phone
+title:plates
+title:poles
+title:pro
+title:professor
+title:proofs
+title:roads
+title:run
+title:rush
+title:slow
+title:stars
+title:tough
+title:trip
+title:wins
+title:world
+title:writing
+title:written
+tortoise
+tough
+tree
+trip
+twins
+wbollards
+win
+wins
+wlines
+3x world
+wpairs
+wplates
+2x writing
+written
+
+## daily-page.js
+day/q
+learn/
+
+## daily.js
+2x 2-digit
+bronze
+2x daily
+en
+gold
+learn.dailyrun
+learnable-daily.html
+long
+net
+none
+numeric
+platinum
+short
+silver
+synced
+
+## duel.js
+afterend
+close
+4x copy
+hint
+hint2
+late
+2x live
+no
+ok
+old
+4x send
+{0}{1}#vs={2}
+
+## emoji.js
+/learn/img/world/
+ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo...#fc990a
+ae
+burma
+czech_republic
+emoji
+2x en
+false
+flag_
+holland
+ivory_coast
+list
+listbox
+manual
+oe
+resize
+scroll
+ss
+uae
+ue
+
+## float.js
+2x info
+
+## friends.js
+/d/{0}?id={1}&many=1
+/u/{0}/link
+[data-f="{0}"]{1}
+[data-no="{0}"]
+2x add
+at
+bests
+block
+2x card
+chat
+3x done
+erase
+2x fadd
+fcard
+free
+friends
+2x get
+2x invite
+later
+learn
+learn/chat.js?v=2
+link
+m-gain
+m-yes
+mail
+4x main
+mid
+4x net
+3x no
+2x none
+ok
+ping
+read
+2x reply
+resize
+saw
+scroll
+send
+tiny
+undo
+user
+ws
+3x yes
+{0}/u/{1}/ws
+{0}go/{1}friend.html#friend={2}.{3}
+{0}{1}#duel={2}
+{0}{1}#vs={2}
+
+## history.js
+#7bd347
+#bcb5ea
+#bfe6ff
+#cfd4e2
+#f7f5ff
+#ff7d8a
+#ff9238
+#ffc628
+&order
+&rush=
+&show=
+&type=
+.html
+.road
+?mode={0}&set={1}{2}{3}{4}{5}{6}&view={7}&quiz
+2x all
+3x center
+close
+3x code
+2x copy
+en
+2x evenodd
+5x find
+hsl({0} 68% 45%)
+land
+learnable-maps.png
+lesson
+2x m-yes
+2x mixed
+mixed.road
+mode
+2x order
+quiz:{0}:{1}
+right
+2x road
+2x save
+3x set
+2x share
+steps
+text
+two
+type
+2x view
+
+## journey.js
+en
+hsl(98 {0}% {1}%)
+learnable-overview.html
+2x numeric
+short
+
+## lang.js
+-autumn
+-halloween
+-italic
+-newyear
+-spring
+-summer
+-winter
+Deutsch
+Die Seite wurde nicht ganz geladen.
+English
+Language
+Learnable maps
+Neu laden
+Reload
+Sprache
+The page did not load completely.
+new
+old
+
+## lesson.js
+#ask
+#ask .flame
+3x #learn
+#read .anat
+#stage
+#tb
+2x #tmap
+2x #tn
+#tt
+#tx
+4x #ty
+2x #zh
+.tmsg
+aside
+auto
+5x bad
+2x beforeend
+2x dim
+3x done
+end
+4x good
+header
+height
+3x hot
+left
+none
+ok
+path
+steps
+4x target
+text
+todo
+top
+width
+
+## live.js
+&watch=1
+.ccode
+.dhint
+.dinv
+.dteam
+2x .lask
+4x .lcrowd
+.lface
+.lface .emos
+.lface:not([hidden])
+.llock
+3x .llog
+.loff
+.lquiz
+.lquiz small
+3x .ltip
+3x .lwait
+2x .ptfield
+2x .ptname
+.ptonly
+4x .ptset
+4x .ptsix
+2x .seat .kick
+7x .seats
+.which
+/d/{0}/ask?id={1}
+4x /d/{0}?id={1}&many=1
+?host
+Enter
+[data-l=asks]
+4x [data-l=ball]
+[data-l=close]
+[data-l=copy]
+2x [data-l=fun]
+[data-l=leave]
+[data-l=lock]
+2x [data-l=quiz]
+2x [data-l=ready]
+2x [data-l=set]
+[data-l=side]
+2x [data-l=talk]
+[data-l=veil]
+2x [data-l=wins]
+[data-l={0}]
+afterend
+2x asks
+at
+2x back
+2x beforeend
+3x chat
+class
+class="jumbo{0}"
+declined
+duel
+emo
+2x emote:
+2x fun
+good
+3x got
+hide
+home
+host
+in
+info
+2x join
+kick
+learn
+learn/emoji.js?v=2
+let
+4x lobby
+2x lock
+3x log
+look
+2x manual
+map
+match
+3x me
+mode
+2x name
+net
+new
+2x no
+off
+out
+over
+6x pick
+ping
+play
+2x px
+3x quit
+3x quiz
+7x ready
+resize
+scroll
+2x see
+3x set
+2x side
+sit
+stand
+swap
+2x tab
+taken
+talk
+teach
+2x team
+3x tip
+title:
+toss
+two
+veil
+watch
+way
+wins
+ws
+yes
+{0}#duel={1}{2}
+{0}#lobby={1}
+{0}#lobby={1}{2}
+{0}/d/{1}/ws?id={2}&name={3}&many=1{4}{5}
+{0}party.html#duel={1}
+2x {0}{1}#duel={2}
+
+## look.js
+keydown
+pointerdown
+wheel
+
+## map-quiz.js
+&quiz
+.order
+.road
+afterend
+6x all
+asked
+b-big
+3x b-big in
+b-dot
+4x bad
+bl
+data-ref="k|{0}"
+2x detail
+6x dim
+3x done
+6x dot
+dot told
+due
+4x end
+7x find
+four
+6x good
+3x high
+4x hl
+4x hl back
+5x hot
+hshare
+hsl({0} {1}% 70%)
+hsl({0} {1}% {2}%)
+4x keep
+2x lab
+2x lab four
+lab on
+low
+6x middle
+3x missed
+oFour
+oKeep
+oStates
+parts
+pointercancel
+pointerup
+result
+retry
+ring
+ring back
+2x sel
+split
+4x start
+4x states
+style="--c:{0};--w:transparent"
+3x target
+told
+2x top
+touch
+6x town
+town beside
+town told
+var(--plain)
+wbad
+wno
+wnow
+woff
+wok
+
+## mentions.js
+#read
+2x #stage
+;color:
+back
+3x circle
+data-ref="{0}"
+end
+is
+middle
+2x path
+sp-a whole
+sp-l
+sp-l back
+start
+style="--c:var(--mark)"
+style="--c:{0}{1}"
+text
+us
+
+## nav.js
+#6cc444
+#7a58ee
+#8f86bd
+#c3b3ff
+#ff5d73
+#ffc628
+#ffd9a8
+#fff
+2x bollard
+book
+chevron
+city
+class
+clues
+3x code
+2x collection
+daily
+device
+2x devices
+discord
+3x due
+3x duel
+6x friends
+imprint.html
+join
+2x lang
+learn.last
+learn.path
+learnable-bollards-world.html
+learnable-chevrons-world.html
+learnable-cities-world.html
+learnable-country-codes-world.html
+learnable-daily.html
+learnable-overview.html
+learnable-pairs-world.html
+learnable-plates-world.html
+learnable-poles-world.html
+learnable-road-lines-world.html
+learnable-world.html
+learnable-world.html?mode=country&set=all&view=code&quiz
+learnable-world.html?mode=country&set=all&view=code&rush=5&quiz
+learnable-world.html?mode=country&set=short&view=code&quiz
+learnable-world.html?mode=view
+learnable-world.html?teach
+learnable-writing-world.html
+lines
+list
+3x maps
+4x me
+medal
+more
+2x move
+3x news
+7x next
+opacity=".5"
+opacity=".9"
+pairs
+6x party
+patch-notes.html
+plate
+2x play
+pole
+privacy.html
+rush
+script
+seen
+shield
+2x sound
+sources.html
+teach
+transform="rotate(45 39 11)"
+weak
+who
+world
+{0}#open={1}
+
+## overview.js
+&find=
+&type=find
+?teach
+2x all
+due
+hsl({0} {1}% {2}%)
+3x is
+learnable-overview.html
+list
+m-list
+m-rise
+map
+us
+{0}?mode={1}&set={2}{3}&view=code{4}&quiz
+{0}?mode={1}&view=code
+{0}?mode={1}{2}
+
+## party.js
+#37b6ff
+#3d7df2
+#4a4fd8
+#7ef0d0
+#8fdcff
+#9a5cf0
+#d4f1ff
+#dcebff
+#ea5146
+#ff9ec7
+#ff9f43
+#ffc04d
+#ffc4dd
+#ffc93c
+#ffd84d
+#ffe27a
+#fff
+#fff1c9
+--coat:{0};--scarf:{1}
+learnable-party.html
+splat
+toss
+
+## picker.js
+#score
+;color:#fff
+afterend
+all
+beforeend
+btn{0}{1}
+2x class
+class="on"
+6x clean
+en
+evenodd
+find
+good
+hidden
+hsl({0} 100% {1}%)
+hsl({0} 88% 60%)
+2x keydown
+lesson
+m-list
+main
+new
+2x nolines
+nudge
+on
+3x path
+pointercancel
+2x pointerdown
+pointerup
+steps
+stroke:
+style="--c:{0};--w:{1}"
+style="--i:{0}" class="{1}{2}"
+2x wheel
+
+## profile.js
+#me
+#notes
+#profile .big
+#profile .hero
+&set=all&view=code&quiz
+&set=due&view=code&quiz
+.search
+2x all
+all3
+best
+bite
+good
+halves
+hprofile
+lesson
+levels
+list
+long
+m-in
+narrow
+none
+pale
+right
+seen
+step
+steps
+taught
+
+## quiz.js
+#5b8fd6
+#ffd500
+8x #fff
+&find=
+&quiz
+.order
+.road
+.sv
+.terr
+afterend
+7x all
+an
+3x asked
+b-case
+b-in
+b-lake
+b-nb
+b-out
+b-prov
+b-riv
+b-road
+2x back
+3x bad
+2x beforeend
+4x cities
+class="own"
+class="told dot
+class="town told"
+core
+cx="{0}" cy="{1}" r="{2}"
+data:image/svg+xml,
+2x detail
+dim
+2x done
+due
+en
+3x end
+far
+fill:var(--plain);stroke:var(--stroke)
+fill:{0}
+5x find
+2x front
+2x good
+high
+hshare
+hsl({0} {1}% 70%)
+hsl({0} {1}% {2}%)
+is
+isle
+4x keep
+lab
+3x lab on
+lab st
+learn/
+2x middle
+missed
+3x names
+no
+oCities
+oKeep
+oNames
+oOne
+oPhotos
+oStates
+oTerr
+off
+once
+4x one
+peek
+peek back
+4x photos
+photos wide
+pointercancel
+pointerup
+result
+retry
+saint
+scale({0})
+2x short
+ss
+3x start
+4x states
+3x sv
+2x target
+4x terr
+touch
+translate({0} {1}){2}
+us
+wbad
+wno
+wnow
+wok
+zan
+zar
+
+## refs.js
+#read
+3x #stage
+aside
+2x back
+2x circle
+end
+2x hot
+middle
+3x path
+spot
+spot-area
+start
+style="--c:{0}"
+text
+
+## round.js
+afterbegin
+2x asked
+2x cheered
+count
+cur
+dealt
+deg
+en
+2x from
+go
+4x good
+2x group
+hint
+hint2
+keys
+2x label
+late
+2x link
+2x log
+no
+ok
+past
+points
+queue
+right
+2x row
+2x rush
+2x seed
+2x set
+2x some
+2x streak
+
+## sound.js
+/learn/
+2x class
+click
+3x cloak
+combo
+2x drift
+3x duel
+emote
+3x end
+2x explore
+fx
+helped
+hidden
+hint
+invite
+join
+k-rate
+keydown
+knock
+late
+2x layers
+2x learn
+like
+lost
+milestone
+music
+3x nevermiss
+2x next
+none
+page
+2x perfect
+pointercancel
+pointerdown
+2x pointerup
+points
+3x pulse
+2x quiz
+2x ready
+2x right
+rival
+2x rush
+show
+2x sine
+3x space
+star
+start
+tap
+teach
+tick
+triangle
+watching
+won
+3x wrong
+{0}-{1}.mp3
+
+## spa.js
+keydown
+left
+pointerdown
+2x pop
+3x push
+3x replace
+touchstart
+wheel
+
+## sync.js
+2x AES-GCM
+Bearer
+Chrome
+2x ECDH
+Edge
+Firefox
+HKDF
+Opera
+4x PUT
+Safari
+Samsung Internet
+application/json
+auth
+4x base
+chromebook
+2x full
+2x give
+gone
+2x gzip
+ipad
+iphone
+learn.sync
+learn.user
+2x learnable-maps
+2x left
+linux
+mac
+newer
+offline
+2x other
+phone
+6x progress
+room
+4x sent
+2x sync
+tablet
+win
+
+## teach.js
+#ask
+#ask .flame
+2x #find
+#go
+#hud
+3x #learn
+#navb
+#panel
+#stage
+2x #tb
+2x #tl
+2x #tn
+2x #tt
+#tx
+4x #ty
+2x .tbody
+.tfoot
+3x .tmsg
+/From
+/To
+all
+2x area
+3x bad
+beforebegin
+beforeend
+dim
+done
+2x end
+find
+2x good
+header
+header .seg
+height
+hsl({0} 60% {1}%)
+intro
+item
+left
+lesson
+name
+none
+off
+ok
+once
+2x part
+4x target
+todo
+top
+width
+2x zone
+
+## tips.js
+keys
+manual
+mouse
+title
+
+## towns.js
+Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
+Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
+Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Cór...#cab55c
+Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To...#14ac59
+Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵng|Biên Hòa|Thanh Hóa...#d8fe0b
+Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
+Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|S...#5ac4fc
+Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo...#814406
+Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
+Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
+Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
+Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
+Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
+Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
+Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
+
+## tray.js
+m-gain
+m-list
+m-side
+
+## version.js
+88x better
+en
+56x fixed
+icon
+134x new
+notes
+2x numeric
+short
+small
+two
+
+## chevrons-world
+AU JP NP BD
+DK BE NL DE AT PL CZ SK HU RO HR BA CY
+EE LV LT RU UA GE TR
+FR AD ES SE QA
+GB CH LI IT AL GR SI RS ME MK IL
+IS NO FI IE PT LU
+KZ OM IN KR TW TH KH VN MY SG ID
+PH AR
+UG NZ
+US CA MX GT CR CO EC PE BR CL UY
+ZA BW NA LS SZ AE
+
+## cities-world
+compact
+long
+2x more
+next
+2x top
+
+## clues-india
+2x Ladakh
+
+## clues-indonesia
+2x Bali
+RMRG
+2x Sulawesi Selatan
+2x Sumatera Barat
+
+## country-codes-world
+.ch
+.cz
+
+## data cantons-switzerland
+Arch
+Court
+Lucerne
+Root
+Sent
+Wallis
+
+## data chevrons-world
+5x sKY
+
+## data clues-indonesia
+Pematangsiantar
+Sale
+
+## data country-codes-world
+Ísland.
+
+## data departments-france
+Angles
+Dunes
+2x Gap
+Gray
+6x Pays de la Loire
+3x Strasbourg
+
+## data districts-germany
+Fell
+List
+Much
+Plate
+
+## data highway-signs-canada
+Eyre and Clyde
+Prince Edward Island
+Rivers
+The Pas
+United Townships of Dysart
+Viking
+
+## data highway-signs-usa
+Andalusia
+4x Athens
+Belt
+Bright
+Cactus
+Cairo
+3x Center
+Circle
+Concrete
+Corsica
+Crete
+East Hill-Meridian
+2x Evergreen
+3x Florence
+Forest
+Georgia
+Globe
+Gothenburg
+Havana
+2x Ithaca
+Jordan
+Junction
+Laurel
+6x Lebanon
+Limestone
+Lisbon
+Magnolia
+Many
+Middlebury (village)
+Milan
+New England
+Page
+Palestine
+Panama City
+Plain
+Post
+2x Rome
+Sandy
+Savanna
+Scotland
+Show Low
+Spur
+2x Strong
+Temple
+The Dalles
+The Villages
+Truth or Consequences
+Volcano
+Wall
+Warsaw
+Winner
+Young
+
+## data highways-norway
+6x Moss
+
+## data highways-south-africa
+3x The Oaks
+
+## data highways-usa
+6x Florence
+Globe
+Laurel
+Lebanon
+Norway
+2x Panama City
+
+## data kabupaten-indonesia
+Pematangsiantar
+Sale
+
+## data languages-india
+Kolkata
+Tamil
+
+## data phone-codes-argentina
+Choya
+Real del Padre
+4x Tierra del Fuego
+
+## data phone-codes-brazil
+Central
+Central de Minas
+Morro Cabeça no Tempo
+
+## data phone-codes-france
+Angles
+Dunes
+Gap
+Gray
+
+## data phone-codes-germany
+Fell
+List
+Much
+Plate
+
+## data phone-codes-italy
+Nicosia
+None
+
+## data phone-codes-japan
+2x Chita
+4x Date
+15x Tokyo
+
+## data phone-codes-mexico
+2x Mazatán
+Real de Catorce
+Santiago Mexquititlán Barrio 4to.
+Tequila
+2x Xalapa
+4x Zaragoza
+
+## data phone-codes-spain
+Used
+5x Zaragoza
+
+## data phone-codes-turkey
+Akyar
+Erzin
+Of
+
+## data phone-codes-usa
+Andalusia
+6x Athens
+Belt
+Bright
+Cactus
+Cairo
+3x Center
+Circle
+Concrete
+Corsica
+Crete
+East Hill-Meridian
+2x Evergreen
+5x Florence
+Forest
+6x Georgia
+Globe
+Gothenburg
+Havana
+3x Ithaca
+Jordan
+Junction
+Laurel
+6x Lebanon
+Limestone
+Lisbon
+Magnolia
+Many
+Middlebury (village)
+Milan
+Naples
+New England
+Page
+Palestine
+2x Panama City
+Plain
+Post
+2x Rome
+Sandy
+Savanna
+Scotland
+Show Low
+Spur
+St. Charles
+2x Strong
+2x Temple
+The Bronx
+The Dalles
+The Villages
+Truth or Consequences
+Volcano
+Wall
+2x Warsaw
+Winner
+Young
+
+## data phone-codes-vietnam
+Me
+
+## data phone-codes-vietnam-old
+Me
+
+## data plates-usa
+Andalusia
+4x Athens
+Belt
+Bright
+Cactus
+Cairo
+3x Center
+Circle
+Concrete
+Corsica
+Crete
+East Hill-Meridian
+2x Evergreen
+3x Florence
+Forest
+Georgia
+Globe
+Gothenburg
+Havana
+2x Ithaca
+Jordan
+Junction
+Laurel
+6x Lebanon
+Limestone
+Lisbon
+Magnolia
+Many
+Middlebury (village)
+Milan
+New England
+Page
+Palestine
+Panama City
+Plain
+Post
+2x Rome
+Sandy
+Savanna
+Scotland
+Show Low
+Spur
+2x Strong
+Temple
+The Dalles
+The Villages
+Truth or Consequences
+Volcano
+Wall
+Warsaw
+Winner
+Young
+
+## data pole-plates-japan
+2x Tokyo
+
+## data poles-india
+Kolkata
+
+## data prefectures-japan
+Chita
+Date
+7x Tokyo
+
+## data provinces-canada
+Eyre and Clyde
+Prince Edward Island
+Rivers
+The Pas
+United Townships of Dysart
+Viking
+
+## data provinces-indonesia
+Pematangsiantar
+Sale
+
+## data provinces-peru
+Asia
+Chupa
+Lives
+
+## data provinces-philippines
+Asia
+City of Isabela
+Fourth District of Quezon
+Jordan
+Real
+Zaragoza
+
+## data provinces-spain
+Used
+4x Zaragoza
+
+## data provinces-vietnam
+Me
+
+## data road-letters-spain
+Me
+Me-1
+Me-12
+Me-15
+Me-24
+Me-7
+Me-8
+Tenerife
+Used
+2x Zaragoza
+
+## data road-numbers-britain
+Blairgowrie and Rattray
+Burgh by Sands
+Frampton on Severn
+Gatehouse of Fleet
+Grantown on Spey
+Hook
+Houghton on the Hill
+Isle of Bute
+Isle of Islay
+Isle of Lewis
+Isle of North Uist
+Isle of South Uist
+Isles of Scilly
+Kyle of Lochalsh
+Muir of Ord
+Newark on Trent
+Ross on Wye
+Sale
+Settle
+Shipston on Stour
+Shipton under Wychwood
+Stone
+Street
+Vale of Leven
+
+## data road-numbers-finland
+Box
+
+## data road-numbers-ireland
+Newmarket on Fergus
+Swords
+The Ballagh
+Tower
+
+## data road-numbers-poland
+3x Gdańsk
+3x Gliwice
+3x Kraków
+3x Poznań
+3x Szczecin
+Warsaw
+3x Wrocław
+
+## data states-austria
+Hall in Tirol
+Hard
+See
+Vienna
+
+## data states-brazil
+Central
+Central de Minas
+Morro Cabeça no Tempo
+
+## data states-germany
+Fell
+List
+Much
+North Rhine-Westphalia
+Plate
+
+## data states-mexico
+2x Mazatán
+Real de Catorce
+Santiago Mexquititlán Barrio 4to.
+Tequila
+2x Xalapa
+4x Zaragoza
+
+## data states-usa
+Andalusia
+4x Athens
+Belt
+Bright
+Cactus
+Cairo
+3x Center
+Circle
+Concrete
+Corsica
+Crete
+East Hill-Meridian
+2x Evergreen
+3x Florence
+Forest
+2x Georgia
+Globe
+Gothenburg
+Havana
+2x Ithaca
+Jordan
+Junction
+Laurel
+6x Lebanon
+Limestone
+Lisbon
+Magnolia
+Many
+Middlebury (village)
+Milan
+New England
+Page
+Palestine
+Panama City
+Plain
+Post
+2x Rome
+Sandy
+Savanna
+Scotland
+Show Low
+Spur
+2x Strong
+Temple
+The Dalles
+The Villages
+Truth or Consequences
+Volcano
+Wall
+Warsaw
+Winner
+Young
+
+## data world
+4x Port of Spain
+
+## departments-france
+Auvergne-Rhône-Alpes
+Bourgogne-Franche-Comté
+Bretagne
+Centre-Val de Loire
+Corse
+Grand Est
+Hauts-de-France
+Normandie
+Nouvelle-Aquitaine
+Occitanie
+Pays de la Loire
+Provence-Alpes-Côte d'Azur
+ara
+bfc
+bre
+cvl
+ges
+hdf
+naq
+nor
+occ
+pdl
+Île-de-France
+
+## districts-germany
+Arnsberg
+Berlin
+Bremen
+Darmstadt
+Detmold
+Düsseldorf
+Freiburg
+Gießen
+Hamburg
+Harz
+Karlsruhe
+Kassel
+Köln
+Münster
+Rhein
+Stuttgart
+Tübingen
+Weser
+
+## highway-signs-canada
+Quebec
+
+## highways-usa
+US 50
+US 59
+US 71
+
+## kabupaten-indonesia
+Aceh
+Bali
+Banten
+Bengkulu
+Desa
+Gorontalo
+Jakarta
+Jambi
+Jawa Barat
+Jawa Tengah
+Jawa Timur
+Kabupaten Magelang
+Kalimantan Barat
+Kalimantan Selatan
+2x Kalimantan Tengah
+2x Kalimantan Timur
+Kalimantan Utara
+Kepulauan Bangka Belitung
+Kepulauan Riau
+Kota Magelang
+Lampung
+2x Maluku Utara
+Nias
+Nusa Tenggara Barat
+2x Nusa Tenggara Timur
+Papua Barat
+Papua Barat Daya
+Papua Pegunungan
+Papua Selatan
+Papua Tengah
+Riau
+Sulawesi Barat
+Sulawesi Selatan
+Sulawesi Tengah
+2x Sulawesi Tenggara
+2x Sulawesi Utara
+Sumatera Barat
+Sumatera Selatan
+2x Sumatera Utara
+Sumedang
+Tulang Bawang
+Yogyakarta
+acehjaya acehbarat naganraya acehbaratdaya acehselatan kotasubulussalam acehsingkil simeulue
+acehtimur kotalangsa acehtamiang acehtengah benermeriah gayolues acehtenggara
+bandungbarat kotacimahi bandung kotabandung sumedang
+bangkalan sampang pamekasan sumenep
+batubara asahan kotatanjungbalai labuhanbatuutara labuhanbatu labuhanbatuselatan
+bekasi kotabekasi karawang purwakarta subang
+bogor kotabogor kotadepok sukabumi kotasukabumi cianjur
+boyolali klaten kotasurakarta sukoharjo wonogiri sragen karanganyar
+brebes kotategal tegal pemalang pekalongan kotapekalongan batang
+butontengah munabarat muna butonselatan kotabaubau buton butonutara konawekepulauan wakatobi
+cilacap banyumas purbalingga banjarnegara kebumen
+cirebon kotacirebon indramayu majalengka kuningan
+garut tasikmalaya kotatasikmalaya ciamis kotabanjar pangandaran
+jember bondowoso situbondo banyuwangi
+jepara kudus pati rembang blora
+karo dairi pakpakbharat humbanghasundutan samosir toba tapanuliutara simalungun kotapematangsiantar
+kendal kotasemarang semarang kotasalatiga demak grobogan
+kepulauanmentawai pasamanbarat kotapariaman padangpariaman kotapadang pesisirselatan
+kolakautara kolakatimur kolaka bombana konaweutara konawe konaweselatan kotakendari
+kotabandaaceh kotasabang acehbesar pidie pidiejaya bireuen kotalhokseumawe acehutara
+kotabatu kotamalang malang pasuruan kotapasuruan kotaprobolinggo probolinggo lumajang
+kotalubuklinggau empatlawang musirawasutara musirawas kotapagaralam lahat
+kotamakassar takalar gowa maros jeneponto bantaeng bulukumba sinjai kepulauanselayar
+kotasibolga tapanulitengah tapanuliselatan kotapadangsidimpuan mandailingnatal p...#770877
+kotasolok solok kotasawahlunto sijunjung solokselatan dharmasraya
+kupang kotakupang timortengahselatan timortengahutara belu malaka rotendao
+langkat kotabinjai kotamedan deliserdang serdangbedagai kotatebingtinggi
+manggaraibarat manggarai manggaraitimur ngada nagekeo ende sikka florestimur lembata alor
+muaraenim penukalabablematangilir ogankomeringulu ogankomeringuluselatan kotapra...#d6d4e6
+musibanyuasin banyuasin oganilir kotapalembang ogankomeringilir
+niasutara niasbarat kotagunungsitoli nias niasselatan
+pacitan ngawi magetan ponorogo kotamadiun madiun
+pangkajenedankepulauan barru kotaparepare pinrang sidenrengrappang soppeng wajo bone
+pasaman agam kotabukittinggi limapuluhkota kotapayakumbuh tanahdatar kotapadangpanjang
+sumbabaratdaya sumbabarat sumbatengah sumbatimur saburaijua
+tanatoraja torajautara enrekang kotapalopo luwu luwuutara luwutimur
+trenggalek tulungagung nganjuk kotakediri kotablitar kediri blitar
+tuban bojonegoro lamongan gresik kotasurabaya sidoarjo mojokerto kotamojokerto jombang
+wonosobo purworejo temanggung magelang kotamagelang
+
+## languages-india
+Bangladesh
+
+## made pages
+: Never Miss, Sketchbook 2025-12-11, Cloak of Darkness, Lost in Space, Sketchboo...#0801f1
+Arpanjolly at en.wikipedia
+Christopher John SSF from Stroud, NSW, Australia
+Dinesh Valke from Thane, India
+Jorge Láscar from Melbourne, Australia
+Nagarjun Kandukuru from Bangalore, India
+Ninara from Helsinki, Finland
+Photo by っ
+monica renata from jakarta
+
+## phone-codes-argentina
+5x Bahía Blanca
+4x Buenos Aires
+2x Chaco
+2x Chubut
+2x Comodoro Rivadavia
+Concordia
+Corrientes
+6x Córdoba
+ENACOM
+Formosa
+General Pico
+General Villegas
+Jujuy
+Junín
+La Plata
+La Rioja
+Laboulaye
+3x Mar del Plata
+3x Mendoza
+Monte
+Navarro
+2x Neuquén
+Olavarría
+Pergamino
+2x Posadas
+Presidencia Roque Sáenz Peña
+2x Resistencia
+3x Rosario
+Río Cuarto
+Río Negro
+3x Salta
+San Carlos de Bariloche
+San Juan
+San Luis
+San Miguel de Tucumán
+San Nicolás
+San Salvador de Jujuy
+Santa Cruz
+Santa Fe
+3x Santa Rosa
+Santiago del Estero
+Tandil
+Tierra del Fuego
+2x Trelew
+Trenque Lauquen
+Tucumán
+Uruguay
+Ushuaia
+Venado Tuerto
+
+## phone-codes-brazil
+Bahia, Sergipe
+IBGE
+Minas Gerais
+Paraná, Santa Catarina
+Rio Grande do Sul
+Rio de Janeiro, Espírito Santo
+2x São Paulo
+
+## phone-codes-france
+Paris
+
+## phone-codes-japan
+Osaka
+Tokyo
+
+## phone-codes-mexico
+Guadalajara
+
+## phone-codes-russia
+Tyumen
+
+## phone-codes-south-africa
+Rustenburg
+
+## phone-codes-spain
+2x Andalucía
+2x Barcelona
+Córdoba
+2x Madrid
+2x Valencia, Murcia, Albacete, Cuenca
+
+## phone-codes-usa
+Florida
+New York
+Texas
+all
+
+## phone-codes-vietnam
+3x Buôn Ma Thuột
+Cà Mau
+3x Cần Thơ
+Huế
+4x Hà Nội
+3x Hạ Long
+2x Hải Phòng
+5x Hồ Chí Minh City
+2x Lào Cai
+Lạng Sơn
+Mekong
+Mỹ Tho
+Nam Định
+3x Nha Trang
+Phan Thiết
+Pleiku
+Quy Nhơn
+Red River
+Rạch Giá
+Sài Gòn
+Sơn La
+Thanh Hóa
+Thái Nguyên
+Tây Ninh
+3x Vinh
+Điện Biên Phủ
+Đà Lạt
+3x Đà Nẵng
+
+## plates-usa
+AK
+2x Alaska
+IN MI OH PA DE
+Idaho
+KS NM AZ UT
+Kansas
+Maine
+New Mexico
+OK AR LA MS AL GA FL SC NC TN KY WV
+Ohio
+Pennsylvania
+Utah
+Vermont
+
+## prefectures-japan
+4x Chubu
+4x Chugoku
+3x Hokkaido
+4x Kansai
+4x Kanto
+4x Shikoku
+4x Tohoku
+chubu
+chugoku
+fukui fukushima fukuoka
+hiroshima tokushima shimane kagoshima fukushima
+kanagawa ishikawa kagawa
+kansai
+kanto
+kyushu
+miyagi miyazaki
+osaka oita
+shikoku
+shizuoka okayama fukuoka
+tohoku
+yamagata yamanashi yamaguchi toyama wakayama okayama
+群馬
+
+## provinces-indonesia
+Jabar
+Kalteng
+Sulsel
+
+## provinces-peru
+Amazonas
+Apurímac
+Arequipa
+2x Ayacucho
+CU
+Cajamarca
+2x Callao
+Chimbote
+Concepción
+Coronel Portillo
+3x Cusco
+Huamanga
+Huancavelica
+Huánuco
+Ica
+Iquitos
+Juliaca
+Junín
+La Convención
+La Libertad
+Lambayeque
+Leoncio Prado
+2x Lima
+Loreto
+Madre de Dios
+Mariscal Nieto
+Maynas
+2x Moquegua
+PE
+Pasco
+Piura
+Pucallpa
+Puerto Maldonado
+Puno
+Quillabamba
+2x San Martín
+San Román
+Santa
+Tacna
+Tambopata
+Tarapoto
+Tingo María
+Tumbes
+Ucayali
+Áncash
+
+## provinces-philippines
+Bangsamoro
+Bicol
+CALABARZON
+Cagayan Valley
+Caraga
+Central Luzon
+Central Visayas
+Cordillera
+Davao Region
+Eastern Visayas
+Ilocos Region
+Laguna
+Luzon
+2x MIMAROPA
+Mindanao
+Negros Island Region
+Northern Mindanao
+2x SOCCSKSARGEN
+Western Visayas
+Zamboanga Peninsula
+
+## provinces-spain
+3x Andalucía
+Aragón
+Barcelona
+2x Castilla y León
+Catalunya
+Madrid
+
+## provinces-vietnam
+and
+
+## road-letters-spain
+2x AS
+AS-228
+3x Andalucía
+5x Aragón
+Asturias
+3x Castilla y León
+4x Catalunya
+2x Galicia
+2x País Vasco
+SE-30
+TE-V-1001
+
+## road-lines-world
+CA US MX GT CR PA DO
+CL AR UY BO
+CO EC PE BR PY
+FI
+IN
+JP PH VN ID
+KE RW LB
+KR TW TH KH
+NO
+NZ
+TR QA AE
+UG
+Uganda
+
+## states-brazil
+IBGE
+MG
+Minas Gerais
+2x SP
+
+## states-mexico
+JAL
+MEXICO
+
+## states-usa
+AK
+AL
+AR
+AZ
+2x Alabama
+Arizona
+2x Florida
+2x Iowa
+2x Kentucky
+MA
+MD
+ME
+MI
+MN
+MO
+MS
+MT
+2x Maine
+2x Michigan
+3x Missouri
+Montana
+NC
+2x Nebraska
+2x New Hampshire
+2x New York
+2x Pennsylvania
+2x Wisconsin
+dlbc
+
+## world
+AU NZ PG FJ SB WS TO TV KI NR
+AU NZ PG SB VU FJ
+CA US MX
+CN MN KP KR JP TW
+CO VE EC PE BO CL
+CU JM HT DO BS KN AG DM LC VC BB GD TT
+DE CH AT LI PL CZ SK HU SI
+ES PT AD IT SM VA MT
+GB IE FR BE NL LU MC
+GB IE MT CY
+GE AM AZ KZ UZ TM KG TJ AF
+GT BZ SV HN NI CR PA
+GY SR
+GY SR BR PY UY AR
+HR BA RS ME XK AL MK GR BG RO CY
+IN PK BD LK MV NP BT
+IS NO SE FI DK EE LV LT
+JM BS BB TT AG DM GD KN LC VC
+JP
+MA DZ TN LY EG SD
+MM TH LA KH VN MY SG ID BN PH TL
+MR SN GM GW GN SL LR ML CI BF GH TG BJ NE NG CV
+PK IN NP BT BD LK MV
+RU UA BY MD
+SS ET ER DJ SO KE UG RW BI TZ SC KM MG MU
+TD CM CF GQ GA CG CD ST AO
+TH MY SG BN ID TL
+TR SY LB IL PS JO IQ IR SA YE OM AE QA BH KW
+TV KI NR MH FM PW WS TO
+ZA LS SZ BW NA ZW ZM MW MZ TZ KE UG MU SC
+ZM MW MZ ZW BW NA ZA LS SZ
+dlbciz
+2x side
+sv
+view

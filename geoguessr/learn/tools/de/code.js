@@ -3,14 +3,14 @@
    scripts  {name: [[what stands in the script after the texts were translated, what stands there instead], ...]}
    pages    the same for a page
    value    values in the data that follow a rule
-   same     strings of the scripts that look like a text but are none */
+   said     values in the data that a script puts into German itself when it shows them */
 const NOUNS = { // noun: gender, plural
   Kanton:"m Kantone", Hinweis:"m Hinweise", Landkreis:"m Landkreise", Provinz:"f Provinzen", Département:"n Départements", Nummer:"f Nummern", Linie:"f Linien", Schrift:"f Schriften", Buchstabengruppe:"f Buchstabengruppen", Wort:"n Wörter", Kennzeichen:"n Kennzeichen", Paar:"n Paare", Leitpfosten:"m Leitpfosten", Bundesstaat:"m Bundesstaaten", Bundesland:"n Bundesländer", Nationalstraße:"f Nationalstraßen", Regionalstraße:"f Regionalstraßen",
   Straße:"f Straßen", Provinzstraße:"f Provinzstraßen", Stadtstraße:"f Stadtstraßen", Straßenschild:"n Straßenschilder", Präfektur:"f Präfekturen", "US Highway":"m US Highways", Interstate:"f Interstates", "US-Highway":"m US-Highways", Kabupaten:"n Kabupaten", Gebiet:"n Gebiete", Zone:"f Zonen", Vorwahl:"f Vorwahlen", Endung:"f Endungen", Ländercode:"m Ländercodes", Insel:"f Inseln", Inselgruppe:"f Inselgruppen", Region:"f Regionen", "alte Provinz":"f alte Provinzen", Land:"n Länder", Hauptstadt:"f Hauptstädte", Stadt:"f Städte",
   Schild:"n Schilder", Abspannseil:"n Abspannseile", Mastspitze:"f Mastspitzen", Mast:"m Masten", Flagge:"f Flaggen", Kontinent:"m Kontinente", Teil:"m Teile", Ort:"m Orte", "Größte Stadt":"f größten Städte", Hauptort:"m Hauptorte", Form:"f Formen", Farbe:"f Farben", Sprache:"f Sprachen"
 };
 /* names in the texts that are written differently on the English pages. Together with data.txt: English name -> German name */
-const NAMES = {
+const NAMES = { Tenerife:"Teneriffa",
   Tyrol:"Tirol", Carinthia:"Kärnten", Styria:"Steiermark", Vienna:"Wien", "Lower Austria":"Niederösterreich", "Upper Austria":"Oberösterreich", Bavaria:"Bayern", Hesse:"Hessen", Saxony:"Sachsen", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "North Rhine-Westphalia":"Nordrhein-Westfalen",
   "Black Forest":"Schwarzwald", "Lake Constance":"Bodensee", "Lake Erie":"Eriesee", "Lake Huron":"Huronsee", "Lake Michigan":"Michigansee", "Lake Ontario":["Ontariosee", "Ontariosees"], "North Sea":"Nordsee", "Lake Lucerne":"Vierwaldstättersee", "Lake Zug":["Zugersee", "Zugersees"], Emirates:["Emirate", "Emiraten"], Rhine:["Rhein", "Rheins"], Alps:"Alpen", Andes:"Anden", Patagonia:"Patagonien",
   Atlantic:"Atlantik", "Atlantic provinces":"Atlantikprovinzen", "Pacific coast":"Pazifikküste", Pacific:["Pazifik", "Pazifikseite", "Pazifikküste"], Caribbean:"Karibik", Gulf:["Golf", "Golfs"], "Gulf coast":"Golfküste", "Gulf of Mexico":["Golf von Mexiko", "Golfs von Mexiko"], "Indian Ocean":["Indischen Ozean", "Indischer Ozean"], "Caspian Sea":["Kaspischen Meer", "Kaspisches Meer"],
@@ -45,7 +45,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     journey:[[`: "earlier"`, `: "früher"`], [`[t.stars, "stars"]`, `[t.stars, "Sterne"]`], [`[t.points, "points"]`, `[t.points, "Punkte"]`]],
     catalog:[[/topic:"Bundesstaaten"(?=, country:"(?:Deutschland|Österreich)")/g, `topic:"Bundesländer"`], ["2-digit", "2-stellig"], ["3-digit", "3-stellig"]],
     profile:[[`toLocaleDateString("en"`, `toLocaleDateString("de"`]],
-    overview:[[`[learned, "learned", `, `[learned, "gelernt", `], 
+    overview:[[`[HIST.num(score().total), "points"]`, `[HIST.num(score().total), "Punkte"]`], [`[learned, "learned", `, `[learned, "gelernt", `], 
       [`"written"`, `"geschrieben"`], [`HIST.plural(keep, "day")`, `HIST.plural(keep, "Tag")`]
     ],
     history:[
@@ -56,7 +56,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     round:[["</b>time</div>", "</b>Zeit</div>"]],
     towns:[[`Cape Town`, `Kapstadt`]],
     related:[["m.topic.toLowerCase()", "m.topic"], [`n + " learned "`, `n + " gelernt "`], [`cat.title + " elsewhere"`, `cat.title + " anderswo"`]],
-    teach:[[`" , wo es das gibt"`, `", wo es das gibt"`]],
+    teach:[[`now.s.split ? "region" : "group"`, `now.s.split ? "Region" : "Teil"`], [`" , wo es das gibt"`, `", wo es das gibt"`]],
     quiz:[[`" , wo es das gibt"`, `", wo es das gibt"`], [`["northwest", "north", "northeast", "west", "center", "east", "southwest", "south", "southeast"]`, `["Nordwesten", "Norden", "Nordosten", "Westen", "Mitte", "Osten", "Südwesten", "Süden", "Südosten"]`],
       [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [`L.thing || "sign"`, `L.thing || "Schild"`], [`C.stateWord || "state"`, `C.stateWord || (/germany|austria/.test(C.key) ? "Bundesland" : "Bundesstaat")`], [`Cap(C.layers[0].unit[0]) + " map"`, `Cap(C.layers[0].unit[0]) + "karte"`], [`Cap(C.layers[0].clues[0]) + " map"`, `Cap(C.layers[0].clues[0]) + "karte"`], [`["1st", "2nd", "3rd"][n - 1] + " digit"`, `n + ". Ziffer"`],
       ['["Von", v.from]', '["From", v.from]'], ['["Über", ', '["Via", '], ['["Nach", v.to]', '["To", v.to]'], // the names of the rows are ids, see mentions.js
@@ -68,12 +68,12 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     ],
     refs:[["window.LEARN_PLACES?.all", "(window.LEARN_PLACES && _de.places(LEARN_PLACES).all)"], ["(?: to ", "(?: bis "]],
     "map-quiz":[
+      [`wayName(w, " to ")`, `wayName(w, " bis ")`],
       [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [">2-digit<", ">2-stellig<"], [">3-digit<", ">3-stellig<"], ["${mode}-digit", "${mode}-stellig"], [`["r", "river"]`, `["r", "Fluss"]`], [`"code" : "codes"`, `"Vorwahl" : "Vorwahlen"`],
-      [". The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.", ". Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite."],
       // the borders of the data are named "A and B"
       ['.join(" and ")', '.join(" und ")'], ['by = " and "', 'by = " und "'], ["`Meist zwischen ${b.p[0][0]}`", '`Meist zwischen ${b.p[0][0].replace(" and ", " und ")}`']
     ],
-    picker:[[`{ok:"done"`, `{ok:"geschafft"`], [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`], [". A try without mistakes turns this step green.", ". Ein Versuch ohne Fehler macht diesen Schritt grün."]]
+    picker:[[`{ok:"done"`, `{ok:"geschafft"`], [`", ") + " and " + a.at(-1)`, `", ") + " und " + a.at(-1)`]]
   },
   labels:{From:"Von", Via:"Über", To:"Nach"},
   pages:{
@@ -88,6 +88,6 @@ module.exports = { NOUNS, NAMES, PLACES, words,
     if (more && (/^\d+ to \d+$/.test(v) || k === "more:Also" && / to /.test(v) && !/,.*(road|code)/.test(v) && /^highways/.test(page))) return v.replace(/ to /g, " bis ").replace(/Cape Town/g, "Kapstadt");
     if (/^[NR]\d+ (north|south|east|west) of |^[NR]\d+ near /.test(v)) return v.replace(/(north|south|east|west) of/, (m, a) => ({ north:"nördlich", south:"südlich", east:"östlich", west:"westlich" })[a] + " von").replace(" near ", " bei ");
   },
-  keep:(t, f) => f === "mentions" && t.key === "Official capital",
-  same:(k, f) => f === "cosmetics" && /^([A-Z]{2}|stroke-dash.*)$/.test(k) || f === "collection" && k === "i cok" || k === "Tab" || k === "h2 span" || f === "emoji" && /^ad ae af /.test(k) || f === "sync" && /^(AES-GCM|Bearer|Chrome|ECDH|Edge|Firefox|HKDF|Opera|PUT|SHA-256|Safari|Samsung Internet|deriveBits)$/.test(k) || /^(the place|the region|beat it|do it too|one of them|a yellow one|the yellow area|its clues)$/.test(k) /* inside code that ui.txt replaces */ || /^(use strict|NFD|SUMMARY|SELECT|Escape|Enter|Arrow\w+|QL|RN|US|OK|\/From|\/To)$/.test(k) || !/[ A-Z]/.test(k) || f === "towns" || f === "catalog" && /^[A-Z]{2}( [A-Z]{2})*$/.test(k) || /^[a-z-]+$/.test(k) || /^o[A-Z][a-z]+$/.test(k) || /^(hsl|translate|url|color-mix)\(|system-ui|px |^(lab|town|dot|ring|route|step|peek|photos|r|lines|bd|b-big|hl|sp-[al]) [a-z]|^\/?[a-z]+[=.#[]|^[.#[]|^(M|0)\d|viewBox|^[A-Z]$|^header |^\{\d\} \{\d\}|^\(\?!|^[a-z]+\([^)]*$/.test(k)
+  said:(v, k, page) => k === "p" && /^phone-codes-(argentina|vietnam)$/.test(page) && /^\S.* and \S[^.]*$/.test(v), // a border, "A and B": map-quiz.js writes "und", see above
+  keep:(t, f) => f === "mentions" && t.key === "Official capital"
 };

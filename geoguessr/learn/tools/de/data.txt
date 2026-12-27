@@ -2,6 +2,20 @@
 # "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages
 
 ## *
+Oki Islands
+= Oki-Inseln
+Andaman Islands
+= Andamanen
+Calamian Islands
+= Calamian-Inseln
+GeoGuess: Latin letters
+= GeoGuess: lateinische Buchstaben
+GeoGuessr Note: language
+= GeoGuessr Note: Sprache
+Geomastr: street names
+= Geomastr: Straßennamen
+Public domain
+= gemeinfrei
 Prefecture
 = Präfektur
 Read as
@@ -290,6 +304,8 @@ Riau Islands
 = Riau-Inseln
 
 ## highway-signs-canada
+Newfoundland and Labrador
+= Neufundland und Labrador
 Number in a black oval
 = Nummer in einem schwarzen Oval
 The same in blue, the smallest in black
@@ -302,6 +318,8 @@ Blue shield with a red top
 = Blaues Schild, oben rot
 
 ## highway-signs-usa
+White triangle pointing down
+= Weißes Dreieck, Spitze nach unten
 Square with one or two letters, no number
 = Quadrat mit einem oder zwei Buchstaben, ohne Nummer
 White shape of Texas with FARM ROAD or RANCH ROAD
@@ -312,6 +330,8 @@ Square with one to three letters
 = Quadrat mit einem bis drei Buchstaben
 
 ## highways-south-africa
+Zanzibar border post
+= Grenzposten Zanzibar
 Cape Town
 = Kapstadt
 Cape Town to Velddrif, the West Coast road
@@ -720,6 +740,44 @@ Other name
 = Anderer Name
 
 ## road-letters-spain
+A few orange roads such as A-124 and A-132 are in Álava, in País Vasco.
+= Ein paar orange Straßen wie die A-124 und die A-132 liegen in Álava, im País Vasco.
+A-2xxx on yellow is Cádiz or Aragón.
+= A-2xxx auf Gelb ist Cádiz oder Aragón.
+Before that, the small roads had CV.
+= Davor hatten die kleinen Straßen CV.
+CA with four digits is Cádiz in the far south. A few roads there have three digits too, such as CA-223.
+= CA mit vier Ziffern ist Cádiz ganz im Süden. Dort haben auch ein paar Straßen drei Ziffern, zum Beispiel die CA-223.
+CA with three digits is Cantabria in the north.
+= CA mit drei Ziffern ist Cantabria im Norden.
+GI with four digits is Gipuzkoa in País Vasco.
+= GI mit vier Ziffern ist Gipuzkoa im País Vasco.
+GI with three digits is mostly Girona in Catalunya. Only the orange GI-627, GI-631, GI-636 and GI-638 are in Gipuzkoa.
+= GI mit drei Ziffern ist meist Girona in Catalunya. Nur die orangen GI-627, GI-631, GI-636 und GI-638 liegen in Gipuzkoa.
+HU with four digits is Huelva in the far southwest.
+= HU mit vier Ziffern ist Huelva ganz im Südwesten.
+HU with three digits, or HU-V, is Huesca in the Pyrenees.
+= HU mit drei Ziffern oder HU-V ist Huesca in den Pyrenäen.
+In Aragón and Castilla y León, CV can be an old plate of a small local road.
+= In Aragón und Castilla y León kann CV ein altes Schild einer kleinen örtlichen Straße sein.
+In Aragón, A-1xxx is green.
+= In Aragón ist A-1xxx grün.
+In Aragón, A-2xxx is yellow too. In Álava it is green.
+= In Aragón ist A-2xxx auch gelb. In Álava ist es grün.
+LP with four digits is Lleida in Catalunya.
+= LP mit vier Ziffern ist Lleida in Catalunya.
+LP with one to three digits is the island of La Palma.
+= LP mit ein bis drei Ziffern ist die Insel La Palma.
+MA with a large A is Málaga.
+= MA mit großem A ist Málaga.
+Ma with a small a is the island of Mallorca.
+= Ma mit kleinem a ist die Insel Mallorca.
+Very old plates with C and three digits are still found in other parts of the country.
+= Sehr alte Schilder mit C und drei Ziffern gibt es noch in anderen Teilen des Landes.
+Álava has A-3xxx too.
+= Álava hat auch A-3xxx.
+Álava has A-4xxx too, on gray.
+= Álava hat auch A-4xxx, auf Grau.
 Wikipedia: roads of Galicia
 = Wikipedia: Straßen in Galicia
 Wikipedia: roads of Asturias
@@ -1002,6 +1060,16 @@ Free State, most of the Northern Cape
 = 010, eine zweite Vorwahl für dasselbe Gebiet
 
 ## phone-codes-mexico
+Mexico City
+= Mexiko-Stadt
+State of Mexico
+= Estado de México
+State of Mexico, Veracruz
+= Estado de México, Veracruz
+State of Mexico, Guerrero
+= Estado de México, Guerrero
+State of Mexico, Mexico City
+= Estado de México, Mexiko-Stadt
 56, the newer code for the same area
 = 56, die neuere Vorwahl für dasselbe Gebiet
 
@@ -1010,6 +1078,8 @@ City of Buenos Aires
 = Stadt Buenos Aires
 
 ## languages-india
+Jammu and Kashmir
+= Jammu und Kaschmir
 Rest of Assam
 = Übriges Assam
 Bangladesh
@@ -1115,6 +1185,12 @@ East and North Kalimantan
 = Ost- und Nordkalimantan
 
 ## clues-india
+Jammu and Kashmir
+= Jammu und Kaschmir
+Andaman and Nicobar
+= Andamanen und Nikobaren
+Daman and Diu
+= Daman und Diu
 Far away only in the east of Gujarat and, rarely, in the northeast of Tamil Nadu.
 = Weit weg nur im Osten von Gujarat und selten im Nordosten von Tamil Nadu.
 In a darker brown such tiles are common further north.
@@ -1931,7 +2007,7 @@ The largest city is Casablanca, but it is not the capital.
 Until 1991 the capital was Lagos.
 = Bis 1991 war Lagos die Hauptstadt.
 Douala is large too, but not the capital.
-= Douala ist auch groß, aber nicht die Hauptstadt.
+= Duala ist auch groß, aber nicht die Hauptstadt.
 Burma (until 1989)
 = Birma (bis 1989)
 Swaziland (until 2018)
@@ -2087,7 +2163,7 @@ Part of the large city of Delhi.
 The largest city is Shanghai, but it is not the capital.
 = Die größte Stadt ist Shanghai, sie ist aber nicht die Hauptstadt.
 Until 2006 the capital was Yangon.
-= Bis 2006 war Yangon die Hauptstadt.
+= Bis 2006 war Rangun die Hauptstadt.
 In the north. The largest city is in the south.
 = Im Norden. Die größte Stadt liegt im Süden.
 The future capital Nusantara is being built on Borneo.
@@ -3639,7 +3715,7 @@ Often letters or numbers pressed into the side.
 On wooden and metal poles, all over the country.
 = An Masten aus Holz und Metall, im ganzen Land.
 Called Stobie pole. Almost only in South Australia.
-= Heißt Stobie-Mast. Fast nur in South Australia.
+= Heißt Stobie-Mast. Fast nur im Süden von Australien.
 Shallow steps in concrete, no holes.
 = Flache Stufen im Beton, keine Löcher.
 Concrete. In Spain the steps are short.
@@ -4200,7 +4276,7 @@ The black band is slanted, the back is plain.
 Flat, no black at all. The red ones are mostly on the left, the side they drive on.
 = Flach, ganz ohne Schwarz. Die roten stehen meist links, auf der Fahrseite.
 Called Stobie pole. Almost only in South Australia.
-= Heißt Stobie-Mast. Fast nur in South Australia.
+= Heißt Stobie-Mast. Fast nur im Süden von Australien.
 In Australia the red stops at the edge.
 = In Australien hört das Rot an der Kante auf.
 The band keeps possums from climbing up.
@@ -4909,3 +4985,17 @@ Aragón, the rest of Catalunya, Balears
 = Aragón, der Rest von Catalunya, Balears
 The northwest
 = Der Nordwesten
+## provinces-canada
+Newfoundland and Labrador
+= Neufundland und Labrador
+## states-mexico
+State of Mexico
+= Estado de México
+Mexico City
+= Mexiko-Stadt
+## states-austria
+St. Martin of Tennengebirge
+= St. Martin am Tennengebirge
+## cantons-switzerland
+Geneva, Genf
+= Genf

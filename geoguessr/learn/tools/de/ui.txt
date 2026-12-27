@@ -14,7 +14,7 @@ by population.
 look here:
 = schau hier:
 Search GeoGuessr for maps: {0}
-= Auf GeoGuessr nach Karten suchen: {0}
+= Auf GeoGuessr nach passenden Karten suchen
 Play on GeoGuessr
 = Auf GeoGuessr spielen
 Examples
@@ -67,8 +67,6 @@ Switch the map (R)
 = Karte umschalten (R)
 Filter roads
 = Straßen filtern
-aria-label="Look up a place"
-= aria-label="Ort suchen"
 Clear the filter
 = Filter löschen
 Clear (Esc)
@@ -673,8 +671,6 @@ All
 = Alle
 {0} split by the first digit
 = {0}, geteilt nach der ersten Ziffer
-aria-label="{0}, all right"
-= aria-label="{0}, alles richtig"
 Steps
 = Schritte
 Step {0}: {1}
@@ -1047,8 +1043,6 @@ No map of its own yet.
 = Noch keine eigene Karte.
 Show it in the world quiz
 = Im Welt-Quiz zeigen
-aria-label="{0}, {1} of {2} learned"
-= aria-label="{0}, {1} von {2} gelernt"
 World quiz
 = Welt-Quiz
 Countries, flags, capitals
@@ -2350,7 +2344,7 @@ Photo
 Real photos
 = Echte Fotos
 Still perfect after {0}! Full points again, now for {1}.
-= Nach {0} immer noch perfekt! Wieder volle Punkte, jetzt für {1}.
+= Nach {=gone === 1 ? "einem Tag" : gone + " Tagen"} immer noch perfekt! Wieder volle Punkte, jetzt für {=was0.days + 1} {=was0.days ? "Tage" : "Tag"}.
 Your points now
 = Deine aktuellen Punkte
 The harder the quiz, the more points.
@@ -4932,3 +4926,34 @@ Friends: the ranking says what it counts, the points since Monday.
 = Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag.
 Party: the card of a friend no longer offers to add them as a friend again.
 = Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“.
+user#{0} has been asked.
+= Die Anfrage an user#{0} ist verschickt.
+{0}, all right
+= {0}, alles richtig
+Look up a place
+= Ort suchen
+{0}, {1} of {2} learned
+= {0}, {1} von {2} gelernt
+. A try without mistakes turns this step green.
+= . Ein Versuch ohne Fehler macht diesen Schritt grün.
+. The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.
+= . Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.
+or
+= oder
+OK
+= OK
+user#{0}
+= user#{0}
+## quiz.js
+from
+= von
+to
+= nach
+## teach.js
+is
+= ist
+{0}{1} marked in yellow. Click it to go on.
+= {0}{1} gelb markiert. Klick darauf, um weiterzumachen.
+## live.js
+/party
+= /party

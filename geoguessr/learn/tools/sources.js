@@ -37,11 +37,11 @@ function gather(html = read) {
     return {f, title:/\bviews:\s*\{[^]*?title:"([^"]*)"/.exec(h)[1].split(": ")[0], about, photos, none, clues}; }).sort((x, y) => x.title.localeCompare(y.title, "en"));
 }
 
-function build(html = read, say = t => t) {
+function build(html = read, say = t => t, name = t => t /* of a guide */) {
   const all = gather(html), clues = {}; for (const p of all) for (const k in p.clues) clues[k] ??= p.clues[k];
   const count = r => all.filter(p => r.test(p.about || "")).length, photos = all.filter(p => p.photos.length), total = photos.reduce((n, p) => n + p.photos.length, 0);
   const shots = p => { const by = new Map(); for (const x of p.photos) { const k = x.by + "\0" + x.lic; by.has(k) ? by.get(k).push(x) : by.set(k, [x]); }
-    return [...by.values()].map(([x, ...more]) => `<li>${a(x.url, x.by)}${more.map((y, i) => " " + a(y.url, i + 2)).join("")}, ${x.lu ? a(x.lu.replace(/^http:/, "https:"), esc(x.lic)) : say("public domain")}</li>`).join("\n"); };
+    return [...by.values()].map(([x, ...more]) => `<li>${a(x.url, x.by)}${more.map((y, i) => " " + a(y.url, i + 2)).join("")}, ${x.lu ? a(x.lu.replace(/^http:/, "https:"), /^public domain$/i.test(x.lic) ? say("public domain") : esc(x.lic)) : say("public domain")}</li>`).join("\n"); };
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,7 +79,7 @@ ${photos.map(p => `<details><summary>${p.title} (${p.photos.length})</summary><u
 </div>
 ${music().list.length ? `<h2>${say("Music")}</h2>\n${music().list.map(m => `<p>${a(m.source, esc(m.author))}, ${LIC[m.license] ? a(LIC[m.license], esc(m.license)) : esc(m.license)}: ${m.titles.map(esc).join(", ")}. ${say("Cut and evened out in volume.")}</p>`).join("\n")}\n` : ""}<h2>${say("Clues")}</h2>
 <p>${say("Facts about clues are compared with these guides. The exact page is linked below every clue.")}</p>
-<p>${Object.keys(clues).sort((x, y) => x.localeCompare(y, "en")).map(k => a(clues[k], esc(k))).join(", ")}</p>
+<p>${Object.keys(clues).sort((x, y) => x.localeCompare(y, "en")).map(k => a(clues[k], esc(name(k)))).join(", ")}</p>
 </main>
 ${foot(say)}
 </body>
