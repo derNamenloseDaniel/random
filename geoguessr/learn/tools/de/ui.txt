@@ -6,6 +6,9 @@ from
 = von
 to
 = nach
+## map-quiz.js
+parts
+= Teile
 ## teach.js
 is
 = ist

@@ -5,13 +5,14 @@
 const path = require("path"), fs = require("fs"), tools = path.join(__dirname, "../geoguessr/learn/tools");
 
 /* texts that are the same in every language: names of people in the tests, brands, real street signs, licenses, names of songs */
-const FREE = ["Di", "Do", "Cloak of Darkness", "Isle of Man", "Tel Aviv", "Port Elizabeth", "Palma de Mallorca", "Wallis", require(path.join(tools, "site.js")).at.replace(/^https:\/\/|\/$/g, "") /* the address of the site, drawn on a shared picture */];
+const FREE = ["Di", "Do", "Cloak of Darkness", "Isle of Man", "Tel Aviv", "Port Elizabeth", "Palma de Mallorca", "Wallis", "Start in" /* a noun: "Start in 3" */, require(path.join(tools, "site.js")).at.replace(/^https:\/\/|\/$/g, "") /* the address of the site, drawn on a shared picture */];
 
 function reader() { // runs in the page, before its own scripts
   const say = window.learnSays; if (!say || window.learnReads) return; Object.defineProperty(window, "learnReads", {value:true});
   const seen = new Set(), ATTR = ["title", "aria-label", "alt", "placeholder", "aria-description", "aria-roledescription", "aria-valuetext", "data-gain", "label"], root = () => document.documentElement?.lang || "";
   const where = e => { const o = []; for (; e && e.tagName && o.length < 3; e = e.parentElement) o.unshift(e.tagName.toLowerCase() + (e.id ? "#" + e.id : e.getAttribute("class") ? "." + e.getAttribute("class").trim().split(/\s+/).slice(0, 2).join(".") : "")); return o.join(" > "); };
   const tell = (text, e, kind) => {
+    if (e?.closest?.(".emolist li")) return; // what one types for an emoji is the same in every language, ":heart_eyes:"
     if (typeof text !== "string" || !/\p{L}{2}/u.test(text)) return;
     const el = e && e.nodeType === 1 ? e : null, own = el?.closest("[lang]"), lang = own && own !== document.documentElement ? own.lang : root(), key = lang + "\n" + text;
     if (seen.has(key)) return; seen.add(key); say(JSON.stringify([lang, text, kind || where(el), location.href]));

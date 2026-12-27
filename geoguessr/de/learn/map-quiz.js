@@ -193,7 +193,7 @@ const bigOf = z => { const seen = new Set(); return CODES.filter(c => c.startsWi
 const zoneInfo = (z, zoneOpen) => {
   const f = FAM[z], ks = Object.keys(D.r3).filter(k => fam(k) === z), cs = CODES.filter(c => c.startsWith(z)), l = t => t.split(", ").map(refs.prov).join(", "), all = f.all ? l(f.all) : f.part ? "" : [...new Set(cs.map(c => D.towns[c][0]))].map(refs.prov).join(", ");
   const big = bigOf(z).map(c => refs.town(city(c), D.towns[c][1], D.towns[c][2])).join(", ");
-  return `<section class="zone${zoneOpen ? "" : " shut"}" style="--c:${tint(z)}"><button class="zh" id="zh" aria-expanded="${zoneOpen}" aria-controls="zi"><span>${esc(f.n.split(":")[0])}</span><small>${ks.length} ${(ks.length) === 1 ? "Vorwahl" : "Vorwahlen"}</small></button><div class="zi" id="zi"><div><dl><dt>Provinzen</dt><dd>${[all, f.part ? `${all ? "parts" : "Teile"} von ${l(f.part)}` : ""].filter(Boolean).join(" und ")}</dd><dt>Große Städte</dt><dd>${big}</dd></dl></div></div></section>`;
+  return `<section class="zone${zoneOpen ? "" : " shut"}" style="--c:${tint(z)}"><button class="zh" id="zh" aria-expanded="${zoneOpen}" aria-controls="zi"><span>${esc(f.n.split(":")[0])}</span><small>${ks.length} ${(ks.length) === 1 ? "Vorwahl" : "Vorwahlen"}</small></button><div class="zi" id="zi"><div><dl><dt>Provinzen</dt><dd>${[all, f.part ? `${all ? "Teile" : "Teile"} von ${l(f.part)}` : ""].filter(Boolean).join(" und ")}</dd><dt>Große Städte</dt><dd>${big}</dd></dl></div></div></section>`;
 };
 function list2d() { // nothing is open: the 2-digit areas. A click opens one like in the lesson: its section, the map close up with its lines
   const fs = Object.keys(D.r2), n = near2d && Object.keys(D.r3).filter(k => fam(k) === near2d).length, line = near2d && linesOf(near2d).length;
