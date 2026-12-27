@@ -354,6 +354,13 @@ Ten clues a day, the same for everybody, on the map of the world. `learnable-dai
 - **Friends:** the store decides what is given out, only for days I have finished (`sync/README.md`). `Friends.daily(day, mine)` puts the list in order (points, then time), `daily-page.js` draws it, the card has one line with my place. **Both keep their room before anything has arrived**, so nothing moves when friends come late. The message "is ahead of you" stands where new messages of friends stand, without a sound and never as a window. The badges `daily` and `platinum` count what the store says (`learn.friends`, `quiz`), not `learn.daily`.
 - **Test:** `node tests/run.js daily_1 daily_2 daily_3`, with a clock that is set. 3 is about friends.
 
+## One language on a page
+
+A German page never shows English. Two locks see to that:
+
+- **Build:** `tools/translate.js` stops at every string that is neither translated (`tools/de/ui.txt`, `pages.txt`, `data.txt`) nor known to be no text, and says which one and where. No text: its place in the code shows it (a selector, a class, a comparison), or it stands in `tools/de/not_text.txt` below its script or page. Read it before you put it there: can anybody see it? Text between tags can only be translated.
+- **Browser:** `tests/language.js` is in every suite and reads all that a page shows. English on a German page is a FAIL with page and text. Names that stay: `FREE` in that file. `tests/language_test.js` clicks through the German pages in every state it can reach.
+
 ## New countries in Street View
 
 - `.github/workflows/coverage.yml` runs `tools/coverage/check.js` every Monday: Wikipedia's list and the posts of VirtualStreets against `sv` in `data/world.js`. A finding becomes an issue with the label `coverage`. The same title is never reported twice.

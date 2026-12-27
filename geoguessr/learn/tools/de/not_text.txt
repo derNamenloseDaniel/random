@@ -1118,7 +1118,7 @@ right
 click
 3x cloak
 combo
-2x drift
+4x drift
 3x duel
 emote
 3x end
@@ -1127,15 +1127,17 @@ fx
 helped
 hidden
 hint
+2x home
 invite
 join
 k-rate
 keydown
 knock
 late
-2x layers
+4x layers
 2x learn
 like
+2x lobby
 lost
 milestone
 music
@@ -1156,7 +1158,7 @@ rival
 2x rush
 show
 2x sine
-3x space
+5x space
 star
 start
 tap

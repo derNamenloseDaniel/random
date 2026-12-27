@@ -32,7 +32,7 @@
 <body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
 <script src="learn/words.js?v=744fb1"></script><script src="learn/catalog.js?v=2ef594"></script><script src="learn/chips.js?v=5f83f3"></script><script src="learn/related.js?v=6d79a7"></script>
-<script src="../learn/data/mexico-phone.js?v=3"></script><script src="learn/names/mexico-phone.js?v=0a0b01"></script>
+<script src="../learn/data/mexico-phone.js?v=3"></script><script src="learn/names/mexico-phone.js?v=f893d8"></script>
 <script>
 // third digits in use for the first two, most numbers first (Plan Nacional de Numeración). 33, 55 and 81 are complete with 2 digits
 const TH = {"22":"219873654","23":"8123657","24":"68194753","27":"12438695","28":"7825134","29":"467","31":"12435796","32":"253741986","34":"186724359","35":"132465897","37":"84356127","38":"469827351","39":"25314","41":"85129743","42":"789514326","43":"46812357","44":"243915687","45":"236897145","46":"124689537","47":"729346851","48":"18793562","49":"2365489","58":"8","59":"57413269","61":"482635","62":"425796381","63":"198763524","64":"642879513","65":"6371298","66":"47298351","67":"3267514","68":"67","69":"54867","71":"235479816","72":"296871453","73":"543268197","74":"471562893","75":"35674891","76":"264758193","77":"715326948","78":"2436915","79":"71","82":"6184539","83":"341652","84":"42165","86":"8761429","87":"18723","89":"94712","91":"967843","92":"1234","93":"783246","95":"1384","96":"123768549","97":"12","98":"41327568","99":"983716245"};
@@ -49,16 +49,16 @@ window.LEARN = {
   layers:[{
     whole:true, id:"1", label:"1. Ziffer", unit:["Zone", "Zonen"], ask:"number", show:"key",
     groups:{
-      2:{n:"Osten", h:214, s:72}, 3:{n:"Westen", h:28, s:82}, 4:{n:"Mitte-Norden", h:104, s:48}, 5:{n:"Mexico City", h:2, s:78},
+      2:{n:"Osten", h:214, s:72}, 3:{n:"Westen", h:28, s:82}, 4:{n:"Mitte-Norden", h:104, s:48}, 5:{n:"Mexiko-Stadt", h:2, s:78},
       6:{n:"Nordwesten", h:256, s:62}, 7:{n:"Südwesten", h:46, s:84}, 8:{n:"Nordosten", h:322, s:62}, 9:{n:"Südosten", h:176, s:52}
     },
     hints:{
       2:"Von Puebla bis zur Golfküste.",
       3:"Die Pazifikseite um Guadalajara.",
       4:"Von Zacatecas und San Luis Potosí hinunter nach Morelia.",
-      5:"Nur Mexico City und die Orte drumherum.",
+      5:"Nur Mexiko-Stadt und die Orte drumherum.",
       6:"Die größte Zone, von Tijuana bis Mazatlán und Durango.",
-      7:"Ein Gürtel um Mexico City, von Acapulco bis zur Golfküste.",
+      7:"Ein Gürtel um Mexiko-Stadt, von Acapulco bis zur Golfküste.",
       8:"Von Torreón und Monterrey bis zur Golfküste.",
       9:"Von Oaxaca bis Yucatán."
     }
@@ -68,7 +68,7 @@ window.LEARN = {
       2:{n:"Osten", h:214, s:72},
       3:{n:"Westen", h:28, s:82, k:"33 ist Guadalajara. 31 und 32 sind meist die Pazifikseite."},
       4:{n:"Mitte-Norden", h:104, s:48, k:"44 sind vier Hauptstädte von Bundesstaaten. 48 ist der Osten, 49 der Norden."},
-      5:{n:"Mexico City", h:2, s:78, k:"55 ist die Stadt, 58 und 59 sind die Orte drumherum."},
+      5:{n:"Mexiko-Stadt", h:2, s:78, k:"55 ist die Stadt, 58 und 59 sind die Orte drumherum."},
       6:{n:"Nordwesten", h:256, s:62, k:"66 sind nur große Städte: Tijuana, Hermosillo, Los Mochis, Culiacán, Mazatlán."},
       7:{n:"Südwesten", h:46, s:84},
       8:{n:"Nordosten", h:322, s:62, k:"81 ist Monterrey, 82 liegt drumherum. In Tamaulipas ist 83 der Süden und 89 der Norden."},
@@ -79,7 +79,7 @@ window.LEARN = {
       31:"Mit den Hauptstädten von Nayarit und Colima.", 33:"Mit 2 Ziffern vollständig, danach folgen also 8 Ziffern.",
       42:"In mehrere Stücke verstreut.", 43:"In mehrere Stücke verstreut.", 44:"Vier Hauptstädte von Bundesstaaten. Die vierte ist Morelia.", 45:"In mehrere Stücke verstreut.", 46:"In mehrere Stücke verstreut.",
       48:"Der größte Teil von San Luis Potosí, aber nicht die Hauptstadt.", 49:"Die Mitte von Zacatecas, mit der Hauptstadt.",
-      55:"Mit 2 Ziffern vollständig, danach folgen also 8 Ziffern.", 58:"Ein kleines Gebiet nordwestlich von Mexico City.", 59:"Nördlich und südöstlich von Mexico City.",
+      55:"Mit 2 Ziffern vollständig, danach folgen also 8 Ziffern.", 58:"Ein kleines Gebiet nordwestlich von Mexiko-Stadt.", 59:"Nördlich und südöstlich von Mexiko-Stadt.",
       61:"Drei Hauptstädte von Bundesstaaten, weit auseinander.", 62:"Auch Los Cabos, die Südspitze der Halbinsel Baja California.", 64:"Ensenada und das Land südlich davon, dazu der Süden von Sonora und von Chihuahua.", 65:"Meist entlang der Grenze zu den USA.", 66:"Auch Los Mochis und Mazatlán.", 67:"Der größte Teil von Durango, aber nicht die Hauptstadt.", 69:"Sinaloa ohne seine großen Städte.",
       76:"In mehrere Stücke verstreut.", 77:"Cuernavaca ist eine kleine Insel. Das Hauptgebiet ist Hidalgo.",
       81:"Mit 2 Ziffern vollständig, danach folgen also 8 Ziffern.", 82:"Um Monterrey.", 83:"Der Süden von Tamaulipas.", 86:"Matamoros und Nuevo Laredo sind kleine Flecken. Das Hauptgebiet ist Coahuila.", 87:"Torreón im Süden, die anderen beiden weit im Norden an der Grenze zu den USA.", 89:"Entlang der Grenze zu den USA.",
@@ -89,8 +89,8 @@ window.LEARN = {
   introTitle:"So liest du eine Nummer",
   intro:`<p><b>10 Ziffern.</b> Die ersten 2 oder 3 sind die Vorwahl, z. B. <b>951</b> 123 4567. Schon die erste Ziffer verrät dir die Zone.</p><figure class="photo"><img src="../learn/img/mx-sign.webp" width="487" height="296" loading="lazy" alt="Banner eines Taco-Stands mit der Nummer 33 15 76 95 72"><figcaption><mark>33</mark> 15 76 95 72 <span>Guadalajara</span></figcaption><small>Foto: <a href="https://kartaview.org/details/1253025/660" target="_blank" rel="noopener">gerardo-segura</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, zugeschnitten</small></figure>
     <p>Davor überspringen: <b>01</b>, <b>044</b>, <b>045</b>, <b>+52</b>, <b>+52 1</b>. <b>800</b> -Nummern sind gebührenfrei und können von überall sein.</p>
-    <p>Nur 7 Ziffern? Dann fehlt die Vorwahl. Nur <b>8 Ziffern</b>? Sie fehlt auch, aber dann ist es Mexico City, Guadalajara oder Monterrey.</p>
-    <p>Doppelte Ziffern sind große Städte: <b>22</b> Puebla, <b>33</b> Guadalajara, <b>44</b> Querétaro, <b>55</b> Mexico City, <b>66</b> Tijuana, <b>77</b> Cuernavaca, <b>99</b> Mérida.</p>`,
+    <p>Nur 7 Ziffern? Dann fehlt die Vorwahl. Nur <b>8 Ziffern</b>? Sie fehlt auch, aber dann ist es Mexiko-Stadt, Guadalajara oder Monterrey.</p>
+    <p>Doppelte Ziffern sind große Städte: <b>22</b> Puebla, <b>33</b> Guadalajara, <b>44</b> Querétaro, <b>55</b> Mexiko-Stadt, <b>66</b> Tijuana, <b>77</b> Cuernavaca, <b>99</b> Mérida.</p>`,
   // random numbers as on signs: 10 digits, the older ones with 01 in front. {} = the digits that are asked
   formats(key, rnd) {
     const pick = s => s[Math.min(rnd(0, s.length - 1), rnd(0, s.length - 1))], n = k => { let s = String(rnd(1, 9)); while (s.length < k) s += rnd(0, 9); return s; };
@@ -111,7 +111,7 @@ window.LEARN = {
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
-    {layer:"1", t:"Die erste Ziffer", en:"The first digit", ch:"1. Ziffer", html:`Sie verrät dir den Teil des Landes. 5 ist nur Mexico City und die Orte drumherum.`, keys:"2 3 4 5 6 7 8 9".split(" "), play:["den Teil des Landes kennst du schon an der ersten Ziffer", "die zweite Ziffer bringt dich viel näher heran"]},
+    {layer:"1", t:"Die erste Ziffer", en:"The first digit", ch:"1. Ziffer", html:`Sie verrät dir den Teil des Landes. 5 ist nur Mexiko-Stadt und die Orte drumherum.`, keys:"2 3 4 5 6 7 8 9".split(" "), play:["den Teil des Landes kennst du schon an der ersten Ziffer", "die zweite Ziffer bringt dich viel näher heran"]},
     {layer:"2", g:"2", html:`22 hat die großen Städte: Puebla, Veracruz und Xalapa.`, ch:"2x"},
     {layer:"2", g:"3", ch:"3x"},
     {layer:"2", g:"4", ch:"4x"},
@@ -125,8 +125,8 @@ window.LEARN = {
   ]
 };
 </script>
-<script src="../learn/geo/mexico-phone.js?v=3"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=346deb"></script><script src="learn/round.js?v=540557"></script><script src="learn/picker.js?v=5c3885"></script><script src="learn/sync.js?v=c947cd"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=6ef8c2"></script>
-<script src="learn/cosmetics.js?v=6651d1"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=631e21"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=b108a1"></script><script src="../learn/places/mexico-phone.js?v=3"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=79b8e1"></script>
+<script src="../learn/geo/mexico-phone.js?v=3"></script><script src="learn/towns.js?v=279d90"></script><script src="learn/duel.js?v=44317b"></script><script src="learn/round.js?v=540557"></script><script src="learn/picker.js?v=5c3885"></script><script src="learn/sync.js?v=c947cd"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=add872"></script><script src="learn/party.js?v=fe2e4b"></script><script src="learn/history.js?v=38af63"></script>
+<script src="learn/cosmetics.js?v=6651d1"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=d7ce6e"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=bd6165"></script><script src="../learn/places/mexico-phone.js?v=3"></script><script src="learn/mentions.js?v=6bcb62"></script><script src="learn/teach.js?v=4abe82"></script>
 </body>
 </html>
