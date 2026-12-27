@@ -5,7 +5,7 @@
 const path = require("path"), fs = require("fs"), tools = path.join(__dirname, "../geoguessr/learn/tools");
 
 /* texts that are the same in every language: names of people in the tests, brands, real street signs, licenses, names of songs */
-const FREE = ["Di", "Do", "Cloak of Darkness", "Isle of Man", "Tel Aviv", "Port Elizabeth", "Palma de Mallorca", "Wallis", "Start in" /* a noun: "Start in 3" */, require(path.join(tools, "site.js")).at.replace(/^https:\/\/|\/$/g, "") /* the address of the site, drawn on a shared picture */];
+const FREE = ["Di", "Do", "Cloak of Darkness", "Isle of Man", "Tel Aviv", "Port Elizabeth", "Palma de Mallorca", "Wallis", "Start in" /* a noun: "Start in 3" */, "The learnable maps have moved", "Go to the new address" /* moved.html of the old address, for a moment: leave.js puts the German words there */, require(path.join(tools, "site.js")).at.replace(/^https:\/\/|\/$/g, "") /* the address of the site, drawn on a shared picture */];
 
 function reader() { // runs in the page, before its own scripts
   const say = window.learnSays; if (!say || window.learnReads) return; Object.defineProperty(window, "learnReads", {value:true});
@@ -23,7 +23,7 @@ function reader() { // runs in the page, before its own scripts
     if (e.tagName === "INPUT" && /^(button|submit|reset)$/.test(e.type)) tell(e.value, e);
   };
   const read = n => {
-    if (n.nodeType === 3) { const p = n.parentElement, next = n.nextSibling; if (!p || /^(script|style)$/i.test(p.tagName)) return;
+    if (n.nodeType === 3) { const p = n.parentElement, next = n.nextSibling; if (!p || /^(script|style)$/i.test(p.tagName)) return; if (p.tagName === "NOSCRIPT") return tell(n.data.replace(/<[^>]*>/g, " "), p); // its tags are text to a browser with scripts
       tell(p.localName === "text" && p.parentElement?.querySelectorAll("text").length > 1 ? [...p.parentElement.querySelectorAll("text")].map(e => e.textContent).join(" ") /* a name in two lines on the map */ : /^\s*\S+ $/.test(n.data) && next?.nodeType === 1 && next.matches(".ref") ? n.data + next.textContent /* North <span>Cotabato</span> */ : n.data, p); return; }
     if (n.nodeType !== 1 && n.nodeType !== 9) return; if (n.nodeType === 1) attrs(n);
     const w = document.createTreeWalker(n, 5); while (w.nextNode()) { const x = w.currentNode; if (x.nodeType === 1) attrs(x); else read(x); }

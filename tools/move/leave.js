@@ -34,7 +34,7 @@
   }
   const start = () => hand().catch(() => say("", t("take"), () => location.reload()));
 
-  if (P.lang === "de" && (P.hub || P.lost)) ready(() => { $("h1").textContent = "Die Lernkarten sind umgezogen"; $("p a").textContent = `Zur neuen Adresse: ${NEW.host}`; }); // the other pages have a German one of their own
+  if (P.lang === "de" && (P.hub || P.lost)) ready(() => { document.title = $("h1").textContent = "Die Lernkarten sind umgezogen"; $("p a").textContent = `Zur neuen Adresse: ${NEW.host}`; }); // the other pages have a German one of their own
   if (P.hub) { // moved.html. ?get=<page>: the new site asks for the progress
     if (here.has("get")) return some ? start() : location.replace(`${NEW.href}move.html#none&to=${encodeURIComponent(to)}`);
     return some && say(was ? t("done") : "", was ? t("again") : t("take"), start);
