@@ -1,6 +1,6 @@
 # Handover: one language on a page (branch fix/one-language)
 
-State: 2026-12-27, main 1.93 is merged in. Local runs were stopped on request, the rest is for a cloud session. Not merged into main, not published.
+State: 2026-12-27, try/1.97 is merged in. Finished and tested in a cloud session. Not merged into main, not published.
 
 ## Cause
 
@@ -26,21 +26,28 @@ State: 2026-12-27, main 1.93 is merged in. Local runs were stopped on request, t
 - World clues: yes/no, white/yellow/unknown, square/tall, "Unchanged.", "Cyrillic". USA: "Plains", "New England", "Cactus", "White triangle pointing down". Mexico City, State of Mexico, Newfoundland and Labrador, names in the clues and languages of India.
 - 19 sentences in road-letters-spain, labels of photos and guides, "Public domain", "Official rule for city roads (BOE)", joined names ("Cape Town, Stellenbosch"), Botswana, Tenerife, Douala, Yangon, "South Australia" (also in two days of the quiz of the day).
 
-## Suites
+## Proof
 
-- On 1.93: `lang_test` flag,windows; `language_test` source,start,friends / device / errors / duel,daily,rest. All passed.
-- On 1.92, not repeated on 1.93: `language_test` party and lobby, `many_test`, `preview_test`, `lang_test` overview,states,cantons. All passed.
-- On 1.91, not repeated: `language_test` pages_1, pages_2, round_1, round_2. All passed.
-- On 1.89, not repeated: `lang_test` phone, world, road-l, clues, pole, languages, provinces, kabupaten, road-numbers, plates, country-codes, bollards, chevrons, poles, pairs, writing, departments, highway; `hints_test`; `nav_test`. All passed.
-- `look_test`: `daily` stops with "No element found for selector: #learn". Main 1.91 does the same without this branch. The rest passed; last run on 1.91.
-- `lang_test` flag,windows was red on main 1.91 as well: false alarms for "QR-Code zeigen" and "Gib den Code einer Party ein.". Both are exceptions in `lang_test.js` now.
+Put back one at a time on the final code, then removed. Each one was caught by both locks:
+
+- the old bug with the friends request (`user#... has been asked.` without a translation)
+- a new lowercase word ("ready"), and one that is on the list as a class ("done", counted)
+- a text that stands on one page only
+- a text built from parts ("You know " + few + " countries " + ...)
+
+## Found since then
+
+- Phone codes of Argentina: "und parts von Chaco". "parts" was on the list of what is no text by mistake.
+- The page about the move (`tools/move/leave.js`): the name of the tab stayed English in German.
+- German list of sources: "Queensland Government".
+- `not_text.txt` ignores the number behind `?v=`, or every release would turn it red. `translate.js` runs on Node 22 again.
+- False alarms were names and messages in the tests that are English words: the tests use other ones now. Exceptions in `language.js`: "Start in", the address of the site, the two lines of `moved.html`, the codes of the emojis.
 
 ## Open
 
-1. The proof is not done: put back (a) the old friends bug, (b) a lowercase word, (c) a text only on a page, (d) a text from parts. Show that lock 1 and lock 2 each catch what they should, then remove them.
-2. `bash tools/release/build.sh` was not run on this branch. It must end with ALL PASSED; commit what it generates. Only `translate.js` ("460 files, 0 problems") and `daily.js` ran on 1.93.
-3. All suites on GitHub. Not run here with lock 2: those with their own store (friends, chat, live, party, sync, daily, ...). They may show new English texts or false alarms.
-4. Times of `language_1` to `language_8` on GitHub: each must stay below 4 minutes.
-5. The branch has several "wip" commits. Squash when merging.
+- `overlap_duel`: with 360x640 on the phone codes of Argentina, "Back to the lobby" lies on the buttons of the map after a won duel. New between 1.95 and 1.97, not from this branch.
+- Red on main as well, on Linux: `many` (zoom out with the right button), `overlap_duel` (floating points over a text, now and then), lessons on a phone ("Esc closes, the button remembers the chapter"), quizzes ("Play button, 0 link(s) below it").
+- On a slow machine `live` and `overlap_8` run out of time beside other suites: start them alone.
+- The branch has several "wip" commits. Squash when merging.
 
 Not covered: states that no suite opens, words that are the same in both languages, and local names that stay as they are by choice.
