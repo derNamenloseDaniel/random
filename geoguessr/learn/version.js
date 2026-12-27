@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.95", at:"2026-12-27T15:54+01:00", list:[["fixed", "With animations off, everything stands still now: no more waving and cheering in the lobby, the map jumps instead of flying, no confetti."]]},
     {v:"1.94", at:"2026-12-27T15:24+01:00", list:[["better", "Profile: the red number goes away once you have seen what it is about, and comes back when there is something new."], ["better", "The corner at the top right glows after an update until you have read the patch notes."]]},
     {v:"1.93", at:"2026-12-27T15:18+01:00", list:[["new", "Music: choose a song for the start page and one for the lobby of a party. At first both are silent."]]},
     {v:"1.92", at:"2026-12-27T15:07+01:00", list:[["new", "Quiz of the day: see the results of your friends, a quiet message when one of them does better, and badges for 7, 30 and 100 days in a row."], ["fixed", "Party: a friend who is here is no longer shown as coming, and who left or was removed can be invited again."], ["better", "Friends: the ranking says what it counts, the points since Monday."], ["fixed", "Party: the card of a friend no longer offers to add them as a friend again."]]},

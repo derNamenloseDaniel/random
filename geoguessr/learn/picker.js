@@ -37,7 +37,7 @@ window.codeList = (box, list) => {
 };
 /* Confetti over the whole screen for a perfect round: one canvas for about two seconds, it takes no clicks. Not for people who switched animations off */
 window.confetti = (size = 1) => { // size: how big the occasion is
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return; document.querySelector("#confetti")?.remove();
+  if (atRest()) return; document.querySelector("#confetti")?.remove();
   const cv = document.createElement("canvas"), g = cv.getContext("2d"), W = cv.width = innerWidth, H = cv.height = innerHeight, END = 2300, HUE = [354, 28, 48, 145, 205, 280, 325], n = Math.round(Math.min(170, 70 + W / 13) * size), up = Math.sqrt(2 * 1.7 * H * H); cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); (document.querySelector("dialog[open]") || document.body).append(cv); /* above an open dialog */
   const bits = Array.from({length:n}, (_, i) => { const left = i % 2, v = .45 + Math.random() * .6; return {x:left ? -8 : W + 8, y:H * (.72 + Math.random() * .2), vx:(left ? 1 : -1) * W * (.12 + Math.random() * .95), vy:-up * v * .82, s:6 + Math.random() * 6, r:Math.random() * 6, w:(Math.random() - .5) * 14, c:`hsl(${HUE[i % HUE.length]} 88% 60%)`, round:i % 5 === 0}; });
   let t0 = 0; const end = () => cv.remove(); setTimeout(end, END + 700); // also when the tab is in the background

@@ -74,7 +74,9 @@ h1,h2,h3{font-weight:900;font-style:italic;letter-spacing:-.005em}
 .rel{display:grid;padding:2px 0 6px} .rel h4{margin:10px 0 2px;font-size:13.5px;color:var(--soft);font-weight:700;font-style:italic} .rel h4:first-child{margin-top:4px}
 .rel a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:6px 10px;margin:0 -8px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:700} .rel a:hover{background:var(--bg)}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+/* no movement: "Animations: off" in the menu (body.still) and "reduce motion" of the system. Everything stops, a new animation needs nothing for it. What goes on tells something: the bar of the time rush, the wait after an emote, a text and an emote that fade (float.css, duel.css) */
+:where(body.still) :where(:not(#rush i,.emos button)),:where(body.still) ::before,:where(body.still) ::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){:where(:not(#rush i,.emos button)),::before,::after{animation:none!important;transition:none!important}}
 /* ---- movement, ready to use (STYLE.md). Put the class on when the thing appears. Every one ends in the state without it, so nothing is missing when movement is off ---- */
 .m-press{transition:transform var(--t-tap) var(--ease-out)} .m-press:active{transform:translateY(2px)}
 @media (prefers-reduced-motion:no-preference){

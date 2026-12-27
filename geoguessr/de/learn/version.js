@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.95", at:"2026-12-27T15:54+01:00", list:[["fixed", "Bei ausgeschalteten Animationen steht jetzt wirklich alles still: kein Winken und Jubeln mehr in der Lobby, die Karte springt statt zu fliegen, kein Konfetti."]]},
     {v:"1.94", at:"2026-12-27T15:24+01:00", list:[["better", "Profil: Die rote Zahl verschwindet, sobald du gesehen hast, worum es geht, und kommt wieder, wenn es etwas Neues gibt."], ["better", "Die Ecke oben rechts leuchtet nach einem Update, bis du die Versionshinweise gelesen hast."]]},
     {v:"1.93", at:"2026-12-27T15:18+01:00", list:[["new", "Musik: Wähle einen Song für die Startseite und einen für die Party-Lobby. Am Anfang sind beide still."]]},
     {v:"1.92", at:"2026-12-27T15:07+01:00", list:[["new", "Quiz des Tages: Du siehst die Ergebnisse deiner Freunde, bekommst eine leise Nachricht, wenn jemand besser ist, und Abzeichen für 7, 30 und 100 Tage am Stück."], ["fixed", "Party: Wer schon da ist, steht nicht mehr als „Kommt gleich“ da, und wer gegangen ist oder entfernt wurde, lässt sich wieder einladen."], ["better", "Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag."], ["fixed", "Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“."]]},

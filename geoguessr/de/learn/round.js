@@ -92,7 +92,7 @@ window.Round = (() => {
   }
   /* the map plays the round again: one area after the other gets its color back. ks: their keys, in the order of the questions */
   function replay(ks) {
-    ks = [...new Set(ks)]; if (still() || ks.length > 80) return; const step = Math.min(45, 900 / ks.length);
+    ks = [...new Set(ks)]; if (calm() || ks.length > 80) return; const step = Math.min(45, 900 / ks.length);
     ks.forEach((k, i) => { for (const e of document.querySelectorAll(`#map .r[data-k="${CSS.escape(k)}"]`)) e.animate?.([{opacity:.12}, {opacity:1}], {duration:320, delay:150 + i * step, fill:"backwards", easing:"ease-out"}); });
   }
   return {keep, forget, saved, goOn, 

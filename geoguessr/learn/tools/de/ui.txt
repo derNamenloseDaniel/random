@@ -4973,3 +4973,5 @@ Profile: the red number goes away once you have seen what it is about, and comes
 = Profil: Die rote Zahl verschwindet, sobald du gesehen hast, worum es geht, und kommt wieder, wenn es etwas Neues gibt.
 The corner at the top right glows after an update until you have read the patch notes.
 = Die Ecke oben rechts leuchtet nach einem Update, bis du die Versionshinweise gelesen hast.
+With animations off, everything stands still now: no more waving and cheering in the lobby, the map jumps instead of flying, no confetti.
+= Bei ausgeschalteten Animationen steht jetzt wirklich alles still: kein Winken und Jubeln mehr in der Lobby, die Karte springt statt zu fliegen, kein Konfetti.

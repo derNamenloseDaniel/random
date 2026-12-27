@@ -86,7 +86,7 @@ function record(id, right, row, again, how = "find") { // one answer: score, lev
 /* ---- colors: one hue per 2-digit family. The shade is the 3rd digit, 1 darkest to 9 and 0 lightest: 1 has the biggest cities.
    The 4th digit repeats the pattern in smaller steps around it. ---- */
 const step = d => (+d + 9) % 10, depth = k => k.length < 3 ? (mode === 3 && k in D.r3 ? 56 : 68) : 56 + 3.7 * step(k[2]) + (k[3] ? 1.15 * (step(k[3]) - 4.5) : 0);
-const dark = matchMedia("(prefers-color-scheme:dark)"), calm = matchMedia("(prefers-reduced-motion:reduce)");
+const dark = matchMedia("(prefers-color-scheme:dark)"), calm = {less:matchMedia("(prefers-reduced-motion:reduce)"), get matches() { return this.less.matches || document.body.classList.contains("still"); }}; // the map jumps instead of flying
 const tint = k => { const f = FAM[fam(k)]; return `hsl(${f.h} ${f.s}% ${(depth(k) - (dark.matches ? 6 : 0)).toFixed(1)}%)`; };
 const fillOf = k => live() || window.lesson?.test ? "var(--plain)" : tint(k); // colored for studying, neutral in the quiz: colors would give the answer away
 
