@@ -50,7 +50,8 @@ function place(chain, own = new Set()) {
   for (let i = chain.length - 2; i >= 0; i--) {
     const p = chain[i];
     switch (p.type) {
-      case "LogicalExpression": case "SpreadElement": case "ArrayExpression": case "AwaitExpression": case "ChainExpression": break;
+      case "ArrayExpression": if (cur === p.elements[0] && /^(new|better|fixed)$/.test(cur.value) && chain[i - 1]?.type === "ArrayExpression" && chain[i - 2]?.key?.name === "list") return no("kind"); break; // version.js: list:[["new", "..."]]
+      case "LogicalExpression": case "SpreadElement": case "AwaitExpression": case "ChainExpression": break;
       case "ConditionalExpression": if (cur === p.test) return no("condition"); break;
       case "SequenceExpression": if (cur !== p.expressions.at(-1)) return no("dropped"); break;
       case "BinaryExpression": if (p.operator !== "+") return no("compared"); if (cur === p.right) begins(after("", p.left)); break;

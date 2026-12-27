@@ -24,7 +24,7 @@ function reader() { // runs in the page, before its own scripts
   };
   const read = n => {
     if (n.nodeType === 3) { const p = n.parentElement, next = n.nextSibling; if (!p || /^(script|style)$/i.test(p.tagName)) return;
-      tell(p.localName === "text" && p.parentElement.querySelectorAll("text").length > 1 ? [...p.parentElement.querySelectorAll("text")].map(e => e.textContent).join(" ") /* a name in two lines on the map */ : /^\s*\S+ $/.test(n.data) && next?.nodeType === 1 && next.matches(".ref") ? n.data + next.textContent /* North <span>Cotabato</span> */ : n.data, p); return; }
+      tell(p.localName === "text" && p.parentElement?.querySelectorAll("text").length > 1 ? [...p.parentElement.querySelectorAll("text")].map(e => e.textContent).join(" ") /* a name in two lines on the map */ : /^\s*\S+ $/.test(n.data) && next?.nodeType === 1 && next.matches(".ref") ? n.data + next.textContent /* North <span>Cotabato</span> */ : n.data, p); return; }
     if (n.nodeType !== 1 && n.nodeType !== 9) return; if (n.nodeType === 1) attrs(n);
     const w = document.createTreeWalker(n, 5); while (w.nextNode()) { const x = w.currentNode; if (x.nodeType === 1) attrs(x); else read(x); }
   };

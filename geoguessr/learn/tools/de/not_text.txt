@@ -593,7 +593,7 @@ width
 7x .seats
 .which
 /d/{0}/ask?id={1}
-4x /d/{0}?id={1}&many=1
+4x /d/{0}?id={1}&many=1{2}
 ?host
 Enter
 [data-l=asks]
@@ -802,7 +802,6 @@ device
 2x devices
 discord
 3x due
-3x duel
 6x friends
 imprint.html
 join
@@ -820,7 +819,6 @@ learnable-plates-world.html
 learnable-poles-world.html
 learnable-road-lines-world.html
 learnable-world.html
-learnable-world.html?mode=country&set=all&view=code&quiz
 learnable-world.html?mode=country&set=all&view=code&rush=5&quiz
 learnable-world.html?mode=country&set=short&view=code&quiz
 learnable-world.html?mode=view
@@ -1293,11 +1291,11 @@ m-list
 m-side
 
 ## version.js
-88x better
+better
 en
-56x fixed
+fixed
 icon
-134x new
+new
 notes
 2x numeric
 short
