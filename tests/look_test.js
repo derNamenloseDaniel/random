@@ -7,12 +7,12 @@ const G = path.join(__dirname, "../geoguessr"), all = fs.readdirSync(G).filter(f
   async function run([f, w, h, de]) {
     const c = await b.createBrowserContext(), p = await c.newPage(), t = `${f} ${w}: `, touch = w < 500; p.on("pageerror", e => ok(false, t + e.message)); await p.setViewport({ width: w, height: h, hasTouch: touch, isMobile: touch });
     const is = (s, ms = 2000) => p.waitForSelector(s, { timeout: ms }).then(() => true, () => false), gone = s => p.waitForFunction(s => !document.querySelector(s), { timeout: 2000 }, s).then(() => true, () => false);
-    await p.evaluateOnNewDocument(() => { localStorage.setItem("learn.tip", "1"); localStorage.setItem("learn.lang", location.pathname.includes("/de/") ? "de" : "en"); }); await p.goto(base + de + `learnable-${f}.html`); await p.waitForFunction(() => typeof Look !== "undefined" && typeof KS !== "undefined");
+    await p.evaluateOnNewDocument(() => { localStorage.setItem("learn.tip", "1"); localStorage.setItem("learn.lang", location.pathname.includes("/de/") ? "de" : "en"); }); await p.goto(base + de + `learnable-${f}.html${f === "daily" ? "?start" : ""}`); await p.waitForFunction(() => typeof Look !== "undefined" && typeof KS !== "undefined");
     const loaded = () => p.waitForFunction(() => [...document.images].every(e => { if (e.closest("#look, .trow, #info")) { e.loading = "eager"; return e.complete && e.naturalWidth > 0; } return true; }), { timeout: 6000 }).then(() => true, () => false);
     const marks = await p.evaluate(() => C.layers.flatMap(l => Object.entries(l.marks || {}).flatMap(([k, m]) => { const q = k.split("/"), it = D.layers[l.id].items[q[0]]; return [it && (!q[1] || it.pics?.[q[1] - 2]) ? "" : `${k}: no such item`, ...m.map(x => x.length === 5 && x.slice(0, 4).every(v => v >= 0 && v <= 100) && x[0] + x[2] <= 100.5 && x[1] + x[3] <= 100.5 && x[2] >= 3 && x[3] >= 3 && x[4].trim() ? "" : `${k}: ${x}`), m.length > 4 ? `${k}: too many` : ""]; })).filter(Boolean));
     ok(!marks.length, t + "every ring lies in its picture: " + marks.slice(0, 4));
-    await p.click("#learn"); await z(150); const found = async () => { for (let i = 0; i < 8; i++) { if (await p.$(".trow img")) return true; if (!await p.$("#tn")) return false; await p.click("#tn"); await z(120); } return false; };
-    if (await found()) {
+    const lesson = await p.$("#learn"); /* the quiz of the day has none, it runs at once */ if (lesson) await p.click("#learn"); await z(150); const found = async () => { for (let i = 0; i < 8; i++) { if (await p.$(".trow img")) return true; if (!await p.$("#tn")) return false; await p.click("#tn"); await z(120); } return false; };
+    if (lesson && await found()) {
       const s = ".trow img"; await z(500); ok(await p.$eval(s, e => e.getBoundingClientRect().height >= 36), t + "the pictures of the lesson are large enough");
       if (!touch) {
         await p.hover(s); ok(await is("#lktip.on"), t + "large beside the mouse"); ok(await p.evaluate(() => { const r = document.querySelector("#lktip")?.getBoundingClientRect(); return !!r && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }), t + "all of it on the screen");
@@ -26,7 +26,7 @@ const G = path.join(__dirname, "../geoguessr"), all = fs.readdirSync(G).filter(f
     }
     await p.click("#tx").catch(() => {}); await z(120);
     if (await p.evaluate(() => L.ask === "image" || !!L.clues)) {
-      await p.evaluate(() => begin()); await is("#num"); await z(400);
+      await p.evaluate(() => { if (!Q) begin(); }); await is("#num"); await z(400);
       if (await p.$("#num img")) {
         const name = await p.evaluate(() => I[Q.key].n); touch ? await p.tap("#num img") : await p.click("#num img"); ok(await is("#look[open]"), t + "a question can be looked at closely");
         ok(await p.evaluate(n => { const d = document.querySelector("#look"); return !!d && !d.innerText.includes(n) && !d.querySelector(".lk>i, .hook, a, [data-cmp]"); }, name), t + "without rings, name and link"); await p.keyboard.press("Escape"); ok(await gone("#look") && await p.evaluate(() => !!Q && !Q.over), t + "the quiz goes on");
