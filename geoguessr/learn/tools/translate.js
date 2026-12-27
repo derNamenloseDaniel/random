@@ -66,7 +66,7 @@ function build(lang) {
       const small = /^[a-z-]+$/.test(t.key), word = t.whole && small; if (word && t.safe) return null; // one small word that is a whole string can be a class or a key ("done"): if it is a text, it stands below "## <script>" in ui.txt, or its place in code.js
       const v = word ? look(t.key, ["ui", ui, js]) : look(t.key, ["ui", ui, js], ["ui", ui, "*"], ...(small ? [] : [["pages", pg, "*"], ["data", dt, "*"]])); if (v === undefined) { if (!t.safe) open.push(t); return null; } return code.keep?.(t, f) ? null : grammar(v);
     }, gone);
-    const anew = (code.scripts[f] || []).flatMap(([a, b]) => typeof a === "string" ? [...src.matchAll(new RegExp(RegExp.escape(a), "g"))].map(m => [m.index, m.index + a.length, b]) : [...src.matchAll(new RegExp(a, a.flags.replace("g", "") + "g"))].map(m => [m.index, m.index + m[0].length, b])); // the places that code.js writes anew
+    const anew = (code.scripts[f] || []).flatMap(([a, b]) => typeof a === "string" ? [...src.matchAll(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"))].map(m => [m.index, m.index + a.length, b]) : [...src.matchAll(new RegExp(a, a.flags.replace("g", "") + "g"))].map(m => [m.index, m.index + m[0].length, b])); // the places that code.js writes anew
     const others = t => gone.some(([a, b]) => a <= t.from && t.to <= b) || anew.some(([a, b, v]) => a <= t.from && t.to <= b && !v.includes(t.whole ? t.quote + t.lead + t.key + t.tail + t.quote : t.key));
     for (const t of open) if (!others(t) && !LINK.test(t.key) && (t.html || !none.has(js, t.key))) bad.push(`ui.txt: missing, ${js}: ${t.key.replace(/\n/g, "\\n")}`);
     out[`learn/${f}.js`] = edit(edit(s, code.scripts[f], f + ".js"), SHARED[f]);

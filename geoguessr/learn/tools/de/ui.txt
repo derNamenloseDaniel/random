@@ -1259,6 +1259,8 @@ Version {0}
 = Version {0}
 Version {0}, patch notes
 = Version {0}, Versionshinweise
+New: version {0}, patch notes
+= Neu: Version {0}, Versionshinweise
 Last update: {0}
 = Letztes Update: {0}
 The last 24 hours:
@@ -4964,3 +4966,7 @@ Party: the card of a friend no longer offers to add them as a friend again.
 = Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“.
 Music: choose a song for the start page and one for the lobby of a party. At first both are silent.
 = Musik: Wähle einen Song für die Startseite und einen für die Party-Lobby. Am Anfang sind beide still.
+Profile: the red number goes away once you have seen what it is about, and comes back when there is something new.
+= Profil: Die rote Zahl verschwindet, sobald du gesehen hast, worum es geht, und kommt wieder, wenn es etwas Neues gibt.
+The corner at the top right glows after an update until you have read the patch notes.
+= Die Ecke oben rechts leuchtet nach einem Update, bis du die Versionshinweise gelesen hast.

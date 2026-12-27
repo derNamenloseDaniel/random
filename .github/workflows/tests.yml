@@ -1,10 +1,7 @@
 # Browser tests of the learnable maps, in groups: free Windows machines can be scarce. Windows, because text widths depend on its fonts.
 name: Tests
 on:
-  push:
-    branches: [main]
-    paths: ["geoguessr/**", "!geoguessr/notes/**", "tests/**", ".github/workflows/tests.yml"]
-  pull_request:
+  # Only by hand: the machines are shared with the other repositories of the account, which need them. Before a release the suites run in a cloud session
   workflow_dispatch:
     inputs:
       live:

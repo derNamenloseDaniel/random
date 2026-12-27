@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.94", at:"2026-12-27T15:24+01:00", list:[["better", "Profil: Die rote Zahl verschwindet, sobald du gesehen hast, worum es geht, und kommt wieder, wenn es etwas Neues gibt."], ["better", "Die Ecke oben rechts leuchtet nach einem Update, bis du die Versionshinweise gelesen hast."]]},
     {v:"1.93", at:"2026-12-27T15:18+01:00", list:[["new", "Musik: Wähle einen Song für die Startseite und einen für die Party-Lobby. Am Anfang sind beide still."]]},
     {v:"1.92", at:"2026-12-27T15:07+01:00", list:[["new", "Quiz des Tages: Du siehst die Ergebnisse deiner Freunde, bekommst eine leise Nachricht, wenn jemand besser ist, und Abzeichen für 7, 30 und 100 Tage am Stück."], ["fixed", "Party: Wer schon da ist, steht nicht mehr als „Kommt gleich“ da, und wer gegangen ist oder entfernt wurde, lässt sich wieder einladen."], ["better", "Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag."], ["fixed", "Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“."]]},
     {v:"1.91", at:"2026-12-27T14:51+01:00", list:[["better", "Was Live-Duell hieß, heißt jetzt überall Party: der Knopf neben „Spielen“, das Menü und die Meldungen. Duell ist eine der Spielarten darin."]]},
@@ -109,13 +110,17 @@
   }
   const every = () => NOTES.map((n, i) => `<section><h2>${`Version ${n.v}`}${i ? "" : ` <em>aktuell</em>`}</h2><time datetime="${n.at}">${day(n.at)}</time>${bars(n.list)}${rows(n.list)}</section>`).join("");
   function open() { // closes with the cross, Escape or a click beside it
-    LEARN_TIP.hide(); const x = document.createElement("dialog"); x.id = "vnotes"; x.setAttribute("aria-label", "Versionshinweise"); x.innerHTML = `<header><h2>Versionshinweise</h2><button type="button" class="x" aria-label="Schließen" title="Schließen">×</button></header><div class="patches" tabindex="0">${every()}</div>`;
+    LEARN_TIP.hide(); read(); const x = document.createElement("dialog"); x.id = "vnotes"; x.setAttribute("aria-label", "Versionshinweise"); x.innerHTML = `<header><h2>Versionshinweise</h2><button type="button" class="x" aria-label="Schließen" title="Schließen">×</button></header><div class="patches" tabindex="0">${every()}</div>`;
     x.onclose = () => x.remove(); x.onclick = e => { if (e.target === x || e.target.closest(".x")) x.close(); }; x.addEventListener("keydown", e => e.stopPropagation()); /* the arrow keys scroll here and answer no quiz */ document.body.append(x); x.showModal();
   }
+  /* the corner glows from a new version on until the notes were opened. Who is here for the first time has missed nothing */
+  const READ = "learn.notes", glow = () => { const a = document.querySelector("#ver"); if (!a) return; let on = false; try { const v = localStorage.getItem(READ); on = v ? v !== NOTES[0].v : !!localStorage.getItem("learn.log"); if (!v && !on) localStorage.setItem(READ, NOTES[0].v); } catch {} a.classList.toggle("new", on); a.setAttribute("aria-label", on ? `Neu: Version ${NOTES[0].v}, Versionshinweise` : `Version ${NOTES[0].v}, Versionshinweise`); };
+  function read() { try { localStorage.setItem(READ, NOTES[0].v); } catch {} glow(); }
+  addEventListener("storage", e => { if (e.key === READ) glow(); }); // read in another tab, or on a page in the frame
   function start() {
-    const page = document.querySelector("#patches"); if (page) { page.innerHTML = every(); return; }
-    const a = document.createElement("a"); a.id = "ver"; a.href = all; a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(wait); open(); }; a.setAttribute("aria-label", `Version ${NOTES[0].v}, Versionshinweise`);
-    a.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 11.800 8.200 17.500 10l-5.700 1.800L10 17.500 8.200 11.800 2.500 10l5.700-1.800z"/></svg>`; document.body.append(a);
+    const page = document.querySelector("#patches"); if (page) { page.innerHTML = every(); read(); return; }
+    const a = document.createElement("a"); a.id = "ver"; a.href = all; a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(wait); open(); };
+    a.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500 11.800 8.200 17.500 10l-5.700 1.800L10 17.500 8.200 11.800 2.500 10l5.700-1.800z"/></svg>`; document.body.append(a); glow();
     let wait = 0; const show = () => { clearTimeout(wait); wait = setTimeout(() => LEARN_TIP.show(a.getBoundingClientRect(), short(), "notes"), 150); }, hide = () => { clearTimeout(wait); LEARN_TIP.hide(); };
     a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(); }); a.addEventListener("pointerleave", hide); a.addEventListener("focus", () => { if (a.matches(":focus-visible")) show(); }); a.addEventListener("blur", hide);
   }
