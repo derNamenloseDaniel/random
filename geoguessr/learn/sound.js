@@ -3,7 +3,7 @@
      Sound.mood("quiz")                 what is done now, one of CHOICE, or "" for silence. It plays what is chosen for it. Normally found out by itself, see auto()
      Sound.html()                       the options (sounds, music for each situation, mute) as html. They work wherever they are put
      Sound.tracks                       the music with its credits
-   Both are on at first. Music plays in quizzes, time rush, duels and lessons, nowhere else, only looking around on a map can have it, too.
+   Both are on at first. Music plays in quizzes, time rush, duels and lessons. Looking around on a map, the start page and the lobby of a party can have it, too, at first they are silent.
    Browsers allow sound only after the first click or key, what comes before is dropped. Another tab in front: silence, only a duel calls (CALLS).
    The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js), the lobby (live.js, beside nudge) and the invitation of a friend (friends.js)
    All of it to listen to: tools/sounds.html. How it should sound, and why: tools/SOUND.md
@@ -26,8 +26,8 @@ window.Sound = (() => {
     layers:{name:"Layers", title:"Sketchbook 2024-07-19", files:file("layers", 4), bpm:130, bars:32, start:.5, volume:.531, turns:2, ...CC0},
     drift:{name:"Drift", title:"Sketchbook 2025-12-17", files:file("drift", 2), bpm:115, bars:16, start:.5, volume:.543, turns:3, ...CC0}
   };
-  const GAME = ["nevermiss", "pulse", "cloak"], CHOICE = {quiz:GAME, rush:GAME, duel:GAME, learn:["space"], explore:["layers", "drift"]}; // what can be chosen for each situation, or "": silence
-  const KEY = "learn.sound", FIRST = {fx:60, music:35, on:true, mute:false, quiz:"pulse", rush:"nevermiss", duel:"cloak", learn:"space", explore:""}, AC = window.AudioContext || window.webkitAudioContext; // fx, music: volumes in percent, on: effects
+  const GAME = ["nevermiss", "pulse", "cloak"], CHOICE = {quiz:GAME, rush:GAME, duel:GAME, learn:["space"], explore:["layers", "drift"], home:["layers", "drift", "space"], lobby:["layers", "drift", "space", ...GAME]}; // what can be chosen for each situation, or "": silence
+  const KEY = "learn.sound", FIRST = {fx:60, music:35, on:true, mute:false, quiz:"pulse", rush:"nevermiss", duel:"cloak", learn:"space", explore:"", home:"", lobby:""}, AC = window.AudioContext || window.webkitAudioContext; // fx, music: volumes in percent, on: effects
   function read() {
     let o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch {} o = o && typeof o === "object" ? o : {}; if (o.tune === false) o = {quiz:"", rush:"", duel:"", ...o}; if (o.calm === false) o = {learn:"", ...o}; /* saved when there were two switches: off stays off */ o = {...FIRST, ...o}; delete o.tune; delete o.calm;
     for (const k of ["fx", "music"]) o[k] = Math.max(5, Math.min(100, +o[k] || FIRST[k])); for (const m in CHOICE) if (o[m] !== "" && !CHOICE[m].includes(o[m])) o[m] = FIRST[m]; return o;
@@ -153,14 +153,14 @@ window.Sound = (() => {
 
   /* ================ the options: at the speaker with the zoom buttons of the map ================ */
   const icon = no => `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z" fill="currentColor"/>${no ? '<path d="M12.800 7.800l4.400 4.400M17.200 7.800l-4.400 4.400"/>' : '<path d="M12.300 7.500a3.600 3.600 0 0 1 0 5M14.600 5.200a6.800 6.800 0 0 1 0 9.600"/>'}</svg>`;
-  const WHERE = [["quiz", "in a quiz"], ["rush", "in Time Rush"], ["duel", "in a duel"], ["learn", "in a lesson"], ["explore", "on the map"]], pick = ([m, t]) => `<span class="ck">${t}</span><select data-snd="${m}" aria-label="Song ${t}">${[["", "No music"], ...CHOICE[m].map(k => [k, "♪ " + TRACKS[k].name])].map(([k, n]) => `<option value="${k}"${S[m] === k ? " selected" : ""}>${n}</option>`).join("")}</select><button type="button" class="hear" data-hear="${m}" aria-label="Listen to it" title="Listen to it"${S[m] ? "" : " disabled"}>▶</button>`;
+  const WHERE = [["quiz", "in a quiz"], ["rush", "in Time Rush"], ["duel", "in a duel"], ["learn", "in a lesson"], ["explore", "on the map"], ["home", "on the start page"], ["lobby", "in the lobby"]], pick = ([m, t]) => `<span class="ck">${t}</span><select data-snd="${m}" aria-label="Song ${t}">${[["", "No music"], ...CHOICE[m].map(k => [k, "♪ " + TRACKS[k].name])].map(([k, n]) => `<option value="${k}"${S[m] === k ? " selected" : ""}>${n}</option>`).join("")}</select><button type="button" class="hear" data-hear="${m}" aria-label="Listen to it" title="Listen to it"${S[m] ? "" : " disabled"}>▶</button>`;
   const html = () => `<div class="snd${S.mute ? " off" : ""}" role="group" aria-label="Sound"><label class="ck"><input type="checkbox" data-snd="on"${S.on ? " checked" : ""}> Sounds</label><input type="range" min="5" max="100" step="5" data-snd="fx" value="${S.fx}" aria-label="Volume of the sounds"><span class="ck">Music</span><input type="range" min="5" max="100" step="5" data-snd="music" value="${S.music}" aria-label="Volume of the music"><p class="tunes">Which song plays …</p>${WHERE.map(pick).join("")}<button type="button" class="mute" data-snd="mute" aria-pressed="${quiet()}" aria-label="Mute" title="Mute (M)">${icon(quiet())}</button></div>`;
   function paint() {
     for (const e of document.querySelectorAll("[data-snd]")) { const k = e.dataset.snd; if (k === "mute") { const no = quiet(); if (e.dataset.no !== String(no)) { e.dataset.no = no; e.innerHTML = icon(no); } e.setAttribute("aria-pressed", no); } else if (e.type === "checkbox") e.checked = S[k]; else if (e.value !== String(S[k])) e.value = S[k]; }
     for (const e of document.querySelectorAll("[data-hear]")) e.disabled = !S[e.dataset.hear];
     for (const e of document.querySelectorAll(".snd")) e.classList.toggle("off", S.mute);
   }
-  function set(o) { S = {...S, ...o}; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} paint(); if (quiet()) level(); else wake(); }
+  function set(o) { S = {...S, ...o}; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} paint(); if ("home" in o) auto(); if (quiet()) level(); else wake(); }
   function mute(v = !quiet()) { set(v ? {mute:true} : {mute:false, ...(S.on || Object.keys(CHOICE).some(m => S[m]) ? {} : {on:true})}); if (!v) play("ready"); }
   addEventListener("storage", e => { if (e.key === KEY) { S = read(); paint(); level(); } }); // changed in another tab
   /* caught before anybody else: the profile takes every change for a new picture, and the arrow keys answer some quizzes */
@@ -193,8 +193,8 @@ window.Sound = (() => {
     const left = r.rush >= 8 && r.at0 && !r.lead && !r.reveal ? r.rush - (now - r.at0) / 1000 : 1e3; return Math.max(0, Math.min(3, Math.floor(4 * Math.max(r.solved.size / n, theirs, time)) + (left < Math.max(4, r.rush * .4) ? 1 : 0)));
   }
   let done = null; const bell = r => { const v = r?.rival; if (v?.live && !v.team && v.ms && !r.over && done !== v) { done = v; play("rival"); } };
-  let stay = ""; // the start page has no music of its own. What was playing when it opened goes on, it never begins there
-  const auto = () => { const r = q(), c = document.body.classList; step = heat(r); bell(r); setMood(c.contains("watching") ? "duel" : r && !r.over ? r.rival ? "duel" : r.rush ? "rush" : "quiz" : c.contains("teach") ? "learn" : $("#hud:not([hidden]) .rsum") || $("#duel") ? "" : window.begin ? "explore" : stay); place(); }; // no music at a result and in the lobby
+  let stay = ""; // the start page without a song of its own: what was playing when it opened goes on, it never begins there
+  const auto = () => { const r = q(), c = document.body.classList; step = heat(r); bell(r); setMood(c.contains("watching") ? "duel" : r && !r.over ? r.rival ? "duel" : r.rush ? "rush" : "quiz" : c.contains("teach") ? "learn" : $("#hud:not([hidden]) .rsum") ? "" : $("#duel.lobby") ? "lobby" : $("#duel") ? "" : window.begin ? "explore" : S.home ? "home" : stay); place(); }; // no music at a result
   const right = n => play(n === 3 || n === 5 || n >= 10 && n % 10 === 0 ? "combo" : "right", {n});
   const verdict = () => { const v = $("#hud .versus"); return !v || v.querySelector("[data-w=go]") || v.parentNode.querySelector("[data-w=go]") ? "" : v.classList.contains("win") ? "won" : v.classList.contains("loss") ? "lost" : "end"; }; // of a duel. "": none, or the other one still plays
   const extra = at => { if ($(".mark-new")) play("milestone", {in:at}); else if ($("#hud .gain,#lend .gain")) play("points", {in:at}); };
@@ -221,7 +221,7 @@ window.Sound = (() => {
   }
   const later = () => { tell ||= 1; queueMicrotask(() => { if (tell) look(); }); };
   function watch() {
-    let popped = []; const kids = {childList:true, subtree:true}, flew = l => { const n = l.reduce((n, m) => n + [...m.addedNodes].filter(e => e.classList?.contains("emofly")).length, 0), t = performance.now(); if (!n) return; popped = popped.filter(x => t - x < 700); if (popped.length < 4) { play("emote", {many:popped.length}); popped.push(t); } /* a few at the same time, each one quieter */ }, duel = new MutationObserver(l => { flew(l); later(); }), hud = $("#hud"), teach = $("#teach"); let slide = null, no = null;
+    let popped = []; const kids = {childList:true, subtree:true}, flew = l => { const n = l.reduce((n, m) => n + [...m.addedNodes].filter(e => e.classList?.contains("emofly")).length, 0), t = performance.now(); if (!n) return; popped = popped.filter(x => t - x < 700); if (popped.length < 4) { play("emote", {many:popped.length}); popped.push(t); } /* a few at the same time, each one quieter */ }, duel = new MutationObserver(l => { flew(l); later(); if (l.some(m => m.target.id === "duel" && m.type === "attributes")) auto(); }), hud = $("#hud"), teach = $("#teach"); let slide = null, no = null;
     if (hud) new MutationObserver(auto).observe(hud, {...kids, attributes:true, attributeFilter:["hidden"]});
     new MutationObserver(l => { flew(l); auto(); for (const m of l) for (const e of m.addedNodes) if (e.id === "duel" || e.id === "dpill") { duel.observe(e, {...kids, attributes:true, attributeFilter:["class"]}); later(); } }).observe(document.body, {childList:true});
     new MutationObserver(auto).observe(document.body, {attributes:true, attributeFilter:["class"]});

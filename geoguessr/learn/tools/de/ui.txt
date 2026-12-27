@@ -3949,6 +3949,10 @@ in a lesson
 = beim Lernen
 on the map
 = auf der Karte
+on the start page
+= auf der Startseite
+in the lobby
+= in der Lobby
 Song {0}
 = Song {0}
 Listen to it
@@ -4958,3 +4962,5 @@ Friends: the ranking says what it counts, the points since Monday.
 = Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag.
 Party: the card of a friend no longer offers to add them as a friend again.
 = Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“.
+Music: choose a song for the start page and one for the lobby of a party. At first both are silent.
+= Musik: Wähle einen Song für die Startseite und einen für die Party-Lobby. Am Anfang sind beide still.
