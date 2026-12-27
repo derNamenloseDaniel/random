@@ -1,9 +1,9 @@
 // The button that starts a quiz (seatGo in learn/picker.js): large in the panel, in the header while a quiz runs, is chosen, or the panel shows something else. Nothing beside it moves. And the choice "Only in GeoGuessr" of the world maps
 // At 320 px "Stop" may push the tabs: the page has moved on to the question by then
 // node go_test.js <puppeteer> <base url> <outdir>
-const [, , lib, base] = process.argv, pp = require(lib), z = ms => new Promise(r => setTimeout(r, ms)); let bad = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) bad++; };
+const [, , lib, from] = process.argv, pp = require(lib), z = ms => new Promise(r => setTimeout(r, ms)); let bad = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) bad++; };
 (async () => {
-  const br = await pp.launch(require("./browser.js"));
+  const base = await require("./serve.js")(from) /* over http: what is saved is there on the next page */, br = await pp.launch(require("./browser.js"));
   const open = async (f, w, h) => {
     const p = await (await br.createBrowserContext()).newPage(); p.er = []; p.on("pageerror", e => p.er.push(e.message)); await p.setViewport({ width: w, height: h, isMobile: w < 900, hasTouch: w < 900 }); await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await p.evaluateOnNewDocument(() => { localStorage.setItem("learn.lang", "en"); localStorage.setItem("learn.tip", "1"); }); await p.goto(base + f); await z(500); return p;

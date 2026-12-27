@@ -31,7 +31,7 @@ Check with `node tests/data_check.js <key> ...` (no browser needed).
 <link rel="stylesheet" href="learn/theme.css?v=1"><link rel="stylesheet" href="learn/quiz.css?v=1">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=1"></script><script src="learn/related.js?v=1"></script>
+<script src="learn/catalog.js?v=1"></script><script src="learn/use.js?v=1"></script><script src="learn/related.js?v=1"></script>
 <script src="learn/data/usa-states.js?v=1"></script>
 <script>
 window.LEARN = {
@@ -195,9 +195,16 @@ What a quiz is about is shown with icons from `chips.js`, the same everywhere: `
 
 Every view has one sentence, `say`, at the end of `catalog.js`, German in `tools/de/ui.txt`. It stands above "Play a quiz", in the window that chooses a quiz and on the start page. First what you gain, named exactly, then a direct question with a real example that is in the quiz: "The first digit gives the region away: Where is the R639?" At most 100 letters. Name the kind of road (R, A and B, N). `data_check.js` turns red without it.
 
+## How useful a view is for GeoGuessr
+`learn/use.js` has one value and one reason for every view: 3 "Essential", 2 "Useful", 1 "Extra". It is made: `node learn/tools/use.js <use.json>` takes the values from the plan (`tools/plan/use.json`: `views` and `start`). `data_check.js` fails when a view has none, so a new view needs a value in the plan first. The reasons are texts of the site: at most 90 characters, German in `tools/de/ui.txt`.
+- **One mark:** `HIST.useMark(map, view)` (history.js), nowhere else. Bars and word say the same, the color only helps. Yellow, green and red are not used, they mean something else. Without a view it shows the best view of the map, and the reason names it. Not in the window of a phone on its side (no room beside the title) and not while a party chooses (longer title).
+- **The reason** comes on hover, tap, or Enter, in `#usetip`. It lies above everything and moves nothing. The mark is a button of its own: a tap on it does not open the card around it.
+- **The order** comes only from these values, never from the progress. So nothing a player knows moves after a round. Same value: the order of `catalog.js`. Used in the list of a country, on the cards of a topic, under "More maps" and for "The way on". The views on one card stay from easy to hard, they build on each other.
+- **For new visitors:** `CAT.start` is `"<map>/<view>"`, the first three different maps from the plan. `HIST.starts()` reads it.
+
 ## The way on
 
-Everything on a map is learned, in every view: `seatNext` (related.js) puts a button under "Play a quiz". It leads to the first of these with something open: the same country, the same category, the same continent; in it the nearest country, then the easiest view. Nothing open: a perfect round that is due again, in the same order. Else there is no button. The small line says why this one. It needs the number of questions of every view, `n` at the end of `catalog.js`; `data_check.js` counts them again.
+Everything on a map is learned, in every view: `seatNext` (related.js) puts a button under "Play a quiz". It leads to the first of these with something open: the same country, the same category, the same continent; in it most useful for GeoGuessr, then the nearest country, then the easiest view. Nothing open: a perfect round that is due again, in the same order. Else there is no button. The small line says why this one. It needs the number of questions of every view, `n` at the end of `catalog.js`; `data_check.js` counts them again.
 
 ## Link previews
 

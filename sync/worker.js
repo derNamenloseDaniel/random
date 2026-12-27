@@ -14,7 +14,7 @@ const hash = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256",
 const same = (a, b) => typeof a === "string" && typeof b === "string" && a.length === b.length && crypto.subtle.timingSafeEqual(new TextEncoder().encode(a), new TextEncoder().encode(b));
 
 /* What a friend sees, short: n name, f picture, p points, s stars, l completed quizzes of the four levels, c the countries with their light 1 to 9 ("DE9FR3"), w [week, points in it], k the look that was chosen, b the best round of every whole quiz {"store|quiz": [right, of]}. b is only given out for one map at a time, see "bests" */
-const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, OPEN = 30 * 6e4, MONTH = 30 * 864e5, TALK = 100, SAY = 200, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+const NO = /^[1-9]\d{5,30}$/, WEEK = 7 * 864e5, OPEN = 30 * 6e4, MONTH = 30 * 864e5, PARTY = 13 * 36e5 /* no party gets older, see alarm */, TALK = 100, SAY = 200, FRIENDS = 50, ASKED = 20, num = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
 const pairOk = (v, max) => Array.isArray(v) && v.length === 2 && v.every(n => num(n, max)), bestOk = b => typeof b === "object" && !Array.isArray(b) && Object.keys(b).length <= 500 && Object.entries(b).every(([k, v]) => /^[a-z]+\|[\w:.-]{1,60}$/.test(k) && pairOk(v, 5000));
 const cardOk = c => !!c && typeof c === "object" && text(c.n, 20, 0) && /^[a-z-]{1,20}$/.test(c.f) && num(c.p, 1e6) && num(c.s, 1e6) && Array.isArray(c.l) && c.l.length === 4 && c.l.every(v => num(v, 9999)) && typeof c.c === "string" && /^([A-Z]{2}[1-9]){0,300}$/.test(c.c) && pairOk(c.w || [0, 0], 1e5) && bestOk(c.b || {}), cardOf = ({ n, f, p, s, l, c, w = [0, 0], b = {}, k }, me) => ({ n, f, p, s, l, c, w, b, ...(lookOf(k, false, me) ? { k: lookOf(k, false, me) } : {}) }), short = ({ b, ...c }) => c;
 /* The look of a player (geoguessr/learn/cosmetics.js): f frame, t title, n name color, b up to three badges as "id.grade", a title or badge "l-JP" is for a country. In a duel also p, the picture. Only what is on this list gets through, everything else is left out and the rest still holds */
@@ -85,11 +85,12 @@ export class Store extends DurableObject {
      here   where I am, as long as a page is open      on  {number: where that friend is}
      day    {number: {day: [points, ms, days in a row]}} how friends did in the quiz of the day, today and the two days before. Only given out for days I have finished myself, see "quiz"
      t:<number>  the messages with a friend, see "messages"      chats  {number: {n: unread, r: read until, m: 1 muted}}      mute  1: friends may not write to me
+     i:<number>  the invitations to a party between us, for the conversation, see "lines"
      A change is told to the objects of the friends, and each one tells its open pages. Nobody has to ask again and again ---- */
   other(no) { const e = this.env.LOCAL ? this.env.STORE : this.env.STORE.jurisdiction("eu"); return e.get(e.idFromName("u:" + no)); }
   pals() { return this.kv.get("pals") || {}; }
   pal(no, state, card) { // no state: not any more. Always read again: something else may have happened while another object was asked
-    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); this.unday(no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.lose(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); const c = this.chats(); this.kv.delete("t:" + no); if (c[no]) { delete c[no]; this.kv.put("chats", c); } } this.kv.put("pals", l);
+    const l = this.pals(), on = this.kv.get("on") || {}; if (state) { if (l[no]?.[0] !== state) l[no] = [state, Date.now()]; if (card) this.kv.put("c:" + no, card); } else { delete l[no]; this.kv.delete("c:" + no); this.unday(no); if (no in on) { delete on[no]; this.kv.put("on", on); } for (const x of this.inbox()) if (x.no === no) this.lose(x.id); this.kv.put("sent", { ...this.sent(), [no]: undefined }); const c = this.chats(); this.kv.delete("t:" + no); this.kv.delete("i:" + no); if (c[no]) { delete c[no]; this.kv.put("chats", c); } } this.kv.put("pals", l);
   }
   inbox() { return (this.kv.get("inbox") || []).filter(x => x.t !== "duel" || Date.now() - x.at < OPEN); } // an invitation is valid as long as a lobby
   sent() { return Object.fromEntries(Object.entries(this.kv.get("sent") || {}).filter(([, x]) => x && Date.now() - x.at < OPEN)); }
@@ -113,13 +114,14 @@ export class Store extends DurableObject {
     if (t === "erase") { const l = Object.keys(this.pals()); await Promise.allSettled(l.map(n => this.other(n).parted(no, true))); for (const ws of this.ctx.getWebSockets()) try { ws.close(4004, "erased"); } catch {} await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); return {}; }
     if (t === "read") { const v = text(b.id, 20) && this.kv.get("v:" + b.id); return v ? { v } : { error: "gone" }; }
     if (t === "reply" || t === "done") { // s: "yes" coming, "later" after this round, "no". done: a challenge was begun or put away
-      const x = this.inbox().find(x => x.id === b.id), s = t === "done" ? "no" : b.s; if (!x) return { error: "gone" }; if (!["yes", "later", "no"].includes(s)) return { error: "bad" };
-      if (s === "later") this.kv.put("inbox", this.inbox().map(y => y.id === x.id ? { ...y, s } : y)); else this.lose(x.id); if (x.t === "duel") this.each([x.no], o => o.heard(no, x.id, s)); return this.done();
+      const x = this.inbox().find(x => x.id === b.id), s = t === "done" ? "no" : b.s; if (!["yes", "later", "no"].includes(s)) return { error: x ? "bad" : "gone" };
+      if (!x) { const n = t === "reply" && s === "yes" && this.friends().find(n => this.lines(n).some(y => !y.o && y.code && y.i === b.id)); if (!n) return { error: "gone" }; this.answered(n, b.id, s); this.each([n], o => o.heard(no, b.id, s)); return this.done(); } // "Not now", and then Join in the conversation
+      if (s === "later") this.kv.put("inbox", this.inbox().map(y => y.id === x.id ? { ...y, s } : y)); else this.lose(x.id); if (x.t === "duel") { if (t === "reply") this.answered(x.no, x.id, s); this.each([x.no], o => o.heard(no, x.id, s, t === "done")); } return this.done(); // done: nobody has seen it, the party was over or full
     }
     if (t === "undo") { const l = Object.entries(this.sent()).filter(([n]) => !b.no || n === b.no); this.kv.put("sent", b.no ? { ...this.sent(), [b.no]: undefined } : {}); for (const [n, x] of l) this.each([n], o => o.undone(no, x.id)); return this.done(); } // the lobby is gone, or its second seat is taken
     if (t === "mail") { if (b.v === false) this.kv.put("mute", 1); else this.kv.delete("mute"); return this.done(); } // may friends write to me?
     if (!NO.test(to)) return { error: "bad" }; if (to === no) return { error: "self" };
-    if (["talk", "write", "unwrite", "clear", "mute"].includes(t)) return p === "ok" ? this.chat(no, to, b) : { error: "gone" };
+    if (["talk", "write", "unwrite", "clear", "mute", "over"].includes(t)) return p === "ok" ? this.chat(no, to, b) : { error: "gone" };
     if (t === "add" || t === "yes") { // by number: the other one has to agree. With the k of a link: at once
       if (!card) return { error: "bad" }; if (p === "ok") return this.done({ s: "ok" }); if (t === "yes" && p !== "in") return { error: "gone" }; if (!open || !p && Object.values(this.pals()).filter(q => q[0] === "out").length >= ASKED) return { error: "full" };
       const off = this.kv.get("off") || {}; if (off[to] !== undefined) { delete off[to]; this.kv.put("off", off); }
@@ -133,7 +135,7 @@ export class Store extends DurableObject {
       if (p !== "ok") return { error: "gone" }; if (!quizOk(b.q) || !text(b.v, 9000) || !/^[\w.%~!*'()-]+$/.test(b.v) || !num(b.right, b.q.n) || !num(b.ms, 1e8)) return { error: "bad" }; return this.other(to).given(no, { t: "vs", q: { ...quizOf(b.q), lang: text(b.q.lang, 5) ? b.q.lang : "" }, right: b.right, of: num(b.of, 5000) ? b.of : b.q.n, ms: b.ms }, b.v);
     }
     if (t === "invite") { // into my lobby. Another one to the same friend replaces it
-      if (p !== "ok") return { error: "gone" }; if (!quizOk(b.q) || !/^\d{6}$/.test(b.code)) return { error: "bad" }; const r = await this.other(to).given(no, { t: "duel", q: { ...quizOf(b.q), lang: text(b.q.lang, 5) ? b.q.lang : "" }, code: b.code }); if (r.error) return r;
+      if (p !== "ok") return { error: "gone" }; if (!quizOk(b.q) || !/^\d{6}$/.test(b.code)) return { error: "bad" }; const q = { ...quizOf(b.q), lang: text(b.q.lang, 5) ? b.q.lang : "" }, r = await this.other(to).given(no, { t: "duel", q, code: b.code }); if (r.error) return r; if (this.pals()[to]?.[0] === "ok") await this.line(to, { i: r.id, q, code: b.code, o: 1 });
       this.kv.put("sent", { ...this.sent(), [to]: { id: r.id, code: b.code, at: Date.now(), s: "sent" } }); return this.done();
     }
     if (t === "free") { const off = this.kv.get("off") || {}; delete off[to]; this.kv.put("off", off); return this.done(); }
@@ -174,9 +176,9 @@ export class Store extends DurableObject {
   }
   async given(from, x, v) {
     if (this.pals()[from]?.[0] !== "ok") return { error: "gone" }; let l = this.inbox(); if (x.t === "duel") l = l.filter(y => y.t !== "duel" || y.no !== from); else if (l.filter(y => y.t === "vs" && y.no === from).length >= 5) return { error: "many" }; if (l.length >= 30) return { error: "many" };
-    const id = crypto.randomUUID().slice(0, 13); if (v) this.kv.put("v:" + id, v); this.kv.put("inbox", [...l, { id, no: from, at: Date.now(), ...x }]); this.tell(this.all()); return { id };
+    const id = crypto.randomUUID().slice(0, 13); if (v) this.kv.put("v:" + id, v); this.kv.put("inbox", [...l, { id, no: from, at: Date.now(), ...x }]); if (x.t === "duel") await this.line(from, { i: id, q: x.q, code: x.code }); this.tell(this.all()); return { id };
   }
-  async heard(from, id, s) { const l = this.sent(); if (l[from]?.id !== id) return; l[from].s = s; this.kv.put("sent", l); this.tell(this.all()); } // the answer to an invitation
+  async heard(from, id, s, unseen) { if (!unseen) this.answered(from, id, s); const l = this.sent(); if (l[from]?.id !== id) return; l[from].s = s; this.kv.put("sent", l); this.tell(this.all()); } // the answer to an invitation
   async undone(from, id) { const x = this.inbox().find(x => x.id === id); if (x?.no === from && x.t === "duel") { this.lose(id); this.tell(this.all()); } }
   async parted(from, gone) { const p = this.pals()[from]?.[0]; if (p && (p !== "out" || gone)) { this.pal(from); this.tell(this.all()); } } // gone: the number does not exist any more
   async carded(from, card) { if (this.pals()[from]?.[0] !== "ok") return; this.kv.put("c:" + from, card); this.tell({ t: "card", no: from, card: short(card) }); }
@@ -193,11 +195,18 @@ export class Store extends DurableObject {
   }
   noted(no) { if (this.chats()[no]?.n) this.tell({ t: "talk", no, n: this.hold(no, this.talk(no), true) }); }
   async add(no, m) { // the first message starts the clock that throws old ones away
-    const l = this.talk(no); m = { ...m, at: Math.max(m.at, (l.at(-1)?.at || 0) + 1) }; const n = this.hold(no, [...l, m]); this.tell({ t: "talk", no, n, m }); if (!this.kv.get("sweep")) { this.kv.put("sweep", m.at + MONTH); if (await this.ctx.storage.getAlarm() === null) await this.rest(); } return m;
+    const l = this.talk(no); m = { ...m, at: Math.max(m.at, (l.at(-1)?.at || 0) + 1) }; const n = this.hold(no, [...l, m]); this.tell({ t: "talk", no, n, m }); await this.clock(m.at); return m;
   }
+  async clock(at) { if (!this.kv.get("sweep")) { this.kv.put("sweep", at + MONTH); if (await this.ctx.storage.getAlarm() === null) await this.rest(); } }
+  /* the invitations to a party in a conversation: {i: id, at, q: the quiz, code: as long as the party may be open, o: 1 I have invited, s: the answer}. Apart from the messages: they are never unread, take no place of a message, and pages from before do not know them.
+     Both have a copy, the last twenty, for 30 days, only while they are friends. The pages are told {t: "inv", no, p: all of them} */
+  lines(no) { return (this.kv.get("i:" + no) || []).filter(x => x.at > Date.now() - MONTH).map(({ code, ...x }) => code && x.at > Date.now() - PARTY ? { ...x, code } : x); }
+  drawn(no, l) { if (l.length) this.kv.put("i:" + no, l); else this.kv.delete("i:" + no); this.tell({ t: "inv", no, p: l }); }
+  async line(no, x) { x = { ...x, at: Date.now() }; this.drawn(no, [...this.lines(no).filter(y => !y.code || y.code !== x.code || !!y.o !== !!x.o), x].slice(-20)); await this.clock(x.at); } // again into the same party: still one line, at the new time
+  answered(no, i, s) { const l = this.lines(no), x = l.find(x => x.i === i); if (x && x.s !== s) { x.s = s; this.drawn(no, l); } }
   async rest() { const t = this.kv.get("sweep"); if (t) await this.ctx.storage.setAlarm(Math.max(t, Date.now() + 1000)); else await this.ctx.storage.deleteAlarm(); } // nobody is here: the next thing to do is to throw old messages away
   sweep() {
-    if (!(this.kv.get("sweep") <= Date.now())) return; let first = 0; for (const no of this.friends()) { const was = this.kv.get("t:" + no); if (!was) continue; const l = this.talk(no); if (l.length < was.length) this.tell({ t: "talk", no, n: this.hold(no, l), x: "old" }); if (l.length) first = Math.min(first || Infinity, l[0].at); }
+    if (!(this.kv.get("sweep") <= Date.now())) return; let first = 0; for (const no of this.friends()) { if (this.kv.get("i:" + no)) { const l = this.lines(no); this.drawn(no, l); if (l.length) first = Math.min(first || Infinity, l[0].at); } const was = this.kv.get("t:" + no); if (!was) continue; const l = this.talk(no); if (l.length < was.length) this.tell({ t: "talk", no, n: this.hold(no, l), x: "old" }); if (l.length) first = Math.min(first || Infinity, l[0].at); }
     const day = this.fresh(this.kv.get("day") || {}), some = Object.keys(day).length; if (some) this.kv.put("day", day); else { this.kv.delete("day"); this.kv.delete("over"); }
     if (first || some) this.kv.put("sweep", Math.max(Math.min(first ? first + MONTH : Infinity, some ? 0 : Infinity), Date.now() + 864e5)); else this.kv.delete("sweep");
   }
@@ -206,9 +215,10 @@ export class Store extends DurableObject {
   }
   async chat(no, to, b) { // with a friend, that is checked already
     const { t, i } = b;
-    if (t === "talk") { this.noted(to); return { l: this.talk(to) }; }
+    if (t === "talk") { this.noted(to); return { l: this.talk(to), p: this.lines(to) }; }
+    if (t === "over") { const l = this.lines(to), x = l.find(x => x.i === i && x.code); if (x) { delete x.code; this.drawn(to, l); } return {}; } // my page has asked: this party does not exist any more
     if (t === "mute") { const c = this.chats(), { m, ...x } = c[to] || { r: 0, n: 0 }; c[to] = b.v === false ? x : { ...x, m: 1 }; this.kv.put("chats", c); return this.done(); } // the friend is not told
-    if (t === "clear") { this.hold(to, []); this.tell({ t: "talk", no: to, n: 0, x: "all" }); return {}; } // only for me
+    if (t === "clear") { this.hold(to, []); this.kv.delete("i:" + to); this.tell({ t: "talk", no: to, n: 0, x: "all" }); return {}; } // only for me
     if (typeof i !== "string" || !/^[0-9a-f]{12}$/.test(i)) return { error: "bad" }; const old = this.talk(to).find(m => m.o && m.i === i);
     if (t === "unwrite") { if (!old) return {}; await this.other(to).unsaid(no, i); this.tell({ t: "talk", no: to, n: this.hold(to, this.talk(to).filter(m => !m.o || m.i !== i)), x: i }); return {}; }
     const v = plain(b.v); if (!spoken(v, SAY)) return { error: "bad" }; if (old) return { m: old }; if (this.kv.get("mute")) return { error: "off" }; const f = this.flood(); if (f) return { error: f }; // the answer got lost and the page asks again: old

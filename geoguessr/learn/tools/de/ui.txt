@@ -996,6 +996,14 @@ Where the N and R roads run, with three quiz modes.
 = Wo die N- und R-Straßen verlaufen, mit drei Quizarten.
 R, 3 digits
 = R, 3 Ziffern
+Plates and road signs
+= Kennzeichen und Schilder
+The plates of all states, and the letters and shields on their road signs.
+= Die Kennzeichen aller Bundesstaaten und die Buchstaben und Wappen auf ihren Schildern.
+The colors of a plate give the state away: Where are plates yellow?
+= Die Farben eines Kennzeichens verraten den Bundesstaat: Wo sind sie gelb?
+Letters and shields give the state away: Where is a road called C132?
+= Buchstaben und Wappen verraten den Bundesstaat: Wo heißt eine Straße C132?
 Roofs, fences, poles and landscapes that only a few provinces have.
 = Dächer, Zäune, Masten und Landschaften, die es nur in wenigen Provinzen gibt.
 Roofs, rickshaws, bridges, poles and plants that only a few states have.
@@ -4929,6 +4937,256 @@ Profile, a friend is ahead of you
 = Profil, ein Freund liegt vor dir
 The category Highways is now called Road codes: What logic do they follow?
 = Die Rubrik Fernstraßen heißt jetzt Straßenkürzel: Nach welcher Logik sind sie angeordnet?
+Extra
+= Extra
+Useful
+= Nützlich
+Essential
+= Wichtig
+Phone numbers are common in towns, and 13 zones cover a huge country
+= Telefonnummern sind in Orten häufig, und 13 Zonen decken ein riesiges Land ab
+81 codes, worth it only once the 13 zones are known
+= 81 Vorwahlen, lohnt sich erst, wenn die 13 Zonen sitzen
+Brazil comes up often, and one digit names the region
+= Brasilien kommt oft vor, und eine Ziffer nennt die Region
+Two digits lead to the area, numbers are on most shops
+= Zwei Ziffern führen ins Gebiet, Nummern stehen an den meisten Läden
+Cars are everywhere, four of eight plates have their own color
+= Autos sind überall, vier von acht Kennzeichen haben eine eigene Farbe
+A letter or a shield on nearly every main road, but each fits several states
+= Buchstabe oder Wappen an fast jeder Hauptstraße, aber jedes passt zu mehreren Bundesstaaten
+One digit names the region, numbers are on many shops
+= Eine Ziffer nennt die Region, Nummern stehen an vielen Läden
+59 areas, pays off only for regular Mexico players
+= 59 Gebiete, lohnt sich nur, wenn du oft Mexiko spielst
+The USA comes up all the time, and one code can be a whole state
+= Die USA kommen ständig vor, und eine Vorwahl kann ein ganzer Bundesstaat sein
+Vans and shops in big cities show the code
+= Lieferwagen und Läden in Großstädten zeigen die Vorwahl
+232 codes are a project for months
+= 232 Vorwahlen sind ein Projekt für Monate
+Three digits split Turkey into west, center and east
+= Drei Ziffern teilen die Türkei in Westen, Mitte und Osten
+24 groups, a good middle step on shop signs
+= 24 Gruppen, ein guter Zwischenschritt für Ladenschilder
+82 codes, for those who want the province
+= 82 Vorwahlen, für alle, die die Provinz wissen wollen
+Five digits split the long country
+= Fünf Ziffern teilen das lange Land auf
+21 areas, landlines are still on many signs
+= 21 Gebiete, Festnetznummern stehen noch auf vielen Schildern
+Eight digits split the country, numbers are on most shops
+= Acht Ziffern teilen das Land auf, Nummern stehen an den meisten Läden
+78 areas for small gains in a small country
+= 78 Gebiete für wenig Gewinn in einem kleinen Land
+Five zones, learned in minutes, on almost every shop
+= Fünf Zonen, in Minuten gelernt, an fast jedem Laden
+Nine digits split Italy from north to south
+= Neun Ziffern teilen Italien von Nord nach Süd auf
+71 areas, slow to learn
+= 71 Gebiete, dauert lange
+Eight zones, quick to learn
+= Acht Zonen, schnell gelernt
+A code on a shop leads to one province
+= Eine Vorwahl am Laden führt zu einer einzigen Provinz
+Nine digits split Japan, and numbers are everywhere
+= Neun Ziffern teilen Japan auf, und Nummern stehen überall
+60 areas, the usual next step for Japan
+= 60 Gebiete, der übliche nächste Schritt für Japan
+347 codes, for specialists only
+= 347 Vorwahlen, nur für Spezialisten
+Nothing else splits the biggest country so fast
+= Nichts teilt das größte Land der Welt so schnell auf
+87 codes, a lot of work
+= 87 Vorwahlen, viel Arbeit
+Five digits split the country
+= Fünf Ziffern teilen das Land auf
+36 areas, numbers are rare outside towns
+= 36 Gebiete, außerhalb von Orten sind Nummern selten
+Ten groups run in order along the long country
+= Zehn Gruppen folgen der Reihe nach dem langen Land
+61 codes, for those who want the province
+= 61 Vorwahlen, für alle, die die Provinz wissen wollen
+Only useful on signs from before 2017
+= Hilft nur bei Schildern aus der Zeit vor 2017
+63 old codes on fading signs
+= 63 alte Vorwahlen auf verblassten Schildern
+State routes are frequent, and the sign settles the state
+= Straßen der Bundesstaaten sind häufig, und das Schild verrät den Staat
+Twelve signs, and each settles the province
+= Zwölf Schilder, und jedes verrät die Provinz
+Poles are in most rounds, and these are easy to tell apart
+= Masten stehen in den meisten Runden, und diese sind leicht zu unterscheiden
+Helps in countries without much text
+= Hilft in Ländern mit wenig Text
+Small details, only for those who know the easy ones
+= Kleine Details, nur für alle, die die leichten kennen
+Settles the pairs that cost most points
+= Klärt die Paare, die am meisten Punkte kosten
+Europe has the most countries that look alike
+= In Europa sehen sich die meisten Länder ähnlich
+Settles Spanish-speaking neighbors
+= Unterscheidet Nachbarn, die beide Spanisch sprechen
+Plates are on most poles and name the region
+= Plaketten hängen an den meisten Masten und nennen die Region
+Yellow covers are frequent and quick to compare
+= Gelbe Hüllen sind häufig und schnell verglichen
+26 pole tops, slow to learn
+= 26 Mastspitzen, dauert lange
+Six cases, only if you see the paint
+= Sechs Fälle, nur wenn du die Farbe siehst
+Many states share the same pole
+= Viele Bundesstaaten haben denselben Mast
+Rare paint, good only for some states
+= Seltene Bemalung, hilft nur bei einigen Bundesstaaten
+Signs with script are in nearly every round in India
+= Schilder mit Schrift stehen in Indien in fast jeder Runde
+Tells India from Bangladesh at one glance
+= Unterscheidet Indien und Bangladesch auf einen Blick
+A number and its direction place you in the huge USA
+= Nummer und Richtung sagen dir, wo du in den riesigen USA bist
+81 roads that cross many states
+= 81 Straßen, die durch viele Bundesstaaten führen
+Fifteen roads carry much of the coverage
+= Auf fünfzehn Straßen liegt ein großer Teil der Aufnahmen
+57 roads without a clear pattern
+= 57 Straßen ohne klares Muster
+229 roads, the first digit is enough
+= 229 Straßen, die erste Ziffer genügt
+Seven digits, road signs are frequent in Ireland
+= Sieben Ziffern, Straßenschilder sind in Irland häufig
+Nine digits fit on every A and B road
+= Neun Ziffern passen zu jeder A- und B-Straße
+Nine digits on yellow signs, close to the province
+= Neun Ziffern auf gelben Schildern, nah an der Provinz
+Nine digits in a country with few other clues
+= Neun Ziffern in einem Land mit wenig anderen Hinweisen
+Only four digits, and road signs are everywhere
+= Nur vier Ziffern, und Straßenschilder stehen überall
+82 roads, slow to learn
+= 82 Straßen, dauert lange
+The first digit helps, 233 roads are too many
+= Die erste Ziffer hilft, 233 Straßen sind zu viele
+Thirteen regions, the frame for everything else in France
+= Dreizehn Regionen, der Rahmen für alles andere in Frankreich
+96 names, they pay off slowly
+= 96 Namen, sie zahlen sich erst spät aus
+Postal codes are on many signs, but there are 96
+= Postleitzahlen stehen auf vielen Schildern, aber es sind 96
+Seventeen regions, the letters are on road signs
+= Siebzehn Regionen, ihre Buchstaben stehen auf Straßenschildern
+50 names that you rarely read as a province
+= 50 Namen, die du selten als Provinz liest
+Letters on most road signs name the region at once
+= Buchstaben auf den meisten Straßenschildern nennen sofort die Region
+Only for the islands
+= Nur für die Inseln
+Long roads that cross many provinces
+= Lange Straßen, die durch viele Provinzen führen
+54 sets of letters for small roads
+= 54 Buchstabenkürzel für kleine Straßen
+Ring roads of single cities, rare in a round
+= Ringstraßen einzelner Städte, selten in einer Runde
+60 small things, for Indonesia fans
+= 60 kleine Dinge, für Indonesien-Fans
+56 small things, for India fans
+= 56 kleine Dinge, für Indien-Fans
+Without the place on the map no clue helps
+= Ohne den Ort auf der Karte hilft kein Hinweis
+Capitals are on direction signs and in many clues
+= Hauptstädte stehen auf Wegweisern und stecken in vielen Hinweisen
+Seen in almost every round, and left rules out most of the world at once
+= In fast jeder Runde zu sehen, und links schließt den größten Teil der Welt sofort aus
+Leaves out the many countries that never come up
+= Lässt die vielen Länder weg, die nie vorkommen
+Big cities are on direction signs, but there are many
+= Großstädte stehen auf Wegweisern, aber es sind viele
+Helps on signs, 740 cities take long
+= Hilft bei Schildern, 740 Städte dauern lange
+480 small cities, for specialists
+= 480 kleine Städte, für Spezialisten
+Lines are in nearly every round on paved roads
+= Linien gibt es in fast jeder Runde auf Asphalt
+Rare lines, but each one is a gift
+= Seltene Linien, aber jede ist ein Geschenk
+One look at a sign, and only a few countries are left
+= Ein Blick auf ein Schild, und nur wenige Länder bleiben übrig
+A single letter settles many European countries
+= Ein einziger Buchstabe verrät viele Länder in Europa
+Street signs are frequent in towns
+= Straßenschilder sind in Orten häufig
+Web addresses are on vans and shops everywhere
+= Internetadressen stehen überall auf Lieferwagen und Läden
+The plus is rarely written on local signs
+= Das Plus steht selten auf Schildern vor Ort
+Practice of two other views, nothing new
+= Übung für zwei andere Ansichten, nichts Neues
+Cars are in most rounds, and the color stays visible
+= Autos sind in den meisten Runden, und die Farbe bleibt sichtbar
+Turns a color into one country
+= Macht aus einer Farbe ein einziges Land
+Cars are everywhere, but blurred plates look alike
+= Autos sind überall, aber unscharfe Kennzeichen sehen sich ähnlich
+Old plates of only 20 states
+= Alte Kennzeichen von nur 20 Bundesstaaten
+One look at a parked car halves the USA
+= Ein Blick auf ein geparktes Auto halbiert die USA
+Bollards line country roads and are easy to tell apart
+= Leitpfosten stehen an Landstraßen und sind leicht zu unterscheiden
+Good on empty roads, needs a closer look
+= Gut auf leeren Straßen, braucht einen genaueren Blick
+Tiny differences between neighbors
+= Winzige Unterschiede zwischen Nachbarn
+Quick to learn, but you need a curve
+= Schnell gelernt, aber du brauchst eine Kurve
+Only for two countries you already suspect
+= Nur für zwei Länder, die du schon vermutest
+78 answers, few of them alone in the world
+= 78 Antworten, nur wenige davon gibt es nur einmal auf der Welt
+The USA comes up all the time, and signs name the states
+= Die USA kommen ständig vor, und Schilder nennen die Bundesstaaten
+State capitals rarely decide a round
+= Hauptstädte der Bundesstaaten entscheiden selten eine Runde
+Thirteen names for the second largest country
+= Dreizehn Namen für das zweitgrößte Land
+State names and letters are on many signs
+= Namen und Kürzel der Bundesstaaten stehen auf vielen Schildern
+Eight regions, needed for every other Japan clue
+= Acht Regionen, die du für jeden anderen Japan-Hinweis brauchst
+Signs at the border and addresses name the prefecture
+= Schilder an der Grenze und Adressen nennen die Präfektur
+Hard to read, but on many signs in Japan
+= Schwer zu lesen, aber auf vielen Schildern in Japan
+Two letters on road signs name the department
+= Zwei Buchstaben auf Straßenschildern nennen das Departamento
+196 provinces, rarely read on the road
+= 196 Provinzen, unterwegs selten zu lesen
+Two letters are on road signs and shops everywhere
+= Zwei Buchstaben stehen überall auf Straßenschildern und Läden
+Sixteen names, a frame for other clues
+= Sechzehn Namen, ein Rahmen für andere Hinweise
+401 districts, only the town sign names them
+= 401 Landkreise, nur das Ortsschild nennt sie
+Nine names, learned in one round
+= Neun Namen, in einer Runde gelernt
+26 cantons in a small country gain few points
+= 26 Kantone in einem kleinen Land bringen wenig Punkte
+Province names are on signs of offices and schools
+= Provinznamen stehen auf Schildern von Ämtern und Schulen
+The right island saves the most points in Indonesia
+= Die richtige Insel rettet in Indonesien die meisten Punkte
+514 names, for specialists only
+= 514 Namen, nur für Spezialisten
+Region names are rare on signs
+= Namen der Regionen sind auf Schildern selten
+Province names are written on many signs
+= Provinznamen stehen auf vielen Schildern
+The right island saves many points
+= Die richtige Insel rettet viele Punkte
+Most pictures are older than the new provinces of 2025
+= Die meisten Aufnahmen sind älter als die neuen Provinzen von 2025
+Shop signs in the pictures name the old provinces
+= Ladenschilder auf den Aufnahmen nennen die alten Provinzen
 Phones: logo, link, messages and menu stand in one line, the title has its own line, and the sound button is in the footer.
 = Handy: Logo, Link, Nachrichten und Menü stehen in einer Zeile, der Titel hat seine eigene, und der Tonknopf sitzt im Footer.
 Phones: the button for the patch notes is larger.
@@ -4959,6 +5217,20 @@ German pages: the answer after asking somebody to be a friend is in German.
 = Deutsche Seiten: Die Antwort nach einer Freundschaftsanfrage ist auf Deutsch.
 What used to be called live duel is a party everywhere now: the button beside “Play”, the menu and the messages. Duel is one of the ways to play in it.
 = Was Live-Duell hieß, heißt jetzt überall Party: der Knopf neben „Spielen“, das Menü und die Meldungen. Duell ist eine der Spielarten darin.
+The party is over
+= Die Party ist vorbei
+The party is full
+= Die Party ist voll
+The party is locked
+= Die Party ist gesperrt
+Joined
+= Dabei
+Can’t right now
+= Kann gerade nicht
+No answer yet
+= Noch keine Antwort
+You invited {0} to a party
+= Du hast {0} zu einer Party eingeladen
 Quiz of the day: see the results of your friends, a quiet message when one of them does better, and badges for 7, 30 and 100 days in a row.
 = Quiz des Tages: Du siehst die Ergebnisse deiner Freunde, bekommst eine leise Nachricht, wenn jemand besser ist, und Abzeichen für 7, 30 und 100 Tage am Stück.
 Party: a friend who is here is no longer shown as coming, and who left or was removed can be invited again.
@@ -4975,3 +5247,13 @@ The corner at the top right glows after an update until you have read the patch 
 = Die Ecke oben rechts leuchtet nach einem Update, bis du die Versionshinweise gelesen hast.
 With animations off, everything stands still now: no more waving and cheering in the lobby, the map jumps instead of flying, no confetti.
 = Bei ausgeschalteten Animationen steht jetzt wirklich alles still: kein Winken und Jubeln mehr in der Lobby, die Karte springt statt zu fliegen, kein Konfetti.
+Every quiz shows how useful it is for GeoGuessr: essential, useful or extra. The most useful ones come first.
+= Jedes Quiz zeigt, wie nützlich es für GeoGuessr ist: wichtig, nützlich oder extra. Die nützlichsten stehen vorn.
+An invitation to a party also shows in the chat with that friend, so you can still join after a first no.
+= Eine Party-Einladung steht jetzt auch im Chat mit dem Freund: So kannst du auch nach einem ersten Nein noch mitspielen.
+Small phones: the question starts right at the top, so more of the map stays in view.
+= Kleine Handys: Die Frage beginnt ganz oben, so bleibt mehr von der Karte zu sehen.
+After a wrong answer about a photo, the two captions no longer lie on each other.
+= Nach einer falschen Antwort bei Fotofragen liegen die zwei Beschriftungen nicht mehr aufeinander.
+New quiz: Australia by state, with license plates and road signs.
+= Neues Quiz: Australien nach Bundesstaaten, mit Kennzeichen und Straßenschildern.

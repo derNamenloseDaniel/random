@@ -170,7 +170,7 @@ window.quizPicker = api => {
   }
   function draw() {
     sets = api.sets(); old = HIST.again(...api.here()); const types = api.types(), kind = t => /w$/.test(t) ? t.slice(0, -1) : t, kinds = types.filter(t => kind(t) === t), own = t => types.filter(q => kind(q) === t), me = kind(api.type()), o = api.order(), at = $(".pbody")?.scrollTop || 0, ty = [api.type()], maps = api.maps() ? [false, true] : [false], row = [!!o && api.ordered()];
-    box.innerHTML = `<div class="phead"><h2>${Live.pick ? "Quiz für die Party" : "Wähle ein Quiz"}</h2>${api.badge?.() || ""}<button type="button" class="x" id="pclose" aria-label="Schließen" title="Schließen (Esc)">×</button></div><p class="psay">${esc(pitchOf(api.here()[1]))}</p><div class="pbody">${Live.pick ? Live.maps() : ""}
+    box.innerHTML = `<div class="phead"><h2>${Live.pick ? "Quiz für die Party" : "Wähle ein Quiz"}</h2>${api.badge?.() || ""}${Live.pick ? "" : /* that title is longer */ HIST.useMark(LEARN_CATALOG.maps.find(m => m.key === LEARN.key), api.here()[1])}<button type="button" class="x" id="pclose" aria-label="Schließen" title="Schließen (Esc)">×</button></div><p class="psay">${esc(pitchOf(api.here()[1]))}</p><div class="pbody">${Live.pick ? Live.maps() : ""}
       ${kinds.length > 1 ? `<fieldset class="pseg${kinds.length > 2 ? " three" : ""}${kinds.length > 4 ? " five" : ""}"><legend class="vh">Wie</legend><div>${kinds.map(t => choice("type", t, t === me, TYPE[t][2], TYPE[t][0], behind(own(t), null, maps), TYPE[t][1], again(own(t), null, maps))).join("")}</div></fieldset>` : ""}
       ${types.some(t => kind(t) !== t) ? `<fieldset class="pseg"${own(me).length > 1 ? "" : " disabled"} title="${own(me).length > 1 ? "" : "Hier klickst du immer: Der Name ist die Frage."}"><legend class="vh">Antwort</legend><div>${choice("write", "", api.type() === me, CLICK, "Klicken", behind([me], null, maps), "", again([me], null, maps))}${choice("write", "w", api.type() !== me, WRITE, "Schreiben", own(me).length > 1 ? behind([me + "w"], null, maps) : [0, 1], "Schwerer. Kleine Tippfehler sind okay.", again([me + "w"], null, maps))}</div></fieldset>` : ""}
       ${o ? `<fieldset class="pseg"><legend class="vh">Reihenfolge</legend><div>${choice("order", "", !api.ordered(), MIX, "Gemischt", behind(ty, [false], maps), "Wie im Spiel.", again(ty, [false], maps))}${choice("order", "1", api.ordered(), LINE, "Der Reihe nach", behind(ty, [true], maps), `${o} Gut zum Lernen.`, again(ty, [true], maps))}</div></fieldset>` : ""}
@@ -201,7 +201,7 @@ window.goHTML = `${window.LEARN_HEAD || ""}<span class="wide">Quiz spielen</span
 window.seatGo = () => {
   const $ = s => document.querySelector(s), g = $("#go"), panel = $("#panel"), box = $("#gobox"), head = $("header"), next = g.nextElementSibling;
   const put = () => { const to = g.classList.contains("main") && !panel.hidden && !document.body.matches(".quiz,.teach,.result,.folded") ? box : head; if (g.parentNode === to) return; const had = document.activeElement === g; if (to === head) head.insertBefore(g, next?.parentNode === head ? next : null); else to.append(g); if (had) g.focus({preventScroll:true}); };
-  const o = new MutationObserver(put), see = (e, a) => o.observe(e, {attributes:true, attributeFilter:[a]}); see(document.body, "class"); see(g, "class"); see(panel, "hidden"); put();
+  const o = new MutationObserver(put), see = (e, a) => o.observe(e, {attributes:true, attributeFilter:[a]}); see(document.body, "class"); see(g, "class"); see(panel, "hidden"); put(); seatGo.put = put;
 };
 
 /* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */
@@ -258,7 +258,7 @@ window.tie = (row, sec) => {
 
 /* Phones: the map gets what the question and the bar below it leave of the screen. If that is little, the header scrolls away */
 window.mapRoom = () => {
-  const own = document.querySelector("#hud").offsetHeight, head = document.querySelector("header").offsetHeight, top = head + own + 356 > innerHeight; document.body.style.setProperty("--used", own + (top ? 0 : head) + "px");
+  seatGo.put?.(); /* "Stop" can give the header another row, so it goes there before it is measured */ const own = document.querySelector("#hud").offsetHeight, head = document.querySelector("header").offsetHeight, top = head + own + 356 > innerHeight; document.body.style.setProperty("--used", own + (top ? 0 : head) + "px");
   if (top) document.querySelector("#stage").scrollIntoView({block:"start"}); else scrollTo(0, 0);
 };
 

@@ -6,7 +6,7 @@
 window.Tray = (() => {
   const K = Friends.kit; if (!K) return null; // robots have no friends
   const wide = matchMedia("(min-width:1500px)"), body = document.body, $e = (s, e = document) => e.querySelector(s), svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const TWO = "M9 11.500a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 11.300a3.300 3.300 0 1 0-1.300-6.300M17.500 14.300c2.400.6 4 2.700 4 5.700", PLUS = "M12 5v14M5 12h14", PIN = "M9 4h6l-.8 6.500 3.300 3.500h-11l3.300-3.500zM12 14v6.500";
+  const TWO = "M9 11.5a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 11.3a3.3 3.3 0 1 0-1.3-6.3M17.5 14.3c2.4.6 4 2.7 4 5.7", PLUS = "M12 5v14M5 12h14", PIN = "M9 4h6l-.8 6.5 3.3 3.5h-11l3.3-3.5zM12 14v6.5";
   let e = null, open = false, pinned = false, word = "", on = null; try { pinned = localStorage.getItem("learn.tray") === "1"; } catch {}
   const abc = (a, b) => K.nameOf(a).localeCompare(K.nameOf(b)), both = () => { const l = K.friends().sort(abc); return [l.filter(p => p.on), l.filter(p => !p.on)]; };
 

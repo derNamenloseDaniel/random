@@ -14,38 +14,38 @@ window.NAV = (() => {
   const p = (fill, d, more = "") => `<path fill="${fill}" d="${d}"${more}/>`, c = (fill, x, y, r) => `<circle fill="${fill}" cx="${x}" cy="${y}" r="${r}"/>`, b = (fill, x, y, w, h, r = 0, more = "") => `<rect fill="${fill}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"${more}/>`, l = (color, w, d) => `<path fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
   const PIC = {
     world:c(B, 24, 24, 20) + p(G, "M10 14c4-5 9-7 13-6l2 4-5 3 1 5-6 2-2 5-7-3c0-4 1-7 4-10zM28 24l8-3 6 3c0 6-3 11-7 14l-5-5 1-4zM18 33l6 2 1 7c-4 0-7-1-10-3z") + p(W, "M12 13c5-6 12-8 18-6-7 0-13 3-17 9z", ' opacity=".5"'),
-    daily:b(W, 4, 8, 40, 36, 8) + p(R, "M12 8h24a8 8 0 0 1 8 8v4H4v-4a8 8 0 0 1 8-8z") + b(L, 12, 3, 5, 10, 2.500) + b(L, 31, 3, 5, 10, 2.500) + p(Y, "M24 22.500l2.500 5.100 5.600.8-4 3.900 1 5.600-5.100-2.600-5 2.600.9-5.600-4-3.900 5.600-.8z"),
-    maps:p(G, "M5 11l12-5v31L5 42z") + p(Y, "M17 6l14 5v31l-14-5z") + p(B, "M31 11l12-5v31l-12 5z") + p(R, "M24 12a7 7 0 0 1 7 7c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 7-7z") + c(W, 24, 19, 2.600),
-    next:c("#3f8f24", 24, 26, 19) + c(G, 24, 23, 19) + p(W, "M19 13.500c0-1.500 1.600-2.400 2.900-1.600l13.400 9.200c1.200.8 1.200 2.500 0 3.300l-13.400 9.200c-1.300.8-2.900-.1-2.900-1.600z"),
+    daily:b(W, 4, 8, 40, 36, 8) + p(R, "M12 8h24a8 8 0 0 1 8 8v4H4v-4a8 8 0 0 1 8-8z") + b(L, 12, 3, 5, 10, 2.5) + b(L, 31, 3, 5, 10, 2.5) + p(Y, "M24 22.5l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"),
+    maps:p(G, "M5 11l12-5v31L5 42z") + p(Y, "M17 6l14 5v31l-14-5z") + p(B, "M31 11l12-5v31l-12 5z") + p(R, "M24 12a7 7 0 0 1 7 7c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 7-7z") + c(W, 24, 19, 2.6),
+    next:c("#3f8f24", 24, 26, 19) + c(G, 24, 23, 19) + p(W, "M19 13.5c0-1.5 1.6-2.4 2.9-1.6l13.4 9.2c1.2.8 1.2 2.5 0 3.3l-13.4 9.2c-1.3.8-2.9-.1-2.9-1.6z"),
     due:c(D, 24, 25, 15) + l(L, 5, "M41 24a17 17 0 1 1-6-13") + p(L, "M41 4v13H28z") + l(Y, 4, "M24 16v9l6 4"),
     rush:b(S, 20, 2, 8, 7, 2) + b(S, 36, 9, 7, 5, 2, ' transform="rotate(45 39 11)"') + c(W, 24, 27, 18) + c(D, 24, 27, 14) + p(Y, "M26 15l-10 14h7l-2 10 11-14h-7z"),
-    seen:p(W, "M2 24C8 14 15 10 24 10s16 4 22 14c-6 10-13 14-22 14S8 34 2 24z") + c(B, 24, 24, 10) + c(D, 24, 24, 5) + c(W, 28, 20, 2.500),
-    weak:b(S, 5, 28, 9, 14, 3) + b(S, 19.500, 20, 9, 22, 3) + b(R, 34, 33, 9, 9, 3) + l(Y, 4, "M38.500 8v14") + p(Y, "M31 19h15l-7.500 9z"),
-    teach:p(L, "M12 23v10c0 4 5 7 12 7s12-3 12-7V23z") + p(V, "M24 7L2 18l22 11 22-11z") + p("#9c80ff", "M24 7L2 18l5 2.500L29 9.500z") + l(Y, 2.500, "M41 20v12") + c(Y, 41, 34, 3),
-    bollard:p(W, "M17 12c0-4 3-7 7-7s7 3 7 7v31H17z") + p("#d9d4ee", "M27 5.500c2.500 1 4 3.500 4 6.500v31h-4z") + b(R, 17, 16, 14, 8) + b(S, 12, 41, 24, 4, 2),
-    chevron:b(Y, 4, 8, 40, 30, 5) + p(D, "M11 13h9l9 10-9 10h-9l9-10zM26 13h9l6 6.500V27l-6 6h-9l9-10z") + b(S, 21, 38, 6, 7),
-    lines:p("#4d4680", "M17 5h14l12 38H5z") + p(Y, "M22.500 8h3l.5 7h-4zM21.700 20h4.600l.7 8h-6zM20.700 33h6.600l.7 10h-8z") + p(W, "M17 5h2L9.500 43H5zM29 5h2l12 38h-4.500z"),
-    pole:p("#b9803f", "M21 4h6v41h-6z") + p("#8d5c26", "M25 4h2v41h-2zM8 12h32v4H8zM12 21h24v3.500H12z") + [9, 17, 28, 36].map(x => b(B, x, 7, 4, 6, 1.500)).join("") + l(L, 1.200, "M0 9c5 3 8 3 11 0M37 9c4 3 7 3 11 0"),
-    plate:b(D, 1, 13, 46, 24, 5) + b(W, 3, 15, 42, 20, 3) + p("#2f63d8", "M6 15h4v20H6a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3z") + p(D, "M14 21h3v9h-3zM19 21h6v3h-3v6h-3zM28 24h3v2.500h-3zM34 21h3v9h-3zM39 21h3v9h-3z"),
-    script:b(V, 3, 5, 27, 27, 6) + b(Y, 19, 17, 26, 26, 6) + l(W, 3, "M10 25l6-14 6 14M12.500 20h7") + l(D, 2.800, "M25 25h14M32 21v4M27 37c5-2 8-6 9-12M28 28c1 4 5 8 9 9"),
-    code:p(V, "M9 6h30a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H22l-9 8v-8H9a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z") + c(Y, 12, 26, 2.600) + l(W, 3.200, "M27 12v16M27 22a4.500 4.500 0 1 0-9 1 4.500 4.500 0 0 0 9-1M32 22h7a3.600 3.600 0 1 0-1.500 4.500"),
-    pairs:p(B, "M4 12l12-7 12 6-2 12 3 10-12 7-11-6 1-10z") + p(R, "M20 18l12-7 12 6-2 12 3 10-12 7-11-6 1-10z", ' opacity=".9"') + p(V, "M22.500 24l3.800-9.100 1.700-3.900-2 12 2.600 9.500-5.100-5z"),
-    city:p(L, "M4 24h9V12h10v31H4z") + p(V, "M19 20h12V6l5-3 5 3v37H19z") + p(Y, "M7 28h3v4H7zM16 17h3v4h-3zM23 25h3v4h-3zM30 25h3v4h-3zM23 33h3v4h-3zM30 33h3v4h-3zM35 11h3v4h-3zM35 19h3v4h-3z") + b(S, 2, 42, 44, 3, 1.500),
-    duel:p(W, "M5 4l6 1 24 24-4 4L6 10zM43 4l-6 1L13 29l4 4L42 10z") + p(L, "M37 5L13 29l2 2L43 4z") + l(Y, 4.500, "M27 36l9-9M21 36l-9-9") + l(V, 5, "M33 33l8 8M15 33l-8 8"),
-    join:b(D, 3, 8, 42, 32, 7) + [9, 19.500, 30].map((x, i) => b([V, V, Y][i], x, 14, 9, 20, 3)).join("") + l(W, 2.500, "M13.500 19v10M24 19v10") + l(D, 2.500, "M34.500 19v10"),
-    party:p(V, "M4 44l11-29 18 18z") + p(Y, "M10.500 27l6-8 12 12-8 6zM6 39l3-7 7 7-7 3z") + c(R, 29, 9, 3) + c(G, 40, 24, 3) + c(B, 19, 6, 2.400) + p(Y, "M41 6l1.500 4 4 1.500-4 1.500L41 17l-1.500-4-4-1.500 4-1.500z") + l(L, 3, "M26 22c0-5 3-7 8-8M31 28c3-2 6-2 9 1"),
-    friends:c(B, 32, 15, 8) + p(B, "M20 40c0-9 5-14 12-14s13 5 13 14z") + c(Y, 17, 18, 9) + p(Y, "M2 43c0-10 6-15 15-15s15 5 15 15z") + c(D, 14, 17, 1.500) + c(D, 20, 17, 1.500) + l(D, 1.800, "M13.500 21.500c2 2 5 2 7 0"),
-    news:p(Y, "M22 5l4.500 12.500L39 22l-12.500 4.500L22 39l-4.500-12.500L5 22l12.500-4.500z") + p(L, "M38 30l2 5.500 5.500 2-5.500 2L38 45l-2-5.500-5.500-2 5.500-2z") + c(R, 39, 9, 3.500),
+    seen:p(W, "M2 24C8 14 15 10 24 10s16 4 22 14c-6 10-13 14-22 14S8 34 2 24z") + c(B, 24, 24, 10) + c(D, 24, 24, 5) + c(W, 28, 20, 2.5),
+    weak:b(S, 5, 28, 9, 14, 3) + b(S, 19.5, 20, 9, 22, 3) + b(R, 34, 33, 9, 9, 3) + l(Y, 4, "M38.5 8v14") + p(Y, "M31 19h15l-7.5 9z"),
+    teach:p(L, "M12 23v10c0 4 5 7 12 7s12-3 12-7V23z") + p(V, "M24 7L2 18l22 11 22-11z") + p("#9c80ff", "M24 7L2 18l5 2.5L29 9.5z") + l(Y, 2.5, "M41 20v12") + c(Y, 41, 34, 3),
+    bollard:p(W, "M17 12c0-4 3-7 7-7s7 3 7 7v31H17z") + p("#d9d4ee", "M27 5.5c2.5 1 4 3.5 4 6.5v31h-4z") + b(R, 17, 16, 14, 8) + b(S, 12, 41, 24, 4, 2),
+    chevron:b(Y, 4, 8, 40, 30, 5) + p(D, "M11 13h9l9 10-9 10h-9l9-10zM26 13h9l6 6.5V27l-6 6h-9l9-10z") + b(S, 21, 38, 6, 7),
+    lines:p("#4d4680", "M17 5h14l12 38H5z") + p(Y, "M22.5 8h3l.5 7h-4zM21.7 20h4.6l.7 8h-6zM20.7 33h6.6l.7 10h-8z") + p(W, "M17 5h2L9.5 43H5zM29 5h2l12 38h-4.5z"),
+    pole:p("#b9803f", "M21 4h6v41h-6z") + p("#8d5c26", "M25 4h2v41h-2zM8 12h32v4H8zM12 21h24v3.5H12z") + [9, 17, 28, 36].map(x => b(B, x, 7, 4, 6, 1.5)).join("") + l(L, 1.2, "M0 9c5 3 8 3 11 0M37 9c4 3 7 3 11 0"),
+    plate:b(D, 1, 13, 46, 24, 5) + b(W, 3, 15, 42, 20, 3) + p("#2f63d8", "M6 15h4v20H6a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3z") + p(D, "M14 21h3v9h-3zM19 21h6v3h-3v6h-3zM28 24h3v2.5h-3zM34 21h3v9h-3zM39 21h3v9h-3z"),
+    script:b(V, 3, 5, 27, 27, 6) + b(Y, 19, 17, 26, 26, 6) + l(W, 3, "M10 25l6-14 6 14M12.5 20h7") + l(D, 2.8, "M25 25h14M32 21v4M27 37c5-2 8-6 9-12M28 28c1 4 5 8 9 9"),
+    code:p(V, "M9 6h30a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H22l-9 8v-8H9a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z") + c(Y, 12, 26, 2.6) + l(W, 3.2, "M27 12v16M27 22a4.5 4.5 0 1 0-9 1 4.5 4.5 0 0 0 9-1M32 22h7a3.6 3.6 0 1 0-1.5 4.5"),
+    pairs:p(B, "M4 12l12-7 12 6-2 12 3 10-12 7-11-6 1-10z") + p(R, "M20 18l12-7 12 6-2 12 3 10-12 7-11-6 1-10z", ' opacity=".9"') + p(V, "M22.5 24l3.8-9.1 1.7-3.9-2 12 2.6 9.5-5.1-5z"),
+    city:p(L, "M4 24h9V12h10v31H4z") + p(V, "M19 20h12V6l5-3 5 3v37H19z") + p(Y, "M7 28h3v4H7zM16 17h3v4h-3zM23 25h3v4h-3zM30 25h3v4h-3zM23 33h3v4h-3zM30 33h3v4h-3zM35 11h3v4h-3zM35 19h3v4h-3z") + b(S, 2, 42, 44, 3, 1.5),
+    duel:p(W, "M5 4l6 1 24 24-4 4L6 10zM43 4l-6 1L13 29l4 4L42 10z") + p(L, "M37 5L13 29l2 2L43 4z") + l(Y, 4.5, "M27 36l9-9M21 36l-9-9") + l(V, 5, "M33 33l8 8M15 33l-8 8"),
+    join:b(D, 3, 8, 42, 32, 7) + [9, 19.5, 30].map((x, i) => b([V, V, Y][i], x, 14, 9, 20, 3)).join("") + l(W, 2.5, "M13.5 19v10M24 19v10") + l(D, 2.5, "M34.5 19v10"),
+    party:p(V, "M4 44l11-29 18 18z") + p(Y, "M10.5 27l6-8 12 12-8 6zM6 39l3-7 7 7-7 3z") + c(R, 29, 9, 3) + c(G, 40, 24, 3) + c(B, 19, 6, 2.4) + p(Y, "M41 6l1.5 4 4 1.5-4 1.5L41 17l-1.5-4-4-1.5 4-1.5z") + l(L, 3, "M26 22c0-5 3-7 8-8M31 28c3-2 6-2 9 1"),
+    friends:c(B, 32, 15, 8) + p(B, "M20 40c0-9 5-14 12-14s13 5 13 14z") + c(Y, 17, 18, 9) + p(Y, "M2 43c0-10 6-15 15-15s15 5 15 15z") + c(D, 14, 17, 1.5) + c(D, 20, 17, 1.5) + l(D, 1.8, "M13.5 21.5c2 2 5 2 7 0"),
+    news:p(Y, "M22 5l4.5 12.5L39 22l-12.5 4.5L22 39l-4.5-12.5L5 22l12.5-4.5z") + p(L, "M38 30l2 5.5 5.5 2-5.5 2L38 45l-2-5.5-5.5-2 5.5-2z") + c(R, 39, 9, 3.5),
     discord:`<path transform="scale(2)" fill="#7983f5" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>`, // the logo of Discord (simple-icons, CC0), a little lighter than its #5865f2: it stands on dark
-    book:p(V, "M4 8c8-2 15-1 20 3v31c-5-4-12-5-20-3z") + p(L, "M44 8c-8-2-15-1-20 3v31c5-4 12-5 20-3z") + l(W, 2.200, "M9 16c4-.6 7 0 10 1.500M9 23c4-.6 7 0 10 1.500") + l(V, 2.200, "M39 16c-4-.6-7 0-10 1.500M39 23c-4-.6-7 0-10 1.500"),
-    who:b(L, 3, 9, 42, 30, 5) + b(V, 3, 9, 42, 8, 4) + c(W, 14, 25, 4.500) + p(W, "M6 36c0-5 3-7 8-7s8 2 8 7z") + l(D, 2.500, "M27 25h12M27 31h8"),
-    shield:p(G, "M24 3l17 6v13c0 11-7 19-17 23C14 41 7 33 7 22V9z") + p("#4fa02c", "M24 3l17 6v13c0 11-7 19-17 23z") + l(W, 4.500, "M16 23l6 6 11-12"),
-    me:c(V, 24, 24, 21) + c("#ffd9a8", 24, 19, 8.500) + p(Y, "M9 38.500C11 32 16 29.500 24 29.500S37 32 39 38.500A21 21 0 0 1 9 38.500z") + p(D, "M15.500 18c0-6 4-9.500 8.500-9.500s8.500 3.500 8.500 9.500c-3-1-5-2.500-6-4.500-2 3-6 4.500-11 4.500z"),
-    medal:p(B, "M12 3h9l6 15-7 4z") + p(R, "M36 3h-9l-6 15 7 4z") + c("#c98a00", 24, 32, 13) + c(Y, 24, 31, 13) + p(W, "M24 22l2.700 5.800 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100-5.600 3.100 1.200-6.200-4.600-4.300 6.300-.8z"),
-    device:b(L, 3, 8, 34, 24, 4) + b(D, 6, 11, 28, 18, 2) + b(S, 12, 33, 16, 4, 2) + b(W, 28, 17, 17, 27, 4) + b(V, 30.500, 20.500, 12, 18, 1.500) + c(S, 36.500, 41.300, 1.300),
+    book:p(V, "M4 8c8-2 15-1 20 3v31c-5-4-12-5-20-3z") + p(L, "M44 8c-8-2-15-1-20 3v31c5-4 12-5 20-3z") + l(W, 2.2, "M9 16c4-.6 7 0 10 1.5M9 23c4-.6 7 0 10 1.5") + l(V, 2.2, "M39 16c-4-.6-7 0-10 1.5M39 23c-4-.6-7 0-10 1.5"),
+    who:b(L, 3, 9, 42, 30, 5) + b(V, 3, 9, 42, 8, 4) + c(W, 14, 25, 4.5) + p(W, "M6 36c0-5 3-7 8-7s8 2 8 7z") + l(D, 2.5, "M27 25h12M27 31h8"),
+    shield:p(G, "M24 3l17 6v13c0 11-7 19-17 23C14 41 7 33 7 22V9z") + p("#4fa02c", "M24 3l17 6v13c0 11-7 19-17 23z") + l(W, 4.5, "M16 23l6 6 11-12"),
+    me:c(V, 24, 24, 21) + c("#ffd9a8", 24, 19, 8.5) + p(Y, "M9 38.5C11 32 16 29.5 24 29.5S37 32 39 38.5A21 21 0 0 1 9 38.5z") + p(D, "M15.5 18c0-6 4-9.5 8.5-9.5s8.5 3.5 8.5 9.5c-3-1-5-2.5-6-4.5-2 3-6 4.5-11 4.5z"),
+    medal:p(B, "M12 3h9l6 15-7 4z") + p(R, "M36 3h-9l-6 15 7 4z") + c("#c98a00", 24, 32, 13) + c(Y, 24, 31, 13) + p(W, "M24 22l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1-5.6 3.1 1.2-6.2-4.6-4.3 6.3-.8z"),
+    device:b(L, 3, 8, 34, 24, 4) + b(D, 6, 11, 28, 18, 2) + b(S, 12, 33, 16, 4, 2) + b(W, 28, 17, 17, 27, 4) + b(V, 30.5, 20.5, 12, 18, 1.5) + c(S, 36.5, 41.3, 1.3),
     sound:p(V, "M4 18h8L24 7v34L12 30H4z") + p("#9c80ff", "M4 18h8L24 7v8L6 22z") + l(Y, 4, "M31 17c4 4 4 10 0 14M37 11c7 7 7 19 0 26"),
-    move:p(Y, "M27 9l4.600 9.800 10.600 1.400-7.800 7.400 2 10.600L27 33l-9.400 5.200 2-10.600-7.800-7.400 10.600-1.400z") + l(V, 3.600, "M4 16h7M3 25h6M5 34h7"),
-    lang:p(B, "M9 5h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H18l-7 7v-7H9a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z") + p(Y, "M25 19h14a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-2v6l-7-6h-5a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6z") + l(W, 2.800, "M10 20l5-10 5 10M12 16.500h6") + l(D, 2.800, "M27 27h10M27 33h6")
+    move:p(Y, "M27 9l4.6 9.8 10.6 1.4-7.8 7.4 2 10.6L27 33l-9.4 5.2 2-10.6-7.8-7.4 10.6-1.4z") + l(V, 3.6, "M4 16h7M3 25h6M5 34h7"),
+    lang:p(B, "M9 5h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H18l-7 7v-7H9a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z") + p(Y, "M25 19h14a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-2v6l-7-6h-5a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6z") + l(W, 2.8, "M10 20l5-10 5 10M12 16.5h6") + l(D, 2.8, "M27 27h10M27 33h6")
   };
   const pic = k => `<svg class="npic" viewBox="0 0 48 48" aria-hidden="true">${PIC[k]}</svg>`;
 
@@ -108,7 +108,7 @@ window.NAV = (() => {
 
   /* ================ the bar: a name for each group, its card below. It opens with a click, with the pointer and with the arrow keys ================ */
   let bar = null, now = null, timer = 0, byHand = false; const hover = matchMedia("(hover:hover)");
-  const TIP = '<svg class="ntip" viewBox="0 0 10 7" aria-hidden="true"><path d="M5 6.500L.500.500h9z"/></svg>';
+  const TIP = '<svg class="ntip" viewBox="0 0 10 7" aria-hidden="true"><path d="M5 6.5L.5.5h9z"/></svg>';
   function put(g, hand) { // g: the group whose card is open, null: none
     clearTimeout(timer); if (hand !== undefined) byHand = hand; if (now === g) return; const was = now; now = g;
     for (const e of bar.children) { const on = e.dataset.g === g; if (!on && e.dataset.g !== was) continue; const b = e.firstElementChild; b.setAttribute("aria-expanded", on); e.lastElementChild.hidden = !on; if (on) { const x = GROUPS().find(x => x.id === g), more = g === "more" ? GROUPS().filter(o => away.includes(o.id)) : []; e.lastElementChild.innerHTML = more.map(o => `<h3>${o.name}</h3>${list(o)}`).join("") + (more.length ? "<hr>" : "") + list(x); { const c = e.lastElementChild; c.style.left = ""; const o = c.getBoundingClientRect().left + c.offsetWidth - (root.clientWidth - 12); if (c.offsetWidth && c.getBoundingClientRect().left + c.offsetWidth > root.clientWidth - 12) c.style.left = -6 - Math.ceil(o) + "px"; } /* never beyond the edge */ e.lastElementChild.classList.toggle("m-pop", !was); } } // from one to the next: at once, without growing again
@@ -144,7 +144,7 @@ window.NAV = (() => {
     if (s) top.style.setProperty("--sw", Math.min(520, Math.round(s.getBoundingClientRect().right - h1.getBoundingClientRect().right - 34)) + "px");
   }
   function finder(top, s) { // the magnifier. The field itself stays reachable with the keyboard: whoever gets there opens it
-    const q = $e("input", s), b = document.createElement("button"); b.type = "button"; b.id = "sopen"; b.tabIndex = -1; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'; s.append(b);
+    const q = $e("input", s), b = document.createElement("button"); b.type = "button"; b.id = "sopen"; b.tabIndex = -1; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'; s.append(b);
     const name = on => { b.title = on ? "Schließen" : "Suchen"; b.setAttribute("aria-label", b.title); }, seek = on => { if (top.classList.contains("seeking") !== on) { top.classList.toggle("seeking", on); name(on); if (on) put(null); } }, off = () => { if (q.value) { q.value = ""; q.dispatchEvent(new Event("input", {bubbles:true})); } q.blur(); seek(false); }; name(false);
     q.addEventListener("focus", () => seek(true)); b.onclick = () => { if (top.classList.contains("seeking")) off(); else q.focus(); }; // what was found stays marked on the map, so a field with words in it stays open
     q.addEventListener("keydown", v => { if (v.key === "Escape" && top.classList.contains("sfold")) off(); }); s.addEventListener("focusout", v => { if (!q.value && !s.contains(v.relatedTarget)) seek(false); });
@@ -152,7 +152,7 @@ window.NAV = (() => {
   }
 
   /* ================ the button and its window. narrow: a sheet from below with one group at a time, the names of the groups where the thumb is ================ */
-  const button = `<button type="button" class="navb" id="navb" aria-haspopup="dialog" aria-label="Menü" title="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg></button>`;
+  const button = `<button type="button" class="navb" id="navb" aria-haspopup="dialog" aria-label="Menü" title="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>`;
   const narrow = matchMedia("(max-width:820px),(max-height:500px)"); let win = null, kept = null, after = null; // kept: the window whose history has one entry more, so that "back" closes the sheet
   const ICON = {play:"next", clues:"bollard", party:"party", more:"news", you:"me"};
   function open() {

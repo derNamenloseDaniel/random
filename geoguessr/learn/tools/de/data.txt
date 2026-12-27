@@ -1462,6 +1462,46 @@ Mountains with flat tops
 Flat tops and dark steps in the slopes: the Western Ghats.
 = Flache Gipfel und dunkle Stufen in den Hängen: die Western Ghats.
 
+## clues-australia
+Small roads between villages, with three digits.
+= Kleine Straßen zwischen Dörfern, mit drei Ziffern.
+The second level of main roads.
+= Die zweite Stufe der Hauptstraßen.
+Motorways. The west, the north and the island have none.
+= Autobahnen. Im Westen, im Norden und auf der Insel gibt es das M nicht.
+National route, black number. Elsewhere a letter has replaced it.
+= Nationale Straße, schwarze Nummer. Anderswo steht heute ein Buchstabe.
+State route, white number. In one of the states only in its biggest city.
+= Straße des Bundesstaats, weiße Nummer. In einem davon nur in der größten Stadt.
+National highway. On the island there is only number 1.
+= Nationale Fernstraße. Auf der Insel gibt es nur die Nummer 1.
+C and a number
+= C und eine Nummer
+B and a number
+= B und eine Nummer
+M and a number
+= M und eine Nummer
+White shield
+= Weißes Wappen
+Blue shield
+= Blaues Wappen
+Green shield, yellow number
+= Grünes Wappen, gelbe Nummer
+South Australia has a few that come across the border from Victoria. The Northern Territory has them on some new signs.
+= South Australia hat einige, die aus Victoria herüberkommen. Im Northern Territory stehen sie auf manchen neuen Schildern.
+Canberra has one, B52. The Northern Territory has them on some new signs.
+= Canberra hat eine, die B52. Im Northern Territory stehen sie auf manchen neuen Schildern.
+The Northern Territory still has old signs.
+= Im Northern Territory stehen noch alte Schilder.
+In Victoria nearly only in Melbourne. The Northern Territory still has old signs.
+= In Victoria fast nur in Melbourne. Im Northern Territory stehen noch alte Schilder.
+Wikipedia: Highways in Australia
+= Wikipedia: Fernstraßen in Australien
+Wikipedia: National Highway
+=
+Queensland Government: route marker signs
+= Regierung von Queensland: Straßennummern
+
 ## clues-indonesia
 Boat-shaped roofs in Sumatera Utara are flatter and have no spires.
 = Bootsförmige Dächer in Sumatera Utara sind flacher und haben keine Spitzen.

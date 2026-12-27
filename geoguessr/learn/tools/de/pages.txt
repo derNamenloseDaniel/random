@@ -6645,13 +6645,12 @@ While a page is open, your friends see where on this site you are. This is delet
 = Solange eine Seite offen ist, sehen deine Freunde, wo auf dieser Seite du bist. Das wird wenige Sekunden nach dem Schließen gelöscht. Herausforderungen bleiben, bis sie beantwortet sind, Einladungen gelten 30 Minuten, ein Link 7 Tage.
 If you remove a friend, each of you loses the data of the other. If you delete your number, all of this is deleted. Only somebody who has blocked you keeps your number and name.
 = Wenn du einen Freund entfernst, verliert jeder die Daten des anderen. Wenn du deine Nummer löschst, wird das alles gelöscht. Nur wer dich blockiert hat, behält deine Nummer und deinen Namen.
-Messages between friends are stored on the server, the last 100 with each friend. Each is deleted after 30 days. They are not encrypted end to end: the server could read them. A message you take back is deleted for both of you. If you remove or block a friend, or delete your number, the whole conversation is deleted for both.
-= Nachrichten zwischen Freunden liegen auf dem Server, die letzten 100 mit jedem Freund. Jede wird nach 30 Tagen gelöscht. Sie sind nicht Ende-zu-Ende-verschlüsselt: Der Server könnte sie lesen. Eine Nachricht, die du zurücknimmst, wird für euch beide gelöscht. Wenn du einen Freund entfernst oder blockierst oder deine Nummer löschst, wird das ganze Gespräch für beide gelöscht.
+Messages between friends are stored on the server, the last 100 with each friend. Each is deleted after 30 days. They are not encrypted end to end: the server could read them. A message you take back is deleted for both of you. If you remove or block a friend, or delete your number, the whole conversation is deleted for both. An invitation to a party stays in the conversation, too: when it came, the quiz and the answer, the last 20 with each friend, for 30 days. The code of the party is deleted when it is over.
+= Nachrichten zwischen Freunden liegen auf dem Server, die letzten 100 mit jedem Freund. Jede wird nach 30 Tagen gelöscht. Sie sind nicht Ende-zu-Ende-verschlüsselt: Der Server könnte sie lesen. Eine Nachricht, die du zurücknimmst, wird für euch beide gelöscht. Wenn du einen Freund entfernst oder blockierst oder deine Nummer löschst, wird das ganze Gespräch für beide gelöscht. Eine Einladung zu einer Party bleibt auch im Gespräch: wann sie kam, das Quiz und die Antwort, die letzten 20 mit jedem Freund, 30 Tage lang. Der Code der Party wird gelöscht, wenn sie vorbei ist.
 If you write to us
 = Wenn du uns schreibst
 We use your email address and your message only to answer you. We delete them when nothing is open any more, unless a law says that we have to keep them.
 = Wir nutzen deine E-Mail-Adresse und deine Nachricht nur, um dir zu antworten. Wir löschen sie, wenn nichts mehr offen ist, außer ein Gesetz verlangt, dass wir sie aufheben.
-
 ## sources
 Sources and licenses: learnable maps
 = Quellen und Lizenzen: Lernkarten
@@ -10263,6 +10262,158 @@ Sometimes several together
 = Manchmal mehrere zusammen
 Exactly four thick stripes
 = Genau vier dicke Streifen
+
+## clues-australia
+Western Australia
+= Western Australia
+Wikipedia: Highways in Australia
+= Wikipedia: Fernstraßen in Australien
+state
+= Bundesstaat
+states
+= Bundesstaaten
+plate
+= Kennzeichen
+plates
+= Kennzeichen
+sign
+= Schild
+signs
+= Schilder
+License plates of Australia
+= Kennzeichen in Australien
+The number is blurred, but the colors stay: learn the plates of all {n} states and territories.
+= Die Nummer ist unscharf, die Farben bleiben: Lerne die Kennzeichen aller {n} Bundesstaaten und Territorien.
+Road signs of Australia
+= Straßenschilder in Australien
+A letter or a shield before the number: {n} kinds of road signs and the states that use them.
+= Buchstabe oder Wappen bei der Nummer: {n} Arten von Schildern und die Bundesstaaten dazu.
+e.g. Tasmania or TAS
+= z. B. Tasmania oder TAS
+Plates
+= Kennzeichen
+Yellow all over
+= Ganz gelb
+Orange-red letters
+= Orangerote Schrift
+Dark red letters
+= Dunkelrote Schrift
+Black letters
+= Schwarze Schrift
+Blue bar on top
+= Oben blauer Balken
+Round sun
+= Runde Sonne
+Blue triangle, points down
+= Blaues Dreieck, Spitze unten
+Small picture on the left
+= Links ein kleines Bild
+Short word above, no picture
+= Oben kurzes Wort, kein Bild
+Other colors
+= Andere Farben
+Four states with a color of their own. The number alone is enough.
+= Vier Bundesstaaten mit eigener Farbe. Die Nummer allein genügt.
+Blue on white
+= Blau auf Weiß
+Four times blue letters. Look at the middle and the upper edge.
+= Viermal blaue Schrift. Achte auf die Mitte und den oberen Rand.
+The only yellow one here. Slim white plates with black letters are common there, too.
+= Das einzige gelbe hier. Schmale weiße mit schwarzer Schrift sind dort auch häufig.
+White with orange-red letters.
+= Weiß mit orangeroter Schrift.
+White with dark red letters.
+= Weiß mit dunkelroter Schrift.
+White with black letters, no picture.
+= Weiß mit schwarzer Schrift, kein Bild.
+A blue bar on top with a sun in the middle.
+= Oben ein blauer Balken, in der Mitte eine Sonne.
+A blue triangle in the middle that points down.
+= In der Mitte ein blaues Dreieck mit der Spitze nach unten.
+A small yellow-green picture after the first letter: an animal in the grass.
+= Nach dem ersten Buchstaben ein kleines gelbgrünes Bild: ein Tier im Gras.
+Bright blue. No bar, no triangle, no picture.
+= Kräftiges Blau. Kein Balken, kein Dreieck, kein Bild.
+Road signs
+= Schilder
+Letters
+= Buchstaben
+Yellow on green. C is a small road, then come B and A. M is a motorway.
+= Gelb auf Grün. C ist eine kleine Straße, dann kommen B und A. M ist eine Autobahn.
+Shields
+= Wappen
+The older signs. One state has nothing else, others have some of them left.
+= Die älteren Schilder. Ein Bundesstaat hat nur sie, andere haben noch einige davon.
+How to tell the states apart
+= So erkennst du den Bundesstaat
+Two things by the road name the state: the plates of the cars and the signs with the number of the road.
+= Zwei Dinge an der Straße verraten den Bundesstaat: die Kennzeichen der Autos und die Schilder mit der Straßennummer.
+Green road sign with four towns and a white shield with the number 1 above them
+= Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1
+White shield
+= Weißes Wappen
+, no letter
+= , kein Buchstabe
+Bahnfrend
+=
+Western Australia has no letters at all.
+= Western Australia hat gar keine Buchstaben.
+All other states have roads with an A, so an A only rules out the west.
+= Alle anderen haben Straßen mit A. Ein A schließt also nur den Westen aus.
+The Northern Territory
+= Das Northern Territory
+is still changing its signs. You see old shields and new letters there.
+= tauscht seine Schilder noch aus. Dort siehst du alte Wappen und neue Buchstaben.
+Cars cross borders. One plate is a hint, several of the same kind are nearly an answer.
+= Autos fahren über Grenzen. Ein Kennzeichen ist ein Hinweis, mehrere gleiche sind fast eine Antwort.
+Which state changed its signs, and when.
+= Welcher Bundesstaat seine Schilder wann geändert hat.
+Expressway: numbered roads of the north
+= Expressway: Straßennummern im Norden
+Photos of old and new signs in the Northern Territory.
+= Fotos alter und neuer Schilder im Northern Territory.
+Plates:
+= Kennzeichen:
+, compared with photos on
+= , verglichen mit Fotos auf
+. Road signs:
+= . Schilder:
+Queensland Government
+= Regierung von Queensland
+Transport for NSW
+= Verkehrsbehörde von NSW
+Main Roads Western Australia
+= Straßenbehörde von Western Australia
+Expressway
+=
+. The usual plates only: there are many others to buy. All plates and signs are our own drawings. Borders and road map:
+= . Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Alle Kennzeichen und Schilder sind selbst gezeichnet. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Four plates with their own color
+= Vier Kennzeichen mit eigener Farbe
+Look at the color of the number.
+= Achte auf die Farbe der Nummer.
+Four plates with blue letters
+= Vier Kennzeichen mit blauer Schrift
+Bar, triangle, picture or nothing.
+= Balken, Dreieck, Bild oder nichts.
+you know the plates of all states
+= du kennst die Kennzeichen aller Bundesstaaten
+the road signs work without a car
+= die Schilder helfen auch ohne Auto
+The letter before the number
+= Der Buchstabe vor der Nummer
+A C leaves only two states.
+= Bei C bleiben nur zwei Bundesstaaten.
+Shields instead of letters
+= Wappen statt Buchstaben
+Shields without any letter nearby: think of the west first.
+= Wappen und nirgends ein Buchstabe: Denk zuerst an den Westen.
+Start with the plates.
+= Fang mit den Kennzeichen an.
+Then do the road signs. Most of them fit several states, and all of these are right.
+= Dann kommen die Schilder. Die meisten passen zu mehreren Bundesstaaten, alle davon sind richtig.
 
 ## clues-indonesia
 Regional clues of Indonesia

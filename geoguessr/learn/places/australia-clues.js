@@ -1,0 +1,1 @@
+window.LEARN_PLACES = {"id":"6f9a64fafb","all":{"Canberra":"sign/ACT","Melbourne":[643.2,621],"Northern Territory":"sign/NT","South Australia":"sign/SA","Victoria":"sign/VIC","Western Australia":"plate/WA"},"at":{"/":{"Northern Territory":"plate/NT"}},"no":[]};

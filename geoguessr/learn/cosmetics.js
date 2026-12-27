@@ -13,7 +13,7 @@ window.Cosmetics = (() => {
   const quiz = n => n === 1 ? "1 perfect quiz" : `${num(n)} perfect quizzes`, more = n => n === 1 ? "1 more quiz" : `${num(n)} more quizzes`;
   const world = g => ({say:n => n === 3 ? "Countries, capitals and flags perfect" : n === 2 ? "2 of 3 perfect: countries, capitals, flags" : "Countries, capitals or flags perfect", left:more, layers:g});
   const DEFS = [
-    ["perfect", "First steps", "learn", [1], "flag", {left:() => "1 perfect round", to:() => ({m:CAT.maps.find(m => m.key === CAT.start[0]), o:0})}, {1:"frame:ring1"}],
+    ["perfect", "First steps", "learn", [1], "flag", {left:() => "1 perfect round", to:() => { const {m, o} = HIST.starts()[0]; return {m, o:m.modes.indexOf(o)}; }}, {1:"frame:ring1"}],
     ["school", "Student", "learn", [1, 5, 15], "cap", {say:n => n === 1 ? "1 complete lesson" : `${num(n)} complete lessons`, left:n => n === 1 ? "1 more lesson" : `${num(n)} more lessons`, to:lesson}, {2:"frame:pencil", 3:"title:professor"}],
     ["areas", "Map memory", "learn", [100, 500, 2500], "map", {left:n => n === 1 ? "1 more area" : `${num(n)} more areas`, to:last}, {1:"title:explorer", 2:"frame:contour", 3:"title:atlas"}],
     ["stars", "Star collector", "learn", [50, 250, 1000], "star", {left:n => n === 1 ? "1 more star" : `${num(n)} more stars`, to:lesson}, {2:"frame:stars", 3:"title:stars"}],
@@ -91,7 +91,7 @@ window.Cosmetics = (() => {
   function land() { const l = LANDS.map(l => ({l:l.l, left:l.l.filter(q => !done(q)).length})).filter(l => l.left).sort((a, b) => a.left - b.left)[0]; return l && open(l.l); }
   function part(g) { const sets = Object.values(load("learn.sets", {})), l = LAYERS.find(l => !known(sets, g, l)); return l && {m:mapBy("world"), o:l === "capital" ? 1 : 0, set:g, type:l === "flag" ? "flag" : ""}; }
   function city() { const m = mapBy("cities"), sets = load("learn.sets", {}), got = new Set(Object.values(sets).filter(e => e.store === "cities" && e.p && !e.row).map(e => e.set)), set = ["FR", "JP", "BR", "US", "DE", "ES", "IT", "AU", "GB", "MX", ...m.lands].find(k => m.lands.includes(k) && !got.has(k)); return set && {m, o:0, set}; }
-  function lesson() { const p = load("learn.path", null), m = p && p.got < p.of && CAT.maps.find(m => m.key === p.map) || CAT.start.map(k => CAT.maps.find(m => m.key === k)).find(m => m && !HIST.lesson(m).p) || CAT.maps.find(m => !HIST.lesson(m).p); return m && {m, teach:true}; }
+  function lesson() { const p = load("learn.path", null), m = p && p.got < p.of && CAT.maps.find(m => m.key === p.map) || HIST.starts().map(x => x.m).find(m => !HIST.lesson(m).p) || CAT.maps.find(m => !HIST.lesson(m).p); return m && {m, teach:true}; }
   function last() { const l = load("learn.last", null), m = l && CAT.maps.find(m => m.key === l.map); return m && {m, o:Math.max(0, m.modes.findIndex(o => o.id === l.mode))}; }
   function due() { const e = HIST.due().find(e => HIST.counts(e) && mapBy(e.store)); /* a map can be gone */ return e && {url:mapBy(e.store).page + HIST.link(e)}; }
   function rush() { const m = load("learn.marks", {}), q = quizzes((x, o) => `quiz:${x.store}:${o.id}` in m && !(`did:rush:${x.store}:${o.id}` in m))[0]; return q && {...q, rush:10}; }

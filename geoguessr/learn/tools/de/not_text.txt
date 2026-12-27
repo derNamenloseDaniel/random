@@ -58,8 +58,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-116x all
-argentina-phone
+118x all
 asia
 7x continents
 2x country
@@ -71,22 +70,28 @@ oceania
 own
 plate
 southam
-usa-signs
-usa-states
+world/side
 
 ## chat.js
 2x 2-digit
 all
 clear
+full
+2x gone
 mail
 mute
 numeric
+ok
+over
+reply
 resize
 scroll
 2x short
+shut
 talk
 unwrite
 write
+yes
 
 ## chips.js
 all
@@ -193,7 +198,7 @@ US
 again
 3x all
 areas
-avatars.js?v=1
+avatars.js?v=
 bollard
 bollards
 bolt
@@ -414,7 +419,7 @@ ue
 2x info
 
 ## friends.js
-/d/{0}?id={1}&many=1
+2x /d/{0}?id={1}&many=1
 /u/{0}/link
 [data-f="{0}"]{1}
 [data-no="{0}"]
@@ -435,7 +440,7 @@ friends
 2x invite
 later
 learn
-learn/chat.js?v=2
+learn/chat.js?v=
 learnable-daily.html
 link
 m-gain
@@ -640,7 +645,7 @@ info
 2x join
 kick
 learn
-learn/emoji.js?v=2
+learn/emoji.js?v=
 let
 4x lobby
 2x lock
@@ -1362,6 +1367,7 @@ Sale
 
 ## data departments-france
 Angles
+Came
 Dunes
 2x Gap
 Gray
@@ -2302,3 +2308,13 @@ dlbciz
 2x side
 sv
 view
+
+## use.js
+world-lines/mid
+world-writing/script
+world/side
+
+## data clues-australia
+Sale
+2x Tasmania
+Young

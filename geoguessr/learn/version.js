@@ -3,6 +3,8 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"1.97", at:"2026-12-27T16:46+01:00", list:[["new", "New quiz: Australia by state, with license plates and road signs."]]},
+    {v:"1.96", at:"2026-12-27T16:44+01:00", list:[["new", "Every quiz shows how useful it is for GeoGuessr: essential, useful or extra. The most useful ones come first."], ["new", "An invitation to a party also shows in the chat with that friend, so you can still join after a first no."], ["better", "Small phones: the question starts right at the top, so more of the map stays in view."], ["fixed", "After a wrong answer about a photo, the two captions no longer lie on each other."]]},
     {v:"1.95", at:"2026-12-27T15:54+01:00", list:[["fixed", "With animations off, everything stands still now: no more waving and cheering in the lobby, the map jumps instead of flying, no confetti."]]},
     {v:"1.94", at:"2026-12-27T15:24+01:00", list:[["better", "Profile: the red number goes away once you have seen what it is about, and comes back when there is something new."], ["better", "The corner at the top right glows after an update until you have read the patch notes."]]},
     {v:"1.93", at:"2026-12-27T15:18+01:00", list:[["new", "Music: choose a song for the start page and one for the lobby of a party. At first both are silent."]]},
