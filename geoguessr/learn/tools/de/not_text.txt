@@ -214,6 +214,8 @@ color:sea
 country
 crown
 2x cup
+daily
+day
 days
 did:rush:{0}:{1}
 did:tough:{0}:{1}
@@ -279,7 +281,8 @@ phone-codes
 plane
 plate
 plates
-6x play
+2x platinum
+8x play
 pole
 2x poles
 pro
@@ -350,6 +353,7 @@ wplates
 written
 
 ## daily-page.js
+add
 day/q
 learn/
 
@@ -420,6 +424,7 @@ bests
 block
 2x card
 chat
+day
 3x done
 erase
 2x fadd
@@ -431,6 +436,7 @@ friends
 later
 learn
 learn/chat.js?v=2
+learnable-daily.html
 link
 m-gain
 m-yes
@@ -439,7 +445,7 @@ mail
 mid
 4x net
 3x no
-2x none
+3x none
 ok
 ping
 read
@@ -614,7 +620,7 @@ Enter
 afterend
 2x asks
 at
-2x back
+3x back
 2x beforeend
 3x chat
 class

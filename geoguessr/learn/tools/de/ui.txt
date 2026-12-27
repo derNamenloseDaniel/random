@@ -1,6 +1,38 @@
 # German for the scripts. Two lines per text: the English one as in the script, then "= " and the German one. See tools/translate.js
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
+## quiz.js
+from
+= von
+to
+= nach
+## teach.js
+is
+= ist
+{0}{1} marked in yellow. Click it to go on.
+= {0}{1} gelb markiert. Klick darauf, um weiterzumachen.
+## live.js
+/party
+= /party
+## *
+user#{0} has been asked.
+= Die Anfrage an user#{0} ist verschickt.
+{0}, all right
+= {0}, alles richtig
+Look up a place
+= Ort suchen
+{0}, {1} of {2} learned
+= {0}, {1} von {2} gelernt
+. A try without mistakes turns this step green.
+= . Ein Versuch ohne Fehler macht diesen Schritt grün.
+. The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.
+= . Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.
+or
+= oder
+OK
+= OK
+user#{0}
+= user#{0}
 Biggest cities
 = Größte Städte
 The 10 to 40 biggest cities of 93 countries.
@@ -4926,34 +4958,3 @@ Friends: the ranking says what it counts, the points since Monday.
 = Freunde: Die Rangliste sagt, was sie zählt, nämlich die Punkte seit Montag.
 Party: the card of a friend no longer offers to add them as a friend again.
 = Party: Auf der Karte eines Freundes steht nicht mehr „Als Freund hinzufügen“.
-user#{0} has been asked.
-= Die Anfrage an user#{0} ist verschickt.
-{0}, all right
-= {0}, alles richtig
-Look up a place
-= Ort suchen
-{0}, {1} of {2} learned
-= {0}, {1} von {2} gelernt
-. A try without mistakes turns this step green.
-= . Ein Versuch ohne Fehler macht diesen Schritt grün.
-. The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.
-= . Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.
-or
-= oder
-OK
-= OK
-user#{0}
-= user#{0}
-## quiz.js
-from
-= von
-to
-= nach
-## teach.js
-is
-= ist
-{0}{1} marked in yellow. Click it to go on.
-= {0}{1} gelb markiert. Klick darauf, um weiterzumachen.
-## live.js
-/party
-= /party
