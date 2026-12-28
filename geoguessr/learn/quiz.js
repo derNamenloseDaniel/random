@@ -149,7 +149,7 @@ function light(hsl) { const [h, s, l] = hsl.match(/[\d.]+/g).map(Number), f = n 
 
 /* ---- shapes ---- */
 const ringsOf = d => (d || "").split("M").filter(Boolean).map(r => { const v = r.match(/-?[\d.]+/g).map(Number), o = []; for (let i = 0; i + 1 < v.length; i += 2) o.push([v[i], v[i + 1]]); return o; });
-const memo = f => { const m = new Map(); return k => { const q = full(k); if (!m.has(q)) m.set(q, f(k)); return m.get(q); }; };
+const memos = [], memo = f => { const m = new Map(); memos.push(m); return k => { const q = full(k); if (!m.has(q)) m.set(q, f(k)); return m.get(q); }; };
 const boxOf = ps => ps.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]);
 const areaOf = r => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]); return Math.abs(a / 2); };
 const rings = memo(k => ringsOf(I[k].d || I[k].line));
@@ -212,7 +212,7 @@ function use(l) { // draws the data of a layer
   solid = (L.points && B.own ? ringsOf(B.own).flat() : KS.flatMap(k => rings(k).flat())).filter(([x, y], i) => i % 3 === 0 && x >= VIEW[0] && x <= VIEW[2] && y >= VIEW[1] && y <= VIEW[3]);
   view.textContent = main.gL.textContent = main.gT.textContent = lens.gL.textContent = lens.gT.textContent = ""; main.pool.clear(); lens.pool.clear(); main.sig = lens.sig = lens.drawn = main.top = lens.top = ""; E = {}; Z = {};
   document.body.classList.toggle("roads", roads); document.body.classList.toggle("many", KS.length > 150); document.body.classList.toggle("points", !!L.points);
-  { const d = B.land || GEO?.land; landPath = d ? el("path", {d, class:"land"}, view) : null; } if (B.own) { landPath = el("path", {d:B.own, class:"home"}, view); if (GEO?.lakes) el("path", {d:GEO.lakes, class:"pond"}, view); } // own: the country itself, when its items are only places in it if (B.borders) el("path", {d:B.borders, class:"nb"}, view); if (roads && B.lines) el("path", {d:B.lines, class:"lines"}, view);
+  { const d = B.land || GEO?.land; landPath = d ? el("path", {d, class:"land"}, view) : null; } if (B.own) { landPath = el("path", {d:B.own, class:"home"}, view); if (GEO?.lakes) el("path", {d:GEO.lakes, class:"pond"}, view); } /* own: the country itself, when its items are only places in it */ if (B.borders) el("path", {d:B.borders, class:"nb"}, view); if (roads && B.lines) el("path", {d:B.lines, class:"lines"}, view);
   base = GEO && !roads ? el("g", {class:"base"}, view) : null; if (!roads) { const g = el("g", {class:"zones"}, view); for (const k of KS) if (I[k].z) Z[k] = el("path", {d:I[k].z, "data-k":k}, g); } /* the sea around small islands belongs to them */ const g = el("g", {class:roads ? "net" : "areas"}, view); if (roads) el("path", {d:KS.map(k => I[k].line).join(""), class:"case"}, g);
   if (!L.points) for (const k of [...KS].sort((a, b) => size(b) - size(a))) E[k] = el("path", {d:I[k].d || I[k].line, class:"r", "data-k":k}, g); // small ones on top
   tiny = {}; atolls = {}; if (L.dots) for (const k of KS) if (I[k].i?.length > 1) atolls[k] = I[k].i.slice(1).map(([cx, cy]) => el("circle", {cx, cy, class:"r tiny", "data-k":k}, g)); if (L.dots) for (const k of KS) tiny[k] = el("circle", {cx:I[k].l[0][0], cy:I[k].l[0][1], class:"r tiny", "data-k":k}, g); if (L.points) Object.assign(E, tiny); tinyAt = 0; // layer option `dots`: what is too small to see is a dot of the same size at every zoom
@@ -222,7 +222,7 @@ function use(l) { // draws the data of a layer
   sizeNumbers();
 }
 function swapMap(m) { // quiz of the day: the next question is on another map. The areas and what lies under them are exchanged, everything around the map stays
-  D.layers[mode].items = m.items; for (const k in B) delete B[k]; Object.assign(B, m.base); VIEW = m.fit; Object.assign(Q, {flash:null, wrong:null, right:[], at:null}); hov = pinned = shown = null; use(mode); lens.key = ""; loadPictures(); fit(undefined, true);
+  D.layers[mode].items = m.items; for (const o of [...memos, lines]) o.clear(); /* the same letters are another area there */ for (const k in B) delete B[k]; Object.assign(B, m.base); VIEW = m.fit; Object.assign(Q, {flash:null, wrong:null, right:[], at:null}); hov = pinned = shown = null; use(mode); lens.key = ""; loadPictures(); fit(undefined, true);
 }
 const wayRows = g => g.ways ? `<ul class="ways">${g.ways.map(w => `<li>${wayNums(w[0].split(" ").filter(k => I[k]), tint, (k, a) => `<button type="button" class="wn" data-peek="${k}" ${a}>${esc(codeOf(k))}</button>`)}${refs.text(w[1])}</li>`).join("")}</ul>` : "";
 const waysOf = g => (L.groups[g]?.ways || []).map(w => w[0].split(" ").filter(k => I[k])); // how to walk through a group: [["42 43 44", "text"], ...]
@@ -388,7 +388,7 @@ function layout(P) { // everything that stays while the mouse moves. Order = imp
     for (const [i, j] of w * s > u * 1.7 || group ? [[a, b], [a, b + h * s * .28 + 6]] : [[a, b + h * s / 2 + 9], [a, b - h * s / 2 - 9], [a + w * s / 2 + u + 2, b], [a - w * s / 2 - u - 2, b]]) { const o = [i - u, j - 7, i + u, j + 7]; if (o[0] < 2 || o[2] > P.w - 2 || !free(P, o)) continue; put(P, "i" + t, textHTML([t], f, "isle"), i, j, o); break; }
   }
   if (P === main && !bare) for (const [t, x, y] of B.names || []) { // names in the background, but never one that is asked for
-    if (q && !roads && KS.some(k => I[k].n === t || I[k].a === t) || towns.includes(t)) continue; const f = roads ? 11 : 13, w = wide(t, f) * 1.06, a = x * s + X, b = y * s + Y, box = [a - w / 2 - 2, b - f / 2 - 1, a + w / 2 + 2, b + f / 2 + 1]; if (free(P, box)) put(P, "b" + t, textHTML([t], f, "far"), a, b, box);
+    if (q && !roads && KS.some(k => I[k].n === t || I[k].a === t) || towns.includes(t)) continue; const f = roads ? 11 : 13, w = wide(t, f) * 1.06, a = x * s + X, b = y * s + Y, box = [a - w / 2 - 2, b - f / 2 - 1, a + w / 2 + 2, b + f / 2 + 1]; if (free(P, box) && !(C.daily && edges.some(e => { const i = e[0] * s + X, j = e[1] * s + Y; return i > box[0] - 6 && i < box[2] + 6 && j > box[1] - 1 && j < box[3] + 1; })) /* small maps of the day: no neighbor on the country itself */) put(P, "b" + t, textHTML([t], f, "far"), a, b, box);
   }
   for (const [k, n] of P.pool) if (!P.used.has(k) && n.off !== true) { n.style.display = "none"; n.off = true; }
 }

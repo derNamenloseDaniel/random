@@ -602,6 +602,8 @@ width
 .lquiz small
 3x .ltip
 3x .lwait
+2x .ptballs
+.ptballs>:not(.gone)
 2x .ptfield
 2x .ptname
 .ptonly
@@ -640,10 +642,12 @@ class="jumbo{0}"
 declined
 duel
 emo
+emote
 2x emote:
 2x fun
 good
 3x got
+heart
 hide
 home
 host
@@ -898,22 +902,28 @@ us
 #7ef0d0
 #8fdcff
 #9a5cf0
+#9b5cf6
 #d4f1ff
 #dcebff
 #ea5146
+#ff8a1f
 #ff9ec7
 #ff9f43
-#ffc04d
 #ffc4dd
 #ffc93c
+#ffd23d
 #ffd84d
 #ffe27a
 #fff
 #fff1c9
 --coat:{0};--scarf:{1}
 learnable-party.html
+repeat
+rgba(255,255,255,0)
+2x rgba(255,255,255,{0})
 splat
 toss
+two
 
 ## picker.js
 #score
@@ -1143,7 +1153,6 @@ click
 combo
 4x drift
 3x duel
-emote
 3x end
 2x explore
 fx

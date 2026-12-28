@@ -5,7 +5,7 @@
      Sound.tracks                       the music with its credits
    Both are on at first. Music plays in quizzes, time rush, duels and lessons. Looking around on a map, the start page and the lobby of a party can have it, too, at first they are silent.
    Browsers allow sound only after the first click or key, what comes before is dropped. Another tab in front: silence, only a duel calls (CALLS).
-   The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js), the lobby (live.js, beside nudge) and the invitation of a friend (friends.js)
+   The other scripts hardly have to know about this one: the part "what happens on the page" listens from outside. Own calls, window.Sound?.play("..."): the countdown (round.js), the lobby (live.js, beside nudge) and the invitation of a friend (friends.js), an emote (live.js)
    All of it to listen to: tools/sounds.html. How it should sound, and why: tools/SOUND.md
    The machine that plays lives in the page that was opened first, so it goes on from page to page (spa.js). A page in the frame has everything else of this file and hands on what is to be heard: ROOM below
    Every call also sends the event "sound" on the document, detail: {name, heard}. The tests listen to it. */
@@ -228,9 +228,9 @@ window.Sound = (() => {
   }
   const later = () => { tell ||= 1; queueMicrotask(() => { if (tell) look(); }); };
   function watch() {
-    let popped = []; const kids = {childList:true, subtree:true}, flew = l => { const n = l.reduce((n, m) => n + [...m.addedNodes].filter(e => e.classList?.contains("emofly")).length, 0), t = performance.now(); if (!n) return; popped = popped.filter(x => t - x < 700); if (popped.length < 4) { play("emote", {many:popped.length}); popped.push(t); } /* a few at the same time, each one quieter */ }, duel = new MutationObserver(l => { flew(l); later(); if (l.some(m => m.target.id === "duel" && m.type === "attributes")) auto(); }), hud = $("#hud"), teach = $("#teach"); let slide = null, no = null;
+    const kids = {childList:true, subtree:true}, still = l => l.every(m => m.target.matches(".emosky,.ptair,.slot,.seat,.wchip")), /* emotes and snowballs: nothing has happened */ duel = new MutationObserver(l => { if (still(l)) return; later(); if (l.some(m => m.target.id === "duel" && m.type === "attributes")) auto(); }), hud = $("#hud"), teach = $("#teach"); let slide = null, no = null;
     if (hud) new MutationObserver(auto).observe(hud, {...kids, attributes:true, attributeFilter:["hidden"]});
-    new MutationObserver(l => { flew(l); auto(); for (const m of l) for (const e of m.addedNodes) if (e.id === "duel" || e.id === "dpill") { duel.observe(e, {...kids, attributes:true, attributeFilter:["class"]}); later(); } }).observe(document.body, {childList:true});
+    new MutationObserver(l => { auto(); for (const m of l) for (const e of m.addedNodes) if (e.id === "duel" || e.id === "dpill") { duel.observe(e, {...kids, attributes:true, attributeFilter:["class"]}); later(); } }).observe(document.body, {childList:true});
     new MutationObserver(auto).observe(document.body, {attributes:true, attributeFilter:["class"]});
     if (teach) new MutationObserver(() => { place(); const s = teach.querySelector("#tt"), n = teach.querySelector(".tmsg .no"); if (n && n !== no) play("wrong"); no = n; if (s && s !== slide && !test() && !$("#lend")) play("page"); if (s) slide = s; }).observe(teach, kids);
   }

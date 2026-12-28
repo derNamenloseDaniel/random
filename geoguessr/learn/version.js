@@ -3,6 +3,9 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.07", at:"2026-12-28T13:13+01:00", list:[["better", "Australia: real license plates instead of drawings, with an explanation of their own. In the quiz the names of the states are removed."]]},
+    {v:"2.06", at:"2026-12-28T13:09+01:00", list:[["better", "Party: it stays smooth when everybody sends emotes and snowballs at once, and needs far less memory on phones."], ["fixed", "A page that was in the background for a while no longer hangs when you come back."]]},
+    {v:"2.05", at:"2026-12-27T23:16+01:00", list:[["new", "Party: five snowballs. A shadow on each thrown one shows when it is back."], ["better", "Emotes: at most ten in five seconds, and fewer of them on the screen at once."], ["better", "Party: sweets fly in autumn instead of leaves."], ["better", "Result of a duel: the columns have names, and there is one for right answers."], ["fixed", "Party: a double click on a player no longer marks the name."], ["fixed", "Party: who has left again or does not come is no longer shown as coming."]]},
     {v:"2.04", at:"2026-12-27T23:07+01:00", list:[["fixed", "Party: the X closes a player’s card again."]]},
     {v:"2.03", at:"2026-12-27T21:34+01:00", list:[["better", "The side panel in a clearer order: progress and bookmark at the top, both play buttons together, and the most useful part to open comes first."]]},
     {v:"2.02", at:"2026-12-27T21:03+01:00", list:[["new", "Send a result, the quiz of the day or any quiz to a friend with one tap. It arrives in the chat, ready to play."]]},

@@ -36,6 +36,7 @@ const SUITES = { // name: file, extra argument
   panel: ["panel_test.js"], // the side panel: what stands in which order, and that nothing in it moves
   go: ["go_test.js"], // the button that starts a quiz, and "Only in GeoGuessr"
   party: ["party_test.js"], party_2: ["party_test.js", "waiting"], // the party: without a quiz, by code and link, up to six people. And the card, settings and snowballs
+  load: ["load_test.js"], // six people who send as fast as they may, and a page that was asleep: what is there at once, what moves below the lobby, what stays behind
   cosmetics: ["cosmetics_test.js"], // badges, frames and titles, and how others see them
   honors: ["honor_test.js"], // the titles that only one person has
   data: ["data_check.js"], home: ["home_test.js"], fourth: ["fourth_check.js"], tips: ["fourth_test.js"], old: ["old_test.js"], // data of the pages with quiz.js, no browser
