@@ -53,3 +53,4 @@ body:has(#dpage) #num#num.image:has(>.cap){height:176px;padding:32px 8px 8px;ove
 /* my place among friends on the card */
 #daily .drank{color:var(--ink);font-weight:800} #daily .drank:not(:empty){margin-left:10px} @media (max-width:940px){#daily .drank:not(:empty){margin-left:0}}
 @media (max-width:480px){body.dlook header .htop h1{margin-top:13px}} /* the place of the button for messages (friends.css), before anybody knows that there are friends */
+/* the map: neighbors clearly apart from the sea, for the maps change from question to question */ body:has(#dpage){--land:#f7f4ff;--land-line:#9287cd} @media (prefers-color-scheme:dark){body:has(#dpage){--land:#332b6b;--land-line:#6b60bd}}
