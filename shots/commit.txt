@@ -1,2 +1,3 @@
 all pictures: ca1d87653 (try/2.22-drill); rings.png: 9ced9e69d
 n23-*: 3af38f986 (try/2.23-calm); n23-*-main: ca1d87653 (main)
+n24-*, e24-*, d24-*: 0c54f7f94 (try/2.24-foot)
