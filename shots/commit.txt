@@ -2,3 +2,4 @@ all pictures: ca1d87653 (try/2.22-drill); rings.png: 9ced9e69d
 n23-*: 3af38f986 (try/2.23-calm); n23-*-main: ca1d87653 (main)
 n24-*, e24-*, d24-*: 0c54f7f94 (try/2.24-foot)
 n25-*, s25-*, e25-*: c2a3d51b6 (try/2.25-share). t25-*: feadd4753 (try/2.25-share)
+n26-*: 501f693a4 and 848fb4de0 (try/2.26-split); n26-*-main: bf8678cf5 (main)
