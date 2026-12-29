@@ -896,8 +896,6 @@ Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.
 = Autovía de Galicia. Auch eine Nummer mit Punkt, wie CG-1.5, ist Galicia.
 Cantabria. Always three digits.
 = Cantabria. Immer drei Ziffern.
-Bizkaia, the province around Bilbao.
-= Bizkaia, die Provinz um Bilbao.
 Navarra. Three digits orange, four digits yellow.
 = Navarra. Drei Ziffern orange, vier Ziffern gelb.
 Castilla y León. Always orange.

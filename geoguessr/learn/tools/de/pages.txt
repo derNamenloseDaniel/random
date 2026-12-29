@@ -3666,8 +3666,8 @@ road sign
 = Straßenschild
 road signs
 = Straßenschilder
-Six regions, each with letters of its own.
-= Sechs Regionen, jede mit eigenen Buchstaben.
+Five regions with letters of their own. País Vasco has none: BI, for example, is only the province of Bizkaia.
+= Fünf Regionen mit eigenen Buchstaben. País Vasco hat keine: BI zum Beispiel ist nur die Provinz Bizkaia.
 CL and CM are the two Castillas, M alone is Madrid.
 = CL und CM sind die beiden Kastilien, M allein ist Madrid.
 Catalunya, Comunitat Valenciana and Región de Murcia.
@@ -3784,8 +3784,8 @@ Numbers of the roads: &copy;
 = . Nicht im Quiz: ML in Melilla und die Buchstaben einzelner Orte in Asturias.
 Regions of the north
 = Regionen im Norden
-Point at a sign to see where it is found.
-= Zeige auf ein Schild, um zu sehen, wo es vorkommt.
+Point at a sign to see where it is found. País Vasco is not here: each of its provinces has its own signs.
+= Zeige auf ein Schild, um zu sehen, wo es vorkommt. País Vasco fehlt hier: Jede seiner Provinzen hat eigene Schilder.
 Regions in the middle
 = Regionen in der Mitte
 Regions in the east

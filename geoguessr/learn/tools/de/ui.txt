@@ -5603,3 +5603,7 @@ Shared picture: on the road map of Spain and Indonesia no land is missing any mo
 = Bild zum Teilen: Auf der Straßenkarte von Spanien und Indonesien fehlt kein Land mehr.
 Maps of Spain: the land was missing on the road map and Madrid had no name. Portugal, France and Morocco are there now, too.
 = Karten von Spanien: Auf der Straßenkarte fehlte das Land, und Madrid hatte keinen Namen. Portugal, Frankreich und Marokko sind jetzt auch da.
+Road signs of Spain: BI is only the province of Bizkaia, not all of País Vasco. It is asked among the provinces now, no longer among the regions.
+= Straßenschilder in Spanien: BI ist nur die Provinz Bizkaia, nicht ganz País Vasco. Es kommt jetzt bei den Provinzen dran, nicht mehr bei den Regionen.
+Some lessons wrote the place of a sign twice, such as Catalunya.
+= In manchen Lektionen stand der Ort eines Schildes doppelt, zum Beispiel Catalunya.

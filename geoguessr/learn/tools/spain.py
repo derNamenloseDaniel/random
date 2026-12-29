@@ -130,7 +130,7 @@ reg = [
     clue("rGA", "AG", "north", ["GA"], [("b", "AG"), ("g", "CG")], "Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.", src=S_["GA"]),
     clue("rAS", "AS", "north", ["AS"], [("o", "AS-1"), ("g", "AS-2"), ("y", "AS-3")], "Asturias.", src=S_["AS"]),
     clue("rCB", "CA, 3 digits", "north", ["CB"], [("o", "CA-1"), ("g", "CA-2"), ("y", "CA-3")], "Cantabria. Always three digits.", "CA with four digits is Cádiz in the far south. A few roads there have three digits too, such as CA-223.", src=S_["CB"]),
-    clue("rPV", "BI", "north", ["PV"], [("o", "BI-1"), ("g", "BI-pv2"), ("y", "BI-pv3")], "Bizkaia, the province around Bilbao.", src=S_["PV"]),
+    # none for País Vasco: BI is only the province of Bizkaia, see the provinces
     clue("rNC", "NA", "north", ["NC"], [("o", "NA-1"), ("y", "NA-4")], "Navarra. Three digits orange, four digits yellow.", src=S_["NC"]),
     clue("rRI", "LR", "north", ["RI"], [("o", "LR-1"), ("g", "LR-2"), ("y", "LR-3")], "La Rioja.", src=S_["RI"]),
     clue("rCL", "CL", "middle", ["CL"], [("o", "CL")], "Castilla y León. Always orange.", src=S_["CL"], most=8),
