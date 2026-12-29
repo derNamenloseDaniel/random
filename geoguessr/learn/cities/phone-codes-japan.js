@@ -34,7 +34,6 @@ Fujisawa|708.8|579.9|440000|0466
 Kashiwa|729.8|553.4|430000|04
 Machida|707.7|570|430000|042
 Toyota|611.1|593.5|430000|0565
-Shinagawa|437|667.2|420000|0892
 Takamatsu|480.9|631.9|420000|087|Kagawa~Kagawa|the garden Ritsurin and the port to the Inland Sea~der Garten Ritsurin und der Hafen zur Inlandsee
 Toyama|613.9|509.7|420000|076|Toyama~Toyama
 Nagasaki|305.9|711.6|410000|095|Nagasaki~Nagasaki|a harbor between steep hills~ein Hafen zwischen steilen Hügeln

@@ -13,7 +13,7 @@ if (C.lesson) (() => {
   /* ---- what the map shows ---- */
   const boxOf = ks => ks.map(core).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
   function look(m, ks, o = {}) { // mode, highlighted codes (null = all), options: road, towns, fit, pick
-    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = real && !o.road;
+    lesson.labels = lesson.on = ks || Object.keys(m === 2 ? D.r2 : D.r3); lesson.towns = o.towns || []; lesson.few = o.few; lesson.four = o.four; lesson.near = o.near || []; lesson.fit = o.fit; lesson.also = refs.towns(o.text || ""); blind = real && !o.road;
     if (m !== mode) setMode(m); if (road !== (real || !!o.road)) setRoad(real || !!o.road); else looks();
     point(null); clearCls("good", "bad", "target", "done"); for (const k in REG[m]) cls(k, "dim", !!ks && !ks.includes(k));
     document.querySelectorAll(".subs .pick").forEach(e => e.classList.remove("pick")); if (o.pick) document.querySelectorAll(`.subs [data-c="${o.pick}"]`).forEach(e => e.classList.add("pick"));
@@ -28,11 +28,12 @@ if (C.lesson) (() => {
     const p = panes[0], k = lesson.hov; view.querySelectorAll(".halo,.extra").forEach(e => e.remove()); view.querySelectorAll("[data-of]").forEach(e => e.classList.remove("up", "pop")); if (!k) return;
     if (REG[mode][k]) p.gB.prepend(el("path", {d:REG[mode][k].d, class:"halo"})); // in front of the neighbors, behind all names
     const r = view.querySelector(`.r[data-k="${k}"]`); if (r) p.gB.querySelectorAll(".b-big.in").forEach(e => e.classList.toggle("up", r.isPointInFill(new DOMPoint(+e.getAttribute("x"), +e.getAttribute("y"))))); // province names
-    view.querySelectorAll(`[data-of="${k}"]`).forEach(e => { e.classList.add("up"); if (!e.classList.contains("lab") || e.classList.contains("four")) return; e.style.setProperty("--g", Math.max(1.3, 19 / (e.getAttribute("font-size") * p.s))); p.gT.append(e); e.classList.toggle("pop", !!fresh); });
+    view.querySelectorAll(`[data-of="${k}"]`).forEach(e => { e.classList.add("up"); if (!e.classList.contains("lab") || e.classList.contains("four")) return; const f = e.getAttribute("font-size") * p.s, g = Math.max(1.3, 19 / f), l = REG[mode][k]?.l || [], x = +e.getAttribute("x"), y = +e.getAttribute("y"), r = l.length > 1 && gapsOf(k).some(q => q[2] * p.s < 26 && Math.hypot(q[0] - x, q[1] - y) * p.s < 45) && l.reduce((a, b) => Math.hypot(a[0] - x, a[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? a : b)[2]; e.style.setProperty("--g", r ? Math.min(g, Math.max(1, r * p.s / .9 / f)) : g); /* beside another place of the same number it grows only as far as its own place is wide: the gap stays visible */ p.gT.append(e); e.classList.toggle("pop", !!fresh); });
     if (!REG[mode][k] || lesson.test) return; const l = REG[mode][k].l, parts = REG[mode][k].d.split("M").filter(Boolean).map(d => new Path2D("M" + d)), at = [...view.querySelectorAll(`.lab[data-of="${k}"]:not(.four)`)].map(e => [+e.getAttribute("x"), +e.getAttribute("y")]); // every part of it shows the number
     const write = (x, y, f) => { const e = el("text", {x, y, class:"lab up extra", "font-size":f / p.s, "stroke-width":3 / p.s}, p.gT); e.textContent = k; e.style.setProperty("--g", 1); e.setAttribute("data-of", k); at.push([x, y]); };
     for (const [x, y, r] of l) if (p.sees(x, y) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * p.s < 36 || parts.some(a => ctx.isPointInPath(a, x, y) && ctx.isPointInPath(a, ...q)))) write(x, r * p.s < 13 ? y + r + 12 / p.s : y, 16);
     if (!at.length) write(...refs.inside(l[0][0], l[0][1], k, 19, p.s).map((v, i) => i ? v - 6.6 / p.s : v), 19); // zoomed in past its number
+    if (!road) moreTowns(p, p.s, [...new Set([...mode === 3 ? partTowns([k]) : [], ...[...byKey[mode][k]].sort((a, b) => D.towns[b][3] - D.towns[a][3])])], Math.max(4, l.length), {k}); // its main towns, one in each place first: there while it is pointed at, not bold
   }
   const free1 = (k, e) => k && !e.target.classList.contains("dim") && !(road && lesson.test) ? k : null;
   const marks = (ks, n) => MARKS.filter(m => ks.includes(m.k) && m.i < n).map(m => m.c[0]); // cities to remember, most important first
@@ -55,7 +56,7 @@ if (C.lesson) (() => {
     else if (s.all) look(s.all, null, {towns:"auto"}); // auto: more cities when zoomed in
     else if (s.road) { look(2, null, {road:true, towns:s.road.map(r => r[1])}); lesson.labels = s.road.map(r => r[0]); paint(); }
     else if (b?.keys) { const ks = ask || b.keys, text = b.rows.join("; ") + " " + (b.tip || "") + " " + b.keys.filter(k => FOUR[k] && far4(k)).map(say4).join(". "); look(3, ks, {fit:ks, towns:more([...new Set([...ks.map(town), ...partTowns(ks)])], text), text}); lesson.route = ask ? [] : linesOf(zone).filter(w => w.every(k => ks.includes(k))); paint(); }
-    else if (s.zones) { const ks = zoneKeys(zone), text = `${FAM[zone].k} ${text4(ks)}`; look(3, ks, {fit:ks, towns:b?.clean ? [] : narrow() ? roomy(more([...new Set([...bigOf(zone), ...partTowns(ks), ...ks.map(town)])], text), ks) : more([...new Set([...bigOf(zone), ...ks.map(town), ...partTowns(ks)])], text), text}); lesson.route = linesOf(zone); paint(); }
+    else if (s.zones) { const ks = zoneKeys(zone), text = `${FAM[zone].k} ${text4(ks)}`; look(3, ks, {fit:ks, few:C.learn?.[zone] && !b?.clean ? (l => narrow() ? roomy(l, ks) : l)([...bigOf(zone), ...C.learn[zone].filter(t => !bigOf(zone).some(c => city(c) === t))]) : null, towns:b?.clean ? [] : narrow() ? roomy(more([...new Set([...bigOf(zone), ...partTowns(ks), ...ks.map(town)])], text), ks) : more([...new Set([...bigOf(zone), ...ks.map(town), ...partTowns(ks)])], text), text}); lesson.route = linesOf(zone); paint(); }
     else if (s.about) { const ks = zoneKeys(s.about); look(3, ks, {fit:ks, towns:[...new Set([...bigOf(s.about), ...ks.map(town)])]}); paint(); } // no lines and no 4-digit shades here, see .flat3
     else if (s.trail) { const c = s.trail[sub][0], n = c.length; if (n === 1) look(2, Object.keys(D.r2).filter(k => k[0] === c)); else if (n === 2) look(2, [c], {fit:[c]}); else if (n === 3) look(3, [c], {fit:zoneKeys(c.slice(0, 2)), towns:[town(c)]}); else { const k = c.slice(0, 3); look(3, [k], {fit:[k], towns:[c], pick:c, four:k}); lesson.labels = []; paint(); } }
     if (real) { lesson.labels = []; lesson.route = []; paint(); } // the plain real map: an area and its number come when it is pointed at
@@ -66,15 +67,17 @@ if (C.lesson) (() => {
   const all3 = Object.keys(D.r3), left3 = () => store.get("all3", []).filter(k => D.r3[k]), pool3 = () => { const l = left3(); return l.length ? l : all3; }, round3 = Math.ceil(all3.length / Math.ceil(all3.length / 20)), count3 = () => `${all3.length - left3().length} of ${all3.length}`;
 
   /* ---- the last try of every step ---- saved under its English title, the same in every language. did = no mistake, miss = what was missed, for each part on its own (1 in order, 2 mixed, 0 without parts, h0 and h1 for the halves of an area) */
-  const idOf = s => s.en || s.t, steps = () => store.get("steps", {}), info = s => !(s.first || s.keys || s.all || s.road || s.zones), keysOf = s => s.keys || s.road?.map(r => r[0]) || (s.all === 2 ? Object.keys(D.r2) : s.all === 3 ? all3 : null), allRight = ks => !!ks && rightOf(ks) === ks.length;
+  const idOf = s => s.en || s.t, steps = () => store.get("steps", {}), info = s => !(s.first || s.keys || s.all || s.road || s.zones), keysOf = s => s.keys || s.road?.map(r => r[0]) || (s.all === 2 ? Object.keys(D.r2) : s.all === 3 ? all3 : null), allRight = ks => !!ks && rightOf(ks) === ks.length, zoneOk = z => !!steps().did?.["z" + z] || allRight(zoneKeys(z));
+  /* what is done stays done: a mistake in another step or in the quiz does not take it back, only an own try with mistakes does */
+  function keep() { const o = steps(), l = S.filter(s => !info(s)).flatMap(s => s.zones ? s.zones.filter(z => allRight(zoneKeys(z))).map(z => "z" + z) : allRight(keysOf(s)) ? [idOf(s)] : []).filter(id => !o.did?.[id]); if (!l.length) return; o.did ||= {}; for (const id of l) o.did[id] = 1; store.set("steps", o); }
   const seen = s => { const q = steps().seen; return q ? !!q[idOf(s)] : S.indexOf(s) < (+[].concat(store.get("step", 0))[0] || 0); }, see = s => { if (seen(s) && steps().seen) return; const o = steps(); o.seen ||= Object.fromEntries(S.filter(seen).map(s => [idOf(s), 1])); o.seen[idOf(s)] = 1; store.set("steps", o); };
-  const doneOf = s => info(s) ? seen(s) : s.zones ? s.zones.every(z => allRight(zoneKeys(z))) : !!steps().did?.[idOf(s)] || allRight(keysOf(s)), missOf = id => { const q = steps().miss?.[id]; return q ? q[2] || q[0] || q[1] || Object.values(q)[0] || null : null; };
-  const badOf = s => s.zones ? s.zones.filter(z => missOf("z" + z) && !allRight(zoneKeys(z))) : missOf(idOf(s)) ? [s.t] : [], stateOf = s => doneOf(s) ? "ok" : info(s) ? "" : badOf(s).length ? "bad" : seen(s) ? "todo" : "", fine = () => S[i].zones ? allRight(zoneKeys(zone)) : doneOf(S[i]), dots = () => stepDots(S.map(stateOf), i, S.map(x => esc(x.t)));
+  const doneOf = s => info(s) ? seen(s) : s.zones ? s.zones.every(zoneOk) : !!steps().did?.[idOf(s)] || allRight(keysOf(s)), missOf = id => { const q = steps().miss?.[id]; return q ? q[2] || q[0] || q[1] || Object.values(q)[0] || null : null; };
+  const badOf = s => s.zones ? s.zones.filter(z => missOf("z" + z) && !zoneOk(z)) : missOf(idOf(s)) ? [s.t] : [], stateOf = s => doneOf(s) ? "ok" : info(s) ? "" : badOf(s).length ? "bad" : seen(s) ? "todo" : "", fine = () => S[i].zones ? zoneOk(zone) : doneOf(S[i]), mild = s => badOf(s).every(z => starOf(s.zones ? "z" + z : idOf(s), s) > 1), dots = () => stepDots(S.map(s => stateOf(s) === "bad" && mild(s) ? "near" : stateOf(s)), i, S.map(x => esc(x.t)));
   const starIds = s => info(s) ? [] : s.zones ? s.zones.map(z => "z" + z) : [idOf(s)], starOf = (id, s = S[i]) => Math.max(steps().stars?.[id] || 0, steps().did?.[id] || allRight(s.zones ? zoneKeys(id.slice(1)) : keysOf(s)) ? 3 : missOf(id) ? 1 : 0), starsOf = ss => ss.reduce(([a, b], s) => starIds(s).reduce(([a, b], id) => [a + starOf(id, s), b + 3], [a, b]), [0, 0]), hereId = () => S[i].zones ? "z" + zone : idOf(S[i]); // see lessonEnd in picker.js
-  const whyNow = s => !said && stateOf(s) === "bad" ? (l => !l && s.zones && badOf(s).includes(zone) ? "" : whyBad(l, badOf(s)))(!s.zones || badOf(s).includes(zone) ? missOf(s.zones ? "z" + zone : idOf(s)) : null) : "";
+  const whyNow = s => !said && stateOf(s) === "bad" ? (l => !l && s.zones && badOf(s).includes(zone) ? "" : whyBad(l, badOf(s), mild(s)))(!s.zones || badOf(s).includes(zone) ? missOf(s.zones ? "z" + zone : idOf(s)) : null) : "";
   function result(part, names, all = true) {
     const o = steps(), id = S[i].zones ? "z" + zone : idOf(S[i]), q = {...o.miss?.[id]}; if (names.length) q[part] = names; else if (part === 0 || part === 2) for (const k in q) delete q[k]; else delete q[part];
-    (o.miss ||= {})[id] = q; if (!Object.keys(q).length) delete o.miss[id]; o.did ||= {}; if (part === 0) { if (names.length) delete o.did[id]; else if (all) o.did[id] = 1; } store.set("steps", o);
+    (o.miss ||= {})[id] = q; if (!Object.keys(q).length) delete o.miss[id]; o.did ||= {}; if (part === 0) { if (names.length) delete o.did[id]; else if (all) o.did[id] = 1; } else if (names.length && (part === 1 || part === 2)) delete o.did[id]; store.set("steps", o);
   }
   const bindDots = () => box.querySelectorAll("[data-go]").forEach(e => e.onclick = () => slide(+e.dataset.go));
 
@@ -85,7 +88,7 @@ if (C.lesson) (() => {
   };
   let said = null; // the result of the part that was just finished
   const partNow = () => said ? partNext(said) || 1 : rightOf(zoneKeys(zone), true) === zoneKeys(zone).length && rightOf(zoneKeys(zone)) < zoneKeys(zone).length ? 2 : 1; // what "Try it" starts
-  const tabs = s => `<div class="ft tabs" style="--n:${perRow(s.zones.length)}">${s.zones.map(z => { const ok = rightOf(zoneKeys(z)) === zoneKeys(z).length; return `<button data-zone="${z}" aria-pressed="${z === zone}"${z === zone ? ` aria-expanded="${zoneOpen}"` : ""}${ok ? ` aria-label="${z}, all right"` : ""} style="--c:${tint(z)}">${z}${ok ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>${zoneInfo(zone, zoneOpen)}`;
+  const tabs = s => `<div class="ft tabs" style="--n:${perRow(s.zones.length)}">${s.zones.map(z => { const ok = zoneOk(z); return `<button data-zone="${z}" aria-pressed="${z === zone}"${z === zone ? ` aria-expanded="${zoneOpen}"` : ""}${ok ? ` aria-label="${z}, all right"` : ""} style="--c:${tint(z)}">${z}${ok ? `<i aria-hidden="true">✓</i>` : ""}</button>`; }).join("")}</div>${zoneInfo(zone, zoneOpen)}`;
   const biteHead = b => { const a = bitesOf(zone); return `<div class="bites" role="group" aria-label="Steps">${a.map((x, n) => `<button data-bite="${n}"${n === bite ? ' aria-current="step"' : ""} title="${esc(x.t)}" aria-label="Step ${n + 1}: ${esc(x.t)}">${n === a.length - 1 ? "All" : n + 1}</button>`).join("")}</div><h3>${esc(b.t)}</h3>`; };
   function body(s) {
     if (s.read) return `<div class="tcols"><div>${refs.link(C.lead || "")}${$("#read .anat").outerHTML}</div><div>${refs.link(C.intro)}</div></div>`;
@@ -100,9 +103,9 @@ if (C.lesson) (() => {
   }
   const clean = () => simpleView(!!biteNow()?.clean && !real && !lesson?.test); // only the shades of the third digit and their numbers
   const flap = () => { zoneOpen = !zoneOpen; box.querySelector(".zone").classList.toggle("shut", !zoneOpen); box.querySelectorAll("#zh,[data-zone][aria-pressed=true]").forEach(e => e.setAttribute("aria-expanded", zoneOpen)); };
-  const openZone = z => { const zs = S.find(s => s.zones).zones, n = zs.indexOf(z) + 1; return [...zs.slice(n), ...zs.slice(0, Math.max(0, n - 1))].find(z => rightOf(zoneKeys(z)) < zoneKeys(z).length); }; // the next area that is not all right yet
+  const openZone = z => { const zs = S.find(s => s.zones).zones, n = zs.indexOf(z) + 1; return [...zs.slice(n), ...zs.slice(0, Math.max(0, n - 1))].find(z => !zoneOk(z)); }; // the next area that is not all right yet
   const last = () => i === S.length - 1, canTry = s => !!(s.first || s.keys || s.all || s.road || s.zones && !biteNow());
-  function slide(to, n = 0) { lessonEnd.close();
+  function slide(to, n = 0) { lessonEnd.close(); keep();
     clearTimeout(timer); clean(); hideLines(false); lesson.test = null; document.body.classList.remove("quiz"); box.classList.remove("asking"); if (to !== i) { real = false; if (box.querySelector("#tt") && info(S[i])) see(S[i]); } if (!info(S[to]) || to === S.length - 1) see(S[to]); i = to; sub = n; const s = S[i]; document.body.classList.toggle("fixed", !!s.road); if (s.zones && !s.zones.includes(zone)) zone = openZone() || s.zones[0]; if (!s.zones) bitten = null; else if (bitten !== zone) { bitten = zone; bite = bitesOf(zone) ? firstBite(zone) : 0; if (bite) zoneOpen = false; }
     hideLines(!!s.zones && quiet(zone)); scene(); // first: colors below depend on the mode
     box.innerHTML = `<div class="ttop"><div class="tdots">${dots()}</div><button class="x" id="tx" aria-label="Close the lesson" title="Close (Esc)">×</button></div>
@@ -174,7 +177,7 @@ if (C.lesson) (() => {
   }
   function open() {
     picker.close(true); goText(); Duel.free(); if (Q) stop(); if (guide) endGuide(); leave2d(); before = {mode, road, blind}; bitten = null; hideTip(); show(null);
-    lesson = {again() { if (!lesson.test) scene(); }, labels:[], on:[], near:[], towns:[], also:[], test:null, fit:null, refit:(quick) => fit(lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, quick),
+    lesson = {again() { if (!lesson.test) scene(); }, labels:[], on:[], near:[], towns:[], also:[], test:null, fit:null, box:() => lesson.fit ? lesson.also.reduce((b, [, x, y]) => [Math.min(b[0], x - 2), Math.min(b[1], y - 2), Math.max(b[2], x + 2), Math.max(b[3], y + 2)], boxOf(lesson.fit)) : undefined, refit:quick => fit(lesson.box(), quick),
       click(k, e, p) { const t = lesson.test; if (!t) return point(free1(k, e)); // a tap highlights on phones
         const m = p.root.getScreenCTM(), hit = REG[mode][t.key].l.some(([x, y, r]) => r * p.s < 14 && Math.hypot(e.clientX - (x * m.a + m.e), e.clientY - (y * m.d + m.f)) < 15); if (hit && (t.reveal || closer(t.key, k, e, p))) tap(t.key); else if (k && (road || !e.target.classList.contains("dim"))) tap(k); }, flip, /* on the real map nothing says where the zone ends: outside of it is a miss */
       hov:null, lit, point, over(k, e) { point(free1(k, e)); },

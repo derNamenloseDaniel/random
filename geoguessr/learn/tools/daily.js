@@ -62,6 +62,7 @@ function mapFile() { // the countries alone: outlines, names, parts of the world
 function hasFile() {
   const words = new Map(), no = w => words.get(w) ?? (words.set(w, words.size), words.size - 1), out = {}, bare = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   for (const k in HAS) { const D = data(k); out[k] = Object.keys(HAS[k]).flatMap(l => Object.values(D.layers[l].items).filter(v => v.on && v.img && !v.skip && !v.two).map(v => [l, v.img, v.on, (bare(v.n).match(/\p{L}{4,}/gu) || []).filter(w => w !== "with").map(no), ...(v.vs ? [v.vs] : [])])); }
+  out.usual = { plates: data("plates").usual }; // what those have that have nothing special
   return `/* made by learn/tools/daily.js, do not edit: what every country has, see near() in daily-page.js */\nwindow.LEARN_HAS = ${JSON.stringify(out)};\n`;
 }
 const file = n => path.join(OUT, name(n) + ".js"), full = d => text(d.n, d.q.map(id => ({ ...pool()[id], lv: undefined })));

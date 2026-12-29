@@ -26,7 +26,8 @@ if (GEO) {
   /* ---- text -> marked text ---- */
   const tag = (type, val, html, style = "") => `<span class="ref ref-${type}" data-ref="${esc(type + "|" + val)}"${style}>${html}</span>`;
   const kinds = (n, tail) => { if (tail === " province" && AREA[n]) return ["p", n]; n = real(n); return tail === " river" && RIVER[n] ? ["r", n] : tail === " province" && AREA[n] ? ["p", n] : CITY[n] ? ["c", CITY[n].join("|") + "|" + n] : AREA[n] ? ["p", n] : (C.rivers || []).includes(n) ? ["r", n] : null; };
-  const link = html => html.replace(RX, (all, prov, hwy, code, to, n, tail) => {
+  const link = html => html.replace(RX, (all, prov, hwy, code, to, n, tail, at) => {
+    if (n && !tail && /\bFluss(es)? $/.test(html.slice(Math.max(0, at - 9), at)) && RIVER[real(n)]) return tag("r", real(n), n); // German puts the word first: "am Fluss Paraná" is the river, not the city
     if (all[0] === "<") return all;
     if (prov) return AREA[prov] ? tag("p", prov, prov) : prov;
     if (hwy) return ROAD[hwy] ? tag("w", hwy, all) : all;
@@ -82,7 +83,7 @@ if (GEO) {
   function drawSpot(p, s) {
     if (p !== panes[0]) return; if (on && !on.e.isConnected) { if (on.as) cls(on.as, "hot", false); on = home = null; $("#stage").classList.remove("spot", "spot-area", "aside"); } // the text is gone: the map has moved on as well
     if (!on || on.as || on.four) return; const g = p.gT, put = (x, y, t, f, a = "middle") => { const e = el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g); e.textContent = t; };
-    for (const e of view.querySelectorAll("text")) if (on.same.includes(e.textContent) || (on.type === "p" && on.same[1].split(" ").includes(e.textContent) && e.classList.contains("b-big"))) e.style.visibility = "hidden"; // written once, bigger
+    for (const e of view.querySelectorAll("text")) if (on.same.includes(e.dataset.n || e.textContent) || (on.type === "p" && on.same[1].split(" ").includes(e.textContent) && e.classList.contains("b-big"))) e.style.visibility = "hidden"; // written once, bigger
     if (on.type === "k") for (const e of view.querySelectorAll(".lab.four")) e.classList.toggle("own", on.same.includes(e.textContent.slice(0, 3))); // its 4-digit codes stay readable
     if (on.areas) {
       for (const [d, c] of on.areas) { const e = el("path", {d, class:"sp-a" + (c ? "" : " whole")}, p.gB); if (c) e.style.fill = c; }

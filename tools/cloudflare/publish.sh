@@ -11,6 +11,6 @@ printf '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=6
 if [ "${2:-}" = trial ]; then name=learnable-maps-trial; where='"workers_dev": true'; else name=learnable-maps; where='"workers_dev": false, "routes": [{ "pattern": "learnablemaps.com/*", "zone_name": "learnablemaps.com" }]'; fi # one address only: progress lies in the browser, for each address apart
 cat > "$out/wrangler.jsonc" <<J
 { "name": "$name", "main": "worker.js", "compatibility_date": "2026-12-01", "preview_urls": false, $where,
-  "assets": { "directory": "site", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none" } }
+  "assets": { "directory": "site", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none", "run_worker_first": ["/daily.html", "/learnable-daily.html", "/de/daily.html", "/de/learnable-daily.html"] } }
 J
 cd "$out"; WRANGLER_SEND_METRICS=false npx -y wrangler@4.177.0 deploy

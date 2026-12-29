@@ -34,7 +34,7 @@ window.Cosmetics = (() => {
     ["writing", "Writing", "road", [1, 3, 5], "letters", {l:cat("writing")}, {3:"title:writing"}],
     ["pairs", "Lookalikes", "road", [1, 3], "twins", {l:of("wpairs")}, {2:"title:pairs"}],
     ["memory", "Long memory", "keep", [7, 30, 180], "elephant", {}, {2:"title:memory", 3:"frame:amber"}],
-    ["proofs", "Still got it", "keep", [3, 15, 50], "again", {say:n => `“Still got it?” proved ${num(n)} times`, left:n => n === 1 ? "1 more proof" : `${num(n)} more proofs`, to:due}, {2:"title:proofs"}],
+    ["proofs", "Still got it", "keep", [3, 15, 50], "again", {say:n => `“Still perfect?” proved ${num(n)} times`, left:n => n === 1 ? "1 more proof" : `${num(n)} more proofs`, to:due}, {2:"title:proofs"}],
     ["evergreen", "Evergreen", "keep", [1, 5, 10], "tree", {say:n => n === 1 ? "1 quiz in the long-term memory" : `${num(n)} quizzes in the long-term memory`, left:more, to:due}, {1:"color:leaf", 2:"frame:laurel"}],
     ["days", "Regular", "keep", [7, 30, 100], "calendar", {say:n => `Learned on ${num(n)} days`}, {2:"title:days"}],
     ["run", "On a roll", "keep", [3, 7, 30], "flame", {say:n => `Learned ${num(n)} days in a row`}, {2:"frame:flame", 3:"title:run"}],
@@ -74,7 +74,7 @@ window.Cosmetics = (() => {
     const had = k => Object.keys(m).filter(id => id.startsWith(k + ":")).length, log = Object.entries(load("learn.log", {})).filter(([, v]) => v >= 10).map(([d]) => Math.round(Date.parse(d + "T12:00Z") / day)).sort((a, b) => a - b), rounds = load("learn.rounds", []), quiz = load("learn.friends", {}).quiz || {}, r = {}; let run = 0, best = 0, was = 0; for (const d of log) { run = d === was + 1 ? run + 1 : 1; was = d; best = Math.max(best, run); }
     for (const d of DEFS) { if (d.l) r[d.id] = d.l.filter(q => "quiz:" + key(q) in m).length; if (d.layers) r[d.id] = LAYERS.filter(l => known(sets, d.layers, l)).length; }
     const trips = {}; for (const [at, s, , , , , , set] of rounds) { const p = placeOf(s, set); if (p && p !== "World") (trips[new Date(at).toDateString()] ||= new Set()).add(p); }
-    return {...r, school:CAT.maps.filter(m => HIST.lesson(m).p).length, hard:Math.max(0, ...sets.filter(counted).map(e => e.hard || 0)), written:new Set(sets.filter(e => counted(e) && /.w$/.test(e.type || "")).map(e => `${e.store}:${e.mode}:${e.type}`)).size, lands:had("land"), cities:new Set(sets.filter(e => e.store === "cities" && e.p && !e.row && /^[A-Z]{2}$/.test(e.set)).map(e => e.set)).size,
+    return {...r, school:CAT.maps.filter(m => HIST.lesson(m).p).length, hard:Math.max(0, ...sets.filter(counted).map(e => Math.max(e.top || 0, e.hard || 0, HIST.hardBy(e)))), written:new Set(sets.filter(e => counted(e) && /.w$/.test(e.type || "")).map(e => `${e.store}:${e.mode}:${e.type}`)).size, lands:had("land"), cities:new Set(sets.filter(e => e.store === "cities" && e.p && !e.row && /^[A-Z]{2}$/.test(e.set)).map(e => e.set)).size,
       proofs:sets.reduce((s, e) => s + (HIST.counts(e) && e.x || 0), 0), evergreen:sets.filter(e => counted(e) && e.lv > 4).length, days:log.length, run:best, rush:had("did:rush"), tough:had("did:tough"), duel:had("did:duel"), wins:had("did:win"), team:had("did:team"), daily:quiz.best || 0, platinum:quiz.plat || 0 /* the store has counted them, and it lets others see these two only if that is true */, friend:(load("learn.friends", {}).pals || []).filter(p => p.s === "ok").length,
       close:+rounds.some(r => r[4] > 19 && r[5] === 1), slow:+rounds.some(r => r[4] > 9 && !r[5] && r[9] === 1), trip:+Object.values(trips).some(s => s.size > 3)};
   }

@@ -1,0 +1,23 @@
+# Pictures of the live site in Safari on a simulated iPhone. Only for bugs that show up only there. By hand, one at a time, never by a push:
+#   gh workflow run iphone.yml -f path=/de/ -f look=dark       then: gh run download <id>
+name: iPhone
+on:
+  workflow_dispatch:
+    inputs:
+      path: { description: "Page of learnablemaps.com, for example /de/", default: "/de/" }
+      look: { description: "dark or light", type: choice, options: [dark, light], default: dark }
+permissions: { contents: read }
+concurrency: { group: iphone, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: macos-26-intel # the ones with an Apple chip were not to be had
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/iphone.py, sparse-checkout-cone-mode: false }
+      - name: Pictures
+        env: { PAGE: "${{ inputs.path }}", LOOK: "${{ inputs.look }}" }
+        run: python3 tests/iphone.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: iphone, path: out, retention-days: 3 }

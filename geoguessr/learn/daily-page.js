@@ -33,7 +33,7 @@ Daily.page = (() => {
   const withTen = (areas, view) => ({...areas, ...Object.fromEntries(ten().map((o, i) => ["q" + i, {n:o.n, img:o.img, k:o.k, but:o.but, id:o.id, view:o.view, g:"europe", ...inside(o) === view ? {on:o.on, g:areas[o.on[0]].g, ...o.vs ? {vs:o.vs} : {}} : NONE}]))});
   function mapOf(view) { // null: it is not here yet
     if (PLACES[view]) return PLACES[view]; if (!view) return PLACES[""] = {...WORLD, items:withTen(WORLD.items, "")}; const m = window.LEARN_PLACES?.[view]; if (!m) return null; const de = D.lang === "de" ? m.de : {};
-    const items = Object.fromEntries(Object.entries(m.items).map(([k, v]) => [k, {...v, g:"europe", n:de.n?.[k] || v.n, p:de.p?.[k] || v.p}])); return PLACES[view] = {fit:m.fit, base:{...m.base, names:(m.base.names || []).map((v, i) => de.names?.[i] ? [de.names[i], ...v.slice(1)] : v)}, items:withTen(items, view)};
+    const items = Object.fromEntries(Object.entries(m.items).map(([k, v]) => [k, {...v, g:"europe", n:de.n?.[k] || v.n, p:de.p?.[k] || v.p}])); return PLACES[view] = {fit:m.fit, base:{...m.base, names:(m.base.names || []).map((v, i) => de.names?.[i] ? (PlaceNames.know(de.names[i], v[1], v[0]), [de.names[i], ...v.slice(1)]) : v)}, items:withTen(items, view)};
   }
   const need = view => mapOf(view) ? Promise.resolve() : LOADS[view] ||= new Promise((ok, no) => { const e = document.createElement("script"), bad = () => { clearTimeout(t); delete LOADS[view]; e.remove(); no(); }, t = setTimeout(bad, 15000); e.onload = () => { clearTimeout(t); mapOf(view) ? ok() : bad(); }; e.onerror = bad; e.src = "learn/" + "daily-maps/" + view.replace("/", "-") + ".js"; document.head.append(e); });
   const early = i => { for (const q of [ten()[i]]) if (q) need(inside(q)).catch(() => {}); };
@@ -57,7 +57,7 @@ Daily.page = (() => {
     if (shown) { const h = I[q]?.h, u = h && (h[0] === "[" ? tile(h) : h); return u && u !== a.img ? u : null; } // inside a country every area has one of its own
     const l = window.LEARN_HAS?.[a.k] || [], at = a.id.split("/")[1], dir = u => u.slice(0, u.lastIndexOf("/")), said = l.find(x => x[0] === at && x[1] === a.img)?.[3] || [], alike = x => (x[0] === at ? 1.5 : 0) + x[3].filter(w => said.includes(w)).length;
     const fits = x => a.vs ? x[4]?.join() === a.vs.join() && dir(x[1]) === dir(a.img) : !x[4] && (x[0] === at || /^(bollards|poles)$/.test(a.k)); // easy, middle and hard are the same thing
-    return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1];
+    return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1] || (window.LEARN_HAS?.usual?.[a.k]?.on.includes(q) ? LEARN_HAS.usual[a.k].img : undefined); // nothing special: the ordinary one
   }
   const hooks = {
     near,

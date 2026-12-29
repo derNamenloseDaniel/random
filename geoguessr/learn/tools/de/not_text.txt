@@ -114,13 +114,23 @@ wheel
 
 ## city-tips.js
 /learn/
+canton
 cities/
 city
 compact
+2x country
+department
 en
+kabupaten
 keydown
+land
 long
 pointerdown
+prefecture
+2x province
+2x region
+state
+territory
 wheel
 
 ## collection.js
@@ -374,6 +384,7 @@ platinum
 short
 silver
 synced
+{0}?day={1}&got={2}
 
 ## duel.js
 afterend
@@ -471,29 +482,34 @@ ws
 {0}{1}#vs={2}
 
 ## history.js
+#4bd6a0
+#5cb6ff
 #7bd347
 #bcb5ea
 #bfe6ff
+#c09cff
 #cfd4e2
 #f7f5ff
 #ff7d8a
+#ff8a5c
 #ff9238
 #ffc628
 &order
 &rush=
 &show=
+&sv={0}&terr={1}
 &type=
 .html
 .road
-?mode={0}&set={1}{2}{3}{4}{5}{6}&view={7}&quiz
-2x all
-3x center
+?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
+4x all
+4x center
 close
 3x code
 2x copy
 en
-2x evenodd
-5x find
+3x evenodd
+6x find
 hsl({0} 68% 45%)
 land
 learnable-maps.png
@@ -502,15 +518,17 @@ lesson
 2x mixed
 mixed.road
 mode
+nonzero
 2x order
+place
 quiz:{0}:{1}
 right
 2x road
-2x save
+save
 3x set
 2x share
 steps
-text
+2x text
 two
 type
 2x view
@@ -574,6 +592,7 @@ header
 height
 3x hot
 left
+near
 none
 ok
 path
@@ -598,6 +617,7 @@ width
 .llock
 3x .llog
 .loff
+.lpic
 .lquiz
 .lquiz small
 3x .ltip
@@ -610,8 +630,10 @@ width
 4x .ptset
 4x .ptsix
 2x .seat .kick
+.seat.none
 7x .seats
 .which
+2x .which>b
 /d/{0}/ask?id={1}
 4x /d/{0}?id={1}&many=1{2}
 ?host
@@ -620,6 +642,7 @@ Enter
 4x [data-l=ball]
 [data-l=close]
 [data-l=copy]
+2x [data-l=emos]
 2x [data-l=fun]
 [data-l=leave]
 [data-l=lock]
@@ -635,13 +658,14 @@ afterend
 2x asks
 at
 3x back
-2x beforeend
+beforeend
 3x chat
 class
 class="jumbo{0}"
 declined
 duel
 emo
+2x emos
 emote
 2x emote:
 2x fun
@@ -684,7 +708,7 @@ play
 resize
 scroll
 2x see
-3x set
+4x set
 2x side
 sit
 stand
@@ -721,24 +745,30 @@ wheel
 .order
 .road
 afterend
-6x all
+7x all
 asked
 b-big
 3x b-big in
 b-dot
 4x bad
+bare
 bl
+blind
 data-ref="k|{0}"
 2x detail
 6x dim
 3x done
-6x dot
+7x dot
 dot told
 due
 4x end
+extra
 7x find
+font-size
 four
+full
 6x good
+here
 3x high
 4x hl
 4x hl back
@@ -753,7 +783,7 @@ lab on
 low
 6x middle
 3x missed
-oFour
+2x oFour
 oKeep
 oStates
 pointercancel
@@ -763,7 +793,8 @@ retry
 ring
 ring back
 2x sel
-split
+some
+4x split
 4x start
 4x states
 style="--c:{0};--w:transparent"
@@ -771,7 +802,7 @@ style="--c:{0};--w:transparent"
 told
 2x top
 touch
-6x town
+7x town
 town beside
 town told
 var(--plain)
@@ -810,23 +841,21 @@ us
 #ffc628
 #ffd9a8
 #fff
-2x bollard
-book
+5x bar
+bollard
 chevron
 city
 class
 clues
 3x code
-2x collection
 daily
-device
-2x devices
 discord
 3x due
+fill-rule="evenodd"
 6x friends
+gear
 imprint.html
 join
-2x lang
 3x later
 learn.last
 learn.path
@@ -837,24 +866,20 @@ learnable-country-codes-world.html
 learnable-daily.html
 learnable-overview.html
 learnable-pairs-world.html
+learnable-party.html
 learnable-plates-world.html
 learnable-poles-world.html
 learnable-road-lines-world.html
 learnable-world.html
-learnable-world.html?mode=country&set=all&view=code&rush=5&quiz
-learnable-world.html?mode=country&set=short&view=code&quiz
-learnable-world.html?mode=view
-learnable-world.html?teach
 learnable-writing-world.html
 lines
 list
 3x maps
-4x me
-medal
+3x me
+4x menu
 more
-2x move
-3x news
-7x next
+2x news
+6x next
 opacity=".5"
 opacity=".9"
 pairs
@@ -864,16 +889,10 @@ plate
 2x play
 pole
 privacy.html
-rush
 script
-seen
-shield
-2x sound
+settings
+sound
 sources.html
-teach
-transform="rotate(45 39 11)"
-weak
-who
 world
 {0}#open={1}
 
@@ -930,7 +949,6 @@ two
 ;color:#fff
 afterend
 all
-beforeend
 btn{0}{1}
 2x class
 class="on"
@@ -942,6 +960,7 @@ good
 hidden
 hsl({0} 100% {1}%)
 hsl({0} 88% 60%)
+hsl({0} 95% {1}%)
 2x keydown
 lesson
 m-list
@@ -954,11 +973,14 @@ on
 pointercancel
 2x pointerdown
 pointerup
+quiz
+redo{0}
 steps
 stroke:
 style="--c:{0};--w:{1}"
 style="--i:{0}" class="{1}{2}"
 2x wheel
+2x wide
 
 ## profile.js
 #me
@@ -1013,7 +1035,9 @@ b-riv
 b-road
 2x back
 3x bad
+bare
 2x beforeend
+blind
 4x cities
 class="own"
 class="told dot
@@ -1051,10 +1075,10 @@ no
 oCities
 oKeep
 oNames
-oOne
+2x oOne
 oPhotos
 oStates
-oTerr
+2x oTerr
 off
 once
 4x one
@@ -1145,6 +1169,17 @@ learnable-daily.html
 {0}&got={1}
 {0}{1}?day={2}
 
+## settings.js
+2x beforeend
+class
+game
+map
+maps
+next
+quiz
+seen
+2x sound
+view
 ## sound.js
 /learn/
 2x class
@@ -1291,6 +1326,7 @@ item
 left
 lesson
 name
+near
 none
 off
 ok
@@ -1309,7 +1345,9 @@ mouse
 title
 
 ## towns.js
+/learn/
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
+Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
 Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Cór...#cab55c
 Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To...#14ac59
@@ -1319,12 +1357,16 @@ Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|S
 Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo...#814406
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
+München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
-
+india
+ja
+labels/
+thailand-phone
 ## tray.js
 m-gain
 m-list
@@ -1337,10 +1379,12 @@ fixed
 icon
 new
 notes
-2x numeric
-short
+3x numeric
+2x short
 small
 two
+vnotes
+vroad
 
 ## chevrons-world
 AU JP NP BD
@@ -1991,17 +2035,18 @@ monica renata from jakarta
 
 ## phone-codes-argentina
 5x Bahía Blanca
-4x Buenos Aires
+5x Buenos Aires
 2x Chaco
 2x Chubut
 2x Comodoro Rivadavia
-Concordia
+2x Concordia
 Corrientes
 6x Córdoba
 ENACOM
 Formosa
 General Pico
 General Villegas
+Gualeguaychú
 Jujuy
 Junín
 La Plata
@@ -2012,23 +2057,26 @@ Laboulaye
 Monte
 Navarro
 2x Neuquén
+Nogoyá
 Olavarría
 Pergamino
 2x Posadas
 Presidencia Roque Sáenz Peña
+Reconquista
 2x Resistencia
-3x Rosario
+4x Rosario
 Río Cuarto
 Río Negro
 3x Salta
 San Carlos de Bariloche
+San Cristóbal
 San Juan
 San Luis
 San Miguel de Tucumán
 San Nicolás
 San Salvador de Jujuy
 Santa Cruz
-Santa Fe
+2x Santa Fe
 3x Santa Rosa
 Santiago del Estero
 Tandil
@@ -2038,7 +2086,8 @@ Trenque Lauquen
 Tucumán
 Uruguay
 Ushuaia
-Venado Tuerto
+2x Venado Tuerto
+Zárate
 
 ## phone-codes-brazil
 Bahia, Sergipe

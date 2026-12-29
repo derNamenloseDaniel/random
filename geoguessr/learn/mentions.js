@@ -80,7 +80,7 @@
     const s = V.s, r = rect(); g?.remove(); g = el("g", {class:"spots", transform:view.getAttribute("transform")}, map); /* above all labels */ for (const e of off) e.style.visibility = ""; off = [];
     const inside = (x, y, t, f) => { const w = (wide(t, f) / 2 + 6) / s, h = f / s; return [Math.max(r[0] + w, Math.min(r[2] - w, x)), Math.max(r[1] + h, Math.min(r[3] - h, y)) + f * .35 / s]; };
     const put = (x, y, t, f, a = "middle") => { el("text", {x, y, class:"sp-t", "font-size":f / s, "stroke-width":4.5 / s, "text-anchor":a}, g).textContent = t; };
-    const names = new Set(on.tags.map(t => t[0])); if (on.town) for (const c of [...CITIES, ...SMALL]) if (Math.hypot(c[1] - on.town[0], c[2] - on.town[1]) < 1.5) names.add(c[0]); /* its newer name */ for (const e of map.querySelectorAll("text")) if (!g.contains(e) && names.has(e.textContent)) { e.style.visibility = "hidden"; off.push(e); } // written once, bigger
+    const names = new Set(on.tags.map(t => t[0])); if (on.town) for (const c of [...CITIES, ...SMALL]) if (Math.hypot(c[1] - on.town[0], c[2] - on.town[1]) < 1.5) names.add(c[0]); /* its newer name */ for (const e of map.querySelectorAll("text")) if (!g.contains(e) && names.has(e.dataset.n || e.textContent)) { e.style.visibility = "hidden"; off.push(e); } // written once, bigger
     if (on.town) {
       const [x, y] = on.town, t = on.tags[0][0], w = wide(t, 16.5) + 30, left = (r[2] - x) * s < w, tight = left && (x - r[0]) * s < w; el("circle", {cx:x, cy:y, r:15 / s, class:"sp-r"}, g); el("circle", {cx:x, cy:y, r:5.5 / s, class:"sp-d"}, g);
       if (tight) put(...inside(x, y + (y - 34 / s > r[1] ? -26 : 26) / s, t, 16.5), t, 16.5); else put(x + (left ? -20 : 20) / s, y + 5.5 / s, t, 16.5, left ? "end" : "start"); return;

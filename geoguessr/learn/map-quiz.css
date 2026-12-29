@@ -48,7 +48,7 @@ body.pure:not(.quiz) .r:is(.hot,.sel)+.subs{filter:none} body.pure:not(.quiz) .r
 body.quiz.states .prov{display:inline;stroke:var(--stroke);stroke-width:1.7;stroke-dasharray:none}
 .lab,.town{pointer-events:none;paint-order:stroke;stroke-linejoin:round;fill:#141a22}
 .lab{text-anchor:middle;dominant-baseline:central;font-weight:700;stroke:#ffffffb8}
-.town{stroke:#ffffffd9;font-weight:600}
+.town{stroke:#ffffffd9;font-weight:600} .town tspan{font-weight:500}
 .ring{fill:#ffd84d3d;stroke:#ffd84d;stroke-width:4;vector-effect:non-scaling-stroke;pointer-events:none}
 .ring.back{fill:none;stroke:#141a22;stroke-width:8} .ring.ok{fill:none;stroke:var(--good-fill)}
 .dot{fill:#141a22;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -137,7 +137,7 @@ summary::after{content:"";flex:none;width:7px;height:7px;margin:5px 4px 0;border
 .anat{display:flex;gap:4px;margin:2px 0 11px} .anat div{flex:1 1 auto;text-align:center;border-radius:11px;background:var(--bg);padding:7px 4px} .anat b{display:block;font:700 15px/1.3 var(--num);white-space:nowrap} .anat span{font-size:11.5px;color:var(--soft)}
 .anat .on{background:var(--mark);color:var(--mark-ink)} .anat .on span{color:inherit}
 .x{margin-left:auto;align-self:flex-start;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--soft);font-size:22px;line-height:1} .x:hover{background:var(--off);color:var(--ink)}
-#drill{width:100%;margin:12px 0 2px} .again{margin:0 0 12px;max-height:112px;overflow:auto}
+#drill{width:100%;margin:12px 0 2px} @media (min-width:821px) and (min-height:700px){#drill{position:sticky;bottom:0;z-index:var(--z-stick)}} .again{margin:0 0 12px;max-height:112px;overflow:auto}
 #tip{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);margin:0;padding:8px 15px;border-radius:20px;background:var(--tip);color:var(--tip-ink);font-size:14px;pointer-events:none;white-space:nowrap;box-shadow:var(--shadow);border:1px solid #6d60c9;font-weight:600}
 aside h2{font-size:18px;margin:22px 0 8px} aside section:first-child h2:first-child{margin-top:0}
 aside p{margin:0 0 8px}
@@ -175,8 +175,9 @@ kbd{font:600 12px var(--num);border:1px solid var(--line);border-radius:5px;padd
 .subs .edge{fill:none;stroke:var(--stroke);stroke-width:.8} :where(g:has(>.subs))>.r:not(.hot,.sel,.target){stroke-width:.8}
 .r.flat+.subs{display:none} body:not(.quiz) .r.flat.has{fill-opacity:1!important} body.road:not(.quiz) .r.flat.has{fill-opacity:.38!important} .r.away{opacity:.2} .r.away+.subs{opacity:.2}
 .ft{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px 6px} .ft>button{border:0;border-radius:10px;margin:0;padding:7px 0;background:var(--c);font:700 15px/1.2 var(--num);color:#141a22;cursor:pointer} .ft>button:is(:hover,:focus-visible):not([aria-pressed=true]){box-shadow:0 0 0 2.5px var(--ink)} .ft>[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.fams .ft{gap:12px 10px;padding:4px} .fams .ft>button{--far:var(--off);box-shadow:0 0 0 2px var(--panel),0 0 0 4.5px var(--far)} .fams .ft>.some{--far:#eab308} .fams .ft>.full{--far:var(--good-fill)} .fams .ft>button:is(:hover,:focus-visible,[aria-pressed=true]){box-shadow:0 0 0 2px var(--panel),0 0 0 4.5px var(--far),0 0 0 6.5px var(--ink)} /* the ring: how far this area is. A gap keeps it apart from the color of the area */
 .tie{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none} .tie path{fill:none;stroke:color-mix(in srgb,var(--c) 85%,var(--ink));stroke-width:3.5;stroke-linejoin:round}
-.fz{margin:12px 0} .fz .zone{margin:0} .fz .hook{margin:10px 0 0} #drill2{width:100%;margin:10px 0 0}
+.fz{margin:12px 0} .fz .zone{margin:0} .fz .hook{margin:10px 0 0} #drill2{display:block;width:calc(100% - 20px);margin:10px}
 .sect .r.flat{opacity:.28}
 /* the introduction to 3 digits: one plain color per code */
 body.flat3 .subs{display:none} body.flat3:not(.quiz,.road) .r.has{fill-opacity:1!important}
@@ -257,7 +258,7 @@ body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .picking .r.dim{opacity:.18} .picking .r.dim+.subs{opacity:.12} .picking .fam{opacity:.35} body.road.picking .r.dim{fill-opacity:0;stroke:none} .picking #hud{display:none!important}
 /* a scattered area in small steps */
 .bites{display:flex;gap:6px;margin:0 0 10px} .bites button{flex:1;min-width:0;height:30px;padding:0;border:1px solid var(--line);border-radius:99px;background:none;color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer;opacity:.75} .bites button:hover{opacity:1;background:var(--panel)} .bites [aria-current]{background:var(--sel);border-color:#a98bff;color:#fff;opacity:1}
-.hook h3{margin:0 0 6px;font-size:18px} .hook>p{margin:0} .hook .trows{margin:0} .hook .edge{margin:9px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45} .edge>b{margin-right:4px}
+.hook h3{margin:0 0 6px;font-size:18px} .hook>p{margin:0} .hook>.sum3{margin:2px 0 8px;font-size:14px;color:var(--soft)} .hook .trows{margin:0} .hook .edge{margin:9px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45} .edge>b{margin-right:4px}
 .tfoot:has(.halves){flex-wrap:wrap} .halves{flex:0 0 100%;display:flex;gap:7px;align-items:center} .halves b{font-size:14px;margin-right:2px} .halves button{flex:1;min-width:0;padding:5px 4px;border:1px solid var(--line);border-radius:99px;background:none;color:inherit;font:inherit;font-weight:800;font-size:15px;line-height:1.25;cursor:pointer} .halves button:hover{background:var(--bg)} .halves small{display:block;font-weight:500;font-size:12px;opacity:.8} .halves .ok small{color:var(--good);opacity:1} .halves .go{background:var(--go);border-color:transparent;color:var(--go-ink)} .halves .go:hover{background:var(--go);filter:brightness(1.07)} .halves .go small{color:inherit;opacity:1} .asking .halves{display:none}
 .hook .parts{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;margin:9px 0 0;align-items:baseline} .parts dt{font-weight:700} .parts dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
 .bites~.ways{margin-top:8px} .bites~.ways .wn:not(.on,.at,:hover,:focus-visible){background:var(--c)} .bites~.ways .wn{padding:3px 6px}
@@ -269,6 +270,6 @@ body:not(.road):not(.quiz) #stage.point .b-big:not(.up){opacity:.4}
 .seg a{padding:7px 14px;font-weight:800;color:var(--soft);text-decoration:none;border-left:0;white-space:nowrap;font-style:italic;border-radius:99px} .seg a span+span{display:none} .seg a:hover{color:var(--ink)} .seg a:focus-visible{outline-offset:-3px} @media (max-width:1150px){.seg a{padding:8px 10px}} @media (max-width:480px){.seg a{padding:8px 7px;font-size:14px;line-height:normal} .seg a span{display:none} .seg a span+span{display:inline}}
 .lab.four[data-c]{pointer-events:all;cursor:pointer} .lab.four.at{font-weight:800;fill:#141a22;stroke:var(--mark)} .hl4{fill:var(--mark);fill-opacity:.5;stroke:#141a22;stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none} body.clean .hl4{display:none}
 .c4 [data-ref]{cursor:pointer} .c4 .at{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
-.d4 .four4,.t4 .four4{margin-top:10px} body.road.teach .four4{visibility:hidden}
+.d4 .four4,.t4 .four4{margin:0 0 9px;padding:0 0 8px;border-top:0;border-bottom:1px solid var(--line)} .d4 .four4{margin-top:6px} body.road.teach .four4{visibility:hidden}
 @media (max-width:345px){h1{font-size:16.5px}}
 #gd[open]+.row{margin-top:18px} /* border tour: a finger on the last line does not meet the buttons below */

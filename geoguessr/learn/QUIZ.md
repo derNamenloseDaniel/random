@@ -41,7 +41,7 @@ window.LEARN = {
     state:{title:"States of the USA", text:"One or two short sentences that make curious. {n} is the number of items."}
   },
   placeholder:"e.g. Texas or TX",              // search box
-  search:"usa states",                         // words for the GeoGuessr map search
+  search:"usa states",                         // words for the GeoGuessr map search, a layer can have its own: {id:"sign", search:"australia signs"}
   layers:[{
     id:"state", label:"States",                // label = text on the switch (hidden if there is one layer)
     unit:["state", "states"],
@@ -85,7 +85,6 @@ window.LEARN = {
 | `icons:true` | layer, `ask:"image"` | `img` is only the small picture on the map, the questions and the panel use `pics`. |
 | `also:{tokyo:["kansai"]}` | layer, `ask:"image"` | Where the picture of an item is seen too, but less often. A click there is no mistake: it says so and the question stays. |
 | `title="..."` | any element | Shown by `tips.js` in our own bubble on free space, never by the browser. Leave it out when the element says the same itself. Test: `tips_test.js`. |
-| `openOptions:true` | page | The section "Map options" is open at first. Options that only matter in a quiz belong into `#qopts`: `picker.js` shows them where a quiz is chosen. |
 | `scope:true` | layer | Choice "only countries with official Street View" (`sv` in the data), with a best time of its own. |
 | `terr:true` | layer | Quiz option for territories (`t` in the data): they are only asked when it is on, with a best time of its own. |
 | `quiet:true` | layer | The search only looks here while the layer is open. |
@@ -176,7 +175,9 @@ Every place named in a text can be pointed at (on a phone: tapped), and the map 
 
 Nothing covers anything. A part gets a place of its own; if there is no room, it becomes smaller, scrolls or is left out. The rules for map pages are at the end of `learn/picker.css` ("where things are on a map page"), for windows in the file of the window.
 
+- **Names of places** go through `PlaceNames` in `towns.js`: with the setting "Like in GeoGuessr" a town has its English name and below it the local one. Never write a town, country or state on the map without it. Everything in the background gets the English name. What is asked, learned or told keeps the name of the page (`own`), with the local one below it if there is room. `data-n` on the text is the name of the page: read this, not `textContent`. Two places can have one name, so pass `x`. Wrong or missing names: `tools/place_names/fixes.txt`. Tests: `places_*`, any other one with `PLACES=game node run.js <suite>`.
 - **Side panel**, the same on every page: progress with the bookmark, search, the sentence, Play quiz, Play on GeoGuessr, then the parts to open in the order of their use: how to read it (`intro`), the list of areas, more of the country, about this map. Phones: progress and the two buttons first, then the search. What needs an explanation only once goes into a part to open, never between the buttons.
+- **Options** are not on the page but in the settings (`settings.js`, the gear in the bar, on phones in the menu and during a round in its place). Those of a map stand as rows in `#opts` and `#qopts` at the end of the page that `quiz.js` and `map-quiz.js` build, hidden there; `settings.js` takes them into its window with everything that hangs on them. A row that does not fit the view is `hidden`, one that has to wait for the end of a round is `disabled`, the window adds the reason. What holds for every map (place names, language, movement) is written in `settings.js` itself. `Settings.open("map"|"quiz"|"sound"|"view")` opens a category.
 - **Phone** (`max-width:559px`, or up to 820 px when higher than 500 px; `narrow()` in the scripts): question, map, a bar of 56 px with the buttons of the map, hint, panel, one below the other. No button lies on the map. A new button for the map goes into this bar.
 - **Phone on its side** (from 560 px wide, up to 500 px high): one flat header, map on the left, panel on the right. Name of the page or button texts are left out before anything overlaps.
 - **Tablet and desktop**: buttons lie in the corners of the map, and the areas are fitted between them: `things()` in `quiz.js` lists what the map keeps free. A new part on the map belongs into that list.
@@ -259,7 +260,7 @@ The address bar follows every choice at once, without new entries for the back b
 
 `?mode=<layer>&set=<group>` chooses the level and the part. `&quiz` opens "Choose a quiz" with it, nothing runs yet; `&start` starts at once. `&order` = in order, `&type=<type>`, `&view=road` or `&view=code` = which map. `&show=<keep,cities,…>` = the quiz options that are on, only in shared links.
 
-Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3. In order -1, road map +2, written +2, choice of names -1, more than 30 or 100 questions +1 or +2, every help switched off +1.
+Difficulty (`hardness` in `history.js`): the level of the quiz (`lv` in `catalog.js`) is the scale. Beginner 1 to 4, Intermediate to 6, Advanced to 8, Pro to 10; a normal mixed round is 2, 3, 4, 6, a small part of a Pro quiz 4. Harder: road map 2, written 2 (names 3), more than 30 or 100 questions 1 or 2, every help switched off 1, time limit up to 3; for Beginner each counts half, for Intermediate three quarters. Easier: in order 1 (Pro 2), choice of names 1. Always written with the level ("Pro 7/10"): "4/4" alone reads like four right answers.
 
 ## Against somebody
 
@@ -295,7 +296,7 @@ Difficulty 1 to 10 (`hardness` in `history.js`): code map in mixed order is a 3.
 - What was chosen is in `learn.likes` under `look` (`frame`, `title`, `color`, `badges`), as `[first, value, last change]`. So two devices merge it like the likes: the last choice counts. **No new key in the storage:** a device with an older version would delete it when it syncs.
 - Rules for a new one: it rewards something learned, never repeating the same, no luck, no fixed time. A kind of quiz has no more steps than there are quizzes. The texts say what to do in one short line.
 - A new id has to go into `LOOK` in `sync/worker.js`, otherwise others do not see it. `tests/cosmetics_test.js` compares the lists.
-- After a perfect round of everything the first button names what comes next (`picker.ways`): the next view of the same map that is not learned (`nextView`, "Russia: 3 digits"), else the next map (`nextMap`). "Other quiz" stands behind it. When the lesson of that next view is not done (`Lesson.left`), "Learn: 3 digits" comes first. More than two mistakes: "Learn: 2 digits" (only while that lesson is not done), "Try again", "Retry missed". One or two mistakes: "Retry missed" first.
+- After a perfect round of everything the first button names what comes next (`picker.ways`): the next view of the same map that is not learned (`nextView`, "Russia: 3 digits"), else the next map (`nextMap`). "Other quiz" stands behind it. When the lesson of that next view is not done (`Lesson.left`), "Learn: 3 digits" comes first. More than two mistakes: "Learn: 2 digits" (only while that lesson is not done), "Try again", "Retry missed". One or two mistakes: "Retry missed" first. After any mistake "Again" / "Try again" is yellow (`redo`) and the first button is not green, unless it is "Learn".
 - Only after a round: `HIST.markLine()` shows one line for everything that is new, `Cosmetics.pop()` does the same on pages without a result. A page with a quiz never tells about earlier things, the start page does it once (`Collection.first`).
 - To show a player: `Cosmetics.face(picture, look)`, `titleOf`, `pins`, `tint`, and in a duel `small`, `big`, `boast`, `seat`. All of them drop what they do not know, so nothing from outside gets into the page.
 

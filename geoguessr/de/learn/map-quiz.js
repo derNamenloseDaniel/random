@@ -32,17 +32,18 @@ document.body.innerHTML = `
     <section id="more">${/* what helps most comes first: how to read it, then the list, then more of the country */ ""}
       <details name="more" id="read"><summary>So liest du eine Nummer</summary>${C.lead || ""}<div class="anat">${C.read.map(([n, l, on]) => `<div${on ? ' class="on"' : ""}><b>${n}</b><span>${l}</span></div>`).join("")}</div>${C.intro}</details>
       <details id="codes"><summary id="csum"></summary><div id="chips"></div><p class="small soft">Gelernt ist, was du einmal richtig hattest, egal in welcher Art von Quiz.</p><p class="small soft" id="shade" hidden>Je dunkler die Farbe, desto kleiner die letzte Ziffer. 0 ist am hellsten.</p>${GEO ? '<button class="card" id="tour"><b>Grenztour</b><span class="small soft">Sieh, wo eine Vorwahl endet und die nächste beginnt</span></button>' : ""}</details>${window.relatedHTML?.(C.key) || ""}
-      <details name="more" id="opts"><summary><span>Kartenoptionen</span></summary>
-        <div id="barerow" title="Nur die Vorwahlgebiete und ihre Nummern">${focusBtn}</div>
-        <label class="ck" id="altrow" title="Dicke Grenzen, Vorwahlen nur als Farbe (A)"><input type="checkbox" id="alt"> Provinzgrenzen hervorheben</label>
-        <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Vorwahlgebiete zeigen</label>
-        <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> 4-stellige Vorwahlen zeigen</label></details>
-      <details id="qopts"><summary><span>Quizoptionen</span></summary>
-        <label class="ck"><input type="checkbox" id="oKeep"> Gelöste Vorwahlen auf der Karte lassen</label>
-        <label class="ck"><input type="checkbox" id="oStates"> Namen der Provinzen zeigen</label></details>
       <details name="more" id="about"><summary>Über diese Karte</summary>${window.linksHTML?.(C.links) || ""}<p class="small soft">${C.about} Straßenkarte: Straßen von <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Flüsse und Länder von Natural Earth, Stadtgrößen von <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. Die Nummern im Quiz sind zufällig. Der Fortschritt wird in diesem Browser gespeichert. Für weitere Geräte öffne das Profil auf der Startseite.</p></details>
     </section>
   </aside>
+  ${/* every option of the map and of the quiz. They wait here until settings.js shows them in its window: a new one is a new line here */ ""}
+  <div id="opts" hidden>
+    <div id="barerow" title="Nur die Vorwahlgebiete und ihre Nummern">${focusBtn}</div>
+    <label class="ck" id="altrow" title="Dicke Grenzen, Vorwahlen nur als Farbe (A)"><input type="checkbox" id="alt"> Provinzgrenzen hervorheben</label>
+    <label class="ck" id="blindrow" hidden><input type="checkbox" id="blind" checked> Vorwahlgebiete zeigen</label>
+    <label class="ck" id="fourrow" hidden><input type="checkbox" id="oFour"> 4-stellige Vorwahlen zeigen</label></div>
+  <div id="qopts" hidden>
+    <label class="ck"><input type="checkbox" id="oKeep"> Gelöste Vorwahlen auf der Karte lassen</label>
+    <label class="ck"><input type="checkbox" id="oStates"> Namen der Provinzen zeigen</label></div>
 </main>`;
 
 const $ = s => document.querySelector(s), NS = "http://www.w3.org/2000/svg";
@@ -136,6 +137,7 @@ function base(root) { // offline road map
   el("path", {d:D.prov, class:"b-prov"}, g);
   const all = B.roads.map(r => r[1]).join(""); el("path", {d:all, class:"b-case"}, g); el("path", {d:all, class:"b-road"}, g);
 }
+addEventListener("placenames", () => draw()); // other names of places, see towns.js
 function draw() {
   const R = REG[mode];
   for (const p of panes) {
@@ -156,7 +158,7 @@ const clearCls = (...c) => document.querySelectorAll(".r").forEach(p => p.classL
 const quiet = f => !!FAM[f]?.steps; // an area taught in steps is scattered: its lines are off until somebody wants them, the words are always there
 const linesOf = f => FAM[f]?.plain || !waysOf(f).some(w => w.length > 1) ? [] : waysOf(f); // no line where every code stands alone, or where it would say nothing (plain: two neighbors)
 const VIA = wayVia(Object.values(FAM).flatMap(f => f.ways || []), k => D.r3[k].l); // where a line passes and its numbers stand, map units
-const waysOf = f => (FAM[f]?.ways || []).map(w => w[0].split(" ")), wayName = (w, to = "–") => { const c = w[0].split(" "); return c.length > 2 && c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c[0] + to + c.at(-1) : c.join(" "); }, wayRows = f => FAM[f].ways ? `<ul class="ways${quiet(f) ? " say" : ""}">${FAM[f].ways.map(w => `<li>${wayNums(w[0].split(" "), tint, (k, a, b = FAM[f].plain ? `style="--c:${tint(k)};--w:transparent"` : a) => `<span class="ref ref-k wn" data-ref="k|${k}" ${b}>${k}</span>`)}<span class="wt">${refs.link(esc(w[1]))}</span></li>`).join("")}</ul>` : `<p>${refs.link(esc(FAM[f].k))}</p>`;
+const waysOf = f => (FAM[f]?.ways || []).map(w => w[0].split(" ")), wayName = (w, to = "–") => { const c = w[0].split(" "); return c.length > 2 && c.every((x, i) => !i || +x === +c[i - 1] + 1) ? c[0] + to + c.at(-1) : c.join(" "); }, sum3 = f => { const n = Object.keys(D.r3).filter(k => fam(k) === f && k.length === 3).length; return n ? `<p class="sum3">Anzahl 3-stelliger Gebiete: ${n}</p>` : ""; }, wayRows = f => FAM[f].ways ? `${sum3(f)}<ul class="ways${quiet(f) ? " say" : ""}">${FAM[f].ways.map(w => `<li>${wayNums(w[0].split(" "), tint, (k, a, b = FAM[f].plain ? `style="--c:${tint(k)};--w:transparent"` : a) => `<span class="ref ref-k wn" data-ref="k|${k}" ${b}>${k}</span>`)}<span class="wt">${refs.link(esc(w[1]))}</span></li>`).join("")}</ul>` : `<p>${refs.link(esc(FAM[f].k))}</p>`;
 for (const f in FAM) if (FAM[f].ways) FAM[f].k = FAM[f].ways.map(w => `${wayName(w, " bis ")}: ${w[1]}`).join(" ");
 const recolour = () => { document.querySelectorAll(".r[data-k]").forEach(p => p.style.setProperty("--f", p.style.fill = fillOf(p.dataset.k))); document.querySelectorAll(".subs [data-c]").forEach(p => p.style.setProperty("--f", p.style.fill = tint(p.dataset.c))); };
 const live = () => Q && !Q.over;
@@ -165,8 +167,8 @@ const live = () => Q && !Q.over;
 let open4 = store.get("fourth", false); const FOUR = C.fourth || {}, far4 = k => !!C.apart?.includes(k), say4 = k => FOUR[k].map(r => r[1]).join(". ");
 const rows4 = k => `<ul class="f4">${FOUR[k].map(([d, t]) => `<li><span class="c4">${(d ? d.split(" ").map(x => k + x) : [k]).map(c => `<b style="--c:${tint(k)}"${c.length > 3 ? ` data-ref="k|${c}"` : ""}>${c}</b>`).join("")}</span><span>${refs.link(esc(t))}</span></li>`).join("")}</ul>`, shut4 = (t, html) => `<details class="d4"${open4 ? " open" : ""}><summary>${t}</summary>${html}</details>`;
 const tog4 = ks => !ks.some(k => D.r4?.[k]?.some(r => r[0] !== k)) || mode !== 3 || live() ? "" : `<label class="ck four4"><input type="checkbox" data-four${opt.four ? " checked" : ""}> 4-stellige Vorwahlen zeigen</label>`; // one setting for the map, the lesson and the map options
-const tip4 = (k, end = "") => !FOUR[k] ? "" : far4(k) ? `<div class="hook t4"><h4>${k} ist geteilt: Schau auf die 4. Ziffer</h4>${rows4(k)}${end}</div>` : shut4("Was die 4. Ziffer verrät", rows4(k) + end);
-const now4 = ks => { const f = ks.filter(k => FOUR[k] && far4(k)); return f.length > 2 ? [] : f; }, list4 = ks => { const now = now4(ks), rest = ks.filter(k => FOUR[k] && !now.includes(k)); const end = tog4(ks); return now.map((k, i) => tip4(k, !rest.length && i === now.length - 1 ? end : "")).join("") + (rest.length ? shut4(`Was die 4. Ziffer verrät (${rest.length})`, rest.map(rows4).join("") + end) : now.length ? "" : end); }; // a whole area: with many far pieces (29) they are shown step by step
+const tip4 = (k, top = "", end = "") => !FOUR[k] ? "" : far4(k) ? `<div class="hook t4"><h4>${k} ist geteilt: Schau auf die 4. Ziffer</h4>${top}${rows4(k)}${end}</div>` : shut4("Was die 4. Ziffer verrät", top + rows4(k) + end); // top: the switch for the map, above the list, so nobody has to scroll for it
+const now4 = ks => { const f = ks.filter(k => FOUR[k] && far4(k)); return f.length > 2 ? [] : f; }, list4 = ks => { const now = now4(ks), rest = ks.filter(k => FOUR[k] && !now.includes(k)); const whole = ks.length > 1 && mode === 3 && D.r4 ? ks.filter(k => byKey[3][k].every(c => c.length < 4)) : [], end = (whole.length ? `<p class="small soft">Nur 3 Ziffern: ${refs.link(whole.join(", "))}</p>` : ""), top = tog4(ks); /* complete with three: nothing is missing in the list */ return now.map((k, i) => tip4(k, !rest.length && !i ? top : "", !rest.length && i === now.length - 1 ? end : "")).join("") + (rest.length ? shut4(`Was die 4. Ziffer verrät (${rest.length})`, top + rest.map(rows4).join("") + end) : now.length ? "" : end + top); }; // a whole area: with many far pieces (29) they are shown step by step
 const text4 = (ks, all) => ks.filter(k => FOUR[k] && (all || open4 || now4(ks).includes(k))).map(say4).join(". "); // what is written right now: the map shows these towns
 document.addEventListener("change", e => { if (e.target.matches?.("[data-four]")) $("#oFour").click(); });
 document.addEventListener("toggle", e => { if (!e.target.matches?.(".d4") || open4 === e.target.open) return; open4 = e.target.open; store.set("fourth", open4); if (lesson) lesson.again?.(); else paint(); }, true);
@@ -190,18 +192,21 @@ function closeUp(f, stay) { // f: the area, null: back to where the map was. sta
 }
 function nearBtn() { const b = $("#near"); if (!b || !shown) return; const f = fam(shown), on = f === near2d; b.textContent = on ? "Zurück zur ganzen Karte" : `${f}x vergrößern`; b.setAttribute("aria-pressed", on); b.onclick = () => { closeUp(on ? null : f); if (narrow()) scrollTo(0, 0); }; } // on a phone the map is above
 /* a 2-digit area in its own color: which provinces, which big cities */
-const bigOf = z => { const seen = new Set(); return CODES.filter(c => c.startsWith(z) && D.towns[c][3] >= 400).sort((a, b) => D.towns[b][3] - D.towns[a][3]).filter(c => !seen.has(city(c)) && seen.add(city(c))).slice(0, 5); };
-const zoneInfo = (z, zoneOpen) => {
+const LEARNT = new Set(Object.values(C.learn || {}).flat()); // C.learn: the cities to remember in a 2-digit area, chosen by hand
+const bigOf = z => { if (C.learn?.[z]) return C.learn[z].map(t => CODES.find(c => c.startsWith(z) && city(c) === t)).filter(Boolean); const seen = new Set(); return CODES.filter(c => c.startsWith(z) && D.towns[c][3] >= 400).sort((a, b) => D.towns[b][3] - D.towns[a][3]).filter(c => !seen.has(city(c)) && seen.add(city(c))).slice(0, 5); };
+const zoneInfo = (z, zoneOpen, end = "") => { // end: a button at the bottom of the section, also there while it is folded
   const f = FAM[z], ks = Object.keys(D.r3).filter(k => fam(k) === z), cs = CODES.filter(c => c.startsWith(z)), l = t => t.split(", ").map(refs.prov).join(", "), all = f.all ? l(f.all) : f.part ? "" : [...new Set(cs.map(c => D.towns[c][0]))].map(refs.prov).join(", ");
   const big = bigOf(z).map(c => refs.town(city(c), D.towns[c][1], D.towns[c][2])).join(", ");
-  return `<section class="zone${zoneOpen ? "" : " shut"}" style="--c:${tint(z)}"><button class="zh" id="zh" aria-expanded="${zoneOpen}" aria-controls="zi"><span>${esc(f.n.split(":")[0])}</span><small>${ks.length} ${(ks.length) === 1 ? "Vorwahl" : "Vorwahlen"}</small></button><div class="zi" id="zi"><div><dl><dt>Provinzen</dt><dd>${[all, f.part ? `${all ? "Teile" : "Teile"} von ${l(f.part)}` : ""].filter(Boolean).join(" und ")}</dd><dt>Große Städte</dt><dd>${big}</dd></dl></div></div></section>`;
+  return `<section class="zone${zoneOpen ? "" : " shut"}" style="--c:${tint(z)}"><button class="zh" id="zh" aria-expanded="${zoneOpen}" aria-controls="zi"><span>${esc(f.n.split(":")[0])}</span><small>${ks.length} ${(ks.length) === 1 ? "Vorwahl" : "Vorwahlen"}</small></button><div class="zi" id="zi"><div><dl><dt>Provinzen</dt><dd>${[all, f.part ? `${all ? "Teile" : "Teile"} von ${l(f.part)}` : ""].filter(Boolean).join(" und ")}</dd><dt>Große Städte</dt><dd>${big}</dd></dl></div></div>${end}</section>`;
 };
+/* how far a 2-digit area is, for the ring around its number: "full" = every code right the last time, in one kind of quiz, "some" = tried, "" = not tried yet */
+const farOf = f => { const ks = Object.keys(D.r3).filter(k => fam(k) === f), ts = kinds(); return ts.some(t => [false, true].some(r => rightOf(ks, false, r, t) === asked(ks, t).length)) ? "full" : ks.some(k => SEEN[k] || ts.some(t => lv(own(k, t)) > 0 || rightOf([k], false, false, t))) ? "some" : ""; }, FAR = {full:"alles richtig", some:"noch nicht alles richtig", "":"noch nicht versucht"};
 function list2d() { // nothing is open: the 2-digit areas. A click opens one like in the lesson: its section, the map close up with its lines
   const fs = Object.keys(D.r2), n = near2d && Object.keys(D.r3).filter(k => fam(k) === near2d).length, line = near2d && linesOf(near2d).length;
   const say = f => f ? `<b>${f}</b> ${esc(FAM[f].n)}` : matchMedia("(hover:hover)").matches ? "Zeig auf ein Gebiet, um es auf der Karte zu sehen." : "Tipp auf ein Gebiet, um es zu vergrößern.";
-  const card = near2d ? `<div class="fz">${zoneInfo(near2d, open2d)}${FAM[near2d].k ? `<div class="hook">${viewBtns(line)}${wayRows(near2d)}</div>${list4(Object.keys(D.r3).filter(k => fam(k) === near2d))}` : ""}${n > 1 ? `<button class="btn main" id="drill2">${near2d}x üben (${n} Vorwahlen)</button>` : ""}</div>` : "";
-  return {html:`<div class="fams"><div class="ft" style="--n:${perRow(fs.length)}">${fs.map(f => `<button data-f="${f}" style="--c:${tint(f)}" aria-pressed="${f === near2d}"${f === near2d ? ` title="Zurück zur ganzen Karte"` : ""}>${f}</button>`).join("")}</div>${near2d ? card : `<p class="small soft">${say()}</p>`}</div>`,
-    wire(box) { tie(box.querySelector(".ft"), box.querySelector(".fz")); const p = box.querySelector(".fams p"); box.querySelectorAll("[data-f]").forEach(b => { const f = b.dataset.f, on = v => { if (!p) return; hov2d = v ? f : null; p.innerHTML = say(v ? f : null); flat2d(); paint(); };
+  const card = near2d ? `<div class="fz">${zoneInfo(near2d, open2d, n > 1 ? `<button class="btn main" id="drill2">${near2d}x üben (${n} Vorwahlen)</button>` : "")}${FAM[near2d].k ? `<div class="hook">${viewBtns(line)}${wayRows(near2d)}</div>${list4(Object.keys(D.r3).filter(k => fam(k) === near2d))}` : ""}</div>` : "";
+  return {html:`<div class="fams"><div class="ft" style="--n:${perRow(fs.length)}">${fs.map(f => `<button data-f="${f}" class="${farOf(f)}" style="--c:${tint(f)}" aria-pressed="${f === near2d}" aria-label="${f}, ${FAR[farOf(f)]}"${f === near2d ? ` title="Zurück zur ganzen Karte"` : ""}>${f}</button>`).join("")}</div>${near2d ? card : `<p class="small soft">${say()}</p>`}</div>`,
+    wire(box) { tie(box.querySelector(".ft"), box.querySelector(".fz")); const p = box.querySelector(".fams>p"); /* only the hint of the closed list, never a line inside an open area */ box.querySelectorAll("[data-f]").forEach(b => { const f = b.dataset.f, on = v => { if (!p) return; hov2d = v ? f : null; p.innerHTML = say(v ? f : null); flat2d(); paint(); };
       b.onpointerenter = e => { if (e.pointerType !== "touch") on(true); }; b.onpointerleave = e => { if (e.pointerType !== "touch" && hov2d) on(false); }; b.onfocus = () => { if (b.matches(":focus-visible")) on(true); }; b.onblur = () => { if (hov2d) on(false); };
       b.onclick = e => { if (f === near2d) { closeUp(null); $(`.fams [data-f="${f}"]`)?.focus({preventScroll:true}); return; } open2d = true; closeUp(f); $(`.fams [data-f="${f}"]`)?.focus({preventScroll:true}); $(".fams .zone")?.classList.add("new"); }; });
       const flap = () => { open2d = !open2d; $(".fams .zone").classList.toggle("shut", !open2d); $("#zh").setAttribute("aria-expanded", open2d); }; /* the label opens and leaves the area, the title only folds the section, as in the lesson */
@@ -239,9 +244,15 @@ function partOf(k, x, y) { // which of the separate parts of an area a city is i
 }
 const MARKS = GEO ? Object.entries(C.marks).flatMap(([k, ts]) => { const seen = new Set(); return ts.map((t, i) => { const c = baseCity[t], q = partOf(k, c[1], c[2]), first = !seen.has(q); seen.add(q); return {k, i:first ? 0 : Math.max(i, 1), c}; }); }).sort((a, b) => a.i - b.i || b.c[3] - a.c[3]) : [];
 let refs = {link:t => t.replace(/[[\]]/g, ""), towns:() => [], codeAt:() => null, draw() {}, code:() => null, four:() => null, moved() {}, again() {}, prov:esc, river:esc, town:esc}; // places and codes named in a hint, see refs.js
+/* towns that lie where the code of their own area stands, such as Chacabuco in 235: from closer up they come before the codes, which move aside */
+const BELOW = new Set(GEO && D.r3 ? GEO.base.cities.filter(c => c[3] >= 20 && D.r3[townOf[c.slice(1, 3)]]?.l.some(l => Math.hypot(l[0] - c[1], l[1] - c[2]) < 3)).map(c => c[0]) : []), below = (s, write) => { if (mode === 3 && s > 5.5) for (const c of SMALL) if (BELOW.has(c[0]) && c[4] * s >= 64) write(c); };
 /* every other town: written as soon as the next more important place is far enough away on the screen, so empty regions show villages early and a name stays while zooming in */
 const SMALL = GEO ? (() => { const big = GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]); return [...big.map((c, i) => [...c, Math.min(...big.slice(0, i).map(o => Math.hypot(o[1] - c[1], o[2] - c[2])), 999)]), ...GEO.towns || []].sort((a, b) => b[4] - a[4]); })() : [];
 function smallTowns(p, s, gap, write) { if (p === panes[0] && zoomed(s) < 1.2) return; /* only big cities while the whole country is in view */ for (const c of SMALL) { if (c[4] * s < gap) break; if (p.sees(c[1], c[2])) write(c); } }
+/* the few names of a running quiz: capitals count three times. The cities chosen by hand (C.learn) come as soon as somebody zooms in. Villages only from close up, a full map is harder to read than an empty one.
+   first: written before the codes, which move aside: the two most important cities always, others when there is room */
+const CALM = GEO ? GEO.base.cities.filter(c => c[3] > 0).map(c => [c, c[3] * (townDot(c[0]).cap ? 3 : 1)]).sort((a, b) => b[1] - a[1]).map(c => c[0]) : [];
+const calmTowns = z => { const n = (narrow() ? 12 : 24) * Math.max(1, z / 2) ** 1.8 | 0, near = z > 1.6; return {first:CALM.filter((c, i) => i < 2 || c[3] > BIG && (z >= 2.5 || near && LEARNT.has(c[0]))), then:CALM.filter((c, i) => i < n || near && LEARNT.has(c[0]))}; };
 const isMark = t => MARKS.some(m => m.c[0] === t), popAt = GEO ? Object.fromEntries(GEO.base.cities.map(c => [c.slice(1, 3), c[3]])) : {}, pop = c => popAt[D.towns[c].slice(1, 3)] || 0;
 const FIRST = MARKS.filter(m => !m.i).map(m => m.c), byPop = GEO ? GEO.base.cities.filter(c => c[3] > 0).sort((a, b) => b[3] - a[3]) : [];
 const picks = z => { // 2 digits: big cities first, then a small town for every separate part that has none, then more towns when zoomed in
@@ -256,12 +267,12 @@ function roadLabels(p, s, free, named, anchors) {
   const g = p.gB, B = GEO.base, main = p === panes[0], z = main ? zoomed(s) : p === lens ? 3 : 1.5, spots = anchors || !main ? p.spots = [] : p.spots, inside = (x, W) => main || (x > p.b[0] && x + W / s < p.b[0] + p.b[2]), later = (x, y, W, H, t) => mode === 2 && FIRST.some(c => c[0] !== t && c[3] > (baseCity[t]?.[3] || 0) / 2 && !named.has(c[0]) && c[1] > x - 5 / s && c[1] < x + (W + 5) / s && Math.abs(c[2] - y) < (H / 2 + 5) / s), room = (x, y, W, H, t) => inside(x, W) && !later(x, y, W, H, t) && free(x, y, W, H); // later: the dot of a main city of similar size that is still to come
   const town = ([t, x, y, w], gap, rows = [0]) => { // rows: heights the name may be written at, next to its dot
     if (!p.sees(x, y) || named.has(t) || spots.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, gap))) return;
-    const f = w > BIG ? 13.5 : w > 20 ? 12.5 : 11.5, o = Math.max(0, dotOf(x, y, t).out - 3); let left, dy = 0, n = [t, C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12 + o; return rows.some(d => { dy = d / s; const n0 = free.used.length; if (Math.abs(d) > 9 && !free(x - 5 / s, y, 10, 10)) return false; /* a small shift still covers the dot */ left = !room(x - 5 / s, y + dy, W, f + 5, t); const fits = !left || room(x + (5 - W) / s, y + dy, W, f + 5, t); if (!fits) free.used.length = n0; return fits; }); }); if (!n) return; spots.push([x, y]); named.add(t);
+    const f = w > BIG ? 13.5 : w > 20 ? 12.5 : 11.5, o = Math.max(0, dotOf(x, y, t).out - 3); let left, dy = 0, n = [mapName(t, x), C.short?.[t]].find(n => { if (!n) return false; const W = n.length * f * .56 + 12 + o; return rows.some(d => { dy = d / s; const n0 = free.used.length; if (Math.abs(d) > 9 && !free(x - 5 / s, y, 10, 10)) return false; /* a small shift still covers the dot */ left = !room(x - 5 / s, y + dy, W, f + 5, t); const fits = !left || room(x + (5 - W) / s, y + dy, W, f + 5, t); if (!fits) free.used.length = n0; return fits; }); }); if (!n) return; spots.push([x, y]); named.add(t);
     drawDot(g, x, y, s, {}, "b-dot", t);
-    el("text", {x:x + (left ? -6 - o : 6 + o) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":w > 20 ? 600 : 500}, g).textContent = n;
+    named4(el("text", {x:x + (left ? -6 - o : 6 + o) / s, y:y + dy + f * .34 / s, "text-anchor":left ? "end" : "start", class:"b-city", "font-size":f / s, "stroke-width":3 / s, "font-weight":w > 20 ? 600 : 500}, g), t).textContent = n;
   };
   const provs = f => { if (main) provNames(p, s, free, f, "b-big" + (mode === 3 ? " low" : ""), null, named); };
-  if (anchors && mode === 3) { if (z > 2.5) for (const c of byRank) if (MAIN3.has(c[0]) && c[3] > BIG) town(c, 64); if (z > 2.5) smallTowns(p, s, 130, c => town(c, 64)); return; }
+  if (anchors && mode === 3) { if (z > 2.5) for (const c of byRank) if (MAIN3.has(c[0]) && c[3] > BIG) town(c, 64); below(s, c => town(c, 64)); if (z > 2.5) smallTowns(p, s, 130, c => town(c, 64)); return; }
   if (mode === 2) {
     if (anchors) { for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0); return; }
     if (!main) for (const c of B.cities) if (C.anchors.includes(c[0])) town(c, 0);
@@ -277,42 +288,44 @@ function roadLabels(p, s, free, named, anchors) {
     }
   }
   if (mode === 3 && z > 1.6) provs(10);
-  if (main) for (const [t, x, y] of C.near) { const W = t.length * 8.4; if (p.sees(x, y) && free(x - W / 2 / s, y, W, 17)) el("text", {x, y:y + 5 / s, class:"b-land", "font-size":14.5 / s, "stroke-width":3 / s}, g).textContent = t; }
+  if (main) for (const [name, x, y] of C.near) { const t = PlaceNames.en(name), W = t.length * 8.4; if (p.sees(x, y) && free(x - W / 2 / s, y, W, 17)) el("text", {x, y:y + 5 / s, class:"b-land", "font-size":14.5 / s, "stroke-width":3 / s}, g).textContent = t; }
 }
 /* province names, long ones in two lines; small provinces get theirs when zoomed in */
 const roomy = GEO ? GEO.base.provs.map(a => Math.min(...GEO.base.provs.filter(b => b !== a).map(b => Math.hypot(a[1] - b[1], a[2] - b[2])))) : [];
 function provNames(p, s, free, f, c, only, named) {
-  GEO.base.provs.forEach(([t, x, y], i) => {
-    if (!p.sees(x, y) || (only && !only(x, y))) return;
-    if (named?.has(t)) { const q = GEO.base.cities.find(q => q[0] === t); if (q && Math.hypot(q[1] - x, q[2] - y) * s < 62) return; } // the city next to it already says so
+  GEO.base.provs.forEach(([name, x, y], i) => {
+    const t = PlaceNames.en(name, x); if (!p.sees(x, y) || (only && !only(x, y))) return;
+    if (named?.has(name)) { const q = GEO.base.cities.find(q => q[0] === name); if (q && Math.hypot(q[1] - x, q[2] - y) * s < 62) return; } // the city next to it already says so
     const m = t.length > 10 && t.includes(" ") ? t.lastIndexOf(" ", Math.max(t.indexOf(" "), t.length * .6)) : 0, L = m ? [t.slice(0, m), t.slice(m + 1)] : [t], W = Math.max(...L.map(l => l.length)) * f * .8, H = L.length * (f + 2), d = roomy[i] * s; if (W / 2 > d) return;
     for (const [dx, dy] of [[0, 0], [0, 16], [0, -16], [-14, 16], [14, 16], [-14, -16], [14, -16], [0, 26], [0, -26], [-18, 0], [18, 0], [0, 38], [0, -38]]) { if (Math.hypot(dx, dy) > d * .5 + 6) continue; if (!free(x + (dx - W / 2) / s, y + dy / s, W, H)) continue;
-      L.forEach((l, n) => { el("text", {x:x + dx / s, y:y + (dy + (n - (L.length - 1) / 2) * (f + 2) + f * .36) / s, class:c, "font-size":f / s, "stroke-width":3 / s}, p.gB).textContent = l.toUpperCase(); }); return; }
+      L.forEach((l, n) => { const e = el("text", {x:x + dx / s, y:y + (dy + (n - (L.length - 1) / 2) * (f + 2) + f * .36) / s, class:c, "font-size":f / s, "stroke-width":3 / s}, p.gB); e.textContent = l.toUpperCase(); if (t !== name) e.dataset.n = name.toUpperCase(); }); return; }
   });
 }
 function focus() { // quiz: the other regions step back a little while one is pointed at
   $("#stage").classList.toggle("focus", !guide && !lesson && (!!document.querySelector(".r.hot") || (!!pinned && !live())));
 }
 /* dots of cities: size by people, a second ring for capitals (towns.js) */
-const TOWN = GEO ? Object.fromEntries([...GEO.towns || [], ...GEO.base.cities].map(c => [c.slice(1, 3), c])) : {}, dotOf = (x, y, t) => townDot(TOWN[[x, y]]?.[0] || t, TOWN[[x, y]]?.[3] || 10);
+const TOWN = GEO ? Object.fromEntries([...GEO.towns || [], ...GEO.base.cities].map(c => [c.slice(1, 3), c])) : {}, TOPS = {}, dotOf = (x, y, t) => { const c = TOWN[[x, y]]; return townDot(c?.[0] || t, c?.[3] || 10, c && c[3] < TOPS[c[0]]); }; for (const c of Object.values(TOWN)) TOPS[c[0]] = Math.max(TOPS[c[0]] || 0, c[3] || 0); // the village Rawson is not the capital Rawson
 const drawDot = (g, x, y, s, a = {}, c = "dot", t) => { const d = dotOf(x, y, t); if (d.cap) el("circle", {cx:x, cy:y, r:d.out / s, class:"cap" + (c === "dot" ? "" : " low"), ...a}, g); el("circle", {cx:x, cy:y, r:d.r / s, class:c + (d.cap ? " in" : ""), ...a}, g); };
-// writes a name at the first free place around its dot
+// writes a name at the first free place around its dot. Learned or asked: as in the texts, everything else like PlaceNames says. data-n: the name it has in the texts
+const named4 = (e, t) => { if (PlaceNames.on) e.dataset.n = t; return e; }, mapName = (t, x, c = "") => PlaceNames.of(t, x, !!lesson || !!guide || c.includes("told"))[0], textName = e => e.dataset.n || e.textContent;
 function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names this place, so it is written even where it is tight
-  const w = t.length * f * .55 + 6, W = map.clientWidth, o = Math.max(0, dotOf(x, y, t).out - 3.2); let tight = null; // o: a bigger dot pushes the name out
-  for (const [dx, dy, a] of [[8 + o, 4.5, "start"], [-8 - o, 4.5, "end"], [8 + o, 17, "start"], [-8 - o, 17, "end"], [8 + o, -9, "start"], [-8 - o, -9, "end"], [0, 18 + o, "middle"], [0, -9 - o, "middle"], [0, 29 + o, "middle"], [0, -20 - o, "middle"]]) {
-    const X = x + (a === "end" ? -7 - o - w : a === "middle" ? -w / 2 : 7 + o) / s; if (p === lens && (X < p.b[0] || X + w / s > p.b[0] + p.b[2]) || (lesson || guide || must) && p.svg === map && (X * s + V.x < 2 || X * s + w + V.x > W - 2)) continue; // would be cut off
+  const W = map.clientWidth, o = Math.max(0, dotOf(x, y, t).out - 3.2), n = t; t = mapName(t, x, c); const w = t.length * f * .55 + 6; let tight = null; // o: a bigger dot pushes the name out
+  const lines = lesson && p.svg === map ? [...p.gB.querySelectorAll(".route:not(.back)")].flatMap(pointsOf) : [], ways = lines.length ? [lines, null] : [null]; /* first a place beside the pattern line of the lesson, then any */ for (const way of ways) for (const [dx, dy, a] of [[8 + o, 4.5, "start"], [-8 - o, 4.5, "end"], [8 + o, 17, "start"], [-8 - o, 17, "end"], [8 + o, -9, "start"], [-8 - o, -9, "end"], [0, 18 + o, "middle"], [0, -9 - o, "middle"], [0, 29 + o, "middle"], [0, -20 - o, "middle"]]) {
+    const X = x + (a === "end" ? -7 - o - w : a === "middle" ? -w / 2 : 7 + o) / s; if (p === lens && (X < p.b[0] || X + w / s > p.b[0] + p.b[2]) || (lesson || guide || must || PlaceNames.on) && p.svg === map && (X * s + V.x < 2 || X * s + w + V.x > W - 2 || PlaceNames.on && !must && (y * s + V.y + dy < f || y * s + V.y + dy > map.clientHeight - 4))) continue; // would be cut off
     tight ||= [dx, dy, a];
-    if (free(X, y + (dy - 4.5) / s, w, f + 1)) { put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5).setAttribute("text-anchor", a); return true; }
+    if (way && way.some(q => q[0] > X - 3 / s && q[0] < X + (w + 1) / s && Math.abs(q[1] - y - (dy - 4.5) / s) * s < f / 2 + 6)) continue; // on the line of the pattern
+    if (free(X, y + (dy - 4.5) / s, w, f + 1)) { named4(put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5), n).setAttribute("text-anchor", a); return true; }
   }
   if (!must) return false;
-  const [dx, dy, a] = tight || [(Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x * s + V.x)) - x * s - V.x), -9, "middle"], X = (x + (dx - (a === "end" ? w : a === "middle" ? w / 2 : 0)) / s) * s, Y = y * s + dy - 4.5; free.used.push([X, Y - f / 2, X + w, Y + f / 2]); put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5).setAttribute("text-anchor", a); return true;
+  const [dx, dy, a] = tight || [(Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x * s + V.x)) - x * s - V.x), -9, "middle"], X = (x + (dx - (a === "end" ? w : a === "middle" ? w / 2 : 0)) / s) * s, Y = y * s + dy - 4.5; free.used.push([X, Y - f / 2, X + w, Y + f / 2]); named4(put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5), n).setAttribute("text-anchor", a); return true;
 }
 let picker = null; const picking = () => !!picker?.on; // choosing a quiz (picker.js): the map shows what a choice contains
 const isPure = () => bare && !road && !guide && !lesson && !picking(); // focus mode: pointing and clicking do nothing, a search still shows the place
 function paint() { glide.hold(repaint); } // a real function: picker.js calls window.paint
 function repaint() { // everything with a constant on-screen size
   glide.drawn(V); view.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`);
-  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4 || live(); $("#barerow").hidden = road || !!guide || live(); // the border tour needs its towns
+  const pure = isPure(); document.body.classList.toggle("pure", pure); document.body.classList.toggle("alt", alt && !road && !guide && !lesson && !pure); $("#altrow").hidden = road || !!guide; $("#fourrow").hidden = mode !== 3 || !D.r4; $("#barerow").hidden = road || !!guide; for (const id of ["bare", "blind", "oFour"]) $("#" + id).disabled = live(); /* not in the middle of a round */ // the border tour needs its towns
   view.classList.toggle("sect", section()); focus(); placeLens(); view.classList.toggle("far", zoomed(V.s) < 1.7);
   const simple = document.body.matches(".clean:not(.road)"), lines = mode !== 3 || simple ? [] : lesson ? lesson.route || [] : picking() ? picker.line ? linesOf(setId) : [] : section() ? linesOf(near2d) : pattern() ? linesOf(fam(pinned)) : [], route = lines[0]?.[0] && quiet(fam(lines[0][0])) && document.body.classList.contains("nolines") ? [] : lines, onWay = new Set(route.flat().filter(k => VIA[k]));
   for (const p of panes) {
@@ -326,6 +339,8 @@ function repaint() { // everything with a constant on-screen size
     }
     for (const k of lesson?.test?.once || []) if (REG[mode][k]) el("path", {d:REG[mode][k].d, class:"once"}, p.gB);
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labeled
+    const quizNames = main && live() && !road && !bare && GEO, names4 = quizNames && calmTowns(Math.max(1, zoomed(s))), at = [], add = ([t, x, y, w], gap = 0) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < (gap || (dotOf(x, y, t).cap || w > 2 * BIG ? 28 : 56))) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
+    if (names4) for (const c of names4.first.slice(0, 2)) if (!Q.told || c[0] !== city(Q.told)) add(c); // the capital keeps its place whatever was answered
     const solved = pure || p === lens ? null : lesson ? lesson.test && lesson.told : live() && Q.told; if (solved && main) { // the town the solution names is always on the map, before everything else
       const [, x, y] = D.towns[solved], t = city(solved); if (p.sees(x, y)) { free(x - 5 / s, y, 10, 10); nameTown(p, s, free, put, x, y, t, "town told", 13, true); drawDot(p.gX, x, y, s, {}, "dot told", t); named.add(t); } }
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
@@ -337,7 +352,7 @@ function repaint() { // everything with a constant on-screen size
       const dot = c => free(D.towns[c][1] - 4 / s, D.towns[c][2], 8, 8), name1 = c => nameTown(p, s, free, put, D.towns[c][1], D.towns[c][2], city(c), "town", p === lens ? 13 : 12);
       if (!cs.length) return; const n = free.used.length; let open = cs.map(() => true), first = true; cs.forEach(dot); // names stay off all dots
       if (!name1(cs[0])) { // the main city always gets its name, even if smaller towns have to go
-        free.used.length = n; dot(cs[0]); first = name1(cs[0]) || p === lens || cs.length === n0; if (!first || p !== lens) {} else if (![...p.gX.childNodes].some(e => e.textContent === city(cs[0]))) put(p.gX, p.b[0] + p.b[2] / 2, D.towns[cs[0]][2] + 18 / s, city(cs[0]), "town", 12, 3.5).setAttribute("text-anchor", "middle");
+        free.used.length = n; dot(cs[0]); first = name1(cs[0]) || p === lens || cs.length === n0; if (!first || p !== lens) {} else if (![...p.gX.childNodes].some(e => textName(e) === city(cs[0]))) named4(put(p.gX, p.b[0] + p.b[2] / 2, D.towns[cs[0]][2] + 18 / s, mapName(city(cs[0]), D.towns[cs[0]][1]), "town", 12, 3.5), city(cs[0])).setAttribute("text-anchor", "middle");
         open = cs.map((c, i) => !i || dot(c));
       }
       cs.forEach((c, i) => { // no dot without a name: towns that do not fit show up when zooming in
@@ -346,12 +361,13 @@ function repaint() { // everything with a constant on-screen size
       });
     };
     const at3 = [], mains = min => { // 3 digits, code map: main cities. The big ones come before the codes, which move aside
-      if (pure || mode !== 3 || !GEO || road || guide || lesson && lesson.towns !== "auto" || p === lens) return; const z = main ? zoomed(s) : 1.5; if (min === BIG && z < 2.5) return;
-      const own = !lesson && !live() && only2d(); for (const [t, x, y, w] of byRank) if ((own ? min !== BIG && townOf[[x, y]]?.slice(0, 2) === own : MAIN3.has(t) && w > (min === BIG ? BIG : min / z ** 2)) && p.sees(x, y) && !named.has(t) && !at3.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, dotOf(x, y, t).cap ? 44 : 64)) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => { const e = put(p.gL, ...a); if (lesson) e.setAttribute("data-of", townOf[[x, y]]); return e; }, x, y, t, "town", 12)) { at3.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, lesson ? {"data-of":townOf[[x, y]]} : {}, "dot", t); }
+      if (pure || mode !== 3 || !GEO || road || guide || live() || lesson && lesson.towns !== "auto" || p === lens) return; const z = main ? zoomed(s) : 1.5; const early = t => min === BIG && z >= 2.5 && LEARNT.has(t) && !MAIN3.has(t) && D.towns[Object.keys(D.towns).find(c => city(c) === t)]?.[3] > BIG; /* Zárate: a small area right beside Buenos Aires, its code moves aside */ if (min === BIG && z < 2.5) return;
+      const own = !lesson && !live() && only2d(); for (const [t, x, y, w] of byRank) if ((own ? min !== BIG && townOf[[x, y]]?.slice(0, 2) === own : early(t) || MAIN3.has(t) && w > (min === BIG ? BIG : min / z ** 2)) && p.sees(x, y) && !named.has(t) && !at3.some(q => Math.hypot(q[0] - x, q[1] - y) * s < near2(w, early(t) ? 30 : dotOf(x, y, t).cap ? 44 : 64)) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => { const e = put(p.gL, ...a); if (lesson) e.setAttribute("data-of", townOf[[x, y]]); return e; }, x, y, t, "town", 12)) { at3.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, lesson ? {"data-of":townOf[[x, y]]} : {}, "dot", t); }
     };
     if (guide) drawGuide(p, s, put, free, named); // first: codes and other names move aside
+    if (names4) { for (const c of names4.first) add(c); below(s, c => add(c, 64)); }
     if (p === lens) cities(); mains(BIG); if (lesson) p.spots = []; else if (road && GEO && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
-    const under = []; dots = simple ? [] : lesson && lesson.towns !== "auto" ? lesson.towns.map(c => D.towns[c] ? [lesson.towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3), Object.keys(byKey[mode]).find(k => byKey[mode][k].includes(c))] : [...baseCity[c].slice(0, 3), MARKS.find(m => m.c[0] === c)?.k]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && !pure && p !== lens ? marksFor(p, s) : []; const told = lesson ? new Set(lesson.also.map(t => t[3])) : new Set(); dots.sort((a, b) => told.has(b[0]) - told.has(a[0])); for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
+    const under = [], towns = lesson?.few && s < fitted(lesson.box()).s * 1.3 ? lesson.few : lesson?.towns; /* few: as long as nobody has zoomed in */ dots = simple ? [] : lesson && towns !== "auto" ? towns.map(c => D.towns[c] ? [towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3), Object.keys(byKey[mode]).find(k => byKey[mode][k].includes(c))] : [...baseCity[c].slice(0, 3), MARKS.find(m => m.c[0] === c)?.k]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && !pure && p !== lens ? marksFor(p, s) : []; const told = lesson ? new Set(lesson.also.map(t => t[3])) : new Set(); dots.sort((a, b) => told.has(b[0]) - told.has(a[0])); for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
     for (const k of labelSet()) { const on = big && (shown === k || also === k); if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else
       const l = REG[mode][k].l.filter((q, i) => partSeen(k, i)); if (!l.length) continue; const via = p !== lens && onWay.has(k) ? VIA[k].filter(v => v[2]) : [], far = (v, q) => Math.hypot(v[0] - q[0], v[1] - q[1]), taken = via.map(v => l.reduce((a, q) => far(v, q) < far(v, a) ? q : a)); [...via.map(([x, y]) => [x, y, l[0][2], 1]), ...l.filter(q => !taken.includes(q))].forEach(([x, y, r, own], i) => { // on a line the numbers stand on it
         if (!p.sees(x, y)) return; const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5;
@@ -364,11 +380,10 @@ function repaint() { // everything with a constant on-screen size
     if (lesson?.four && p !== lens) for (const [c, , [x, y]] of D.r4[lesson.four]) if (p.sees(x, y)) { put(p.gL, x, y, c, "lab", 17); free(x - 22 / s, y, 44, 18); }
     for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && (told.has(t) || !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s)) && [t, C.short?.[t]].filter(Boolean).some((n, i, l) => nameTown(p, s, free, (g, ...a) => { const e = put(faded ? p.gL : g, ...a); if (lesson) e.setAttribute("data-of", k); return e; }, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5, told.has(t) && i === l.length - 1))) { drawDot(faded ? p.gL : p.gX, x, y, s, {"data-of":k}, "dot", t); named.add(t); } }
     if (lesson && !road && main && mode === 2 && GEO) { const rs = lesson.on.map(k => view.querySelector(`.r[data-k="${k}"]`)); provNames(p, s, free, 11, "b-big in", (x, y) => rs.some(r => r.isPointInFill(new DOMPoint(x, y))), named); } // province names are on the game map too
-    if (main && live() && !road && !bare && GEO) { // quiz options, not in focus mode: something to go by
-      const z = Math.max(1, zoomed(s)), at = [], add = ([t, x, y, w]) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < 56) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
-      byPop.slice(0, (narrow() ? 14 : 30) * z ** 1.8 | 0).forEach(add);
+    if (quizNames) { // quiz options, not in focus mode: something to go by
+      for (const c of names4.then) add(c); for (const c of CALM) add(c, narrow() ? 110 : 150); // no large part of the map without a name
       if (opt.states) provNames(p, s, free, narrow() ? 10 : 11, "b-big in", null, named);
-      smallTowns(p, s, 96, add);
+      if (zoomed(s) > 4) smallTowns(p, s, 120, c => add(c));
     }
     if (!guide && !pure && p !== lens) {
       cities();
@@ -451,10 +466,18 @@ for (const p of panes) {
   p.svg.addEventListener("pointerover", e => { const k = e.target.dataset?.k, c = e.target.dataset?.c || null; if (e.pointerType === "touch" || c && c === at4) return; /* drawn anew below the mouse */ if (c !== at4) { at4 = c; paint(); } if (lesson) return lesson.over(k, e); if (picking()) return picker.hover(k); clearCls("hot"); if (live() && (road || Q.type !== "find")) return; if (k) cls(k, "hot"); if (live()) return focus(); if (isPure()) return; hov = k || null; if (!pinned) { src = p; curY = e.clientY; } if (near2d && !shown) document.querySelectorAll(".fams .wn").forEach(e => e.classList.toggle("at", e.textContent === k)); else if (!pinned && !guide && k) show(k); paint(); });
   p.svg.addEventListener("pointerleave", e => { if (e.pointerType === "touch") return; clearCls("hot"); hov = at4 = null; if (lesson) return lesson.over(null); if (picking()) return picker.hover(null); if (live()) return focus(); if (isPure()) return; if (!pinned && !guide) show(null); paint(); });
 }
-/* one 4-digit code, pointed at on the map or in the text: both look the same */
+/* the towns of a code that is pointed at, as long as it is: only where there is room, never over a number, a name or the gap between two places of the code */
+const gaps = {}, gapsOf = k => gaps[mode + k] ||= (() => { const parts = REG[mode][k].d.split("M").filter(Boolean).map(d => [...d.matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)].map(q => [+q[1], +q[2]])), out = []; parts.forEach((a, i) => parts.slice(i + 1).forEach(b => { for (const v of a) { const w = b.reduce((q, z) => Math.hypot(z[0] - v[0], z[1] - v[1]) < Math.hypot(q[0] - v[0], q[1] - v[1]) ? z : q); out.push([(v[0] + w[0]) / 2, (v[1] + w[1]) / 2, Math.hypot(v[0] - w[0], v[1] - w[1])]); } })); return out; })();
+function moreTowns(p, s, cs, n, {cls:c = "extra", k, must} = {}) {
+  const g = el("g", {class:c}, p.gT), free = space(s), has = new Set(), put = (_, x, y, t, c, f, w = 3) => { const e = el("text", {x, y, class:c, "font-size":f / s, "stroke-width":w / s}, g); e.textContent = t; return e; };
+  for (const e of p.root.querySelectorAll(".lab,.town,.b-city")) { const [x, y, f] = ["x", "y", "font-size"].map(a => +e.getAttribute(a)), town = !e.classList.contains("lab"), z = f * s * (e.classList.contains("up") && +e.style.getPropertyValue("--g") || 1), w = e.textContent.length * z * (town ? .55 : .6), a = e.getAttribute("text-anchor"); if (town) has.add(textName(e)); free.used.push([x * s - (town && a !== "middle" ? a === "end" ? w : 0 : w / 2), y * s - (town ? 4.5 : 0) - z / 2, x * s + (town && a !== "middle" ? a === "end" ? 0 : w : w / 2), y * s - (town ? 4.5 : 0) + z / 2]); }
+  if (k && REG[mode][k].l.length > 1) for (const [x, y, d] of gapsOf(k)) if (d * s < 26) free.used.push([x * s - 4, y * s - 4, x * s + 4, y * s + 4]);
+  for (const c of cs) { if (n < 1) break; const [, x, y] = D.towns[c], t = city(c); if (has.has(t)) { n--; continue; } if (!p.sees(x, y) || !must && !free(x - 5 / s, y, 10, 10)) continue; if (nameTown(p, s, free, put, x, y, t, "town", 12.5, must)) { drawDot(g, x, y, s, {}, "dot", t); has.add(t); n--; } }
+}
+/* one 4-digit code, pointed at on the map or in the text: both look the same, and its town is there */
 function draw4(p, s, put) {
   const c = mode === 3 && (refs.four() || (!live() && at4)), r = c && D.r4?.[c.slice(0, 3)]?.find(r => r[0] === c); document.querySelectorAll(".c4 [data-ref]").forEach(e => e.classList.toggle("at", e.dataset.ref === "k|" + c)); if (!r) return;
-  el("path", {d:r[1], class:"hl4"}, p.gB); let e = p.root.querySelector(`.lab.four[data-c="${c}"]`); if (!e) { const [x, y] = refs.inside(r[2][0], r[2][1], c, 15, s); e = put(p.gT, x, y, c, "lab four", 13, 3); e.dataset.k = c.slice(0, 3); e.dataset.c = c; } e.classList.add("at"); e.setAttribute("stroke-width", 5 / s);
+  el("path", {d:r[1], class:"hl4"}, p.gB); let e = p.root.querySelector(`.lab.four[data-c="${c}"]`); if (!e) { const [x, y] = refs.inside(r[2][0], r[2][1], c, 15, s); e = put(p.gT, x, y, c, "lab four", 13, 3); e.dataset.k = c.slice(0, 3); e.dataset.c = c; } e.classList.add("at"); e.setAttribute("stroke-width", 5 / s); if (!road && D.towns[c]) moreTowns(p, s, [c], 1, {cls:"here", must:true});
 }
 const again2 = e => e.detail > 1 && performance.now() - Q.at < 500; // second half of a double click on the last answer
 $("#lens").onclick = e => { // the click has to hit the region, a few pixels beside it are fine
@@ -483,15 +506,15 @@ function show(k) {
   if (!k) {
     box.innerHTML = isPure() && !live() ? `<h2>Fokusmodus</h2><p>Nur die Gebiete und ihre Vorwahlen. Keine Städte, keine Provinzgrenzen, und nichts leuchtet auf.</p><p>Geh von Nummer zu Nummer und merk dir, wo sie liegt. Dann teste dich mit <b>Quiz</b>.</p><button class="btn" id="unbare" title="F">Fokusmodus beenden</button>` : "";
     if (mode === 3 && !isPure() && !Q && !lesson && !guide) { const l = list2d(); box.innerHTML = l.html; l.wire(box); }
-    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#opts summary").focus(); }; return;
+    if ($("#unbare")) $("#unbare").onclick = () => { setBare(false); $("#gear")?.focus(); }; return;
   }
   hideTip();
   const f = FAM[fam(k)], r = REG[mode][k], cs = byKey[mode][k], one = cs.length === 1 && D.towns[cs[0]][4], bs = GEO ? GEO.borders[mode].filter(b => b.a === k || b.b === k) : [], fk = Object.keys(D.r3).filter(q => fam(q) === fam(k));
   box.innerHTML = `<div id="code">${badge(k)}<strong>${mode === 2 ? esc(f.n) : cs.slice(0, 2).map(c => refs.link(esc(name(c)))).join(", ")}</strong><button class="x" id="x" aria-label="Schließen" title="Schließen (Esc)">×</button></div>
     <p class="soft where">${one ? (D.towns[cs[0]][5] && D.towns[cs[0]][5] !== name(cs[0]) ? `Heute Teil von ${refs.prov(D.towns[cs[0]][5])}` : city(cs[0]) !== name(cs[0]) ? refs.link(esc(city(cs[0]))) : "") : andList(r.p.filter(([, q], i) => !i || q > .12).slice(0, 3).map(([n]) => refs.prov(n)))}</p>
     ${mode === 3 && tipFor(k) ? `<p class="hook">${refs.link(esc(tipFor(k)))}</p>` : ""}
-    ${mode === 3 ? tip4(k, tog4([k])) : ""}
     ${fk.length > 1 ? `<button class="btn main" id="drill">${fam(k)}x üben (${fk.length} Vorwahlen)</button>${mode === 3 ? '<button class="btn" id="near"></button>' : ""}` : ""}
+    ${mode === 3 ? tip4(k, tog4([k])) : ""}
     ${mode === 3 && linesOf(fam(k)).length ? `<div class="hook" id="fk">${patBtn(openP, true)}${openP ? wayRows(fam(k)) : ""}</div>` : mode === 3 && f.k ? `<details id="fk"${openF ? " open" : ""}><summary>So ist ${fam(k)}x geteilt</summary>${wayRows(fam(k))}</details>` : ""}
     ${bs.length ? `<details id="bd"${openB ? " open" : ""}><summary>Wo die Grenzen verlaufen (${bs.length})</summary><div class="bl-list">${bs.map((b, i) => `<button data-b="${i}"><b class="code">${k} | ${b.a === k ? b.b : b.a}</b><br><span class="small soft">${esc(brief(b))}</span></button>`).join("")}</div></details>` : ""}`;
   { const w = $(".where"); if (!w.textContent || w.textContent === $("#code strong").textContent) w.remove(); }
@@ -568,16 +591,17 @@ $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!
 const dueKeys = () => Object.keys(REG[mode]).filter(due);
 let setId = "all", ordered = store.get("order", false); // what the next quiz asks, and whether it counts up
 const rankOf = k => { const i = waysOf(fam(k)).flat().indexOf(k); return +fam(k) * 100 + (i < 0 ? +k.slice(2) : i); }, inOrder = ks => [...ks].sort((a, b) => mode === 3 ? rankOf(areaOf(a)) - rankOf(areaOf(b)) || nthOf(a) - nthOf(b) : a.localeCompare(b)), bestKey = (set, row, t = kind()) => own(mode, t) + "." + set + (road ? ".road" : "") + (row ? ".order" : "");
+const inPieces = () => Object.keys(REG[mode]).filter(k => REG[mode][k].l.length > 1), splitOn = () => kind() === "split" && inPieces().length > 2; // areas in more than one piece: what this kind of quiz is about, so it is chosen at first
 function setList() { // everything there is to choose from: [id, text, codes]
-  const o = [["all", "Alle Vorwahlen", keysFor("all")]], d = kind() === "find" ? dueKeys().slice(0, 20) : []; if (d.length) o.push(["due", "Zu wiederholen", d]);
+  const o = [["all", "Alle Vorwahlen", keysFor("all")]], d = kind() === "find" ? dueKeys().slice(0, 20) : []; if (d.length) o.push(["due", "Zu wiederholen", d]); if (splitOn()) o.push(["split", "Nur geteilte Gebiete", keysFor("split")]);
   if (mode === 3) { o.push(["top", C.top.label, keysFor("top")]); for (const f in FAM) { const ks = keysFor(f); if (ks.length > 1) o.push([f, `${f}x ${FAM[f].n.split(":")[0]}`, ks]); } } return o;
 }
-function fillSets(want) { setId = "all"; if (want && (want === "due" ? dueKeys().length : setList().some(o => o[0] === want))) setId = want; } // all codes, unless something else is picked
+function fillSets(want) { setId = !want && splitOn() ? "split" : "all"; if (want && (want === "due" ? dueKeys().length : setList().some(o => o[0] === want))) setId = want; } // all codes, unless something else is picked
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = chance() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function keysFor(set) {
   const all = Object.keys(REG[mode]);
   if (set === "due") return dueKeys().slice(0, 20);
-  if (set === "top") return C.top.codes.slice(); if (set in FAM) return all.filter(k => fam(k) === set); return all;
+  if (set === "split") return inPieces(); if (set === "top") return C.top.codes.slice(); if (set in FAM) return all.filter(k => fam(k) === set); return all;
 }
 
 /* ---- quiz ---- */
@@ -604,7 +628,7 @@ function begin(only, row, from, run) { // only: just these, row: in order, from:
   Q = {some, from:only && from, set:only ? "retry" : set, type:t, label:only ? `${keys.length} ${keys.length === 1 ? "falsche Vorwahl" : "falsche Vorwahlen"}` : set === "all" ? t === "split" ? `Alle ${full.length} Stücke` : `Alle ${full.length} Vorwahlen` : `${set === "due" ? "Wiederholen" : setList().find(o => o[0] === set)[1]} (${full.length})`, row, keys, rival, seed, queue:rival ? [...keys] : row ? inOrder(keys) : mixUp(keys, inOrder(keys), own(mode + set, t)), solved:new Set(), missed:new Set(), asked:0, right:0, streak:0, rush:Round.rush, log:[], t0:performance.now()}; if (run) Round.goOn(Q, run);
   document.body.classList.add("quiz"); HIST.follow(); hideTip(); panel(); looks(); $("#go").textContent = "Beenden"; $("#go").classList.remove("main"); $("#hud").hidden = false; $("#lookup").hidden = true; seat(); folded = false; foldSide(); $("#panel").scrollTop = 0;
   $("#hud").innerHTML = `<p id="which">${howNow()}${nowText()}</p><div class="top"><span id="clock" role="timer">0:00</span><span id="score"></span></div><div class="bar"><i id="fillbar"></i></div>${Duel.bar(Q)}${Round.bar(Q)}
-    ${t === "find" ? `<div id="num"></div>` : `<div id="nums" role="group" aria-label="Antworten"></div>`}<div class="row"><button class="btn" id="hint" title="H. Kostet 1 Punkt">Tipp</button><button class="btn" id="skip" title="S">Zeigen</button></div><p id="msg" aria-live="polite"></p>`;
+    ${t === "find" ? `<div id="num"></div>` : `<div id="nums" role="group" aria-label="Antworten"></div>`}<div class="row"><button class="btn" id="hint" title="H. Kostet 1 Punkt">Tipp</button><button class="btn" id="skip" title="S">Zeigen</button>${Round.rest(Q)}</div><p id="msg" aria-live="polite"></p>`;
   $("#hint").onclick = hint; $("#skip").onclick = () => answer(null);
   if (t !== "find") { // all numbers that can be right. After a round only the missed ones are asked, but the list stays complete
     const all = [...new Set((only || some ? keysFor(set) : keys).map(areaOf))]; Q.list = codeList($("#nums"), inList(all).map(k => ({k, code:k, g:fam(k), c:tint(k)}))); $("#nums").onclick = e => { const b = e.target.closest("[data-p]"); if (b && live() && !again2(e)) answer(b.dataset.p); };
@@ -660,8 +684,8 @@ function finish() {
   const name0 = Q.label.replace(/ \(\d+\)$/, ""), times = Round.facts(Q, {type:Q.type, road, all:Object.keys(REG[mode]).length}), h = team || Q.set === "retry" ? null : HIST.add({some:Q.some, med:times.med, rate:times.rate, id:C.id + "|" + bestKey(Q.set, Q.row, Q.type), rush:Q.rush, store:C.id, mode, set:Q.set, type:Q.type, row:Q.row, road, label:name0, n:Q.keys.length, missed:miss.length, ms, hard:hardOf(Q.keys.length, Q.row, Q.type), show:showOf()}), over = {...Q, road};
   const fin = Q.set === "due"; Q.over = true; Q.reveal = false; idle(); $("#hud").hidden = false; fillSets(Q.set === "retry" ? setId : Q.set === "due" ? "all" : Q.set);
   // a result is often shared as a picture: it says which quiz it was
-  const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
-  const ways = picker.ways(over, miss, begin); const card = {rec:rec && !!old, like:Later.button(C.key + "/" + mode) + HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>Vorwahlen: ${C.country}</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
+  dueSigns(); const hard = over.hard = hardOf(Q.keys.length, Q.row, Q.type); over.show = showOf();
+  const ways = picker.ways(over, miss, begin); const card = {rec:rec && !!old, like:Later.button(C.key + "/" + mode) + HIST.rate(C.id, mode, Q.type), Q, ms, times, miss:miss.length, tags:`<b>Vorwahlen: ${C.country}</b><div class="qrow">${chipsNow()}</div>${HIST.badge(C.id, mode)}${HIST.meter(hard, HIST.lvOf(C.id, mode), true)}`, words:h?.say, gain:h?.gain, best:fixed ? `${rec ? (old ? `Neue Bestzeit. Vorher: ${fmt(old)}.` : "Erste Bestzeit gespeichert.") : `Bestzeit: ${fmt(old)}.`}` : "", again:miss.length ? `<p class="small">Schau dir diese noch mal an:</p><div class="row again">${codes.map(k => `<button class="btn code hue" style="--c:${tint(k)};--i:#141a22" data-m="${k}" data-ref="k|${k}">${k}</button>`).join("")}</div>` : "",
     buttons:ways.html, after:`${h ? HIST.button("hshare") + Duel.button(Q) : ""}${playBtn}`, name:areaOf, ref:id => `data-ref="k|${areaOf(id)}"`};
   $("#hud").innerHTML = Round.result(card); Round.wire(card);
   if (h) $("#hshare").onclick = () => shareRound(over, miss, ms, h, name0); if ($("#dare")) $("#dare").onclick = () => Duel.send({Q:over, ms, all:everything(over.type), title:Duel.kit.title, what:tagsOf({...over, label:name0}), link:linkTo(over), live() { setId = over.set; Live.host(); }});
@@ -670,8 +694,8 @@ function finish() {
   chips(codes); shown = null; show(null); $("#panel").scrollTop = 0; fit(); for (const k of codes) cls(k, "missed"); paint(); Live.watch() || Round.replay(Q.log.map(l => areaOf(l[0]))); if (!miss.length && Q.set !== "retry") confetti(Q.set === "all" ? 1.5 : .85);
 }
 function shareRound(q, miss, ms, h, what) { // the map with everything of this round in color, what was missed as an outline
-  const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), duel = Duel.tale(q, ms), say = duel ? `${duel.say} ${title}, ${what}. ${duel.ask}` : `${title}, ${what}: ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Schwierigkeit ${q.hard} von 10 ${HIST.meterText(q.hard)} ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;
-  return HIST.share(HIST.quizCard({title, tags:[`${mode}-stellig`, q.type !== "find" && TYPES[q.type], what, q.row && "Der Reihe nach", q.road && "Straßenkarte", Round.many(q.some), Round.tag(q.rush)].filter(Boolean), med:h.med, log:q.log, n:q.keys.length, missed:miss.length, ms, kept:h.kept, hard:q.hard, duel, map:{fit:D.fit, near:[...mine].map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
+  const mine = new Set(q.keys.map(areaOf)), no = new Set(miss.map(areaOf)), R = REG[mode], title = HIST.nameOf(HIST.mapBy(C.id)), duel = Duel.tale(q, ms), lv = HIST.lvOf(C.id, mode), kind = [`${mode}-stellig`, q.type !== "find" && TYPES[q.type], q.row ? "Der Reihe nach" : "Gemischt", q.road && "Straßenkarte", Round.many(q.some)].filter(Boolean), hot = HIST.hotOf(q, lv, TYPES[q.type], Round.level(q.rush, {type:q.type, road:q.road, all:Object.keys(R).length})), say = duel ? `${duel.say} ${title}, ${what}. ${duel.ask}` : `${title}, ${what} (${[...hot.filter(t => kind.includes(t)), ...kind.filter(t => !hot.includes(t))].join(", ")}): ${miss.length ? `${q.keys.length - miss.length} von ${q.keys.length} beim ersten Versuch richtig` : `perfekte Runde, alle ${q.keys.length} richtig`} in ${fmt(ms) + (q.rush ? ", " + Round.tag(q.rush) : "")}. Schwierigkeit: ${HIST.meterText(q.hard, lv)} ${miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}`;
+  return HIST.share(HIST.quizCard({title, lv, hot, tags:[kind[0], what, ...kind.slice(1), Round.tag(q.rush)].filter(Boolean), med:h.med, log:q.log, n:q.keys.length, missed:miss.length, ms, kept:h.kept, hard:q.hard, duel, map:{fit:D.fit, road:q.road && {land:Object.values(GEO.base.land).join(""), own:Object.values(D.r2).map(v => v.d).join(""), lakes:GEO.base.lakes, rivers:GEO.base.rivers.map(v => v[1]).join(""), lines:D.prov, roads:GEO.base.roads.map(v => v[1]).join("")}, near:[...mine].map(k => R[k].d), shapes:Object.keys(R).map(k => [R[k].d, mine.has(k) ? HIST.solid(tint(k)) : "", no.has(k)])}}), say,
     linkTo(q), {right:q.keys.length - miss.length, n:q.keys.length, ms});
 }
 const someNow = () => Round.part(asked(keysFor(setId), kind()).length); // how many questions are chosen, 0: all
@@ -679,18 +703,19 @@ const linkTo = q => LEARN_PAGE + HIST.link({mode, set:q.set, type:q.type === "fi
 /* the full link of what is open, for the address (history.js). In a quiz: what was started. In a lesson, and when only the missed ones are asked again, the address stays as it was */
 function openLink() { if (lesson || Q?.set === "retry") return ""; if (Q?.link) return Q.link; const s = linkTo({...(Q || {set:setId, type:kind(), row:ordered, rush:Round.rush, some:someNow()}), road, show:undefined}).replace(/&quiz$/, "") + (Live.code ? "" : Q || picking() ? "&quiz" : ""); if (Q) Q.link = s; return s; }
 const goText = () => { const p = picking(); $("#go").innerHTML = goHTML; $("#go").classList.add("main"); $("#go").setAttribute("aria-expanded", p); HIST.follow(); };
-function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#opts").open = false; $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
+function idle() { Round.stop(); Duel.free(); clearTimeout(wait); clearInterval(tick); document.body.classList.remove("quiz"); $("#hud").hidden = true; $("#lookup").hidden = false; goText(); clearCls("good", "bad", "target", "done", "dim", "hot"); looks(); }
 function stop() { Q = null; clearCls("missed"); idle(); shown = pinned = null; show(null); chips(); fit(); }
 seatGo(); $("#go").onclick = () => live() ? stop() : picking() ? picker.close() : picker.open();
 /* what makes a round harder or easier, see hardness in history.js. show: the helps that are on, a shared link brings them along */
-const helpsOf = () => ["keep", ...(road ? [] : ["states"])], hardOf = (n, row, t = kind()) => HIST.hardness({type:t, row, road, n, off:helpsOf().filter(k => !opt[k]).length, rush:Round.level(Round.rush, {type:t, road, all:Object.keys(REG[mode]).length})}), showOf = () => ["keep", "states"].filter(k => opt[k]).join();
+function dueSigns() { for (const d of [2, 3]) HIST.dueSign($("#m" + d), !!HIST.again(C.id, d).length); } // also after a round: it may just have been proved
+const helpsOf = () => ["keep", ...(road ? [] : ["states"])], hardOf = (n, row, t = kind()) => HIST.hardness({type:t, row, road, n, lv:HIST.lvOf(C.id, mode), part:n < Object.keys(REG[mode]).length / 2, off:helpsOf().filter(k => !opt[k]).length, rush:Round.level(Round.rush, {type:t, road, all:Object.keys(REG[mode]).length})}), showOf = () => ["keep", "states"].filter(k => opt[k]).join();
 let lifted = false; // the side panel was closed (focus mode)
 picker = quizPicker({
   here:() => [C.id, mode], hard:s => hardOf(s.n, ordered), badge:() => HIST.badge(C.id, mode), rush:() => ({type:kind(), road, all:Object.keys(REG[mode]).length}),
   opened() { lifted = folded; folded = false; if (guide) endGuide(); leave2d(); hov = pinned = null; clearCls("hot", "missed"); if (Q?.over) { Q = null; $("#hud").hidden = true; } show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); clearCls("dim"); looks(); shown = undefined; show(null); foldSide(); fit(); },
   show(chosen) { for (const k in REG[mode]) cls(k, "dim", !picker.keys.has(k)); paint(); if (chosen && narrow()) fit(FAM[setId] ? D.r2[setId].b : undefined); },
-  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:kinds, type:kind, setType(t) { wanted = t; store.set("type", t); fillSets(setId); HIST.follow(); }, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]); return [rightOf(ks, row, onRoad, t), asked(ks, t).length]; }, order:() => mode === 3 ? "Entlang der Linien." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); HIST.follow(); },
+  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:kinds, type:kind, setType(t) { const other = t !== wanted; wanted = t; store.set("type", t); fillSets(other && setId === "all" ? undefined : setId); HIST.follow(); }, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]); return [rightOf(ks, row, onRoad, t), asked(ks, t).length]; }, order:() => mode === 3 ? "Entlang der Linien." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); HIST.follow(); },
   set:() => setId, setSet(id) { setId = id; HIST.follow(); }, count:n => kind() === "split" ? `${n} Stücke` : `${n} ${n === 1 ? "Vorwahl" : "Vorwahlen"}`, start() { begin(undefined, ordered); },
   sets:() => setList().map(([id, label, ks]) => { const f = FAM[id], b = BEST[bestKey(id, ordered) + Round.key(Round.rush) + Round.manyKey(Round.part(asked(ks, kind()).length))], in3 = id === "top" ? new Set(ks.map(c => c in REG[mode] ? c : pre(c, mode))) : new Set(ks);
     return {id, label, n:asked(ks, kind()).length, done:id === "due" ? 0 : rightOf(ks, ordered, road, kind()), group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "").replace(/(\d) to (\d)/g, "$1–$2") : id === "due" ? "Schon gelernt. Frisch sie auf, bevor du sie vergisst." : "", keys:() => in3, has:k => ks.includes(k)}; })
@@ -700,12 +725,12 @@ picker = quizPicker({
 function looks() { // which map style, and whether the phone code areas are visible on the road map
   recolour();
   document.body.classList.toggle("road", road); document.body.classList.toggle("blind", road && (live() || blind && !picking())); $("#vMap span").textContent = road ? "Lernkarte" : "Straßenkarte"; // like Google Maps: the tile shows the other map
-  $("#blindrow").hidden = !road || live(); $("#blind").checked = !blind;
+  $("#blindrow").hidden = !road; $("#blind").checked = !blind;
 }
 function setRoad(v) { road = v && !!GEO; if (!lesson) store.set("road", road); HIST.follow(); looks(); if (road && !lesson) simpleView(false); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Auf der Lernkarte zeigen" : "Auf der Straßenkarte zeigen"; picker?.refresh(); }
 function setMode(m) {
   if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); pitchAt(m); shown = pinned = hov = null;
-  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); for (const d of [2, 3]) $("#m" + d).classList.toggle("due", !!HIST.again(C.id, d).length); $("#ph").textContent = "Vorwahlen"; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
+  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); dueSigns(); $("#ph").textContent = "Vorwahlen"; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
   fillSets(); $("#shade").hidden = mode === 2; draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
 }
 const pickMode = m => { setMode(m); dispatchEvent(new CustomEvent("level", {detail:m})); }; $("#m2").onclick = () => pickMode(2); $("#m3").onclick = () => pickMode(3); /* the user chose it: the lesson follows */ if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);
@@ -734,7 +759,7 @@ for (const [id, k] of [["oKeep", "keep"], ["oStates", "states"], ["oFour", "four
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (lesson) return lesson.key(e, k); if (picking() && k !== "r" && k !== "0" && k !== "2" && k !== "3") { if (k === "enter" && e.target === document.body) $("#pgo").click(); return; }
   if (live() && Q.list && (/^[1-9]$/.test(k) || k === "backspace" || Q.list.typed && (k === "0" || k === "enter" && (e.target === document.body || e.target.closest?.("#nums"))))) { if (e.repeat) return; if (k === "enter") e.preventDefault(); /* a number clicked before still has the focus */ const hit = Q.list.key(k); if (hit) answer(hit); return; }
-  if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } else closeUp(null); } else if (k === "h") hint(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r" && (lesson || !live())) setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") $("#zr").click();
+  if (k === "escape") { if (Q) stop(); else if (guide) $("#gx").click(); else if (pinned) { pinned = null; show(null); } else closeUp(null); } else if (k === "h") hint(); else if (k === "p" && live() && !e.repeat) Round.pause(); else if (k === "s" && live() && !Q.reveal) answer(null); else if (k === "r" && (lesson || !live())) setRoad(!road); else if (k === "f" && !road && !guide) setBare(!bare); else if (k === "a" && !road && !guide) setAlt(!alt); else if (k === "2" && !Q) setMode(2); else if (k === "3" && !Q) setMode(3); else if (k === "0") $("#zr").click();
   else if (guide && k === "arrowright") $("#gn").click(); else if (guide && k === "arrowleft") $("#gp").click();
 });
 { const c = document.createElement("canvas").getContext("2d"); c.font = "700 100px ui-monospace,Consolas,Menlo,monospace"; document.body.style.setProperty("--digit", (c.measureText("0").width / 100 || .61).toFixed(3)); } // for #num, see map-quiz.css
@@ -745,6 +770,6 @@ function lookOn() { // colors of a round that is watched, see live.js
 }
 Duel.kit = {at:() => [mode, kind()].join(), again(run) { if (setList().some(o => o[0] === run.set)) fillSets(run.set); if (run.foe) Duel.against(run.foe); begin(run.set === "retry" ? run.keys : undefined, run.row, run.from, run); }, seat, look:lookOn, what:areaOf, spot:k => Object.hasOwn(REG[mode], k) ? k : "", title:HIST.nameOf(HIST.mapBy(C.id)), all:() => everything(kind()), keys:() => asked(keysFor(setId), kind()), row:() => ordered, inOrder, tags:() => tagsOf({label:setId === "all" ? kind() === "split" ? `Alle ${Duel.kit.keys().length} Stücke` : `Alle ${Duel.kit.keys().length} Vorwahlen` : setList().find(o => o[0] === setId)?.[1], type:kind(), row:ordered, rush:Round.rush, some:someNow()}), link:() => linkTo({set:setId, type:kind(), row:ordered, road, rush:Round.rush, some:someNow(), show:showOf()}), start() { begin(undefined, ordered); }, other() { picker.open(); }, got(id, who) { if (Q.id === id) { clearTimeout(wait); return ask(`<b>${areaOf(id)}</b>: ${esc(who)}`); } score(); paint(); }};
 /* links from the overview: ?mode=3&set=weak&start or ?find=0351 */
-if (url.get("set")) fillSets(url.get("set")); if (location.hash && url.has("quiz") || HIST.exact) ordered = url.has("order"); const run = Round.saved(); if (run) Duel.kit.again(run); else if (Duel.invited(Duel.kit)) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
+if (url.get("set") || url.has("type")) fillSets(url.get("set") || "all"); if (location.hash && url.has("quiz") || HIST.exact) ordered = url.has("order"); const run = Round.saved(); if (run) Duel.kit.again(run); else if (Duel.invited(Duel.kit)) ; else if (url.has("quiz")) { ordered = url.has("order"); picker.open(); } else if (url.has("start")) begin(undefined, url.has("order")); else if (url.get("find")) { $("#find").value = url.get("find"); $("#find").dispatchEvent(new Event("input")); }
 if (mode === 3 && setId in FAM && !Q && !picking() && !pinned && !document.querySelector("#duel")) { closeUp(setId, true); fit(box2d(setId), true); parted = true; }
 HIST.follow(openLink);

@@ -1,6 +1,6 @@
 // Shared links: the small pages in go/ (links from before 1.56) lead to the page of their view and keep everything behind ? and #, the headline names the view and nothing moves when it changes. The button on the map copies the link of the open view. The address bar has a test of its own, address_test.js. node preview_test.js <puppeteer> <base url> <outdir>
 // Pictures and tags are checked without a browser: node geoguessr/learn/tools/previews.js check
-const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), base = process.argv[3], G = path.join(__dirname, "..", "geoguessr"), ls = d => fs.readdirSync(path.join(G, d)).filter(f => f.endsWith(".html")).map(f => d + f), SITE = "https://dernamenlosedaniel.github.io/random/geoguessr/";
+const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), base = process.argv[3], G = path.join(__dirname, "..", "geoguessr"), ls = d => fs.readdirSync(path.join(G, d)).filter(f => f.endsWith(".html")).map(f => d + f), SITE = require("../geoguessr/learn/tools/site.js").at;
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; }, sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const br = await pp.launch(require("./browser.js")), open = async (f, lang, w = 1366) => {

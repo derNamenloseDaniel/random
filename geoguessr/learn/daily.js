@@ -62,13 +62,13 @@ window.Daily = (() => {
   /* a challenge, not a report: [what I did, what I dare you to do]. The second one stands in the picture, too */
   const BOAST = {
     platinum:() => ["Perfect! 30 of 30 in the quiz of the day, not one mistake.", "Can you match that?"],
-    gold:p => [`${p} of 30 in the quiz of the day, that is gold!`, "Beat me if you can!"],
+    gold:p => [`${p} of 30 in the quiz of the day, that is gold!`, "Can you get gold, too?"],
     silver:p => [`${p} of 30 in the quiz of the day, that is silver!`, "Can you get gold?"],
-    bronze:p => [`${p} of 30 in the quiz of the day, that was a tough one.`, "Bet you can’t beat it?"],
+    bronze:p => [`${p} of 30 in the quiz of the day, that was a tough one.`, "Can you beat it?"],
     none:p => [`Only ${p} of 30 in the quiz of the day, it caught me cold.`, "Will you save my honor?"]
   };
   const boast = p => BOAST[medal(p)[1]](p), words = (d, m) => { const p = points(m); return [ICON[medal(p)[1]], ...boast(p)].join(" ") + `\n#${number(d)} ${squares(m)}\n`; };
-  const share = d => { const r = of(d), p = points(r.m); return HIST.share(HIST.dailyCard({no:number(d), p, m:r.m, medal:medal(p), row:streak().n, dare:boast(p)[1]}), words(d, r.m), PAGE, {day:d, p}); };
+  const share = d => { const r = of(d), p = points(r.m); return HIST.share(HIST.dailyCard({no:number(d), p, m:r.m, medal:medal(p), row:streak().n, dare:boast(p)[1]}), words(d, r.m), `${PAGE}?day=${new Date(d * 864e5).toISOString().slice(0, 10)}&got=${p}`, {day:d, p}, "The picture comes with the link."); };
 
   /* ---- the card at the top of the start page: one line, after the round even lower, the words lead to the result. Its two heights are fixed in daily.css, so nothing moves when it is drawn. The week is on the page of the quiz ---- */
   const row = () => { const n = streak().n; return n > 1 ? `<span class="drow" title="${inRow(n)}">${FIRE}<b>${n}</b></span>` : ""; };

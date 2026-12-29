@@ -108,15 +108,18 @@ window.Sound = (() => {
   const ROOM = window.SPA?.host?.Sound?.room, sys = window.SPA?.own || window, me = {of:window, get S() { return S; }, get mood() { return mood; }, heat:() => heat(q()), lead:() => !!q()?.lead}; let guest = null;
   function hand(g) { if (!g) return; guest = g; S = {...g.S}; if (g.mood !== mood) { mood = g.mood; trial = null; } }
   const tried = () => ROOM ? ROOM.trial : trial?.name;
-  let ctx = null, fx = null, fxOut = null, tuneOut = null, scenes = [], mood = "", trial = null, back = null, pump = 0, last = {}, off = 0; const asleep = () => document.hidden; // trial: a short listen, {name, s: seconds}
+  let ctx = null, fx = null, fxOut = null, tuneOut = null, scenes = [], mood = "", trial = null, back = null, pump = 0, last = {}, off = 0, away = false, dead = false, eyes = 0, born = 0; const asleep = () => document.hidden; // trial: a short listen, {name, s: seconds}
   const track = () => trial?.name || S[mood] || "", quiet = () => S.mute || !S.on && !Object.keys(CHOICE).some(m => S[m]), playing = () => !!track() && !S.mute && !asleep(), to = (p, v, s) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, s); };
   function build() {
-    ctx = new AC(); const lid = ctx.createDynamicsCompressor(); lid.threshold.value = -12; lid.ratio.value = 8; lid.attack.value = .004; lid.release.value = .2; lid.connect(ctx.destination); // many sounds at once stay soft
+    const c = ctx = new AC(); born = performance.now(); c.onstatechange = () => { if (c !== ctx || c.state !== "running") return; level(); if (!asleep()) { nap(); trust(); } }; /* an iPhone starts it again by itself, too, and resume() does not always answer */ const lid = ctx.createDynamicsCompressor(); lid.threshold.value = -12; lid.ratio.value = 8; lid.attack.value = .004; lid.release.value = .2; lid.connect(ctx.destination); // many sounds at once stay soft
     fxOut = ctx.createGain(); tuneOut = ctx.createGain(); back = ctx.createGain(); back.connect(tuneOut); fxOut.connect(lid); tuneOut.connect(lid); fxOut.gain.value = S.on && !S.mute ? 1.5 * loud(S.fx) : 0; tuneOut.gain.value = 0; fx = desk(ctx, fxOut);
   }
+  /* After another app was in front, an iPhone may leave a machine that does not start any more, or one that says "running" and stands still. So its clock is looked at. If it stands, the next click makes a new one. One that only starts late is looked at again when it runs. Quick clicks do not put the look off, and there is at most one new machine in two seconds: during a call none of them starts */
+  function trust() { if (!away || !ctx || eyes) return; const c = ctx, t = c.currentTime; eyes = sys.setTimeout(() => { eyes = 0; if (c !== ctx || asleep() || quiet()) return; if (c.state === "running" && c.currentTime > t) { away = dead = false; level(); } else dead = true; }, 700); }
+  function renew() { const c = ctx; dead = false; clearTimeout(eyes); eyes = 0; clearInterval(pump); pump = 0; for (const s of scenes) try { over(s); } catch {} scenes = []; kept.l.forEach((k, i) => { if (!k.buf) delete kept.l[i]; }); ctx = null; c.onstatechange = null; c.close().catch(() => {}); }
   const free = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true; // the browser says when sound is allowed
   function wake(g) { // with every click and key until it runs. Without anything to hear there is no machine at all
-    if (ROOM) return ROOM.wake(me); hand(g); if (!AC || quiet() || !free()) return; try { if (!ctx) { if (navigator.audioSession) try { navigator.audioSession.type = "ambient"; } catch {} /* on an iPhone: own music goes on */ build(); } if (ctx.state !== "running" && !asleep()) ctx.resume().then(() => { level(); nap(); }, () => {}); else level(); } catch { ctx = null; }
+    if (ROOM) return ROOM.wake(me); hand(g); if (!AC || quiet() || !free()) return; try { if (dead && ctx && performance.now() - born > 2000) renew(); if (!ctx) { if (navigator.audioSession) try { navigator.audioSession.type = "ambient"; } catch {} /* on an iPhone: own music goes on */ build(); } if (ctx.state !== "running" && !asleep()) ctx.resume().then(() => { level(); nap(); }, () => {}); else level(); trust(); } catch { ctx = null; }
   }
   function level(g) { // volumes, and whether there is music
     if (ROOM) return ROOM.level(me); hand(g); if (!playing()) trial = null; if (!ctx) return; to(fxOut.gain, S.on && !S.mute ? 1.5 * loud(S.fx) : 0, .02); to(tuneOut.gain, playing() ? loud(S.music) : 0, playing() ? .3 : S.mute || asleep() ? .05 : .5);
@@ -148,8 +151,8 @@ window.Sound = (() => {
   }
   const rest = () => { if (asleep() || !pump) ctx?.suspend().catch(() => {}); }, nap = (ms = 2e4) => { clearTimeout(off); off = sys.setTimeout(rest, ms); }; // nothing to hear for a while: the machine stops. The next click starts it again before its sound comes
   function setMood(m) { if (m === mood || m && !Object.hasOwn(CHOICE, m)) return; mood = m; trial = null; document.dispatchEvent(new CustomEvent("mood", {detail:m})); level(); }
-  sys.addEventListener("visibilitychange", () => { clearTimeout(off); if (!ctx) return; level(); if (asleep()) nap(300); else wake(); }, true);
-  for (const k of ["pointerdown", "pointerup", "click", "keydown"]) addEventListener(k, () => { if (!ctx || ctx.state !== "running") wake(); }, {capture:true, passive:true});
+  sys.addEventListener("visibilitychange", () => { clearTimeout(off); if (!ctx) return; level(); if (asleep()) { away = true; nap(300); } else wake(); }, true);
+  for (const k of ["pointerdown", "pointerup", "click", "keydown"]) addEventListener(k, () => { if (!ctx || ctx.state !== "running" || dead || playing() && !pump) wake(); }, {capture:true, passive:true});
 
   /* ================ the options: at the speaker with the zoom buttons of the map ================ */
   const icon = no => `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.800v4.400h2.800L9.500 15.500v-11L5.800 7.800z" fill="currentColor"/>${no ? '<path d="M12.800 7.800l4.400 4.400M17.200 7.800l-4.400 4.400"/>' : '<path d="M12.300 7.500a3.600 3.600 0 0 1 0 5M14.600 5.200a6.800 6.800 0 0 1 0 9.600"/>'}</svg>`;
@@ -193,10 +196,10 @@ window.Sound = (() => {
   /* ================ what happens on the page. From outside: the functions of the other scripts are wrapped, a few places are watched ================ */
   const $ = s => document.querySelector(s), q = () => { try { return Q; } catch { return null; } }, test = () => { try { return lesson?.test; } catch { return null; } }; // both engines have a Q and a lesson
   function around(o, how) { for (const k in how) { const f = o?.[k], [before, after] = how[k]; if (typeof f === "function") o[k] = Object.assign(function (...a) { let was; try { was = before(...a); } catch {} const r = f.apply(this, a); try { after(was, ...a); } catch {} return r; }, f); /* what hangs on it stays, such as lessonEnd.close */ } } // {name: [before, after]}. after gets what before has returned
-  /* how far the music climbs, 0 to 3: the furthest of what I have solved, what the other one has done, and the time (all of it after 8 seconds for each question, at most 4 minutes). One more when the time of a question runs out */
+  /* how far the music climbs, 0 to 3: one for each quarter of the round, by what I have solved or the other one has done, whoever is further. The clock does not count: a long quiz was at the last part after 3 minutes. One more when the time of a question runs out, but the last part belongs to the last quarter */
   function heat(r) {
-    if (pin !== null) return pin; if (!r || r.over || !r.keys?.length) return 0; const n = r.keys.length, now = performance.now(), v = r.rival, theirs = v?.live && !v.team ? v.ms ? 1 : v.log.length / n : 0, time = r.lead ? 0 : (now - r.t0) / Math.min(n * 8000, 240000);
-    const left = r.rush >= 8 && r.at0 && !r.lead && !r.reveal ? r.rush - (now - r.at0) / 1000 : 1e3; return Math.max(0, Math.min(3, Math.floor(4 * Math.max(r.solved.size / n, theirs, time)) + (left < Math.max(4, r.rush * .4) ? 1 : 0)));
+    if (pin !== null) return pin; if (!r || r.over || !r.keys?.length) return 0; const n = r.keys.length, now = window.Round?.held || performance.now(), v = r.rival, theirs = v?.live && !v.team ? v.ms ? 1 : v.log.length / n : 0;
+    const left = r.rush >= 8 && r.at0 && !r.lead && !r.reveal ? r.rush - (now - r.at0) / 1000 : 1e3; const part = Math.min(3, Math.floor(4 * Math.max(r.solved.size / n, theirs))); return part < 2 && left < Math.max(4, r.rush * .4) ? part + 1 : part;
   }
   let done = null; const bell = r => { const v = r?.rival; if (v?.live && !v.team && v.ms && !r.over && done !== v) { done = v; play("rival"); } };
   let stay = ""; // the start page without a song of its own: what was playing when it opened goes on, it never begins there
@@ -213,7 +216,7 @@ window.Sound = (() => {
     around(window, {finish:[() => q(), r => { const v = verdict(), all = !r.missed.size; play(v && v !== "end" ? v : all ? "perfect" : "end", {in:.35}); extra(all || v ? 1.7 : 1.05); auto(); }]});
     around(window.Duel, {redo:[verdict, was => { const v = verdict(); if (v && v !== was) play(v); }]}); // the other one has finished, too
     let clock = []; around(window.Round, {ask:[() => {}, (w, r) => { // the last seconds of a question
-      clock.forEach(clearTimeout); clock = []; if (!r.rush || r.lead) return; /* after the countdown it asks again */ const n = r.log.length, end = r.at0 + r.rush * 1000 - performance.now(); for (const left of [5, 4, 3, 2, 1]) if (left <= r.rush * .45) clock.push(setTimeout(() => { if (q() === r && !r.over && !r.reveal && r.log.length === n && !asleep()) play("tick", {left}); }, end - left * 1000)); }]});
+      clock.forEach(clearTimeout); clock = []; if (!r.rush || r.lead) return; /* after the countdown it asks again */ const n = r.log.length, end = r.at0 + r.rush * 1000 - performance.now(); for (const left of [5, 4, 3, 2, 1]) if (left <= r.rush * .45) clock.push(setTimeout(() => { if (q() === r && !r.over && !r.reveal && !window.Round?.held && r.log.length === n && !asleep()) play("tick", {left}); }, end - left * 1000)); }]});
     around(window.Round, {stop:[() => {}, () => { clock.forEach(clearTimeout); }]});
     around(window, {plusOne:[() => {}, (w, e, at) => { if (at === "end") { const n = test()?.streak; n ? right(n) : play("next"); } }]}); // the exercises of a lesson
     around(window, {lessonEnd:[() => {}, (w, o) => { const s = o.stars?.[0], all = !o.miss.length; play(all && !o.left ? "perfect" : "end"); if (s) play("star", {n:s, in:all && !o.left ? 1.1 : .5}); extra(1.7); }]});

@@ -45,6 +45,7 @@ window.SPA = (() => {
   }
 
   /* ================ the shell. shown: the page one sees, {frame: null for the first page, win}. next: the one that loads. at: which entry of the history is shown, {k: its name, i: how many before it} ================ */
+  const IPHONE = CSS.supports("-webkit-touch-callout", "none"); /* Safari on the iPhone colors the strip below its bar like the page and keeps that color when only the frame changes: light pages had a dark strip after the party. It looks again when nothing fixed was there for two pictures, tried out on real iPhones. Until then one sees the color of the new page */
   const KEY = "learn.spa", name = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6), entry = () => history.state?.spa, root = document.documentElement;
   let shown = {frame:null, win:window, over:false}, next = null, at = entry() || {k:name(), i:0}, undo = false; const mark = (u, s = history.state) => write({...s, spa:at}, "", u), popping = () => next?.how === "pop"; mark();
   history.replaceState = (s, t, u) => { if (!dead && !popping()) mark(u, s); }; // the first page changes its address: the name of the entry stays
@@ -81,8 +82,8 @@ window.SPA = (() => {
     show(w) {
       const n = next; if (n?.frame.contentWindow !== w) return; try {
         const old = shown, url = w.location.href; if (n.how === "push") { at = {k:name(), i:at.i + 1}; push({spa:at}, "", url); } else { if (n.to) at = n.to; mark(url, null); } clearTimeout(n.timer); n.frame.onload = null; next = null; const now = shown = {frame:n.frame, win:w, over:false, y:0}; w.addEventListener("scroll", () => { now.y = w.scrollY; }, {passive:true});
-        const y = n.how === "pop" ? heights()[at.k] : n.y; if (y) scroll(w, y); n.frame.style.opacity = n.frame.style.pointerEvents = ""; n.frame.removeAttribute("tabindex");
-        if (old.frame) old.frame.remove(); else { document.body.style.display = "none"; document.body.replaceChildren(); root.style.overflow = "hidden"; root.style.visibility = ""; } window.Sound?.room.left(w); api.moved(w); w.focus();
+        const y = n.how === "pop" ? heights()[at.k] : n.y; if (y) scroll(w, y); const g = n.frame.style; g.opacity = g.pointerEvents = ""; n.frame.removeAttribute("tabindex"); if (IPHONE) { g.visibility = "hidden"; const tone = e => w.getComputedStyle(e).backgroundColor, c = tone(w.document.documentElement); root.style.background = /^(transparent|rgba\(0, 0, 0, 0\))$/.test(c) ? tone(w.document.body) : c; }
+        if (old.frame) old.frame.remove(); else { document.body.style.display = "none"; document.body.replaceChildren(); root.style.overflow = "hidden"; root.style.visibility = ""; } window.Sound?.room.left(w); api.moved(w); w.focus(); if (IPHONE) own.requestAnimationFrame(() => own.requestAnimationFrame(() => { g.visibility = ""; w.focus(); }));
       } catch { leave(n); }
     },
     moved(w) { // address, title, icon and language of the page

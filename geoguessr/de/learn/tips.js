@@ -1,5 +1,5 @@
 /* made by learn/tools/translate.js from learn/tips.js and learn/tools/de/, do not edit */
-/* Tooltips: what an element says in its title attribute is shown in a small bubble on free space, never on text or buttons. Loaded in the head of every page.
+/* Tooltips: what an element says in its title attribute is shown in a small bubble on free space, never on text or buttons. Only those of the header always hang right below their button. Loaded in the head of every page.
    Nothing to do for new elements: write title="..." as usual. A key at the end, like "Close (Esc)", is drawn as a key. No tooltips on touch, the same as in the browser. */
 "use strict";
 (() => {
@@ -14,6 +14,7 @@
   };
   function place(r = el.getBoundingClientRect()) {
     const w = tip.offsetWidth, h = tip.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight, cx = r.left + r.width / 2 - w / 2, cy = r.top + r.height / 2 - h / 2;
+    const bar = el?.closest("body>header")?.getBoundingClientRect(); if (bar && r.bottom <= bar.bottom + 2) { tip.style.left = Math.max(6, Math.min(W - 6 - w, cx)) + "px"; tip.style.top = r.bottom + GAP + "px"; return true; } // a button of the header: right below it, even over the title of the panel. Anywhere else nobody sees what it belongs to
     const side = (el || document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2))?.closest("aside,#panel,#teach,dialog")?.getBoundingClientRect(), to = (v, max) => Math.max(6, Math.min(max - 6, v));
     const at = [[cx, r.top - h - GAP], [cx, r.bottom + GAP], [r.left - w - GAP, cy], [r.right + GAP, cy], ...side ? [[side.left - w - GAP, cy], [side.left - w - GAP, cy - 44], [side.left - w - 48, cy], [side.right + GAP, cy], [cx, side.top - h - GAP], [cx, side.bottom + GAP]] : []];
     const m = document.querySelector("#stage,#atlas")?.getBoundingClientRect(); if (m?.width) { const right = Math.min(m.right, side && side.left > m.left ? side.left : m.right), y = Math.max(m.top + GAP, Math.min(m.bottom - h - GAP, cy)); at.push([Math.max(m.left + GAP, Math.min(right - w - GAP, cx)), y]); if (right === m.right) at.push([m.right + GAP, y]); } // beside the element, else beside the panel it is in, else at the edge of the map

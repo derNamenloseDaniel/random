@@ -20,22 +20,28 @@
   /* ---- the points of this week, for the ranking among friends: {week: points}. Weeks begin on Monday and are counted from 1970 ---- */
   const weekOf = (t = Date.now()) => Math.floor((dayOf(t) + 3) / 7), week = () => load("learn.week", {})[weekOf()] || 0; let last = null;
   function earn(n) { if (n > 0) { const w = load("learn.week", {}), now = weekOf(); w[now] = (w[now] || 0) + n; for (const k in w) if (k < now - 3) delete w[k]; save("learn.week", w); } return n; }
+  /* What is reminded of is something one knows, not a combination of options: a part of a level and where its places are, or its flags, its outlines ... Mixed or on the road map, find or highlight, with all countries or only those in the game: a perfect round in any of these proves it. Only in order proves nothing but in order, and the whole level includes its parts */
+  const skill = e => { const t = (e.type || "find").replace(/(.)w$/, "$1"); return /^(find|name|high|split)$/.test(t) ? "place" : t; }, topic = (e, set = e.set) => [e.store, e.mode, set, skill(e)].join("|");
+  const setsNow = () => { const s = load("learn.sets", {}); for (const k in s) { if (/\.sv(\.|$)/.test(k)) s[k].sv = 1; if (/\.terr(\.|$)/.test(k)) s[k].terr = 1; } return s; }; // older entries say it only in their name
   function add(r) {
     last = r; window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0, [r.type || "find", r.row && "order", r.road && "road"].filter(Boolean).join(".")]); save("learn.rounds", rounds.slice(-KEEP));
     if (r.set === "due" || r.set === "short") return {say:r.missed ? "Good that you checked. What you missed comes back soon." : "All right! Repeating is what makes it stick.", kept:0, med:r.med};
     if (r.some) return {say:`${r.missed ? `${r.n - r.missed} of ${r.n} at the first try.` : "All right!"} Points come with all questions.`, kept:0, med:r.med}; // only some of the questions
-    const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = load("learn.sets", {}), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, before = e.p, was = e.best;
-    Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
+    const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = setsNow(), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, own = e.p, was = e.best;
+    Object.assign(e, {l:r.label, n:r.n, at:now}); if (r.type && r.type !== "find") e.type = r.type; if (r.row) e.row = 1; if (r.road) e.road = 1; if (r.sv !== undefined) e.sv = r.sv; if (r.terr !== undefined) e.terr = r.terr; if (r.rush) e.rush = r.rush; else delete e.rush; e.c++; e.best = Math.max(e.best, r.n - r.missed);
+    const same = Object.values(sets).filter(o => o !== e && o.p && topic(o) === topic(e) && !o.row === !e.row), before = r.missed ? own : Math.max(own || 0, ...same.map(o => o.p)) || undefined; // the same with other options
     const gone = before ? today - dayOf(before) : 0; let say; const proof = !r.missed && was0?.p && was0.left <= 0 && counts(e); // it was due and still known: full points, and one day more until the next time
     if (proof) e.x = was0.extra + 1;
     if (!r.missed) {
-      e.np++; e.p = now; e.hard = r.hard; e.show = r.show; e.keep = Math.max(e.keep, gone); if (r.ms && (!e.ms || r.ms < e.ms)) e.ms = Math.round(r.ms);
+      e.np++; e.p = now; e.top = Math.max(e.top || 0, e.hard || 0); /* badges keep what was earned */ e.hard = r.hard; e.of = CAP[lvOf(r.store, r.mode)]; e.show = r.show; e.keep = Math.max(e.keep, gone); if (r.ms && (!e.ms || r.ms < e.ms)) e.ms = Math.round(r.ms);
+      for (const o of same) if (o.lv > (e.lv || 0)) { e.lv = o.lv; e.s = o.s; }
       if (!e.lv) { e.lv = 1; e.s = today; } else if (today - e.s >= GAP[e.lv]) { e.lv = Math.min(GAP.length - 1, e.lv + 1); e.s = today; }
       e.due = today + GAP[e.lv];
-      if (r.set === "all") for (const q in sets) { const o = sets[q]; if (o !== e && o.p && o.store === e.store && o.mode === e.mode && o.type === e.type && !o.row === !e.row) o.due = Math.max(o.due, e.due); } // the whole map includes its parts
-      say = !before ? `Your first perfect round here. Can you still do it ${inDays(GAP[1])}?` : proof ? `Still perfect after ${plural(gone, "day")}! Full points again, now for ${plural(was0.days + 1, "day")}.` : gone ? `Still perfect after ${plural(gone, "day")}! Next check ${inDays(GAP[e.lv])}.` : `Perfect again. It sticks best if you come back ${inDays(GAP[e.lv])}.`;
+      for (const o of same) { o.lv = e.lv; o.s = e.s; o.due = e.due; }
+      for (const o of Object.values(sets)) if (o !== e && o.p && (!e.row || o.row) && (topic(o) === topic(e) || r.set === "all" && topic(o, "all") === topic(e))) o.due = Math.max(o.due, e.due); // the whole map includes its parts, mixed includes in order
+      say = !before || !own && !gone ? `Your first perfect round here. Can you still do it ${inDays(GAP[e.lv])}?` : proof ? `Still perfect after ${plural(gone, "day")}! Full points again, now for ${plural(was0.days + 1, "day")}.` : gone ? `Still perfect after ${plural(gone, "day")}! Next check ${inDays(GAP[e.lv])}.` : `Perfect again. It sticks best if you come back ${inDays(GAP[e.lv])}.`;
     } else {
-      if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; }
+      if (e.p) { e.lv = Math.max(1, e.lv - 1); e.s = today; e.due = today + 1; for (const o of same) { o.lv = e.lv; o.s = e.s; o.due = e.due; } }
       say = before && gone ? `${r.missed} slipped away after ${plural(gone, "day")}. That is normal, and they come back faster than the first time.` : r.missed < 4 && r.n > 4 ? `So close: only ${r.missed} from a perfect round.` : was && e.best > was ? `Your best so far: ${e.best} of ${r.n} at the first try.` : `${r.n - r.missed} of ${r.n} at the first try. Every round adds a few more.`;
     }
     save("learn.sets", sets); window.Sync?.touch(true); const w = worth(r.store, r.mode); return {say, kept:r.missed ? 0 : gone, gain:earn((w?.now || 0) - had), med:r.med};
@@ -100,19 +106,33 @@
   const markLine = () => { const fresh = marks(), id = fresh[0], badges = window.Cosmetics?.line(fresh); return badges ? badges : id ? `<p class="mark-new">${MEDAL}<span><small>Milestone</small><b>${esc(id.startsWith("quiz") ? `${markText(id)}: complete` : markText(id))}</b></span></p>` : ""; }; // for the end of a round
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", () => load("learn.marks", null) || marks()) : load("learn.marks", null) || marks();
 
-  const good = () => { const s = load("learn.sets", {}); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
+  const good = () => { const s = setsNow(); return Object.entries(s).filter(([k, e]) => e.p && !(e.row && s[k.replace(/\.order$/, "")]?.p)).map(([, e]) => e); }; // perfect ones. In order says less than mixed, so it is only there on its own
   /* what is worth showing again. The whole map comes before its parts, never two of the same map */
-  const again = (store, mode) => { const t = dayOf(Date.now()); return good().filter(e => e.due <= t && e.store === store && String(e.mode) === String(mode)); }; // all that is due on one map, for the signs in "Choose a quiz"
-  const due = () => { const t = dayOf(Date.now()), seen = new Set(); return good().filter(e => e.due <= t).sort((a, b) => (b.set === "all") - (a.set === "all") || a.p - b.p).filter(e => { const k = e.store; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.p - b.p); };
-  const link = (e, shared) => `?mode=${encodeURIComponent(e.mode)}&set=${encodeURIComponent(e.set)}${e.type ? "&type=" + e.type : ""}${e.row ? "&order" : ""}${e.rush ? "&rush=" + e.rush : ""}${e.some ? "&n=" + e.some : ""}${shared && e.show !== undefined ? "&show=" + e.show : ""}&view=${e.road ? "road" : "code"}&quiz`; // the page shows what will be asked, the clock starts with the button
+  function kept() { // one entry for everything one knows: the last perfect round of it, with the options it was played with
+    const m = new Map(); for (const e of Object.values(setsNow())) { if (!e.p) continue; const k = topic(e), o = m.get(k); if (!o || !e.row && o.row) m.set(k, {...e}); else if (!e.row === !o.row) m.set(k, {...(e.p > o.p ? e : o), due:Math.max(e.due, o.due)}); }
+    return [...m.values()].filter(e => { const w = e.set !== "all" && m.get(topic(e, "all")); return !w || w.row && !e.row; });
+  }
+  const again = (store, mode) => { const t = dayOf(Date.now()); return kept().filter(e => e.due <= t && e.store === store && String(e.mode) === String(mode)); }; // all that is due on one map, for the signs in "Choose a quiz"
+  function dueSign(b, on) { // the same sign on the button of a level, its tooltip says what it means
+    b.dataset.say ??= b.title; b.classList.toggle("due", on); const key = / \([A-Z0-9]\)$/.exec(b.dataset.say)?.[0] || ""; b.title = on ? `Still perfect? A perfect round is due again here${key}` : b.dataset.say;
+  }
+  const due = () => { const t = dayOf(Date.now()), seen = new Set(); return kept().filter(e => e.due <= t).sort((a, b) => (b.set === "all") - (a.set === "all") || a.p - b.p).filter(e => { const k = e.store; return !seen.has(k) && seen.add(k); }).sort((a, b) => a.p - b.p); };
+  const optsOf = e => mapBy(e.store)?.country !== "World" ? "" : `&sv=${+!!e.sv}&terr=${+!!e.terr}`; // which countries were asked: exactly those again, not what is chosen now
+  const link = (e, shared) => `?mode=${encodeURIComponent(e.mode)}&set=${encodeURIComponent(e.set)}${e.type ? "&type=" + e.type : ""}${e.row ? "&order" : ""}${e.rush ? "&rush=" + e.rush : ""}${e.some ? "&n=" + e.some : ""}${optsOf(e)}${shared && e.show !== undefined ? "&show=" + e.show : ""}&view=${e.road ? "road" : "code"}&quiz`; // the page shows what will be asked, the clock starts with the button
   const mapBy = store => window.LEARN_CATALOG?.maps.find(m => m.store === store), nameOf = m => `${m.country} ${/^[A-Z][a-z]/.test(m.topic) ? m.topic[0].toLowerCase() + m.topic.slice(1) : m.topic}`;
 
-  /* ---- how hard a quiz is, 1 to 10: everything that can be chosen counts. A code map in mixed order is a 3 ----
-     o: {type, row, road, n, off (helps on the map that are switched off), on (extra helps), rush (time limit: 1 easy to 3 hard)} */
-  const TYPE = {name:-1, shape:1, towns:1, split:1}, hardness = o => { const t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
-    return Math.max(1, Math.min(10, 3 + (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) - (o.row ? 1 : 0) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) - (o.on || 0) + (o.rush || 0))); };
-  const heat = i => `hsl(${Math.round(145 - i * 15.5)} 68% 45%)`, meter = (n, word) => `<span class="diff" title="Difficulty ${n} of 10">${word ? "<i>Difficulty</i>" : ""}<b>${n}</b><svg viewBox="0 0 58 16" width="58" height="16" aria-hidden="true">${Array.from({length:10}, (_, i) => `<rect x="${i * 6}" y="${11 - i}" width="4" height="${5 + i}" rx="1"${i < n ? ` fill="${heat(i)}"` : ""}/>`).join("")}</svg></span>`;
-  const meterText = n => "🟩🟩🟩🟨🟨🟨🟧🟧🟥🟥".match(/./gu).map((c, i) => i < n ? c : "⬛").join(""); // the same in a message
+  /* ---- how hard a quiz is: the level of the quiz (lv in the catalog) is the scale. Beginner goes up to 4, Intermediate to 6, Advanced to 8, Pro to 10 (CAP), a normal mixed round is about the middle (BASE). What makes it harder fills the rest, so an easy quiz never gets a high number, and only hard choices reach the end. A part of a Pro quiz (part) is much easier than the whole. Always shown together with the level: "4/4" alone reads like 4 right answers ----
+     o: {type, row, road, n, lv, part, off (helps on the map that are switched off), on (extra helps), rush (time limit: 1 easy to 3 hard)} */
+  const TYPE = {shape:1, towns:1, split:1}, CAP = [10, 4, 6, 8, 10], BASE = [3, 2, 3, 4, 6], STEP = [1, .5, .75, 1, 1], within = (n, lv) => Math.max(1, Math.min(CAP[lv || 0], Math.floor(n))), lvOf = (store, mode) => mapBy(store)?.modes.find(o => String(o.id) === String(mode))?.lv || 0, hardness = o => { const lv = o.lv || 0, t = (o.type || "find").replace(/w$/, ""), written = /.w$/.test(o.type || "") && o.type !== "w";
+    const more = (TYPE[t] || 0) + (written ? (t === "name" ? 3 : 2) : 0) + (o.road ? 2 : 0) + (o.n > 100 ? 2 : o.n > 30 ? 1 : 0) + (o.off || 0) + (o.rush || 0), less = (t === "name" ? 1 : 0) + (o.row ? lv > 3 ? 2 : 1 : 0) + (o.on || 0);
+    return within((o.part ? Math.min(4, BASE[lv]) : BASE[lv]) + more * STEP[lv] - less, lv); };
+  /* the options that make a round hard, the strongest first: they stand out in the shared picture. q: the round, lv: its level, name: its kind of question, rush: 1 to 3, how tight the time is */
+  const hotOf = (q, lv, name, rush) => [q.road && "Road map", /.w$/.test(q.type || "") && q.type !== "w" && name, lv > 3 && !q.row && "Mixed", rush > 1 && window.Round.tag(q.rush)].filter(Boolean);
+  /* a saved round. e.of: it was counted on this scale. Older ones began at 3 on every level, before LEVELLED without the level of the quiz */
+  const LEVELLED = Date.parse("2026-12-29T03:57Z"), hardBy = e => { const lv = lvOf(e.store, e.mode); if (!e.hard || e.of) return e.hard ? within(e.hard, lv) : 0; if (lv && lv < 3) return within(BASE[lv] + (e.hard - 3) * (e.hard > 3 ? STEP[lv] : 1), lv);
+    return within(e.hard + (e.p > LEVELLED || lv < 3 ? 0 : (lv > 3 && counts({...e, row:0}) ? 3 : 1) - (e.row && lv > 3 ? 1 : 0)), lv); };
+  const heat = i => `hsl(${Math.round(145 - i * 15.5)} 68% 45%)`, meter = (n, lv, word) => { const of = CAP[lv || 0], name = lv ? LEVELS[lv][0] : ""; return `<span class="diff" title="Difficulty: ${name} ${n} of ${of}">${word ? "<i>Difficulty</i>" : ""}${name ? `<em>${name}</em>` : ""}<b>${n}</b><small>/${of}</small><svg viewBox="0 0 ${of * 6 - 2} 16" width="${of * 6 - 2}" height="16" aria-hidden="true">${Array.from({length:of}, (_, i) => { const h = 5 + i * 9 / (of - 1); return `<rect x="${i * 6}" y="${(16 - h).toFixed(1)}" width="4" height="${h.toFixed(1)}" rx="1"${i < n ? ` fill="${heat(i)}"` : ""}/>`; }).join("")}</svg></span>`; };
+  const meterText = (n, lv) => `${lv ? `${lv > 3 ? "👑 " : ""}${LEVELS[lv][0]} ` : ""}${n}/${CAP[lv || 0]} ${"🟩🟩🟩🟨🟨🟨🟧🟧🟥🟥".match(/./gu).slice(0, CAP[lv || 0]).map((c, i) => i < n ? c : "⬛").join("")}`; // the same in a message
 
   /* the helps of a shared quiz: ?show=keep,cities. What changes the questions has a short form of its own: ?sv=0. usual: how those are when the address says nothing, only for the page of a view */
   const shownBy = (ks, usual = {}) => { const q = asked(), v = q.get("show"), o = v === null ? EXACT ? {...usual} : {} : Object.fromEntries(ks.map(k => [k, v.split(",").includes(k)])); for (const k in usual) if (q.has(k)) o[k] = q.get(k) !== "0"; return o; };
@@ -126,15 +146,30 @@
   }
   function pen(cv) {
     const g = cv.getContext("2d"); return {g,
-      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w > 650 ? "italic" : ""} ${o.w > 650 ? 900 : o.w || 500} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
+      text(t, x, y, size, col, o = {}) { let s = size; do g.font = `${o.w > 650 ? "italic" : ""} ${o.w > 650 ? 900 : o.w || 500} ${s}px ${FONT}`; while (o.max && g.measureText(t).width > o.max && --s > 12); if (o.max && g.measureText(t).width > o.max) { while (t && g.measureText(t + "…").width > o.max) t = t.slice(0, -1); t = t.trimEnd() + "…"; } /* never over the edge */ g.fillStyle = col; g.textAlign = o.align || "left"; g.fillText(t, x, y); return g.measureText(t).width; },
+      /* at most n lines of the width max, the last one takes what is left */
+      lines(t, x, y, size, col, o, n = 2, high = size * 1.2) { g.font = `${o.w || 500} ${size}px ${FONT}`; const l = [""]; for (const w of t.split(" ")) { const s = l.at(-1) ? l.at(-1) + " " + w : w; if (l.at(-1) && l.length < n && g.measureText(s).width > o.max) l.push(w); else l[l.length - 1] = s; } l.forEach((s, i) => this.text(s, x, y + i * high, size, col, o)); },
       box(x, y, w, h, r, col) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = col; g.fill(); },
       star(x, y, r, col) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .46 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fillStyle = col; g.fill(); },
-      /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads} */
+      /* m: {fit:[x0,y0,x1,y1], near:[paths of the round], land:"path", shapes:[[path, color or "", missed]], lines:true for roads, road: the round was on the road map} */
       map(m, x, y, w, h) {
         const [a, b, c, d] = m.near ? closer(m.near, m.fit) : m.fit, s = Math.min(w / (c - a), h / (d - b)); g.save(); g.beginPath(); g.roundRect(x - 12, y - 12, w + 24, h + 24, 14); g.clip(); g.translate(x + (w - (c - a) * s) / 2 - a * s, y + (h - (d - b) * s) / 2 - b * s); g.scale(s, s); g.lineJoin = g.lineCap = "round";
+        if (m.road) { this.road(m, s, x + (w - (c - a) * s) / 2 - a * s, y + (h - (d - b) * s) / 2 - b * s, x, y, w, h); return g.restore(); }
         if (m.land) { const p = new Path2D(m.land); g.fillStyle = C.plain; g.fill(p, "evenodd"); }
         const draw = (p, col, miss) => { if (m.lines) { g.strokeStyle = miss ? C.bad : col || "#6d60c9"; g.lineWidth = (col || miss ? 4.5 : 1.6) / s; return g.stroke(p); } g.fillStyle = miss ? C.card : col || C.plain; g.fill(p, "evenodd"); g.strokeStyle = miss ? C.bad : C.line; g.lineWidth = (miss ? 3 : 1) / s; g.stroke(p); };
         const all = m.shapes.map(q => [new Path2D(q[0]), q[1], q[2]]); for (const q of all) if (!q[2]) draw(...q); for (const q of all) if (q[2]) draw(...q); g.restore(); // the missed ones on top, so that their outline is whole
+      },
+      /* the road map, small and without names. m.road: {land, own, lakes, rivers, lines, roads: paths, dots: the places are points} */
+      road(m, s, X, Y, x, y, w, h) {
+        const r = m.road, v = [x - 12, y - 12, x + w + 12, y + h + 12].map((q, i) => (q - (i % 2 ? Y : X)) / s), all = [...((r.land || "") + r.own).matchAll(/M[^M]+/g)].map(q => (q[0].match(/-?[\d.]+/g) || []).map(Number)), e = [1e9, 1e9, -1e9, -1e9], cut = [0, 0, 0, 0];
+        for (const q of all) for (let i = 0; i + 1 < q.length; i += 2) for (const k of [0, 1]) { e[k] = Math.min(e[k], q[i + k]); e[k + 2] = Math.max(e[k + 2], q[i + k]); }
+        for (const q of all) for (let i = 0; i + 3 < q.length; i += 2) for (let k = 0; k < 4; k++) { const n = k % 2; if (Math.abs(q[i + n] - e[k]) < .3 && Math.abs(q[i + 2 + n] - e[k]) < .3) cut[k] += Math.abs(q[i + 2 + 1 - n] - q[i + 1 - n]); }
+        for (let k = 0; k < 4; k++) if (cut[k] > (k % 2 ? e[2] - e[0] : e[3] - e[1]) * .08) v[k] = k < 2 ? Math.max(v[k], e[k]) : Math.min(v[k], e[k]); // where the data ends in a straight line, the picture ends too
+        g.beginPath(); g.roundRect(v[0], v[1], v[2] - v[0], v[3] - v[1], 14 / s); g.clip(); g.fillStyle = "#8fd8ea"; g.fillRect(v[0], v[1], v[2] - v[0], v[3] - v[1]);
+        const fill = (d, col, rule = "evenodd") => { if (d) { g.fillStyle = col; g.fill(new Path2D(d), rule); } }, line = (d, col, n) => { if (d) { g.strokeStyle = col; g.lineWidth = n / s; g.stroke(new Path2D(d)); } };
+        fill(r.land, "#e4dfd2"); line(r.land, "#8d9098", .7); fill(r.own, "#fbf8f0", "nonzero"); /* areas may overlap, that is no hole */ fill(r.lakes, "#8fd8ea"); line(r.rivers, "#7cc9de", .7); line(r.lines, "#b9bbc2", .7);
+        if (r.dots || m.shapes.filter(q => q[1]).length < m.shapes.length * .7) { g.globalAlpha = r.dots ? 1 : .4; for (const [d, col, no] of m.shapes) if (col && !no) fill(d, col); g.globalAlpha = 1; } // a part of the map: which one
+        line(r.roads, "#f2a93b", .9); for (const [d, , no] of m.shapes) if (no) { g.globalAlpha = .5; fill(d, "#ee5253"); g.globalAlpha = 1; line(d, "#d92f3e", 2.5); }
       }};
   }
   const sheet = () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const p = pen(cv); p.box(0, 0, W, H, 0, C.bg); return [cv, p]; };
@@ -144,22 +179,28 @@
   function wheel(p, x, y, r, log) { // every question is a ray, as on the screen with the result (round.js)
     const g = p.g; g.save(); g.translate(x, y); g.scale(r / 100, r / 100); for (const [a, b, i, o, k] of window.Round.rays(log)) { g.beginPath(); g.arc(0, 0, o, a, b); g.arc(0, 0, i, b, a, true); g.closePath(); g.fillStyle = HUES[k]; g.fill(); } g.restore();
   }
-  /* one quiz. o: {title, tags:[], n, missed, ms, note, log, map, duel: how it ended, from Duel.tale} */
+  function level(p, lv, word, x, y) { // the sign of the level, as in the list of quizzes. Returns how much room it takes
+    const g = p.g, col = ["#4bd6a0", "#5cb6ff", "#c09cff", C.gold][lv - 1], ink = "#17103a"; g.font = `italic 900 19px ${FONT}`; const w = g.measureText(word).width + 48; p.box(x, y, w, 31, 9, col);
+    g.save(); g.translate(x + 9, y + 4); g.scale(.96, .96); g.lineWidth = 3; g.lineCap = g.lineJoin = "round"; g.strokeStyle = g.fillStyle = ink; const d = new Path2D(RANK[lv - 1].match(/ d="([^"]+)"/)[1]); lv > 3 ? g.fill(d) : g.stroke(d); g.restore();
+    p.text(word, x + 37, y + 22, 19, ink, {w:800}); return w + 14;
+  }
+  /* one quiz. o: {title, lv: level 1 to 4, tags:[], hot: those of them that make it hard, n, missed, ms, note, log, map, duel: how it ended, from Duel.tale} */
   function quizCard(o) {
     const [cv, p] = sheet(), x = 560, w = W - x - 48, best = !o.missed; p.box(36, 36, 488, H - 72, 26, C.card); p.map(o.map, 60, 60, 440, H - 120);
-    p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); p.text(o.tags.filter(Boolean).join("  ·  "), x, 130, 23, C.soft, {max:w});
+    p.text(o.title, x, 92, 44, C.ink, {w:700, max:w}); const lv = o.lv && LEVELS[o.lv], at0 = lv ? level(p, o.lv, lv[0], x, 107) : 0; let at1 = at0; const hot = []; for (const t of o.hot || []) { p.g.font = `italic 900 19px ${FONT}`; const n = p.g.measureText(t).width + 28; if (at1 + n > w) break; hot.push(t); p.box(x + at1, 107, n, 31, 9, "#ff8a5c"); p.text(t, x + at1 + 14, 129, 19, "#17103a", {w:800}); at1 += n + 10; }
+    const rest = o.tags.filter(t => t && !hot.includes(t)).join("  ·  "); if (hot.length) p.text(rest, x, 158, 17, C.soft, {max:w - (o.log?.length ? 170 : 0)}); else p.text(rest, x + at0, 130, 23, C.soft, {max:w - at0});
     const d = o.duel; if (d) { // the score stands where a round alone says how good it was
-      p.text(d.head, x, 192, 42, d.w > 0 ? C.gold : C.ink, {w:800, max:w - (o.log?.length ? 190 : 0)}); let at = x; [["Me", d.me, d.w > 0], [d.name, d.foe, d.w < 0]].forEach(([who, [n, t], on], i) => { if (i) at += p.text(":", at, 258, 50, C.soft, {w:600}) + 20; at += Math.max(p.text(String(n), at, 262, 66, on ? C.good : C.ink, {w:800}), p.text(`${who}  ${t}`, at, 294, 21, C.soft, {max:170})) + 20; });
+      p.text(d.head, x, hot.length ? 200 : 192, hot.length ? 36 : 42, d.w > 0 ? C.gold : C.ink, {w:800, max:w - (o.log?.length ? 190 : 0)}); let at = x; [["Me", d.me, d.w > 0], [d.name, d.foe, d.w < 0]].forEach(([who, [n, t], on], i) => { if (i) at += p.text(":", at, 258, 50, C.soft, {w:600}) + 20; at += Math.max(p.text(String(n), at, 262, 66, on ? C.good : C.ink, {w:800}), p.text(`${who}  ${t}`, at, 294, 21, C.soft, {max:170})) + 20; });
     } else if (best) { p.star(x + 38, 236, 40, C.gold); p.text("Perfect round", x + 96, 256, 58, C.gold, {w:800, max:w - (o.log?.length ? 280 : 96)}); } else p.text(`${Math.floor((o.n - o.missed) / o.n * 100)}%`, x, 246, 92, C.good, {w:800});
     if (!best && !d) p.text("right at the first try", x, 288, 24, C.soft); if (o.log?.length) wheel(p, x + w - 82, 224, 80, o.log);
     tiles(p, [[`${o.n - o.missed} of ${o.n}`, "at the first try"], ...(o.ms && !d ? [[time(o.ms), "time"]] : []), ...(o.med ? [[window.Round.secs(o.med), "median per question"]] : []), ...(o.kept ? [[plural(o.kept, "day"), "remembered"]] : [])], x, 318, w);
-    if (o.hard) { const X = x, Y = 486; p.text("Difficulty", X, Y - 24, 19, C.soft); p.text(String(o.hard), X, Y + 22, 44, C.ink, {w:800}); const w0 = o.hard > 9 ? 66 : 42; for (let i = 0; i < 10; i++) p.box(X + w0 + i * 17, Y + 22 - 14 - i * 2.4, 12, 14 + i * 2.4, 3, i < o.hard ? heat(i) : C.plain); }
+    if (o.hard) { const Y = 486, of = CAP[o.lv || 0]; p.text(lv ? `Difficulty: ${lv[0]}` : "Difficulty", x, Y - 24, 19, C.soft, {max:270}); let X = x + p.text(String(o.hard), x, Y + 22, 44, C.ink, {w:800}) + 4; X += p.text(`/${of}`, X, Y + 22, 26, C.soft, {w:800}) + 12; for (let i = 0; i < of; i++) { const h = 14 + i * 21 / (of - 1); p.box(X + i * 15, Y + 22 - h, 11, h, 3, i < o.hard ? heat(i) : C.plain); } }
     p.text(o.note || d?.ask || (best ? "Can you do it too?" : "Can you beat it?"), o.hard ? x + 290 : x, o.hard ? 500 : 486, 27, C.ink, {w:600, max:o.hard ? w - 290 : w}); foot(p); return cv;
   }
   /* everything. o: {stats:[[value, text]], maps:[{fit, shapes, name, star}], week:[numbers]} */
   function profileCard(o) {
     const [cv, p] = sheet(); p.text("My map knowledge", 48, 94, 50, C.ink, {w:800}); p.text("Learnable maps for GeoGuessr", 48, 130, 23, C.soft); tiles(p, o.stats, 48, 166, W - 96); if (o.face) { p.g.save(); p.g.beginPath(); p.g.roundRect(W - 152, 38, 104, 104, 24); p.g.clip(); p.g.drawImage(o.face, W - 152, 38, 104, 104); p.g.restore(); }
-    const l = o.maps.slice(0, 6), c = Math.max(4, l.length), q = (W - 96 - (c - 1) * 14) / c; l.forEach((m, i) => { const x = 48 + i * (q + 14); p.box(x, 296, q, 256, 16, C.card); p.map(m, x + 14, 310, q - 28, 158); if (m.star) p.star(x + q - 24, 322, 13, C.gold); p.text(m.name, x + q / 2, 500, 22, C.ink, {w:700, align:"center", max:q - 20}); p.text(m.sub, x + q / 2, 529, 17, C.soft, {align:"center", max:q - 20}); });
+    const l = o.maps.slice(0, 6), c = Math.max(4, l.length), q = (W - 96 - (c - 1) * 14) / c; l.forEach((m, i) => { const x = 48 + i * (q + 14); p.box(x, 296, q, 256, 16, C.card); p.map(m, x + 14, 310, q - 28, 134); if (m.star) p.star(x + q - 24, 322, 13, C.gold); p.text(m.name, x + q / 2, 476, 22, C.ink, {w:700, align:"center", max:q - 20}); p.lines(m.sub, x + q / 2, 500, 15, C.soft, {align:"center", max:q - 20}); p.text(m.of, x + q / 2, 538, 15, C.soft, {align:"center", max:q - 20}); });
     foot(p); return cv;
   }
 
@@ -214,16 +255,17 @@
     const b = e.target.closest?.("#clink"); if (!b) return; const url = state?.() || open; if (!document.body.matches(".teach") && window.Friends?.offer(url, () => navigator.clipboard ? navigator.clipboard.writeText(HOME + address(url)) : Promise.reject())) return; /* with friends: a window with them, the link is copied all the same */ const say = (t, d) => { b.innerHTML = drawn(d); NAV.move(b.firstChild, "m-yes"); b.setAttribute("aria-label", t); b.title = t; window.LEARN_TIP?.show(b.getBoundingClientRect(), t); clearTimeout(told); told = setTimeout(() => { b.innerHTML = drawn(LINK); b.setAttribute("aria-label", "Copy link"); b.title = "Copy link"; window.LEARN_TIP?.hide(); }, 1600); };
     (navigator.clipboard ? navigator.clipboard.writeText(here()) : Promise.reject()).then(() => say("Copied", '<path d="m5 12.500 4.500 4.500L19 7.500"/>'), () => say("Not possible here", LINK));
   });
-  function share(cv, text, url, got) { // got: what was reached, for a friend (send.js)
+  function share(cv, text, url, got, say2) { // got: what was reached, for a friend (send.js). say2: a line for computers, where picture and text cannot be handed over together
     $e("#share")?.remove(); const d = document.createElement("dialog"); d.id = "share"; d.setAttribute("aria-label", "Share"); const words = `${text}${/\s$/.test(text) ? "" : " "}${HOME}${address(url || "")}`;
-    d.innerHTML = `<img alt="${esc(text)}"><div class="fmail"></div><p class="small soft">The picture is made in your browser. Nothing is uploaded.</p><div class="row"><button class="btn main" data-s="share" hidden>Share</button><button class="btn main" data-s="save">Save picture</button><button class="btn" data-s="copy" hidden>Copy picture</button><button class="btn" data-s="text">Copy text and link</button><button class="btn" data-s="close">Close</button></div>`;
+    d.innerHTML = `<img alt="${esc(text)}"><div class="fmail"></div><p class="small soft">The picture is made in your browser. Nothing is uploaded.</p><div class="row"><button class="btn main" data-s="share" hidden>Share</button><button class="btn main" data-s="text">Copy text and link</button><button class="btn" data-s="copy" hidden>Copy picture</button><button class="btn" data-s="save">Save picture</button><button class="btn" data-s="close">Close</button></div>`;
     document.body.append(d); const q = s => d.querySelector(`[data-s=${s}]`), say = (e, t) => { const w = e.textContent; e.textContent = t; NAV.move(e, "m-yes"); setTimeout(() => e.textContent = w, 1600); };
     const back = document.activeElement; d.onclose = () => { d.remove(); back?.focus?.({preventScroll:true}); }; d.onclick = e => { if (clickedBeside(d, e)) d.close(); }; d.onkeydown = e => e.stopPropagation(); q("close").onclick = () => d.close();
     q("text").onclick = e => navigator.clipboard?.writeText(words).then(() => say(e.target, "Copied"), () => say(e.target, "Not possible here"));
     window.Friends?.mail(d.querySelector(".fmail"), window.Send?.link(url, got)); d.showModal(); return new Promise(done => cv.toBlob(b => {
       const src = URL.createObjectURL(b), file = new File([b], "learnable-maps.png", {type:"image/png"}); d.querySelector("img").src = src; d.addEventListener("close", () => URL.revokeObjectURL(src));
       q("save").onclick = () => { const a = document.createElement("a"); a.href = src; a.download = file.name; a.click(); };
-      if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer:coarse)").matches) { q("share").hidden = false; q("save").classList.remove("main"); q("share").onclick = () => navigator.share({files:[file], text:words}).catch(() => {}); } // phones: straight into the messenger
+      if (navigator.canShare?.({files:[file]}) && matchMedia("(pointer:coarse)").matches) { q("share").hidden = false; q("text").classList.remove("main"); q("share").onclick = () => navigator.share({files:[file], text:words}).catch(() => {}); } // phones: straight into the messenger
+      else if (say2) d.querySelector(":scope>.soft").textContent = say2;
       if (window.ClipboardItem && navigator.clipboard?.write) { q("copy").hidden = false; q("copy").onclick = e => navigator.clipboard.write([new ClipboardItem({"image/png":b})]).then(() => say(e.target, "Copied"), () => say(e.target, "Not possible here")); }
       done(d);
     }));
@@ -245,5 +287,5 @@
   addEventListener("focus", () => { woke = performance.now(); }); document.addEventListener("visibilitychange", () => { woke = performance.now(); }); document.addEventListener("pointerdown", e => { beside = e.target.matches?.("dialog[open]") && off(e.target, e) && performance.now() - woke > 400; }, true);
   window.clickedBeside = (d, e) => beside && off(d, e);
   const BRAND = `<a class="brand" href="learnable-overview.html" title="All maps"><i aria-hidden="true">←</i>${LEARN_LOGO}</a>`; // logo and name at the top left of every page, leads to the start page
-  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, rank, pts, num, shownBy, hardness, meter, meterText, add, due, again, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:() => load("learn.sets", {}), rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
+  window.HIST = {BRAND, use:useOf, useMark, useful, byUse, starts, earn, week, weekOf, get last() { return last; }, marks, markText, markLine, tally, MARKS, MEDAL, journeyCard, likes, heart, likeButton, rate, LEVELS, SCHOOL, counts, lesson, learned, worth, badge, lvOf, hardBy, dueSign, rank, pts, num, shownBy, hardness, hotOf, meter, meterText, add, due, again, kept, skill, link, mapBy, nameOf, good, ago, inDays, dayOf, plural, time, load, sets:setsNow, rounds:() => load("learn.rounds", []), GAP, STAGE, quizCard, dailyCard, profileCard, share, address, asked, follow, exact:EXACT, linkButton, headline, headed, button, solid, ICON, clear() { try { localStorage.removeItem("learn.week"); localStorage.removeItem("learn.sets"); localStorage.removeItem("learn.rounds"); localStorage.removeItem("learn.likes"); localStorage.setItem("learn.marks", "{}"); } catch {} }};
 })();

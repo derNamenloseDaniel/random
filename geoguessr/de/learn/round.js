@@ -31,7 +31,7 @@ window.Round = (() => {
   const RUN = "learn.run"; let run = null, sum = "";
   const forget = () => { run = null; try { sessionStorage.removeItem(RUN); } catch {} };
   function write() {
-    const Q = run; if (!Q || Q.over || !Q.keys?.length) return; const now = performance.now(), id = Q.f || Q.id, open = !Q.reveal && id && !Q.solved.has(id), r = Q.rival, live = r?.live ? r.keep() : null, dealt = {...Q.dealt}; if (open && dealt[id]) dealt[id]--;
+    const Q = run; if (!Q || Q.over || !Q.keys?.length) return; const now = held || performance.now(), id = Q.f || Q.id, open = !Q.reveal && id && !Q.solved.has(id), r = Q.rival, live = r?.live ? r.keep() : null, dealt = {...Q.dealt}; if (open && dealt[id]) dealt[id]--;
     const o = {page:PAGE, lang, kit:Duel.kit.at(), sum, when:Date.now(), ms:Math.max(0, Q.lead ? Q.ran || 0 : now - Q.t0), past:open && !Q.lead ? Math.max(0, now - Q.at0) : 0, cur:open ? id : null, queue:Q.queue, solved:[...Q.solved], missed:[...Q.missed], hinted:open ? Q.hinted || 0 : 0, dealt, live, foe:r && !r.live ? r : null};
     for (const k of ["some", "from", "row", "set", "label", "group", "keys", "seed", "asked", "good", "streak", "cheered", "rush", "log", "link"]) o[k] = Q[k]; if (typeof Q.right === "number") o.right = Q.right; try { sessionStorage.setItem(RUN, JSON.stringify(o)); } catch {}
   }
@@ -49,15 +49,28 @@ window.Round = (() => {
   /* ---- time rush. o: {type, road, all: places on the map} ---- */
   const choices = o => /.w$/.test(o.type || "") ? [8, 12, 20] : o.type === "two" ? [2, 3, 5] : o.road || o.type === "towns" ? [5, 10, 20] : o.all > 60 ? [4, 8, 15] : o.all > 15 ? [3, 5, 10] : [2, 5, 10];
   const level = (s, o) => s ? 1 + choices(o).slice(0, 2).filter(c => s <= c).length : 0; // how much harder: 1 to 3
-  let timer = 0, tick = 0, end = 0, q = null;
+  let timer = 0, tick = 0, end = 0, q = null, held = 0, tooLate = null; // held: since when the round rests, see pause()
   function stop() { clearTimeout(timer); clearInterval(tick); timer = tick = 0; $e("#rush")?.classList.add("held"); }
   function ask(Q, late) { // a new question: its clock starts. The first one gets a second more, to look at the map
-    stop(); q = Q; const first = !Q.log.length && !Q.at0; if (Q.lead) { Q.late0 = late; Q.at0 = Q.t0; const e = $e("#rush"); if (e && Q.rush) { e.innerHTML = `<i></i><b>${Q.rush.toLocaleString(lang, {minimumFractionDigits:1})}</b>`; e.classList.add("held"); } return; } const past = Math.min(Q.past || 0, Q.rush ? Q.rush * 1000 - 1000 : Infinity); /* after a reload: what this question has taken already */ Q.past = 0; Q.at0 = performance.now() + (first && Q.rush && !past ? 1000 : 0) - past; if (run === Q) write(); const e = $e("#rush"); if (!Q.rush || !e) return;
+    stop(); q = Q; tooLate = late; const first = !Q.log.length && !Q.at0; if (Q.lead) { Q.late0 = late; Q.at0 = Q.t0; const e = $e("#rush"); if (e && Q.rush) { e.innerHTML = `<i></i><b>${Q.rush.toLocaleString(lang, {minimumFractionDigits:1})}</b>`; e.classList.add("held"); } return; } const past = Math.min(Q.past || 0, Q.rush ? Q.rush * 1000 - 1000 : Infinity); /* after a reload: what this question has taken already */ Q.past = 0; Q.at0 = performance.now() + (first && Q.rush && !past ? 1000 : 0) - past; if (run === Q) write(); const e = $e("#rush"); if (!Q.rush || !e) return;
     e.innerHTML = `<i style="animation-duration:${Q.rush}s;animation-delay:${past ? -past / 1000 : first ? 1 : 0}s"></i><b></b>`; e.classList.remove("held"); end = Q.at0 + Q.rush * 1000;
     const b = e.lastChild, show = () => { const s = Math.min(Q.rush, Math.max(0, (end - performance.now()) / 1000)); b.textContent = s.toLocaleString(lang, {minimumFractionDigits:1, maximumFractionDigits:1}); }; show(); tick = setInterval(show, 100);
     timer = setTimeout(() => { if (q !== Q || Q.over || Q.reveal) return; stop(); b.textContent = "0"; Q.late = true; late(); Q.late = false; const m = $e("#msg"); if (m) { m.classList.add("bad"); m.insertAdjacentHTML("afterbegin", "<b>Die Zeit ist um.</b> "); } }, end - performance.now());
   }
   const note = (Q, id, ok) => { stop(); if (Q.log.some(l => l[0] === id)) return; Q.log.push([id, Math.max(0, performance.now() - Q.at0), ok ? Q.hinted > 1 ? "hint2" : Q.hinted ? "hint" : "ok" : Q.late ? "late" : "no"]); Q.rival?.tell?.(Q.log.at(-1)); }; // the first answer to a question
+
+  /* ---- the pause: both clocks stand still, and a window without a gap lies over everything: nobody can use it to think. Not against others who play at the same time, and not in the quiz of the day ---- */
+  const rest = Q => Q.rival?.live ? "" : `<button type="button" class="btn" id="rest" title="Pause (P)" aria-label="Pause" aria-keyshortcuts="P"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg></button>`;
+  function pause() {
+    const Q = q; if (held || !Q || Q.over || Q.lead || Q.hold || Q.rival?.live || !$e("#rest")) return; held = performance.now(); stop(); const x = document.createElement("dialog"); x.id = "paused"; x.setAttribute("aria-label", "Pause");
+    x.innerHTML = `<h2>Pause</h2><p><b>${time(Math.max(0, held - Q.t0))}</b> ${Q.solved.size} / ${Q.keys.length}</p><button type="button" class="btn main" autofocus>Weitermachen</button><button type="button" class="btn" data-quit>Quiz beenden</button>`;
+    const over = quit => {
+      if (!held) return; const now = performance.now(), past = held - Q.at0; Q.t0 += now - held; held = 0; if (quit) window.stop(); else { const c = $e("#clock"); if (c) c.textContent = time(Math.max(0, now - Q.t0)); if (Q.reveal) Q.at0 = now - past; else { Q.past = past; window.Round.ask(Q, tooLate); /* not only ask(): sound.js listens there */ } }
+      x.close(); x.remove(); document.activeElement?.blur?.(); if (!quit && matchMedia("(pointer:fine)").matches) $e("#wr")?.focus();
+    };
+    x.onclick = e => { const b = e.target.closest("button"); if (b) over("quit" in b.dataset); }; x.oncancel = e => { e.preventDefault(); over(); }; x.onclose = () => over(); x.addEventListener("keydown", e => { e.stopPropagation(); if (e.key.toLowerCase() === "p" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) over(); }); document.body.append(x); x.showModal();
+  }
+  document.addEventListener("click", e => { if (e.target.closest?.("#rest")) pause(); });
 
   /* ---- the wheel: [[x, y, x, y, x, y, x, y], kind] for each question, inside a circle of 100 around 0/0 ---- */
   function rays(log) {
@@ -95,7 +108,7 @@ window.Round = (() => {
     ks = [...new Set(ks)]; if (calm() || ks.length > 80) return; const step = Math.min(45, 900 / ks.length);
     ks.forEach((k, i) => { for (const e of document.querySelectorAll(`#map .r[data-k="${CSS.escape(k)}"]`)) e.animate?.([{opacity:.12}, {opacity:1}], {duration:320, delay:150 + i * step, fill:"backwards", easing:"ease-out"}); });
   }
-  return {keep, forget, saved, goOn, 
+  return {keep, forget, saved, goOn, pause, rest, get held() { return held; },
     count, lead, start, choices, level, facts, secs, PACE, ask, stop, note, result, wire, replay, rays, say,
     get rush() { return cur; }, set rush(v) { cur = clean(v); HIST.follow(); const a = all(); if (cur) a[PAGE] = cur; else delete a[PAGE]; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} },
     part, amounts, cut, LEAST, manyKey:n => n ? ".n" + n : "", many:n => n ? `${n} Fragen` : "",

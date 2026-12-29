@@ -17,13 +17,15 @@ function reader() { // runs in the page, before its own scripts
     const el = e && e.nodeType === 1 ? e : null, own = el?.closest("[lang]"), lang = own && own !== document.documentElement ? own.lang : root(), key = lang + "\n" + text;
     if (seen.has(key)) return; seen.add(key); say(JSON.stringify([lang, text, kind || where(el), location.href]));
   };
+  const places = () => { try { return localStorage["learn.places"] === "game"; } catch { return false; } };
   const attrs = e => {
     for (const a of ATTR) if (e.hasAttribute(a)) tell(e.getAttribute(a), e, `${where(e)} ${a}`);
     if (e.tagName === "META" && /description|title/.test(e.name || e.getAttribute("property"))) tell(e.content, null, "meta " + (e.name || e.getAttribute("property")));
     if (e.tagName === "INPUT" && /^(button|submit|reset)$/.test(e.type)) tell(e.value, e);
   };
   const read = n => {
-    if (n.nodeType === 3) { const p = n.parentElement, next = n.nextSibling; if (!p || /^(script|style)$/i.test(p.tagName)) return; if (p.tagName === "NOSCRIPT") return tell(n.data.replace(/<[^>]*>/g, " "), p); // its tags are text to a browser with scripts
+    if (n.nodeType === 3) { const p = n.parentElement, next = n.nextSibling; if (!p || /^(script|style)$/i.test(p.tagName)) return; if (p.closest("text") && places()) return; // names on the map in English and in the letters of the country: asked for in the settings, places_names_test.js reads them
+      if (p.tagName === "NOSCRIPT") return tell(n.data.replace(/<[^>]*>/g, " "), p); // its tags are text to a browser with scripts
       tell(p.localName === "text" && p.parentElement?.querySelectorAll("text").length > 1 ? [...p.parentElement.querySelectorAll("text")].map(e => e.textContent).join(" ") /* a name in two lines on the map */ : /^\s*\S+ $/.test(n.data) && next?.nodeType === 1 && next.matches(".ref") ? n.data + next.textContent /* North <span>Cotabato</span> */ : n.data, p); return; }
     if (n.nodeType !== 1 && n.nodeType !== 9) return; if (n.nodeType === 1) attrs(n);
     const w = document.createTreeWalker(n, 5); while (w.nextNode()) { const x = w.currentNode; if (x.nodeType === 1) attrs(x); else read(x); }
@@ -68,7 +70,7 @@ function watch(lib) {
   if (typeof was !== "function") throw Error("tests/language.js: this version of puppeteer makes its pages in another way, so nobody would read them. Look for what replaced CdpPage._create");
   CdpPage._create = async function (client, ...a) {
     client.on("Runtime.bindingCalled", e => { if (e.name === "learnSays") take(JSON.parse(e.payload)); }); await client.send("Runtime.addBinding", {name:"learnSays"});
-    const p = await was.call(this, client, ...a), go = p.goto; await p.evaluateOnNewDocument(reader); await p.evaluate(reader).catch(() => {}); // a window that a page has opened is already there
+    const p = await was.call(this, client, ...a), go = p.goto; await p.evaluateOnNewDocument(reader); if (process.env.PLACES) await p.evaluateOnNewDocument(v => { try { localStorage["learn.places"] = v; } catch {} }, process.env.PLACES); /* PLACES=game node run.js overlap_2: any test with the names of GeoGuessr on the maps */ await p.evaluate(reader).catch(() => {}); // a window that a page has opened is already there
     p.goto = function (url, ...x) { if (/\/de\//.test(url)) reading = true; return go.call(this, url, ...x); }; return p;
   };
   process.on("exit", code => {

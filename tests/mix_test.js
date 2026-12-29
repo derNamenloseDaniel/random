@@ -2,10 +2,16 @@
 const pp = require(process.argv[2]), base = process.argv[3], z = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
   const br = await pp.launch(require("./browser.js"));
-  const open = async (f, still) => { const p = await (await br.createBrowserContext()).newPage(); p.er = []; p.on("pageerror", e => p.er.push(e.message)); await p.evaluateOnNewDocument(s => { const m = matchMedia; window.matchMedia = q => /reduced-motion/.test(q) ? {matches:s, addEventListener() {}} : m(q); }, !!still); await p.setViewport({width:1366, height:900}); await p.goto(base + f); await z(400); return p; };
+  const open = async (f, still, day = "2026-06-15T12:00") => { const p = await (await br.createBrowserContext()).newPage(); p.er = []; p.on("pageerror", e => p.er.push(e.message)); await p.evaluateOnNewDocument((s, day) => { window.LEARN_DAY = day; const m = matchMedia; window.matchMedia = q => /reduced-motion/.test(q) ? {matches:s, addEventListener() {}} : m(q); }, !!still, day); await p.setViewport({width:1366, height:900}); await p.goto(base + f); await z(400); return p; };
   const party = p => p.evaluate(() => { const c = document.querySelector("#confetti"); return c ? getComputedStyle(c).pointerEvents + " " + (c.getBoundingClientRect().width >= document.documentElement.clientWidth) : ""; });
   const quiz = (p, miss) => p.evaluate(miss => { if (miss) answer(null); let n = 0; while (live() && n++ < 900) { answer(Q.key); if (live() && (Q.reveal || Q.ok)) { clearTimeout(wait); ask(); } } }, miss);
   await Promise.all([
+    /* fireworks on December 31 and January 1 only, from the first to the last minute, together with the pin */
+    ...[["2026-12-30T23:59", 0], ["2026-12-31T00:01", 1], ["2027-01-01T23:58", 1], ["2027-01-02T00:01", 0]].map(async ([day, on]) => {
+      const p = await open("learnable-states-germany.html", false, day), r = await p.evaluate(async () => { const c = CanvasRenderingContext2D.prototype, n = {lines:0, papers:0}, a = c.lineTo, b = c.fillRect; c.lineTo = function () { if (this.canvas.id === "confetti") n.lines++; return a.apply(this, arguments); }; c.fillRect = function () { if (this.canvas.id === "confetti") n.papers++; return b.apply(this, arguments); };
+        let slow = 0; const go = async size => { confetti(size); const was = performance.now(); let last = was; while (document.querySelector("#confetti") && last - was < 6000) await new Promise(r => requestAnimationFrame(() => { const x = performance.now(); slow = Math.max(slow, x - last); last = x; r(); })); return Math.round(last - was); }; const small = await go(.35), big = await go(1.5); return {...n, small, big, slow:Math.round(slow), gone:!document.querySelector("#confetti"), pin:document.querySelector("img.logo, img.head")?.getAttribute("src")}; });
+      ok(on ? r.lines > 100 && !r.papers && /newyear/.test(r.pin) : !r.lines && r.papers > 100 && !/newyear/.test(r.pin), `${day}: ${on ? "fireworks" : "confetti"}: ${JSON.stringify(r)}`); ok(r.gone && r.big < 4500, `${day}: gone after ${r.small} and ${r.big} ms`); ok(!p.er.length, `${day}: no errors ${p.er}`); await p.close();
+    }),
     (async () => {
       const p = await open("learnable-phone-codes-argentina.html?mode=3"), r = await p.evaluate(() => {
         const o = [], key = a => a.join(), last = {};

@@ -1,0 +1,569 @@
+# file|our name|x, for the second place of a name|English, empty: as ours|local, empty: none. Written over what 4_labels.py finds; checked by position with Wikidata
+russia-phone|Abaga|||Абага
+russia-phone|Adagum|||Адагум
+russia-phone|Akbulak|||Акбулак
+russia-phone|Aleksandro-Nevsky|||Александро-Невский
+russia-phone|Aleksandrovka|||Александровка
+russia-phone|Aleksandrovsk-Sakhalinsky|||Александровск-Сахалинский
+russia-phone|Aleksandrovsky Zavod|||Александровский Завод
+russia-phone|Almazny|||Алмазный
+russia-phone|Almenevo|||Альменево
+russia-phone|Aramashevo|||Арамашево
+russia-phone|Arkadak|||Аркадак
+russia-phone|Arkhangelskoye|||Архангельское
+russia-phone|Artezian|||Артезиан
+russia-phone|Artyomovsky|||Артёмовский
+russia-phone|Askarovo|||Аскарово
+russia-phone|Balashikha|||Балашиха
+russia-phone|Bataysk|||Батайск
+russia-phone|Batetsky|||Батецкий
+russia-phone|Belogorsky|||Белогорский
+russia-phone|Belogorye|||Белогорье
+russia-phone|Beloyarsky|||Белоярский
+russia-phone|Belozyorsk|||Белозерск
+russia-phone|Bely Gorodok|||Белый Городок
+russia-phone|Belyov|||Белёв
+russia-phone|Berdyuzhye|||Бердюжье
+russia-phone|Bereznyaki|||Березняки
+russia-phone|Beringovsky|||Беринговский
+russia-phone|Berlin|||Берлин
+russia-phone|Beryoznik|||Березник
+russia-phone|Beryozovka|||Берёзовка
+russia-phone|Beryozovsky|||Берёзовский
+russia-phone|Beryozovsky Ryadok|||Берёзовский Рядок
+russia-phone|Beryozovy|||Берёзовый
+russia-phone|Blagodarny|||Благодарный
+russia-phone|Bolkhov|||Болхов
+russia-phone|Bolshaya Atnya|||Большая Атня
+russia-phone|Bolshaya Chernigovka|||Большая Черниговка
+russia-phone|Bolshaya Glushitsa|||Большая Глушица
+russia-phone|Bolshaya Martynovka|||Большая Мартыновка
+russia-phone|Bolshaya Murta|||Большая Мурта
+russia-phone|Bolshaya Ryazan|||Большая Рязань
+russia-phone|Bolsheorlovsky|||Большеорловский
+russia-phone|Bolshiye Berezniki|||Большие Березники
+russia-phone|Bolshiye Uki|||Большие Уки
+russia-phone|Bolshoy Tsaryn|||Большой Царын
+russia-phone|Bolshoy Uluy|||Большой Улуй
+russia-phone|Bolshoye Sorokino|||Большое Сорокино
+russia-phone|Bulgunnyakhtakh|||Булгунняхтах
+russia-phone|Buren-Khem|||Бурен-Хем
+russia-phone|Chaa-Khol|||Чаа-Холь
+russia-phone|Chastoozerye|||Частоозерье
+russia-phone|Chernyshevsky|||Чернышевский
+russia-phone|Chernyshkovsky|||Чернышковский
+russia-phone|Chersky|||Черский
+russia-phone|Cheryomukhovo|||Черёмухово
+russia-phone|Cheryomushki|||Черёмушки
+russia-phone|Chikcha|||Чикча
+russia-phone|Chistogorsky|||Чистогорский
+russia-phone|Chistoozyornoye|||Чистоозёрное
+russia-phone|Chunsky|||Чунский
+russia-phone|Chyornaya Kholunitsa|||Чёрная Холуница
+russia-phone|Debyosy|||Дебёсы
+russia-phone|Desyatova|||Десятова
+russia-phone|Dmitrovsky Pogost|||Дмитровский Погост
+russia-phone|Dolgoprudny|||Долгопрудный
+russia-phone|Dombarovsky|||Домбаровский
+russia-phone|Domodedovo|||Домодедово
+russia-phone|Dor|||Дор
+russia-phone|Dovolnoye|||Довольное
+russia-phone|Dubovy Umyot|||Дубовый Умёт
+russia-phone|Dubyonki|||Дубёнки
+russia-phone|Elban|||Эльбан
+russia-phone|Engels|||Энгельс
+russia-phone|Etyrken|||Этыркэн
+russia-phone|Fedorovsky|||Фёдоровский
+russia-phone|Fyodorovka|||Фёдоровка
+russia-phone|Gazimursky Zavod|||Газимурский Завод
+russia-phone|Glubokoye|||Глубокое
+russia-phone|Gorkovskoye|||Горьковское
+russia-phone|Gorno-Chuysky|||Горно-Чуйский
+russia-phone|Gorny|||Горный
+russia-phone|Gorny Balykley|||Горный Балыклей
+russia-phone|Gorodok|||Городок
+russia-phone|Goryachy Klyuch|||Горячий Ключ
+russia-phone|Grachovka|||Грачёвка
+russia-phone|Gubkinsky|||Губкинский
+russia-phone|Guney|||Гунэй
+russia-phone|Ilinsky|||Ильинский
+russia-phone|Ilsky|||Ильский
+russia-phone|Itatsky|||Итатский
+russia-phone|Izobilny|||Изобильный
+russia-phone|Kamennomostsky|||Каменномостский
+russia-phone|Kamskiye Polyany|||Камские Поляны
+russia-phone|Kargapolye|||Каргаполье
+russia-phone|Kaspiysk|||Каспийск
+russia-phone|Kedrovy|||Кедровый
+russia-phone|Kerchevsky|||Керчевский
+russia-phone|Khimki|||Химки
+russia-phone|Khokholsky|||Хохольский
+russia-phone|Kholm-Zhirkovsky|||Холм-Жирковский
+russia-phone|Kichmengsky Gorodok|||Кичменгский Городок
+russia-phone|Kirovsky|||Кировский
+russia-phone|Klyuchevsky|||Ключевский
+russia-phone|Koashva|||Коашва
+russia-phone|Kochenyovo|||Коченёво
+russia-phone|Kochovo|||Кочёво
+russia-phone|Kommunistichesky|||Коммунистический
+russia-phone|Komsomolsky|||Комсомольский
+russia-phone|Konyovo|||Конёво
+russia-phone|Kopeysk|||Копейск
+russia-phone|Kopyyovo|||Копьёво
+russia-phone|Korfovsky|||Корфовский
+russia-phone|Korolyov|||Королёв
+russia-phone|Kozulka|||Козулька
+russia-phone|Kozyrevsk|||Козыревск
+russia-phone|Krapivinsky|||Крапивинский
+russia-phone|Krasnaya Glinka|||Красная Глинка
+russia-phone|Krasnoarmeyskoye|||Красноармейское
+russia-phone|Krasnobrodsky|||Краснобродский
+russia-phone|Krasnogorsky|||Красногорский
+russia-phone|Krasnogvardeysky|||Красногвардейский
+russia-phone|Krasnokholmsky|||Краснохолмский
+russia-phone|Krasnousolsky|||Красноусольский
+russia-phone|Krasnozyorskoye|||Краснозёрское
+russia-phone|Krasny Luch|||Красный Луч
+russia-phone|Kshensky|||Кшенский
+russia-phone|Kumyony|||Кумёны
+russia-phone|Kurya|||Курья
+russia-phone|Kushnaryonkovo|||Кушнаренково
+russia-phone|Kuybyshevsky Zaton|||Куйбышевский Затон
+russia-phone|Kvartsitny|||Кварцитный
+russia-phone|Leningradsky|||Ленинградский
+russia-phone|Linyovo|||Линёво
+russia-phone|Lugovsky|||Луговский
+russia-phone|Lyubertsy|||Люберцы
+russia-phone|Lyubinsky|||Любинский
+russia-phone|Magas|||Магас
+russia-phone|Magistralny|||Магистральный
+russia-phone|Mariinsky Posad|||Мариинский Посад
+russia-phone|Maryovo|||Марёво
+russia-phone|Mekhelta|||Мехельта
+russia-phone|Mezgor'e|||Межгорье
+russia-phone|Mezhdurechensky|||Междуреченский
+russia-phone|Mikhnyovo|||Михнево
+russia-phone|Milkovo|||Мильково
+russia-phone|Mirnaya|||Мирная
+russia-phone|Mnogovershinny|||Многовершинный
+russia-phone|Mokrousovo|||Мокроусово
+russia-phone|Moskalyonki|||Москаленки
+russia-phone|Mumra|||Мумра
+russia-phone|Muyezersky|||Муезерский
+russia-phone|Muzhichye|||Мужичье
+russia-phone|Mys-Kamenny|||Мыс-Каменный
+russia-phone|Mytishchi|||Мытищи
+russia-phone|Nagibin|||Нагибин
+russia-phone|Nagorny|||Нагорный
+russia-phone|Narian-Mar|||Нарьян-Мар
+russia-phone|Naryan-Mar|||Нарьян-Мар
+russia-phone|Nelmin Nos|||Нельмин-Нос
+russia-phone|Nerchinsky Zavod|||Нерчинский Завод
+russia-phone|Nes|||Несь
+russia-phone|Neyvo-Shaytansky|||Нейво-Шайтанский
+russia-phone|Nikolayev|||Николаев
+russia-phone|Nikolskoye-na-Cheremshane|||Никольское-на-Черемшане
+russia-phone|Nizhnesortymsky|||Нижнесортымский
+russia-phone|Nizhny Chir|||Нижний Чир
+russia-phone|Nizhny Ingash|||Нижний Ингаш
+russia-phone|Nizhny Kislyay|||Нижний Кисляй
+russia-phone|Nizhny Kuranakh|||Нижний Куранах
+russia-phone|Nizhny Lomov|||Нижний Ломов
+russia-phone|Nizhny Odes|||Нижний Одес
+russia-phone|Nizhny Tsasuchey|||Нижний Цасучей
+russia-phone|Noginsk|||Ногинск
+russia-phone|Novoanninsky|||Новоаннинский
+russia-phone|Novobiryusinsky|||Новобирюсинский
+russia-phone|Novobureysky|||Новобурейский
+russia-phone|Novocheboksarsk|||Новочебоксарск
+russia-phone|Novokiyevsky Uval|||Новокиевский Увал
+russia-phone|Novokruchininsky|||Новокручининский
+russia-phone|Novokuybyshevsk|||Новокуйбышевск
+russia-phone|Novonikolayevsky|||Новониколаевский
+russia-phone|Novoshakhtinsk|||Новошахтинск
+russia-phone|Novosmolinsky|||Новосмолинский
+russia-phone|Novosyolovo|||Новосёлово
+russia-phone|Novoyegoryevskoye|||Новоегорьевское
+russia-phone|Novy Chirkey|||Новый Чиркей
+russia-phone|Novy Nekouz|||Новый Некоуз
+russia-phone|Novy Toryal|||Новый Торъял
+russia-phone|Novy Uoyan|||Новый Уоян
+russia-phone|Novy Urgal|||Новый Ургал
+russia-phone|Novy Vasyugan|||Новый Васюган
+russia-phone|Odintsovo|||Одинцово
+russia-phone|Oksovsky|||Оксовский
+russia-phone|Oktyabrskoye|||Октябрьское
+russia-phone|Ordzhonikidze|||Орджоникидзе
+russia-phone|Orekhovo|||Орехово
+russia-phone|Orlovsky|||Орловский
+russia-phone|Ovgort|||Овгорт
+russia-phone|Oyyok|||Оёк
+russia-phone|Ozernovsky|||Озерновский
+russia-phone|Ozyorny|||Озёрный
+russia-phone|Ozyorsk|||Озёрск
+russia-phone|Pavlovsky|||Павловский
+russia-phone|Pereslavl-Zalessky|||Переславль-Залесский
+russia-phone|Perevolotsky|||Переволоцкий
+russia-phone|Pervomaysky|||Первомайский
+russia-phone|Petrovsk-Zabaykalsky|||Петровск-Забайкальский
+russia-phone|Pionersky|||Пионерский
+russia-phone|Pogranichny|||Пограничный
+russia-phone|Ponomaryovka|||Пономарёвка
+russia-phone|Port-Vladimir|||Порт-Владимир
+russia-phone|Poykovsky|||Пойковский
+russia-phone|Pravohettinsky|||Правохеттинский
+russia-phone|Pribrezhny|||Прибрежный
+russia-phone|Priozyorsk|||Приозерск
+russia-phone|Pritomsky|||Притомский
+russia-phone|Privolzhye|||Приволжье
+russia-phone|Prokhladny|||Прохладный
+russia-phone|Proletary|||Пролетарий
+russia-phone|Pugachov|||Пугачёв
+russia-phone|Pyaozersky|||Пяозерский
+russia-phone|Reutov|||Реутов
+russia-phone|Rovenki|||Ровеньки
+russia-phone|Rudnichny|||Рудничный
+russia-phone|Rybachy|||Рыбачий
+russia-phone|Savinsky|||Савинский
+russia-phone|Sedelnikovo|||Седельниково
+russia-phone|Seryodka|||Серёдка
+russia-phone|Severo-Yeniseysky|||Северо-Енисейский
+russia-phone|Seversk|||Северск
+russia-phone|Shalsky|||Шальский
+russia-phone|Shchyolkovo|||Щёлково
+russia-phone|Shiroky|||Широкий
+russia-phone|Sibirsky|||Сибирский
+russia-phone|Sinsk|||Синск
+russia-phone|Siversky|||Сиверский
+russia-phone|Sobolevo|||Соболево
+russia-phone|Solnechny|||Солнечный
+russia-phone|Sosnovo-Ozyorskoye|||Сосново-Озерское
+russia-phone|Sovetsky|||Советский
+russia-phone|Spassk-Dalny|||Спасск-Дальний
+russia-phone|Spassk-Ryazansky|||Спасск-Рязанский
+russia-phone|Staraya Terizmorga|||Старая Теризморга
+russia-phone|Stary Malgobek|||Старый Малгобек
+russia-phone|Suzyomka|||Суземка
+russia-phone|Svetly|||Светлый
+russia-phone|Sychovka|||Сычёвка
+russia-phone|Tagirkent-Kazmalyar|||Тагиркент-Казмаляр
+russia-phone|Talinka|||Талинка
+russia-phone|Tarnogsky Gorodok|||Тарногский Городок
+russia-phone|Terenga|||Тереньга
+russia-phone|Teribyorka|||Териберка
+russia-phone|Timiryazevsky|||Тимирязевский
+russia-phone|Tirlyansky|||Тирлянский
+russia-phone|Troyelga|||Троельга
+russia-phone|Tryokhgorny|||Трёхгорный
+russia-phone|Tumanny|||Туманный
+russia-phone|Tyazhinsky|||Тяжинский
+russia-phone|Tyomkino|||Тёмкино
+russia-phone|Tyoplaya Gora|||Тёплая Гора
+russia-phone|Tyotkino|||Тёткино
+russia-phone|Tyungyulyu|||Тюнгюлю
+russia-phone|Udimsky|||Удимский
+russia-phone|Ulakhan-An|||Улахан-Ан
+russia-phone|Ulan-Ude|||Улан-Удэ
+russia-phone|Ult-Ugun|||Ульт-Ягун
+russia-phone|Urshelsky|||Уршельский
+russia-phone|Ust-Bolsheretsk|||Усть-Большерецк
+russia-phone|Ust-Ordynsky|||Усть-Ордынский
+russia-phone|Verkhnetulomsky|||Верхнетуломский
+russia-phone|Verkhny Avzyan|||Верхний Авзян
+russia-phone|Verkhny Baskunchak|||Верхний Баскунчак
+russia-phone|Verkhny Mamon|||Верхний Мамон
+russia-phone|Verkhny Ufaley|||Верхний Уфалей
+russia-phone|Verkhnyaya Ivolga|||Верхняя Иволга
+russia-phone|Vershino-Darasunsky|||Вершино-Дарасунский
+russia-phone|Vershino-Shakhtaminsky|||Вершино-Шахтаминский
+russia-phone|Vesyoly|||Весёлый
+russia-phone|Vidnoye|||Видное
+russia-phone|Vinnitsy|||Винницы
+russia-phone|Vitimsky|||Витимский
+russia-phone|Vladikavkaz|||Владикавказ
+russia-phone|Volochayevsky|||Волочаевский
+russia-phone|Volot|||Волот
+russia-phone|Volzhsky|||Волжский
+russia-phone|Voskresensk|||Воскресенск
+russia-phone|Vostochny|||Восточный
+russia-phone|Voznesenskoye|||Вознесенское
+russia-phone|Vyazemsky|||Вяземский
+russia-phone|Vyoshenskaya|||Вёшенская
+russia-phone|Vyshny Volochok|||Вышний Волочёк
+russia-phone|Vysokogorny|||Высокогорный
+russia-phone|Vysoky Mys|||Высокий Мыс
+russia-phone|Yakshur-Bodya|||Якшур-Бодья
+russia-phone|Yambirno|||Ямбирно
+russia-phone|Yasny|||Ясный
+russia-phone|Yefimovsky|||Ефимовский
+russia-phone|Yeletsky|||Елецкий
+russia-phone|Yertarsky|||Ертарский
+russia-phone|Yessentuki|||Ессентуки
+russia-phone|Ytyk-Kyuyyol|||Ытык-Кюёль
+russia-phone|Yuryev-Polsky|||Юрьев-Польский
+russia-phone|Yuzhno-Yeniseysky|||Южно-Енисейский
+russia-phone|Zaozyorsk|||Заозёрск
+russia-phone|Zapolyarny|||Заполярный
+russia-phone|Zelenoborsky|||Зеленоборский
+russia-phone|Zharkovsky|||Жарковский
+russia-phone|Zheleznogorsk-Ilimsky|||Железногорск-Илимский
+russia-phone|Zhukovsky|||Жуковский
+russia-phone|Zvyozdny|||Звёздный
+russia-phone|Bor|||Бор
+russia-phone|Gorodoviki|||Городовики
+russia-phone|Kasivobara||Severo-Kurilsk|Северо-Курильск
+russia-phone|Shikotan||Malokurilskoye|Малокурильское
+russia-phone|Bologoye-4||Ozyorny|Озёрный
+russia-phone|Strelka|||Стрелка
+russia-phone|Chuguyevka|||Чугуевка
+russia-phone|Khani|||Хани
+russia-phone|Novaya Balakhna|||Новая Балахна
+russia-phone|Gornyi|||Горный
+russia-phone|Kuminsky|||Куминский
+russia-phone|Russkinskiye|||Русскинская
+russia-phone|Sinegorsky|||Синегорский
+russia-phone|Maysky|||Майский
+japan-prefectures|Hamamatsu|||浜松
+japan-prefectures|Shizuoka|||静岡
+japan-prefectures|Nagasaki|||長崎
+japan-prefectures|Tokorozawa|||所沢
+japan-prefectures|Matsusaka|||松阪
+japan-prefectures|Okinawa|||沖縄
+japan-prefectures|Saijō||Saijo|西条
+japan-prefectures|Kani|||可児
+japan-prefectures|Kameoka|||亀岡
+japan-prefectures|Hanamaki|||花巻
+japan-prefectures|Shibukawa|||渋川
+japan-prefectures|Katori-shi||Katori|香取
+japan-prefectures|Shiojiri|||塩尻
+japan-prefectures|Sakura|||さくら
+japan-prefectures|Fusō||Fuso|扶桑町
+japan-prefectures|Mie|||三重町
+japan-prefectures|Watari|||亘理町
+japan-prefectures|Wadayama|||和田山町
+japan-prefectures|Naka-niida||Nakaniida|中新田町
+japan-prefectures|Shibetsu|||標津町
+japan-prefectures|Shimosuwa|||下諏訪町
+japan-prefectures|Ebino|||えびの
+japan-prefectures|Kamigotō||Kamigoto|上五島町
+japan-prefectures|Kasumi|||香住町
+japan-prefectures|Kutchan|||倶知安町
+japan-prefectures|Kōzan||Kozan|甲山町
+japan-prefectures|Kiso|||木曽町
+japan-prefectures|Ōmiya||Omiya|大宮
+japan-prefectures|Kami-furano||Kamifurano|上富良野町
+japan-prefectures|Ajigasawa|||鰺ヶ沢町
+japan-prefectures|Kurino|||栗野町
+japan-prefectures|Mukawa|||鵡川町
+japan-prefectures|Setana|||瀬棚町
+japan-prefectures|Aya|||綾町
+japan-prefectures|Matsumae|||松前町
+japan-prefectures|Togōchi||Togochi|戸河内町
+japan-prefectures|Shikaoi|||鹿追町
+japan-prefectures|Ikegawa|||池川町
+japan-prefectures|Niseko Town||Niseko|ニセコ町
+japan-prefectures|Erimo|||えりも町
+japan-prefectures|Naka-satsunai||Nakasatsunai|中札内村
+japan-prefectures|Nahari|||奈半利町
+japan-prefectures|Hongō||Hongo|本郷町
+japan-prefectures|Ojika|||小値賀町
+japan-prefectures|Tsurui|||鶴居村
+japan-prefectures|Kaminoseki|||上関町
+japan-prefectures|Hinoemata|||檜枝岐村
+japan-prefectures|Saitama|||さいたま
+japan-prefectures|Iwaki|||いわき
+japan-prefectures|Tsukuba|||つくば
+japan-prefectures|Tatsuno|502||たつの
+japan-prefectures|Tsushima|281||対馬
+japan-prefectures|Esashi|736||江差町
+japan-prefectures|Ōdai||Odai|大台町
+japan-prefectures|Nagaoka|550|Nagaokakyo|長岡京
+japan-prefectures|Kami|343|Kama|嘉麻
+japan-prefectures|Engaru|||遠軽町
+japan-prefectures|Nishinomiya|||西宮
+japan-prefectures|Yokote|||横手
+japan-prefectures|Tsuwano|||津和野町
+japan-prefectures|Honmachi|336|Yatsushiro|八代
+japan-prefectures|Aihara||Sagamihara|相模原
+japan-prefectures|Kariya|495|Ako|赤穂
+japan-prefectures|Inada||Naka|那珂
+japan-prefectures|Umeki||Hioki|日置
+japan-prefectures|Nara-shi||Nara|奈良
+japan-prefectures|Chikushino-shi||Chikushino|筑紫野
+japan-prefectures|Natori-shi||Natori|名取
+japan-prefectures|Tagajō-shi||Tagajo|多賀城
+japan-prefectures|Kurobe-shi||Kurobe|黒部
+japan-prefectures|Bungo-Takada-shi||Bungotakada|豊後高田
+japan-prefectures|Sekimachi||Seki|関
+japan-prefectures|Kukichūō||Kuki|久喜
+japan-prefectures|Youkaichi||Yokaichi|八日市
+japan-prefectures|Tondabayashichō||Tondabayashi|富田林
+japan-prefectures|Niitsu-honchō||Niitsu|新津
+japan-prefectures|Narutochō-mitsuishi||Naruto|鳴門
+japan-prefectures|Imarichō-kō||Imari|伊万里
+japan-prefectures|Himimachi||Himi|氷見
+japan-prefectures|Fuchūchō||Fuchu|府中町
+japan-prefectures|Hitachi-ota||Hitachiota|常陸太田
+japan-prefectures|Shimo-tsuma||Shimotsuma|下妻
+japan-prefectures|Kaseda-shirakame||Kaseda|加世田
+japan-prefectures|Ōizumi-gakuenchō||Oizumi-gakuen|大泉学園町
+japan-prefectures|Ōdachō-ōda||Oda|大田
+japan-prefectures|Aki-takata||Akitakata|安芸高田
+japan-prefectures|Ōuda-yamaguchi||Uda|宇陀
+japan-prefectures|Gōtsuchō||Gotsu|江津
+japan-prefectures|Ikedachō||Ikeda|池田町
+japan-prefectures|Ogōri-shimogō||Ogori|小郡
+japan-prefectures|Tochio-honchō||Tochio|栃尾
+japan-prefectures|Shizunai-furukawachō||Shizunai|静内
+japan-prefectures|Yatsuomachi-higashikumisaka||Yatsuo|八尾
+japan-prefectures|Tsurugi-asahimachi||Tsurugi|鶴来
+japan-prefectures|Yanagawamachi-saiwaichō||Yanagawa|梁川町
+japan-prefectures|Minamishibetsuchō||Shibetsu|士別
+japan-prefectures|Aizu-misato Machi||Aizumisato|会津美里町
+japan-prefectures|Memuro-minami||Memuro|芽室町
+japan-prefectures|Muroto-misakicho||Muroto|室戸
+japan-prefectures|Ushibukamachi||Ushibuka|牛深
+japan-prefectures|Higashimorichō||Mori|森町
+japan-prefectures|Kakunodatemachi||Kakunodate|角館町
+japan-prefectures|Monbetsu-honchō||Monbetsu|門別
+japan-prefectures|Kihoku-chō||Kihoku|鬼北町
+japan-prefectures|Ono-niimachi||Ono|小野町
+japan-prefectures|Tōyako-onsemmachi||Toyako|洞爺湖町
+japan-prefectures|Ogunimachi||Oguni|小国町
+japan-prefectures|Rankoshimachi||Rankoshi|蘭越町
+japan-prefectures|Futatsuimachi||Futatsui|二ツ井町
+japan-prefectures|Obirachō||Obira|小平町
+japan-prefectures|Ōyanomachi-noboritate||Oyano|大矢野
+japan-prefectures|Shimo-furano||Furano|富良野
+japan-prefectures|Honmachi|927|Shari|斜里町
+japan-prefectures|Honchō||Nanae|七飯町
+japan-prefectures|Honchō|884|Urahoro|浦幌町
+japan-prefectures|Honchō|900|Tsubetsu|津別町
+japan-prefectures|Honchō|853|Samani|様似町
+japan-prefectures|Motomachi|903|Bihoro|美幌町
+thailand-phone|Nonthaburi|||นนทบุรี
+thailand-phone|Chonburi|||ชลบุรี
+thailand-phone|Songkhla|||สงขลา
+thailand-phone|Lopburi|||ลพบุรี
+thailand-phone|Ayutthaya|||พระนครศรีอยุธยา
+thailand-phone|Sisaket|||ศรีสะเกษ
+thailand-phone|Sukhothai|||สุโขทัย
+thailand-phone|Buriram|||บุรีรัมย์
+thailand-phone|Pathum Thani|||ปทุมธานี
+thailand-phone|Ang Thong|||อ่างทอง
+thailand-phone|Bang Saphan|||บางสะพาน
+thailand-phone|Khlong Sam Wa|||คลองสามวา
+thailand-phone|Ban Bang Kadi|||บางกะดี
+thailand-phone|Ban Selaphum|||เสลภูมิ
+thailand-phone|Ban Huai Thalaeng|||ห้วยแถลง
+thailand-phone|Phi Phi Don|||เกาะพีพีดอน
+thailand-phone|Takua Thung|||ตะกั่วทุ่ง
+thailand-phone|Ban Mai Khao|||บ้านไม้ขาว
+thailand-phone|Ban Khlong Prawet|||คลองประเวศ
+thailand-phone|Ban Lam Luk Ka|||ลำลูกกา
+thailand-phone|Ban Nong Wua So|||หนองวัวซอ
+thailand-phone|Ban Phe|||บ้านเพ
+thailand-phone|Laem Chabang|||แหลมฉบัง
+thailand-phone|Ban Kamala|||บ้านกมลา
+thailand-phone|Tha Tum|||ท่าตูม
+thailand-phone|Ban Kruat|||บ้านกรวด
+thailand-phone|Bueng Bun|||บึงบูรพ์
+thailand-phone|Pa Phayom|||ป่าพะยอม
+thailand-phone|Chiang Muan|||เชียงม่วน
+thailand-phone|Khok Pho Chai|||โคกโพธิ์ไชย
+thailand-phone|Khao Khitchakut|||เขาคิชฌกูฏ
+thailand-phone|Khong|||คง
+thailand-phone|Nong Bun Nak|||หนองบุญมาก
+thailand-phone|Chaloem Phra Kiat|||เฉลิมพระเกียรติ
+world|Salem|706||
+world|Arak|1245||
+world|Dushanbe|||Душанбе
+world|Bishkek|||Бишкек
+world|Tangier|||طنجة
+world|Hofuf|||الهفوف
+world|Faiyum|||الفيوم
+world|Al Hillah|||الحلة
+world|Al-Kharj governorate||Al-Kharj|الخرج
+world|Yanbu governorate||Yanbu|ينبع
+world|Sunchon|||순천
+world|Nampho|||남포
+world|Cumilla|||কুমিল্লা
+world|Dehradun|||देहरादून
+world|Niš|||Ниш
+world|Ulan-Ude|||Улан-Удэ
+world|Arkhangelsk|||Архангельск
+world|Murmansk|||Мурманск
+world|Iwaki|||いわき
+world|Hamamatsu|||浜松
+world|Shizuoka|||静岡
+world|Nagasaki|||長崎
+world|Taichung|||臺中
+world|Keelung|||基隆
+world|Chiayi City|||嘉義
+world|Changhua|||彰化
+world|Zhongli|||中壢
+world|Qurghonteppa||Bokhtar|Бохтар
+world|Allahabad||Prayagraj|प्रयागराज
+world|Kalaburagi|||ಕಲಬುರಗಿ
+world|Raichur|||ರಾಯಚೂರು
+world|Sagar|||सागर
+world|Yuci|||榆次区
+world|Changping|||昌平区
+world|Xuanhua|||宣化区
+world|Jining|2034||集宁区
+world|Ninde||Ningde|宁德市
+world|Kuqa County||Kuqa|库车市
+world|Kashgar City||Kashgar|喀什市
+world|Yining City||Yining|伊宁市
+world|Yumen City||Yumen|玉门市
+world|Jingmen City||Jingmen|荆门市
+world|Xiantao City||Xiantao|仙桃市
+world|Zhanyi|||沾益区
+world|Longxi|||陇西县
+world|Fularji|||富拉尔基区
+world|Aguascalientes City||Aguascalientes|
+world|Ciudad Madero Tamaulipas||Ciudad Madero|
+world|Cancun||Cancún|
+world|Fargona||Fergana|
+world|Qoqon||Kokand|
+world|Shenzhen|||深圳市
+world|Tianjin|||天津市
+world|Chongqing|||重庆市
+world|Hechi|||河池市
+world|Changsha|||长沙市
+world|Nanchang|||南昌市
+world|Tangshan|||唐山市
+world|Shangqiu|||商丘市
+world|Wanzhou|||万州区
+world|Handan|||邯郸市
+world|Shantou|||汕头市
+world|Liuzhou|||柳州市
+world|Yiyang|||益阳市
+world|Tianshui|||天水市
+world|Shangrao|||上饶市
+world|Zhangjiakou|||张家口市
+world|Xinxiang|||新乡市
+world|Yibin|||宜宾市
+world|Yancheng|||盐城市
+world|Yueyang|||岳阳市
+world|Langfang|||廊坊市
+world|Baoji|||宝鸡市
+world|Lianyungang|||连云港市
+world|Puyang|||濮阳市
+world|Turpan|||吐鲁番市
+world|Shihezi|||石河子市
+world|Xingtai|||邢台市
+world|Hami|||哈密市
+world|Tongling|||铜陵市
+world|Linxia City||Linxia|临夏市
+world|Cangzhou|||沧州市
+world|Songyuan|||松原市
+world|Jingdezhen|||景德镇市
+world|Chenzhou|||郴州市
+world|Mengzi City||Mengzi|蒙自市
+world|Tongchuan|||铜川市
+world|Jinshi|||津市市
+world|Chuxiong City||Chuxiong|楚雄市
+world|Jiayuguan City||Jiayuguan|嘉峪关市
+india|Port Blair|||पोर्ट ब्लेयर
+india|Silchar|||শিলচর

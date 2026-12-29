@@ -95,6 +95,13 @@ window.Party = (() => {
   }
 
   /* ---- a quiz has to be chosen, and this page has none: the list of all maps ---- */
+  /* the small colored map of a quiz, the same as on the start page. Only its shapes are read: the names in that file belong to the start page. A quiz about one region shows only that one */
+  const shapes = {}, shapesOf = key => shapes[key] ||= fetch(`${document.documentElement.lang === "en" ? "" : "../"}learn/index/${key}.js?v=5`).then(r => r.ok ? r.text() : Promise.reject()).then(t => { const {w, h, thumb} = JSON.parse(t.slice(t.indexOf("] = ") + 4).replace(/;\s*$/, "")); return {w, h, thumb}; }).catch(() => { delete shapes[key]; return null; });
+  function picture(e, q) {
+    const m = q && !hall(q) && window.LEARN_CATALOG?.maps.find(m => m.page === q.page), set = m && new URLSearchParams(q.query).get("set") || "", sig = m ? `${m.key} ${set}` : ""; if (e.dataset.of === sig) return; e.dataset.of = sig; e.innerHTML = m ? "" : "<b>?</b>"; if (!m) return;
+    shapesOf(m.key).then(x => { if (!x || e.dataset.of !== sig) return; const own = set in x.thumb; e.innerHTML = `<svg viewBox="0 0 ${x.w} ${x.h}">${Object.entries(x.thumb).map(([g, p]) => { const c = m.colours[g] || [214, 60]; return `<path d="${p}" fill="${!own || g === set ? `hsl(${c[0]} ${c[1]}% 60%)` : "#ffffff26"}"/>`; }).join("")}</svg>`; });
+  }
+
   function maps(d, go) {
     const {maps, categories} = LEARN_CATALOG, by = {}; for (const m of maps) if (/^learnable-/.test(m.page)) (by[categories.find(c => c.id === m.cat)?.title || m.topic] ||= []).push(m);
     d.querySelector(".ptmaps:not(.ptset)")?.remove(); const e = document.createElement("div"); e.className = "ptmaps"; e.innerHTML = `<div><button type="button" class="x" aria-label="Close">×</button><h3>Choose a map</h3><input type="search" autocomplete="off" placeholder="Search" aria-label="Search"><div class="ptlist">${Object.entries(by).map(([t, l]) => `<section><h4>${esc(t)}</h4>${l.map(m => `<button type="button" data-map="${m.page}">${esc(HIST.nameOf(m))}</button>`).join("")}</section>`).join("")}</div></div>`; d.append(e);
@@ -112,5 +119,5 @@ window.Party = (() => {
       $e("#pthost").onclick = () => Live.party(); const q = new URLSearchParams(location.search); if (q.has("host") || q.has("join")) history.replaceState(history.state, "", location.pathname + location.hash); if (q.has("host")) Live.party(); else if (q.has("join")) f.focus();
     }; if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
   }
-  return {six, slot, ball, paint, cover, watch, get tired() { return tired; }, throws:BALL[0], toss, find, HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
+  return {six, slot, ball, paint, cover, watch, get tired() { return tired; }, throws:BALL[0], toss, find, HALL, here, hall, sky, figure, disc, tiles, draw, act, maps, picture, card, shut, show, say, hash, get quiz() { return {page:HALL, query:"", title:"Party", what:[], n:1, check:Duel.check(["-"])}; }};
 })();

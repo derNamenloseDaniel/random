@@ -3,7 +3,7 @@
 
 Google blurs the numbers, so the drawings show gray blocks instead: color, strips and shape are what is left in the game.
 The tables: see world_clues.py. PIC: the plates of a clue, from top to bottom. BOTH = one plate together with a second clue, SCENE draws that one."""
-import os, sys
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glyphs, world_clues as wc
 LEARN = sys.argv[1] if len(sys.argv) > 1 else ""; sys.stdout.reconfigure(encoding="utf-8")
@@ -94,6 +94,7 @@ def P(shape, bg, ink=INK, n=2, L=None, R=None, top=None, edge="#0006", **o): ret
 
 
 EU = dict(L=BL); wh = lambda **o: P("long", WH, **{**EU, **o})
+USUAL = "AT BA BE BG CY CZ DE EE ES FI FR GR HR HU IE IT LT LV MT NO PL PT RO RS SE SI SK TR"  # white with a blue strip on the left: no clue of its own, shown after a miss (quiz.js, pictureOf)
 PIC = {  # end of the car ("f" front, "b" back, "v" van, "t" truck, "c" car, "" none) and plate
     "yellowstrip": [("f", P("long", Y, L=BL, n=3)), ("b", P("long", Y, L=BL, n=3))], "yellow": [("f", P("short", Y)), ("b", P("short", Y))],
     "rear": [("f", P("long", WH)), ("b", P("long", Y))], "square": [("f", P("long", WH)), ("b", P("square", Y, rows=2))], "van": [("c", wh()), ("v", P("long", Y))],
@@ -102,7 +103,7 @@ PIC = {  # end of the car ("f" front, "b" back, "v" van, "t" truck, "c" car, "" 
     "blocks3": [("", P("long", BK, ink="#e9e9e4", n=3))], "blocks2": [("", P("long", BK, ink="#e9e9e4"))], "black": [("", P("long", BK, ink="#c9c9c6", n=1))], "dot": [("", P("short", WH, blob=1))],
     "redfont": [("", wh(ink="#d06a6a", n=3))], "bluebar": [("", P("mid", WH, top=BL))], "turqbar": [("b", P("short", WH, top="#4fc3c7"))],
     "twostrips": [("", wh(R=BL))], "shortfront": [("f", P("tiny", WH, L=BL, R=BL)), ("b", wh(R=BL))], "redstrip": [("", P("long", WH, L=RED))], "yellowright": [("", wh(R=Y, n=3))],
-    "uastrip": [("", P("long", WH, L=(BL, Y), n=3))], "maroon": [("", P("long", WH, L="#7a1533", jag=1, n=1))], "nostrip": [("f", P("long", WH)), ("b", P("long", WH))],
+    "uastrip": [("", P("long", WH, L=(BL, Y), n=3))], "maroon": [("", P("long", WH, L="#7a1533", jag=1, n=1))], "usual": [("f", wh(n=3)), ("b", wh(n=3))], "nostrip": [("f", P("long", WH)), ("b", P("long", WH))],
     "redblock": [("", P("long", WH, mark=(.24, "r")))], "reddot": [("", wh(mark=(.4, "o")))], "redlines": [("", wh(lines=RED))], "redframe": [("", P("long", WH, edge=RED, thick=4))], "greenframe": [("", wh(edge=GR, thick=4))],
     "small": [("", P("short", "#dbe9f7", ink="#2b4a7d", top="#b8433c")), ("", P("short", "#f4e3b0", ink="#37533a"))], "japan": [("c", P("short", WH, ink="#2f7d5b", rows=2)), ("c", P("short", Y, rows=2))], "nofront": [("f", None), ("b", P("short", WH))],
 }
@@ -221,3 +222,5 @@ def img(lid, r):
 if __name__ == "__main__":
     os.makedirs(f"{LEARN}/img/world-plates", exist_ok=True)
     wc.build(LEARN, "world-plates", {"plate": wc.table(PLATE), "both": wc.table(BOTH)}, SRC, img, {"israel-west-bank": "Israel"})
+    f = f"{LEARN}/data/world-plates.js"; t = open(f, encoding="utf-8").read(); a = 'window.LEARN_DATA = {'; assert a in t
+    open(f, "w", encoding="utf-8", newline="\n").write(t.replace(a, a + '"usual":' + json.dumps({"img": img("plate", {"id": "usual"}), "on": USUAL.split()}, separators=(",", ":")) + ",", 1))

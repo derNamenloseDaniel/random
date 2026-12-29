@@ -49,7 +49,7 @@ const IDS = /^(key|id|search|ask|show|shade|layer|keys|page|url|store|on|on2|mod
 const isId = prop => { const ps = prop.split("."); return IDS.test(ps.at(-1)) && !/^(groups|parts|marks)$/.test(ps.at(-2)) /* a group may be called "g" */ || PER_KEY.test(ps.at(-2)); };
 const WORD = /^(unit|clues|areas|thing|word|rel|stateWord|about|intro|html|lead|ch|play|read)$/i; // properties of a page where one small word is a text: {unit: ["state", "states"]}
 const ofWorld = name => /-world$|^daily$/.test(name); // other maps of the world: the countries are translated once, for the world quiz
-const SAME = new Set("Belarus,Belize,Chile,Ecuador,Eswatini,Guatemala,Guyana,Lesotho,Malaysia,Namibia,Peru,Suriname,Taiwan,Ukraine,Uruguay".split(",")); // countries with the same name in German
+const SAME = new Set("Belarus,Belize,Chile,Ecuador,Eswatini,Guatemala,Guyana,Lesotho,Malaysia,Namibia,Peru,Portugal,Suriname,Taiwan,Ukraine,Uruguay".split(",")); // countries with the same name in German
 
 function build(lang) {
   const dir = path.join(__dirname, lang), ui = pairs(path.join(dir, "ui.txt")), pg = pairs(path.join(dir, "pages.txt")), dt = pairs(path.join(dir, "data.txt")), code = require(path.join(dir, "code.js")), none = notText(path.join(dir, "not_text.txt")), judge = require("./english.js")(lang);

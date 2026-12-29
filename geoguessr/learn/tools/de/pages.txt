@@ -2022,8 +2022,8 @@ Santa Fe, Entre Ríos
 =
 From Rosario up to Santa Fe, then a simple U that ends at 345.
 = Von Rosario hinauf nach Santa Fe, dann ein einfaches U, das bei 345 endet.
-Up the left side. 346 is also between Rosario and Santa Fe, 348 near Buenos Aires.
-= Die linke Seite hinauf. 346 liegt auch zwischen Rosario und Santa Fe, 348 bei Buenos Aires.
+Up the left side. 346 is also between Rosario and Santa Fe, 348 also at Zárate, near Buenos Aires.
+= Die linke Seite hinauf. 346 liegt auch zwischen Rosario und Santa Fe, 348 auch bei Zárate, nahe Buenos Aires.
 Small spots next to Rosario and around Santa Fe.
 = Kleine Flecken neben Rosario und rund um Santa Fe.
 A spiral from the capital: top, right, left.
@@ -2374,6 +2374,64 @@ The east: Esperanza, San Justo
 = Der Osten: Esperanza, San Justo
 The north: Deán Funes
 = Der Norden: Deán Funes
+Gonzalez Catan, the south
+= Gonzalez Catan, der Süden
+Any other digit: Merlo, right beside it
+= Jede andere Ziffer: Merlo, direkt daneben
+The north: San Clemente del Tuyú, Mar de Ajó
+= Der Norden: San Clemente del Tuyú, Mar de Ajó
+The south: Pinamar, Villa Gesell
+= Der Süden: Pinamar, Villa Gesell
+José C. Paz, next to Buenos Aires
+= José C. Paz, neben Buenos Aires
+The south: Luján, Mercedes
+= Der Süden: Luján, Mercedes
+The north: San Andrés de Giles, San Antonio de Areco
+= Der Norden: San Andrés de Giles, San Antonio de Areco
+The west: Colón, Pergamino
+= Der Westen: Colón, Pergamino
+The east: Salto, Arrecifes
+= Der Osten: Salto, Arrecifes
+San Pedro, the big piece on the river
+= San Pedro, das große Stück am Fluss
+López Camelo, the tiny piece next to Buenos Aires
+= López Camelo, das winzige Stück neben Buenos Aires
+The north: Federal, Chajarí
+= Der Norden: Federal, Chajarí
+Villaguay, the southwest
+= Villaguay, der Südwesten
+Any other digit: Concordia, in the east
+= Jede andere Ziffer: Concordia, im Osten
+Marcos Juárez, the west
+= Marcos Juárez, der Westen
+Cañada de Gómez, the middle
+= Cañada de Gómez, die Mitte
+San Lorenzo, the east, near Rosario
+= San Lorenzo, der Osten, bei Rosario
+The north: Oliva, Las Varillas
+= Der Norden: Oliva, Las Varillas
+Bell Ville, the southeast
+= Bell Ville, der Südosten
+Any other digit: Villa María
+= Jede andere Ziffer: Villa María
+Morteros, the north
+= Morteros, der Norden
+Balnearia, the west
+= Balnearia, der Westen
+San Francisco, the south
+= San Francisco, der Süden
+Sampacho, the west
+= Sampacho, der Westen
+The south: Vicuña Mackenna, Adelia María
+= Der Süden: Vicuña Mackenna, Adelia María
+La Carlota, the east
+= La Carlota, der Osten
+Any other digit: the city of Río Cuarto
+= Jede andere Ziffer: die Stadt Río Cuarto
+The northeast: Caá Catí, Ituzaingó
+= Der Nordosten: Caá Catí, Ituzaingó
+Saladas, the southwest
+= Saladas, der Südwesten
 The south: Jesús María
 = Der Süden: Jesús María
 The west: Villa Dolores
@@ -10262,8 +10320,6 @@ Exactly four thick stripes
 = Genau vier dicke Streifen
 
 ## clues-australia
-Western Australia
-= Western Australia
 Wikipedia: Highways in Australia
 = Wikipedia: Fernstraßen in Australien
 state
@@ -10346,8 +10402,8 @@ Green road sign with four towns and a white shield with the number 1 above them
 = Grünes Straßenschild mit vier Orten, darüber ein weißes Wappen mit der Nummer 1
 White shield
 = Weißes Wappen
-, no letter
-= , kein Buchstabe
+Western Australia or Queensland
+= Western Australia oder Queensland
 Bahnfrend
 = 
 Western Australia has no letters at all.
@@ -10396,8 +10452,8 @@ A C leaves only two states.
 = Bei C bleiben nur zwei Bundesstaaten.
 Shields instead of letters
 = Wappen statt Buchstaben
-Shields without any letter nearby: think of the west first.
-= Wappen und nirgends ein Buchstabe: Denk zuerst an den Westen.
+Western Australia has only shields. Queensland has shields and letters.
+= Western Australia hat nur Wappen. Queensland hat Wappen und Buchstaben.
 Start with the plates.
 = Fang mit den Kennzeichen an.
 Then do the road signs. Most of them fit several states, and all of these are right.

@@ -1,6 +1,6 @@
 /* made by learn/tools/translate.js from learn/towns.js and learn/tools/de/, do not edit */
 /* The dot of a city: its size follows the number of people, capitals of states and provinces (and of countries) get a second ring, like on Google Maps.
-   Loaded before quiz.js and map-quiz.js. townDot(name, thousands of people) = {r: radius, cap: has the ring, out: radius with the ring}, in pixels. */
+   Loaded before quiz.js and map-quiz.js. townDot(name, thousands of people, true = a bigger place has the same name) = {r: radius, cap: has the ring, out: radius with the ring}, in pixels. */
 {
   const CAPS = { // by the first word(s) of LEARN.key. Vietnam: the 63 provinces from before July 2025, which the area codes follow
     argentina:"Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Córdoba|Corrientes|Paraná|Formosa|San Salvador de Jujuy|Santa Rosa|La Rioja|Mendoza|Posadas|Neuquén|Viedma|Salta|San Juan|San Luis|Río Gallegos|Santa Fe|Santiago del Estero|Ushuaia|San Miguel de Tucumán|Montevideo|Asunción|Santiago",
@@ -24,8 +24,31 @@
     "Sendai|Hiroshima|Edmonton|Winnipeg|Chandigarh|Raipur|Dehradun|Thiruvananthapuram|Guwahati|Dispur|Pekanbaru|Denpasar|Padang|Pontianak|Samarinda|Banjarmasin|Serang|Bandar Lampung|Jambi|Makassar|Stuttgart|Düsseldorf|München|Denver|Boston|Austin|Columbus|Indianapolis|Oklahoma City|Nashville",
     "Hannover|Dresden|Magdeburg|Erfurt|Kiel|Wiesbaden|Mainz|Aachen|Freiburg im Breisgau|Graz|Linz|Zürich|Genève|Toyama|Takamatsu|Naha|Halifax|Quebec|Regina|Agartala|Gandhinagar|Shimla|Imphal|Aizawl|Tanjung Pinang|Mataram|Kupang|Manado|Palu|Pangkal Pinang|Palangka Raya|Banda Aceh|Bengkulu|Kendari|Atlanta|Sacramento|Honolulu|Boise|Des Moines|Baton Rouge|St. Paul|Lincoln|Raleigh|Richmond|Madison|Little Rock|Salt Lake City"].map(t => new Set(t.split("|")));
   const key = window.LEARN?.key || "", of = Object.keys(CAPS).filter(k => key.startsWith(k)).sort((a, b) => b.length - a.length)[0], caps = new Set((CAPS[of] || "").split("|"));
-  window.townDot = (name, n) => {
-    if (!n) n = [1500, 600, 200, 60][BIG.findIndex(s => s.has(name))] || 60; const r = n >= 1500 ? 5.2 : n >= 600 ? 4.4 : n >= 200 ? 3.6 : n >= 60 ? 2.9 : 2.2, cap = caps.has(name);
+  window.townDot = (name, n, twin) => {
+    if (!n) n = [1500, 600, 200, 60][BIG.findIndex(s => s.has(name))] || 60; const r = n >= 1500 ? 5.2 : n >= 600 ? 4.4 : n >= 200 ? 3.6 : n >= 60 ? 2.9 : 2.2, cap = !twin && caps.has(name);
     return {r, cap, out:r + (cap ? 2.6 : 0)};
   };
+}
+
+/* The names of places like on the map of GeoGuessr, which is Google Maps in English: the English name and, where people write with other letters, the local one below it. Names of countries and states: only in English.
+   Only what is written on the map in the background. What is asked, learned or was just the answer keeps the name it has in the texts, the local one below it, too.
+   On with localStorage "learn.places" = "game" (settings.js), which then sends the event "places". The names are in labels/<file of the map>.js, made by tools/place_names/, and are loaded when they are needed.
+   PlaceNames.of(name, x, own) = [first line, second line or nothing], own: the first line stays. PlaceNames.en(name, x) for countries, states and islands, PlaceNames.all(name, x): every way it can be written. x: where it is, two places can have one name. "placenames": draw them again */
+{
+  const EN = Object.fromEntries("München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freiburg im Breisgau|Frankfurt=Frankfurt am Main|Wien=Vienna|Genève=Geneva|Luzern=Lucerne|Sevilla=Seville|Hà Nội=Hanoi|Hải Phòng=Hai Phong|Đà Nẵng=Da Nang|Cần Thơ=Can Tho|Hồ Chí Minh City=Ho Chi Minh City|Sài Gòn=Ho Chi Minh City|Makkah=Mecca|Puebla City=Puebla|León de Los Aldama=León|Medellin=Medellín|Bielsko-Biala=Bielsko-Biała|Fukui-shi=Fukui|Tottori-shi=Tottori|Kashihara-shi=Kashihara|Sandachō=Sanda|Kakogawachō-honmachi=Kakogawa|Chon Buri=Chonburi|Lop Buri=Lopburi|Nikolayevsk-on-Amure=Nikolayevsk-on-Amur".split("|").map(p => p.split("=")));
+  const LANDS = Object.fromEntries("Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia".split("|").map(p => p.split("="))); // the neighbours that stand in the page itself (C.near in map-quiz.js)
+  const FILES = {japan_prefectures:1, russia_phone:1, thailand_phone:1, world:1, india:1}, me = document.currentScript, base = me ? me.src.replace(/\/\w\w\/learn\//, "/learn/").replace(/towns\.js.*/, "labels/") : "";
+  const src = [...document.scripts].map(s => /learn\/(?:geo|data)\/([\w-]+)\.js/.exec(s.src)?.[1]).filter(Boolean), file = src.map(k => k.replace(/^india-.*/, "india").replace("thailand-roads", "thailand-phone")).find(k => FILES[k.replace("-", "_")]);
+  let on = false, list = null, asked = false; const tell = () => dispatchEvent(new Event("placenames"));
+  const was = (t, x) => { const W = typeof _de === "undefined" ? null : _de.was; return !W ? t : W[x === undefined ? t : t + "@" + (x + 1e-6).toFixed(1)] || W[x === undefined ? t : t + "@" + (x - 1e-6).toFixed(1)] || t; };
+  const read = () => { try { on = localStorage.getItem("learn.places") === "game"; } catch { on = false; } };
+  const load = () => { if (!on || !file || asked) return; asked = true; const s = document.createElement("script"); s.src = base + file + ".js?v=2"; s.onload = () => { list = new Map(window.LEARN_LABELS.split("\n").map(l => { const [k, a, b] = l.split("|"); return [k, [a, b]]; })); tell(); }; s.onerror = () => { asked = false; }; document.head.append(s); };
+  const row = (n, x) => list?.get(`${n}@${Math.floor(x + .500001)}`) || list?.get(n);
+  window.PlaceNames = {
+    know(t, x, n) { if (typeof _de !== "undefined") _de.was[`${t}@${x.toFixed(1)}`] = n; }, /* a name that a page translates itself (daily-page.js) */
+    get on() { return on; }, lang: file === "japan-prefectures" ? "ja" : "", en(t, x) { if (!on) return t; const n = was(t, x); return EN[n] || LANDS[n] || n; },
+    of(t, x, own) { if (!on) return [t]; const n = was(t, x), e = row(n, x), a = own ? t : e?.[0] || EN[n] || n; return e?.[1] ? [a, e[1]] : [a]; },
+    all(t, x) { if (!on) return [t]; const n = was(t, x), e = row(n, x); return [...new Set([t, n, e?.[0], EN[n], e?.[1]])].filter(Boolean); }
+  };
+  read(); load(); addEventListener("places", () => { read(); load(); tell(); });
 }

@@ -24,7 +24,7 @@ const map = k => MAPS.find(m => m.key === k), day = n => { const d = new Date();
     () => is("same country, half of a map", "learnable-provinces-spain.html", 390, [map("spain-provinces"), map("spain-phone")], [/^More about Spain$/, /^Road letters$/, /road-letters-spain/]),
     () => is("continent", IE, 1366, roads, [/^More in Europe$/, /^United Kingdom|^\w+: /, /mode=/]),
     () => is("continent, German, phone", "de/" + IE, 390, roads, [/^Weiter in Europa$/, /: /, /mode=/]),
-    () => is("all learned, one has faded", IE, 1366, [...new Set([...roads, ...europe])], [/^Still got it\?$/, /^Poland: /, /set=all.*&quiz$/], due(map("poland-roads"))),
+    () => is("all learned, one has faded", IE, 1366, [...new Set([...roads, ...europe])], [/^Still perfect\?$/, /^Poland: /, /set=all.*&quiz$/], due(map("poland-roads"))),
     () => is("all learned, nothing faded", IE, 1366, [...new Set([...roads, ...europe])], null),
     () => is("faded somewhere else does not count", IE, 1366, [...new Set([...roads, ...europe])], null, due(map("japan-phone"))),
     () => is("phone codes, first page of all", "learnable-phone-codes-argentina.html", 390, [map("argentina-phone")], [/^More: Phone codes$/, /^Brazil$/, /phone-codes-brazil/]),

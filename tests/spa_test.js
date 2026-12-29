@@ -31,6 +31,11 @@ const before = (api, saved) => {
   const music = p => p.evaluate(() => ({ since: Sound.now.since, piece: Sound.now.piece, on: Sound.now.music, state: theCtx.state, t: theCtx.currentTime, made, scenes: Sound.now.scenes })), clean = (p, n) => ok(!p.er.length, `${n}: no errors ${p.er.slice(0, 3)}`);
   const touch = async (p, w) => { if (w < 500) await p.touchscreen.tap(200, 140); else await p.mouse.click(700, 40); };
 
+  const strip = async () => { // the iPhone: the frame is gone for two pictures, so Safari looks at the color of the page again (spa.js, IPHONE)
+    const p = await open("party.html", { w: 390, js: () => { const s = CSS.supports.bind(CSS); CSS.supports = (...a) => a[0] === "-webkit-touch-callout" || s(...a); } }); await go(p, "learnable-overview.html", /overview/);
+    const s = await till(() => p.evaluate(() => { const f = document.querySelector("iframe:not([tabindex])"), w = f?.contentWindow; return f && !f.style.visibility && { shell: getComputedStyle(document.documentElement).backgroundColor, page: w.getComputedStyle(w.document.documentElement).backgroundColor }; })); ok(s && s.shell === s.page, `iPhone: the page is seen again, the strip has its color ${JSON.stringify(s)}`); clean(p, "iPhone"); await p.ctx.close();
+  };
+
   const walk = (w, lang) => async () => { // the music over many pages, and the address
     const n = `${lang} ${w}`, de = lang === "de" ? "de/" : "", other = lang === "de" ? "" : "de/", p = await open(de + "learnable-states-germany.html", { w, lang }), real = await open(de + "patch-notes.html", { w, lang, js: () => { window.LEARN_SPA = false; } });
     await touch(p, w); ok(await till(async () => (await music(p)).on), `${n}: music on the first map`); await z(400); await p.evaluate(() => silence()); const first = await music(p); let last = first;
@@ -134,7 +139,7 @@ const before = (api, saved) => {
     async () => { // the patch notes have no sound, so they are no shell. A code for a duel, a link to another language
       const p = await open("patch-notes.html"); await p.evaluate(() => document.querySelector("a.back").click()); ok(await there(p, /overview/) && !await framed(p), "patch notes first: an ordinary page load"); await go(p, "patch-notes.html", /patch-notes/); ok(await framed(p) && (await inner(p)).$("#patches section"), "patch notes in the frame"); await go(p, "de/learnable-states-austria.html", /austria/); ok(await addr(p) === "states-austria.html", `a link to the other language ends in the chosen one ${await addr(p)}`); clean(p, "patch notes"); await p.ctx.close(); },
   ];
-  const only = process.argv[5], jobs = Object.entries({ start: [start(1366), start(390)], rest, places: [place("/"), place("/random/geoguessr/"), moves], music: [hush], walk: [1366, 390].flatMap(w => ["en", "de"].map(l => walk(w, l))), memory: [memory], lobby: [lobby(1366, "en"), lobby(390, "de")] }).filter(([k]) => !only || only.split(",").includes(k)).flatMap(([, l]) => l);
+  const only = process.argv[5], jobs = Object.entries({ start: [start(1366), start(390)], rest, places: [place("/"), place("/random/geoguessr/"), moves], music: [hush], walk: [1366, 390].flatMap(w => ["en", "de"].map(l => walk(w, l))), memory: [memory], strip: [strip], lobby: [lobby(1366, "en"), lobby(390, "de")] }).filter(([k]) => !only || only.split(",").includes(k)).flatMap(([, l]) => l);
   await Promise.all([1, 2, 3].map(async () => { while (jobs.length) try { await jobs.shift()(); } catch (e) { ok(false, "stopped: " + e.stack.slice(0, 500)); } }));
   await br.close(); end(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log("FAIL", e.stack); end(); process.exit(1); });

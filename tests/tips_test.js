@@ -10,7 +10,7 @@ const AR = "learnable-phone-codes-argentina.html", US = "learnable-states-usa.ht
     for (const e of document.querySelectorAll("a,button,input,summary,select")) if (e.checkVisibility() && cut(e.getBoundingClientRect()) && seen(e)) hit.push(e.tagName + " " + (e.innerText || e.title || e.id).slice(0, 24));
     const w = document.createTreeWalker(document.body, 4);
     for (let n; n = w.nextNode();) { const e = n.parentElement; if (!n.data.trim() || e.closest("#bubble,svg,script,style") || !e.checkVisibility({visibilityProperty:true, opacityProperty:true})) continue; const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some(cut) && seen(e)) hit.push("text " + n.data.trim().slice(0, 24)); }
-    return {text:t.innerText.replace(/\s+/g, " ").trim(), hit:[...new Set(hit)], inside:b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight};
+    return {x:b.left, y:b.top, w:b.width, text:t.innerText.replace(/\s+/g, " ").trim(), hit:[...new Set(hit)], inside:b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight};
   });
   const page = async (f, name, before, w = 1366, h = 860) => {
     const p = await (await br.createBrowserContext()).newPage(), er = [], bad = [], seen = new Set(); let n = 0;
@@ -19,11 +19,11 @@ const AR = "learnable-phone-codes-argentina.html", US = "learnable-states-usa.ht
       if (await e.evaluate(e => { if (!e.isConnected || !e.checkVisibility()) return false; const r = e.getBoundingClientRect(); if (r.top >= 0 && r.bottom <= innerHeight) return false; e.scrollIntoView({block:"nearest"}); return true; })) await z(120);
       const i = await e.evaluate(e => {
         if (!e.isConnected || !e.checkVisibility()) return null; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, t = document.elementFromPoint(x, y);
-        return t && t.closest("[title]") === e ? {x, y, title:e.title, same:e.innerText?.trim() === e.title, kind:e.className + e.tagName} : null; });
+        return t && t.closest("[title]") === e ? {x, y, end:r.bottom, up:!!e.closest("body>header") && r.bottom <= e.closest("body>header").getBoundingClientRect().bottom + 2, title:e.title, same:e.innerText?.trim() === e.title, kind:e.className + e.tagName} : null; });
       if (!i || n > 22 || seen.has(i.kind) && seen.has(i.kind + Math.round(i.y / 40))) continue; seen.add(i.kind).add(i.kind + Math.round(i.y / 40)); n++;
       await p.mouse.move(i.x, i.y); await z(620); const b = await look(p); if (await e.evaluate(e => e.hasAttribute("title"))) bad.push(`${i.title}: the browser shows its own`);
       if (i.same) { if (b) bad.push(i.title + ": says what is there already"); } else if (!b) bad.push(i.title + ": no bubble"); else {
-        if (b.text !== i.title.replace(/ \((\w+)\)$/, " $1")) bad.push(`${i.title}: says ${b.text}`); if (b.hit.length) bad.push(`${i.title}: covers ${b.hit.slice(0, 3)}`); if (!b.inside) bad.push(i.title + ": cut off"); }
+        if (b.text !== i.title.replace(/ \((\w+)\)$/, " $1")) bad.push(`${i.title}: says ${b.text}`); if (i.up) { const mid = Math.max(6, Math.min(w - 6 - b.w, i.x - b.w / 2)); if (Math.abs(b.y - i.end - 9) > 2 || Math.abs(b.x - mid) > 20) bad.push(`${i.title}: not right below its button ${Math.round(b.x - mid)},${Math.round(b.y - i.end)}`); if (b.hit.some(t => !t.startsWith("text") && !/Save for later/.test(t) /* in the title of the panel, clicks go through */)) bad.push(`${i.title}: covers ${b.hit}`); } else if (b.hit.length) bad.push(`${i.title}: covers ${b.hit.slice(0, 3)}`); if (!b.inside) bad.push(i.title + ": cut off"); }
       if (n === 3) await p.screenshot({path:`${out}/tips_${name}.png`});
       await p.mouse.move(w / 2, h - 3); await z(60); if (await look(p)) bad.push(i.title + ": stays"); if (!await e.evaluate((e, t) => !e.isConnected || e.title === t, i.title)) bad.push(i.title + ": title is not back");
     }
