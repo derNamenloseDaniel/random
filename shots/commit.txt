@@ -1,1 +1,1 @@
-c34: 8d89ee004 (try/2.20-towns)
+all pictures: ca1d87653 (try/2.22-drill); rings.png: 9ced9e69d
