@@ -35,7 +35,7 @@ window.LEARN_USE = {
   "norway-highways":{"m":[1, "82 Straßen, dauert lange"], "r3":[1, "Die erste Ziffer hilft, 233 Straßen sind zu viele"]},
   "france-departments":{"region":[2, "Dreizehn Regionen, der Rahmen für alles andere in Frankreich"], "department":[1, "96 Namen, sie zahlen sich erst spät aus"], "number":[2, "Postleitzahlen stehen auf vielen Schildern, aber es sind 96"]},
   "spain-provinces":{"region":[2, "Siebzehn Regionen, ihre Buchstaben stehen auf Straßenschildern"], "province":[1, "50 Namen, die du selten als Provinz liest"]},
-  "spain-roads":{"r":[3, "Buchstaben auf den meisten Straßenschildern nennen sofort die Region"], "i":[1, "Nur für die Inseln"], "n":[1, "Lange Straßen, die durch viele Provinzen führen"], "p":[1, "54 Buchstabenkürzel für kleine Straßen"], "c":[1, "Ringstraßen einzelner Städte, selten in einer Runde"]},
+  "spain-roads":{"r":[3, "Buchstaben auf den meisten Straßenschildern nennen sofort die Region"], "i":[1, "Nur für die Inseln"], "n":[2, "Die erste Ziffer zeigt die Richtung ab Madrid"], "p":[1, "54 Buchstabenkürzel für kleine Straßen"], "c":[1, "Ringstraßen einzelner Städte, selten in einer Runde"]},
   "australia-clues":{"plate":[2, "Autos sind überall, vier von acht Kennzeichen haben eine eigene Farbe"], "sign":[2, "Buchstabe oder Wappen an fast jeder Hauptstraße, aber jedes passt zu mehreren Bundesstaaten"]},
   "indonesia-clues":{"clue":[1, "60 kleine Dinge, für Indonesien-Fans"]},
   "india-clues":{"clue":[1, "56 kleine Dinge, für Indien-Fans"]},

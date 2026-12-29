@@ -3666,8 +3666,8 @@ road sign
 = Straßenschild
 road signs
 = Straßenschilder
-Five regions with letters of their own. País Vasco has none: BI, for example, is only the province of Bizkaia.
-= Fünf Regionen mit eigenen Buchstaben. País Vasco hat keine: BI zum Beispiel ist nur die Provinz Bizkaia.
+Five regions with letters of their own, and BI: only the province of Bizkaia in País Vasco.
+= Fünf Regionen mit eigenen Buchstaben, dazu BI: nur die Provinz Bizkaia in País Vasco.
 CL and CM are the two Castillas, M alone is Madrid.
 = CL und CM sind die beiden Kastilien, M allein ist Madrid.
 Catalunya, Comunitat Valenciana and Región de Murcia.
@@ -3690,14 +3690,14 @@ Motorways from Madrid
 = Autobahnen ab Madrid
 A-1 to A-6, clockwise. A-1 goes north, A-6 to the northwest.
 = A-1 bis A-6, im Uhrzeigersinn. Die A-1 führt nach Norden, die A-6 nach Nordwesten.
-Other motorways
-= Andere Autobahnen
-A and AP on blue. AP was built as a toll road.
-= A und AP auf Blau. AP wurde als Mautstraße gebaut.
-Red N roads
-= Rote N-Straßen
-N on red. The first digit is the direction from Madrid, clockwise like the motorways.
-= N auf Rot. Die erste Ziffer ist die Richtung von Madrid aus, im Uhrzeigersinn wie bei den Autobahnen.
+The first digit
+= Die erste Ziffer
+N with three digits, A and AP with two: the first digit gives the direction from Madrid, like A-1 to A-6.
+= N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid, wie bei A-1 bis A-6.
+Motorways along the coast
+= Autobahnen an der Küste
+7 is the Mediterranean, 8 the north coast and 9 Galicia.
+= 7 ist das Mittelmeer, 8 die Nordküste und 9 Galicien.
 AC, LU, OU and PO. DP and EP are roads of one province only.
 = AC, LU, OU und PO. DP und EP gibt es nur in je einer Provinz.
 2xxx is green and 3xxx yellow in all three provinces.
@@ -3784,8 +3784,8 @@ Numbers of the roads: &copy;
 = . Nicht im Quiz: ML in Melilla und die Buchstaben einzelner Orte in Asturias.
 Regions of the north
 = Regionen im Norden
-Point at a sign to see where it is found. País Vasco is not here: each of its provinces has its own signs.
-= Zeige auf ein Schild, um zu sehen, wo es vorkommt. País Vasco fehlt hier: Jede seiner Provinzen hat eigene Schilder.
+Point at a sign to see where it is found.
+= Zeige auf ein Schild, um zu sehen, wo es vorkommt.
 Regions in the middle
 = Regionen in der Mitte
 Regions in the east
@@ -3798,14 +3798,8 @@ the islands are next
 = als Nächstes kommen die Inseln
 Six motorways start in Madrid. The numbers run clockwise.
 = Sechs Autobahnen beginnen in Madrid. Die Nummern laufen im Uhrzeigersinn.
-Motorways in the north and west
-= Autobahnen im Norden und Westen
-Motorways in the east and south
-= Autobahnen im Osten und Süden
-N roads along the coast and the border
-= N-Straßen an der Küste und der Grenze
-N roads inland
-= N-Straßen im Landesinneren
+You do not have to learn every road. N with three digits, A and AP with two: the first digit gives the direction from Madrid. N-5xx is between the A-5 and the A-6.
+= Du musst nicht jede Straße lernen. N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid. N-5xx liegt zwischen der A-5 und der A-6.
 Valencia: count from north to south
 = Valencia: von Nord nach Süd zählen
 Castilla y León: north and east
@@ -11285,8 +11279,8 @@ Ma is Mallorca, GC is Gran Canaria. The letters of a road sign tell you the isla
 = Ma ist Mallorca, GC ist Gran Canaria. Die Buchstaben auf dem Schild verraten dir die Insel.
 Spanish road signs: national
 = Schilder in Spanien: National
-The A-4 runs south from Madrid, the N-340 along the coast. Learn where {n} national roads run.
-= Die A-4 führt von Madrid nach Süden, die N-340 an der Küste entlang. Lern, wo {n} Nationalstraßen verlaufen.
+N-5xx is in the west: the first digit is the direction from Madrid. Learn the rule, not every single road.
+= N-5xx liegt im Westen: Die erste Ziffer ist die Richtung ab Madrid. Lern die Regel statt jede einzelne Straße.
 Spanish road signs: provinces
 = Schilder in Spanien: Provinzen
 TE is Teruel, SA is Salamanca. Learn {n} letter codes and a small road gives you the province.

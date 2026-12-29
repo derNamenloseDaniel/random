@@ -1047,7 +1047,7 @@ cx="{0}" cy="{1}" r="{2}"
 data:image/svg+xml,
 2x detail
 dim
-2x done
+4x done
 due
 en
 3x end
@@ -1056,8 +1056,9 @@ fill:var(--plain);stroke:var(--stroke)
 fill:{0}
 5x find
 2x front
-2x good
+3x good
 high
+hit
 hshare
 hsl({0} {1}% 70%)
 hsl({0} {1}% {2}%)
@@ -1080,8 +1081,9 @@ oPhotos
 oStates
 2x oTerr
 off
-once
+2x once
 4x one
+part
 peek
 peek back
 4x photos
@@ -1157,6 +1159,7 @@ right
 2x set
 2x some
 2x streak
+2x tapped
 
 ## send.js
 &got={0}.{1}{2}
@@ -1295,7 +1298,7 @@ win
 3x #learn
 #navb
 #panel
-#stage
+3x #stage
 2x #tb
 2x #tl
 2x #tn
@@ -1304,7 +1307,7 @@ win
 4x #ty
 2x .tbody
 .tfoot
-3x .tmsg
+4x .tmsg
 /From
 /To
 all
@@ -1332,9 +1335,11 @@ off
 ok
 once
 2x part
+pointerdown
 4x target
 todo
 top
+wheel
 width
 2x zone
 

@@ -32,14 +32,14 @@ window.Round = (() => {
   function write() {
     const Q = run; if (!Q || Q.over || !Q.keys?.length) return; const now = held || performance.now(), id = Q.f || Q.id, open = !Q.reveal && id && !Q.solved.has(id), r = Q.rival, live = r?.live ? r.keep() : null, dealt = {...Q.dealt}; if (open && dealt[id]) dealt[id]--;
     const o = {page:PAGE, lang, kit:Duel.kit.at(), sum, when:Date.now(), ms:Math.max(0, Q.lead ? Q.ran || 0 : now - Q.t0), past:open && !Q.lead ? Math.max(0, now - Q.at0) : 0, cur:open ? id : null, queue:Q.queue, solved:[...Q.solved], missed:[...Q.missed], hinted:open ? Q.hinted || 0 : 0, dealt, live, foe:r && !r.live ? r : null};
-    for (const k of ["some", "from", "row", "set", "label", "group", "keys", "seed", "asked", "good", "streak", "cheered", "rush", "log", "link"]) o[k] = Q[k]; if (typeof Q.right === "number") o.right = Q.right; try { sessionStorage.setItem(RUN, JSON.stringify(o)); } catch {}
+    for (const k of ["some", "from", "row", "set", "label", "group", "keys", "seed", "asked", "good", "streak", "cheered", "rush", "log", "link", "tapped"]) o[k] = Q[k]; if (typeof Q.right === "number") o.right = Q.right; try { sessionStorage.setItem(RUN, JSON.stringify(o)); } catch {}
   }
   const keep = Q => { run = Q; sum = Duel.check(Duel.kit.all()); write(); };
   addEventListener("pagehide", write); document.addEventListener("visibilitychange", () => { if (document.hidden) write(); });
   const again = (() => { let o = null; try { o = JSON.parse(sessionStorage.getItem(RUN)); } catch {} const n = performance.getEntriesByType?.("navigation")[0]; return o && o.page === PAGE && o.lang === lang && Date.now() - o.when < 12 * 3600e3 && (n?.type === "reload" || document.wasDiscarded) ? o : (forget(), null); /* another page, or here again by a link: a new start */ })();
   function saved(at) { const o = again; if (!o || !Duel.kit || o.kit !== Duel.kit.at() || o.sum !== Duel.check(Duel.kit.all())) return null; return at ? o.live?.code === at[0] && o.live.round === at[1] ? o : null : o.live ? null : o; }
   function goOn(Q, o) {
-    for (const k of ["some", "from", "row", "set", "label", "group", "seed", "asked", "good", "right", "streak", "cheered", "rush", "log", "link", "queue", "dealt", "cur", "past"]) if (o[k] !== undefined) Q[k] = o[k]; Q.solved = new Set(o.solved); Q.missed = new Set(o.missed); Q.ran = o.ms + (o.live ? Date.now() - o.when : 0); if (o.live) Q.past += o.cur ? Date.now() - o.when : 0; Q.t0 = performance.now() - Q.ran; Q.shown = Duel.points(Q.log);
+    for (const k of ["some", "from", "row", "set", "label", "group", "seed", "asked", "good", "right", "streak", "cheered", "rush", "log", "link", "queue", "dealt", "cur", "past", "tapped"]) if (o[k] !== undefined) Q[k] = o[k]; Q.solved = new Set(o.solved); Q.missed = new Set(o.missed); Q.ran = o.ms + (o.live ? Date.now() - o.when : 0); if (o.live) Q.past += o.cur ? Date.now() - o.when : 0; Q.t0 = performance.now() - Q.ran; Q.shown = Duel.points(Q.log);
   }
 
   const lead = Q => { Q.lead = 0; if (Q.rival?.live || !leads()) return; Q.lead = SHORT; Q.t0 = performance.now() + SHORT - (Q.ran || 0); }; // before the first question: the clock of the round starts after the countdown

@@ -68,7 +68,7 @@
   "spain-provinces/province": { "use": 1, "why": "50 names that you rarely read as a province" },
   "spain-roads/r": { "use": 3, "why": "Letters on most road signs name the region at once" },
   "spain-roads/i": { "use": 1, "why": "Only for the islands" },
-  "spain-roads/n": { "use": 1, "why": "Long roads that cross many provinces" },
+  "spain-roads/n": { "use": 2, "why": "The first digit gives the direction from Madrid" },
   "spain-roads/p": { "use": 1, "why": "54 sets of letters for small roads" },
   "spain-roads/c": { "use": 1, "why": "Ring roads of single cities, rare in a round" },
   "australia-clues/plate": { "use": 2, "why": "Cars are everywhere, four of eight plates have their own color" },

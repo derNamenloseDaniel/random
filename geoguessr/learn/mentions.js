@@ -88,7 +88,11 @@
     for (const d of on.areas || []) el("path", {d, class:"sp-a whole"}, g); for (const c of ["back", ""]) for (const d of [...(on.areas || []), ...(on.lines || [])]) el("path", {d, class:"sp-l " + c}, g);
     if (on.round) for (const c of ["sp-a whole", "sp-l back", "sp-l"]) el("circle", {cx:on.round[0], cy:on.round[1], r:Math.max(on.round[2], 12 / s), class:c}, g);
     const lined = !on.areas?.length && !on.round, f = on.tags.length > 6 ? 13 : on.tags.length > 1 ? 15 : 17;
-    for (let [t, x, y] of on.tags) { if (lined && on.lines.length === 1) { const v = pts(on.lines[0]).filter(q => within(q, r, 40 / s)), q = v[v.length >> 1]; if (q) [x, y] = q; } put(...inside(x, y - (lined ? 17 / s : 0), t, f), t, f); }
+    const beside = ([x, y], v, t) => { // the name of a line: above it, right, left or below, where it covers the least of it
+      const w = wide(t, f) / 2 + 12, on = (a, b) => v.reduce((n, p, i) => { const q = v[i + 1] || p; for (let j = 0; j < 8; j++) if (Math.abs(p[0] + (q[0] - p[0]) * j / 8 - a) * s < w - 6 && Math.abs(p[1] + (q[1] - p[1]) * j / 8 - b + f * .35 / s) * s < f * .75) n++; return n; }, 0);
+      return [[0, -17], [w, 0], [-w, 0], [0, 25]].map(([a, b]) => inside(x + a / s, y + b / s, t, f)).map(p => [p, on(...p)]).reduce((m, p) => p[1] < m[1] ? p : m)[0];
+    };
+    for (let [t, x, y] of on.tags) { if (lined && on.lines.length === 1) { const v = pts(on.lines[0]).filter(q => within(q, r, 40 / s)), q = v[v.length >> 1]; if (q) { put(...beside(q, v, t), t, f); continue; } } put(...inside(x, y - (lined ? 17 / s : 0), t, f), t, f); }
   }
 
   const PLACELESS = /^(Postal codes?|Postal code|Phone codes?|Phone|Since 2017|Plates|Other plates)$/, town = (c, t = c[0]) => tag("c", `c|${c[1]}|${c[2]}|${t}`, esc(t));

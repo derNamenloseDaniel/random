@@ -102,6 +102,7 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `need:4` | layer | With `clues`: so many areas have to be clicked for one question, or all if it has fewer. An area gets greener with every question it was clicked for. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
 | `modes:["abbr"]` | layer | The short form `a` is the question, the place is clicked. |
 | `high` (automatic) | layer with `ask:"number"` | "Highlight": an area lights up, its number is picked from the list of all numbers (`codeList` in `picker.js`) or typed. The list always shows every number of the quiz, also when only the missed ones are asked again. `map-quiz.js` has it too, and there `split`: every separate piece of an area on its own (`293#2` is the third piece of 293), offered only where at least five areas are in pieces. |

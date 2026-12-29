@@ -740,6 +740,10 @@ Other name
 = Anderer Name
 
 ## road-letters-spain
+Only the province of Bizkaia around Bilbao, not all of País Vasco.
+= Nur die Provinz Bizkaia um Bilbao, nicht ganz País Vasco.
+only Bizkaia
+= nur Bizkaia
 A few orange roads such as A-124 and A-132 are in Álava, in País Vasco.
 = Ein paar orange Straßen wie die A-124 und die A-132 liegen in Álava, im País Vasco.
 A-2xxx on yellow is Cádiz or Aragón.
@@ -844,6 +848,18 @@ Madrid → Mérida → Badajoz
 =
 Madrid → Lugo → A Coruña
 =
+Between the A-1 and the A-2, clockwise.
+= Zwischen der A-1 und der A-2, im Uhrzeigersinn.
+Between the A-2 and the A-3, clockwise.
+= Zwischen der A-2 und der A-3, im Uhrzeigersinn.
+Between the A-3 and the A-4, clockwise.
+= Zwischen der A-3 und der A-4, im Uhrzeigersinn.
+Between the A-4 and the A-5, clockwise.
+= Zwischen der A-4 und der A-5, im Uhrzeigersinn.
+Between the A-5 and the A-6, clockwise.
+= Zwischen der A-5 und der A-6, im Uhrzeigersinn.
+Between the A-6 and the A-1, clockwise.
+= Zwischen der A-6 und der A-1, im Uhrzeigersinn.
 Along the Mediterranean coast.
 = An der Mittelmeerküste entlang.
 Along the Mediterranean coast, former toll road.
@@ -852,46 +868,6 @@ Along the north coast.
 = An der Nordküste entlang.
 Galicia from north to south: Ferrol → Santiago → Vigo
 = Galicia von Nord nach Süd: Ferrol → Santiago → Vigo
-Sagunto → Teruel → Zaragoza → Huesca
-=
-Alicante → Albacete
-=
-Jaén → Granada → Motril
-=
-Sevilla → Huelva → Portugal
-=
-Vigo → Ourense → Benavente
-=
-Burgos → Valladolid → Salamanca → Portugal
-=
-Gijón → León → Salamanca → Mérida → Sevilla
-=
-Bilbao → Logroño → Zaragoza
-=
-Logroño → Burgos → León → Vigo
-=
-Zaragoza → Soria → Valladolid → Zamora
-=
-Santander → Logroño → Zaragoza → Vinaròs
-=
-Tarragona → Lleida → Huesca, and Vitoria-Gasteiz → Bilbao
-= Tarragona → Lleida → Huesca, und Vitoria-Gasteiz → Bilbao
-Along the Pyrenees.
-= An den Pyrenäen entlang.
-Alicante → Teruel → Zaragoza → Huesca → France
-= Alicante → Teruel → Zaragoza → Huesca → Frankreich
-The coast from Cartagena to Valencia.
-= Die Küste von Cartagena bis Valencia.
-The coast from Cádiz to Barcelona.
-= Die Küste von Cádiz bis Barcelona.
-Córdoba → Cuenca → Teruel → Tarragona
-=
-Ávila → Toledo → Córdoba
-=
-Gijón → León → Salamanca → Cáceres → Sevilla
-=
-San Sebastián → Santander → Oviedo → Santiago
-=
 Autovía de Galicia. A number with a point, like CG-1.5, is Galicia as well.
 = Autovía de Galicia. Auch eine Nummer mit Punkt, wie CG-1.5, ist Galicia.
 Cantabria. Always three digits.

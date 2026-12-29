@@ -234,6 +234,16 @@ Which {0} has both? Click it.
 = Wo gibt es beides? Klick auf {den:0}.
 Where is this found? Click {0}{1}.
 = Wo gibt es das? Klick auf {=_de.ein(AREA()[0], "a")}{1}.
+Where is this found? Click {0} {1}.
+= Wo gibt es das? Klick {0} {1} an.
+✓ {0} of {1} for {2}
+= ✓ {0} von {1} für {2}
+is green already.
+= hast du hier schon.
+Click {0} more {1}.
+= Klick noch {0} {1} an.
+Click 1 more {0}.
+= Klick noch 1 {0} an.
 that has it
 = , wo es das gibt
 Write the {0} of this flag.
@@ -4797,8 +4807,8 @@ The letters on a road sign give the region away: Where is CL?
 The letters on a road sign give the island away: Where is GC?
 = Die Buchstaben auf dem Schild verraten die Insel: Wo steht GC?
 
-A and N roads run across the whole country: Where is the N-340?
-= A- und N-Straßen führen durchs ganze Land: Wo verläuft die N-340?
+The first digit of a road number gives the direction from Madrid: Where is the N-550?
+= Die erste Ziffer einer Straßennummer zeigt die Richtung ab Madrid: Wo verläuft die N-550?
 
 The letters on small roads give the province away: Where is TE?
 = Die Buchstaben kleiner Straßen verraten die Provinz: Wo steht TE?
@@ -5145,8 +5155,8 @@ Letters on most road signs name the region at once
 = Buchstaben auf den meisten Straßenschildern nennen sofort die Region
 Only for the islands
 = Nur für die Inseln
-Long roads that cross many provinces
-= Lange Straßen, die durch viele Provinzen führen
+The first digit gives the direction from Madrid
+= Die erste Ziffer zeigt die Richtung ab Madrid
 54 sets of letters for small roads
 = 54 Buchstabenkürzel für kleine Straßen
 Ring roads of single cities, rare in a round
@@ -5603,7 +5613,15 @@ Shared picture: on the road map of Spain and Indonesia no land is missing any mo
 = Bild zum Teilen: Auf der Straßenkarte von Spanien und Indonesien fehlt kein Land mehr.
 Maps of Spain: the land was missing on the road map and Madrid had no name. Portugal, France and Morocco are there now, too.
 = Karten von Spanien: Auf der Straßenkarte fehlte das Land, und Madrid hatte keinen Namen. Portugal, Frankreich und Marokko sind jetzt auch da.
-Road signs of Spain: BI is only the province of Bizkaia, not all of País Vasco. It is asked among the provinces now, no longer among the regions.
-= Straßenschilder in Spanien: BI ist nur die Provinz Bizkaia, nicht ganz País Vasco. Es kommt jetzt bei den Provinzen dran, nicht mehr bei den Regionen.
 Some lessons wrote the place of a sign twice, such as Catalunya.
 = In manchen Lektionen stand der Ort eines Schildes doppelt, zum Beispiel Catalunya.
+Road signs of Spain: with BI it now says that it is found only in the province of Bizkaia, not in all of País Vasco. A click on País Vasco still counts.
+= Straßenschilder in Spanien: Bei BI steht jetzt dabei, dass es nur für die Provinz Bizkaia gilt, nicht für ganz País Vasco. Ein Klick auf País Vasco zählt weiterhin.
+Road signs of Spain, national roads: click four provinces for each road. Madrid alone is no longer enough. A province gets greener with every road you click it for.
+= Straßenschilder in Spanien, Nationalstraßen: Klick je Straße vier Provinzen an. Nur Madrid reicht nicht mehr. Eine Provinz wird mit jeder Straße grüner, bei der du sie anklickst.
+Road signs of Spain, national roads: learn one rule instead of 20 single roads. The first digit gives the direction from Madrid, so N-5xx and A-5x are in the west.
+= Straßenschilder in Spanien, Nationalstraßen: eine Regel statt 20 einzelner Straßen. Die erste Ziffer zeigt die Richtung ab Madrid, N-5xx und A-5x liegen also im Westen.
+Words such as Mediterranean coast now mark the coast itself, no longer a piece of the sea.
+= Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer.
+Lessons with signs: point at an area and all its signs appear right beside it. You no longer have to scroll the list.
+= Lektionen mit Schildern: Zeig auf ein Gebiet, und alle seine Schilder erscheinen direkt daneben. Du musst die Liste nicht mehr durchscrollen.
