@@ -10,3 +10,4 @@ n29-*: 3265f1b97 (try/2.29-roadmap)
 n29b-*: 6d9bc1967 (try/2.30-iphone)
 n31-*: 673bd97e2 (try/2.31-pause)
 n32-*: c26d91a3e (try/2.32-towns); n32-235-edge: left 673bd97e2, right c26d91a3e
+n33-*: dc56c2b0b (try/2.33-card); n33-duel-fixed: with the fix from the report
