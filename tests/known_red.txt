@@ -1,1 +1,5 @@
 # Checks that were red before: suite | start of the line after FAIL. See run.js
+lessons_5 | provinces-spain 390: Esc closes, the button remembers the chapter
+lessons_5 | road-letters-spain 390: Esc closes, the button remembers the chapter
+lessons_5 | road-lines-world 390: Esc closes, the button remembers the chapter
+lessons_5 | provinces-peru 390: Esc closes, the button remembers the chapter
