@@ -9,3 +9,4 @@ n28-*: 7a6ae84aa / 52214918c (try/2.28-level)
 n29-*: 3265f1b97 (try/2.29-roadmap)
 n29b-*: 6d9bc1967 (try/2.30-iphone)
 n31-*: 673bd97e2 (try/2.31-pause)
+n32-*: c26d91a3e (try/2.32-towns); n32-235-edge: left 673bd97e2, right c26d91a3e
