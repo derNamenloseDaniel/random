@@ -15,3 +15,4 @@ n34-*: c7d210342 (try/2.34-newyear); n34-1366-values: with the values from the r
 s235-*: 2f79c37a8 (try/2.35-spain with the fixes from the report)
 s235-h-lesson-east: 0d52a349f (try/2.35-spain)
 s236-*, s237-*, s238-*: acd5b1f14 (try/2.38-tip with the fixes from the report)
+240/*: 638093162 (try/2.40-rule with the fixes from the report)
