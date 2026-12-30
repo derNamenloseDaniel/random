@@ -277,7 +277,14 @@
   /* What was right at the first try when it was last asked: {mixed, order, "mixed.road", "order.road"}, the road map has its own score.
      Before, both maps shared one: only a perfect round on the road map that is in the history is taken over. keysOf(entry) = what was asked */
   window.scoresOf = (saved, lv, id, keysOf) => { const s = saved || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1])), order:{}};
-    if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return s; };
+    if (!s["mixed.road"]) { s["mixed.road"] = {}; s["order.road"] = {}; for (const e of Object.values(load("learn.sets", {}))) if (e.store === id && e.road && e.p) for (const k of keysOf(e)) s[(e.row ? "order" : "mixed") + ".road"][k] = 1; } return topsOf(s, id, keysOf); };
+  /* The best value stays: once a whole list was right, a later mistake does not take its number away, the item only has to be repeated ("14 of 14, 1 to repeat"). Only the numbers on the page, the points have their own rules.
+     right.top: {"mixed": {id: length of the longest list that was all right when this item was lost}}, the same for the other scores, "known" for what counts as learned. has(id) = right at the moment */
+  window.bestIn = (right, at, ids, has = k => right?.[at]?.[k]) => { const n = ids.length, again = ids.filter(k => !has(k)).length, t = right?.top?.[at] || {}; return again && ids.every(k => has(k) || t[k] >= n) ? {done:n, again} : {done:n - again, again:0}; };
+  window.keepBest = (right, at, id, lists, has) => { const n = Math.max(0, ...lists.filter(l => l.includes(id) && bestIn(right, at, l, has).done === l.length).map(l => l.length)); if (n) { const t = (right.top ||= {})[at] ||= {}; t[id] = Math.max(t[id] || 0, n); } }; // before an answer is taken away
+  window.topsOf = (right, id, keysOf) => { if (!right || right.top) return right; right.top = {}; /* once: perfect rounds from before are in the history */
+    for (const e of Object.values(HIST.sets())) if (e.store === id && e.n && e.best >= e.n) { const ks = keysOf(e); if (e.n >= ks.length) for (const at of [scoreAt(e.row, e.road), ...e.row ? [] : ["known"]]) for (const k of ks) { const t = right.top[at] ||= {}, q = at === "known" ? k.replace(/^[a-z]+:/, "") : k; t[q] = Math.max(t[q] || 0, e.n); } } return right; };
+  window.toRepeat = n => n ? `${n} to repeat` : "";
   /* What somebody knows, over all kinds of quizzes: {"country/PL": 3}. 3 = learned: right at the first try when it was last asked in any of them, or level 3 there. 1 and 2 = on the way */
   window.overall = (lv, right) => { const o = {}, put = (k, v) => { const q = k.replace(/^[a-z]+:/, ""); o[q] = Math.max(o[q] || 0, v); }; for (const k in lv) put(k, right ? Math.min(3, lv[k]) : lv[k] > 0 ? 3 : 0); for (const s of ["mixed", "mixed.road"]) for (const k in right?.[s] || {}) put(k, 3); return o; };
   window.overallOf = store => overall(load(store + ".levels", {}), load(store + ".right", null));

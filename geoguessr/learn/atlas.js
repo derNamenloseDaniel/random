@@ -10,7 +10,7 @@ window.Atlas = (() => {
 
   /* ---- progress of a country: everything that can be learned there ---- */
   const mine = k => CAT.maps.filter(m => m.iso === k), withMaps = [...new Set(CAT.maps.map(m => m.iso).filter(Boolean))].filter(k => E[k]);
-  const sum = ms => { const p = ms.flatMap(m => m.modes.map(o => progress(m, o.id))), t = f => p.reduce((s, x) => s + x[f], 0); return {n:t("n"), done:t("done"), part:t("part"), tried:t("tried")}; };
+  const sum = ms => { const p = ms.flatMap(m => m.modes.map(o => progress(m, o.id))), t = f => p.reduce((s, x) => s + x[f], 0); return {n:t("n"), done:t("done"), part:t("part"), again:t("again"), tried:t("tried")}; };
   const state = p => !p.tried ? "new" : p.done === p.n ? "done" : "some", percent = p => Math.min(p.done === p.n ? 100 : 99, Math.max(p.tried ? 1 : 0, Math.round((p.done + p.part / 3) / p.n * 100)));
   const nameIn = k => mine(k)[0]?.country || (window.LEARN_INDEX?.world?.items.country || []).find(x => x[0] === k)?.[1] || k;
   const color = p => state(p) === "some" ? `color-mix(in oklab,var(--full) ${percent(p)}%,var(--some))` : "";
@@ -47,7 +47,7 @@ window.Atlas = (() => {
   }
   function row(m) {
     const p = sum([m]), qs = m.modes.map(o => nextOf(m, o)), q = qs.find(q => q.p.due) || qs.find(q => q.p.tried && !q.over) || (p.tried ? qs.find(q => !q.over) || qs[0] : null);
-    return `<li><div class="arow"><a class="amain" href="${m.page}"><b>${esc(m.topic)}${HIST.heart(m.store)}</b><span class="lvbs">${m.modes.map(o => HIST.badge(m.store, o.id)).join("")}</span><span class="small soft">${p.done} of ${p.n} learned</span><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span></a>${HIST.useMark(m)}</div>${q ? `<a class="btn" href="${q.url}" title="${esc(q.text)}" aria-label="${q.word} ${esc(m.topic)}${q.text ? `, ${esc(q.text)}` : ""}">${q.word}</a>` : ""}</li>`;
+    return `<li><div class="arow"><a class="amain" href="${m.page}"><b>${esc(m.topic)}${HIST.heart(m.store)}</b><span class="lvbs">${m.modes.map(o => HIST.badge(m.store, o.id)).join("")}</span><span class="small soft">${[`${p.done} of ${p.n} learned`, toRepeat(p.again)].filter(Boolean).join(" · ")}</span><span class="bar"><i style="width:${p.done / p.n * 100}%"></i><i class="part" style="width:${p.part / p.n * 100}%"></i></span></a>${HIST.useMark(m)}</div>${q ? `<a class="btn" href="${q.url}" title="${esc(q.text)}" aria-label="${q.word} ${esc(m.topic)}${q.text ? `, ${esc(q.text)}` : ""}">${q.word}</a>` : ""}</li>`;
   }
   function show(k, focus) {
     const old = open; open = k; card.hidden = !k; if (old && old !== k) { E[old].classList.remove("open"); } if (!k) { draw(); return; }

@@ -77,8 +77,13 @@ const pieceCtx = document.createElement("canvas").getContext("2d"), pieces = {},
   return (pieces[k] ||= (() => { const subs = REG[mode][k].d.split(/(?=M)/).filter(Boolean), at = subs.map(d => l.findIndex(([x, y]) => pieceCtx.isPointInPath(new Path2D(d), x, y))), first = d => d.match(/-?[\d.]+/g).slice(0, 2).map(Number); return l.map((_, i) => subs.filter((d, n) => { if (at[n] >= 0) return at[n] === i; const [x, y] = first(d), far = l.map(q => Math.hypot(q[0] - x, q[1] - y) - q[2]); return far.indexOf(Math.min(...far)) === i; }).join("")); })())[nthOf(id)];
 };
 const rightOf = (ks, row, onRoad, t = "find") => asked(ks, t).filter(id => RIGHT[scoreAt(row, onRoad)][own(id, t)]).length;
+const bestOf = (ks, row, onRoad, t = "find") => bestIn(RIGHT, scoreAt(row, onRoad), asked(ks, t).map(id => own(id, t))); // for the page: once all right stays all right, see bestIn in history.js
+function hold(id, row, how) { // a mistake: what was complete with this area is written down first
+  const lists = [Object.keys(REG[mode]), ...setList().filter(o => o[0] !== "due").map(o => o[2])]; for (const r of lesson ? [false, true] : [road]) keepBest(RIGHT, scoreAt(row, r), own(id, how), lists.map(l => asked(l, how).map(q => own(q, how))));
+  if (!row) { const ov = overall(LV, RIGHT); keepBest(RIGHT, "known", areaOf(id), lists, k => ov[k] >= 3); }
+}
 function record(id, right, row, again, how = "find") { // one answer: score, level, time, daily log. row: asked in order, which says nothing about the level. again: it was missed before in this round
-  const k = own(id, how); for (const r of lesson ? [false, true] : [road]) if (!r || road) { const s = RIGHT[scoreAt(row, r)]; if (right === false) delete s[k]; else if (right && !again) s[k] = 1; } store.set("right", RIGHT); // a lesson has one score, on the real map it counts for that one too
+  if (right === false) hold(id, row, how); const k = own(id, how); for (const r of lesson ? [false, true] : [road]) if (!r || road) { const s = RIGHT[scoreAt(row, r)]; if (right === false) delete s[k]; else if (right && !again) s[k] = 1; } store.set("right", RIGHT); // a lesson has one score, on the real map it counts for that one too
   if (!row && how === "find") { LV[k] = right ? Math.min(5, lv(k) + 1) : right === false ? Math.max(0, Math.min(3, lv(k)) - 1) : lv(k); SEEN[k] = Date.now(); store.set("levels", LV); store.set("seen", SEEN); }
   const log = load("learn.log", {}), d = new Date(), t = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; log[t] = (log[t] || 0) + 1; save("learn.log", log);
   save("learn.last", {map:C.key, mode});
@@ -608,8 +613,8 @@ $("#find").addEventListener("input", e => {
 /* ---- progress ---- */
 addEventListener("synced", () => { Sync.refill(LV, store.get("levels", {})); Sync.refill(SEEN, store.get("seen", {})); Sync.refill(BEST, store.get("best", {})); Sync.refill(RIGHT, scoresNow()); if (!Q && !lesson) chips(); }); // progress came from another device (sync.js)
 function chips(missed = []) {
-  const ov = overall(LV, RIGHT), lv = k => ov[k] || 0, ks = Object.keys(REG[mode]), done = ks.filter(k => lv(k) >= 3).length;
-  $("#ptext").textContent = `${done} of ${ks.length} learned`; $("#pbar").style.width = ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; Later.seat($("#plater"), C.key + "/" + mode); seatNext(C.key, mode, done >= ks.length); $("#csum").textContent = `All ${ks.length} codes`;
+  const ov = overall(LV, RIGHT), lv = k => ov[k] || 0, ks = Object.keys(REG[mode]), best = bestIn(RIGHT, "known", ks, k => lv(k) >= 3);
+  $("#ptext").textContent = [`${best.done} of ${ks.length} learned`, toRepeat(best.again)].filter(Boolean).join(" · "); $("#pbar").style.width = best.again ? "100%" : ks.reduce((s, k) => s + Math.min(3, lv(k)), 0) / ks.length / .03 + "%"; Later.seat($("#plater"), C.key + "/" + mode); seatNext(C.key, mode, best.done >= ks.length); $("#csum").textContent = `All ${ks.length} codes`;
   $("#chips").innerHTML = ks.map(k => `<button data-c="${k}" class="${missed.includes(k) ? "miss" : ""}" style="--lv:${Math.min(3, lv(k))}" ${live() ? "disabled" : ""} aria-label="${k}, ${Math.min(3, lv(k))} of 3">${k}</button>`).join("");
 }
 $("#chips").addEventListener("click", e => { const k = e.target.dataset.c; if (!k) return; if (guide) endGuide(); src = null; pinned = k; show(k); if (!panes[0].sees(...REG[mode][k].l[0])) fit(); });
@@ -742,10 +747,10 @@ picker = quizPicker({
   opened() { lifted = folded; folded = false; if (guide) endGuide(); leave2d(); hov = pinned = null; clearCls("hot", "missed"); if (Q?.over) { Q = null; $("#hud").hidden = true; } show(null); hideTip(); goText(); foldSide(); looks(); if (narrow()) scrollTo(0, 0); fit(); },
   closed() { folded = lifted; goText(); clearCls("dim"); looks(); shown = undefined; show(null); foldSide(); fit(); },
   show(chosen) { for (const k in REG[mode]) cls(k, "dim", !picker.keys.has(k)); paint(); if (chosen && narrow()) fit(FAM[setId] ? D.r2[setId].b : undefined); },
-  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:kinds, type:kind, setType(t) { const other = t !== wanted; wanted = t; store.set("type", t); fillSets(other && setId === "all" ? undefined : setId); HIST.follow(); }, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]); return [rightOf(ks, row, onRoad, t), asked(ks, t).length]; }, order:() => mode === 3 ? "Along the lines." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); HIST.follow(); },
+  maps:() => !!GEO, road:() => road, setRoad(v) { setRoad(v); }, types:kinds, type:kind, setType(t) { const other = t !== wanted; wanted = t; store.set("type", t); fillSets(other && setId === "all" ? undefined : setId); HIST.follow(); }, part:(t, row, onRoad) => { const ks = Object.keys(REG[mode]), b = bestOf(ks, row, onRoad, t); return [b.done, asked(ks, t).length, b.again]; }, order:() => mode === 3 ? "Along the lines." : "1, 2, 3…", ordered:() => ordered, setOrdered(v) { ordered = v; store.set("order", v); HIST.follow(); },
   set:() => setId, setSet(id) { setId = id; HIST.follow(); }, count:n => kind() === "split" ? `${n} pieces` : `${n} ${n === 1 ? "code" : "codes"}`, start() { begin(undefined, ordered); },
   sets:() => setList().map(([id, label, ks]) => { const f = FAM[id], b = BEST[bestKey(id, ordered) + Round.key(Round.rush) + Round.manyKey(Round.part(asked(ks, kind()).length))], in3 = id === "top" ? new Set(ks.map(c => c in REG[mode] ? c : pre(c, mode))) : new Set(ks);
-    return {id, label, n:asked(ks, kind()).length, done:id === "due" ? 0 : rightOf(ks, ordered, road, kind()), group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "").replace(/(\d) to (\d)/g, "$1–$2") : id === "due" ? "Learned before. Refresh them before you forget." : "", keys:() => in3, has:k => ks.includes(k)}; })
+    return {id, label, n:asked(ks, kind()).length, ...id === "due" ? {done:0} : bestOf(ks, ordered, road, kind()), group:!!f, icon:f ? `<i class="sw" style="background:${tint(id)}"></i>` : "", best:b ? fmt(b) : "", note:f ? (f.k || "").replace(/[[\]]/g, "").replace(/(\d) to (\d)/g, "$1–$2") : id === "due" ? "Learned before. Refresh them before you forget." : "", keys:() => in3, has:k => ks.includes(k)}; })
 });
 
 /* ---- switches ---- */

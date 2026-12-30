@@ -310,7 +310,7 @@ Names to go by (big cities, states) are on at first. They never show in focus mo
 
 After a group was added or renamed: `node learn/tools/parts.js`, the overview needs the names.
 
-Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too.
+Scores (`<id>.right`): `mixed`, `order`, `mixed.road`, `order.road` = what was right at the first try when it was last asked. The code map and the road map have their own. Every button of "Choose a quiz" shows how much of everything behind it is right: how = all orders and maps, order = both maps, map = only the chosen order. A lesson has one score, done on the real map it counts for that one too. Once a whole list was right it stays right: after a later mistake it says "14 of 14" and "1 to repeat" beside it (`bestIn` in `history.js`). `right.top` keeps for each lost item how long the list was, so "All countries" is not complete because those in the game are. The points have their own rules.
 
 ## One map for many countries
 
