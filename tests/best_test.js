@@ -10,7 +10,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
   }
   async function go(p, page) { // the test browser sometimes loses its storage on the way, see keep.js: then the old content is put back
     const all = () => p.evaluate(() => { try { return {...localStorage}; } catch { return {}; } }), had = await all(); await p.goto(base + page);
-    if (Object.keys(had).length && await p.evaluate(b => Object.keys(b).some(k => window.keptAtStart?.[k] !== b[k]), had)) { console.log("note: the test browser lost its storage, put back and loaded again"); await p.evaluate(b => { for (const k in b) localStorage.setItem(k, b[k]); }, had); await sleep(300); await p.goto(base + page); }
+    if (Object.keys(had).length && await p.evaluate(b => Object.keys(b).some(k => window.keptAtStart?.[k] !== b[k]), had)) { console.log("note: the test browser lost its storage, put back and loaded again"); const s = await p.evaluateOnNewDocument(b => { for (const k in b) localStorage.setItem(k, b[k]); }, had); await p.goto(base + page); await p.removeScriptToEvaluateOnNewDocument(s.identifier); }
     if (/overview/.test(page)) await p.waitForFunction(() => document.body.dataset.ready, {timeout:9000}); await sleep(350); }
   // one round. miss: how many are answered wrong first
   const play = (p, {set = "all", row = false, onRoad = false, miss = 0} = {}) => p.evaluate(({set, row, onRoad, miss}) => {
