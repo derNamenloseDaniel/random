@@ -49,6 +49,7 @@ jobs:
           - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all quiz_plates_usa lessons_usa}
           - {group: codes, suites: codes_spain codes_world lessons_codes}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
+          - {group: still, suites: still_1 still_2 still_3 lessons_green}
           - {group: result, suites: result_1 result_2 result_3 result_4}
           - {group: overlap-1, suites: overlap_1 overlap_2 overlap_3 overlap_4}
           - {group: overlap-2, suites: overlap_5 overlap_6 overlap_7 overlap_8 overlap_later overlap_share overlap_settings overlap_duel}

@@ -3798,6 +3798,32 @@ the islands are next
 = als Nächstes kommen die Inseln
 Six motorways start in Madrid. The numbers run clockwise.
 = Sechs Autobahnen beginnen in Madrid. Die Nummern laufen im Uhrzeigersinn.
+The second digit
+= Die zweite Ziffer
+The third digit
+= Die dritte Ziffer
+Use the rule
+= Die Regel anwenden
+N with three digits: the second digit is the distance from Madrid where the road starts, in 100 km.
+= N mit drei Ziffern: Die zweite Ziffer sagt, wie weit von Madrid die Straße beginnt, in 100 km.
+Real roads. Read the direction and the distance from the number.
+= Echte Straßen. Lies Richtung und Entfernung aus der Nummer ab.
+N with three digits: the second digit says how far from Madrid the road starts. 0 is less than 100 km, 5 is 500 to 600 km. Every ring on the map is 100 km.
+= N mit drei Ziffern: Die zweite Ziffer sagt, wie weit von Madrid die Straße beginnt. 0 heißt weniger als 100 km, 5 heißt 500 bis 600 km. Jeder Ring auf der Karte sind 100 km.
+Odd numbers mostly run toward Madrid, even numbers mostly run across. Point at a sign to see the road.
+= Ungerade Nummern führen meist Richtung Madrid, gerade meist quer dazu. Zeig auf ein Schild, um die Straße zu sehen.
+Use the rule: north and east
+= Die Regel anwenden: Norden und Osten
+Use the rule: south
+= Die Regel anwenden: Süden
+Use the rule: west and north
+= Die Regel anwenden: Westen und Norden
+First digit: direction. Second digit: distance. N-211 starts between the A-2 and the A-3, 100 to 200 km from Madrid.
+= Erste Ziffer: Richtung. Zweite Ziffer: Entfernung. Die N-211 beginnt zwischen der A-2 und der A-3, 100 bis 200 km von Madrid.
+N-432 starts between the A-4 and the A-5, 300 to 400 km from Madrid.
+= Die N-432 beginnt zwischen der A-4 und der A-5, 300 bis 400 km von Madrid.
+N-550 starts between the A-5 and the A-6, 500 km from Madrid. That leaves only Galicia.
+= Die N-550 beginnt zwischen der A-5 und der A-6, 500 km von Madrid. Da bleibt nur Galicien.
 You do not have to learn every road. N with three digits, A and AP with two: the first digit gives the direction from Madrid. N-5xx is between the A-5 and the A-6.
 = Du musst nicht jede Straße lernen. N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid. N-5xx liegt zwischen der A-5 und der A-6.
 Valencia: count from north to south
@@ -5367,6 +5393,50 @@ All 32 states
 # states-usa
 Pacific
 = Pazifik
+Not the city you expect
+= Nicht die Stadt, die man erwartet
+In 33 of the 50 states the capital is not the biggest city. The capital of Washington is Olympia, not Seattle, although 4 million people live in and around Seattle.
+= In 33 der 50 Bundesstaaten ist die Hauptstadt nicht die größte Stadt. Die Hauptstadt von Washington ist Olympia, nicht Seattle, obwohl in und um Seattle 4 Millionen Menschen leben.
+Washington. Not Seattle.
+= Washington. Nicht Seattle.
+Oregon. Not Portland.
+= Oregon. Nicht Portland.
+California. Not Los Angeles.
+= California. Nicht Los Angeles.
+Nevada. Not Las Vegas.
+= Nevada. Nicht Las Vegas.
+Texas. Not Houston.
+= Texas. Nicht Houston.
+Illinois. Not Chicago.
+= Illinois. Nicht Chicago.
+Michigan. Not Detroit.
+= Michigan. Nicht Detroit.
+Louisiana. Not New Orleans.
+= Louisiana. Nicht New Orleans.
+Florida. Not Miami.
+= Florida. Nicht Miami.
+Pennsylvania. Not Philadelphia.
+= Pennsylvania. Nicht Philadelphia.
+New York. Not New York City.
+= New York. Nicht New York City.
+Alaska. Not Anchorage.
+= Alaska. Nicht Anchorage.
+The capital is Juneau, not Anchorage.
+= Die Hauptstadt ist Juneau, nicht Anchorage.
+The capital is Sacramento, not Los Angeles.
+= Die Hauptstadt ist Sacramento, nicht Los Angeles.
+The capital is Tallahassee, not Miami.
+= Die Hauptstadt ist Tallahassee, nicht Miami.
+The capital is Raleigh, not Charlotte.
+= Die Hauptstadt ist Raleigh, nicht Charlotte.
+The capital is Salem, not Portland.
+= Die Hauptstadt ist Salem, nicht Portland.
+The capital is Austin, not Houston.
+= Die Hauptstadt ist Austin, nicht Houston.
+The capital is Olympia, not Seattle.
+= Die Hauptstadt ist Olympia, nicht Seattle.
+The capital is Madison, not Milwaukee.
+= Die Hauptstadt ist Madison, nicht Milwaukee.
 Down the coast: Washington, Oregon, California. Alaska and Hawaii are drawn as insets.
 = Die Küste hinunter: Washington, Oregon, California. Alaska und Hawaii sind als eigene Kästen gezeichnet.
 Mountain

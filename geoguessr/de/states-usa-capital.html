@@ -20,16 +20,16 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../states-usa-capital.html">
-<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=14"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=290f85"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=14"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=df4c5c"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
 <script src="learn/city-tips.js?v=658db6" data-cities="states-usa.js?v=495039"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=28"><link rel="stylesheet" href="../learn/quiz.css?v=64"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/theme.css?v=28"><link rel="stylesheet" href="../learn/quiz.css?v=65"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
 <link rel="stylesheet" href="../learn/picker.css?v=56"><link rel="stylesheet" href="../learn/history.css?v=14">
-<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=19">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=20">
 <link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
-<script src="learn/words.js?v=0a5965"></script><script src="learn/catalog.js?v=0fe327"></script><script src="learn/use.js?v=b1751a"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=2f26c4"></script><script src="learn/related.js?v=898560"></script>
+<script src="learn/words.js?v=0a5965"></script><script src="learn/catalog.js?v=bb6173"></script><script src="learn/use.js?v=b1751a"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=a4a6f5"></script><script src="learn/related.js?v=898560"></script>
 <script src="../learn/data/usa-states.js?v=2"></script><script src="learn/names/usa-states.js?v=ef37e9"></script>
 <script>
 window.LEARN = {
@@ -82,7 +82,15 @@ window.LEARN = {
       TN:"Der lange flache Streifen unter Kentucky.",
       UT:"Ein Rechteck, dem die Ecke oben rechts fehlt.",
       VA:"Ein Dreieck mit der Spitze im Westen.",
-      WV:"Keine Küste. Zwei dünne Arme, einer nach Norden und einer nach Osten."
+      WV:"Keine Küste. Zwei dünne Arme, einer nach Norden und einer nach Osten.",
+      AK:"Die Hauptstadt ist Juneau, nicht Anchorage.",
+      CA:"Die Hauptstadt ist Sacramento, nicht Los Angeles.",
+      FL:"Die Hauptstadt ist Tallahassee, nicht Miami.",
+      NC:"Die Hauptstadt ist Raleigh, nicht Charlotte.",
+      OR:"Die Hauptstadt ist Salem, nicht Portland.",
+      TX:"Die Hauptstadt ist Austin, nicht Houston.",
+      WA:"Die Hauptstadt ist Olympia, nicht Seattle.",
+      WI:"Die Hauptstadt ist Madison, nicht Milwaukee."
     }
   }, {
     id:"capital", label:"Hauptstädte", unit:["Hauptstadt", "Hauptstädte"], areas:["Bundesstaat", "Bundesstaaten"], ask:"name", show:"name", modes:["find", "name"], write:true, groups:{}, hints:{}
@@ -101,7 +109,8 @@ window.LEARN = {
     {g:"newengland"},
     {t:"Alle 50 Bundesstaaten", en:"All 50 states", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
     {t:"Zwei Buchstaben", en:"Two letters", ch:"Kürzel und Flaggen", ask:"none", html:`<p>Meist die ersten zwei Buchstaben. Bei zwei Wörtern die Anfangsbuchstaben: <b>NC</b> ist North Carolina.</p><p>Leicht zu verwechseln:</p><ul><li><b>MI</b> Michigan, <b>MN</b> Minnesota, <b>MS</b> Mississippi, <b>MO</b> Missouri</li><li><b>MA</b> Massachusetts, <b>MD</b> Maryland, <b>ME</b> Maine, <b>MT</b> Montana</li><li><b>AL</b> Alabama, <b>AK</b> Alaska, <b>AR</b> Arkansas, <b>AZ</b> Arizona</li></ul>`},
-    {t:"Flaggen, die sich ähneln", en:"Flags that look alike", ch:"Kürzel und Flaggen", ask:"none", html:`<p>Viele sind blau mit einem Siegel. Achte darauf, was das Siegel zeigt.</p><table class="like"><tr><td><img src="../learn/img/usa-states/al.webp" alt="Alabama" title="Alabama"><img src="../learn/img/usa-states/fl.webp" alt="Florida" title="Florida"></td><td>Nur das rote Kreuz: Alabama. Mit Siegel in der Mitte: Florida.</td></tr><tr><td><img src="../learn/img/usa-states/ia.webp" alt="Iowa" title="Iowa"><img src="../learn/img/usa-states/mo.webp" alt="Missouri" title="Missouri"></td><td>Senkrechte Streifen: Iowa. Waagerechte Streifen: Missouri.</td></tr><tr><td><img src="../learn/img/usa-states/mi.webp" alt="Michigan" title="Michigan"><img src="../learn/img/usa-states/pa.webp" alt="Pennsylvania" title="Pennsylvania"></td><td>Wapiti und Elch: Michigan. Zwei schwarze Pferde: Pennsylvania.</td></tr><tr><td><img src="../learn/img/usa-states/me.webp" alt="Maine" title="Maine"><img src="../learn/img/usa-states/ny.webp" alt="New York" title="New York"><img src="../learn/img/usa-states/wi.webp" alt="Wisconsin" title="Wisconsin"></td><td>Bauer und Seemann: Maine. Zwei Frauen: New York. Der Name oben: Wisconsin.</td></tr><tr><td><img src="../learn/img/usa-states/ne.webp" alt="Nebraska" title="Nebraska"><img src="../learn/img/usa-states/nh.webp" alt="New Hampshire" title="New Hampshire"><img src="../learn/img/usa-states/ky.webp" alt="Kentucky" title="Kentucky"></td><td>Goldenes Siegel: Nebraska. Ein Schiff: New Hampshire. Zwei Männer begrüßen sich: Kentucky.</td></tr></table>`},
+    {t:"Flaggen, die sich ähneln", en:"Flags that look alike", ch:"Kürzel und Flaggen", ask:"none", html:`<p>Viele sind blau mit einem Siegel. Achte darauf, was das Siegel zeigt.</p><table class="alike"><tr><td><img src="../learn/img/usa-states/al.webp" alt="Alabama" title="Alabama"><img src="../learn/img/usa-states/fl.webp" alt="Florida" title="Florida"></td><td>Nur das rote Kreuz: Alabama. Mit Siegel in der Mitte: Florida.</td></tr><tr><td><img src="../learn/img/usa-states/ia.webp" alt="Iowa" title="Iowa"><img src="../learn/img/usa-states/mo.webp" alt="Missouri" title="Missouri"></td><td>Senkrechte Streifen: Iowa. Waagerechte Streifen: Missouri.</td></tr><tr><td><img src="../learn/img/usa-states/mi.webp" alt="Michigan" title="Michigan"><img src="../learn/img/usa-states/pa.webp" alt="Pennsylvania" title="Pennsylvania"></td><td>Wapiti und Elch: Michigan. Zwei schwarze Pferde: Pennsylvania.</td></tr><tr><td><img src="../learn/img/usa-states/me.webp" alt="Maine" title="Maine"><img src="../learn/img/usa-states/ny.webp" alt="New York" title="New York"><img src="../learn/img/usa-states/wi.webp" alt="Wisconsin" title="Wisconsin"></td><td>Bauer und Seemann: Maine. Zwei Frauen: New York. Der Name oben: Wisconsin.</td></tr><tr><td><img src="../learn/img/usa-states/ne.webp" alt="Nebraska" title="Nebraska"><img src="../learn/img/usa-states/nh.webp" alt="New Hampshire" title="New Hampshire"><img src="../learn/img/usa-states/ky.webp" alt="Kentucky" title="Kentucky"></td><td>Goldenes Siegel: Nebraska. Ein Schiff: New Hampshire. Zwei Männer begrüßen sich: Kentucky.</td></tr></table>`},
+    {layer:"capital", t:"Nicht die Stadt, die man erwartet", en:"Not the city you expect", ch:"Hauptstädte", keys:["WA", "OR", "CA", "NV", "TX", "IL", "MI", "LA", "FL", "PA", "NY", "AK"], rows:{WA:"Washington. Nicht Seattle.", OR:"Oregon. Nicht Portland.", CA:"California. Nicht Los Angeles.", NV:"Nevada. Nicht Las Vegas.", TX:"Texas. Nicht Houston.", IL:"Illinois. Nicht Chicago.", MI:"Michigan. Nicht Detroit.", LA:"Louisiana. Nicht New Orleans.", FL:"Florida. Nicht Miami.", PA:"Pennsylvania. Nicht Philadelphia.", NY:"New York. Nicht New York City.", AK:"Alaska. Nicht Anchorage."}, html:`In 33 der 50 Bundesstaaten ist die Hauptstadt nicht die größte Stadt. Die Hauptstadt von Washington ist Olympia, nicht Seattle, obwohl in und um Seattle 4 Millionen Menschen leben.`},
     {layer:"capital", t:"Hauptstädte: Pazifik", en:"Capitals: Pacific", ch:"Hauptstädte", pick:["pacific"], html:`Oft ist es nicht die bekannteste Stadt. Der Punkt zeigt, wo die Hauptstadt liegt.`},
     {layer:"capital", t:"Hauptstädte: Gebirge", en:"Capitals: Mountain", ch:"Hauptstädte", pick:["mountain"]},
     {layer:"capital", t:"Hauptstädte: Große Ebenen", en:"Capitals: Plains", ch:"Hauptstädte", pick:["plains"]},
@@ -119,5 +128,5 @@ window.LEARN = {
 </script>
 <script src="../learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=36897d"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=1a0ae1"></script><script src="learn/picker.js?v=a19980"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=52da59"></script><script src="learn/party.js?v=c07be7"></script><script src="learn/history.js?v=640cd7"></script>
 <script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=69e4a0"></script><script src="../learn/places/usa-states.js?v=3"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=b7960c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=e410d8"></script><script src="../learn/places/usa-states.js?v=4"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=8e33cb"></script>
 </body></html>

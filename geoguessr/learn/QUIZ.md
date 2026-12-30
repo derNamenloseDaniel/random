@@ -102,6 +102,7 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `way`, `rings` | data | `way` of a clue: the line of the road, drawn when it is pointed at, open or answered. `rings` of a layer: circles for distances, shown with groups and slides that have `rings:1`. |
 | `need:4` | layer | With `clues`: so many areas have to be clicked for one question, or all if it has fewer. An area gets greener with every question it was clicked for. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
 | `modes:["abbr"]` | layer | The short form `a` is the question, the place is clicked. |
@@ -370,6 +371,7 @@ A list of countries at the end builds only their maps. After a change of the tex
 ## Points of a round and hints
 
 - 3 for a right answer at the first try, one less for each hint, 1 at least (`Duel.points(Q.log)`; kinds in the log: ok, hint, hint2, no, late). `sync/worker.js` counts the same way. They are for this round and for a duel, not the points of the profile.
+- In a quiz nothing on the map comes or goes with an answer, except the label of the answered place. Names of towns, states and countries are written first, then every answer label gets its place in advance (`plan` in `quiz.js`, `planOf` in `map-quiz.js`), so it lies on no name and never moves in the same view. Phone codes may write the town the solution names. `tests/still_test.js` answers whole rounds on 13 maps and compares what is written before and after.
 - A hint never holds the answer. `hintsFor` drops each one that names it, also a part of the country with its name in it or with only this one place. What is left on the map then is where to look: "south". `tests/hints_test.js` reads every hint of every quiz in both languages.
 - A combination of two clues: after the answer each clue can be pointed at and shows its areas (`cluesOf`).
 

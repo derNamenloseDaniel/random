@@ -91,3 +91,4 @@
 2027-03-26 brazil-phone/1/3 canada-provinces/province/BC poles/easy/fr bollards/easy/gb writing/script/korean thailand-roads/1/1 pairs/asia/inbdWrdevanagari japan-poles/plate/kansai usa-signs/sign/OH writing/letter/cz
 2027-03-27 poles/easy/hu writing/script/thai ireland-roads/1/6 france-phone/1/3 pairs/europe/frbePobe italy-phone/1/6 brazil-states/state/RR plates/plate/green india-languages/all/as plates/both/kg
 2027-03-28 brazil-phone/1/8 poles/easy/id japan-phone/1/9 writing/script/lao poland-roads/1/8 pairs/america/ecpeBoec thailand-roads/1/2 chevrons/easy/nzspeed usa-states/state/IN codes/end/vi
+2027-03-29 france-phone/1/5 poles/easy/au bollards/easy/tw germany-phone/1/3 writing/script/khmer pairs/asia/myidPlblocks3 writing/street/tie canada-signs/sign/QC brazil-states/state/RS usa-signs/sign/LA

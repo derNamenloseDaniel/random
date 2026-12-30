@@ -20,17 +20,17 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../road-letters-spain-p.html">
-<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=14"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=290f85"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=14"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=df4c5c"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
 <script src="learn/city-tips.js?v=658db6" data-cities="provinces-spain.js?v=965477"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../learn/theme.css?v=28"><link rel="stylesheet" href="../learn/quiz.css?v=64"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/theme.css?v=28"><link rel="stylesheet" href="../learn/quiz.css?v=65"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
 <link rel="stylesheet" href="../learn/picker.css?v=56"><link rel="stylesheet" href="../learn/history.css?v=14">
-<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=19"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=20"><link rel="stylesheet" href="../learn/look.css?v=8">
 <link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
-<script src="learn/words.js?v=0a5965"></script><script src="learn/catalog.js?v=0fe327"></script><script src="learn/use.js?v=b1751a"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=2f26c4"></script><script src="learn/related.js?v=898560"></script>
-<script src="../learn/data/spain-roads.js?v=3"></script><script src="learn/names/spain-roads.js?v=584ab9"></script>
+<script src="learn/words.js?v=0a5965"></script><script src="learn/catalog.js?v=bb6173"></script><script src="learn/use.js?v=b1751a"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=a4a6f5"></script><script src="learn/related.js?v=898560"></script>
+<script src="../learn/data/spain-roads.js?v=4"></script><script src="learn/names/spain-roads.js?v=7785c1"></script>
 <script>
 window.LEARN = {
   views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
@@ -64,6 +64,8 @@ window.LEARN = {
     groups:{
       radial:{n:"Autobahnen ab Madrid", h:212, s:70, k:"A-1 bis A-6, im Uhrzeigersinn. Die A-1 führt nach Norden, die A-6 nach Nordwesten."},
       digit:{n:"Die erste Ziffer", h:354, s:68, k:"N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid, wie bei A-1 bis A-6."},
+        ring:{n:"Die zweite Ziffer", h:46, s:62, rings:1, k:"N mit drei Ziffern: Die zweite Ziffer sagt, wie weit von Madrid die Straße beginnt, in 100 km."},
+        road:{n:"Die Regel anwenden", h:266, s:46, rings:1, k:"Echte Straßen. Lies Richtung und Entfernung aus der Nummer ab."},
       coast:{n:"Autobahnen an der Küste", h:190, s:62, k:"7 ist das Mittelmeer, 8 die Nordküste und 9 Galicien."},
       north:{n:"Norden", h:140, s:26}, aragon:{n:"Aragón", h:46, s:44}, cat:{n:"Catalunya", h:8, s:40}, east:{n:"Valencia und Murcia", h:28, s:44}, cyl:{n:"Castilla y León", h:268, s:26}, middle:{n:"Madrid und der Südwesten", h:206, s:32}, south:{n:"Andalucía", h:328, s:30}, isles:{n:"Inseln", h:186, s:30}
     }
@@ -112,6 +114,11 @@ window.LEARN = {
     {layer:"i", t:"Kanaren", en:"Canary Islands", ch:"Inseln", keys:["iTF","iGC","iLZ","iFV","iLP","iGM","iHI"]},
     {layer:"n", t:"Autobahnen ab Madrid", en:"Motorways from Madrid", ch:"Nationalstraßen", keys:["A1","A2","A3","A4","A5","A6"], html:`Sechs Autobahnen beginnen in Madrid. Die Nummern laufen im Uhrzeigersinn.`},
     {layer:"n", t:"Die erste Ziffer", en:"The first digit", ch:"Nationalstraßen", keys:["D1","D2","D3","D4","D5","D6"], html:`Du musst nicht jede Straße lernen. N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid. N-5xx liegt zwischen der A-5 und der A-6.`},
+      {layer:"n", t:"Die zweite Ziffer", en:"The second digit", ch:"Nationalstraßen", rings:1, keys:["K0","K1","K2","K3","K4","K5"], html:`N mit drei Ziffern: Die zweite Ziffer sagt, wie weit von Madrid die Straße beginnt. 0 heißt weniger als 100 km, 5 heißt 500 bis 600 km. Jeder Ring auf der Karte sind 100 km.`},
+      {layer:"n", t:"Die dritte Ziffer", en:"The third digit", ch:"Nationalstraßen", rings:1, keys:["N211","N401","N525","N611","N120","N240","N332","N432","N630"], html:`Ungerade Nummern führen meist Richtung Madrid, gerade meist quer dazu. Zeig auf ein Schild, um die Straße zu sehen.`},
+      {layer:"n", t:"Die Regel anwenden: Norden und Osten", en:"Use the rule: north and east", ch:"Nationalstraßen", rings:1, keys:["N110","N120","N122","N211","N232","N240","N260"], html:`Erste Ziffer: Richtung. Zweite Ziffer: Entfernung. Die N-211 beginnt zwischen der A-2 und der A-3, 100 bis 200 km von Madrid.`},
+      {layer:"n", t:"Die Regel anwenden: Süden", en:"Use the rule: south", ch:"Nationalstraßen", rings:1, keys:["N322","N332","N340","N401","N403","N420","N432"], html:`Die N-432 beginnt zwischen der A-4 und der A-5, 300 bis 400 km von Madrid.`},
+      {layer:"n", t:"Die Regel anwenden: Westen und Norden", en:"Use the rule: west and north", ch:"Nationalstraßen", rings:1, keys:["N502","N525","N550","N611","N630","N634"], html:`Die N-550 beginnt zwischen der A-5 und der A-6, 500 km von Madrid. Da bleibt nur Galicien.`},
     {layer:"n", t:"Autobahnen an der Küste", en:"Motorways along the coast", ch:"Nationalstraßen", keys:["A7","AP7","A8","AP9"], html:`7 ist das Mittelmeer, 8 die Nordküste und 9 Galicien.`},
     {layer:"p", t:"Galicia", ch:"Provinzen", keys:["pAC","pLU","pOU","pPO","pDP","pEP"]},
     {layer:"p", t:"País Vasco", ch:"Provinzen", keys:["pBI","pGP","pVI"]},
@@ -139,5 +146,5 @@ window.LEARN = {
 </script>
 <script src="../learn/geo/spain-provinces.js?v=2"></script><script src="learn/towns.js?v=36897d"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=1a0ae1"></script><script src="learn/picker.js?v=a19980"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=52da59"></script><script src="learn/party.js?v=c07be7"></script><script src="learn/history.js?v=640cd7"></script>
 <script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=69e4a0"></script><script src="../learn/places/spain-roads.js?v=5"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=b7960c"></script><script src="learn/look.js?v=c59c48"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=e410d8"></script><script src="../learn/places/spain-roads.js?v=6"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=8e33cb"></script><script src="learn/look.js?v=c59c48"></script>
 </body></html>

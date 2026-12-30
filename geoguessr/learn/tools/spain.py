@@ -13,7 +13,8 @@ import collections, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quizlib as q
 from shapely import STRtree
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, MultiLineString, Point, Polygon
+from spain_rule import Rule, circle, way
 
 SRC, GN, LEARN = (os.path.abspath(p).replace("\\", "/") for p in sys.argv[1:4])
 P = q.Proj(-9.4, 43.9, 60)
@@ -101,6 +102,7 @@ S_ = dict(GA=wiki("w_gal", "Wikipedia: roads of Galicia"), AS=wiki("w_ast", "Wik
           CT=wiki("w_cat", "Wikipedia: roads of Catalunya"), VC=wiki("w_val", "Wikipedia: roads of Valencia"), MC=wiki("w_mur", "Wikipedia: roads of Murcia"), CL=wiki("w_cyl", "Wikipedia: roads of Castilla y León"), MD=wiki("w_mad", "Wikipedia: roads of Madrid"), CM=wiki("w_clm", "Wikipedia: roads of Castilla-La Mancha"),
           EX=wiki("w_ext", "Wikipedia: roads of Extremadura"), AN=wiki("w_and", "Wikipedia: roads of Andalucía"), PV=wiki("osm_wiki", "OpenStreetMap: road levels of Spain"), IB=wiki("osm_wiki", "OpenStreetMap: road levels of Spain"), CN=wiki("osm_can", "OpenStreetMap: roads of the Canaries"), city=wiki("rd1231", "Official rule for city roads (BOE)"))
 OSM = ["OpenStreetMap", "https://www.openstreetmap.org/copyright"]
+PLAN = ["Wikipedia: national roads of Spain", "https://en.wikipedia.org/wiki/List_of_national_roads_in_Spain"]
 
 # ---- 1 national: the provinces a road runs through, by length
 NAT = [("radial", k, h) for k, h in (("A-1", "Madrid → Burgos → Vitoria-Gasteiz"), ("A-2", "Madrid → Zaragoza → Barcelona"), ("A-3", "Madrid → Valencia"), ("A-4", "Madrid → Córdoba → Sevilla → Cádiz"), ("A-5", "Madrid → Mérida → Badajoz"), ("A-6", "Madrid → Lugo → A Coruña"))] + \
@@ -124,18 +126,23 @@ for g, k, h in NAT:
     on = [p for p, d in KM[k].most_common() if d >= 10]; also = [p for p, d in KM[k].most_common() if 1 <= d < 10]; print(k, on, "also", also); assert on, k
     nat.append(clue(k.replace("-", ""), k, g, on, [["r" if k[0] == "N" else "b", k]], h, src=OSM, also=also))
 
-for d, h in DIGIT:
-    R = collections.defaultdict(collections.Counter)  # road: pieces in each province
-    for p in keys:
-        for r, c in RAW.get(FILE.get(p, p), {}).items():
-            if x := re.fullmatch(rf"(AP?-{d}\d|N-{d}\d\d)[a-zA-Z]?", r): R[x[1]][p] += sum(c.values())
-    R = {r: c for r, c in R.items() if sum(c.values()) >= 8}; C = collections.Counter(p for c in R.values() for p, x in c.items() if x >= 5)
-    on = [p for p, x in C.most_common() if x >= 3]
-    fits = lambda c: sum(x for p, x in c.items() if p in on) / sum(c.values())
-    good = sorted((r for r, c in R.items() if fits(c) >= .8), key=lambda r: -sum(R[r].values())); n = [r for r in good if r[0] == "N"][:5]; a = [r for r in good if r[0] == "A"][:3]  # shown as signs: long roads that stay in their part
-    also = [p for p in C if p not in on and any(R[r][p] >= 3 for r in n + a)]  # the roads on the signs leave their part for a bit
-    print(d, on, "also", also, n, a, "out:", [r for r, c in R.items() if fits(c) < .8 and sum(c.values()) > 60])
-    nat.append(clue(f"D{d}", f"N-{d}xx, A-{d}x", "digit", on, [x for i in range(5) for x in ([["r", n[i]]] if i < len(n) else []) + ([["b", a[i]]] if i < len(a) else [])], f"Between {h}, clockwise.", src=OSM, also=also))
+RULE = Rule(SRC); RULE.report(); KEY = {v: k for k, v in FILE.items()}
+for c in nat:
+    if c["g"] == "radial": c["way"] = way(RULE.W[c["n"]])
+for d, h in DIGIT:  # a sign of its own, no real one: N-550 is not in all the provinces of N-5xx
+    C = collections.Counter(p for p in keys for r, c in RAW.get(FILE.get(p, p), {}).items() if re.fullmatch(rf"AP?-{d}\d|N-{d}\d\d", r) and sum(c.values()) >= 5); on = [p for p, x in C.most_common() if x >= 3]; also = [p for p, x in C.items() if x == 2]
+    nat.append(clue(f"D{d}", f"N-{d}xx, A-{d}x", "digit", on, [["r", f"N-{d}xx"], ["b", f"A-{d}x"]], f"Between {h}, clockwise.", src=PLAN, also=also)); print(d, on, "also", also)
+main = [k for k in keys if k not in ("PM", "GC", "TF")]; disc = lambda k: Polygon(circle(k * 100).coords)
+for b in range(7):  # the second digit: rings of 100 km. A province counts for the rings with a large part of it
+    ring = disc(b + 1).difference(disc(b)) if b else disc(1); part = {k: SH[k].intersection(ring).area / SH[k].area for k in main}
+    on = sorted((k for k, x in part.items() if x >= .4), key=lambda k: -part[k]); also = [k for k, x in part.items() if .02 < x < .4]; print("ring", b, on, "also", also)
+    if on and b < 6: nat.append(clue(f"K{b}", f"N-x{b}x", "ring", on, [["r", f"N-x{b}x"]], f"Starts {b * 100} to {b * 100 + 100} km from Madrid." if b else "Starts less than 100 km from Madrid.", src=PLAN, also=also))
+for d, rs in RULE.roads(most=3, also=("N-550", "N-401", "N-211")).items():
+    for r in sorted(rs):
+        C = collections.Counter(KEY.get(p, p) for p, _, _ in RULE.W[r]); n = sum(C.values()); on = [p for p, x in C.most_common() if x >= max(6, .03 * n)]; also = [p for p in keys if p not in on and (C[p] or any(re.fullmatch(r + "[a-zA-Z]", x) for x in RAW.get(FILE.get(p, p), {})))]  # N-340a: an old piece, no mistake
+        b, c = int(r[3]), int(r[4]); x = RULE.across(r)
+        side = "" if (x < .5) != (c % 2 == 1) else  f" {c}, odd: toward Madrid." if c % 2 else f" {c}, even: across."
+        nat.append(clue(r.replace("-", ""), r, "road", on, [["r", r]], f"N-{d}: between {dict(DIGIT)[d]}. {b}: starts at {f'{b * 100} to {b * 100 + 100}' if b else '0 to 100'} km.{side}", src=PLAN, also=also)); nat[-1]["way"] = way(RULE.W[r]); print(r, on, "also", also, nat[-1]["hint"])
 
 # ---- 2 regions
 reg = [
@@ -200,7 +207,7 @@ for v in (reg, isl, pro, cit): print({c["n"]: " ".join(s[0] + ":" + s[1] for s i
 for c in nat + reg + isl + pro + cit:  # a hint that only repeats the name of the area says nothing new
     if any(c.get("hint", "").rstrip(".") == x["n"] for x in region(True) + province(True) + isles()): c.pop("hint")
 bx = [q.project(isle(k), P, PUT.get(k)).bounds for k in ISLE]
-q.write("spain-roads", LEARN, P, {"n": province(True) + nat, "r": region(True) + reg, "p": province(True) + pro, "c": province(True) + cit, "i": isles() + isl}, place=PUT, thumb="r",
+q.write("spain-roads", LEARN, P, {"n": province(True) + nat, "r": region(True) + reg, "p": province(True) + pro, "c": province(True) + cit, "i": isles() + isl}, place=PUT, thumb="r", rings={"n": MultiLineString([circle(k * 100) for k in range(1, 7)])},
         fits={"i": [min(b[0] for b in bx), min(b[1] for b in bx), max(b[2] for b in bx), max(b[3] for b in bx)]})
 f = f"{LEARN}/data/spain-roads.js"; t = open(f, encoding="utf-8").read(); i = t.index("{"); D = json.loads(t[i:].rstrip().rstrip(";"))
 for l in "nc":  # the same provinces three times: the page copies them from "p"

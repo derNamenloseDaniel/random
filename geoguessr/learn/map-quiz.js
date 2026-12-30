@@ -303,21 +303,42 @@ function provNames(p, s, free, f, c, only, named) {
 function focus() { // quiz: the other regions step back a little while one is pointed at
   $("#stage").classList.toggle("focus", !guide && !lesson && (!!document.querySelector(".r.hot") || (!!pinned && !live())));
 }
+/* In a quiz nothing on the map comes or goes with an answer. So every code has its place from the start, whether it is solved or not: beside the names of the towns, in its own area or right beside its middle.
+   Only where that is impossible the names give way (walls), also from the start. at: {"code,x,y": [x, y, size]}, all: the boxes of the codes on the screen. For one view of the map */
+let plan = null;
+const NEAR9 = [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]], AROUND = [.5, .85, 1.2, 1.6, 2.1].flatMap(r => [0, 6, 3, 9, 1, 7, 4, 10, 2, 8, 5, 11].map(a => [r * Math.cos(a * Math.PI / 6), r * Math.sin(a * Math.PI / 6)]));
+function planOf(p, s) {
+  const id = [V.x, V.y, V.s, map.clientWidth, map.clientHeight, mode, road, bare, opt.states, narrow(), PlaceNames.on].join(); if (plan?.id === id) return plan;
+  const simple = document.body.matches(".clean:not(.road)");
+  return plan = {id, walls:[], all:[], at:null, redo:false, lay(names) {
+    this.at = {}; const hit = (b, l) => l.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]), left = [], jobs = [];
+    for (const k in REG[mode]) for (const [i, [x, y, r]] of REG[mode][k].l.entries()) { const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5; if (p.sees(x, y) && px >= (mode === 2 ? 3.4 : simple ? 1.5 : 9.5)) jobs.push({k, i, x, y, px, F:Math.min(f * (px > 40 ? 1.25 : 1), 24)}); }
+    jobs.sort((a, b) => !!a.i - !!b.i || a.px - b.px); // small areas have the least choice
+    const take = (q, names) => { const e = view.querySelector(`.r[data-k="${q.k}"]`), {x, y, px} = q;
+      for (const F of q.F > 13 ? [q.F, 13] : [q.F]) { const w = F * .6 * q.k.length, box = (u, v) => [x * s + u - w / 2, y * s + v - F / 2, x * s + u + w / 2, y * s + v + F / 2], inn = b => [[0, 1], [2, 1], [0, 3], [2, 3]].every(([i, j]) => e?.isPointInFill(new DOMPoint(b[i] / s, b[j] / s)));
+        for (const [list, far, loose] of [[NEAR9, false], [AROUND, true], ...names.length ? [[AROUND, true, true]] : []]) for (const [m, n] of list) { const u = far ? m * px : m, v = far ? n * px : n, b = box(u, v); if (far ? !(loose ? e?.isPointInFill(new DOMPoint(x + u / s, y + v / s)) : inn(b)) : Math.hypot(u, v) > Math.max(px, 30)) continue; if (hit(b, names) || hit(b, this.all)) continue;
+          this.all.push(b); this.at[`${q.k},${q.x},${q.y}`] = [x + u / s, y + v / s, F, b]; return b; } }
+      return null; };
+    for (const q of jobs) if (!take(q, names)) left.push(q);
+    let pushed = false; for (const q of left) if (take(q, [])) pushed = true; if (pushed) { this.walls = this.all; this.redo = true; }
+  }};
+}
 /* dots of cities: size by people, a second ring for capitals (towns.js) */
 const TOWN = GEO ? Object.fromEntries([...GEO.towns || [], ...GEO.base.cities].map(c => [c.slice(1, 3), c])) : {}, TOPS = {}, dotOf = (x, y, t) => { const c = TOWN[[x, y]]; return townDot(c?.[0] || t, c?.[3] || 10, c && c[3] < TOPS[c[0]]); }; for (const c of Object.values(TOWN)) TOPS[c[0]] = Math.max(TOPS[c[0]] || 0, c[3] || 0); // the village Rawson is not the capital Rawson
 const drawDot = (g, x, y, s, a = {}, c = "dot", t) => { const d = dotOf(x, y, t); if (d.cap) el("circle", {cx:x, cy:y, r:d.out / s, class:"cap" + (c === "dot" ? "" : " low"), ...a}, g); el("circle", {cx:x, cy:y, r:d.r / s, class:c + (d.cap ? " in" : ""), ...a}, g); };
 // writes a name at the first free place around its dot. Learned or asked: as in the texts, everything else like PlaceNames says. data-n: the name it has in the texts
 const named4 = (e, t) => { if (PlaceNames.on) e.dataset.n = t; return e; }, mapName = (t, x, c = "") => PlaceNames.of(t, x, !!lesson || !!guide || c.includes("told"))[0], textName = e => e.dataset.n || e.textContent;
-function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names this place, so it is written even where it is tight
-  const W = map.clientWidth, o = Math.max(0, dotOf(x, y, t).out - 3.2), n = t; t = mapName(t, x, c); const w = t.length * f * .55 + 6; let tight = null; // o: a bigger dot pushes the name out
-  const lines = lesson && p.svg === map ? [...p.gB.querySelectorAll(".route:not(.back)")].flatMap(pointsOf) : [], ways = lines.length ? [lines, null] : [null]; /* first a place beside the pattern line of the lesson, then any */ for (const way of ways) for (const [dx, dy, a] of [[8 + o, 4.5, "start"], [-8 - o, 4.5, "end"], [8 + o, 17, "start"], [-8 - o, 17, "end"], [8 + o, -9, "start"], [-8 - o, -9, "end"], [0, 18 + o, "middle"], [0, -9 - o, "middle"], [0, 29 + o, "middle"], [0, -20 - o, "middle"]]) {
+function nameTown(p, s, free, put, x, y, t, c, f, must) { // must: a hint names this place, so it is written even where it is tight. A list instead of true: boxes of the codes, it stands on a name rather than on them
+  const W = map.clientWidth, o = Math.max(0, dotOf(x, y, t).out - 3.2), n = t; t = mapName(t, x, c); const w = t.length * f * .55 + 6; let tight = null, better = null; // o: a bigger dot pushes the name out
+  const lines = lesson && p.svg === map ? [...p.gB.querySelectorAll(".route:not(.back)")].flatMap(pointsOf) : [], ways = lines.length ? [lines, null] : [null]; /* first a place beside the pattern line of the lesson, then any */ for (const way of ways) for (const [dx, dy, a] of [[8 + o, 4.5, "start"], [-8 - o, 4.5, "end"], [8 + o, 17, "start"], [-8 - o, 17, "end"], [8 + o, -9, "start"], [-8 - o, -9, "end"], [0, 18 + o, "middle"], [0, -9 - o, "middle"], [0, 29 + o, "middle"], [0, -20 - o, "middle"], ...must?.length ? [[10 + o, 26, "start"], [-10 - o, 26, "end"], [10 + o, -18, "start"], [-10 - o, -18, "end"], [0, 40 + o, "middle"], [0, -31 - o, "middle"]] : []]) {
     const X = x + (a === "end" ? -7 - o - w : a === "middle" ? -w / 2 : 7 + o) / s; if (p === lens && (X < p.b[0] || X + w / s > p.b[0] + p.b[2]) || (lesson || guide || must || PlaceNames.on) && p.svg === map && (X * s + V.x < 2 || X * s + w + V.x > W - 2 || PlaceNames.on && !must && (y * s + V.y + dy < f || y * s + V.y + dy > map.clientHeight - 4))) continue; // would be cut off
-    tight ||= [dx, dy, a];
+    tight ||= [dx, dy, a]; if (must?.length && !better) { const b = [X * s, y * s + dy - 4.5 - f / 2, X * s + w, y * s + dy - 4.5 + f / 2]; if (!must.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) better = [dx, dy, a]; }
     if (way && way.some(q => q[0] > X - 3 / s && q[0] < X + (w + 1) / s && Math.abs(q[1] - y - (dy - 4.5) / s) * s < f / 2 + 6)) continue; // on the line of the pattern
     if (free(X, y + (dy - 4.5) / s, w, f + 1)) { named4(put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5), n).setAttribute("text-anchor", a); return true; }
   }
   if (!must) return false;
-  const [dx, dy, a] = tight || [(Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x * s + V.x)) - x * s - V.x), -9, "middle"], X = (x + (dx - (a === "end" ? w : a === "middle" ? w / 2 : 0)) / s) * s, Y = y * s + dy - 4.5; free.used.push([X, Y - f / 2, X + w, Y + f / 2]); named4(put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5), n).setAttribute("text-anchor", a); return true;
+  if (must.length && !better) for (const d of [18, -9, 29, -20, 40, -31, 52, -43, 64, -55]) { const u = Math.max(3, Math.min(W - w - 3, x * s + V.x - w / 2)) - V.x, v = y * s + d - 4.5, b = [u, v - f / 2, u + w, v + f / 2]; if (v + V.y > f && v + V.y < map.clientHeight - f && !must.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) { better = [u - x * s, d, "start"]; break; } } // at the edge of the map: above or below, pushed back into it
+  const [dx, dy, a] = better || tight || [(Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x * s + V.x)) - x * s - V.x), -9, "middle"], X = (x + (dx - (a === "end" ? w : a === "middle" ? w / 2 : 0)) / s) * s, Y = y * s + dy - 4.5; free.used.push([X, Y - f / 2, X + w, Y + f / 2]); named4(put(p.gX, x + dx / s, y + dy / s, t, c, f, 3.5), n).setAttribute("text-anchor", a); return true;
 }
 let picker = null; const picking = () => !!picker?.on; // choosing a quiz (picker.js): the map shows what a choice contains
 const isPure = () => bare && !road && !guide && !lesson && !picking(); // focus mode: pointing and clicking do nothing, a search still shows the place
@@ -339,9 +360,16 @@ function repaint() { // everything with a constant on-screen size
     for (const k of lesson?.test?.once || []) if (REG[mode][k]) el("path", {d:REG[mode][k].d, class:"once"}, p.gB);
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labeled
     const quizNames = main && live() && !road && !bare && GEO, names4 = quizNames && calmTowns(Math.max(1, zoomed(s))), at = [], add = ([t, x, y, w], gap = 0) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < (gap || (dotOf(x, y, t).cap || w > 2 * BIG ? 28 : 56))) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
-    if (names4) for (const c of names4.first.slice(0, 2)) if (!Q.told || c[0] !== city(Q.told)) add(c); // the capital keeps its place whatever was answered
-    const solved = pure || p === lens ? null : lesson ? lesson.test && lesson.told : live() && Q.told; if (solved && main) { // the town the solution names is always on the map, before everything else
-      const [, x, y] = D.towns[solved], t = city(solved); if (p.sees(x, y)) { free(x - 5 / s, y, 10, 10); nameTown(p, s, free, put, x, y, t, "town told", 13, true); drawDot(p.gX, x, y, s, {}, "dot told", t); named.add(t); } }
+    const solved = pure || p === lens ? null : lesson ? lesson.test && lesson.told : live() && Q.told, still = main && live() && !pure; /* a running quiz: no town comes or goes with an answer. All of them are written first, whatever is solved, then the town of the solution. The codes have their places from the start, beside the names, see `plan` */
+    const walls = still ? planOf(p, s) : null; if (walls) free.used.push(...walls.walls); if (names4) for (const c of names4.first.slice(0, 2)) add(c); // the capital keeps its place whatever was answered
+    const tellTown = on => { // the town the solution names is always on the map
+      if (!solved || !main) return; const [, x, y] = D.towns[solved], t = city(solved), old = still && named.has(t) && [...p.svg.querySelectorAll("text")].find(e => textName(e) === t && !e.classList.contains("lab")); if (old) { old.classList.add("told"); for (const e of p.svg.querySelectorAll("circle:not(.cap)")) if (+e.getAttribute("cx") === x && +e.getAttribute("cy") === y) e.classList.add("told"); return; }
+      if (p.sees(x, y)) { free(x - 5 / s, y, 10, 10); nameTown(p, s, free, put, x, y, t, "town told", 13, on || true); drawDot(p.gX, x, y, s, {}, "dot told", t); named.add(t); } }; if (!still) tellTown(); // before everything else
+    const quizTowns = () => { // quiz options, not in focus mode: something to go by
+      if (!quizNames) return; for (const c of names4.then) add(c); for (const c of CALM) add(c, narrow() ? 110 : 150); // no large part of the map without a name
+      if (opt.states) provNames(p, s, free, narrow() ? 10 : 11, "b-big in", null, named);
+      if (zoomed(s) > 4) smallTowns(p, s, 120, c => add(c));
+    };
     const force = new Set(lesson ? (mode === 3 && lesson.towns === "auto" && !lesson.test ? [] : lesson.labels) : live() && Q.reveal ? [Q.key, Q.wrong] : guide ? [guide.a, guide.b] : []);
     const cities = () => { // in the zoom window if it is open, otherwise on the map
       if (pure || (p === lens ? !lens.k : !big || lens.on)) return;
@@ -366,24 +394,24 @@ function repaint() { // everything with a constant on-screen size
     if (guide) drawGuide(p, s, put, free, named); // first: codes and other names move aside
     if (names4) { for (const c of names4.first) add(c); below(s, c => add(c, 64)); }
     if (p === lens) cities(); mains(BIG); if (lesson) p.spots = []; else if (road && GEO && main) roadLabels(p, s, free, named, true); // anchor cities keep their place, codes move aside
+    if (still) { quizTowns(); if (road && GEO) roadLabels(p, s, free, named); }
     const under = [], towns = lesson?.few && s < fitted(lesson.box()).s * 1.3 ? lesson.few : lesson?.towns; /* few: as long as nobody has zoomed in */ dots = simple ? [] : lesson && towns !== "auto" ? towns.map(c => D.towns[c] ? [towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3), Object.keys(byKey[mode]).find(k => byKey[mode][k].includes(c))] : [...baseCity[c].slice(0, 3), MARKS.find(m => m.c[0] === c)?.k]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && !pure && p !== lens ? marksFor(p, s) : []; const told = lesson ? new Set(lesson.also.map(t => t[3])) : new Set(); dots.sort((a, b) => told.has(b[0]) - told.has(a[0])); for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
+    const writeDots = () => { for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && (told.has(t) || !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s)) && [t, C.short?.[t]].filter(Boolean).some((n, i, l) => nameTown(p, s, free, (g, ...a) => { const e = put(faded ? p.gL : g, ...a); if (lesson) e.setAttribute("data-of", k); return e; }, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5, told.has(t) && i === l.length - 1))) { drawDot(faded ? p.gL : p.gX, x, y, s, {"data-of":k}, "dot", t); named.add(t); } } };
+    if (still) { writeDots(); if (!walls.at) walls.lay(free.used); if (walls.redo) { walls.redo = false; return repaint(); } const on = labelSet().flatMap(k => REG[mode][k].l.map(([x, y]) => walls.at[k + "," + x + "," + y]?.[3]).filter(Boolean)); free.used.splice(0, walls.walls.length); free.used.push(...on); tellTown(on); } // the first time for this view: now the names are known, and the codes get their places
     for (const k of labelSet()) { const on = big && (shown === k || also === k); if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else
       const l = REG[mode][k].l.filter((q, i) => partSeen(k, i)); if (!l.length) continue; const via = p !== lens && onWay.has(k) ? VIA[k].filter(v => v[2]) : [], far = (v, q) => Math.hypot(v[0] - q[0], v[1] - q[1]), taken = via.map(v => l.reduce((a, q) => far(v, q) < far(v, a) ? q : a)); [...via.map(([x, y]) => [x, y, l[0][2], 1]), ...l.filter(q => !taken.includes(q))].forEach(([x, y, r, own], i) => { // on a line the numbers stand on it
         if (!p.sees(x, y)) return; const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5;
         if (px < (mode === 2 ? 3.4 : simple ? 1.5 : 9.5) && !own && !((on || force.has(k)) && i === 0) && k !== also) return;
-        const F = on ? Math.max(15, Math.min(f * 1.2, 24)) : Math.min(f * (px > 40 ? 1.25 : 1), 24); const Y = live() && force.has(k) && i === 0 && px < 16 ? y + (k === Q.key ? 35 : px + 11) / s : simple && px < 5 ? y + (px + 9) / s : y; // beside a tiny region, not on top of it
-        const w = F * .6 * k.length, at = ((road && mode === 2) || simple || lesson || guide || solved && !force.has(k) || dots.length || mode === 3 && zoomed(s) > 2.5 ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0]] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (lesson && road ? Math.max(px, 30) : simple || lesson || guide || solved || (dots.length && zoomed(s) > 1.5) || mode === 3 && zoomed(s) > 2.5 ? Math.max(px, 20) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
+        const F = on ? Math.max(15, Math.min(f * 1.2, 24)) : Math.min(f * (px > 40 ? 1.25 : 1), 24), own4 = still && !(force.has(k) && i === 0 && px < 16) && walls.at[k + "," + x + "," + y]; if (own4) return void put(p.gL, own4[0], own4[1], k, "lab", own4[2]).setAttribute("data-of", k); const Y = live() && force.has(k) && i === 0 && px < 16 ? y + (k === Q.key ? 35 : px + 11) / s : simple && px < 5 ? y + (px + 9) / s : y; // beside a tiny region, not on top of it
+        const w = F * .6 * k.length, at = ((road && mode === 2) || simple || lesson || guide || still || solved && !force.has(k) || dots.length || mode === 3 && zoomed(s) > 2.5 ? [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], [-30, 0], [30, 0], ...still && force.has(k) ? [[0, -44], [0, 44], [-42, 0], [42, 0], [-32, -32], [32, -32], [-32, 32], [32, 32], [0, -58], [0, 58], [-56, 0], [56, 0]] : []] : [[0, 0]]).find(([dx, dy]) => Math.hypot(dx, dy) <= (still && force.has(k) ? 60 : lesson && road || still ? Math.max(px, 30) : simple || lesson || guide || solved || (dots.length && zoomed(s) > 1.5) || mode === 3 && zoomed(s) > 2.5 ? Math.max(px, 20) : px) && free(x + (dx - w / 2) / s, Y + dy / s, w, F));
+        const home = !at && still && walls.at[k + "," + x + "," + y]; if (home) return void put(p.gL, home[0], home[1], k, "lab", home[2]).setAttribute("data-of", k); // no room beside it: its own place, never on a name
         if (!at) under.push([x - w / 2 / s, y - F / 2 / s, x + w / 2 / s, y + F / 2 / s]);
         if (!at && p === lens) return; put(on ? p.gT : p.gL, x + (at ? at[0] : 0) / s, Y + (at ? at[1] : 0) / s, k, on ? "lab on" : "lab", F).setAttribute("data-of", k);
       }); }
     if (lesson?.four && p !== lens) for (const [c, , [x, y]] of D.r4[lesson.four]) if (p.sees(x, y)) { put(p.gL, x, y, c, "lab", 17); free(x - 22 / s, y, 44, 18); }
-    for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && (told.has(t) || !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s)) && [t, C.short?.[t]].filter(Boolean).some((n, i, l) => nameTown(p, s, free, (g, ...a) => { const e = put(faded ? p.gL : g, ...a); if (lesson) e.setAttribute("data-of", k); return e; }, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5, told.has(t) && i === l.length - 1))) { drawDot(faded ? p.gL : p.gX, x, y, s, {"data-of":k}, "dot", t); named.add(t); } }
+    if (!still) writeDots();
     if (lesson && !road && main && mode === 2 && GEO) { const rs = lesson.on.map(k => view.querySelector(`.r[data-k="${k}"]`)); provNames(p, s, free, 11, "b-big in", (x, y) => rs.some(r => r.isPointInFill(new DOMPoint(x, y))), named); } // province names are on the game map too
-    if (quizNames) { // quiz options, not in focus mode: something to go by
-      for (const c of names4.then) add(c); for (const c of CALM) add(c, narrow() ? 110 : 150); // no large part of the map without a name
-      if (opt.states) provNames(p, s, free, narrow() ? 10 : 11, "b-big in", null, named);
-      if (zoomed(s) > 4) smallTowns(p, s, 120, c => add(c));
-    }
+    if (!still) quizTowns();
     if (!guide && !pure && p !== lens) {
       cities();
       if (big && main && mode === 3) for (const [t, x, y, full] of refs.towns(told3(shown))) if (p.sees(x, y) && !named.has(full) && nameTown(p, s, free, put, x, y, t, "town", 12, true)) { drawDot(p.gX, x, y, s, {}, "dot", full); named.add(full); } // places the explanation names
@@ -392,7 +420,7 @@ function repaint() { // everything with a constant on-screen size
     mains(90); // the other main cities where there is room between the codes
     const seek = live() ? Q.reveal && Q.key : lesson?.test?.reveal && lesson.test.key;
     if (seek && p !== lens && REG[mode][seek]) { const [x, y, r] = REG[mode][seek].l[0]; if (r * s < 16 && p.sees(x, y)) for (const c of ["ring back", "ring"]) el("circle", {cx:x, cy:y, r:24 / s, class:c}, p.gX); }
-    if (road && GEO) roadLabels(p, s, free, named);
+    if (road && GEO && !still) roadLabels(p, s, free, named);
     const onLine = lesson?.sub || route.length ? [...p.gB.querySelectorAll(".route:not(.back)")].flatMap(pointsOf) : [];
     if (mode === 3 && D.r4 && !live() && !guide && opt.four && (!lesson || lesson.sub && !lesson.test && !road) && !picking() && !(road && blind)) for (const k in D.r4) if (lesson ? lesson.on.includes(k) : !off2d(k) && (p !== lens || k === lens.k)) for (const [c, , [x, y, r]] of D.r4[k]) { // 4-digit codes where there is room
       const px = r * s; if (pure && p !== lens && zoomed(s) < 2.5) break; if (c === k || px < (road ? 20 : 14) || !p.sees(x, y)) continue; const f = Math.min(13, 10.5 + px / 40), w = f * 2.4, spots = [[0, 0], [0, 14], [0, -14], [0, 22], [0, -22], ...lesson || route.length ? BESIDE : []], fits = ([dx, dy]) => Math.hypot(dx * .8, dy) < px - 5 && free(x + (dx - w / 2) / s, y + dy / s, w, f), off = ([dx, dy]) => !onLine.some(q => Math.abs((q[0] - x) * s - dx) < w / 2 + 5 && Math.abs((q[1] - y) * s - dy) < f / 2 + 4), at = spots.find(o => off(o) && fits(o)) || spots.find(fits); // beside the lines of the lesson, on them only if there is no other place

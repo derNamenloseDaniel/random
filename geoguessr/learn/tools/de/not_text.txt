@@ -761,7 +761,7 @@ data-ref="k|{0}"
 7x dot
 dot told
 due
-4x end
+6x end
 extra
 7x find
 font-size
@@ -777,11 +777,11 @@ hshare
 hsl({0} {1}% 70%)
 hsl({0} {1}% {2}%)
 4x keep
-2x lab
+4x lab
 2x lab four
 lab on
 low
-6x middle
+8x middle
 3x missed
 2x oFour
 oKeep
@@ -795,7 +795,7 @@ ring back
 2x sel
 some
 4x split
-4x start
+7x start
 4x states
 style="--c:{0};--w:transparent"
 3x target
@@ -1069,7 +1069,7 @@ lab
 3x lab on
 lab st
 learn/
-2x middle
+3x middle
 missed
 3x names
 no
@@ -1103,6 +1103,8 @@ ss
 4x terr
 touch
 translate({0} {1}){2}
+trip
+trip back
 us
 wbad
 wno

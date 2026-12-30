@@ -94,7 +94,7 @@ def towns(have):
 
 
 NAMES = {"Marne La Vallée": "Marne-la-Vallée", "Dunkirk": "Dunkerque", "New York City": "New York", "Montréal": "Montreal", "Québec": "Quebec", "Munich": "München", "Nuremberg": "Nürnberg", "Cologne": "Köln", "Hanover": "Hannover", "Vienna": "Wien", "Geneva": "Genève", "Lucerne": "Luzern", "Zurich": "Zürich",
-         "Frankfurt am Main": "Frankfurt", "Brunswick": "Braunschweig", "Hamelin": "Hameln", "Constance": "Konstanz", "Sankt Pölten": "St. Pölten", "Biel/Bienne": "Biel", "Paranaque City": "Parañaque", "Legaspi": "Legazpi", "Magugpo Poblacion": "Tagum", "Davao": "Davao City", "NIA Valencia": "Valencia", "Bago City": "Bago", "Cabanatuan City": "Cabanatuan"}
+         "Frankfurt am Main": "Frankfurt", "Universitäts- und Hansestadt Greifswald": "Greifswald", "Hansestadt Stade": "Stade", "Hansestadt Salzwedel": "Salzwedel", "Eisleben Lutherstadt": "Eisleben", "Brunswick": "Braunschweig", "Hamelin": "Hameln", "Constance": "Konstanz", "Sankt Pölten": "St. Pölten", "Biel/Bienne": "Biel", "Paranaque City": "Parañaque", "Legaspi": "Legazpi", "Magugpo Poblacion": "Tagum", "Davao": "Davao City", "NIA Valencia": "Valencia", "Bago City": "Bago", "Cabanatuan City": "Cabanatuan"}
 
 
 def write(key, O): q.write_js(os.path.join(OUT, "geo", key + ".js"), "window.LEARN_GEO", O); print(key, {k: len(json.dumps(v, ensure_ascii=False)) // 1024 for k, v in O.items()}, "KB,", len(O["roads"]), "roads:", [r[0] for r in O["roads"][:10]], len(O["towns"]), "towns; big:", [c[0] for c in O.get("cities", [])[:9]])

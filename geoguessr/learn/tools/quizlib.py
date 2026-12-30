@@ -78,11 +78,12 @@ def ru_town(n):
     return re.sub(r"(iy|yy)\b", "y", n)
 
 
-def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None, fits=None):
+def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thumb=None, fits=None, rings=None):
     """layers = {layer id: [item, ...]}, item = dict(key, n, geom, g, a?, city=(name, lon, lat)?, img?, pics?, more?, from_?, to?, s? = short name for the map, p? = part of the country)
     or a clue: dict(key, n, g, img, on=[keys of the areas it is found in], two=[keys of two clues]?), see "Clue pages" in QUIZ.md
     base = dict(land=geom?, lines=geom?, names=[(text, lon, lat)]?, cities=[(name, lon, lat, population in thousands)]?, states=[(name, short name, geom)]?)
     fits = {layer id: [x0, y0, x1, y1]}: a layer that shows only a part of the map
+    rings = {layer id: geom}: circles for distances, shown with the groups and slides that have `rings:1`
     thumb = layer id for the small picture on the overview (default: the first one with areas, or base["land"] for roads)"""
     place = place or {}; L = {}; IX = {}; allg = []; tg = {}
     for lid, items in layers.items():
@@ -91,7 +92,9 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
         for i in items:
             k = str(i["key"]); assert re.fullmatch(r"[A-Za-z0-9]+", k), k
             if i.get("on"): # a clue without a shape of its own: the areas it is found in
-                assert all(a in G for a in i["on"]), k; o[k] = {a: i[a] for a in ("n", "g", "on", "also", "two", "img", "sign", "hint", "src", "but", "like", "open", "only") if i.get(a)}; continue
+                assert all(a in G for a in i["on"]), k; o[k] = {a: i[a] for a in ("n", "g", "on", "also", "two", "img", "sign", "hint", "src", "but", "like", "open", "only") if i.get(a)}
+                if i.get("way"): o[k]["way"] = line_path(project(i["way"], P).simplify(.5))  # the line of a road, drawn once it is no secret
+                continue
             g = G[i["key"]]; assert not g.is_empty, k
             r = dict(n=i["n"]);
             if i.get("a"): r["a"] = i["a"]
@@ -106,7 +109,7 @@ def write(key, out, P, layers, place=None, base=None, fit=None, minarea=.3, thum
             for a, b in (("img", "img"), ("draw", "draw"), ("more", "more"), ("from_", "from"), ("to", "to"), ("skip", "skip"), ("via", "via"), ("pics", "pics"), ("s", "s"), ("p", "p")):
                 if i.get(a): r[b] = i[a]
             o[k] = r
-        L[lid] = dict(items=o, **({"fit": [round(v, 1) for v in fits[lid]]} if fits and lid in fits else {})); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"], *older(v)] for k, v in o.items() if not v.get("skip")]  # what is never asked does not count on the overview
+        L[lid] = dict(items=o, **({"fit": [round(v, 1) for v in fits[lid]]} if fits and lid in fits else {}), **({"rings": line_path(project(rings[lid], P))} if rings and lid in rings else {})); IX[lid] = [[k, v["n"], v.get("a") or (v.get("city") or [""])[0], v["g"], *older(v)] for k, v in o.items() if not v.get("skip")]  # what is never asked does not count on the overview
     f = fit or [min(b[0] for b in allg), min(b[1] for b in allg), max(b[2] for b in allg), max(b[3] for b in allg)]; D = dict(fit=[round(v, 1) for v in f], layers=L)
     if base:
         B = {}; land = base.get("land") is not None and project(base["land"], P)

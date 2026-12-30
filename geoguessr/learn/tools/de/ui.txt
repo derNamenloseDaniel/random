@@ -5625,3 +5625,23 @@ Words such as Mediterranean coast now mark the coast itself, no longer a piece o
 = Wörter wie Mittelmeerküste markieren jetzt die Küste selbst und nicht mehr ein Stück Meer.
 Lessons with signs: point at an area and all its signs appear right beside it. You no longer have to scroll the list.
 = Lektionen mit Schildern: Zeig auf ein Gebiet, und alle seine Schilder erscheinen direkt daneben. Du musst die Liste nicht mehr durchscrollen.
+Maps of Germany: short town names such as Greifswald and Stade. Indonesia: no wrong direction behind West and East Nusa Tenggara.
+= Deutschland-Karten: kurze Ortsnamen wie Greifswald und Stade. Indonesien: keine falsche Richtung mehr hinter West- und Ost-Nusa Tenggara.
+Spain: you now learn the rule behind the numbers of national roads. The first digit is the direction, the second the distance from Madrid, the third whether the road runs toward Madrid.
+= Spanien: Du lernst jetzt die Regel hinter den Nummern der Nationalstraßen. Die erste Ziffer ist die Richtung, die zweite die Entfernung von Madrid, die dritte zeigt, ob die Straße Richtung Madrid führt.
+Spain: after your answer the map shows the course of the road.
+= Spanien: Nach deiner Antwort zeigt die Karte den Verlauf der Straße.
+Spain: the sign N-550 stood for all roads from N-500 to N-599. The N-550 itself is only in Galicia.
+= Spanien: Das Schild N-550 stand für alle Straßen von N-500 bis N-599. Die N-550 selbst gibt es nur in Galicien.
+Quiz: city names on the map stay where they are when you answer. The label of the answer gets its own free spot.
+= Quiz: Städtenamen auf der Karte bleiben beim Antworten, wo sie sind. Die Beschriftung der Lösung bekommt ihren eigenen freien Platz.
+Lessons: a click on a green, already solved area no longer counts as a mistake.
+= Lektionen: Ein Klick auf ein grünes, schon gelöstes Gebiet zählt nicht mehr als Fehler.
+States of the USA: the word Alaska in the lesson now marks Alaska, not the whole country.
+= Bundesstaaten der USA: „Alaska“ in der Lektion markiert jetzt Alaska und nicht das ganze Land.
+States of the USA: a lesson about capitals nobody expects, like Olympia instead of Seattle.
+= Bundesstaaten der USA: eine Lektion über Hauptstädte, die kaum jemand erwartet, wie Olympia statt Seattle.
+Maps: the label of an area is no longer there twice when you point at it.
+= Karten: Die Beschriftung eines Gebiets steht nicht mehr doppelt da, wenn du darauf zeigst.
+Lessons: tables have normal text again, without a round shade under the mouse.
+= Lektionen: Tabellen haben wieder normale Schrift, ohne runden Schimmer unter der Maus.
