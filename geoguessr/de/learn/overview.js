@@ -10,9 +10,13 @@ const index = m => (window.LEARN_INDEX || {})[m.key];
 /* keys of the saved progress: phone maps of map-quiz.js save "351", quiz.js saves "<layer>/<key>" */
 const keysOf = (m, mode, g) => m.quiz ? (index(m)?.items[m.modes.find(o => o.id === mode)?.same || mode] || []).filter(x => (!g || x[3] === g) && !index(m).skip?.[mode]?.includes(x[0])).map(x => mode + "/" + x[0]) : [...new Set((index(m)?.codes || []).map(c => c[0].slice(0, mode)))];
 
+function rightIn(m) { // the scores of a map. Perfect rounds from before 2.41 are written down once, see topsOf in history.js
+  const r = load(m.store + ".right", null); if (!r || r.top) return r; topsOf(r, m.store, e => { const g = e.set === "all" ? undefined : e.set, o = m.modes.find(o => String(o.id) === String(e.mode)); return !o ? [] : m.quiz ? keysOf(m, o.id, g).map(k => (e.type && e.type !== "find" ? e.type + ":" : "") + k) : e.type ? [] : keysOf(m, o.id).filter(k => !g || k.startsWith(g)); });
+  try { localStorage.setItem(m.store + ".right", JSON.stringify(r)); } catch {} return r;
+}
 function progress(m, mode) {
-  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), ov = overallOf(m.store), ks = keysOf(m, mode), now = Date.now();
-  return {n:ks.length, done:ks.filter(k => ov[k] >= 3).length, part:ks.filter(k => ov[k] > 0 && ov[k] < 3).length, tried:ks.filter(k => k in ov).length,
+  const lv = load(m.store + ".levels", {}), seen = load(m.store + ".seen", {}), right = rightIn(m), ov = overall(lv, right), ks = keysOf(m, mode), now = Date.now(), best = bestIn(right, "known", ks, k => ov[k] >= 3); // once all learned stays all learned
+  return {n:ks.length, ...best, part:best.again ? 0 : ks.filter(k => ov[k] > 0 && ov[k] < 3).length, tried:ks.filter(k => k in ov).length,
     due:ks.filter(k => lv[k] > 0 && seen[k] && now - seen[k] >= GAP[Math.min(5, lv[k])] * DAY).length};
 }
 const href = (m, mode, extra) => `${m.page}?mode=${mode}${extra || ""}`;
@@ -23,13 +27,13 @@ const {mapBy, nameOf} = HIST;
 /* "Continue": the part that is worth doing now. Due ones first, then parts that were started, then new ones, then everything together.
    A part is done when all of it was right the last time it was asked, the same as the ticks in "Choose a quiz" */
 function nextOf(m, o) {
-  const p = progress(m, o.id), info = (window.LEARN_PARTS || {})[m.key] || {parts:{}}, all = keysOf(m, o.id), lv = load(m.store + ".levels", {}), right = load(m.store + ".right", null)?.mixed || Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1]));
-  const to = (set, extra = "") => `${m.page}?mode=${o.id}&set=${set}${m.quiz ? "&type=find" : ""}&view=code${extra}&quiz`, ok = ks => ks.filter(k => right[k]).length;
+  const p = progress(m, o.id), info = (window.LEARN_PARTS || {})[m.key] || {parts:{}}, all = keysOf(m, o.id), lv = load(m.store + ".levels", {}), right = rightIn(m) || {mixed:Object.fromEntries(Object.keys(lv).filter(k => lv[k] > 0).map(k => [k, 1]))};
+  const to = (set, extra = "") => `${m.page}?mode=${o.id}&set=${set}${m.quiz ? "&type=find" : ""}&view=code${extra}&quiz`, ok = ks => bestIn(right, "mixed", ks);
   if (p.due) return {p, word:"Wiederholen", url:to("due"), text:`${p.due} zu wiederholen`};
   if (!p.tried) return {p, word:"Entdecken", url:`${m.page}?mode=${o.id}&view=code`, text:""}; // never tried: only the map, nothing starts. "Teach me" and "Quiz me" are there
-  const parts = all.length > 15 ? (info.parts[o.id] || []).map(([id, name]) => { const ks = m.quiz ? keysOf(m, o.id, id) : all.filter(k => k.startsWith(id)); return {id, name, n:ks.length, ok:ok(ks)}; }).filter(x => x.n > 1) : [], open = parts.filter(x => x.ok < x.n);
+  const parts = all.length > 15 ? (info.parts[o.id] || []).map(([id, name]) => { const ks = m.quiz ? keysOf(m, o.id, id) : all.filter(k => k.startsWith(id)); return {id, name, n:ks.length, ok:ok(ks).done}; }).filter(x => x.n > 1) : [], open = parts.filter(x => x.ok < x.n);
   const x = parts.length > 1 && open.length && (open.filter(x => x.ok).sort((a, b) => b.ok / b.n - a.ok / a.n)[0] || open[0]); if (x) return {p, word:"Weiter", part:x.name, url:to(x.id), text:`Als Nächstes: ${x.name}${x.ok ? `, ${x.ok} von ${x.n} richtig` : ""}`};
-  const done = ok(all), whole = parts.length < 2 || known().some(e => !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (whole && done === all.length) /* the tick in "Choose a quiz" says the same. In several parts: once all together, too */ return {p, word:"Noch mal", url:to("all"), text:"", over:true};
+  const {done, again} = ok(all), whole = parts.length < 2 || known().some(e => !e.row && e.store === m.store && String(e.mode) === String(o.id) && e.set === "all"); if (whole && done === all.length) /* the tick in "Choose a quiz" says the same. In several parts: once all together, too */ return {p, word:"Noch mal", url:to("all"), text:toRepeat(again || p.again), over:true};
   return {p, word:"Weiter", part:`alle ${all.length}`, url:to("all"), text:`Als Nächstes: alle ${all.length} zusammen${done && done < all.length ? `, bisher ${done} richtig` : ""}`};
 }
 const setName = (m, mode, set) => { const x = (window.LEARN_PARTS || {})[m.key]; return [...x?.parts[mode] || [], ...x?.opts || []].find(p => p[0] === String(set))?.[1]; }; // in the language of the page, not of the round

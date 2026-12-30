@@ -410,6 +410,8 @@ Again
 = Noch mal
 {0}, {1} ({2}): {3} in {4}. Difficulty: {5} Can you {6}?
 = {0}, {1} ({2}): {3} in {4}. Schwierigkeit: {5} {=miss.length ? "Schaffst du mehr?" : "Schaffst du das auch?"}
+{0} to repeat
+= {0} wiederholen
 {0} of {1} right at the first try
 = {0} von {1} beim ersten Versuch richtig
 perfect round, all {0} right
@@ -5645,3 +5647,5 @@ Maps: the label of an area is no longer there twice when you point at it.
 = Karten: Die Beschriftung eines Gebiets steht nicht mehr doppelt da, wenn du darauf zeigst.
 Lessons: tables have normal text again, without a round shade under the mouse.
 = Lektionen: Tabellen haben wieder normale Schrift, ohne runden Schimmer unter der Maus.
+Once all right stays all right: after a later mistake it says 14 of 14, 1 to repeat.
+= Einmal alles richtig bleibt alles richtig: Nach einem späteren Fehler steht dort 14 von 14, 1 wiederholen.

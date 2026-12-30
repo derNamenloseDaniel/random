@@ -14,6 +14,7 @@
 #atlas
 #azoom
 2x #wquiz
+again
 color-mix(in oklab,var(--full) {0}%,var(--some))
 data-gain="{0}"
 2x done
@@ -511,6 +512,7 @@ en
 3x evenodd
 6x find
 hsl({0} 68% 45%)
+known
 land
 learnable-maps.png
 lesson
@@ -763,7 +765,7 @@ dot told
 due
 6x end
 extra
-7x find
+8x find
 font-size
 four
 full
@@ -777,6 +779,7 @@ hshare
 hsl({0} {1}% 70%)
 hsl({0} {1}% {2}%)
 4x keep
+2x known
 4x lab
 2x lab four
 lab on
@@ -904,11 +907,13 @@ world
 due
 hsl({0} {1}% {2}%)
 3x is
+known
 learnable-overview.html
 2x list
 m-list
 m-rise
 map
+mixed
 us
 {0}?mode={1}&set={2}{3}&view=code{4}&quiz
 {0}?mode={1}&view=code
@@ -1065,6 +1070,7 @@ hsl({0} {1}% {2}%)
 is
 isle
 4x keep
+2x known
 lab
 3x lab on
 lab st
