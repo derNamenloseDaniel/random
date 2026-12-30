@@ -37,7 +37,7 @@ const SEE = () => { // what is written on the map: names = everything to go by, 
           const res = {start, looks, moved, ...Object.fromEntries(Object.entries(bad).map(([k, v]) => [k, [...v]]))}; if (live()) stop(); return res;
         }, road, zoom);
         const id = `${page} ${w} ${m}${road ? ", road map" : ""}${zoom ? ", zoomed in" : ""}`, say = a => a.length ? `${a.length}: ${a.slice(0, 5).join("; ")}` : "";
-        ok(r.looks - r.moved >= 6 && !r.gone.length && !r.fresh.length, `${id}: ${r.start} names stay through ${r.looks} looks${r.moved ? ` (the map moved ${r.moved} times)` : ""} ${r.gone.length ? "gone " + say(r.gone) : ""} ${r.fresh.length ? "new " + say(r.fresh) : ""}`);
+        const all = await p.evaluate(() => typeof L === "undefined" ? 99 : KS.length); /* Turkey has only 3 zones */ ok(r.looks - r.moved >= Math.min(6, all - 1) && !r.gone.length && !r.fresh.length, `${id}: ${r.start} names stay through ${r.looks} looks${r.moved ? ` (the map moved ${r.moved} times)` : ""} ${r.gone.length ? "gone " + say(r.gone) : ""} ${r.fresh.length ? "new " + say(r.fresh) : ""}`);
         ok(!r.on.length, `${id}: no answer lies on a name ${say(r.on)}`); ok(!r.jump.length, `${id}: answers keep their place ${say(r.jump)}`);
       }
       await p.evaluate(() => setRoad(false));

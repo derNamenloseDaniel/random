@@ -311,7 +311,7 @@ const NEAR9 = [[0, 0], [0, -18], [0, 18], [-20, 0], [20, 0], [0, -30], [0, 30], 
 function planOf(p, s) {
   const id = [V.x, V.y, V.s, map.clientWidth, map.clientHeight, mode, road, bare, opt.states, narrow(), PlaceNames.on].join(); if (plan?.id === id) return plan;
   const simple = document.body.matches(".clean:not(.road)");
-  return plan = {id, walls:[], all:[], at:null, redo:false, lay(names) {
+  return plan = {id, walls:[], all:[], at:null, redo:false, lay(names, tops) { // tops: the names of the two main towns, they never give way
     this.at = {}; const hit = (b, l) => l.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]), left = [], jobs = [];
     for (const k in REG[mode]) for (const [i, [x, y, r]] of REG[mode][k].l.entries()) { const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5; if (p.sees(x, y) && px >= (mode === 2 ? 3.4 : simple ? 1.5 : 9.5)) jobs.push({k, i, x, y, px, F:Math.min(f * (px > 40 ? 1.25 : 1), 24)}); }
     jobs.sort((a, b) => !!a.i - !!b.i || a.px - b.px); // small areas have the least choice
@@ -321,7 +321,7 @@ function planOf(p, s) {
           this.all.push(b); this.at[`${q.k},${q.x},${q.y}`] = [x + u / s, y + v / s, F, b]; return b; } }
       return null; };
     for (const q of jobs) if (!take(q, names)) left.push(q);
-    let pushed = false; for (const q of left) if (take(q, [])) pushed = true; if (pushed) { this.walls = this.all; this.redo = true; }
+    let pushed = false; for (const q of left) if (take(q, tops)) pushed = true; if (pushed) { this.walls = this.all; this.redo = true; }
   }};
 }
 /* dots of cities: size by people, a second ring for capitals (towns.js) */
@@ -362,7 +362,7 @@ function repaint() { // everything with a constant on-screen size
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labeled
     const quizNames = main && live() && !road && !bare && GEO, names4 = quizNames && calmTowns(Math.max(1, zoomed(s))), at = [], add = ([t, x, y, w], gap = 0) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < (gap || (dotOf(x, y, t).cap || w > 2 * BIG ? 28 : 56))) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };
     const solved = pure || p === lens ? null : lesson ? lesson.test && lesson.told : live() && Q.told, still = main && live() && !pure; /* a running quiz: no town comes or goes with an answer. All of them are written first, whatever is solved, then the town of the solution. The codes have their places from the start, beside the names, see `plan` */
-    const walls = still ? planOf(p, s) : null; if (walls) free.used.push(...walls.walls); if (names4) for (const c of names4.first.slice(0, 2)) add(c); // the capital keeps its place whatever was answered
+    const walls = still ? planOf(p, s) : null; if (names4) for (const c of names4.first.slice(0, 2)) add(c); const tops = [...free.used]; if (walls) free.used.push(...walls.walls); // the capital comes first and keeps its place whatever was answered, the codes move aside for it
     const tellTown = on => { // the town the solution names is always on the map
       if (!solved || !main) return; const [, x, y] = D.towns[solved], t = city(solved), old = still && named.has(t) && [...p.svg.querySelectorAll("text")].find(e => textName(e) === t && !e.classList.contains("lab")); if (old) { old.classList.add("told"); for (const e of p.svg.querySelectorAll("circle:not(.cap)")) if (+e.getAttribute("cx") === x && +e.getAttribute("cy") === y) e.classList.add("told"); return; }
       if (p.sees(x, y)) { free(x - 5 / s, y, 10, 10); nameTown(p, s, free, put, x, y, t, "town told", 13, on || true); drawDot(p.gX, x, y, s, {}, "dot told", t); named.add(t); } }; if (!still) tellTown(); // before everything else
@@ -398,7 +398,7 @@ function repaint() { // everything with a constant on-screen size
     if (still) { quizTowns(); if (road && GEO) roadLabels(p, s, free, named); }
     const under = [], towns = lesson?.few && s < fitted(lesson.box()).s * 1.3 ? lesson.few : lesson?.towns; /* few: as long as nobody has zoomed in */ dots = simple ? [] : lesson && towns !== "auto" ? towns.map(c => D.towns[c] ? [towns.length === 1 ? name(c) : city(c), ...D.towns[c].slice(1, 3), Object.keys(byKey[mode]).find(k => byKey[mode][k].includes(c))] : [...baseCity[c].slice(0, 3), MARKS.find(m => m.c[0] === c)?.k]).filter(c => p.sees(c[1], c[2])) : mode === 2 && !road && !guide && !pure && p !== lens ? marksFor(p, s) : []; const told = lesson ? new Set(lesson.also.map(t => t[3])) : new Set(); dots.sort((a, b) => told.has(b[0]) - told.has(a[0])); for (const [, x, y] of dots) free(x - 5 / s, y, 10, 10); // codes move aside for the dots
     const writeDots = () => { for (const [t, x, y, k] of dots) { const faded = !lesson && k !== shown; if (!named.has(t) && (told.has(t) || !under.some(u => x > u[0] - 4 / s && x < u[2] + 4 / s && y > u[1] - 4 / s && y < u[3] + 4 / s)) && [t, C.short?.[t]].filter(Boolean).some((n, i, l) => nameTown(p, s, free, (g, ...a) => { const e = put(faded ? p.gL : g, ...a); if (lesson) e.setAttribute("data-of", k); return e; }, x, y, n, lesson?.near.includes(t) ? "town beside" : "town", 12.5, told.has(t) && i === l.length - 1))) { drawDot(faded ? p.gL : p.gX, x, y, s, {"data-of":k}, "dot", t); named.add(t); } } };
-    if (still) { writeDots(); if (!walls.at) walls.lay(free.used); if (walls.redo) { walls.redo = false; return repaint(); } const on = labelSet().flatMap(k => REG[mode][k].l.map(([x, y]) => walls.at[k + "," + x + "," + y]?.[3]).filter(Boolean)); free.used.splice(0, walls.walls.length); free.used.push(...on); tellTown(on); } // the first time for this view: now the names are known, and the codes get their places
+    if (still) { writeDots(); if (!walls.at) walls.lay(free.used, tops); if (walls.redo) { walls.redo = false; return repaint(); } const on = labelSet().flatMap(k => REG[mode][k].l.map(([x, y]) => walls.at[k + "," + x + "," + y]?.[3]).filter(Boolean)); free.used.splice(tops.length, walls.walls.length); free.used.push(...on); tellTown(on); } // the first time for this view: now the names are known, and the codes get their places
     for (const k of labelSet()) { const on = big && (shown === k || also === k); if (p === lens && k === lens.k) continue; // the open region keeps its code, in front of everything else
       const l = REG[mode][k].l.filter((q, i) => partSeen(k, i)); if (!l.length) continue; const via = p !== lens && onWay.has(k) ? VIA[k].filter(v => v[2]) : [], far = (v, q) => Math.hypot(v[0] - q[0], v[1] - q[1]), taken = via.map(v => l.reduce((a, q) => far(v, q) < far(v, a) ? q : a)); [...via.map(([x, y]) => [x, y, l[0][2], 1]), ...l.filter(q => !taken.includes(q))].forEach(([x, y, r, own], i) => { // on a line the numbers stand on it
         if (!p.sees(x, y)) return; const px = r * s, f = mode === 2 ? (px < 8 ? 12 : 19) : 12.5;
