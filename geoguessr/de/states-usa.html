@@ -20,12 +20,12 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="en" href="../states-usa.html">
-<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=6744be"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=5d246c"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=01332c"></script><script src="learn/settings.js?v=075b06"></script>
 <script src="learn/city-tips.js?v=658db6" data-cities="states-usa.js?v=495039"></script>
 <link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../learn/theme.css?v=28"><link rel="stylesheet" href="../learn/quiz.css?v=65"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
 <link rel="stylesheet" href="../learn/picker.css?v=57"><link rel="stylesheet" href="../learn/history.css?v=14">
-<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=20">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=21">
 <link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
 </head><body>
 <noscript>Diese Seite braucht JavaScript.</noscript>
@@ -39,7 +39,7 @@ window.LEARN = {
   },
   key:"usa-states", id:"usstates", country:"USA", placeholder:"z. B. Texas, TX oder Austin", search:"usa states",
   layers:[{
-    id:"state", label:"Bundesstaaten", unit:["Bundesstaat", "Bundesstaaten"], ask:"name", show:"abbr", modes:["find", "flag", "shape", "abbr", "name"], write:true, thing:"Flagge",
+    id:"state", label:"Bundesstaaten", unit:["Bundesstaat", "Bundesstaaten"], ask:"name", show:"abbr", modes:["find", "flag", "shape", "abbr", "name"], write:true, thing:"flag",
     groups:{
       pacific:{n:"Pazifik", h:200, s:72, k:"Die Küste hinunter: Washington, Oregon, California. Alaska und Hawaii sind als eigene Kästen gezeichnet."},
       mountain:{n:"Gebirge", h:28, s:80, k:"Utah, Colorado, New Mexico und Arizona treffen sich in einem Punkt, im Uhrzeigersinn ab oben links."},
@@ -100,24 +100,24 @@ window.LEARN = {
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {t:"Sieben Teile des Landes", en:"Seven parts of the country", word:"Teil", parts:true, html:`50 Bundesstaaten sind viel auf einmal. Fang mit sieben Teilen an und lern dann einen nach dem anderen.`},
-    {g:"pacific", ch:"Westen"},
-    {g:"mountain"},
-    {g:"plains"},
-    {g:"midwest", play:["du kennst den Westen und den Mittleren Westen", "mit dem Osten ist die Karte komplett"]},
-    {g:"south", ch:"Osten"},
-    {g:"midatlantic"},
-    {g:"newengland"},
+    {g:"pacific", write:true, ch:"Westen"},
+    {g:"mountain", write:true},
+    {g:"plains", write:true},
+    {g:"midwest", write:true, play:["du kennst den Westen und den Mittleren Westen", "mit dem Osten ist die Karte komplett"]},
+    {g:"south", write:true, ch:"Osten"},
+    {g:"midatlantic", write:true},
+    {g:"newengland", write:true},
     {t:"Alle 50 Bundesstaaten", en:"All 50 states", html:`Je 12 auf einmal. Was du findest, wird abgehakt.`, ch:"alle"},
-    {t:"Zwei Buchstaben", en:"Two letters", ch:"Kürzel und Flaggen", ask:"none", html:`<p>Meist die ersten zwei Buchstaben. Bei zwei Wörtern die Anfangsbuchstaben: <b>NC</b> ist North Carolina.</p><p>Leicht zu verwechseln:</p><ul><li><b>MI</b> Michigan, <b>MN</b> Minnesota, <b>MS</b> Mississippi, <b>MO</b> Missouri</li><li><b>MA</b> Massachusetts, <b>MD</b> Maryland, <b>ME</b> Maine, <b>MT</b> Montana</li><li><b>AL</b> Alabama, <b>AK</b> Alaska, <b>AR</b> Arkansas, <b>AZ</b> Arizona</li></ul>`},
-    {t:"Flaggen, die sich ähneln", en:"Flags that look alike", ch:"Kürzel und Flaggen", ask:"none", html:`<p>Viele sind blau mit einem Siegel. Achte darauf, was das Siegel zeigt.</p><table class="alike"><tr><td><img src="../learn/img/usa-states/al.webp" alt="Alabama" title="Alabama"><img src="../learn/img/usa-states/fl.webp" alt="Florida" title="Florida"></td><td>Nur das rote Kreuz: Alabama. Mit Siegel in der Mitte: Florida.</td></tr><tr><td><img src="../learn/img/usa-states/ia.webp" alt="Iowa" title="Iowa"><img src="../learn/img/usa-states/mo.webp" alt="Missouri" title="Missouri"></td><td>Senkrechte Streifen: Iowa. Waagerechte Streifen: Missouri.</td></tr><tr><td><img src="../learn/img/usa-states/mi.webp" alt="Michigan" title="Michigan"><img src="../learn/img/usa-states/pa.webp" alt="Pennsylvania" title="Pennsylvania"></td><td>Wapiti und Elch: Michigan. Zwei schwarze Pferde: Pennsylvania.</td></tr><tr><td><img src="../learn/img/usa-states/me.webp" alt="Maine" title="Maine"><img src="../learn/img/usa-states/ny.webp" alt="New York" title="New York"><img src="../learn/img/usa-states/wi.webp" alt="Wisconsin" title="Wisconsin"></td><td>Bauer und Seemann: Maine. Zwei Frauen: New York. Der Name oben: Wisconsin.</td></tr><tr><td><img src="../learn/img/usa-states/ne.webp" alt="Nebraska" title="Nebraska"><img src="../learn/img/usa-states/nh.webp" alt="New Hampshire" title="New Hampshire"><img src="../learn/img/usa-states/ky.webp" alt="Kentucky" title="Kentucky"></td><td>Goldenes Siegel: Nebraska. Ein Schiff: New Hampshire. Zwei Männer begrüßen sich: Kentucky.</td></tr></table>`},
-    {layer:"capital", t:"Nicht die Stadt, die man erwartet", en:"Not the city you expect", ch:"Hauptstädte", keys:["WA", "OR", "CA", "NV", "TX", "IL", "MI", "LA", "FL", "PA", "NY", "AK"], rows:{WA:"Washington. Nicht Seattle.", OR:"Oregon. Nicht Portland.", CA:"California. Nicht Los Angeles.", NV:"Nevada. Nicht Las Vegas.", TX:"Texas. Nicht Houston.", IL:"Illinois. Nicht Chicago.", MI:"Michigan. Nicht Detroit.", LA:"Louisiana. Nicht New Orleans.", FL:"Florida. Nicht Miami.", PA:"Pennsylvania. Nicht Philadelphia.", NY:"New York. Nicht New York City.", AK:"Alaska. Nicht Anchorage."}, html:`In 33 der 50 Bundesstaaten ist die Hauptstadt nicht die größte Stadt. Die Hauptstadt von Washington ist Olympia, nicht Seattle, obwohl in und um Seattle 4 Millionen Menschen leben.`},
-    {layer:"capital", t:"Hauptstädte: Pazifik", en:"Capitals: Pacific", ch:"Hauptstädte", pick:["pacific"], html:`Oft ist es nicht die bekannteste Stadt. Der Punkt zeigt, wo die Hauptstadt liegt.`},
-    {layer:"capital", t:"Hauptstädte: Gebirge", en:"Capitals: Mountain", ch:"Hauptstädte", pick:["mountain"]},
-    {layer:"capital", t:"Hauptstädte: Große Ebenen", en:"Capitals: Plains", ch:"Hauptstädte", pick:["plains"]},
-    {layer:"capital", t:"Hauptstädte: Mittlerer Westen", en:"Capitals: Midwest", ch:"Hauptstädte", pick:["midwest"]},
-    {layer:"capital", t:"Hauptstädte: Süden", en:"Capitals: South", ch:"Hauptstädte", pick:["south"]},
-    {layer:"capital", t:"Hauptstädte: Mittelatlantik", en:"Capitals: Mid-Atlantic", ch:"Hauptstädte", pick:["midatlantic"]},
-    {layer:"capital", t:"Hauptstädte: Neuengland", en:"Capitals: New England", ch:"Hauptstädte", pick:["newengland"]},
+    {t:"Zwei Buchstaben", en:"Two letters", ch:"Kürzel und Flaggen", by:"abbr", list:false, keys:"MI MN MS MO MA MD ME MT AL AK AR AZ".split(" "), html:`<p>Meist die ersten zwei Buchstaben. Bei zwei Wörtern die Anfangsbuchstaben: <b>NC</b> ist North Carolina.</p><p>Leicht zu verwechseln:</p><ul><li><b>MI</b> Michigan, <b>MN</b> Minnesota, <b>MS</b> Mississippi, <b>MO</b> Missouri</li><li><b>MA</b> Massachusetts, <b>MD</b> Maryland, <b>ME</b> Maine, <b>MT</b> Montana</li><li><b>AL</b> Alabama, <b>AK</b> Alaska, <b>AR</b> Arkansas, <b>AZ</b> Arizona</li></ul>`},
+    {t:"Flaggen, die sich ähneln", en:"Flags that look alike", ch:"Kürzel und Flaggen", by:"flag", list:false, keys:"AL FL IA MO MI PA ME NY WI NE NH KY".split(" "), html:`<p>Viele sind blau mit einem Siegel. Achte darauf, was das Siegel zeigt.</p><table class="alike"><tr><td><img src="../learn/img/usa-states/al.webp" alt="Alabama" title="Alabama"><img src="../learn/img/usa-states/fl.webp" alt="Florida" title="Florida"></td><td>Nur das rote Kreuz: Alabama. Mit Siegel in der Mitte: Florida.</td></tr><tr><td><img src="../learn/img/usa-states/ia.webp" alt="Iowa" title="Iowa"><img src="../learn/img/usa-states/mo.webp" alt="Missouri" title="Missouri"></td><td>Senkrechte Streifen: Iowa. Waagerechte Streifen: Missouri.</td></tr><tr><td><img src="../learn/img/usa-states/mi.webp" alt="Michigan" title="Michigan"><img src="../learn/img/usa-states/pa.webp" alt="Pennsylvania" title="Pennsylvania"></td><td>Wapiti und Elch: Michigan. Zwei schwarze Pferde: Pennsylvania.</td></tr><tr><td><img src="../learn/img/usa-states/me.webp" alt="Maine" title="Maine"><img src="../learn/img/usa-states/ny.webp" alt="New York" title="New York"><img src="../learn/img/usa-states/wi.webp" alt="Wisconsin" title="Wisconsin"></td><td>Bauer und Seemann: Maine. Zwei Frauen: New York. Der Name oben: Wisconsin.</td></tr><tr><td><img src="../learn/img/usa-states/ne.webp" alt="Nebraska" title="Nebraska"><img src="../learn/img/usa-states/nh.webp" alt="New Hampshire" title="New Hampshire"><img src="../learn/img/usa-states/ky.webp" alt="Kentucky" title="Kentucky"></td><td>Goldenes Siegel: Nebraska. Ein Schiff: New Hampshire. Zwei Männer begrüßen sich: Kentucky.</td></tr></table>`},
+    {layer:"capital", t:"Nicht die Stadt, die man erwartet", en:"Not the city you expect", ch:"Hauptstädte", write:true, keys:["WA", "OR", "CA", "NV", "TX", "IL", "MI", "LA", "FL", "PA", "NY", "AK"], rows:{WA:"Washington. Nicht Seattle.", OR:"Oregon. Nicht Portland.", CA:"California. Nicht Los Angeles.", NV:"Nevada. Nicht Las Vegas.", TX:"Texas. Nicht Houston.", IL:"Illinois. Nicht Chicago.", MI:"Michigan. Nicht Detroit.", LA:"Louisiana. Nicht New Orleans.", FL:"Florida. Nicht Miami.", PA:"Pennsylvania. Nicht Philadelphia.", NY:"New York. Nicht New York City.", AK:"Alaska. Nicht Anchorage."}, html:`In 33 der 50 Bundesstaaten ist die Hauptstadt nicht die größte Stadt. Die Hauptstadt von Washington ist Olympia, nicht Seattle, obwohl in und um Seattle 4 Millionen Menschen leben.`},
+    {layer:"capital", t:"Hauptstädte: Pazifik", en:"Capitals: Pacific", ch:"Hauptstädte", pick:["pacific"], write:true, html:`Oft ist es nicht die bekannteste Stadt. Der Punkt zeigt, wo die Hauptstadt liegt.`},
+    {layer:"capital", t:"Hauptstädte: Gebirge", en:"Capitals: Mountain", ch:"Hauptstädte", pick:["mountain"], write:true},
+    {layer:"capital", t:"Hauptstädte: Große Ebenen", en:"Capitals: Plains", ch:"Hauptstädte", pick:["plains"], write:true},
+    {layer:"capital", t:"Hauptstädte: Mittlerer Westen", en:"Capitals: Midwest", ch:"Hauptstädte", pick:["midwest"], write:true},
+    {layer:"capital", t:"Hauptstädte: Süden", en:"Capitals: South", ch:"Hauptstädte", pick:["south"], write:true},
+    {layer:"capital", t:"Hauptstädte: Mittelatlantik", en:"Capitals: Mid-Atlantic", ch:"Hauptstädte", pick:["midatlantic"], write:true},
+    {layer:"capital", t:"Hauptstädte: Neuengland", en:"Capitals: New England", ch:"Hauptstädte", pick:["newengland"], write:true},
     {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Fang mit „Finden“ an.", "Dann Umrisse, Kürzel und Flaggen.", "Zuletzt wechsle von „Klicken“ zu „Schreiben“. Was du schreiben kannst, weißt du wirklich."]}
   ]
 };
@@ -126,7 +126,7 @@ window.LEARN = {
   for (const [k, v] of Object.entries(D.capital.items)) { for (const p of "dlbc") v[p] = D.state.items[k][p]; C.hints[k] = v.hint; }
 }
 </script>
-<script src="../learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=36897d"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=1a0ae1"></script><script src="learn/picker.js?v=b5dfad"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=52da59"></script><script src="learn/party.js?v=c07be7"></script><script src="learn/history.js?v=8097c5"></script>
+<script src="../learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=36897d"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=1a0ae1"></script><script src="learn/picker.js?v=0df848"></script><script src="learn/sync.js?v=7c9d02"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=52da59"></script><script src="learn/party.js?v=c07be7"></script><script src="learn/history.js?v=41d994"></script>
 <script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=280cfe"></script><script src="../learn/places/usa-states.js?v=4"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=2690e4"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=280cfe"></script><script src="../learn/places/usa-states.js?v=4"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=363cd4"></script>
 </body></html>

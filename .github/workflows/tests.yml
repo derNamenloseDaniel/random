@@ -24,7 +24,7 @@ jobs:
       max-parallel: 6 # the machines are shared with other repositories of the account
       matrix:
         include:
-          - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
+          - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back lesson_write}
           - {group: moving, suites: moving home due search}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card score best zone eye bars four bubbles dots pointer move}

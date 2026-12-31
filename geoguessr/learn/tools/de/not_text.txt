@@ -533,6 +533,7 @@ steps
 2x text
 two
 type
+usa-states
 2x view
 
 ## journey.js
@@ -989,9 +990,11 @@ style="--i:{0}" class="{1}{2}"
 
 ## profile.js
 #me
+#new-
 #notes
 #profile .big
 #profile .hero
+#renewal
 &set=all&view=code&quiz
 &set=due&view=code&quiz
 .search
@@ -1298,7 +1301,9 @@ tablet
 win
 
 ## teach.js
-#ask
+2x #ask
+#ask #write
+#ask .bar i
 #ask .flame
 2x #find
 #go
@@ -1310,22 +1315,28 @@ win
 2x #tb
 2x #tl
 2x #tn
+3x #tshow
 2x #tt
 #tx
 4x #ty
-4x .tbody
+5x #wr
+#write
+5x .tbody
 .tfoot
-5x .tmsg
+8x .tmsg
+2x .wtip
+2x .wtop
 /From
 /To
 all
 2x area
+2x asked
 3x bad
 beforebegin
 beforeend
 dim
 done
-2x end
+3x end
 find
 2x good
 header
@@ -2360,7 +2371,9 @@ NC
 2x New York
 2x Pennsylvania
 2x Wisconsin
+abbr
 dlbc
+2x flag
 
 ## world
 AU NZ PG FJ SB WS TO TV KI NR

@@ -5659,3 +5659,35 @@ Search engines: the German pages and the single quizzes can be found now.
 = Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar.
 Every quiz has a clear title in search results.
 = Jedes Quiz hat in den Suchergebnissen einen klaren Titel.
+First you click, then the place is marked and you write its name. Only what you can write down is really learned.
+= Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen. Nur was du aufschreiben kannst, hast du wirklich gelernt.
+Lessons: now you write the answers, too
+= Lektionen: Jetzt schreibst du die Antworten auch
+New content
+= Neue Inhalte
+New in the lesson. It counts half until you have done it
+= Neu in der Lektion. Sie zählt nur halb, bis du das Neue gemacht hast
+New content affects your score!
+= Neue Inhalte wirken sich auf deine Wertung aus!
+See what changed
+= Ansehen, was neu ist
+These lessons count half until you have done the new part.
+= Diese Lektionen zählen nur halb, bis du den neuen Teil gemacht hast.
+Then you get all points back.
+= Danach bekommst du alle Punkte zurück.
+Click it
+= Anklicken
+Write it
+= Schreiben
+Now write it
+= Jetzt schreiben
+The {0} is marked, you write the name. This chapter needs both.
+= {Der:0} ist markiert, du schreibst den Namen. Das Kapitel braucht beides.
+is marked in yellow. Write it to go on.
+= ist gelb markiert. Schreib den Namen, um weiterzumachen.
+USA lesson: after clicking, you also write the names of the states and capitals.
+= USA-Lektion: Nach dem Anklicken schreibst du die Namen der Staaten und Hauptstädte auch.
+USA lesson: exercises for flags that look alike and for the two letters.
+= USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel.
+New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones.
+= Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil.

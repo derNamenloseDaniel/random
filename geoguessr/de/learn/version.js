@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.44", at:"2026-12-31T23:41+01:00", list:[["new", "USA-Lektion: Nach dem Anklicken schreibst du die Namen der Staaten und Hauptstädte auch."], ["new", "USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel."], ["new", "Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil."]]},
     {v:"2.43", at:"2026-12-31T22:25+01:00", list:[["fixed", "Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar."], ["better", "Jedes Quiz hat in den Suchergebnissen einen klaren Titel."]]},
     {v:"2.42", at:"2026-12-31T14:25+01:00", list:[["fixed", "Lernen auf kleinen Handys: Nach einem falschen Klick ist die Antwort immer zu sehen."]]},
     {v:"2.41", at:"2026-12-30T14:42+01:00", list:[["better", "Einmal alles richtig bleibt alles richtig: Nach einem späteren Fehler steht dort 14 von 14, 1 wiederholen."], ["better", "Vorwahlen Deutschland: München steht im Quiz auf der Karte."], ["fixed", "Welt, Fahrseite: Die Quiz-Liste zeigt wieder, wie viele du richtig hattest."]]},

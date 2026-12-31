@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.44", at:"2026-12-31T23:41+01:00", list:[["new", "USA lesson: after clicking, you also write the names of the states and capitals."], ["new", "USA lesson: exercises for flags that look alike and for the two letters."], ["new", "New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones."]]},
     {v:"2.43", at:"2026-12-31T22:25+01:00", list:[["fixed", "Search engines: the German pages and the single quizzes can be found now."], ["better", "Every quiz has a clear title in search results."]]},
     {v:"2.42", at:"2026-12-31T14:25+01:00", list:[["fixed", "Learn, on small phones: after a wrong click the answer is always in view."]]},
     {v:"2.41", at:"2026-12-30T14:42+01:00", list:[["better", "Once all right stays all right: after a later mistake it says 14 of 14, 1 to repeat."], ["better", "Germany phone codes: München is on the map during a quiz."], ["fixed", "World, driving side: the quiz list shows again how many you had right."]]},
