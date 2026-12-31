@@ -25,7 +25,7 @@ GitHub then redirects before our page can run. Nobody reaches their old progress
 - **Connected devices:** the old page syncs first, then hands over only the key. This can happen as often as you like, also while both sites are in use.
 - **More than 30,000 characters:** a button opens a window, and the progress goes from window to window.
 - **Only the hand-over page:** `old-site.js <folder> --page` makes just `moved.html`, for the time when both sites are online, and for later.
-- **What gets published:** `tools/move/new-site.js` copies `geoguessr/`, adds `canonical`, `sitemap.xml` and `robots.txt`, and fills in the imprint.
+- **What gets published:** `tools/move/new-site.js` copies `geoguessr/`, adds `canonical`, titles and lists for search engines (checked by `tests/search_test.js`), `sitemap.xml` and `robots.txt`, and fills in the imprint.
 
 ## Decisions
 

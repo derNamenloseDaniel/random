@@ -1313,9 +1313,9 @@ win
 2x #tt
 #tx
 4x #ty
-2x .tbody
+4x .tbody
 .tfoot
-4x .tmsg
+5x .tmsg
 /From
 /To
 all

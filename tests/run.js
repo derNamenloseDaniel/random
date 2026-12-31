@@ -9,6 +9,7 @@ const SUITES = { // name: file, extra argument
   lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"],
   lessons_1: ["lessons_test.js", "districts-germany,states-germany,states-usa,states-mexico,states-brazil,provinces-vietnam,cantons-switzerland,states-austria,provinces-canada"],
   lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,highways-norway,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa,phone-codes-russia,phone-codes-vietnam-old"],
+  search: ["search_test.js"], // what a search engine finds on the published site
   moving: ["moving_test.js"], // the move to another address: two sites on this computer, starts the store too
   lessons_3: ["lessons_test.js", "pole-plates-japan,poles-indonesia,poles-india,languages-india"],
   lessons_4: ["lessons_test.js", "provinces-indonesia,kabupaten-indonesia,provinces-philippines,clues-indonesia,clues-india,clues-australia,world"], lessons_5: ["lessons_test.js", "provinces-spain,road-letters-spain,provinces-peru,road-lines-world"], lessons_japan: ["lessons_test.js", "prefectures-japan,phone-codes-japan"], lessons_france: ["lessons_test.js", "departments-france"], lessons_6: ["lessons_test.js", "writing-world,plates-world,bollards-world,poles-world,pairs-world"], lessons_chevrons: ["lessons_test.js", "chevrons-world", "1440,390,320"],
@@ -79,7 +80,7 @@ const FILES = {
   "map-quiz.css": "page_ar page_vn area overlap_1",
   "lesson.js": "lessons_green lesson_ar lesson_vn chapters steps", "history.js": "history best boast result_1 due points", "picker.js": "picks_1 picks_2 go many rush overlap_1", "picker.css": "picks_1 go overlap_1",
   "theme.css": "overlap_1 overlap_2 overlap_8 nav eye", "nav.js": "nav spa back", "nav.css": "nav overlap_8", "settings.js": "settings nav overlap_settings", "tips.js": "tips hover pointer", "refs.js": "refs_1 refs_2", "towns.js": "dots cities places_names", "city-tips.js": "cities towntips",
-  "party.js": "party party_2 load", "live.js": "live duel party load", "friends.js": "friends_1 friends_2 chat", "daily-page.js": "daily_1 daily_2 daily_3", "send.js": "boast", "home.js": "home overview", "lang.js": "language_1 german_flag motion", "music.js": "sound spa", "sounds.js": "sound", "version.js": "version", "sync.js": "sync best friends_1",
+  "party.js": "party party_2 load", "live.js": "live duel party load", "friends.js": "friends_1 friends_2 chat", "daily-page.js": "daily_1 daily_2 daily_3", "send.js": "boast", "home.js": "home overview", "lang.js": "language_1 german_flag motion search", "new-site.js": "search moving", "music.js": "sound spa", "sounds.js": "sound", "version.js": "version", "sync.js": "sync best friends_1",
 };
 const pages = keys => Object.keys(SUITES).filter(s => SUITES[s].slice(1).some(a => a.split(",").some(x => keys.includes(x.replace(/^learnable-|\.html.*$/g, "")))));
 function changed() {

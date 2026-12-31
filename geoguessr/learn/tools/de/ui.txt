@@ -5651,3 +5651,11 @@ Once all right stays all right: after a later mistake it says 14 of 14, 1 to rep
 = Einmal alles richtig bleibt alles richtig: Nach einem späteren Fehler steht dort 14 von 14, 1 wiederholen.
 Germany phone codes: München is on the map during a quiz.
 = Vorwahlen Deutschland: München steht im Quiz auf der Karte.
+World, driving side: the quiz list shows again how many you had right.
+= Welt, Fahrseite: Die Quiz-Liste zeigt wieder, wie viele du richtig hattest.
+Learn, on small phones: after a wrong click the answer is always in view.
+= Lernen auf kleinen Handys: Nach einem falschen Klick ist die Antwort immer zu sehen.
+Search engines: the German pages and the single quizzes can be found now.
+= Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar.
+Every quiz has a clear title in search results.
+= Jedes Quiz hat in den Suchergebnissen einen klaren Titel.

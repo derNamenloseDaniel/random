@@ -25,7 +25,7 @@ jobs:
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back}
-          - {group: moving, suites: moving home due}
+          - {group: moving, suites: moving home due search}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card score best zone eye bars four bubbles dots pointer move}
           - {group: map, suites: refs_1 refs_2 cities places_names places_layout places_pages sizes hover clicks_1 clicks_2 close glide area same told steps tips old}

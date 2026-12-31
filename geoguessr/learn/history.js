@@ -222,7 +222,7 @@
   /* ---- the window with the picture ---- */
   /* the views of a page have a title each (`views` in window.LEARN). All of them stand in the headline on top of each other, so it always has the same size and nothing moves when the view changes */
   const headline = views => Object.entries(views).map(([k, v]) => `<span data-head="${esc(k)}" style="grid-area:1/1;visibility:hidden">${esc(v.title)}</span>`).join("");
-  function headed(m) { for (const e of document.querySelectorAll("[data-head]")) { const on = e.dataset.head === String(m); e.style.visibility = on ? "" : "hidden"; if (on) document.title = e.textContent; } }
+  function headed(m) { for (const e of document.querySelectorAll("[data-head]")) { const on = e.dataset.head === String(m); e.style.visibility = on ? "" : "hidden"; if (on && !window.CRAWLER) document.title = e.textContent; } }
   /* ---- the address. Who makes a preview runs no script and gets the same file for every ?mode=, so every view has a page of its own beside the real one: world.html, world-side.html, de/world-side.html (tools/previews.js).
      It is a whole copy with other tags, <html data-page="learnable-world.html" data-view="side">. learnable-world.html opens with what the player used last, the page of a view is exact: what its address does not say is the default.
      asked()        what the address asks for, with the defaults of such a page
@@ -238,7 +238,7 @@
     return at + page.replace(/^learnable-|\.html$/g, "") + (i ? "-" + mode : "") + (part && "-" + part.toLowerCase()) + ".html" + short(q);
   }
   let state = null, open = "", late = false; // open: the full link of what the address bar shows
-  function follow(f) { if (f) state = f; if (late || !state) return; late = true; queueMicrotask(write); }
+  function follow(f) { if (f) state = f; if (late || !state || window.CRAWLER) return; late = true; queueMicrotask(write); }
   function named(link) { // the browser tab says the part, like the preview does. The headline stays as it is, so nothing moves
     const q = new URLSearchParams(link.split("?")[1]), v = window.LEARN?.views?.[q.get("mode")], n = v?.part && LEARN.layers?.find(l => l.id === q.get("mode"))?.groups[q.get("set")]?.n; if (v) document.title = n ? v.part.title.replace("{part}", n) : v.title;
   }

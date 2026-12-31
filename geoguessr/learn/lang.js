@@ -3,6 +3,7 @@
    Add a language here once tools/<id>/ is there. flag: drawn 30 x 20 */
 "use strict";
 /* The logo: the pin with the cap, for some weeks dressed for the season. Drawn in learn/logo/ (all the same size, made by tools/logo/), the small one is the icon of the tab */
+window.CRAWLER = /(google|bing|apple|duckduck|yandex|seznam|petal)bot|google-inspectiontool|baiduspider|slurp/i.test(navigator.userAgent); /* a search engine reads the page: everything is the same, only the address and the title stay as they are. It takes an address that a script changes for a redirect, and its browser speaks English: without this no German page and hardly a quiz is found (December 2026) */
 window.newYear = () => { const d = new Date(window.LEARN_DAY || Date.now()), m = d.getMonth(), n = d.getDate(); return m === 11 && n === 31 || !m && n === 1; }; // December 31 and January 1, by the clock of the player: the pin with the paper horn, fireworks
 window.LEARN_LOGO = (() => {
   const dir = new URL("logo/", document.currentScript.src).href, d = new Date(window.LEARN_DAY || Date.now()), day = (d.getMonth() + 1) * 100 + d.getDate(), in_ = (a, b) => day >= a && day <= b;
@@ -36,7 +37,7 @@ if (/^http/.test(location.protocol)) for (const f of ["", "-italic"]) { const l 
   const to = l => (now.id === "en" ? "" : "../") + (l.id === "en" ? "" : l.id + "/") + file() + location.search + location.hash; // the same page with the same address
   let chosen = null; try { chosen = localStorage.getItem("learn.lang"); } catch {}
   const want = LANGS.find(l => l.id === chosen) || (navigator.languages || [navigator.language || ""]).map(s => LANGS.find(l => l.id === s.slice(0, 2).toLowerCase())).find(Boolean); // nothing chosen yet: the first language of the browser that is there. A choice with the flag always wins
-  if (want && want !== now && !("both" in root.dataset)) { /* data-both: one page for all languages (move.html) */ root.style.visibility = "hidden"; location.replace(to(want)); return; }
+  if (want && want !== now && !CRAWLER && !("both" in root.dataset)) { /* data-both: one page for all languages (move.html) */ root.style.visibility = "hidden"; location.replace(to(want)); return; }
 
   const flag = l => `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${l.flag}</svg>`;
   function start() {
