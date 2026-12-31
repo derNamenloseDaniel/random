@@ -18,3 +18,4 @@ s236-*, s237-*, s238-*: acd5b1f14 (try/2.38-tip with the fixes from the report)
 240/*: 638093162 (try/2.40-rule with the fixes from the report)
 240/germany-after-1366: 7c63976e1 (3d17910b4 with the two biggest towns in quiz.js)
 shots/241: 2.41 stage 1, German, one mistake after everything was right, commit 7b1f46e7e
+242/answer_320: 997e86f65 (try/2.42-tell), chevrons-world, German, 320x568
