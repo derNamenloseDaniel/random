@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/panama-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"2":{"n":"Panama-Stadt und der Osten","city":{"0":"Panama-Stadt"}},"7":{"n":"Der Westen"},"9":{"n":"Die Mitte"}}},"2":{"items":{"2":{"n":"Panama-Stadt und der Osten","city":{"0":"Panama-Stadt"}}}}},"base":{"names":{"1":{"0":"Kolumbien"}},"cities":{"0":{"0":"Panama-Stadt"}}}},"LEARN_GEO":{"cities":{"0":{"0":"Panama-Stadt"}}},"also":{"Colombia":"Kolumbien","Panama City":"Panama-Stadt"}});

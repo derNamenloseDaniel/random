@@ -1,5 +1,5 @@
 """The small world map of the overview: learn/atlas-data.js, made from learn/data/world.js. Run after world.py: python atlas.py
-Borders are shared, so neighbors still fit together. No texts: the names come from learn/index/world.js, so every language uses the same file."""
+Borders are shared, so neighbors still fit together. No texts: the names come from learn/index/world.js, so every language uses the same file. Of the territories only Puerto Rico is there: it has an own map to learn."""
 import json, pathlib, re, subprocess
 import shapely
 from shapely.geometry import Polygon, MultiPolygon
@@ -8,7 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 TOL = 2.2  # units of the world map, 2585 wide: about a pixel on a normal screen
 
 def read():
-    js = 'const w={};new Function("window",require("fs").readFileSync(process.argv[1],"utf8"))(w);const D=w.LEARN_DATA,I=D.layers.country.items;console.log(JSON.stringify({fit:D.fit,items:Object.fromEntries(Object.entries(I).map(([k,x])=>[k,{d:x.d,l:x.l[0],b:x.b}]))}))'
+    js = 'const w={};new Function("window",require("fs").readFileSync(process.argv[1],"utf8"))(w);const D=w.LEARN_DATA,I=D.layers.country.items;console.log(JSON.stringify({fit:D.fit,items:Object.fromEntries(Object.entries(I).filter(([k,x])=>!x.t||k==="PR").map(([k,x])=>[k,{d:x.d,l:x.l[0],b:x.b}]))}))'
     return json.loads(subprocess.run(["node", "-e", js, str(HERE / "data/world.js")], capture_output=True, check=True, encoding="utf-8").stdout)
 
 def shape(d):

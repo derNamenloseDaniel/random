@@ -20582,3 +20582,556 @@ All digits
 = Alle Ziffern
 2 3 4, then 1 for Kathmandu, then 5 6 7 8 9: that is the whole country from east to west.
 = 2 3 4, dann 1 für Kathmandu, dann 5 6 7 8 9: Das ist das ganze Land von Ost nach West.
+## phone-codes-guatemala
+Guatemala phone codes: 1st digits
+= Vorwahlen Guatemala: erste Ziffern
+77 on a shop is the west with Quetzaltenango, 79 the north and east. {n} zones, and two digits are enough.
+= 77 an einem Laden ist der Westen mit Quetzaltenango, 79 der Norden und Osten. {n} Zonen, und zwei Ziffern reichen.
+Guatemala phone codes: 3 digits
+= Vorwahlen Guatemala: 3 Ziffern
+7832 is Antigua, 7926 is Petén: one or two digits more lead to one of {n} areas of Guatemala.
+= 7832 ist Antigua, 7926 ist Petén: Ein oder zwei Ziffern mehr führen zu einem von {n} Gebieten in Guatemala.
+Guatemala
+= Guatemala
+e.g. 7832 1234 or Cobán
+= z. B. 7832 1234 oder Cobán
+Guatemala City
+= Guatemala-Stadt
+First digits
+= Erste Ziffern
+Biggest city
+= Größte Stadt
+The north and east
+= Der Norden und Osten
+The capital and its suburbs. A 6 at the start is the same.
+= Die Hauptstadt und ihre Vororte. Eine 6 am Anfang bedeutet dasselbe.
+The mountains up to Mexico: Quetzaltenango, Huehuetenango and Sololá.
+= Die Berge bis nach Mexiko: Quetzaltenango, Huehuetenango und Sololá.
+From Antigua down to the Pacific, and the corner next to El Salvador.
+= Von Antigua hinunter an den Pazifik, und die Ecke neben El Salvador.
+Petén, Cobán, and the dry east down to the Caribbean.
+= Petén, Cobán und der trockene Osten bis hinunter zur Karibik.
+775 is Quiché, 776 the mountains west of it, 777 the hot plain below.
+= 775 ist Quiché, 776 sind die Berge westlich davon, 777 ist die heiße Ebene darunter.
+783 is next to the capital, 788 is south of it. 787 is on the left, 784 on the right.
+= 783 liegt neben der Hauptstadt, 788 südlich davon. 787 ist links, 784 rechts.
+794 is the east, 795 Cobán. With 792 look at one digit more: 7922 is Jalapa, 7926 Petén.
+= 794 ist der Osten, 795 Cobán. Bei 792 zählt eine Ziffer mehr: 7922 ist Jalapa, 7926 Petén.
+From the market town of Chichicastenango up to Mexico. Nebaj has 7755.
+= Von der Marktstadt Chichicastenango bis nach Mexiko. Nebaj hat 7755.
+Five departments in the mountains: Quetzaltenango, San Marcos, Huehuetenango, Totonicapán and Sololá.
+= Fünf Regionen in den Bergen: Quetzaltenango, San Marcos, Huehuetenango, Totonicapán und Sololá.
+Hot and flat, next to the Pacific. Malacatán at the border with Mexico has 7777.
+= Heiß und flach, direkt am Pazifik. Malacatán an der Grenze zu Mexiko hat 7777.
+West of the capital, between volcanoes: 7832 is Antigua, 7839 is Chimaltenango.
+= Westlich der Hauptstadt, zwischen Vulkanen: 7832 ist Antigua, 7839 ist Chimaltenango.
+The corner next to El Salvador.
+= Die Ecke neben El Salvador.
+Mazatenango, between the volcanoes and the sea.
+= Mazatenango, zwischen den Vulkanen und dem Meer.
+The Pacific side south of the capital. 7886 is Santa Rosa, 7888 and 7889 are Escuintla.
+= Die Pazifikseite südlich der Hauptstadt. 7886 ist Santa Rosa, 7888 und 7889 sind Escuintla.
+The town of Jalapa and the hills around it.
+= Die Stadt Jalapa und die Hügel darum herum.
+The jungle in the north, with the ruins of Tikal. Some hotels in Flores have 7867.
+= Der Dschungel im Norden, mit den Ruinen von Tikal. Manche Hotels in Flores haben 7867.
+Five departments: 7940 is Salamá, 7941 Zacapa, 7942 Chiquimula, 7945 Guastatoya, 7948 Puerto Barrios.
+= Fünf Regionen: 7940 ist Salamá, 7941 Zacapa, 7942 Chiquimula, 7945 Guastatoya, 7948 Puerto Barrios.
+Cobán and the green, rainy hills around it.
+= Cobán und die grünen, regnerischen Hügel darum herum.
+Every phone number in Guatemala has
+= Jede Telefonnummer in Guatemala hat
+eight digits
+= acht Ziffern
+, often written in two halves:
+= , oft in zwei Hälften geschrieben:
+67 1234. There are no area codes, but a landline still tells you the place.
+= 67 1234. Es gibt keine Vorwahlen, aber eine Festnetznummer verrät trotzdem den Ort.
+are the capital.
+= sind die Hauptstadt.
+is the rest of the country, and the next digit tells you where:
+= ist der Rest des Landes, und die nächste Ziffer sagt dir, wo:
+is the west,
+= ist der Westen,
+the south,
+= der Süden,
+the north and east.
+= der Norden und Osten.
+are cell phones: no place.
+= sind Handys: kein Ort.
+Hotels and new shops sometimes have a number that does not fit. Two different shops with the same start are a safe clue.
+= Hotels und neue Läden haben manchmal eine Nummer, die nicht passt. Zwei verschiedene Läden mit demselben Anfang sind ein sicherer Hinweis.
+Wikipedia: telephone numbers in Guatemala
+= Wikipedia: Telefonnummern in Guatemala
+What the first digit means.
+= Was die erste Ziffer bedeutet.
+Plonk It guide: Guatemala
+= Plonk-It-Guide: Guatemala
+The first digit: the
+= Die erste Ziffer: der
+numbering plan
+= Nummernplan
+of Guatemala and
+= von Guatemala und
+. No list has the next digits, they are our own find: we counted 122 real landlines of public offices, hospitals and hotels, such as the offices of the
+= . Für die nächsten Ziffern gibt es keine Liste, sie sind unser eigener Fund: Wir haben 122 echte Festnetznummern von Ämtern, Krankenhäusern und Hotels gezählt, zum Beispiel die der Büros der
+Contraloría
+= Contraloría
+IGSS
+= IGSS
+. 111 of them fit the first two digits, 97 fit the area of the next ones, too. Companies get new numbers wherever there is room, so a few do not fit: four in Petén, two in Escuintla, two in Jutiapa. From El Progreso and Jalapa we have only two numbers each, from Totonicapán one. Towns:
+= . 111 davon passen zu den ersten zwei Ziffern, 97 auch zum Gebiet der nächsten. Firmen bekommen neue Nummern, wo gerade Platz ist, darum passen ein paar nicht: vier in Petén, zwei in Escuintla, zwei in Jutiapa. Aus El Progreso und Jalapa haben wir nur je zwei Nummern, aus Totonicapán eine. Orte:
+(CC BY 4.0). Borders, rivers and roads:
+= (CC BY 4.0). Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+The first digits
+= Die ersten Ziffern
+1st digits
+= Erste Ziffern
+The digits go around the capital: 77 is west of it, 78 south, 79 north and east. 2 is the capital itself.
+= Die Ziffern laufen um die Hauptstadt herum: 77 liegt westlich davon, 78 südlich, 79 nördlich und östlich. 2 ist die Hauptstadt selbst.
+you already know the part of the country from two digits
+= den Teil des Landes erkennst du schon an zwei Ziffern
+the next digit gets you closer
+= die nächste Ziffer bringt dich näher heran
+77: the west
+= 77: der Westen
+775 is Quiché, 776 is everything from Lake Atitlán to Mexico. 777 is down at the coast: palm trees, not mountains.
+= 775 ist Quiché, 776 ist alles vom Atitlán-See bis nach Mexiko. 777 liegt unten an der Küste: Palmen statt Berge.
+78: the south
+= 78: der Süden
+783 is Antigua and Chimaltenango. From west to east along the coast: 787, 788, 784.
+= 783 ist Antigua und Chimaltenango. Von Westen nach Osten an der Küste entlang: 787, 788, 784.
+79: the north and east
+= 79: der Norden und Osten
+794 is the whole east from Salamá to the Caribbean. 795 is Cobán. 7926 is far away from 7922: Petén is the big empty north.
+= 794 ist der ganze Osten von Salamá bis zur Karibik. 795 ist Cobán. 7926 liegt weit weg von 7922: Petén ist der große leere Norden.
+All areas
+= Alle Gebiete
+The first two digits are right more often than the third one. If the landscape does not fit the third digit, trust the first two.
+= Die ersten zwei Ziffern stimmen öfter als die dritte. Wenn die Landschaft nicht zur dritten Ziffer passt, vertrau den ersten zwei.
+
+## phone-codes-panama
+Panama phone codes: 1st digit
+= Vorwahlen Panama: erste Ziffer
+9 on a shop is the middle of the country, 7 the west next to Costa Rica. The first digit splits Panama into {n} zones.
+= 9 an einem Laden ist die Mitte des Landes, 7 der Westen neben Costa Rica. Die erste Ziffer teilt Panama in {n} Zonen.
+Panama phone codes: provinces
+= Vorwahlen Panama: Provinzen
+997 is Coclé, 757 is Bocas del Toro: the next digits of a landline lead to one of {n} parts of Panama.
+= 997 ist Coclé, 757 ist Bocas del Toro: Die nächsten Ziffern führen zu einem von {n} Teilen von Panama.
+Panama
+= Panama
+e.g. 998-1234 or David
+= z. B. 998-1234 oder David
+Panama City
+= Panama-Stadt
+First digit
+= Erste Ziffer
+Biggest city
+= Größte Stadt
+Panama City and the east
+= Panama-Stadt und der Osten
+Colón
+= Colón
+The capital on both sides of the canal, and the jungle up to Colombia. A 3 at the start is the same.
+= Die Hauptstadt auf beiden Seiten des Kanals und der Dschungel bis nach Kolumbien. Eine 3 am Anfang bedeutet dasselbe.
+The Caribbean side of the canal.
+= Die Karibikseite des Kanals.
+Chiriquí and Bocas del Toro, next to Costa Rica.
+= Chiriquí und Bocas del Toro, neben Costa Rica.
+Coclé, Veraguas, and the dry peninsula with Herrera and Los Santos.
+= Coclé, Veraguas und die trockene Halbinsel mit Herrera und Los Santos.
+75 and 76 are Bocas del Toro. All other numbers with a 7 are Chiriquí.
+= 75 und 76 sind Bocas del Toro. Alle anderen Nummern mit 7 sind Chiriquí.
+With 99 look at the third digit: 994 Los Santos, 996 Herrera, 997 Coclé, 998 Veraguas.
+= Bei 99 zählt die dritte Ziffer: 994 Los Santos, 996 Herrera, 997 Coclé, 998 Veraguas.
+The capital, Panamá Oeste, and the jungle up to Colombia. A 3 at the start is the same.
+= Die Hauptstadt, Panamá Oeste und der Dschungel bis nach Kolumbien. Eine 3 am Anfang bedeutet dasselbe.
+The Caribbean side of the canal, with Portobelo.
+= Die Karibikseite des Kanals, mit Portobelo.
+The islands have 757, Changuinola on the mainland 750, 758 and 760.
+= Die Inseln haben 757, Changuinola auf dem Festland 750, 758 und 760.
+David has 774, 775 and 777, Volcán in the mountains 771. 70, 72, 73 and 78 are here, too.
+= David hat 774, 775 und 777, Volcán in den Bergen 771. 70, 72, 73 und 78 sind auch hier.
+The plain west of the canal, with Penonomé and Aguadulce. 90 and 98 are here, too.
+= Die Ebene westlich des Kanals, mit Penonomé und Aguadulce. 90 und 98 sind auch hier.
+The smallest one, around Chitré. 91 and 97 are here, too.
+= Die kleinste, rund um Chitré. 91 und 97 sind auch hier.
+The tip of the peninsula, with Las Tablas. Pedasí has 995, and 92 is here, too.
+= Die Spitze der Halbinsel, mit Las Tablas. Pedasí hat 995, und 92 ist auch hier.
+Around Santiago, the only province with two coasts. 93 and 95 are here, too.
+= Rund um Santiago, die einzige Provinz an zwei Küsten. 93 und 95 sind auch hier.
+A landline in Panama has only
+= Eine Festnetznummer in Panama hat nur
+seven digits
+= sieben Ziffern
+98-1234. There are no area codes, the first digit is the zone.
+= 98-1234. Es gibt keine Vorwahlen, die erste Ziffer ist die Zone.
+are Panama City,
+= sind Panama-Stadt,
+is Colón,
+= ist Colón,
+the west,
+= der Westen,
+the middle. The next digits tell you the province:
+= die Mitte. Die nächsten Ziffern verraten die Provinz:
+7 is Bocas del Toro,
+= 7 ist Bocas del Toro,
+is Veraguas.
+= ist Veraguas.
+Eight
+= Acht
+digits with a
+= Ziffern mit einer
+are a cell phone: no place.
+= sind ein Handy: kein Ort.
+is for offices and
+= ist für Büros und
+for the whole country: no place.
+= fürs ganze Land: kein Ort.
+Wikipedia: telephone numbers in Panama
+= Wikipedia: Telefonnummern in Panama
+The first digit of every province.
+= Die erste Ziffer jeder Provinz.
+Plonk It guide: Panama
+= Plonk-It-Guide: Panama
+The first digit:
+= Die erste Ziffer:
+. The next digits: the tables of ASEP, which runs the phone numbers of Panama, for
+= . Die nächsten Ziffern: die Tabellen von ASEP, der Behörde für die Telefonnummern von Panama, für
+. We could read 41 blocks of them, and counted 77 real landlines of hotels, clinics and offices: 76 fit. The one that does not is a hotel in Las Tablas with an 8. 994, 996, 997 and 998 are from real numbers only. From Darién we have a single number, 299. The Ngäbe-Buglé region uses the numbers of its neighbors and is drawn with Chiriquí. Towns:
+= . Wir konnten 41 Blöcke davon lesen und haben 77 echte Festnetznummern von Hotels, Kliniken und Büros gezählt: 76 passen. Die eine, die nicht passt, ist ein Hotel in Las Tablas mit einer 8. 994, 996, 997 und 998 stammen nur aus echten Nummern. Aus Darién haben wir eine einzige Nummer, 299. Die Region Ngäbe-Buglé benutzt die Nummern ihrer Nachbarn und ist zusammen mit Chiriquí gezeichnet. Orte:
+(CC BY 4.0). Borders, rivers and roads:
+= (CC BY 4.0). Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+From west to east: 7, 9, then 2 and 3. 4 is above them, at the Caribbean end of the canal.
+= Von Westen nach Osten: 7, 9, dann 2 und 3. 4 liegt darüber, am karibischen Ende des Kanals.
+you already know the part of the country from one digit
+= den Teil des Landes erkennst du schon an einer Ziffer
+the next digits get you to the province
+= die nächsten Ziffern bringen dich zur Provinz
+7: the west
+= 7: der Westen
+75 and 76 are on the Caribbean side: banana fields, islands, lots of rain. The other numbers with a 7 are in Chiriquí: 774, 775 and 777 are David.
+= 75 und 76 liegen auf der Karibikseite: Bananenfelder, Inseln, viel Regen. Die anderen Nummern mit 7 sind in Chiriquí: 774, 775 und 777 sind David.
+9: the middle
+= 9: die Mitte
+Most numbers start with 99, then the third digit counts. 994 is at the bottom of the peninsula, 996 above it, 997 in the northeast, 998 in the west.
+= Die meisten Nummern beginnen mit 99, dann zählt die dritte Ziffer. 994 ist unten auf der Halbinsel, 996 darüber, 997 im Nordosten, 998 im Westen.
+All of Panama
+= Ganz Panama
+Other starts with a 9 are as clear: 90 is Coclé, 91 and 97 are Herrera, 92 is Los Santos, 93 and 95 are Veraguas.
+= Andere Anfänge mit 9 sind genauso klar: 90 ist Coclé, 91 und 97 sind Herrera, 92 ist Los Santos, 93 und 95 sind Veraguas.
+
+## road-numbers-costa-rica
+Costa Rica roads: provinces
+= Straßen in Costa Rica: Provinzen
+911 is in Guanacaste: from 300 on, the first digit of a road number is one of the {n} provinces of Costa Rica.
+= 911 ist in Guanacaste: Ab 300 ist die erste Ziffer einer Straßennummer eine der {n} Provinzen von Costa Rica.
+Main roads of Costa Rica
+= Hauptstraßen in Costa Rica
+1 goes to Nicaragua, 2 over the mountains to Panama, 32 to the Caribbean. {n} roads and the towns on them.
+= Die 1 führt nach Nicaragua, die 2 über die Berge nach Panama, die 32 zur Karibik. {n} Straßen mit ihren Orten.
+Costa Rica
+= Costa Rica
+e.g. 911 or Liberia
+= z. B. 911 oder Liberia
+San José
+= San José
+First digit
+= Erste Ziffer
+Biggest city
+= Größte Stadt
+Cartago
+= Cartago
+Heredia
+= Heredia
+Puntarenas
+= Puntarenas
+Alajuela
+= Alajuela
+Limón
+= Limón
+Guanacaste
+= Guanacaste
+The capital and the mountains south of it.
+= Die Hauptstadt und die Berge südlich davon.
+The smaller one east of the capital, with the Irazú volcano.
+= Die kleinere östlich der Hauptstadt, mit dem Vulkan Irazú.
+The narrow strip from the capital up to Nicaragua.
+= Der schmale Streifen von der Hauptstadt bis nach Nicaragua.
+The Pacific coast, in two pieces.
+= Die Pazifikküste, in zwei Stücken.
+The north, from the airport of the capital up to Nicaragua.
+= Der Norden, vom Flughafen der Hauptstadt bis nach Nicaragua.
+All of the Caribbean coast.
+= Die ganze Karibikküste.
+The dry northwest with cattle and beaches.
+= Der trockene Nordwesten mit Rindern und Stränden.
+Main roads
+= Hauptstraßen
+Through the country
+= Durch das ganze Land
+Together they are the Panamericana: 1 from San José to Nicaragua, 2 from San José to Panama.
+= Zusammen sind sie die Panamericana: die 1 von San José nach Nicaragua, die 2 von San José nach Panama.
+The Pacific side
+= Die Pazifikseite
+27 goes to the coast, 34 along it. 21 goes around the Nicoya peninsula, 18 crosses over to it.
+= Die 27 führt zur Küste, die 34 an ihr entlang. Die 21 führt um die Halbinsel Nicoya, die 18 hinüber zu ihr.
+4 goes from west to east. 6 and 35 come up from the south.
+= Die 4 führt von Westen nach Osten. Die 6 und die 35 kommen von Süden herauf.
+The Caribbean side
+= Die Karibikseite
+32 and 10 go down to the plain, 36 follows the coast to Panama.
+= Die 32 und die 10 führen hinunter in die Ebene, die 36 folgt der Küste bis nach Panama.
+The Panamericana in the north: through Liberia to Nicaragua.
+= Die Panamericana im Norden: durch Liberia nach Nicaragua.
+The Panamericana in the south, over a cold pass at 3,335 meters.
+= Die Panamericana im Süden, über einen kalten Pass auf 3.335 Metern.
+The short cut to Nicoya, over a long bridge that was a gift from Taiwan.
+= Die Abkürzung nach Nicoya, über eine lange Brücke, ein Geschenk von Taiwan.
+From Liberia through Santa Cruz and Nicoya to the ferry.
+= Von Liberia durch Santa Cruz und Nicoya zur Fähre.
+The toll road from the capital to the port of Caldera.
+= Die Mautstraße von der Hauptstadt zum Hafen Caldera.
+Along the Pacific, past Jacó and Quepos.
+= Am Pazifik entlang, vorbei an Jacó und Quepos.
+Across the north, close to Nicaragua, from La Cruz to the plain in the east.
+= Quer durch den Norden, nah an Nicaragua, von La Cruz bis in die Ebene im Osten.
+From Cañas between two volcanoes to Upala.
+= Von Cañas zwischen zwei Vulkanen hindurch nach Upala.
+Straight north to the border at Los Chiles.
+= Geradeaus nach Norden zur Grenze bei Los Chiles.
+The old road through Turrialba, with many curves.
+= Die alte Straße durch Turrialba, mit vielen Kurven.
+Through a national park with cloud forest, then straight to Limón.
+= Durch einen Nationalpark mit Nebelwald, dann geradeaus nach Limón.
+South along the beaches, past Cahuita.
+= An den Stränden entlang nach Süden, vorbei an Cahuita.
+How to read a road number
+= So liest du eine Straßennummer
+Look at numbers with
+= Achte auf Nummern mit
+three digits from 300 on
+= drei Ziffern ab 300
+. The first digit is the province:
+= . Die erste Ziffer ist die Provinz:
+are both in Guanacaste.
+= sind beide in Guanacaste.
+Numbers up to
+= Nummern bis
+are the main roads. They follow no rule, but there are only a few long ones, and most of the traffic is on them.
+= sind die Hauptstraßen. Sie folgen keiner Regel, aber es gibt nur wenige lange, und dort ist am meisten Verkehr.
+Numbers from
+= Nummern von
+to
+= bis
+have no simple rule.
+= haben keine einfache Regel.
+Many small roads have no number on their signs. Look at crossings with a main road.
+= Viele kleine Straßen haben keine Nummer auf den Schildern. Such an Kreuzungen mit einer Hauptstraße.
+Wikipedia: roads of Costa Rica
+= Wikipedia: Straßen in Costa Rica
+All 335 roads with their provinces.
+= Alle 335 Straßen mit ihren Provinzen.
+Plonk It guide: Costa Rica
+= Plonk-It-Guide: Costa Rica
+The first digit is our own find, no source says it. We counted it in the
+= Die erste Ziffer ist unser eigener Fund, keine Quelle nennt sie. Wir haben sie gezählt in der
+list of all roads
+= Liste aller Straßen
+in the Spanish Wikipedia: all 184 roads from 300 on are in the province of their first digit, 22 of them also reach into a neighbor. The towns on the main roads: the pages of the roads in the
+= in der spanischen Wikipedia: Alle 184 Straßen ab 300 sind in der Provinz ihrer ersten Ziffer, 22 davon reichen auch in eine Nachbarprovinz. Die Orte an den Hauptstraßen: die Seiten der Straßen in der
+English Wikipedia
+= englischen Wikipedia
+. 3, 5, 22 and 39 around San José and the short roads 14, 17 and 23 are not in the quiz. The roads are drawn through their towns (
+= . 3, 5, 22 und 39 rund um San José und die kurzen Straßen 14, 17 und 23 sind nicht im Quiz. Die Straßen sind durch ihre Orte gezeichnet (
+, CC BY 4.0, and
+= , CC BY 4.0, und
+, CC0), and in between after
+= , CC0), dazwischen nach
+, where it has the road. So they are not exact. The shield is drawn after a picture in Wikimedia Commons, real signs can look different. Borders:
+= , wo es die Straße dort gibt. Sie sind also nicht genau. Das Wappen ist nach einem Bild in Wikimedia Commons gezeichnet, echte Schilder können anders aussehen. Grenzen:
+, simplified.
+= , vereinfacht.
+3, 4 and 5 are in the middle: San José, Cartago, Heredia. 6 is the Pacific and 8 the Caribbean. 7 is the north, 9 the northwest.
+= 3, 4 und 5 liegen in der Mitte: San José, Cartago, Heredia. 6 ist der Pazifik und 8 die Karibik. 7 ist der Norden, 9 der Nordwesten.
+you know the province of every small road
+= du kennst die Provinz jeder kleinen Straße
+the main roads are next
+= als Nächstes kommen die Hauptstraßen
+1 and 2
+= 1 und 2
+Caribbean
+= Karibik
+All main roads
+= Alle Hauptstraßen
+Towns with two roads are the best places to know: Liberia has 1 and 21, Cañas 1 and 6, Orotina 27 and 34, Siquirres 10 and 32.
+= Orte mit zwei Straßen merkst du dir am besten: Liberia hat 1 und 21, Cañas 1 und 6, Orotina 27 und 34, Siquirres 10 und 32.
+
+## road-numbers-puerto-rico
+Puerto Rico roads from 300 on
+= Straßen in Puerto Rico ab 300
+512 is near Ponce, 968 in the east. The first digit of a small road puts you into one of {n} parts of Puerto Rico.
+= 512 ist bei Ponce, 968 im Osten. Die erste Ziffer einer kleinen Straße führt dich in einen von {n} Teilen von Puerto Rico.
+Puerto Rico roads 100 to 198
+= Straßen in Puerto Rico: 100 bis 198
+102 is in the west, 191 in the east: the numbers climb across the island. {n} strips of Puerto Rico.
+= 102 ist im Westen, 191 im Osten: Die Nummern steigen quer über die Insel. {n} Streifen von Puerto Rico.
+Puerto Rico
+= Puerto Rico
+e.g. PR-512 or Ponce
+= z. B. PR-512 oder Ponce
+San Juan
+= San Juan
+From 300 on
+= Ab 300
+Biggest city
+= Größte Stadt
+Around Ponce
+= Rund um Ponce
+The center and the southeast
+= Die Mitte und der Südosten
+San Juan and west of it
+= San Juan und westlich davon
+Mayagüez, Cabo Rojo and Yauco: dry and flat at the coast.
+= Mayagüez, Cabo Rojo und Yauco: trocken und an der Küste flach.
+Aguadilla, Rincón and San Sebastián.
+= Aguadilla, Rincón und San Sebastián.
+The south coast and the highest mountains behind it.
+= Die Südküste und die höchsten Berge dahinter.
+The coast from Arecibo to Dorado, with round green hills.
+= Die Küste von Arecibo bis Dorado, mit runden grünen Hügeln.
+From Caguas over Cayey down to Guayama.
+= Von Caguas über Cayey hinunter nach Guayama.
+The capital, Bayamón and Carolina, and the hills of Naranjito.
+= Die Hauptstadt, Bayamón und Carolina, und die Hügel von Naranjito.
+The rain forest, Fajardo and Humacao, and the islands Vieques and Culebra.
+= Der Regenwald, Fajardo und Humacao, und die Inseln Vieques und Culebra.
+100 to 198
+= 100 bis 198
+strip
+= Streifen
+strips
+= Streifen
+100 to 119
+= 100 bis 119
+120 to 139
+= 120 bis 139
+140 to 159
+= 140 bis 159
+160 to 179
+= 160 bis 179
+180 to 198
+= 180 bis 198
+The west coast: 100 is in Cabo Rojo, 102 in Mayagüez, 110 and 115 are near Aguadilla.
+= Die Westküste: 100 ist in Cabo Rojo, 102 in Mayagüez, 110 und 115 sind bei Aguadilla.
+From Ponce up to Arecibo. 123 goes from one to the other.
+= Von Ponce hinauf nach Arecibo. Die 123 führt vom einen zum anderen.
+The middle: from Coamo and Villalba up to Manatí. 149 crosses the whole island.
+= Die Mitte: von Coamo und Villalba hinauf nach Manatí. Die 149 quert die ganze Insel.
+San Juan and the land behind it: 167 from Comerío to Toa Baja, 172 from Caguas to Comerío.
+= San Juan und das Land dahinter: 167 von Comerío nach Toa Baja, 172 von Caguas nach Comerío.
+The east: 191 goes up into the rain forest, 187 from Carolina to Río Grande.
+= Der Osten: 191 führt hinauf in den Regenwald, 187 von Carolina nach Río Grande.
+How to read a road number
+= So liest du eine Straßennummer
+Road signs in Puerto Rico have a number at nearly every crossing. Small roads have
+= In Puerto Rico steht an fast jeder Kreuzung eine Nummer auf den Schildern. Kleine Straßen haben
+three digits from 300 on
+= drei Ziffern ab 300
+, and the first one tells you the part of the island:
+= , und die erste verrät dir den Teil der Insel:
+is near Ponce.
+= ist bei Ponce.
+The trick:
+= Der Trick:
+odd is south, even is north
+= ungerade ist Süden, gerade ist Norden
+. From west to east the south has
+= . Von Westen nach Osten hat der Süden
+and the north
+= und der Norden
+is the whole east.
+= ist der ganze Osten.
+Roads with a
+= Straßen mit
+1 and two more digits
+= einer 1 und zwei weiteren Ziffern
+to
+= bis
+climb from west to east.
+= steigen von Westen nach Osten.
+The sign tells you the kind of road: a
+= Das Schild verrät die Art der Straße: Ein
+white circle
+= weißer Kreis
+with a black number is a small road, a
+= mit schwarzer Nummer ist eine kleine Straße, ein
+blue sign with five corners
+= blaues Schild mit fünf Ecken
+and a yellow number is a bigger one, a
+= und gelber Nummer ist eine größere, ein
+blue shield
+= blaues Wappen
+is a main road.
+= ist eine Hauptstraße.
+Main roads from
+= Hauptstraßen von
+follow no order.
+= folgen keiner Ordnung.
+Four digits are a branch:
+= Vier Ziffern sind ein Abzweig:
+belongs to
+= gehört zu
+Wikipedia: roads of Puerto Rico
+= Wikipedia: Straßen in Puerto Rico
+Most of the roads with both ends.
+= Die meisten Straßen mit beiden Enden.
+Plonk It guide: Puerto Rico
+= Plonk-It-Guide: Puerto Rico
+All other clues for the island.
+= Alle anderen Hinweise für die Insel.
+The rule:
+= Die Regel:
+list of highways
+= Liste der Straßen
+renumbering of 1953
+= Umnummerierung von 1953
+in Wikipedia. Which town belongs to which digit is our own count with the roads in
+= in der Wikipedia. Welche Stadt zu welcher Ziffer gehört, haben wir selbst gezählt, mit den Straßen in
+(CC0) and in that list: every town has the color that most of its roads have. 327 of 332 roads from 300 on fit, and 88 of 97 roads from 100 to 198. Towns at an edge have roads of both sides, such as Utuado with 5 and 6 or Coamo with 5 and 7. Vieques and Culebra are not in the strips: they have 200, 201 and 250 to 253. Borders of the towns:
+= (CC0) und in dieser Liste: Jede Stadt hat die Farbe, die die meisten ihrer Straßen haben. 327 von 332 Straßen ab 300 passen, und 88 von 97 Straßen von 100 bis 198. Städte am Rand haben Straßen von beiden Seiten, zum Beispiel Utuado mit 5 und 6 oder Coamo mit 5 und 7. Vieques und Culebra sind nicht in den Streifen: Sie haben 200, 201 und 250 bis 253. Grenzen der Städte:
+US Census
+= US Census
+(public domain), simplified. Cities:
+= (gemeinfrei), vereinfacht. Große Städte:
+(CC BY 4.0).
+= (CC BY 4.0).
+South: 3, 5, 7
+= Süden: 3, 5, 7
+Odd digits are in the south, from west to east: 3 is Mayagüez and Yauco, 5 is Ponce, 7 is Cayey and Guayama.
+= Ungerade Ziffern sind im Süden, von Westen nach Osten: 3 ist Mayagüez und Yauco, 5 ist Ponce, 7 ist Cayey und Guayama.
+North and east: 4, 6, 8, 9
+= Norden und Osten: 4, 6, 8, 9
+north and east
+= Norden und Osten
+Even digits are in the north: 4 is Aguadilla, 6 is Arecibo, 8 is San Juan. 9 is everything east of them, from coast to coast.
+= Gerade Ziffern sind im Norden: 4 ist Aguadilla, 6 ist Arecibo, 8 ist San Juan. 9 ist alles östlich davon, von Küste zu Küste.
+All first digits
+= Alle ersten Ziffern
+all digits
+= alle Ziffern
+The border between south and north is in the mountains. A town up there can have roads of both sides.
+= Die Grenze zwischen Süden und Norden liegt in den Bergen. Ein Ort dort oben kann Straßen von beiden Seiten haben.
+you know the part of the island from one digit
+= den Teil der Insel erkennst du an einer Ziffer
+the bigger roads from 100 on are next
+= als Nächstes kommen die größeren Straßen ab 100
+Roads from 100 to 198
+= Straßen von 100 bis 198
+Every 20 numbers you are one strip further east. 100 is at the west coast, 198 in Humacao at the east coast. Each strip goes from the south coast to the north coast.
+= Alle 20 Nummern bist du einen Streifen weiter im Osten. 100 ist an der Westküste, 198 in Humacao an der Ostküste. Jeder Streifen reicht von der Südküste bis zur Nordküste.

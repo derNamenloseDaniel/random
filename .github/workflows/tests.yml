@@ -48,11 +48,11 @@ jobs:
           - {group: digits, suites: address digits roads_zealand roads_iceland letters_malaysia codes_korea codes_cyprus codes_emirates codes_oman codes_lebanon codes_jordan numbers_israel codes_georgia codes_kyrgyzstan codes_kazakhstan numbers_denmark numbers_netherlands numbers_belgium letters_chile numbers_cambodia codes_laos codes_bhutan codes_nepal codes_bangladesh codes_srilanka numbers_latvia codes_lithuania codes_macedonia codes_montenegro codes_bosnia numbers_estonia codes_slovenia codes_serbia numbers_hungary numbers_bulgaria codes_romania letters_taiwan lessons_7 towntips version fresh preview preview_2}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
           - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all quiz_plates_usa lessons_usa}
-          - {group: codes, suites: codes_spain codes_sweden codes_croatia codes_czechia codes_slovakia codes_colombia roads_ukraine roads_ecuador codes_greece codes_portugal codes_africa codes_southern roads_southern codes_world lessons_codes lessons_codes_2 lessons_codes_3 codes_uruguay codes_bolivia roads_paraguay}
+          - {group: codes, suites: codes_spain codes_sweden codes_croatia codes_czechia codes_slovakia codes_colombia roads_ukraine roads_ecuador codes_greece codes_portugal codes_africa codes_southern roads_southern codes_world lessons_codes lessons_codes_2 lessons_codes_3 codes_uruguay codes_bolivia codes_guatemala codes_panama roads_paraguay roads_costa_rica roads_puerto_rico}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
           - {group: still, suites: still_1 still_2 still_3 lessons_green}
           - {group: result, suites: result_1 result_2 result_3 result_4}
-          - {group: overlap-1, suites: overlap_1 overlap_2 overlap_3 overlap_4 overlap_9 overlap_mideast overlap_13 overlap_14 overlap_10 overlap_11 overlap_12 overlap_africa overlap_southern overlap_south}
+          - {group: overlap-1, suites: overlap_1 overlap_2 overlap_3 overlap_4 overlap_9 overlap_mideast overlap_13 overlap_14 overlap_10 overlap_11 overlap_12 overlap_africa overlap_southern overlap_south overlap_central}
           - {group: overlap-2, suites: overlap_5 overlap_6 overlap_7 overlap_8 overlap_later overlap_share overlap_settings overlap_duel}
     defaults:
       run:

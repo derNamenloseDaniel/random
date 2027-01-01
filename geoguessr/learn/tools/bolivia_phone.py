@@ -47,7 +47,7 @@ if __name__ == "__main__":
     right = {d: any(d.startswith(c) for c in codes[k].split()) for d, k in N.items()}
     print("first digit:", sum(d[0] == k[0] for d, k in full), "of", len(full), "with eight digits in Wikidata,", " department:", sum(right.values()), "of", len(N), {name[k]: sum(v == k for v in N.values()) for k in name}, "others:", [(d, name[N[d]]) for d in N if not right[d]])
     G = dict(zip(G, shapely.coverage_simplify(shapely.set_precision(list(G.values()), .0001), .03))); own = unary_union(list(G.values()))
-    dep = [dict(key=k, n=name[k], a="466–469" if k == "466" else k, g=k[0], geom=G[k], city=city[k]) for k in G]; zone = [dict(key=k, n=n, g=k, geom=unary_union([G[d].buffer(.001) for d in G if d[0] == k]).buffer(-.001), city=city[big]) for k, (n, big) in ZONE.items()]
+    dep = [dict(key=k, n=name[k], a=k, g=k[0], geom=G[k], city=city[k]) for k in G]; zone = [dict(key=k, n=n, g=k, geom=unary_union([G[d].buffer(.001) for d in G if d[0] == k]).buffer(-.001), city=city[big]) for k, (n, big) in ZONE.items()]
     view = box(-85, -35, -45, 2); nb = [make_valid(q.shape(f["geometry"])).intersection(view) for f in q.rd(f"{SRC}/ne_10m_admin_0_countries.geojson")["features"] if f["properties"]["ADM0_A3"] != "BOL"]
     D = q.write(KEY, LEARN, P, {"1": zone, "2": dep}, base=dict(land=unary_union([g for g in nb if not g.is_empty]).difference(own.buffer(.015)).simplify(.012), names=[("Brazil", -60.5, -12.2), ("Peru", -69.45, -14.2), ("Chile", -69.1, -21.2), ("Argentina", -65.0, -22.7), ("Paraguay", -60.6, -20.9)], cities=CITIES), minarea=1)
     D["codes"] = codes; q.write_js(f"{LEARN}/data/{KEY}.js", "window.LEARN_DATA", D)

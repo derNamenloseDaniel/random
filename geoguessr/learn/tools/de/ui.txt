@@ -341,6 +341,68 @@ Sri Lanka, Bangladesh and Bhutan: phone codes. 021 in Sri Lanka is Jaffna, in th
 = Sri Lanka, Bangladesch und Bhutan: Vorwahlen. 021 ist in Sri Lanka Jaffna, ganz im Norden
 Privacy: the text now says party, as everywhere else, no longer live duel
 = Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell
+COSTA RICA
+= COSTA RICA
+Guatemala
+= Guatemala
+Eight digits without area codes, but the first ones give the region.
+= Acht Ziffern ohne Vorwahl, aber die ersten verraten das Gebiet.
+Panama
+= Panama
+Seven digits: the first one is the zone, the next ones the province.
+= Sieben Ziffern: Die erste ist die Zone, die nächsten die Provinz.
+Costa Rica
+= Costa Rica
+From 300 on, the first digit of a road is the province.
+= Ab 300 ist die erste Ziffer einer Straße die Provinz.
+Puerto Rico
+= Puerto Rico
+Odd digits are in the south, even ones in the north.
+= Ungerade Ziffern sind im Süden, gerade im Norden.
+From 300 on
+= Ab 300
+100 to 198
+= 100 bis 198
+The first two digits give the part of the country away: Where is 7767-1234?
+= Die ersten zwei Ziffern verraten den Teil des Landes: Wo ist 7767-1234?
+The third digit leads you to the area: Where is 7832-1234?
+= Die dritte Ziffer führt dich zum Gebiet: Wo ist 7832-1234?
+The first digit of a landline gives the zone away: Where is 998-1234?
+= Die erste Ziffer einer Festnetznummer verrät die Zone: Wo ist 998-1234?
+The next digits give the province away: Where is 757-1234?
+= Die nächsten Ziffern verraten die Provinz: Wo ist 757-1234?
+The first digit of a small road gives the province away: Where is road 911?
+= Die erste Ziffer einer kleinen Straße verrät die Provinz: Wo ist Straße 911?
+The main roads have one or two digits: Where does road 32 run?
+= Die Hauptstraßen haben eine oder zwei Ziffern: Wo verläuft Straße 32?
+Odd is south, even is north, 9 is the east: Where is the PR-512?
+= Ungerade ist Süden, gerade ist Norden, 9 ist der Osten: Wo ist die PR-512?
+Numbers from 100 on climb from west to east: Where is the PR-149?
+= Nummern ab 100 steigen von Westen nach Osten: Wo ist die PR-149?
+Guatemala City
+= Guatemala-Stadt
+Panama City
+= Panama-Stadt
+San José
+= San José
+San Juan
+= San Juan
+Four zones with two digits, and shops in the towns show the number
+= Vier Zonen mit zwei Ziffern, und Läden in den Orten zeigen die Nummer
+A smaller area, but the third digit is right less often
+= Ein kleineres Gebiet, aber die dritte Ziffer stimmt seltener
+Four zones with one digit
+= Vier Zonen mit einer Ziffer
+One of eight parts, and the digits are nearly always right
+= Einer von acht Teilen, und die Ziffern stimmen fast immer
+One digit gives one of seven provinces, and it is always right
+= Eine Ziffer verrät eine von sieben Provinzen, und sie stimmt immer
+Most pictures are on main roads, and a number is a line on the map
+= Die meisten Bilder sind auf Hauptstraßen, und eine Nummer ist eine Linie auf der Karte
+Numbers are at most crossings, and one digit gives the part of the island
+= Nummern stehen an den meisten Kreuzungen, und eine Ziffer verrät den Teil der Insel
+Five strips from west to east, but a few roads do not fit
+= Fünf Streifen von Westen nach Osten, aber ein paar Straßen passen nicht
 Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
 = Uruguay: Vorwahlen. 47 ist der Nordwesten, und 4722 ist Paysandú
 Bolivia: phone codes. 2 is the high west, and 25 is Oruro

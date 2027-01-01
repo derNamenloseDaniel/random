@@ -6108,3 +6108,70 @@ India
 ## phone-codes-sri-lanka
 India
 = Indien
+## phone-codes-guatemala
+Guatemala City
+= Guatemala-Stadt
+The west
+= Der Westen
+The south
+= Der Süden
+The north and east
+= Der Norden und Osten
+The western highlands
+= Das westliche Hochland
+Antigua and Chimaltenango
+= Antigua und Chimaltenango
+Escuintla and Santa Rosa
+= Escuintla und Santa Rosa
+The east
+= Der Osten
+Honduras
+= Honduras
+
+## phone-codes-panama
+Panama City and the east
+= Panama-Stadt und der Osten
+Panama City
+= Panama-Stadt
+The west
+= Der Westen
+The middle
+= Die Mitte
+Costa Rica
+= Costa Rica
+
+## road-numbers-costa-rica
+Nicaragua
+= Nicaragua
+Panama
+= Panama
+Pacific Ocean
+= Pazifischer Ozean
+Caribbean Sea
+= Karibisches Meer
+
+## road-numbers-puerto-rico
+Around Ponce
+= Rund um Ponce
+The southwest
+= Der Südwesten
+The northwest
+= Der Nordwesten
+The north
+= Der Norden
+The center and the southeast
+= Die Mitte und der Südosten
+San Juan and west of it
+= San Juan und westlich davon
+The east
+= Der Osten
+100 to 119
+= 100 bis 119
+120 to 139
+= 120 bis 139
+140 to 159
+= 140 bis 159
+160 to 179
+= 160 bis 179
+180 to 198
+= 180 bis 198

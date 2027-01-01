@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/puerto-rico-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"3":{"n":"Der Südwesten"},"4":{"n":"Der Nordwesten"},"5":{"n":"Rund um Ponce"},"6":{"n":"Der Norden"},"7":{"n":"Die Mitte und der Südosten"},"8":{"n":"San Juan und westlich davon"},"9":{"n":"Der Osten"}}},"2":{"items":{"100":{"n":"100 bis 119"},"120":{"n":"120 bis 139"},"140":{"n":"140 bis 159"},"160":{"n":"160 bis 179"},"180":{"n":"180 bis 198"}}}}}});

@@ -55,7 +55,7 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "sweden-phone": (q.Proj(10.8, 69.1, 30), "SWE", "SE", 5, .35, 45, (-8, 48, 45, 75)), "denmark-roads": (q.Proj(8.0, 57.8, 80), "DNK", "DK", 5, .35, 45, (2, 51, 21, 61)), "netherlands-roads": (q.Proj(3.2, 53.65, 128), "NLD", "NL", 5, .35, 45, (-1, 48.5, 12, 56)), "belgium-roads": (q.Proj(2.4, 51.6, 150), "BEL", "BE", 5, .35, 45, (-1, 47, 11, 54)),
        "hungary-roads": (q.Proj(16.0, 48.65, 98), "HUN", "HU", 5, .35, 45, (10, 42, 29, 52)),
        "bulgaria-roads": (q.Proj(22.3, 44.3, 105), "BGR", "BG", 5, .35, 45, (16, 37, 35, 48)),
-       "ukraine-roads": (q.Proj(22.0, 52.5, 46), "UKR", "UA", 5, .35, 45, (10, 38, 52, 59)), "uruguay-phone": (q.Proj(-58.6, -30.0, 95), "URY", "UY", 5, .35, 45, (-66, -42, -45, -23)), "bolivia-phone": (q.Proj(-69.8, -9.5, 45), "BOL", "BO", 5, .35, 45, (-85, -35, -45, 2)), "colombia-phone": (q.Proj(-79.2, 12.6, 50), "COL", "CO", 5, .35, 45, (-90, -14, -58, 20)),
+       "ukraine-roads": (q.Proj(22.0, 52.5, 46), "UKR", "UA", 5, .35, 45, (10, 38, 52, 59)), "guatemala-phone": (q.Proj(-92.25, 17.82, 128), "GTM", "GT", 5, .35, 45, (-100, 8, -80, 25)), "panama-phone": (q.Proj(-83.08, 9.68, 108), "PAN", "PA", 5, .35, 45, (-90, 2, -70, 14)), "uruguay-phone": (q.Proj(-58.6, -30.0, 95), "URY", "UY", 5, .35, 45, (-66, -42, -45, -23)), "bolivia-phone": (q.Proj(-69.8, -9.5, 45), "BOL", "BO", 5, .35, 45, (-85, -35, -45, 2)), "colombia-phone": (q.Proj(-79.2, 12.6, 50), "COL", "CO", 5, .35, 45, (-90, -14, -58, 20)),
        "romania-phone": (q.Proj(20.1, 48.4, 88), "ROU", "RO", 5, .35, 45, (14, 40, 35, 52)),
        "serbia-phone": (q.Proj(18.7, 46.3, 108), "SRB", "RS", 5, .35, 45, (13, 39, 27, 49)),
        "slovenia-phone": (q.Proj(13.35, 46.9, 200), "SVN", "SI", 5, .35, 45, (10, 43, 20, 49.5)),
@@ -198,6 +198,8 @@ else:
     BARE["HUN"] = [(16, 45.5, 23, 48.7), "Road", "Unknown"]
     BARE["BGR"] = [(22, 41, 29, 44.5), "Road", "Unknown"]
     BARE["UKR"] = [(22, 44.2, 40.4, 52.5), "Road", "Unknown"]
+    BARE["GTM"] = [(-92.3, 13.7, -88.2, 17.9), "Road", "Unknown"]
+    BARE["PAN"] = [(-83.1, 7.1, -77.1, 9.7), "Road", "Unknown"]
     BARE["URY"] = [(-58.5, -35, -53, -30), "Road", "Unknown"]
     BARE["BOL"] = [(-69.7, -23, -57.4, -9.6), "Road", "Unknown"]
     BARE["COL"] = [(-79.2, -4.4, -66.7, 12.6), "Road", "Unknown"]

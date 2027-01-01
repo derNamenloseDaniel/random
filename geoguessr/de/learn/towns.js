@@ -37,7 +37,7 @@
     latvia:"Riga|Valmiera|Cēsis|Alūksne|Rēzekne|Daugavpils|Jēkabpils|Jelgava|Liepāja|Ventspils|Valka|Gulbene|Madona|Bauska|Kuldīga|Talsi|Tukums|Saldus",
     estonia:"Tallinn|Rakvere|Paide|Rapla|Haapsalu|Narva|Jõgeva|Tartu|Viljandi|Pärnu|Põlva|Võru|Valga|Kuressaare|Kärdla",
     hungary:"Budapest",
-    bulgaria:"Sofia", ukraine:"Kyjiw", ecuador:"Quito", colombia:"Bogotá", uruguay:"Montevideo", bolivia:"La Paz", paraguay:"Asunción",
+    bulgaria:"Sofia", ukraine:"Kyjiw", ecuador:"Quito", colombia:"Bogotá", uruguay:"Montevideo", guatemala:"Guatemala-Stadt", panama:"Panama-Stadt", "costa-rica":"San José", "puerto-rico":"San Juan", bolivia:"La Paz", paraguay:"Asunción",
     chile:"Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca|Chillán|Concepción|Temuco|Valdivia|Puerto Montt|Coyhaique|Punta Arenas",
     india:"Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|Shillong|Itanagar|Aizawl|Panaji|Gandhinagar|Amaravati|Hyderabad|Gangtok|Thiruvananthapuram|Shimla|Dehradun|Chennai|Patna|Port Blair",
     indonesia:"Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang|Manado|Palu|Medan|Padang|Pontianak|Pangkal Pinang|Surabaya|Palangka Raya|Banjarmasin|Samarinda|Banda Aceh|Palembang|Bandar Lampung|Bengkulu|Jambi|Makassar|Mamuju|Kendari|Yogyakarta|Banjarbaru|Tanjung Selor|Gorontalo|Ambon|Sofifi|Manokwari|Sorong|Jayapura|Nabire|Wamena|Merauke",

@@ -45,7 +45,7 @@ window.LEARN = {
   layers:[{
     id:"state", label:"States",                // label = text on the switch (hidden if there is one layer)
     unit:["state", "states"],
-    ask:"name",                                // name | image | number | shield. A road layer also needs shield:"is", "us", "ec" (Ecuador), "py" (Paraguay), "zan" (South Africa N) or "zar" (South Africa R: diamond, with three digits a rectangle)
+    ask:"name",                                // name | image | number | shield. A road layer also needs shield:"is", "us", "ec" (Ecuador), "py" (Paraguay), "cr" (Costa Rica), "zan" (South Africa N) or "zar" (South Africa R: diamond, with three digits a rectangle)
     show:"abbr",                               // written on the study map: abbr | name | key | image | shield
     groups:{ west:{n:"West", h:28, s:78, k:"Optional: one short sentence that helps to remember this group."}, ... }, // h, s = hue and saturation
     hints:{ TX:"Optional: one short sentence about this item only." }

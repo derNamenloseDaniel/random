@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-181x all
+187x all
 asia
 7x continents
 2x country
@@ -392,6 +392,8 @@ silver
 2x synced
 {0}?day={1}&got={2}
 
+## data phone-codes-guatemala
+Zaragoza
 ## duel.js
 afterend
 close
@@ -1624,6 +1626,7 @@ Fell
 List
 Much
 Plate
+2x Rain
 
 ## data highway-signs-canada
 Eyre and Clyde
@@ -1730,6 +1733,7 @@ Fell
 List
 Much
 Plate
+2x Rain
 
 ## data phone-codes-italy
 Nicosia
@@ -1984,6 +1988,7 @@ List
 Much
 North Rhine-Westphalia
 Plate
+2x Rain
 
 ## data states-mexico
 2x Mazatán
