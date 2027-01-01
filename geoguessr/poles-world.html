@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/poles-world.html">
-<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=152"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
 <link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
-<script src="learn/data/world-poles.js?v=1"></script>
+<script src="learn/catalog.js?v=50"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/world-poles.js?v=2"></script>
 <script>
 window.LEARN = {
   views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
@@ -76,7 +76,8 @@ window.LEARN = {
       czsk:[[54, 0, 42, 89, "Two wide round poles"], [53.5, 54, 43, 11, "Tied together"]],
       nz:[[63.5, 9.5, 23, 28, "Silver band"], [70.5, 33.5, 9, 55, "Long groove"]],
       my:[[68, 18, 14, 36.5, "Black sticker, white letters"]],
-      cr:[[65, 5.5, 20, 40, "Pink paint"], [65, 41, 20, 48.5, "Or green, or both"]],
+      crnum:[[65.5, 7.5, 19, 58, "Yellow field, black numbers"]],
+      gt:[[65, 5.5, 20, 40, "Pink paint"], [65, 41, 20, 48.5, "Or green, or both"]],
       lb:[[61, 0, 27.5, 89.5, "Bright yellow lattice"]],
       tn:[[64, 0, 22, 88.5, "Thin gray lattice"]],
       mn:[[76.5, 32.5, 14.5, 56, "Block of concrete"], [67, 0, 15.5, 36.5, "Wooden pole above"]]
@@ -97,7 +98,7 @@ window.LEARN = {
       bg:[[11, 18, 16, 19, "Hook left, bent up"], [23.5, 33, 15.5, 18.5, "Hook right"], [11, 47.5, 16, 19, "Hook left again"]],
       ar:[[10, 18.5, 16.5, 16.5, "Straight arm, left"], [23.5, 33, 16.5, 16.5, "Straight arm, right"], [10, 47.5, 16.5, 16.5, "Left again"]],
       it:[[8.5, 15, 33, 23.5, "Insulators hang down"]],
-      pa:[[9, 18.5, 7, 18, "One on the left"], [28, 18.5, 13.5, 18, "Two on the right"]],
+      crpa:[[9, 18.5, 7, 18, "One on the left"], [28, 18.5, 13.5, 18, "Two on the right"]],
       do:[[20.5, 11.5, 22.5, 17.5, "Bar to one side only"], [65.5, 36.5, 19, 52.5, "Foot often painted"]],
       lv:[[11, 18.5, 16.5, 18.5, "Hook left"], [22.5, 33, 16.5, 18.5, "Hook right"], [11, 47.5, 16.5, 18.5, "Hook left again"]],
       north:[[19, 17, 12, 11, "Small metal cap"]],
@@ -135,11 +136,11 @@ window.LEARN = {
     {t:"Easy to recognize", keys:["br", "mx", "fr", "au", "id"], play:["you know the easy ones now", "the medium ones are next"]},
     {layer:"middle", t:"Ladders: how tall is one step?", ch:"medium ones", keys:["esfr", "pt", "kh", "ec", "cl"], html:`Short in Spain and France, very tall in Portugal.`},
     {layer:"middle", t:"Tiny holes and double poles", keys:["thla", "be", "vn", "czsk"]},
-    {layer:"middle", t:"Band, sticker or color", keys:["nz", "my", "cr"]},
+    {layer:"middle", t:"Band, sticker or color", keys:["nz", "my", "gt", "crnum"]},
     {layer:"middle", t:"Metal lattice and a concrete block", keys:["lb", "tn", "mn"], play:["you know the medium ones now", "the hard ones are next"]},
     {layer:"hard", t:"Trident or triangle", ch:"hard ones", keys:["uy", "in", "np", "al"], html:`Three tips are a trident. In Nepal there is a triangle below, in Albania the triangle is the top.`},
     {layer:"hard", t:"Hooks and arms", keys:["bg", "ar", "it"], html:`Hooks point up in Bulgaria, arms are straight in Argentina. In Italy everything hangs.`},
-    {layer:"hard", t:"Not the same on both sides", keys:["pa", "do"]},
+    {layer:"hard", t:"Not the same on both sides", keys:["crpa", "do"]},
     {layer:"hard", t:"Wood in Europe", keys:["lv", "north", "gbie", "de", "gr"], html:`Hooks, a cap, steps, a sticker or a lamp.`},
     {layer:"hard", t:"Wood in the rest of the world", keys:["usca", "ghke", "om", "bo"]},
     {layer:"hard", t:"Look at the foot", keys:["lt", "uakg", "bt"]},
@@ -153,5 +154,5 @@ window.LEARN = {
 </script>
 <script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
 <script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
-<script src="learn/quiz.js?v=119"></script><script src="learn/places/world-poles.js?v=2"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script><script src="learn/look.js?v=5"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/world-poles.js?v=3"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script><script src="learn/look.js?v=5"></script>
 </body></html>

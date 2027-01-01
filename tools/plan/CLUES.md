@@ -2,7 +2,7 @@
 
 Research for one quiz about all 119 countries with official Street View. All clues with sources are in `clues.json`, this file is written by `node tools/plan/clues_check.js --write`.
 
-119 of 119 countries: 117 sure, 2 not sure, 57 combinations of two or three signs. The check counts for each clue which other countries have all its signs. Lists marked data come from our own data. The others were written by hand for this and hold the countries that matter for the clue, so they can lack a country elsewhere.
+119 of 119 countries: 117 sure, 2 not sure, 56 combinations of two or three signs. The check counts for each clue which other countries have all its signs. Lists marked data come from our own data. The others were written by hand for this and hold the countries that matter for the clue, so they can lack a country elsewhere.
 
 ## Open: not sure
 
@@ -22,7 +22,6 @@ The other source is for the rest of the clue. Nothing speaks against these, but 
 | Chile | PARE + flat concrete poles with one or two long steps | One or two long steps |
 | Uruguay | PARE + three lines in the middle: yellow, white dashes, yellow | White dashes between two yellow lines |
 | Mexico | ALTO on the stop sign + concrete poles with eight sides | Concrete with eight sides |
-| Guatemala | ALTO + bars of a roof rack below you | Bars of a roof rack in the picture, below you |
 | U.S. Virgin Islands | Signs as in the USA + driving on the left | Road signs as in the USA |
 | Australia | White posts: red in front, gray at the back + driving on the left | White, red in front, gray at the back |
 | New Zealand | White posts with a red band around them + driving on the left | Red strip around the post |
@@ -68,6 +67,7 @@ What one sees of Google's own cars, and other things. All are drawn.
 
 | Country | Sign | Source |
 |---|---|---|
+| Guatemala | Bars of a roof rack in the picture, below you | https://www.plonkit.net/guatemala |
 | Guam | Green street name signs and thick concrete poles | https://www.plonkit.net/guam |
 | Ghana | Black tape on the right end of a bar of the roof rack | https://www.plonkit.net/ghana https://en.wikipedia.org/wiki/GeoGuessr |
 | Kenya | Black snorkel at the front of the Google car | https://www.plonkit.net/kenya |
@@ -99,7 +99,7 @@ The others are drawn in `geoguessr/learn/img/world-clues` by `learn/tools/clue_s
 | United States | SPEED LIMIT + two yellow lines in the middle | SPEED LIMIT + zwei gelbe Linien in der Mitte |  |
 | Canada | MAXIMUM on the speed sign | MAXIMUM auf dem Tempo-Schild |  |
 | Mexico | ALTO on the stop sign + concrete poles with eight sides | ALTO auf dem Stoppschild + achteckige Betonmasten |  |
-| Guatemala | ALTO + bars of a roof rack below you | ALTO + Stangen vom Dachgepäckträger unter dir |  |
+| Guatemala | ALTO on the stop sign + poles painted pink or green | ALTO auf dem Stoppschild + Masten in Rosa oder Grün |  |
 | Costa Rica | ALTO on the stop sign + red taxis | ALTO auf dem Stoppschild + rote Taxis |  |
 | Panama | ALTO + no plate at the front of the cars | ALTO + vorn kein Kennzeichen am Auto |  |
 | Dominican Republic | PARE + square concrete poles with a top like an L upside down | PARE + eckige Betonmasten, oben wie ein umgedrehtes L |  |

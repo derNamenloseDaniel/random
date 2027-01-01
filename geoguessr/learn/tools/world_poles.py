@@ -40,7 +40,8 @@ vn | tiny | Holes in the lower half, often two poles | VN | KH | Concrete, two o
 czsk | body | Two wide round poles tied together | CZ SK | AR | Concrete. Single ones are just as wide. | geomastr |
 nz | body | Long groove and a silver band | NZ | | The band keeps possums from climbing up. | geomastr |
 my | body | Black sticker with white letters | MY | | Only on the mainland. In Sarawak the stickers are white. | geomastr |
-cr | body | Pink or green paint | CR | | Sometimes both colors on one pole. | geomastr |
+gt | body | Pink or green paint | GT | | Sometimes both colors on one pole. Most of the all green ones are in the southeast. | plonkit/guatemala |
+crnum | body | Yellow field with numbers | CR | | Two or three parts below each other. | plonkit/costa-rica |
 lb | body | Lattice in bright yellow | LB | | Metal, open on all sides. | geomastr |
 tn | body | Thin gray lattice | TN | BG IL SN | The most common pole there. | geometas |
 mn | body | Wood on a block of concrete | MN | RU SK | Alone on the open steppe. | geomastr |
@@ -53,7 +54,7 @@ al | top | Triangle standing on its point | AL | RS | The crossbar rests on two 
 bg | top | Three large hooks, left and right | BG | | Round concrete, the hooks point up. | geomastr |
 ar | top | Three arms, left and right | AR | | Round concrete. Often two or three poles joined. | geomastr |
 it | top | Three insulators hang from a raised bar | IT | FR ES PT SN | Like a trident upside down. | geomastr |
-pa | top | One insulator left, two right | PA | LA | Round concrete, the insulators are long and silver. | geomastr |
+crpa | top | One insulator left, two right | CR PA | LA | Round concrete, long silver insulators. In Costa Rica the bar often has slanted supports. | plonkit/costa-rica |
 do | top | Top like an L upside down | DO | | Square concrete, the foot is often painted. | geomastr |
 lv | wood | Hooks left, right, left | LV | HR | Often two poles lean together like an A. | geomastr |
 north | wood | Wood with a small metal cap | NO SE FI EE | | The cap is black in Sweden. | geomastr |
@@ -106,6 +107,7 @@ TOP = {
     "hooks": lambda x, y: arms(x, y, 1), "arms": lambda x, y: arms(x, y, 0),
     "hang": lambda x, y: line([(x - 27, y + 6), (x - 17, y - 5), (x + 17, y - 5), (x + 27, y + 6)], w=4) + ins(x - 27, y + 6, 0) + ins(x + 27, y + 6, 0) + line([(x, y - 5), (x + 11, y - 5)], w=4) + ins(x + 11, y - 4, 0),
     "onetwo": lambda x, y: rect(x - 29, y + 14, 58, 4, LINE, 1) + "".join(ins(x + d, y + 14, 1, "#8f9aa5", 17) for d in (-25, 13, 26)),
+    "onetwobars": lambda x, y: line([(x - 21, y + 16), (x, y + 35), (x + 21, y + 16)], w=3) + TOP["onetwo"](x, y),
     "ell": lambda x, y: rect(x - 5, y - 1, 38, 6, LINE, 1) + "".join(ins(x + d, y - 1) for d in (4, 17, 29)),
     "cap": lambda x, y: path([(x - 9, y + 3), (x - 6, y - 5), (x + 6, y - 5), (x + 9, y + 3)], BK) + cross(x, y, 26, 18, side=(-1, 1)),
     "lamp": lambda x, y: "".join(ins(x - 9, y + 12 + k * 11, 1, "#e9e3d5", 9) for k in range(5)) + line([(x + 4, y + 26), (x + 22, y + 20)], w=2.5) + f'<path d="M{n1(x + 12)},{n1(y + 27)}Q{n1(x + 22)},{n1(y + 14)} {n1(x + 32)},{n1(y + 27)}Z" fill="#e8e6da"{EDGE}/>' + circ(x + 22, y + 29, 3.4, "#ffe58a", EDGE),
@@ -148,9 +150,10 @@ POLE = {
     "thla": P(CON, 0, 34, "none", lambda x, w: ROW(x, 3, 130, 13, 5, 5, "#4f5358", 3), up=lambda x, w: ROW(x, 32, 130, 9, 2.6, 2.6, "#4f5358", 1)), "be": P(CON, 0, 34, "none", lambda x, w: ROW(x, 3, 130, 13, 5, 5, "#4f5358", 3), lambda x, w: rect(x - w / 2 - 2, 27, w + 4, 5, "#7c8891", 1, EDGE) + rect(x - w / 2 - 2, 66, w + 4, 5, "#7c8891", 1, EDGE)),
     "vn": P(CON, 0, 26, "none", lambda x, w: ROW(x, 24, 124, 25, 11, 17, HOLE, 4), kind="two"), "czsk": P(CON, 1, 38, "none", None, lambda x, w: "".join(rect(x - 40, y, 80, 7, "#7c8891", 1, EDGE) for y in (26, 74)), kind="two"),
     "nz": P(CON, 0, 38, "none", lambda x, w: rect(x - 6, 0, 12, H, STEP, 0, EDGE), lambda x, w: rect(x - w / 2 - 1, 16, w + 2, 30, "#eef2f5", 1, OUT)), "my": P(CON, 1, 36, "none", lambda x, w: rect(x - 11, 26, 22, 42, BK, 1) + "".join(rect(x - 6 + (k % 2), 32 + k * 8, 12 - 2 * (k % 2), 4, WHITE) for k in range(4))),
-    "cr": P(CON, 1, 34, "none", lambda x, w: rect(x - w / 2, 10, w, 46, "#ee5fa5") + rect(x - w / 2, 56, w, 70, "#2fa568")), "lb": P(YE, 0, 46, "none", kind="lattice"), "tn": P("#7e8992", 0, 34, "none", kind="lattice"),
+    "crnum": P(CON, 1, 38, "onetwobars", lambda x, w: rect(x - w / 2, 10, w, 75, YE) + "".join(rect(x - w / 2, y, w, 2.5, BK) for y in (34, 59)) + "".join(f'<text x="{n1(x)}" y="{y}" font-size="17" font-family="Arial" font-weight="700" fill="{BK}" text-anchor="middle">{t}</text>' for y, t in ((29, "60"), (54, "24"), (79, "7")))),
+    "gt": P(CON, 1, 34, "none", lambda x, w: rect(x - w / 2, 10, w, 46, "#ee5fa5") + rect(x - w / 2, 56, w, 70, "#2fa568")), "lb": P(YE, 0, 46, "none", kind="lattice"), "tn": P("#7e8992", 0, 34, "none", kind="lattice"),
     "mn": P(WOOD, 1, 24, "none", None, lambda x, w: rect(x + 7, 46, 21, 76, CON, 2, OUT) + rect(x - 14, 60, 43, 4, LINE, 1) + rect(x - 14, 90, 43, 4, LINE, 1), kind="wood"),
-    "uy": P(CON, 1, 30, "utrident"), "in": P(CON, 0, 32, "trident"), "np": P(CON, 0, 32, "ntrident"), "al": P(CON, 1, 30, "triangle"), "bg": P(CON, 1, 32, "hooks"), "ar": P(CON, 1, 32, "arms"), "it": P(CON, 1, 30, "hang"), "pa": P(CON, 1, 32, "onetwo"),
+    "uy": P(CON, 1, 30, "utrident"), "in": P(CON, 0, 32, "trident"), "np": P(CON, 0, 32, "ntrident"), "al": P(CON, 1, 30, "triangle"), "bg": P(CON, 1, 32, "hooks"), "ar": P(CON, 1, 32, "arms"), "it": P(CON, 1, 30, "hang"), "crpa": P(CON, 1, 32, "onetwo"),
     "do": P(CON, 0, 32, "ell", lambda x, w: rect(x - w / 2, 50, w, 80, "#4b8fd0")), "lv": P(WOOD, 1, 26, "hooks", kind="a"), "north": P(WOOD, 1, 28, "cap", kind="wood"),
     "gbie": P(WOOD, 1, 32, "none", lambda x, w: rect(x - 9, 40, 18, 22, YE, 1, EDGE) + path([(x - 5, 57), (x, 45), (x + 5, 57)], BK), lambda x, w: "".join(rect(x + (w / 2 - 1 if k % 2 else -w / 2 - 9), 4 + k * 13, 10, 3, LINE, 1) for k in range(6)), kind="wood"),
     "de": P(WOOD, 1, 32, "none", lambda x, w: rect(x - 9, 38, 18, 12, WHITE, 1, EDGE), kind="wood"), "gr": P(DARK, 1, 30, "lamp", kind="wood"), "usca": P(WOOD, 1, 30, "raised", kind="wood"), "ghke": P(WOOD, 1, 28, "metalbar", kind="wood"), "om": P(DARK, 1, 28, "above", kind="wood"),

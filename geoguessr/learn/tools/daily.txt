@@ -39,7 +39,7 @@
 2027-02-02 codes/end/qa germany-phone/1/7 thailand-roads/1/4 japan-phone/1/7 pairs/asia/ghkeOwright brazil-states/state/BA bollards/middle/za usa-states/state/ND chevrons/easy/brblack plates/both/rw
 2027-02-03 bollards/easy/lk italy-phone/1/5 ireland-roads/1/5 canada-provinces/province/NB brazil-phone/1/3 poles/easy/co pairs/america/uscaOwspeedlimit plates/plate/bluebar poles/middle/pt india-languages/all/hi
 2027-02-04 germany-states/state/SN france-phone/1/4 thailand-roads/1/3 pairs/europe/sihrWrhr poland-roads/1/3 pairs/america/aruyLitriple codes/end/ba writing/street/ulice usa-signs/sign/MO plates/both/dk
-2027-02-05 thailand-phone/1/4 pairs/asia/ghkePlsquare japan-phone/1/8 bollards/middle/kz usa-states/state/NM poles/middle/cr brazil-states/state/PI writing/letter/bg plates/plate/japan india-languages/all/ur
+2027-02-05 japan-phone/1/8 pairs/asia/ghkePlsquare thailand-phone/1/4 usa-states/state/NM bollards/middle/kz brazil-states/state/PI plates/plate/japan india-languages/all/ur poles/middle/crnum writing/letter/bg
 2027-02-06 writing/script/devanagari france-phone/1/1 bollards/easy/fr poles/easy/pl brazil-phone/1/9 pairs/america/coecWrcarrera chevrons/easy/ieblack canada-signs/sign/ON japan-poles/plate/kansai usa-signs/sign/WI
 2027-02-07 italy-phone/1/8 bollards/easy/pl thailand-phone/1/7 writing/script/korean poles/easy/au canada-provinces/province/YT bollards/middle/my brazil-states/state/AC plates/plate/yellow india-languages/all/te
 2027-02-08 germany-phone/1/4 poland-roads/1/7 writing/script/georgian japan-phone/1/9 ireland-roads/1/3 pairs/asia/twkrWrchinese codes/end/sm chevrons/easy/myborder plates/plate/greenframe usa-states/state/NY
@@ -57,7 +57,7 @@
 2027-02-20 writing/script/bengali bollards/easy/tr thailand-phone/1/5 poles/easy/kr france-phone/1/1 germany-states/state/ST plates/plate/green brazil-states/state/AM japan-poles/plate/hokuriku writing/letter/se
 2027-02-21 poles/easy/mx japan-phone/1/8 bollards/easy/pl poland-roads/1/6 brazil-phone/1/3 usa-states/state/MT poles/middle/kh writing/street/rruga chevrons/easy/hured india-languages/all/mr
 2027-02-22 germany-phone/1/3 writing/script/chinese thailand-phone/1/7 ireland-roads/1/7 pairs/asia/kgmnBokg japan-poles/plate/tokyo plates/plate/square bollards/middle/thla plates/both/nl usa-signs/sign/WY
-2027-02-23 germany-states/state/MV france-phone/1/2 poles/easy/jp pairs/europe/ptesArsKYi codes/end/py usa-states/state/NC pairs/america/crpaPopa writing/letter/is canada-signs/sign/BC india-languages/all/lus
+2027-02-23 france-phone/1/2 germany-states/state/MV poles/easy/jp pairs/europe/ptesArsKYi codes/end/py pairs/america/ecpeBope canada-signs/sign/BC writing/letter/is usa-states/state/NC india-languages/all/lus
 2027-02-24 bollards/easy/tw italy-phone/1/9 canada-provinces/province/SK japan-phone/1/5 brazil-states/state/AC plates/plate/van pairs/america/peboLimix poles/middle/cl writing/street/gasse usa-signs/sign/IN
 2027-02-25 ireland-roads/1/1 brazil-phone/1/5 germany-states/state/SH pairs/asia/inbdPoin bollards/middle/nl pairs/europe/gbieBogb canada-signs/sign/ON chevrons/easy/kzyellow poles/middle/mn india-languages/all/bn
 2027-02-26 thailand-roads/1/1 bollards/easy/lk japan-phone/1/9 poles/easy/co germany-phone/1/2 usa-states/state/WY codes/end/ie brazil-states/state/RO writing/letter/fi plates/both/il
@@ -87,7 +87,7 @@
 2027-03-22 japan-phone/1/8 writing/script/georgian brazil-phone/1/9 pairs/europe/nodkWrvej canada-signs/sign/MB usa-states/state/IA plates/plate/fade codes/end/np bollards/middle/czsk india-languages/all/ta
 2027-03-23 france-phone/1/2 bollards/easy/nz ireland-roads/1/4 writing/script/hebrew poland-roads/1/2 italy-phone/1/4 brazil-states/state/GO chevrons/easy/ltred bollards/middle/kr writing/letter/ee
 2027-03-24 canada-provinces/province/SK brazil-phone/1/6 pairs/europe/grcyOwright germany-phone/1/2 writing/script/chinese bollards/easy/mn usa-states/state/GA writing/street/stryd codes/end/ee japan-poles/plate/shikoku
-2027-03-25 japan-phone/1/5 writing/script/tibetan germany-states/state/BB thailand-phone/1/3 pairs/america/clarArtWRk brazil-states/state/TO poles/middle/cr plates/plate/orange india-languages/all/gu plates/both/np
+2027-03-25 thailand-phone/1/3 writing/script/tibetan japan-phone/1/5 germany-states/state/BB pairs/america/clarArtWRk brazil-states/state/TO poles/middle/gt plates/plate/orange india-languages/all/gu plates/both/np
 2027-03-26 brazil-phone/1/3 canada-provinces/province/BC poles/easy/fr bollards/easy/gb writing/script/korean thailand-roads/1/1 pairs/asia/inbdWrdevanagari japan-poles/plate/kansai usa-signs/sign/OH writing/letter/cz
 2027-03-27 poles/easy/hu writing/script/thai ireland-roads/1/6 france-phone/1/3 pairs/europe/frbePobe italy-phone/1/6 brazil-states/state/RR plates/plate/green india-languages/all/as plates/both/kg
 2027-03-28 brazil-phone/1/8 poles/easy/id japan-phone/1/9 writing/script/lao poland-roads/1/8 pairs/america/ecpeBoec thailand-roads/1/2 chevrons/easy/nzspeed usa-states/state/IN codes/end/vi

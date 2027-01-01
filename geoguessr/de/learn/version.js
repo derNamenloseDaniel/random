@@ -177,7 +177,7 @@
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: Karte der Provinzen mit Suche"]]}
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
-  const COUNTRIES = [76, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
+  const COUNTRIES = [76, 87], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
   const PLAN = {goal:"Ein Quiz für jedes Land", done:COUNTRIES, side:[], next:`Alle ${ALL} Länder und Gebiete erkennen, sogar die Weihnachtsinsel`};
   const KINDS = [["new", "M8 2v12M2 8h12", "Neu"], ["better", "M8 14V3M3 8l5-5 5 5", "Besser"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Behoben"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;

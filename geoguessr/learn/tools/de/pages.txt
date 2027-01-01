@@ -10495,6 +10495,9 @@ large holes down to the ground
 = großen Löchern bis zum Boden
 Kulcsár Dávid
 = Kulcsár Dávid
+Yellow field, black numbers
+= Gelbes Feld, schwarze Zahlen
+
 ## pairs-world
 Lookalike countries: Asia
 = Ähnliche Länder: Asien
@@ -10956,10 +10959,6 @@ Turquoise bar on top
 = Türkiser Balken oben
 Only at the back
 = Nur hinten am Auto
-One on the left
-= Einer links
-Two on the right
-= Zwei rechts
 Taxis, buses and trucks
 = Taxis, Busse und Lkw
 Orange plate
@@ -11234,8 +11233,6 @@ Rings on the post are Guatemala.
 = Ringe am Pfosten sind Guatemala.
 Costa Rica or Panama?
 = Costa Rica oder Panama?
-No plate in front is Panama.
-= Kein Kennzeichen vorne ist Panama.
 Ecuador or Colombia?
 = Ecuador oder Kolumbien?
 A yellow plate is Colombia.
@@ -11288,6 +11285,15 @@ White
 = Weißes
 LHOON
 = LHOON
+Yellow field, black numbers
+= Gelbes Feld, schwarze Zahlen
+Yellow triangle
+= Gelbes Dreieck
+Checkered stripe
+= Karierter Streifen
+Red taxis are Costa Rica, yellow ones Panama.
+= Rote Taxis sind Costa Rica, gelbe Panama.
+
 ## pole-plates-japan
 Pole plates of Japan
 = Mastschilder in Japan

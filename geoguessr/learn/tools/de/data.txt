@@ -3990,8 +3990,6 @@ The band keeps possums from climbing up.
 = Das Band hält Possums vom Klettern ab.
 Only on the mainland. In Sarawak the stickers are white.
 = Nur auf dem Festland. In Sarawak sind die Aufkleber weiß.
-Sometimes both colors on one pole.
-= Manchmal beide Farben an einem Mast.
 Metal, open on all sides.
 = Metall, auf allen Seiten offen.
 The most common pole there.
@@ -4012,8 +4010,6 @@ Round concrete. Often two or three poles joined.
 = Runder Beton. Oft sind zwei oder drei Masten verbunden.
 Like a trident upside down.
 = Wie ein Dreizack, der auf dem Kopf steht.
-Round concrete, the insulators are long and silver.
-= Runder Beton, die Isolatoren sind lang und silbern.
 Square concrete, the foot is often painted.
 = Eckiger Beton, der Fuß ist oft bemalt.
 Often two poles lean together like an A.
@@ -4166,6 +4162,15 @@ Square, with a white foot
 = Eckig, mit weißem Fuß
 Thin metal with a black foot
 = Dünnes Metall mit schwarzem Fuß
+Sometimes both colors on one pole. Most of the all green ones are in the southeast.
+= Manchmal beide Farben an einem Mast. Ganz grüne stehen meist im Südosten.
+Yellow field with numbers
+= Gelbes Feld mit Zahlen
+Two or three parts below each other.
+= Zwei oder drei Teile untereinander.
+Round concrete, long silver insulators. In Costa Rica the bar often has slanted supports.
+= Runder Beton, lange silberne Isolatoren. In Costa Rica hat der Querbalken oft schräge Stützen.
+
 ## pairs-world
 Black arrow on white
 = Schwarzer Pfeil auf Weiß
@@ -4479,12 +4484,8 @@ Often letters or numbers pressed into the side.
 = Oft sind Buchstaben oder Zahlen in die Seite geprägt.
 White with a small tip. Bollards are rare there.
 = Weiß mit kleiner Spitze. Leitpfosten sind dort selten.
-Sometimes both colors on one pole.
-= Manchmal beide Farben an einem Mast.
 Short, and only at the back of the car.
 = Kurz und nur hinten am Auto.
-Round concrete, the insulators are long and silver.
-= Runder Beton, die Isolatoren sind lang und silbern.
 Normal cars are white.
 = Normale Autos haben Weiß.
 The only ladder like this in Latin America.
@@ -4769,8 +4770,6 @@ Pink or green paint
 = Rosa oder grüne Farbe
 Turquoise bar on top, none in front
 = Türkiser Balken oben, vorne keines
-One insulator left, two right
-= Links ein Isolator, rechts zwei
 Orange on taxis, buses and trucks
 = Orange an Taxis, Bussen und Lkw
 Many small steps
@@ -4821,6 +4820,21 @@ SPEED LIMIT
 = SPEED LIMIT
 MAXIMUM
 = MAXIMUM
+Sometimes both colors on one pole. Most of the all green ones are in the southeast.
+= Manchmal beide Farben an einem Mast. Ganz grüne stehen meist im Südosten.
+Yellow field with numbers
+= Gelbes Feld mit Zahlen
+Two or three parts below each other.
+= Zwei oder drei Teile untereinander.
+Red taxis
+= Rote Taxis
+With a yellow triangle on the door.
+= Mit gelbem Dreieck auf der Tür.
+Yellow taxis
+= Gelbe Taxis
+With a checkered stripe along the side.
+= Mit kariertem Streifen an der Seite.
+
 ## prefectures-japan
 042, 044 to 046
 = 042, 044 bis 046

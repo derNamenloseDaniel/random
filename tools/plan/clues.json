@@ -166,6 +166,13 @@
    ],
    "data": "world-poles.js"
   },
+  "poles/middle/gt": {
+   "en": "Pink or green paint",
+   "on": [
+    "GT"
+   ],
+   "data": "world-poles.js"
+  },
   "roofbars": {
    "en": "Bars of a roof rack in the picture, below you",
    "on": [
@@ -2016,20 +2023,30 @@
    "name": "Guatemala",
    "continent": "northam",
    "clue": {
-    "en": "ALTO + bars of a roof rack below you",
-    "de": "ALTO + Stangen vom Dachgepäckträger unter dir"
+    "en": "ALTO on the stop sign + poles painted pink or green",
+    "de": "ALTO auf dem Stoppschild + Masten in Rosa oder Grün"
    },
-   "combination": true,
+   "combination": false,
    "parts": [
     "alto",
-    "roofbars"
+    "poles/middle/gt"
    ],
    "left": {},
-   "check": "In all pictures taken by car, with the mirrors. Poles are often painted pink or green, and our data says the same of Costa Rica: one of the two guides is wrong, so paint is no clue.",
-   "sure": "sure",
-   "one_page": [
-    "roofbars"
+   "more": [
+    {
+     "sign": "roofbars",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/roofbars.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/guatemala",
+       "read": "page"
+      }
+     ]
+    }
    ],
+   "check": "Sometimes both colors on one pole. The bars of a roof rack are below you in all pictures taken by car.",
+   "sure": "sure",
    "ours": [
     {
      "sign": "alto",
@@ -2037,9 +2054,9 @@
      "img": "geoguessr/learn/img/world-clues/alto.svg"
     },
     {
-     "sign": "roofbars",
-     "where": "own drawing",
-     "img": "geoguessr/learn/img/world-clues/roofbars.svg"
+     "sign": "poles/middle/gt",
+     "where": "world-poles.js middle/gt",
+     "img": "geoguessr/learn/img/world-poles/gt.svg"
     }
    ],
    "sources": [
@@ -2048,8 +2065,12 @@
      "read": "page"
     },
     {
-     "u": "https://www.plonkit.net/guatemala",
+     "u": "https://geomastr.com/country/guatemala",
      "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/guatemala",
+     "read": "repo"
     }
    ]
   },
@@ -2066,7 +2087,7 @@
     "redtaxi"
    ],
    "left": {},
-   "check": "Panama has yellow taxis. The plates look light blue when blurred, because the writing is blue. The pink or green paint on poles is no clue: another guide gives it to Guatemala.",
+   "check": "Panama has yellow taxis. Many poles have a yellow field with numbers. The plates look light blue when blurred, because the writing is blue.",
    "sure": "sure",
    "ours": [
     {

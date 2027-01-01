@@ -2549,8 +2549,8 @@ Start with the easy poles of the world, then the regions of one country.
 = Fang mit den leichten Masten der Welt an, dann kommen die Regionen eines Landes.
 Utility poles
 = Strommasten
-50 poles, each with its top and its foot: easy, medium and hard.
-= 50 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
+51 poles, each with its top and its foot: easy, medium and hard.
+= 51 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
 50 utility poles of the world, with Teach me
 = 50 Strommasten der Welt, mit Lernmodus
 road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference arrow arrows chevron chevrons curve curves turn
