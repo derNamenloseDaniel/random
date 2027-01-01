@@ -46,6 +46,30 @@ is
 /party
 = /party
 ## *
+Install app
+= App installieren
+Learnable Maps as an app
+= Learnable Maps als App
+Its own icon, full screen, free.
+= Eigenes Symbol, Vollbild, kostenlos.
+Stay in the browser
+= Im Browser bleiben
+Tap “Share”
+= Tippe auf „Teilen“
+“Add to Home Screen”
+= „Zum Home-Bildschirm“
+Open the menu of the browser
+= Öffne das Menü des Browsers
+“Install app” or “Add to Home screen”
+= „App installieren“ oder „Zum Startbildschirm hinzufügen“
+Played in the browser before?
+= Schon im Browser gespielt?
+Then bring your progress along. The code for it is in the browser: Profile, “Transfer and sync progress”.
+= Dann nimm deinen Fortschritt mit. Den Code dafür zeigt der Browser: Profil, „Fortschritt übertragen und synchronisieren“.
+Enter the code
+= Code eingeben
+Start new
+= Neu anfangen
 Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north.
 = Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden.
 Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province.

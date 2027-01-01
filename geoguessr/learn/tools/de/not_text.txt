@@ -1,6 +1,10 @@
 # Strings that nobody reads on the pages although their place in the code does not tell: classes, ids, keys, messages to the store. And names that stay as they are. See tools/translate.js and "Languages" in QUIZ.md
 # "## friends.js" or "## states-usa" (its page) or "## data states-usa" (its names in learn/data/ and learn/geo/) = where they stand, then one string per line, sorted by code. "3x done" = it stands there three times. Longer ones are cut, with a sum of the whole
 
+## app.js
+4x got
+2x no
+
 ## atlas.js
 #acard
 #aclose
@@ -845,11 +849,18 @@ us
 #ffc628
 #ffd9a8
 #fff
+../app-de.webmanifest
+3x app
+app.webmanifest
+appinstalled
+apple-touch-icon
 5x bar
+beforeinstallprompt
 bollard
 chevron
 city
 class
+click
 clues
 3x code
 daily
@@ -858,11 +869,13 @@ discord
 fill-rule="evenodd"
 6x friends
 gear
+got
 imprint.html
 join
 3x later
 learn.last
 learn.path
+learn/app/180.png
 learnable-bollards-world.html
 learnable-chevrons-world.html
 learnable-cities-world.html
@@ -878,12 +891,14 @@ learnable-world.html
 learnable-writing-world.html
 lines
 list
+manifest
 3x maps
 3x me
-4x menu
+5x menu
 more
 2x news
 6x next
+no
 opacity=".5"
 opacity=".9"
 pairs
@@ -897,6 +912,7 @@ script
 settings
 sound
 sources.html
+steps
 world
 {0}#open={1}
 
