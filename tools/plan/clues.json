@@ -1,0 +1,6581 @@
+{
+ "about": "The simplest clue for each country with official Street View, for one quiz about all of them. Research only, nothing is built from it yet. parts are signs; a country fits if it is in the list of every part, the others that fit are explained in left. ours = a picture or drawing that is there already. read: page = opened and checked, repo = source of our own data, search = seen in a search result only.",
+ "signs": {
+  "pare": {
+   "en": "PARE on the stop sign",
+   "on": [
+    "CO",
+    "EC",
+    "PE",
+    "BO",
+    "CL",
+    "BR",
+    "PY",
+    "UY",
+    "AR",
+    "DO",
+    "PR"
+   ]
+  },
+  "plates/plate/yellow": {
+   "en": "Yellow without a strip",
+   "on": [
+    "CO",
+    "LA",
+    "NA",
+    "OM",
+    "AU",
+    "PE",
+    "CX",
+    "JP"
+   ],
+   "data": "world-plates.js"
+  },
+  "bollards/easy/ec": {
+   "en": "Round, two red rings",
+   "on": [
+    "EC"
+   ],
+   "data": "world-bollards.js"
+  },
+  "striped": {
+   "en": "Sign posts striped black and white",
+   "on": [
+    "PE",
+    "AE",
+    "JO"
+   ]
+  },
+  "bluetext": {
+   "en": "Blue characters on a white plate",
+   "on": [
+    "BO",
+    "LS",
+    "SM",
+    "MC",
+    "NG",
+    "AX"
+   ]
+  },
+  "poles/middle/cl": {
+   "en": "One or two long steps",
+   "on": [
+    "CL"
+   ],
+   "data": "world-poles.js"
+  },
+  "writing/street/rua": {
+   "en": "rua",
+   "on": [
+    "PT",
+    "BR",
+    "ST",
+    "MO"
+   ],
+   "data": "world-writing.js"
+  },
+  "pynum": {
+   "en": "PY and two digits on the road signs",
+   "on": [
+    "PY"
+   ]
+  },
+  "lines/special/triple": {
+   "en": "White dashes between two yellow lines",
+   "on": [
+    "UY",
+    "CA",
+    "PH"
+   ],
+   "data": "world-lines.js"
+  },
+  "plates/plate/dot": {
+   "en": "White with a black dot in the middle",
+   "on": [
+    "AR"
+   ],
+   "data": "world-plates.js"
+  },
+  "speed": {
+   "en": "SPEED LIMIT on a tall white sign, in miles",
+   "on": [
+    "US",
+    "GU",
+    "MP",
+    "AS",
+    "VI"
+   ]
+  },
+  "yellowmid": {
+   "en": "Yellow line in the middle",
+   "on": [
+    "NO",
+    "US",
+    "CA",
+    "MX",
+    "GT",
+    "CR",
+    "PA",
+    "DO",
+    "PR",
+    "GU",
+    "MP",
+    "AS",
+    "VI",
+    "BR",
+    "CO",
+    "EC",
+    "PE",
+    "BO",
+    "PY",
+    "UY",
+    "AR",
+    "KR",
+    "JP",
+    "TW",
+    "TH",
+    "PH",
+    "AE",
+    "LB"
+   ]
+  },
+  "maximum": {
+   "en": "MAXIMUM on a tall white sign, in kilometers",
+   "on": [
+    "CA"
+   ]
+  },
+  "alto": {
+   "en": "ALTO on the stop sign",
+   "on": [
+    "MX",
+    "GT",
+    "CR",
+    "PA"
+   ]
+  },
+  "poles/easy/mx": {
+   "en": "Concrete with eight sides",
+   "on": [
+    "MX",
+    "CO",
+    "GU"
+   ],
+   "data": "world-poles.js"
+  },
+  "roofbars": {
+   "en": "Bars of a roof rack in the picture, below you",
+   "on": [
+    "GT",
+    "DO",
+    "CW",
+    "SN",
+    "GH",
+    "RE"
+   ]
+  },
+  "poles/middle/cr": {
+   "en": "Pink or green paint",
+   "on": [
+    "CR"
+   ],
+   "data": "world-poles.js"
+  },
+  "plates/plate/nofront": {
+   "en": "None in front",
+   "on": [
+    "PA",
+    "DO",
+    "PR",
+    "US",
+    "CA"
+   ],
+   "data": "world-plates.js"
+  },
+  "greenland": {
+   "en": "Greenlandic: very long words with many q and double vowels",
+   "on": [
+    "GL"
+   ]
+  },
+  "stepped": {
+   "en": "White stone roofs built like steps",
+   "on": [
+    "BM"
+   ]
+  },
+  "papia": {
+   "en": "Papiamentu, the street is called kaya",
+   "on": [
+    "CW"
+   ]
+  },
+  "writing/street/straat": {
+   "en": "-straat, -laan",
+   "on": [
+    "NL",
+    "BE",
+    "ZA",
+    "NA",
+    "CW"
+   ],
+   "data": "world-writing.js"
+  },
+  "american": {
+   "en": "Road signs as in the USA",
+   "on": [
+    "US",
+    "PR",
+    "GU",
+    "MP",
+    "AS",
+    "VI"
+   ]
+  },
+  "left": {
+   "en": "Driving on the left",
+   "on": [
+    "GB",
+    "IE",
+    "MT",
+    "CY",
+    "IM",
+    "JE",
+    "ZA",
+    "NA",
+    "BW",
+    "LS",
+    "SZ",
+    "KE",
+    "UG",
+    "IN",
+    "NP",
+    "BT",
+    "BD",
+    "LK",
+    "TH",
+    "MY",
+    "SG",
+    "ID",
+    "HK",
+    "MO",
+    "JP",
+    "AU",
+    "NZ",
+    "CX",
+    "BM",
+    "VI"
+   ]
+  },
+  "bollards/easy/au": {
+   "en": "White, red in front, gray at the back",
+   "on": [
+    "AU",
+    "CX"
+   ],
+   "data": "world-bollards.js"
+  },
+  "bollards/easy/nz": {
+   "en": "Red strip around the post",
+   "on": [
+    "NZ"
+   ],
+   "data": "world-bollards.js"
+  },
+  "guam": {
+   "en": "Road shield with GUAM",
+   "on": [
+    "GU"
+   ]
+  },
+  "pacificwood": {
+   "en": "Wooden power poles on a small Pacific island",
+   "on": [
+    "MP",
+    "AS"
+   ]
+  },
+  "blackpickup": {
+   "en": "Black bed of a pickup below you",
+   "on": [
+    "AS"
+   ]
+  },
+  "crabs": {
+   "en": "Red crabs on signs and roads",
+   "on": [
+    "CX"
+   ]
+  },
+  "plates/plate/black": {
+   "en": "Black",
+   "on": [
+    "TN",
+    "LI",
+    "MO",
+    "SG",
+    "MY"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/script/arabic": {
+   "en": "Arabic",
+   "on": [
+    "AE",
+    "OM",
+    "QA",
+    "JO",
+    "LB",
+    "PS",
+    "TN",
+    "IL"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/street/rue": {
+   "en": "rue",
+   "on": [
+    "FR",
+    "BE",
+    "CH",
+    "LU",
+    "MC",
+    "SN",
+    "CA",
+    "TN",
+    "LB",
+    "AD",
+    "RE"
+   ],
+   "data": "world-writing.js"
+  },
+  "plates/plate/blue": {
+   "en": "Blue",
+   "on": [
+    "SN",
+    "AS"
+   ],
+   "data": "world-plates.js"
+  },
+  "english": {
+   "en": "Signs in English",
+   "on": [
+    "GB",
+    "IE",
+    "US",
+    "CA",
+    "AU",
+    "NZ",
+    "GH",
+    "NG",
+    "KE",
+    "UG",
+    "ZA",
+    "NA",
+    "BW",
+    "LS",
+    "SZ",
+    "SG",
+    "HK",
+    "IN",
+    "PH",
+    "MT",
+    "GI",
+    "IM",
+    "JE",
+    "GU",
+    "MP",
+    "AS",
+    "VI",
+    "BM",
+    "CX",
+    "RW"
+   ]
+  },
+  "tape": {
+   "en": "Black tape on a bar of the roof rack",
+   "on": [
+    "GH",
+    "RE",
+    "DO"
+   ]
+  },
+  "police": {
+   "en": "Police car or escort car behind the Google car",
+   "on": [
+    "NG"
+   ]
+  },
+  "black": {
+   "en": "Black plates",
+   "on": [
+    "TN",
+    "LI",
+    "MO",
+    "SG",
+    "MY",
+    "ST"
+   ]
+  },
+  "snorkel": {
+   "en": "Black snorkel at the front of the Google car",
+   "on": [
+    "KE",
+    "MN"
+   ]
+  },
+  "boxy": {
+   "en": "Boxy white car with square mirrors",
+   "on": [
+    "UG"
+   ]
+  },
+  "plates/plate/rear": {
+   "en": "White in front, yellow at the back",
+   "on": [
+    "GB",
+    "LK",
+    "KE",
+    "UG",
+    "RW",
+    "BW",
+    "HK",
+    "GI",
+    "JE",
+    "IM",
+    "CY",
+    "FR",
+    "SG"
+   ],
+   "data": "world-plates.js"
+  },
+  "right": {
+   "en": "Driving on the right",
+   "on": [
+    "GH",
+    "NG",
+    "RE",
+    "RW",
+    "ST",
+    "SN",
+    "TN",
+    "KH",
+    "GE",
+    "IL",
+    "JO",
+    "KZ",
+    "KG",
+    "LA",
+    "LB",
+    "MN",
+    "OM",
+    "PS",
+    "PH",
+    "QA",
+    "KR",
+    "TW",
+    "TR",
+    "AE",
+    "VN",
+    "AX",
+    "AL",
+    "AD",
+    "AT",
+    "BE",
+    "BA",
+    "BG",
+    "HR",
+    "CZ",
+    "DK",
+    "EE",
+    "FO",
+    "FI",
+    "FR",
+    "DE",
+    "GI",
+    "GR",
+    "HU",
+    "IS",
+    "IT",
+    "XK",
+    "LV",
+    "LI",
+    "LT",
+    "LU",
+    "MC",
+    "ME",
+    "NL",
+    "MK",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "RU",
+    "SM",
+    "RS",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "CH",
+    "UA",
+    "CA",
+    "CR",
+    "CW",
+    "DO",
+    "GL",
+    "GT",
+    "MX",
+    "PA",
+    "PR",
+    "US",
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "EC",
+    "PY",
+    "PE",
+    "UY",
+    "AS",
+    "GU",
+    "MP"
+   ]
+  },
+  "lines/special/yellowedge": {
+   "en": "Yellow lines at the edges",
+   "on": [
+    "ZA",
+    "BW",
+    "NA",
+    "LS",
+    "SZ",
+    "IL",
+    "JO",
+    "OM",
+    "AE",
+    "PS",
+    "QA",
+    "NG",
+    "NP",
+    "IN",
+    "LK",
+    "SG",
+    "TR"
+   ],
+   "data": "world-lines.js"
+  },
+  "numNR": {
+   "en": "Road numbers with N or R",
+   "on": [
+    "ZA",
+    "IE",
+    "SN",
+    "GH",
+    "BD",
+    "FR",
+    "BE",
+    "LU"
+   ]
+  },
+  "huts": {
+   "en": "Bare mountains with round huts",
+   "on": [
+    "LS",
+    "ZA"
+   ]
+  },
+  "numA": {
+   "en": "Road numbers with A",
+   "on": [
+    "LS",
+    "BW",
+    "GB",
+    "IM",
+    "JE",
+    "LK",
+    "KE",
+    "FR",
+    "NL",
+    "NG",
+    "GI",
+    "CY"
+   ]
+  },
+  "mr": {
+   "en": "Road numbers with MR",
+   "on": [
+    "SZ"
+   ]
+  },
+  "greenisland": {
+   "en": "Steep green tropical island",
+   "on": [
+    "RE",
+    "ST",
+    "DO",
+    "PR",
+    "AS",
+    "GU",
+    "MP",
+    "VI"
+   ]
+  },
+  "writing/letter/tr": {
+   "en": "ı ğ ş İ",
+   "on": [
+    "TR",
+    "CY"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/fr": {
+   "en": "œ è ê ç",
+   "on": [
+    "FR",
+    "BE",
+    "CH",
+    "LU",
+    "MC",
+    "CA",
+    "SN",
+    "TN",
+    "AD",
+    "LB"
+   ],
+   "data": "world-writing.js"
+  },
+  "bluestrip": {
+   "en": "White plate with a blue strip on the left",
+   "on": [
+    "LB",
+    "FR",
+    "BE",
+    "MC",
+    "DE",
+    "AT",
+    "PT",
+    "ES",
+    "IT",
+    "PL",
+    "CZ",
+    "SK",
+    "HU",
+    "SI",
+    "GR",
+    "BG",
+    "RO",
+    "HR"
+   ]
+  },
+  "writing/script/hebrew": {
+   "en": "Hebrew",
+   "on": [
+    "IL",
+    "PS"
+   ],
+   "data": "world-writing.js"
+  },
+  "greentext": {
+   "en": "Green characters on a white plate",
+   "on": [
+    "PS"
+   ]
+  },
+  "blackcar": {
+   "en": "Black Google car below you",
+   "on": [
+    "JO",
+    "PE",
+    "CO",
+    "UY",
+    "AR",
+    "BM"
+   ]
+  },
+  "plates/plate/maroon": {
+   "en": "Dark red, jagged strip",
+   "on": [
+    "QA"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/script/georgian": {
+   "en": "Georgian",
+   "on": [
+    "GE"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/kz": {
+   "en": "ә ғ қ ң ұ",
+   "on": [
+    "KZ"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/cyrillic": {
+   "en": "Cyrillic",
+   "on": [
+    "RU",
+    "UA",
+    "KZ",
+    "KG",
+    "MN",
+    "BG",
+    "RS",
+    "MK",
+    "BA",
+    "ME",
+    "EE",
+    "LV"
+   ],
+   "data": "world-writing.js"
+  },
+  "plates/plate/redstrip": {
+   "en": "Red strip on the left",
+   "on": [
+    "KG",
+    "AL",
+    "IM"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/script/devanagari": {
+   "en": "Devanagari",
+   "on": [
+    "IN",
+    "NP"
+   ],
+   "data": "world-writing.js"
+  },
+  "whiteplate": {
+   "en": "White plates",
+   "on": [
+    "IN",
+    "NP",
+    "KR",
+    "TH",
+    "KH",
+    "VN",
+    "JP"
+   ]
+  },
+  "plates/plate/red": {
+   "en": "Red",
+   "on": [
+    "BT",
+    "NP"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/script/tibetan": {
+   "en": "Dzongkha",
+   "on": [
+    "BT",
+    "IN",
+    "NP"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/bengali": {
+   "en": "Bengali",
+   "on": [
+    "BD",
+    "IN"
+   ],
+   "data": "world-writing.js"
+  },
+  "benplate": {
+   "en": "Bengali letters even on the plates",
+   "on": [
+    "BD"
+   ]
+  },
+  "writing/script/sinhala": {
+   "en": "Sinhala",
+   "on": [
+    "LK"
+   ],
+   "data": "world-writing.js"
+  },
+  "tent": {
+   "en": "Tent and camping gear on the Google pickup",
+   "on": [
+    "MN"
+   ]
+  },
+  "writing/script/korean": {
+   "en": "Korean",
+   "on": [
+    "KR"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/japanese": {
+   "en": "Japanese",
+   "on": [
+    "JP"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/chinese": {
+   "en": "Chinese, traditional",
+   "on": [
+    "TW",
+    "HK",
+    "MO"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/thai": {
+   "en": "Thai",
+   "on": [
+    "TH"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/lao": {
+   "en": "Lao",
+   "on": [
+    "LA"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/khmer": {
+   "en": "Khmer",
+   "on": [
+    "KH"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/vn": {
+   "en": "ơ ư đ ế ộ",
+   "on": [
+    "VN"
+   ],
+   "data": "world-writing.js"
+  },
+  "berhenti": {
+   "en": "BERHENTI on the stop sign",
+   "on": [
+    "MY"
+   ]
+  },
+  "writing/street/jalan": {
+   "en": "jalan, Jl.",
+   "on": [
+    "ID",
+    "MY",
+    "SG"
+   ],
+   "data": "world-writing.js"
+  },
+  "hdb": {
+   "en": "Rows of tall housing blocks with a big number",
+   "on": [
+    "SG",
+    "HK",
+    "MO"
+   ]
+  },
+  "poles/easy/id": {
+   "en": "Red and white bands",
+   "on": [
+    "ID"
+   ],
+   "data": "world-poles.js"
+  },
+  "jeepney": {
+   "en": "Jeepneys: long, colorful, open at the back",
+   "on": [
+    "PH"
+   ]
+  },
+  "thorn": {
+   "en": "The letter þ",
+   "on": [
+    "IS"
+   ]
+  },
+  "writing/letter/dkno": {
+   "en": "æ ø å",
+   "on": [
+    "DK",
+    "NO",
+    "FO",
+    "GL"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/street/vagen": {
+   "en": "-gatan, -vägen",
+   "on": [
+    "SE",
+    "FI"
+   ],
+   "data": "world-writing.js"
+  },
+  "chevrons/easy/se": {
+   "en": "Yellow arrow on blue",
+   "on": [
+    "SE",
+    "LU"
+   ],
+   "data": "world-chevrons.js"
+  },
+  "writing/street/tie": {
+   "en": "katu, tie",
+   "on": [
+    "FI"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/street/vej": {
+   "en": "gade, vej",
+   "on": [
+    "DK",
+    "FO",
+    "GL"
+   ],
+   "data": "world-writing.js"
+  },
+  "plates/plate/van": {
+   "en": "Yellow only on vans",
+   "on": [
+    "DK",
+    "HU",
+    "GR",
+    "TH",
+    "IN",
+    "GH"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/letter/ee": {
+   "en": "õ ä ö ü",
+   "on": [
+    "EE"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/street/tee": {
+   "en": "tänav, tn, tee",
+   "on": [
+    "EE"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/lv": {
+   "en": "ā ē ī ģ ķ ļ ņ",
+   "on": [
+    "LV"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/street/iela": {
+   "en": "iela",
+   "on": [
+    "LV"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/lt": {
+   "en": "ė ą ę į ų",
+   "on": [
+    "LT",
+    "PL"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/street/gatve": {
+   "en": "g. (gatvė)",
+   "on": [
+    "LT"
+   ],
+   "data": "world-writing.js"
+  },
+  "miles": {
+   "en": "Speed in miles",
+   "on": [
+    "GB",
+    "IM",
+    "JE",
+    "US",
+    "GU",
+    "MP",
+    "AS",
+    "VI",
+    "PR"
+   ]
+  },
+  "irish": {
+   "en": "Irish above English on all direction signs",
+   "on": [
+    "IE"
+   ]
+  },
+  "poles/easy/fr": {
+   "en": "Small blue plate",
+   "on": [
+    "FR"
+   ],
+   "data": "world-poles.js"
+  },
+  "plates/plate/redfont": {
+   "en": "Reddish characters",
+   "on": [
+    "BE",
+    "PY"
+   ],
+   "data": "world-plates.js"
+  },
+  "plates/plate/yellowstrip": {
+   "en": "Yellow with a blue strip",
+   "on": [
+    "NL",
+    "LU",
+    "IL",
+    "PS"
+   ],
+   "data": "world-plates.js"
+  },
+  "mcplate": {
+   "en": "Small plates, blue on white",
+   "on": [
+    "MC"
+   ]
+  },
+  "writing/street/strasse": {
+   "en": "-straße",
+   "on": [
+    "DE",
+    "AT"
+   ],
+   "data": "world-writing.js"
+  },
+  "yellowtown": {
+   "en": "Yellow town signs with black writing",
+   "on": [
+    "DE",
+    "NL",
+    "LU",
+    "BE"
+   ]
+  },
+  "writing/street/schweiz": {
+   "en": "-strasse with ss",
+   "on": [
+    "CH",
+    "LI",
+    "NA"
+   ],
+   "data": "world-writing.js"
+  },
+  "plates/plate/nostrip": {
+   "en": "Long and white, no strip",
+   "on": [
+    "RU",
+    "CH",
+    "IS",
+    "HR",
+    "MK",
+    "SE"
+   ],
+   "data": "world-plates.js"
+  },
+  "plates/plate/redlines": {
+   "en": "Red lines above and below",
+   "on": [
+    "AT"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/letter/pl": {
+   "en": "ł ż ź ą ę",
+   "on": [
+    "PL"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/cz": {
+   "en": "ř ě ů",
+   "on": [
+    "CZ"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/sk": {
+   "en": "ľ ĺ ŕ ô ä",
+   "on": [
+    "SK"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/hu": {
+   "en": "ő ű",
+   "on": [
+    "HU"
+   ],
+   "data": "world-writing.js"
+  },
+  "plates/plate/greenframe": {
+   "en": "Green frame",
+   "on": [
+    "SI"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/street/calle": {
+   "en": "calle",
+   "on": [
+    "ES",
+    "MX",
+    "GT",
+    "CR",
+    "PA",
+    "DO",
+    "CO",
+    "EC",
+    "PE",
+    "BO",
+    "CL",
+    "AR",
+    "UY",
+    "PY",
+    "US"
+   ],
+   "data": "world-writing.js"
+  },
+  "stop": {
+   "en": "STOP on the stop sign, as everywhere in Europe",
+   "on": [
+    "ES",
+    "PT",
+    "AD",
+    "IT",
+    "SM",
+    "FR",
+    "BE",
+    "NL",
+    "LU",
+    "MC",
+    "DE",
+    "CH",
+    "AT",
+    "LI",
+    "GB",
+    "IE",
+    "MT",
+    "CY",
+    "GR",
+    "ST",
+    "MO"
+   ]
+  },
+  "writing/street/carrer": {
+   "en": "carrer",
+   "on": [
+    "AD",
+    "ES",
+    "FR"
+   ],
+   "data": "world-writing.js"
+  },
+  "andplate": {
+   "en": "Plate with the arms of Andorra and no blue strip",
+   "on": [
+    "AD"
+   ]
+  },
+  "writing/street/via": {
+   "en": "via",
+   "on": [
+    "IT",
+    "SM",
+    "CH"
+   ],
+   "data": "world-writing.js"
+  },
+  "plates/plate/shortfront": {
+   "en": "Two blue strips, short in front",
+   "on": [
+    "IT"
+   ],
+   "data": "world-plates.js"
+  },
+  "smplate": {
+   "en": "White plates with blue characters and no blue strip",
+   "on": [
+    "SM"
+   ]
+  },
+  "writing/street/triq": {
+   "en": "triq",
+   "on": [
+    "MT"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/mt": {
+   "en": "ħ ġ ċ ż",
+   "on": [
+    "MT"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/hr": {
+   "en": "đ ć č š ž",
+   "on": [
+    "HR",
+    "BA",
+    "ME",
+    "RS",
+    "XK"
+   ],
+   "data": "world-writing.js"
+  },
+  "bollards/hard/hr": {
+   "en": "Red reflector, sharp top",
+   "on": [
+    "HR",
+    "MK"
+   ],
+   "data": "world-bollards.js"
+  },
+  "bothscripts": {
+   "en": "Latin and Cyrillic on the same road sign",
+   "on": [
+    "BA",
+    "RS",
+    "ME"
+   ]
+  },
+  "noarms": {
+   "en": "Plate without arms, letters and numbers in three short groups",
+   "on": [
+    "BA"
+   ]
+  },
+  "writing/letter/rs": {
+   "en": "ђ ћ",
+   "on": [
+    "RS",
+    "BA",
+    "ME"
+   ],
+   "data": "world-writing.js"
+  },
+  "bollards/hard/rs": {
+   "en": "Red reflector off the middle",
+   "on": [
+    "RS"
+   ],
+   "data": "world-bollards.js"
+  },
+  "plates/plate/reddot": {
+   "en": "Red circle in the middle",
+   "on": [
+    "ME"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/street/rruga": {
+   "en": "rruga, Rr.",
+   "on": [
+    "AL",
+    "XK"
+   ],
+   "data": "world-writing.js"
+  },
+  "serbian": {
+   "en": "Serbian beside it, with ć and đ",
+   "on": [
+    "XK",
+    "RS",
+    "BA",
+    "ME",
+    "HR"
+   ]
+  },
+  "plates/plate/twostrips": {
+   "en": "Blue strips at both ends",
+   "on": [
+    "IT",
+    "FR",
+    "AL",
+    "RE",
+    "SM"
+   ],
+   "data": "world-plates.js"
+  },
+  "writing/letter/mk": {
+   "en": "ѓ ќ ѕ",
+   "on": [
+    "MK"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/script/greek": {
+   "en": "Greek",
+   "on": [
+    "GR",
+    "CY"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/bg": {
+   "en": "ъ щ, no ы and no э",
+   "on": [
+    "BG",
+    "RU"
+   ],
+   "data": "world-writing.js"
+  },
+  "eustrip": {
+   "en": "Blue EU strip on the plate",
+   "on": [
+    "BG",
+    "RO",
+    "GR",
+    "CY",
+    "HR",
+    "SI",
+    "HU",
+    "AT",
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "PT",
+    "BE",
+    "NL",
+    "LU",
+    "PL",
+    "CZ",
+    "SK",
+    "EE",
+    "LV",
+    "LT",
+    "FI",
+    "SE",
+    "DK",
+    "IE",
+    "MT"
+   ]
+  },
+  "writing/letter/ro": {
+   "en": "ș ț ă â î",
+   "on": [
+    "RO"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/ru": {
+   "en": "ы э ё",
+   "on": [
+    "RU",
+    "KZ",
+    "KG",
+    "MN"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/ua": {
+   "en": "ї є ґ",
+   "on": [
+    "UA"
+   ],
+   "data": "world-writing.js"
+  },
+  "writing/letter/is": {
+   "en": "þ ð æ ö",
+   "on": [
+    "IS",
+    "FO"
+   ],
+   "data": "world-writing.js"
+  },
+  "swedish": {
+   "en": "Swedish on all signs",
+   "on": [
+    "SE",
+    "FI",
+    "AX"
+   ]
+  },
+  "axplate": {
+   "en": "Plates with blue characters and ÅLAND on top",
+   "on": [
+    "AX"
+   ]
+  },
+  "frenchnames": {
+   "en": "French road names: La Rue, La Route",
+   "on": [
+    "JE",
+    "FR",
+    "BE",
+    "LU",
+    "MC",
+    "CH"
+   ]
+  }
+ },
+ "countries": {
+  "CO": {
+   "name": "Colombia",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE on the stop sign + yellow plates on nearly all cars",
+    "de": "PARE auf dem Stoppschild + gelbe Kennzeichen an fast allen Autos"
+   },
+   "combination": true,
+   "parts": [
+    "pare",
+    "plates/plate/yellow"
+   ],
+   "left": {
+    "PE": "Only old plates of 1995 to 2009 are yellow there, new ones are white"
+   },
+   "check": "The example holds. Bolivia has yellow plates on government cars only.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/yellow",
+     "where": "world-plates.js plate/yellow",
+     "img": "geoguessr/learn/img/world-plates/plate-yellow.svg"
+    }
+   ],
+   "picture_missing": [
+    "pare"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru",
+     "read": "page"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    }
+   ]
+  },
+  "EC": {
+   "name": "Ecuador",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + round white posts with two red rings",
+    "de": "PARE + runde weiße Pfosten mit zwei roten Ringen"
+   },
+   "combination": false,
+   "parts": [
+    "pare",
+    "bollards/easy/ec"
+   ],
+   "left": {},
+   "check": "Orange plates on taxis are not enough, Chile has them too.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "bollards/easy/ec",
+     "where": "world-bollards.js easy/ec",
+     "img": "geoguessr/learn/img/world-bollards/ec.svg"
+    }
+   ],
+   "picture_missing": [
+    "pare"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://signlore.org/en/bollards",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/bollards/",
+     "read": "search"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/ecuador/",
+     "read": "search"
+    }
+   ]
+  },
+  "PE": {
+   "name": "Peru",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + sign posts striped black and white",
+    "de": "PARE + schwarz-weiß gestreifte Schilderpfosten"
+   },
+   "combination": true,
+   "parts": [
+    "pare",
+    "striped"
+   ],
+   "left": {},
+   "check": "The best known sign for Peru among players, but no page with pictures could be read.",
+   "sure": "sure",
+   "only_search": [
+    "striped"
+   ],
+   "ours": [],
+   "picture_missing": [
+    "pare",
+    "striped"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/signposts/",
+     "read": "search"
+    },
+    {
+     "u": "https://knowt.com/flashcards/32e24d18-e5b8-4d30-bad3-b4adfc7c021d",
+     "read": "search"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/united_arab_emirates/",
+     "read": "search"
+    },
+    {
+     "u": "https://wikiwiki.jp/geoguessr/UAE",
+     "read": "search"
+    },
+    {
+     "u": "https://geomastr.com/country/united-arab-emirates/",
+     "read": "search"
+    },
+    {
+     "u": "https://www.reddit.com/r/geoguessr/comments/j38sc6/",
+     "read": "search"
+    }
+   ]
+  },
+  "BO": {
+   "name": "Bolivia",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + white plates with blue writing",
+    "de": "PARE + weiße Kennzeichen mit blauer Schrift"
+   },
+   "combination": true,
+   "parts": [
+    "pare",
+    "bluetext"
+   ],
+   "left": {},
+   "check": "All neighbors write in black.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "pare",
+    "bluetext"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bolivia",
+     "read": "page"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate/",
+     "read": "search"
+    }
+   ]
+  },
+  "CL": {
+   "name": "Chile",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + flat concrete poles with one or two long steps",
+    "de": "PARE + flache Betonmasten mit ein oder zwei langen Stufen"
+   },
+   "combination": false,
+   "parts": [
+    "pare",
+    "poles/middle/cl"
+   ],
+   "left": {},
+   "check": "Brazil has three or more steps, Ecuador many small ones.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "poles/middle/cl",
+     "where": "world-poles.js middle/cl",
+     "img": "geoguessr/learn/img/world-poles/cl.svg"
+    }
+   ],
+   "picture_missing": [
+    "pare"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://metaspotter.com/en/utility-poles/",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/utility-poles/",
+     "read": "search"
+    }
+   ]
+  },
+  "BR": {
+   "name": "Brazil",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + Portuguese street names with rua",
+    "de": "PARE + portugiesische Straßennamen mit rua"
+   },
+   "combination": true,
+   "parts": [
+    "pare",
+    "writing/street/rua"
+   ],
+   "left": {},
+   "check": "All other countries with PARE write calle.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rua",
+     "where": "world-writing.js street/rua",
+     "img": "geoguessr/learn/img/world-writing/street-rua.svg"
+    }
+   ],
+   "picture_missing": [
+    "pare"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "PY": {
+   "name": "Paraguay",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + road signs with PY and two digits",
+    "de": "PARE + Straßenschilder mit PY und zwei Ziffern"
+   },
+   "combination": false,
+   "parts": [
+    "pare",
+    "pynum"
+   ],
+   "left": {},
+   "check": "Guaraní words with ỹ and g̃ are proof as well, but rare on the road.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "pare",
+    "pynum"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://es.wikipedia.org/wiki/Red_vial_de_Paraguay",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Google_Street_View_in_South_America",
+     "read": "page"
+    },
+    {
+     "u": "https://www.abc.com.py/nacionales/2019/09/10/conoce-las-nuevas-rutas-nacionales/",
+     "read": "search"
+    },
+    {
+     "u": "https://mopc.gov.py/uplmoo9eib8eefou3ooze4y/2024/03/Manual-de-Carteleria-MOPC.pdf",
+     "read": "search"
+    }
+   ]
+  },
+  "UY": {
+   "name": "Uruguay",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + three lines in the middle: yellow, white dashes, yellow",
+    "de": "PARE + drei Linien in der Mitte: gelb, weiß gestrichelt, gelb"
+   },
+   "combination": true,
+   "parts": [
+    "pare",
+    "lines/special/triple"
+   ],
+   "left": {},
+   "check": "Argentina has one yellow line beside white dashes. Not on all roads.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "lines/special/triple",
+     "where": "world-lines.js special/triple",
+     "img": "geoguessr/learn/img/world-lines/triple.svg"
+    }
+   ],
+   "picture_missing": [
+    "pare"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/uruguay",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/uruguay",
+     "read": "search"
+    }
+   ]
+  },
+  "AR": {
+   "name": "Argentina",
+   "continent": "southam",
+   "clue": {
+    "en": "PARE + black dot in the middle of the blurred plate",
+    "de": "PARE + schwarzer Punkt in der Mitte des verwischten Kennzeichens"
+   },
+   "combination": false,
+   "parts": [
+    "pare",
+    "plates/plate/dot"
+   ],
+   "left": {},
+   "check": "The black plate with a white edge of 1995 to 2016. New ones have a blue bar on top, as in all neighbors.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/dot",
+     "where": "world-plates.js plate/dot",
+     "img": "geoguessr/learn/img/world-plates/plate-dot.svg"
+    }
+   ],
+   "picture_missing": [
+    "pare"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/argentina",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/argentina/",
+     "read": "search"
+    }
+   ]
+  },
+  "US": {
+   "name": "United States",
+   "continent": "northam",
+   "clue": {
+    "en": "SPEED LIMIT + two yellow lines in the middle",
+    "de": "SPEED LIMIT + zwei gelbe Linien in der Mitte"
+   },
+   "combination": true,
+   "parts": [
+    "speed",
+    "yellowmid"
+   ],
+   "left": {
+    "GU": "Small tropical island, GUAM on the road shield",
+    "MP": "Small tropical island",
+    "AS": "Small tropical island, one main road",
+    "VI": "Driving on the left"
+   },
+   "check": "Canada writes MAXIMUM.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "speed",
+     "where": "world-pairs: uscaOwspeedlimit"
+    },
+    {
+     "sign": "yellowmid",
+     "where": "world-lines"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_the_United_States",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_surface_marking",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/norway",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-states",
+     "read": "repo"
+    },
+    {
+     "u": "https://geotips.net/north-america/",
+     "read": "search"
+    }
+   ]
+  },
+  "CA": {
+   "name": "Canada",
+   "continent": "northam",
+   "clue": {
+    "en": "MAXIMUM on the speed sign",
+    "de": "MAXIMUM auf dem Tempo-Schild"
+   },
+   "combination": false,
+   "parts": [
+    "maximum"
+   ],
+   "left": {},
+   "check": "Quebec writes ARRÊT on the stop sign and MAXIMUM, too.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "maximum",
+     "where": "world-pairs: uscaOwmaximum"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Canada",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/canada",
+     "read": "repo"
+    }
+   ]
+  },
+  "MX": {
+   "name": "Mexico",
+   "continent": "northam",
+   "clue": {
+    "en": "ALTO on the stop sign + concrete poles with eight sides",
+    "de": "ALTO auf dem Stoppschild + achteckige Betonmasten"
+   },
+   "combination": true,
+   "parts": [
+    "alto",
+    "poles/easy/mx"
+   ],
+   "left": {},
+   "check": "Colombia has some of these poles, too, but writes PARE.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "poles/easy/mx",
+     "where": "world-poles.js easy/mx",
+     "img": "geoguessr/learn/img/world-poles/mx.svg"
+    }
+   ],
+   "picture_missing": [
+    "alto"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/utility-poles",
+     "read": "repo"
+    },
+    {
+     "u": "https://geotips.net/north-america/",
+     "read": "search"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/mexico",
+     "read": "search"
+    }
+   ]
+  },
+  "GT": {
+   "name": "Guatemala",
+   "continent": "northam",
+   "clue": {
+    "en": "ALTO + bars of a roof rack below you",
+    "de": "ALTO + Stangen vom Dachgepäckträger unter dir"
+   },
+   "combination": true,
+   "parts": [
+    "alto",
+    "roofbars"
+   ],
+   "left": {},
+   "check": "Look down. The Dominican Republic has black stripes on the bars and writes PARE.",
+   "sure": "sure",
+   "only_search": [
+    "roofbars"
+   ],
+   "ours": [],
+   "picture_missing": [
+    "alto",
+    "roofbars"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://geotips.net/?p=443",
+     "read": "search"
+    },
+    {
+     "u": "https://learnablemeta.com/maps/67d990c22e001b61f4f12506",
+     "read": "search"
+    },
+    {
+     "u": "https://awesome.ecosyste.ms/projects/2453473",
+     "read": "search"
+    }
+   ]
+  },
+  "CR": {
+   "name": "Costa Rica",
+   "continent": "northam",
+   "clue": {
+    "en": "ALTO + pink or green paint on the poles",
+    "de": "ALTO + rosa oder grüne Farbe an den Masten"
+   },
+   "combination": false,
+   "parts": [
+    "alto",
+    "poles/middle/cr"
+   ],
+   "left": {},
+   "check": "",
+   "sure": "not sure",
+   "open": "Only one source for the paint, a search found no second one.",
+   "ours": [
+    {
+     "sign": "poles/middle/cr",
+     "where": "world-poles.js middle/cr",
+     "img": "geoguessr/learn/img/world-poles/cr.svg"
+    }
+   ],
+   "picture_missing": [
+    "alto"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/utility-poles",
+     "read": "repo"
+    }
+   ]
+  },
+  "PA": {
+   "name": "Panama",
+   "continent": "northam",
+   "clue": {
+    "en": "ALTO + no plate at the front of the cars",
+    "de": "ALTO + vorn kein Kennzeichen am Auto"
+   },
+   "combination": true,
+   "parts": [
+    "alto",
+    "plates/plate/nofront"
+   ],
+   "left": {},
+   "check": "In the Dominican Republic there is none either, but it writes PARE.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/nofront",
+     "where": "world-plates.js plate/nofront",
+     "img": "geoguessr/learn/img/world-plates/plate-nofront.svg"
+    }
+   ],
+   "picture_missing": [
+    "alto"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Panama",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/dominican-republic",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/panama",
+     "read": "repo"
+    }
+   ]
+  },
+  "DO": {
+   "name": "Dominican Republic",
+   "continent": "northam",
+   "clue": {
+    "en": "PARE + black stripes on the roof bars below you",
+    "de": "PARE + schwarze Streifen auf den Dachstangen unter dir"
+   },
+   "combination": true,
+   "parts": [
+    "pare",
+    "roofbars"
+   ],
+   "left": {},
+   "check": "No plate at the front, a pale yellow one at the back (one source, Wikipedia calls the plate white).",
+   "sure": "sure",
+   "only_search": [
+    "roofbars"
+   ],
+   "ours": [],
+   "picture_missing": [
+    "pare",
+    "roofbars"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/dominican-republic",
+     "read": "repo"
+    },
+    {
+     "u": "https://geotips.net/?p=443",
+     "read": "search"
+    },
+    {
+     "u": "https://learnablemeta.com/maps/67d990c22e001b61f4f12506",
+     "read": "search"
+    },
+    {
+     "u": "https://awesome.ecosyste.ms/projects/2453473",
+     "read": "search"
+    }
+   ]
+  },
+  "GL": {
+   "name": "Greenland",
+   "continent": "northam",
+   "clue": {
+    "en": "Greenlandic: very long words with q and double vowels",
+    "de": "Grönländisch: sehr lange Wörter mit q und doppelten Vokalen"
+   },
+   "combination": false,
+   "parts": [
+    "greenland"
+   ],
+   "left": {},
+   "check": "Danish beside it, bare rock, no trees.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "greenland"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Languages_of_Greenland",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Greenlandic_language",
+     "read": "page"
+    },
+    {
+     "u": "https://discovery.ucl.ac.uk/10094235/1/Kahn_linguistic_landscape_nuuk__centrevsperiphery_final.pdf",
+     "read": "search"
+    }
+   ]
+  },
+  "BM": {
+   "name": "Bermuda",
+   "continent": "northam",
+   "clue": {
+    "en": "White roofs like steps",
+    "de": "Weiße Dächer wie Treppen"
+   },
+   "combination": false,
+   "parts": [
+    "stepped"
+   ],
+   "left": {},
+   "check": "Driving on the left.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "stepped"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Architecture_of_Bermuda",
+     "read": "page"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/bermuda",
+     "read": "search"
+    },
+    {
+     "u": "https://gotobermuda.com/inspiration/article/art-architecture-bermudas-amazing-homes",
+     "read": "search"
+    }
+   ]
+  },
+  "CW": {
+   "name": "Curaçao",
+   "continent": "northam",
+   "clue": {
+    "en": "Kaya in the street names, with Dutch beside it",
+    "de": "Kaya in den Straßennamen, daneben Niederländisch"
+   },
+   "combination": false,
+   "parts": [
+    "papia",
+    "writing/street/straat"
+   ],
+   "left": {},
+   "check": "Also in Aruba and on Bonaire, which have no official Street View. Dry land with cactus.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/straat",
+     "where": "world-writing.js street/straat",
+     "img": "geoguessr/learn/img/world-writing/street-straat.svg"
+    }
+   ],
+   "picture_missing": [
+    "papia"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Papiamento",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Curaçao",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://relaxedcuracao.com/en/?p=9875",
+     "read": "search"
+    },
+    {
+     "u": "https://1000awesomethingsaboutcuracao.com/2013/10/16/629-curacaos-street-names/",
+     "read": "search"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/curaao",
+     "read": "search"
+    }
+   ]
+  },
+  "PR": {
+   "name": "Puerto Rico",
+   "continent": "northam",
+   "clue": {
+    "en": "PARE on the stop sign + signs as in the USA",
+    "de": "PARE auf dem Stoppschild + Schilder wie in den USA"
+   },
+   "combination": true,
+   "parts": [
+    "pare",
+    "american"
+   ],
+   "left": {},
+   "check": "All other countries with PARE measure speed in kilometers. Here the speed is in miles.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "pare",
+    "american"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Puerto_Rico",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/List_of_United_States_Virgin_Islands_highways",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/United_States_Virgin_Islands",
+     "read": "page"
+    },
+    {
+     "u": "https://geo-guide.vercel.app/countries/PRI",
+     "read": "search"
+    }
+   ]
+  },
+  "VI": {
+   "name": "U.S. Virgin Islands",
+   "continent": "northam",
+   "clue": {
+    "en": "Signs as in the USA + driving on the left",
+    "de": "Schilder wie in den USA + Linksverkehr"
+   },
+   "combination": true,
+   "parts": [
+    "american",
+    "left"
+   ],
+   "left": {},
+   "check": "Nowhere else.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "picture_missing": [
+    "american"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Puerto_Rico",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/List_of_United_States_Virgin_Islands_highways",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/United_States_Virgin_Islands",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://geo-guide.vercel.app/countries/PRI",
+     "read": "search"
+    }
+   ]
+  },
+  "AU": {
+   "name": "Australia",
+   "continent": "oceania",
+   "clue": {
+    "en": "White posts: red in front, gray at the back",
+    "de": "Weiße Pfosten: vorn rot, hinten grau"
+   },
+   "combination": false,
+   "parts": [
+    "bollards/easy/au"
+   ],
+   "left": {
+    "CX": "Belongs to Australia and has the same signs, look for crabs"
+   },
+   "check": "Driving on the left. New Zealand has a red band around the post.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "bollards/easy/au",
+     "where": "world-bollards.js easy/au",
+     "img": "geoguessr/learn/img/world-bollards/au.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://www.plonkit.net/australia",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/australia/",
+     "read": "search"
+    }
+   ]
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "continent": "oceania",
+   "clue": {
+    "en": "White posts with a red band around them",
+    "de": "Weiße Pfosten mit rotem Band rundherum"
+   },
+   "combination": false,
+   "parts": [
+    "bollards/easy/nz"
+   ],
+   "left": {},
+   "check": "Driving on the left.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "bollards/easy/nz",
+     "where": "world-bollards.js easy/nz",
+     "img": "geoguessr/learn/img/world-bollards/nz.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://www.plonkit.net/new-zealand",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/detail/ffd2ad65-b204-4d59-94ea-2f97d3720552/",
+     "read": "search"
+    }
+   ]
+  },
+  "GU": {
+   "name": "Guam",
+   "continent": "oceania",
+   "clue": {
+    "en": "Road shield with the word GUAM",
+    "de": "Straßenschild mit dem Wort GUAM"
+   },
+   "combination": false,
+   "parts": [
+    "guam"
+   ],
+   "left": {},
+   "check": "Big concrete poles, signs as in the USA.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "guam"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/List_of_highways_in_Guam",
+     "read": "page"
+    },
+    {
+     "u": "https://geometas.com/metas/regions/oceania/",
+     "read": "search"
+    }
+   ]
+  },
+  "MP": {
+   "name": "Northern Mariana Islands",
+   "continent": "oceania",
+   "clue": {
+    "en": "Signs as in the USA + wooden poles on a tropical island",
+    "de": "Schilder wie in den USA + Holzmasten auf einer Tropeninsel"
+   },
+   "combination": true,
+   "parts": [
+    "american",
+    "pacificwood"
+   ],
+   "left": {
+    "AS": "Samoan words, black pickup below you"
+   },
+   "check": "",
+   "sure": "not sure",
+   "open": "Guam has concrete poles, but after the storms of 2015 and 2018 many poles here became concrete, too. A clear sign was not found: the slogan HAFA ADAI on the plate is blurred.",
+   "ours": [],
+   "picture_missing": [
+    "american",
+    "pacificwood"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Puerto_Rico",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/List_of_United_States_Virgin_Islands_highways",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/United_States_Virgin_Islands",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Google_Street_View_in_Oceania",
+     "read": "page"
+    },
+    {
+     "u": "https://geo-guide.vercel.app/countries/PRI",
+     "read": "search"
+    },
+    {
+     "u": "https://geometas.com/metas/regions/oceania/",
+     "read": "search"
+    },
+    {
+     "u": "https://saipantribune.com/?p=209175",
+     "read": "search"
+    }
+   ]
+  },
+  "AS": {
+   "name": "American Samoa",
+   "continent": "oceania",
+   "clue": {
+    "en": "Signs as in the USA + black pickup below you",
+    "de": "Schilder wie in den USA + schwarzer Pick-up unter dir"
+   },
+   "combination": false,
+   "parts": [
+    "american",
+    "blackpickup"
+   ],
+   "left": {},
+   "check": "Samoan words end in a vowel, often with an inverted comma: Fa'a, Ta'ū.",
+   "sure": "sure",
+   "only_search": [
+    "blackpickup"
+   ],
+   "ours": [],
+   "picture_missing": [
+    "american",
+    "blackpickup"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Puerto_Rico",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/List_of_United_States_Virgin_Islands_highways",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/United_States_Virgin_Islands",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/American_Samoa",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Samoan_language",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Google_Street_View_in_Oceania",
+     "read": "page"
+    },
+    {
+     "u": "https://geo-guide.vercel.app/countries/PRI",
+     "read": "search"
+    },
+    {
+     "u": "https://geohints.com/meta/googleVehicles/cars",
+     "read": "search"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/google_car/",
+     "read": "search"
+    },
+    {
+     "u": "https://metaspotter.com/en/google-car/",
+     "read": "search"
+    }
+   ]
+  },
+  "CX": {
+   "name": "Christmas Island",
+   "continent": "oceania",
+   "clue": {
+    "en": "Red crabs on the signs",
+    "de": "Rote Krabben auf den Schildern"
+   },
+   "combination": false,
+   "parts": [
+    "crabs"
+   ],
+   "left": {},
+   "check": "Signs as in Australia, driving on the left.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "crabs"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Christmas_Island_red_crab",
+     "read": "page"
+    },
+    {
+     "u": "https://blog.google/products/maps/crabtivating-journey-street-view-joins-crab-migration-millions-christmas-island/",
+     "read": "search"
+    }
+   ]
+  },
+  "TN": {
+   "name": "Tunisia",
+   "continent": "africa",
+   "clue": {
+    "en": "Black plates + Arabic",
+    "de": "Schwarze Kennzeichen + Arabisch"
+   },
+   "combination": true,
+   "parts": [
+    "plates/plate/black",
+    "writing/script/arabic"
+   ],
+   "left": {},
+   "check": "French beside the Arabic. Lebanon has white plates with a blue strip.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/black",
+     "where": "world-plates.js plate/black",
+     "img": "geoguessr/learn/img/world-plates/plate-black.svg"
+    },
+    {
+     "sign": "writing/script/arabic",
+     "where": "world-writing.js script/arabic",
+     "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tunisia",
+     "read": "page"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "SN": {
+   "name": "Senegal",
+   "continent": "africa",
+   "clue": {
+    "en": "French signs + blue plates",
+    "de": "Französische Schilder + blaue Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/rue",
+    "plates/plate/blue"
+   ],
+   "left": {},
+   "check": "Flat and sandy. New plates since 2019 are white with a blue strip, so a picture may show both.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rue",
+     "where": "world-writing.js street/rue",
+     "img": "geoguessr/learn/img/world-writing/street-rue.svg"
+    },
+    {
+     "sign": "plates/plate/blue",
+     "where": "world-plates.js plate/blue",
+     "img": "geoguessr/learn/img/world-plates/plate-blue.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Senegal",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/senegal",
+     "read": "repo"
+    }
+   ]
+  },
+  "GH": {
+   "name": "Ghana",
+   "continent": "africa",
+   "clue": {
+    "en": "English signs + black tape on the roof bar below you",
+    "de": "Englische Schilder + schwarzes Klebeband an der Dachstange unter dir"
+   },
+   "combination": true,
+   "parts": [
+    "english",
+    "tape"
+   ],
+   "left": {},
+   "check": "Taxis with orange fenders are a good second sign. Réunion has tape as well, but is French. Driving on the right.",
+   "sure": "sure",
+   "only_search": [
+    "tape"
+   ],
+   "ours": [],
+   "picture_missing": [
+    "english",
+    "tape"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Taxis_by_country",
+     "read": "page"
+    },
+    {
+     "u": "https://wikiwiki.jp/geoguessr/%E3%82%AC%E3%83%BC%E3%83%8A",
+     "read": "search"
+    },
+    {
+     "u": "https://www.gameskinny.com/tips/geoguessr-tips-strategies-to-improve-your-game/",
+     "read": "search"
+    },
+    {
+     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
+     "read": "search"
+    }
+   ]
+  },
+  "NG": {
+   "name": "Nigeria",
+   "continent": "africa",
+   "clue": {
+    "en": "Police car or escort car behind the Google car",
+    "de": "Polizeiauto oder Begleitauto hinter dem Google-Auto"
+   },
+   "combination": false,
+   "parts": [
+    "police"
+   ],
+   "left": {},
+   "check": "Turn around. Not in all pictures. English signs, driving on the right. Kenya and Tunisia have follow cars, too, but no police.",
+   "sure": "sure",
+   "only_search": [
+    "police"
+   ],
+   "ours": [],
+   "picture_missing": [
+    "police"
+   ],
+   "sources": [
+    {
+     "u": "https://www.geometas.com/metas/countries/nigeria",
+     "read": "search"
+    },
+    {
+     "u": "https://geotips.net/?p=235",
+     "read": "search"
+    },
+    {
+     "u": "https://www.kotaku.com.au/?p=1228999",
+     "read": "search"
+    },
+    {
+     "u": "https://www.pcgamer.com/uk/google-maps-makes-for-a-shockingly-compelling-speedrun/",
+     "read": "search"
+    },
+    {
+     "u": "https://education.openguessr.com/guides/read/intermediate/follow-cars",
+     "read": "search"
+    },
+    {
+     "u": "https://geohints.com/meta/followCars",
+     "read": "search"
+    }
+   ]
+  },
+  "ST": {
+   "name": "São Tomé and Príncipe",
+   "continent": "africa",
+   "clue": {
+    "en": "Portuguese + black plates",
+    "de": "Portugiesisch + schwarze Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/rua",
+    "black"
+   ],
+   "left": {
+    "MO": "A city with Chinese on all signs, driving on the left"
+   },
+   "check": "A steep green island off Africa.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rua",
+     "where": "world-writing.js street/rua",
+     "img": "geoguessr/learn/img/world-writing/street-rua.svg"
+    },
+    {
+     "sign": "black",
+     "where": "world-plates: plate/black"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Geography_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "KE": {
+   "name": "Kenya",
+   "continent": "africa",
+   "clue": {
+    "en": "Driving on the left + snorkel on the Google car",
+    "de": "Linksverkehr + Schnorchel am Google-Auto"
+   },
+   "combination": true,
+   "parts": [
+    "left",
+    "snorkel"
+   ],
+   "left": {},
+   "check": "Newer pictures since 2022 can be without it. Then: white plate in front, square yellow one at the back.",
+   "sure": "sure",
+   "only_search": [
+    "snorkel"
+   ],
+   "ours": [
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "picture_missing": [
+    "snorkel"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/kenya",
+     "read": "search"
+    },
+    {
+     "u": "https://www.bcnretail.com/topics_detail9/20231031_374257.html",
+     "read": "search"
+    },
+    {
+     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
+     "read": "search"
+    },
+    {
+     "u": "https://www.gameskinny.com/tips/geoguessr-tips-strategies-to-improve-your-game/",
+     "read": "search"
+    }
+   ]
+  },
+  "UG": {
+   "name": "Uganda",
+   "continent": "africa",
+   "clue": {
+    "en": "Driving on the left + boxy white car below you",
+    "de": "Linksverkehr + kantiges weißes Auto unter dir"
+   },
+   "combination": false,
+   "parts": [
+    "left",
+    "boxy"
+   ],
+   "left": {},
+   "check": "",
+   "sure": "not sure",
+   "open": "Plates are the same as in Kenya, and white cars appear in other countries. Only two player guides, seen in search results. The square curve signs, black on yellow, would be a better clue but have one source.",
+   "only_search": [
+    "boxy"
+   ],
+   "ours": [
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "picture_missing": [
+    "boxy"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/uganda",
+     "read": "search"
+    },
+    {
+     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
+     "read": "search"
+    }
+   ]
+  },
+  "RW": {
+   "name": "Rwanda",
+   "continent": "africa",
+   "clue": {
+    "en": "Yellow rear plates + driving on the right",
+    "de": "Hinten gelbe Kennzeichen + Rechtsverkehr"
+   },
+   "combination": true,
+   "parts": [
+    "plates/plate/rear",
+    "right"
+   ],
+   "left": {
+    "GI": "A small town below a huge rock, signs as in Britain",
+    "FR": "Only cars from before 2009, signs in French"
+   },
+   "check": "Green hills. All neighbors with such plates drive on the left.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/rear",
+     "where": "world-plates.js plate/rear",
+     "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
+    },
+    {
+     "sign": "right",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    }
+   ]
+  },
+  "BW": {
+   "name": "Botswana",
+   "continent": "africa",
+   "clue": {
+    "en": "Yellow rear plates + yellow lines at the edges",
+    "de": "Hinten gelbe Kennzeichen + gelbe Linien am Rand"
+   },
+   "combination": true,
+   "parts": [
+    "plates/plate/rear",
+    "lines/special/yellowedge",
+    "left"
+   ],
+   "left": {
+    "LK": "Round Sinhala letters on the signs",
+    "SG": "A city with tall blocks"
+   },
+   "check": "Flat and dry. South Africa, Lesotho and Eswatini have white rear plates, Namibia yellow ones at both ends, Kenya has white edge lines.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/rear",
+     "where": "world-plates.js plate/rear",
+     "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
+    },
+    {
+     "sign": "lines/special/yellowedge",
+     "where": "world-lines.js special/yellowedge",
+     "img": "geoguessr/learn/img/world-lines/yellowedge.svg"
+    },
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Botswana",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Botswana",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/south-africa",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    }
+   ]
+  },
+  "NA": {
+   "name": "Namibia",
+   "continent": "africa",
+   "clue": {
+    "en": "Yellow plates at both ends + driving on the left",
+    "de": "Vorn und hinten gelbe Kennzeichen + Linksverkehr"
+   },
+   "combination": true,
+   "parts": [
+    "plates/plate/yellow",
+    "left"
+   ],
+   "left": {
+    "AU": "Only in New South Wales, no yellow lines at the edge",
+    "CX": "Signs with crabs",
+    "JP": "Only small cars, Japanese signs"
+   },
+   "check": "Dry and empty, yellow lines at the edges.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/yellow",
+     "where": "world-plates.js plate/yellow",
+     "img": "geoguessr/learn/img/world-plates/plate-yellow.svg"
+    },
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Namibia",
+     "read": "page"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    }
+   ]
+  },
+  "ZA": {
+   "name": "South Africa",
+   "continent": "africa",
+   "clue": {
+    "en": "Yellow lines at the edges + road numbers with N or R",
+    "de": "Gelbe Linien am Rand + Straßennummern mit N oder R"
+   },
+   "combination": true,
+   "parts": [
+    "lines/special/yellowedge",
+    "left",
+    "numNR"
+   ],
+   "left": {},
+   "check": "Namibia has B and C, Botswana and Lesotho A, Eswatini MR.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "lines/special/yellowedge",
+     "where": "world-lines.js special/yellowedge",
+     "img": "geoguessr/learn/img/world-lines/yellowedge.svg"
+    },
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "picture_missing": [
+    "numNR"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Numbered_routes_in_South_Africa",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/List_of_regional_routes_in_South_Africa",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/MR3_road",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/south-africa",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/eswatini",
+     "read": "search"
+    }
+   ]
+  },
+  "LS": {
+   "name": "Lesotho",
+   "continent": "africa",
+   "clue": {
+    "en": "Bare mountains with round huts + road numbers with A",
+    "de": "Kahle Berge mit runden Hütten + Straßennummern mit A"
+   },
+   "combination": true,
+   "parts": [
+    "huts",
+    "numA"
+   ],
+   "left": {},
+   "check": "South Africa has round huts, too, but numbers with N and R. Botswana has A, but is flat.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "huts",
+    "numA"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Geography_of_Lesotho",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Rondavel",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Numbered_routes_in_Lesotho",
+     "read": "page"
+    },
+    {
+     "u": "https://www.worldguessr.com/map/lesotho",
+     "read": "search"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/lesotho",
+     "read": "search"
+    }
+   ]
+  },
+  "SZ": {
+   "name": "Eswatini",
+   "continent": "africa",
+   "clue": {
+    "en": "Road numbers with MR",
+    "de": "Straßennummern mit MR"
+   },
+   "combination": false,
+   "parts": [
+    "mr"
+   ],
+   "left": {},
+   "check": "Driving on the left, yellow lines at the edges, green hills.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "mr"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/MR3_road",
+     "read": "page"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/eswatini",
+     "read": "search"
+    }
+   ]
+  },
+  "RE": {
+   "name": "Réunion",
+   "continent": "africa",
+   "clue": {
+    "en": "French signs on a steep green island",
+    "de": "Französische Schilder auf einer steilen grünen Insel"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/rue",
+    "greenisland"
+   ],
+   "left": {},
+   "check": "Plates as in France with 974. No other French tropical island is on the list.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rue",
+     "where": "world-writing.js street/rue",
+     "img": "geoguessr/learn/img/world-writing/street-rue.svg"
+    }
+   ],
+   "picture_missing": [
+    "greenisland"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Google_Street_View_in_Africa",
+     "read": "page"
+    },
+    {
+     "u": "https://fr.wikipedia.org/wiki/R%C3%A9seau_routier_de_La_R%C3%A9union",
+     "read": "page"
+    },
+    {
+     "u": "https://fr.wikipedia.org/wiki/Route_nationale_1_(La_R%C3%A9union)",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "TR": {
+   "name": "Turkey",
+   "continent": "asia",
+   "clue": {
+    "en": "The letters ı, ğ and ş",
+    "de": "Die Buchstaben ı, ğ und ş"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/tr"
+   ],
+   "left": {
+    "CY": "Only beside Greek, and on few signs"
+   },
+   "check": "Romania has ş as ș with a comma, but never ı and ğ.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/tr",
+     "where": "world-writing.js letter/tr",
+     "img": "geoguessr/learn/img/world-writing/letter-tr.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Turkish_alphabet",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geotips.net/europe/",
+     "read": "search"
+    }
+   ]
+  },
+  "LB": {
+   "name": "Lebanon",
+   "continent": "asia",
+   "clue": {
+    "en": "Arabic and French + white plates with a blue strip",
+    "de": "Arabisch und Französisch + weiße Kennzeichen mit blauem Streifen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/arabic",
+    "writing/letter/fr",
+    "bluestrip"
+   ],
+   "left": {},
+   "check": "Poles of bright yellow lattice are a good second sign. Tunisia has black plates.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/arabic",
+     "where": "world-writing.js script/arabic",
+     "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    },
+    {
+     "sign": "writing/letter/fr",
+     "where": "world-writing.js letter/fr",
+     "img": "geoguessr/learn/img/world-writing/letter-fr.svg"
+    },
+    {
+     "sign": "bluestrip",
+     "where": "world-plates: plate/usual"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lebanon",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/utility-poles",
+     "read": "repo"
+    },
+    {
+     "u": "https://geotips.net/asia/",
+     "read": "search"
+    }
+   ]
+  },
+  "IL": {
+   "name": "Israel",
+   "continent": "asia",
+   "clue": {
+    "en": "Hebrew",
+    "de": "Hebräisch"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/hebrew"
+   ],
+   "left": {
+    "PS": "Only on Israeli road signs, the shops are in Arabic"
+   },
+   "check": "Yellow plates with a blue strip.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/hebrew",
+     "where": "world-writing.js script/hebrew",
+     "img": "geoguessr/learn/img/world-writing/script-hebrew.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Israel",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "PS": {
+   "name": "Palestine",
+   "continent": "asia",
+   "clue": {
+    "en": "Arabic + white plates with green characters",
+    "de": "Arabisch + weiße Kennzeichen mit grüner Schrift"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/arabic",
+    "greentext"
+   ],
+   "left": {},
+   "check": "Yellow Israeli plates are seen as well.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/arabic",
+     "where": "world-writing.js script/arabic",
+     "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    }
+   ],
+   "picture_missing": [
+    "greentext"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Palestine",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/regions/middle_east/",
+     "read": "search"
+    }
+   ]
+  },
+  "JO": {
+   "name": "Jordan",
+   "continent": "asia",
+   "clue": {
+    "en": "Arabic + black Google car below you",
+    "de": "Arabisch + schwarzes Google-Auto unter dir"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/arabic",
+    "blackcar"
+   ],
+   "left": {},
+   "check": "Look down. In the Emirates, Qatar and Oman the car is white. Dry hills. Seen in player guides only.",
+   "sure": "sure",
+   "only_search": [
+    "blackcar"
+   ],
+   "ours": [
+    {
+     "sign": "writing/script/arabic",
+     "where": "world-writing.js script/arabic",
+     "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    }
+   ],
+   "picture_missing": [
+    "blackcar"
+   ],
+   "sources": [
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/united_arab_emirates/",
+     "read": "search"
+    },
+    {
+     "u": "https://geotips.net/asia/",
+     "read": "search"
+    },
+    {
+     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
+     "read": "search"
+    }
+   ]
+  },
+  "OM": {
+   "name": "Oman",
+   "continent": "asia",
+   "clue": {
+    "en": "Arabic + yellow plates",
+    "de": "Arabisch + gelbe Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/arabic",
+    "plates/plate/yellow"
+   ],
+   "left": {},
+   "check": "Yellow plates with a blue strip and Hebrew are Israel.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/arabic",
+     "where": "world-writing.js script/arabic",
+     "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    },
+    {
+     "sign": "plates/plate/yellow",
+     "where": "world-plates.js plate/yellow",
+     "img": "geoguessr/learn/img/world-plates/plate-yellow.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oman",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    }
+   ]
+  },
+  "AE": {
+   "name": "United Arab Emirates",
+   "continent": "asia",
+   "clue": {
+    "en": "Arabic + sign posts striped black and white",
+    "de": "Arabisch + schwarz-weiß gestreifte Schilderpfosten"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/arabic",
+    "striped"
+   ],
+   "left": {
+    "JO": "Rare there, and the Google car is black"
+   },
+   "check": "The Google car below you is white. Flat desert and new, wide roads.",
+   "sure": "sure",
+   "only_search": [
+    "striped"
+   ],
+   "ours": [
+    {
+     "sign": "writing/script/arabic",
+     "where": "world-writing.js script/arabic",
+     "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    }
+   ],
+   "picture_missing": [
+    "striped"
+   ],
+   "sources": [
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/signposts/",
+     "read": "search"
+    },
+    {
+     "u": "https://knowt.com/flashcards/32e24d18-e5b8-4d30-bad3-b4adfc7c021d",
+     "read": "search"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/united_arab_emirates/",
+     "read": "search"
+    },
+    {
+     "u": "https://wikiwiki.jp/geoguessr/UAE",
+     "read": "search"
+    },
+    {
+     "u": "https://geomastr.com/country/united-arab-emirates/",
+     "read": "search"
+    },
+    {
+     "u": "https://www.reddit.com/r/geoguessr/comments/j38sc6/",
+     "read": "search"
+    },
+    {
+     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
+     "read": "search"
+    }
+   ]
+  },
+  "QA": {
+   "name": "Qatar",
+   "continent": "asia",
+   "clue": {
+    "en": "Dark red strip with teeth on the plate",
+    "de": "Dunkelroter Streifen mit Zacken auf dem Kennzeichen"
+   },
+   "combination": false,
+   "parts": [
+    "plates/plate/maroon"
+   ],
+   "left": {},
+   "check": "Arabic signs.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/maroon",
+     "where": "world-plates.js plate/maroon",
+     "img": "geoguessr/learn/img/world-plates/plate-maroon.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Qatar",
+     "read": "page"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/qatar",
+     "read": "search"
+    }
+   ]
+  },
+  "GE": {
+   "name": "Georgia",
+   "continent": "asia",
+   "clue": {
+    "en": "Georgian script: round letters with loops",
+    "de": "Georgische Schrift: runde Buchstaben mit Schlaufen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/georgian"
+   ],
+   "left": {},
+   "check": "Nowhere else.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/georgian",
+     "where": "world-writing.js script/georgian",
+     "img": "geoguessr/learn/img/world-writing/script-georgian.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Georgian_scripts",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "KZ": {
+   "name": "Kazakhstan",
+   "continent": "asia",
+   "clue": {
+    "en": "Cyrillic with ә, ғ, қ and ұ",
+    "de": "Kyrillisch mit ә, ғ, қ und ұ"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/kz"
+   ],
+   "left": {},
+   "check": "Kyrgyzstan and Mongolia share only ө and ү, Russia has none of them.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/kz",
+     "where": "world-writing.js letter/kz",
+     "img": "geoguessr/learn/img/world-writing/letter-kz.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Kazakh_alphabets",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Languages_of_Kazakhstan",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Cyrillic_alphabets",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "KG": {
+   "name": "Kyrgyzstan",
+   "continent": "asia",
+   "clue": {
+    "en": "Cyrillic + red strip on the plate",
+    "de": "Kyrillisch + roter Streifen auf dem Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/cyrillic",
+    "plates/plate/redstrip"
+   ],
+   "left": {},
+   "check": "High mountains. The strip is the red flag.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/cyrillic",
+     "where": "world-writing.js script/cyrillic",
+     "img": "geoguessr/learn/img/world-writing/script-cyrillic.svg"
+    },
+    {
+     "sign": "plates/plate/redstrip",
+     "where": "world-plates.js plate/redstrip",
+     "img": "geoguessr/learn/img/world-plates/plate-redstrip.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kyrgyzstan",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    }
+   ]
+  },
+  "IN": {
+   "name": "India",
+   "continent": "asia",
+   "clue": {
+    "en": "Devanagari + white plates",
+    "de": "Devanagari + weiße Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/devanagari",
+    "whiteplate"
+   ],
+   "left": {
+    "NP": "Most plates are red, only new ones are white"
+   },
+   "check": "The letters hang from a line. Many states use another script, always beside English.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/devanagari",
+     "where": "world-writing.js script/devanagari",
+     "img": "geoguessr/learn/img/world-writing/script-devanagari.svg"
+    },
+    {
+     "sign": "whiteplate",
+     "where": "world-plates: plate/usual"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Languages_with_official_recognition_in_India",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/nepal",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geo-guide.vercel.app/countries/IND",
+     "read": "search"
+    },
+    {
+     "u": "https://www.aptransport.org/html/registration-statecodes.html",
+     "read": "search"
+    }
+   ]
+  },
+  "NP": {
+   "name": "Nepal",
+   "continent": "asia",
+   "clue": {
+    "en": "Devanagari + red plates",
+    "de": "Devanagari + rote Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/devanagari",
+    "plates/plate/red"
+   ],
+   "left": {},
+   "check": "The letters hang from a line. In India and Bhutan one of the two is missing.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/devanagari",
+     "where": "world-writing.js script/devanagari",
+     "img": "geoguessr/learn/img/world-writing/script-devanagari.svg"
+    },
+    {
+     "sign": "plates/plate/red",
+     "where": "world-plates.js plate/red",
+     "img": "geoguessr/learn/img/world-plates/plate-red.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nepal",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/nepal",
+     "read": "repo"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    }
+   ]
+  },
+  "BT": {
+   "name": "Bhutan",
+   "continent": "asia",
+   "clue": {
+    "en": "Dzongkha script + red plates",
+    "de": "Dzongkha-Schrift + rote Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/tibetan",
+    "plates/plate/red"
+   ],
+   "left": {
+    "NP": "Nepal writes Devanagari, Tibetan only at temples"
+   },
+   "check": "Small dots between the syllables. Painted wooden houses.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/tibetan",
+     "where": "world-writing.js script/tibetan",
+     "img": "geoguessr/learn/img/world-writing/script-tibetan.svg"
+    },
+    {
+     "sign": "plates/plate/red",
+     "where": "world-plates.js plate/red",
+     "img": "geoguessr/learn/img/world-plates/plate-red.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bhutan",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/bhutan",
+     "read": "repo"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    },
+    {
+     "u": "https://matriculasdelmundo.com/en/bhutan.html",
+     "read": "search"
+    }
+   ]
+  },
+  "BD": {
+   "name": "Bangladesh",
+   "continent": "asia",
+   "clue": {
+    "en": "Bengali letters, even on the plates",
+    "de": "Bengalische Buchstaben, auch auf den Kennzeichen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/bengali",
+    "benplate"
+   ],
+   "left": {},
+   "check": "In the east of India the signs are Bengali as well, but the plates are not.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/bengali",
+     "where": "world-writing.js script/bengali",
+     "img": "geoguessr/learn/img/world-writing/script-bengali.svg"
+    }
+   ],
+   "picture_missing": [
+    "benplate"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bangladesh",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/bangladesh",
+     "read": "repo"
+    }
+   ]
+  },
+  "LK": {
+   "name": "Sri Lanka",
+   "continent": "asia",
+   "clue": {
+    "en": "Sinhala: very round letters",
+    "de": "Singhalesisch: sehr runde Buchstaben"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/sinhala"
+   ],
+   "left": {},
+   "check": "Tamil and English beside it, driving on the left.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/sinhala",
+     "where": "world-writing.js script/sinhala",
+     "img": "geoguessr/learn/img/world-writing/script-sinhala.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Languages_of_Sri_Lanka",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Tamil_language",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/sri-lanka",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "MN": {
+   "name": "Mongolia",
+   "continent": "asia",
+   "clue": {
+    "en": "Tent and camping gear on the Google pickup",
+    "de": "Zelt und Campingsachen auf dem Google-Pick-up"
+   },
+   "combination": false,
+   "parts": [
+    "tent"
+   ],
+   "left": {},
+   "check": "Empty steppe. In the towns: Cyrillic with ө and ү, гудамж for street.",
+   "sure": "sure",
+   "only_search": [
+    "tent"
+   ],
+   "ours": [],
+   "picture_missing": [
+    "tent"
+   ],
+   "sources": [
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://gwern.net/doc/cs/security/2021-kommu-themongoliangeoguessrmeta.pdf",
+     "read": "search"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/mongolia/",
+     "read": "search"
+    },
+    {
+     "u": "https://super-duper.fr/country/mongolia_en.php",
+     "read": "search"
+    },
+    {
+     "u": "https://learnablemeta.com/maps/681149d3e340505bb9371890",
+     "read": "search"
+    },
+    {
+     "u": "https://docs.google.com/document/d/1W_QK69BXMHUZXI5VdNH93_aLhTd9SQzNYhRLrh_-ZVA/mobilebasic",
+     "read": "search"
+    }
+   ]
+  },
+  "KR": {
+   "name": "South Korea",
+   "continent": "asia",
+   "clue": {
+    "en": "Korean: circles and straight lines in square blocks",
+    "de": "Koreanisch: Kreise und gerade Striche in eckigen Blöcken"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/korean"
+   ],
+   "left": {},
+   "check": "Nowhere else. Yellow line in the middle, driving on the right.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/korean",
+     "where": "world-writing.js script/korean",
+     "img": "geoguessr/learn/img/world-writing/script-korean.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Hangul",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "JP": {
+   "name": "Japan",
+   "continent": "asia",
+   "clue": {
+    "en": "Japanese: simple curved letters between Chinese ones",
+    "de": "Japanisch: einfache runde Zeichen zwischen chinesischen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/japanese"
+   ],
+   "left": {},
+   "check": "Driving on the left.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/japanese",
+     "where": "world-writing.js script/japanese",
+     "img": "geoguessr/learn/img/world-writing/script-japanese.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Hiragana",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "TW": {
+   "name": "Taiwan",
+   "continent": "asia",
+   "clue": {
+    "en": "Chinese + driving on the right",
+    "de": "Chinesisch + Rechtsverkehr"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/chinese",
+    "right"
+   ],
+   "left": {},
+   "check": "Hong Kong and Macau drive on the left. China has no official Street View. Poles with black and yellow stripes down to the ground.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/chinese",
+     "where": "world-writing.js script/chinese",
+     "img": "geoguessr/learn/img/world-writing/script-chinese.svg"
+    },
+    {
+     "sign": "right",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Traditional_Chinese_characters",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    }
+   ]
+  },
+  "TH": {
+   "name": "Thailand",
+   "continent": "asia",
+   "clue": {
+    "en": "Thai: letters with small circles",
+    "de": "Thailändisch: Buchstaben mit kleinen Kreisen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/thai"
+   ],
+   "left": {},
+   "check": "Driving on the left. Lao is rounder, and Laos drives on the right.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/thai",
+     "where": "world-writing.js script/thai",
+     "img": "geoguessr/learn/img/world-writing/script-thai.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Thai_script",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/thailand",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/compare/laos-vs-thailand",
+     "read": "repo"
+    }
+   ]
+  },
+  "LA": {
+   "name": "Laos",
+   "continent": "asia",
+   "clue": {
+    "en": "Lao: round letters + driving on the right",
+    "de": "Laotisch: runde Buchstaben + Rechtsverkehr"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/lao",
+    "right"
+   ],
+   "left": {},
+   "check": "Thai looks similar, but Thailand drives on the left. Yellow plates.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/lao",
+     "where": "world-writing.js script/lao",
+     "img": "geoguessr/learn/img/world-writing/script-lao.svg"
+    },
+    {
+     "sign": "right",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Laos",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/compare/laos-vs-thailand",
+     "read": "repo"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    }
+   ]
+  },
+  "KH": {
+   "name": "Cambodia",
+   "continent": "asia",
+   "clue": {
+    "en": "Khmer: letters with little hooks on top",
+    "de": "Khmer: Buchstaben mit kleinen Haken oben"
+   },
+   "combination": false,
+   "parts": [
+    "writing/script/khmer"
+   ],
+   "left": {},
+   "check": "Driving on the right.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/khmer",
+     "where": "world-writing.js script/khmer",
+     "img": "geoguessr/learn/img/world-writing/script-khmer.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Khmer_script",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/thailand",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "VN": {
+   "name": "Vietnam",
+   "continent": "asia",
+   "clue": {
+    "en": "Latin letters with two accents: ế, ộ, ư, ơ",
+    "de": "Lateinische Buchstaben mit zwei Akzenten: ế, ộ, ư, ơ"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/vn"
+   ],
+   "left": {},
+   "check": "Nowhere else.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/vn",
+     "where": "world-writing.js letter/vn",
+     "img": "geoguessr/learn/img/world-writing/letter-vn.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vietnamese_alphabet",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "MY": {
+   "name": "Malaysia",
+   "continent": "asia",
+   "clue": {
+    "en": "BERHENTI on the stop sign + Jalan or Jln in the street names",
+    "de": "BERHENTI auf dem Stoppschild + Jalan oder Jln in den Straßennamen"
+   },
+   "combination": false,
+   "parts": [
+    "berhenti",
+    "writing/street/jalan"
+   ],
+   "left": {},
+   "check": "Black plates, driving on the left. Indonesia writes STOP and Jl., Brunei is not on the list.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/jalan",
+     "where": "world-writing.js street/jalan",
+     "img": "geoguessr/learn/img/world-writing/street-jalan.svg"
+    }
+   ],
+   "picture_missing": [
+    "berhenti"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "SG": {
+   "name": "Singapore",
+   "continent": "asia",
+   "clue": {
+    "en": "Rows of tall blocks with big numbers + black plates",
+    "de": "Reihen hoher Wohnblocks mit großen Nummern + schwarze Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "hdb",
+    "plates/plate/black"
+   ],
+   "left": {
+    "MO": "Chinese and Portuguese on all signs"
+   },
+   "check": "English signs, driving on the left, very tidy. Hong Kong has white and yellow plates, Malaysia writes BERHENTI.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/black",
+     "where": "world-plates.js plate/black",
+     "img": "geoguessr/learn/img/world-plates/plate-black.svg"
+    }
+   ],
+   "picture_missing": [
+    "hdb"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Public_housing_in_Singapore",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Singapore",
+     "read": "page"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    },
+    {
+     "u": "https://geotips.net/asia/",
+     "read": "search"
+    },
+    {
+     "u": "https://geometas.com/metas/countries/singapore/",
+     "read": "search"
+    },
+    {
+     "u": "https://geomastr.com/bollards",
+     "read": "search"
+    }
+   ]
+  },
+  "ID": {
+   "name": "Indonesia",
+   "continent": "asia",
+   "clue": {
+    "en": "Jl. in the street names + red and white bands on the poles",
+    "de": "Jl. in den Straßennamen + rot-weiße Bänder an den Masten"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/jalan",
+    "poles/easy/id"
+   ],
+   "left": {},
+   "check": "Malaysia shortens it to Jln and has black and white pole stickers.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/jalan",
+     "where": "world-writing.js street/jalan",
+     "img": "geoguessr/learn/img/world-writing/street-jalan.svg"
+    },
+    {
+     "sign": "poles/easy/id",
+     "where": "world-poles.js easy/id",
+     "img": "geoguessr/learn/img/world-poles/id.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://metaspotter.com/en/utility-poles/",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/indonesia",
+     "read": "repo"
+    }
+   ]
+  },
+  "PH": {
+   "name": "Philippines",
+   "continent": "asia",
+   "clue": {
+    "en": "Jeepneys: long colorful buses, open at the back",
+    "de": "Jeepneys: lange bunte Busse, hinten offen"
+   },
+   "combination": false,
+   "parts": [
+    "jeepney"
+   ],
+   "left": {},
+   "check": "Tricycles with a sidecar are nearly as common. English signs, driving on the right.",
+   "sure": "sure",
+   "ours": [],
+   "picture_missing": [
+    "jeepney"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Jeepney",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Motorized_tricycle_(Philippines)",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguessrguy.neocities.org/",
+     "read": "search"
+    },
+    {
+     "u": "https://geoguessrguy.neocities.org/trikes",
+     "read": "search"
+    }
+   ]
+  },
+  "HK": {
+   "name": "Hong Kong",
+   "continent": "asia",
+   "clue": {
+    "en": "Chinese + yellow rear plates",
+    "de": "Chinesisch + hinten gelbe Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/chinese",
+    "plates/plate/rear"
+   ],
+   "left": {},
+   "check": "English beside the Chinese, driving on the left. Macau has black plates and Portuguese.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/chinese",
+     "where": "world-writing.js script/chinese",
+     "img": "geoguessr/learn/img/world-writing/script-chinese.svg"
+    },
+    {
+     "sign": "plates/plate/rear",
+     "where": "world-plates.js plate/rear",
+     "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Hong_Kong",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hong_Kong",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    }
+   ]
+  },
+  "MO": {
+   "name": "Macau",
+   "continent": "asia",
+   "clue": {
+    "en": "Chinese and Portuguese on all street signs",
+    "de": "Chinesisch und Portugiesisch auf allen Straßenschildern"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/chinese",
+    "writing/street/rua"
+   ],
+   "left": {},
+   "check": "Blue and white tiles, black plates, driving on the left.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/chinese",
+     "where": "world-writing.js script/chinese",
+     "img": "geoguessr/learn/img/world-writing/script-chinese.svg"
+    },
+    {
+     "sign": "writing/street/rua",
+     "where": "world-writing.js street/rua",
+     "img": "geoguessr/learn/img/world-writing/street-rua.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Macau",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://macaubusiness.com/over-a-third-of-macaus-street-names-have-completely-different-meanings-in-chinese-and-portuguese-study-finds/",
+     "read": "search"
+    },
+    {
+     "u": "https://citiesinsider.com/country/china/macao/signage-&-communication/en",
+     "read": "search"
+    }
+   ]
+  },
+  "IS": {
+   "name": "Iceland",
+   "continent": "europe",
+   "clue": {
+    "en": "The letter þ",
+    "de": "Der Buchstabe þ"
+   },
+   "combination": false,
+   "parts": [
+    "thorn"
+   ],
+   "left": {},
+   "check": "The Faroe Islands have ð, but not þ. Yellow posts along the road.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "thorn",
+     "where": "world-writing: letter/is"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/%C3%9E",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "NO": {
+   "name": "Norway",
+   "continent": "europe",
+   "clue": {
+    "en": "Yellow line in the middle + the letters ø and å",
+    "de": "Gelbe Linie in der Mitte + die Buchstaben ø und å"
+   },
+   "combination": true,
+   "parts": [
+    "yellowmid",
+    "writing/letter/dkno"
+   ],
+   "left": {},
+   "check": "Denmark has white lines only, Sweden and Finland write ö.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "yellowmid",
+     "where": "world-lines"
+    },
+    {
+     "sign": "writing/letter/dkno",
+     "where": "world-writing.js letter/dkno",
+     "img": "geoguessr/learn/img/world-writing/letter-dkno.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_surface_marking",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/norway",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "SE": {
+   "name": "Sweden",
+   "continent": "europe",
+   "clue": {
+    "en": "Streets with -gatan and -vägen + yellow arrows on blue in curves",
+    "de": "Straßen mit -gatan und -vägen + gelbe Pfeile auf Blau in Kurven"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/vagen",
+    "chevrons/easy/se"
+   ],
+   "left": {},
+   "check": "Parts of Finland write Swedish, too, but have yellow arrows on black.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/vagen",
+     "where": "world-writing.js street/vagen",
+     "img": "geoguessr/learn/img/world-writing/street-vagen.svg"
+    },
+    {
+     "sign": "chevrons/easy/se",
+     "where": "world-chevrons.js easy/se",
+     "img": "geoguessr/learn/img/world-chevrons/sBYi.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://dingyiyi0226.github.io/geoguessr-note/docs/language",
+     "read": "repo"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Sweden",
+     "read": "repo"
+    }
+   ]
+  },
+  "FI": {
+   "name": "Finland",
+   "continent": "europe",
+   "clue": {
+    "en": "Streets with -katu and -tie, many double letters",
+    "de": "Straßen mit -katu und -tie, viele doppelte Buchstaben"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/tie"
+   ],
+   "left": {},
+   "check": "Estonian looks similar, but has õ and writes tänav.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/tie",
+     "where": "world-writing.js street/tie",
+     "img": "geoguessr/learn/img/world-writing/street-tie.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Finnish_orthography",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "DK": {
+   "name": "Denmark",
+   "continent": "europe",
+   "clue": {
+    "en": "Streets with -vej and -gade + yellow plates only on vans",
+    "de": "Straßen mit -vej und -gade + gelbe Kennzeichen nur an Lieferwagen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/vej",
+    "plates/plate/van"
+   ],
+   "left": {},
+   "check": "Norway writes vei and gate. Greenland has Danish, too, but no such plates.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/vej",
+     "where": "world-writing.js street/vej",
+     "img": "geoguessr/learn/img/world-writing/street-vej.svg"
+    },
+    {
+     "sign": "plates/plate/van",
+     "where": "world-plates.js plate/van",
+     "img": "geoguessr/learn/img/world-plates/plate-van.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    }
+   ]
+  },
+  "EE": {
+   "name": "Estonia",
+   "continent": "europe",
+   "clue": {
+    "en": "The letter õ + tänav (tn) for street",
+    "de": "Der Buchstabe õ + tänav (tn) für Straße"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/ee",
+    "writing/street/tee"
+   ],
+   "left": {},
+   "check": "Finnish has no õ, Portuguese has no ä and ü.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/ee",
+     "where": "world-writing.js letter/ee",
+     "img": "geoguessr/learn/img/world-writing/letter-ee.svg"
+    },
+    {
+     "sign": "writing/street/tee",
+     "where": "world-writing.js street/tee",
+     "img": "geoguessr/learn/img/world-writing/street-tee.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Estonian_orthography",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://dingyiyi0226.github.io/geoguessr-note/docs/language",
+     "read": "repo"
+    }
+   ]
+  },
+  "LV": {
+   "name": "Latvia",
+   "continent": "europe",
+   "clue": {
+    "en": "Lines above the vowels (ā, ē, ī) + iela for street",
+    "de": "Striche über den Vokalen (ā, ē, ī) + iela für Straße"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/lv",
+    "writing/street/iela"
+   ],
+   "left": {},
+   "check": "Lithuanian has dots and hooks instead: ė, ų.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/lv",
+     "where": "world-writing.js letter/lv",
+     "img": "geoguessr/learn/img/world-writing/letter-lv.svg"
+    },
+    {
+     "sign": "writing/street/iela",
+     "where": "world-writing.js street/iela",
+     "img": "geoguessr/learn/img/world-writing/street-iela.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Latvian_orthography",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "LT": {
+   "name": "Lithuania",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ė and ų + g. after the street name",
+    "de": "Die Buchstaben ė und ų + g. hinter dem Straßennamen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/lt",
+    "writing/street/gatve"
+   ],
+   "left": {},
+   "check": "Polish has ą and ę, but never ė.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/lt",
+     "where": "world-writing.js letter/lt",
+     "img": "geoguessr/learn/img/world-writing/letter-lt.svg"
+    },
+    {
+     "sign": "writing/street/gatve",
+     "where": "world-writing.js street/gatve",
+     "img": "geoguessr/learn/img/world-writing/street-gatve.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Lithuanian_orthography",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/lithuania",
+     "read": "repo"
+    }
+   ]
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "continent": "europe",
+   "clue": {
+    "en": "Driving on the left + yellow rear plates + speed in miles",
+    "de": "Linksverkehr + hinten gelbe Kennzeichen + Tempo in Meilen"
+   },
+   "combination": true,
+   "parts": [
+    "left",
+    "plates/plate/rear",
+    "miles"
+   ],
+   "left": {
+    "IM": "Small red strip on the plate",
+    "JE": "French road names"
+   },
+   "check": "Ireland has white plates at both ends and kilometers.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "left",
+     "where": "world.js side"
+    },
+    {
+     "sign": "plates/plate/rear",
+     "where": "world-plates.js plate/rear",
+     "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
+    }
+   ],
+   "picture_missing": [
+    "miles"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_the_United_Kingdom",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    }
+   ]
+  },
+  "IE": {
+   "name": "Ireland",
+   "continent": "europe",
+   "clue": {
+    "en": "Irish above English on the signs + driving on the left",
+    "de": "Irisch über Englisch auf den Schildern + Linksverkehr"
+   },
+   "combination": false,
+   "parts": [
+    "irish",
+    "left"
+   ],
+   "left": {},
+   "check": "White plates at both ends, yellow dashes at the edge. Northern Ireland has yellow rear plates.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "irish",
+     "where": "world-writing: street/sraid"
+    },
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Ireland",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "FR": {
+   "name": "France",
+   "continent": "europe",
+   "clue": {
+    "en": "French + small blue plate on the poles",
+    "de": "Französisch + kleines blaues Schild an den Masten"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/rue",
+    "poles/easy/fr"
+   ],
+   "left": {},
+   "check": "Belgium and Switzerland do not have the blue plate. Réunion may have it, but is a tropical island. White round posts with a red band are as good.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rue",
+     "where": "world-writing.js street/rue",
+     "img": "geoguessr/learn/img/world-writing/street-rue.svg"
+    },
+    {
+     "sign": "poles/easy/fr",
+     "where": "world-poles.js easy/fr",
+     "img": "geoguessr/learn/img/world-poles/fr.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://metaspotter.com/en/utility-poles/",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/utility-poles",
+     "read": "repo"
+    }
+   ]
+  },
+  "BE": {
+   "name": "Belgium",
+   "continent": "europe",
+   "clue": {
+    "en": "Plates with red characters",
+    "de": "Kennzeichen mit roter Schrift"
+   },
+   "combination": false,
+   "parts": [
+    "plates/plate/redfont"
+   ],
+   "left": {
+    "PY": "Only looks pink, the country is Spanish"
+   },
+   "check": "Dutch in the north, French in the south. No other country in Europe.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/redfont",
+     "where": "world-plates.js plate/redfont",
+     "img": "geoguessr/learn/img/world-plates/plate-redfont.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    }
+   ]
+  },
+  "NL": {
+   "name": "Netherlands",
+   "continent": "europe",
+   "clue": {
+    "en": "Yellow plates + streets with -straat and -weg",
+    "de": "Gelbe Kennzeichen + Straßen mit -straat und -weg"
+   },
+   "combination": true,
+   "parts": [
+    "plates/plate/yellowstrip",
+    "writing/street/straat"
+   ],
+   "left": {},
+   "check": "Belgium has white plates with red characters. Flat, red bike lanes.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/yellowstrip",
+     "where": "world-plates.js plate/yellowstrip",
+     "img": "geoguessr/learn/img/world-plates/plate-yellowstrip.svg"
+    },
+    {
+     "sign": "writing/street/straat",
+     "where": "world-writing.js street/straat",
+     "img": "geoguessr/learn/img/world-writing/street-straat.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/netherlands",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "LU": {
+   "name": "Luxembourg",
+   "continent": "europe",
+   "clue": {
+    "en": "Yellow plates + French street names with rue",
+    "de": "Gelbe Kennzeichen + französische Straßennamen mit rue"
+   },
+   "combination": true,
+   "parts": [
+    "plates/plate/yellowstrip",
+    "writing/street/rue"
+   ],
+   "left": {},
+   "check": "Green hills. The Netherlands write straat.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/yellowstrip",
+     "where": "world-plates.js plate/yellowstrip",
+     "img": "geoguessr/learn/img/world-plates/plate-yellowstrip.svg"
+    },
+    {
+     "sign": "writing/street/rue",
+     "where": "world-writing.js street/rue",
+     "img": "geoguessr/learn/img/world-writing/street-rue.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://www.plonkit.net/netherlands",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/luxembourg",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    }
+   ]
+  },
+  "MC": {
+   "name": "Monaco",
+   "continent": "europe",
+   "clue": {
+    "en": "French + small plates with blue writing",
+    "de": "Französisch + kleine Kennzeichen mit blauer Schrift"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/rue",
+    "mcplate"
+   ],
+   "left": {},
+   "check": "Tall buildings on a steep coast.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rue",
+     "where": "world-writing.js street/rue",
+     "img": "geoguessr/learn/img/world-writing/street-rue.svg"
+    }
+   ],
+   "picture_missing": [
+    "mcplate"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Monaco",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "DE": {
+   "name": "Germany",
+   "continent": "europe",
+   "clue": {
+    "en": "Streets with ß (-straße) + yellow town signs",
+    "de": "Straßen mit ß (-straße) + gelbe Ortsschilder"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/strasse",
+    "yellowtown"
+   ],
+   "left": {},
+   "check": "Austria has white town signs with a blue edge and red lines on the plate, Switzerland writes ss.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/strasse",
+     "where": "world-writing.js street/strasse",
+     "img": "geoguessr/learn/img/world-writing/street-strasse.svg"
+    }
+   ],
+   "picture_missing": [
+    "yellowtown"
+   ],
+   "sources": [
+    {
+     "u": "https://de.wikipedia.org/wiki/Ortstafel",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Austria",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://red.ks32.dev/r/geoguessr/comments/1jyzh6f/am_new_how_to_tell_between_germany_and_austria",
+     "read": "search"
+    }
+   ]
+  },
+  "CH": {
+   "name": "Switzerland",
+   "continent": "europe",
+   "clue": {
+    "en": "Streets with ss (-strasse) + plates without a blue strip",
+    "de": "Straßen mit ss (-strasse) + Kennzeichen ohne blauen Streifen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/schweiz",
+    "plates/plate/nostrip"
+   ],
+   "left": {},
+   "check": "In the west French, in the south Italian. Liechtenstein has black plates.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/schweiz",
+     "where": "world-writing.js street/schweiz",
+     "img": "geoguessr/learn/img/world-writing/street-schweiz.svg"
+    },
+    {
+     "sign": "plates/plate/nostrip",
+     "where": "world-plates.js plate/nostrip",
+     "img": "geoguessr/learn/img/world-plates/plate-nostrip.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    }
+   ]
+  },
+  "AT": {
+   "name": "Austria",
+   "continent": "europe",
+   "clue": {
+    "en": "German + thin red lines above and below on the plate",
+    "de": "Deutsch + dünne rote Linien oben und unten am Kennzeichen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/strasse",
+    "plates/plate/redlines"
+   ],
+   "left": {},
+   "check": "Germany has no red lines.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/strasse",
+     "where": "world-writing.js street/strasse",
+     "img": "geoguessr/learn/img/world-writing/street-strasse.svg"
+    },
+    {
+     "sign": "plates/plate/redlines",
+     "where": "world-plates.js plate/redlines",
+     "img": "geoguessr/learn/img/world-plates/plate-redlines.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    }
+   ]
+  },
+  "LI": {
+   "name": "Liechtenstein",
+   "continent": "europe",
+   "clue": {
+    "en": "German + black plates",
+    "de": "Deutsch + schwarze Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/schweiz",
+    "plates/plate/black"
+   ],
+   "left": {},
+   "check": "High mountains. No other country in Europe has black plates on all cars.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/schweiz",
+     "where": "world-writing.js street/schweiz",
+     "img": "geoguessr/learn/img/world-writing/street-schweiz.svg"
+    },
+    {
+     "sign": "plates/plate/black",
+     "where": "world-plates.js plate/black",
+     "img": "geoguessr/learn/img/world-plates/plate-black.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Liechtenstein",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    }
+   ]
+  },
+  "PL": {
+   "name": "Poland",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ł and ż",
+    "de": "Die Buchstaben ł und ż"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/pl"
+   ],
+   "left": {},
+   "check": "Posts with a slanted red band. Lithuanian has ą and ę, but no ł.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/pl",
+     "where": "world-writing.js letter/pl",
+     "img": "geoguessr/learn/img/world-writing/letter-pl.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/%C5%81",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "CZ": {
+   "name": "Czechia",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ř, ě and ů",
+    "de": "Die Buchstaben ř, ě und ů"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/cz"
+   ],
+   "left": {},
+   "check": "Slovak has none of the three.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/cz",
+     "where": "world-writing.js letter/cz",
+     "img": "geoguessr/learn/img/world-writing/letter-cz.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Czech_orthography",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/%C5%98",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "SK": {
+   "name": "Slovakia",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ľ, ĺ and ŕ",
+    "de": "Die Buchstaben ľ, ĺ und ŕ"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/sk"
+   ],
+   "left": {},
+   "check": "Czech has ř, ě and ů instead.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/sk",
+     "where": "world-writing.js letter/sk",
+     "img": "geoguessr/learn/img/world-writing/letter-sk.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Slovak_orthography",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "HU": {
+   "name": "Hungary",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ő and ű",
+    "de": "Die Buchstaben ő und ű"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/hu"
+   ],
+   "left": {},
+   "check": "Two long strokes, not two dots. Utca means street. In Slovakia and Romania only beside the other language.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/hu",
+     "where": "world-writing.js letter/hu",
+     "img": "geoguessr/learn/img/world-writing/letter-hu.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/%C5%90",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "SI": {
+   "name": "Slovenia",
+   "continent": "europe",
+   "clue": {
+    "en": "Green frame around the plate",
+    "de": "Grüner Rahmen um das Kennzeichen"
+   },
+   "combination": false,
+   "parts": [
+    "plates/plate/greenframe"
+   ],
+   "left": {},
+   "check": "Č, š and ž, but no ć and no đ.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/greenframe",
+     "where": "world-plates.js plate/greenframe",
+     "img": "geoguessr/learn/img/world-plates/plate-greenframe.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia",
+     "read": "page"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    }
+   ]
+  },
+  "ES": {
+   "name": "Spain",
+   "continent": "europe",
+   "clue": {
+    "en": "Spanish (calle) + STOP on the stop sign",
+    "de": "Spanisch (calle) + STOP auf dem Stoppschild"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/calle",
+    "stop"
+   ],
+   "left": {},
+   "check": "Latin America writes PARE or ALTO. Plates with a blue strip.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/calle",
+     "where": "world-writing.js street/calle",
+     "img": "geoguessr/learn/img/world-writing/street-calle.svg"
+    }
+   ],
+   "picture_missing": [
+    "stop"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "PT": {
+   "name": "Portugal",
+   "continent": "europe",
+   "clue": {
+    "en": "Portuguese (rua) + STOP on the stop sign",
+    "de": "Portugiesisch (rua) + STOP auf dem Stoppschild"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/rua",
+    "stop"
+   ],
+   "left": {
+    "ST": "Tropical island with black plates, its stop sign was not checked",
+    "MO": "Chinese on all signs, its stop sign was not checked"
+   },
+   "check": "Brazil writes PARE. Plates with a blue strip, many with a yellow one on the right.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rua",
+     "where": "world-writing.js street/rua",
+     "img": "geoguessr/learn/img/world-writing/street-rua.svg"
+    }
+   ],
+   "picture_missing": [
+    "stop"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    }
+   ]
+  },
+  "AD": {
+   "name": "Andorra",
+   "continent": "europe",
+   "clue": {
+    "en": "Catalan + plates with arms instead of a blue strip",
+    "de": "Katalanisch + Kennzeichen mit Wappen statt blauem Streifen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/carrer",
+    "andplate"
+   ],
+   "left": {},
+   "check": "Deep mountain valleys. Catalonia in Spain has the blue strip.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/carrer",
+     "where": "world-writing.js street/carrer",
+     "img": "geoguessr/learn/img/world-writing/street-carrer.svg"
+    }
+   ],
+   "picture_missing": [
+    "andplate"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Andorra",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Languages_of_Andorra",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "IT": {
+   "name": "Italy",
+   "continent": "europe",
+   "clue": {
+    "en": "Streets with via + short front plate with two blue strips",
+    "de": "Straßen mit via + kurzes Kennzeichen vorn mit zwei blauen Streifen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/via",
+    "plates/plate/shortfront"
+   ],
+   "left": {},
+   "check": "France and Albania have two strips as well, but long plates in front.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/via",
+     "where": "world-writing.js street/via",
+     "img": "geoguessr/learn/img/world-writing/street-via.svg"
+    },
+    {
+     "sign": "plates/plate/shortfront",
+     "where": "world-plates.js plate/shortfront",
+     "img": "geoguessr/learn/img/world-plates/plate-shortfront.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/italy",
+     "read": "repo"
+    }
+   ]
+  },
+  "SM": {
+   "name": "San Marino",
+   "continent": "europe",
+   "clue": {
+    "en": "Italian + plates with blue writing and no strips",
+    "de": "Italienisch + Kennzeichen mit blauer Schrift ohne Streifen"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/via",
+    "smplate"
+   ],
+   "left": {},
+   "check": "A town on a steep hill. Many Italian cars are there, too.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/via",
+     "where": "world-writing.js street/via",
+     "img": "geoguessr/learn/img/world-writing/street-via.svg"
+    }
+   ],
+   "picture_missing": [
+    "smplate"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_San_Marino",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    }
+   ]
+  },
+  "MT": {
+   "name": "Malta",
+   "continent": "europe",
+   "clue": {
+    "en": "Streets with triq, the letter ħ",
+    "de": "Straßen mit triq, der Buchstabe ħ"
+   },
+   "combination": false,
+   "parts": [
+    "writing/street/triq",
+    "writing/letter/mt"
+   ],
+   "left": {},
+   "check": "Driving on the left, yellow stone houses with closed balconies.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/triq",
+     "where": "world-writing.js street/triq",
+     "img": "geoguessr/learn/img/world-writing/street-triq.svg"
+    },
+    {
+     "sign": "writing/letter/mt",
+     "where": "world-writing.js letter/mt",
+     "img": "geoguessr/learn/img/world-writing/letter-mt.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/%C4%A6",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/street-names",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "HR": {
+   "name": "Croatia",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ć and đ + posts with a sharp top, black band high up",
+    "de": "Die Buchstaben ć und đ + Pfosten mit spitzem Ende, schwarzes Band weit oben"
+   },
+   "combination": true,
+   "parts": [
+    "writing/letter/hr",
+    "bollards/hard/hr"
+   ],
+   "left": {},
+   "check": "Hardly any Cyrillic.",
+   "sure": "not sure",
+   "open": "The post has only one source. The letters alone also fit Bosnia and Herzegovina, Serbia and Montenegro. Plates differ little, and the arms are blurred.",
+   "ours": [
+    {
+     "sign": "writing/letter/hr",
+     "where": "world-writing.js letter/hr",
+     "img": "geoguessr/learn/img/world-writing/letter-hr.svg"
+    },
+    {
+     "sign": "bollards/hard/hr",
+     "where": "world-bollards.js hard/hr",
+     "img": "geoguessr/learn/img/world-bollards/hr.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/bollards",
+     "read": "repo"
+    }
+   ]
+  },
+  "BA": {
+   "name": "Bosnia and Herzegovina",
+   "continent": "europe",
+   "clue": {
+    "en": "Latin and Cyrillic on the same road sign + plate without arms",
+    "de": "Lateinisch und Kyrillisch auf demselben Schild + Kennzeichen ohne Wappen"
+   },
+   "combination": false,
+   "parts": [
+    "bothscripts",
+    "noarms"
+   ],
+   "left": {},
+   "check": "All pictures are new, driven in 2024.",
+   "sure": "not sure",
+   "open": "Serbia and Montenegro have both scripts, too. On the plate the difference is small and mostly lost in the blur. Nothing better with two sources was found.",
+   "ours": [],
+   "picture_missing": [
+    "bothscripts",
+    "noarms"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Bosnia_and_Herzegovina",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Serbia",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bosnia_and_Herzegovina",
+     "read": "page"
+    },
+    {
+     "u": "https://licenseplatemania.com/landenpaginas/bosnie.htm",
+     "read": "search"
+    },
+    {
+     "u": "https://matriculasdelmundo.com/en/bosnia.html",
+     "read": "search"
+    }
+   ]
+  },
+  "RS": {
+   "name": "Serbia",
+   "continent": "europe",
+   "clue": {
+    "en": "Cyrillic with ђ and ћ + posts with the reflector off the middle",
+    "de": "Kyrillisch mit ђ und ћ + Pfosten mit dem Reflektor neben der Mitte"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/rs",
+    "bollards/hard/rs"
+   ],
+   "left": {},
+   "check": "Bosnia and Herzegovina and Montenegro use ђ and ћ as well, but their posts have it in the middle.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/rs",
+     "where": "world-writing.js letter/rs",
+     "img": "geoguessr/learn/img/world-writing/letter-rs.svg"
+    },
+    {
+     "sign": "bollards/hard/rs",
+     "where": "world-bollards.js hard/rs",
+     "img": "geoguessr/learn/img/world-bollards/rs.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Serbia",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geomastr.com/bollards",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.geometas.com/metas/countries/serbia",
+     "read": "search"
+    }
+   ]
+  },
+  "ME": {
+   "name": "Montenegro",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ć and đ + red dot in the middle of the plate",
+    "de": "Die Buchstaben ć und đ + roter Punkt in der Mitte des Kennzeichens"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/hr",
+    "plates/plate/reddot"
+   ],
+   "left": {},
+   "check": "The dot is the blurred arms. High bare mountains.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/hr",
+     "where": "world-writing.js letter/hr",
+     "img": "geoguessr/learn/img/world-writing/letter-hr.svg"
+    },
+    {
+     "sign": "plates/plate/reddot",
+     "where": "world-plates.js plate/reddot",
+     "img": "geoguessr/learn/img/world-plates/plate-reddot.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Montenegro",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://metaspotter.com/en/license-plates",
+     "read": "repo"
+    }
+   ]
+  },
+  "XK": {
+   "name": "Kosovo",
+   "continent": "europe",
+   "clue": {
+    "en": "Albanian and Serbian on the same sign",
+    "de": "Albanisch und Serbisch auf demselben Schild"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/rruga",
+    "serbian"
+   ],
+   "left": {},
+   "check": "Albania writes only Albanian. All pictures are new, from 2025 on.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rruga",
+     "where": "world-writing.js street/rruga",
+     "img": "geoguessr/learn/img/world-writing/street-rruga.svg"
+    },
+    {
+     "sign": "serbian",
+     "where": "world-writing: letter/hr"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Languages_of_Kosovo",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Demographics_of_Kosovo",
+     "read": "page"
+    },
+    {
+     "u": "https://geopinning.space/en/rule/europe/kosovo",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "AL": {
+   "name": "Albania",
+   "continent": "europe",
+   "clue": {
+    "en": "Albanian (rruga) + two blue strips on the plate",
+    "de": "Albanisch (rruga) + zwei blaue Streifen auf dem Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/street/rruga",
+    "plates/plate/twostrips"
+   ],
+   "left": {},
+   "check": "Kosovo has one strip and arms.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/street/rruga",
+     "where": "world-writing.js street/rruga",
+     "img": "geoguessr/learn/img/world-writing/street-rruga.svg"
+    },
+    {
+     "sign": "plates/plate/twostrips",
+     "where": "world-plates.js plate/twostrips",
+     "img": "geoguessr/learn/img/world-plates/plate-twostrips.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Albania",
+     "read": "page"
+    },
+    {
+     "u": "https://geopinning.space/en/rule/europe/kosovo",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/france",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/albania",
+     "read": "repo"
+    }
+   ]
+  },
+  "MK": {
+   "name": "North Macedonia",
+   "continent": "europe",
+   "clue": {
+    "en": "Cyrillic with ѓ, ќ and ѕ",
+    "de": "Kyrillisch mit ѓ, ќ und ѕ"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/mk"
+   ],
+   "left": {},
+   "check": "Small red block on the plate. Serbian has ђ and ћ.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/mk",
+     "where": "world-writing.js letter/mk",
+     "img": "geoguessr/learn/img/world-writing/letter-mk.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Macedonian_alphabet",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "GR": {
+   "name": "Greece",
+   "continent": "europe",
+   "clue": {
+    "en": "Greek + driving on the right",
+    "de": "Griechisch + Rechtsverkehr"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/greek",
+    "right"
+   ],
+   "left": {},
+   "check": "Cyprus drives on the left.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/greek",
+     "where": "world-writing.js script/greek",
+     "img": "geoguessr/learn/img/world-writing/script-greek.svg"
+    },
+    {
+     "sign": "right",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Greek_alphabet",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    }
+   ]
+  },
+  "CY": {
+   "name": "Cyprus",
+   "continent": "europe",
+   "clue": {
+    "en": "Greek + driving on the left",
+    "de": "Griechisch + Linksverkehr"
+   },
+   "combination": true,
+   "parts": [
+    "writing/script/greek",
+    "left"
+   ],
+   "left": {},
+   "check": "Greece drives on the right.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/script/greek",
+     "where": "world-writing.js script/greek",
+     "img": "geoguessr/learn/img/world-writing/script-greek.svg"
+    },
+    {
+     "sign": "left",
+     "where": "world.js side"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Greek_alphabet",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    }
+   ]
+  },
+  "BG": {
+   "name": "Bulgaria",
+   "continent": "europe",
+   "clue": {
+    "en": "Cyrillic with many ъ + blue EU strip on the plate",
+    "de": "Kyrillisch mit vielen ъ + blauer EU-Streifen auf dem Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/letter/bg",
+    "eustrip"
+   ],
+   "left": {},
+   "check": "Russian has ы and э and no blue strip. The only Cyrillic country in the EU.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/bg",
+     "where": "world-writing.js letter/bg",
+     "img": "geoguessr/learn/img/world-writing/letter-bg.svg"
+    },
+    {
+     "sign": "eustrip",
+     "where": "world-plates: plate/usual"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bulgaria",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Bulgarian_alphabet",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "RO": {
+   "name": "Romania",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ș, ț and ă",
+    "de": "Die Buchstaben ș, ț und ă"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/ro"
+   ],
+   "left": {},
+   "check": "Strada means street. Moldova is not on the list.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/ro",
+     "where": "world-writing.js letter/ro",
+     "img": "geoguessr/learn/img/world-writing/letter-ro.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Romanian_alphabet",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    }
+   ]
+  },
+  "RU": {
+   "name": "Russia",
+   "continent": "europe",
+   "clue": {
+    "en": "Cyrillic with ы and э + plates without a strip on the left",
+    "de": "Kyrillisch mit ы und э + Kennzeichen ohne Streifen links"
+   },
+   "combination": true,
+   "parts": [
+    "writing/letter/ru",
+    "plates/plate/nostrip"
+   ],
+   "left": {},
+   "check": "Kazakhstan and Kyrgyzstan have a flag on the left, Ukraine and Bulgaria have no ы.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/ru",
+     "where": "world-writing.js letter/ru",
+     "img": "geoguessr/learn/img/world-writing/letter-ru.svg"
+    },
+    {
+     "sign": "plates/plate/nostrip",
+     "where": "world-plates.js plate/nostrip",
+     "img": "geoguessr/learn/img/world-plates/plate-nostrip.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    }
+   ]
+  },
+  "UA": {
+   "name": "Ukraine",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ї and є",
+    "de": "Die Buchstaben ї und є"
+   },
+   "combination": false,
+   "parts": [
+    "writing/letter/ua"
+   ],
+   "left": {},
+   "check": "Blue and yellow strip on the plate.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/ua",
+     "where": "world-writing.js letter/ua",
+     "img": "geoguessr/learn/img/world-writing/letter-ua.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/%D0%87",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    }
+   ]
+  },
+  "FO": {
+   "name": "Faroe Islands",
+   "continent": "europe",
+   "clue": {
+    "en": "The letters ð and ø together",
+    "de": "Die Buchstaben ð und ø zusammen"
+   },
+   "combination": true,
+   "parts": [
+    "writing/letter/is",
+    "writing/letter/dkno"
+   ],
+   "left": {},
+   "check": "Icelandic has ö instead of ø, Norwegian and Danish have no ð. Grass on roofs, no trees.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "writing/letter/is",
+     "where": "world-writing.js letter/is",
+     "img": "geoguessr/learn/img/world-writing/letter-is.svg"
+    },
+    {
+     "sign": "writing/letter/dkno",
+     "where": "world-writing.js letter/dkno",
+     "img": "geoguessr/learn/img/world-writing/letter-dkno.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Faroese_orthography",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.iana.org/domains/root/db/FO.html",
+     "read": "repo"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/List_of_telephone_country_codes",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/faroe-islands",
+     "read": "search"
+    }
+   ]
+  },
+  "AX": {
+   "name": "Åland",
+   "continent": "europe",
+   "clue": {
+    "en": "Swedish signs + plates with blue writing",
+    "de": "Schwedische Schilder + Kennzeichen mit blauer Schrift"
+   },
+   "combination": false,
+   "parts": [
+    "swedish",
+    "axplate"
+   ],
+   "left": {},
+   "check": "Sweden and Finland write in black. Reddish roads.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "swedish",
+     "where": "world-writing: street/vagen"
+    }
+   ],
+   "picture_missing": [
+    "axplate"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Municipalities_of_Finland",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/%C3%85land",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_%C3%85land",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/finland",
+     "read": "search"
+    }
+   ]
+  },
+  "IM": {
+   "name": "Isle of Man",
+   "continent": "europe",
+   "clue": {
+    "en": "Driving on the left + yellow rear plates + small red strip on the plate",
+    "de": "Linksverkehr + hinten gelbe Kennzeichen + kleiner roter Streifen auf dem Kennzeichen"
+   },
+   "combination": true,
+   "parts": [
+    "left",
+    "plates/plate/rear",
+    "plates/plate/redstrip"
+   ],
+   "left": {},
+   "check": "The strip is the flag with three legs. Britain has a blue, green or no strip.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "left",
+     "where": "world.js side"
+    },
+    {
+     "sign": "plates/plate/rear",
+     "where": "world-plates.js plate/rear",
+     "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
+    },
+    {
+     "sign": "plates/plate/redstrip",
+     "where": "world-plates.js plate/redstrip",
+     "img": "geoguessr/learn/img/world-plates/plate-redstrip.svg"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Isle_of_Man",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Manx_language",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/isle-of-man",
+     "read": "search"
+    }
+   ]
+  },
+  "JE": {
+   "name": "Jersey",
+   "continent": "europe",
+   "clue": {
+    "en": "Driving on the left + French road names",
+    "de": "Linksverkehr + französische Straßennamen"
+   },
+   "combination": true,
+   "parts": [
+    "left",
+    "frenchnames"
+   ],
+   "left": {},
+   "check": "France drives on the right. Yellow rear plates, as in Britain. Guernsey is not on the list.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "left",
+     "where": "world.js side"
+    },
+    {
+     "sign": "frenchnames",
+     "where": "world-writing: street/rue"
+    }
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Transport_in_Jersey",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Jersey",
+     "read": "page"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/jersey",
+     "read": "search"
+    }
+   ]
+  },
+  "GI": {
+   "name": "Gibraltar",
+   "continent": "europe",
+   "clue": {
+    "en": "Yellow rear plates + English signs + driving on the right",
+    "de": "Hinten gelbe Kennzeichen + englische Schilder + Rechtsverkehr"
+   },
+   "combination": true,
+   "parts": [
+    "plates/plate/rear",
+    "english",
+    "right"
+   ],
+   "left": {
+    "RW": "Green hills in Africa"
+   },
+   "check": "A town below a huge rock.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "plates/plate/rear",
+     "where": "world-plates.js plate/rear",
+     "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
+    },
+    {
+     "sign": "right",
+     "where": "world.js side"
+    }
+   ],
+   "picture_missing": [
+    "english"
+   ],
+   "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Gibraltar",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Transport_in_Gibraltar",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Gibraltar",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Red_telephone_box",
+     "read": "page"
+    },
+    {
+     "u": "https://geoguess.com/guides/licence-plates-by-country",
+     "read": "repo"
+    },
+    {
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
+    },
+    {
+     "u": "https://signlore.org/en/licence-plates",
+     "read": "repo"
+    }
+   ]
+  }
+ }
+}
