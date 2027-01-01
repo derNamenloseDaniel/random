@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/slovakia-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"3":{"n":"Der Westen"},"4":{"n":"Die Mitte"},"5":{"n":"Der Osten"}}}},"base":{"names":{"0":{"0":"Tschechien"},"1":{"0":"Polen"},"3":{"0":"Ungarn"},"4":{"0":"Österreich"}}}},"also":{"Austria":"Österreich","Czechia":"Tschechien","Hungary":"Ungarn","Poland":"Polen"}});

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Hungary</title>
+<meta name="description" content="44 and 4601 are both in the southeast. The first digit is one of 8 sectors, clockwise around Budapest.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Hungary">
+<meta property="og:description" content="44 and 4601 are both in the southeast. The first digit is one of 8 sectors, clockwise around Budapest.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-hungary.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-hungary-1.jpg?v=d0f35037">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Hungary, 8 sectors">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-hungary.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=141"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=43"></script><script src="learn/use.js?v=9"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=5"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=9"></script><script src="learn/related.js?v=18"></script>
+<script src="learn/data/hungary-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Hungary", text:"44 and 4601 are both in the southeast. The first digit is one of {n} sectors, clockwise around Budapest."}
+  },
+  key:"hungary-roads", id:"huroads", country:"Hungary", placeholder:"e.g. 44 or Szeged", areaMap:"Digit map", search:"hungary",
+  layers:[{
+    id:"1", label:"1st digit", unit:["sector", "sectors"], ask:"number", show:"key", rule:"The first digit decides.",
+    groups:{1:{n:"The Danube in the northwest", h:350, s:66}, 2:{n:"The north", h:140, s:46}, 3:{n:"The northeast", h:46, s:84}, 4:{n:"The east and the southeast", h:214, s:72}, 5:{n:"The south", h:24, s:82}, 6:{n:"South of Lake Balaton", h:276, s:50}, 7:{n:"North and west of Lake Balaton", h:184, s:56}, 8:{n:"The west", h:322, s:58}},
+    hints:{
+      1:"From road 1 to road 2: a narrow strip along the Danube.", 2:"From road 2 to road 3, with Eger and Salgótarján.", 3:"From road 3 to road 4, with Jászberény and Tokaj.", 4:"From road 4 to road 5, the biggest one, with Békéscsaba.",
+      5:"From road 5 to road 6, with Baja.", 6:"From road 6 to road 7, with Kaposvár.", 7:"From road 7 to road 8, with Keszthely and Zalaegerszeg.", 8:"From road 8 back to road 1, with Szombathely and Sopron."
+    }
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Main roads <b>1</b> to <b>7</b> leave Budapest like a star, clockwise: 1 goes northwest, 4 east, 7 southwest. Road <b>8</b> starts a little later, in Székesfehérvár.</p>
+    <p>They cut Hungary into <b>eight sectors</b>. Every other road starts with the digit of its sector: <b>44</b>, <b>442</b> and <b>4601</b> are all between road 4 and road 5.</p>
+    <ul><li>So each sector lies <b>clockwise after</b> its main road, up to the next one.</li><li>Motorways (<b>M1</b>, <b>M3</b>, <b>M5</b>, <b>M7</b>) run along the main road with the same digit.</li></ul>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads with two, three and four digits
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://en.wikipedia.org/wiki/Roads_in_Hungary", "Wikipedia: roads in Hungary", "All main roads with their towns."]],
+  about:`The rule: the <a href="https://njt.jog.gov.hu/jogszabaly/2006-65-20-0L" target="_blank" rel="noopener">decree about road numbers</a> and the main roads on Wikipedia in <a href="https://hu.wikipedia.org/wiki/Magyarorsz%C3%A1g_f%C5%91%C3%BAtjai" target="_blank" rel="noopener">Hungarian</a> and <a href="https://en.wikipedia.org/wiki/Roads_in_Hungary" target="_blank" rel="noopener">English</a>. Checked with 634 real roads: 620 are in the sector of their first digit. The roads are drawn through their towns (Wikipedia), so they and the borders of the sectors are not exact. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0). Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The north and the east", ch:"1 to 4", keys:["1", "2", "3", "4"], html:`1 is at the top left. Then clockwise: 2 and 3 in the north, 4 in the east.`},
+    {layer:"1", t:"The south and the west", ch:"5 to 8", keys:["5", "6", "7", "8"], html:`5 is in the south. 6 and 7 are on both sides of Lake Balaton, 8 is the west.`},
+    {layer:"1", t:"All sectors", ch:"all", html:`Road 1 runs through Győr, but roads 81, 82 and 83 end there: everything south of road 1 is the 8. Road 13 breaks the rule, it is in the 8.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/hungary-roads.js?v=1"></script><script src="learn/towns.js?v=12"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=68"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=46"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=116"></script><script src="learn/places/hungary-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=55"></script>
+</body></html>

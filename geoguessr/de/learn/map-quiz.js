@@ -111,13 +111,13 @@ const cores = {}, core = k => cores[mode + k] ||= (() => { // box of a region wi
 let hov = null, src = null, curY = 0; // hovered code, the pane it is hovered in, mouse height
 function placeLens() { lens.on = openLens(); $("#lens").hidden = !lens.on; }
 function openLens() {
-  const box = $("#lens"), pick = live() && Q.id && Q.type !== "find", ask = live() && (Q.reveal || pick), k = lens.k = ask ? Q.key : !live() && !guide && !isPure() && (pinned || hov); box.classList.toggle("ask", !!ask && !pick); if (!k) return false;
-  const sig = ask ? [k, Q.id, Q.reveal, V.x, V.y, V.s, innerWidth, innerHeight].join() : ""; if (sig && sig === lens.sig) { const a = box.getBoundingClientRect(), h = $("#hud").getBoundingClientRect(); if (!(a.left < h.right && a.right > h.left && a.top < h.bottom && a.bottom > h.top)) return true; } // it must not jump away from the mouse
+  const box = $("#lens"), T = lesson?.test?.write ? {key:lesson.test.key, id:lesson.test.key, reveal:lesson.test.reveal} : live() ? Q : null /* in a lesson an area is marked and its number is written: the same as in "Name it" */, pick = T && T.id && (T !== Q || Q.type !== "find"), ask = T && (T.reveal || pick), k = lens.k = ask ? T.key : !live() && !guide && !isPure() && (pinned || hov); box.classList.toggle("ask", !!ask && !pick); if (!k) return false;
+  const sig = ask ? [k, T.id, T.reveal, V.x, V.y, V.s, innerWidth, innerHeight].join() : ""; if (sig && sig === lens.sig) { const a = box.getBoundingClientRect(), h = $("#hud").getBoundingClientRect(); if (!(a.left < h.right && a.right > h.left && a.top < h.bottom && a.bottom > h.top)) return true; } // it must not jump away from the mouse
   lens.sig = "";
-  const p = !ask && src || panes[0], q = pick && Q.id.includes("#") ? boxAt(Q.id) : core(k), M = p.root.getScreenCTM();
+  const p = !ask && src || panes[0], q = pick && T.id.includes("#") ? boxAt(T.id) : core(k), M = p.root.getScreenCTM();
   const st = map.getBoundingClientRect(), pr = p.svg.getBoundingClientRect(), a = {left:q[0] * M.a + M.e, top:q[1] * M.d + M.f, right:q[2] * M.a + M.e, bottom:q[3] * M.d + M.f}, r = [Math.max(a.left, pr.left), Math.max(a.top, pr.top), Math.min(a.right, pr.right), Math.min(a.bottom, pr.bottom)];
   if (r[2] <= r[0] || r[3] <= r[1] || Math.max(a.right - a.left, a.bottom - a.top) > (narrow() ? 110 : 190)) return false; // out of view, or big enough already
-  if (ask && REG[mode][k].l[pick ? nthOf(Q.id) : 0][2] * V.s >= (pick ? 9 : 16)) return false; // clearly visible on the map
+  if (ask && REG[mode][k].l[pick ? nthOf(T.id) : 0][2] * V.s >= (pick ? 9 : 16)) return false; // clearly visible on the map
   if (ask) { r[0] -= 34; r[1] -= 34; r[2] += 34; r[3] += 50; } // room for the circle and its code
   const wide = pick ? 2.4 : 1.3, bw = (q[2] - q[0]) * wide, bh = (q[3] - q[1]) * wide, ar = Math.max(.75, Math.min(1.45, bw / bh)), vw = Math.max(bw, bh * ar), vh = vw / ar;
   // where it covers least: never the region itself; quiz box and other regions only if nothing else is free; smaller if it does not fit
@@ -131,7 +131,7 @@ function openLens() {
     }
     if (!best[3]) break;
   }
-  lens.b = [(q[0] + q[2] - vw) / 2, (q[1] + q[3] - vh) / 2, vw, vh]; lens.w = w; lens.svg.setAttribute("viewBox", lens.b.join(" ")); box.style.width = w + 4 + "px"; { const hide = pick && !Q.reveal; box.firstChild.textContent = hide ? "?" : k; box.firstChild.style.background = hide ? "var(--mark)" : tint(k); }
+  lens.b = [(q[0] + q[2] - vw) / 2, (q[1] + q[3] - vh) / 2, vw, vh]; lens.w = w; lens.svg.setAttribute("viewBox", lens.b.join(" ")); box.style.width = w + 4 + "px"; { const hide = pick && !T.reveal; box.firstChild.textContent = hide ? "?" : k; box.firstChild.style.background = hide ? "var(--mark)" : tint(k); }
   const o = $("#stage").getBoundingClientRect(); box.style.transform = `translate(${Math.round(best[1] - o.left)}px,${Math.round(best[2] - o.top)}px)`; lens.sig = sig; return true;
 }
 function base(root) { // offline road map
@@ -363,6 +363,7 @@ function repaint() { // everything with a constant on-screen size
       if (opt.keep && Q.type === "split") for (const id of Q.solved) if (id.includes("#") && !allDone(areaOf(id))) el("path", {d:pieceOf(id), class:"piece", "data-is":"done"}, p.gB); if (Q.flash) el("path", {d:pieceOf(Q.flash), class:"piece", "data-is":"good"}, p.gB);
       el("path", {d:pieceOf(Q.id), class:"piece", "data-is":Q.reveal ? "told" : "asked"}, p.gB); const [x, y, r] = REG[mode][Q.key].l[nthOf(Q.id)]; if (main && r * s < 9) el("circle", {cx:x, cy:y, r:17 / s, class:"spotted"}, p.gB);
     }
+    if (main && lesson?.test?.write) { const [x, y, r] = REG[mode][lesson.test.key].l[0]; if (r * s < 9) el("circle", {cx:x, cy:y, r:17 / s, class:lesson.test.reveal ? "spotted told" : "spotted"}, p.gB); } // too small to see at once
     for (const k of lesson?.test?.once || []) if (REG[mode][k]) el("path", {d:REG[mode][k].d, class:"once"}, p.gB);
     let dots = []; const free = space(s), named = new Set(); if (p === lens) free(p.b[0], p.b[1] + 16 / s, 62, 34); // corner with the code; named = towns already labeled
     const quizNames = main && live() && !road && !bare && GEO, names4 = quizNames && calmTowns(Math.max(1, zoomed(s))), at = [], add = ([t, x, y, w], gap = 0) => { if (p.sees(x, y) && !named.has(t) && !at.some(q => Math.hypot(q[0] - x, q[1] - y) * s < (gap || (dotOf(x, y, t).cap || w > 2 * BIG ? 28 : 56))) && free(x - 5 / s, y, 10, 10) && nameTown(p, s, free, (g, ...a) => put(p.gL, ...a), x, y, t, "town", w > 20 ? 12 : 11)) { at.push([x, y]); named.add(t); drawDot(p.gL, x, y, s, {}, "dot", t); } };

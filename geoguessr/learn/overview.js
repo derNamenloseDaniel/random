@@ -132,7 +132,7 @@ function search(t, maps = CAT.maps) {
     let d = t.replace(/\D/g, ""); const intl = /^\s*(\+|00)/.test(t); if (/^\s*00/.test(t)) d = d.slice(2);
     for (const m of maps.filter(m => m.cc)) {
       let x = d; if (intl) { if (!d.startsWith(m.cc)) { if (m.cc.startsWith(d)) out.push({m, code:"+" + m.cc, name:"All codes", url:m.page}); continue; } x = d.slice(m.cc.length); if (m.cc === "54") x = x.replace(/^9/, ""); if (!x) { out.push({m, code:"+" + m.cc, name:"All codes", url:m.page}); continue; } }
-      x = x.replace(/^0/, ""); if (!x) continue; const cs = things(m);
+      x = x.replace(m.trunk === "02" ? /^0?[23](?=\d)/ : /^0/, ""); /* Romania: 02 or 03, then the county */ if (!x) continue; const cs = things(m);
       const full = cs.filter(c => x.startsWith(c.k) || c.also?.split(" ").some(o => x.startsWith(o))).sort((a, b) => b.k.length - a.k.length).slice(0, 1), part = full.length ? [] : cs.filter(c => c.k.startsWith(x)).slice(0, 5);
       for (const c of [...full, ...part]) out.push(hit(m, c, full.length ? 0 : 1));
     }

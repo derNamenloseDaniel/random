@@ -197,7 +197,8 @@ A follow car is a second car that drives with the Google car and is seen in the 
 ## Before building: check these first
 
 - **Guide sites were not readable here.** Most are blocked in this environment, and Plonk It forbids automated readers. What they say was read in search results only. These clues are marked `"read":"search"`.
-- **Rules read from lists, no source states them:** first digit of Romanian DJ roads, Botswana's B roads, Namibia's C roads, India's landline zones, Denmark's three-digit roads, Costa Rica's first digit (this one was counted over all 184 roads).
+- **Rules read from lists, no source states them:** first digit of Romanian DJ roads, Botswana's B roads, Namibia's C roads, India's landline zones, Costa Rica's first digit (this one was counted over all 184 roads).
+- **Checked and built:** Denmark's three-digit roads. Counted in January 2027: 149 of 157 numbers could be placed, all fit. 150 to 195 have blocks as well, but no second source says so, so they are not asked.
 - **License still open:** Taiwan's list of poles. Each Commons photo has to be checked one by one.
 - **Good if true:** Estonian five-digit roads would name one of 15 counties, but an old page says that signs leave the first two digits out.
 - **60 clues are marked unsure** in `countries.json`, each says what has to be checked.

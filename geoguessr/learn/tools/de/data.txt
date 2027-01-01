@@ -3615,6 +3615,25 @@ Madeira and the Azores
 = Madeira und die Azoren
 Madeira
 = Madeira
+## phone-codes-croatia
+Zagreb, city and county
+= Zagreb, Stadt und Bezirk
+Around Zagreb
+= Rund um Zagreb
+Rijeka, Istria and Lika
+= Rijeka, Istrien und Lika
+Dalmatia
+= Dalmatien
+Slavonia
+= Slawonien
+Split-Dalmatia
+= Split-Dalmatien
+Požega-Slavonia
+= Požega-Slawonien
+Vukovar-Srijem
+= Vukovar-Syrmien
+Istria
+= Istrien
 ## road-numbers-iceland
 The south
 = Der Süden
@@ -3748,6 +3767,8 @@ Russia
 Estonia
 = Estland
 ## road-numbers-thailand
+Long
+= Long
 The south
 = Der Süden
 The northeast
@@ -3766,6 +3787,8 @@ Malaysia
 = Malaysia
 Vietnam
 = Vietnam
+Long
+= Long
 ## phone-codes-turkey
 The west
 = Der Westen
@@ -3778,6 +3801,8 @@ Istanbul, European side
 Istanbul, Asian side
 = Istanbul, asiatische Seite
 ## phone-codes-thailand
+Long
+= Long
 The northeast
 = Der Nordosten
 The north
@@ -3788,6 +3813,8 @@ Bangkok and around it
 = Bangkok und Umgebung
 The middle and the east coast
 = Die Mitte und die Ostküste
+Long
+= Long
 ## phone-codes-germany
 The east
 = Der Osten
@@ -5171,6 +5198,23 @@ In Korean
 = Auf Koreanisch
 Jeju
 = Jeju
+## road-numbers-denmark
+Zealand, Lolland, Falster, Møn
+= Seeland, Lolland, Falster, Møn
+Funen and Langeland
+= Fünen und Langeland
+The south of Jutland
+= Der Süden von Jütland
+The north of Jutland
+= Der Norden von Jütland
+Copenhagen
+= Kopenhagen
+Zealand
+= Seeland
+Funen
+= Fünen
+Jutland
+= Jütland
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
@@ -5242,3 +5286,180 @@ West Flanders
 = Westflandern
 East Flanders
 = Ostflandern
+## road-letters-chile
+Tarapacá and Arica
+= Tarapacá und Arica
+Metropolitan Region
+= Hauptstadtregion
+Chiloé and Palena
+= Chiloé und Palena
+Argentina
+= Argentinien
+Bolivia
+= Bolivien
+Peru
+= Peru
+Tierra del Fuego
+= Feuerland
+## pole-letters-taiwan
+Hsinchu and Miaoli
+= Hsinchu und Miaoli
+Taichung and Changhua
+= Taichung und Changhua
+Hualien and Taroko
+= Hualien und Taroko
+Yunlin and Nantou
+= Yunlin und Nantou
+Chiayi and Alishan
+= Chiayi und Alishan
+Yuli and Chenggong
+= Yuli und Chenggong
+Kaohsiung and Pingtung
+= Kaohsiung und Pingtung
+Orchid Island
+= Orchideeninsel
+Taipei
+= Taipeh
+Taoyuan and Keelung
+= Taoyuan und Keelung
+Fenglin and Guangfu
+= Fenglin und Guangfu
+Donggang and Fangliao
+= Donggang und Fangliao
+Northern Penghu
+= Nördliches Penghu
+Southern Penghu
+= Südliches Penghu
+China
+= Chinas
+## phone-codes-romania
+Bucharest and Ilfov
+= Bukarest und Ilfov
+Bucharest
+= Bukarest
+The east
+= Der Osten
+The south and the sea
+= Der Süden und das Meer
+The west
+= Der Westen
+The north and the middle
+= Der Norden und die Mitte
+Black Sea
+= Schwarzes Meer
+Codes
+= Vorwahlen
+Constanța
+= Constanța
+Galați
+= Galați
+Craiova
+= Craiova
+Cluj-Napoca
+= Cluj-Napoca
+Ostrov
+= Ostrov
+Hangu
+= Hangu
+Moldova
+= Republik Moldau
+Serbia
+= Serbien
+Transylvania
+= Siebenbürgens
+## road-numbers-bulgaria
+Vidin to Kulata
+= Vidin bis Kulata
+Ruse to Varna
+= Ruse bis Warna
+Byala to Botevgrad
+= Byala bis Botevgrad
+Lovech to Shumen
+= Lovech bis Shumen
+Ruse to Kardzhali
+= Ruse bis Kardzhali
+Kyustendil to Burgas
+= Kyustendil bis Burgas
+Silistra to Yambol
+= Silistra bis Yambol
+Sofia to Svilengrad
+= Sofia bis Svilengrad
+The coast of the Black Sea
+= Die Küste am Schwarzen Meer
+Plovdiv
+= Plovdiv
+Varna
+= Warna
+Black Sea
+= Schwarzes Meer
+Dimitrovgrad
+= Dimitrovgrad
+Belovo
+= Belovo
+Ivanovo
+= Ivanovo
+Greece
+= Griechenland
+Serbia
+= Serbien
+Turkey
+= Türkei
+Balkan Mountains
+= Balkangebirge
+## road-numbers-hungary
+The Danube in the northwest
+= Die Donau im Nordwesten
+The north
+= Der Norden
+The northeast
+= Der Nordosten
+The east and the southeast
+= Der Osten und der Südosten
+The south
+= Der Süden
+South of Lake Balaton
+= Südlich vom Plattensee
+North and west of Lake Balaton
+= Nördlich und westlich vom Plattensee
+The west
+= Der Westen
+Lake Balaton
+= Plattensee
+
+## phone-codes-czechia
+Prague
+= Prag
+The west and the south
+= Der Westen und der Süden
+The north
+= Der Norden
+The east
+= Der Osten
+Until 2002
+= Bis 2002
+Central Bohemia
+= Mittelböhmen
+South Bohemia
+= Südböhmen
+South Moravia
+= Südmähren
+Moravia-Silesia
+= Mähren-Schlesien
+Brno
+= Brno
+Most
+= Most
+Ostrov
+= Ostrov
+
+## phone-codes-slovakia
+The west
+= Der Westen
+The middle
+= Die Mitte
+The east
+= Der Osten
+Most pri Bratislave
+= Most pri Bratislave
+Bobrov
+= Bobrov

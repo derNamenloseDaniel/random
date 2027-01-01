@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/chile-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"letter":{"items":{"A":{"n":"Tarapacá und Arica"},"G":{"n":"Hauptstadtregion"},"W":{"n":"Chiloé und Palena"}}}},"base":{"names":{"1":{"0":"Bolivien"},"2":{"0":"Argentinien"},"3":{"0":"Argentinien"},"4":{"0":"Argentinien"}}}},"also":{"Patagonia":"Patagonien","Tierra del Fuego":"Feuerland"}});

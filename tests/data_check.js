@@ -91,7 +91,7 @@ if (!want.length) for (const f of fs.readdirSync(L).filter(f => f.endsWith(".css
 if (!want.length) for (const m of require("../geoguessr/learn/tools/previews.js").check()) fail("link previews", m); // pictures, tags and the pages in go/
 for (const f of fs.readdirSync(G).filter(f => /^learnable-.*\.html$/.test(f))) { // everything the engine of a quiz calls while it starts has to be there before it, or links to a duel break
   const s = [...read(path.join(G, f)).matchAll(/<script src="learn\/([\w/.-]+)/g)].map(m => m[1]), at = s.findIndex(x => /^(map-)?quiz\.js$/.test(x)); if (at < 0) continue;
-  for (const x of ["lang", "tips", "version", "sound", "duel", "round", "picker", "sync", "live", "history", "cosmetics", "collection", "friends"]) { const i = s.indexOf(x + ".js"); if (i < 0 || i > at) fail(f, `${x}.js has to be loaded before ${s[at]}`); }
+  for (const x of ["lang", "unseen", "tips", "version", "sound", "duel", "round", "picker", "sync", "live", "history", "cosmetics", "collection", "friends"]) { const i = s.indexOf(x + ".js"); if (i < 0 || i > at) fail(f, `${x}.js has to be loaded before ${s[at]}`); }
 }
 for (const w of want) if (!seen.includes(w)) fail(w, "no page for it");
 console.log(bad ? bad + " FAILED" : "ALL PASSED"); process.exit(bad ? 1 : 0);

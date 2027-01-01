@@ -10,8 +10,12 @@ Sweden
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
 Greece
 = Griechenland
+Croatia
+= Kroatien
 8 zones: the first two digits give you the part of the country.
 = 8 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+5 zones, then all 20 area codes.
+= 5 Zonen, dann alle 20 Vorwahlen.
 The first two digits give the region away: Where is 2410?
 = Die ersten zwei Ziffern verraten die Region: Wo ist 2410?
 Portugal
@@ -22,8 +26,16 @@ The first two digits give the region away: Where is 253?
 = Die ersten zwei Ziffern verraten die Region: Wo ist 253?
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
+Every county has its own area code: Where is 021?
+= Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+4 areas: the first of three digits gives you the part of the country.
+= 4 Gebiete: Die erste von drei Ziffern verrät dir den Landesteil.
+Denmark
+= Dänemark
+The first of three digits gives the region away: Where is road 329?
+= Die erste von drei Ziffern verrät den Landesteil: Wo ist Straße 329?
 4 blocks of numbers, then one block for each province.
 = 4 Nummernblöcke, danach ein Block pro Provinz.
 N175 to N399
@@ -38,6 +50,32 @@ The number of a small N road gives the province away: Where is the N470?
 = 9 Provinzen: Die erste Ziffer einer N-Straße nennt eine.
 The first digit of an N road gives the province away: Where is the N92?
 = Die erste Ziffer einer N-Straße verrät die Provinz: Wo ist die N92?
+25 letters from A in the north to Y in the south.
+= 25 Buchstaben von A im Norden bis Y im Süden.
+The letter on a small road sign gives the area away: Where is the S-40?
+= Der Buchstabe auf einem kleinen Straßenschild verrät das Gebiet: Wo ist die S-40?
+Taiwan
+= Taiwan
+41 area codes in one circle around the country.
+= 41 Vorwahlen, einmal rund um das Land.
+Counties
+= Kreise
+One digit after 02 gives the part of the country away: Where is 025?
+= Eine Ziffer nach der 02 verrät den Landesteil: Wo ist 025?
+A phone number on a sign gives the county away: Where is 0264?
+= Eine Telefonnummer auf einem Schild verrät den Kreis: Wo ist 0264?
+Bulgaria
+= Bulgarien
+9 main roads, and all other numbers grow out of them.
+= 9 Hauptstraßen, aus denen alle anderen Nummern wachsen.
+The first digit of a road number names the main road nearby: Where is the 866?
+= Die erste Ziffer einer Straßennummer nennt die Hauptstraße in der Nähe: Wo ist die 866?
+Hungary
+= Ungarn
+8 sectors around Budapest, clockwise.
+= 8 Sektoren rund um Budapest, im Uhrzeigersinn.
+The first digit of a road number is a sector around Budapest: Where is the 442?
+= Die erste Ziffer einer Straßennummer ist ein Sektor um Budapest: Wo ist die 442?
 ## quiz.js
 from
 = von
@@ -67,6 +105,52 @@ slower
 written
 = geschrieben
 ## *
+Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give you the county
+= Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk
+Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland
+= Straßennummern in Dänemark: Bei drei Ziffern auf weißem Schild ist 2 Seeland, 3 Fünen, 4 und 5 sind Jütland
+Phone codes of Czechia: the first digit gives you one of 4 zones, two digits one of 14 regions. 2 is Prague, 37 is Plzeň
+= Vorwahlen in Tschechien: Die erste Ziffer verrät dir eine von 4 Zonen, zwei Ziffern eine von 14 Regionen. 2 ist Prag, 37 ist Plzeň
+Phone codes of Slovakia: 02 is Bratislava, 03 the west, 04 the middle, 05 the east. Then all 25 area codes, 052 is the Tatras around Poprad
+= Vorwahlen in der Slowakei: 02 ist Bratislava, 03 der Westen, 04 die Mitte, 05 der Osten. Dann alle 25 Vorwahlen, 052 ist die Tatra um Poprad
+Typing a wrong answer: it now shows what you typed, and below it which place you mean and where it is
+= Falsch eingetippt: Jetzt steht da, was du eingegeben hast, und darunter, welchen Ort du meinst und wo er liegt
+Road letters of Chile: the letter on a small road names the area, from A in the north to Y in the south
+= Straßenbuchstaben in Chile: Der Buchstabe auf einer kleinen Straße nennt das Gebiet, von A im Norden bis Y im Süden
+Pole letters of Taiwan: the first letter on the plate of a pole is a block on the map, B is Taipei
+= Mastbuchstaben in Taiwan: Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte, B ist Taipeh
+Phone codes of Romania: two digits name the county, and the codes run once around the country
+= Vorwahlen in Rumänien: Zwei Ziffern nennen den Kreis, und die Vorwahlen laufen einmal rund um das Land
+Road numbers of Bulgaria: all numbers grow out of nine main roads, so the first digit names the area
+= Straßennummern in Bulgarien: Alle Nummern wachsen aus neun Hauptstraßen, also nennt die erste Ziffer das Gebiet
+Road numbers of Hungary: main roads leave Budapest like a star, and the first digit is the sector, clockwise
+= Straßennummern in Ungarn: Hauptstraßen gehen wie ein Stern von Budapest ab, und die erste Ziffer ist der Sektor, im Uhrzeigersinn
+iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen
+= iPhone mit iOS 26: Das Menü geht wieder ganz auf, vorher war nur ein schmaler Streifen zu sehen
+Prague|Plzeň|Karlovy Vary|České Budějovice|Ústí nad Labem|Liberec|Hradec Králové|Pardubice|Jihlava|Brno|Olomouc|Zlín|Ostrava
+= Prag|Plzeň|Karlovy Vary|České Budějovice|Ústí nad Labem|Liberec|Hradec Králové|Pardubice|Jihlava|Brno|Olomouc|Zlín|Ostrava
+4 zones by the first digit, then all 14 regions.
+= 4 Zonen nach der ersten Ziffer, dann alle 14 Regionen.
+4 zones, then all 25 area codes.
+= 4 Zonen, dann alle 25 Vorwahlen.
+The first digit gives the part of the country away: Where is 4?
+= Die erste Ziffer verrät den Landesteil: Wo ist 4?
+A phone number on a shop gives the region away: Where is 58?
+= Eine Telefonnummer am Laden verrät die Region: Wo ist 58?
+The digit after the 0 gives the part of the country away: Where is 04?
+= Die Ziffer nach der 0 verrät den Landesteil: Wo ist 04?
+A phone number on a shop gives the area away: Where is 045?
+= Eine Telefonnummer am Laden verrät das Gebiet: Wo ist 045?
+Four zones, learned in two minutes
+= Vier Zonen, in zwei Minuten gelernt
+Two digits lead to one of 14 regions
+= Zwei Ziffern führen zu einer von 14 Regionen
+West, middle or east from one digit
+= Westen, Mitte oder Osten an einer Ziffer
+25 small areas, each one a few districts
+= 25 kleine Gebiete, jedes ein paar Bezirke groß
+Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app
+= Learnable Maps als App auf dem Handy: mit eigenem Symbol und im Vollbild. Du findest sie im Menü unter „App installieren“
 You typed: {0}
 = Du hast eingegeben: {0}
 {0} (red) is wrong.
@@ -91,8 +175,6 @@ Our plan in the patch notes shows the one big goal we work on and how far we are
 = {0} von {1} Ländern
 Recognize all {0} countries and territories, even Christmas Island
 = Alle {0} Länder und Gebiete erkennen, sogar die Weihnachtsinsel
-Learnable Maps as an app on your phone
-= Learnable Maps als App auf dem Handy
 A quiz for every country
 = Ein Quiz für jedes Land
 After that
@@ -127,6 +209,32 @@ New content affects your score! These lessons count half until the new part is d
 = Neue Inhalte wirken sich auf deine Wertung aus! Diese Lektionen zählen halb, bis der neue Teil gemacht ist. Die Liste steht in deinem Profil.
 Focus mode no longer turns on by itself after a lesson.
 = Der Fokusmodus geht nach einer Lektion nicht mehr von selbst an.
+Install app
+= App installieren
+Learnable Maps as an app
+= Learnable Maps als App
+Its own icon, full screen, free.
+= Eigenes Symbol, Vollbild, kostenlos.
+Stay in the browser
+= Im Browser bleiben
+Tap “Share”
+= Tippe auf „Teilen“
+“Add to Home Screen”
+= „Zum Home-Bildschirm“
+Open the menu of the browser
+= Öffne das Menü des Browsers
+“Install app” or “Add to Home screen”
+= „App installieren“ oder „Zum Startbildschirm hinzufügen“
+Played in the browser before?
+= Schon im Browser gespielt?
+Then bring your progress along. The 6-digit code for it is in the browser: Profile, “Transfer and sync progress”.
+= Dann nimm deinen Fortschritt mit. Den 6-stelligen Code dafür zeigt der Browser: Profil, „Fortschritt übertragen und synchronisieren“.
+Your progress comes along: the app asks for the 6-digit code from your profile.
+= Dein Fortschritt kommt mit: Die App fragt nach dem 6-stelligen Code aus deinem Profil.
+Enter the code
+= Code eingeben
+Start new
+= Neu anfangen
 Phone codes of Sweden. One digit after the 0 gives you the part of the country: 08 is Stockholm, 09 is the far north.
 = Vorwahlen in Schweden. Eine Ziffer nach der 0 verrät dir den Teil des Landes: 08 ist Stockholm, 09 der hohe Norden.
 Road numbers of the Netherlands. N337 is in the east: four blocks of numbers, and from N401 on one block for each province.
@@ -5202,6 +5310,8 @@ Nine digits split Italy from north to south
 = 71 Gebiete, dauert lange
 Eight zones, quick to learn
 = Acht Zonen, schnell gelernt
+20 codes, each one is a county
+= 20 Vorwahlen, jede steht für einen Bezirk
 A code on a shop leads to one province
 = Eine Vorwahl am Laden führt zu einer einzigen Provinz
 Nine digits split Japan, and numbers are everywhere
@@ -5824,6 +5934,22 @@ First you click, then the place is marked and you write its name or number. Only
 = Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
+Lessons: the big rounds are written, too
+= Lektionen: Auch die großen Runden werden geschrieben
+Where a lesson asks the whole map at once, you now write the answers as well. Only what you can write down is really learned.
+= Wo eine Lektion die ganze Karte auf einmal fragt, schreibst du die Antworten jetzt auch. Nur was du aufschreiben kannst, hast du wirklich gelernt.
+You know all {0} {1} now!
+= Du kennst jetzt alle {0} {1}!
+You know all {0} areas now!
+= Du kennst jetzt alle {0} Gebiete!
+You know them all now!
+= Du kennst sie jetzt alle!
+Try it in a real round before you go on.
+= Probier es in einer echten Runde, bevor es weitergeht.
+You can try it already, more comes later.
+= Du kannst es schon ausprobieren, später kommt noch mehr.
+Repeat {0}
+= {0} wiederholen
 New content
 = Neue Inhalte
 New in the lesson. It counts half until you have done it
@@ -5900,6 +6026,12 @@ Malaysia. The letter on a small road gives the state away: learn all 12.
 = Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
 South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
 = Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
+Pole letters
+= Mastbuchstaben
+The first letter on the plate of a pole is a block on the map.
+= Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte.
+The plate on a pole gives the place away: Where does it start with H?
+= Die Tafel am Mast verrät den Ort: Wo beginnt sie mit H?
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
@@ -5913,8 +6045,20 @@ Four blocks, and the number is on most signs
 = Vier Blöcke, und die Nummer steht auf den meisten Schildern
 The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
+Four areas, and the number is on most white signs
+= Vier Gebiete, und die Nummer steht auf den meisten weißen Schildern
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
+On nearly every small road, and the alphabet follows the map
+= Auf fast jeder kleinen Straße, und das Alphabet folgt der Karte
+Plates are on most poles, and the letter is a block of 80 by 50 km
+= Tafeln sind an den meisten Masten, und der Buchstabe ist ein Feld von 80 mal 50 km
+41 codes, each one is exactly one county, in the order of the map
+= 41 Vorwahlen, jede ist genau ein Kreis, in der Reihenfolge der Karte
+Nine main roads, and the numbers grow out of them
+= Neun Hauptstraßen, aus denen die Nummern wachsen
+Eight sectors in a circle, and the number is on most country roads
+= Acht Sektoren im Kreis, und die Nummer steht an den meisten Landstraßen
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

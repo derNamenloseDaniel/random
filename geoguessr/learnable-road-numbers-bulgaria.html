@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Bulgaria</title>
+<meta name="description" content="86 and 866 both grow out of main road 8. The first digit tells you which of 9 main roads is near.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Bulgaria">
+<meta property="og:description" content="86 and 866 both grow out of main road 8. The first digit tells you which of 9 main roads is near.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-bulgaria.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-bulgaria-1.jpg?v=21b69a70">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Bulgaria, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-bulgaria.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=141"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=43"></script><script src="learn/use.js?v=9"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=5"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=9"></script><script src="learn/related.js?v=18"></script>
+<script src="learn/data/bulgaria-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Bulgaria", text:"86 and 866 both grow out of main road 8. The first digit tells you which of {n} main roads is near."}
+  },
+  key:"bulgaria-roads", id:"bgroads", country:"Bulgaria", placeholder:"e.g. 866 or Plovdiv", areaMap:"Digit map", search:"bulgaria",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", rule:"The first digit decides.",
+    groups:{1:{n:"Road 1: Vidin to Kulata", h:214, s:72}, 2:{n:"Road 2: Ruse to Varna", h:46, s:84}, 3:{n:"Road 3: Byala to Botevgrad", h:140, s:46}, 4:{n:"Road 4: Lovech to Shumen", h:350, s:66}, 5:{n:"Road 5: Ruse to Kardzhali", h:276, s:50}, 6:{n:"Road 6: Kyustendil to Burgas", h:24, s:82}, 7:{n:"Road 7: Silistra to Yambol", h:184, s:56}, 8:{n:"Road 8: Sofia to Svilengrad", h:322, s:58}, 9:{n:"Road 9: the coast", h:92, s:50}},
+    hints:{
+      1:"The main road in the far west. Road 11 follows the Danube from there.", 2:"The highest one from west to east.", 3:"From the north to the mountains near Sofia. Road 37 goes on almost to Greece.",
+      4:"North of the mountains, in two pieces: the 5 is between them.", 5:"The one in the middle from north to south.", 6:"Across the country, south of the mountains.",
+      7:"Between the middle and the coast.", 8:"The road from Serbia to Turkey. Road 81 goes from Sofia up to the Danube.", 9:"Along the Black Sea."
+    }
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Bulgaria has <b>nine main roads</b>, 1 to 9. All other numbers grow out of them: road <b>86</b> leaves road <b>8</b>, and road <b>866</b> leaves road <b>86</b>. So the <b>first digit</b> is the main road nearby.</p>
+    <p><b>Even</b> ones run from west to east: 2, 4, 6, 8, from the north down. <b>Odd</b> ones run from north to south: 1, 3, 5, 7, 9, from the west to the sea.</p>
+    <ul><li>The second digit is the side. South of road 8 it is even (82, 84, 86), north of it odd (81). West of road 5 it is even (52, 56), east of it odd (51, 55).</li><li>About 1 road in 6 leads into the area next to it.</li></ul>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads with two, three and four digits
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://bg.wikipedia.org/wiki/%D0%A0%D0%B5%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B0_%D0%BF%D1%8A%D1%82%D0%BD%D0%B0_%D0%BC%D1%80%D0%B5%D0%B6%D0%B0_%D0%BD%D0%B0_%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F", "Wikipedia: roads in Bulgaria", "The rule and all roads, in Bulgarian."]],
+  about:`The rule: <a href="https://bg.wikipedia.org/wiki/%D0%A0%D0%B5%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B0_%D0%BF%D1%8A%D1%82%D0%BD%D0%B0_%D0%BC%D1%80%D0%B5%D0%B6%D0%B0_%D0%BD%D0%B0_%D0%91%D1%8A%D0%BB%D0%B3%D0%B0%D1%80%D0%B8%D1%8F" target="_blank" rel="noopener">Wikipedia</a> (in Bulgarian) and the <a href="https://geo-guide.vercel.app/countries/BGR" target="_blank" rel="noopener">Geo Guide</a>, checked with 411 real roads: 409 have the first digit of the road they leave. The areas are no official borders: every place has the digit that most roads around it have. The roads are drawn through their towns (Wikipedia, and <a href="https://github.com/yurukov/Bulgaria-geocoding" target="_blank" rel="noopener">Bulgaria-geocoding</a> for the places), so they are not exact. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Even: west to east", ch:"2 4 6 8", keys:["2", "4", "6", "8"], html:`From the north down: 2, 4, 6, 8. The Balkan Mountains are between 4 and 6.`},
+    {layer:"1", t:"Odd: north to south", ch:"1 3 5 7 9", keys:["1", "3", "5", "7", "9"], html:`From the west to the sea: 1, 3, 5, 7, 9. Areas can be long and thin: road 37 leaves road 3 and runs south almost to Greece.`},
+    {layer:"1", t:"All digits", ch:"all", html:`Roads 1, 6 and 8 meet in Sofia. Montana has an 8 although it is far north: road 81 comes from Sofia.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/bulgaria-roads.js?v=1"></script><script src="learn/towns.js?v=12"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=68"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=46"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=116"></script><script src="learn/places/bulgaria-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=55"></script>
+</body></html>

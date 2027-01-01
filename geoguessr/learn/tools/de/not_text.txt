@@ -1,6 +1,10 @@
 # Strings that nobody reads on the pages although their place in the code does not tell: classes, ids, keys, messages to the store. And names that stay as they are. See tools/translate.js and "Languages" in QUIZ.md
 # "## friends.js" or "## states-usa" (its page) or "## data states-usa" (its names in learn/data/ and learn/geo/) = where they stand, then one string per line, sorted by code. "3x done" = it stands there three times. Longer ones are cut, with a sum of the whole
 
+## app.js
+5x got
+2x no
+
 ## atlas.js
 #acard
 #aclose
@@ -51,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-129x all
+141x all
 asia
 7x continents
 2x country
@@ -504,30 +508,37 @@ ws
 .road
 ?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
 4x all
-argentina-phone
-brazil-phone
-brazil-states
-britain-roads
+2x argentina-phone
+2x brazil-phone
+2x brazil-states
+2x britain-roads
+bulgaria-roads
 4x center
 close
 3x code
 2x copy
+croatia-phone
+czechia-phone
+denmark-roads
 en
 3x evenodd
 8x find
-finland-roads
-france-departments
+2x finland-roads
+2x france-departments
 france-phone
-germany-phone
-germany-states
+2x germany-phone
+2x germany-states
+greece-phone
 hint
 hint2
 hsl({0} 68% 45%)
-indonesia-provinces
+hungary-roads
+iceland-roads
+2x indonesia-provinces
 ireland-roads
-italy-phone
-japan-phone
-japan-prefectures
+2x italy-phone
+2x japan-phone
+2x japan-prefectures
 known
 land
 late
@@ -535,42 +546,48 @@ learnable-maps.png
 lesson
 live
 2x m-yes
-mexico-phone
-mexico-states
+2x mexico-phone
+2x mexico-states
 2x mixed
 mixed.road
 mode
+new-zealand-roads
 no
 nonzero
 ok
 2x order
 peru-provinces
-philippines-provinces
+2x philippines-provinces
 place
-poland-roads
+2x poland-roads
+portugal-phone
 quiz:{0}:{1}
 right
 3x road
-russia-phone
+romania-phone
+2x russia-phone
 save
 3x set
 2x share
-south-africa-phone
-spain-phone
-spain-provinces
+slovakia-phone
+2x south-africa-phone
+south-korea-phone
+2x spain-phone
+2x spain-provinces
 steps
-switzerland-cantons
+sweden-phone
+2x switzerland-cantons
 2x text
-thailand-phone
+2x thailand-phone
 thailand-roads
 turkey-phone
 two
 type
 usa-phone
-usa-states
-vietnam-phone
-vietnam-phone-old
-vietnam-provinces
+2x usa-states
+2x vietnam-phone
+2x vietnam-phone-old
+2x vietnam-provinces
 2x view
 world
 
@@ -627,13 +644,15 @@ synced
 2x #zh
 4x .tmsg
 2x .wtop
+all3
+all3w
 aside
 6x asked
 auto
 6x bad
 2x beforeend
 2x dim
-3x done
+4x done
 2x end
 4x good
 header
@@ -890,12 +909,19 @@ us
 #ffc628
 #ffd9a8
 #fff
+../app-de.webmanifest
+3x app
+app.webmanifest
+appinstalled
+apple-touch-icon
 5x bar
 beforeend
+beforeinstallprompt
 bollard
 chevron
 city
 class
+click
 clues
 3x code
 daily
@@ -904,11 +930,13 @@ discord
 fill-rule="evenodd"
 6x friends
 gear
+got
 imprint.html
 join
 3x later
 learn.last
 learn.path
+learn/app/180.png
 learnable-bollards-world.html
 learnable-chevrons-world.html
 learnable-cities-world.html
@@ -924,12 +952,14 @@ learnable-world.html
 learnable-writing-world.html
 lines
 list
+manifest
 3x maps
 3x me
-5x menu
+6x menu
 more
 2x news
 6x next
+no
 opacity=".5"
 opacity=".9"
 pairs
@@ -943,6 +973,7 @@ script
 settings
 sound
 sources.html
+steps
 world
 {0}#open={1}
 
@@ -1040,6 +1071,12 @@ style="--i:{0}" class="{1}{2}"
 2x wheel
 2x wide
 
+## pole-letters-taiwan
+Liberty Times
+OSGeo
+Yoxem
+jidanni.org
+
 ## profile.js
 #me
 #new-
@@ -1052,6 +1089,7 @@ style="--i:{0}" class="{1}{2}"
 .search
 2x all
 all3
+all3w
 best
 bite
 good
@@ -1249,6 +1287,7 @@ quiz
 seen
 2x sound
 view
+
 ## sound.js
 /learn/
 2x class
@@ -1430,7 +1469,11 @@ Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
 Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
+Bratislava|Trnava|Trenčín|Nitra|Žilina|Banská Bystrica|Prešov|Košice
+Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|B...#276c8b
+Budapest
 Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Cór...#cab55c
+Copenhagen|Aarhus|Odense|Aalborg|Esbjerg|Herning|Kolding|Vejle|Randers|Viborg|Næ...#b6c6b3
 Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To...#14ac59
 Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵng|Biên Hòa|Thanh Hóa...#d8fe0b
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
@@ -1443,17 +1486,22 @@ Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Reykjavík
+Santiago|Arica|Iquique|Antofagasta|Copiapó|La Serena|Valparaíso|Rancagua|Talca|C...#543546
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
 Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
+Sofia
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
+Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chia...#5ba29a
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wellington
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
+Zagreb|Split|Rijeka|Osijek|Zadar|Pula|Slavonski Brod|Karlovac|Varaždin|Šibenik|S...#a82dcb
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
 india
 ja
 labels/
 thailand-phone
+
 ## tray.js
 m-gain
 m-list
@@ -1667,6 +1715,9 @@ Tequila
 ## data phone-codes-spain
 Used
 5x Zaragoza
+
+## data phone-codes-romania
+Istria
 
 ## data phone-codes-turkey
 Akyar
@@ -2481,6 +2532,11 @@ world/side
 Sale
 2x Tasmania
 Young
+
+## road-letters-chile
+Antofagasta
+Biblioteca del Congreso Nacional de Chile
+LBM1948
 
 ## road-letters-malaysia
 CC0 1.0

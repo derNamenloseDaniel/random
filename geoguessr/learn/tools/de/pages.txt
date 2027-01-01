@@ -164,6 +164,8 @@ All 26 cantons
 = Alle 26 Kantone
 12 at a time. What you find is ticked off.
 = Je 12 auf einmal. Was du findest, wird abgehakt.
+Now all at once. What you miss comes again.
+= Jetzt alle auf einmal. Was falsch war, kommt noch mal.
 Ready for the quiz
 = Bereit für das Quiz
 
@@ -2146,8 +2148,8 @@ The third digit: closer
 = Die dritte Ziffer: näher dran
 All 82 together
 = Alle 82 zusammen
-Now 3 digits across the whole country, in short rounds. Zoom in where the areas are small. A missed one comes back.
-= Jetzt 3 Ziffern im ganzen Land, in kurzen Runden. Vergrößere, wo die Gebiete klein sind. Was falsch war, kommt noch mal.
+Now 3 digits across the whole country, all at once. Zoom in where the areas are small. A missed one comes back.
+= Jetzt 3 Ziffern im ganzen Land, alle auf einmal. Vergrößere, wo die Gebiete klein sind. Was falsch war, kommt noch mal.
 The fourth digit: the town
 = Die vierte Ziffer: der Ort
 Follow the number from the pink sign, 3725 588009. Each digit zooms in further.
@@ -5091,8 +5093,6 @@ all provinces
 Now all of them.
 = Jetzt alle.
 
-Now all of them, 12 at a time.
-= Jetzt alle, je 12 auf einmal.
 The big islands
 = Die großen Inseln
 you know the provinces and the islands
@@ -8353,6 +8353,135 @@ All zones
 = Alle Zonen
 Easy to get wrong: Évora has 266, but Beja has 284. Portalegre is close to Spain, but has 245.
 = Leicht zu verwechseln: Évora hat 266, Beja aber 284. Portalegre liegt nah an Spanien, hat aber 245.
+## phone-codes-croatia
+Croatia phone codes: 1st digit
+= Vorwahlen Kroatien: 1. Ziffer
+02 is Dalmatia, 03 is Slavonia. The first digit after the 0 splits Croatia into {n} zones.
+= 02 ist Dalmatien, 03 Slawonien. Die erste Ziffer nach der 0 teilt Kroatien in {n} Zonen.
+Croatia phone codes: area codes
+= Vorwahlen Kroatien: alle Gebiete
+A phone number on a shop is enough: {n} area codes of Croatia, each one is a county.
+= Eine Telefonnummer am Laden genügt: {n} Vorwahlen in Kroatien, jede steht für einen Bezirk.
+Croatia
+= Kroatien
+e.g. 021 123 456 or Split
+= z. B. 021 123 456 oder Split
+Zagreb
+= Zagreb
+Dalmatia
+= Dalmatien
+Slavonia
+= Slawonien
+Around Zagreb
+= Rund um Zagreb
+Rijeka, Istria and Lika
+= Rijeka, Istrien und Lika
+Only the capital and the county around it.
+= Nur die Hauptstadt und der Bezirk rundherum.
+The long coast in the south, from Zadar to Dubrovnik.
+= Die lange Küste im Süden, von Zadar bis Dubrovnik.
+The flat land in the east.
+= Das flache Land im Osten.
+All around Zagreb, from Varaždin to Karlovac.
+= Rund um Zagreb, von Varaždin bis Karlovac.
+The coast in the northwest and the mountains behind it.
+= Die Küste im Nordwesten und die Berge dahinter.
+The only short code. The city and the county around it share it.
+= Die einzige kurze Vorwahl. Die Stadt und der Bezirk rundherum teilen sie sich.
+Up the coast: Dubrovnik, Split, Šibenik, Zadar.
+= Die Küste hoch: Dubrovnik, Split, Šibenik, Zadar.
+The east: Osijek, then Vukovar south of it.
+= Der Osten: Osijek, südlich davon Vukovar.
+West of it, from north to south: Virovitica, Požega, Slavonski Brod.
+= Westlich davon, von Nord nach Süd: Virovitica, Požega, Slavonski Brod.
+From the far north around Zagreb: Čakovec, Varaždin, Bjelovar, Sisak, Karlovac.
+= Von ganz oben rund um Zagreb: Čakovec, Varaždin, Bjelovar, Sisak, Karlovac.
+Back in the north: Koprivnica in the east, Krapina in the west.
+= Wieder im Norden: Koprivnica im Osten, Krapina im Westen.
+051 is Rijeka with the big islands. West of it is Istria with 052, south of it Lika with 053.
+= 051 ist Rijeka mit den großen Inseln. Westlich davon liegt Istrien mit 052, südlich Lika mit 053.
+The only short code.
+= Die einzige kurze Vorwahl.
+The far south, with the islands of Korčula and Mljet.
+= Ganz im Süden, mit den Inseln Korčula und Mljet.
+The middle of Dalmatia, with the islands of Brač and Hvar.
+= Die Mitte von Dalmatien, mit den Inseln Brač und Hvar.
+Between Zadar and Split, inland to Knin.
+= Zwischen Zadar und Split, ins Land bis Knin.
+The north of Dalmatia, with many long islands.
+= Der Norden von Dalmatien, mit vielen langen Inseln.
+The northeast corner.
+= Die Nordostecke.
+The eastern tip. Vinkovci is the biggest town, Vukovar the capital.
+= Die Ostspitze. Vinkovci ist die größte Stadt, Vukovar die Hauptstadt.
+On the border with Hungary.
+= An der Grenze zu Ungarn.
+The middle of Slavonia.
+= Die Mitte von Slawonien.
+The narrow one on the border with Bosnia.
+= Der schmale Streifen an der Grenze zu Bosnien.
+The small one at the very top.
+= Das kleine Gebiet ganz oben.
+South of 040.
+= Südlich von 040.
+East of Zagreb.
+= Östlich von Zagreb.
+Southeast of Zagreb, on the border with Bosnia.
+= Südöstlich von Zagreb, an der Grenze zu Bosnien.
+Southwest of Zagreb.
+= Südwestlich von Zagreb.
+Northeast of Zagreb, on the border with Hungary.
+= Nordöstlich von Zagreb, an der Grenze zu Ungarn.
+North of Zagreb, on the border with Slovenia.
+= Nördlich von Zagreb, an der Grenze zu Slowenien.
+The coast around Rijeka, with Krk, Cres and Rab.
+= Die Küste um Rijeka, mit Krk, Cres und Rab.
+The peninsula in the west.
+= Die Halbinsel im Westen.
+Mountains with few people, and the lakes of Plitvice.
+= Berge mit wenigen Menschen und die Seen von Plitvice.
+The digits after the first
+= Die Ziffern nach der ersten
+are the area:
+= sind das Gebiet:
+21 is Split,
+= 21 ist Split,
+31 is Osijek. Only Zagreb has a short one:
+= 31 ist Osijek. Nur Zagreb hat eine kurze:
+The first digit is the part of the country, both together are the county: 0
+= Die erste Ziffer ist der Landesteil, beide zusammen sind der Bezirk: 0
+is Dalmatia, and 0
+= ist Dalmatien, und 0
+is Dubrovnik.
+= ist Dubrovnik.
+is mobile,
+= ist Handy,
+and
+= und
+are for the whole country: no place.
+= gelten im ganzen Land: kein Ort.
+Wikipedia: phone numbers in Croatia
+= Wikipedia: Telefonnummern in Kroatien
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind.
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The borders of the counties are not exact: every place has the county of the nearest of 1,215 towns and villages from
+= . Die Grenzen der Bezirke sind nicht genau: Jeder Punkt hat den Bezirk des nächsten von 1215 Orten aus
+). The farthest islands are left out. Coast and road map:
+= ). Die fernsten Inseln fehlen. Küste und Straßenkarte:
+, simplified.
+= , vereinfacht.
+01 is Zagreb, 02 the coast in the south, 03 the east, 04 the land around Zagreb, 05 the northwest coast with Istria.
+= 01 ist Zagreb, 02 die Küste im Süden, 03 der Osten, 04 das Land rund um Zagreb, 05 die Küste im Nordwesten mit Istrien.
+you already know the part of the country from one digit
+= du erkennst den Landesteil schon an einer Ziffer
+the second digit gets you to the county
+= die zweite Ziffer führt dich zum Bezirk
+Easy to get wrong: Karlovac is on the way to Rijeka, but has 047. There is no 041, 045 or 046.
+= Leicht zu verwechseln: Karlovac liegt auf dem Weg nach Rijeka, hat aber 047. 041, 045 und 046 gibt es nicht.
 ## road-numbers-iceland
 Road numbers of Iceland
 = Straßennummern in Island
@@ -11625,8 +11754,6 @@ All prefectures
 = Alle Präfekturen
 all prefectures
 = alle Präfekturen
-All 47, 12 at a time. What you find is ticked off.
-= Alle 47, immer 12 auf einmal. Was du findest, wird abgehakt.
 Kanji: mountain, river, island
 = Kanji: Berg, Fluss, Insel
 kanji
@@ -12198,8 +12325,6 @@ All departments
 = Alle Départements
 all departments
 = alle Départements
-All 96, 12 at a time. What you find is ticked off.
-= Alle 96, je 12 auf einmal. Was du findest, wird abgehakt.
 you know every department by name
 = du kennst jedes Département beim Namen
 the numbers are next
@@ -14621,6 +14746,109 @@ Seven cities: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu and Gwangju.
 = Sieben Städte: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu und Gwangju.
 17 codes, from 02 to 064.
 = 17 Vorwahlen, von 02 bis 064.
+## road-numbers-denmark
+Road numbers of Denmark
+= Straßennummern in Dänemark
+Road 207 is on Zealand, 329 on Funen. With three digits, the first one gives you one of {n} parts of Denmark.
+= Straße 207 ist auf Seeland, 329 auf Fünen. Bei drei Ziffern verrät dir die erste einen von {n} Teilen Dänemarks.
+Denmark
+= Dänemark
+e.g. 207 or Odense
+= z. B. 207 oder Odense
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+The first of three digits decides.
+= Die erste von drei Ziffern entscheidet.
+Zealand, Lolland, Falster, Møn
+= Seeland, Lolland, Falster, Møn
+Funen and Langeland
+= Fünen und Langeland
+The south of Jutland
+= Der Süden von Jütland
+The north of Jutland
+= Der Norden von Jütland
+The islands in the east, with Copenhagen.
+= Die Inseln im Osten, mit Kopenhagen.
+The island in the middle, with Odense.
+= Die Insel in der Mitte, mit Odense.
+From Germany up to Herning and Aarhus.
+= Von Deutschland bis Herning und Aarhus.
+From Herning and Aarhus up to Skagen.
+= Von Herning und Aarhus bis Skagen.
+A black number on
+= Eine schwarze Nummer auf
+white
+= Weiß
+has three digits. The first one gives you the part of the country:
+= hat drei Ziffern. Die erste verrät dir den Teil des Landes:
+07 is on Zealand,
+= 07 ist auf Seeland,
+29 on Funen.
+= 29 auf Fünen.
+The digits go from east to west, then north:
+= Die Ziffern gehen von Ost nach West, dann nach Norden:
+and
+= und
+are the islands,
+= sind die Inseln,
+are Jutland.
+= sind Jütland.
+Numbers that start with
+= Nummern mit
+do not belong to this:
+= gehören nicht dazu:
+is on Funen,
+= ist auf Fünen,
+in Jutland. They are not asked here.
+= in Jütland. Sie werden hier nicht gefragt.
+On
+= Auf
+yellow
+= Gelb
+the numbers go from 6 to 59. These are the main roads, often through several parts of the country: no help.
+= gehen die Nummern von 6 bis 59. Das sind die Hauptstraßen, oft durch mehrere Landesteile: keine Hilfe.
+Wikipedia: roads with three digits
+= Wikipedia: Straßen mit drei Ziffern
+All numbers, most with their towns, in Danish.
+= Alle Nummern, die meisten mit ihren Orten, auf Dänisch.
+The digits: counted over the roads in the
+= Die Ziffern: nachgezählt an den Straßen in der
+list of Wikipedia
+= Liste der Wikipedia
+in Danish (CC BY-SA 4.0), January 2027. 149 of the 157 numbers could be placed by their towns, and all of them fit. The same digits are in
+= auf Dänisch (CC BY-SA 4.0), Januar 2027. 149 der 157 Nummern ließen sich über ihre Orte einordnen, und alle passen. Dieselben Ziffern stehen in
+Marcel Monterie's list
+= der Liste von Marcel Monterie
+. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no road from 201 on. Towns:
+= . Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine Straße ab 201. Orte:
+). Coast and road map:
+= ). Küste und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The islands: 2 and 3
+= Die Inseln: 2 und 3
+2 and 3
+= 2 und 3
+201 and 211 are close to Copenhagen, the capital. 2 is also on the islands south of Zealand: 283 is on Lolland, 287 on Møn. 3 is Funen, and 305 is on Langeland.
+= 201 und 211 sind nahe der Hauptstadt Kopenhagen. Die 2 gilt auch auf den Inseln südlich von Seeland: 283 ist auf Lolland, 287 auf Møn. Die 3 ist Fünen, und 305 ist auf Langeland.
+Jutland: 4 and 5
+= Jütland: 4 und 5
+4 and 5
+= 4 und 5
+401 is close to Germany, 541 in the far north. The border runs from Herning to Aarhus: 451 goes south from Aarhus, 505 north.
+= 401 ist nahe an Deutschland, 541 ganz im Norden. Die Grenze geht von Herning nach Aarhus: 451 führt von Aarhus nach Süden, 505 nach Norden.
+All first digits
+= Alle ersten Ziffern
+2 to 5
+= 2 bis 5
+you know the part of the country from most white numbers
+= du erkennst den Landesteil an den meisten weißen Nummern
+Copenhagen
+= Kopenhagen
+How to read a road number
+= So liest du eine Straßennummer
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
@@ -14916,3 +15144,1028 @@ All digits
 = Alle Ziffern
 The 2 is in the middle and on both sides of the language border: N25 runs from Leuven to Nivelles.
 = Die 2 ist in der Mitte und auf beiden Seiten der Sprachgrenze: Die N25 führt von Leuven nach Nivelles.
+## road-letters-chile
+Road letters of Chile
+= Straßenbuchstaben in Chile
+A-27 is in the far north, Y-85 in the far south: {n} letters in order from north to south.
+= Die A-27 ist ganz im Norden, die Y-85 ganz im Süden: {n} Buchstaben, der Reihe nach von Nord nach Süd.
+e.g. Temuco or S
+= z. B. Temuco oder S
+The desert north: A to D
+= Der Norden, die Wüste: A bis D
+Four large areas, one below the other.
+= Vier große Gebiete, eins unter dem anderen.
+Around Santiago: E to I
+= Rund um Santiago: E bis I
+F is the coast at Valparaíso, G is Santiago.
+= F ist die Küste bei Valparaíso, G ist Santiago.
+South of Santiago: J to N
+= Südlich von Santiago: J bis N
+The towns along Ruta 5, in order: Curicó, Talca, Linares, Chillán. M is off to the west.
+= Die Städte an der Ruta 5 der Reihe nach: Curicó, Talca, Linares, Chillán. M liegt abseits im Westen.
+Concepción to Valdivia: O to T
+= Concepción bis Valdivia: O bis T
+O and P are the coast, Q is inland. R, S and T follow below.
+= O und P sind die Küste, Q liegt im Landesinneren. R, S und T folgen darunter.
+The far south: U to Y
+= Ganz im Süden: U bis Y
+Three small ones, then two huge ones.
+= Drei kleine, dann zwei riesige.
+Arica, Iquique, up to Peru.
+= Arica, Iquique, bis nach Peru.
+The Atacama Desert with Antofagasta and Calama.
+= Die Atacama-Wüste mit Antofagasta und Calama.
+Copiapó. The region is called Atacama.
+= Copiapó. Die Region heißt Atacama.
+La Serena and Ovalle.
+= La Serena und Ovalle.
+Inland north of Santiago: San Felipe, Los Andes.
+= Im Landesinneren nördlich von Santiago: San Felipe, Los Andes.
+Valparaíso and Viña del Mar.
+= Valparaíso und Viña del Mar.
+Santiago, and San Antonio at the coast.
+= Santiago, und San Antonio an der Küste.
+Rancagua.
+= Rancagua.
+San Fernando, and Pichilemu at the coast.
+= San Fernando, und Pichilemu an der Küste.
+Curicó, from the Andes to the sea.
+= Curicó, von den Anden bis ans Meer.
+Talca, from the Andes to the sea.
+= Talca, von den Anden bis ans Meer.
+Linares, inland.
+= Linares, im Landesinneren.
+Cauquenes, the smallest one here.
+= Cauquenes, das kleinste Gebiet hier.
+Chillán.
+= Chillán.
+Concepción.
+= Concepción.
+The coast south of Concepción.
+= Die Küste südlich von Concepción.
+Los Ángeles, inland.
+= Los Ángeles, im Landesinneren.
+Angol and Victoria.
+= Angol und Victoria.
+Temuco. Not Santiago.
+= Temuco. Nicht Santiago.
+Valdivia.
+= Valdivia.
+Osorno.
+= Osorno.
+Puerto Montt. Not Valparaíso, not Valdivia.
+= Puerto Montt. Nicht Valparaíso, nicht Valdivia.
+The island Chiloé and the coast opposite.
+= Die Insel Chiloé und die Küste gegenüber.
+Around the Carretera Austral: Coyhaique.
+= Rund um die Carretera Austral: Coyhaique.
+Punta Arenas and Tierra del Fuego.
+= Punta Arenas und Feuerland.
+The alphabet runs from north to south
+= Das Alphabet läuft von Norden nach Süden
+Small roads have a letter, then two or three digits. The letter is the area.
+= Kleine Straßen haben einen Buchstaben, dann zwei oder drei Ziffern. Der Buchstabe ist das Gebiet.
+is at the border with Peru,
+= liegt an der Grenze zu Peru,
+at the southern tip.
+= an der Südspitze.
+Shield with the words II REGION and the number B-245 at a dirt road in the desert
+= Schild mit den Worten II REGION und der Nummer B-245 an einer Schotterstraße in der Wüste
+The letters are
+= Die Buchstaben sind
+no initials
+= keine Anfangsbuchstaben
+: S is Temuco, not Santiago. V is Puerto Montt, not Valparaíso.
+= : S ist Temuco, nicht Santiago. V ist Puerto Montt, nicht Valparaíso.
+Two digits
+= Zwei Ziffern
+also tell the side of Ruta 5, the long road from north to south.
+= verraten auch die Seite der Ruta 5, der langen Straße von Norden nach Süden.
+Even
+= Gerade
+is the side of the sea: F-90.
+= ist die Seite zum Meer: F-90.
+Odd
+= Ungerade
+is the side of the Andes: G-25.
+= ist die Seite der Anden: G-25.
+Two letters, as in N-48-O: the road starts in N and goes to O. You are in the first one.
+= Zwei Buchstaben wie in N-48-O: Die Straße beginnt in N und führt nach O. Du bist im ersten.
+Wikipedia: regional roads of Chile
+= Wikipedia: Regionalstraßen in Chile
+The letters and the rules for the numbers, in Spanish.
+= Die Buchstaben und die Regeln für die Nummern, auf Spanisch.
+Letters and rules:
+= Buchstaben und Regeln:
+and the
+= und das
+decree of 1969
+= Dekret von 1969
+, which gave the letters to the provinces of that time. The questions are numbers of real roads, from Wikipedia and the
+= , das den damaligen Provinzen die Buchstaben gab. Gefragt werden Nummern echter Straßen, aus Wikipedia und vom
+Ministry of Public Works
+= Ministerium für öffentliche Arbeiten
+. The signs are our own drawings. Real ones also have the number of the region on top, ours do not: it would give the answer away. Their green is the one on Wikipedia, the sign on the photo is dark blue. The three parts of the map have different scales. Easter Island (IPA) is not in the quiz. Provinces:
+= . Die Schilder sind selbst gezeichnet. Echte haben oben auch die Nummer der Region, unsere nicht: Sie würde die Antwort verraten. Ihr Grün ist das von Wikipedia, das Schild auf dem Foto ist dunkelblau. Die drei Teile der Karte haben verschiedene Maßstäbe. Die Osterinsel (IPA) ist nicht im Quiz. Provinzen:
+, simplified. Neighbors, towns and road map:
+= , vereinfacht. Nachbarländer, Orte und Straßenkarte:
+A to D
+= A bis D
+Dry and nearly without trees. A-27 starts in Arica, B-245 is near San Pedro de Atacama.
+= Trocken und fast ohne Bäume. Die A-27 beginnt in Arica, die B-245 ist bei San Pedro de Atacama.
+E to I
+= E bis I
+G-25 goes up into the Andes, F-90 down to the sea.
+= Die G-25 führt hinauf in die Anden, die F-90 hinunter ans Meer.
+J to N
+= J bis N
+Vineyards and fields. K-60 is at Talca, N-45 near Chillán.
+= Weinberge und Felder. Die K-60 ist bei Talca, die N-45 bei Chillán.
+O to T
+= O bis T
+Easy to mix up: S is Temuco, T is Valdivia. Q-45 goes from Los Ángeles into the Andes.
+= Leicht zu verwechseln: S ist Temuco, T ist Valdivia. Die Q-45 führt von Los Ángeles in die Anden.
+U to Y
+= U bis Y
+Green and wet. W is Chiloé, X is the Carretera Austral, Y is Patagonia down to the end.
+= Grün und nass. W ist Chiloé, X ist die Carretera Austral, Y ist Patagonien bis ans Ende.
+Ask yourself first: top, middle or bottom of the alphabet? That is the part of the country.
+= Frag dich zuerst: Anfang, Mitte oder Ende des Alphabets? Das ist der Teil des Landes.
+, simplified.
+= , vereinfacht.
+All letters
+= Alle Buchstaben
+Letters
+= Buchstaben
+area
+= Gebiet
+areas
+= Gebiete
+## pole-letters-taiwan
+Pole letters of Taiwan
+= Mastbuchstaben in Taiwan
+The first letter on the plate of a pole is a block on the map. Learn all {n}, in rows from north to south.
+= Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte. Lerne alle {n}, Reihe für Reihe von Nord nach Süd.
+e.g. Hualien or H
+= z. B. Hualien oder H
+The north: A to F
+= Der Norden: A bis F
+Two full rows. B is Taipei.
+= Zwei volle Reihen. B ist Taipeh.
+The middle: G to L
+= Die Mitte: G bis L
+G and H, then J, K, L. There is no I.
+= G und H, dann J, K, L. Ein I gibt es nicht.
+The south: M to W
+= Der Süden: M bis W
+The rows get shorter, T stands alone.
+= Die Reihen werden kürzer, T steht allein.
+Penghu: X and Y
+= Penghu: X und Y
+The islands in the west have the end of the alphabet.
+= Die Inseln im Westen haben das Ende des Alphabets.
+Only a corner of land at Xinfeng, the rest is sea.
+= Nur eine Ecke Land bei Xinfeng, der Rest ist Meer.
+Taipei, Taoyuan, Keelung.
+= Taipeh, Taoyuan, Keelung.
+The northeast cape: Gongliao.
+= Das Kap im Nordosten: Gongliao.
+Hsinchu and Miaoli.
+= Hsinchu und Miaoli.
+Yilan, and the mountains west of it.
+= Yilan und die Berge westlich davon.
+The coast at Su'ao.
+= Die Küste bei Su'ao.
+Taichung and Changhua. Puli is in the last corner.
+= Taichung und Changhua. Puli liegt in der letzten Ecke.
+Hualien and the Taroko gorge.
+= Hualien und die Taroko-Schlucht.
+A strip of coast at Kouhu.
+= Ein Streifen Küste bei Kouhu.
+Douliu, Huwei and Nantou.
+= Douliu, Huwei und Nantou.
+South of Hualien: Fenglin and Guangfu.
+= Südlich von Hualien: Fenglin und Guangfu.
+A strip of coast at Budai.
+= Ein Streifen Küste bei Budai.
+Chiayi and Alishan.
+= Chiayi und Alishan.
+Yuli, and Chenggong at the coast.
+= Yuli, und Chenggong an der Küste.
+Tainan is right at the edge.
+= Tainan liegt genau am Rand.
+Kaohsiung and Pingtung.
+= Kaohsiung und Pingtung.
+The coast south of Kaohsiung: Donggang.
+= Die Küste südlich von Kaohsiung: Donggang.
+The southern tip: Hengchun and Kenting.
+= Die Südspitze: Hengchun und Kenting.
+The northern islands: Jibei.
+= Die nördlichen Inseln: Jibei.
+Magong, the main town.
+= Magong, der Hauptort.
+The first letter is a block
+= Der erste Buchstabe ist ein Feld
+Nearly every pole has a plate with its place. The first letter is a
+= Fast jeder Mast hat eine Tafel mit seinem Ort. Der erste Buchstabe ist ein
+, 80 km wide and 50 km high. Read them like a book: row by row from the top,
+= , 80 km breit und 50 km hoch. Lies sie wie ein Buch, Reihe für Reihe von oben:
+, then
+= , dann
+Green power boxes at a street, a white field with the red code G6227A AE6014
+= Grüne Stromkästen an einer Straße, ein weißes Feld mit der roten Nummer G6227A AE6014
+near Taichung
+= bei Taichung
+Then four digits, both from 00 to 99: the first two count from
+= Dann vier Ziffern, je zwei von 00 bis 99: Die ersten beiden zählen von
+west to east
+= West nach Ost
+, the next two from
+= , die nächsten beiden von
+south to north
+= Süd nach Nord
+27 is right of the middle and in the lower part of G.
+= 27 liegt rechts der Mitte und im unteren Teil von G.
+There is
+= Es gibt
+no I
+= kein I
+. U is only water.
+= . U ist nur Wasser.
+OSGeo: Taiwan Power Company grid
+= OSGeo: Raster der Taiwan Power Company
+How the plates are read.
+= Wie man die Tafeln liest (auf Englisch).
+Blocks and rule:
+= Felder und Regel:
+. We calculated the blocks from the coordinates of the grid, the corner of each block is the same in several open programs that read the plates. The numbers in the questions are not copied from poles: they are calculated for a real town in that block. The plates are our own drawings, colors and size differ on the street. Kinmen (Z) and Matsu (S) have their own blocks, they are not in the quiz because we found no second source for their borders. Coast, towns and road map:
+= . Die Felder haben wir aus den Koordinaten des Rasters berechnet, die Ecke jedes Feldes ist in mehreren offenen Programmen gleich, die solche Tafeln lesen. Die gefragten Nummern sind nicht von Masten abgeschrieben, sondern für einen echten Ort in diesem Feld berechnet. Die Tafeln sind selbst gezeichnet, auf der Straße sind Farben und Größe verschieden. Kinmen (Z) und Matsu (S) haben eigene Felder. Sie sind nicht im Quiz, weil wir für ihre Grenzen keine zweite Quelle fanden. Küste, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+A to F
+= A bis F
+Each row has up to three blocks: west, middle, east. B64 is Taipei, E94 is Yilan: 94, so far in the east of E.
+= Jede Reihe hat bis zu drei Felder: West, Mitte, Ost. B64 ist Taipeh, E94 ist Yilan: 94, also weit im Osten von E.
+G to L
+= G bis L
+G is the west coast, H the east coast. J is only a strip of land, so its numbers start with 9: J94.
+= G ist die Westküste, H die Ostküste. J ist nur ein Streifen Land, deshalb beginnen die Nummern mit 9: J94.
+M to W
+= M bis W
+M and P are the coast, N and Q the plain, O and R the east. P97 is Tainan, Q09 is Kaohsiung.
+= M und P sind die Küste, N und Q die Ebene, O und R der Osten. P97 ist Tainan, Q09 ist Kaohsiung.
+X and Y
+= X und Y
+All letters
+= Alle Buchstaben
+Letters
+= Buchstaben
+block
+= Feld
+blocks
+= Felder
+Flat islands. The main town Magong is Y39.
+= Flache Inseln. Der Hauptort Magong ist Y39.
+Two more islands at the coast of China:
+= Zwei weitere Inseln an der Küste Chinas:
+is Kinmen,
+= ist Kinmen,
+is Matsu.
+= ist Matsu.
+The east coast from north to south: C, F, E, H, L, O, R. The west coast: A, D, G, K, N, Q, T, V.
+= Die Ostküste von Nord nach Süd: C, F, E, H, L, O, R. Die Westküste: A, D, G, K, N, Q, T, V.
+Taiwan
+= Taiwan
+Taitung.
+= Taitung.
+Orchid Island.
+= Orchideeninsel.
+## phone-codes-romania
+Romania phone codes: 1st digit
+= Vorwahlen in Rumänien: 1. Ziffer
+023 is the east, 025 the west. The digit after 02 splits Romania into {n} zones.
+= 023 ist der Osten, 025 der Westen. Die Ziffer nach der 02 teilt Rumänien in {n} Zonen.
+Romania phone codes: counties
+= Vorwahlen in Rumänien: Kreise
+A phone number on a shop names the county: {n} codes in one circle around Romania.
+= Eine Telefonnummer am Laden nennt den Kreis: {n} Vorwahlen, einmal rund um Rumänien.
+e.g. 0264 123 456 or Cluj
+= z. B. 0264 123 456 oder Cluj
+Bucharest and Ilfov
+= Bukarest und Ilfov
+The east
+= Der Osten
+The west
+= Der Westen
+The south and the sea
+= Der Süden und das Meer
+The north and the middle
+= Der Norden und die Mitte
+The capital and the small county around it.
+= Die Hauptstadt und der kleine Kreis darum.
+Everything along the border with Moldova.
+= Alles entlang der Grenze zur Republik Moldau.
+The plain along the Danube, and the coast of the Black Sea.
+= Die Ebene an der Donau und die Küste des Schwarzen Meers.
+Along Serbia and Hungary, from Craiova to Oradea.
+= Entlang Serbien und Ungarn, von Craiova bis Oradea.
+From Satu Mare down to Brașov and Sibiu.
+= Von Satu Mare hinunter bis Brașov und Sibiu.
+Counties
+= Kreise
+The only short code. Numbers here have seven digits after it.
+= Die einzige kurze Vorwahl. Danach kommen sieben Ziffern.
+The east: 30 to 39
+= Der Osten: 30 bis 39
+Suceava, Botoșani, Iași, then back west to Neamț and Bacău.
+= Suceava, Botoșani, Iași, dann zurück nach Westen zu Neamț und Bacău.
+Down the border from Vaslui to Galați, then around the bend of the mountains.
+= Die Grenze hinunter von Vaslui bis Galați, dann um den Bogen der Berge.
+The south and the sea: 40 to 49
+= Der Süden und das Meer: 40 bis 49
+Down the coast, then up the Danube.
+= Die Küste hinunter, dann die Donau hinauf.
+Around Bucharest, and on to the west.
+= Rund um Bukarest und weiter nach Westen.
+The west: 50 to 59
+= Der Westen: 50 bis 59
+A circle around Craiova.
+= Einmal um Craiova herum.
+North along the border with Serbia and Hungary.
+= Nach Norden, entlang der Grenze zu Serbien und Ungarn.
+The north and the middle: 60 to 69
+= Der Norden und die Mitte: 60 bis 69
+A circle in the northwest that ends in Cluj.
+= Ein Bogen im Nordwesten, der in Cluj endet.
+Inside the bend of the mountains, from Mureș to Sibiu.
+= Innen im Bogen der Berge, von Mureș bis Sibiu.
+The capital. The county around it is Ilfov.
+= Die Hauptstadt. Der Kreis darum heißt Ilfov.
+In the north, at the border with Ukraine.
+= Im Norden, an der Grenze zur Ukraine.
+The northeast corner.
+= Die Ecke im Nordosten.
+The biggest city of the east, at the border.
+= Die größte Stadt im Osten, an der Grenze.
+Piatra Neamț at the edge of the mountains.
+= Piatra Neamț am Rand der Berge.
+South of Neamț.
+= Südlich von Neamț.
+At the border, south of Iași.
+= An der Grenze, südlich von Iași.
+The port at the corner with Moldova.
+= Der Hafen an der Ecke zur Republik Moldau.
+Focșani, in the bend of the mountains.
+= Focșani, am Bogen der Berge.
+South of Vrancea.
+= Südlich von Vrancea.
+Next to Galați, on the other bank.
+= Neben Galați, am anderen Ufer.
+The delta of the Danube.
+= Das Delta der Donau.
+The Black Sea with its beaches.
+= Das Schwarze Meer mit seinen Stränden.
+On the Danube, east of Bucharest.
+= An der Donau, östlich von Bukarest.
+Slobozia, north of Călărași.
+= Slobozia, nördlich von Călărași.
+Ploiești, north of Bucharest.
+= Ploiești, nördlich von Bukarest.
+Târgoviște, west of Ploiești.
+= Târgoviște, westlich von Ploiești.
+On the Danube, south of Bucharest.
+= An der Donau, südlich von Bukarest.
+Alexandria, the southernmost county.
+= Alexandria, der südlichste Kreis.
+Pitești, northwest of Bucharest.
+= Pitești, nordwestlich von Bukarest.
+Slatina, along the river Olt.
+= Slatina, entlang des Flusses Olt.
+Râmnicu Vâlcea at the edge of the mountains.
+= Râmnicu Vâlcea am Rand der Berge.
+Craiova in the southwest corner.
+= Craiova in der Ecke im Südwesten.
+Drobeta-Turnu Severin on the Danube.
+= Drobeta-Turnu Severin an der Donau.
+Târgu Jiu.
+= Târgu Jiu.
+Deva.
+= Deva.
+Reșița in the mountains near Serbia.
+= Reșița in den Bergen nahe Serbien.
+Timișoara.
+= Timișoara.
+North of Timișoara, at the border with Hungary.
+= Nördlich von Timișoara, an der Grenze zu Ungarn.
+Alba Iulia. In the middle of the country, and still a 5.
+= Alba Iulia. Mitten im Land und trotzdem eine 5.
+Oradea at the border with Hungary.
+= Oradea an der Grenze zu Ungarn.
+Zalău, between Oradea and Cluj.
+= Zalău, zwischen Oradea und Cluj.
+The northwest corner.
+= Die Ecke im Nordwesten.
+Baia Mare, at the border with Ukraine.
+= Baia Mare, an der Grenze zur Ukraine.
+Bistrița, in the east of the circle.
+= Bistrița, im Osten des Bogens.
+Cluj-Napoca, the biggest city of Transylvania.
+= Cluj-Napoca, die größte Stadt Siebenbürgens.
+Târgu Mureș.
+= Târgu Mureș.
+Miercurea Ciuc. Most people speak Hungarian.
+= Miercurea Ciuc. Die meisten sprechen Ungarisch.
+Sfântu Gheorghe. Most people speak Hungarian.
+= Sfântu Gheorghe. Die meisten sprechen Ungarisch.
+In the bend of the mountains.
+= Im Bogen der Berge.
+The end of the circle, in the middle of the country.
+= Das Ende der Runde, in der Mitte des Landes.
+A landline starts with 02 or 03. The next
+= Ein Festnetzanschluss beginnt mit 02 oder 03. Die nächsten
+two digits
+= zwei Ziffern
+are the county: 02
+= sind der Kreis: 02
+and 03
+= und 03
+are both Cluj.
+= sind beide Cluj.
+The codes go around the country in
+= Die Vorwahlen laufen um das Land in
+one circle
+= einer Runde
+. It starts at the top right with Suceava (
+= . Sie beginnt oben rechts mit Suceava (
+), runs down the east, along the south, up the west, and ends inside with Sibiu (
+= ), läuft im Osten hinunter, durch den Süden, im Westen hinauf und endet innen mit Sibiu (
+Only Bucharest has a single digit:
+= Nur Bukarest hat eine einzelne Ziffer:
+is a mobile phone,
+= ist ein Handy,
+is free of charge: no place.
+= ist kostenlos: kein Ort.
+From abroad the 0 is missing: +40 264.
+= Aus dem Ausland fehlt die 0: +40 264.
+Wikipedia: phone numbers in Romania
+= Wikipedia: Telefonnummern in Rumänien
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind (auf Englisch).
+, all 41 the same as in the list of Google's
+= , alle 41 wie in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The borders between the zones of the first digit are the borders of the counties. Borders, towns and road map:
+= . Die Grenzen zwischen den Zonen der ersten Ziffer sind Kreisgrenzen. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+One circle around the country: 3 is the east, 4 the south, 5 the west, 6 the north and the middle. 021 is Bucharest.
+= Einmal rund um das Land: 3 ist der Osten, 4 der Süden, 5 der Westen, 6 der Norden und die Mitte. 021 ist Bukarest.
+you already know the part of the country from one digit
+= du kennst den Landesteil schon an einer Ziffer
+the second digit gets you to the county
+= die zweite Ziffer führt dich zum Kreis
+Northeast: 30 to 34
+= Nordosten: 30 bis 34
+30 to 34
+= 30 bis 34
+The circle starts here: 30, 31, 32 from west to east, then back to the mountains with 33 and 34.
+= Hier beginnt die Runde: 30, 31, 32 von West nach Ost, dann mit 33 und 34 zurück an die Berge.
+Southeast: 35 to 39
+= Südosten: 35 bis 39
+35 to 39
+= 35 bis 39
+35 and 36 are at the border. Galați is 36, Brăila right next to it 39.
+= 35 und 36 liegen an der Grenze. Galați ist 36, Brăila gleich daneben 39.
+Sea and Danube: 40 to 43
+= Meer und Donau: 40 bis 43
+40 to 43
+= 40 bis 43
+40 and 41 are the only ones at the sea. 42 and 43 lead back towards Bucharest.
+= Nur 40 und 41 liegen am Meer. 42 und 43 führen zurück Richtung Bukarest.
+Around Bucharest: 44 to 49
+= Rund um Bukarest: 44 bis 49
+44 to 49
+= 44 bis 49
+44 and 45 are north of Bucharest, 46 and 47 south of it, 48 and 49 to the west.
+= 44 und 45 liegen nördlich von Bukarest, 46 und 47 südlich, 48 und 49 im Westen.
+Southwest: 50 to 53
+= Südwesten: 50 bis 53
+50 to 53
+= 50 bis 53
+50, then a turn around Craiova: 51 in the south, 52 on the Danube, 53 in the north.
+= 50, dann ein Bogen um Craiova: 51 im Süden, 52 an der Donau, 53 im Norden.
+West: 54 to 59
+= Westen: 54 bis 59
+54 to 59
+= 54 bis 59
+55, 56, 57, 59 climb along the border. 54 and 58 are inland: Alba Iulia is a 5, although it is in the middle.
+= 55, 56, 57, 59 steigen an der Grenze nach Norden. 54 und 58 liegen innen: Alba Iulia ist eine 5, obwohl es in der Mitte liegt.
+Northwest: 60 to 64
+= Nordwesten: 60 bis 64
+60 to 64
+= 60 bis 64
+A small circle of its own: up to Satu Mare, over the top, and down to Cluj.
+= Eine kleine Runde für sich: hinauf nach Satu Mare, oben entlang und hinunter nach Cluj.
+Transylvania: 65 to 69
+= Siebenbürgen: 65 bis 69
+65 to 69
+= 65 bis 69
+A hook inside the mountains: 65, 66, 67 go down, 68 and 69 back to the west.
+= Ein Haken innerhalb der Berge: 65, 66, 67 nach unten, 68 und 69 zurück nach Westen.
+Ask yourself first: where on the circle? Then count.
+= Frag dich zuerst: Wo auf der Runde? Dann zähl ab.
+## road-numbers-bulgaria
+Road numbers of Bulgaria
+= Straßennummern in Bulgarien
+86 and 866 both grow out of main road 8. The first digit tells you which of {n} main roads is near.
+= 86 und 866 wachsen beide aus der Hauptstraße 8. Die erste Ziffer verrät, welche der {n} Hauptstraßen nah ist.
+Bulgaria
+= Bulgarien
+e.g. 866 or Plovdiv
+= z. B. 866 oder Plovdiv
+Digit map
+= Ziffernkarte
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Road 1: Vidin to Kulata
+= Straße 1: Vidin bis Kulata
+Road 2: Ruse to Varna
+= Straße 2: Ruse bis Warna
+Road 3: Byala to Botevgrad
+= Straße 3: Byala bis Botevgrad
+Road 4: Lovech to Shumen
+= Straße 4: Lovech bis Shumen
+Road 5: Ruse to Kardzhali
+= Straße 5: Ruse bis Kardzhali
+Road 6: Kyustendil to Burgas
+= Straße 6: Kyustendil bis Burgas
+Road 7: Silistra to Yambol
+= Straße 7: Silistra bis Yambol
+Road 8: Sofia to Svilengrad
+= Straße 8: Sofia bis Svilengrad
+Road 9: the coast
+= Straße 9: die Küste
+The main road in the far west. Road 11 follows the Danube from there.
+= Die Hauptstraße ganz im Westen. Von dort folgt die 11 der Donau.
+The highest one from west to east.
+= Die nördlichste von West nach Ost.
+From the north to the mountains near Sofia. Road 37 goes on almost to Greece.
+= Aus dem Norden bis zu den Bergen bei Sofia. Die 37 führt weiter, fast bis Griechenland.
+North of the mountains, in two pieces: the 5 is between them.
+= Nördlich der Berge, in zwei Stücken: Dazwischen liegt die 5.
+The one in the middle from north to south.
+= Die mittlere von Nord nach Süd.
+Across the country, south of the mountains.
+= Quer durch das Land, südlich der Berge.
+Between the middle and the coast.
+= Zwischen der Mitte und der Küste.
+The road from Serbia to Turkey. Road 81 goes from Sofia up to the Danube.
+= Die Straße von Serbien zur Türkei. Die 81 führt von Sofia hinauf zur Donau.
+Along the Black Sea.
+= Am Schwarzen Meer entlang.
+How to read a road number
+= So liest du eine Straßennummer
+Bulgaria has
+= Bulgarien hat
+nine main roads
+= neun Hauptstraßen
+, 1 to 9. All other numbers grow out of them: road
+= , 1 bis 9. Alle anderen Nummern wachsen aus ihnen: Die
+leaves road
+= geht ab von der
+, and road
+= , und die
+. So the
+= . Also ist die
+first digit
+= erste Ziffer
+is the main road nearby.
+= die Hauptstraße in der Nähe.
+Even
+= Gerade
+ones run from west to east: 2, 4, 6, 8, from the north down.
+= Nummern führen von West nach Ost: 2, 4, 6, 8, von Norden nach unten.
+ones run from north to south: 1, 3, 5, 7, 9, from the west to the sea.
+= Nummern führen von Nord nach Süd: 1, 3, 5, 7, 9, vom Westen bis zum Meer.
+The second digit is the side. South of road 8 it is even (82, 84, 86), north of it odd (81). West of road 5 it is even (52, 56), east of it odd (51, 55).
+= Die zweite Ziffer ist die Seite. Südlich der 8 ist sie gerade (82, 84, 86), nördlich ungerade (81). Westlich der 5 ist sie gerade (52, 56), östlich ungerade (51, 55).
+About 1 road in 6 leads into the area next to it.
+= Etwa 1 von 6 Straßen führt ins Nachbargebiet.
+Wikipedia: roads in Bulgaria
+= Wikipedia: Straßen in Bulgarien
+The rule and all roads, in Bulgarian.
+= Die Regel und alle Straßen, auf Bulgarisch.
+The rule:
+= Die Regel:
+(in Bulgarian) and the
+= (auf Bulgarisch) und der
+Geo Guide
+= Geo Guide
+, checked with 411 real roads: 409 have the first digit of the road they leave. The areas are no official borders: every place has the digit that most roads around it have. The roads are drawn through their towns (Wikipedia, and
+= , geprüft an 411 echten Straßen: 409 haben die erste Ziffer der Straße, von der sie abgehen. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen um ihn herum haben. Die Straßen sind durch ihre Orte gezeichnet (Wikipedia, und
+Bulgaria-geocoding
+= Bulgaria-geocoding
+for the places), so they are not exact. Borders, towns and road map:
+= für die Lage der Orte), also nicht genau. Grenzen, Städte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Even: west to east
+= Gerade: West nach Ost
+From the north down: 2, 4, 6, 8. The Balkan Mountains are between 4 and 6.
+= Von Norden nach unten: 2, 4, 6, 8. Zwischen 4 und 6 liegt das Balkangebirge.
+Odd: north to south
+= Ungerade: Nord nach Süd
+From the west to the sea: 1, 3, 5, 7, 9. Areas can be long and thin: road 37 leaves road 3 and runs south almost to Greece.
+= Vom Westen bis zum Meer: 1, 3, 5, 7, 9. Ein Gebiet kann lang und schmal sein: Die 37 geht von der 3 ab und führt nach Süden, fast bis Griechenland.
+All digits
+= Alle Ziffern
+Roads 1, 6 and 8 meet in Sofia. Montana has an 8 although it is far north: road 81 comes from Sofia.
+= In Sofia treffen sich 1, 6 und 8. Montana hat eine 8, obwohl es weit im Norden liegt: Die 81 kommt aus Sofia.
+## road-numbers-hungary
+Road numbers of Hungary
+= Straßennummern in Ungarn
+44 and 4601 are both in the southeast. The first digit is one of {n} sectors, clockwise around Budapest.
+= 44 und 4601 liegen beide im Südosten. Die erste Ziffer ist einer von {n} Sektoren, im Uhrzeigersinn um Budapest.
+Hungary
+= Ungarn
+e.g. 44 or Szeged
+= z. B. 44 oder Szeged
+Digit map
+= Ziffernkarte
+sector
+= Sektor
+sectors
+= Sektoren
+The first digit decides.
+= Die erste Ziffer entscheidet.
+The Danube in the northwest
+= Die Donau im Nordwesten
+The north
+= Der Norden
+The northeast
+= Der Nordosten
+The east and the southeast
+= Der Osten und der Südosten
+The south
+= Der Süden
+South of Lake Balaton
+= Südlich vom Plattensee
+North and west of Lake Balaton
+= Nördlich und westlich vom Plattensee
+The west
+= Der Westen
+From road 1 to road 2: a narrow strip along the Danube.
+= Von der 1 bis zur 2: ein schmaler Streifen an der Donau.
+From road 2 to road 3, with Eger and Salgótarján.
+= Von der 2 bis zur 3, mit Eger und Salgótarján.
+From road 3 to road 4, with Jászberény and Tokaj.
+= Von der 3 bis zur 4, mit Jászberény und Tokaj.
+From road 4 to road 5, the biggest one, with Békéscsaba.
+= Von der 4 bis zur 5, der größte, mit Békéscsaba.
+From road 5 to road 6, with Baja.
+= Von der 5 bis zur 6, mit Baja.
+From road 6 to road 7, with Kaposvár.
+= Von der 6 bis zur 7, mit Kaposvár.
+From road 7 to road 8, with Keszthely and Zalaegerszeg.
+= Von der 7 bis zur 8, mit Keszthely und Zalaegerszeg.
+From road 8 back to road 1, with Szombathely and Sopron.
+= Von der 8 zurück zur 1, mit Szombathely und Sopron.
+How to read a road number
+= So liest du eine Straßennummer
+Main roads
+= Die Hauptstraßen
+to
+= bis
+leave Budapest like a star, clockwise: 1 goes northwest, 4 east, 7 southwest. Road
+= gehen wie ein Stern von Budapest ab, im Uhrzeigersinn: 1 nach Nordwesten, 4 nach Osten, 7 nach Südwesten. Die
+starts a little later, in Székesfehérvár.
+= beginnt etwas später, in Székesfehérvár.
+They cut Hungary into
+= Sie teilen Ungarn in
+eight sectors
+= acht Sektoren
+. Every other road starts with the digit of its sector:
+= . Jede andere Straße beginnt mit der Ziffer ihres Sektors:
+are all between road 4 and road 5.
+= liegen alle zwischen der 4 und der 5.
+So each sector lies
+= Jeder Sektor liegt also
+clockwise after
+= im Uhrzeigersinn nach
+its main road, up to the next one.
+= seiner Hauptstraße, bis zur nächsten.
+Motorways (
+= Autobahnen (
+) run along the main road with the same digit.
+= ) verlaufen neben der Hauptstraße mit derselben Ziffer.
+Wikipedia: roads in Hungary
+= Wikipedia: Straßen in Ungarn
+All main roads with their towns.
+= Alle Hauptstraßen mit ihren Orten.
+The rule: the
+= Die Regel: der
+decree about road numbers
+= Erlass über Straßennummern
+and the main roads on Wikipedia in
+= und die Hauptstraßen bei Wikipedia auf
+Hungarian
+= Ungarisch
+and
+= und
+English
+= Englisch
+. Checked with 634 real roads: 620 are in the sector of their first digit. The roads are drawn through their towns (Wikipedia), so they and the borders of the sectors are not exact. Towns:
+= . Geprüft an 634 echten Straßen: 620 liegen im Sektor ihrer ersten Ziffer. Die Straßen sind durch ihre Orte gezeichnet (Wikipedia), also sind sie und die Grenzen der Sektoren nicht genau. Orte:
+(CC BY 4.0). Borders and road map:
+= (CC BY 4.0). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north and the east
+= Der Norden und der Osten
+1 is at the top left. Then clockwise: 2 and 3 in the north, 4 in the east.
+= 1 ist oben links. Dann im Uhrzeigersinn: 2 und 3 im Norden, 4 im Osten.
+The south and the west
+= Der Süden und der Westen
+5 is in the south. 6 and 7 are on both sides of Lake Balaton, 8 is the west.
+= 5 ist im Süden. 6 und 7 liegen auf beiden Seiten vom Plattensee, 8 ist der Westen.
+All sectors
+= Alle Sektoren
+Road 1 runs through Győr, but roads 81, 82 and 83 end there: everything south of road 1 is the 8. Road 13 breaks the rule, it is in the 8.
+= Die 1 führt durch Győr, aber 81, 82 und 83 enden dort: Alles südlich der 1 ist die 8. Die 13 bricht die Regel, sie liegt in der 8.
+1 to 4
+= 1 bis 4
+5 to 8
+= 5 bis 8
+
+## phone-codes-czechia
+Czechia phone codes: 1st digit
+= Vorwahlen Tschechien: 1. Ziffer
+2 is Prague, 5 is the east with Brno. The first digit of a phone number splits Czechia into {n} zones.
+= 2 ist Prag, 5 der Osten mit Brno. Die erste Ziffer einer Telefonnummer teilt Tschechien in {n} Zonen.
+Czechia phone codes: regions
+= Vorwahlen Tschechien: Regionen
+A phone number on a shop is enough: 37 is Plzeň. The first two digits lead you to one of {n} regions of Czechia.
+= Eine Nummer am Laden genügt: 37 ist Plzeň. Die ersten zwei Ziffern führen zu einer von {n} Regionen in Tschechien.
+e.g. 377 123 456 or Brno
+= z. B. 377 123 456 oder Brno
+Prague
+= Prag
+The west and the south
+= Der Westen und der Süden
+Only the capital. The region all around it has 3.
+= Nur die Hauptstadt. Die Region rundherum hat 3.
+Plzeň, Karlovy Vary, České Budějovice, and all around Prague.
+= Plzeň, Karlovy Vary, České Budějovice und rund um Prag.
+From Ústí nad Labem in the west to Pardubice in the east.
+= Von Ústí nad Labem im Westen bis Pardubice im Osten.
+Jihlava, Brno, Ostrava, and everything between them.
+= Jihlava, Brno, Ostrava und alles dazwischen.
+Biggest city
+= Größte Stadt
+One digit is enough: every landline in Prague starts with 2.
+= Eine Ziffer genügt: Jeder Festnetzanschluss in Prag beginnt mit 2.
+From the ring around Prague to the far west, then down to the south.
+= Vom Ring um Prag in den äußersten Westen, dann hinunter in den Süden.
+Along the border from west to east.
+= An der Grenze entlang von West nach Ost.
+South of 49.
+= Südlich von 49.
+From Brno to the west.
+= Von Brno nach Westen.
+From Zlín up to Ostrava.
+= Von Zlín hoch nach Ostrava.
+The capital, a hole in the middle of 31 and 32.
+= Die Hauptstadt, ein Loch mitten in 31 und 32.
+All around Prague. 31 is the west and the south, 32 the east.
+= Rund um Prag. 31 ist der Westen und Süden, 32 der Osten.
+The western tip, with the spa towns.
+= Die Westspitze mit den Kurorten.
+At the border with Germany, south of 35.
+= An der Grenze zu Deutschland, südlich von 35.
+The south, with České Budějovice.
+= Der Süden mit České Budějovice.
+At the border with Germany. 41 and 47 are the same region.
+= An der Grenze zu Deutschland. 41 und 47 sind dieselbe Region.
+Small, in the north next to Poland.
+= Klein, im Norden neben Polen.
+East of 48, with the highest mountain.
+= Östlich von 48, mit dem höchsten Berg.
+South of 49, next to the highlands.
+= Südlich von 49, neben dem Hochland.
+The south around Brno. 54 is mostly the city itself.
+= Der Süden rund um Brno. 54 ist meist die Stadt selbst.
+The highlands between Prague and Brno.
+= Das Hochland zwischen Prag und Brno.
+At the border with Slovakia.
+= An der Grenze zur Slowakei.
+Long and narrow, from the Polish border to the south.
+= Lang und schmal, von der polnischen Grenze nach Süden.
+The northeast corner with Ostrava. 55 is the land around the city.
+= Die Nordostecke mit Ostrava. 55 ist das Umland der Stadt.
+Shops, vans and company signs show a number with
+= An Läden, Lieferwagen und Firmenschildern steht eine Nummer mit
+nine digits
+= neun Ziffern
+and no 0 in front. The first two tell you the region:
+= und ohne 0 davor. Die ersten zwei verraten die Region:
+7 is Plzeň,
+= 7 ist Plzeň,
+3 is Brno.
+= 3 ist Brno.
+Learn the first digit first:
+= Lern zuerst die erste Ziffer:
+is only Prague,
+= ist nur Prag,
+the west and the south,
+= der Westen und der Süden,
+the north,
+= der Norden,
+the east.
+= der Osten.
+are cell phones,
+= sind Handys,
+are for the whole country: no place.
+= gelten im ganzen Land: kein Ort.
+A number with a
+= Eine Nummer mit einer
+in front is from before September 2002, and other rules count:
+= davor stammt aus der Zeit vor September 2002, und es gelten andere Regeln:
+was Brno,
+= war Brno,
+Plzeň and
+= Plzeň und
+Ostrava.
+= Ostrava.
+Plonk It guide: Czechia
+= Plonk-It-Guide: Tschechien
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Checked with about 1,000 real numbers of places in
+= . Geprüft mit rund 1.000 echten Nummern von Orten in
+(CC0): 98 % are in the region of their code. The codes until 2002:
+= (CC0): 98 % liegen in der Region ihrer Vorwahl. Die Vorwahlen bis 2002:
+Czech Wikipedia
+= Tschechische Wikipedia
+. Borders, rivers and roads:
+= . Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+2 is only Prague. All around it starts the 3, and that goes on to the west and the south. 4 is the north, 5 the east.
+= 2 ist nur Prag. Rundherum beginnt die 3, sie reicht weiter nach Westen und Süden. 4 ist der Norden, 5 der Osten.
+you already know the part of the country from one digit
+= du erkennst den Landesteil schon an einer Ziffer
+the second digit gets you to the region
+= die zweite Ziffer führt dich zur Region
+Named after a city
+= Benannt nach einer Stadt
+cities
+= Städte
+Nine regions have the name of their biggest city. In the other five look for the city: 38 is České Budějovice, 51 to 54 Brno, 56 Jihlava, 59 Ostrava. 31 and 32 are the towns around Prague.
+= Neun Regionen heißen wie ihre größte Stadt. Bei den anderen fünf hilft die Stadt: 38 ist České Budějovice, 51 bis 54 Brno, 56 Jihlava, 59 Ostrava. 31 und 32 sind die Orte rund um Prag.
+All regions
+= Alle Regionen
+Some regions have more than one code: 31 and 32 are around Prague, 41 and 47 are Ústí nad Labem, 51, 53 and 54 South Moravia, 55 and 59 Moravia-Silesia.
+= Manche Regionen haben mehr als eine Vorwahl: 31 und 32 liegen rund um Prag, 41 und 47 sind Ústí nad Labem, 51, 53 und 54 Südmähren, 55 und 59 Mähren-Schlesien.
+
+## phone-codes-slovakia
+Slovakia phone codes: 1st digit
+= Vorwahlen Slowakei: 1. Ziffer
+02 is Bratislava, 05 is the east with Košice. The first digit after the 0 splits Slovakia into {n} zones.
+= 02 ist Bratislava, 05 der Osten mit Košice. Die erste Ziffer nach der 0 teilt die Slowakei in {n} Zonen.
+Slovakia phone codes: area codes
+= Vorwahlen Slowakei: alle Gebiete
+A phone number on a shop is enough: 052 is the Tatras around Poprad. {n} codes, each one is a small part of Slovakia.
+= Eine Nummer am Laden genügt: 052 ist die Tatra um Poprad. {n} Vorwahlen, jede ein kleiner Teil der Slowakei.
+e.g. 052/123 45 67 or Nitra
+= z. B. 052/123 45 67 oder Nitra
+Bratislava
+= Bratislava
+The capital and the towns right next to it, such as Senec.
+= Die Hauptstadt und die Orte direkt daneben, etwa Senec.
+Trnava, Nitra and Trenčín: the flat part.
+= Trnava, Nitra und Trenčín: der flache Teil.
+Žilina, Banská Bystrica and Zvolen: mountains.
+= Žilina, Banská Bystrica und Zvolen: Berge.
+Košice and Prešov, and the High Tatras.
+= Košice und Prešov und die Hohe Tatra.
+Named after
+= Benannt nach
+The only short code. All others have two digits after the 0.
+= Die einzige kurze Vorwahl. Alle anderen haben zwei Ziffern nach der 0.
+From the Danube up to Trenčín, then back and to the corner in the northwest.
+= Von der Donau hoch nach Trenčín, dann zurück und in die Ecke im Nordwesten.
+From the Danube in the south up to Topoľčany.
+= Von der Donau im Süden hoch nach Topoľčany.
+The north: Žilina, one step west, then east to the Tatras.
+= Der Norden: Žilina, ein Schritt nach Westen, dann nach Osten zur Tatra.
+South of it: Zvolen, then west, southeast and back to the middle.
+= Südlich davon: Zvolen, dann nach Westen, Südosten und zurück in die Mitte.
+Prešov, west to the Tatras, and back.
+= Prešov, nach Westen zur Tatra und zurück.
+From the Polish border down to Košice, then up along Ukraine.
+= Von der polnischen Grenze hinunter nach Košice, dann an der Ukraine entlang hoch.
+Alone in the southwest.
+= Allein im Südwesten.
+The only short code.
+= Die einzige kurze Vorwahl.
+The flat land between the arms of the Danube, up to Galanta.
+= Das flache Land zwischen den Armen der Donau, bis Galanta.
+The valley of the Váh, next to Czechia.
+= Das Tal der Váh, neben Tschechien.
+Trnava, and up the Váh to Piešťany.
+= Trnava und die Váh hoch bis Piešťany.
+The northwest corner, next to Czechia and Austria.
+= Die Nordwestecke, neben Tschechien und Österreich.
+At the Danube, with Komárno.
+= An der Donau, mit Komárno.
+East of 35, down to Štúrovo.
+= Östlich von 35, bis hinunter nach Štúrovo.
+North of 35, with Zlaté Moravce.
+= Nördlich von 35, mit Zlaté Moravce.
+Between 37 and 46.
+= Zwischen 37 und 46.
+The northwest corner with Čadca.
+= Die Nordwestecke mit Čadca.
+West of Žilina, next to Czechia.
+= Westlich von Žilina, neben Tschechien.
+From Martin north to the Polish border.
+= Von Martin nach Norden bis zur polnischen Grenze.
+The valley south of the Tatras, with Ružomberok.
+= Das Tal südlich der Tatra, mit Ružomberok.
+Zvolen, with Žiar nad Hronom in the west.
+= Zvolen, mit Žiar nad Hronom im Westen.
+One single district.
+= Ein einziger Bezirk.
+The long south, next to Hungary.
+= Der lange Süden, neben Ungarn.
+The middle of the country, with Brezno.
+= Die Mitte des Landes, mit Brezno.
+Around Prešov, with Sabinov.
+= Rund um Prešov, mit Sabinov.
+The High Tatras, and the border with Poland.
+= Die Hohe Tatra und die Grenze zu Polen.
+Between Poprad and Košice.
+= Zwischen Poprad und Košice.
+The northeast, at the border with Poland.
+= Der Nordosten, an der Grenze zu Polen.
+The second biggest city and all around it.
+= Die zweitgrößte Stadt und alles rundherum.
+The southeast corner.
+= Die Südostecke.
+The eastern tip, between Poland and Ukraine.
+= Die Ostspitze, zwischen Polen und der Ukraine.
+Between 047 and Košice.
+= Zwischen 047 und Košice.
+Shops, vans and company signs show the code with a
+= An Läden, Lieferwagen und Firmenschildern steht die Vorwahl mit einer
+in front, often with a slash behind it:
+= davor, oft mit einem Schrägstrich dahinter:
+41/123 45 67. The digits after the 0 are the area: 041 is Žilina.
+= 41/123 45 67. Die Ziffern nach der 0 sind das Gebiet: 041 ist Žilina.
+One digit is enough for the part of the country:
+= Eine Ziffer genügt für den Landesteil:
+is the west,
+= ist der Westen,
+the middle,
+= die Mitte,
+the east. Only Bratislava has a short code:
+= der Osten. Nur Bratislava hat eine kurze Vorwahl:
+is a cell phone,
+= ist ein Handy,
+are for the whole country: no place.
+= gelten im ganzen Land: kein Ort.
+A 0 in front is also a clue for the country: numbers in Czechia have none.
+= Eine 0 davor verrät auch das Land: Nummern in Tschechien haben keine.
+Plonk It guide: Slovakia
+= Plonk-It-Guide: Slowakei
+Slovak Wikipedia
+= Slowakische Wikipedia
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. There is no free map of the areas: every place has the code of the nearest towns and villages, 2,900 of them from
+= . Eine freie Karte der Gebiete gibt es nicht: Jeder Ort hat die Vorwahl der nächsten Städte und Dörfer, 2.900 davon aus
+(CC0). Towns:
+= (CC0). Orte:
+. Borders, rivers and roads:
+= . Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+02 is Bratislava. From there the digits go east: 03 is the west, 04 the middle, 05 the east.
+= 02 ist Bratislava. Von dort gehen die Ziffern nach Osten: 03 ist der Westen, 04 die Mitte, 05 der Osten.
+you already know the part of the country from one digit
+= du erkennst den Landesteil schon an einer Ziffer
+the second digit gets you to the area
+= die zweite Ziffer führt dich zum Gebiet
+The biggest cities
+= Die größten Städte
+big cities
+= Großstädte
+Bratislava, Košice, Prešov, Žilina, Nitra, Banská Bystrica, Trnava, Trenčín and Poprad. You will see these most often.
+= Bratislava, Košice, Prešov, Žilina, Nitra, Banská Bystrica, Trnava, Trenčín und Poprad. Diese siehst du am häufigsten.
+25 codes, from 02 to 058. The High Tatras are easy to get wrong: most of them have 052, like the east, but Liptovský Mikuláš has 044.
+= 25 Vorwahlen, von 02 bis 058. Die Hohe Tatra ist tückisch: Das meiste hat 052 wie der Osten, aber Liptovský Mikuláš hat 044.

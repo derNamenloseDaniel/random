@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/denmark-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"2":{"n":"Seeland, Lolland, Falster, Møn","city":{"0":"Kopenhagen"}},"3":{"n":"Fünen und Langeland"},"4":{"n":"Der Süden von Jütland"},"5":{"n":"Der Norden von Jütland"}}}},"base":{"names":{"0":{"0":"Deutschland"},"1":{"0":"Schweden"}},"cities":{"0":{"0":"Kopenhagen"}}}},"LEARN_GEO":{"cities":{"0":{"0":"Kopenhagen"}}},"also":{"Copenhagen":"Kopenhagen","Funen":"Fünen","Jutland":"Jütland","Zealand":"Seeland"}});

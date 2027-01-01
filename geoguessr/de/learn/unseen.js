@@ -6,7 +6,7 @@
    learn.unseen  {at: first time on this site, o: {map or map/view: 1 opened}}, synced. New is what came after somebody began to play. For a newcomer everything would be new, so there it is only what came in the two weeks before */
 "use strict";
 window.Unseen = (() => {
-  const BORN = {"sweden-phone":"2027-01-01","greece-phone":"2027-01-01","portugal-phone":"2027-01-01","south-korea-phone":"2027-01-01","iceland-roads":"2027-01-01","netherlands-roads":"2027-01-01","belgium-roads":"2027-01-01","malaysia-roads":"2026-12-31","new-zealand-roads":"2027-01-01"}; // made by tools/release/unseen.js with every build: since when a map or a later view of a map is there
+  const BORN = {"sweden-phone":"2027-01-01","romania-phone":"2027-01-01","greece-phone":"2027-01-01","portugal-phone":"2027-01-01","croatia-phone":"2027-01-01","czechia-phone":"2027-01-01","slovakia-phone":"2027-01-01","south-korea-phone":"2027-01-01","taiwan-poles":"2027-01-01","iceland-roads":"2027-01-01","denmark-roads":"2027-01-01","netherlands-roads":"2027-01-01","belgium-roads":"2027-01-01","hungary-roads":"2027-01-01","bulgaria-roads":"2027-01-01","malaysia-roads":"2026-12-31","chile-roads":"2027-01-01","new-zealand-roads":"2027-01-01"}; // made by tools/release/unseen.js with every build: since when a map or a later view of a map is there
   const KEY = "learn.unseen", DAY = 864e5, maps = window.LEARN_CATALOG?.maps || [], read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   let S = null; const load = () => { const s = read(KEY, null), ok = s && typeof s === "object"; S = {at:ok && s.at || Date.now(), o:ok && s.o || {}}; return ok; }, save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
   if (!load()) save();

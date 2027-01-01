@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-road-numbers-denmark.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Straßennummern in Dänemark</title>
+<meta name="description" content="Straße 207 ist auf Seeland, 329 auf Fünen. Bei drei Ziffern verrät dir die erste einen von 4 Teilen Dänemarks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Straßennummern in Dänemark">
+<meta property="og:description" content="Straße 207 ist auf Seeland, 329 auf Fünen. Bei drei Ziffern verrät dir die erste einen von 4 Teilen Dänemarks.">
+<meta property="og:url" content="https://learnablemaps.com/de/learnable-road-numbers-denmark.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/road-numbers-denmark-1.jpg?v=b06df84c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straßennummern in Dänemark, 4 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../learnable-road-numbers-denmark.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=3abe0d"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=bbc3cb"></script><script src="learn/catalog.js?v=5a6e3f"></script><script src="learn/use.js?v=3ea31b"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=3d5135"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=6f3243"></script><script src="learn/related.js?v=25c3c6"></script>
+<script src="../learn/data/denmark-roads.js?v=1"></script><script src="learn/names/denmark-roads.js?v=5d6527"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Straßennummern in Dänemark", text:"Straße 207 ist auf Seeland, 329 auf Fünen. Bei drei Ziffern verrät dir die erste einen von {n} Teilen Dänemarks."}
+  },
+  key:"denmark-roads", id:"dkroads", country:"Dänemark", placeholder:"z. B. 207 oder Odense", areaMap:"Ziffernkarte", always:["Kopenhagen"], left:["Esbjerg", "Herning"], search:"denmark",
+  layers:[{
+    id:"1", label:"1. Ziffer", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", beside:true, rule:"Die erste von drei Ziffern entscheidet.",
+    groups:{2:{n:"Seeland, Lolland, Falster, Møn", h:350, s:66}, 3:{n:"Fünen und Langeland", h:46, s:84}, 4:{n:"Der Süden von Jütland", h:140, s:46}, 5:{n:"Der Norden von Jütland", h:214, s:72}},
+    hints:{2:"Die Inseln im Osten, mit Kopenhagen.", 3:"Die Insel in der Mitte, mit Odense.", 4:"Von Deutschland bis Herning und Aarhus.", 5:"Von Herning und Aarhus bis Skagen."}
+  }],
+  introTitle:"So liest du eine Straßennummer",
+  intro:`<p>Eine schwarze Nummer auf <b>Weiß</b> hat drei Ziffern. Die erste verrät dir den Teil des Landes: <b>2</b>07 ist auf Seeland, <b>3</b>29 auf Fünen.</p>
+    <p>Die Ziffern gehen von Ost nach West, dann nach Norden: <b>2</b> und <b>3</b> sind die Inseln, <b>4</b> und <b>5</b> sind Jütland.</p>
+    <p>Nummern mit <b>1</b> gehören nicht dazu: <b>165</b> ist auf Fünen, <b>181</b> in Jütland. Sie werden hier nicht gefragt.</p>
+    <p>Auf <b>Gelb</b> gehen die Nummern von 6 bis 59. Das sind die Hauptstraßen, oft durch mehrere Landesteile: keine Hilfe.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://da.wikipedia.org/wiki/Sekund%C3%A6rrute", "Wikipedia: Straßen mit drei Ziffern", "Alle Nummern, die meisten mit ihren Orten, auf Dänisch."]],
+  about:`Die Ziffern: nachgezählt an den Straßen in der <a href="https://da.wikipedia.org/wiki/Skabelon:Sekund%C3%A6rruter" target="_blank" rel="noopener">Liste der Wikipedia</a> auf Dänisch (CC BY-SA 4.0), Januar 2027. 149 der 157 Nummern ließen sich über ihre Orte einordnen, und alle passen. Dieselben Ziffern stehen in <a href="https://www.oocities.org/marcelmonterie/dk.htm" target="_blank" rel="noopener">der Liste von Marcel Monterie</a>. Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine Straße ab 201. Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Küste und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Die Inseln: 2 und 3", en:"The islands: 2 and 3", ch:"2 und 3", keys:["2", "3"], html:`201 und 211 sind nahe der Hauptstadt Kopenhagen. Die 2 gilt auch auf den Inseln südlich von Seeland: 283 ist auf Lolland, 287 auf Møn. Die 3 ist Fünen, und 305 ist auf Langeland.`},
+    {layer:"1", t:"Jütland: 4 und 5", en:"Jutland: 4 and 5", ch:"4 und 5", keys:["4", "5"], html:`401 ist nahe an Deutschland, 541 ganz im Norden. Die Grenze geht von Herning nach Aarhus: 451 führt von Aarhus nach Süden, 505 nach Norden.`},
+    {layer:"1", t:"Alle ersten Ziffern", en:"All first digits", ch:"2 bis 5", play:["du erkennst den Landesteil an den meisten weißen Nummern"]},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/denmark-roads.js?v=1"></script><script src="learn/towns.js?v=897124"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=7811ef"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=dd0df4"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=fddc06"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=a3f584"></script><script src="../learn/places/denmark-roads.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=c7011b"></script>
+</body></html>

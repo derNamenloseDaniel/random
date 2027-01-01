@@ -34,6 +34,7 @@ window.NAV = (() => {
     discord:`<path transform="scale(2)" fill="#7983f5" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>`, // the logo of Discord (simple-icons, CC0), a little lighter than its #5865f2: it stands on dark
     me:c(V, 24, 24, 21) + c("#ffd9a8", 24, 19, 8.5) + p(Y, "M9 38.5C11 32 16 29.5 24 29.5S37 32 39 38.5A21 21 0 0 1 9 38.5z") + p(D, "M15.5 18c0-6 4-9.5 8.5-9.5s8.5 3.5 8.5 9.5c-3-1-5-2.5-6-4.5-2 3-6 4.5-11 4.5z"),
     later:p(V, "M13 3h22a4 4 0 0 1 4 4v38L24 34.5 9 45V7a4 4 0 0 1 4-4z") + p("#9c80ff", "M13 3h11v31.500L9 45V7a4 4 0 0 1 4-4z") + l(W, 4, "M24 12v13M17.500 18.500h13"),
+    app:b(D, 11, 2, 26, 44, 6) + b(L, 14, 7, 20, 32, 2) + p(G, "M20.500 12h7v11h6L24 33l-9.500-10h6z") + b(W, 20, 41, 8, 2, 1),
     sound:p(V, "M4 18h8L24 7v34L12 30H4z") + p("#9c80ff", "M4 18h8L24 7v8L6 22z") + l(Y, 4, "M31 17c4 4 4 10 0 14M37 11c7 7 7 19 0 26"),
     seen:p(W, "M2 24C8 14 15 10 24 10s16 4 22 14c-6 10-13 14-22 14S8 34 2 24z") + c(B, 24, 24, 10) + c(D, 24, 24, 5) + c(W, 28, 20, 2.5),
     gear:p(L, "M19.7 8.6L20.4 2.8L27.6 2.8L28.3 8.6L31.9 10.1L36.4 6.4L41.6 11.6L37.9 16.1L39.4 19.7L45.2 20.4L45.2 27.6L39.4 28.3L37.9 31.9L41.6 36.4L36.4 41.6L31.9 37.9L28.3 39.4L27.6 45.2L20.4 45.2L19.7 39.4L16.1 37.9L11.6 41.6L6.4 36.4L10.1 31.9L8.6 28.3L2.8 27.6L2.8 20.4L8.6 19.7L10.1 16.1L6.4 11.6L11.6 6.4L16.1 10.1zM17 24a7 7 0 1 0 14 0a7 7 0 1 0-14 0z", ' fill-rule="evenodd"') + `<circle fill="none" stroke="${V}" stroke-width="4" cx="24" cy="24" r="9"/>`
@@ -45,6 +46,19 @@ window.NAV = (() => {
   const act = (k, more) => ({act:k, ...more}), at = k => `${HOME}#open=${k}`, other = () => $e("#langs a:not([aria-current])");
   /* Party: is there on every page. live.js opens it (Live.party, Live.join without a number); where that is not loaded, or not yet, the row leads to the start page */
   const party = () => typeof window.Live?.party === "function";
+  /* The site as an app, only on phones. The browser says once that it can install it (beforeinstallprompt), and it says so to the window of the shell: kept there as INSTALL. The iPhone never says it, there the way goes through "Share". The window for it: app.js on the start page
+     learn.app: "got" it is installed, "no" the question was answered with no. The row in the menu stays */
+  const TOP = window.SPA?.host || window, UA = navigator.userAgent, APP = {
+    phone:matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600, iphone:/iPhone|iPod/.test(UA),
+    inside:TOP.matchMedia("(display-mode:standalone)").matches || TOP.navigator.standalone === true, // this is the app
+    get offer() { return TOP.INSTALL || null; }, get said() { try { return localStorage.getItem("learn.app"); } catch { return "no"; } }, say(v) { try { localStorage.setItem("learn.app", v); } catch {} },
+    get can() { return APP.phone && !APP.inside && (APP.offer ? "click" : APP.said === "got" || /; wv\)/.test(UA) || !/Safari\/|Firefox\//.test(UA) ? "" : "steps"); } // a browser inside another app cannot do it
+  };
+  if (TOP === window && APP.phone) {
+    const on = window.SPA?.own?.addEventListener || addEventListener.bind(window); // also when the page of the shell is stopped
+    on("beforeinstallprompt", e => { e.preventDefault(); window.INSTALL = e; }); on("appinstalled", () => { window.INSTALL = null; APP.say("got"); });
+    const de = root.lang === "de", up = de ? "../" : ""; for (const [rel, href] of [["manifest", de ? "../app-de.webmanifest" : "app.webmanifest"], ["apple-touch-icon", up + "learn/app/180.png"]]) { const l = document.createElement("link"); l.rel = rel; l.href = href; document.head.append(l); }
+  }
   const GROUPS = () => [ // in: only in the "bar" or only in the "menu" of the button
     {id:"play", name:"Solo", full:"Play" /* the menu has the party in it */, rows:[
       ["daily", "Quiz of the day", "10 questions, new every day", "learnable-daily.html"],
@@ -63,6 +77,7 @@ window.NAV = (() => {
     {id:"you", name:"You", small:true, in:"menu", rows:[ // in the bar this is the picture on the right
       ["me", "Profile", "", at("me"), act("me")], ["later", "Watch list", "", at("later"), act("later", {count:1})], ["friends", "Friends", "", at("friends"), act("friends")]]},
     {id:"more", name:"More", small:true, rows:[
+      ...APP.can ? [["app", "Install app", "", at("app"), act("app", {in:"menu"})]] : [],
       ["gear", "Settings", "", "", act("settings")], ["news", "Patch notes", "", "patch-notes.html", act("news")], ["discord", "Discord", "", DISCORD, {out:1}]],
       foot:[["Sources and licenses", "sources.html"], ["Imprint", "imprint.html", {own:1}], ["Privacy", "privacy.html", {own:1}]]}
   ];
@@ -79,6 +94,7 @@ window.NAV = (() => {
     friends:here(() => { Profile.open(); $e("#profile .friends")?.scrollIntoView({block:"start"}); }),
     code:() => { const f = party() ? window.Live.join : window.Live?.enter; if (!f || !home() && !party()) return false; f(); return true; }, party:() => party() && (window.Live.party(), true),
     news:() => { const v = $e("#ver"); if (!v || !v.checkVisibility()) return false; v.click(); return true; },
+    app:here(() => App.open()),
     settings:() => (Settings.open(), true), sound:() => (Settings.open("sound"), true)
   };
   const OPEN = /^#open=(\w+)$/, asked = () => { const h = OPEN.exec(location.hash); if (!h) return; history.replaceState(history.state, "", location.pathname + location.search); const go = () => DO[h[1]]?.(); if (document.readyState === "loading") addEventListener("DOMContentLoaded", go); else go(); };
@@ -190,5 +206,5 @@ window.NAV = (() => {
     if (top) { h.classList.add("hasbar"); makeBar($e("h1", h)); const s = $e(".search", row), again = () => fit(row); if (s) finder(h, s); again(); new ResizeObserver(again).observe(row); new MutationObserver(again).observe(row, {childList:true}); document.fonts?.ready.then(again); } const look = () => { b.disabled = resting(); gear.disabled = document.body.classList.contains("teach"); }; look(); new MutationObserver(look).observe(document.body, {attributes:true, attributeFilter:["class"]});
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", start); else start();
-  return {button, move, say, sayAll, start, open, shut, words, groups:GROUPS, pic, keep, leave, still, lively:moves};
+  return {app:APP, button, move, say, sayAll, start, open, shut, words, groups:GROUPS, pic, keep, leave, still, lively:moves};
 })();

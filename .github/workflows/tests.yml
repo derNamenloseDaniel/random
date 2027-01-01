@@ -25,7 +25,7 @@ jobs:
       matrix:
         include:
           - {group: lesson, suites: lesson_ar lesson_vn chapters rounds back lesson_write}
-          - {group: write, suites: write_1 write_2 write_3 write_4}
+          - {group: write, suites: write_1 write_2 write_3 write_4 write_5 big_rounds}
           - {group: moving, suites: moving home due search}
           - {group: lessons, suites: lessons_1 lessons_2 lessons_3}
           - {group: pages, suites: page_ar page_vn overview world_map card score best zone eye bars four bubbles dots pointer move}
@@ -39,16 +39,16 @@ jobs:
           - {group: rounds, suites: history runs pictures_1 pictures_2 pictures_3 green_old green_1 green_2 green_3 green_4}
           - {group: new, suites: quiz_indonesia quiz_philippines quiz_world lessons_4 clues write world rush level likes pictures hard mix high fit_codes fit_roads}
           - {group: play, suites: sync live live_countries duel feel journey zoom nudge again sound picks_1 picks_2 picks_3}
-          - {group: friends, suites: friends_1 friends_2 chat cosmetics honors emoji many points resume boast hints float spa nav settings daily_1 daily_2 daily_3 daily_4 motion party party_2 load go next panel use unseen later tray}
+          - {group: friends, suites: friends_1 friends_2 chat cosmetics honors emoji many points resume boast hints float spa nav app settings daily_1 daily_2 daily_3 daily_4 motion party party_2 load go next panel use unseen later tray}
           - {group: spain, suites: quiz_spain quiz_peru signs_spain lessons_5}
           - {group: japan, suites: quiz_japan codes_japan lessons_japan}
           - {group: france, suites: quiz_france lessons_france}
           - {group: world, suites: road_lines writing plates bollards chevrons chevrons_all poles pairs lessons_6 lessons_chevrons}
           - {group: cities, suites: biggest quiz_cities lessons_cities}
-          - {group: digits, suites: address digits roads_zealand roads_iceland letters_malaysia codes_korea numbers_netherlands numbers_belgium lessons_7 towntips version fresh preview}
+          - {group: digits, suites: address digits roads_zealand roads_iceland letters_malaysia codes_korea numbers_denmark numbers_netherlands numbers_belgium letters_chile numbers_hungary numbers_bulgaria codes_romania letters_taiwan lessons_7 towntips version fresh preview}
           - {group: phone, suites: quiz_phone_4 quiz_phone_5 quiz_phone_6 lessons_8 lessons_9}
           - {group: usa, suites: quiz_codes_usa quiz_codes_usa_city quiz_codes_usa_all quiz_plates_usa lessons_usa}
-          - {group: codes, suites: codes_spain codes_sweden codes_greece codes_portugal codes_world lessons_codes}
+          - {group: codes, suites: codes_spain codes_sweden codes_croatia codes_czechia codes_slovakia codes_greece codes_portugal codes_world lessons_codes}
           - {group: steady, suites: steady_1 steady_2 steady_3 steady_4}
           - {group: still, suites: still_1 still_2 still_3 lessons_green}
           - {group: result, suites: result_1 result_2 result_3 result_4}

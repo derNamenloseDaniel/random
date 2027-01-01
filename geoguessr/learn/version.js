@@ -3,6 +3,12 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.60", at:"2027-01-01T17:41+01:00", list:[["new", "Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give you the county"], ["new", "Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland"]]},
+    {v:"2.59", at:"2027-01-01T16:28+01:00", list:[["new", "Phone codes of Czechia: the first digit gives you one of 4 zones, two digits one of 14 regions. 2 is Prague, 37 is Plzeň"], ["new", "Phone codes of Slovakia: 02 is Bratislava, 03 the west, 04 the middle, 05 the east. Then all 25 area codes, 052 is the Tatras around Poprad"]]},
+    {v:"2.58", at:"2027-01-01T16:11+01:00", list:[["better", "Typing a wrong answer: it now shows what you typed, and below it which place you mean and where it is"]]},
+    {v:"2.57", at:"2027-01-01T15:43+01:00", list:[["new", "Road letters of Chile: the letter on a small road names the area, from A in the north to Y in the south"], ["new", "Pole letters of Taiwan: the first letter on the plate of a pole is a block on the map, B is Taipei"], ["new", "Phone codes of Romania: two digits name the county, and the codes run once around the country"], ["new", "Road numbers of Bulgaria: all numbers grow out of nine main roads, so the first digit names the area"], ["new", "Road numbers of Hungary: main roads leave Budapest like a star, and the first digit is the sector, clockwise"]]},
+    {v:"2.56", at:"2027-01-01T15:31+01:00", list:[["fixed", "iPhone with iOS 26: the menu opens in full again, before only a thin strip was to be seen"]]},
+    {v:"2.55", at:"2027-01-01T15:21+01:00", list:[["new", "Learnable Maps as an app on your phone: its own icon and full screen. You find it in the menu under Install app"]]},
     {v:"2.54", at:"2027-01-01T15:14+01:00", list:[["new", "Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete"], ["new", "Phone codes of Portugal. The first two digits give you one of 9 zones: 21 is Lisbon, 22 is Porto"]]},
     {v:"2.53", at:"2027-01-01T14:55+01:00", list:[["new", "New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too"], ["better", "The recommended quiz on the start page is short now, with a picture for new, repeat or continue"]]},
     {v:"2.52", at:"2027-01-01T14:32+01:00", list:[["new", "Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress."], ["new", "Your rounds show what still gets stuck, and you can practice just that."]]},
@@ -160,8 +166,8 @@
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: map of the provinces with a search"]]}
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
-  const COUNTRIES = [36, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
-  const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:["Learnable Maps as an app on your phone"], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
+  const COUNTRIES = [45, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
+  const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:[], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
   const KINDS = [["new", "M8 2v12M2 8h12", "New"], ["better", "M8 14V3M3 8l5-5 5 5", "Better"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Fixed"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;
   const bars = list => `<span class="nbars">${KINDS.map(([k, , t]) => [k, t, list.filter(q => q[0] === k).length]).filter(q => q[2]).map(([k, t, n]) => `<span class="${k}" style="flex-grow:${n}">${icon(k)}<b>${n}</b> ${t}</span>`).join("")}</span>`;
