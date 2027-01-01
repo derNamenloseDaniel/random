@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-road-numbers-namibia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Straßennummern in Namibia</title>
+<meta name="description" content="Die C12 liegt im Süden, die C46 ganz im Norden. Die erste Ziffer verrät dir einen von 4 Teilen Namibias.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Straßennummern in Namibia">
+<meta property="og:description" content="Die C12 liegt im Süden, die C46 ganz im Norden. Die erste Ziffer verrät dir einen von 4 Teilen Namibias.">
+<meta property="og:url" content="https://learnablemaps.com/de/road-numbers-namibia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/road-numbers-namibia-1.jpg?v=f7b4ed57">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straßennummern in Namibia, 4 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../road-numbers-namibia.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=b1e885"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=b9ba69"></script><script src="learn/use.js?v=690389"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=d5e50d"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=f31fec"></script><script src="learn/related.js?v=bfc83d"></script>
+<script src="../learn/data/namibia-roads.js?v=1"></script><script src="learn/names/namibia-roads.js?v=991ca6"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Straßennummern in Namibia", text:"Die C12 liegt im Süden, die C46 ganz im Norden. Die erste Ziffer verrät dir einen von {n} Teilen Namibias."}
+  },
+  key:"namibia-roads", id:"naroads", country:"Namibia", placeholder:"z. B. C35 oder Opuwo", areaMap:"Ziffernkarte", always:["Windhoek"], search:"namibia roads",
+  layers:[{
+    id:"1", label:"C-Straßen", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", beside:true, rule:"Die erste Ziffer entscheidet.",
+    groups:{1:{n:"Der Süden", h:350, s:66}, 2:{n:"Rund um Windhoek", h:140, s:46}, 3:{n:"Von der Küste bis Etosha", h:46, s:84}, 4:{n:"Der hohe Norden", h:214, s:72}},
+    hints:{1:"Vom Oranje bis Solitaire. Die C14 reicht sogar bis Walvis Bay.", 2:"Die C28 führt von Windhoek nach Swakopmund, die C20 von Mariental nach Gobabis.", 3:"Die C34 ist die Salzstraße an der Küste. Die C35 führt hinauf bis Angola.", 4:"Die C43 ist das Kaokoland im Nordwesten, die C49 das äußerste Ende im Nordosten."}
+  }],
+  introTitle:"So liest du eine C-Straße",
+  intro:`<p>In Namibia gibt es <b>B</b>, <b>C</b> und <b>D</b> -Straßen. C-Straßen sind die langen Schotterstraßen, einige sind asphaltiert. Sie haben immer zwei Ziffern, von C10 bis C49.</p>
+    <p>Die <b>erste Ziffer</b> steigt von Süden nach Norden:</p>
+    <ul><li><b>1</b>: der Süden. C12, C16 und C17 liegen bei Keetmanshoop.</li><li><b>2</b>: die Mitte, rund um Windhoek. C23, C26 und C28 beginnen alle dort.</li><li><b>3</b>: von Swakopmund bis Etosha. C35, C38, C39.</li><li><b>4</b>: ganz im Norden. C41, C43, C46.</li></ul>
+    <p>Vier Straßen passen nicht: <b>C27</b> und <b>C37</b> liegen im Süden, <b>C40</b> liegt zwischen den Dreiern, und <b>C22</b> führt bis Otjiwarongo. Das Quiz fragt sie nicht ab.</p>
+    <p><b>B</b> -Straßen sind asphaltiert und gehen durch mehrere Gebiete: die B1 vom äußersten Süden bis in den äußersten Norden.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => "C" + r.replace(key, "{}")), // all real C roads that fit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/namibia", "Plonk-It-Guide: Namibia", "Alle anderen Hinweise zum Land."]],
+  about:`C-Straßen mit beiden Enden und Längen: deutsche <a href="https://de.wikipedia.org/wiki/Straßensystem_in_Namibia" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), Januar 2027. Keine Quelle nennt die Regel. Wir haben gezählt: Sie passt auf 36 der 40 C-Straßen. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer der nächsten Straße. Küste, Orte und Linien der Straßen: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht. Dort fehlen manche Straßen, deshalb ist etwa die Hälfte gerade von Ort zu Ort gezeichnet.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Von Süden nach Norden", en:"From south to north", ch:"Ziffern", keys:["1", "2", "3", "4"], html:`1 ist der Süden, 2 die Mitte mit Windhoek, 3 geht von Swakopmund bis Etosha, 4 ist ganz im Norden.`},
+    {layer:"1", t:"Alle Ziffern", en:"All digits", ch:"alle", html:`Merk dir die C27: Sie führt südlich von Sesriem an der Wüste entlang, ist also eine 2 im Süden.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/namibia-roads.js?v=1"></script><script src="learn/towns.js?v=bcc778"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=1d5d22"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=227885"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=059e81"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=0e22db"></script><script src="../learn/places/namibia-roads.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=d99c1c"></script>
+</body></html>

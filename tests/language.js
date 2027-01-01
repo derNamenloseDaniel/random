@@ -5,7 +5,7 @@
 const path = require("path"), fs = require("fs"), tools = path.join(__dirname, "../geoguessr/learn/tools");
 
 /* texts that are the same in every language: names of people in the tests, brands, real street signs, licenses, names of songs */
-const FREE = ["Di", "Do", "Cloak of Darkness", "Isle of Man", "Tel Aviv", "Port Elizabeth", "Palma de Mallorca", "Wallis", "Start in" /* a noun: "Start in 3" */, "The learnable maps have moved", "Go to the new address" /* moved.html of the old address, for a moment: leave.js puts the German words there */, require(path.join(tools, "site.js")).at.replace(/^https:\/\/|\/$/g, "") /* the address of the site, drawn on a shared picture */];
+const FREE = ["Di", "Do", "Cloak of Darkness", "Isle of Man", "Tel Aviv", "Port Elizabeth", "Palma de Mallorca", "Mobile" /* the city in Alabama */, "Wallis", "Start in" /* a noun: "Start in 3" */, "The learnable maps have moved", "Go to the new address" /* moved.html of the old address, for a moment: leave.js puts the German words there */, require(path.join(tools, "site.js")).at.replace(/^https:\/\/|\/$/g, "") /* the address of the site, drawn on a shared picture */];
 
 function reader() { // runs in the page, before its own scripts
   const say = window.learnSays; if (!say || window.learnReads) return; Object.defineProperty(window, "learnReads", {value:true});

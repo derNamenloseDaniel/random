@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/botswana-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"2":{"n":"Francistown und die Minen"},"4":{"n":"Mahalapye, Palapye und Serowe"},"5":{"n":"Der Süden, rund um Gaborone"},"6":{"n":"Der Norden und der Westen"}}},"2":{"items":{"29":{"n":"Orapa und Tutume"},"53":{"n":"Lobatse und Ramotswa"},"62":{"n":"Kasane und Nata"},"65":{"n":"Ghanzi und die Kalahari"}}}},"base":{"names":{"1":{"0":"Südafrika"},"2":{"0":"Simbabwe"}}}},"also":{"Okavango Delta":"Okavangodelta"}});

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-georgia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Georgia</title>
+<meta name="description" content="0341 on a shop is in the east of Georgia, 0431 in the west. Two digits give you one of 10 parts of the country.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Georgia">
+<meta property="og:description" content="0341 on a shop is in the east of Georgia, 0431 in the west. Two digits give you one of 10 parts of the country.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-georgia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-georgia-1.jpg?v=1924027f">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Georgia, 10 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-georgia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/georgia-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Georgia", text:"0341 on a shop is in the east of Georgia, 0431 in the west. Two digits give you one of {n} parts of the country."}
+  },
+  key:"georgia-phone", id:"gecodes", country:"Georgia", placeholder:"e.g. 0431 24 15 50 or Batumi", always:["Tbilisi"], left:["Poti"], search:"georgia phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"key",
+    groups:{e:{n:"The east: 3", h:24, s:82}, w:{n:"The west: 4", h:214, s:72}},
+    hints:{
+      32:"Only the capital. Seven digits follow, everywhere else six.", 34:"The high mountains in the north, and Rustavi next to the capital.", 35:"The far east, and the towns south of the capital.", 36:"The south, on the border with Turkey and Armenia.", 37:"West of the capital. 0372 is Gardabani in the southeast.",
+      41:"The northwest, from the plain up to Mestia in the high mountains.", 42:"The south of the Black Sea coast, next to Turkey.", 43:"The middle of the west, around Kutaisi.", 47:"Three separate pieces: 0472 is Tsageri, 0473 Oni, 0479 Chiatura.", 49:"Near the coast, and some towns around Kutaisi."
+    }
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The first digit after the 0 cuts Georgia in two: <b>3</b> is the east, <b>4</b> is the west.</p>
+    <p>0<b>3</b>41 is Rustavi and 0<b>3</b>50 Telavi, both in the east. 0<b>4</b>31 is Kutaisi and 0<b>4</b>22 Batumi, both in the west.</p>
+    <p>The second digit gives you the part: 0<b>42</b>2 Batumi and 0<b>42</b>6 Kobuleti are neighbors on the coast.</p>
+    <ul><li>Without the 0 it is <b>+995</b> and then the same digits.</li><li><b>5</b> is a cell phone: no place.</li></ul>`,
+  // as on signs: nine digits after the 0. Tbilisi has two digits and seven, every other town three and six
+  formats(key, rnd) {
+    const TOWNS = {34:"1 1 2 5 6 8 9", 35:"0 0 1 2 3 4 5 6 7 7 8 9", 36:"0 1 2 3 4 5 5 6 7 8 9", 37:"0 0 1 2 3", 41:"0 1 2 3 4 5 5 6 7 8 9", 42:"2 2 2 3 4 5 6 7", 43:"1 1 1 2 3 4 5 6 7 9", 47:"2 3 9", 49:"1 2 3 3 4 5 6 7"}, two = () => `${rnd(0, 9)}${rnd(0, 9)}`, a = `2${rnd(0, 9)} ${two()} ${two()}`;
+    if (key === "32") return [`032 2 ${a}`, `(032) 2 ${a}`, `0 32 2${a}`, `+995 32 2 ${a}`, `+995 (32) 2${a}`].map(x => x.replace("32", "{}"));
+    const t = TOWNS[key].split(" "), c = `{}${t[rnd(0, t.length - 1)]}`, b = a.replace(/ /g, "-");
+    return [`0${c} ${a}`, `(0${c}) ${a}`, `(0 ${c}) ${b}`, `0 ${c} ${a}`, `+995 ${c} ${a}`, `+995 (${c}) ${b}`];
+  },
+  parse(text) { // without +995 or the 0, digits only. Cell phones are no place
+    const d = text.replace(/\D/g, "").replace(/^(00)?995/, "").replace(/^0/, ""); return /^[34]/.test(d) ? d.slice(0, 2) : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Georgia_(country)", "Wikipedia: phone numbers in Georgia", "The code of every town."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Georgia_(country)" target="_blank" rel="noopener">Wikipedia</a>, town by town the same as in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. The borders between the codes are not official: every place has the code of the nearest town. Not in the quiz: 44, the code of Abkhazia. Places of the towns: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> and <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", g:"e", t:"The east: 3", ch:"east", html:`032 is Tbilisi, the capital. Around it are 34, 35 and 37: 0341 Rustavi, 0350 Telavi, 0370 Gori. 36 is the south: 0365 is Akhaltsikhe.`},
+    {layer:"1", g:"w", t:"The west: 4", ch:"west", html:`The coast from north to south: 0415 is Zugdidi, 0493 Poti, 0422 Batumi. 0431 is Kutaisi, in the middle of the west.`},
+    {layer:"1", t:"All area codes", ch:"all", html:`If you forget the second digit, 3 or 4 still gives you half of the country.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/georgia-phone.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/georgia-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

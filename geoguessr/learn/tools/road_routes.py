@@ -8,8 +8,13 @@ A road is the shortest way in that net from its start over the towns in between 
 The length is the check: it has to fit the one in the list. A line drawn for a scale of 1:10 million is a little shorter than the road."""
 import heapq, json, math
 import numpy as np
-from scipy.spatial import cKDTree
 from shapely.geometry import LineString
+try: from scipy.spatial import cKDTree
+except ImportError:
+    class cKDTree:  # the two questions that are asked here, slower
+        def __init__(self, P): self.P = P
+        def query(self, p): d = np.hypot(*(self.P - p).T); i = int(d.argmin()); return d[i], i
+        def query_ball_point(self, p, r): return np.flatnonzero(np.hypot(*(self.P - p).T) < r).tolist()
 
 
 def km(a, b): return math.hypot((a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)) * 111.32, (a[1] - b[1]) * 110.95)

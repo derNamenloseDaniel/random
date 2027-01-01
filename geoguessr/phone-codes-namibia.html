@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-namibia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Namibia phone codes</title>
+<meta name="description" content="061 is Windhoek, 064 is the coast. The first three digits of a landline number lead to one of 7 areas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Namibia phone codes">
+<meta property="og:description" content="061 is Windhoek, 064 is the coast. The first three digits of a landline number lead to one of 7 areas.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-namibia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-namibia-1.jpg?v=1de35be1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Namibia phone codes, 7 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-namibia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/namibia-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Namibia phone codes", text:"061 is Windhoek, 064 is the coast. The first three digits of a landline number lead to one of {n} areas."}
+  },
+  key:"namibia-phone", id:"nacodes", country:"Namibia", placeholder:"e.g. 064 401 234 or Swakopmund", search:"namibia phone", always:["Windhoek"],
+  layers:[{
+    id:"1", label:"Phone codes", unit:["area code", "area codes"], ask:"number", show:"abbr", beside:true, cityLabel:"Main town",
+    groups:{1:{n:"Windhoek", h:276, s:50}, 2:{n:"Around Windhoek", h:140, s:46}, 3:{n:"The south", h:350, s:66}, 4:{n:"The coast", h:184, s:56}, 5:{n:"The north", h:214, s:72}, 6:{n:"The northeast", h:322, s:58}, 7:{n:"Between Windhoek and the north", h:46, s:84}},
+    hints:{61:"Only the capital.", 62:"Okahandja, Rehoboth, and Gobabis on the way to Botswana.", 63:"Everything south of Rehoboth, with Mariental, Keetmanshoop and Lüderitz.", 64:"Swakopmund and Walvis Bay, and inland up to Omaruru and Karibib.", 65:"Most people live here: Oshakati and Ondangwa, and Opuwo in the northwest.", 66:"Rundu, and the long strip to Katima Mulilo.", 67:"Otjiwarongo, Tsumeb, Grootfontein, Outjo and Etosha."}
+  }],
+  introTitle:"How to read a phone number",
+  intro:`<p>Landline numbers start with <b>06</b>. The third digit is the area: <b>061</b> is Windhoek, <b>064</b> is Swakopmund on the coast.</p>
+    <ul><li>Lodges, guest farms, schools and shops often have one. In this empty country it helps a lot.</li><li><b>08</b> is mobile: no place. Most are <b>081</b> and <b>085</b>.</li><li>From abroad the 0 is gone: <b>+264 64</b> is the coast.</li></ul>
+    <p>The order on the map: 1, 2 and 3 go from Windhoek to the south. 4 is the coast. 5, 6 and 7 are the north.</p>`,
+  // the area code and a real next digit of it, then five more
+  formats(key, rnd) {
+    const n = {61:"2", 62:"5", 63:"2", 64:"24", 65:"2", 66:"2", 67:"23"}[key], a = n[rnd(0, n.length - 1)] + rnd(10, 99), b = rnd(100, 999);
+    return [`0{} ${a} ${b}`, `0{}-${a}${b}`, `Tel: 0{} ${a} ${b}`, `Tel. 0{}-${a} ${b}`, `+264 {} ${a} ${b}`, `+264 (0){} ${a}${b}`];
+  },
+  parse:text => text.replace(/^\D*(\+|00)\s*264/, "").replace(/\D/g, "").replace(/^0/, ""),
+  links:[["https://www.plonkit.net/namibia", "Plonk It guide: Namibia", "All other clues for the country."]],
+  about:`Codes: Wikipedia in <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Namibia" target="_blank" rel="noopener">English</a> with the towns and in <a href="https://de.wikipedia.org/wiki/Telefonvorwahl_(Namibia)" target="_blank" rel="noopener">German</a> with the regions, the same in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. The areas are not official, and there is no free map of them: every place has the code of the nearest town. Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Windhoek, south and coast", ch:"061 to 064", keys:["61", "62", "63", "64"], html:`061 is only Windhoek. 062 is around it, 063 is the south. 064 is the coast with Swakopmund.`},
+    {t:"The north: 065, 066, 067", ch:"065 to 067", keys:["65", "66", "67"], html:`067 comes first when you drive north: Otjiwarongo and Etosha. Then 065 with Oshakati. 066 is the northeast with Rundu.`},
+    {t:"All area codes", ch:"all", html:`Easy to get wrong: 067 is south of 065 and 066. The number does not climb to the north here.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/namibia-phone.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/namibia-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

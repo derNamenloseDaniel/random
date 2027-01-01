@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-numbers-botswana.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Botswana</title>
+<meta name="description" content="A33 is in the north, B140 in the east. The first digit gives you one of 3 parts of the country.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Botswana">
+<meta property="og:description" content="A33 is in the north, B140 in the east. The first digit gives you one of 3 parts of the country.">
+<meta property="og:url" content="https://learnablemaps.com/road-numbers-botswana.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-botswana-1.jpg?v=2a440f16">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Botswana, 3 areas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-numbers-botswana.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/botswana-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Botswana", text:"A33 is in the north, B140 in the east. The first digit gives you one of {n} parts of the country."}
+  },
+  key:"botswana-roads", id:"bwroads", country:"Botswana", placeholder:"e.g. A33, B140 or Maun", areaMap:"Digit map", always:["Gaborone"], search:"botswana roads",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", beside:true, rule:"The first digit decides.",
+    groups:{1:{n:"The east, along the A1", h:350, s:66}, 2:{n:"The south and southwest", h:140, s:46}, 3:{n:"The north", h:46, s:84}},
+    hints:{1:"The A1 connects Gaborone and Francistown. Most people live along it.", 2:"The A2 goes from Lobatse through the Kalahari to Namibia.", 3:"The A3 goes from Francistown to Maun and Ghanzi."}
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Direction signs show a letter and a number. The <b>first digit</b> tells you which big road it belongs to:</p>
+    <ul><li><b>1</b>: the <b>A1</b> in the east. A14 and B140 both start at Palapye.</li>
+    <li><b>2</b>: the <b>A2</b> in the south. A20 goes to Tshabong.</li>
+    <li><b>3</b>: the <b>A3</b> in the north. A33 goes to Kasane, A35 to Shakawe.</li></ul>
+    <p><b>A</b> is a main road, <b>B</b> a smaller one. B roads have three digits, and the rule is the same.</p>
+    <p>South Africa next door has <b>N</b> and <b>R</b> in front of the number, never A or B.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => (r.length < 3 ? "A" : "B") + r.replace(key, "{}")), // all real roads of the list
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/botswana", "Plonk It guide: Botswana", "All other clues for the country."]],
+  about:`Roads with both ends: <a href="https://en.wikipedia.org/wiki/Roads_in_Botswana" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), January 2027. No source writes the rule down. We counted: it fits all 14 A roads and all 30 B roads of that list. 38 of them are asked. The areas are no official borders: every place has the digit of the nearest road. Coast, towns and lines of the roads: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified. It does not have every road, so 17 smaller ones are drawn straight from town to town.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"1, 2 and 3", ch:"digits", keys:["1", "2", "3"], html:`Think of the three big roads. A1 is the east with Gaborone, A2 the south, A3 the north with Maun. Francistown is where 1 and 3 meet.`},
+    {layer:"1", t:"All digits", ch:"all", html:`B300 is in the north, B202 in the south, B102 in the east. Two or three digits: only the first one counts.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/botswana-roads.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/botswana-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

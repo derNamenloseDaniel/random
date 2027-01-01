@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Bhutan</title>
+<meta name="description" content="02 is Thimphu, 08 is Paro. The first digit of a landline number gives you one of 7 areas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Bhutan">
+<meta property="og:description" content="02 is Thimphu, 08 is Paro. The first digit of a landline number gives you one of 7 areas.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-phone-codes-bhutan.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-bhutan-1.jpg?v=d3a9717a">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Bhutan, 7 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-bhutan.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/city-tips.js?v=4" data-cities="phone-codes-italy.js?v=238066"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/bhutan-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Bhutan", text:"02 is Thimphu, 08 is Paro. The first digit of a landline number gives you one of {n} areas."}
+  },
+  key:"bhutan-phone", id:"btcodes", country:"Bhutan", placeholder:"e.g. 08 271 234 or Thimphu", search:"bhutan phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area", "areas"], ask:"number", show:"abbr",
+    groups:{2:{n:"Around the capital", h:46, s:84}, 3:{n:"The middle", h:322, s:58}, 4:{n:"The east", h:276, s:50}, 5:{n:"The southwest", h:140, s:46}, 6:{n:"The south", h:184, s:56}, 7:{n:"The southeast", h:214, s:72}, 8:{n:"The west", h:24, s:82}},
+    hints:{2:"The capital, and the valleys of Punakha and Wangdue east of it.", 3:"Also Zhemgang, down to the south.", 4:"Four districts, up to China.", 5:"The main gate to India.", 6:"Along the border with India, and the hills above it.", 7:"The southeast corner, with Pemagatshel.", 8:"The valley with the airport, and the north of Chhukha."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>A landline number starts with <b>0 and one digit</b>, then come six more:</p>
+    <ul><li>In the north, from west to east: <b>02</b> is Thimphu, <b>03</b> is Trongsa, <b>04</b> is Trashigang.</li><li>At the border with India, from west to east: <b>05</b> is Phuentsholing, <b>06</b> is Gelephu, <b>07</b> is Samdrup Jongkhar.</li><li><b>08</b> is Paro, in the west.</li></ul>
+    <p>Eight digits that start with <b>17</b> or <b>77</b> are a mobile phone: no place. From abroad the 0 is missing: +975 2.</p>`,
+  // 0, the code and six more digits
+  formats(key, rnd) {
+    const n = ({2:3, 3:6, 4:5})[key] || 2, d = () => rnd(0, 9), a = "" + n + d() + d(), b = "" + d() + d() + d();
+    return [`0{}-${a}${b}`, `0{}-${a}${b}`, `0{}-${a}${b}`, `0{} ${a}${b}`, `Tel: 0{}-${a}${b}`, `Tel: 0{}-${a} ${b}`, `+975 {} ${a}${b}`, `+975-{}-${a}${b}`, `☎ +975 {} ${a} ${b}`];
+  },
+  parse(text) { // without +975 and the 0, digits only. Eight digits with 16, 17 or 77 are a mobile phone: no place
+    const d = text.replace(/^\D*(\+|00)\s*975/, "").replace(/\D/g, ""); return /^(1|77\d{6}$)/.test(d) ? "" : d.replace(/^0/, "");
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Bhutan", "Wikipedia: phone numbers in Bhutan", "All codes with their places."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Bhutan" target="_blank" rel="noopener">Wikipedia</a>, compared with the phone list of <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. The district Chhukha has two codes, 05 in the south and 08 in the north. Nobody publishes the line between them, so every place there has the code of the nearest town. Two small corners are not shown: Panbang has 06 and Lhamoizingkha has 05. Places with Street View: <a href="https://en.wikipedia.org/wiki/Google_Street_View_in_Asia" target="_blank" rel="noopener">Wikipedia</a>. Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The north: 08, 02, 03, 04", ch:"8 2 3 4", keys:["8", "2", "3", "4"], html:`From west to east: 8 Paro, 2 Thimphu, 3 Trongsa, 4 Trashigang. Only Paro does not fit into the row.`, play:["you already know the north", "the next ones are at the border with India"]},
+    {layer:"1", t:"The south: 05, 06, 07", ch:"5 6 7", keys:["5", "6", "7"], html:`Three towns at the border with India, from west to east: 5 Phuentsholing, 6 Gelephu, 7 Samdrup Jongkhar.`},
+    {layer:"1", t:"All area codes", ch:"all", html:`2 3 4 above, 5 6 7 below, both from west to east. 8 is Paro.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/bhutan-phone.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/bhutan-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Jordan</title>
+<meta name="description" content="02 on a shop is the north of Jordan, 03 the whole south. Only 4 area codes, learned in a minute.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Jordan">
+<meta property="og:description" content="02 on a shop is the north of Jordan, 03 the whole south. Only 4 area codes, learned in a minute.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-phone-codes-jordan.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-jordan-1.jpg?v=47e76fb1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Jordan, 4 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-jordan.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/jordan-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Jordan", text:"02 on a shop is the north of Jordan, 03 the whole south. Only {n} area codes, learned in a minute."}
+  },
+  key:"jordan-phone", id:"jocodes", country:"Jordan", placeholder:"e.g. 03 201 4567 or Aqaba", always:["Amman"], left:["Salt", "Madaba", "Aqaba", "Petra", "Karak"], search:"jordan phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{2:{n:"The north and the east", h:214, s:72}, 3:{n:"The south", h:24, s:82}, 5:{n:"Zarqa, Salt, Madaba", h:140, s:46}, 6:{n:"Amman", h:276, s:50}},
+    hints:{2:"Irbid, Jerash, Ajloun and Mafraq, with the desert up to Iraq.", 3:"Everything south of the capital: Karak, Petra, Ma'an, Aqaba.", 5:"The towns around the capital.", 6:"Only the capital and its surroundings."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The digit after the 0 is the part of the country: 0<b>2</b> is the north with Irbid, 0<b>3</b> the south with Petra and Aqaba.</p>
+    <p>The middle has two: 0<b>6</b> is Amman, the capital, 0<b>5</b> are the towns around it: Zarqa, Salt and Madaba.</p>
+    <p>Some signs have Arabic digits: <b>٠٢</b> is 02, <b>٠٣</b> is 03, <b>٠٥</b> is 05, <b>٠٦</b> is 06.</p>
+    <ul><li>Without the 0 it is <b>+962</b> and then the same digits.</li><li><b>07</b> is a cell phone: no place.</li></ul>`,
+  // as on signs: one digit for the area, then seven
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = {2:"7", 3:"2", 5:"3", 6:rnd(0, 1) ? "4" : "5"}[key] + d(2), b = d(4);
+    return [`0{} ${a} ${b}`, `(0{}) ${a} ${b}`, `0{} ${a}${b}`, `0{}-${a}${b}`, `Tel: 0{} ${a} ${b}`, `+962 {} ${a} ${b}`, `+962 (0){} ${a}${b}`, `00962 {} ${a}${b}`];
+  },
+  parse(text) { // without +962 or the 0, digits only. Cell phones are no place
+    const d = text.replace(/\D/g, "").replace(/^(00)?962/, "").replace(/^0/, ""); return /^[2356]/.test(d) ? d[0] : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Jordan", "Wikipedia: phone numbers in Jordan", "The short list."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Jordan" target="_blank" rel="noopener">Wikipedia</a> and the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Wikipedia names only Zarqa for 05. That Salt and Madaba have it too is in libphonenumber and on <a href="https://www.mapsofworld.com/area-code/country-jordan.html" target="_blank" rel="noopener">mapsofworld.com</a>. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"All area codes", ch:"all", html:`From north to south: 02, then 05 and 06 in the middle, then 03. The south is the biggest area, from Karak to the Red Sea.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/jordan-phone.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/jordan-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

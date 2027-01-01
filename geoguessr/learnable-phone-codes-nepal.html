@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Nepal</title>
+<meta name="description" content="061 is Pokhara, 021 is Biratnagar. The digit after the 0 rises from east to west, one of 9 areas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Nepal">
+<meta property="og:description" content="061 is Pokhara, 021 is Biratnagar. The digit after the 0 rises from east to west, one of 9 areas.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-phone-codes-nepal.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-nepal-1.jpg?v=da8d5869">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Nepal, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-nepal.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/city-tips.js?v=4" data-cities="phone-codes-italy.js?v=238066"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/nepal-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Nepal", text:"061 is Pokhara, 021 is Biratnagar. The digit after the 0 rises from east to west, one of {n} areas."}
+  },
+  key:"nepal-phone", id:"npcodes", country:"Nepal", placeholder:"e.g. 061 523 456 or Butwal", search:"nepal phone",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"abbr",
+    groups:{1:{n:"The capital", h:46, s:84}, 2:{n:"The east end", h:350, s:66}, 3:{n:"The east", h:24, s:82}, 4:{n:"Southeast of the capital", h:322, s:58}, 5:{n:"South of the capital", h:140, s:46}, 6:{n:"West of the capital", h:214, s:72}, 7:{n:"The south in the middle", h:184, s:56}, 8:{n:"The west", h:276, s:50}, 9:{n:"The west end", h:100, s:50}},
+    hints:{1:"01 is the valley with Patan and Bhaktapur. 010 and 011 are around it.", 2:"021 is Biratnagar, 025 is Dharan, 027 is Ilam.", 3:"031 is Rajbiraj, 033 is Lahan.", 4:"041 is Janakpur, 046 is Malangawa.", 5:"051 is Birgunj at the border, 056 is Bharatpur at the national park.", 6:"061 is Pokhara, 069 is Jomsom in the high mountains.", 7:"071 is Butwal and Lumbini, 075 is Tansen.", 8:"From the plain to the mountains: 081 is Nepalgunj, 083 is Surkhet.", 9:"091 is Dhangadhi, 099 is Mahendranagar."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The <b>digit after the 0</b> rises from <b>east to west</b>: <b>021</b> is Biratnagar, <b>041</b> is Janakpur, <b>061</b> is Pokhara, <b>081</b> is Nepalgunj, <b>091</b> is Dhangadhi.</p>
+    <ul><li>Only <b>01</b> does not fit: it is Kathmandu, between 4 and 5.</li><li>Ten digits that start with <b>97</b> or <b>98</b> are a mobile phone: no place. Many numbers on signs are like that.</li><li>Many signs have Nepali digits. From 0 to 9: <b>० १ २ ३ ४ ५ ६ ७ ८ ९</b>.</li></ul>
+    <p>From abroad the 0 is missing: +977 61.</p>`,
+  // real codes. 01 has seven more digits, all others six
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), r = LEARN_DATA.codes[key].split(" "), e = r[rnd(0, r.length - 1)].slice(2);
+    const c = "0{}" + e, n = rnd(4, 5) + d(key + e === "1" ? 6 : 5);
+    return [`${c}-${n}`, `${c}-${n}`, `${c}-${n}`, `${c} ${n}`, `Tel: ${c}-${n}`, `Ph: ${c}-${n}`, `☎ ${c}-${n}`, `+977-{}${e}-${n}`, `+977 {}${e} ${n}`];
+  },
+  parse(text) { // without +977 and the 0, digits only. Ten digits with 96, 97 or 98 are a mobile phone: no place
+    const d = text.replace(/^\D*(\+|00)\s*977/, "").replace(/\D/g, ""); return /^9[678]\d{8}$/.test(d) ? "" : d.replace(/^0/, "");
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Nepal", "Wikipedia: phone numbers in Nepal", "The codes with their towns."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Nepal" target="_blank" rel="noopener">Wikipedia</a>, compared with the lists of <a href="https://www.prokerala.com/how-to/call/nepal/area-codes" target="_blank" rel="noopener">Prokerala</a> and <a href="https://topnepali.com/telephone-area-code" target="_blank" rel="noopener">Top Nepali</a> and with numbers of airline offices. The first digit follows the 14 zones that Nepal had until 2015. Checked with 33 codes: all of them are in the zone of their digit. The high northwest has few numbers, there the 8 comes only from the two lists. Places with Street View: <a href="https://en.wikipedia.org/wiki/Google_Street_View_in_Asia" target="_blank" rel="noopener">Wikipedia</a>. Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"From the east to the capital: 02, 03, 04, 01", ch:"2 3 4 1", keys:["2", "3", "4", "1"], html:`From the east: 2 Biratnagar, 3 Lahan, 4 Janakpur. Then comes Kathmandu with its own digit, 1.`, play:["you already know the east", "the next ones are the west"]},
+    {layer:"1", t:"From the capital to the west: 05 to 09", ch:"5 6 7 8 9", keys:["5", "6", "7", "8", "9"], html:`5 is south of Kathmandu: Birgunj and Bharatpur. 6 and 7 are one above the other: 6 Pokhara in the mountains, 7 Butwal in the south. 8 Nepalgunj and 9 Dhangadhi are the west.`},
+    {layer:"1", t:"All digits", ch:"all", html:`2 3 4, then 1 for Kathmandu, then 5 6 7 8 9: that is the whole country from east to west.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/nepal-phone.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/nepal-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

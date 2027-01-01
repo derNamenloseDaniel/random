@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Bangladesh</title>
+<meta name="description" content="031 is Chattogram, 0821 is Sylhet. The digit after the 0 gives you one of 8 parts of the country.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Bangladesh">
+<meta property="og:description" content="031 is Chattogram, 0821 is Sylhet. The digit after the 0 gives you one of 8 parts of the country.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-phone-codes-bangladesh.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-bangladesh-1.jpg?v=b1f1e561">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Bangladesh, 8 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-bangladesh.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/city-tips.js?v=4" data-cities="phone-codes-italy.js?v=238066"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/bangladesh-phone.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Bangladesh", text:"031 is Chattogram, 0821 is Sylhet. The digit after the 0 gives you one of {n} parts of the country."}
+  },
+  key:"bangladesh-phone", id:"bdcodes", country:"Bangladesh", placeholder:"e.g. 0821 712 345 or Khulna", search:"bangladesh phone",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"abbr",
+    groups:{2:{n:"Dhaka", h:140, s:46}, 3:{n:"The southeast", h:350, s:66}, 4:{n:"The southwest", h:214, s:72}, 5:{n:"The north", h:276, s:50}, 6:{n:"Around Dhaka", h:46, s:84}, 7:{n:"The west", h:184, s:56}, 8:{n:"The east", h:24, s:82}, 9:{n:"North of Dhaka", h:322, s:58}},
+    hints:{2:"Only the capital and the towns at its edge.", 3:"From Noakhali and Feni down to Cox's Bazar: 031 is Chattogram.", 4:"The whole southwest, up to Jashore: 041 is Khulna, 0431 is Barishal.", 5:"The northwest corner: 051 is Bogura, 0521 is Rangpur.", 6:"All around the capital: 0631 is Faridpur.", 7:"Along the border with India: 0721 is Rajshahi, 071 is Kushtia.", 8:"From Cumilla up to Sylhet: 081 and 0821.", 9:"091 is Mymensingh, 0921 is Tangail."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The <b>digit after the 0</b> is the part of the country: <b>031</b> is Chattogram, <b>041</b> is Khulna, <b>0521</b> is Rangpur, <b>0721</b> is Rajshahi, <b>0821</b> is Sylhet.</p>
+    <ul><li><b>01</b> is a mobile phone: no place. Most numbers on signs are like that.</li><li><b>02</b> is Dhaka only on old signs, with up to eight more digits. New numbers have 02 and <b>nine</b> more, in the whole country.</li><li>Many signs have Bengali digits. From 0 to 9: <b>০ ১ ২ ৩ ৪ ৫ ৬ ৭ ৮ ৯</b>.</li></ul>
+    <p>From abroad the 0 is missing: +880 31.</p>`,
+  // real codes, old numbers with 5 to 8 more digits
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), r = LEARN_DATA.codes[key].split(" "), e = (r[rnd(0, r.length - 1)] || "0" + key).slice(2);
+    const c = "0{}" + e, n = key === "2" ? "9" + d(6) : rnd(5, 7) + d(e.length > 1 ? 4 : 5);
+    return [`${c}-${n}`, `${c}-${n}`, `${c} ${n}`, `${c} ${n}`, `Tel: ${c}-${n}`, `Tel: ${c} ${n}`, `☎ ${c}-${n}`, `+880 {}${e} ${n}`, `+880-{}${e}-${n}`];
+  },
+  parse(text) { // without +880 and the 0, digits only. 1 is a mobile phone, 96 the internet, 02 with nine more digits a new number: no place
+    const d = text.replace(/^\D*(\+|00)\s*880/, "").replace(/\D/g, "").replace(/^0/, ""); return /^(1|96)/.test(d) || /^2\d{9}/.test(d) ? "" : d;
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Bangladesh", "Wikipedia: phone numbers in Bangladesh", "The old codes with their districts."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Bangladesh" target="_blank" rel="noopener">Wikipedia</a>, compared with the phone list of <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Only codes that are the same in both are asked. Magura and Gopalganj have two different codes in these lists. Since 2020 the numbers are changed step by step (<a href="https://www.tbsnews.net/bangladesh/btcl-begins-changing-telephone-numbers-3-growth-centres-including-sylhet-184585" target="_blank" rel="noopener">The Business Standard</a>), so the codes here help with old signs. The areas are estimated: inside a division every place has the digit of the nearest town. Close to a line the real code can differ. Places with Street View: <a href="https://en.wikipedia.org/wiki/Google_Street_View_in_Asia" target="_blank" rel="noopener">Wikipedia</a>. Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified. Towns: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The south and the middle: 02, 03, 04, 06", ch:"2 3 4 6", keys:["2", "3", "4", "6"], html:`2 is Dhaka, 6 is the land around it. The coast has two digits: 3 in the east with Chattogram, 4 in the west with Khulna and Barishal.`, play:["you already know the south", "the next ones are the north and the borders"]},
+    {layer:"1", t:"The north and the borders: 05, 07, 08, 09", ch:"5 7 8 9", keys:["5", "7", "8", "9"], html:`From west to east: 7 Rajshahi, 5 Bogura and Rangpur, 9 Mymensingh, 8 Sylhet. 8 is long: it goes down to Cumilla, next to the 3 of Chattogram.`},
+    {layer:"1", t:"All digits", ch:"all", html:`The digit does not follow the divisions: Bogura is in the division Rajshahi, but has 051. Kushtia is in the division Khulna, but has 071.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/bangladesh-phone.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/bangladesh-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

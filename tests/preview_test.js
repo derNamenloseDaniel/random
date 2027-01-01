@@ -1,4 +1,4 @@
-// Shared links: the small pages in go/ (links from before 1.56) lead to the page of their view and keep everything behind ? and #, the headline names the view and nothing moves when it changes. The button on the map copies the link of the open view. The address bar has a test of its own, address_test.js. node preview_test.js <puppeteer> <base url> <outdir>
+// Shared links: the small pages in go/ (links from before 1.56) lead to the page of their view and keep everything behind ? and #, the headline names the view and nothing moves when it changes. The button on the map copies the link of the open view. The address bar has a test of its own, address_test.js. node preview_test.js <puppeteer> <base url> <outdir> [1/2]
 // Pictures and tags are checked without a browser: node geoguessr/learn/tools/previews.js check
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), base = process.argv[3], G = path.join(__dirname, "..", "geoguessr"), ls = d => fs.readdirSync(path.join(G, d)).filter(f => f.endsWith(".html")).map(f => d + f), SITE = require("../geoguessr/learn/tools/site.js").at;
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; }, sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -24,6 +24,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
     const name = f.slice(10, -5), de = lang === "de" ? "de/" : "", want = r.out.map(([m], i) => SITE + de + name + (i ? "-" + m : "") + (r.land && !i ? `-${r.land.toLowerCase()}.html` : ".html" + (r.land ? "?set=" + r.land : ""))); /* one map for many countries: the link names the country, in the first view it has a page of its own */ ok(r.copied.join() === want.join() && !r.moved.length && r.big && r.free && r.said.every(s => s === (lang === "de" ? "Kopiert" : "Copied")), `${lang} ${f} ${w}: the button copies the link of each view ${r.copied.join() === want.join() ? "" : r.copied} ${r.moved} ${r.said[0]} ${r.big} ${r.free}`);
     ok(r.first === de + name + (r.land ? "-" + r.land.toLowerCase() : "") + ".html", `${lang} ${f} ${w}: the first view has the short name ${r.first}`); ok(!p.errs.length, `${lang} ${f} ${w}: no errors ${p.errs}`); await p.end();
   });
+  const [part, parts] = (process.argv[5] || "1/1").split("/").map(Number); for (let i = jobs.length; i--;) if (i % parts !== part - 1) jobs.splice(i, 1); // run.js runs it in halves, one alone takes more than 4 minutes
   await Promise.all(Array.from({length:6}, async () => { while (jobs.length) await jobs.shift()().catch(e => ok(false, e.stack.slice(0, 400))); }));
   await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
 })();

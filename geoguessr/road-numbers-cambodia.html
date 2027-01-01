@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-numbers-cambodia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Cambodia</title>
+<meta name="description" content="57 starts on main road 5, 33 on main road 3. The first digit tells you which of 7 main roads is near.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Cambodia">
+<meta property="og:description" content="57 starts on main road 5, 33 on main road 3. The first digit tells you which of 7 main roads is near.">
+<meta property="og:url" content="https://learnablemaps.com/road-numbers-cambodia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-cambodia-1.jpg?v=a3f115b1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Cambodia, 7 areas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-numbers-cambodia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/cambodia-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Cambodia", text:"57 starts on main road 5, 33 on main road 3. The first digit tells you which of {n} main roads is near."}
+  },
+  key:"cambodia-roads", id:"khroads", country:"Cambodia", placeholder:"e.g. 57 or Battambang", areaMap:"Digit map", search:"cambodia",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", rule:"The first digit decides.",
+    groups:{1:{n:"Road 1: Phnom Penh to Bavet", h:46, s:84}, 2:{n:"Road 2: Phnom Penh to Takeo", h:214, s:72}, 3:{n:"Road 3: Phnom Penh to Kampot", h:322, s:58}, 4:{n:"Road 4: Phnom Penh to Sihanoukville", h:140, s:46}, 5:{n:"Road 5: Phnom Penh to Poipet", h:24, s:82}, 6:{n:"Road 6: Phnom Penh to Siem Reap", h:276, s:50}, 7:{n:"Road 7: Skuon to Stung Treng", h:184, s:56}},
+    hints:{
+      1:"Southeast to Vietnam. Road 11 goes north through Prey Veng.", 2:"Straight south to Vietnam. Road 21 follows the river Bassac.", 3:"To the coast. Road 33 goes on past Kep.", 4:"To the big port. Road 48 goes west to Koh Kong.",
+      5:"South of the big lake, to Thailand. Road 57 goes to Pailin.", 6:"North of the big lake. Road 62 goes to Preah Vihear.", 7:"The whole east, up to Laos. Roads 76 and 78 go into the hills."
+    }
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p><b>Main roads</b> have one digit. They leave Phnom Penh clockwise: <b>1</b> southeast, <b>2</b> south, <b>3</b> and <b>4</b> to the coast, <b>5</b> northwest, <b>6</b> north, <b>7</b> northeast.</p>
+    <p>A road with <b>two digits</b> belongs to the main road with its <b>first digit</b>: <b>57</b> leaves road <b>5</b> in Battambang, <b>33</b> leaves road <b>3</b> in Kampot, <b>76</b> leaves road <b>7</b> in Snuol.</p>
+    <ul><li>The number is on white stones with a red top, one every kilometer.</li><li><b>Three digits</b> follow another order: no area. They are not asked.</li></ul>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads with one and two digits
+  parse(text) { const d = text.replace(/\D/g, ""); return /^[1-7]\d?$/.test(d) && d != "10" ? d : ""; }, // road 10 is in the west, roads with three digits are numbered in another way
+  links:[["https://en.wikipedia.org/wiki/Transport_in_Cambodia", "Wikipedia: roads in Cambodia", "The main roads with their start and end."]],
+  about:`The main roads: <a href="https://en.wikipedia.org/wiki/Transport_in_Cambodia" target="_blank" rel="noopener">Wikipedia</a> and its pages about the single roads. The roads with two digits: pages about districts and provinces in the English and the <a href="https://km.wikipedia.org/wiki/%E1%9E%95%E1%9F%92%E1%9E%9B%E1%9E%BC%E1%9E%9C%E1%9E%87%E1%9E%B6%E1%9E%8F%E1%9E%B7%E1%9E%93%E1%9F%85%E1%9E%80%E1%9E%98%E1%9F%92%E1%9E%96%E1%9E%BB%E1%9E%87%E1%9E%B6" target="_blank" rel="noopener">Khmer Wikipedia</a>, and reports about road works by the Asian Development Bank, JICA, Xinhua and China Daily. Checked with 20 roads: all of them belong to the main road with their first digit. One road breaks the rule: the new road 10 from Koh Kong to Battambang. The short road 8 in the southeast is left out. The areas are no official borders: every place has the digit that most roads around it have. The roads are drawn through their towns (<a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0), so they are not exact. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The south: 1 to 4", ch:"1 2 3 4", keys:["1", "2", "3", "4"], html:`From Vietnam to the coast: 1, 2, 3, 4. The coast has two digits: Kampot and Kep 3, Sihanoukville and Koh Kong 4.`, play:["you already know the south", "the next ones go around the big lake"]},
+    {layer:"1", t:"The north: 5 to 7", ch:"5 6 7", keys:["5", "6", "7"], html:`The big lake is between 5 and 6. Both end in the west, close to Thailand. Road 7 is the only one that does not start in Phnom Penh: it leaves road 6 in Skuon.`},
+    {layer:"1", t:"All digits", ch:"all", html:`All main roads meet in Phnom Penh, so there the number says little. Samraong in the north is reached by two: 56 from Sisophon and 68 from road 6.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/cambodia-roads.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/cambodia-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

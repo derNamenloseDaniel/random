@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-road-numbers-botswana.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Straßennummern in Botsuana</title>
+<meta name="description" content="Die A33 liegt im Norden, die B140 im Osten. Die erste Ziffer verrät dir einen von 3 Teilen des Landes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Straßennummern in Botsuana">
+<meta property="og:description" content="Die A33 liegt im Norden, die B140 im Osten. Die erste Ziffer verrät dir einen von 3 Teilen des Landes.">
+<meta property="og:url" content="https://learnablemaps.com/de/road-numbers-botswana.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/road-numbers-botswana-1.jpg?v=677ce32d">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straßennummern in Botsuana, 3 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../road-numbers-botswana.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=b1e885"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=b9ba69"></script><script src="learn/use.js?v=690389"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=d5e50d"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=f31fec"></script><script src="learn/related.js?v=bfc83d"></script>
+<script src="../learn/data/botswana-roads.js?v=1"></script><script src="learn/names/botswana-roads.js?v=70975b"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Straßennummern in Botsuana", text:"Die A33 liegt im Norden, die B140 im Osten. Die erste Ziffer verrät dir einen von {n} Teilen des Landes."}
+  },
+  key:"botswana-roads", id:"bwroads", country:"Botsuana", placeholder:"z. B. A33, B140 oder Maun", areaMap:"Ziffernkarte", always:["Gaborone"], search:"botswana roads",
+  layers:[{
+    id:"1", label:"1. Ziffer", unit:["Gebiet", "Gebiete"], ask:"number", show:"key", beside:true, rule:"Die erste Ziffer entscheidet.",
+    groups:{1:{n:"Der Osten, entlang der A1", h:350, s:66}, 2:{n:"Der Süden und Südwesten", h:140, s:46}, 3:{n:"Der Norden", h:46, s:84}},
+    hints:{1:"Die A1 verbindet Gaborone und Francistown. An ihr leben die meisten Menschen.", 2:"Die A2 führt von Lobatse durch die Kalahari nach Namibia.", 3:"Die A3 führt von Francistown nach Maun und Ghanzi."}
+  }],
+  introTitle:"So liest du eine Straßennummer",
+  intro:`<p>Wegweiser zeigen einen Buchstaben und eine Nummer. Die <b>erste Ziffer</b> verrät, zu welcher großen Straße sie gehört:</p>
+    <ul><li><b>1</b>: die <b>A1</b> im Osten. Die A14 und die B140 beginnen beide bei Palapye.</li>
+    <li><b>2</b>: die <b>A2</b> im Süden. Die A20 führt nach Tshabong.</li>
+    <li><b>3</b>: die <b>A3</b> im Norden. Die A33 führt nach Kasane, die A35 nach Shakawe.</li></ul>
+    <p><b>A</b> ist eine Hauptstraße, <b>B</b> eine kleinere. B-Straßen haben drei Ziffern, und die Regel ist dieselbe.</p>
+    <p>Südafrika nebenan hat <b>N</b> und <b>R</b> vor der Nummer, nie A oder B.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => (r.length < 3 ? "A" : "B") + r.replace(key, "{}")), // all real roads of the list
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/botswana", "Plonk-It-Guide: Botsuana", "Alle anderen Hinweise zum Land."]],
+  about:`Straßen mit beiden Enden: <a href="https://en.wikipedia.org/wiki/Roads_in_Botswana" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), Januar 2027. Keine Quelle nennt die Regel. Wir haben gezählt: Sie passt auf alle 14 A-Straßen und alle 30 B-Straßen dieser Liste. 38 davon fragt das Quiz ab. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer der nächsten Straße. Küste, Orte und Linien der Straßen: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht. Dort fehlen manche Straßen, deshalb sind 17 kleinere gerade von Ort zu Ort gezeichnet.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"1, 2 und 3", en:"1, 2 and 3", ch:"Ziffern", keys:["1", "2", "3"], html:`Denk an die drei großen Straßen. Die A1 ist der Osten mit Gaborone, die A2 der Süden, die A3 der Norden mit Maun. In Francistown treffen sich 1 und 3.`},
+    {layer:"1", t:"Alle Ziffern", en:"All digits", ch:"alle", html:`Die B300 liegt im Norden, die B202 im Süden, die B102 im Osten. Zwei oder drei Ziffern: Nur die erste zählt.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/botswana-roads.js?v=1"></script><script src="learn/towns.js?v=bcc778"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=1d5d22"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=227885"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=059e81"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=0e22db"></script><script src="../learn/places/botswana-roads.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=d99c1c"></script>
+</body></html>

@@ -6711,16 +6711,16 @@ Discord's privacy policy
 = Datenschutzerklärung von Discord
 What is stored in your browser
 = Was in deinem Browser gespeichert wird
-Your answers, scores, settings, name, picture and user number are kept in the storage of your browser (local storage). With friends, the list of them, too. So is the quiz of the day: which days you played, your points and, for two weeks, your answers. They stay until you delete them: in the profile, or with the data of this site in the browser. While you are in a live duel, its code and the last chat messages are kept until you close the tab.
-= Deine Antworten, Ergebnisse, Einstellungen, dein Name, dein Bild und deine Nutzernummer liegen im Speicher deines Browsers (Local Storage). Mit Freunden auch die Liste deiner Freunde. Dazu das Quiz des Tages: an welchen Tagen du gespielt hast, deine Punkte und zwei Wochen lang deine Antworten. Alles bleibt, bis du es löschst: im Profil oder mit den Daten dieser Seite im Browser. In einem Live-Duell bleiben der Code und die letzten Chat-Nachrichten, bis du den Tab schließt.
+Your answers, scores, settings, name, picture and user number are kept in the storage of your browser (local storage). With friends, the list of them, too. So is the quiz of the day: which days you played, your points and, for two weeks, your answers. They stay until you delete them: in the profile, or with the data of this site in the browser. While you are in a party, its code and the last chat messages are kept until you close the tab.
+= Deine Antworten, Ergebnisse, Einstellungen, dein Name, dein Bild und deine Nutzernummer liegen im Speicher deines Browsers (Local Storage). Mit Freunden auch die Liste deiner Freunde. Dazu das Quiz des Tages: an welchen Tagen du gespielt hast, deine Punkte und zwei Wochen lang deine Antworten. Alles bleibt, bis du es löschst: im Profil oder mit den Daten dieser Seite im Browser. In einer Party bleiben der Code und die letzten Chat-Nachrichten, bis du den Tab schließt.
 Our small server
 = Unser kleiner Server
 A few functions need a server. It runs at Cloudflare (Cloudflare, Inc., USA), the data is stored in the EU. Cloudflare processes your IP address to answer a request. To stop abuse, requests are counted per IP address for one minute. We keep no log of requests. Cloudflare works for us under a data processing agreement (Art. 28 GDPR).
 = Einige Funktionen brauchen einen Server. Er läuft bei Cloudflare (Cloudflare, Inc., USA), die Daten werden in der EU gespeichert. Cloudflare verarbeitet deine IP-Adresse, um eine Anfrage zu beantworten. Gegen Missbrauch werden die Anfragen pro IP-Adresse eine Minute lang gezählt. Wir führen kein Protokoll der Anfragen. Cloudflare arbeitet für uns mit einem Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
 User number
 = Nutzernummer
-After your first round, when you open the profile or start a duel, your browser gets a random number such as user#482913. The server keeps the number, when it was given, and a hash of a random password. It keeps no name with it, unless you have friends. We keep the number until you delete it, so that nobody else gets it and your friends find you. To delete it: profile, “Add a friend”, “More”. Or write to us.
-= Nach deiner ersten Runde, im Profil oder beim Start eines Duells bekommt dein Browser eine zufällige Nummer wie user#482913. Der Server speichert die Nummer, wann sie vergeben wurde, und den Hash eines zufälligen Passworts. Einen Namen speichert er nicht dazu, außer du hast Freunde. Wir behalten die Nummer, bis du sie löschst, damit sie niemand anders bekommt und deine Freunde dich finden. So löschst du sie: Profil, „Freund hinzufügen“, „Mehr“. Oder schreib uns.
+After your first round, when you open the profile or start a party, your browser gets a random number such as user#482913. The server keeps the number, when it was given, and a hash of a random password. It keeps no name with it, unless you have friends. We keep the number until you delete it, so that nobody else gets it and your friends find you. To delete it: profile, “Add a friend”, “More”. Or write to us.
+= Nach deiner ersten Runde, im Profil oder beim Start einer Party bekommt dein Browser eine zufällige Nummer wie user#482913. Der Server speichert die Nummer, wann sie vergeben wurde, und den Hash eines zufälligen Passworts. Einen Namen speichert er nicht dazu, außer du hast Freunde. Wir behalten die Nummer, bis du sie löschst, damit sie niemand anders bekommt und deine Freunde dich finden. So löschst du sie: Profil, „Freund hinzufügen“, „Mehr“. Oder schreib uns.
 Connected devices
 = Verbundene Geräte
 Only if you connect a device or save a rescue link, your progress is stored on the server. It is encrypted in your browser first. We do not have the key and cannot read it. It is deleted when you disconnect the last device, or two years after the last change.
@@ -6733,12 +6733,12 @@ If you have a user number and finish the quiz of the day, the server keeps your 
 = Wenn du eine Nutzernummer hast und das Quiz des Tages beendest, speichert der Server deinen ersten Versuch: den Tag, deine Antworten, die Punkte, wie lange es gedauert hat und wann. So zählt auf allen deinen Geräten der erste Versuch. Die Antworten werden nach etwa zwei Wochen gelöscht, der Rest nach etwa 400 Tagen, und alles zusammen mit deiner Nummer. Mit Freunden: Wer das Quiz eines Tages auch beendet hat, sieht deine Punkte, wie lange du gebraucht hast und wie viele Tage am Stück du gespielt hast. Deine Antworten sehen sie nie. Der Server löscht diese Kopie nach etwa drei Tagen. Ohne Nummer wird nichts gesendet.
 Wrong codes
 = Falsche Codes
-If you type a wrong code for a device or a duel, or a wrong number or link of a friend, a hash of your IP address is stored. It is deleted 15 minutes after the last mistake.
-= Wenn du einen falschen Code für ein Gerät oder ein Duell oder eine falsche Nummer oder einen falschen Link eines Freundes eingibst, wird ein Hash deiner IP-Adresse gespeichert. Er wird 15 Minuten nach dem letzten Fehler gelöscht.
-Live duels
-= Live-Duelle
-The server knows the name you typed, the picture and look you have chosen, your number, points and stars, the quiz, your answers and how long they took, and where on this site you are. The others in the duel see this, too. If you ask to join a locked duel, or the host ignores you, a hash of your IP address is kept with the duel. Chat messages are passed on, not stored. Everything is deleted 30 minutes after nobody is connected any more, at the latest after about 12 hours.
-= Der Server kennt den Namen, den du eingegeben hast, Bild und Aussehen, die du gewählt hast, deine Nummer, Punkte und Sterne, das Quiz, deine Antworten und wie lange sie gedauert haben, und wo auf dieser Seite du bist. Das sehen auch die anderen im Duell. Wenn du in ein geschlossenes Duell möchtest oder der Host dich ignoriert, bleibt ein Hash deiner IP-Adresse beim Duell. Chat-Nachrichten werden weitergegeben, nicht gespeichert. Alles wird 30 Minuten, nachdem niemand mehr verbunden ist, gelöscht, spätestens nach etwa 12 Stunden.
+If you type a wrong code for a device or a party, or a wrong number or link of a friend, a hash of your IP address is stored. It is deleted 15 minutes after the last mistake.
+= Wenn du einen falschen Code für ein Gerät oder eine Party oder eine falsche Nummer oder einen falschen Link eines Freundes eingibst, wird ein Hash deiner IP-Adresse gespeichert. Er wird 15 Minuten nach dem letzten Fehler gelöscht.
+Party
+= Party
+The server knows the name you typed, the picture and look you have chosen, your number, points and stars, the quiz, your answers and how long they took, and where on this site you are. The others in the party see this, too. If you ask to join a locked party, or the host ignores you, a hash of your IP address is kept with the party. Chat messages are passed on, not stored. Everything is deleted 30 minutes after nobody is connected any more, at the latest after about 12 hours.
+= Der Server kennt den Namen, den du eingegeben hast, Bild und Aussehen, die du gewählt hast, deine Nummer, Punkte und Sterne, das Quiz, deine Antworten und wie lange sie gedauert haben, und wo auf dieser Seite du bist. Das sehen auch die anderen in der Party. Wenn du in eine geschlossene Party möchtest oder der Host dich ignoriert, bleibt ein Hash deiner IP-Adresse bei der Party. Chat-Nachrichten werden weitergegeben, nicht gespeichert. Alles wird 30 Minuten, nachdem niemand mehr verbunden ist, gelöscht, spätestens nach etwa 12 Stunden.
 Challenges by link
 = Herausforderungen per Link
 Your name and your answers are in the link itself, behind the #. Browsers never send this part to a server. Whoever has the link can read it.
@@ -6751,8 +6751,8 @@ Why we may do this
 = Warum wir das dürfen
 Hosting, protection against abuse, answering messages: our legitimate interest in a site that works and is safe (Art. 6 (1) (f) GDPR).
 = Hosting, Schutz vor Missbrauch, Antworten auf Nachrichten: unser berechtigtes Interesse an einer Seite, die funktioniert und sicher ist (Art. 6 Abs. 1 lit. f DSGVO).
-User number, connected devices, duels, friends, quiz of the day: so that the functions work that you use (Art. 6 (1) (b) GDPR).
-= Nutzernummer, verbundene Geräte, Duelle, Freunde, Quiz des Tages: damit die Funktionen gehen, die du nutzt (Art. 6 Abs. 1 lit. b DSGVO).
+User number, connected devices, parties, friends, quiz of the day: so that the functions work that you use (Art. 6 (1) (b) GDPR).
+= Nutzernummer, verbundene Geräte, Partys, Freunde, Quiz des Tages: damit die Funktionen gehen, die du nutzt (Art. 6 Abs. 1 lit. b DSGVO).
 Storage in your browser: needed for what you use here (§ 25 (2) no. 2 of the German TDDDG).
 = Speicher in deinem Browser: nötig für das, was du hier nutzt (§ 25 Abs. 2 Nr. 2 TDDDG).
 You do not have to give us any data. Without the data for a function, only that function does not work. Nothing is decided automatically about you, and there are no profiles for ads.
@@ -6773,8 +6773,8 @@ You can also complain to a data protection authority, for example where you live
 = Du kannst dich auch bei einer Datenschutzbehörde beschweren, etwa dort, wo du wohnst oder arbeitest, oder bei der, die für uns zuständig ist (Art. 77 DSGVO):
 list of the German authorities
 = Liste der deutschen Behörden
-As of December 2026. If a function changes, this page changes with it.
-= Stand: Dezember 2026. Wenn sich eine Funktion ändert, ändert sich diese Seite mit.
+As of January 2027. If a function changes, this page changes with it.
+= Stand: Januar 2027. Wenn sich eine Funktion ändert, ändert sich diese Seite mit.
 Friends
 = Freunde
 Only if you add friends or make a link for them, the server keeps your name, picture, points, stars, finished quizzes, best rounds, the countries you have learned and the look you have chosen, and who your friends are. This is not encrypted. Your friends see it. Whoever you ask, or has your link, sees only your name and picture.
@@ -15695,6 +15695,325 @@ libphonenumber
 = libphonenumber
 24.kg
 = 24.kg
+## phone-codes-georgia
+Phone codes of Georgia
+= Vorwahlen in Georgien
+0341 on a shop is in the east of Georgia, 0431 in the west. Two digits give you one of {n} parts of the country.
+= 0341 an einem Laden ist im Osten Georgiens, 0431 im Westen. Zwei Ziffern verraten dir einen von {n} Teilen des Landes.
+Georgia
+= Georgien
+e.g. 0431 24 15 50 or Batumi
+= z. B. 0431 24 15 50 oder Batumi
+Area codes
+= Vorwahlen
+The east: 3
+= Der Osten: 3
+The west: 4
+= Der Westen: 4
+Only the capital. Seven digits follow, everywhere else six.
+= Nur die Hauptstadt. Danach kommen sieben Ziffern, sonst überall sechs.
+The high mountains in the north, and Rustavi next to the capital.
+= Das Hochgebirge im Norden, und Rustawi neben der Hauptstadt.
+The far east, and the towns south of the capital.
+= Der äußerste Osten, und die Orte südlich der Hauptstadt.
+The south, on the border with Turkey and Armenia.
+= Der Süden, an der Grenze zur Türkei und zu Armenien.
+West of the capital. 0372 is Gardabani in the southeast.
+= Westlich der Hauptstadt. 0372 ist Gardabani im Südosten.
+The northwest, from the plain up to Mestia in the high mountains.
+= Der Nordwesten, von der Ebene bis nach Mestia im Hochgebirge.
+The south of the Black Sea coast, next to Turkey.
+= Der Süden der Schwarzmeerküste, an der Türkei.
+The middle of the west, around Kutaisi.
+= Die Mitte des Westens, rund um Kutaissi.
+Three separate pieces: 0472 is Tsageri, 0473 Oni, 0479 Chiatura.
+= Drei getrennte Stücke: 0472 ist Zageri, 0473 Oni, 0479 Tschiatura.
+Near the coast, and some towns around Kutaisi.
+= Nahe der Küste, und einige Orte rund um Kutaissi.
+How to read a number
+= So liest du eine Nummer
+The first digit after the 0 cuts Georgia in two:
+= Die erste Ziffer nach der 0 teilt Georgien in zwei Hälften:
+is the east,
+= ist der Osten,
+is the west.
+= der Westen.
+41 is Rustavi and 0
+= 41 ist Rustawi und 0
+50 Telavi, both in the east. 0
+= 50 Telawi, beide im Osten. 0
+31 is Kutaisi and 0
+= 31 ist Kutaissi und 0
+22 Batumi, both in the west.
+= 22 Batumi, beide im Westen.
+The second digit gives you the part: 0
+= Die zweite Ziffer verrät dir den Teil: 0
+2 Batumi and 0
+= 2 Batumi und 0
+6 Kobuleti are neighbors on the coast.
+= 6 Kobuleti sind Nachbarn an der Küste.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone: no place.
+= ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Georgia
+= Wikipedia: Telefonnummern in Georgien
+The code of every town.
+= Die Vorwahl jeder Stadt.
+Codes:
+= Vorwahlen:
+, town by town the same as in the list of Google's
+= , Ort für Ort dieselben wie in der Liste von Googles
+. The borders between the codes are not official: every place has the code of the nearest town. Not in the quiz: 44, the code of Abkhazia. Places of the towns:
+= . Die Grenzen zwischen den Vorwahlen sind nicht amtlich: Jeder Punkt hat die Vorwahl der nächsten Stadt. Nicht im Quiz: 44, die Vorwahl von Abchasien. Lage der Orte:
+and
+= und
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+east
+= Osten
+west
+= Westen
+032 is Tbilisi, the capital. Around it are 34, 35 and 37: 0341 Rustavi, 0350 Telavi, 0370 Gori. 36 is the south: 0365 is Akhaltsikhe.
+= 032 ist Tiflis, die Hauptstadt. Darum herum liegen 34, 35 und 37: 0341 Rustawi, 0350 Telawi, 0370 Gori. 36 ist der Süden: 0365 ist Achalziche.
+The coast from north to south: 0415 is Zugdidi, 0493 Poti, 0422 Batumi. 0431 is Kutaisi, in the middle of the west.
+= Die Küste von Nord nach Süd: 0415 ist Sugdidi, 0493 Poti, 0422 Batumi. 0431 ist Kutaissi, in der Mitte des Westens.
+All area codes
+= Alle Vorwahlen
+all
+= alle
+If you forget the second digit, 3 or 4 still gives you half of the country.
+= Wenn du die zweite Ziffer vergisst, verrät dir die 3 oder 4 immer noch das halbe Land.
+Ready for the quiz
+= Bereit fürs Quiz
+libphonenumber
+= libphonenumber
+Tbilisi
+= Tiflis
+## road-numbers-israel
+Road numbers of Israel
+= Straßennummern in Israel
+The numbers climb from south to north: Road 12 is at Eilat, 75 at Haifa. The first digit gives you one of {n} strips.
+= Die Nummern steigen nach Norden: 12 ist bei Eilat, 75 bei Haifa. Die erste Ziffer verrät dir einen von {n} Streifen.
+Israel
+= Israel
+e.g. 75 or Haifa
+= z. B. 75 oder Haifa
+Digit map
+= Ziffernkarte
+First digit
+= Erste Ziffer
+With two, three or four digits, the first one decides.
+= Bei zwei, drei oder vier Ziffern entscheidet die erste.
+Eilat and the far south
+= Eilat und der äußerste Süden
+The middle of the Negev
+= Die Mitte des Negev
+Beersheba to Jerusalem
+= Be'er Scheva bis Jerusalem
+Tel Aviv to Jerusalem
+= Tel Aviv bis Jerusalem
+Netanya and Nablus
+= Netanja und Nablus
+Hadera to Beit She'an
+= Hadera bis Bet Sche'an
+Haifa, Nazareth, Tiberias
+= Haifa, Nazareth, Tiberias
+Akko and Safed
+= Akko und Safed
+Kiryat Shmona and the Golan
+= Kirjat Schmona und der Golan
+The desert at the southern tip.
+= Die Wüste an der Südspitze.
+The desert around Dimona, and the land along Gaza.
+= Die Wüste rund um Dimona, und das Land entlang von Gaza.
+From Beersheba and Ashkelon up to the hills south of Jerusalem.
+= Von Be'er Scheva und Aschkelon bis zu den Hügeln südlich von Jerusalem.
+The strip with Tel Aviv, the airport and Jerusalem.
+= Der Streifen mit Tel Aviv, dem Flughafen und Jerusalem.
+North of Tel Aviv, from the coast to the Jordan River.
+= Nördlich von Tel Aviv, von der Küste bis zum Fluss Jordan.
+From Hadera on the coast through the plain at Afula.
+= Von Hadera an der Küste durch die Ebene bei Afula.
+Haifa and the south of Galilee.
+= Haifa und der Süden von Galiläa.
+The north of Galilee, from Akko to the Sea of Galilee.
+= Der Norden von Galiläa, von Akko bis zum See Genezareth.
+The northeast corner, up to Mount Hermon.
+= Die Ecke im Nordosten, bis zum Berg Hermon.
+How to read a road number
+= So liest du eine Straßennummer
+The numbers climb from
+= Die Nummern steigen von
+south to north
+= Süd nach Nord
+. So the first digit is a strip of the country:
+= . Die erste Ziffer ist also ein Streifen des Landes:
+2 is at Eilat,
+= 2 ist bei Eilat,
+4 at Tel Aviv,
+= 4 bei Tel Aviv,
+5 at Haifa,
+= 5 bei Haifa,
+9 at Mount Hermon.
+= 9 am Berg Hermon.
+It works with
+= Das gilt bei
+two, three and four digits
+= zwei, drei und vier Ziffern
+84 and
+= 84 und
+513 are all in the same strip.
+= 513 liegen alle im selben Streifen.
+One digit
+= Eine Ziffer
+is different. These are the long roads: 1 goes from Tel Aviv to Jerusalem, 2 from Tel Aviv to Haifa.
+= ist anders. Das sind die langen Straßen: Die 1 führt von Tel Aviv nach Jerusalem, die 2 von Tel Aviv nach Haifa.
+The last digit gives the direction: most
+= Die letzte Ziffer verrät die Richtung: Die meisten
+even
+= geraden
+numbers go from south to north, most
+= Nummern führen von Süd nach Nord, die meisten
+odd
+= ungeraden
+ones from west to east.
+= von West nach Ost.
+Wikipedia: list of highways
+= Wikipedia: Liste der Straßen
+Where every road starts and ends.
+= Wo jede Straße anfängt und aufhört.
+The rule:
+= Die Regel:
+(CC BY-SA 4.0), and counted again in January 2027 over the 218 roads that have a place in
+= (CC BY-SA 4.0), im Januar 2027 nachgezählt über die 218 Straßen, für die es einen Ort in
+or in the
+= oder in der
+list of Wikipedia
+= Liste der Wikipedia
+. 9 of 10 are in the strip of their first digit. Not in the quiz: roads that are not (16, 20, 22, 23 and 80) and roads through many strips (10, 40, 50, 60, 90, 92). The direction holds for 46 of 55 roads. The borders of the strips are not official: every place has the digit that most roads around it have. The colors show road numbers, they say nothing about the borders of countries: the same numbers are used in the West Bank and on the Golan Heights. After an answer you see the line of the road if we have it, otherwise a place on it. Lines, borders and road map:
+= gibt. 9 von 10 liegen im Streifen ihrer ersten Ziffer. Nicht im Quiz: Straßen, bei denen das nicht stimmt (16, 20, 22, 23 und 80), und Straßen durch viele Streifen (10, 40, 50, 60, 90, 92). Die Richtung stimmt bei 46 von 55 Straßen. Die Grenzen der Streifen sind nicht amtlich: Jeder Punkt hat die Ziffer, die die meisten Straßen darum herum haben. Die Farben zeigen Straßennummern und sagen nichts über Staatsgrenzen: Dieselben Nummern gelten im Westjordanland und auf den Golanhöhen. Nach einer Antwort siehst du die Linie der Straße, wenn wir sie haben, sonst einen Punkt auf ihr. Linien, Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+The south: 1 to 3
+= Der Süden: 1 bis 3
+1 to 3
+= 1 bis 3
+12 starts in Eilat, 204 ends in Dimona, 31 ends at the Dead Sea. 40 and 90 break the rule: they run through the whole south.
+= Die 12 beginnt in Eilat, die 204 endet in Dimona, die 31 am Toten Meer. 40 und 90 brechen die Regel: Sie führen durch den ganzen Süden.
+The middle: 4 to 6
+= Die Mitte: 4 bis 6
+4 to 6
+= 4 bis 6
+44 starts next to Tel Aviv, 417 in Jerusalem, the capital. 57 starts in Netanya, 65 in Hadera.
+= Die 44 beginnt bei Tel Aviv, die 417 in Jerusalem, der Hauptstadt. Die 57 beginnt in Netanja, die 65 in Hadera.
+The north: 7 to 9
+= Der Norden: 7 bis 9
+7 to 9
+= 7 bis 9
+75 and 77 cross the south of Galilee, 85 starts in Akko. 99 goes from Kiryat Shmona to the Golan.
+= 75 und 77 queren den Süden von Galiläa, die 85 beginnt in Akko. Die 99 führt von Kirjat Schmona auf den Golan.
+The whole country
+= Das ganze Land
+all
+= alle
+1 is the south, 9 the north, and 5 is just north of Tel Aviv.
+= 1 ist der Süden, 9 der Norden, und 5 liegt direkt nördlich von Tel Aviv.
+Ready for the quiz
+= Bereit fürs Quiz
+Wikipedia
+= Wikipedia
+Jerusalem
+= Jerusalem
+## phone-codes-jordan
+Phone codes of Jordan
+= Vorwahlen in Jordanien
+02 on a shop is the north of Jordan, 03 the whole south. Only {n} area codes, learned in a minute.
+= 02 an einem Laden ist der Norden Jordaniens, 03 der ganze Süden. Nur {n} Vorwahlen, in einer Minute gelernt.
+Jordan
+= Jordanien
+e.g. 03 201 4567 or Aqaba
+= z. B. 03 201 4567 oder Akaba
+Area codes
+= Vorwahlen
+The north and the east
+= Der Norden und der Osten
+The south
+= Der Süden
+Zarqa, Salt, Madaba
+= Zarqa, Salt, Madaba
+Irbid, Jerash, Ajloun and Mafraq, with the desert up to Iraq.
+= Irbid, Dscharasch, Adschlun und Mafraq, mit der Wüste bis zum Irak.
+Everything south of the capital: Karak, Petra, Ma'an, Aqaba.
+= Alles südlich der Hauptstadt: Karak, Petra, Ma'an, Akaba.
+The towns around the capital.
+= Die Städte rund um die Hauptstadt.
+Only the capital and its surroundings.
+= Nur die Hauptstadt und ihre Umgebung.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the part of the country: 0
+= Die Ziffer nach der 0 ist der Teil des Landes: 0
+is the north with Irbid, 0
+= ist der Norden mit Irbid, 0
+the south with Petra and Aqaba.
+= der Süden mit Petra und Akaba.
+The middle has two: 0
+= Die Mitte hat zwei: 0
+is Amman, the capital, 0
+= ist Amman, die Hauptstadt, 0
+are the towns around it: Zarqa, Salt and Madaba.
+= sind die Städte darum herum: Zarqa, Salt und Madaba.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 02,
+= ist 02,
+is 03,
+= ist 03,
+is 05,
+= ist 05,
+is 06.
+= ist 06.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone: no place.
+= ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Jordan
+= Wikipedia: Telefonnummern in Jordanien
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+. Wikipedia names only Zarqa for 05. That Salt and Madaba have it too is in libphonenumber and on
+= . Wikipedia nennt für 05 nur Zarqa. Dass auch Salt und Madaba sie haben, steht in libphonenumber und auf
+mapsofworld.com
+= mapsofworld.com
+. Towns:
+= . Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+all
+= alle
+From north to south: 02, then 05 and 06 in the middle, then 03. The south is the biggest area, from Karak to the Red Sea.
+= Von Nord nach Süd: 02, dann 05 und 06 in der Mitte, dann 03. Der Süden ist das größte Gebiet, von Karak bis zum Roten Meer.
+Ready for the quiz
+= Bereit fürs Quiz
+libphonenumber
+= libphonenumber
+Amman
+= Amman
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
@@ -18300,3 +18619,1546 @@ All regions
 = Alle Regionen
 Two numbers break the rule: P53 is in the north at Limbaži, P77 in the northwest at Ventspils. And long roads leave their region: P62 goes from Krāslava to Madona.
 = Zwei Nummern brechen die Regel: P53 liegt im Norden bei Limbaži, P77 im Nordwesten bei Ventspils. Und lange Straßen verlassen ihre Region: P62 geht von Krāslava bis Madona.
+
+## phone-codes-botswana
+Botswana phone codes
+= Telefonnummern in Botsuana
+686 1234 on a board? 6 is the north and the west. The first digit of a landline number gives one of {n} areas.
+= 686 1234 auf einem Schild? 6 ist der Norden und Westen. Die erste Ziffer im Festnetz verrät eins von {n} Gebieten.
+Botswana phone codes, 2 digits
+= Botsuana, zwei Ziffern
+68 is Maun, 24 is Francistown. Two digits of a landline number lead you to one of {n} areas.
+= 68 ist Maun, 24 ist Francistown. Zwei Ziffern einer Festnetznummer führen dich zu einem von {n} Gebieten.
+e.g. 686 1234 or Maun
+= z. B. 686 1234 oder Maun
+Gaborone
+= Gaborone
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Main town
+= Hauptort
+Francistown and the mines
+= Francistown und die Minen
+Mahalapye, Palapye, Serowe
+= Mahalapye, Palapye, Serowe
+The south, around Gaborone
+= Der Süden, rund um Gaborone
+The north and the west
+= Der Norden und der Westen
+The northeast, with the mines of Orapa and Selebi-Phikwe.
+= Der Nordosten, mit den Minen von Orapa und Selebi-Phikwe.
+Only the capital and its suburbs.
+= Nur die Hauptstadt und ihre Vororte.
+The middle of the A1, between Gaborone and Francistown.
+= Die Mitte der A1, zwischen Gaborone und Francistown.
+Everything around the capital, and Jwaneng.
+= Alles rund um die Hauptstadt, und Jwaneng.
+More than half of the country, but few people.
+= Mehr als die Hälfte des Landes, aber wenige Menschen.
+The first two digits decide.
+= Die ersten zwei Ziffern entscheiden.
+Area code map
+= Vorwahlkarte
+Orapa and Letlhakane with their diamond mines, and Tutume in the northeast.
+= Orapa und Letlhakane mit ihren Diamantminen, und Tutume im Nordosten.
+Gaborone has every number with a 3.
+= Gaborone hat jede Nummer mit einer 3.
+Kasane, and down the A33 to Nata and Gweta.
+= Kasane, und die A33 hinunter bis Nata und Gweta.
+The Kalahari: Ghanzi, Tshabong, Hukuntsi and Kang.
+= Die Kalahari: Ghanzi, Tshabong, Hukuntsi und Kang.
+Maun, and the west side of the Okavango Delta.
+= Maun, und die Westseite vom Okavangodelta.
+How to read a phone number
+= So liest du eine Telefonnummer
+Count the digits first.
+= Zähl zuerst die Ziffern.
+7 digits
+= 7 Ziffern
+is a landline and gives you the area.
+= sind Festnetz und verraten das Gebiet.
+starting with 7 is mobile: no place.
+= mit einer 7 vorn sind Mobilfunk: kein Ort.
+There is no 0 and no extra area code. The number just starts with the area:
+= Es gibt keine 0 und keine eigene Vorwahl. Die Nummer beginnt einfach mit dem Gebiet:
+1 2345 is Francistown,
+= 1 2345 ist Francistown,
+6 1234 is Maun.
+= 6 1234 ist Maun.
+is Gaborone, the capital.
+= ist Gaborone, die Hauptstadt.
+is the ring around it.
+= ist der Ring darum.
+are the east,
+= sind der Osten,
+is all the rest.
+= ist der ganze Rest.
+Schools, clinics, hotels and offices have landlines.
+= Schulen, Kliniken, Hotels und Ämter haben Festnetz.
+in front is the country.
+= davor ist das Land.
+Plonk It guide: Botswana
+= Plonk-It-Guide: Botsuana
+Codes: the plan of the ITU on
+= Vorwahlen: der Plan der ITU bei
+, the same in the list of Google's
+= , genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Towns in between: numbers of post offices and local councils. The areas are not official, and there is no free map of them: every place has the code of the nearest town. Borders and road map:
+= . Orte dazwischen: Nummern von Postämtern und Gemeinden. Die Gebiete sind nicht amtlich, und es gibt keine freie Karte davon: Jeder Ort hat die Nummer der nächsten Stadt. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+3 is Gaborone with 5 all around it. Then go up the A1: 4 is the middle, 2 is Francistown. 6 is the big, empty rest.
+= 3 ist Gaborone, rundherum liegt die 5. Dann die A1 hinauf: 4 ist die Mitte, 2 ist Francistown. 6 ist der große, leere Rest.
+All first digits
+= Alle ersten Ziffern
+Easy to get wrong: Orapa is far away from Francistown, but it has a 2. Mochudi is north of Gaborone and has a 5.
+= Leicht zu verwechseln: Orapa liegt weit weg von Francistown, hat aber eine 2. Mochudi liegt nördlich von Gaborone und hat eine 5.
+you know every first digit
+= du kennst jede erste Ziffer
+two digits lead to the town
+= zwei Ziffern führen zur Stadt
+The north and west: 62, 65, 68
+= Norden und Westen: 62, 65, 68
+north, west
+= Norden, Westen
+62 is Kasane, 65 the Kalahari with Ghanzi, 68 is Maun.
+= 62 ist Kasane, 65 die Kalahari mit Ghanzi, 68 ist Maun.
+The east: 24, 26, 29
+= Der Osten: 24, 26, 29
+24 is Francistown, 26 is Selebi-Phikwe, 29 is Letlhakane. Tutume has 29, too.
+= 24 ist Francistown, 26 ist Selebi-Phikwe, 29 ist Letlhakane. Tutume hat auch 29.
+The A1: 46, 47, 49
+= Die A1: 46, 47, 49
+46 is Serowe, 47 is Mahalapye, 49 is Palapye.
+= 46 ist Serowe, 47 ist Mahalapye, 49 ist Palapye.
+Gaborone and around
+= Gaborone und Umgebung
+Start at 53, Lobatse in the south. 54 is Kanye, 57 Mochudi, 58 Jwaneng, 59 Molepolole. Gaborone in the middle only needs the 3.
+= Fang bei 53 an, Lobatse im Süden. 54 ist Kanye, 57 Mochudi, 58 Jwaneng, 59 Molepolole. Gaborone in der Mitte braucht nur die 3.
+all codes
+= alle Nummern
+
+## phone-codes-eswatini
+Eswatini phone codes
+= Telefonnummern in Eswatini
+2404 1234 is in Mbabane, 2505 1234 in Manzini. The first two digits give you one of {n} areas.
+= 2404 1234 ist in Mbabane, 2505 1234 in Manzini. Die ersten zwei Ziffern verraten dir eins von {n} Gebieten.
+Eswatini phone codes, 3 digits
+= Eswatini, drei Ziffern
+234 is Siteki, 236 is Big Bend. Three digits of a landline number lead you to one of {n} towns.
+= 234 ist Siteki, 236 ist Big Bend. Drei Ziffern einer Festnetznummer führen dich zu einer von {n} Städten.
+Eswatini
+= Eswatini
+e.g. 2404 1234 or Manzini
+= z. B. 2404 1234 oder Manzini
+Mbabane
+= Mbabane
+The second digit decides.
+= Die zweite Ziffer entscheidet.
+Main town
+= Hauptort
+The Shiselweni region with Nhlangano.
+= Die Region Shiselweni mit Nhlangano.
+The Lubombo region: flat land with sugar cane.
+= Die Region Lubombo: flaches Land mit Zuckerrohr.
+The Hhohho region with Mbabane, and Bhunya south of it.
+= Die Region Hhohho mit Mbabane, und Bhunya südlich davon.
+The Manzini region, with the factories of Matsapha.
+= Die Region Manzini, mit den Fabriken von Matsapha.
+The first three digits decide.
+= Die ersten drei Ziffern entscheiden.
+Area code map
+= Vorwahlkarte
+Mbabane, the capital.
+= Mbabane, die Hauptstadt.
+Manzini, the largest town.
+= Manzini, die größte Stadt.
+Bhunya lies in the Manzini region, but has 24.
+= Bhunya liegt in der Region Manzini, hat aber 24.
+Mhlambanyatsi lies in the Manzini region, but has 24.
+= Mhlambanyatsi liegt in der Region Manzini, hat aber 24.
+How to read a phone number
+= So liest du eine Telefonnummer
+Numbers have 8 digits. If the first one is a
+= Nummern haben 8 Ziffern. Ist die erste eine
+, it is a landline, and the
+= , ist es Festnetz, und die
+second digit
+= zweite Ziffer
+gives you the area:
+= verrät dir das Gebiet:
+: the south, with Nhlangano
+= : der Süden mit Nhlangano
+: the east, with Siteki
+= : der Osten mit Siteki
+: the northwest, with Mbabane
+= : der Nordwesten mit Mbabane
+: the center, with Manzini
+= : die Mitte mit Manzini
+are mobile: no place.
+= vorn sind Mobilfunk: kein Ort.
+The third digit leads to the town:
+= Die dritte Ziffer führt zur Stadt:
+is Mbabane,
+= ist Mbabane,
+is Manzini.
+= ist Manzini.
+in front is the country.
+= davor ist das Land.
+Plonk It guide: Eswatini
+= Plonk-It-Guide: Eswatini
+Codes: the plan of the ITU on
+= Vorwahlen: der Plan der ITU bei
+, the same in the list of Google's
+= , genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official, and there is no free map of them: every place has the code of the nearest town in its region. Borders and road map:
+= . Die Gebiete sind nicht amtlich, und es gibt keine freie Karte davon: Jeder Ort hat die Nummer der nächsten Stadt in seiner Region. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The four areas
+= Die vier Gebiete
+2404 is Mbabane, 2505 is Manzini, 2343 is Siteki, 2207 is Nhlangano.
+= 2404 ist Mbabane, 2505 ist Manzini, 2343 ist Siteki, 2207 ist Nhlangano.
+you know the four areas
+= du kennst die vier Gebiete
+three digits lead to the town
+= drei Ziffern führen zur Stadt
+The northwest: 24
+= Der Nordwesten: 24
+240 is Mbabane, 241 Lobamba right below it. 243 is Pigg’s Peak in the north, 244 the border at Ngwenya.
+= 240 ist Mbabane, 241 Lobamba direkt darunter. 243 ist Pigg’s Peak im Norden, 244 die Grenze bei Ngwenya.
+The center: 25
+= Die Mitte: 25
+It goes from Manzini to the west: 250 Manzini, 251 Matsapha, 252 Malkerns, 253 Mankayane.
+= Von Manzini geht es nach Westen: 250 Manzini, 251 Matsapha, 252 Malkerns, 253 Mankayane.
+The south: 22
+= Der Süden: 22
+220 is Nhlangano, 221 Hlathikulu, 222 Hluthi, 223 the border at Mahamba.
+= 220 ist Nhlangano, 221 Hlathikulu, 222 Hluthi, 223 die Grenze bei Mahamba.
+The east: 23
+= Der Osten: 23
+234 is Siteki, 236 Big Bend, 230 the far south. 231, 232, 237 and 238 are close together in the northeast.
+= 234 ist Siteki, 236 Big Bend, 230 ganz im Süden. 231, 232, 237 und 238 liegen dicht zusammen im Nordosten.
+all codes
+= alle Nummern
+
+## phone-codes-namibia
+Namibia phone codes
+= Vorwahlen Namibia
+061 is Windhoek, 064 is the coast. The first three digits of a landline number lead to one of {n} areas.
+= 061 ist Windhoek, 064 ist die Küste. Die ersten drei Ziffern einer Festnetznummer führen zu einem von {n} Gebieten.
+Namibia
+= Namibia
+e.g. 064 401 234 or Swakopmund
+= z. B. 064 401 234 oder Swakopmund
+Windhoek
+= Windhoek
+Main town
+= Hauptort
+Around Windhoek
+= Rund um Windhoek
+Between Windhoek and the north
+= Zwischen Windhoek und dem Norden
+Only the capital.
+= Nur die Hauptstadt.
+Okahandja, Rehoboth, and Gobabis on the way to Botswana.
+= Okahandja, Rehoboth, und Gobabis auf dem Weg nach Botsuana.
+Everything south of Rehoboth, with Mariental, Keetmanshoop and Lüderitz.
+= Alles südlich von Rehoboth, mit Mariental, Keetmanshoop und Lüderitz.
+Swakopmund and Walvis Bay, and inland up to Omaruru and Karibib.
+= Swakopmund und Walvis Bay, und im Land bis Omaruru und Karibib.
+Most people live here: Oshakati and Ondangwa, and Opuwo in the northwest.
+= Hier leben die meisten Menschen: Oshakati und Ondangwa, und Opuwo im Nordwesten.
+Rundu, and the long strip to Katima Mulilo.
+= Rundu, und der lange Streifen bis Katima Mulilo.
+Otjiwarongo, Tsumeb, Grootfontein, Outjo and Etosha.
+= Otjiwarongo, Tsumeb, Grootfontein, Outjo und Etosha.
+How to read a phone number
+= So liest du eine Telefonnummer
+Landline numbers start with
+= Festnetznummern beginnen mit
+. The third digit is the area:
+= . Die dritte Ziffer ist das Gebiet:
+is Windhoek,
+= ist Windhoek,
+is Swakopmund on the coast.
+= ist Swakopmund an der Küste.
+Lodges, guest farms, schools and shops often have one. In this empty country it helps a lot.
+= Lodges, Gästefarmen, Schulen und Läden haben oft eine. In diesem leeren Land hilft das sehr.
+is mobile: no place. Most are
+= ist Mobilfunk: kein Ort. Meistens ist es
+From abroad the 0 is gone:
+= Aus dem Ausland fällt die 0 weg:
+is the coast.
+= ist die Küste.
+The order on the map: 1, 2 and 3 go from Windhoek to the south. 4 is the coast. 5, 6 and 7 are the north.
+= Die Reihenfolge auf der Karte: 1, 2 und 3 gehen von Windhoek nach Süden. 4 ist die Küste. 5, 6 und 7 sind der Norden.
+Plonk It guide: Namibia
+= Plonk-It-Guide: Namibia
+Codes: Wikipedia in
+= Vorwahlen: Wikipedia auf
+with the towns and in
+= mit den Orten und auf
+with the regions, the same in the list of Google's
+= mit den Regionen, genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official, and there is no free map of them: every place has the code of the nearest town. Borders and road map:
+= . Die Gebiete sind nicht amtlich, und es gibt keine freie Karte davon: Jeder Ort hat die Vorwahl der nächsten Stadt. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Windhoek, south and coast
+= Windhoek, Süden und Küste
+061 to 064
+= 061 bis 064
+061 is only Windhoek. 062 is around it, 063 is the south. 064 is the coast with Swakopmund.
+= 061 ist nur Windhoek. 062 liegt darum herum, 063 ist der Süden. 064 ist die Küste mit Swakopmund.
+The north: 065, 066, 067
+= Der Norden: 065, 066, 067
+065 to 067
+= 065 bis 067
+067 comes first when you drive north: Otjiwarongo and Etosha. Then 065 with Oshakati. 066 is the northeast with Rundu.
+= 067 kommt zuerst, wenn du nach Norden fährst: Otjiwarongo und Etosha. Dann 065 mit Oshakati. 066 ist der Nordosten mit Rundu.
+Easy to get wrong: 067 is south of 065 and 066. The number does not climb to the north here.
+= Leicht zu verwechseln: 067 liegt südlich von 065 und 066. Die Nummer steigt hier nicht nach Norden.
+
+## road-numbers-botswana
+Road numbers of Botswana
+= Straßennummern in Botsuana
+A33 is in the north, B140 in the east. The first digit gives you one of {n} parts of the country.
+= Die A33 liegt im Norden, die B140 im Osten. Die erste Ziffer verrät dir einen von {n} Teilen des Landes.
+e.g. A33, B140 or Maun
+= z. B. A33, B140 oder Maun
+Digit map
+= Ziffernkarte
+Gaborone
+= Gaborone
+The first digit decides.
+= Die erste Ziffer entscheidet.
+The east, along the A1
+= Der Osten, entlang der A1
+The south and southwest
+= Der Süden und Südwesten
+The A1 connects Gaborone and Francistown. Most people live along it.
+= Die A1 verbindet Gaborone und Francistown. An ihr leben die meisten Menschen.
+The A2 goes from Lobatse through the Kalahari to Namibia.
+= Die A2 führt von Lobatse durch die Kalahari nach Namibia.
+The A3 goes from Francistown to Maun and Ghanzi.
+= Die A3 führt von Francistown nach Maun und Ghanzi.
+How to read a road number
+= So liest du eine Straßennummer
+Direction signs show a letter and a number. The
+= Wegweiser zeigen einen Buchstaben und eine Nummer. Die
+first digit
+= erste Ziffer
+tells you which big road it belongs to:
+= verrät, zu welcher großen Straße sie gehört:
+: the
+= : die
+in the east. A14 and B140 both start at Palapye.
+= im Osten. Die A14 und die B140 beginnen beide bei Palapye.
+in the south. A20 goes to Tshabong.
+= im Süden. Die A20 führt nach Tshabong.
+in the north. A33 goes to Kasane, A35 to Shakawe.
+= im Norden. Die A33 führt nach Kasane, die A35 nach Shakawe.
+is a main road,
+= ist eine Hauptstraße,
+a smaller one. B roads have three digits, and the rule is the same.
+= eine kleinere. B-Straßen haben drei Ziffern, und die Regel ist dieselbe.
+South Africa next door has
+= Südafrika nebenan hat
+in front of the number, never A or B.
+= vor der Nummer, nie A oder B.
+Plonk It guide: Botswana
+= Plonk-It-Guide: Botsuana
+Roads with both ends:
+= Straßen mit beiden Enden:
+(CC BY-SA 4.0), January 2027. No source writes the rule down. We counted: it fits all 14 A roads and all 30 B roads of that list. 38 of them are asked. The areas are no official borders: every place has the digit of the nearest road. Coast, towns and lines of the roads:
+= (CC BY-SA 4.0), Januar 2027. Keine Quelle nennt die Regel. Wir haben gezählt: Sie passt auf alle 14 A-Straßen und alle 30 B-Straßen dieser Liste. 38 davon fragt das Quiz ab. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer der nächsten Straße. Küste, Orte und Linien der Straßen:
+, simplified. It does not have every road, so 17 smaller ones are drawn straight from town to town.
+= , vereinfacht. Dort fehlen manche Straßen, deshalb sind 17 kleinere gerade von Ort zu Ort gezeichnet.
+1, 2 and 3
+= 1, 2 und 3
+digits
+= Ziffern
+Think of the three big roads. A1 is the east with Gaborone, A2 the south, A3 the north with Maun. Francistown is where 1 and 3 meet.
+= Denk an die drei großen Straßen. Die A1 ist der Osten mit Gaborone, die A2 der Süden, die A3 der Norden mit Maun. In Francistown treffen sich 1 und 3.
+All digits
+= Alle Ziffern
+B300 is in the north, B202 in the south, B102 in the east. Two or three digits: only the first one counts.
+= Die B300 liegt im Norden, die B202 im Süden, die B102 im Osten. Zwei oder drei Ziffern: Nur die erste zählt.
+
+## road-numbers-namibia
+Road numbers of Namibia
+= Straßennummern in Namibia
+C12 is in the south, C46 in the far north. The first digit of a C road gives you one of {n} parts of Namibia.
+= Die C12 liegt im Süden, die C46 ganz im Norden. Die erste Ziffer verrät dir einen von {n} Teilen Namibias.
+Namibia
+= Namibia
+e.g. C35 or Opuwo
+= z. B. C35 oder Opuwo
+Digit map
+= Ziffernkarte
+Windhoek
+= Windhoek
+C roads
+= C-Straßen
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Around Windhoek
+= Rund um Windhoek
+The coast up to Etosha
+= Von der Küste bis Etosha
+From the Orange River up to Solitaire. C14 even reaches Walvis Bay.
+= Vom Oranje bis Solitaire. Die C14 reicht sogar bis Walvis Bay.
+C28 goes from Windhoek to Swakopmund, C20 from Mariental to Gobabis.
+= Die C28 führt von Windhoek nach Swakopmund, die C20 von Mariental nach Gobabis.
+C34 is the salt road along the coast. C35 goes up to Angola.
+= Die C34 ist die Salzstraße an der Küste. Die C35 führt hinauf bis Angola.
+C43 is Kaokoland in the northwest, C49 is the far end in the northeast.
+= Die C43 ist das Kaokoland im Nordwesten, die C49 das äußerste Ende im Nordosten.
+How to read a C road
+= So liest du eine C-Straße
+Namibia has
+= In Namibia gibt es
+roads. C roads are the long gravel roads, a few are paved. They always have two digits, from C10 to C49.
+= -Straßen. C-Straßen sind die langen Schotterstraßen, einige sind asphaltiert. Sie haben immer zwei Ziffern, von C10 bis C49.
+The
+= Die
+first digit
+= erste Ziffer
+climbs from the south to the north:
+= steigt von Süden nach Norden:
+: the south. C12, C16 and C17 are near Keetmanshoop.
+= : der Süden. C12, C16 und C17 liegen bei Keetmanshoop.
+: the middle, around Windhoek. C23, C26 and C28 all start there.
+= : die Mitte, rund um Windhoek. C23, C26 und C28 beginnen alle dort.
+: from Swakopmund up to Etosha. C35, C38, C39.
+= : von Swakopmund bis Etosha. C35, C38, C39.
+: the far north. C41, C43, C46.
+= : ganz im Norden. C41, C43, C46.
+Four roads do not fit:
+= Vier Straßen passen nicht:
+are in the south,
+= liegen im Süden,
+is between the 3s, and
+= liegt zwischen den Dreiern, und
+goes up to Otjiwarongo. The quiz does not ask them.
+= führt bis Otjiwarongo. Das Quiz fragt sie nicht ab.
+roads are paved and go across several areas: the B1 from the far south to the far north.
+= -Straßen sind asphaltiert und gehen durch mehrere Gebiete: die B1 vom äußersten Süden bis in den äußersten Norden.
+Plonk It guide: Namibia
+= Plonk-It-Guide: Namibia
+C roads with both ends and lengths: German
+= C-Straßen mit beiden Enden und Längen: deutsche
+(CC BY-SA 4.0), January 2027. No source writes the rule down. We counted: it fits 36 of the 40 C roads. The areas are no official borders: every place has the digit of the nearest road. Coast, towns and lines of the roads:
+= (CC BY-SA 4.0), Januar 2027. Keine Quelle nennt die Regel. Wir haben gezählt: Sie passt auf 36 der 40 C-Straßen. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer der nächsten Straße. Küste, Orte und Linien der Straßen:
+, simplified. It does not have every road, so about half of them are drawn straight from town to town.
+= , vereinfacht. Dort fehlen manche Straßen, deshalb ist etwa die Hälfte gerade von Ort zu Ort gezeichnet.
+From south to north
+= Von Süden nach Norden
+digits
+= Ziffern
+1 is the south, 2 the middle with Windhoek, 3 goes from Swakopmund to Etosha, 4 is the far north.
+= 1 ist der Süden, 2 die Mitte mit Windhoek, 3 geht von Swakopmund bis Etosha, 4 ist ganz im Norden.
+All digits
+= Alle Ziffern
+Know C27: it runs along the desert south of Sesriem, so it is a 2 in the south.
+= Merk dir die C27: Sie führt südlich von Sesriem an der Wüste entlang, ist also eine 2 im Süden.
+## phone-codes-uruguay
+Uruguay phone codes: 1st digits
+= Vorwahlen Uruguay: erste Ziffern
+2 on a shop is Montevideo, 47 is the northwest with Salto. The first digits split Uruguay into {n} zones.
+= 2 an einem Laden ist Montevideo, 47 der Nordwesten mit Salto. Die ersten Ziffern teilen Uruguay in {n} Zonen.
+Uruguay phone codes: departments
+= Vorwahlen Uruguay: Regionen
+A phone number on a shop is enough: 4722 is in Paysandú. {n} beginnings, one for each department of Uruguay.
+= Eine Nummer an einem Laden reicht: 4722 ist in Paysandú. {n} Anfänge, einer für jede Region.
+e.g. 4722 3456 or Salto
+= z. B. 4722 3456 oder Salto
+Uruguay
+= Uruguay
+Montevideo
+= Montevideo
+First digits
+= Erste Ziffern
+Biggest city
+= Größte Stadt
+Maldonado
+= Maldonado
+North of Montevideo
+= Nördlich von Montevideo
+Capital
+= Hauptstadt
+The capital and the towns next to it: Las Piedras, Pando and Ciudad de la Costa.
+= Die Hauptstadt und die Städte daneben: Las Piedras, Pando und Ciudad de la Costa.
+Punta del Este and the towns around it.
+= Punta del Este und die Orte darum herum.
+The center, from Canelones up to Durazno.
+= Die Mitte, von Canelones hinauf bis Durazno.
+Minas, Treinta y Tres, and Rocha at the sea.
+= Minas, Treinta y Tres und Rocha am Meer.
+Colonia, Mercedes and Fray Bentos, across the river from Argentina.
+= Colonia, Mercedes und Fray Bentos, am Fluss gegenüber von Argentinien.
+Rivera, Tacuarembó and Melo, up to Brazil.
+= Rivera, Tacuarembó und Melo, bis nach Brasilien.
+Paysandú, Salto and Artigas, along the Uruguay River.
+= Paysandú, Salto und Artigas, am Río Uruguay entlang.
+433, 434 and 435 are around Montevideo. 436 is the middle of the country.
+= 433, 434 und 435 liegen rund um Montevideo. 436 ist die Mitte des Landes.
+444, 445, 447: from Minas to the border, then down to the sea.
+= 444, 445, 447: von Minas zur Grenze, dann hinunter ans Meer.
+452, 453, 456: from Colonia up the river.
+= 452, 453, 456: von Colonia den Fluss hinauf.
+462 and 464 are at the border with Brazil, 463 is between them and the middle.
+= 462 und 464 liegen an der Grenze zu Brasilien, 463 zwischen ihnen und der Mitte.
+472, 473, 477: from south to north.
+= 472, 473, 477: von Süden nach Norden.
+The only start without a 4. The suburbs in Canelones and San José have it, too.
+= Der einzige Anfang ohne 4. Die Vororte in Canelones und San José haben ihn auch.
+Two digits are enough here. Piriápolis has 4432.
+= Hier reichen zwei Ziffern. Piriápolis hat 4432.
+The north of Canelones. The beaches east of Montevideo have 437.
+= Der Norden von Canelones. Die Strände östlich von Montevideo haben 437.
+West of Montevideo, with San José de Mayo.
+= Westlich von Montevideo, mit San José de Mayo.
+North of Canelones.
+= Nördlich von Canelones.
+The middle of the country.
+= Die Mitte des Landes.
+The smallest one in the middle, its capital is called Trinidad.
+= Die kleinste in der Mitte, ihre Hauptstadt heißt Trinidad.
+The hills around Minas.
+= Die Hügel rund um Minas.
+At the border with Brazil, with a big lake.
+= An der Grenze zu Brasilien, mit einem großen See.
+The coast up to Brazil. Chuy at the border has 4474.
+= Die Küste bis nach Brasilien. Chuy an der Grenze hat 4474.
+The corner across from Buenos Aires. 455 and 457 are in the same department.
+= Die Ecke gegenüber von Buenos Aires. 455 und 457 liegen in derselben Region.
+Around Mercedes.
+= Rund um Mercedes.
+Around Fray Bentos, with a bridge to Argentina.
+= Rund um Fray Bentos, mit einer Brücke nach Argentinien.
+The city of Rivera is right at the border: across the street is Brazil.
+= Die Stadt Rivera liegt direkt an der Grenze: Gegenüber auf der anderen Straßenseite ist Brasilien.
+The biggest department, from the middle of the country nearly up to Brazil.
+= Die größte Region, von der Mitte des Landes bis fast nach Brasilien.
+Around Melo, next to Brazil.
+= Rund um Melo, neben Brasilien.
+At the Uruguay River, with a bridge to Argentina. Villages have 474 and 475.
+= Am Río Uruguay, mit einer Brücke nach Argentinien. Dörfer haben 474 und 475.
+The second biggest city and its hot springs.
+= Die zweitgrößte Stadt und ihre heißen Quellen.
+The northern tip. Bella Unión in the corner has 4779.
+= Die Nordspitze. Bella Unión in der Ecke hat 4779.
+Every landline in Uruguay has
+= Jede Festnetznummer in Uruguay hat
+eight digits
+= acht Ziffern
+, often written in two halves:
+= , oft in zwei Hälften geschrieben:
+22 3456. There are no area codes since 2010, but the old ones are still inside the number.
+= 22 3456. Seit 2010 gibt es keine Vorwahlen mehr, aber die alten stecken noch in der Nummer.
+is Montevideo and its suburbs.
+= ist Montevideo mit seinen Vororten.
+is the rest of the country, and the next digits tell you where:
+= ist der Rest des Landes, und die nächsten Ziffern sagen dir, wo:
+is Punta del Este,
+= ist Punta del Este,
+the northwest.
+= der Nordwesten.
+and seven more digits are a cell phone: no place.
+= und sieben weitere Ziffern sind ein Handy: kein Ort.
+and four digits are for the whole country.
+= und vier Ziffern gelten im ganzen Land.
+Wikipedia: telephone numbers in Uruguay
+= Wikipedia: Telefonnummern in Uruguay
+The digits of every department.
+= Die Ziffern aller Regionen.
+Plonk It guide: Uruguay
+= Plonk It: Uruguay
+The digits of the departments:
+= Die Ziffern der Regionen:
+, the same as in the list of Google's
+= , dieselben wie in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Checked with 285 real numbers of schools, police stations and libraries in
+= . Geprüft mit 285 echten Nummern von Schulen, Polizeiwachen und Bibliotheken in
+(CC0): 268 are in the zone of their first two digits. The third digit is the one of the capital. 178 of the 285 numbers have it, the others have a digit of their own or are next to a border. The suburbs with a 2 are drawn after the same numbers, so that border is not exact. Towns:
+= (CC0): 268 liegen in der Zone ihrer ersten zwei Ziffern. Die dritte Ziffer ist die der Hauptstadt. 178 der 285 Nummern haben sie, die anderen haben eine eigene Ziffer oder liegen an einer Grenze. Die Vororte mit einer 2 sind nach denselben Nummern gezeichnet, diese Grenze ist also nicht genau. Städte:
+(CC BY 4.0). Borders, rivers and roads:
+= (CC BY 4.0). Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+The first digits
+= Die ersten Ziffern
+1st digits
+= erste Ziffern
+2 is Montevideo. 42, 43 and 45 are in the south, 44 is the east, and 46 and 47 are the north: 46 next to Brazil, 47 next to Argentina.
+= 2 ist Montevideo. 42, 43 und 45 liegen im Süden, 44 ist der Osten, und 46 und 47 sind der Norden: 46 neben Brasilien, 47 neben Argentinien.
+you already know the part of the country from two digits
+= du erkennst schon an zwei Ziffern den Teil des Landes
+the next digit gets you to the department
+= die nächste Ziffer führt dich zur Region
+Around Montevideo
+= Rund um Montevideo
+433 is north of Montevideo, 434 west of that, 435 behind them. 436 is both Durazno and Flores: there you need one digit more, 4362 or 4364.
+= 433 liegt nördlich von Montevideo, 434 westlich davon, 435 dahinter. 436 ist Durazno und auch Flores: Dort brauchst du eine Ziffer mehr, 4362 oder 4364.
+44 is the southern half: Minas, Treinta y Tres, Rocha. 46 is the northern half: Rivera, Tacuarembó, Melo.
+= 44 ist die südliche Hälfte: Minas, Treinta y Tres, Rocha. 46 ist die nördliche Hälfte: Rivera, Tacuarembó, Melo.
+Up the river the numbers grow from south to north: 452, 453, 456, 472, 473. At the top is 477.
+= Den Fluss hinauf wachsen die Zahlen von Süden nach Norden: 452, 453, 456, 472, 473. Ganz oben ist 477.
+All departments
+= Alle Regionen
+The digits belong to the capital of a department. Small towns may have a digit of their own: 455 is still Colonia, 437 still Canelones. The first two digits stay the same.
+= Die Ziffern gehören zur Hauptstadt der Region. Kleine Orte haben manchmal eine eigene Ziffer: 455 ist immer noch Colonia, 437 immer noch Canelones. Die ersten zwei Ziffern bleiben gleich.
+
+## phone-codes-bolivia
+Bolivia phone codes: 1st digit
+= Vorwahlen Bolivien: erste Ziffer
+2 is the high west with La Paz, 3 the hot lowlands. The first digit splits Bolivia into {n} zones.
+= 2 ist der hohe Westen mit La Paz, 3 das heiße Tiefland. Die erste Ziffer teilt Bolivien in {n} Zonen.
+Bolivia phone codes: departments
+= Vorwahlen Bolivien: Regionen
+2 52 is Oruro, 4 66 is Tarija: with the next digits a landline leads to one of {n} departments of Bolivia.
+= 2 52 ist Oruro, 4 66 ist Tarija: Mit den nächsten Ziffern führt ein Festnetz zu einer von {n} Regionen.
+e.g. 2-2441234 or Oruro
+= z. B. 2-2441234 oder Oruro
+La Paz
+= La Paz
+First digit
+= Erste Ziffer
+Biggest city
+= Größte Stadt
+Capital
+= Hauptstadt
+The high west
+= Der hohe Westen
+The lowlands
+= Das Tiefland
+The valleys in the south
+= Die Täler im Süden
+La Paz, Oruro and Potosí: high, dry and cold.
+= La Paz, Oruro und Potosí: hoch, trocken und kalt.
+Santa Cruz, Trinidad and Cobija: flat, green and hot.
+= Santa Cruz, Trinidad und Cobija: flach, grün und heiß.
+Cochabamba, Sucre and Tarija: between the two.
+= Cochabamba, Sucre und Tarija: dazwischen.
+22 is La Paz, 25 Oruro, 26 Potosí: from north to south.
+= 22 ist La Paz, 25 Oruro, 26 Potosí: von Norden nach Süden.
+33 is Santa Cruz. 346 and 384 are far north of it.
+= 33 ist Santa Cruz. 346 und 384 liegen weit nördlich davon.
+44 is Cochabamba. 464 and 466 are south of it.
+= 44 ist Cochabamba. 464 und 466 liegen südlich davon.
+The big city has more than one: 22, 24 and 27 are all La Paz and El Alto.
+= Die große Stadt hat mehrere: 22, 24 und 27 sind alle La Paz und El Alto.
+The high plain south of La Paz.
+= Die Hochebene südlich von La Paz.
+The southwest, with Uyuni and its salt flat. Villazón at the border has 2596, and that looks like Oruro.
+= Der Südwesten, mit Uyuni und seiner Salzwüste. Villazón an der Grenze hat 2596, und das sieht aus wie Oruro.
+The biggest city. 34 is the city, too, and 39 is the rest of this huge department.
+= Die größte Stadt. 34 ist auch die Stadt, und 39 ist der Rest dieser riesigen Region.
+Trinidad. Riberalta and Guayaramerín in the far north have 385.
+= Trinidad. Riberalta und Guayaramerín ganz im Norden haben 385.
+Cobija in the northern corner, next to Brazil.
+= Cobija in der nördlichen Ecke, neben Brasilien.
+The middle of the country. 42 and 45 are here as well.
+= Die Mitte des Landes. 42 und 45 sind auch hier.
+Sucre and the land east of it.
+= Sucre und das Land östlich davon.
+The south, next to Argentina: 466 is the city of Tarija, 467 Villamontes, 468 Yacuiba, 469 Bermejo.
+= Der Süden, neben Argentinien: 466 ist die Stadt Tarija, 467 Villamontes, 468 Yacuiba, 469 Bermejo.
+A landline in Bolivia has
+= Eine Festnetznummer in Bolivien hat
+eight digits
+= acht Ziffern
+. The first one is the zone, often with a hyphen or brackets:
+= . Die erste ist die Zone, oft mit Bindestrich oder in Klammern:
+-2441234 or
+= -2441234 oder
+is the high west,
+= ist der hohe Westen,
+the lowlands,
+= das Tiefland,
+the valleys between them. The next digits tell you the department:
+= die Täler dazwischen. Die nächsten Ziffern sagen dir die Region:
+is Oruro,
+= ist Oruro,
+is Sucre.
+= ist Sucre.
+are cell phones: no place.
+= sind Handys: kein Ort.
+Many shops leave the zone out, then there are only
+= Viele Läden lassen die Zone weg, dann sind es nur
+seven digits
+= sieben Ziffern
+. In La Paz, Santa Cruz and Cochabamba they start with the same digit again: 2, 3 or 4. A seven-digit number with a
+= . In La Paz, Santa Cruz und Cochabamba fangen sie wieder mit derselben Ziffer an: 2, 3 oder 4. Eine siebenstellige Nummer mit einer
+is Oruro, with a
+= ist Oruro, mit einer
+it is Potosí, Sucre or Tarija.
+= ist es Potosí, Sucre oder Tarija.
+Wikipedia: telephone numbers in Bolivia
+= Wikipedia: Telefonnummern in Bolivien
+The zone of every department.
+= Die Zone jeder Region.
+Plonk It guide: Bolivia
+= Plonk It: Bolivien
+The zones: the
+= Die Zonen: der
+letter of Bolivia to the ITU
+= Brief Boliviens an die ITU
+of 2001 and
+= von 2001 und
+. No list has the next digits, they are our own find: we counted 112 real landlines, 65 of them from
+= . Die nächsten Ziffern stehen in keiner Liste, sie sind unser eigener Fund: Wir haben 112 echte Festnetznummern gezählt, 65 davon aus
+(CC0), the others from public offices such as the
+= (CC0), die anderen von Behörden wie dem
+tax office
+= Finanzamt
+and the courts. 109 of them fit. Two towns in Potosí do not: Villazón has 2596 and Llallagua 2582. From Pando we have only 4 numbers, from Oruro 5. Towns:
+= und den Gerichten. 109 davon passen. Zwei Städte in Potosí nicht: Villazón hat 2596 und Llallagua 2582. Aus Pando haben wir nur 4 Nummern, aus Oruro 5. Städte:
+(CC BY 4.0). Borders, rivers and roads:
+= (CC BY 4.0). Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+2 is La Paz, 3 is Santa Cruz, 4 is Cochabamba. Each digit also has the land around its city: 2 the mountains, 3 the plains, 4 the valleys.
+= 2 ist La Paz, 3 ist Santa Cruz, 4 ist Cochabamba. Zu jeder Ziffer gehört auch das Land um ihre Stadt: 2 die Berge, 3 die Ebenen, 4 die Täler.
+you already know the part of the country from one digit
+= du erkennst schon an einer Ziffer den Teil des Landes
+the next digits get you to the department
+= die nächsten Ziffern führen dich zur Region
+2: the high west
+= 2: der hohe Westen
+From north to south: 22 La Paz, 25 Oruro, 26 Potosí. Uyuni with the big salt flat has 2693, so it is 26 as well.
+= Von Norden nach Süden: 22 La Paz, 25 Oruro, 26 Potosí. Uyuni mit der großen Salzwüste hat 2693, also auch 26.
+3: the lowlands
+= 3: das Tiefland
+33 and 39 are Santa Cruz. Trinidad has 346: that is not the city of Santa Cruz, which has other numbers with 34. Cobija in the corner has 384.
+= 33 und 39 sind Santa Cruz. Trinidad hat 346: Das ist nicht die Stadt Santa Cruz, die andere Nummern mit 34 hat. Cobija in der Ecke hat 384.
+4: the valleys
+= 4: die Täler
+44 is Cochabamba. With 46 look at the third digit: 464 is Sucre, 466 to 469 are in Tarija.
+= 44 ist Cochabamba. Bei 46 schau auf die dritte Ziffer: 464 ist Sucre, 466 bis 469 sind in Tarija.
+All departments
+= Alle Regionen
+The digits belong to towns, not to borders. In the south of Potosí, Villazón has 2596, and that looks like Oruro.
+= Die Ziffern gehören zu Städten, nicht zu Grenzen. Im Süden von Potosí hat Villazón 2596, und das sieht aus wie Oruro.
+
+## road-numbers-paraguay
+Main roads of Paraguay
+= Hauptstraßen in Paraguay
+PY01 goes to Encarnación, PY02 to Ciudad del Este, PY09 through the Chaco. {n} roads and the towns on them.
+= PY01 führt nach Encarnación, PY02 nach Ciudad del Este, PY09 durch den Chaco. {n} Straßen und die Städte daran.
+e.g. PY02 or Concepción
+= z. B. PY02 oder Concepción
+Asunción
+= Asunción
+Main roads
+= Hauptstraßen
+Out of Asunción
+= Aus Asunción heraus
+PY01 goes south, PY02 east, PY03 northeast, PY09 northwest.
+= PY01 führt nach Süden, PY02 nach Osten, PY03 nach Nordosten, PY09 nach Nordwesten.
+The south and the east
+= Der Süden und der Osten
+PY06 and PY07 go north to Ciudad del Este, PY07 closer to the river. PY04 and PY19 are around Pilar.
+= PY06 und PY07 führen nach Norden nach Ciudad del Este, PY07 näher am Fluss. PY04 und PY19 liegen bei Pilar.
+Across the middle
+= Durch die Mitte
+PY08 is the long one from south to north. PY10 and PY18 go from west to east, south of PY02. PY13 crosses it and goes north.
+= PY08 ist die lange von Süden nach Norden. PY10 und PY18 führen von Westen nach Osten, südlich der PY02. PY13 kreuzt sie und führt nach Norden.
+PY05 and PY11 go from west to east. PY17 follows the border with Brazil, PY22 the Paraguay River, PY15 crosses the Chaco.
+= PY05 und PY11 führen von Westen nach Osten. PY17 folgt der Grenze zu Brasilien, PY22 dem Río Paraguay, PY15 quert den Chaco.
+South through Paraguarí and San Ignacio, then along the border with Argentina.
+= Nach Süden durch Paraguarí und San Ignacio, dann an der Grenze zu Argentinien entlang.
+The busiest road: from the capital straight to the bridge to Brazil.
+= Die wichtigste Straße: von der Hauptstadt geradewegs zur Brücke nach Brasilien.
+Northeast to the corner where Brazil begins, at the big lake of Itaipú.
+= Nach Nordosten in die Ecke, wo Brasilien anfängt, am großen Stausee von Itaipú.
+The Transchaco: nearly 800 km, straight and flat, up to Bolivia.
+= Die Transchaco: fast 800 km, gerade und flach, bis nach Bolivien.
+West from San Ignacio to Pilar, through wet grassland.
+= Von San Ignacio nach Westen bis Pilar, durch nasses Grasland.
+From Encarnación to the PY02 near Ciudad del Este, through soy fields on red earth.
+= Von Encarnación zur PY02 bei Ciudad del Este, durch Sojafelder auf roter Erde.
+The eastern edge: near the Paraná River from south to north.
+= Der östliche Rand: nah am Río Paraná von Süden nach Norden.
+Along the Paraguay River from Villeta to Pilar.
+= Am Río Paraguay entlang von Villeta nach Pilar.
+The spine of the country: Villarrica, Coronel Oviedo, San Estanislao, and on to Brazil.
+= Das Rückgrat des Landes: Villarrica, Coronel Oviedo, San Estanislao und weiter nach Brasilien.
+From Paraguarí through Villarrica to the PY06.
+= Von Paraguarí durch Villarrica zur PY06.
+From Paso Yobái through Caaguazú and Curuguaty to Brazil.
+= Von Paso Yobái durch Caaguazú und Curuguaty nach Brasilien.
+South of PY10, from Villeta to the Paraná River.
+= Südlich der PY10, von Villeta zum Río Paraná.
+From the Chaco over the river to Concepción and Pedro Juan Caballero.
+= Vom Chaco über den Fluss nach Concepción und Pedro Juan Caballero.
+South of PY05, from the river through San Pedro to Capitán Bado.
+= Südlich der PY05, vom Fluss durch San Pedro nach Capitán Bado.
+The new road across the Chaco, from the bridge to Brazil up to Argentina.
+= Die neue Straße durch den Chaco, von der Brücke nach Brasilien bis nach Argentinien.
+Along the border with Brazil.
+= An der Grenze zu Brasilien entlang.
+Near the Paraguay River, from San Estanislao through Concepción to Vallemí.
+= Nah am Río Paraguay, von San Estanislao durch Concepción nach Vallemí.
+How to read a PY sign
+= So liest du ein PY-Schild
+The main roads of Paraguay have
+= Die Hauptstraßen in Paraguay haben
+PY
+= PY
+and two digits. You see them on white shields with the flag, and on small plates with the kilometers at the side of the road:
+= und zwei Ziffern. Du siehst sie auf weißen Schildern mit der Flagge und auf kleinen Tafeln mit den Kilometern am Straßenrand:
+, km 65.
+= , km 65.
+Most pictures in Paraguay are on main roads, so the number is worth a lot. Three roads start in Asunción:
+= Die meisten Bilder in Paraguay sind von Hauptstraßen, die Nummer ist also viel wert. Drei Straßen beginnen in Asunción:
+south,
+= nach Süden,
+east,
+= nach Osten,
+northeast.
+= nach Nordosten.
+begins across the river and goes through the Chaco.
+= beginnt auf der anderen Seite des Flusses und führt durch den Chaco.
+The kilometers of these four count from Asunción. Km 300 on the PY02 is nearly Ciudad del Este.
+= Die Kilometer dieser vier zählen ab Asunción. Km 300 an der PY02 ist fast schon Ciudad del Este.
+Before July 2019 there were only 12 roads. An old sign with
+= Vor Juli 2019 gab es nur 12 Straßen. Ein altes Schild mit
+is on the PY02 of today, east of Coronel Oviedo, an old
+= steht an der heutigen PY02, östlich von Coronel Oviedo, eine alte
+mostly on the PY03.
+= meist an der PY03.
+PY01
+= PY01
+PY02
+= PY02
+PY03
+= PY03
+PY09
+= PY09
+Wikipedia: roads of Paraguay
+= Wikipedia: Straßen in Paraguay
+All 22 main roads and the smaller ones, in Spanish.
+= Alle 22 Hauptstraßen und die kleineren, auf Spanisch.
+Plonk It guide: Paraguay
+= Plonk It: Paraguay
+Start, end and length of the roads: the list of the ministry of 2019 in the
+= Anfang, Ende und Länge der Straßen: die Liste des Ministeriums von 2019 in der
+Spanish Wikipedia
+= spanischen Wikipedia
+. The towns on them: the pages of the roads in the
+= . Die Orte daran: die Seiten der Straßen in der
+English Wikipedia
+= englischen Wikipedia
+. There are 22 roads. PY12, PY14, PY16, PY20 and PY21 are not in the quiz: long parts of them are dirt roads or not built yet. The roads are drawn through their towns (
+= . Es gibt 22 Straßen. PY12, PY14, PY16, PY20 und PY21 sind nicht im Quiz: Lange Teile davon sind Erdstraßen oder noch nicht gebaut. Die Straßen sind durch ihre Orte gezeichnet (
+, CC0), and in between after
+= , CC0), dazwischen nach
+, where it has the road. So they are not exact. PY05 is drawn up to Pozo Colorado, the rest is planned. Borders:
+= , wo es die Straße hat. Sie sind also nicht genau. PY05 ist bis Pozo Colorado gezeichnet, der Rest ist geplant. Grenzen:
+, simplified.
+= , vereinfacht.
+south and east
+= Süden und Osten
+All main roads
+= Alle Hauptstraßen
+Towns with two roads are the best places to know: Coronel Oviedo has PY02 and PY08, San Estanislao PY03 and PY08, Concepción PY05 and PY22.
+= Städte mit zwei Straßen helfen am meisten: Coronel Oviedo hat PY02 und PY08, San Estanislao PY03 und PY08, Concepción PY05 und PY22.
+
+## phone-codes-laos
+Phone codes of Laos
+= Vorwahlen in Laos
+021 is Vientiane, 071 is Luang Prabang: {n} codes, one for each province, and the first digit is the part of the country.
+= 021 ist Vientiane, 071 ist Luang Prabang: {n} Vorwahlen, eine für jede Provinz, und die erste Ziffer ist der Landesteil.
+Laos
+= Laos
+e.g. 071 212 345 or Pakse
+= z. B. 071 212 345 oder Pakse
+02 is Vientiane, 05 is east of it along the Mekong.
+= 02 ist Vientiane, 05 liegt östlich davon am Mekong.
+03 and 04, from Savannakhet down to Cambodia.
+= 03 und 04, von Savannakhet bis hinunter nach Kambodscha.
+06 is the east, 07 is around Luang Prabang, 08 is the top.
+= 06 ist der Osten, 07 liegt um Luang Prabang, 08 ganz oben.
+The capital and a small area around it.
+= Die Hauptstadt und ein kleines Gebiet darum.
+North of the capital, with Vang Vieng.
+= Nördlich der Hauptstadt, mit Vang Vieng.
+From the Mekong to Vietnam, with Thakhek.
+= Vom Mekong bis Vietnam, mit Thakhek.
+East of the capital, along the Mekong.
+= Östlich der Hauptstadt, am Mekong entlang.
+The southwest corner, with Pakse.
+= Die Ecke im Südwesten, mit Pakse.
+North of Pakse, from Thailand to Vietnam.
+= Nördlich von Pakse, von Thailand bis Vietnam.
+The southeast corner.
+= Die Ecke im Südosten.
+Between Salavan and Attapeu, at Vietnam.
+= Zwischen Salavan und Attapeu, an Vietnam.
+The wide part in the south.
+= Das breite Stück im Süden.
+The high plain in the east, with Phonsavan.
+= Die Hochebene im Osten, mit Phonsavan.
+The northeast corner.
+= Die Ecke im Nordosten.
+The old royal town, in the middle of the north.
+= Die alte Königsstadt, in der Mitte des Nordens.
+West of the Mekong, a long strip at Thailand.
+= Westlich des Mekong, ein langer Streifen an Thailand.
+North of Luang Prabang.
+= Nördlich von Luang Prabang.
+At the Golden Triangle, between Thailand and Myanmar.
+= Am Goldenen Dreieck, zwischen Thailand und Myanmar.
+The northwest, at China and Myanmar.
+= Der Nordwesten, an China und Myanmar.
+The top, between China and Vietnam.
+= Ganz oben, zwischen China und Vietnam.
+The first
+= Die ersten
+are the area code, one for each province. Two of them already show the part of the country:
+= sind die Vorwahl, eine für jede Provinz. Zwei davon zeigen schon den Landesteil:
+is Vientiane,
+= ist Vientiane,
+is east of it: 051 is Thakhek.
+= liegt östlich davon: 051 ist Thakhek.
+are the south: 031 is Pakse, 041 is Savannakhet.
+= sind der Süden: 031 ist Pakse, 041 ist Savannakhet.
+are the north: 071 is Luang Prabang.
+= sind der Norden: 071 ist Luang Prabang.
+Most numbers on signs start with
+= Die meisten Nummern auf Schildern beginnen mit
+: a mobile phone, no place.
+= : ein Handy, kein Ort.
+is no place either. From abroad the 0 is missing: +856 21.
+= ist auch kein Ort. Aus dem Ausland fehlt die 0: +856 21.
+Wikipedia: phone numbers in Laos
+= Wikipedia: Telefonnummern in Laos
+All codes with their provinces.
+= Alle Vorwahlen mit ihren Provinzen.
+Codes and their provinces:
+= Vorwahlen und ihre Provinzen:
+. Compared with real numbers from every province: the
+= . Verglichen mit echten Nummern aus jeder Provinz: den
+airports
+= Flughäfen
+, the
+= , den
+offices of the provinces
+= Ämtern der Provinzen
+and a hotel in Vang Vieng. Xaisomboun is a new province: it has the code of Vientiane Province, 023, and is not on this map. Places with Street View:
+= und einem Hotel in Vang Vieng. Xaisomboun ist eine neue Provinz: Sie hat die Vorwahl der Provinz Vientiane, 023, und ist nicht auf dieser Karte. Orte mit Street View:
+. Borders, towns and road map:
+= . Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Five towns with Street View
+= Fünf Städte mit Street View
+Until now, most of the Street View pictures are from five towns: 21 Vientiane, 23 Vang Vieng, 31 Pakse, 41 Savannakhet, 71 Luang Prabang.
+= Bisher kommen die meisten Bilder von Street View aus fünf Städten: 21 Vientiane, 23 Vang Vieng, 31 Pakse, 41 Savannakhet, 71 Luang Prabang.
+you already know the five towns
+= du kennst schon die fünf Städte
+the next ones are around them
+= die nächsten liegen um sie herum
+The middle and the south
+= Die Mitte und der Süden
+031 to 054
+= 031 bis 054
+Down the Mekong: 54 Paksan, 51 Thakhek, 41 Savannakhet, 31 Pakse. Behind Pakse, from north to south: 34, 38, 36.
+= Den Mekong hinunter: 54 Paksan, 51 Thakhek, 41 Savannakhet, 31 Pakse. Hinter Pakse, von Nord nach Süd: 34, 38, 36.
+you already know half of the country
+= du kennst schon das halbe Land
+the next ones are in the mountains of the north
+= die nächsten liegen in den Bergen im Norden
+061 to 088
+= 061 bis 088
+6 is the east: 61 Phonsavan, 64 Xam Neua. 7 is the middle: 71 Luang Prabang, 74 west of it. 8 is the top: 81, 84, 86, 88.
+= 6 ist der Osten: 61 Phonsavan, 64 Xam Neua. 7 ist die Mitte: 71 Luang Prabang, 74 westlich davon. 8 ist ganz oben: 81, 84, 86, 88.
+Codes that end in 1 are the towns to know first: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
+= Vorwahlen mit einer 1 am Ende sind die Städte, die man zuerst kennen sollte: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
+
+## road-numbers-cambodia
+Road numbers of Cambodia
+= Straßennummern in Kambodscha
+57 starts on main road 5, 33 on main road 3. The first digit tells you which of {n} main roads is near.
+= Die 57 beginnt an Hauptstraße 5, die 33 an der 3. Die erste Ziffer sagt, welche von {n} Hauptstraßen nahe ist.
+Cambodia
+= Kambodscha
+e.g. 57 or Battambang
+= z. B. 57 oder Battambang
+Digit map
+= Ziffernkarte
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Road 1: Phnom Penh to Bavet
+= Straße 1: Phnom Penh bis Bavet
+Road 2: Phnom Penh to Takeo
+= Straße 2: Phnom Penh bis Takeo
+Road 3: Phnom Penh to Kampot
+= Straße 3: Phnom Penh bis Kampot
+Road 4: Phnom Penh to Sihanoukville
+= Straße 4: Phnom Penh bis Sihanoukville
+Road 5: Phnom Penh to Poipet
+= Straße 5: Phnom Penh bis Poipet
+Road 6: Phnom Penh to Siem Reap
+= Straße 6: Phnom Penh bis Siem Reap
+Road 7: Skuon to Stung Treng
+= Straße 7: Skuon bis Stung Treng
+Southeast to Vietnam. Road 11 goes north through Prey Veng.
+= Nach Südosten bis Vietnam. Straße 11 führt nach Norden durch Prey Veng.
+Straight south to Vietnam. Road 21 follows the river Bassac.
+= Gerade nach Süden bis Vietnam. Straße 21 folgt dem Fluss Bassac.
+To the coast. Road 33 goes on past Kep.
+= An die Küste. Straße 33 führt weiter an Kep vorbei.
+To the big port. Road 48 goes west to Koh Kong.
+= Zum großen Hafen. Straße 48 führt nach Westen bis Koh Kong.
+South of the big lake, to Thailand. Road 57 goes to Pailin.
+= Südlich des großen Sees, bis Thailand. Straße 57 führt nach Pailin.
+North of the big lake. Road 62 goes to Preah Vihear.
+= Nördlich des großen Sees. Straße 62 führt nach Preah Vihear.
+The whole east, up to Laos. Roads 76 and 78 go into the hills.
+= Der ganze Osten, bis hinauf nach Laos. Die Straßen 76 und 78 führen in die Hügel.
+How to read a road number
+= So liest du eine Straßennummer
+Main roads
+= Hauptstraßen
+have one digit. They leave Phnom Penh clockwise:
+= haben eine Ziffer. Sie verlassen Phnom Penh im Uhrzeigersinn:
+southeast,
+= nach Südosten,
+south,
+= nach Süden,
+and
+= und
+to the coast,
+= an die Küste,
+northwest,
+= nach Nordwesten,
+north,
+= nach Norden,
+northeast.
+= nach Nordosten.
+A road with
+= Eine Straße mit
+two digits
+= zwei Ziffern
+belongs to the main road with its
+= gehört zur Hauptstraße mit ihrer
+first digit
+= ersten Ziffer
+leaves road
+= verlässt Straße
+in Battambang,
+= in Battambang,
+in Kampot,
+= in Kampot,
+in Snuol.
+= in Snuol.
+The number is on white stones with a red top, one every kilometer.
+= Die Nummer steht auf weißen Steinen mit roter Spitze, einer pro Kilometer.
+Three digits
+= Drei Ziffern
+follow another order: no area. They are not asked.
+= folgen einer anderen Ordnung: kein Gebiet. Sie werden nicht gefragt.
+Wikipedia: roads in Cambodia
+= Wikipedia: Straßen in Kambodscha
+The main roads with their start and end.
+= Die Hauptstraßen mit Anfang und Ende.
+The main roads:
+= Die Hauptstraßen:
+and its pages about the single roads. The roads with two digits: pages about districts and provinces in the English and the
+= und die Seiten dort über die einzelnen Straßen. Die Straßen mit zwei Ziffern: Seiten über Bezirke und Provinzen in der englischen und der
+Khmer Wikipedia
+= Khmer-Wikipedia
+, and reports about road works by the Asian Development Bank, JICA, Xinhua and China Daily. Checked with 20 roads: all of them belong to the main road with their first digit. One road breaks the rule: the new road 10 from Koh Kong to Battambang. The short road 8 in the southeast is left out. The areas are no official borders: every place has the digit that most roads around it have. The roads are drawn through their towns (
+= , und Berichte über Straßenbau von der Asiatischen Entwicklungsbank, JICA, Xinhua und China Daily. Geprüft mit 20 Straßen: Alle gehören zur Hauptstraße mit ihrer ersten Ziffer. Eine Straße bricht die Regel: die neue Straße 10 von Koh Kong nach Battambang. Die kurze Straße 8 im Südosten fehlt. Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer der meisten Straßen um ihn herum. Die Straßen sind durch ihre Orte gezeichnet (
+, CC BY 4.0), so they are not exact. Borders, towns and road map:
+= , CC BY 4.0), also nicht genau. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The south: 1 to 4
+= Der Süden: 1 bis 4
+From Vietnam to the coast: 1, 2, 3, 4. The coast has two digits: Kampot and Kep 3, Sihanoukville and Koh Kong 4.
+= Von Vietnam bis zur Küste: 1, 2, 3, 4. Die Küste hat zwei Ziffern: Kampot und Kep 3, Sihanoukville und Koh Kong 4.
+you already know the south
+= du kennst schon den Süden
+the next ones go around the big lake
+= die nächsten führen um den großen See
+The north: 5 to 7
+= Der Norden: 5 bis 7
+The big lake is between 5 and 6. Both end in the west, close to Thailand. Road 7 is the only one that does not start in Phnom Penh: it leaves road 6 in Skuon.
+= Der große See liegt zwischen 5 und 6. Beide enden im Westen, nahe an Thailand. Nur Straße 7 beginnt nicht in Phnom Penh: Sie verlässt Straße 6 in Skuon.
+All digits
+= Alle Ziffern
+All main roads meet in Phnom Penh, so there the number says little. Samraong in the north is reached by two: 56 from Sisophon and 68 from road 6.
+= Alle Hauptstraßen treffen sich in Phnom Penh, dort sagt die Nummer wenig. Nach Samraong im Norden führen zwei: 56 von Sisophon und 68 von Straße 6.
+
+## phone-codes-bangladesh
+Phone codes of Bangladesh
+= Vorwahlen in Bangladesch
+031 is Chattogram, 0821 is Sylhet. The digit after the 0 gives you one of {n} parts of the country.
+= 031 ist Chittagong, 0821 ist Sylhet. Die Ziffer nach der 0 verrät dir einen von {n} Landesteilen.
+Bangladesh
+= Bangladesch
+e.g. 0821 712 345 or Khulna
+= z. B. 0821 712 345 oder Khulna
+Dhaka
+= Dhaka
+The southeast
+= Der Südosten
+The southwest
+= Der Südwesten
+The north
+= Der Norden
+The west
+= Der Westen
+The east
+= Der Osten
+Around Dhaka
+= Rund um Dhaka
+North of Dhaka
+= Nördlich von Dhaka
+Only the capital and the towns at its edge.
+= Nur die Hauptstadt und die Orte an ihrem Rand.
+From Noakhali and Feni down to Cox's Bazar: 031 is Chattogram.
+= Von Noakhali und Feni bis Cox's Bazar: 031 ist Chittagong.
+The whole southwest, up to Jashore: 041 is Khulna, 0431 is Barishal.
+= Der ganze Südwesten, hinauf bis Jashore: 041 ist Khulna, 0431 ist Barishal.
+The northwest corner: 051 is Bogura, 0521 is Rangpur.
+= Die Nordwestecke: 051 ist Bogura, 0521 ist Rangpur.
+All around the capital: 0631 is Faridpur.
+= Rings um die Hauptstadt: 0631 ist Faridpur.
+Along the border with India: 0721 is Rajshahi, 071 is Kushtia.
+= Entlang der Grenze zu Indien: 0721 ist Rajshahi, 071 ist Kushtia.
+From Cumilla up to Sylhet: 081 and 0821.
+= Von Kumilla bis hinauf nach Sylhet: 081 und 0821.
+091 is Mymensingh, 0921 is Tangail.
+= 091 ist Maimansingh, 0921 ist Tangail.
+The
+= Die
+digit after the 0
+= Ziffer nach der 0
+is the part of the country:
+= ist der Landesteil:
+is Chattogram,
+= ist Chittagong,
+is Khulna,
+= ist Khulna,
+is Rangpur,
+= ist Rangpur,
+is Rajshahi,
+= ist Rajshahi,
+is Sylhet.
+= ist Sylhet.
+is a mobile phone: no place. Most numbers on signs are like that.
+= ist ein Handy: kein Ort. Die meisten Nummern auf Schildern sind so.
+is Dhaka only on old signs, with up to eight more digits. New numbers have 02 and
+= ist nur auf alten Schildern Dhaka, mit bis zu acht weiteren Ziffern. Neue Nummern haben 02 und
+nine
+= neun
+more, in the whole country.
+= weitere, im ganzen Land.
+Many signs have Bengali digits. From 0 to 9:
+= Viele Schilder haben bengalische Ziffern. Von 0 bis 9:
+From abroad the 0 is missing: +880 31.
+= Aus dem Ausland fehlt die 0: +880 31.
+Wikipedia: phone numbers in Bangladesh
+= Wikipedia: Telefonnummern in Bangladesch
+The old codes with their districts.
+= Die alten Vorwahlen mit ihren Distrikten.
+, compared with the phone list of
+= , verglichen mit der Telefonliste von
+libphonenumber
+= libphonenumber
+. Only codes that are the same in both are asked. Magura and Gopalganj have two different codes in these lists. Since 2020 the numbers are changed step by step (
+= . Gefragt werden nur Vorwahlen, die in beiden gleich sind. Magura und Gopalganj haben in diesen Listen zwei verschiedene Vorwahlen. Seit 2020 werden die Nummern nach und nach umgestellt (
+The Business Standard
+= The Business Standard
+), so the codes here help with old signs. The areas are estimated: inside a division every place has the digit of the nearest town. Close to a line the real code can differ. Places with Street View:
+= ), die Vorwahlen hier helfen also bei alten Schildern. Die Gebiete sind geschätzt: In einer Division hat jeder Ort die Ziffer der nächsten Stadt. Nahe an einer Linie kann die echte Vorwahl anders sein. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+The south and the middle: 02, 03, 04, 06
+= Der Süden und die Mitte: 02, 03, 04, 06
+2 is Dhaka, 6 is the land around it. The coast has two digits: 3 in the east with Chattogram, 4 in the west with Khulna and Barishal.
+= 2 ist Dhaka, 6 das Land darum herum. Die Küste hat zwei Ziffern: 3 im Osten mit Chittagong, 4 im Westen mit Khulna und Barishal.
+you already know the south
+= den Süden kennst du schon
+the next ones are the north and the borders
+= als Nächstes kommen der Norden und die Ränder
+The north and the borders: 05, 07, 08, 09
+= Der Norden und die Ränder: 05, 07, 08, 09
+From west to east: 7 Rajshahi, 5 Bogura and Rangpur, 9 Mymensingh, 8 Sylhet. 8 is long: it goes down to Cumilla, next to the 3 of Chattogram.
+= Von West nach Ost: 7 Rajshahi, 5 Bogura und Rangpur, 9 Maimansingh, 8 Sylhet. Die 8 ist lang: Sie reicht hinunter bis Kumilla, neben die 3 von Chittagong.
+All digits
+= Alle Ziffern
+The digit does not follow the divisions: Bogura is in the division Rajshahi, but has 051. Kushtia is in the division Khulna, but has 071.
+= Die Ziffer folgt nicht den Divisionen: Bogura liegt in der Division Rajshahi, hat aber 051. Kushtia liegt in der Division Khulna, hat aber 071.
+
+## phone-codes-sri-lanka
+Phone codes of Sri Lanka
+= Vorwahlen in Sri Lanka
+021 is Jaffna, 081 is Kandy: {n} area codes on shop signs, and the first digit is the part of the island.
+= 021 ist Jaffna, 081 ist Kandy: {n} Vorwahlen auf Ladenschildern, und die erste Ziffer ist der Teil der Insel.
+Sri Lanka
+= Sri Lanka
+e.g. 081 2 234 567 or Galle
+= z. B. 081 2 234 567 oder Galle
+The north
+= Der Norden
+The south
+= Der Süden
+The east
+= Der Osten
+The hills
+= Das Bergland
+Around Colombo
+= Rund um Colombo
+02, from the top down: 021 is Jaffna, 027 is Polonnaruwa.
+= 02, von oben nach unten: 021 ist Jaffna, 027 ist Polonnaruwa.
+011 is Colombo. 03 is the coast and the land around it.
+= 011 ist Colombo. 03 sind die Küste und das Land darum herum.
+04 and 09: the south coast and Ratnapura.
+= 04 und 09: die Südküste und Ratnapura.
+05 and 08: Kandy, tea hills and the land east of them.
+= 05 und 08: Kandy, die Teeberge und das Land östlich davon.
+06 is the east coast. Only Matale is inland.
+= 06 ist die Ostküste. Nur Matale liegt im Inneren.
+The biggest city and its suburbs.
+= Die größte Stadt und ihre Vororte.
+The top of the island, with Kilinochchi and Mullaitivu.
+= Die Spitze der Insel, mit Kilinochchi und Mullaitivu.
+The northwest coast, close to India.
+= Die Nordwestküste, nahe an Indien.
+Inland, between Jaffna and Anuradhapura.
+= Im Inneren, zwischen Jaffna und Anuradhapura.
+The wide dry land in the north, with the old royal city.
+= Das weite trockene Land im Norden, mit der alten Königsstadt.
+On the east coast, but with a 2.
+= An der Ostküste, aber mit einer 2.
+Inland, the second old royal city.
+= Im Inneren, die zweite alte Königsstadt.
+The coast at the airport.
+= Die Küste beim Flughafen.
+The long west coast north of Negombo, up to Puttalam.
+= Die lange Westküste nördlich von Negombo, bis hinter Puttalam.
+Inland, northeast of Colombo.
+= Im Inneren, nordöstlich von Colombo.
+The coast south of Panadura, with Beruwala.
+= Die Küste südlich von Panadura, mit Beruwala.
+Between Colombo and Kandy.
+= Zwischen Colombo und Kandy.
+The east end of the Colombo district.
+= Das Ostende des Distrikts Colombo.
+Inland, northwest of Kandy.
+= Im Inneren, nordwestlich von Kandy.
+The coast right south of Colombo.
+= Die Küste direkt südlich von Colombo.
+The southern tip.
+= Die Südspitze.
+Inland, the land of gems.
+= Im Inneren, das Land der Edelsteine.
+The dry southeast coast.
+= Die trockene Südostküste.
+The southwest corner, with a digit of its own.
+= Die Südwestecke, mit einer eigenen Ziffer.
+Tea hills, west of Nuwara Eliya.
+= Teeberge, westlich von Nuwara Eliya.
+The highest town.
+= Die höchste Stadt.
+South of Kandy, in the same district.
+= Südlich von Kandy, im selben Distrikt.
+The east of the hills and the land below them, with Monaragala.
+= Der Osten des Berglands und das Land darunter, mit Monaragala.
+South of Badulla, with Ella.
+= Südlich von Badulla, mit Ella.
+The old royal city in the middle, with a digit of its own.
+= Die alte Königsstadt in der Mitte, mit einer eigenen Ziffer.
+Inland in the east.
+= Im Osten, nicht an der Küste.
+The coast with long lagoons.
+= Die Küste mit langen Lagunen.
+North of Kandy, in the middle of the island.
+= Nördlich von Kandy, mitten auf der Insel.
+A short piece of coast south of Batticaloa.
+= Ein kurzes Stück Küste südlich von Batticaloa.
+The first
+= Die ersten
+are the area code. Two of them already show the part of the island:
+= sind die Vorwahl. Schon zwei davon zeigen den Teil der Insel:
+is the north: 021 is Jaffna, 025 is Anuradhapura.
+= ist der Norden: 021 ist Jaffna, 025 ist Anuradhapura.
+is Colombo,
+= ist Colombo,
+is around it: 031 is Negombo.
+= liegt darum herum: 031 ist Negombo.
+are the south: 041 is Matara, 091 is Galle.
+= sind der Süden: 041 ist Matara, 091 ist Galle.
+are the hills: 052 is Nuwara Eliya, 081 is Kandy.
+= sind das Bergland: 052 ist Nuwara Eliya, 081 ist Kandy.
+is the east: 065 is Batticaloa.
+= ist der Osten: 065 ist Batticaloa.
+is a mobile phone: no place. From abroad the 0 is missing: +94 81.
+= ist ein Handy: kein Ort. Aus dem Ausland fehlt die 0: +94 81.
+Wikipedia: phone numbers in Sri Lanka
+= Wikipedia: Telefonnummern in Sri Lanka
+All codes with their districts.
+= Alle Vorwahlen mit ihren Distrikten.
+, compared with the phone list of
+= , verglichen mit der Telefonliste von
+libphonenumber
+= libphonenumber
+and the numbers of the
+= und den Nummern der
+district offices
+= Distriktämter
+. 021 for Kilinochchi and Mullaitivu comes from these offices. Seven districts have two or three codes. Nobody publishes the lines between them, so every place there has the code of the nearest town. Places with Street View:
+= . 021 für Kilinochchi und Mullaitivu kommt von diesen Ämtern. Sieben Distrikte haben zwei oder drei Vorwahlen. Niemand veröffentlicht die Linien dazwischen, deshalb hat dort jeder Ort die Vorwahl der nächsten Stadt. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+The north: 02
+= Der Norden: 02
+021 to 027
+= 021 bis 027
+From the top down: 21 Jaffna, 23 Mannar, 24 Vavuniya, 25 Anuradhapura, 26 Trincomalee, 27 Polonnaruwa.
+= Von oben nach unten: 21 Jaffna, 23 Mannar, 24 Vavuniya, 25 Anuradhapura, 26 Trincomalee, 27 Polonnaruwa.
+you already know the north
+= den Norden kennst du schon
+the next ones are around Colombo
+= als Nächstes geht es rund um Colombo
+Around Colombo: 01 and 03
+= Rund um Colombo: 01 und 03
+011 to 038
+= 011 bis 038
+On the coast, from north to south: 32 Chilaw, 31 Negombo, 11 Colombo, 38 Panadura, 34 Kalutara. Inland: 33 Gampaha, 36 Avissawella, 35 Kegalle, 37 Kurunegala.
+= An der Küste, von Nord nach Süd: 32 Chilaw, 31 Negombo, 11 Colombo, 38 Panadura, 34 Kalutara. Im Inneren: 33 Gampaha, 36 Avissawella, 35 Kegalle, 37 Kurunegala.
+you already know the north and the west
+= den Norden und den Westen kennst du schon
+the next ones are the south and the east
+= als Nächstes kommen der Süden und der Osten
+The south and the east: 04, 09, 06
+= Der Süden und der Osten: 04, 09, 06
+041 to 067, 091
+= 041 bis 067, 091
+On the south coast, from west to east: 91 Galle, 41 Matara, 47 Hambantota. On the east coast, from south to north: 67 Kalmunai, 65 Batticaloa. 66 breaks the rule: Matale is next to Kandy.
+= An der Südküste, von West nach Ost: 91 Galle, 41 Matara, 47 Hambantota. An der Ostküste, von Süd nach Nord: 67 Kalmunai, 65 Batticaloa. 66 bricht die Regel: Matale liegt neben Kandy.
+you already know all coasts
+= alle Küsten kennst du schon
+the next ones are in the hills
+= als Nächstes geht es ins Bergland
+The hills: 05 and 08
+= Das Bergland: 05 und 08
+051 to 057, 081
+= 051 bis 057, 081
+From Kandy to the south and then east: 81 Kandy, 54 Nawalapitiya, 51 Hatton, 52 Nuwara Eliya, 57 Bandarawela, 55 Badulla.
+= Von Kandy nach Süden und dann nach Osten: 81 Kandy, 54 Nawalapitiya, 51 Hatton, 52 Nuwara Eliya, 57 Bandarawela, 55 Badulla.
+Two towns are not where their digit is: Trincomalee, 26, is on the east coast. Matale, 66, is in the middle.
+= Zwei Städte liegen nicht dort, wo ihre Ziffer ist: Trincomalee, 26, liegt an der Ostküste. Matale, 66, liegt in der Mitte.
+
+## phone-codes-bhutan
+Phone codes of Bhutan
+= Vorwahlen in Bhutan
+02 is Thimphu, 08 is Paro. The first digit of a landline number gives you one of {n} areas.
+= 02 ist Thimphu, 08 ist Paro. Die erste Ziffer einer Festnetznummer verrät dir eins von {n} Gebieten.
+Bhutan
+= Bhutan
+e.g. 08 271 234 or Thimphu
+= z. B. 08 271 234 oder Thimphu
+Around the capital
+= Rund um die Hauptstadt
+The capital, and the valleys of Punakha and Wangdue east of it.
+= Die Hauptstadt und östlich davon die Täler von Punakha und Wangdue.
+Also Zhemgang, down to the south.
+= Auch Zhemgang, bis hinunter in den Süden.
+Four districts, up to China.
+= Vier Distrikte, bis hinauf nach China.
+The main gate to India.
+= Das wichtigste Tor nach Indien.
+Along the border with India, and the hills above it.
+= Entlang der Grenze zu Indien, und die Hügel darüber.
+The southeast corner, with Pemagatshel.
+= Die Südostecke, mit Pemagatshel.
+The valley with the airport, and the north of Chhukha.
+= Das Tal mit dem Flughafen und der Norden von Chhukha.
+A landline number starts with
+= Eine Festnetznummer beginnt mit
+0 and one digit
+= 0 und einer Ziffer
+, then come six more:
+= , dann kommen sechs weitere:
+In the north, from west to east:
+= Im Norden, von West nach Ost:
+is Thimphu,
+= ist Thimphu,
+is Trongsa,
+= ist Trongsa,
+is Trashigang.
+= ist Trashigang.
+At the border with India, from west to east:
+= An der Grenze zu Indien, von West nach Ost:
+is Phuentsholing,
+= ist Phuentsholing,
+is Gelephu,
+= ist Gelephu,
+is Samdrup Jongkhar.
+= ist Samdrup Jongkhar.
+is Paro, in the west.
+= ist Paro, im Westen.
+Eight digits that start with
+= Acht Ziffern mit
+are a mobile phone: no place. From abroad the 0 is missing: +975 2.
+= am Anfang sind ein Handy: kein Ort. Aus dem Ausland fehlt die 0: +975 2.
+Wikipedia: phone numbers in Bhutan
+= Wikipedia: Telefonnummern in Bhutan
+All codes with their places.
+= Alle Vorwahlen mit ihren Orten.
+, compared with the phone list of
+= , verglichen mit der Telefonliste von
+libphonenumber
+= libphonenumber
+. The district Chhukha has two codes, 05 in the south and 08 in the north. Nobody publishes the line between them, so every place there has the code of the nearest town. Two small corners are not shown: Panbang has 06 and Lhamoizingkha has 05. Places with Street View:
+= . Der Distrikt Chhukha hat zwei Vorwahlen, 05 im Süden und 08 im Norden. Niemand veröffentlicht die Linie dazwischen, deshalb hat dort jeder Ort die Vorwahl der nächsten Stadt. Zwei kleine Ecken fehlen: Panbang hat 06 und Lhamoizingkha 05. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+The north: 08, 02, 03, 04
+= Der Norden: 08, 02, 03, 04
+From west to east: 8 Paro, 2 Thimphu, 3 Trongsa, 4 Trashigang. Only Paro does not fit into the row.
+= Von West nach Ost: 8 Paro, 2 Thimphu, 3 Trongsa, 4 Trashigang. Nur Paro passt nicht in die Reihe.
+you already know the north
+= den Norden kennst du schon
+the next ones are at the border with India
+= als Nächstes geht es an die Grenze zu Indien
+The south: 05, 06, 07
+= Der Süden: 05, 06, 07
+Three towns at the border with India, from west to east: 5 Phuentsholing, 6 Gelephu, 7 Samdrup Jongkhar.
+= Drei Städte an der Grenze zu Indien, von West nach Ost: 5 Phuentsholing, 6 Gelephu, 7 Samdrup Jongkhar.
+2 3 4 above, 5 6 7 below, both from west to east. 8 is Paro.
+= 2 3 4 oben, 5 6 7 unten, beide von West nach Ost. 8 ist Paro.
+
+## phone-codes-nepal
+Phone codes of Nepal
+= Vorwahlen in Nepal
+061 is Pokhara, 021 is Biratnagar. The digit after the 0 rises from east to west, one of {n} areas.
+= 061 ist Pokhara, 021 ist Biratnagar. Die Ziffer nach der 0 steigt von Ost nach West und verrät eins von {n} Gebieten.
+Nepal
+= Nepal
+e.g. 061 523 456 or Butwal
+= z. B. 061 523 456 oder Butwal
+The capital
+= Die Hauptstadt
+The east end
+= Ganz im Osten
+Southeast of the capital
+= Südöstlich der Hauptstadt
+South of the capital
+= Südlich der Hauptstadt
+West of the capital
+= Westlich der Hauptstadt
+The south in the middle
+= Der Süden in der Mitte
+The west end
+= Ganz im Westen
+01 is the valley with Patan and Bhaktapur. 010 and 011 are around it.
+= 01 ist das Tal mit Patan und Bhaktapur. 010 und 011 liegen darum herum.
+021 is Biratnagar, 025 is Dharan, 027 is Ilam.
+= 021 ist Biratnagar, 025 ist Dharan, 027 ist Ilam.
+031 is Rajbiraj, 033 is Lahan.
+= 031 ist Rajbiraj, 033 ist Lahan.
+041 is Janakpur, 046 is Malangawa.
+= 041 ist Janakpur, 046 ist Malangawa.
+051 is Birgunj at the border, 056 is Bharatpur at the national park.
+= 051 ist Birgunj an der Grenze, 056 ist Bharatpur am Nationalpark.
+061 is Pokhara, 069 is Jomsom in the high mountains.
+= 061 ist Pokhara, 069 ist Jomsom im Hochgebirge.
+071 is Butwal and Lumbini, 075 is Tansen.
+= 071 ist Butwal und Lumbini, 075 ist Tansen.
+From the plain to the mountains: 081 is Nepalgunj, 083 is Surkhet.
+= Von der Ebene bis ins Gebirge: 081 ist Nepalgunj, 083 ist Surkhet.
+091 is Dhangadhi, 099 is Mahendranagar.
+= 091 ist Dhangadhi, 099 ist Mahendranagar.
+The
+= Die
+digit after the 0
+= Ziffer nach der 0
+rises from
+= steigt von
+east to west
+= Ost nach West
+is Biratnagar,
+= ist Biratnagar,
+is Janakpur,
+= ist Janakpur,
+is Pokhara,
+= ist Pokhara,
+is Nepalgunj,
+= ist Nepalgunj,
+is Dhangadhi.
+= ist Dhangadhi.
+Only
+= Nur
+does not fit: it is Kathmandu, between 4 and 5.
+= passt nicht: Das ist Kathmandu, zwischen 4 und 5.
+Ten digits that start with
+= Zehn Ziffern mit
+are a mobile phone: no place. Many numbers on signs are like that.
+= am Anfang sind ein Handy: kein Ort. Viele Nummern auf Schildern sind so.
+Many signs have Nepali digits. From 0 to 9:
+= Viele Schilder haben nepalesische Ziffern. Von 0 bis 9:
+From abroad the 0 is missing: +977 61.
+= Aus dem Ausland fehlt die 0: +977 61.
+Wikipedia: phone numbers in Nepal
+= Wikipedia: Telefonnummern in Nepal
+The codes with their towns.
+= Die Vorwahlen mit ihren Städten.
+, compared with the lists of
+= , verglichen mit den Listen von
+Prokerala
+= Prokerala
+Top Nepali
+= Top Nepali
+and with numbers of airline offices. The first digit follows the 14 zones that Nepal had until 2015. Checked with 33 codes: all of them are in the zone of their digit. The high northwest has few numbers, there the 8 comes only from the two lists. Places with Street View:
+= und mit Nummern von Büros der Fluglinien. Die erste Ziffer folgt den 14 Zonen, die Nepal bis 2015 hatte. Geprüft mit 33 Vorwahlen: Alle liegen in der Zone ihrer Ziffer. Der hohe Nordwesten hat wenige Nummern, dort kommt die 8 nur aus den beiden Listen. Orte mit Street View:
+. Borders and road map:
+= . Grenzen und Straßenkarte:
+, simplified. Towns:
+= , vereinfacht. Orte:
+(CC BY 4.0).
+= (CC BY 4.0).
+From the east to the capital: 02, 03, 04, 01
+= Vom Osten zur Hauptstadt: 02, 03, 04, 01
+From the east: 2 Biratnagar, 3 Lahan, 4 Janakpur. Then comes Kathmandu with its own digit, 1.
+= Von Osten: 2 Biratnagar, 3 Lahan, 4 Janakpur. Dann kommt Kathmandu mit seiner eigenen Ziffer, 1.
+you already know the east
+= den Osten kennst du schon
+the next ones are the west
+= als Nächstes kommt der Westen
+From the capital to the west: 05 to 09
+= Von der Hauptstadt nach Westen: 05 bis 09
+5 is south of Kathmandu: Birgunj and Bharatpur. 6 and 7 are one above the other: 6 Pokhara in the mountains, 7 Butwal in the south. 8 Nepalgunj and 9 Dhangadhi are the west.
+= 5 liegt südlich von Kathmandu: Birgunj und Bharatpur. 6 und 7 liegen übereinander: 6 Pokhara in den Bergen, 7 Butwal im Süden. 8 Nepalgunj und 9 Dhangadhi sind der Westen.
+All digits
+= Alle Ziffern
+2 3 4, then 1 for Kathmandu, then 5 6 7 8 9: that is the whole country from east to west.
+= 2 3 4, dann 1 für Kathmandu, dann 5 6 7 8 9: Das ist das ganze Land von Ost nach West.

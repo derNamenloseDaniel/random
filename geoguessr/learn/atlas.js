@@ -26,17 +26,20 @@ window.Atlas = (() => {
   }
   for (const k in A.items) B[k] = A.items[k][3];
 
-  /* ---- the names: small countries choose their place first, a name without room is left out ---- */
-  function place() {
+  /* ---- the names: small countries choose their place first, a name without room is left out.
+     Is a big country without one (India, between its small neighbors), it chooses first and the others again ---- */
+  function place(before = []) {
     const W = map.clientWidth, H = map.clientHeight, own = map.getBoundingClientRect(), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const taken = ["#wquiz", "#akey", "#azoom"].map(s => $(s).getBoundingClientRect()).filter(r => r.width).map(r => [r.left - own.left - 4, r.top - own.top - 4, r.right - own.left + 4, r.bottom - own.top + 4]);
-    const at = k => { const b = B[k]; return [b[0] * V.s + V.x, b[1] * V.s + V.y, b[2] * V.s + V.x, b[3] * V.s + V.y]; }, size = k => (B[k][2] - B[k][0]) * (B[k][3] - B[k][1]), all = Object.keys(tags), first = k => (k === open ? 0 : k === now ? 1 : found.includes(k) ? 2 : 3);
-    for (const k of all.sort((a, b) => first(a) - first(b) || size(a) - size(b))) {
+    const at = k => { const b = B[k]; return [b[0] * V.s + V.x, b[1] * V.s + V.y, b[2] * V.s + V.x, b[3] * V.s + V.y]; }, size = k => (B[k][2] - B[k][0]) * (B[k][3] - B[k][1]), all = Object.keys(tags), first = k => (k === open ? 0 : k === now ? 1 : found.includes(k) ? 2 : /some|done/.test(tags[k].className) ? 2.5 /* started: the name with its percent comes before the new ones */ : 3), rank = k => before.includes(k) ? Math.min(first(k), 2.4) : first(k), lost = [];
+    for (const k of all.sort((a, b) => rank(a) - rank(b) || size(a) - size(b))) {
       const t = tags[k], w = t.offsetWidth, h = t.offsetHeight, b = at(k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, big = b[2] - b[0] > w * .7 && b[3] - b[1] > h * .9;
       const q = (x, y) => [x, y, x + w, y + h], tries = [...big ? [q(cx - w / 2, cy - h / 2), q(cx - w / 2, cy + 4), q(cx - w / 2, cy - h - 4)] : [], q(b[2] + 5, cy - h / 2), q(b[0] - w - 5, cy - h / 2), q(cx - w / 2, b[1] - h - 4), q(cx - w / 2, b[3] + 4), q(b[2] + 3, b[1] - h), q(b[0] - w - 3, b[1] - h), q(b[2] + 3, b[3]), q(b[0] - w - 3, b[3])];
       const small = withMaps.filter(o => o !== k && size(o) < 9000).map(at), bare = narrow() && settled && first(k) > 2 /* a small map as a whole: names would cover the countries, the list below has them all. They come when one zooms in */, free = r => r[0] > 2 && r[1] > 2 && r[2] < W - 2 && r[3] < H - 2 && !taken.some(o => hit(r, o)) && !small.some(o => hit(r, o)), spot = !bare && tries.find(free), r = bare ? null : spot || k === open && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, cy - h / 2, H - h - 4)) || k === hover && q(clamp(4, cx - w / 2, W - w - 4), clamp(4, b[1] - h - 6, H - h - 4)); t.tight = !spot; // no room, as for Austria: the name comes when you zoom in or point at the country
       t.style.visibility = r ? "" : "hidden"; if (r) { t.style.transform = `translate(${Math.round(r[0])}px,${Math.round(r[1])}px)`; t.at = r; if (spot || k === open) taken.push([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3]); }
+      if (!spot && !bare && b[2] - b[0] > w * 1.2 && b[3] - b[1] > h * 3) lost.push(k);
     }
+    if (lost.length && !before.length) place(lost);
   }
   function frame() { g.setAttribute("transform", `translate(${V.x} ${V.y}) scale(${V.s})`); map.classList.toggle("near", !settled); $("#aout").disabled = settled; place(); hang(); }
 
@@ -76,7 +79,8 @@ window.Atlas = (() => {
     // the panel on the map: one suggestion, the world quiz, the watch list while something is on it, and the way to all the others. The kinds of world quizzes are in the menu "Solo" (nav.js) and in the list
     const w = sum([mapOf("world")].filter(Boolean)), kept = Later.list().length; $("#wquiz").innerHTML = `${onwardHTML()}<button class="djoin" data-join>${Duel.PARTY}<span>Party</span></button><a href="learnable-world.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19M2.500 12h19M12 2.500c-6 5.500-6 13.500 0 19M12 2.500c6 5.500 6 13.500 0 19" fill="none" stroke="currentColor" stroke-width="1.800"/></svg><span><b><span>World quiz</span>${Unseen.flag(Unseen.of(mapOf("world")))}</b><span class="small">${w.tried ? `${w.done} of ${w.n} learned` : "Countries, flags, capitals"}</span></span><i class="bar"><i style="width:${w.done / w.n * 100}%"></i><i class="part" style="width:${w.part / w.n * 100}%"></i></i></a>${kept ? `<button type="button" class="wmore" data-watch>${NAV.pic("later")}<b>Watch list</b><span class="small">${kept === 1 ? "1 quiz" : `${kept} quizzes`}</span></button>` : ""}<button type="button" class="wmore" id="wall" data-v="list"><svg class="npic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg><b><span>More quizzes</span>${Unseen.flag(Unseen.any())}</b><span class="small">All countries and topics</span></button>`;
     $("#akey").innerHTML = tried ? `<span class="new">Not started</span><span class="some">Started</span><span class="done">Learned</span>` : "Click a colored country to see what you can learn there.";
-    $("#alist").innerHTML = withMaps.map(k => [k, nameIn(k), sum(mine(k))]).sort((a, b) => a[1].localeCompare(b[1])).map(([k, n, p]) => `<li><button data-k="${k}" class="${state(p)}${cls(k)}"${gain(k)}${state(p) === "some" ? ` style="--c:${color(p)}"` : ""}>${esc(n)}${Unseen.flag(isNew(k))}${p.tried ? `<small>${p.done === p.n ? "✓" : percent(p) + "%"}</small>` : ""}</button></li>`).join("");
+    // &shy;: "Nordmazedonien 88%" is wider than half of a phone, so the word may break there
+    $("#alist").innerHTML = withMaps.map(k => [k, nameIn(k), sum(mine(k))]).sort((a, b) => a[1].localeCompare(b[1])).map(([k, n, p]) => `<li><button data-k="${k}" class="${state(p)}${cls(k)}"${gain(k)}${state(p) === "some" ? ` style="--c:${color(p)}"` : ""}>${esc(n).replace(/^Nord(?=[a-z])/, "$&&shy;")}${Unseen.flag(isNew(k))}${p.tried ? `<small>${p.done === p.n ? "✓" : percent(p) + "%"}</small>` : ""}</button></li>`).join("");
     frame();
   }
   /* what the search found: [country], and the one that is chosen in the list */

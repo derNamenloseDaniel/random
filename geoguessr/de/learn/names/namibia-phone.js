@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/namibia-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"62":{"n":"Rund um Windhoek"},"63":{"n":"Der Süden"},"64":{"n":"Die Küste"},"65":{"n":"Der Norden"},"66":{"n":"Der Nordosten"},"67":{"n":"Zwischen Windhoek und dem Norden"}}}},"base":{"names":{"1":{"0":"Botsuana"},"2":{"0":"Südafrika"}}}},"also":{"Botswana":"Botsuana"}});

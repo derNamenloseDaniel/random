@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-laos.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Laos</title>
+<meta name="description" content="021 is Vientiane, 071 is Luang Prabang: 17 codes, one for each province, and the first digit is the part of the country.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Laos">
+<meta property="og:description" content="021 is Vientiane, 071 is Luang Prabang: 17 codes, one for each province, and the first digit is the part of the country.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-laos.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-laos-1.jpg?v=3f158d27">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Laos, 17 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-laos.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/laos-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Laos", text:"021 is Vientiane, 071 is Luang Prabang: {n} codes, one for each province, and the first digit is the part of the country."}
+  },
+  key:"laos-phone", id:"lacodes", country:"Laos", placeholder:"e.g. 071 212 345 or Pakse", search:"laos phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{1:{n:"The middle", h:36, s:84, k:"02 is Vientiane, 05 is east of it along the Mekong."}, 2:{n:"The south", h:350, s:66, k:"03 and 04, from Savannakhet down to Cambodia."}, 3:{n:"The north", h:214, s:72, k:"06 is the east, 07 is around Luang Prabang, 08 is the top."}},
+    hints:{21:"The capital and a small area around it.", 23:"North of the capital, with Vang Vieng.", 51:"From the Mekong to Vietnam, with Thakhek.", 54:"East of the capital, along the Mekong.", 31:"The southwest corner, with Pakse.", 34:"North of Pakse, from Thailand to Vietnam.", 36:"The southeast corner.", 38:"Between Salavan and Attapeu, at Vietnam.", 41:"The wide part in the south.",
+      61:"The high plain in the east, with Phonsavan.", 64:"The northeast corner.", 71:"The old royal town, in the middle of the north.", 74:"West of the Mekong, a long strip at Thailand.", 81:"North of Luang Prabang.", 84:"At the Golden Triangle, between Thailand and Myanmar.", 86:"The northwest, at China and Myanmar.", 88:"The top, between China and Vietnam."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The first <b>three digits</b> are the area code, one for each province. Two of them already show the part of the country:</p>
+    <ul><li><b>02</b> is Vientiane, <b>05</b> is east of it: 051 is Thakhek.</li><li><b>03</b> and <b>04</b> are the south: 031 is Pakse, 041 is Savannakhet.</li><li><b>06</b>, <b>07</b> and <b>08</b> are the north: 071 is Luang Prabang.</li></ul>
+    <p>Most numbers on signs start with <b>020</b>: a mobile phone, no place. <b>030</b> is no place either. From abroad the 0 is missing: +856 21.</p>`,
+  // as on real signs: 0xx and six more
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(3);
+    return [`0{} ${a} ${b}`, `0{} ${a} ${b}`, `0{} ${a}${b}`, `0{}-${a}${b}`, `(0{}) ${a} ${b}`, `Tel: 0{} ${a} ${b}`, `Tel: (0{}) ${a}${b}`, `☎ 0{} ${a} ${b}`, `+856 {} ${a} ${b}`, `(856-{}) ${a}${b}`];
+  },
+  parse(text) { // without +856 and the 0, digits only. 20 and 30 are no place
+    const d = text.replace(/^\D*(\+|00)?\s*856(?=\D|\d{8})/, "").replace(/\D/g, "").replace(/^0/, ""); return /^([24-8]|3[1-9])/.test(d) && !/^20/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Laos", "Wikipedia: phone numbers in Laos", "All codes with their provinces."]],
+  about:`Codes and their provinces: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Laos" target="_blank" rel="noopener">Wikipedia</a>. Compared with real numbers from every province: the <a href="http://www.asterism.info/laos/index.html" target="_blank" rel="noopener">airports</a>, the <a href="https://investlaos.gov.la/contact-us/" target="_blank" rel="noopener">offices of the provinces</a> and a hotel in Vang Vieng. Xaisomboun is a new province: it has the code of Vientiane Province, 023, and is not on this map. Places with Street View: <a href="https://en.wikipedia.org/wiki/Google_Street_View_in_Asia" target="_blank" rel="noopener">Wikipedia</a>. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Five towns with Street View", ch:"021 023 031 041 071", keys:["21", "23", "31", "41", "71"], html:`Until now, most of the Street View pictures are from five towns: 21 Vientiane, 23 Vang Vieng, 31 Pakse, 41 Savannakhet, 71 Luang Prabang.`, play:["you already know the five towns", "the next ones are around them"]},
+    {layer:"1", t:"The middle and the south", ch:"031 to 054", keys:["54", "51", "41", "34", "38", "36", "31"], html:`Down the Mekong: 54 Paksan, 51 Thakhek, 41 Savannakhet, 31 Pakse. Behind Pakse, from north to south: 34, 38, 36.`, play:["you already know half of the country", "the next ones are in the mountains of the north"]},
+    {layer:"1", t:"The north", ch:"061 to 088", keys:["61", "64", "71", "74", "81", "84", "86", "88"], html:`6 is the east: 61 Phonsavan, 64 Xam Neua. 7 is the middle: 71 Luang Prabang, 74 west of it. 8 is the top: 81, 84, 86, 88.`},
+    {layer:"1", t:"All area codes", ch:"all", html:`Codes that end in 1 are the towns to know first: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/laos-phone.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/laos-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

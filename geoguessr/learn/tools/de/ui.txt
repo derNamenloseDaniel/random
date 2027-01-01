@@ -2,12 +2,74 @@
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
 ## catalog.js
+One code for each province, and the first digit is the part of the country.
+= Eine Vorwahl für jede Provinz, und die erste Ziffer ist der Landesteil.
+The first digit is the main road, 1 to 7 clockwise around Phnom Penh.
+= Die erste Ziffer ist die Hauptstraße, 1 bis 7 im Uhrzeigersinn um Phnom Penh.
+Two digits give the part of the country away: Where is 071?
+= Zwei Ziffern verraten den Landesteil: Wo ist 071?
+The first digit gives the main road away: Where is road 57?
+= Die erste Ziffer verrät die Hauptstraße: Wo ist Straße 57?
+29 area codes, and the first digit is the part of the island.
+= 29 Vorwahlen, und die erste Ziffer ist der Teil der Insel.
+The first digit is the part of the country.
+= Die erste Ziffer ist der Landesteil.
+One digit gives the part of the country away: Where is 0821?
+= Eine Ziffer verrät den Landesteil: Wo ist 0821?
+Two digits give the part of the island away: Where is 081?
+= Zwei Ziffern verraten den Teil der Insel: Wo ist 081?
+Sri Lanka
+= Sri Lanka
+Bangladesh
+= Bangladesch
+Nepal
+= Nepal
+Bhutan
+= Bhutan
+The first digit rises from east to west, only Kathmandu has the 1.
+= Die erste Ziffer steigt von Ost nach West, nur Kathmandu hat die 1.
+2 3 4 in the north and 5 6 7 in the south run from west to east, 8 is Paro.
+= 2 3 4 im Norden und 5 6 7 im Süden laufen von West nach Ost, 8 ist Paro.
+One digit gives the valley away: Where is 08?
+= Eine Ziffer verrät das Tal: Wo ist 08?
+The first digit rises from east to west: Where is 061?
+= Die erste Ziffer steigt von Ost nach West: Wo ist 061?
 Ghana
 = Ghana
 10 area codes, and the letters of addresses.
 = 10 Vorwahlen und die Buchstaben der Adressen.
 Address codes
 = Adressen
+5 areas by the first digit, then 15 by two digits.
+= 5 Gebiete nach der ersten Ziffer, dann 15 nach zwei Ziffern.
+Eswatini
+= Eswatini
+4 areas, then the code of every town.
+= 4 Gebiete, dann die Nummer jeder Stadt.
+Namibia
+= Namibia
+7 area codes, 061 to 067.
+= 7 Vorwahlen, 061 bis 067.
+3 areas: the first digit is the big road, A1, A2 or A3.
+= 3 Gebiete: Die erste Ziffer ist die große Straße, A1, A2 oder A3.
+4 areas: the C roads count from south to north.
+= 4 Gebiete: Die C-Straßen zählen von Süden nach Norden.
+C roads
+= C-Straßen
+The first digit of a landline number gives the area away: Where is 686 1234?
+= Die erste Ziffer einer Festnetznummer verrät das Gebiet: Wo ist 686 1234?
+Two digits of a landline number lead you to the town: Where is 241 2345?
+= Zwei Ziffern einer Festnetznummer führen dich zur Stadt: Wo ist 241 2345?
+Two digits of a phone number give the region away: Where is 2343 1234?
+= Zwei Ziffern einer Telefonnummer verraten die Region: Wo ist 2343 1234?
+Three digits of a phone number lead you to the town: Where is 236?
+= Drei Ziffern einer Telefonnummer führen dich zur Stadt: Wo ist die 236?
+Three digits of a landline number give the area away: Where is 064?
+= Drei Ziffern einer Festnetznummer verraten das Gebiet: Wo ist die 064?
+A33 or B140? The first digit gives the area away: Where is the A33?
+= A33 oder B140? Die erste Ziffer verrät das Gebiet: Wo ist die A33?
+The first digit climbs from south to north: Where is the C43?
+= Die erste Ziffer steigt von Süden nach Norden: Wo ist die C43?
 Kenya
 = Kenia
 10 zones, then the first three digits. They stand on the boards of schools and churches.
@@ -42,6 +104,12 @@ Sweden
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
 Greece
 = Griechenland
+Georgia
+= Georgien
+Israel
+= Israel
+Jordan
+= Jordanien
 Kazakhstan
 = Kasachstan
 Kyrgyzstan
@@ -66,6 +134,18 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+Only four codes: the north, the south, the capital and the towns around it.
+= Nur vier Vorwahlen: der Norden, der Süden, die Hauptstadt und die Orte darum herum.
+The digit after the 0 gives the part of the country: Where is 03?
+= Die Ziffer nach der 0 verrät den Teil des Landes: Wo ist 03?
+The numbers climb from south to north: the first digit is a strip of the country.
+= Die Nummern steigen von Süd nach Nord: Die erste Ziffer ist ein Streifen des Landes.
+The numbers climb from south to north: Where is road 75?
+= Die Nummern steigen von Süd nach Nord: Wo ist Straße 75?
+3 is the east, 4 the west. The second digit gives the part.
+= 3 ist der Osten, 4 der Westen. Die zweite Ziffer verrät den Teil.
+The first digit tells the east from the west: Where is 0431?
+= Die erste Ziffer trennt Osten und Westen: Wo ist 0431?
 One code for each province, only seven.
 = Eine Vorwahl pro Provinz, nur sieben.
 The digit after 03 gives the province away: Where is 0392?
@@ -207,8 +287,80 @@ slower
 written
 = geschrieben
 ## *
+Cambodia: road numbers. The first digit is the big road: 4 goes to Sihanoukville, 6 to Siem Reap
+= Kambodscha: Straßennummern. Die erste Ziffer ist die große Straße: 4 führt nach Sihanoukville, 6 nach Siem Reap
+Laos: phone codes. 071 is Luang Prabang, 021 is Vientiane
+= Laos: Vorwahlen. 071 ist Luang Prabang, 021 ist Vientiane
+Nepal: phone codes. The digit after the 0 climbs from 2 in the east to 9 in the far west, and 061 is Pokhara
+= Nepal: Vorwahlen. Die Ziffer nach der 0 steigt von 2 im Osten bis 9 im fernen Westen, und 061 ist Pokhara
+Sri Lanka, Bangladesh and Bhutan: phone codes. 021 in Sri Lanka is Jaffna, in the far north
+= Sri Lanka, Bangladesch und Bhutan: Vorwahlen. 021 ist in Sri Lanka Jaffna, ganz im Norden
+Privacy: the text now says party, as everywhere else, no longer live duel
+= Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell
+Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
+= Uruguay: Vorwahlen. 47 ist der Nordwesten, und 4722 ist Paysandú
+Bolivia: phone codes. 2 is the high west, and 25 is Oruro
+= Bolivien: Vorwahlen. 2 ist der hohe Westen, und 25 ist Oruro
+Paraguay: the main roads. PY02 runs from Asunción to Ciudad del Este
+= Paraguay: die Hauptstraßen. Die PY02 führt von Asunción nach Ciudad del Este
+Peru, Spain, the Philippines, Indonesia, France, the USA, Turkey and Australia: the lessons now end with the whole map at once, clicked and written
+= Peru, Spanien, Philippinen, Indonesien, Frankreich, USA, Türkei und Australien: Die Lektionen enden jetzt mit der ganzen Karte auf einmal, angeklickt und geschrieben
+Georgia: phone codes. 3 is the east and 4 the west: 0341 is Rustavi, 0431 is Kutaisi, 0422 is Batumi
+= Georgien: Vorwahlen. 3 ist der Osten und 4 der Westen: 0341 ist Rustawi, 0431 ist Kutaissi, 0422 ist Batumi
+Israel: road numbers. They climb from south to north: 12 is at Eilat, 44 at Tel Aviv, 75 at Haifa
+= Israel: Straßennummern. Sie steigen von Süd nach Nord: 12 ist bei Eilat, 44 bei Tel Aviv, 75 bei Haifa
+Jordan: phone codes. 02 is the north with Irbid, 03 the south with Petra and Aqaba
+= Jordanien: Vorwahlen. 02 ist der Norden mit Irbid, 03 der Süden mit Petra und Akaba
+Botswana: road numbers and phone codes. The A33 is in the north, and 686 1234 is a number in Maun
+= Botsuana: Straßennummern und Telefonnummern. Die A33 liegt im Norden, und 686 1234 ist eine Nummer in Maun
+Namibia: C roads and phone codes. C12 is in the south, C46 in the far north, and 064 is the coast
+= Namibia: C-Straßen und Vorwahlen. Die C12 liegt im Süden, die C46 ganz im Norden, und 064 ist die Küste
+Eswatini: phone codes. 2404 is Mbabane, 2505 is Manzini
+= Eswatini: Telefonnummern. 2404 ist Mbabane, 2505 ist Manzini
 Nigeria: the lesson now ends with all states and all capitals at once, clicked and written
 = Nigeria: Die Lektion endet jetzt mit allen Staaten und allen Hauptstädten auf einmal, angeklickt und geschrieben
+Eight digits: the first ones are one of 19 departments.
+= Acht Ziffern: Die ersten sind eine von 19 Regionen.
+First digits
+= Erste Ziffern
+3 zones, and the next digits give the department.
+= 3 Zonen, und die nächsten Ziffern verraten die Region.
+PY roads
+= PY-Straßen
+17 main roads, four of them out of Asunción.
+= 17 Hauptstraßen, vier davon aus Asunción heraus.
+The first two digits give the part of the country away: Where is 4722 3456?
+= Die ersten zwei Ziffern verraten den Teil des Landes: Wo ist 4722 3456?
+One digit more gives the department away: Where is 4532 3456?
+= Eine Ziffer mehr verrät die Region: Wo ist 4532 3456?
+The first digit of a landline gives the zone away: Where is 4-4251234?
+= Die erste Ziffer im Festnetz verrät die Zone: Wo ist 4-4251234?
+The next digits give the department away: Where is 25254321?
+= Die nächsten Ziffern verraten die Region: Wo ist 25254321?
+The number on a PY sign is a road you can find on the map: Where is the PY08?
+= Die Nummer auf einem PY-Schild ist eine Straße auf der Karte: Wo ist die PY08?
+Uruguay
+= Uruguay
+PY
+= PY
+Road PY
+= Straße PY
+Montevideo
+= Montevideo
+La Paz
+= La Paz
+Asunción
+= Asunción
+Seven zones, and shops in the towns show the number
+= Sieben Zonen, und Läden in den Städten zeigen die Nummer
+One digit more leads to one of 19 departments
+= Eine Ziffer mehr führt zu einer von 19 Regionen
+Three zones with one digit, and most pictures are in towns
+= Drei Zonen mit einer Ziffer, und die meisten Bilder sind aus Städten
+One of nine departments, but it takes two or three digits
+= Eine von neun Regionen, aber dafür braucht es zwei oder drei Ziffern
+Most pictures are on main roads, and the signs show the number
+= Die meisten Bilder sind von Hauptstraßen, und die Schilder zeigen die Nummer
 Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
 = Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal
 When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it
@@ -2589,8 +2741,6 @@ Waiting for {0}
 = Warte auf {0}
 Waiting for your rival
 = Warte auf deinen Gegner
-Live duel
-= Live-Duell
 Both play at the same time, on two devices.
 = Beide spielen gleichzeitig, auf zwei Geräten.
 This party is over. Open a new one.
@@ -2603,8 +2753,6 @@ Against {0}
 = Gegen {0}
 Get ready
 = Mach dich bereit
-Live duel
-= Live-Duell
 Ready
 = Bereit
 Ready
@@ -2629,8 +2777,6 @@ You are ready.
 = Du bist bereit.
 Party: {0}.
 = Party: {0}.
-Live duel
-= Live-Duell
 The two devices have different versions of this map. Please reload the page on both.
 = Die beiden Geräte haben verschiedene Versionen dieser Karte. Bitte lade die Seite auf beiden neu.
 Type the code of a party.
@@ -2643,8 +2789,6 @@ Duel
 = Duell
 Party: everybody plays at the same time, each on their own device
 = Party: Alle spielen gleichzeitig, jeder auf seinem Gerät
-Live duel
-= Live-Duell
 Live duel on two devices: both press Ready, 3 seconds, go
 = Live-Duell auf zwei Geräten: beide drücken Bereit, 3 Sekunden, los
 Done together
@@ -3323,8 +3467,8 @@ No title
 = Kein Titel
 Name color
 = Namensfarbe
-Emotes for live duels
-= Emotes für Live-Duelle
+Emotes for the party
+= Emotes für die Party
 Normal
 = Normal
 Collection
@@ -6215,6 +6359,32 @@ The plate on a pole gives the place away: Where does it start with H?
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
+Most numbers on signs are mobile, but one area code is one province
+= Die meisten Nummern auf Schildern sind Handynummern, aber eine Vorwahl ist eine Provinz
+Kilometer stones and signs show the number, and coverage follows the main roads
+= Kilometersteine und Schilder zeigen die Nummer, und die Bilder folgen den Hauptstraßen
+Shop boards often end with a landline number, and one code is a district or less
+= Ladenschilder enden oft mit einer Festnetznummer, und eine Vorwahl ist höchstens ein Distrikt
+Most numbers on signs are mobile, old boards still show the area code
+= Die meisten Nummern auf Schildern sind Handynummern, alte Tafeln zeigen noch die Vorwahl
+Many numbers on signs are mobile, but one landline digit gives the part of the country
+= Viele Nummern auf Schildern sind Handynummern, aber eine Ziffer im Festnetz verrät den Landesteil
+Few shops and mostly mobile numbers, but one digit gives one or two valleys
+= Wenige Läden und meist Handynummern, aber eine Ziffer verrät ein oder zwei Täler
+Only five digits, but many signs show mobile numbers
+= Nur fünf Ziffern, aber viele Schilder zeigen Handynummern
+Two digits lead to the town, but many numbers are mobile
+= Zwei Ziffern führen zur Stadt, aber viele Nummern sind Handynummern
+Only four areas in a small country
+= Nur vier Gebiete in einem kleinen Land
+Leads to the town, but the country is small
+= Führt zur Stadt, aber das Land ist klein
+Seven codes, on boards of lodges, farms and shops
+= Sieben Vorwahlen, auf Schildern von Lodges, Farmen und Läden
+Few roads carry nearly all rounds, and one digit is enough
+= Fast alle Runden liegen an wenigen Straßen, und eine Ziffer reicht
+Signs at the junctions of long empty roads
+= Schilder an den Kreuzungen langer, leerer Straßen
 Ten areas, on boards of offices, schools and banks
 = Zehn Gebiete, auf Schildern von Ämtern, Schulen und Banken
 Only ten letters, but the plates are small
@@ -6245,6 +6415,12 @@ Three areas, on the longer roads
 = 18 Vorwahlen der Reihe nach, und Läden zeigen sie in jeder Stadt
 Only seven codes, each one is a province
 = Nur sieben Vorwahlen, jede ist eine Provinz
+One digit halves the country, ten areas with the second
+= Eine Ziffer halbiert das Land, mit der zweiten sind es zehn Gebiete
+One rule from south to north, on most road signs
+= Eine Regel von Süd nach Nord, auf den meisten Straßenschildern
+Only four codes, but most signs show cell phones
+= Nur vier Vorwahlen, aber auf den meisten Schildern stehen Handys
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map
@@ -6274,5 +6450,11 @@ One digit gives the part of the country, and every sign with a landline helps
 P numbers are on most direction signs outside towns, in ten ranges around the country
 = P-Nummern stehen außerorts auf den meisten Wegweisern, in zehn Blöcken rund ums Land
 ## towns.js
+Gaborone
+= Gaborone
+Windhoek
+= Windhoek
+Mbabane
+= Mbabane
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

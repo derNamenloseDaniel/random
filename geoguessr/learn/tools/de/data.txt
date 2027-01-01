@@ -2,6 +2,10 @@
 # "## page" starts texts for one page only (without learnable- and .html), "## *" is for all pages
 
 ## *
+Thailand
+= Thailand
+Gulf of Thailand
+= Golf von Thailand
 Oki Islands
 = Oki-Inseln
 Andaman Islands
@@ -5318,6 +5322,65 @@ Karakol
 = Karakol
 Issyk-Kul
 = Yssykköl
+## phone-codes-georgia
+Tbilisi
+= Tiflis
+Rustavi and the Caucasus
+= Rustawi und der Kaukasus
+Telavi and Marneuli
+= Telawi und Marneuli
+Akhaltsikhe and Borjomi
+= Achalziche und Bordschomi
+Gori and Mtskheta
+= Gori und Mzcheta
+Zugdidi and Mestia
+= Sugdidi und Mestia
+Batumi
+= Batumi
+Kutaisi
+= Kutaissi
+Chiatura and Oni
+= Tschiatura und Oni
+Poti, Ozurgeti, Zestaponi
+= Poti, Osurgeti, Sestaponi
+## road-numbers-israel
+Eilat and the far south
+= Eilat und der äußerste Süden
+The middle of the Negev
+= Die Mitte des Negev
+Beersheba to Jerusalem
+= Be'er Scheva bis Jerusalem
+Tel Aviv to Jerusalem
+= Tel Aviv bis Jerusalem
+Netanya and Nablus
+= Netanja und Nablus
+Hadera to Beit She'an
+= Hadera bis Bet Sche'an
+Haifa, Nazareth, Tiberias
+= Haifa, Nazareth, Tiberias
+Akko and Safed
+= Akko und Safed
+Kiryat Shmona and the Golan
+= Kirjat Schmona und der Golan
+Tel Aviv
+= Tel Aviv
+Beersheba
+= Be'er Scheva
+Kiryat Shmona
+= Kirjat Schmona
+Netanya
+= Netanja
+Akko
+= Akko
+## phone-codes-jordan
+The north and the east
+= Der Norden und der Osten
+The south
+= Der Süden
+Zarqa, Salt, Madaba
+= Zarqa, Salt, Madaba
+Amman
+= Amman
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
@@ -5822,3 +5885,170 @@ Greece
 = Griechenland
 Kosovo
 = Kosovo
+
+## phone-codes-botswana
+Francistown and the mines
+= Francistown und die Minen
+Palapye and Serowe
+= Palapye und Serowe
+The south
+= Der Süden
+around Gaborone
+= rund um Gaborone
+The north and the west
+= Der Norden und der Westen
+Orapa and Tutume
+= Orapa und Tutume
+Lobatse and Ramotswa
+= Lobatse und Ramotswa
+Kasane and Nata
+= Kasane und Nata
+Ghanzi and the Kalahari
+= Ghanzi und die Kalahari
+
+## phone-codes-eswatini
+The south
+= Der Süden
+The east
+= Der Osten
+The northwest
+= Der Nordwesten
+The center
+= Die Mitte
+
+## phone-codes-namibia
+Around Windhoek
+= Rund um Windhoek
+The south
+= Der Süden
+The coast
+= Die Küste
+The north
+= Der Norden
+The northeast
+= Der Nordosten
+Between Windhoek and the north
+= Zwischen Windhoek und dem Norden
+Angola
+= Angola
+
+## road-numbers-botswana
+The east
+= Der Osten
+along the A1
+= entlang der A1
+The south and southwest
+= Der Süden und Südwesten
+The north
+= Der Norden
+
+## road-numbers-namibia
+Around Windhoek
+= Rund um Windhoek
+The south
+= Der Süden
+Swakopmund coast to Etosha
+= Von Swakopmund bis Etosha
+The far north
+= Ganz im Norden
+Angola
+= Angola
+## phone-codes-uruguay
+Río de la Plata
+= Río de la Plata
+North of Montevideo
+= Nördlich von Montevideo
+The east
+= Der Osten
+The southwest
+= Der Südwesten
+The northeast
+= Der Nordosten
+The northwest
+= Der Nordwesten
+
+## phone-codes-bolivia
+The high west
+= Der hohe Westen
+The lowlands
+= Das Tiefland
+The valleys in the south
+= Die Täler im Süden
+
+## phone-codes-laos
+Golden Triangle
+= Goldenen Dreieck
+Vientiane Province
+= Provinz Vientiane
+
+## road-numbers-cambodia
+Phnom Penh to Bavet
+= Phnom Penh bis Bavet
+Phnom Penh to Takeo
+= Phnom Penh bis Takeo
+Phnom Penh to Kampot
+= Phnom Penh bis Kampot
+Phnom Penh to Sihanoukville
+= Phnom Penh bis Sihanoukville
+Phnom Penh to Poipet
+= Phnom Penh bis Poipet
+Phnom Penh to Siem Reap
+= Phnom Penh bis Siem Reap
+Skuon to Stung Treng
+= Skuon bis Stung Treng
+
+## phone-codes-bangladesh
+Khulna and Barishal
+= Khulna und Barishal
+Rangpur and Bogura
+= Rangpur und Bogura
+Rajshahi and Kushtia
+= Rajshahi und Kushtia
+Sylhet and Cumilla
+= Sylhet und Kumilla
+Chattogram
+= Chittagong
+Cumilla
+= Kumilla
+Mymensingh
+= Maimansingh
+Around Dhaka
+= Rund um Dhaka
+Bay of Bengal
+= Golf von Bengalen
+India
+= Indien
+
+## phone-codes-bhutan
+Thimphu and Punakha
+= Thimphu und Punakha
+Trongsa and Bumthang
+= Trongsa und Bumthang
+Trashigang and Mongar
+= Trashigang und Mongar
+Phuentsholing and Samtse
+= Phuentsholing und Samtse
+Gelephu and Tsirang
+= Gelephu und Tsirang
+Paro and Haa
+= Paro und Haa
+India
+= Indien
+
+## phone-codes-nepal
+Biratnagar and Dharan
+= Biratnagar und Dharan
+Rajbiraj and Lahan
+= Rajbiraj und Lahan
+Birgunj and Bharatpur
+= Birgunj und Bharatpur
+Butwal and Lumbini
+= Butwal und Lumbini
+Nepalgunj and Surkhet
+= Nepalgunj und Surkhet
+India
+= Indien
+
+## phone-codes-sri-lanka
+India
+= Indien

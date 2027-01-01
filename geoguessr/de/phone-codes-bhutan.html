@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-bhutan.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen in Bhutan</title>
+<meta name="description" content="02 ist Thimphu, 08 ist Paro. Die erste Ziffer einer Festnetznummer verrät dir eins von 7 Gebieten.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen in Bhutan">
+<meta property="og:description" content="02 ist Thimphu, 08 ist Paro. Die erste Ziffer einer Festnetznummer verrät dir eins von 7 Gebieten.">
+<meta property="og:url" content="https://learnablemaps.com/de/phone-codes-bhutan.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-bhutan-1.jpg?v=183dc23a">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen in Bhutan, 7 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-bhutan.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=b1e885"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<script src="learn/city-tips.js?v=658db6" data-cities="phone-codes-italy.js?v=238066"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=b9ba69"></script><script src="learn/use.js?v=690389"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=d5e50d"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=f31fec"></script><script src="learn/related.js?v=bfc83d"></script>
+<script src="../learn/data/bhutan-phone.js?v=1"></script><script src="learn/names/bhutan-phone.js?v=f02012"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Vorwahlen in Bhutan", text:"02 ist Thimphu, 08 ist Paro. Die erste Ziffer einer Festnetznummer verrät dir eins von {n} Gebieten."}
+  },
+  key:"bhutan-phone", id:"btcodes", country:"Bhutan", placeholder:"z. B. 08 271 234 oder Thimphu", search:"bhutan phone",
+  layers:[{
+    id:"1", label:"Vorwahlen", unit:["Gebiet", "Gebiete"], ask:"number", show:"abbr",
+    groups:{2:{n:"Rund um die Hauptstadt", h:46, s:84}, 3:{n:"Die Mitte", h:322, s:58}, 4:{n:"Der Osten", h:276, s:50}, 5:{n:"Der Südwesten", h:140, s:46}, 6:{n:"Der Süden", h:184, s:56}, 7:{n:"Der Südosten", h:214, s:72}, 8:{n:"Der Westen", h:24, s:82}},
+    hints:{2:"Die Hauptstadt und östlich davon die Täler von Punakha und Wangdue.", 3:"Auch Zhemgang, bis hinunter in den Süden.", 4:"Vier Distrikte, bis hinauf nach China.", 5:"Das wichtigste Tor nach Indien.", 6:"Entlang der Grenze zu Indien, und die Hügel darüber.", 7:"Die Südostecke, mit Pemagatshel.", 8:"Das Tal mit dem Flughafen und der Norden von Chhukha."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Eine Festnetznummer beginnt mit <b>0 und einer Ziffer</b>, dann kommen sechs weitere:</p>
+    <ul><li>Im Norden, von West nach Ost: <b>02</b> ist Thimphu, <b>03</b> ist Trongsa, <b>04</b> ist Trashigang.</li><li>An der Grenze zu Indien, von West nach Ost: <b>05</b> ist Phuentsholing, <b>06</b> ist Gelephu, <b>07</b> ist Samdrup Jongkhar.</li><li><b>08</b> ist Paro, im Westen.</li></ul>
+    <p>Acht Ziffern mit <b>17</b> oder <b>77</b> am Anfang sind ein Handy: kein Ort. Aus dem Ausland fehlt die 0: +975 2.</p>`,
+  // 0, the code and six more digits
+  formats(key, rnd) {
+    const n = ({2:3, 3:6, 4:5})[key] || 2, d = () => rnd(0, 9), a = "" + n + d() + d(), b = "" + d() + d() + d();
+    return [`0{}-${a}${b}`, `0{}-${a}${b}`, `0{}-${a}${b}`, `0{} ${a}${b}`, `Tel: 0{}-${a}${b}`, `Tel: 0{}-${a} ${b}`, `+975 {} ${a}${b}`, `+975-{}-${a}${b}`, `☎ +975 {} ${a} ${b}`];
+  },
+  parse(text) { // without +975 and the 0, digits only. Eight digits with 16, 17 or 77 are a mobile phone: no place
+    const d = text.replace(/^\D*(\+|00)\s*975/, "").replace(/\D/g, ""); return /^(1|77\d{6}$)/.test(d) ? "" : d.replace(/^0/, "");
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Bhutan", "Wikipedia: Telefonnummern in Bhutan", "Alle Vorwahlen mit ihren Orten."]],
+  about:`Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Bhutan" target="_blank" rel="noopener">Wikipedia</a>, verglichen mit der Telefonliste von <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Der Distrikt Chhukha hat zwei Vorwahlen, 05 im Süden und 08 im Norden. Niemand veröffentlicht die Linie dazwischen, deshalb hat dort jeder Ort die Vorwahl der nächsten Stadt. Zwei kleine Ecken fehlen: Panbang hat 06 und Lhamoizingkha 05. Orte mit Street View: <a href="https://en.wikipedia.org/wiki/Google_Street_View_in_Asia" target="_blank" rel="noopener">Wikipedia</a>. Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht. Orte: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Der Norden: 08, 02, 03, 04", en:"The north: 08, 02, 03, 04", ch:"8 2 3 4", keys:["8", "2", "3", "4"], html:`Von West nach Ost: 8 Paro, 2 Thimphu, 3 Trongsa, 4 Trashigang. Nur Paro passt nicht in die Reihe.`, play:["den Norden kennst du schon", "als Nächstes geht es an die Grenze zu Indien"]},
+    {layer:"1", t:"Der Süden: 05, 06, 07", en:"The south: 05, 06, 07", ch:"5 6 7", keys:["5", "6", "7"], html:`Drei Städte an der Grenze zu Indien, von West nach Ost: 5 Phuentsholing, 6 Gelephu, 7 Samdrup Jongkhar.`},
+    {layer:"1", t:"Alle Vorwahlen", en:"All area codes", ch:"alle", html:`2 3 4 oben, 5 6 7 unten, beide von West nach Ost. 8 ist Paro.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/bhutan-phone.js?v=1"></script><script src="learn/towns.js?v=bcc778"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=1d5d22"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=227885"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=059e81"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=0e22db"></script><script src="../learn/places/bhutan-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=d99c1c"></script>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- made by learn/tools/translate.js from learnable-phone-codes-jordan.html and learn/tools/de/, do not edit -->
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen in Jordanien</title>
+<meta name="description" content="02 an einem Laden ist der Norden Jordaniens, 03 der ganze Süden. Nur 4 Vorwahlen, in einer Minute gelernt.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen in Jordanien">
+<meta property="og:description" content="02 an einem Laden ist der Norden Jordaniens, 03 der ganze Süden. Nur 4 Vorwahlen, in einer Minute gelernt.">
+<meta property="og:url" content="https://learnablemaps.com/de/learnable-phone-codes-jordan.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-jordan-1.jpg?v=ae2e9cd0">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen in Jordanien, 4 Vorwahlen">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../learnable-phone-codes-jordan.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=b1e885"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=b9ba69"></script><script src="learn/use.js?v=690389"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=d5e50d"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=f31fec"></script><script src="learn/related.js?v=bfc83d"></script>
+<script src="../learn/data/jordan-phone.js?v=1"></script><script src="learn/names/jordan-phone.js?v=c3cc50"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Vorwahlen in Jordanien", text:"02 an einem Laden ist der Norden Jordaniens, 03 der ganze Süden. Nur {n} Vorwahlen, in einer Minute gelernt."}
+  },
+  key:"jordan-phone", id:"jocodes", country:"Jordanien", placeholder:"z. B. 03 201 4567 oder Akaba", always:["Amman"], left:["Salt", "Madaba", "Aqaba", "Petra", "Karak"], search:"jordan phone",
+  layers:[{
+    id:"1", label:"Vorwahlen", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"abbr",
+    groups:{2:{n:"Der Norden und der Osten", h:214, s:72}, 3:{n:"Der Süden", h:24, s:82}, 5:{n:"Zarqa, Salt, Madaba", h:140, s:46}, 6:{n:"Amman", h:276, s:50}},
+    hints:{2:"Irbid, Dscharasch, Adschlun und Mafraq, mit der Wüste bis zum Irak.", 3:"Alles südlich der Hauptstadt: Karak, Petra, Ma'an, Akaba.", 5:"Die Städte rund um die Hauptstadt.", 6:"Nur die Hauptstadt und ihre Umgebung."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Die Ziffer nach der 0 ist der Teil des Landes: 0<b>2</b> ist der Norden mit Irbid, 0<b>3</b> der Süden mit Petra und Akaba.</p>
+    <p>Die Mitte hat zwei: 0<b>6</b> ist Amman, die Hauptstadt, 0<b>5</b> sind die Städte darum herum: Zarqa, Salt und Madaba.</p>
+    <p>Manche Schilder haben arabische Ziffern: <b>٠٢</b> ist 02, <b>٠٣</b> ist 03, <b>٠٥</b> ist 05, <b>٠٦</b> ist 06.</p>
+    <ul><li>Ohne die 0 steht dort <b>+962</b> und dann dieselben Ziffern.</li><li><b>07</b> ist ein Handy: kein Ort.</li></ul>`,
+  // as on signs: one digit for the area, then seven
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = {2:"7", 3:"2", 5:"3", 6:rnd(0, 1) ? "4" : "5"}[key] + d(2), b = d(4);
+    return [`0{} ${a} ${b}`, `(0{}) ${a} ${b}`, `0{} ${a}${b}`, `0{}-${a}${b}`, `Tel: 0{} ${a} ${b}`, `+962 {} ${a} ${b}`, `+962 (0){} ${a}${b}`, `00962 {} ${a}${b}`];
+  },
+  parse(text) { // without +962 or the 0, digits only. Cell phones are no place
+    const d = text.replace(/\D/g, "").replace(/^(00)?962/, "").replace(/^0/, ""); return /^[2356]/.test(d) ? d[0] : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Jordan", "Wikipedia: Telefonnummern in Jordanien", "Die kurze Liste."]],
+  about:`Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Jordan" target="_blank" rel="noopener">Wikipedia</a> und die Liste von Googles <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Wikipedia nennt für 05 nur Zarqa. Dass auch Salt und Madaba sie haben, steht in libphonenumber und auf <a href="https://www.mapsofworld.com/area-code/country-jordan.html" target="_blank" rel="noopener">mapsofworld.com</a>. Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Alle Vorwahlen", en:"All area codes", ch:"alle", html:`Von Nord nach Süd: 02, dann 05 und 06 in der Mitte, dann 03. Der Süden ist das größte Gebiet, von Karak bis zum Roten Meer.`},
+    {t:"Bereit fürs Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/jordan-phone.js?v=1"></script><script src="learn/towns.js?v=bcc778"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=1d5d22"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=227885"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=059e81"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=0e22db"></script><script src="../learn/places/jordan-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=d99c1c"></script>
+</body></html>

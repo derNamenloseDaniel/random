@@ -61,22 +61,22 @@ Research of December 2026. All clues with scores, reasons and sources are in `co
 | Senegal | N roads | Where does the N2 run? | 7 | medium | one |
 | Tunisia | First two digits of a phone number | Where do numbers start with 74? | 8 | small | two |
 | **Asia** | | | | | |
-| Bangladesh | N1 to N8: the first digit is the direction from Dhaka | Where is the road N704? | 8 | small | one |
-| Bhutan | First digit 2 to 8 | Where is 03? | 7 | small | one |
-| Cambodia | The one-digit main roads around Phnom Penh | Where does main road 6 run? | 8 | medium | two |
+| Bangladesh | Old area codes: first digits 2 to 9 | Where is 0821? | 8 | small | two |
+| Bhutan | First digit 2 to 8 | Where is 03? | 7 | small | two |
+| Cambodia | The first digit of the road number | Where is road 57? | 7 | medium | two |
 | Georgia | Area codes: 3 is east, 4 is west | Is 0422 in the east or in the west, and which town is it? | 10 | small | one |
 | Israel | Road numbers rise from south to north | Is road 25 in the south, the middle or the north? | 3 | small | two |
 | Jordan | Area codes 02, 03, 05, 06 | Where is 03? | 4 | small | one |
 | Kazakhstan | Area codes 710 to 729 | Where is 8 (712)? | 18 | small | one |
 | Kyrgyzstan | Area codes 31 to 39 | Where is 0352? | 7 | small | one |
-| Laos | Area codes of the five covered towns | Which town has 071? | 5 | small | one |
+| Laos | Area codes | Where is 071? | 17 | small | two |
 | Lebanon | Area codes 01 to 09 | Where is 06? | 7 | small | one |
 | Malaysia | Letter of the state road | Which state has road D 23? | 13 | small | two |
 | Mongolia | Gear on the pickup gives the region | Where does the car look like this? | 5 | large | two |
-| Nepal | Area codes rise from east to west | Where is 071? | 9 | small | one |
+| Nepal | Area codes rise from east to west | Where is 071? | 9 | small | two |
 | Oman | Landlines: 23, 24, 25, 26 | Where is a number that starts with 23? | 4 | small | one |
 | South Korea | Area codes | Where in South Korea is 054? | 17 | small | one |
-| Sri Lanka | Area codes 011 to 091 | Where is 055? | 29 | small | one |
+| Sri Lanka | Area codes 011 to 091 | Where is 055? | 29 | small | two |
 | Taiwan | Pole plates: the first letter is a block on the map | Where is a pole that starts with H? | 25 | medium | two |
 | United Arab Emirates | Seven area codes | Where is 09? | 7 | small | one |
 | **Europe** | | | | | |
@@ -200,7 +200,13 @@ A follow car is a second car that drives with the Google car and is seen in the 
 - **Rules read from lists, no source states them:** first digit of Romanian DJ roads, Botswana's B roads, Namibia's C roads, India's landline zones, Costa Rica's first digit (this one was counted over all 184 roads).
 - **Checked and built:** Denmark's three-digit roads. Counted in January 2027: 149 of 157 numbers could be placed, all fit. After a 1 the second digit decides (150 to 195), only 158 and 159 are on Bornholm.
 - **Checked and built:** Kazakhstan's 18 area codes. They run in order around the country; only 710 and 729 are out of line. The region numbers on plates are blurred, and the new road numbers (KZ03-01, since October 2024) are in hardly any picture yet.
+- **Checked and built:** Uruguay's first digits of landlines, 7 zones and 19 departments. 268 of 285 real numbers fit the zone. The roads 1 to 9 as a fan around Montevideo are still open.
+- **Checked and built:** Bolivia's landlines. No list has the digits after 2, 3 and 4, but 109 of 112 real numbers show one or a few per department. The national roads follow no order, so there is no quiz about them.
+- **Checked and built:** Paraguay's PY roads, 17 of 22: the other five are dirt roads or not built in long parts. The area codes are left out: most signs show only cell phones, and the lists in Wikipedia are from 2002 and no longer right in the north (Filadelfia is 0491 now, not 091, San Pedro 0342, not 042).
 - **Checked and built:** Kyrgyzstan's area codes: 7, not 8 (31 is Bishkek and Chüy together), one for each province. The digits follow no order on the map, but a 2 behind them is always the main town.
+- **Checked and built:** Jordan's area codes, four of them. 05 is not only Zarqa but also Salt (Balqa) and Madaba (libphonenumber and a list of area codes, Wikipedia names only Zarqa). The three roads to the south (65, 35, 15 from west to east) are only three numbers with one source, so they have no quiz.
+- **Checked and built:** Georgia's area codes, in 10 areas by the first two digits. 3 is the east and 4 the west without an exception. The second digit follows no order. Abkhazia (44) is not asked. The roads (ს and a number) have no plan.
+- **Checked and built:** Israel's road numbers, 9 strips from south to north by the first digit. Counted over 218 roads with two to four digits: 9 of 10 fit. 16, 20, 22, 23 and 80 do not, 40, 60 and 90 run through many strips. The phone codes (02, 03, 04, 08, 09) are right as well, but tell less and are seen less.
 - **Checked, no quiz:** Mongolia. The gear on the car (spare wheel, roof bars, tent) is described only in guides for players, they do not agree on where the spare wheel is missing, and there are no free pictures. The landline codes have a clear rule (3 middle and north, 4 west, 5 east and south) but hardly ever stand on a sign, the letters on plates are blurred.
 - **License still open:** Taiwan's list of poles. Each Commons photo has to be checked one by one.
 - **Good if true:** Estonian five-digit roads would name one of 15 counties, but an old page says that signs leave the first two digits out.

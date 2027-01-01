@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Namibia</title>
+<meta name="description" content="C12 is in the south, C46 in the far north. The first digit of a C road gives you one of 4 parts of Namibia.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Namibia">
+<meta property="og:description" content="C12 is in the south, C46 in the far north. The first digit of a C road gives you one of 4 parts of Namibia.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-namibia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-namibia-1.jpg?v=128a4790">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Namibia, 4 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-namibia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/namibia-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Namibia", text:"C12 is in the south, C46 in the far north. The first digit of a C road gives you one of {n} parts of Namibia."}
+  },
+  key:"namibia-roads", id:"naroads", country:"Namibia", placeholder:"e.g. C35 or Opuwo", areaMap:"Digit map", always:["Windhoek"], search:"namibia roads",
+  layers:[{
+    id:"1", label:"C roads", unit:["area", "areas"], ask:"number", show:"key", beside:true, rule:"The first digit decides.",
+    groups:{1:{n:"The south", h:350, s:66}, 2:{n:"Around Windhoek", h:140, s:46}, 3:{n:"The coast up to Etosha", h:46, s:84}, 4:{n:"The far north", h:214, s:72}},
+    hints:{1:"From the Orange River up to Solitaire. C14 even reaches Walvis Bay.", 2:"C28 goes from Windhoek to Swakopmund, C20 from Mariental to Gobabis.", 3:"C34 is the salt road along the coast. C35 goes up to Angola.", 4:"C43 is Kaokoland in the northwest, C49 is the far end in the northeast."}
+  }],
+  introTitle:"How to read a C road",
+  intro:`<p>Namibia has <b>B</b>, <b>C</b> and <b>D</b> roads. C roads are the long gravel roads, a few are paved. They always have two digits, from C10 to C49.</p>
+    <p>The <b>first digit</b> climbs from the south to the north:</p>
+    <ul><li><b>1</b>: the south. C12, C16 and C17 are near Keetmanshoop.</li><li><b>2</b>: the middle, around Windhoek. C23, C26 and C28 all start there.</li><li><b>3</b>: from Swakopmund up to Etosha. C35, C38, C39.</li><li><b>4</b>: the far north. C41, C43, C46.</li></ul>
+    <p>Four roads do not fit: <b>C27</b> and <b>C37</b> are in the south, <b>C40</b> is between the 3s, and <b>C22</b> goes up to Otjiwarongo. The quiz does not ask them.</p>
+    <p><b>B</b> roads are paved and go across several areas: the B1 from the far south to the far north.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => "C" + r.replace(key, "{}")), // all real C roads that fit
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/namibia", "Plonk It guide: Namibia", "All other clues for the country."]],
+  about:`C roads with both ends and lengths: German <a href="https://de.wikipedia.org/wiki/Straßensystem_in_Namibia" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), January 2027. No source writes the rule down. We counted: it fits 36 of the 40 C roads. The areas are no official borders: every place has the digit of the nearest road. Coast, towns and lines of the roads: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified. It does not have every road, so about half of them are drawn straight from town to town.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"From south to north", ch:"digits", keys:["1", "2", "3", "4"], html:`1 is the south, 2 the middle with Windhoek, 3 goes from Swakopmund to Etosha, 4 is the far north.`},
+    {layer:"1", t:"All digits", ch:"all", html:`Know C27: it runs along the desert south of Sesriem, so it is a 2 in the south.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/namibia-roads.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/namibia-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

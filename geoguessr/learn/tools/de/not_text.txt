@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-158x all
+177x all
 asia
 7x continents
 2x country
@@ -1473,6 +1473,7 @@ title
 /learn/
 Abuja|Ikeja|Abeokuta|Ibadan|Osogbo|Akure|Ado Ekiti|Benin City|Asaba|Yenagoa|Port...#bac767
 Accra|Kumasi|Tamale|Takoradi|Cape Coast|Koforidua|Sunyani|Ho|Bolgatanga|Wa
+Amman|Irbid|Zarqa|Aqaba|Petra|Salt|Madaba|Mafraq|Ma'an|Karak|Jerash|Ajloun|Tafilah|Azraq|Wadi Musa
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
 Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Se...#269df4
 Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e
@@ -1485,10 +1486,14 @@ Bratislava|Trnava|Trenčín|Nitra|Žilina|Banská Bystrica|Prešov|Košice
 Bucharest|Suceava|Botoșani|Iași|Piatra Neamț|Bacău|Vaslui|Galați|Focșani|Buzău|B...#276c8b
 Budapest
 Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Cór...#cab55c
+Colombo|Kandy|Galle|Jaffna|Negombo|Trincomalee|Anuradhapura|Batticaloa|Nuwara El...#5f1951
 Copenhagen|Aarhus|Odense|Aalborg|Esbjerg|Herning|Kolding|Vejle|Randers|Viborg|Næ...#b6c6b3
+Dhaka|Chattogram|Khulna|Rajshahi|Sylhet|Cumilla|Rangpur|Mymensingh|Barishal|Jash...#1e7079
 Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To...#14ac59
 Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵng|Biên Hòa|Thanh Hóa...#d8fe0b
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
+Jerusalem|Tel Aviv|Haifa|Beersheba|Ashdod|Netanya|Eilat|Nazareth|Tiberias|Akko|H...#443d30
+Kathmandu|Pokhara|Bharatpur|Biratnagar|Birgunj|Butwal|Dharan|Janakpur|Nepalgunj|...#2baa80
 Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|S...#5ac4fc
 Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|...#bb007f
 Lisbon|Porto|Braga|Coimbra|Leiria|Setúbal|Funchal|Viseu|Aveiro|Faro|Évora|Guarda...#751635
@@ -1498,6 +1503,7 @@ Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mér
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Nyeri|Kakamega|Garissa|Embu
+Phnom Penh|Siem Reap|Battambang|Sihanoukville|Kampong Cham|Poipet|Sisophon|Pursa...#15a105
 Podgorica|Nikšić|Cetinje|Bar|Herceg Novi|Kotor|Budva|Bijelo Polje|Berane|Pljevlja
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Reykjavík
@@ -1511,6 +1517,9 @@ Sofia
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
 Taipei|Keelung|Taoyuan|Hsinchu|Miaoli|Yilan|Taichung|Changhua|Nantou|Douliu|Chia...#5ba29a
 Tallinn|Rakvere|Paide|Rapla|Haapsalu|Narva|Jõgeva|Tartu|Viljandi|Pärnu|Põlva|Võr...#1ce304
+Tbilisi|Batumi|Kutaisi|Rustavi|Gori|Poti|Zugdidi|Telavi|Akhaltsikhe|Chiatura|Ozu...#cc2fb4
+Thimphu|Paro|Punakha|Phuentsholing|Wangdue|Jakar|Trongsa|Trashigang|Mongar|Samdr...#c338ce
+Vientiane|Vang Vieng|Luang Prabang|Savannakhet|Pakse|Thakhek|Paksan|Phonsavan|Xa...#ce081c
 Vilnius|Kaunas|Alytus|Marijampolė|Utena|Šiauliai|Mažeikiai|Tauragė|Panevėžys|Klaipėda|Telšiai
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wellington
@@ -1696,6 +1705,7 @@ Tamil
 
 ## data phone-codes-argentina
 Choya
+Real del Padre
 4x Tierra del Fuego
 
 ## data phone-codes-brazil
@@ -1728,6 +1738,7 @@ None
 
 ## data phone-codes-mexico
 2x Mazatán
+Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa
@@ -1892,6 +1903,7 @@ Asia
 City of Isabela
 Fourth District of Quezon
 Jordan
+Real
 Zaragoza
 
 ## data provinces-spain
@@ -1971,6 +1983,7 @@ Plate
 
 ## data states-mexico
 2x Mazatán
+Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa
@@ -2581,3 +2594,16 @@ dlbc
 ## data states-nigeria
 Ife
 4x Osogbo
+
+## data phone-codes-thailand
+Hot
+
+## data road-numbers-thailand
+Hot
+
+## data road-numbers-belgium
+Soy
+
+## data phone-codes-uruguay
+Pan de Azúcar
+Young

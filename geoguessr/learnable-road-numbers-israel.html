@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Israel</title>
+<meta name="description" content="The numbers climb from south to north: Road 12 is at Eilat, 75 at Haifa. The first digit gives you one of 9 strips.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Israel">
+<meta property="og:description" content="The numbers climb from south to north: Road 12 is at Eilat, 75 at Haifa. The first digit gives you one of 9 strips.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-israel.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-israel-1.jpg?v=4cda3239">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Israel, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-israel.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=151"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=49"></script><script src="learn/use.js?v=15"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=11"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=13"></script><script src="learn/related.js?v=24"></script>
+<script src="learn/data/israel-roads.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Israel", text:"The numbers climb from south to north: Road 12 is at Eilat, 75 at Haifa. The first digit gives you one of {n} strips."}
+  },
+  key:"israel-roads", id:"ilroads", country:"Israel", placeholder:"e.g. 75 or Haifa", areaMap:"Digit map", always:["Jerusalem"], left:["Tel Aviv", "Haifa", "Netanya", "Ashdod", "Hadera", "Akko"], search:"israel",
+  layers:[{
+    id:"1", label:"First digit", unit:["area", "areas"], ask:"number", show:"key", beside:true, rule:"With two, three or four digits, the first one decides.",
+    groups:{1:{n:"Eilat and the far south", h:350, s:66}, 2:{n:"The middle of the Negev", h:46, s:84}, 3:{n:"Beersheba to Jerusalem", h:140, s:46}, 4:{n:"Tel Aviv to Jerusalem", h:214, s:72}, 5:{n:"Netanya and Nablus", h:24, s:82}, 6:{n:"Hadera to Beit She'an", h:276, s:50}, 7:{n:"Haifa, Nazareth, Tiberias", h:184, s:56}, 8:{n:"Akko and Safed", h:322, s:58}, 9:{n:"Kiryat Shmona and the Golan", h:92, s:50}},
+    hints:{1:"The desert at the southern tip.", 2:"The desert around Dimona, and the land along Gaza.", 3:"From Beersheba and Ashkelon up to the hills south of Jerusalem.", 4:"The strip with Tel Aviv, the airport and Jerusalem.", 5:"North of Tel Aviv, from the coast to the Jordan River.", 6:"From Hadera on the coast through the plain at Afula.", 7:"Haifa and the south of Galilee.", 8:"The north of Galilee, from Akko to the Sea of Galilee.", 9:"The northeast corner, up to Mount Hermon."}
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>The numbers climb from <b>south to north</b>. So the first digit is a strip of the country: <b>1</b>2 is at Eilat, <b>4</b>4 at Tel Aviv, <b>7</b>5 at Haifa, <b>9</b>9 at Mount Hermon.</p>
+    <p>It works with <b>two, three and four digits</b>: <b>7</b>5, <b>7</b>84 and <b>7</b>513 are all in the same strip.</p>
+    <p><b>One digit</b> is different. These are the long roads: 1 goes from Tel Aviv to Jerusalem, 2 from Tel Aviv to Haifa.</p>
+    <p>The last digit gives the direction: most <b>even</b> numbers go from south to north, most <b>odd</b> ones from west to east.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://en.wikipedia.org/wiki/List_of_Israeli_highways", "Wikipedia: list of highways", "Where every road starts and ends."]],
+  about:`The rule: <a href="https://en.wikipedia.org/wiki/Roads_in_Israel" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), and counted again in January 2027 over the 218 roads that have a place in <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> or in the <a href="https://en.wikipedia.org/wiki/List_of_Israeli_highways" target="_blank" rel="noopener">list of Wikipedia</a>. 9 of 10 are in the strip of their first digit. Not in the quiz: roads that are not (16, 20, 22, 23 and 80) and roads through many strips (10, 40, 50, 60, 90, 92). The direction holds for 46 of 55 roads. The borders of the strips are not official: every place has the digit that most roads around it have. The colors show road numbers, they say nothing about the borders of countries: the same numbers are used in the West Bank and on the Golan Heights. After an answer you see the line of the road if we have it, otherwise a place on it. Lines, borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The south: 1 to 3", ch:"1 to 3", keys:["1", "2", "3"], html:`12 starts in Eilat, 204 ends in Dimona, 31 ends at the Dead Sea. 40 and 90 break the rule: they run through the whole south.`},
+    {layer:"1", t:"The middle: 4 to 6", ch:"4 to 6", keys:["4", "5", "6"], html:`44 starts next to Tel Aviv, 417 in Jerusalem, the capital. 57 starts in Netanya, 65 in Hadera.`},
+    {layer:"1", t:"The north: 7 to 9", ch:"7 to 9", keys:["7", "8", "9"], html:`75 and 77 cross the south of Galilee, 85 starts in Akko. 99 goes from Kiryat Shmona to the Golan.`},
+    {layer:"1", t:"The whole country", ch:"all", html:`1 is the south, 9 the north, and 5 is just north of Tel Aviv.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/israel-roads.js?v=1"></script><script src="learn/towns.js?v=18"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=119"></script><script src="learn/places/israel-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=57"></script>
+</body></html>

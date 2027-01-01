@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/jordan-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"2":{"n":"Der Norden und der Osten"},"3":{"n":"Der Süden","city":{"0":"Akaba"}}}}},"base":{"names":{"0":{"0":"Syrien"},"1":{"0":"Irak"},"2":{"0":"Saudi-Arabien"},"3":{"0":"Ägypten"}},"cities":{"3":{"0":"Akaba"}}}},"LEARN_GEO":{"cities":{"4":{"0":"Adschlun"},"6":{"0":"Akaba"},"10":{"0":"Dscharasch"}}},"also":{"Aqaba":"Akaba","Iraq":"Irak"}});
