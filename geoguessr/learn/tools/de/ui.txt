@@ -311,6 +311,16 @@ slower
 written
 = geschrieben
 ## *
+Lebanon: phone codes. 06 is the north with Tripoli, 07 the south with Sidon, 08 the Bekaa with Baalbek
+= Libanon: Vorwahlen. 06 ist der Norden mit Tripoli, 07 der Süden mit Sidon, 08 die Bekaa mit Baalbek
+Oman: phone codes. Landlines start with 2, the next digit is the region: 23 is Salalah, 24 Muscat, 26 Sohar
+= Oman: Vorwahlen. Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region: 23 ist Salala, 24 Maskat, 26 Suhar
+United Arab Emirates: phone codes. 04 is Dubai, 06 Sharjah, 09 the whole east coast
+= Vereinigte Arabische Emirate: Vorwahlen. 04 ist Dubai, 06 Schardscha, 09 die ganze Ostküste
+Cyprus: phone codes. 22 is Nicosia, then along the coast from east to west: 23, 24, 25, 26
+= Zypern: Vorwahlen. 22 ist Nikosia, dann an der Küste von Ost nach West: 23, 24, 25, 26
+After an answer the names of its towns no longer lie on other names, like Zarqa on Amman in Jordan
+= Nach einer Antwort liegen die Namen ihrer Orte nicht mehr auf anderen Namen, wie Zarqa auf Amman in Jordanien
 The menu opens again after a quiz in the app, also when a new version came out while you played
 = Das Menü öffnet sich in der App nach einem Quiz wieder, auch wenn beim Spielen eine neue Version erschienen ist
 The capital is always on the map, at every size: Mbabane is there on a phone, too
