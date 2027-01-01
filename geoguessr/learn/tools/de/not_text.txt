@@ -51,7 +51,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-118x all
+121x all
 asia
 7x continents
 2x country
@@ -372,19 +372,19 @@ world-{0}
 ## daily.js
 2x 2-digit
 bronze
-2x daily
+3x daily
 en
 gold
 learn.dailyrun
 learnable-daily.html
-long
+5x long
 net
 none
-numeric
+4x numeric
 platinum
-short
+2x short
 silver
-synced
+2x synced
 {0}?day={1}&got={2}
 
 ## duel.js
@@ -952,6 +952,7 @@ two
 
 ## picker.js
 #score
+--half
 ;color:#fff
 afterend
 all
@@ -981,6 +982,8 @@ pointercancel
 pointerup
 quiz
 redo{0}
+resize
+scroll
 steps
 stroke:
 style="--c:{0};--w:{1}"
@@ -1023,6 +1026,7 @@ taught
 #5b8fd6
 #ffd500
 8x #fff
+$1.svg
 &find=
 &quiz
 .order
@@ -1378,12 +1382,14 @@ Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To
 Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵng|Biên Hòa|Thanh Hóa...#d8fe0b
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
 Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|S...#5ac4fc
+Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|...#bb007f
 Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo...#814406
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
+Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
@@ -2421,3 +2427,7 @@ world/side
 Sale
 2x Tasmania
 Young
+
+## road-letters-malaysia
+CC0 1.0
+Wiki Farazi

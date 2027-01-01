@@ -3,6 +3,9 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.47", at:"2027-01-01T12:54+01:00", list:[["new", "Quiz of the day: a calendar with your medal for every day and your streak."], ["fixed", "Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця."], ["better", "Arrow signs and road lines: after a miss you see what the country you clicked has, as a picture and in words."]]},
+    {v:"2.46", at:"2027-01-01T12:25+01:00", list:[["new", "Malaysia. The letter on a small road gives the state away: learn all 12."], ["new", "South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes."]]},
+    {v:"2.45", at:"2027-01-01T12:09+01:00", list:[["fixed", "Phone: when you write an answer in a lesson, map, question and field stay in view above the keyboard."]]},
     {v:"2.44", at:"2026-12-31T23:41+01:00", list:[["new", "USA lesson: after clicking, you also write the names of the states and capitals."], ["new", "USA lesson: exercises for flags that look alike and for the two letters."], ["new", "New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones."]]},
     {v:"2.43", at:"2026-12-31T22:25+01:00", list:[["fixed", "Search engines: the German pages and the single quizzes can be found now."], ["better", "Every quiz has a clear title in search results."]]},
     {v:"2.42", at:"2026-12-31T14:25+01:00", list:[["fixed", "Learn, on small phones: after a wrong click the answer is always in view."]]},

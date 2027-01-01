@@ -59,9 +59,13 @@ function pickDay(n, days, keep = []) { // the questions of day n. days: all othe
 function mapFile() { // the countries alone: outlines, names, parts of the world
   const D = data("bollards"), items = Object.fromEntries(Object.entries(Object.values(D.layers)[0].items).filter(([, v]) => !v.on)); return `/* made by learn/tools/daily.js from learn/data/world-bollards.js, do not edit */\nwindow.LEARN_DATA = ${JSON.stringify({ fit: D.fit, layers: { day: { items } }, base: D.base })};\n`;
 }
+const WHOLE = { chevrons: "all", lines: "mid" }, PLAIN = { white: [["White center line", "Weiße Mittellinie"]], yellow: [["Yellow center line", "Gelbe Mittellinie"]], both: [["White or yellow center line", "Weiße oder gelbe Mittellinie"]] }; // the layer with a picture for every country, and what its pictures are called if no clue has the same one. The same names: PLAIN in quiz.js
 function hasFile() {
   const words = new Map(), no = w => words.get(w) ?? (words.set(w, words.size), words.size - 1), out = {}, bare = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  for (const k in HAS) { const D = data(k); out[k] = Object.keys(HAS[k]).flatMap(l => Object.values(D.layers[l].items).filter(v => v.on && v.img && !v.skip && !v.two).map(v => [l, v.img, v.on, (bare(v.n).match(/\p{L}{4,}/gu) || []).filter(w => w !== "with").map(no), ...(v.vs ? [v.vs] : [])])); }
+  for (const k in HAS) { const D = data(k), DE = data(k, "de"), de = (l, q, v) => { const n = DE.layers?.[l]?.items?.[q]?.n; return n && n !== v.n ? [n] : []; }; out[k] = Object.keys(HAS[k]).flatMap(l => Object.entries(D.layers[l].items).filter(([, v]) => v.on && v.img && !v.skip && !v.two).map(([q, v]) => [l, v.img, v.on, (bare(v.n).match(/\p{L}{4,}/gu) || []).filter(w => w !== "with").map(no), v.vs || 0, v.n, ...de(l, q, v)]));
+    const all = WHOLE[k] && D.layers[WHOLE[k]].items; if (!all) continue; const like = u => k === "chevrons" ? u.replace(/[ik\d]+(?=\.svg)/, "") : u, named = Object.entries(D.layers).flatMap(([l, L]) => Object.entries(L.items).filter(([, v]) => v.on && v.img).map(([q, v]) => [v.img, [v.n, ...de(l, q, v)]]));
+    (out.own ||= {})[k] = Object.fromEntries(Object.entries(all).filter(([, v]) => !v.on && v.img).map(([c, v]) => [c, [v.img, ...(PLAIN[v.img.split("/").pop().slice(0, -4)] || named.find(x => x[0] === v.img) || named.find(x => like(x[0]) === like(v.img)) || [0, [""]]).slice(-1)[0]]])); // every country of the map, also those with nothing special
+  }
   out.usual = { plates: data("plates").usual }; // what those have that have nothing special
   return `/* made by learn/tools/daily.js, do not edit: what every country has, see near() in daily-page.js */\nwindow.LEARN_HAS = ${JSON.stringify(out)};\n`;
 }

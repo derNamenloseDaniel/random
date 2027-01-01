@@ -2,7 +2,7 @@
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
 ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads,
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
-australia-clues (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
+australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
@@ -26,6 +26,8 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "germany-states": (q.Proj(5.86, 55.06, 62), "DEU", "DE", 5, .4, 60, (-2, 44, 23, 58)), "austria-states": (q.Proj(9.52, 49.03, 100), "AUT", "AT", 6, .4, 16, (4, 44, 22, 51.5)),
        "switzerland-cantons": (q.Proj(5.95, 47.81, 172), "CHE", "CH", 7, .4, 20, (3, 44, 13, 49.5)), "indonesia-provinces": (q.Proj(95, 6.1, 40), "IDN", "ID", 5, .3, 40, (85, -18, 150, 14)),
        "australia-clues": (q.Proj(112.8, -9.8, 20), "AUS", "AU", 5, .3, 40, (95, -52, 176, 5)),
+       "malaysia-roads": (q.Proj(99.6, 7.45, 80), "MYS", "MY", 9, .3, 40, (85, -14, 136, 22)),
+       "south-korea-phone": (q.Proj(125.0, 38.75, 95), "KOR", "KR", 5, .3, 40, (118, 28, 137, 44)),
        "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27)),
        "spain-provinces": (q.Proj(-9.4, 43.9, 60), "ESP", "ES", 5, .35, 60, (-25, 22, 14, 52)),
        "peru-provinces": (q.Proj(-81.4, 0.1, 50), "PER", "PE", 5, .35, 45, (-92, -28, -58, 10)),
@@ -50,6 +52,8 @@ if KEY == "usa-states":
     from north_america_states import US_PLACE as INSET  # Alaska and Hawaii are drawn below the west
 if KEY == "spain-provinces": _x, _y = P(-18.2, 29.45); INSET = dict.fromkeys(("GC", "TF"), (.92, 556 - _x * .92, 508 - _y * .92))  # the Canaries, as in spain.py
 
+if KEY == "malaysia-roads": from malaysia_roads import PLACE; INSET = {"Q": PLACE}  # Borneo is drawn smaller and next to the mainland
+
 exact = lambda lo, la: ((lo - P.lon0) * P.s, (P.y0 - merc(la)) * P.s)  # not rounded: the two carriageways of a motorway would fall on each other and break into pieces
 lines = lambda g: [l for l in (g.geoms if hasattr(g, "geoms") else [g]) if l.geom_type == "LineString" and l.length]
 poly = lambda d: unary_union([q.Polygon([tuple(map(float, c.split(","))) for c in r.rstrip("Z").split("L")]).buffer(0) for r in d.split("M")[1:] if r.count("L") > 1])
@@ -71,7 +75,7 @@ def towns(have):
     for l in open(GN, encoding="utf-8"):
         f = l.rstrip("\n").split("\t")
         if f[8] != CC or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW") or CC == "RU" and re.search("[А-я]", f[1]) or sunk(f[1], float(f[5])) or f[1] in ("Budta", "Malingao", "Iligan City"): continue  # two villages with over a million people in GeoNames, one city twice
-        lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get("GC" if CC == "ES" and f[10] == "53" else f[10]); x, y = P(lon - 360 if put and lon > 0 and CC == "US" else lon, lat)
+        lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0) / 1000; put = INSET.get("GC" if CC == "ES" and f[10] == "53" else "Q" if CC == "MY" and lon > 108 else f[10]); x, y = P(lon - 360 if put and lon > 0 and CC == "US" else lon, lat)
         if put: s, dx, dy = put; x, y = round(x * s + dx, 1), round(y * s + dy, 1)
         if D["fit"][0] - 9 < x < D["fit"][2] + 9 and D["fit"][1] - 9 < y < D["fit"][3] + 9: rows.append([NAMES.get(f[1], f[1]) if CC != "RU" else q.ru_town(f[1]), x, y, pop])
     rows.sort(key=lambda r: (-r[3], len(r[0]))); big = []
@@ -109,7 +113,9 @@ def flat(g): # to the map, with the insets
     o = [q.project(g, P)]
     for s, dx, dy in INSET.values(): o.append(affine_transform(o[0], [s, 0, 0, s, dx, dy]))
     return o
-AREA = {k: poly(ITEMS[k]["d"]).buffer(.6) for k in INSET}; KEEP = unary_union(list(AREA.values())).envelope if AREA else None
+AREA = {k: poly(ITEMS[k]["d"]).buffer(.6) for k in INSET}
+if A3 == "MYS": _g = unary_union([q.project(make_valid(shape(f["geometry"])).intersection(box(108.7, -4.6, 119.6, 7.6)), P) for f in rd(os.path.join(G, "ne_10m_admin_0_countries.geojson"))["features"] if f["properties"]["ADM0_A3"] == A3]); _s, _x, _y = INSET["Q"]; AREA["Q"] = affine_transform(_g, [_s, 0, 0, _s, _x, _y]).buffer(.6)  # all of the Malaysian part, also Sabah
+KEEP = unary_union(list(AREA.values())).envelope if AREA else None
 cut = lambda g, pad=3: g.difference(unary_union([a.envelope.buffer(pad, join_style=2) for a in AREA.values()])) if AREA else g # the neighbor country ends where an inset begins
 
 
@@ -148,10 +154,12 @@ if FILES:
             used |= {c(p) for p in pts}
         R[n] = out
 else:
+    BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"]}; mine = own.buffer(1)
+    if A3 == "MYS": mine = own.buffer(1).union(AREA["Q"])
     for f in rd(os.path.join(G, "ne_roads.geojson"))["features"]:
         p = f["properties"]; n = (p["name"] or "").strip()
-        if A3 == "AUS": # Natural Earth has neither the country nor a number there, only the lines
-            if f["geometry"] and p["type"] in ("Major Highway", "Secondary Highway") and shape(f["geometry"]).intersects(box(112, -44, 155, -10)): R[""] += [l for g in on_map(shape(f["geometry"])) for l in lines(g.intersection(own.buffer(1)))]
+        if A3 in BARE: # Natural Earth has neither the country nor a number there, only the lines
+            if f["geometry"] and p["type"] in ("Major Highway", "Secondary Highway", *BARE[A3][1:]) and shape(f["geometry"]).intersects(box(*BARE[A3][0])): R[""] += [l for g in on_map(shape(f["geometry"])) for l in lines(g.intersection(mine))]
             continue
         if p["sov_a3"] != A3 or not n or "Ferry" in p["type"] or p["level"] == "U/C": continue
         if A3 == "USA":

@@ -13989,3 +13989,225 @@ tall
 = hochkant
 no
 = nein
+## road-letters-malaysia
+Road letters of Malaysia
+= Straßenbuchstaben in Malaysia
+D 24 is in Kelantan. The letter before the number of a small road names the state: {n} letters, half of them initials.
+= D 24 liegt in Kelantan. Der Buchstabe vor der Nummer nennt den Bundesstaat: {n} Buchstaben, die Hälfte sind Initialen.
+Malaysia
+= Malaysia
+e.g. Kelantan or D
+= z. B. Kelantan oder D
+No initials, but an order: from Perak down the west coast, then across and up to Kelantan.
+= Keine Initialen, aber eine Reihenfolge: von Perak die Westküste hinab, dann hinüber und hoch nach Kelantan.
+A and B on the west coast, C across to the east coast, D up at the border with Thailand.
+= A und B an der Westküste, C hinüber zur Ostküste, D oben an der Grenze zu Thailand.
+First letter of the name
+= Anfangsbuchstabe
+Johor, Kedah, Malacca, Negeri Sembilan, Penang and Terengganu have their own first letter.
+= Johor, Kedah, Malakka, Negeri Sembilan, Penang und Terengganu haben ihren Anfangsbuchstaben.
+Q and R
+= Q und R
+The two ends: Q is Sarawak on Borneo, R is Perlis, the small state in the far north.
+= Die beiden Enden: Q ist Sarawak auf Borneo, R ist Perlis, der kleine Staat ganz im Norden.
+Perak. P belongs to Penang.
+= Perak. Das P gehört Penang.
+All around Kuala Lumpur.
+= Rund um Kuala Lumpur.
+The largest state of the mainland.
+= Der größte Staat auf dem Festland.
+In the northeast. K belongs to Kedah.
+= Im Nordosten. Das K gehört Kedah.
+The southern tip, next to Singapore.
+= Die Südspitze, neben Singapur.
+Kedah in the northwest, not Kelantan.
+= Kedah im Nordwesten, nicht Kelantan.
+Small, on the west coast. On signs: Melaka.
+= Klein, an der Westküste. Auf Schildern: Melaka.
+Between Selangor and Malacca.
+= Zwischen Selangor und Malakka.
+An island and the coast opposite. On signs: Pulau Pinang.
+= Eine Insel und die Küste gegenüber. Auf Schildern: Pulau Pinang.
+The long east coast.
+= Die lange Ostküste.
+Nearly the only letter you will see on Borneo.
+= Fast der einzige Buchstabe auf Borneo.
+The smallest state. P belongs to Penang.
+= Der kleinste Staat. Das P gehört Penang.
+The letter is the state
+= Der Buchstabe ist der Bundesstaat
+Small roads have a letter before the number. It names the state. The number itself does not help.
+= Kleine Straßen haben einen Buchstaben vor der Nummer. Er nennt den Bundesstaat. Die Nummer selbst hilft nicht.
+Orange sign with six corners and the number K 642 at a village road
+= Orangefarbenes Schild mit sechs Ecken und der Nummer K 642 an einer Dorfstraße
+Kedah
+= Kedah
+Half of the letters are initials: J is Johor, T is Terengganu. The others you have to know.
+= Die Hälfte der Buchstaben sind Initialen: J ist Johor, T ist Terengganu. Die anderen muss man kennen.
+No letter
+= Kein Buchstabe
+before the number: a federal road, they are all over the country. Kuala Lumpur has no state roads, and Sabah hardly uses letters.
+= vor der Nummer: eine Bundesstraße, die gibt es überall im Land. Kuala Lumpur hat keine Staatsstraßen, und Sabah nutzt kaum Buchstaben.
+Wikipedia: state roads in Malaysia
+= Wikipedia: Staatsstraßen in Malaysia
+Which road has which number.
+= Welche Straße welche Nummer hat.
+Letters:
+= Buchstaben:
+Public Works Department (JKR)
+= Straßenbaubehörde (JKR)
+, the same in the
+= , ebenso im
+OpenStreetMap wiki
+= OpenStreetMap-Wiki
+. Numbers of real roads:
+= . Nummern echter Straßen:
+. The signs are our own drawings. Borneo is drawn smaller and closer than it is. Sabah is not in the quiz: lists name SA, but only six roads have it. Borders, towns and road map:
+= . Die Schilder sind selbst gezeichnet. Borneo ist kleiner und näher gezeichnet, als es ist. Sabah fehlt im Quiz: Listen nennen SA, aber nur sechs Straßen haben es. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The first letter of the name
+= Der Anfangsbuchstabe
+initials
+= Initialen
+J is Johor, T is Terengganu. Six states start with K or P, only two get the letter: K is Kedah, P is Penang.
+= J ist Johor, T ist Terengganu. Sechs Staaten fangen mit K oder P an, nur zwei bekommen den Buchstaben: K ist Kedah, P ist Penang.
+A, B, C, D: once around
+= A, B, C, D: einmal herum
+A to D
+= A bis D
+No initials, but an order: A is Perak, B is Selangor, C is Pahang, D is Kelantan.
+= Keine Initialen, aber eine Reihenfolge: A ist Perak, B ist Selangor, C ist Pahang, D ist Kelantan.
+Q and R: the two ends
+= Q und R: die beiden Enden
+Q is Sarawak on Borneo, R is Perlis in the far north.
+= Q ist Sarawak auf Borneo, R ist Perlis ganz im Norden.
+All letters
+= Alle Buchstaben
+Easy to mix up: A is Perak, D is Kelantan, R is Perlis.
+= Leicht zu verwechseln: A ist Perak, D ist Kelantan, R ist Perlis.
+## phone-codes-south-korea
+South Korea phone codes: 1st digit
+= Vorwahlen Südkorea: 1. Ziffer
+02 is Seoul, 05 is the southeast. The first digit after the 0 splits South Korea into {n} zones.
+= 02 ist Seoul, 05 der Südosten. Die erste Ziffer nach der 0 teilt Südkorea in {n} Zonen.
+South Korea phone codes: area codes
+= Vorwahlen Südkorea: alle Gebiete
+A phone number on a shop is enough: {n} codes, each one is a province or a big city of South Korea.
+= Eine Telefonnummer am Laden genügt: {n} Vorwahlen, jede ist eine Provinz oder eine Großstadt in Südkorea.
+South Korea
+= Südkorea
+e.g. 051-123-4567 or Busan
+= z. B. 051-123-4567 oder Busan
+Seoul
+= Seoul
+The southwest and Jeju
+= Der Südwesten und Jeju
+The capital, and two towns right next to it.
+= Die Hauptstadt und zwei Orte direkt daneben.
+The whole north except for Seoul.
+= Der ganze Norden außer Seoul.
+South of the area around Seoul.
+= Südlich vom Gebiet um Seoul.
+The east coast from the middle down, with Busan and Daegu.
+= Die Ostküste von der Mitte abwärts, mit Busan und Daegu.
+The southwest corner with Gwangju, and the island of Jeju.
+= Die Südwestecke mit Gwangju und die Insel Jeju.
+The only short code. Gwacheon and Gwangmyeong next to Seoul have it, too.
+= Die einzige kurze Vorwahl. Gwacheon und Gwangmyeong neben Seoul haben sie auch.
+All around Seoul.
+= Rund um Seoul.
+031 is all around Seoul. West of it on the coast is Incheon with 032, the mountains in the east have 033.
+= 031 liegt rund um Seoul. Westlich davon an der Küste ist Incheon mit 032, die Berge im Osten haben 033.
+From the west coast to the east, with Daejeon in the middle.
+= Von der Westküste nach Osten, mit Daejeon in der Mitte.
+The small one between them: Sejong.
+= Das kleine Gebiet dazwischen: Sejong.
+From Busan up the coast to Ulsan, inland to Daegu, then all around it.
+= Von Busan die Küste hoch nach Ulsan, ins Land nach Daegu, dann rundherum.
+Back in the south, west of Busan.
+= Wieder im Süden, westlich von Busan.
+From the south coast to the north, with Gwangju on the way.
+= Von der Südküste nach Norden, mit Gwangju auf dem Weg.
+The island of Jeju.
+= Die Insel Jeju.
+The only short code.
+= Die einzige kurze Vorwahl.
+On the coast, west of Seoul.
+= An der Küste, westlich von Seoul.
+The mountains in the northeast.
+= Die Berge im Nordosten.
+The west coast south of Seoul.
+= Die Westküste südlich von Seoul.
+The big city in the middle.
+= Die Großstadt in der Mitte.
+The only province without a coast.
+= Die einzige Provinz ohne Küste.
+Small, north of Daejeon.
+= Klein, nördlich von Daejeon.
+The big port in the southeast.
+= Der große Hafen im Südosten.
+On the coast, north of Busan.
+= An der Küste, nördlich von Busan.
+The big city inland.
+= Die Großstadt im Landesinneren.
+The long east coast, and all around Daegu.
+= Die lange Ostküste und alles rund um Daegu.
+The south coast, west of Busan.
+= Die Südküste, westlich von Busan.
+The southwest corner with its islands.
+= Die Südwestecke mit ihren Inseln.
+The big city inside of 061.
+= Die Großstadt mitten in 061.
+North of 061, up to the middle.
+= Nördlich von 061, bis zur Mitte.
+The island in the south.
+= Die Insel im Süden.
+The digits after the first
+= Die Ziffern nach der ersten
+are the area:
+= sind das Gebiet:
+51 is Busan,
+= 51 ist Busan,
+33 is Gangwon. Only Seoul has a short one:
+= 33 ist Gangwon. Nur Seoul hat eine kurze:
+Big cities have a code of their own, the province around them has another: Daegu is
+= Großstädte haben eine eigene Vorwahl, die Provinz rundherum hat eine andere: Daegu ist
+, all around it is
+= , rundherum ist
+is mobile,
+= ist Handy,
+internet,
+= Internet,
+free of charge: no place.
+= kostenlos: kein Ort.
+Numbers such as
+= Nummern wie
+without a 0 are for the whole country.
+= ohne 0 gelten im ganzen Land.
+Wikipedia: phone numbers in South Korea
+= Wikipedia: Telefonnummern in Südkorea
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind.
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Gwangju and South Jeolla are one unit since July 2026, both lists still have two codes. Next to the big cities a few towns have the code of the city, such as Bucheon with 032. The map does not show that, and the farthest islands are left out. Borders, towns and road map:
+= . Gwangju und South Jeolla sind seit Juli 2026 eine Einheit, beide Listen haben noch zwei Vorwahlen. Neben den Großstädten haben ein paar Orte die Vorwahl der Stadt, etwa Bucheon mit 032. Die Karte zeigt das nicht, und die fernsten Inseln fehlen. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+02 is Seoul. From there the digits go south: 03 is around it, 04 the middle, 05 the southeast, 06 the southwest.
+= 02 ist Seoul. Von dort gehen die Ziffern nach Süden: 03 liegt rundherum, 04 in der Mitte, 05 im Südosten, 06 im Südwesten.
+you already know the part of the country from one digit
+= du erkennst den Landesteil schon an einer Ziffer
+the second digit gets you to the province
+= die zweite Ziffer führt dich zur Provinz
+Big cities with their own code
+= Großstädte mit eigener Vorwahl
+big cities
+= Großstädte
+Seven cities: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu and Gwangju.
+= Sieben Städte: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu und Gwangju.
+17 codes, from 02 to 064.
+= 17 Vorwahlen, von 02 bis 064.

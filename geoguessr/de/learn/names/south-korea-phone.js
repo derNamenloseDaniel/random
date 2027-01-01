@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/south-korea-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"3":{"n":"Der Norden"},"4":{"n":"Die Mitte"},"5":{"n":"Der Südosten"},"6":{"n":"Der Südwesten und Jeju"}}}},"base":{"names":{"0":{"0":"Nordkorea"}}}},"also":{"The middle":"Die Mitte","The north":"Der Norden","The southeast":"Der Südosten","The southwest and Jeju":"Der Südwesten und Jeju"},"labels":{"In Korean":"Auf Koreanisch"}});

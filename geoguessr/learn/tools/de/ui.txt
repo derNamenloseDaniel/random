@@ -372,6 +372,14 @@ This is
 = {0} {=_de.hat(I[k].n)} weiße Kennzeichen mit blauem Streifen.
 {0} is not right.
 = {0} stimmt nicht.
+{0} has: {1}.
+= {0} hat: {1}.
+White center line
+= Weiße Mittellinie
+Yellow center line
+= Gelbe Mittellinie
+White or yellow center line
+= Weiße oder gelbe Mittellinie
 {0}{1}. Click the right answer to go on.
 = {0}{1}. Klick auf die richtige Antwort, um weiterzumachen.
 , not {0} (red)
@@ -4548,6 +4556,30 @@ Bronze
 = Bronze
 No medal
 = Keine Medaille
+Calendar
+= Kalender
+{0}Calendar
+= {0}Kalender
+{0}. Calendar
+= {0}. Kalender
+{0}, {1} of 30 points
+= {0}, {1} von 30 Punkten
+In a row
+= Am Stück
+Longest streak
+= Längste Serie
+Days played
+= Tage gespielt
+Previous month
+= Voriger Monat
+Next month
+= Nächster Monat
+Not finished yet
+= Noch nicht fertig
+Still open today
+= Heute noch offen
+Protected, your streak goes on
+= Geschützt, deine Serie geht weiter
 1 day in a row
 = 1 Tag am Stück
 {0} days in a row
@@ -5139,6 +5171,24 @@ Nine digits in a country with few other clues
 = Neun Ziffern in einem Land mit wenig anderen Hinweisen
 Only four digits, and road signs are everywhere
 = Nur vier Ziffern, und Straßenschilder stehen überall
+Twelve letters, and each one is exactly one state
+= Zwölf Buchstaben, und jeder ist genau ein Bundesstaat
+Malaysia
+= Malaysia
+The letter before the number of a small road is the state.
+= Der Buchstabe vor der Nummer einer kleinen Straße ist der Bundesstaat.
+The letter on a road sign gives the state away: Where is D 24?
+= Der Buchstabe auf dem Schild verrät den Bundesstaat: Wo liegt D 24?
+South Korea
+= Südkorea
+5 zones, then all 17 area codes.
+= 5 Zonen, dann alle 17 Vorwahlen.
+A phone number on a sign gives the area away: Where is 064?
+= Eine Telefonnummer auf dem Schild verrät die Gegend: Wo liegt die 064?
+Five zones, quick to learn
+= Fünf Zonen, schnell gelernt
+17 codes, each one is a province or a big city
+= 17 Vorwahlen, jede ist eine Provinz oder eine Großstadt
 82 roads, slow to learn
 = 82 Straßen, dauert lange
 The first digit helps, 233 roads are too many
@@ -5691,3 +5741,15 @@ USA lesson: exercises for flags that look alike and for the two letters.
 = USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel.
 New content affects your score! Finished lessons with something new count half until you have done it. Your profile shows which ones.
 = Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil.
+Phone: when you write an answer in a lesson, map, question and field stay in view above the keyboard.
+= Handy: Wenn du in einer Lektion eine Antwort schreibst, bleiben Karte, Frage und Feld über der Tastatur sichtbar.
+Malaysia. The letter on a small road gives the state away: learn all 12.
+= Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
+South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
+= Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
+Quiz of the day: a calendar with your medal for every day and your streak.
+= Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
+Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
+= Ähnliche Länder: Nach einem Fehler steht neben dem Wort für Straße das Wort des anderen Landes, etwa улица und вулиця.
+Arrow signs and road lines: after a miss you see what the country you clicked has, as a picture and in words.
+= Pfeiltafeln und Straßenlinien: Nach einem Fehler siehst du, was das angeklickte Land hat, als Bild und in Worten.

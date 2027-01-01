@@ -4,6 +4,9 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.47", at:"2027-01-01T12:54+01:00", list:[["new", "Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie."], ["fixed", "Ähnliche Länder: Nach einem Fehler steht neben dem Wort für Straße das Wort des anderen Landes, etwa улица und вулиця."], ["better", "Pfeiltafeln und Straßenlinien: Nach einem Fehler siehst du, was das angeklickte Land hat, als Bild und in Worten."]]},
+    {v:"2.46", at:"2027-01-01T12:25+01:00", list:[["new", "Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12."], ["new", "Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen."]]},
+    {v:"2.45", at:"2027-01-01T12:09+01:00", list:[["fixed", "Handy: Wenn du in einer Lektion eine Antwort schreibst, bleiben Karte, Frage und Feld über der Tastatur sichtbar."]]},
     {v:"2.44", at:"2026-12-31T23:41+01:00", list:[["new", "USA-Lektion: Nach dem Anklicken schreibst du die Namen der Staaten und Hauptstädte auch."], ["new", "USA-Lektion: Übungen für ähnliche Flaggen und für die Kürzel."], ["new", "Neue Inhalte wirken sich auf deine Wertung aus! Fertige Lektionen mit etwas Neuem zählen halb, bis du es gemacht hast. Welche das sind, steht in deinem Profil."]]},
     {v:"2.43", at:"2026-12-31T22:25+01:00", list:[["fixed", "Suchmaschinen: Die deutschen Seiten und die einzelnen Quizze sind jetzt auffindbar."], ["better", "Jedes Quiz hat in den Suchergebnissen einen klaren Titel."]]},
     {v:"2.42", at:"2026-12-31T14:25+01:00", list:[["fixed", "Lernen auf kleinen Handys: Nach einem falschen Klick ist die Antwort immer zu sehen."]]},

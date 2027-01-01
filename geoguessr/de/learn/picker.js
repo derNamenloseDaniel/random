@@ -296,3 +296,12 @@ window.Glide = (map, draw) => {
     move(v) { const k = at && v.s / at.s; if (!at || !touch.matches || k > 3 || k < .34) return false; if (!moved) { moved = true; pane.classList.add("moving"); } film.style.transform = `translate(${v.x - at.x * k}px,${v.y - at.y * k}px) scale(${k})`; wait(down ? 260 : 90); return true; },
     hold(f) { if (size) return f(); size = {clientWidth:map.clientWidth, clientHeight:map.clientHeight}; try { return f(); } finally { size = null; } }};
 };
+/* phones: while an answer is written in a lesson, the keyboard lies over the lower half, right where the field is. Then only the question and the field stay, just above the keys, and the map gets the rest (--half is where the panel starts) */
+{ const v = window.visualViewport, root = document.documentElement, ROOM = 176; let was = 0;
+  const seat = () => {
+    const e = document.activeElement, full = root.clientHeight, view = Math.round(v.height * v.scale), h = e?.id === "wr" && e.closest("#teach") && innerWidth <= 820 && full - view > 120 && view > ROOM + 100 ? view : 0;
+    if (h !== was) { was = h; document.body.classList.toggle("keys", !!h); if (h) document.body.style.setProperty("--half", h - ROOM + "px"); else document.body.style.removeProperty("--half"); dispatchEvent(new Event("resize")); }
+    if (h && (v.offsetTop || scrollY)) scrollTo(0, 0); // Safari has moved the page up to show the field: it is in view anyway now
+  };
+  if (v) { for (const t of ["resize", "scroll"]) v.addEventListener(t, seat); document.addEventListener("focusout", () => setTimeout(seat, 60)); }
+}

@@ -52,15 +52,16 @@ Daily.page = (() => {
   const CAP = {bollards:"Bollard", poles:"Utility pole", lines:"Road line", chevrons:"Arrow in a curve", plates:"License plate", writing:"Writing on signs", pairs:"Lookalike countries"}, cap = v => v.k === "codes" ? /^\+/.test(v.n) ? "Dialing code" : "Internet ending" : CAP[(/world-(\w+)/.exec(v.img) || [])[1]] || CAP[v.k]; // above the picture: what it shows. Never the answer
   const ASKIN = {phone:"Where is this number from?", roads:"Where is this road? The first digit decides.", signs:"Where does this highway sign stand?", writing:"Where do signs look like this?", poles:"Where is this plate on the poles?", regions:"Where is it? Click it on the map."}, CAPIN = {phone:"Phone number", roads:"Road number", signs:"Highway sign", writing:"Writing on signs", poles:"Plate on a pole", regions:"Region"};
   const title = () => trial ? "Practice" : `Quiz of the day #${D.number(day)}`;
-  /* the picture of country q that is closest to the clue a, for "Mexico has this" after a miss: of the same kind, then with the most words in common, then the one found in the fewest places. LEARN_HAS: data/world-daily-has.js, [layer, picture, countries, words as numbers, the two countries of a pair] */
+  /* the picture of country q that is closest to the clue a, for "Mexico has this" after a miss: of the same kind, then with the most words in common, then the one found in the fewest places. LEARN_HAS: data/world-daily-has.js, [layer, picture, countries, words as numbers, the two countries of a pair or 0, name, German name] */
   function near(q, a) {
     if (shown) { const h = I[q]?.h, u = h && (h[0] === "[" ? tile(h) : h); return u && u !== a.img ? u : null; } // inside a country every area has one of its own
-    const l = window.LEARN_HAS?.[a.k] || [], at = a.id.split("/")[1], dir = u => u.slice(0, u.lastIndexOf("/")), said = l.find(x => x[0] === at && x[1] === a.img)?.[3] || [], alike = x => (x[0] === at ? 1.5 : 0) + x[3].filter(w => said.includes(w)).length;
+    const l = window.LEARN_HAS?.[a.k] || [], sort = u => /\/(letter|street|script)-/.exec(u)?.[1], at = a.id.split("/")[1], dir = u => u.slice(0, u.lastIndexOf("/")), said = l.find(x => x[0] === at && x[1] === a.img)?.[3] || [], alike = x => (x[0] === at ? 1.5 : 0) + (sort(a.img) && sort(x[1]) === sort(a.img) ? 2 : 0) + x[3].filter(w => said.includes(w)).length; // sort: the word for street stands beside the word for street, not beside letters
     const fits = x => a.vs ? x[4]?.join() === a.vs.join() && dir(x[1]) === dir(a.img) : !x[4] && (x[0] === at || /^(bollards|poles)$/.test(a.k)); // easy, middle and hard are the same thing
-    return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1] || (window.LEARN_HAS?.usual?.[a.k]?.on.includes(q) ? LEARN_HAS.usual[a.k].img : undefined); // nothing special: the ordinary one
+    return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1] || (window.LEARN_HAS?.usual?.[a.k]?.on.includes(q) ? LEARN_HAS.usual[a.k].img : undefined) || (a.vs || window.LEARN_HAS?.own?.[a.k]?.[q]?.[0] === a.img ? undefined : LEARN_HAS.own?.[a.k]?.[q]?.[0]); // nothing special: the ordinary one
   }
+  const called = (q, a, u) => { const H = window.LEARN_HAS, o = H?.own?.[a.k]?.[q], n = shown ? [] : H?.[a.k]?.find(x => x[1] === u && x[2].includes(q))?.slice(5) || (o?.[0] === u ? o.slice(1) : []); return (D.lang === "de" && n[1] || n[0]) || ""; }; // what is in that picture
   const hooks = {
-    near,
+    near, called,
     hold, title, cap:v => shown ? CAPIN[v.k] : cap(v), task:v => shown ? ASKIN[v.k] : v.vs ? `${esc(I[v.vs[0]].n)} or ${esc(I[v.vs[1]].n)}? Click the right one.` : v.on.length > 1 ? `${ASK[v.k]} Click one that fits.` : `${ASK[v.k]} Click it.`,
     said(Q, k) { (Q.said ||= [])[Q.log.length] = k ? I[k].t && Q.right.includes(I[k].t) ? I[k].t : k : ""; }, // Greenland counts for Denmark
     keep(Q) { // after every question and every hint. The tenth answer is the result, also when the page is closed before it is shown
@@ -84,7 +85,7 @@ Daily.page = (() => {
   function start() {
     const e = document.createElement("section"); e.id = "dpage"; e.setAttribute("aria-label", "Quiz of the day"); $d("main").after(e); const r = D.of(day);
     if (!r && list().length < 10) { show(true); e.innerHTML = `<div class="dbox">${D.CAL}<h2>The questions did not load.</h2><p>Check your connection and try again.</p><div class="dbtns"><button class="btn main" id="dagain">Reload</button></div></div>`; $d("#dagain").onclick = () => location.reload(); return; }
-    D.clock(() => { if (!Q || Q.over) location.reload(); }); addEventListener("daily", () => { if (!Q || Q.over) result(); });
+    D.clock(() => { if (Q && !Q.over) return; const w = document.querySelector("#dcalw"); if (w) w.addEventListener("close", () => location.reload()); else location.reload(); }); /* the calendar stays open */ addEventListener("daily", () => { if (!Q || Q.over) result(); });
     if (run) return play(TEN, run); if (!r) return asks.has("start") ? play(TEN, null) : before(); news(); if (list().length < 10) return result(); const no = D.missed(r); if (asks.has("practice") && no.length) play(no); else result();
   }
   function before() {
