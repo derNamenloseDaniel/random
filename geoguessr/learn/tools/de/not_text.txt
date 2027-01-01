@@ -1423,12 +1423,17 @@ m-side
 better
 en
 fixed
+go
 icon
 new
+no
+none
 notes
 3x numeric
+ok
 2x short
 small
+todo
 two
 vnotes
 vroad

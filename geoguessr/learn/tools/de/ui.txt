@@ -46,6 +46,22 @@ is
 /party
 = /party
 ## *
+{0} of {1} countries
+= {0} von {1} Ländern
+Progress
+= Fortschritt
+Weeks
+= Wochen
+No goal yet
+= Noch kein Ziel
+Not started yet
+= Noch nicht angefangen
+Not reached
+= Nicht erreicht
+In progress
+= In Arbeit
+Reached
+= Erreicht
 Install app
 = App installieren
 Learnable Maps as an app
