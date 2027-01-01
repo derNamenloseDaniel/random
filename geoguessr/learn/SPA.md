@@ -24,7 +24,7 @@ Sound: `Sound` of a framed page has the same functions and hands them on. What i
 - an address that hands something over: `#p=`, `#join=`, `#key=`, `#friend=`, `#duel=`, see `HAND`. So joining a duel by link or invitation interrupts the sound
 - the old address after the move: its small pages say no hello, and `tools/move/leave.js` does nothing in the frame. The whole page then hands the progress over
 - no hello: not found, no network
-- another version than the shell (`LEARN_VERSION`), so shell and page always belong together
+- another version than the shell (`LEARN_VERSION`), so shell and page always belong together. The shell is stopped then. If "back" takes it out of the cache of the browser, it loads again (`pageshow`): stopped, it looks alive, but its menu stays shut
 - `file://`, a page inside somebody else's frame, a first page without `Sound` (patch notes)
 - a browser without the Navigation API (before Chrome 102, Safari 26.2, Firefox 147): links work as above, only scripts that go to another page load it the ordinary way
 
