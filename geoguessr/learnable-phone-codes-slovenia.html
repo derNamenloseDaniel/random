@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Slovenia</title>
+<meta name="description" content="02 is Maribor, 05 is the coast: one digit after the 0 splits Slovenia into 6 areas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Slovenia">
+<meta property="og:description" content="02 is Maribor, 05 is the coast: one digit after the 0 splits Slovenia into 6 areas.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-phone-codes-slovenia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-slovenia-1.jpg?v=55f597f5">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Slovenia, 6 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-slovenia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=142"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=44"></script><script src="learn/use.js?v=10"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=6"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=9"></script><script src="learn/related.js?v=19"></script>
+<script src="learn/data/slovenia-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Slovenia", text:"02 is Maribor, 05 is the coast: one digit after the 0 splits Slovenia into {n} areas."}
+  },
+  key:"slovenia-phone", id:"sicodes", country:"Slovenia", placeholder:"e.g. 05 234 56 78 or Koper", search:"slovenia phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area", "areas"], ask:"number", show:"abbr",
+    groups:{1:{n:"Ljubljana and the south", h:350, s:66}, 2:{n:"The northeast, with Maribor", h:46, s:84}, 3:{n:"Around Celje", h:276, s:50}, 4:{n:"The northwest, with Kranj", h:214, s:72}, 5:{n:"The west and the coast", h:184, s:60}, 7:{n:"The southeast, with Novo mesto", h:140, s:46}},
+    hints:{1:"The capital. The area goes on south to the border with Croatia.", 2:"From the border with Austria to the border with Hungary.", 3:"Between Ljubljana and Maribor.", 4:"The Alps, with Bled and Jesenice.", 5:"Along Italy, from the Alps down to the sea.", 7:"East of Ljubljana, along the border with Croatia."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>A landline has nine digits. The <b>first two</b> are the area: <b>05</b> 234 56 78 is the west.</p>
+    <p>There are only six: 01, 02, 03, 04, 05 and 07. An area <b>06</b> does not exist.</p>
+    <p>Look at the <b>third digit</b>, too. With 0 or 1 it is a mobile phone and no place: 031, 040, 041, 051, 070.</p>
+    <ul><li><b>059</b> is internet phone, <b>080</b> is free of charge: no place.</li><li>From abroad the 0 is missing: +386 5.</li></ul>`,
+  // as on real signs: nine digits with the 0. The digit after the area code is never 0 or 1
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(key === "4" ? 4 : 3, key === "5" ? 7 : 8) + d(2), b = d(2), c = d(2);
+    return [`0{} ${a} ${b} ${c}`, `(0{}) ${a} ${b} ${c}`, `0{}/${a}-${b}-${c}`, `0{}/${a} ${b} ${c}`, `Tel.: 0{} ${a} ${b} ${c}`, `T: 0{} ${a} ${b}${c}`, `☎ 0{}/${a} ${b} ${c}`, `+386 {} ${a} ${b} ${c}`, `+386 (0){} ${a} ${b} ${c}`];
+  },
+  parse(text) { // without +386 and the 0, digits only. Mobile and internet numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*386/, "").replace(/\D/g, "").replace(/^0/, ""); return /^([1-57]$|[1-57][2-9])/.test(d) && !/^59/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Slovenia", "Wikipedia: phone numbers in Slovenia", "The six areas and all mobile numbers."]],
+  about:`Areas and their towns: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Slovenia" target="_blank" rel="noopener">Wikipedia</a>, the same in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Which municipality has which code: the codes on the pages of 169 municipalities in the Italian, German and Serbian Wikipedia, compared with their postal codes and with numbers of offices at <a href="https://www.culture.si" target="_blank" rel="noopener">culture.si</a>. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The center and the northeast", ch:"01 to 03", keys:["1", "2", "3"], html:`1 is Ljubljana, and everything south of it. 2 is the whole northeast around Maribor. 3 lies between them, around Celje.`, play:["you already know half of the country", "the other three are at the edge"]},
+    {layer:"1", t:"The west and the southeast", ch:"04 to 07", keys:["4", "5", "7"], html:`4 is the Alps, with Kranj and Bled. 5 is the whole west, from the mountains down to the sea. 7 is the southeast.`},
+    {layer:"1", t:"All six areas", ch:"all", html:`Kočevje is far in the south, and still a 1 like Ljubljana. Postojna is close to Ljubljana, but already a 5.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/slovenia-phone.js?v=1"></script><script src="learn/towns.js?v=13"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=68"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=46"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=117"></script><script src="learn/places/slovenia-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=55"></script>
+</body></html>

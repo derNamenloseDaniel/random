@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.61", at:"2027-01-01T18:24+01:00", list:[["new", "Phone codes of Serbia and Slovenia: 021 on a shop sign is Novi Sad, 05 is the Slovenian coast"], ["new", "Road numbers of Estonia: each county has its own block of two digits, so 43 is in Tartu and 78 on Saaremaa"]]},
     {v:"2.60", at:"2027-01-01T17:41+01:00", list:[["new", "Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give you the county"], ["new", "Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland"]]},
     {v:"2.59", at:"2027-01-01T16:28+01:00", list:[["new", "Phone codes of Czechia: the first digit gives you one of 4 zones, two digits one of 14 regions. 2 is Prague, 37 is Plzeň"], ["new", "Phone codes of Slovakia: 02 is Bratislava, 03 the west, 04 the middle, 05 the east. Then all 25 area codes, 052 is the Tatras around Poprad"]]},
     {v:"2.58", at:"2027-01-01T16:11+01:00", list:[["better", "Typing a wrong answer: it now shows what you typed, and below it which place you mean and where it is"]]},
@@ -166,7 +167,7 @@
     {v:"1.0", at:"2026-12-20T20:23+01:00", list:[["new", "Vietnam: map of the provinces with a search"]]}
   ];
   /* The plan: one big goal with its progress, at most two things on the side and what comes next. No dates: what is done goes away from here and into the notes. German: tools/de/ui.txt */
-  const COUNTRIES = [45, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
+  const COUNTRIES = [48, 88], ALL = 119; // written by tools/plan/progress.js with every build: countries with a quiz, of how many. ALL: countries and territories with official Street View, each counted on its own
   const PLAN = {goal:"A quiz for every country", done:COUNTRIES, side:[], next:`Recognize all ${ALL} countries and territories, even Christmas Island`};
   const KINDS = [["new", "M8 2v12M2 8h12", "New"], ["better", "M8 14V3M3 8l5-5 5 5", "Better"], ["fixed", "M2.500 8.500 6.500 12.500 13.500 4", "Fixed"]], lang = document.documentElement.lang || "en", all = document.currentScript.src.includes("/" + lang + "/learn/") || lang === "en" ? "patch-notes.html" : "../patch-notes.html";
   const day = t => new Date(t).toLocaleDateString(lang, {year:"numeric", month:"short", day:"numeric"}), icon = k => `<svg class="nk ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${KINDS.find(q => q[0] === k)[1]}"/></svg>`;

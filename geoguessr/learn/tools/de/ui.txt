@@ -76,6 +76,22 @@ Hungary
 = 8 Sektoren rund um Budapest, im Uhrzeigersinn.
 The first digit of a road number is a sector around Budapest: Where is the 442?
 = Die erste Ziffer einer Straßennummer ist ein Sektor um Budapest: Wo ist die 442?
+Serbia
+= Serbien
+27 codes, and most neighbors have close numbers.
+= 27 Vorwahlen, und Nachbarn haben meist ähnliche Nummern.
+6 areas: one digit gives you the part of the country.
+= 6 Gebiete: Eine Ziffer verrät den Teil des Landes.
+A phone number on a shop gives the area away: Where is 021?
+= Eine Telefonnummer am Laden verrät das Gebiet: Wo ist 021?
+One digit after the 0 gives the part of the country away: Where is 05?
+= Eine Ziffer nach der 0 verrät den Teil des Landes: Wo ist 05?
+15 counties: each one has its own block of numbers.
+= 15 Landkreise: Jeder hat seinen eigenen Block von Nummern.
+Two digits on a road sign name the county: Where is road 43?
+= Zwei Ziffern auf dem Straßenschild nennen den Landkreis: Wo ist die Straße 43?
+Estonia
+= Estland
 ## quiz.js
 from
 = von
@@ -105,6 +121,10 @@ slower
 written
 = geschrieben
 ## *
+Phone codes of Serbia and Slovenia: 021 on a shop sign is Novi Sad, 05 is the Slovenian coast
+= Vorwahlen in Serbien und Slowenien: 021 am Laden ist Novi Sad, 05 ist die slowenische Küste
+Road numbers of Estonia: each county has its own block of two digits, so 43 is in Tartu and 78 on Saaremaa
+= Straßennummern in Estland: Jeder Landkreis hat seinen eigenen Block mit zwei Ziffern, also ist die 43 in Tartu und die 78 auf Saaremaa
 Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give you the county
 = Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk
 Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland
@@ -6059,6 +6079,12 @@ Nine main roads, and the numbers grow out of them
 = Neun Hauptstraßen, aus denen die Nummern wachsen
 Eight sectors in a circle, and the number is on most country roads
 = Acht Sektoren im Kreis, und die Nummer steht an den meisten Landstraßen
+27 codes, and close numbers are mostly neighbors
+= 27 Vorwahlen, und ähnliche Nummern sind meist Nachbarn
+Six areas, learned in one round
+= Sechs Gebiete, in einer Runde gelernt
+Two digits name one of 15 counties, but most signs are on country roads
+= Zwei Ziffern nennen einen von 15 Landkreisen, aber die meisten Schilder stehen an Landstraßen
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

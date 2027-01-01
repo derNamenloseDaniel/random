@@ -15897,6 +15897,389 @@ Road 1 runs through Győr, but roads 81, 82 and 83 end there: everything south o
 = 1 bis 4
 5 to 8
 = 5 bis 8
+## phone-codes-serbia
+Phone codes of Serbia
+= Vorwahlen in Serbien
+021 is Novi Sad, 018 is Niš: {n} codes, and most neighbors have close numbers.
+= 021 ist Novi Sad, 018 ist Niš: {n} Vorwahlen, und Nachbarn haben meist ähnliche Nummern.
+Serbia
+= Serbien
+e.g. 021 123 456 or Niš
+= z. B. 021 123 456 oder Niš
+021 to 025, and 0230 in the corner. Everything here starts with 02.
+= 021 bis 025, dazu 0230 in der Ecke. Hier beginnt alles mit 02.
+Around Belgrade
+= Rund um Belgrad
+011 to 015 and 026, on both sides of the Sava and the Danube.
+= 011 bis 015 und 026, auf beiden Seiten von Save und Donau.
+The middle and the west
+= Die Mitte und der Westen
+031 to 037, and 020 in the southwest.
+= 031 bis 037, dazu 020 im Südwesten.
+The east and the southeast
+= Der Osten und der Südosten
+016 to 019, with 010 and 027 next to them, and 030 in the east.
+= 016 bis 019, daneben 010 und 027, im Osten 030.
+The second biggest city, in the middle of the north.
+= Die zweitgrößte Stadt, mitten im Norden.
+South of Novi Sad, along the Sava.
+= Südlich von Novi Sad, an der Save entlang.
+East of Novi Sad, at the border with Romania.
+= Östlich von Novi Sad, an der Grenze zu Rumänien.
+The northeast corner. The only code with four digits.
+= Die Ecke im Nordosten. Die einzige Vorwahl mit vier Ziffern.
+The top, at the border with Hungary.
+= Ganz oben, an der Grenze zu Ungarn.
+The northwest corner.
+= Die Ecke im Nordwesten.
+The capital, and the small towns south of it.
+= Die Hauptstadt und die kleinen Städte südlich davon.
+East of Belgrade, south of the Danube.
+= Östlich von Belgrad, südlich der Donau.
+Across the Danube from Belgrade, up to Romania.
+= Von Belgrad aus über die Donau, bis nach Rumänien.
+Southwest of Belgrade.
+= Südwestlich von Belgrad.
+West of Belgrade, up to Bosnia and Herzegovina.
+= Westlich von Belgrad, bis nach Bosnien und Herzegowina.
+On the Danube, between Belgrade and Požarevac.
+= An der Donau, zwischen Belgrad und Požarevac.
+The mountains in the west.
+= Die Berge im Westen.
+East of Užice.
+= Östlich von Užice.
+At the border with Montenegro.
+= An der Grenze zu Montenegro.
+The biggest city of the middle.
+= Die größte Stadt der Mitte.
+East of Kragujevac.
+= Östlich von Kragujevac.
+South of Čačak, down to Kosovo.
+= Südlich von Čačak, bis zum Kosovo.
+Between Kraljevo and Niš.
+= Zwischen Kraljevo und Niš.
+The southwest corner. Far away from the other codes with 02.
+= Die Ecke im Südwesten. Weit weg von den anderen Vorwahlen mit 02.
+South of Niš.
+= Südlich von Niš.
+The southern tip.
+= Die Spitze im Süden.
+The biggest city of the southeast.
+= Die größte Stadt im Südosten.
+The long strip at the border with Bulgaria and Romania.
+= Der lange Streifen an der Grenze zu Bulgarien und Rumänien.
+East of Niš, at the border with Bulgaria.
+= Östlich von Niš, an der Grenze zu Bulgarien.
+Southwest of Niš.
+= Südwestlich von Niš.
+Next to Zaječar. Far away from the other codes with 03.
+= Neben Zaječar. Weit weg von den anderen Vorwahlen mit 03.
+A landline starts with 01, 02 or 03. The first
+= Eine Festnetznummer beginnt mit 01, 02 oder 03. Die ersten
+are the area code:
+= sind die Vorwahl:
+is Novi Sad.
+= ist Novi Sad.
+Close numbers are often
+= Ähnliche Nummern sind oft
+neighbors
+= Nachbarn
+: 021 to 025 are the north, 031 to 037 the middle and the west, 016 to 019 the southeast and the east.
+= : 021 bis 025 sind der Norden, 031 bis 037 die Mitte und der Westen, 016 bis 019 der Südosten und der Osten.
+Three are far away from their neighbors:
+= Drei liegen weit weg von ihren Nachbarn:
+Pirot,
+= Pirot,
+Novi Pazar and
+= Novi Pazar und
+Bor.
+= Bor.
+is a mobile phone: no place.
+= ist ein Handy: kein Ort.
+From abroad the 0 is missing: +381 21.
+= Aus dem Ausland fehlt die 0: +381 21.
+Wikipedia: phone numbers in Serbia
+= Wikipedia: Telefonnummern in Serbien
+All codes with their municipalities.
+= Alle Vorwahlen mit ihren Gemeinden (auf Englisch).
+Codes and their municipalities: Wikipedia in
+= Vorwahlen und ihre Gemeinden: Wikipedia auf
+and in
+= und auf
+Serbian
+= Serbisch
+, the same in both, and the same codes in the list of Google's
+= , beide gleich, und dieselben Vorwahlen in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Most codes are whole districts. Where a district has several codes, the line between them is our own: every place has the code of the nearest municipality (towns:
+= . Die meisten Vorwahlen sind ganze Bezirke. Wo ein Bezirk mehrere Vorwahlen hat, ist die Linie dazwischen von uns: Jeder Ort hat die Vorwahl der nächsten Gemeinde (Orte:
+). Kosovo has its own country code, +383. Borders, towns and road map:
+= ). Kosovo hat eine eigene Landesvorwahl, +383. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 021 to 025
+= Der Norden: 021 bis 025
+021 to 025
+= 021 bis 025
+A circle around Novi Sad (21): 22 in the south, 23 in the east, 24 at the top, 25 in the west. Kikinda in the corner is 0230.
+= Ein Kreis um Novi Sad (21): 22 im Süden, 23 im Osten, 24 ganz oben, 25 im Westen. Kikinda in der Ecke ist 0230.
+you already know the codes of the north
+= du kennst schon die Vorwahlen im Norden
+the next ones are around Belgrade
+= die nächsten liegen rund um Belgrad
+Around Belgrade: 011 to 015
+= Rund um Belgrad: 011 bis 015
+011 to 015
+= 011 bis 015
+Belgrade is 11. 12 and 13 are east of it, 14 and 15 in the west. 26 Smederevo is between 11 and 12.
+= Belgrad ist 11. 12 und 13 liegen östlich davon, 14 und 15 im Westen. 26 Smederevo liegt zwischen 11 und 12.
+The middle: 031 to 037
+= Die Mitte: 031 bis 037
+031 to 037
+= 031 bis 037
+Two rows from west to east: 31, 32, 34, 35 and below them 33, 36, 37. Novi Pazar in the corner is 20.
+= Zwei Reihen von West nach Ost: 31, 32, 34, 35 und darunter 33, 36, 37. Novi Pazar in der Ecke ist 20.
+The east: 016 to 019
+= Der Osten: 016 bis 019
+016 to 019
+= 016 bis 019
+17 is the southern tip, then north: 16, 18, 19. 27 is west and 10 east of Niš (18). Bor in the east is 30.
+= 17 ist die Spitze im Süden, dann nach Norden: 16, 18, 19. 27 liegt westlich und 10 östlich von Niš (18). Bor im Osten ist 30.
+North, Belgrade, middle or east? The three codes with a 0 at the end are at the edge: 10, 20, 30.
+= Norden, Belgrad, Mitte oder Osten? Die drei Vorwahlen mit einer 0 am Ende liegen am Rand: 10, 20, 30.
+## phone-codes-slovenia
+Phone codes of Slovenia
+= Vorwahlen in Slowenien
+02 is Maribor, 05 is the coast: one digit after the 0 splits Slovenia into {n} areas.
+= 02 ist Maribor, 05 ist die Küste: Eine Ziffer nach der 0 teilt Slowenien in {n} Gebiete.
+e.g. 05 234 56 78 or Koper
+= z. B. 05 234 56 78 oder Koper
+Ljubljana and the south
+= Ljubljana und der Süden
+The northeast, with Maribor
+= Der Nordosten, mit Maribor
+Around Celje
+= Rund um Celje
+The northwest, with Kranj
+= Der Nordwesten, mit Kranj
+The west and the coast
+= Der Westen und die Küste
+The southeast, with Novo mesto
+= Der Südosten, mit Novo mesto
+The capital. The area goes on south to the border with Croatia.
+= Die Hauptstadt. Das Gebiet geht nach Süden bis zur Grenze mit Kroatien.
+From the border with Austria to the border with Hungary.
+= Von der Grenze zu Österreich bis zur Grenze zu Ungarn.
+Between Ljubljana and Maribor.
+= Zwischen Ljubljana und Maribor.
+The Alps, with Bled and Jesenice.
+= Die Alpen, mit Bled und Jesenice.
+Along Italy, from the Alps down to the sea.
+= An Italien entlang, von den Alpen bis zum Meer.
+East of Ljubljana, along the border with Croatia.
+= Östlich von Ljubljana, an der Grenze zu Kroatien.
+A landline has nine digits. The
+= Eine Festnetznummer hat neun Ziffern. Die
+first two
+= ersten zwei
+are the area:
+= sind das Gebiet:
+234 56 78 is the west.
+= 234 56 78 ist der Westen.
+There are only six: 01, 02, 03, 04, 05 and 07. An area
+= Es gibt nur sechs: 01, 02, 03, 04, 05 und 07. Ein Gebiet
+does not exist.
+= gibt es nicht.
+Look at the
+= Achte auch auf die
+third digit
+= dritte Ziffer
+, too. With 0 or 1 it is a mobile phone and no place: 031, 040, 041, 051, 070.
+= . Mit 0 oder 1 ist es ein Handy und kein Ort: 031, 040, 041, 051, 070.
+is internet phone,
+= ist Telefon über Internet,
+is free of charge: no place.
+= ist kostenlos: kein Ort.
+From abroad the 0 is missing: +386 5.
+= Aus dem Ausland fehlt die 0: +386 5.
+Wikipedia: phone numbers in Slovenia
+= Wikipedia: Telefonnummern in Slowenien
+The six areas and all mobile numbers.
+= Die sechs Gebiete und alle Handynummern (auf Englisch).
+Areas and their towns:
+= Gebiete und ihre Orte:
+, the same in the list of Google's
+= , genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Which municipality has which code: the codes on the pages of 169 municipalities in the Italian, German and Serbian Wikipedia, compared with their postal codes and with numbers of offices at
+= . Welche Gemeinde welche Vorwahl hat: die Vorwahlen auf den Seiten von 169 Gemeinden in der italienischen, deutschen und serbischen Wikipedia, verglichen mit ihren Postleitzahlen und mit Nummern von Ämtern bei
+culture.si
+= culture.si
+. Borders, towns and road map:
+= . Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The center and the northeast
+= Die Mitte und der Nordosten
+01 to 03
+= 01 bis 03
+1 is Ljubljana, and everything south of it. 2 is the whole northeast around Maribor. 3 lies between them, around Celje.
+= 1 ist Ljubljana und alles südlich davon. 2 ist der ganze Nordosten um Maribor. 3 liegt dazwischen, rund um Celje.
+you already know half of the country
+= du kennst schon das halbe Land
+the other three are at the edge
+= die anderen drei liegen am Rand
+The west and the southeast
+= Der Westen und der Südosten
+04 to 07
+= 04 bis 07
+4 is the Alps, with Kranj and Bled. 5 is the whole west, from the mountains down to the sea. 7 is the southeast.
+= 4 sind die Alpen, mit Kranj und Bled. 5 ist der ganze Westen, von den Bergen bis zum Meer. 7 ist der Südosten.
+All six areas
+= Alle sechs Gebiete
+Kočevje is far in the south, and still a 1 like Ljubljana. Postojna is close to Ljubljana, but already a 5.
+= Kočevje liegt weit im Süden und hat trotzdem die 1 wie Ljubljana. Postojna liegt nah an Ljubljana, hat aber schon die 5.
+## road-numbers-estonia
+Road numbers of Estonia
+= Straßennummern in Estland
+Road 43 is in Tartu, road 78 is on Saaremaa: two digits name one of {n} counties.
+= Straße 43 ist in Tartu, Straße 78 auf Saaremaa: Zwei Ziffern nennen einen von {n} Landkreisen.
+e.g. 43 or Tartu
+= z. B. 43 oder Tartu
+Two digits
+= Zwei Ziffern
+The two digits decide.
+= Die zwei Ziffern entscheiden.
+12 to 35, from Tallinn to Narva.
+= 12 bis 35, von Tallinn bis Narva.
+The middle and the south
+= Die Mitte und der Süden
+36 to 60, from Jõgeva to the sea.
+= 36 bis 60, von Jõgeva bis zum Meer.
+61 to 73, at the borders with Russia and Latvia.
+= 61 bis 73, an den Grenzen zu Russland und Lettland.
+The islands
+= Die Inseln
+75 to 84. No higher number of a county.
+= 75 bis 84. Höhere Nummern hat kein Landkreis.
+Around Tallinn.
+= Rund um Tallinn.
+Between Tallinn and Narva, with Rakvere.
+= Zwischen Tallinn und Narva, mit Rakvere.
+The middle of the country, with Paide.
+= Die Mitte des Landes, mit Paide.
+South of Tallinn.
+= Südlich von Tallinn.
+The west coast, with Haapsalu. Only this one road.
+= Die Westküste, mit Haapsalu. Nur diese eine Straße.
+The northeast corner, with Narva.
+= Die Ecke im Nordosten, mit Narva.
+North of Tartu, up to Lake Peipus.
+= Nördlich von Tartu, bis zum Peipussee.
+Around the second biggest city.
+= Rund um die zweitgrößte Stadt.
+West of Tartu.
+= Westlich von Tartu.
+The southwest, at the sea.
+= Der Südwesten, am Meer.
+South of Tartu, up to Russia.
+= Südlich von Tartu, bis nach Russland.
+The southeast corner.
+= Die Ecke im Südosten.
+At the border with Latvia, with Otepää.
+= An der Grenze zu Lettland, mit Otepää.
+The biggest island, with Kuressaare.
+= Die größte Insel, mit Kuressaare.
+The northern one of the two big islands, with Kärdla.
+= Die nördliche der beiden großen Inseln, mit Kärdla.
+Roads with
+= Straßen mit
+two digits
+= zwei Ziffern
+from 12 up are numbered county by county. Each county has its own block:
+= ab 12 sind Landkreis für Landkreis nummeriert. Jeder Landkreis hat seinen eigenen Block:
+start in Harju,
+= beginnen in Harju,
+in Lääne-Viru.
+= in Lääne-Viru.
+So
+= So beginnt die
+starts in Tartu and
+= in Tartu und die
+on Saaremaa. In the next county a road keeps its number.
+= auf Saaremaa. Im nächsten Landkreis behält eine Straße ihre Nummer.
+are the main roads,
+= sind die Hauptstraßen,
+came later: no county.
+= kamen später: kein Landkreis.
+Three digits
+= Drei Ziffern
+are a small road. Every county has its own 101: no place.
+= sind eine kleine Straße. Jeder Landkreis hat seine eigene 101: kein Ort.
+Wikipedia: highways in Estonia
+= Wikipedia: Fernstraßen in Estland
+All roads with two digits.
+= Alle Straßen mit zwei Ziffern (auf Englisch).
+The roads and their places in order: the list and the pages of the single roads in the
+= Die Straßen und ihre Orte der Reihe nach: die Liste und die Seiten der einzelnen Straßen in der
+Estonian Wikipedia
+= estnischen Wikipedia
+, the same numbers in the
+= , dieselben Nummern in der
+English one
+= englischen
+. The blocks of the counties are our own work: checked with all 67 roads from 12 to 84, and only 49 and 71 start a few km outside their county. 71 is not asked, 63 neither (it has been in Võru since 2017), and no road that is mostly in other counties: 14, 15, 39, 45, 46, 65. The counties are drawn as before the reform of 2017, like the numbers. The roads are drawn through their places (
+= . Die Blöcke der Landkreise haben wir selbst herausgefunden: geprüft an allen 67 Straßen von 12 bis 84, und nur 49 und 71 beginnen ein paar km außerhalb ihres Landkreises. 71 wird nicht gefragt, 63 auch nicht (sie liegt seit 2017 in Võru), und keine Straße, die überwiegend in anderen Landkreisen liegt: 14, 15, 39, 45, 46, 65. Die Landkreise sind wie vor der Reform von 2017 gezeichnet, so wie die Nummern. Die Straßen sind durch ihre Orte gezeichnet (
+, and
+= , und
+, CC BY 4.0), so they are not exact. Borders and road map:
+= , CC BY 4.0), also nicht genau. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 12 to 35
+= Der Norden: 12 bis 35
+12 to 35
+= 12 bis 35
+12 is around Tallinn, 20 east of it. 25 and 27 are the two counties south of them. 31 is the west coast, 32 the far east.
+= 12 ist rund um Tallinn, 20 östlich davon. 25 und 27 sind die beiden Landkreise südlich davon. 31 ist die Westküste, 32 ganz im Osten.
+you already know the north
+= du kennst schon den Norden
+the next ones are around Tartu
+= die nächsten liegen rund um Tartu
+The middle and the south: 36 to 60
+= Mitte und Süden: 36 bis 60
+36 to 60
+= 36 bis 60
+36 is north of Tartu, 39 is Tartu. Then it goes west: 49 is Viljandi, 58 is Pärnu at the sea.
+= 36 ist nördlich von Tartu, 39 ist Tartu. Dann geht es nach Westen: 49 ist Viljandi, 58 ist Pärnu am Meer.
+The southeast: 61 to 73
+= Der Südosten: 61 bis 73
+61 to 73
+= 61 bis 73
+From Tartu south to the corner: 61 is Põlva, 64 is Võru. 71 is west of them, at the border with Latvia.
+= Von Tartu nach Süden bis in die Ecke: 61 ist Põlva, 64 ist Võru. 71 liegt westlich davon, an der Grenze zu Lettland.
+The islands: 75 to 84
+= Die Inseln: 75 bis 84
+75 to 84
+= 75 bis 84
+The highest numbers are on the islands: 75 is Saaremaa, 80 is Hiiumaa.
+= Die höchsten Nummern sind auf den Inseln: 75 ist Saaremaa, 80 ist Hiiumaa.
+Low numbers are in the north, high ones in the south and on the islands. Long roads leave their county: 45 starts in Tartu and ends in Värska, near Russia.
+= Niedrige Nummern sind im Norden, hohe im Süden und auf den Inseln. Lange Straßen verlassen ihren Landkreis: 45 beginnt in Tartu und endet in Värska, nahe Russland.
+Estonia
+= Estland
+county
+= Landkreis
+counties
+= Landkreise
+How to read a road number
+= So liest du eine Straßennummer
+to
+= bis
+All counties
+= Alle Landkreise
 
 ## phone-codes-czechia
 Czechia phone codes: 1st digit

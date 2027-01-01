@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-serbia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Serbia</title>
+<meta name="description" content="021 is Novi Sad, 018 is Niš: 27 codes, and most neighbors have close numbers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Serbia">
+<meta property="og:description" content="021 is Novi Sad, 018 is Niš: 27 codes, and most neighbors have close numbers.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-serbia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-serbia-1.jpg?v=2dc1066e">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Serbia, 27 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-serbia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=142"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=44"></script><script src="learn/use.js?v=10"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=6"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=9"></script><script src="learn/related.js?v=19"></script>
+<script src="learn/data/serbia-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Serbia", text:"021 is Novi Sad, 018 is Niš: {n} codes, and most neighbors have close numbers."}
+  },
+  key:"serbia-phone", id:"rscodes", country:"Serbia", placeholder:"e.g. 021 123 456 or Niš", search:"serbia phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{
+      1:{n:"The north", h:214, s:72, k:"021 to 025, and 0230 in the corner. Everything here starts with 02."},
+      2:{n:"Around Belgrade", h:350, s:66, k:"011 to 015 and 026, on both sides of the Sava and the Danube."},
+      3:{n:"The middle and the west", h:140, s:46, k:"031 to 037, and 020 in the southwest."},
+      4:{n:"The east and the southeast", h:46, s:84, k:"016 to 019, with 010 and 027 next to them, and 030 in the east."}
+    },
+    hints:{
+      21:"The second biggest city, in the middle of the north.", 22:"South of Novi Sad, along the Sava.", 23:"East of Novi Sad, at the border with Romania.", 230:"The northeast corner. The only code with four digits.", 24:"The top, at the border with Hungary.", 25:"The northwest corner.",
+      11:"The capital, and the small towns south of it.", 12:"East of Belgrade, south of the Danube.", 13:"Across the Danube from Belgrade, up to Romania.", 14:"Southwest of Belgrade.", 15:"West of Belgrade, up to Bosnia and Herzegovina.", 26:"On the Danube, between Belgrade and Požarevac.",
+      31:"The mountains in the west.", 32:"East of Užice.", 33:"At the border with Montenegro.", 34:"The biggest city of the middle.", 35:"East of Kragujevac.", 36:"South of Čačak, down to Kosovo.", 37:"Between Kraljevo and Niš.", 20:"The southwest corner. Far away from the other codes with 02.",
+      16:"South of Niš.", 17:"The southern tip.", 18:"The biggest city of the southeast.", 19:"The long strip at the border with Bulgaria and Romania.", 10:"East of Niš, at the border with Bulgaria.", 27:"Southwest of Niš.", 30:"Next to Zaječar. Far away from the other codes with 03."
+    }
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>A landline starts with 01, 02 or 03. The first <b>three digits</b> are the area code: <b>021</b> is Novi Sad.</p>
+    <p>Close numbers are often <b>neighbors</b>: 021 to 025 are the north, 031 to 037 the middle and the west, 016 to 019 the southeast and the east.</p>
+    <p>Three are far away from their neighbors: <b>010</b> Pirot, <b>020</b> Novi Pazar and <b>030</b> Bor.</p>
+    <ul><li><b>06</b> is a mobile phone: no place.</li><li>From abroad the 0 is missing: +381 21.</li></ul>`,
+  // as on real signs: 0xx and six or seven more, often with a slash
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(2), c = d(2);
+    return [`0{}/${a}-${b}${c}`, `0{}/${a}-${b}-${c}`, `(0{}) ${a} ${b}${c}`, `0{} ${a} ${b}${c}`, `Tel: 0{}/${a}-${b}${c}`, `☎ 0{} ${a}-${b}-${c}`, `tel. 0{}/${a}${b}${c}`, `+381 {} ${a} ${b}${c}`];
+  },
+  parse(text) { // without +381 and the 0, digits only. Mobile numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*381/, "").replace(/\D/g, "").replace(/^0/, ""); return /^[123]/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Serbia", "Wikipedia: phone numbers in Serbia", "All codes with their municipalities."]],
+  about:`Codes and their municipalities: Wikipedia in <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Serbia" target="_blank" rel="noopener">English</a> and in <a href="https://sr.wikipedia.org/wiki/Списак_позивних_бројева_у_Србији" target="_blank" rel="noopener">Serbian</a>, the same in both, and the same codes in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Most codes are whole districts. Where a district has several codes, the line between them is our own: every place has the code of the nearest municipality (towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Kosovo has its own country code, +383. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The north: 021 to 025", ch:"021 to 025", keys:["21", "22", "23", "230", "24", "25"], html:`A circle around Novi Sad (21): 22 in the south, 23 in the east, 24 at the top, 25 in the west. Kikinda in the corner is 0230.`, play:["you already know the codes of the north", "the next ones are around Belgrade"]},
+    {layer:"1", t:"Around Belgrade: 011 to 015", ch:"011 to 015", keys:["11", "12", "13", "14", "15", "26"], html:`Belgrade is 11. 12 and 13 are east of it, 14 and 15 in the west. 26 Smederevo is between 11 and 12.`},
+    {layer:"1", t:"The middle: 031 to 037", ch:"031 to 037", keys:["31", "32", "33", "34", "35", "36", "37", "20"], html:`Two rows from west to east: 31, 32, 34, 35 and below them 33, 36, 37. Novi Pazar in the corner is 20.`},
+    {layer:"1", t:"The east: 016 to 019", ch:"016 to 019", keys:["16", "17", "18", "19", "10", "27", "30"], html:`17 is the southern tip, then north: 16, 18, 19. 27 is west and 10 east of Niš (18). Bor in the east is 30.`},
+    {layer:"1", t:"All area codes", ch:"all", html:`North, Belgrade, middle or east? The three codes with a 0 at the end are at the edge: 10, 20, 30.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/serbia-phone.js?v=1"></script><script src="learn/towns.js?v=13"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=68"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=46"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=117"></script><script src="learn/places/serbia-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=55"></script>
+</body></html>

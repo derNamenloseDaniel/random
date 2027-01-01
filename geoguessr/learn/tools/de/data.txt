@@ -5425,7 +5425,45 @@ The west
 = Der Westen
 Lake Balaton
 = Plattensee
-
+## phone-codes-serbia
+Belgrade
+= Belgrad
+Kosovo
+= Kosovo
+Montenegro
+= Montenegro
+Varna
+= Varna
+Bulgaria
+= Bulgarien
+Romania
+= Rumänien
+## phone-codes-slovenia
+Ljubljana and the south
+= Ljubljana und der Süden
+The northeast
+= Der Nordosten
+with Maribor
+= mit Maribor
+The northwest
+= Der Nordwesten
+with Kranj
+= mit Kranj
+The west and the coast
+= Der Westen und die Küste
+The southeast
+= Der Südosten
+with Novo mesto
+= mit Novo mesto
+Around Celje
+= Rund um Celje
+Croatia
+= Kroatien
+## road-numbers-estonia
+Lake Peipus
+= Peipussee
+Latvia
+= Lettland
 ## phone-codes-czechia
 Prague
 = Prag

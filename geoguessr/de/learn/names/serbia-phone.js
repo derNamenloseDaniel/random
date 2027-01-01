@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/serbia-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"11":{"n":"Belgrad","city":{"0":"Belgrad"}}}}},"base":{"names":{"0":{"0":"Ungarn"},"1":{"0":"Rumänien"},"2":{"0":"Bulgarien"},"4":{"0":"Nordmazedonien"},"6":{"0":"Bosnien und Herzegowina"},"7":{"0":"Kroatien"}},"cities":{"1":{"0":"Belgrad"}}}},"LEARN_GEO":{"cities":{"0":{"0":"Belgrad"}}},"also":{"Belgrade":"Belgrad","Bulgaria":"Bulgarien","Hungary":"Ungarn","Romania":"Rumänien"}});

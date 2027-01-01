@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Estonia</title>
+<meta name="description" content="Road 43 is in Tartu, road 78 is on Saaremaa: two digits name one of 15 counties.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Estonia">
+<meta property="og:description" content="Road 43 is in Tartu, road 78 is on Saaremaa: two digits name one of 15 counties.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-estonia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-estonia-1.jpg?v=d4b30367">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Estonia, 15 counties">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-estonia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=142"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=44"></script><script src="learn/use.js?v=10"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=6"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=9"></script><script src="learn/related.js?v=19"></script>
+<script src="learn/data/estonia-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Estonia", text:"Road 43 is in Tartu, road 78 is on Saaremaa: two digits name one of {n} counties."}
+  },
+  key:"estonia-roads", id:"eeroads", country:"Estonia", placeholder:"e.g. 43 or Tartu", search:"estonia",
+  layers:[{
+    id:"1", label:"Two digits", unit:["county", "counties"], ask:"number", show:"abbr", rule:"The two digits decide.",
+    groups:{1:{n:"The north", h:214, s:72, k:"12 to 35, from Tallinn to Narva."}, 2:{n:"The middle and the south", h:140, s:46, k:"36 to 60, from Jõgeva to the sea."}, 3:{n:"The southeast", h:46, s:84, k:"61 to 73, at the borders with Russia and Latvia."}, 4:{n:"The islands", h:276, s:50, k:"75 to 84. No higher number of a county."}},
+    hints:{
+      12:"Around Tallinn.", 20:"Between Tallinn and Narva, with Rakvere.", 25:"The middle of the country, with Paide.", 27:"South of Tallinn.", 31:"The west coast, with Haapsalu. Only this one road.", 32:"The northeast corner, with Narva.",
+      36:"North of Tartu, up to Lake Peipus.", 39:"Around the second biggest city.", 49:"West of Tartu.", 58:"The southwest, at the sea.", 61:"South of Tartu, up to Russia.", 64:"The southeast corner.", 71:"At the border with Latvia, with Otepää.", 75:"The biggest island, with Kuressaare.", 80:"The northern one of the two big islands, with Kärdla."
+    }
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Roads with <b>two digits</b> from 12 up are numbered county by county. Each county has its own block: <b>12</b> to <b>18</b> start in Harju, <b>20</b> to <b>24</b> in Lääne-Viru.</p>
+    <p>So <b>43</b> starts in Tartu and <b>78</b> on Saaremaa. In the next county a road keeps its number.</p>
+    <ul><li><b>1</b> to <b>11</b> are the main roads, <b>85</b> to <b>95</b> came later: no county.</li><li><b>Three digits</b> are a small road. Every county has its own 101: no place.</li></ul>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => `{${r}}`), // real roads
+  parse(text) { // 43 is in the block that starts with 39
+    const n = +/\d+/.exec(text)?.[0], k = Object.keys(LEARN_DATA.roads).filter(k => +k <= n).pop(); return !k || !(n <= 84) || n === 19 || n === 30 || n === 48 || n === 74 ? "" : k;
+  },
+  links:[["https://en.wikipedia.org/wiki/Highways_in_Estonia", "Wikipedia: highways in Estonia", "All roads with two digits."]],
+  about:`The roads and their places in order: the list and the pages of the single roads in the <a href="https://et.wikipedia.org/wiki/Tugimaantee" target="_blank" rel="noopener">Estonian Wikipedia</a>, the same numbers in the <a href="https://en.wikipedia.org/wiki/Highways_in_Estonia" target="_blank" rel="noopener">English one</a>. The blocks of the counties are our own work: checked with all 67 roads from 12 to 84, and only 49 and 71 start a few km outside their county. 71 is not asked, 63 neither (it has been in Võru since 2017), and no road that is mostly in other counties: 14, 15, 39, 45, 46, 65. The counties are drawn as before the reform of 2017, like the numbers. The roads are drawn through their places (<a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>, and <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0), so they are not exact. Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The north: 12 to 35", ch:"12 to 35", keys:["12", "20", "25", "27", "31", "32"], html:`12 is around Tallinn, 20 east of it. 25 and 27 are the two counties south of them. 31 is the west coast, 32 the far east.`, play:["you already know the north", "the next ones are around Tartu"]},
+    {layer:"1", t:"The middle and the south: 36 to 60", ch:"36 to 60", keys:["36", "39", "49", "58"], html:`36 is north of Tartu, 39 is Tartu. Then it goes west: 49 is Viljandi, 58 is Pärnu at the sea.`},
+    {layer:"1", t:"The southeast: 61 to 73", ch:"61 to 73", keys:["61", "64", "71"], html:`From Tartu south to the corner: 61 is Põlva, 64 is Võru. 71 is west of them, at the border with Latvia.`},
+    {layer:"1", t:"The islands: 75 to 84", ch:"75 to 84", keys:["75", "80"], html:`The highest numbers are on the islands: 75 is Saaremaa, 80 is Hiiumaa.`},
+    {layer:"1", t:"All counties", ch:"all", html:`Low numbers are in the north, high ones in the south and on the islands. Long roads leave their county: 45 starts in Tartu and ends in Värska, near Russia.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/estonia-roads.js?v=1"></script><script src="learn/towns.js?v=13"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=68"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=46"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=117"></script><script src="learn/places/estonia-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=55"></script>
+</body></html>

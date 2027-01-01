@@ -55,7 +55,7 @@ for (const { f, t } of pages) {
       const ids = f.options.map(o => o.id), used = new Set(f.options.flatMap(o => [...o.items])), left = ks.filter(q => !used.has(q)); if (!/^\w+$/.test(f.id) || !f.label || new Set(ids).size !== ids.length) fail(k, "map filter " + f.id); if (left.length) fail(k, `map filter ${f.id}: in no option: ${left}`);
       for (const o of f.options) { if (!/^\w+$/.test(o.id) || !o.label || !/^</.test(o.icon || "")) fail(k, `map filter ${f.id}: option ${o.id}`); if (o.items.length < 2 || new Set(o.items).size !== o.items.length || o.items.some(q => !S.items[q])) fail(k, `map filter ${f.id}: items of ${o.id}`); }
     }
-    if (l.ask === "number") { if (!C.formats || !C.parse) fail(k, "formats or parse missing"); else for (const q of ks) for (const s of C.formats(q, (a, b) => a)) if (!s.includes("{}")) fail(k, "format without {}: " + s); }
+    if (l.ask === "number") { if (!C.formats || !C.parse) fail(k, "formats or parse missing"); else for (const q of ks) for (const s of C.formats(q, (a, b) => a)) { const own = /\{(\d+)\}/.exec(s); /* another number of the same area */ if (!s.includes("{}") && !(own && C.parse(own[1]) === q)) fail(k, "format without {}: " + s); }; }
   }
   console.log(`${k}: ${C.layers.map(l => `${l.id} ${Object.keys(D.layers[l.id]?.items || {}).length}`).join(", ")}, ${kb | 0} KB, index ${it.length / 1024 | 0} KB`); if (!n) fail(k, "empty");
 }

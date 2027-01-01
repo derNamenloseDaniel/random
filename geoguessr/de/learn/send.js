@@ -36,6 +36,6 @@ window.Send = (() => {
   const about = x => ({...Chips.read({page:x.page, query:query(x.q), what:[], lang:"", n:x.won && !x.q.n ? x.won.n : 0}), ...(x.q.set === "all" ? {} : {label:partOf(x)})}); // for chips.js
   const chips = x => { const q = about(x); return Chips.list(q).length > 1 || q.type !== "find" ? Chips.line(q) : ""; }; // a whole map in the ordinary way: the name says it all
   const line = text => { const x = read(text); if (!x) return ""; if (x.day) return x.p === null ? "Quiz des Tages" : `Quiz des Tages: ${x.p} von 30 Punkten`; const t = x.m.modes.length > 1 ? `${x.name}, ${x.o.label}` : x.name; return x.won ? `${t}: ${x.won.right} von ${x.won.n} richtig` : `Quiz: ${t}`; };
-  let asked = null; const parts = () => asked ||= new Promise((r, no) => { if (window.LEARN_PARTS) return r(); const s = document.createElement("script"); s.src = self.replace(/learn\/send\.js.*/, "learn/parts.js?v=32"); s.onload = r; s.onerror = () => { asked = null; s.remove(); no(); }; document.head.append(s); });
+  let asked = null; const parts = () => asked ||= new Promise((r, no) => { if (window.LEARN_PARTS) return r(); const s = document.createElement("script"); s.src = self.replace(/learn\/send\.js.*/, "learn/parts.js?v=33"); s.onload = r; s.onerror = () => { asked = null; s.remove(); no(); }; document.head.append(s); });
   return {link, read, line, chips, parts};
 })();
