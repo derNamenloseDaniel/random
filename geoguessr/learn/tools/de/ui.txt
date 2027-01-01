@@ -46,6 +46,8 @@ is
 /party
 = /party
 ## *
+Counted are the {0} where a clue tells you the region. In the end you will recognize all {1} countries and territories, even Christmas Island.
+= Gezählt werden die {0}, in denen ein Hinweis die Region verrät. Am Ende erkennst du alle {1} Länder und Gebiete, sogar die Weihnachtsinsel.
 {0} of {1} countries
 = {0} von {1} Ländern
 Progress
