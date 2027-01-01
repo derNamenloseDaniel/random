@@ -207,6 +207,8 @@ slower
 written
 = geschrieben
 ## *
+Nigeria: the lesson now ends with all states and all capitals at once, clicked and written
+= Nigeria: Die Lektion endet jetzt mit allen Staaten und allen Hauptstädten auf einmal, angeklickt und geschrieben
 Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
 = Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal
 When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it
@@ -6108,6 +6110,10 @@ First you click, then the place is marked and you write its name or number. Only
 = Erst klickst du, dann ist der Ort markiert und du schreibst seinen Namen oder seine Nummer. Nur was du aufschreiben kannst, hast du wirklich gelernt.
 Lessons: now you write the answers, too
 = Lektionen: Jetzt schreibst du die Antworten auch
+Lessons: at the end the whole map at once
+= Lektionen: am Ende die ganze Karte auf einmal
+After the last part the whole map comes once, everything in one round. Only then do you really know it.
+= Nach dem letzten Teil kommt die ganze Karte dran, alles in einer Runde. Erst dann kannst du sie wirklich.
 Lessons: the big rounds are written, too
 = Lektionen: Auch die großen Runden werden geschrieben
 Where a lesson asks the whole map at once, you now write the answers as well. Only what you can write down is really learned.

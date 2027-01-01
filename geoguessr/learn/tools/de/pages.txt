@@ -5973,6 +5973,11 @@ short: Sumut
 = kurz: Sumut
 Christian Advs Sltg
 = Christian Advs Sltg
+All islands
+= Alle Inseln
+all islands
+= alle Inseln
+
 ## poles-india
 Pole tops of India
 = Mastspitzen in Indien
@@ -6218,6 +6223,10 @@ Start with \"Find it\".
 = Fang mit „Finden“ an.
 Then outlines, letters and flags.
 = Dann Umrisse, Kürzel und Flaggen.
+All 50 capitals
+= Alle 50 Hauptstädte
+all capitals
+= alle Hauptstädte
 
 ## provinces-philippines
 Regions of the Philippines
@@ -6632,6 +6641,15 @@ first the town, then the province
 = erst die Stadt, dann die Provinz
 Ramon FVelasquez
 = Ramon FVelasquez
+All regions
+= Alle Regionen
+all regions
+= alle Regionen
+All islands
+= Alle Inseln
+all islands
+= alle Inseln
+
 ## patch-notes
 Patch notes: learnable maps
 = Versionshinweise: Learnable maps
@@ -9810,6 +9828,15 @@ Manisa. Below it, Cep 05… is a mobile phone
 = Manisa. Darunter, Cep 05… ist ein Handy
 balabanemlak
 = balabanemlak
+All two digits
+= Alle zwei Ziffern
+all 2 digits
+= alle 2 Ziffern
+All area codes
+= Alle Vorwahlen
+all area codes
+= alle Vorwahlen
+
 ## phone-codes-thailand
 Thailand phone codes: 1st digit
 = Vorwahlen Thailand: 1. Ziffer
@@ -11603,6 +11630,15 @@ Plates: real ones from
 = , Urheber und Lizenz stehen jeweils dabei. Sie sind ausgeschnitten und gerade gerückt, das aus Victoria ist aufgehellt. Auf der Karte und im Quiz sind die Namen entfernt und die Nummern unscharf. Farben verglichen mit
 . The usual plates only: there are many others to buy. The signs are our own drawings. Borders and road map:
 = . Nur die üblichen Kennzeichen: Es gibt viele andere zu kaufen. Die Schilder sind selbst gezeichnet. Grenzen und Straßenkarte:
+All plates
+= Alle Kennzeichen
+all plates
+= alle Kennzeichen
+All road signs
+= Alle Straßenschilder
+all road signs
+= alle Straßenschilder
+
 ## clues-indonesia
 Regional clues of Indonesia
 = Hinweise in Indonesien
@@ -12365,6 +12401,11 @@ is a province in Junín
 = ist eine Provinz in Junín
 AgainErick
 = AgainErick
+All departments
+= Alle Regionen
+all departments
+= alle Regionen
+
 ## provinces-spain
 Regions of Spain
 = Regionen von Spanien
@@ -12384,6 +12425,11 @@ Guadalajara, on the N-211
 = Guadalajara, an der N-211
 Robot8A
 = Robot8A
+All regions
+= Alle Regionen
+all regions
+= alle Regionen
+
 ## provinces-vietnam
 Provinces of Vietnam
 = Provinzen von Vietnam
@@ -12917,6 +12963,10 @@ Start with the regions, then the names of one region at a time.
 = Fang mit den Regionen an, dann die Namen, immer eine Region.
 Then the numbers, by region or by their first digit in the map filter.
 = Dann die Nummern, nach Region oder im Kartenfilter nach der ersten Ziffer.
+All regions
+= Alle Regionen
+all regions
+= alle Regionen
 
 ## cities-world
 Biggest cities: {part}
@@ -14091,6 +14141,15 @@ US area codes: all of them
 = Vorwahlen der USA: alle
 A phone number on a truck tells you where you are. All {n} areas of the USA, one part after the other.
 = Eine Nummer auf einem Lkw verrät, wo du bist. Alle {n} Gebiete der USA, eins nach dem anderen.
+All 26 states
+= Alle 26 Bundesstaaten
+all easy states
+= alle einfachen Staaten
+All big cities
+= Alle großen Städte
+all big cities
+= alle großen Städte
+
 ## plates-usa
 Plate map
 = Schilder
@@ -14614,6 +14673,11 @@ US license plates: front or back?
 = Kennzeichen der USA: vorn?
 22 states have no plate at the front of a car. One parked car rules out half of the country.
 = In 22 Staaten haben Autos vorn kein Kennzeichen. Ein geparktes Auto schließt das halbe Land aus.
+Old and new together
+= Alt und neu zusammen
+all old and new
+= alle alten und neuen
+
 ## country-codes-world
 Country codes: {part}
 = Länderkennungen: {part}

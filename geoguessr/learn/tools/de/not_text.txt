@@ -510,6 +510,7 @@ ws
 ?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
 4x all
 2x argentina-phone
+australia-clues
 2x brazil-phone
 2x brazil-states
 2x britain-roads
@@ -526,7 +527,7 @@ estonia-roads
 3x evenodd
 8x find
 2x finland-roads
-2x france-departments
+3x france-departments
 france-phone
 2x germany-phone
 2x germany-states
@@ -536,7 +537,7 @@ hint2
 hsl({0} 68% 45%)
 hungary-roads
 iceland-roads
-2x indonesia-provinces
+3x indonesia-provinces
 ireland-roads
 2x italy-phone
 2x japan-phone
@@ -559,8 +560,8 @@ no
 nonzero
 ok
 2x order
-peru-provinces
-2x philippines-provinces
+2x peru-provinces
+3x philippines-provinces
 place
 2x poland-roads
 portugal-phone
@@ -578,18 +579,19 @@ slovenia-phone
 2x south-africa-phone
 south-korea-phone
 2x spain-phone
-2x spain-provinces
+3x spain-provinces
 steps
 sweden-phone
 2x switzerland-cantons
 2x text
 2x thailand-phone
 thailand-roads
-turkey-phone
+2x turkey-phone
 two
 type
-usa-phone
-2x usa-states
+2x usa-phone
+usa-plates
+3x usa-states
 2x vietnam-phone
 2x vietnam-phone-old
 2x vietnam-provinces
