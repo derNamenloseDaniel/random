@@ -14211,3 +14211,298 @@ Seven cities: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu and Gwangju.
 = Sieben Städte: Seoul, Incheon, Daejeon, Busan, Ulsan, Daegu und Gwangju.
 17 codes, from 02 to 064.
 = 17 Vorwahlen, von 02 bis 064.
+## phone-codes-sweden
+Sweden phone codes: 1st digit
+= Vorwahlen Schweden: 1. Ziffer
+08 is Stockholm, 09 is the far north. The first digit after the 0 splits Sweden into {n} zones.
+= 08 ist Stockholm, 09 der hohe Norden. Die erste Ziffer nach der 0 teilt Schweden in {n} Zonen.
+Sweden
+= Schweden
+e.g. 0480-123 45 or Umeå
+= z. B. 0480-123 45 oder Umeå
+Stockholm
+= Stockholm
+The east, around Stockholm
+= Der Osten, rund um Stockholm
+Dalarna, Västerås and Gävle
+= Dalarna, Västerås und Gävle
+The west coast and Jönköping
+= Die Westküste und Jönköping
+The south and Gotland
+= Der Süden und Gotland
+Around Lake Vänern
+= Rund um den Vänern
+Sundsvall and Östersund
+= Sundsvall und Östersund
+From Uppsala down to Linköping, and Örebro.
+= Von Uppsala hinunter bis Linköping, dazu Örebro.
+Inland, and the coast at Gävle.
+= Im Landesinneren, dazu die Küste bei Gävle.
+Göteborg, Halmstad, and inland to Jönköping.
+= Göteborg, Halmstad und ins Land bis Jönköping.
+Malmö, Kalmar, and both big islands.
+= Malmö, Kalmar und die beiden großen Inseln.
+Karlstad, Skövde, and the coast next to Norway.
+= Karlstad, Skövde und die Küste neben Norwegen.
+From the coast to the mountains.
+= Von der Küste bis ins Gebirge.
+The only code with one digit after the 0.
+= Die einzige Vorwahl mit nur einer Ziffer nach der 0.
+Umeå, Luleå and Kiruna.
+= Umeå, Luleå und Kiruna.
+The digits after the first
+= Die Ziffern nach der ersten
+are the area:
+= sind das Gebiet:
+31 is Göteborg,
+= 31 ist Göteborg,
+980 is Kiruna. One digit is enough for the part of the country.
+= 980 ist Kiruna. Für den Teil des Landes reicht eine Ziffer.
+Big cities have short codes:
+= Große Städte haben kurze Vorwahlen:
+is Stockholm,
+= ist Stockholm,
+is Malmö. Smaller towns have four digits with the 0.
+= ist Malmö. Kleinere Orte haben mit der 0 vier Ziffern.
+is mobile,
+= ist Mobilfunk,
+are for the whole country: no place.
+= gelten im ganzen Land: kein Ort.
+Wikipedia: Swedish area codes
+= Wikipedia: Vorwahlen in Schweden
+All codes with their towns, in Swedish.
+= Alle Vorwahlen mit ihren Orten, auf Schwedisch.
+, compared with the list of Google's
+= , verglichen mit der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official: every place has the digit of the nearest town with a code. Borders, lakes, towns and road map:
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffer des nächsten Ortes mit Vorwahl. Grenzen, Seen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The south: 3, 4, 5
+= Der Süden: 3, 4, 5
+031 is Göteborg, 040 is Malmö, 054 is Karlstad: west coast, south, Lake Vänern.
+= 031 ist Göteborg, 040 Malmö, 054 Karlstad: Westküste, Süden, Vänern.
+Around Stockholm: 8, 1, 2
+= Rund um Stockholm: 8, 1, 2
+08 is only Stockholm. 018 is Uppsala and 011 Norrköping, both in the east. 026 is Gävle, 023 is Falun in Dalarna.
+= 08 ist nur Stockholm. 018 ist Uppsala und 011 Norrköping, beide im Osten. 026 ist Gävle, 023 ist Falun in Dalarna.
+The north: 6 and 9
+= Der Norden: 6 und 9
+The whole north has two digits: 060 is Sundsvall, 063 is Östersund. 090 is Umeå, 0980 is Kiruna.
+= Der ganze Norden hat nur zwei Ziffern: 060 ist Sundsvall, 063 ist Östersund. 090 ist Umeå, 0980 ist Kiruna.
+All zones
+= Alle Zonen
+Easy to get wrong: Gotland has 0498, like the south. Örebro has 019, but most towns around it have 05.
+= Leicht zu verwechseln: Gotland hat 0498 wie der Süden. Örebro hat 019, die meisten Orte ringsum aber 05.
+## road-numbers-netherlands
+Road numbers of the Netherlands
+= Straßennummern der Niederlande
+N337 is in the east. The number of an N road tells you which of {n} parts of the Netherlands you are in.
+= Die N337 ist im Osten. Die Nummer einer N-Straße verrät dir, in welchem von {n} Teilen der Niederlande du bist.
+Netherlands road numbers: provinces
+= N-Straßen Niederlande: Provinzen
+From N401 on, every number belongs to one province: {n} blocks, in an order that is easy to learn.
+= Ab N401 gehört jede Nummer zu einer Provinz: {n} Blöcke in einer Reihenfolge, die leicht zu lernen ist.
+e.g. Zeeland or 337
+= z. B. Zeeland oder 337
+N175 to N399
+= N175 bis N399
+From N401
+= Ab N401
+block
+= Block
+blocks
+= Blöcke
+The east and Flevoland
+= Der Osten und Flevoland
+Amsterdam, Rotterdam, Den Haag, Utrecht.
+= Amsterdam, Rotterdam, Den Haag, Utrecht.
+From the sea to Maastricht.
+= Vom Meer bis Maastricht.
+Zwolle, Arnhem, and the new land around Lelystad.
+= Zwolle, Arnhem und das neue Land rund um Lelystad.
+Groningen, Leeuwarden, Assen.
+= Groningen, Leeuwarden, Assen.
+The small one in the middle.
+= Die kleine in der Mitte.
+The coast with Rotterdam and Den Haag.
+= Die Küste mit Rotterdam und Den Haag.
+Amsterdam, and the coast north of it.
+= Amsterdam und die Küste nördlich davon.
+The narrow one in the southeast.
+= Die schmale im Südosten.
+The wide one in the south, around Eindhoven.
+= Die breite im Süden, rund um Eindhoven.
+The islands in the southwest.
+= Die Inseln im Südwesten.
+The new land around Lelystad.
+= Das neue Land rund um Lelystad.
+Around Zwolle, up to Germany.
+= Rund um Zwolle, bis nach Deutschland.
+The wide one in the east, around Arnhem.
+= Die breite im Osten, rund um Arnhem.
+South of Groningen.
+= Südlich von Groningen.
+The northwest, around Leeuwarden.
+= Der Nordwesten, rund um Leeuwarden.
+The corner in the northeast.
+= Die Ecke im Nordosten.
+How to read a road number
+= So liest du eine Straßennummer
+N roads have black numbers on yellow. With
+= N-Straßen haben schwarze Nummern auf Gelb. Mit
+three digits
+= drei Ziffern
+, the number tells you where you are.
+= : Die Nummer verrät dir, wo du bist.
+: four blocks, in the order west, south, east, north.
+= : vier Blöcke, in der Reihenfolge Westen, Süden, Osten, Norden.
+the same order starts again, now with one province for each block. These are smaller roads, and not every sign shows their number.
+= beginnt die gleiche Reihenfolge von vorn, jetzt mit einer Provinz pro Block. Das sind kleinere Straßen, und nicht jedes Schild nennt ihre Nummer.
+Up to N174
+= Bis N174
+: long roads through several provinces. And a few break the rule: N396 is in the south.
+= : lange Straßen durch mehrere Provinzen. Und ein paar brechen die Regel: Die N396 ist im Süden.
+Wikipedia: provincial roads
+= Wikipedia: Provinzstraßen
+All blocks of numbers, in Dutch.
+= Alle Nummernblöcke, auf Niederländisch.
+Blocks:
+= Blöcke:
+, up to N399 also in the
+= , bis N399 auch im
+wiki of OpenStreetMap
+= Wiki von OpenStreetMap
+, from N401 on in its
+= , ab N401 in dessen
+forum
+= Forum
+. The questions are numbers of real roads. A road can go on into the province next to it with the same number. The signs are our own drawings. Borders, towns and road map:
+= . Gefragt werden Nummern echter Straßen. Eine Straße kann mit gleicher Nummer in die Nachbarprovinz weiterlaufen. Die Schilder sind selbst gezeichnet. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Four blocks: 175 to 399
+= Vier Blöcke: 175 bis 399
+175 to 399
+= 175 bis 399
+West, south, east, north: N201 is in the west, N261 in the south, N337 in the east, N355 in the north.
+= Westen, Süden, Osten, Norden: Die N201 ist im Westen, die N261 im Süden, die N337 im Osten, die N355 im Norden.
+you already know the part of the country from one number
+= du kennst den Teil des Landes schon an einer Nummer
+from N401 on it gets you to the province
+= ab N401 kommst du bis zur Provinz
+The west: 401 to 550
+= Der Westen: 401 bis 550
+401 to 550
+= 401 bis 550
+From Utrecht to the coast, then up: N402 is in Utrecht, N470 in South Holland, N508 in North Holland.
+= Von Utrecht an die Küste, dann hoch: Die N402 ist in Utrecht, die N470 in Südholland, die N508 in Nordholland.
+The south: 551 to 700
+= Der Süden: 551 bis 700
+551 to 700
+= 551 bis 700
+From Limburg to the sea: N570 is in Limburg, N605 in North Brabant, N659 in Zeeland.
+= Von Limburg ans Meer: Die N570 ist in Limburg, die N605 in Nordbrabant, die N659 in Zeeland.
+The east: 701 to 850
+= Der Osten: 701 bis 850
+701 to 850
+= 701 bis 850
+From the new land to the east, then south: N702 is in Flevoland, N733 in Overijssel, N795 in Gelderland.
+= Vom neuen Land nach Osten, dann nach Süden: Die N702 ist in Flevoland, die N733 in Overijssel, die N795 in Gelderland.
+The north: 851 to 999
+= Der Norden: 851 bis 999
+851 to 999
+= 851 bis 999
+From Drenthe to Friesland, then across: N853 is in Drenthe, N910 in Friesland, N983 in Groningen.
+= Von Drenthe nach Friesland, dann hinüber: Die N853 ist in Drenthe, die N910 in Friesland, die N983 in Groningen.
+The same order as before: west, south, east, north.
+= Die gleiche Reihenfolge wie vorhin: Westen, Süden, Osten, Norden.
+## road-numbers-belgium
+Road numbers of Belgium
+= Straßennummern in Belgien
+N33 and N303 are both in West Flanders. The first digit of an N road tells you which of {n} provinces you are in.
+= N33 und N303 sind beide in Westflandern. Die erste Ziffer einer N-Straße verrät dir, in welcher von {n} Provinzen du bist.
+e.g. Namur or 303
+= z. B. Namur oder 303
+The north: signs in Dutch
+= Der Norden: Schilder auf Niederländisch
+From west to east: 3, 4, 1, 7.
+= Von Westen nach Osten: 3, 4, 1, 7.
+The middle: around Brussels
+= Die Mitte: rund um Brüssel
+Brabant has three parts today, but the 2 is still for all of it.
+= Brabant hat heute drei Teile, aber die 2 gilt weiter für alle.
+The south: signs mostly in French
+= Der Süden: Schilder meist auf Französisch
+From west to east: 5, 9, 6. And 8 in the far south.
+= Von Westen nach Osten: 5, 9, 6. Und die 8 ganz im Süden.
+The north, up to the Netherlands.
+= Der Norden, bis zu den Niederlanden.
+Brussels and all around it.
+= Brüssel und alles ringsum.
+The coast.
+= Die Küste.
+Around Gent.
+= Rund um Gent.
+The southwest, with Mons and Charleroi.
+= Der Südwesten mit Mons und Charleroi.
+The east, up to Germany.
+= Der Osten, bis nach Deutschland.
+The northeast, around Hasselt.
+= Der Nordosten, rund um Hasselt.
+The far south, next to the country of Luxembourg.
+= Ganz im Süden, neben dem Land Luxemburg.
+Between Hainaut and Luxembourg.
+= Zwischen dem Hennegau und Luxemburg.
+How to read a road number
+= So liest du eine Straßennummer
+N roads have white numbers on blue. With
+= N-Straßen haben weiße Nummern auf Blau. Mit
+two or three digits
+= zwei oder drei Ziffern
+: the first one is the province.
+= : Die erste ist die Provinz.
+are both in West Flanders.
+= sind beide in Westflandern.
+The order is the alphabet, with the French names:
+= Die Reihenfolge ist das Alphabet, mit den französischen Namen:
+No help:
+= Keine Hilfe:
+N1 to N9
+= N1 bis N9
+start in Brussels, clockwise like a star.
+= beginnen in Brüssel, im Uhrzeigersinn wie ein Stern.
+and so on link two provinces.
+= und so weiter verbinden zwei Provinzen.
+Wikipedia: N roads in Belgium
+= Wikipedia: N-Straßen in Belgien
+All numbers with their towns, in Dutch.
+= Alle Nummern mit ihren Orten, auf Niederländisch.
+Digits: Wikipedia in
+= Ziffern: Wikipedia auf
+Dutch
+= Niederländisch
+and in
+= und auf
+, compared with roads in the list of the
+= , verglichen mit Straßen in der Liste der
+federal police
+= föderalen Polizei
+. The questions are numbers of real roads. A road through two provinces has the digit of the one with most of it. The signs are our own drawings. Borders, towns and road map:
+= . Gefragt werden Nummern echter Straßen. Eine Straße durch zwei Provinzen hat die Ziffer der Provinz mit dem längeren Stück. Die Schilder sind selbst gezeichnet. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 3, 4, 1, 7
+= Der Norden: 3, 4, 1, 7
+Signs in Dutch. N33 is at the coast, N44 in East Flanders, N14 in Antwerp, N75 in Limburg.
+= Schilder auf Niederländisch. Die N33 ist an der Küste, die N44 in Ostflandern, die N14 in Antwerpen, die N75 in Limburg.
+The south: 5, 9, 6, 8
+= Der Süden: 5, 9, 6, 8
+Signs mostly in French. N53 is in Hainaut, N92 in Namur, N62 in Liège, N84 in Luxembourg.
+= Schilder meist auf Französisch. Die N53 ist im Hennegau, die N92 in Namur, die N62 in Lüttich, die N84 in Luxemburg.
+All digits
+= Alle Ziffern
+The 2 is in the middle and on both sides of the language border: N25 runs from Leuven to Nivelles.
+= Die 2 ist in der Mitte und auf beiden Seiten der Sprachgrenze: Die N25 führt von Leuven nach Nivelles.

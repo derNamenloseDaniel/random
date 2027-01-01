@@ -38,7 +38,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
     plates:async () => { for (const de of [false, true]) for (const [w, h] of SIZES) {
       const n = `plates ${w}${de ? " de" : ""}`, p = await open("plates-world", w, h, de); await put(p); await start(p, "plate", "", "all", "blue"); const a = await see(p); await p.evaluate(() => answer("BR")); let b = await see(p);
       ok(b.says === (de ? "Brasilien hat das hier:" : "Brazil has this one:") && /plate-bluebar/.test(b.pic) && good(a, b), `${n}: ${b.says} ${b.pic} ${J([a.box, b.box, b.out, b.over])}`); await p.screenshot({path:`${out}/pick_${n.replace(/ /g, "_")}.png`});
-      await p.evaluate(() => { asks("redlines"); answer("PL"); }); b = await see(p); ok(!b.says && b.open, `${n}: Poland has none here, so there is no line`);
+      await p.evaluate(() => { asks("redlines"); answer("PL"); }); b = await see(p); ok(/plate-usual/.test(b.pic) && (de ? /^Polen hat weiße/ : /^Poland has white plates with a blue strip/).test(b.msg), `${n}: Poland has nothing special, so the usual plate of Europe: ${b.msg.slice(0, 60)}`); await p.evaluate(() => { asks("redlines"); answer("ML"); }); b = await see(p); ok(!b.says && b.open, `${n}: nothing is known about Mali, so there is no picture`);
       const near = await p.evaluate(() => ["yellowright", "yellow"].map(k => pictureOf("AR", k)?.[1].match(/plate-\w+/)[0])); ok(near[0] === "plate-bluebar", `${n}: of several the closest one ${near}`);
       await p.evaluate(() => { asks("blue"); answer(null); }); b = await see(p); ok(b.open && !b.says && b.box === a.box, `${n}: Show me: nothing beside it`); await done(p, n);
     } },

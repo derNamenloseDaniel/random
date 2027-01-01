@@ -51,7 +51,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-121x all
+125x all
 asia
 7x continents
 2x country
@@ -504,37 +504,74 @@ ws
 .road
 ?mode={0}&set={1}{2}{3}{4}{5}{6}{7}&view={8}&quiz
 4x all
+argentina-phone
+brazil-phone
+brazil-states
+britain-roads
 4x center
 close
 3x code
 2x copy
 en
 3x evenodd
-6x find
+8x find
+finland-roads
+france-departments
+france-phone
+germany-phone
+germany-states
+hint
+hint2
 hsl({0} 68% 45%)
+indonesia-provinces
+ireland-roads
+italy-phone
+japan-phone
+japan-prefectures
 known
 land
+late
 learnable-maps.png
 lesson
 2x m-yes
+mexico-phone
+mexico-states
 2x mixed
 mixed.road
 mode
+no
 nonzero
+ok
 2x order
+peru-provinces
+philippines-provinces
 place
+poland-roads
 quiz:{0}:{1}
 right
-2x road
+3x road
+russia-phone
 save
 3x set
 2x share
+south-africa-phone
+spain-phone
+spain-provinces
 steps
+switzerland-cantons
 2x text
+thailand-phone
+thailand-roads
+turkey-phone
 two
 type
+usa-phone
 usa-states
+vietnam-phone
+vietnam-phone-old
+vietnam-provinces
 2x view
+world
 
 ## journey.js
 en
@@ -570,7 +607,9 @@ storage
 synced
 
 ## lesson.js
-#ask
+2x #ask
+#ask #write
+#ask .bar i
 #ask .flame
 3x #learn
 #read .anat
@@ -578,18 +617,23 @@ synced
 #tb
 2x #tmap
 2x #tn
+3x #tshow
 #tt
 #tx
 4x #ty
+5x #wr
+#write
 2x #zh
-.tmsg
+4x .tmsg
+2x .wtop
 aside
+6x asked
 auto
-5x bad
+6x bad
 2x beforeend
 2x dim
 3x done
-end
+2x end
 4x good
 header
 height
@@ -600,7 +644,7 @@ none
 ok
 path
 steps
-4x target
+5x target
 text
 todo
 top
@@ -748,7 +792,7 @@ wheel
 .order
 .road
 afterend
-7x all
+9x all
 asked
 b-big
 3x b-big in
@@ -1034,7 +1078,7 @@ $1.svg
 .sv
 .terr
 afterend
-7x all
+9x all
 an
 3x asked
 b-case
@@ -1145,11 +1189,13 @@ text
 ## round.js
 afterbegin
 2x asked
+2x button
 2x cheered
 count
 cur
 dealt
 deg
+2x div
 en
 2x from
 go
@@ -1374,6 +1420,7 @@ title
 
 ## towns.js
 /learn/
+Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
 Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
@@ -1390,6 +1437,7 @@ München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Frei
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
 Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
+Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
@@ -2431,3 +2479,14 @@ Young
 ## road-letters-malaysia
 CC0 1.0
 Wiki Farazi
+
+## road-numbers-belgium
+Anvers
+Brabant
+Flandre-Occidentale
+Flandre-Orientale
+Hainaut
+Limbourg
+Liège
+Luxembourg
+Namur

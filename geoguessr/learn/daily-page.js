@@ -59,7 +59,7 @@ Daily.page = (() => {
     const fits = x => a.vs ? x[4]?.join() === a.vs.join() && dir(x[1]) === dir(a.img) : !x[4] && (x[0] === at || /^(bollards|poles)$/.test(a.k)); // easy, middle and hard are the same thing
     return l.filter(x => x[2].includes(q) && x[1] !== a.img && fits(x)).sort((x, y) => alike(y) - alike(x) || x[2].length - y[2].length)[0]?.[1] || (window.LEARN_HAS?.usual?.[a.k]?.on.includes(q) ? LEARN_HAS.usual[a.k].img : undefined) || (a.vs || window.LEARN_HAS?.own?.[a.k]?.[q]?.[0] === a.img ? undefined : LEARN_HAS.own?.[a.k]?.[q]?.[0]); // nothing special: the ordinary one
   }
-  const called = (q, a, u) => { const H = window.LEARN_HAS, o = H?.own?.[a.k]?.[q], n = shown ? [] : H?.[a.k]?.find(x => x[1] === u && x[2].includes(q))?.slice(5) || (o?.[0] === u ? o.slice(1) : []); return (D.lang === "de" && n[1] || n[0]) || ""; }; // what is in that picture
+  const called = (q, a, u) => { const H = window.LEARN_HAS, o = H?.own?.[a.k]?.[q], n = shown ? [] : H?.[a.k]?.find(x => x[1] === u && x[2].includes(q))?.slice(5) || (o && o[0] === u ? o.slice(1) : []); return (D.lang === "de" && n[1] || n[0]) || ""; }; // what is in that picture
   const hooks = {
     near, called,
     hold, title, cap:v => shown ? CAPIN[v.k] : cap(v), task:v => shown ? ASKIN[v.k] : v.vs ? `${esc(I[v.vs[0]].n)} or ${esc(I[v.vs[1]].n)}? Click the right one.` : v.on.length > 1 ? `${ASK[v.k]} Click one that fits.` : `${ASK[v.k]} Click it.`,

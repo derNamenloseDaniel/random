@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-numbers-netherlands.html" data-view="province"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Netherlands road numbers: provinces</title>
+<meta name="description" content="From N401 on, every number belongs to one province: 12 blocks, in an order that is easy to learn.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Netherlands road numbers: provinces">
+<meta property="og:description" content="From N401 on, every number belongs to one province: 12 blocks, in an order that is easy to learn.">
+<meta property="og:url" content="https://learnablemaps.com/road-numbers-netherlands-province.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-netherlands-province.jpg?v=ba34d398">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Netherlands road numbers: provinces, 12 provinces">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-numbers-netherlands-province.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=130"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=11"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=28"><link rel="stylesheet" href="learn/quiz.css?v=66"><link rel="stylesheet" href="learn/nav.css?v=7"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=60"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=21"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=38"></script><script src="learn/use.js?v=4"></script><script src="learn/later.js?v=2"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=5"></script><script src="learn/related.js?v=12"></script>
+<script src="learn/data/netherlands-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    block:{unit:"blocks", title:"Road numbers of the Netherlands", text:"N337 is in the east. The number of an N road tells you which of {n} parts of the Netherlands you are in."},
+    province:{unit:"provinces", title:"Netherlands road numbers: provinces", text:"From N401 on, every number belongs to one province: {n} blocks, in an order that is easy to learn."}
+  },
+  key:"netherlands-roads", id:"nlroads", country:"Netherlands", placeholder:"e.g. Zeeland or 337", search:"netherlands",
+  layers:[{
+    id:"block", label:"N175 to N399", unit:["block", "blocks"], ask:"image", show:"abbr", thing:"sign",
+    groups:{1:{n:"The west", h:24, s:82}, 2:{n:"The south", h:46, s:84}, 3:{n:"The east and Flevoland", h:140, s:46}, 4:{n:"The north", h:214, s:72}},
+    hints:{1:"Amsterdam, Rotterdam, Den Haag, Utrecht.", 2:"From the sea to Maastricht.", 3:"Zwolle, Arnhem, and the new land around Lelystad.", 4:"Groningen, Leeuwarden, Assen."}
+  }, {
+    id:"province", label:"From N401", unit:["province", "provinces"], ask:"image", show:"abbr", thing:"sign", beside:true,
+    groups:{
+      1:{n:"The west", h:24, s:82},
+      2:{n:"The south", h:46, s:84},
+      3:{n:"The east and Flevoland", h:140, s:46},
+      4:{n:"The north", h:214, s:72}
+    },
+    hints:{
+      401:"The small one in the middle.", 431:"The coast with Rotterdam and Den Haag.", 501:"Amsterdam, and the coast north of it.",
+      551:"The narrow one in the southeast.", 601:"The wide one in the south, around Eindhoven.", 651:"The islands in the southwest.",
+      701:"The new land around Lelystad.", 731:"Around Zwolle, up to Germany.", 781:"The wide one in the east, around Arnhem.",
+      851:"South of Groningen.", 901:"The northwest, around Leeuwarden.", 951:"The corner in the northeast."
+    }
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>N roads have black numbers on yellow. With <b>three digits</b>, the number tells you where you are.</p>
+    <p><b>N175 to N399</b>: four blocks, in the order west, south, east, north.</p>
+    <p><b>From N401</b> the same order starts again, now with one province for each block. These are smaller roads, and not every sign shows their number.</p>
+    <p><b>Up to N174</b>: long roads through several provinces. And a few break the rule: N396 is in the south.</p>`,
+  links:[["https://nl.wikipedia.org/wiki/Provinciale_weg", "Wikipedia: provincial roads", "All blocks of numbers, in Dutch."]],
+  about:`Blocks: <a href="https://nl.wikipedia.org/wiki/Provinciale_weg" target="_blank" rel="noopener">Wikipedia</a>, up to N399 also in the <a href="https://wiki.openstreetmap.org/wiki/The_Netherlands_road_network" target="_blank" rel="noopener">wiki of OpenStreetMap</a>, from N401 on in its <a href="https://community.openstreetmap.org/t/wegclassificatie-van-binnelandse-wegen/59106" target="_blank" rel="noopener">forum</a>. The questions are numbers of real roads. A road can go on into the province next to it with the same number. The signs are our own drawings. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"block", t:"Four blocks: 175 to 399", ch:"175 to 399", keys:["1", "2", "3", "4"], html:`West, south, east, north: N201 is in the west, N261 in the south, N337 in the east, N355 in the north.`, play:["you already know the part of the country from one number", "from N401 on it gets you to the province"]},
+    {layer:"province", t:"The west: 401 to 550", ch:"401 to 550", keys:["401", "431", "501"], html:`From Utrecht to the coast, then up: N402 is in Utrecht, N470 in South Holland, N508 in North Holland.`},
+    {layer:"province", t:"The south: 551 to 700", ch:"551 to 700", keys:["551", "601", "651"], html:`From Limburg to the sea: N570 is in Limburg, N605 in North Brabant, N659 in Zeeland.`},
+    {layer:"province", t:"The east: 701 to 850", ch:"701 to 850", keys:["701", "731", "781"], html:`From the new land to the east, then south: N702 is in Flevoland, N733 in Overijssel, N795 in Gelderland.`},
+    {layer:"province", t:"The north: 851 to 999", ch:"851 to 999", keys:["851", "901", "951"], html:`From Drenthe to Friesland, then across: N853 is in Drenthe, N910 in Friesland, N983 in Groningen.`},
+    {layer:"province", t:"All provinces", ch:"all", html:`The same order as before: west, south, east, north.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/netherlands-roads.js?v=1"></script><script src="learn/towns.js?v=7"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=20"></script><script src="learn/picker.js?v=66"></script><script src="learn/sync.js?v=11"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=31"></script><script src="learn/party.js?v=5"></script><script src="learn/history.js?v=44"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=111"></script><script src="learn/places/netherlands-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=52"></script><script src="learn/look.js?v=5"></script>
+</body></html>

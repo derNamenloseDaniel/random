@@ -3640,6 +3640,8 @@ Belarus
 = Belarus
 Lithuania
 = Litauen
+Police
+= Police
 ## road-numbers-finland
 The southwest
 = Der Südwesten
@@ -5091,3 +5093,74 @@ In Korean
 = Auf Koreanisch
 Jeju
 = Jeju
+## phone-codes-sweden
+Sundsvall and Östersund
+= Sundsvall und Östersund
+The east
+= Der Osten
+The far north
+= Der hohe Norden
+The south and Gotland
+= Der Süden und Gotland
+The west coast and Jönköping
+= Die Westküste und Jönköping
+Västerås and Gävle
+= Västerås und Gävle
+around Stockholm
+= rund um Stockholm
+Around Lake Vänern
+= Rund um den Vänern
+Norway
+= Norwegen
+Lake Vänern
+= Vänern
+## road-numbers-netherlands
+The west
+= Der Westen
+The south
+= Der Süden
+The east and Flevoland
+= Der Osten und Flevoland
+The north
+= Der Norden
+On signs
+= Auf Schildern
+Goes
+= Goes
+Best
+= Best
+Made
+= Made
+Heel
+= Heel
+Well
+= Well
+America
+= America
+South Holland
+= Südholland
+North Holland
+= Nordholland
+North Brabant
+= Nordbrabant
+## road-numbers-belgium
+Antwerp
+= Antwerpen
+Brussels
+= Brüssel
+Liège
+= Lüttich
+In French
+= Auf Französisch
+Today
+= Heute
+Spa
+= Spa
+As
+= As
+Hainaut
+= Hennegau
+West Flanders
+= Westflandern
+East Flanders
+= Ostflandern

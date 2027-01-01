@@ -375,6 +375,10 @@ A list of countries at the end builds only their maps. After a change of the tex
 - A hint never holds the answer. `hintsFor` drops each one that names it, also a part of the country with its name in it or with only this one place. What is left on the map then is where to look: "south". `tests/hints_test.js` reads every hint of every quiz in both languages.
 - A combination of two clues: after the answer each clue can be pointed at and shows its areas (`cluesOf`).
 
+## The rounds before
+
+`learn.runs` (`addRun` in `history.js`, the window is `past` in `round.js`) keeps for every way to play a whole quiz the last 5 rounds, the fastest one without a mistake, the fastest one with mistakes and the numbers of the first one. Only whole quizzes count, mixed and played alone: no part, nothing in order, no "Retry missed", no review, no party, no lesson. It changes no points. A page gives its part with `Round.kit`. The clock is in the result, beside "x of n learned" and in the choice of the quiz, and only there once a round is saved. Two devices are put together in `both` of `sync.js`.
+
 ## Quiz of the day
 
 Ten questions a day from all quizzes, the same for everybody: five on the map of the world, five inside a country (since 2026-12-28, day 2; before that the world only). `learnable-daily.html` with `learn/daily-page.js` (before, round, result), `learn/daily.js` (days, streak, card on the start page, share text, store) and `learn/daily.css`.

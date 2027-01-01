@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Belgium</title>
+<meta name="description" content="N33 and N303 are both in West Flanders. The first digit of an N road tells you which of 9 provinces you are in.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Belgium">
+<meta property="og:description" content="N33 and N303 are both in West Flanders. The first digit of an N road tells you which of 9 provinces you are in.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-belgium.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-belgium-1.jpg?v=a1647478">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Belgium, 9 provinces">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-belgium.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=130"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=11"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=28"><link rel="stylesheet" href="learn/quiz.css?v=66"><link rel="stylesheet" href="learn/nav.css?v=7"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=60"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=21"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=38"></script><script src="learn/use.js?v=4"></script><script src="learn/later.js?v=2"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=5"></script><script src="learn/related.js?v=12"></script>
+<script src="learn/data/belgium-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{unit:"provinces", title:"Road numbers of Belgium", text:"N33 and N303 are both in West Flanders. The first digit of an N road tells you which of {n} provinces you are in."}
+  },
+  key:"belgium-roads", id:"beroads", country:"Belgium", placeholder:"e.g. Namur or 303", search:"belgium",
+  layers:[{
+    id:"1", label:"1st digit", unit:["province", "provinces"], ask:"image", show:"abbr", thing:"sign",
+    groups:{
+      north:{n:"The north: signs in Dutch", h:46, s:84, k:"From west to east: 3, 4, 1, 7."},
+      middle:{n:"The middle: around Brussels", h:350, s:66, k:"Brabant has three parts today, but the 2 is still for all of it."},
+      south:{n:"The south: signs mostly in French", h:214, s:72, k:"From west to east: 5, 9, 6. And 8 in the far south."}
+    },
+    hints:{
+      1:"The north, up to the Netherlands.", 2:"Brussels and all around it.", 3:"The coast.", 4:"Around Gent.", 5:"The southwest, with Mons and Charleroi.",
+      6:"The east, up to Germany.", 7:"The northeast, around Hasselt.", 8:"The far south, next to the country of Luxembourg.", 9:"Between Hainaut and Luxembourg."
+    }
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>N roads have white numbers on blue. With <b>two or three digits</b>: the first one is the province. <b>N33</b> and <b>N303</b> are both in West Flanders.</p>
+    <p>The order is the alphabet, with the French names: <b>1</b> <i>Anvers</i>, <b>2</b> <i>Brabant</i>, <b>3</b> <i>Flandre-Occidentale</i>, <b>4</b> <i>Flandre-Orientale</i>, <b>5</b> <i>Hainaut</i>, <b>6</b> <i>Liège</i>, <b>7</b> <i>Limbourg</i>, <b>8</b> <i>Luxembourg</i>, <b>9</b> <i>Namur</i>.</p>
+    <p>No help: <b>N1 to N9</b> start in Brussels, clockwise like a star. <b>N10, N20</b> and so on link two provinces.</p>`,
+  links:[["https://nl.wikipedia.org/wiki/Lijst_van_Belgische_N-wegen", "Wikipedia: N roads in Belgium", "All numbers with their towns, in Dutch."]],
+  about:`Digits: Wikipedia in <a href="https://nl.wikipedia.org/wiki/Wegnummering_in_Belgi%C3%AB" target="_blank" rel="noopener">Dutch</a> and in <a href="https://fr.wikipedia.org/wiki/Liste_des_routes_nationales_de_la_Belgique" target="_blank" rel="noopener">French</a>, compared with roads in the list of the <a href="https://www.inforoutes.be/pdf/nummeringwegennet.pdf" target="_blank" rel="noopener">federal police</a>. The questions are numbers of real roads. A road through two provinces has the digit of the one with most of it. The signs are our own drawings. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"The north: 3, 4, 1, 7", ch:"3 4 1 7", keys:["3", "4", "1", "7"], html:`Signs in Dutch. N33 is at the coast, N44 in East Flanders, N14 in Antwerp, N75 in Limburg.`},
+    {t:"The south: 5, 9, 6, 8", ch:"5 9 6 8", keys:["5", "9", "6", "8"], html:`Signs mostly in French. N53 is in Hainaut, N92 in Namur, N62 in Liège, N84 in Luxembourg.`},
+    {t:"All digits", ch:"all", html:`The 2 is in the middle and on both sides of the language border: N25 runs from Leuven to Nivelles.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/belgium-roads.js?v=1"></script><script src="learn/towns.js?v=7"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=20"></script><script src="learn/picker.js?v=66"></script><script src="learn/sync.js?v=11"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=31"></script><script src="learn/party.js?v=5"></script><script src="learn/history.js?v=44"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=111"></script><script src="learn/places/belgium-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=52"></script><script src="learn/look.js?v=5"></script>
+</body></html>

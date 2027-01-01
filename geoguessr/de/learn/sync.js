@@ -11,7 +11,7 @@ window.Sync = (() => {
   const isMap = v => v && typeof v === "object" && !Array.isArray(v), eq = (a, b) => a === b || JSON.stringify(sorted(a)) === JSON.stringify(sorted(b)), sorted = v => Array.isArray(v) ? v.map(sorted) : isMap(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
 
   /* ---- what counts as progress. How the map looks (road map, focus mode, options) stays with each device ---- */
-  const OWN = /^learn\.(sets|rounds|likes|marks|log|week|last|avatar|user|nick|daily|later)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
+  const OWN = /^learn\.(sets|runs|rounds|likes|marks|log|week|last|avatar|user|nick|daily|later)$/, MAP = /^([a-z]+)\.(levels|seen|best|right|steps|lesson|taught|step|all3|halves|bite)$/, stores = new Set(window.LEARN_CATALOG.maps.map(m => m.store));
   const mine = k => OWN.test(k) || MAP.test(k) && stores.has(MAP.exec(k)[1]);
   const collect = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) { const v = load(k, undefined); if (v !== undefined) o[k] = v; } } return o; };
   function store(o) { const old = collect(); for (const k in old) if (!(k in o)) localStorage.removeItem(k); for (const k in o) if (mine(k) && !eq(o[k], old[k]) && !save(k, o[k])) throw Error("full"); }
@@ -22,6 +22,10 @@ window.Sync = (() => {
   function both(path, o, a, b) {
     const [top, ...rest] = path, last = path.at(-1), kind = top.split(".")[1];
     if (top === "learn.rounds") { const seen = new Set(); return [...a || [], ...b || []].sort((p, q) => p[0] - q[0]).filter(r => { const k = r[0] + r[1] + r[3]; return !seen.has(k) && seen.add(k); }).slice(-40); }
+    if (top === "learn.runs") { // see history.js
+      if (!Array.isArray(a) || !Array.isArray(b)) return typeof a === "number" && typeof b === "number" ? Math.min(a, b) : a ?? b; if (last === "r") { const m = new Map(); for (const x of [...a, ...b]) if (!m.has(x[0]) || x[4]) m.set(x[0], x); return [...m.values()].sort((p, q) => p[0] - q[0]).slice(-5); }
+      if (last === "f") return a[0] <= b[0] ? a : b; return a[1] !== b[1] ? a[1] > b[1] ? a : b : last === "b" && a[2] !== b[2] ? a[2] < b[2] ? a : b : a[3] <= b[3] ? a : b;
+    }
     if (top === "learn.log" || top === "learn.week") return add(o, a, b);
     if (top === "learn.sets") return last === "c" || last === "np" ? add(o, a, b) : last === "ms" ? num(Math.min, a, b) : typeof a === "number" && typeof b === "number" ? Math.max(a, b) : a ?? b;
     if (top === "learn.likes") return Array.isArray(a) && Array.isArray(b) ? [Math.min(a[0], b[0]), ...(a[2] >= b[2] ? a : b).slice(1)] : a ?? b; // the last click counts
@@ -42,6 +46,7 @@ window.Sync = (() => {
   const clicks = (a, b) => { const o = {...a}; for (const [v, e] of Object.entries(b || {})) if (!o[v] || e[0] > o[v][0] || e[0] === o[v][0] && e[1]) o[v] = e; return o; };
   function merge(o, a, b, path = []) {
     if (path[0] === "learn.daily") return days(a, b); if (path[0] === "learn.later") return clicks(a, b);
+    if (path[0] === "learn.runs" && path.length === 1 && (a === undefined || b === undefined)) return a ?? b; // a device with an older version of the site does not know it and leaves it out
     if (eq(a, b)) return a; if (path.length) { if (eq(a, o)) return b; if (eq(b, o)) return a; }
     if ((isMap(a) || a === undefined) && (isMap(b) || b === undefined) && (isMap(a) || isMap(b))) {
       const r = {}, p = isMap(o) ? o : {}; for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) { const v = merge(p[k], a?.[k], b?.[k], [...path, k]); if (v !== undefined) r[k] = v; } return r;
