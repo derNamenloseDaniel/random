@@ -40,6 +40,7 @@ window.SPA = (() => {
   if (host) { // the shell hears what changes here
     const tell = () => { try { shell().moved(window); } catch {} }; history.replaceState = history.pushState = (...a) => { write(...a); tell(); }; own.addEventListener("hashchange", tell);
     document.addEventListener("DOMContentLoaded", () => { new MutationObserver(tell).observe(document.head, {childList:true, subtree:true, characterData:true}); if (!shell().built(window)) return; let done = false; const show = () => { if (!done) { done = true; shell().show(window); } }; own.setTimeout(show, 400); addEventListener("load", () => setTimeout(show, 30)); }); // a moment for what the page adds at the end
+    document.addEventListener("focusout", () => { for (const ms of [80, 500]) own.setTimeout(() => { if (!dead) shell().settle(window); }, ms); }); // the keyboard goes away
     own.addEventListener("keydown", e => { if (e.key?.toLowerCase() === "p" && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey) { e.preventDefault(); print(); } }); // only this page, all of it
     return {host, own, halt, leaves};
   }
@@ -86,6 +87,11 @@ window.SPA = (() => {
         if (old.frame) old.frame.remove(); else { document.body.style.display = "none"; document.body.replaceChildren(); root.style.overflow = "hidden"; root.style.visibility = ""; } window.Sound?.room.left(w); api.moved(w); w.focus(); if (IPHONE) own.requestAnimationFrame(() => own.requestAnimationFrame(() => { g.visibility = ""; w.focus(); }));
       } catch { leave(n); }
     },
+    /* iPhone: for the keyboard the system pushes the window of the shell up, and no page in the frame can put that back. In the app from the home screen a tap then hits what was there while the keyboard was open (WebKit bug 254861): logo and menu button seem dead. So the shell goes back to the top, and the app measures the frame again */
+    settle(w) {
+      const f = shown.frame, e = w.document.activeElement; if (!f || w !== shown.win || /^(INPUT|TEXTAREA|SELECT)$/.test(e?.tagName)) return; if (scrollX || scrollY || window.visualViewport?.offsetTop) scrollTo(0, 0);
+      if (IPHONE && navigator.standalone) { f.style.height = "calc(100dvh - 1px)"; void f.offsetHeight; f.style.height = "100dvh"; }
+    },
     moved(w) { // address, title, icon and language of the page
       if (w !== shown.win || !shown.frame || shown.over || popping()) return; if (w.location.href !== location.href) mark(w.location.href); const d = w.document, i = d.querySelector("link[rel=icon]"), j = document.querySelector("link[rel=icon]");
       if (document.title !== d.title) document.title = d.title; if (shown.frame.title !== d.title) shown.frame.title = d.title; /* said by screen readers */ if (i && j && j.href !== i.href) j.href = i.href; root.lang = d.documentElement.lang;
@@ -95,7 +101,7 @@ window.SPA = (() => {
     if (undo) { undo = false; return; } const s = entry(); if (!s) { at = {k:at.k, i:at.i + 1}; return mark(); } /* the browser went to a place on the first page */
     if ((s.k !== at.k || shown.over) && !inside(here())) return leave({url:location.href, how:"pop", to:s}); if (s.k !== at.k || shown.over) return open(location.href, "pop", s); at = s; forget(); if (shown.frame && shown.win.location.hash !== location.hash) shown.win.location.replace(location.href);
   });
-  own.addEventListener("pageshow", e => { if (!e.persisted) return; leaving = false; if (shown.over) location.reload(); }); // back from another site, and the browser has kept everything
+  own.addEventListener("pageshow", e => { if (!e.persisted) return; leaving = shown.over; if (shown.over) location.reload(); }); // back from another site or from a page of a newer version, and the browser has kept everything. What was stopped must load again: without `leaving` the rule for stopped pages above would forbid just that, and the page would look alive with a menu that never opens
   own.addEventListener("focus", () => { if (shown.frame) shown.win.focus(); }); own.addEventListener("pagehide", () => { if (shown.frame && !shown.over) keep(shown.y); }); /* on phones the page in the frame is already somewhere else at this moment */
   own.addEventListener("beforeprint", () => { if (shown.frame) shown.frame.style.cssText += `;position:absolute;height:${shown.win.document.documentElement.scrollHeight}px`; }); own.addEventListener("afterprint", () => { if (shown.frame) Object.assign(shown.frame.style, {position:"fixed", height:"100dvh"}); }); // printed from the menu of the browser
   { const h = heights(), y = h[at.k]; if (y) { delete h[at.k]; heights(h); own.addEventListener("load", () => { if (!shown.frame) scroll(window, y); }); } } // loaded again while it was in the frame

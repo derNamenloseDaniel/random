@@ -16316,6 +16316,8 @@ A-27 is in the far north, Y-85 in the far south: {n} letters in order from north
 = Die A-27 ist ganz im Norden, die Y-85 ganz im Süden: {n} Buchstaben, der Reihe nach von Nord nach Süd.
 e.g. Temuco or S
 = z. B. Temuco oder S
+Santiago
+= Santiago
 The desert north: A to D
 = Der Norden, die Wüste: A bis D
 Four large areas, one below the other.
@@ -16473,6 +16475,8 @@ The first letter on the plate of a pole is a block on the map. Learn all {n}, in
 = Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte. Lerne alle {n}, Reihe für Reihe von Nord nach Süd.
 e.g. Hualien or H
 = z. B. Hualien oder H
+Taipei
+= Taipeh
 The north: A to F
 = Der Norden: A bis F
 Two full rows. B is Taipei.
@@ -16616,6 +16620,8 @@ A phone number on a shop names the county: {n} codes in one circle around Romani
 = Eine Telefonnummer am Laden nennt den Kreis: {n} Vorwahlen, einmal rund um Rumänien.
 e.g. 0264 123 456 or Cluj
 = z. B. 0264 123 456 oder Cluj
+Bucharest
+= Bukarest
 Bucharest and Ilfov
 = Bukarest und Ilfov
 The east
@@ -16849,6 +16855,8 @@ Bulgaria
 = Bulgarien
 e.g. 866 or Plovdiv
 = z. B. 866 oder Plovdiv
+Sofia
+= Sofia
 Digit map
 = Ziffernkarte
 The first digit decides.
@@ -16956,6 +16964,8 @@ Hungary
 = Ungarn
 e.g. 44 or Szeged
 = z. B. 44 oder Szeged
+Budapest
+= Budapest
 Digit map
 = Ziffernkarte
 sector
@@ -17071,6 +17081,8 @@ Serbia
 = Serbien
 e.g. 021 123 456 or Niš
 = z. B. 021 123 456 oder Niš
+Belgrade
+= Belgrad
 021 to 025, and 0230 in the corner. Everything here starts with 02.
 = 021 bis 025, dazu 0230 in der Ecke. Hier beginnt alles mit 02.
 Around Belgrade
@@ -17220,6 +17232,8 @@ Phone codes of Slovenia
 = 02 ist Maribor, 05 ist die Küste: Eine Ziffer nach der 0 teilt Slowenien in {n} Gebiete.
 e.g. 05 234 56 78 or Koper
 = z. B. 05 234 56 78 oder Koper
+Ljubljana
+= Ljubljana
 Ljubljana and the south
 = Ljubljana und der Süden
 The northeast, with Maribor
@@ -17313,6 +17327,8 @@ Road 43 is in Tartu, road 78 is on Saaremaa: two digits name one of {n} counties
 = Straße 43 ist in Tartu, Straße 78 auf Saaremaa: Zwei Ziffern nennen einen von {n} Landkreisen.
 e.g. 43 or Tartu
 = z. B. 43 oder Tartu
+Tallinn
+= Tallinn
 Two digits
 = Zwei Ziffern
 The two digits decide.
@@ -18087,6 +18103,8 @@ Bosnia and Herzegovina
 = Bosnien und Herzegowina
 e.g. 051 234 567 or Mostar
 = z. B. 051 234 567 oder Mostar
+Sarajevo
+= Sarajevo
 The middle and the northeast
 = Die Mitte und der Nordosten
 Federation: 030 to 033, 035 and 038. Brčko is a district of its own with 049.
@@ -18232,6 +18250,8 @@ Lithuania
 = Litauen
 e.g. 0 37 23 45 67 or Kaunas
 = z. B. 0 37 23 45 67 oder Kaunas
+Vilnius
+= Vilnius
 Without the 8 or 0, the first two digits decide.
 = Ohne die 8 oder 0 entscheiden die ersten zwei Ziffern.
 The south and the east
@@ -18333,6 +18353,8 @@ Montenegro
 = Montenegro
 e.g. 032 234 567 or Kotor
 = z. B. 032 234 567 oder Kotor
+Podgorica
+= Podgorica
 030 to 033. Every code with 03 is at the sea.
 = 030 bis 033. Jede Vorwahl mit 03 liegt am Meer.
 020 is the capital, 040 and 041 are west of it.
@@ -18418,6 +18440,8 @@ North Macedonia
 = Nordmazedonien
 e.g. 046 234 567 or Ohrid
 = z. B. 046 234 567 oder Ohrid
+Skopje
+= Skopje
 Skopje and the east
 = Skopje und der Osten
 02 is the capital, 031 to 034 are the whole east.
@@ -18515,6 +18539,8 @@ Latvia
 = Lettland
 e.g. P12 or Ventspils
 = z. B. P12 oder Ventspils
+Riga
+= Riga
 P roads
 = P-Straßen
 The number after the P decides.
@@ -19476,6 +19502,8 @@ Towns with two roads are the best places to know: Coronel Oviedo has PY02 and PY
 = Städte mit zwei Straßen helfen am meisten: Coronel Oviedo hat PY02 und PY08, San Estanislao PY03 und PY08, Concepción PY05 und PY22.
 
 ## phone-codes-laos
+Vientiane
+= Vientiane
 Phone codes of Laos
 = Vorwahlen in Laos
 021 is Vientiane, 071 is Luang Prabang: {n} codes, one for each province, and the first digit is the part of the country.
@@ -19588,6 +19616,8 @@ Codes that end in 1 are the towns to know first: 21 Vientiane, 31 Pakse, 41 Sava
 = Vorwahlen mit einer 1 am Ende sind die Städte, die man zuerst kennen sollte: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
 
 ## road-numbers-cambodia
+Phnom Penh
+= Phnom Penh
 Road numbers of Cambodia
 = Straßennummern in Kambodscha
 57 starts on main road 5, 33 on main road 3. The first digit tells you which of {n} main roads is near.
@@ -19810,6 +19840,8 @@ The digit does not follow the divisions: Bogura is in the division Rajshahi, but
 = Die Ziffer folgt nicht den Divisionen: Bogura liegt in der Division Rajshahi, hat aber 051. Kushtia liegt in der Division Khulna, hat aber 071.
 
 ## phone-codes-sri-lanka
+Colombo
+= Colombo
 Phone codes of Sri Lanka
 = Vorwahlen in Sri Lanka
 021 is Jaffna, 081 is Kandy: {n} area codes on shop signs, and the first digit is the part of the island.
@@ -19974,6 +20006,8 @@ Two towns are not where their digit is: Trincomalee, 26, is on the east coast. M
 = Zwei Städte liegen nicht dort, wo ihre Ziffer ist: Trincomalee, 26, liegt an der Ostküste. Matale, 66, liegt in der Mitte.
 
 ## phone-codes-bhutan
+Thimphu
+= Thimphu
 Phone codes of Bhutan
 = Vorwahlen in Bhutan
 02 is Thimphu, 08 is Paro. The first digit of a landline number gives you one of {n} areas.
@@ -20058,6 +20092,8 @@ Three towns at the border with India, from west to east: 5 Phuentsholing, 6 Gele
 = 2 3 4 oben, 5 6 7 unten, beide von West nach Ost. 8 ist Paro.
 
 ## phone-codes-nepal
+Kathmandu
+= Kathmandu
 Phone codes of Nepal
 = Vorwahlen in Nepal
 061 is Pokhara, 021 is Biratnagar. The digit after the 0 rises from east to west, one of {n} areas.
