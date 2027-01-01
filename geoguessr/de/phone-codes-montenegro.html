@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-montenegro.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen in Montenegro</title>
+<meta name="description" content="03 ist die Küste, 05 der Norden, 020 ist Podgorica: 10 Vorwahlen für das ganze Land.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen in Montenegro">
+<meta property="og:description" content="03 ist die Küste, 05 der Norden, 020 ist Podgorica: 10 Vorwahlen für das ganze Land.">
+<meta property="og:url" content="https://learnablemaps.com/de/phone-codes-montenegro.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-montenegro-1.jpg?v=862a1d98">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen in Montenegro, 10 Vorwahlen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-montenegro.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=fe84d3"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=733feb"></script><script src="learn/use.js?v=559b80"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=9411cb"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=7ebbfc"></script><script src="learn/related.js?v=222044"></script>
+<script src="../learn/data/montenegro-phone.js?v=1"></script><script src="learn/names/montenegro-phone.js?v=56c762"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Vorwahlen in Montenegro", text:"03 ist die Küste, 05 der Norden, 020 ist Podgorica: {n} Vorwahlen für das ganze Land."}
+  },
+  key:"montenegro-phone", id:"mecodes", country:"Montenegro", placeholder:"z. B. 032 234 567 oder Kotor", search:"montenegro phone",
+  layers:[{
+    id:"1", label:"Vorwahlen", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"abbr",
+    groups:{1:{n:"Die Küste", h:214, s:72, k:"030 bis 033. Jede Vorwahl mit 03 liegt am Meer."}, 2:{n:"Die Mitte", h:350, s:66, k:"020 ist die Hauptstadt, 040 und 041 liegen westlich davon."}, 3:{n:"Der Norden", h:140, s:46, k:"050 bis 052, in den Bergen."}},
+    hints:{30:"Der Süden der Küste, bis hinunter nach Albanien.", 31:"Das nordwestliche Ende der Küste, an der Grenze zu Kroatien.", 32:"Die lange Bucht, mit Tivat.", 33:"Das kurze Stück zwischen Kotor und Bar.", 20:"Die Hauptstadt und die Berge nördlich davon bis Kolašin.", 40:"Das große Gebiet im Westen.", 41:"Die alte Hauptstadt, zwischen Kotor und Podgorica.", 50:"An der Grenze zu Serbien.", 51:"Der Osten, an der Grenze zu Kosovo und Albanien.", 52:"Ganz oben, mit Žabljak."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Die ersten <b>drei Ziffern</b> sind die Vorwahl. Zwei davon verraten schon den Landesteil:</p>
+    <ul><li><b>03</b> ist die Küste: 032 ist Kotor, 033 ist Budva.</li><li><b>05</b> ist der Norden: 050 ist Bijelo Polje, 052 ist Pljevlja.</li><li><b>02</b> und <b>04</b> liegen dazwischen: 020 ist Podgorica, 040 ist Nikšić.</li></ul>
+    <p><b>06</b> ist ein Handy, <b>078</b> ist Internettelefon: kein Ort. Aus dem Ausland fehlt die 0: +382 20.</p>`,
+  // as on real signs: 0xx and six more, often with a slash
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(3);
+    return [`0{}/${a}-${b}`, `0{}/${a}-${b}`, `0{} ${a} ${b}`, `0{} ${a}-${b}`, `(0{}) ${a} ${b}`, `Tel: 0{}/${a}-${b}`, `tel. 0{} ${a} ${b}`, `☎ 0{}/${a}-${b}`, `+382 {} ${a} ${b}`, `+382 (0){} ${a} ${b}`];
+  },
+  parse(text) { // without +382 and the 0, digits only. Mobile numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*382/, "").replace(/\D/g, "").replace(/^0/, ""); return /^[2-5]/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Montenegro", "Wikipedia: Telefonnummern in Montenegro", "Alle Vorwahlen mit ihren Gemeinden (auf Englisch)."]],
+  about:`Vorwahlen und ihre Gemeinden: Wikipedia auf <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Montenegro" target="_blank" rel="noopener">Englisch</a> und auf <a href="https://sr.wikipedia.org/wiki/Списак_позивних_бројева_у_Црној_Гори" target="_blank" rel="noopener">Serbisch</a>, und die Liste von Googles <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>: überall dasselbe. Grenzen, Orte und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Die Küste: 030 bis 033", en:"The coast: 030 to 033", ch:"030 bis 033", keys:["31", "32", "33", "30"], html:`Von Nordwest nach Südost: 31 Herceg Novi, 32 Kotor, 33 Budva und 30 Bar bis nach Albanien.`, play:["du kennst schon die ganze Küste", "die nächsten liegen dahinter"]},
+    {layer:"1", t:"Die Mitte und der Norden", en:"The middle and the north", ch:"020 bis 052", keys:["20", "40", "41", "50", "51", "52"], html:`20 ist Podgorica, 41 ist Cetinje, 40 ist Nikšić. Im Norden ist 52 ganz oben, 50 liegt östlich davon, 51 ist die Ecke am Kosovo.`},
+    {layer:"1", t:"Alle Vorwahlen", en:"All area codes", ch:"alle", html:`Meer oder Berge? Cetinje liegt nah am Meer, hat aber 41 und keine Vorwahl mit 3.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/montenegro-phone.js?v=1"></script><script src="learn/towns.js?v=c2a109"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=dd0df4"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=e9303d"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=16a858"></script><script src="../learn/places/montenegro-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=a36953"></script>
+</body></html>

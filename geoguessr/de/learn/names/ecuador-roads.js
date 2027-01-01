@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/ecuador-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"s":{"items":{"1":{"n":"Nördlich der E10"},"2":{"n":"Zwischen E10 und E20"},"3":{"n":"Zwischen E20 und E30"},"4":{"n":"Zwischen E30 und E40"},"5":{"n":"Zwischen E40 und E50"},"6":{"n":"Südlich der E50"}}}},"base":{"names":{"0":{"0":"Kolumbien"},"2":{"0":"Pazifischer Ozean"}}}},"also":{"Andes":"Anden","Colombia":"Kolumbien","Pacific":["Pazifik","Pazifikseite","Pazifikküste"]}});

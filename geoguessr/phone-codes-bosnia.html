@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-bosnia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Bosnia</title>
+<meta name="description" content="03 is the Federation, 05 is Republika Srpska: 21 codes, 033 is Sarajevo and 051 is Banja Luka.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Bosnia">
+<meta property="og:description" content="03 is the Federation, 05 is Republika Srpska: 21 codes, 033 is Sarajevo and 051 is Banja Luka.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-bosnia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-bosnia-1.jpg?v=5518ce93">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Bosnia, 21 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-bosnia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/bosnia-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Bosnia", text:"03 is the Federation, 05 is Republika Srpska: {n} codes, 033 is Sarajevo and 051 is Banja Luka."}
+  },
+  key:"bosnia-phone", id:"bacodes", country:"Bosnia and Herzegovina", placeholder:"e.g. 051 234 567 or Mostar", search:"bosnia phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{
+      1:{n:"The middle and the northeast", h:214, s:72, k:"Federation: 030 to 033, 035 and 038. Brčko is a district of its own with 049."},
+      2:{n:"The west and the south", h:184, s:60, k:"Federation: 034, 036, 037 and 039, along the border with Croatia."},
+      3:{n:"Republika Srpska, the north", h:350, s:66, k:"050 to 054, around Banja Luka."},
+      4:{n:"Republika Srpska, the east", h:28, s:84, k:"055 to 059, in order from north to south."}
+    },
+    hints:{
+      30:"Northwest of Sarajevo, with Travnik and Jajce.", 31:"Two small pieces at the top, at the border with Croatia.", 32:"North of Sarajevo, with Zenica.", 33:"The capital.", 35:"The biggest city of the northeast.", 38:"Small, in the east. Republika Srpska is all around it.", 49:"Small, in the northeast. The only code with 04.",
+      34:"The long strip in the west, with Livno.", 36:"From the mountains down to the sea, with Mostar.", 37:"The northwest corner, with Bihać.", 39:"West of Mostar.",
+      50:"South of Banja Luka.", 51:"The biggest city of Republika Srpska.", 52:"West of Banja Luka.", 53:"East of Banja Luka.", 54:"At the top, between the two pieces of 031.",
+      55:"The northeast corner.", 56:"South of Bijeljina, at the border with Serbia.", 57:"East of Sarajevo.", 58:"The east, down to the border with Montenegro.", 59:"The southern tip."
+    }
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The <b>second digit</b> names the part of the country: <b>03</b> is the Federation, <b>05</b> is Republika Srpska.</p>
+    <p>The <b>third digit</b> gives the area: <b>033</b> is Sarajevo, <b>036</b> is Mostar, <b>051</b> is Banja Luka.</p>
+    <p>In the Federation every code is one canton. In Republika Srpska <b>055</b> to <b>059</b> run down the eastern border, from Bijeljina to Trebinje.</p>
+    <ul><li><b>06</b> is a mobile phone: no place.</li><li>From abroad the 0 is missing: +387 33.</li></ul>`,
+  // as on real signs: 0xx and six more, often with a slash
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(3);
+    return [`0{}/${a}-${b}`, `0{}/${a}-${b}`, `0{} ${a} ${b}`, `0{} ${a}-${b}`, `(0{}) ${a} ${b}`, `Tel: 0{}/${a}-${b}`, `tel. 0{} ${a} ${b}`, `☎ 0{}/${a}-${b}`, `+387 {} ${a} ${b}`, `+387 (0){} ${a}-${b}`];
+  },
+  parse(text) { // without +387 and the 0, digits only. Mobile numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*387/, "").replace(/\D/g, "").replace(/^0/, ""); return /^[345]/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Bosnia_and_Herzegovina", "Wikipedia: phone numbers in Bosnia and Herzegovina", "All codes with their municipalities."]],
+  about:`Codes and their municipalities: Wikipedia in <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Bosnia_and_Herzegovina" target="_blank" rel="noopener">English</a> and in <a href="https://sr.wikipedia.org/wiki/Списак_позивних_бројева_у_Босни_и_Херцеговини" target="_blank" rel="noopener">Serbian</a>, and the same codes in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. In the Federation the areas are the cantons. In Republika Srpska the lines are our own: every place has the code of the nearest town (<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Republika Srpska, the north: 050 to 054", ch:"050 to 054", keys:["50", "51", "52", "53", "54"], html:`Banja Luka is 51. 52 is west of it, 53 is east of it, 50 is south of it. 54 is the small piece at the top.`, play:["you already know half of Republika Srpska", "the next ones go down the eastern border"]},
+    {layer:"1", t:"Republika Srpska, the east: 055 to 059", ch:"055 to 059", keys:["55", "56", "57", "58", "59"], html:`In order from north to south: 55 Bijeljina, 56 Zvornik, 57 Pale, 58 Foča, 59 Trebinje.`},
+    {layer:"1", t:"Federation, the middle and the northeast", ch:"030 to 038", keys:["30", "31", "32", "33", "35", "38", "49"], html:`Sarajevo is 33. North of it are 30 and 32, then 35 Tuzla and 31 at the top. 38 is Goražde. Brčko is 49, it belongs to neither part.`},
+    {layer:"1", t:"Federation, the west and the south", ch:"034 to 039", keys:["34", "36", "37", "39"], html:`Along the border with Croatia, from north to south: 37 Bihać, 34 Livno, 39 Široki Brijeg, 36 Mostar.`},
+    {layer:"1", t:"All area codes", ch:"all", html:`First the part of the country: 3 or 5? Sarajevo is 33, but its eastern suburbs are in Republika Srpska and have 57.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/bosnia-phone.js?v=1"></script><script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/bosnia-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+</body></html>

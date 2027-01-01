@@ -43,6 +43,31 @@ def area_path(g, minarea=0):
 def line_path(g): return "".join(_d(l.coords, False) for l in _lines(g))
 
 
+def nearest(points, land):
+    """points = [(key, lon, lat)]: {key: the part of land that is nearest to one of its points}. For areas that nobody publishes as a free map"""
+    from shapely.geometry import MultiPoint, Point
+    from shapely.ops import voronoi_diagram
+    at = {(x, y): k for k, x, y in points}; out = {}
+    for c in voronoi_diagram(MultiPoint(list(at)), envelope=land.envelope.buffer(1)).geoms: out.setdefault(next(k for p, k in at.items() if c.contains(Point(p))), []).append(c.intersection(land))
+    return {k: unary_union(v) for k, v in out.items()}
+
+
+def phone_codes(country):
+    """{code: towns} of a country code in the list of libphonenumber (pip install phonenumbers)"""
+    import importlib, pkgutil, phonenumbers.geodata as g
+    L = {}
+    for m in pkgutil.iter_modules(g.__path__):
+        if m.name.startswith("data"): L |= {k[len(country):]: v["en"] for k, v in importlib.import_module("phonenumbers.geodata." + m.name).data.items() if k.startswith(country) and "en" in v}
+    return L
+
+
+def join(by, workdir, keep):
+    """{key: [geometry in lon/lat, ...]} -> {key: one geometry}, closed along the common borders and simplified together"""
+    from shapely import make_valid
+    f = os.path.join(workdir, "join.json"); json.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": k}, "geometry": mapping(unary_union([g.buffer(.0008) for g in v]).buffer(-.0008))} for k, v in by.items()]}, open(f, "w"))
+    G = {x["properties"]["id"]: make_valid(shape(x["geometry"])) for x in simplify(f, keep, workdir, "id")["features"]}; assert set(G) == set(by), set(by) ^ set(G); return G
+
+
 def project(g, P, put=None):
     h = transform(lambda x, y, z=None: ([P(a, b)[0] for a, b in zip(x, y)], [P(a, b)[1] for a, b in zip(x, y)]) if hasattr(x, "__iter__") else P(x, y), g)
     if put: s, dx, dy = put; h = affine_transform(h, [s, 0, 0, s, dx, dy])

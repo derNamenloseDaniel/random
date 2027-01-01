@@ -68,7 +68,7 @@ Research of December 2026. All clues with scores, reasons and sources are in `co
 | Israel | Road numbers rise from south to north | Is road 25 in the south, the middle or the north? | 3 | small | two |
 | Jordan | Area codes 02, 03, 05, 06 | Where is 03? | 4 | small | one |
 | Kazakhstan | Area codes 710 to 729 | Where is 8 (712)? | 18 | small | one |
-| Kyrgyzstan | Area codes 31 to 39 | Where is 0352? | 8 | small | one |
+| Kyrgyzstan | Area codes 31 to 39 | Where is 0352? | 7 | small | one |
 | Laos | Area codes of the five covered towns | Which town has 071? | 5 | small | one |
 | Lebanon | Area codes 01 to 09 | Where is 06? | 7 | small | one |
 | Malaysia | Letter of the state road | Which state has road D 23? | 13 | small | two |
@@ -198,7 +198,10 @@ A follow car is a second car that drives with the Google car and is seen in the 
 
 - **Guide sites were not readable here.** Most are blocked in this environment, and Plonk It forbids automated readers. What they say was read in search results only. These clues are marked `"read":"search"`.
 - **Rules read from lists, no source states them:** first digit of Romanian DJ roads, Botswana's B roads, Namibia's C roads, India's landline zones, Costa Rica's first digit (this one was counted over all 184 roads).
-- **Checked and built:** Denmark's three-digit roads. Counted in January 2027: 149 of 157 numbers could be placed, all fit. 150 to 195 have blocks as well, but no second source says so, so they are not asked.
+- **Checked and built:** Denmark's three-digit roads. Counted in January 2027: 149 of 157 numbers could be placed, all fit. After a 1 the second digit decides (150 to 195), only 158 and 159 are on Bornholm.
+- **Checked and built:** Kazakhstan's 18 area codes. They run in order around the country; only 710 and 729 are out of line. The region numbers on plates are blurred, and the new road numbers (KZ03-01, since October 2024) are in hardly any picture yet.
+- **Checked and built:** Kyrgyzstan's area codes: 7, not 8 (31 is Bishkek and Chüy together), one for each province. The digits follow no order on the map, but a 2 behind them is always the main town.
+- **Checked, no quiz:** Mongolia. The gear on the car (spare wheel, roof bars, tent) is described only in guides for players, they do not agree on where the spare wheel is missing, and there are no free pictures. The landline codes have a clear rule (3 middle and north, 4 west, 5 east and south) but hardly ever stand on a sign, the letters on plates are blurred.
 - **License still open:** Taiwan's list of poles. Each Commons photo has to be checked one by one.
 - **Good if true:** Estonian five-digit roads would name one of 15 counties, but an old page says that signs leave the first two digits out.
 - **60 clues are marked unsure** in `countries.json`, each says what has to be checked.

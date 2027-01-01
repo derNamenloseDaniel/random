@@ -2,6 +2,38 @@
 # {0} = the code at that place, {den:0} = the noun of that code with its article, {=code} = other code, $0 in it is that code
 
 ## catalog.js
+Ghana
+= Ghana
+10 area codes, and the letters of addresses.
+= 10 Vorwahlen und die Buchstaben der Adressen.
+Address codes
+= Adressen
+Kenya
+= Kenia
+10 zones, then the first three digits. They stand on the boards of schools and churches.
+= 10 Zonen, dann die ersten drei Ziffern. Sie stehen auf den Schildern von Schulen und Kirchen.
+First digit
+= Erste Ziffer
+First 3 digits
+= Erste 3 Ziffern
+States and capitals
+= Bundesstaaten und Hauptstädte
+Nigeria
+= Nigeria
+36 states and the capital, by name and by their main town.
+= 36 Staaten und die Hauptstadt, mit Namen und Hauptort.
+Three digits of a landline number give the region away: Where is 0322?
+= Drei Ziffern einer Festnetznummer verraten die Region: Wo ist 0322?
+The first letter of an address gives the region away: Where is AK-039-5028?
+= Der erste Buchstabe einer Adresse verrät die Region: Wo ist AK-039-5028?
+The first digit of a postal code gives the region away: Where is 40200?
+= Die erste Ziffer der Postleitzahl verrät die Region: Wo ist 40200?
+Three digits of a postal code lead you to the town: Where is 10100?
+= Drei Ziffern der Postleitzahl führen dich zum Ort: Wo ist 10100?
+Boards at the road name the state: Where is Ogun?
+= Schilder an der Straße nennen den Staat: Wo ist Ogun?
+The town on a board is often a state capital: Where is Akure?
+= Der Ort auf einem Schild ist oft eine Hauptstadt: Wo ist Akure?
 Letters
 = Buchstaben
 Sweden
@@ -10,6 +42,10 @@ Sweden
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
 Greece
 = Griechenland
+Kazakhstan
+= Kasachstan
+Kyrgyzstan
+= Kirgisistan
 Croatia
 = Kroatien
 8 zones: the first two digits give you the part of the country.
@@ -30,8 +66,22 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
-4 areas: the first of three digits gives you the part of the country.
-= 4 Gebiete: Die erste von drei Ziffern verrät dir den Landesteil.
+One code for each province, only seven.
+= Eine Vorwahl pro Provinz, nur sieben.
+The digit after 03 gives the province away: Where is 0392?
+= Die Ziffer nach der 03 verrät die Provinz: Wo ist 0392?
+18 area codes that run around the country.
+= 18 Vorwahlen, die rund ums Land laufen.
+The first three digits give the region away: Where is 8 (7232)?
+= Die ersten drei Ziffern verraten die Region: Wo ist 8 (7232)?
+4 areas by the first of three digits. After a 1, the second one decides.
+= 4 Gebiete nach der ersten von drei Ziffern. Nach einer 1 entscheidet die zweite.
+201 to 597
+= 201 bis 597
+150 to 195
+= 150 bis 195
+After a 1, the second digit decides: Where is road 184?
+= Nach einer 1 entscheidet die zweite Ziffer: Wo ist Straße 184?
 Denmark
 = Dänemark
 The first of three digits gives the region away: Where is road 329?
@@ -92,6 +142,38 @@ Two digits on a road sign name the county: Where is road 43?
 = Zwei Ziffern auf dem Straßenschild nennen den Landkreis: Wo ist die Straße 43?
 Estonia
 = Estland
+Lithuania
+= Litauen
+10 areas: 3 is the south and the east, 4 is the north and the west.
+= 10 Gebiete: 3 ist der Süden und der Osten, 4 der Norden und der Westen.
+Bosnia and Herzegovina
+= Bosnien und Herzegowina
+21 codes: 03 is the Federation, 05 is Republika Srpska.
+= 21 Vorwahlen: 03 ist die Föderation, 05 die Republika Srpska.
+Montenegro
+= Montenegro
+10 codes: 03 is the coast, 05 is the north.
+= 10 Vorwahlen: 03 ist die Küste, 05 der Norden.
+North Macedonia
+= Nordmazedonien
+12 codes: 03 is the east, 04 is the west and the middle.
+= 12 Vorwahlen: 03 ist der Osten, 04 der Westen und die Mitte.
+Latvia
+= Lettland
+10 regions: the numbers go once around the country.
+= 10 Regionen: Die Nummern laufen einmal rund ums Land.
+P roads
+= P-Straßen
+Two digits after the 8 or 0 give the area away: Where is 8 46?
+= Zwei Ziffern nach der 8 oder 0 verraten das Gebiet: Wo ist 8 46?
+One digit gives the part of the country away: Where is 051?
+= Eine Ziffer verrät den Landesteil: Wo ist 051?
+One digit tells the coast from the mountains: Where is 032?
+= Eine Ziffer trennt die Küste von den Bergen: Wo ist 032?
+One digit gives the half of the country away: Where is 046?
+= Eine Ziffer verrät die Hälfte des Landes: Wo ist 046?
+The number after the P gives the region away: Where is P55?
+= Die Zahl nach dem P verrät die Region: Wo ist P55?
 ## quiz.js
 from
 = von
@@ -104,6 +186,10 @@ parts
 Saved
 = Gemerkt
 ## teach.js
+The area is marked on the map. Write its letter.
+= Das Gebiet ist auf der Karte markiert. Schreib seinen Buchstaben.
+Letter
+= Buchstabe
 is
 = ist
 {0}{1} marked in yellow. Click it to go on.
@@ -121,6 +207,34 @@ slower
 written
 = geschrieben
 ## *
+Lessons: the whole map at once, in one round. In All 34 provinces of Vietnam you click all 34, then you write them. A break keeps what you found, and only what you missed comes again
+= Lektionen: Die ganze Karte auf einmal, in einer Runde. Bei Alle 34 Provinzen in Vietnam klickst du alle 34, dann schreibst du sie. Eine Pause behält, was du gefunden hast, und nur was falsch war, kommt noch mal
+When you know the whole map, the lesson sends you to GeoGuessr first. Halfway through it only offers it
+= Kannst du die ganze Karte, schickt dich die Lektion zuerst auf GeoGuessr. Mittendrin bietet sie es nur an
+Estonia: every number of a block counts when you write it, 25 as well as 26
+= Estland: Beim Schreiben zählt jede Nummer eines Blocks, die 25 genauso wie die 26
+Ukraine: T 2502 is in the Chernihiv region, the first two digits of a T road give you one of 25 regions
+= Ukraine: Die T 2502 ist in der Region Tschernihiw, die ersten zwei Ziffern einer T-Straße verraten eine von 25 Regionen
+Ecuador: E35 runs through the Andes, E15 along the coast. Green signs work too: E491 is between E30 and E40
+= Ecuador: Die E35 führt durch die Anden, die E15 an der Küste entlang. Auch grüne Schilder helfen: Die E491 liegt zwischen E30 und E40
+Colombia: (4) on a shop is Medellín, (5) is the Caribbean coast
+= Kolumbien: (4) an einem Laden ist Medellín, (5) die Karibikküste
+Kenya: a school sign says P.O. Box 231 - 40200? 4 is Lake Victoria, 402 is Kisii
+= Kenia: Am Schild einer Schule steht P.O. Box 231 - 40200? 4 ist der Victoriasee, 402 ist Kisii
+Ghana: 0322 is Kumasi, and the address AK-039-5028 is there, too
+= Ghana: 0322 ist Kumasi, und auch die Adresse AK-039-5028 liegt dort
+Nigeria: all states and their capitals. Akure on a sign? That is Ondo
+= Nigeria: alle Bundesstaaten und ihre Hauptstädte. Akure auf einem Schild? Das ist Ondo
+Latvia: P55 is in the east at Rēzekne, the P numbers run once around the country
+= Lettland: Die P55 liegt im Osten bei Rēzekne, die P-Nummern laufen einmal rund ums Land
+Lithuania, Bosnia, Montenegro and North Macedonia: 8 46 is Klaipėda, 051 is Banja Luka, 03 is the coast of Montenegro, 046 is Ohrid
+= Litauen, Bosnien, Montenegro und Nordmazedonien: 8 46 ist Klaipėda, 051 ist Banja Luka, 03 ist die Küste von Montenegro, 046 ist Ohrid
+Kazakhstan and Kyrgyzstan: 8 (7172) is Astana, 8 (727) is Almaty, 0312 is Bishkek
+= Kasachstan und Kirgisistan: 8 (7172) ist Astana, 8 (727) ist Almaty, 0312 ist Bischkek
+Road numbers of Denmark: now also those with a 1 in front. 153 is on Lolland, 167 on Funen, 184 in Jutland
+= Straßennummern in Dänemark: jetzt auch die mit einer 1 vorn. 153 ist auf Lolland, 167 auf Fünen, 184 in Jütland
+On phones, the number after an answer stands beside the dot of the town, no longer on it
+= Auf dem Handy steht die Nummer nach einer Antwort neben dem Punkt der Stadt, nicht mehr darauf
 Phone codes of Serbia and Slovenia: 021 on a shop sign is Novi Sad, 05 is the Slovenian coast
 = Vorwahlen in Serbien und Slowenien: 021 am Laden ist Novi Sad, 05 ist die slowenische Küste
 Road numbers of Estonia: each county has its own block of two digits, so 43 is in Tartu and 78 on Saaremaa
@@ -129,6 +243,46 @@ Phone codes of Croatia: 01 is Zagreb, 02 is Dalmatia, and all 20 area codes give
 = Vorwahlen in Kroatien: 01 ist Zagreb, 02 ist Dalmatien, und alle 20 Vorwahlen verraten dir den Bezirk
 Road numbers of Denmark: with three digits on a white sign, 2 is Zealand, 3 is Funen, 4 and 5 are Jutland
 = Straßennummern in Dänemark: Bei drei Ziffern auf weißem Schild ist 2 Seeland, 3 Fünen, 4 und 5 sind Jütland
+7 zones, one digit in brackets.
+= 7 Zonen, eine Ziffer in Klammern.
+Zones
+= Zonen
+First digits of road numbers
+= Erste Ziffern der Straßennummern
+Ukraine
+= Ukraine
+T and four digits: the first two are one of 25 regions.
+= T und vier Ziffern: Die ersten zwei sind eine von 25 Regionen.
+T roads
+= T-Straßen
+A grid of 10 main roads, and the side roads between them.
+= Ein Gitter aus 10 Hauptstraßen und die Nebenstraßen dazwischen.
+Main roads
+= Hauptstraßen
+Side roads
+= Nebenstraßen
+One digit in brackets gives the part of the country away: Where is (4)?
+= Eine Ziffer in Klammern verrät den Teil des Landes: Wo ist die (4)?
+The first two digits of a T road give the region away: Where is T 2502?
+= Die ersten zwei Ziffern einer T-Straße verraten die Region: Wo ist die T 2502?
+Odd is north to south, even is west to east: Where does the E35 run?
+= Ungerade ist Nord nach Süd, gerade ist West nach Ost: Wo verläuft die E35?
+The first digit of a green sign gives the strip away: Where is the E491?
+= Die erste Ziffer auf einem grünen Schild verrät den Streifen: Wo ist die E491?
+Kyiv
+= Kyjiw
+Quito
+= Quito
+Bogotá
+= Bogotá
+Seven zones, and many shops show the digit
+= Sieben Zonen, und viele Läden zeigen die Ziffer
+Two digits lead to one of 25 regions, but it takes time to learn
+= Zwei Ziffern führen zu einer von 25 Regionen, aber das Lernen dauert
+Ten roads make a grid of the whole country
+= Zehn Straßen sind ein Gitter über das ganze Land
+One digit puts a side road between two main roads
+= Eine Ziffer bringt eine Nebenstraße zwischen zwei Hauptstraßen
 Phone codes of Czechia: the first digit gives you one of 4 zones, two digits one of 14 regions. 2 is Prague, 37 is Plzeň
 = Vorwahlen in Tschechien: Die erste Ziffer verrät dir eine von 4 Zonen, zwei Ziffern eine von 14 Regionen. 2 ist Prag, 37 ist Plzeň
 Phone codes of Slovakia: 02 is Bratislava, 03 the west, 04 the middle, 05 the east. Then all 25 area codes, 052 is the Tatras around Poprad
@@ -6055,6 +6209,18 @@ The plate on a pole gives the place away: Where does it start with H?
 {0} phone codes, {1}-digit
 = Vorwahlen {0}, {1}-stellig
 ## use.js
+Ten areas, on boards of offices, schools and banks
+= Zehn Gebiete, auf Schildern von Ämtern, Schulen und Banken
+Only ten letters, but the plates are small
+= Nur zehn Buchstaben, aber die Tafeln sind klein
+Nearly every school, church and office board has one
+= Fast jedes Schild einer Schule, Kirche oder Firma hat eine
+Three digits lead to the town, but there are 50
+= Drei Ziffern führen zum Ort, aber es sind 50
+State names stand on many boards at the road
+= Namen der Staaten stehen auf vielen Schildern an der Straße
+Towns on boards are often capitals of states
+= Orte auf Schildern sind oft Hauptstädte der Staaten
 Nine zones, and numbers stand on most shops
 = Neun Zonen, und an den meisten Läden steht eine Nummer
 Eight zones, and every landline number shows one
@@ -6067,6 +6233,12 @@ The exact province, but on fewer signs
 = Die genaue Provinz, aber auf weniger Schildern
 Four areas, and the number is on most white signs
 = Vier Gebiete, und die Nummer steht auf den meisten weißen Schildern
+Three areas, on the longer roads
+= Drei Gebiete, an den längeren Straßen
+18 codes in order, and shops show them in every town
+= 18 Vorwahlen der Reihe nach, und Läden zeigen sie in jeder Stadt
+Only seven codes, each one is a province
+= Nur sieben Vorwahlen, jede ist eine Provinz
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map
@@ -6085,6 +6257,16 @@ Six areas, learned in one round
 = Sechs Gebiete, in einer Runde gelernt
 Two digits name one of 15 counties, but most signs are on country roads
 = Zwei Ziffern nennen einen von 15 Landkreisen, aber die meisten Schilder stehen an Landstraßen
+10 areas, and the digits work with the old 8 and the new 0
+= 10 Gebiete, und die Ziffern gelten mit der alten 8 und der neuen 0
+One digit gives the part of the country, and every sign with a landline helps
+= Eine Ziffer verrät den Landesteil, und jedes Schild mit Festnetznummer hilft
+10 codes, the coast and the north have their own digit
+= 10 Vorwahlen, die Küste und der Norden haben eine eigene Ziffer
+12 codes, one digit for the half of the country
+= 12 Vorwahlen, eine Ziffer für die Hälfte des Landes
+P numbers are on most direction signs outside towns, in ten ranges around the country
+= P-Nummern stehen außerorts auf den meisten Wegweisern, in zehn Blöcken rund ums Land
 ## towns.js
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre

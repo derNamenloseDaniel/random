@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-lithuania.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen in Litauen</title>
+<meta name="description" content="5 ist Vilnius, 37 ist Kaunas, 46 ist die Küste: Die ersten zwei Ziffern teilen Litauen in 10 Gebiete.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen in Litauen">
+<meta property="og:description" content="5 ist Vilnius, 37 ist Kaunas, 46 ist die Küste: Die ersten zwei Ziffern teilen Litauen in 10 Gebiete.">
+<meta property="og:url" content="https://learnablemaps.com/de/phone-codes-lithuania.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-lithuania-1.jpg?v=eff9c291">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen in Litauen, 10 Gebiete">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-lithuania.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=fe84d3"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=733feb"></script><script src="learn/use.js?v=559b80"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=9411cb"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=7ebbfc"></script><script src="learn/related.js?v=222044"></script>
+<script src="../learn/data/lithuania-phone.js?v=1"></script><script src="learn/names/lithuania-phone.js?v=88b836"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Vorwahlen in Litauen", text:"5 ist Vilnius, 37 ist Kaunas, 46 ist die Küste: Die ersten zwei Ziffern teilen Litauen in {n} Gebiete."}
+  },
+  key:"lithuania-phone", id:"ltcodes", country:"Litauen", placeholder:"z. B. 0 37 23 45 67 oder Kaunas", search:"lithuania phone",
+  layers:[{
+    id:"1", label:"Vorwahlen", unit:["Gebiet", "Gebiete"], ask:"number", show:"abbr", rule:"Ohne die 8 oder 0 entscheiden die ersten zwei Ziffern.",
+    groups:{1:{n:"Der Süden und der Osten", h:214, s:72, k:"31, 34, 37 und 38. Nur Vilnius hat eine 5."}, 2:{n:"Der Norden und der Westen", h:46, s:84, k:"41, 42, 44, 45 und 46."}},
+    hints:{5:"Die Hauptstadt, mit Trakai westlich davon.", 31:"Die Spitze im Süden, mit Druskininkai.", 34:"Zwei Stücke: südwestlich und nordöstlich von Kaunas.", 37:"Die zweitgrößte Stadt.", 38:"Von Utena bis Belarus, dazu ein Stück südlich von Vilnius.", 41:"Die größte Stadt im Norden.", 42:"Ein Ring von Lettland bis hinunter in die Mitte des Landes.", 44:"Von Lettland bis hinunter zur Grenze mit Russland.", 45:"Bis hinauf zur Grenze mit Lettland.", 46:"Palanga und die Kurische Nehrung."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Vorn steht eine <b>8</b>, oder seit 2024 eine <b>0</b> . Lass sie weg: 8 37 und 0 37 sind beide Kaunas.</p>
+    <p>Die nächste Ziffer verrät die Hälfte des Landes: <b>3</b> ist der Süden und der Osten, <b>4</b> ist der Norden und der Westen. Eine <b>5</b> ist Vilnius.</p>
+    <p>Die Ziffer danach verrät das Gebiet. Kleine Städte haben noch eine Ziffer mehr: 8 <b>44</b>7 ist Jurbarkas, 8 <b>44</b>3 ist Mažeikiai, beide im Westen.</p>
+    <ul><li><b>6</b> ist ein Handy: kein Ort.</li><li>Aus dem Ausland: +370 37.</li></ul>`,
+  // as on real signs: eight digits after the 8 or 0, many of them still with the old 8
+  formats(key, rnd) {
+    const all = LEARN_DATA.codes[key].split(" "), c = all[rnd(0, all.length - 1)], r = c.slice(key.length), d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = c === "5" ? `2${d(2)} ${d(4)}` : c.length === 2 ? `${rnd(2, 7)}${d(1)} ${d(2)} ${d(2)}` : `${rnd(4, 7)}${d(1)} ${d(3)}`;
+    return [`8 {}${r} ${a}`, `(8 {}${r}) ${a}`, `(8-{}${r}) ${a.replace(/ /g, "")}`, `8-{}${r} ${a}`, `Tel. 8 {}${r} ${a}`, `tel. (8 {}${r}) ${a}`, `0 {}${r} ${a}`, `(0 {}${r}) ${a}`, `+370 {}${r} ${a}`, `+370 {}${r} ${a}`];
+  },
+  parse(text) { // without +370, 8 or 0, digits only. Mobile numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*370/, "").replace(/\D/g, "").replace(/^[08]/, ""); return /^[345]/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Lithuania", "Wikipedia: Telefonnummern in Litauen", "Alle 47 Vorwahlen mit ihren Städten (auf Englisch)."]],
+  about:`Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Lithuania" target="_blank" rel="noopener">Wikipedia</a>, dieselben mit denselben Städten in der Liste von Googles <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Dazu haben wir 98 Telefonnummern von Orten in <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>verglichen: 97 passen, eine ist ein Tippfehler. Die 0 davor: <a href="https://www.lrt.lt/en/news-in-english/19/2212150/lithuania-starts-replacing-8-with-0-as-phone-number-prefix" target="_blank" rel="noopener">LRT</a>. Wo ein Bezirk mehrere Vorwahlen hat, sind die Linien von uns: Jeder Ort hat die Vorwahl der nächsten Stadt (<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Grenzen, Orte und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Der Süden und der Osten: 3 und 5", en:"The south and the east: 3 and 5", ch:"3 und 5", keys:["5", "31", "34", "37", "38"], html:`5 ist Vilnius, 37 ist Kaunas. 31 ist der Süden, 38 der Osten. 34 liegt auf beiden Seiten von Kaunas.`, play:["du kennst schon das halbe Land", "alle anderen beginnen mit 4"]},
+    {layer:"1", t:"Der Norden und der Westen: 4", en:"The north and the west: 4", ch:"4", keys:["41", "42", "44", "45", "46"], html:`41 ist Šiauliai, 42 der Ring darum. 45 ist Panevėžys und der Nordosten. 46 ist die Küste mit Klaipėda, 44 der Westen dahinter.`},
+    {layer:"1", t:"Alle zehn Gebiete", en:"All ten areas", ch:"alle", html:`Zwei Überraschungen: 380 ist Šalčininkai, südlich von Vilnius und weit weg von den anderen 38. Und 340 ist Ukmergė, nordöstlich von Kaunas.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/lithuania-phone.js?v=1"></script><script src="learn/towns.js?v=c2a109"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=dd0df4"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=e9303d"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=16a858"></script><script src="../learn/places/lithuania-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=a36953"></script>
+</body></html>

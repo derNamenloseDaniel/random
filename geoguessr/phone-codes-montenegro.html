@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-montenegro.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Montenegro</title>
+<meta name="description" content="03 is the coast, 05 is the north, 020 is Podgorica: 10 codes for the whole country.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Montenegro">
+<meta property="og:description" content="03 is the coast, 05 is the north, 020 is Podgorica: 10 codes for the whole country.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-montenegro.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-montenegro-1.jpg?v=586a3916">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Montenegro, 10 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-montenegro.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/montenegro-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Montenegro", text:"03 is the coast, 05 is the north, 020 is Podgorica: {n} codes for the whole country."}
+  },
+  key:"montenegro-phone", id:"mecodes", country:"Montenegro", placeholder:"e.g. 032 234 567 or Kotor", search:"montenegro phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{1:{n:"The coast", h:214, s:72, k:"030 to 033. Every code with 03 is at the sea."}, 2:{n:"The middle", h:350, s:66, k:"020 is the capital, 040 and 041 are west of it."}, 3:{n:"The north", h:140, s:46, k:"050 to 052, in the mountains."}},
+    hints:{30:"The south of the coast, down to Albania.", 31:"The northwest end of the coast, at the border with Croatia.", 32:"The long bay, with Tivat.", 33:"The short piece between Kotor and Bar.", 20:"The capital, and the mountains north of it up to Kolašin.", 40:"The big area in the west.", 41:"The old capital, between Kotor and Podgorica.", 50:"At the border with Serbia.", 51:"The east, at the border with Kosovo and Albania.", 52:"The top, with Žabljak."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The first <b>three digits</b> are the area code. Two of them already show the part of the country:</p>
+    <ul><li><b>03</b> is the coast: 032 is Kotor, 033 is Budva.</li><li><b>05</b> is the north: 050 is Bijelo Polje, 052 is Pljevlja.</li><li><b>02</b> and <b>04</b> are between them: 020 is Podgorica, 040 is Nikšić.</li></ul>
+    <p><b>06</b> is a mobile phone, <b>078</b> is internet phone: no place. From abroad the 0 is missing: +382 20.</p>`,
+  // as on real signs: 0xx and six more, often with a slash
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(3);
+    return [`0{}/${a}-${b}`, `0{}/${a}-${b}`, `0{} ${a} ${b}`, `0{} ${a}-${b}`, `(0{}) ${a} ${b}`, `Tel: 0{}/${a}-${b}`, `tel. 0{} ${a} ${b}`, `☎ 0{}/${a}-${b}`, `+382 {} ${a} ${b}`, `+382 (0){} ${a} ${b}`];
+  },
+  parse(text) { // without +382 and the 0, digits only. Mobile numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*382/, "").replace(/\D/g, "").replace(/^0/, ""); return /^[2-5]/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Montenegro", "Wikipedia: phone numbers in Montenegro", "All codes with their municipalities."]],
+  about:`Codes and their municipalities: Wikipedia in <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Montenegro" target="_blank" rel="noopener">English</a> and in <a href="https://sr.wikipedia.org/wiki/Списак_позивних_бројева_у_Црној_Гори" target="_blank" rel="noopener">Serbian</a>, and the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>: the same in all three. Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The coast: 030 to 033", ch:"030 to 033", keys:["31", "32", "33", "30"], html:`From northwest to southeast: 31 Herceg Novi, 32 Kotor, 33 Budva, and 30 Bar down to Albania.`, play:["you already know the whole coast", "the next ones are behind it"]},
+    {layer:"1", t:"The middle and the north", ch:"020 to 052", keys:["20", "40", "41", "50", "51", "52"], html:`20 is Podgorica, 41 is Cetinje, 40 is Nikšić. In the north 52 is the top, 50 is east of it, 51 is the corner at Kosovo.`},
+    {layer:"1", t:"All area codes", ch:"all", html:`Sea or mountains? Cetinje is close to the sea, but it has 41 and not a code with 3.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/montenegro-phone.js?v=1"></script><script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/montenegro-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+</body></html>

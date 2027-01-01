@@ -2,7 +2,7 @@
   python wikidata_towns.py <towns.csv> <file to write> CZ [{"name there": "name here"}]
 towns.csv: https://query.wikidata.org/sparql with "Accept: text/csv", columns i, n, pop, co (item, name, people, place):
   SELECT ?i ?n (MAX(?p) AS ?pop) (SAMPLE(?c) AS ?co) WHERE { ?i wdt:P31/wdt:P279* wd:Q5153359; wdt:P17 wd:Q213; wdt:P1082 ?p; wdt:P625 ?c; rdfs:label ?n FILTER(lang(?n) = "cs") FILTER(?p > 1500) } GROUP BY ?i ?n
-Q5153359 = municipality of Czechia, Q213 = Czechia. Slovakia: Q6784672, Q214, "sk"."""
+Q5153359 = municipality of Czechia, Q213 = Czechia. Slovakia: Q6784672, Q214, "sk". Colombia: Q2555896, "es". Ukraine: every item with a code of a settlement (wdt:P1077 ?code) and more than 5000 people, "en"."""
 import csv, json, re, sys
 
 if __name__ == "__main__":

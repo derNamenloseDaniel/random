@@ -45,7 +45,7 @@ window.LEARN = {
   layers:[{
     id:"state", label:"States",                // label = text on the switch (hidden if there is one layer)
     unit:["state", "states"],
-    ask:"name",                                // name | image | number | shield. A road layer also needs shield:"is", "us", "zan" (South Africa N) or "zar" (South Africa R: diamond, with three digits a rectangle)
+    ask:"name",                                // name | image | number | shield. A road layer also needs shield:"is", "us", "ec" (Ecuador), "zan" (South Africa N) or "zar" (South Africa R: diamond, with three digits a rectangle)
     show:"abbr",                               // written on the study map: abbr | name | key | image | shield
     groups:{ west:{n:"West", h:28, s:78, k:"Optional: one short sentence that helps to remember this group."}, ... }, // h, s = hue and saturation
     hints:{ TX:"Optional: one short sentence about this item only." }
@@ -104,7 +104,7 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
 | `always:["Wellington"]` | page | Cities that stand on the map even while the whole country is in view, outside of a quiz: the capital. Names as in the `cities` of the map. In a layer with `beside` it comes before the labels: the code of a tiny area then stands beside it. |
 | `left:["New Plymouth"]` | page | Towns whose name goes to the left first, because it would lie on a border on the right. |
-| `ways:{"45":"M…"}` | data, `ask:"number"` | Lines of the roads behind the numbers, made with `tools/road_routes.py` (the shortest way in the road net of Natural Earth; compare its length with a second source). After an answer the road of the question is drawn, with an open area all roads that start with its digit. A road that breaks the rule stays in `ways` but not in `roads`, so it is shown and not asked. |
+| `ways:{"45":"M…"}` | data, `ask:"number"` | Lines of the roads behind the numbers, made with `tools/road_routes.py` (the shortest way in the road net of Natural Earth; compare its length with a second source). After an answer the road of the question is drawn, with an open area all roads that start with its digit. A road that breaks the rule stays in `ways` but not in `roads`, so it is shown and not asked. An item for several first digits (`a:"17–19"`, key `17`): `roads` has its numbers, `formats` marks the digits of one of them, `"{18}4"`. |
 | `way`, `rings` | data | `way` of a clue: the line of the road, drawn when it is pointed at, open or answered. `rings` of a layer: circles for distances, shown with groups and slides that have `rings:1`. |
 | `need:4` | layer | With `clues`: so many areas have to be clicked for one question, or all if it has fewer. An area gets greener with every question it was clicked for. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |

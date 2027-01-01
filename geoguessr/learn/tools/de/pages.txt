@@ -8163,6 +8163,534 @@ on a slanted black band
 = auf schrägem schwarzem Band
 Sebastian Rittau
 = Sebastian Rittau
+## phone-codes-ghana
+Greater Accra
+= Greater Accra
+Western
+= Western
+Ashanti
+= Ashanti
+Central
+= Central
+Eastern
+= Eastern
+Brong Ahafo
+= Brong Ahafo
+Volta
+= Volta
+Northern
+= Northern
+Upper East
+= Upper East
+Upper West
+= Upper West
+Ghana phone codes
+= Vorwahlen Ghana
+032 is Kumasi, 037 is Tamale. The first three digits of a landline number lead to one of {n} areas.
+= 032 ist Kumasi, 037 ist Tamale. Die ersten drei Ziffern einer Festnetznummer führen zu einem von {n} Gebieten.
+Ghana address codes
+= Adressen in Ghana
+AK-039-5028 on a wall? A is Ashanti. The first letter of an address in Ghana names one of {n} areas.
+= AK-039-5028 an einer Wand? A ist Ashanti. Der erste Buchstabe einer Adresse in Ghana nennt eines von {n} Gebieten.
+Ghana
+= Ghana
+e.g. 0322 012345, AK-039 or Tamale
+= z. B. 0322 012345, AK-039 oder Tamale
+Accra
+= Accra
+Main town
+= Hauptort
+The capital, and the coast from Tema to Ada.
+= Die Hauptstadt und die Küste von Tema bis Ada.
+The far southwest, on the border with Ivory Coast.
+= Ganz im Südwesten, an der Grenze zur Elfenbeinküste.
+The middle of the south, all around Kumasi.
+= Die Mitte des Südens, rund um Kumasi.
+The coast west of Accra.
+= Die Küste westlich von Accra.
+North of Accra, up to Lake Volta.
+= Nördlich von Accra, bis zum Voltasee.
+Between Kumasi and the north.
+= Zwischen Kumasi und dem Norden.
+East of Lake Volta, on the border with Togo.
+= Östlich vom Voltasee, an der Grenze zu Togo.
+The largest area. Dry land with few trees.
+= Das größte Gebiet. Trockenes Land mit wenigen Bäumen.
+The northeast corner, on the border with Burkina Faso.
+= Die Ecke im Nordosten, an der Grenze zu Burkina Faso.
+The northwest corner, on the border with Burkina Faso.
+= Die Ecke im Nordwesten, an der Grenze zu Burkina Faso.
+Address codes
+= Adressen
+letter
+= Buchstabe
+The first letter decides.
+= Der erste Buchstabe entscheidet.
+Ashanti. Kumasi is AK.
+= Ashanti. Kumasi ist AK.
+Brong Ahafo. Sunyani is BS.
+= Brong Ahafo. Sunyani ist BS.
+Central lies on the coast, not in the center. Cape Coast is CC.
+= Central liegt an der Küste, nicht in der Mitte. Cape Coast ist CC.
+Eastern. Koforidua is EN.
+= Eastern. Koforidua ist EN.
+Greater Accra. Accra is GA, Tema is GT.
+= Greater Accra. Accra ist GA, Tema ist GT.
+Northern. Tamale is NT.
+= Northern. Tamale ist NT.
+Upper East. Bolgatanga is UB.
+= Upper East. Bolgatanga ist UB.
+Volta. Ho is VH.
+= Volta. Ho ist VH.
+Western. Takoradi is WS.
+= Western. Takoradi ist WS.
+Upper West: U belongs to Upper East, W to Western. Wa is XW.
+= Upper West: U gehört zu Upper East, W zu Western. Wa ist XW.
+Two codes on walls and boards
+= Zwei Hinweise an Wänden und Schildern
+Phone numbers:
+= Telefonnummern:
+offices, schools, hotels and banks often have a landline. It begins with 03, and the third digit is the area:
+= Ämter, Schulen, Hotels und Banken haben oft Festnetz. Die Nummer beginnt mit 03, die dritte Ziffer ist das Gebiet:
+is Kumasi,
+= ist Kumasi,
+is Tamale.
+= ist Tamale.
+are mobile: no place. Small shops mostly have these.
+= sind Mobilfunk: kein Ort. Kleine Läden haben meistens diese.
+Boards painted before 2010 can show old codes: 021 was Accra, 051 Kumasi and 071 Tamale.
+= Schilder von vor 2010 können alte Vorwahlen zeigen: 021 war Accra, 051 Kumasi und 071 Tamale.
+Addresses:
+= Adressen:
+since 2017 every house has a code like
+= Seit 2017 hat jedes Haus eine Adresse wie
+AK-039-5028
+= AK-039-5028
+. It stands on small plates at the wall and on many boards, sometimes after “GPS”. The first letter is the area, the second the district:
+= . Sie steht auf kleinen Tafeln an der Wand und auf vielen Schildern, manchmal hinter „GPS“. Der erste Buchstabe ist das Gebiet, der zweite der Bezirk:
+is Ashanti, AK is Kumasi.
+= ist Ashanti, AK ist Kumasi.
+Ghana has 16 regions since 2019. Both codes still follow the ten regions from before, so these are on the map.
+= Ghana hat seit 2019 16 Regionen. Beide Hinweise folgen noch den zehn Regionen von früher, deshalb zeigt die Karte diese.
+Plonk It guide: Ghana
+= Plonk-It-Guide: Ghana
+Phone codes:
+= Vorwahlen:
+, the same in the list of Google's
+= , genauso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Address codes:
+= . Buchstaben der Adressen:
+, compared with
+= , verglichen mit
+ghana-regions-districts-cities-gps
+= ghana-regions-districts-cities-gps
+(MIT). That list also has H, M, O, S, T and Y for the regions made in 2019, the other does not, so they are not asked. Borders, and road map:
+= (MIT). Diese Liste hat auch H, M, O, S, T und Y für die Regionen von 2019, die andere nicht, deshalb fragt das Quiz sie nicht ab. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The coast: 030, 031, 033
+= Die Küste: 030, 031, 033
+coast
+= Küste
+0302 is Accra and 0303 is Tema next to it. Then the coast goes west: 0332 is Cape Coast, 0312 is Takoradi.
+= 0302 ist Accra und 0303 ist Tema daneben. Dann geht es an der Küste nach Westen: 0332 ist Cape Coast, 0312 ist Takoradi.
+Inland: 032, 034, 035, 036
+= Im Land: 032, 034, 035, 036
+inland
+= im Land
+0322 is Kumasi, the second largest city. 0342 is Koforidua, 0352 is Sunyani, 0362 is Ho.
+= 0322 ist Kumasi, die zweitgrößte Stadt. 0342 ist Koforidua, 0352 ist Sunyani, 0362 ist Ho.
+The north: 037, 038, 039
+= Der Norden: 037, 038, 039
+0372 is Tamale, 0382 is Bolgatanga, 0392 is Wa. The dry north has only these three.
+= 0372 ist Tamale, 0382 ist Bolgatanga, 0392 ist Wa. Der trockene Norden hat nur diese drei.
+Easy to get wrong: 033 is the coast, 034 lies behind it. 038 is east of 039.
+= Leicht zu verwechseln: 033 ist die Küste, 034 liegt dahinter. 038 liegt östlich von 039.
+you know every area code of Ghana
+= du kennst jede Vorwahl von Ghana
+the letters of the addresses are next
+= als Nächstes kommen die Buchstaben der Adressen
+Letters: the south
+= Buchstaben: der Süden
+GA-184-5021 is in Accra, CC-012-3456 in Cape Coast. The name helps: Greater Accra, Central, Western, Eastern.
+= GA-184-5021 liegt in Accra, CC-012-3456 in Cape Coast. Der Name hilft: Greater Accra, Central, Western, Eastern.
+Letters: the middle
+= Buchstaben: die Mitte
+AK is Kumasi, BS is Sunyani, VH is Ho. A is Ashanti and not Accra.
+= AK ist Kumasi, BS ist Sunyani, VH ist Ho. A ist Ashanti und nicht Accra.
+Letters: the north
+= Buchstaben: der Norden
+NT is Tamale, UB is Bolgatanga, XW is Wa. Only X is no initial: Upper West had to be different from Upper East.
+= NT ist Tamale, UB ist Bolgatanga, XW ist Wa. Nur X ist kein Anfangsbuchstabe: Upper West musste sich von Upper East unterscheiden.
+All letters
+= Alle Buchstaben
+all letters
+= alle Buchstaben
+Only the first letter counts: XW is in Upper West and WS in Western.
+= Nur der erste Buchstabe zählt: XW liegt in Upper West und WS in Western.
+
+## postal-codes-kenya
+Kenya postal codes: 1 digit
+= Postleitzahlen Kenia: 1 Ziffer
+P.O. Box 231 - 40200 on a school sign? 4 is Lake Victoria. The first digit splits Kenya into {n} zones.
+= P.O. Box 231 - 40200 am Schild einer Schule? 4 ist der Victoriasee. Die erste Ziffer teilt Kenia in {n} Zonen.
+Kenya postal codes: 3 digits
+= Postleitzahlen Kenia: 3 Ziffern
+402 is Kisii, 801 is Mombasa. The first three digits of a postal code lead to one of {n} towns and the area around it.
+= 402 ist Kisii, 801 ist Mombasa. Die ersten drei Ziffern führen zu einem von {n} Orten und seiner Umgebung.
+Kenya
+= Kenia
+e.g. 40200, Kisii or Nyeri
+= z. B. 40200, Kisii oder Nyeri
+Nairobi
+= Nairobi
+First digit
+= Erste Ziffer
+The postal code decides.
+= Die Postleitzahl entscheidet.
+Nairobi and around
+= Nairobi und Umgebung
+South and west of Mount Kenya
+= Südlich und westlich vom Mount Kenya
+Nakuru, Kericho, Narok and Maralal
+= Nakuru, Kericho, Narok und Maralal
+Eldoret and the northwest
+= Eldoret und der Nordwesten
+Around Lake Victoria, with Kisumu
+= Rund um den Victoriasee mit Kisumu
+The west, with Kakamega
+= Der Westen mit Kakamega
+East of Mount Kenya and up to Ethiopia
+= Östlich vom Mount Kenya und bis Äthiopien
+The northeast, with Garissa
+= Der Nordosten mit Garissa
+The coast, with Mombasa
+= Die Küste mit Mombasa
+Southeast of Nairobi, with Machakos
+= Südöstlich von Nairobi mit Machakos
+Nairobi, Thika and Kajiado, and down to the border at Namanga.
+= Nairobi, Thika und Kajiado, hinunter bis zur Grenze bei Namanga.
+Nyeri, Murang’a, Kerugoya and Nanyuki.
+= Nyeri, Murang’a, Kerugoya und Nanyuki.
+Nakuru, Naivasha, Kericho, Narok, and far north to Maralal.
+= Nakuru, Naivasha, Kericho, Narok und weit nach Norden bis Maralal.
+Eldoret, Kitale, Lodwar: the Rift Valley up to Lake Turkana.
+= Eldoret, Kitale, Lodwar: das Rift Valley bis zum Turkanasee.
+Kisumu, Kisii, Homa Bay and Migori.
+= Kisumu, Kisii, Homa Bay und Migori.
+Kakamega, Bungoma and Busia.
+= Kakamega, Bungoma und Busia.
+Embu, Meru, Isiolo, Marsabit and Moyale.
+= Embu, Meru, Isiolo, Marsabit und Moyale.
+Garissa, Wajir and Mandera, along Somalia.
+= Garissa, Wajir und Mandera, entlang der Grenze zu Somalia.
+Mombasa, Malindi and Lamu, and inland to Voi.
+= Mombasa, Malindi und Lamu, ins Land bis Voi.
+Machakos, Makueni, Kitui and Mwingi.
+= Machakos, Makueni, Kitui und Mwingi.
+First 3 digits
+= Erste 3 Ziffern
+Main town
+= Hauptort
+How to read an address
+= So liest du eine Adresse
+Schools, churches and companies in Kenya paint their address on a board:
+= Schulen, Kirchen und Firmen in Kenia schreiben ihre Adresse auf ein Schild:
+P.O. Box 231 - 40200
+= P.O. Box 231 - 40200
+. The second number is the postal code.
+= . Die zweite Zahl ist die Postleitzahl.
+Its first digit
+= Ihre erste Ziffer
+gives you the zone:
+= verrät die Zone:
+0200 is near Lake Victoria,
+= 0200 liegt am Victoriasee,
+0100 is the coast.
+= 0100 ist die Küste.
+Its first three digits
+= Ihre ersten drei Ziffern
+give you the main town:
+= verraten den Hauptort:
+00 is Kisii,
+= 00 ist Kisii,
+00 is Mombasa.
+= 00 ist Mombasa.
+The first number
+= Die erste Zahl
+is only the box. It does not help.
+= ist nur das Postfach. Sie hilft nicht.
+Phone numbers
+= Telefonnummern
+do not help either: nearly all are mobile and begin with 07 or 01.
+= helfen auch nicht: Fast alle sind Mobilfunk und beginnen mit 07 oder 01.
+Often the town stands right after the code. If it is a small one you do not know, the code still tells you where it is.
+= Oft steht der Ort gleich hinter der Postleitzahl. Kennst du ihn nicht, verrät sie dir trotzdem, wo er liegt.
+Plonk It guide: Kenya
+= Plonk-It-Guide: Kenia
+Codes and post offices:
+= Postleitzahlen und Postämter:
+), from
+= ), aus
+countries-states-cities-database
+= countries-states-cities-database
+, compared with the lists of
+= , verglichen mit den Listen von
+kenya-refdata
+= kenya-refdata
+. The areas are not official: every place has the digits of the nearest post office in its county. Counties: OCHA, from
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Postamts in seinem County. Counties: OCHA, aus
+kenya-regions
+= kenya-regions
+(MIT). Borders and road map:
+= (MIT). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Around Nairobi: 0, 1, 9
+= Rund um Nairobi: 0, 1, 9
+00100 is Nairobi, 01000 is Thika. 10100 is Nyeri, west of Mount Kenya. 90100 is Machakos, in the dry land southeast of Nairobi.
+= 00100 ist Nairobi, 01000 ist Thika. 10100 ist Nyeri, westlich vom Mount Kenya. 90100 ist Machakos, im trockenen Land südöstlich von Nairobi.
+The west: 2, 3, 4, 5
+= Der Westen: 2, 3, 4, 5
+20100 is Nakuru, 30100 is Eldoret, 40100 is Kisumu, 50100 is Kakamega. 2 and 3 are long and go far north, 4 and 5 are small and lie near Lake Victoria.
+= 20100 ist Nakuru, 30100 ist Eldoret, 40100 ist Kisumu, 50100 ist Kakamega. 2 und 3 sind lang und reichen weit nach Norden, 4 und 5 sind klein und liegen nah am Victoriasee.
+The east: 6, 7, 8
+= Der Osten: 6, 7, 8
+60200 is Meru, 70100 is Garissa, 80100 is Mombasa. 6 begins at Mount Kenya, 7 lies along Somalia, 8 is the coast.
+= 60200 ist Meru, 70100 ist Garissa, 80100 ist Mombasa. 6 beginnt am Mount Kenya, 7 liegt an der Grenze zu Somalia, 8 ist die Küste.
+All zones
+= Alle Zonen
+all zones
+= alle Zonen
+Easy to get wrong: 1 and 6 share Mount Kenya. Nyeri in the west has 10100, Embu in the southeast has 60100. And Voi has 80300 like the coast, although it is far inland.
+= Leicht zu verwechseln: 1 und 6 teilen sich den Mount Kenya. Nyeri im Westen hat 10100, Embu im Südosten hat 60100. Und Voi hat 80300 wie die Küste, obwohl es weit im Land liegt.
+you know the zone of every address
+= du kennst die Zone jeder Adresse
+the next two digits give you the town
+= die nächsten zwei Ziffern verraten den Ort
+towns
+= Orte
+Right outside Nairobi the codes still begin with 00: 00900 is Kiambu, and so is the border with Tanzania: 00207 is Namanga.
+= Gleich außerhalb von Nairobi beginnen die Postleitzahlen noch mit 00: 00900 ist Kiambu. Sogar an der Grenze zu Tansania: 00207 ist Namanga.
+405 is Nyamira and 407 is Kilgoris: small areas next to Kisii, 402.
+= 405 ist Nyamira und 407 ist Kilgoris: kleine Gebiete neben Kisii, 402.
+901 is long: Kibwezi, halfway from Nairobi to Mombasa, has 90137.
+= 901 ist lang: Kibwezi, auf halbem Weg von Nairobi nach Mombasa, hat 90137.
+All areas
+= Alle Gebiete
+The main town of an area has 00 at the end: 40200 is Kisii itself, 40222 is Oyugis close to it.
+= Der Hauptort eines Gebiets hat 00 am Ende: 40200 ist Kisii selbst, 40222 ist Oyugis in der Nähe.
+
+## states-nigeria
+States of Nigeria
+= Bundesstaaten von Nigeria
+Ogun State on a school sign? It lies just north of Lagos. Learn the {n} names from the boards at the road.
+= Ogun State am Schild einer Schule? Das liegt gleich nördlich von Lagos. Lerne die {n} Namen der Schilder.
+Capitals of Nigeria's states
+= Hauptstädte der Staaten Nigerias
+Akure is in Ondo, Minna is in Niger. Learn the {n} capitals: they stand on signs and boards everywhere.
+= Akure liegt in Ondo, Minna in Niger. Lerne die {n} Hauptstädte: Sie stehen überall auf Schildern.
+Nigeria
+= Nigeria
+e.g. Ogun or Abeokuta
+= z. B. Ogun oder Abeokuta
+Abuja
+= Abuja
+From Lagos inland. Town names of the Yoruba, often with O, A or I in front: Osogbo, Akure, Ibadan.
+= Von Lagos ins Land. Ortsnamen der Yoruba, oft mit O, A oder I am Anfang: Osogbo, Akure, Ibadan.
+Along the Niger Delta and the coast, from Edo to Cross River.
+= Am Nigerdelta und an der Küste, von Edo bis Cross River.
+Five small states packed together, the land of the Igbo.
+= Fünf kleine Staaten dicht beieinander, das Land der Igbo.
+Around Abuja, from Kwara in the west to Plateau and Benue in the east.
+= Rund um Abuja, von Kwara im Westen bis Plateau und Benue im Osten.
+Dry land and many mosques, from Sokoto to Jigawa.
+= Trockenes Land und viele Moscheen, von Sokoto bis Jigawa.
+From Bauchi to Lake Chad. Borno fills the corner.
+= Von Bauchi bis zum Tschadsee. Borno füllt die Ecke.
+The smallest state, but one of the largest cities of Africa.
+= Der kleinste Staat, aber eine der größten Städte Afrikas.
+Wraps around Lagos on the north side.
+= Legt sich im Norden um Lagos herum.
+Ibadan is the big city here.
+= Die große Stadt hier ist Ibadan.
+Between Oyo and Ekiti.
+= Zwischen Oyo und Ekiti.
+From Ekiti down to the coast.
+= Von Ekiti hinunter bis zur Küste.
+Small, between Osun and Kogi.
+= Klein, zwischen Osun und Kogi.
+Benin City is here, not in the country of Benin.
+= Benin City liegt hier, nicht im Land Benin.
+South of Edo, with the city of Warri.
+= Südlich von Edo, mit der Stadt Warri.
+The very south, mostly swamp and water.
+= Ganz im Süden, vor allem Sumpf und Wasser.
+Around Port Harcourt.
+= Rund um Port Harcourt.
+Small, on the coast between Rivers and Cross River.
+= Klein, an der Küste zwischen Rivers und Cross River.
+The southeast corner, on the border with Cameroon.
+= Die Ecke im Südosten, an der Grenze zu Kamerun.
+The northern one of the five.
+= Der nördliche der fünf.
+On the east bank of the Niger, with Onitsha.
+= Am Ostufer des Nigers, mit Onitsha.
+In the middle of the south, around Owerri.
+= In der Mitte des Südens, rund um Owerri.
+Narrow, with Aba in the south.
+= Schmal, mit Aba im Süden.
+The eastern one of the five.
+= Der östliche der fünf.
+West of the Niger, up to Benin.
+= Westlich des Nigers, bis nach Benin.
+The largest state. A country farther north has the same name.
+= Der größte Staat. Ein Land weiter nördlich heißt genauso.
+Federal Capital Territory, the land around Abuja.
+= „Federal Capital Territory“, das Land um Abuja.
+Where the rivers Niger and Benue meet.
+= Wo die Flüsse Niger und Benue zusammenfließen.
+East of Abuja.
+= Östlich von Abuja.
+Between Kogi and Taraba.
+= Zwischen Kogi und Taraba.
+High land around Jos.
+= Hochland rund um Jos.
+The northwest corner.
+= Die Ecke im Nordwesten.
+Below Sokoto, on the border with Benin.
+= Unter Sokoto, an der Grenze zu Benin.
+Between Sokoto and Katsina.
+= Zwischen Sokoto und Katsina.
+In the north, on the border with Niger.
+= Im Norden, an der Grenze zu Niger.
+The biggest city of the north is here.
+= Hier liegt die größte Stadt des Nordens.
+East of Kano.
+= Östlich von Kano.
+Between Abuja and Kano.
+= Zwischen Abuja und Kano.
+The biggest one in the middle of the northeast.
+= Der größte in der Mitte des Nordostens.
+Small, between Bauchi and Borno.
+= Klein, zwischen Bauchi und Borno.
+In the north, west of Borno.
+= Im Norden, westlich von Borno.
+The far northeast, at Lake Chad.
+= Ganz im Nordosten, am Tschadsee.
+Along the border with Cameroon, around Yola.
+= Entlang der Grenze zu Kamerun, rund um Yola.
+South of Adamawa, also on the border with Cameroon.
+= Südlich von Adamawa, auch an der Grenze zu Kamerun.
+Boards in Nigeria are in English and say where you are: “Ogun State”, “Kano State Government”, or an address with the town and the state at the end. Look at schools, churches, clinics and offices.
+= Schilder in Nigeria sind auf Englisch und verraten, wo du bist: „Ogun State“, „Kano State Government“ oder eine Adresse mit Ort und Staat am Ende. Achte auf Schulen, Kirchen, Kliniken und Ämter.
+A town without a state:
+= Ein Ort ohne Staat:
+often it is the capital of one. That is the second part of this map.
+= Oft ist er die Hauptstadt eines Staats. Das ist der zweite Teil dieser Karte.
+Taxis
+= Taxis
+and three-wheelers have the colors of their state. In Lagos they are yellow with two black stripes, in Abuja green with white stripes.
+= und Dreiräder haben die Farben ihres Staats. In Lagos sind sie gelb mit zwei schwarzen Streifen, in Abuja grün mit weißen Streifen.
+Phone numbers
+= Telefonnummern
+do not help: nearly all are mobile and begin with 07, 08 or 09.
+= helfen nicht: Fast alle sind Mobilfunk und beginnen mit 07, 08 oder 09.
+Plonk It guide: Nigeria
+= Plonk-It-Guide: Nigeria
+), simplified. Names and capitals:
+= ), vereinfacht. Namen und Hauptstädte:
+. Taxi colors:
+= . Farben der Taxis:
+The Guardian Nigeria
+= The Guardian Nigeria
+Pulse
+= Pulse
+, news about the rules of the states, and photos on Wikimedia Commons. Only colors with two sources are here. Road map:
+= , Nachrichten über die Regeln der Staaten und Fotos auf Wikimedia Commons. Hier stehen nur Farben mit zwei Quellen. Straßenkarte:
+, simplified.
+= , vereinfacht.
+Six parts of the country
+= Sechs Teile des Landes
+36 states and the capital are a lot at once. Start with six parts, then learn one after the other.
+= 36 Staaten und die Hauptstadt sind viel auf einmal. Beginne mit sechs Teilen, dann lernst du einen nach dem anderen.
+center and north
+= Mitte und Norden
+All states
+= Alle Staaten
+all states
+= alle Staaten
+you know every state of Nigeria
+= du kennst jeden Staat von Nigeria
+taxis and capitals are next
+= als Nächstes kommen Taxis und Hauptstädte
+Taxi colors
+= Farben der Taxis
+taxis
+= Taxis
+Click a state with these taxis.
+= Klick auf einen Staat mit diesen Taxis.
+Every state chooses its own colors for taxis, and often for the three-wheelers too. These are the ones to know. Yellow alone does not help, it is common. Look at the stripes of a green taxi: white is Abuja, yellow is Ogun.
+= Jeder Staat wählt eigene Farben für Taxis, oft auch für die Dreiräder. Diese solltest du kennen. Nur Gelb hilft nicht, das ist häufig. Achte bei grünen Taxis auf die Streifen: Weiß ist Abuja, Gelb ist Ogun.
+Yellow, black stripes
+= Gelb, schwarze Streifen
+Two stripes along the side: Lagos, and also Enugu
+= Zwei Streifen an der Seite: Lagos und auch Enugu
+Green, white stripes
+= Grün, weiße Streifen
+Blue and white
+= Blau und weiß
+Port Harcourt in Rivers
+= Port Harcourt in Rivers
+Brown, yellow roof
+= Braun, gelbes Dach
+Green, yellow stripes
+= Grün, gelbe Streifen
+Abeokuta in Ogun
+= Abeokuta in Ogun
+Ibadan in Oyo
+= Ibadan in Oyo
+Yellow and red
+= Gelb und rot
+Benin City in Edo
+= Benin City in Edo
+Yellow and green
+= Gelb und grün
+Ilorin in Kwara
+= Ilorin in Kwara
+Light blue and yellow
+= Hellblau und gelb
+Akure in Ondo
+= Akure in Ondo
+Capitals: Southwest
+= Hauptstädte: Südwesten
+The capital of Lagos State is Ikeja, a part of the big city. Lagos itself was the capital of the country until 1991.
+= Die Hauptstadt von Lagos ist Ikeja, ein Teil der großen Stadt. Lagos selbst war bis 1991 die Hauptstadt des Landes.
+Capitals: South
+= Hauptstädte: Süden
+The capital of Delta is Asaba on the Niger, not the bigger Warri.
+= Die Hauptstadt von Delta ist Asaba am Niger, nicht das größere Warri.
+Capitals: Southeast
+= Hauptstädte: Südosten
+Two bigger cities are no capitals: Onitsha in Anambra and Aba in Abia.
+= Zwei größere Städte sind keine Hauptstadt: Onitsha in Anambra und Aba in Abia.
+Capitals: Center
+= Hauptstädte: Mitte
+Capitals: Northwest
+= Hauptstädte: Nordwesten
+Sokoto, Katsina, Kano and Kaduna have the same name as their state.
+= Sokoto, Katsina, Kano und Kaduna heißen wie ihr Staat.
+Capitals: Northeast
+= Hauptstädte: Nordosten
+Bauchi and Gombe have the same name as their state, too.
+= Auch Bauchi und Gombe heißen wie ihr Staat.
+All capitals
+= Alle Hauptstädte
+all capitals
+= alle Hauptstädte
+
 ## phone-codes-greece
 Greece phone codes: 2 digits
 = Vorwahlen Griechenland: 2 Ziffern
@@ -14757,8 +15285,6 @@ e.g. 207 or Odense
 = z. B. 207 oder Odense
 Digit map
 = Ziffernkarte
-1st digit
-= 1. Ziffer
 The first of three digits decides.
 = Die erste von drei Ziffern entscheidet.
 Zealand, Lolland, Falster, Møn
@@ -14795,14 +15321,6 @@ are the islands,
 = sind die Inseln,
 are Jutland.
 = sind Jütland.
-Numbers that start with
-= Nummern mit
-do not belong to this:
-= gehören nicht dazu:
-is on Funen,
-= ist auf Fünen,
-in Jutland. They are not asked here.
-= in Jütland. Sie werden hier nicht gefragt.
 On
 = Auf
 yellow
@@ -14821,8 +15339,12 @@ in Danish (CC BY-SA 4.0), January 2027. 149 of the 157 numbers could be placed b
 = auf Dänisch (CC BY-SA 4.0), Januar 2027. 149 der 157 Nummern ließen sich über ihre Orte einordnen, und alle passen. Dieselben Ziffern stehen in
 Marcel Monterie's list
 = der Liste von Marcel Monterie
-. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no road from 201 on. Towns:
-= . Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine Straße ab 201. Orte:
+. That the second digit decides after a 1 was counted in the same way (31 of 32 numbers), the
+= . Dass nach einer 1 die zweite Ziffer entscheidet, ist genauso nachgezählt (31 von 32 Nummern), der
+Plonk It guide
+= Guide von Plonk It
+says it as well. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no such road. Towns:
+= sagt es auch. Linien der Straßen: aus denselben Artikeln, ohne Karte dort gerade von Ort zu Ort. Gefragt werden nur Straßen, deren Linie wir haben. Die Grenze zwischen 4 und 5 ist nicht amtlich: Jeder Punkt hat die Ziffer der meisten Straßen um ihn herum. Graue Inseln haben keine solche Straße. Orte:
 ). Coast and road map:
 = ). Küste und Straßenkarte:
 , simplified.
@@ -14849,6 +15371,266 @@ Copenhagen
 = Kopenhagen
 How to read a road number
 = So liest du eine Straßennummer
+Denmark road numbers: 150 to 195
+= Dänemarks Straßen 150 bis 195
+With a 1 in front, the second digit decides: 167 is on Funen, 184 in Jutland. {n} parts of Denmark, quick to learn.
+= Steht vorn eine 1, entscheidet die zweite Ziffer: 167 ist auf Fünen, 184 in Jütland. {n} Teile Dänemarks, schnell gelernt.
+201 to 597
+= 201 bis 597
+150 to 195
+= 150 bis 195
+After a 1, the second digit decides.
+= Nach einer 1 entscheidet die zweite Ziffer.
+Zealand and Lolland
+= Seeland und Lolland
+Funen
+= Fünen
+Jutland
+= Jütland
+The island in the middle, with Odense. Only 161 starts a little west of it, in Jutland.
+= Die Insel in der Mitte, mit Odense. Nur die 161 beginnt etwas westlich davon, in Jütland.
+Everything that is not an island.
+= Alles, was keine Insel ist.
+After a
+= Nach einer
+the second digit decides, in the same order: 1
+= entscheidet die zweite Ziffer, in derselben Reihenfolge: 1
+7 is on Funen, 1
+= 7 ist auf Fünen, 1
+4 in Jutland.
+= 4 in Jütland.
+the numbers that start with 1 are left
+= es fehlen noch die Nummern mit 1 am Anfang
+Numbers that start with 1
+= Nummern mit 1 am Anfang
+Now the second digit decides: 153 is on Lolland, 167 on Funen, 184 and 195 in Jutland. Two exceptions: 158 and 159 are on Bornholm, an island far in the east.
+= Jetzt entscheidet die zweite Ziffer: 153 ist auf Lolland, 167 auf Fünen, 184 und 195 in Jütland. Zwei Ausnahmen: 158 und 159 sind auf Bornholm, einer Insel weit im Osten.
+## phone-codes-kazakhstan
+Phone codes of Kazakhstan
+= Vorwahlen in Kasachstan
+8 (7172) on a shop is Astana, 8 (727) is Almaty. The first three digits give you one of {n} parts of Kazakhstan.
+= 8 (7172) ist Astana, 8 (727) ist Almaty. Die ersten drei Ziffern verraten dir einen von {n} Teilen Kasachstans.
+Kazakhstan
+= Kasachstan
+e.g. 8 (7232) 12 34 56 or Almaty
+= z. B. 8 (7232) 12 34 56 oder Almaty
+Area codes
+= Vorwahlen
+The west
+= Der Westen
+From the northwest to the Caspian Sea and back: Oral, Atyrau, Aktobe.
+= Vom Nordwesten ans Kaspische Meer und zurück: Oral, Atyrau, Aktobe.
+The last number is in the far southwest: Aktau.
+= Die letzte Nummer ist ganz im Südwesten: Aktau.
+The north
+= Der Norden
+From west to east: Kostanay, Petropavl, Kokshetau, Astana, Pavlodar.
+= Von West nach Ost: Kostanai, Petropawl, Kokschetau, Astana, Pawlodar.
+The middle and the east
+= Die Mitte und der Osten
+From the middle to the east: Karaganda, Semey, Oskemen.
+= Von der Mitte nach Osten: Karaganda, Semei, Öskemen.
+The steppe south of Karaganda: Zhezkazgan and Balkhash.
+= Die Steppe südlich von Karaganda: Scheskasgan und Balchasch.
+The south
+= Der Süden
+From west to east: Kyzylorda, Shymkent, Taraz, Almaty, Taldykorgan.
+= Von West nach Ost: Kysylorda, Schymkent, Taras, Almaty, Taldykorgan.
+The northwest corner, with Oral.
+= Die Ecke im Nordwesten, mit Oral.
+The north coast of the Caspian Sea.
+= Die Nordküste des Kaspischen Meeres.
+The big one between Oral and Kostanay.
+= Das große Gebiet zwischen Oral und Kostanai.
+The southwest corner at the Caspian Sea, with Aktau.
+= Die Ecke im Südwesten am Kaspischen Meer, mit Aktau.
+West of Petropavl, on the border with Russia.
+= Westlich von Petropawl, an der Grenze zu Russland.
+At the very top, with Petropavl.
+= Ganz oben, mit Petropawl.
+All around Astana, with Kokshetau.
+= Rund um Astana, mit Kokschetau.
+The capital, a small spot.
+= Die Hauptstadt, ein kleiner Fleck.
+The northeast, on the border with Russia.
+= Der Nordosten, an der Grenze zu Russland.
+The middle of the country, with few people.
+= Die Mitte des Landes, mit wenigen Menschen.
+The big city south of Astana.
+= Die große Stadt südlich von Astana.
+Between Pavlodar and Oskemen, down to the border with China.
+= Zwischen Pawlodar und Öskemen, bis zur Grenze mit China.
+The eastern tip, with Oskemen.
+= Die Spitze im Osten, mit Öskemen.
+Along the river Syr Darya, with Baikonur.
+= Entlang des Flusses Syrdarja, mit Baikonur.
+The third biggest city, close to Uzbekistan.
+= Die drittgrößte Stadt, nahe an Usbekistan.
+Between Shymkent and Almaty, with Taraz.
+= Zwischen Schymkent und Almaty, mit Taras.
+The biggest city, in the southeast.
+= Die größte Stadt, im Südosten.
+Northeast of Almaty, on the border with China.
+= Nordöstlich von Almaty, an der Grenze zu China.
+How to read a number
+= So liest du eine Nummer
+Signs show
+= Auf Schildern steht
+or
+= oder
+, then the code: 8 (
+= , dann die Vorwahl: 8 (
+2) 50 12 34 is Astana. Three digits are enough, a fourth is the town.
+= 2) 50 12 34 ist Astana. Drei Ziffern genügen, eine vierte ist der Ort.
+The codes run around the country:
+= Die Vorwahlen laufen um das Land:
+starts in the west and goes along the north,
+= beginnt im Westen und geht durch den Norden,
+starts in the middle and goes east, then along the south.
+= beginnt in der Mitte und geht nach Osten, dann durch den Süden.
+Russia has +7 and 8 as well, but there no code starts with a 7.
+= Russland hat auch +7 und 8, aber dort beginnt keine Vorwahl mit einer 7.
+and
+= und
+are cell phones: no place.
+= sind Handys: kein Ort.
+Wikipedia: phone numbers in Kazakhstan
+= Wikipedia: Telefonnummern in Kasachstan
+All codes and what the other numbers are for.
+= Alle Vorwahlen und wofür die anderen Nummern sind.
+Codes:
+= Vorwahlen:
+, the same as in the list of Google's
+= , dieselben wie in der Liste von Googles
+, which has every town. The codes follow the provinces as they were until 2022. Where a province has two codes, every place has the code of the nearest town, so these borders are not exact. Towns:
+= , die jeden Ort enthält. Die Vorwahlen folgen den Provinzen, wie sie bis 2022 waren. Wo eine Provinz zwei Vorwahlen hat, gilt überall die der nächsten Stadt, diese Grenzen sind also nicht genau. Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The biggest cities
+= Die größten Städte
+big cities
+= große Städte
+The capital Astana has 717. But Almaty with 727 is the biggest city, and Shymkent with 725 is third. Their numbers are on the most signs.
+= Die Hauptstadt Astana hat 717. Die größte Stadt ist aber Almaty mit 727, die drittgrößte Schymkent mit 725. Ihre Nummern stehen auf den meisten Schildern.
+west
+= Westen
+north
+= Norden
+middle
+= Mitte
+south
+= Süden
+All area codes
+= Alle Vorwahlen
+all
+= alle
+71 is the west and the north, 72 the middle, the east and the south. Two break the rule: 710 is in the middle, 729 in the west.
+= 71 ist der Westen und der Norden, 72 die Mitte, der Osten und der Süden. Zwei brechen die Regel: 710 ist in der Mitte, 729 im Westen.
+Ready for the quiz
+= Bereit fürs Quiz
+Astana
+= Astana
+libphonenumber
+= libphonenumber
+71x: The west
+= 71x: Der Westen
+71x: The north
+= 71x: Der Norden
+72x: The middle and the east
+= 72x: Die Mitte und der Osten
+72x: The south
+= 72x: Der Süden
+## phone-codes-kyrgyzstan
+Phone codes of Kyrgyzstan
+= Vorwahlen in Kirgisistan
+0312 on a shop is Bishkek, 03222 is Osh. The digit after 03 gives you one of {n} provinces.
+= 0312 an einem Laden ist Bischkek, 03222 ist Osch. Die Ziffer nach der 03 verrät dir eine von {n} Provinzen.
+Kyrgyzstan
+= Kirgisistan
+e.g. 03922 5 12 34 or Osh
+= z. B. 03922 5 12 34 oder Osch
+Area codes
+= Vorwahlen
+The north and the middle
+= Der Norden und die Mitte
+The south
+= Der Süden
+The capital and the flat land around it, on the border with Kazakhstan.
+= Die Hauptstadt und das flache Land darum, an der Grenze zu Kasachstan.
+The northwest corner.
+= Die Ecke im Nordwesten.
+The high mountains in the middle, on the border with China.
+= Das Hochgebirge in der Mitte, an der Grenze zu China.
+The big lake in the east, with Karakol.
+= Der große See im Osten, mit Karakol.
+The second biggest city, in the south.
+= Die zweitgrößte Stadt, im Süden.
+The southwest tip, between Uzbekistan and Tajikistan.
+= Die Spitze im Südwesten, zwischen Usbekistan und Tadschikistan.
+North of Osh. The town is called Manas since 2025, older signs say Jalal-Abad.
+= Nördlich von Osch. Die Stadt heißt seit 2025 Manas, auf älteren Schildern steht Dschalal-Abad.
+How to read a number
+= So liest du eine Nummer
+Every code of a town starts with
+= Jede Vorwahl einer Stadt beginnt mit
+. The next digit is the province: 0
+= . Die nächste Ziffer ist die Provinz: 0
+2 is Bishkek, 0
+= 2 ist Bischkek, 0
+22 is Osh, 0
+= 22 ist Osch, 0
+22 is Karakol.
+= 22 ist Karakol.
+If a 2 comes next, it is the main town. Other digits are smaller places: 0
+= Folgt eine 2, ist es der Hauptort. Andere Ziffern sind kleinere Orte: 0
+43 is Cholpon-Ata.
+= 43 ist Tscholponata.
+The digits follow no order on the map, but there are only seven.
+= Die Ziffern folgen keiner Ordnung auf der Karte, aber es sind nur sieben.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+and
+= und
+are cell phones: no place.
+= sind Handys: kein Ort.
+Wikipedia: phone numbers in Kyrgyzstan
+= Wikipedia: Telefonnummern in Kirgisistan
+The code of every town.
+= Die Vorwahl jeder Stadt.
+Codes:
+= Vorwahlen:
+, town by town the same as in the list of Google's
+= , Ort für Ort dieselben wie in der Liste von Googles
+. New name of Jalal-Abad:
+= . Neuer Name von Dschalal-Abad:
+. Towns:
+= . Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+north
+= Norden
+south
+= Süden
+All area codes
+= Alle Vorwahlen
+all
+= alle
+31 is both Bishkek and the province of Chüy around it. Every other province has its own digit, and 33 and 38 do not exist.
+= 31 ist Bischkek und auch die Provinz Tschüi darum herum. Jede andere Provinz hat ihre eigene Ziffer, 33 und 38 gibt es nicht.
+Ready for the quiz
+= Bereit fürs Quiz
+Bishkek
+= Bischkek
+libphonenumber
+= libphonenumber
+24.kg
+= 24.kg
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
@@ -16552,3 +17334,905 @@ Bratislava, Košice, Prešov, Žilina, Nitra, Banská Bystrica, Trnava, Trenčí
 = Bratislava, Košice, Prešov, Žilina, Nitra, Banská Bystrica, Trnava, Trenčín und Poprad. Diese siehst du am häufigsten.
 25 codes, from 02 to 058. The High Tatras are easy to get wrong: most of them have 052, like the east, but Liptovský Mikuláš has 044.
 = 25 Vorwahlen, von 02 bis 058. Die Hohe Tatra ist tückisch: Das meiste hat 052 wie der Osten, aber Liptovský Mikuláš hat 044.
+
+## phone-codes-colombia
+Phone codes of Colombia
+= Vorwahlen in Kolumbien
+(4) on a shop is Medellín, (5) the Caribbean coast. One digit splits Colombia into {n} zones.
+= (4) an einem Laden ist Medellín, (5) die Karibikküste. Eine Ziffer teilt Kolumbien in {n} Zonen.
+e.g. (4) 234 5678 or Cali
+= z. B. (4) 234 5678 oder Cali
+Bogotá
+= Bogotá
+Zones
+= Zonen
+Biggest city
+= Größte Stadt
+Bogotá and around it
+= Bogotá und Umgebung
+The Caribbean coast
+= Die Karibikküste
+The coffee region
+= Die Kaffeeregion
+The east and the south
+= Der Osten und der Süden
+Only the capital and the department of Cundinamarca.
+= Nur die Hauptstadt und das Departamento Cundinamarca.
+Cali, Popayán and Pasto, down to Ecuador.
+= Cali, Popayán und Pasto, bis hinunter nach Ecuador.
+Medellín and Montería, and the rainy Pacific coast with Quibdó.
+= Medellín und Montería und die regenreiche Pazifikküste mit Quibdó.
+Barranquilla, Cartagena, Santa Marta and Valledupar.
+= Barranquilla, Cartagena, Santa Marta und Valledupar.
+The smallest one: Manizales, Pereira and Armenia.
+= Die kleinste: Manizales, Pereira und Armenia.
+Bucaramanga and Cúcuta, next to Venezuela.
+= Bucaramanga und Cúcuta, neben Venezuela.
+All the rest: Ibagué, Neiva, Tunja, Villavicencio and the Amazon.
+= Der ganze Rest: Ibagué, Neiva, Tunja, Villavicencio und der Amazonas.
+Until 2021, shops and vans showed the zone as
+= Bis 2021 zeigten Läden und Lieferwagen die Zone als
+one digit
+= eine Ziffer
+, often in brackets, and then seven digits:
+= , oft in Klammern, und danach sieben Ziffern:
+234 5678 is Medellín. Many pictures in Street View are from that time.
+= 234 5678 ist Medellín. Viele Bilder in Street View sind aus dieser Zeit.
+Since September 2021 there is a
+= Seit September 2021 steht eine
+in front of it:
+= davor:
+234 5678. The last one of these three digits is the old zone.
+= 234 5678. Die letzte dieser drei Ziffern ist die alte Zone.
+There is no zone
+= Es gibt keine Zone
+: ten digits that start with a 3 are a cell phone, and that is no place.
+= : Zehn Ziffern mit einer 3 am Anfang sind ein Handy, und das ist kein Ort.
+Seven digits without a code are a landline, too, but they do not say where.
+= Sieben Ziffern ohne Vorwahl sind auch Festnetz, verraten aber nicht, wo.
+Plonk It guide: Colombia
+= Plonk-It-Guide: Kolumbien
+Zones: the
+= Zonen: die
+regulator of Colombia
+= Regulierungsbehörde Kolumbiens
+(in Spanish) and
+= (auf Spanisch) und
+, the same as in the list of Google's
+= , ebenso in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Checked with 37 real numbers of places in
+= . Geprüft mit 37 echten Nummern von Orten in
+(CC0): 36 are in the zone of their digit. Towns:
+= (CC0): 36 liegen in der Zone ihrer Ziffer. Orte:
+. Borders, rivers and roads:
+= . Grenzen, Flüsse und Straßen:
+, simplified.
+= , vereinfacht.
+The four biggest cities
+= Die vier größten Städte
+big cities
+= große Städte
+Bogotá, Cali, Medellín and Barranquilla. You will see these most often.
+= Bogotá, Cali, Medellín und Barranquilla. Diese siehst du am häufigsten.
+The other three
+= Die anderen drei
+6 is small, between Medellín and Cali. 7 is at the border with Venezuela. 8 is half of the country, but few people live there.
+= 6 ist klein, zwischen Medellín und Cali. 7 liegt an der Grenze zu Venezuela. 8 ist das halbe Land, aber dort leben wenige Menschen.
+All zones
+= Alle Zonen
+The 8 is easy to get wrong: Ibagué and Tunja are close to Bogotá, but they have the 8, like the Amazon. The islands of San Andrés have it as well.
+= Bei der 8 irrt man sich leicht: Ibagué und Tunja liegen nah bei Bogotá, haben aber die 8, wie der Amazonas. Die Inseln San Andrés haben sie auch.
+
+## road-numbers-ecuador
+Main roads of Ecuador
+= Hauptstraßen in Ecuador
+E15 is the coast, E35 the Andes, E45 the jungle. Odd roads run north to south, even ones west to east. {n} roads to find.
+= E15 ist die Küste, E35 die Anden, E45 der Dschungel. Ungerade führen nach Süden, gerade nach Osten. {n} Straßen.
+Side roads of Ecuador
+= Nebenstraßen in Ecuador
+E491 is between E30 and E40. The first digit of a green sign puts you into one of {n} strips of Ecuador.
+= Die E491 liegt zwischen E30 und E40. Die erste Ziffer auf grünen Schildern führt in einen von {n} Streifen.
+e.g. E35 or Quito
+= z. B. E35 oder Quito
+Quito
+= Quito
+Main roads
+= Hauptstraßen
+Odd: north to south
+= Ungerade: Nord nach Süd
+From west to east: E15 at the coast, E25 in the lowlands, E35 in the Andes, E45 in the jungle.
+= Von West nach Ost: E15 an der Küste, E25 im Tiefland, E35 in den Anden, E45 im Dschungel.
+Even: west to east
+= Gerade: West nach Ost
+From north to south: E10, E20, E30, E40 and E50.
+= Von Nord nach Süd: E10, E20, E30, E40 und E50.
+All along the Pacific. Its symbol is the dolphin.
+= Immer am Pazifik entlang. Ihr Symbol ist der Delfin.
+The lowlands between the coast and the Andes. Its symbol is the butterfly.
+= Das Tiefland zwischen Küste und Anden. Ihr Symbol ist der Schmetterling.
+The Panamericana through the Andes. Its symbol is the condor.
+= Die Panamericana durch die Anden. Ihr Symbol ist der Kondor.
+The edge of the jungle, east of the Andes. Its symbol is the toucan.
+= Der Rand des Dschungels, östlich der Anden. Ihr Symbol ist der Tukan.
+A short second way in the oil region of the northeast.
+= Ein kurzer zweiter Weg in der Ölregion im Nordosten.
+Near the border with Colombia. Its symbol is the jaguar.
+= Nahe der Grenze zu Kolumbien. Ihr Symbol ist der Jaguar.
+From Esmeraldas past Quito into the jungle. Its symbol is the monkey.
+= Von Esmeraldas an Quito vorbei in den Dschungel. Ihr Symbol ist der Affe.
+From Manta to Puyo. Its symbol is the parrot.
+= Von Manta nach Puyo. Ihr Symbol ist der Papagei.
+From the beaches of Salinas through Guayaquil to Peru. Its symbol is the hummingbird.
+= Von den Stränden in Salinas durch Guayaquil bis nach Peru. Ihr Symbol ist der Kolibri.
+The far south. Its symbol is the anteater.
+= Ganz im Süden. Ihr Symbol ist der Ameisenbär.
+Side roads
+= Nebenstraßen
+strip
+= Streifen
+strips
+= Streifen
+A town there
+= Ein Ort dort
+North of E10
+= Nördlich der E10
+Between E10 and E20
+= Zwischen E10 und E20
+Between E20 and E30
+= Zwischen E20 und E30
+Between E30 and E40
+= Zwischen E30 und E40
+Between E40 and E50
+= Zwischen E40 und E50
+South of E50
+= Südlich der E50
+The northern tip. There is only one side road, E182 near Tulcán.
+= Die Nordspitze. Dort gibt es nur eine Nebenstraße, die E182 bei Tulcán.
+Quito and the land northwest of it.
+= Quito und das Land nordwestlich davon.
+From the coast north of Manta to Santo Domingo and into the jungle.
+= Von der Küste nördlich von Manta bis Santo Domingo und in den Dschungel.
+The biggest one, with half of all side roads: Guayaquil, Guaranda and Riobamba.
+= Der größte, mit der Hälfte aller Nebenstraßen: Guayaquil, Guaranda und Riobamba.
+Cuenca, Machala and the south of the jungle.
+= Cuenca, Machala und der Süden des Dschungels.
+Around Loja, next to Peru.
+= Rund um Loja, neben Peru.
+How to read an E road
+= So liest du eine E-Straße
+blue
+= blaues
+shield is a main road.
+= Schild ist eine Hauptstraße.
+numbers run from north to south and count from the coast to the jungle: E15, E25, E35, E45.
+= Nummern führen von Nord nach Süd und zählen von der Küste zum Dschungel: E15, E25, E35, E45.
+Even
+= Gerade
+numbers run from west to east and count from north to south: E10, E20, E30, E40, E50.
+= Nummern führen von West nach Ost und zählen von Nord nach Süd: E10, E20, E30, E40, E50.
+green
+= grünes
+shield is a side road. Its
+= Schild ist eine Nebenstraße. Ihre
+first digit
+= erste Ziffer
+tells you the strip: it is always the next even main road to the south.
+= verrät den Streifen: Sie gehört immer zur nächsten geraden Hauptstraße im Süden.
+is north of E20, and
+= liegt nördlich der E20 und
+is north of E40.
+= nördlich der E40.
+There is no E60: a green sign with a
+= Es gibt keine E60: Ein grünes Schild mit einer
+is anywhere south of E50, close to Peru.
+= steht irgendwo südlich der E50, nah an Peru.
+Each main road has an animal as its symbol: the condor for E35 in the Andes, the dolphin for E15 at the coast.
+= Jede Hauptstraße hat ein Tier als Symbol: den Kondor für die E35 in den Anden, den Delfin für die E15 an der Küste.
+is on the Galápagos Islands.
+= liegt auf den Galápagos-Inseln.
+Wikipedia: highways in Ecuador
+= Wikipedia: Straßen in Ecuador
+All roads with their signs.
+= Alle Straßen mit ihren Schildern.
+Plonk It guide: Ecuador
+= Plonk-It-Guide: Ecuador
+The rule and the towns on each road: Wikipedia in
+= Die Regel und die Orte an jeder Straße: Wikipedia auf
+Spanish
+= Spanisch
+. The first digit of the side roads is our own find: it is right for 29 of 30, only E489 to Posorja is on the other side of E40. The roads are drawn through their towns (
+= . Die erste Ziffer der Nebenstraßen haben wir selbst gefunden: Sie stimmt bei 29 von 30, nur die E489 nach Posorja liegt auf der anderen Seite der E40. Die Straßen sind durch ihre Orte gezeichnet (
+, CC0), so they are not exact. Borders and most of the roads:
+= , CC0), also nicht genau. Grenzen und die meisten Straßen:
+, simplified.
+= , vereinfacht.
+odd
+= ungerade
+even
+= gerade
+All main roads
+= Alle Hauptstraßen
+main roads
+= Hauptstraßen
+Two numbers make a grid: where E30 meets E35, you are near Ambato. E20 and E35 meet south of Quito.
+= Zwei Nummern sind ein Gitter: Wo die E30 auf die E35 trifft, bist du bei Ambato. E20 und E35 treffen sich südlich von Quito.
+you know all the main roads
+= du kennst alle Hauptstraßen
+the green signs fit between them
+= die grünen Schilder passen dazwischen
+green signs
+= grüne Schilder
+The strips lie between the even main roads. The digit belongs to the road at the southern side: everything from E30 down to E40 is the 4.
+= Die Streifen liegen zwischen den geraden Hauptstraßen. Die Ziffer gehört zur Straße am Südrand: Alles von der E30 bis hinunter zur E40 ist die 4.
+
+## road-numbers-ukraine
+Road numbers of Ukraine
+= Straßennummern in der Ukraine
+T 2502 is in the Chernihiv region. The first two digits on a T road sign lead you to one of {n} regions of Ukraine.
+= Die T 2502 ist in der Region Tschernihiw. Die ersten zwei Ziffern einer T-Straße führen zu einer von {n} Regionen.
+Ukraine
+= Ukraine
+e.g. T 2502 or Lviv
+= z. B. T 2502 oder Lwiw
+Kyiv
+= Kyjiw
+T roads
+= T-Straßen
+Capital
+= Hauptort
+03 is next to Poland in the north, 07 behind the Carpathians, 26 at the border with Romania.
+= 03 liegt im Norden neben Polen, 07 hinter den Karpaten, 26 an der Grenze zu Rumänien.
+The center and the north
+= Die Mitte und der Norden
+06, 10, 25 and 19 are in the north, from west to east. 02, 12, 24 and 17 are below them.
+= 06, 10, 25 und 19 liegen im Norden, von West nach Ost. 02, 12, 24 und 17 liegen darunter.
+01 is Crimea. Then from west to east: 16, 15, 22 and 08.
+= 01 ist die Krim. Dann von West nach Ost: 16, 15, 22 und 08.
+04, 05, 13 and 21. 13 is the eastern tip.
+= 04, 05, 13 und 21. 13 ist die Ostspitze.
+The peninsula in the Black Sea. Sevastopol has its own number, 27.
+= Die Halbinsel im Schwarzen Meer. Sewastopol hat eine eigene Nummer, die 27.
+Between Kyiv and Moldova.
+= Zwischen Kyjiw und Moldau.
+The northwest corner, next to Poland and Belarus.
+= Die Ecke im Nordwesten, neben Polen und Belarus.
+The big cities at the bend of the Dnieper.
+= Die großen Städte am Knie des Dnjepr.
+At the Sea of Azov, next to Russia.
+= Am Asowschen Meer, neben Russland.
+West of Kyiv, up to Belarus.
+= Westlich von Kyjiw, bis nach Belarus.
+Behind the Carpathians, next to Slovakia and Hungary.
+= Hinter den Karpaten, neben der Slowakei und Ungarn.
+From the Dnieper down to the Sea of Azov.
+= Vom Dnjepr hinunter zum Asowschen Meer.
+The north side of the Carpathians.
+= Die Nordseite der Karpaten.
+Around the capital, up to Belarus.
+= Rund um die Hauptstadt, bis nach Belarus.
+The middle of the country.
+= Die Mitte des Landes.
+The eastern tip.
+= Die Ostspitze.
+At the border with Poland.
+= An der Grenze zu Polen.
+Between Odesa and Kherson.
+= Zwischen Odesa und Cherson.
+The southwest: along Moldova and down to the Danube.
+= Der Südwesten: an Moldau entlang und bis zur Donau.
+Between Kyiv and Kharkiv.
+= Zwischen Kyjiw und Charkiw.
+East of 03, up to Belarus.
+= Östlich der 03, bis nach Belarus.
+The northeast, next to Russia.
+= Der Nordosten, neben Russland.
+A narrow strip from north to south, between 14 and 23.
+= Ein schmaler Streifen von Nord nach Süd, zwischen 14 und 23.
+The northeast, with the second biggest city.
+= Der Nordosten, mit der zweitgrößten Stadt.
+The lower Dnieper, next to Crimea.
+= Der untere Dnjepr, neben der Krim.
+East of 20, just as long and narrow.
+= Östlich der 20, genauso lang und schmal.
+South of Kyiv, on both sides of the Dnieper.
+= Südlich von Kyjiw, auf beiden Seiten des Dnjepr.
+The far north, next to Belarus and Russia.
+= Ganz im Norden, neben Belarus und Russland.
+The smallest one, next to Romania and Moldova.
+= Die kleinste, neben Rumänien und Moldau.
+How to read a T road
+= So liest du eine T-Straße
+Small main roads in Ukraine have a
+= Kleine Hauptstraßen in der Ukraine haben ein
+and four digits on their signs. The
+= und vier Ziffern auf ihren Schildern. Die
+first two
+= ersten zwei
+are the region, the last two the road: T
+= sind die Region, die letzten zwei die Straße: T
+27 and T
+= 27 und T
+30 are all in the Chernihiv region.
+= 30 sind alle in der Region Tschernihiw.
+The numbers follow the
+= Die Nummern folgen dem
+Ukrainian alphabet
+= ukrainischen Alphabet
+: В is early, so Vinnytsia is 02 and Volyn 03. Х is late, so Kharkiv is 21 and Kherson 22. That is why neighbors have very different numbers.
+= : В kommt früh, also ist Winnyzja 02 und Wolhynien 03. Х kommt spät, also ist Charkiw 21 und Cherson 22. Darum haben Nachbarn ganz verschiedene Nummern.
+Even smaller roads start with
+= Noch kleinere Straßen beginnen mit
+and have more digits. The first two are the same region.
+= und haben mehr Ziffern. Die ersten zwei sind dieselbe Region.
+have only two digits. They are big roads through several regions, so the digits say nothing about the region.
+= haben nur zwei Ziffern. Das sind große Straßen durch mehrere Regionen, darum verraten die Ziffern keine Region.
+There is no
+= Es gibt keine
+Wikipedia: roads in Ukraine
+= Wikipedia: Straßen in der Ukraine
+All kinds of roads and their numbers.
+= Alle Arten von Straßen und ihre Nummern.
+Plonk It guide: Ukraine
+= Plonk-It-Guide: Ukraine
+The rule and the roads: the
+= Die Regel und die Straßen: die
+list of all T roads
+= Liste aller T-Straßen
+in the Ukrainian Wikipedia and
+= in der ukrainischen Wikipedia und
+Roads in Ukraine
+= Roads in Ukraine
+in the English one. Checked with 483 real roads: 480 touch the region of their first two digits. The quiz asks for 174 of them. They are drawn through their towns (
+= in der englischen. Geprüft mit 483 echten Straßen: 480 berühren die Region ihrer ersten zwei Ziffern. Das Quiz fragt nach 174 davon. Sie sind durch ihre Orte gezeichnet (
+, CC0), so they are not exact. Borders, rivers and road map:
+= , CC0), also nicht genau. Grenzen, Flüsse und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All regions
+= Alle Regionen
+Two regions still have the old name of their capital: 04 is Dnipropetrovsk, the land around Dnipro. 12 is Kirovohrad, the land around Kropyvnytskyi.
+= Zwei Regionen tragen noch den alten Namen ihres Hauptorts: 04 ist Dnipropetrowsk, das Land um Dnipro. 12 ist Kirowohrad, das Land um Kropywnyzkyj.
+
+## phone-codes-bosnia
+Phone codes of Bosnia
+= Vorwahlen in Bosnien
+03 is the Federation, 05 is Republika Srpska: {n} codes, 033 is Sarajevo and 051 is Banja Luka.
+= 03 ist die Föderation, 05 die Republika Srpska: {n} Vorwahlen, 033 ist Sarajevo, 051 ist Banja Luka.
+Bosnia and Herzegovina
+= Bosnien und Herzegowina
+e.g. 051 234 567 or Mostar
+= z. B. 051 234 567 oder Mostar
+The middle and the northeast
+= Die Mitte und der Nordosten
+Federation: 030 to 033, 035 and 038. Brčko is a district of its own with 049.
+= Föderation: 030 bis 033, 035 und 038. Brčko ist ein eigener Distrikt mit 049.
+The west and the south
+= Der Westen und der Süden
+Federation: 034, 036, 037 and 039, along the border with Croatia.
+= Föderation: 034, 036, 037 und 039, an der Grenze zu Kroatien entlang.
+Republika Srpska, the north
+= Republika Srpska, der Norden
+050 to 054, around Banja Luka.
+= 050 bis 054, rund um Banja Luka.
+Republika Srpska, the east
+= Republika Srpska, der Osten
+055 to 059, in order from north to south.
+= 055 bis 059, der Reihe nach von Nord nach Süd.
+Northwest of Sarajevo, with Travnik and Jajce.
+= Nordwestlich von Sarajevo, mit Travnik und Jajce.
+Two small pieces at the top, at the border with Croatia.
+= Zwei kleine Stücke ganz oben, an der Grenze zu Kroatien.
+North of Sarajevo, with Zenica.
+= Nördlich von Sarajevo, mit Zenica.
+The capital.
+= Die Hauptstadt.
+The biggest city of the northeast.
+= Die größte Stadt im Nordosten.
+Small, in the east. Republika Srpska is all around it.
+= Klein, im Osten. Rundherum liegt die Republika Srpska.
+Small, in the northeast. The only code with 04.
+= Klein, im Nordosten. Die einzige Vorwahl mit 04.
+The long strip in the west, with Livno.
+= Der lange Streifen im Westen, mit Livno.
+From the mountains down to the sea, with Mostar.
+= Von den Bergen bis hinunter zum Meer, mit Mostar.
+The northwest corner, with Bihać.
+= Die Ecke im Nordwesten, mit Bihać.
+West of Mostar.
+= Westlich von Mostar.
+South of Banja Luka.
+= Südlich von Banja Luka.
+The biggest city of Republika Srpska.
+= Die größte Stadt der Republika Srpska.
+West of Banja Luka.
+= Westlich von Banja Luka.
+East of Banja Luka.
+= Östlich von Banja Luka.
+At the top, between the two pieces of 031.
+= Ganz oben, zwischen den zwei Stücken von 031.
+The northeast corner.
+= Die Ecke im Nordosten.
+South of Bijeljina, at the border with Serbia.
+= Südlich von Bijeljina, an der Grenze zu Serbien.
+East of Sarajevo.
+= Östlich von Sarajevo.
+The east, down to the border with Montenegro.
+= Der Osten, bis hinunter zur Grenze mit Montenegro.
+The
+= Die
+second digit
+= zweite Ziffer
+names the part of the country:
+= nennt den Landesteil:
+is the Federation,
+= ist die Föderation,
+is Republika Srpska.
+= ist die Republika Srpska.
+third digit
+= dritte Ziffer
+gives the area:
+= nennt das Gebiet:
+is Sarajevo,
+= ist Sarajevo,
+is Mostar,
+= ist Mostar,
+is Banja Luka.
+= ist Banja Luka.
+In the Federation every code is one canton. In Republika Srpska
+= In der Föderation ist jede Vorwahl ein Kanton. In der Republika Srpska laufen
+to
+= bis
+run down the eastern border, from Bijeljina to Trebinje.
+= an der Ostgrenze entlang nach Süden, von Bijeljina bis Trebinje.
+is a mobile phone: no place.
+= ist ein Handy: kein Ort.
+From abroad the 0 is missing: +387 33.
+= Aus dem Ausland fehlt die 0: +387 33.
+Wikipedia: phone numbers in Bosnia and Herzegovina
+= Wikipedia: Telefonnummern in Bosnien und Herzegowina
+All codes with their municipalities.
+= Alle Vorwahlen mit ihren Gemeinden (auf Englisch).
+Codes and their municipalities: Wikipedia in
+= Vorwahlen und ihre Gemeinden: Wikipedia auf
+and in
+= und auf
+Serbian
+= Serbisch
+, and the same codes in the list of Google's
+= , und dieselben Vorwahlen in der Liste von Googles
+libphonenumber
+= libphonenumber
+. In the Federation the areas are the cantons. In Republika Srpska the lines are our own: every place has the code of the nearest town (
+= . In der Föderation sind die Gebiete die Kantone. In der Republika Srpska sind die Linien von uns: Jeder Ort hat die Vorwahl der nächsten Stadt (
+). Borders, towns and road map:
+= ). Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Republika Srpska, the north: 050 to 054
+= Republika Srpska, Norden: 050 bis 054
+050 to 054
+= 050 bis 054
+Banja Luka is 51. 52 is west of it, 53 is east of it, 50 is south of it. 54 is the small piece at the top.
+= Banja Luka ist 51. 52 liegt westlich davon, 53 östlich, 50 südlich. 54 ist das kleine Stück ganz oben.
+you already know half of Republika Srpska
+= du kennst schon die halbe Republika Srpska
+the next ones go down the eastern border
+= die nächsten laufen an der Ostgrenze entlang
+Republika Srpska, the east: 055 to 059
+= Republika Srpska, Osten: 055 bis 059
+055 to 059
+= 055 bis 059
+In order from north to south: 55 Bijeljina, 56 Zvornik, 57 Pale, 58 Foča, 59 Trebinje.
+= Der Reihe nach von Nord nach Süd: 55 Bijeljina, 56 Zvornik, 57 Pale, 58 Foča, 59 Trebinje.
+Federation, the middle and the northeast
+= Föderation, Mitte und Nordosten
+030 to 038
+= 030 bis 038
+Sarajevo is 33. North of it are 30 and 32, then 35 Tuzla and 31 at the top. 38 is Goražde. Brčko is 49, it belongs to neither part.
+= Sarajevo ist 33. Nördlich davon liegen 30 und 32, dann 35 Tuzla und ganz oben 31. 38 ist Goražde. Brčko ist 49 und gehört zu keinem der beiden Teile.
+Federation, the west and the south
+= Föderation, Westen und Süden
+034 to 039
+= 034 bis 039
+Along the border with Croatia, from north to south: 37 Bihać, 34 Livno, 39 Široki Brijeg, 36 Mostar.
+= An der Grenze zu Kroatien entlang, von Nord nach Süd: 37 Bihać, 34 Livno, 39 Široki Brijeg, 36 Mostar.
+First the part of the country: 3 or 5? Sarajevo is 33, but its eastern suburbs are in Republika Srpska and have 57.
+= Zuerst der Landesteil: 3 oder 5? Sarajevo ist 33, aber die östlichen Vororte liegen in der Republika Srpska und haben 57.
+## phone-codes-lithuania
+Phone codes of Lithuania
+= Vorwahlen in Litauen
+5 is Vilnius, 37 is Kaunas, 46 is the coast: the first two digits split Lithuania into {n} areas.
+= 5 ist Vilnius, 37 ist Kaunas, 46 ist die Küste: Die ersten zwei Ziffern teilen Litauen in {n} Gebiete.
+Lithuania
+= Litauen
+e.g. 0 37 23 45 67 or Kaunas
+= z. B. 0 37 23 45 67 oder Kaunas
+Without the 8 or 0, the first two digits decide.
+= Ohne die 8 oder 0 entscheiden die ersten zwei Ziffern.
+The south and the east
+= Der Süden und der Osten
+31, 34, 37 and 38. Vilnius has the only 5.
+= 31, 34, 37 und 38. Nur Vilnius hat eine 5.
+The north and the west
+= Der Norden und der Westen
+41, 42, 44, 45 and 46.
+= 41, 42, 44, 45 und 46.
+The capital, with Trakai west of it.
+= Die Hauptstadt, mit Trakai westlich davon.
+The southern tip, with Druskininkai.
+= Die Spitze im Süden, mit Druskininkai.
+Two pieces: southwest of Kaunas, and northeast of it.
+= Zwei Stücke: südwestlich und nordöstlich von Kaunas.
+The second biggest city.
+= Die zweitgrößte Stadt.
+From Utena to Belarus, and a piece south of Vilnius.
+= Von Utena bis Belarus, dazu ein Stück südlich von Vilnius.
+The biggest city of the north.
+= Die größte Stadt im Norden.
+A ring from Latvia down to the middle of the country.
+= Ein Ring von Lettland bis hinunter in die Mitte des Landes.
+From Latvia down to the border with Russia.
+= Von Lettland bis hinunter zur Grenze mit Russland.
+Up to the border with Latvia.
+= Bis hinauf zur Grenze mit Lettland.
+With Palanga and the Curonian Spit.
+= Palanga und die Kurische Nehrung.
+In front there is an
+= Vorn steht eine
+, or a
+= , oder seit 2024 eine
+since 2024. Skip it: 8 37 and 0 37 are both Kaunas.
+= . Lass sie weg: 8 37 und 0 37 sind beide Kaunas.
+The next digit gives half of the country:
+= Die nächste Ziffer verrät die Hälfte des Landes:
+is the south and the east,
+= ist der Süden und der Osten,
+is the north and the west. A
+= ist der Norden und der Westen. Eine
+is Vilnius.
+= ist Vilnius.
+The digit after it gives the area. Small towns have one more digit: 8
+= Die Ziffer danach verrät das Gebiet. Kleine Städte haben noch eine Ziffer mehr: 8
+7 is Jurbarkas, 8
+= 7 ist Jurbarkas, 8
+3 is Mažeikiai, both in the west.
+= 3 ist Mažeikiai, beide im Westen.
+is a mobile phone: no place.
+= ist ein Handy: kein Ort.
+From abroad: +370 37.
+= Aus dem Ausland: +370 37.
+Wikipedia: phone numbers in Lithuania
+= Wikipedia: Telefonnummern in Litauen
+All 47 codes with their towns.
+= Alle 47 Vorwahlen mit ihren Städten (auf Englisch).
+, the same with the same towns in the list of Google's
+= , dieselben mit denselben Städten in der Liste von Googles
+libphonenumber
+= libphonenumber
+. We also compared 98 phone numbers of places in
+= . Dazu haben wir 98 Telefonnummern von Orten in
+: 97 fit, one is a typing error. The 0 in front:
+= verglichen: 97 passen, eine ist ein Tippfehler. Die 0 davor:
+LRT
+= LRT
+. Where a county has several codes, the lines are our own: every place has the code of the nearest town (
+= . Wo ein Bezirk mehrere Vorwahlen hat, sind die Linien von uns: Jeder Ort hat die Vorwahl der nächsten Stadt (
+). Borders, towns and road map:
+= ). Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The south and the east: 3 and 5
+= Der Süden und der Osten: 3 und 5
+3 and 5
+= 3 und 5
+5 is Vilnius, 37 is Kaunas. 31 is the south, 38 is the east. 34 is on both sides of Kaunas.
+= 5 ist Vilnius, 37 ist Kaunas. 31 ist der Süden, 38 der Osten. 34 liegt auf beiden Seiten von Kaunas.
+you already know half of the country
+= du kennst schon das halbe Land
+all the others start with 4
+= alle anderen beginnen mit 4
+The north and the west: 4
+= Der Norden und der Westen: 4
+41 is Šiauliai, 42 is the ring around it. 45 is Panevėžys and the northeast. 46 is the coast with Klaipėda, 44 is the west behind it.
+= 41 ist Šiauliai, 42 der Ring darum. 45 ist Panevėžys und der Nordosten. 46 ist die Küste mit Klaipėda, 44 der Westen dahinter.
+All ten areas
+= Alle zehn Gebiete
+Two surprises: 380 is Šalčininkai, south of Vilnius and far away from the other 38. And 340 is Ukmergė, northeast of Kaunas.
+= Zwei Überraschungen: 380 ist Šalčininkai, südlich von Vilnius und weit weg von den anderen 38. Und 340 ist Ukmergė, nordöstlich von Kaunas.
+## phone-codes-montenegro
+Phone codes of Montenegro
+= Vorwahlen in Montenegro
+03 is the coast, 05 is the north, 020 is Podgorica: {n} codes for the whole country.
+= 03 ist die Küste, 05 der Norden, 020 ist Podgorica: {n} Vorwahlen für das ganze Land.
+Montenegro
+= Montenegro
+e.g. 032 234 567 or Kotor
+= z. B. 032 234 567 oder Kotor
+030 to 033. Every code with 03 is at the sea.
+= 030 bis 033. Jede Vorwahl mit 03 liegt am Meer.
+020 is the capital, 040 and 041 are west of it.
+= 020 ist die Hauptstadt, 040 und 041 liegen westlich davon.
+050 to 052, in the mountains.
+= 050 bis 052, in den Bergen.
+The south of the coast, down to Albania.
+= Der Süden der Küste, bis hinunter nach Albanien.
+The northwest end of the coast, at the border with Croatia.
+= Das nordwestliche Ende der Küste, an der Grenze zu Kroatien.
+The long bay, with Tivat.
+= Die lange Bucht, mit Tivat.
+The short piece between Kotor and Bar.
+= Das kurze Stück zwischen Kotor und Bar.
+The capital, and the mountains north of it up to Kolašin.
+= Die Hauptstadt und die Berge nördlich davon bis Kolašin.
+The big area in the west.
+= Das große Gebiet im Westen.
+The old capital, between Kotor and Podgorica.
+= Die alte Hauptstadt, zwischen Kotor und Podgorica.
+At the border with Serbia.
+= An der Grenze zu Serbien.
+The east, at the border with Kosovo and Albania.
+= Der Osten, an der Grenze zu Kosovo und Albanien.
+The top, with Žabljak.
+= Ganz oben, mit Žabljak.
+The first
+= Die ersten
+are the area code. Two of them already show the part of the country:
+= sind die Vorwahl. Zwei davon verraten schon den Landesteil:
+is the coast: 032 is Kotor, 033 is Budva.
+= ist die Küste: 032 ist Kotor, 033 ist Budva.
+is the north: 050 is Bijelo Polje, 052 is Pljevlja.
+= ist der Norden: 050 ist Bijelo Polje, 052 ist Pljevlja.
+are between them: 020 is Podgorica, 040 is Nikšić.
+= liegen dazwischen: 020 ist Podgorica, 040 ist Nikšić.
+is a mobile phone,
+= ist ein Handy,
+is internet phone: no place. From abroad the 0 is missing: +382 20.
+= ist Internettelefon: kein Ort. Aus dem Ausland fehlt die 0: +382 20.
+Wikipedia: phone numbers in Montenegro
+= Wikipedia: Telefonnummern in Montenegro
+All codes with their municipalities.
+= Alle Vorwahlen mit ihren Gemeinden (auf Englisch).
+Codes and their municipalities: Wikipedia in
+= Vorwahlen und ihre Gemeinden: Wikipedia auf
+and in
+= und auf
+Serbian
+= Serbisch
+, and the list of Google's
+= , und die Liste von Googles
+libphonenumber
+= libphonenumber
+: the same in all three. Borders, towns and road map:
+= : überall dasselbe. Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The coast: 030 to 033
+= Die Küste: 030 bis 033
+030 to 033
+= 030 bis 033
+From northwest to southeast: 31 Herceg Novi, 32 Kotor, 33 Budva, and 30 Bar down to Albania.
+= Von Nordwest nach Südost: 31 Herceg Novi, 32 Kotor, 33 Budva und 30 Bar bis nach Albanien.
+you already know the whole coast
+= du kennst schon die ganze Küste
+the next ones are behind it
+= die nächsten liegen dahinter
+The middle and the north
+= Die Mitte und der Norden
+020 to 052
+= 020 bis 052
+20 is Podgorica, 41 is Cetinje, 40 is Nikšić. In the north 52 is the top, 50 is east of it, 51 is the corner at Kosovo.
+= 20 ist Podgorica, 41 ist Cetinje, 40 ist Nikšić. Im Norden ist 52 ganz oben, 50 liegt östlich davon, 51 ist die Ecke am Kosovo.
+Sea or mountains? Cetinje is close to the sea, but it has 41 and not a code with 3.
+= Meer oder Berge? Cetinje liegt nah am Meer, hat aber 41 und keine Vorwahl mit 3.
+## phone-codes-north-macedonia
+Phone codes of North Macedonia
+= Vorwahlen in Nordmazedonien
+02 is Skopje, 03 is the east, 04 is the west and the middle: {n} codes, 046 is Ohrid.
+= 02 ist Skopje, 03 der Osten, 04 der Westen und die Mitte: {n} Vorwahlen, 046 ist Ohrid.
+North Macedonia
+= Nordmazedonien
+e.g. 046 234 567 or Ohrid
+= z. B. 046 234 567 oder Ohrid
+Skopje and the east
+= Skopje und der Osten
+02 is the capital, 031 to 034 are the whole east.
+= 02 ist die Hauptstadt, 031 bis 034 sind der ganze Osten.
+042, 044, 045 and 046, along Kosovo and Albania.
+= 042, 044, 045 und 046, an Kosovo und Albanien entlang.
+The middle and the south
+= Die Mitte und der Süden
+043, 047 and 048.
+= 043, 047 und 048.
+The capital. The only code with two digits.
+= Die Hauptstadt. Die einzige Vorwahl mit zwei Ziffern.
+The north, at the border with Serbia.
+= Der Norden, an der Grenze zu Serbien.
+The middle of the east.
+= Die Mitte des Ostens.
+The east, at the border with Bulgaria.
+= Der Osten, an der Grenze zu Bulgarien.
+The southeast corner.
+= Die Ecke im Südosten.
+South of Tetovo.
+= Südlich von Tetovo.
+West of Skopje, at the border with Kosovo.
+= Westlich von Skopje, an der Grenze zum Kosovo.
+Between Gostivar and Ohrid.
+= Zwischen Gostivar und Ohrid.
+The big lake in the southwest.
+= Der große See im Südwesten.
+The middle, from Skopje down to Greece.
+= Die Mitte, von Skopje bis hinunter nach Griechenland.
+The south, at the border with Greece.
+= Der Süden, an der Grenze zu Griechenland.
+Between Veles and Bitola.
+= Zwischen Veles und Bitola.
+The
+= Die
+second digit
+= zweite Ziffer
+gives the part of the country:
+= verrät den Landesteil:
+is Skopje.
+= ist Skopje.
+is the east: 031 is Kumanovo, 034 is Strumica.
+= ist der Osten: 031 ist Kumanovo, 034 ist Strumica.
+is the west and the middle: 044 is Tetovo, 047 is Bitola.
+= ist der Westen und die Mitte: 044 ist Tetovo, 047 ist Bitola.
+is a mobile phone: no place. From abroad the 0 is missing: +389 46.
+= ist ein Handy: kein Ort. Aus dem Ausland fehlt die 0: +389 46.
+Wikipedia: phone numbers in North Macedonia
+= Wikipedia: Telefonnummern in Nordmazedonien
+All codes with their municipalities.
+= Alle Vorwahlen mit ihren Gemeinden (auf Englisch).
+Codes and their municipalities: Wikipedia in
+= Vorwahlen und ihre Gemeinden: Wikipedia auf
+Macedonian
+= Mazedonisch
+Serbian
+= Serbisch
+, and the same codes in the list of Google's
+= , und dieselben Vorwahlen in der Liste von Googles
+libphonenumber
+= libphonenumber
+. Borders, towns and road map:
+= . Grenzen, Orte und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Skopje and the east: 02 and 03
+= Skopje und der Osten: 02 und 03
+02 and 03
+= 02 und 03
+Skopje is 2. 31 Kumanovo is the north, 32 Štip the middle of the east, 33 Kočani is at the border with Bulgaria, 34 Strumica is the southeast.
+= Skopje ist 2. 31 Kumanovo ist der Norden, 32 Štip die Mitte des Ostens, 33 Kočani liegt an der Grenze zu Bulgarien, 34 Strumica ist der Südosten.
+you already know the whole east
+= du kennst schon den ganzen Osten
+the next ones are in the west
+= die nächsten liegen im Westen
+The west: 042 to 046
+= Der Westen: 042 bis 046
+042 to 046
+= 042 bis 046
+From north to south: 44 Tetovo, 42 Gostivar, 45 Kičevo, and 46 Ohrid at the lake.
+= Von Nord nach Süd: 44 Tetovo, 42 Gostivar, 45 Kičevo und 46 Ohrid am See.
+043 to 048
+= 043 bis 048
+43 is the long middle around Veles. 47 is Bitola in the south, 48 is Prilep between them.
+= 43 ist die lange Mitte rund um Veles. 47 ist Bitola im Süden, 48 ist Prilep dazwischen.
+2, 3 or 4? Veles is east of Skopje, but it has a 4: 43.
+= 2, 3 oder 4? Veles liegt östlich von Skopje, hat aber eine 4: 43.
+## road-numbers-latvia
+Road numbers of Latvia
+= Straßennummern in Lettland
+P12 is in the north, P124 in the northwest: the numbers go around the country, in {n} regions.
+= P12 liegt im Norden, P124 im Nordwesten: Die Nummern laufen rund ums Land, in {n} Regionen.
+Latvia
+= Lettland
+e.g. P12 or Ventspils
+= z. B. P12 oder Ventspils
+P roads
+= P-Straßen
+The number after the P decides.
+= Die Zahl nach dem P entscheidet.
+Riga and the north
+= Riga und der Norden
+1 to 44, from Riga to the border with Russia.
+= 1 bis 44, von Riga bis zur Grenze mit Russland.
+45 to 86, from the border with Russia down to Daugavpils and back along the Daugava.
+= 45 bis 86, von der Grenze mit Russland hinunter nach Daugavpils und an der Daugava entlang zurück.
+87 to 131, from Bauska to Ventspils.
+= 87 bis 131, von Bauska bis Ventspils.
+From the sea to Sigulda.
+= Vom Meer bis Sigulda.
+Along Estonia, from the sea to Valka.
+= An Estland entlang, vom Meer bis Valka.
+Between Riga and Gulbene.
+= Zwischen Riga und Gulbene.
+The corner between Estonia and Russia.
+= Die Ecke zwischen Estland und Russland.
+Along the border with Russia.
+= An der Grenze zu Russland entlang.
+The southeast corner, at Lithuania and Belarus.
+= Die Ecke im Südosten, an Litauen und Belarus.
+The middle of the country, on both sides of the river.
+= Die Mitte des Landes, auf beiden Seiten des Flusses.
+Along Lithuania, south of Riga.
+= An Litauen entlang, südlich von Riga.
+The southwest, at the sea and Lithuania.
+= Der Südwesten, am Meer und an Litauen.
+The northwest, up to the cape between the two seas.
+= Der Nordwesten, bis zum Kap zwischen den zwei Meeren.
+How to read a road number
+= So liest du eine Straßennummer
+Roads with a
+= Straßen mit einem
+are numbered in one trip around the country:
+= sind auf einer Reise rund ums Land nummeriert:
+starts in Riga, then it goes north, east, south and west.
+= beginnt in Riga, dann geht es nach Norden, Osten, Süden und Westen.
+So
+= So liegt
+is in the north at Salacgrīva,
+= im Norden bei Salacgrīva,
+in the east at Rēzekne,
+= im Osten bei Rēzekne,
+in the south at Jelgava and
+= im Süden bei Jelgava und
+in the northwest at Ventspils.
+= im Nordwesten bei Ventspils.
+to
+= bis
+are the main roads: other numbers, no region.
+= sind die Hauptstraßen: andere Nummern, keine Region.
+and up came later: anywhere.
+= und höher kamen später dazu: überall.
+Wikipedia: roads of Latvia
+= Wikipedia: Straßen in Lettland
+All P roads with their start and end.
+= Alle P-Straßen mit Anfang und Ende (auf Englisch).
+The roads and their places in order: the list and the pages of the single roads in the
+= Die Straßen und ihre Orte der Reihe nach: die Liste und die Seiten der einzelnen Straßen in der
+Latvian Wikipedia
+= lettischen Wikipedia
+, the same numbers in the
+= , dieselben Nummern in der
+English one
+= englischen
+. The trip around the country is described in
+= . Die Reise rund ums Land beschreibt auch
+Marcel Monterie's list
+= die Liste von Marcel Monterie
+. The ten regions are our own work, checked with 126 roads from P1 to P131: only P53 and P77 are somewhere else, and the short P51 at Ventspils. They are not asked. Neither are roads that go far into the next region: P3, P4, P9, P14, P20, P27, P32, P35, P36, P37, P42, P59, P90, P91, P104, P109, P111 and P120. The regions are made of the districts from before 2009. The roads are drawn through their places (Wikipedia, and
+= . Die zehn Regionen sind unsere eigene Arbeit, geprüft mit 126 Straßen von P1 bis P131: Nur P53 und P77 liegen woanders, dazu die kurze P51 in Ventspils. Sie werden nicht gefragt, und auch keine Straßen, die weit in die nächste Region gehen: P3, P4, P9, P14, P20, P27, P32, P35, P36, P37, P42, P59, P90, P91, P104, P109, P111 und P120. Die Regionen bestehen aus den Bezirken von vor 2009. Die Straßen sind durch ihre Orte (Wikipedia und
+, CC BY 4.0), so they are not exact. Borders and road map:
+= , CC BY 4.0) gezeichnet, also nicht genau. Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+Riga and the north: 1 to 44
+= Riga und der Norden: 1 bis 44
+1 to 44
+= 1 bis 44
+1 to 10 start around Riga. 11 to 27 are along Estonia, 28 to 33 around Cēsis south of it, 34 to 44 in the corner at Russia.
+= 1 bis 10 beginnen rund um Riga. 11 bis 27 liegen an Estland, 28 bis 33 südlich davon um Cēsis, 34 bis 44 in der Ecke an Russland.
+you already know the north
+= du kennst schon den Norden
+the next ones go down the eastern border
+= die nächsten laufen an der Ostgrenze nach Süden
+The east: 45 to 86
+= Der Osten: 45 bis 86
+45 to 86
+= 45 bis 86
+45 to 57 are along Russia, 58 to 70 around Daugavpils. 72 to 86 go back along the Daugava river towards Riga.
+= 45 bis 57 liegen an Russland, 58 bis 70 rund um Daugavpils. 72 bis 86 gehen an der Daugava entlang zurück Richtung Riga.
+The west: 87 to 131
+= Der Westen: 87 bis 131
+87 to 131
+= 87 bis 131
+87 to 104 are south of Riga, 105 to 119 in the southwest. The highest numbers are in the northwest: 124 is Ventspils.
+= 87 bis 104 liegen südlich von Riga, 105 bis 119 im Südwesten. Die höchsten Nummern liegen im Nordwesten: 124 ist Ventspils.
+All regions
+= Alle Regionen
+Two numbers break the rule: P53 is in the north at Limbaži, P77 in the northwest at Ventspils. And long roads leave their region: P62 goes from Krāslava to Madona.
+= Zwei Nummern brechen die Regel: P53 liegt im Norden bei Limbaži, P77 im Nordwesten bei Ventspils. Und lange Straßen verlassen ihre Region: P62 geht von Krāslava bis Madona.

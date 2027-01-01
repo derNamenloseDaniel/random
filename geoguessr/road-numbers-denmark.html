@@ -20,7 +20,7 @@
 <meta name="robots" content="noindex">
 <!-- /previews.js -->
 <link rel="alternate" hreflang="de" href="de/road-numbers-denmark.html">
-<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=142"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
 <link rel="icon" href="learn/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
 <link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
@@ -28,39 +28,45 @@
 <link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
 </head><body>
 <noscript>This page needs JavaScript.</noscript>
-<script src="learn/catalog.js?v=44"></script><script src="learn/use.js?v=10"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=6"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=9"></script><script src="learn/related.js?v=19"></script>
-<script src="learn/data/denmark-roads.js?v=1"></script>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/denmark-roads.js?v=2"></script>
 <script>
 window.LEARN = {
   views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
-    1:{title:"Road numbers of Denmark", text:"Road 207 is on Zealand, 329 on Funen. With three digits, the first one gives you one of {n} parts of Denmark."}
+    1:{title:"Road numbers of Denmark", text:"Road 207 is on Zealand, 329 on Funen. With three digits, the first one gives you one of {n} parts of Denmark."},
+    2:{title:"Denmark road numbers: 150 to 195", text:"With a 1 in front, the second digit decides: 167 is on Funen, 184 in Jutland. {n} parts of Denmark, quick to learn."}
   },
   key:"denmark-roads", id:"dkroads", country:"Denmark", placeholder:"e.g. 207 or Odense", areaMap:"Digit map", always:["Copenhagen"], left:["Esbjerg", "Herning"], search:"denmark",
   layers:[{
-    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", beside:true, rule:"The first of three digits decides.",
+    id:"1", label:"201 to 597", unit:["area", "areas"], ask:"number", show:"key", beside:true, rule:"The first of three digits decides.",
     groups:{2:{n:"Zealand, Lolland, Falster, Møn", h:350, s:66}, 3:{n:"Funen and Langeland", h:46, s:84}, 4:{n:"The south of Jutland", h:140, s:46}, 5:{n:"The north of Jutland", h:214, s:72}},
     hints:{2:"The islands in the east, with Copenhagen.", 3:"The island in the middle, with Odense.", 4:"From Germany up to Herning and Aarhus.", 5:"From Herning and Aarhus up to Skagen."}
+  }, {
+    id:"2", label:"150 to 195", unit:["area", "areas"], ask:"number", show:"abbr", beside:true, twins:true, rule:"After a 1, the second digit decides.",
+    groups:{15:{n:"Zealand and Lolland", h:350, s:66}, 16:{n:"Funen", h:46, s:84}, 17:{n:"Jutland", h:140, s:46}},
+    hints:{15:"The islands in the east, with Copenhagen.", 16:"The island in the middle, with Odense. Only 161 starts a little west of it, in Jutland.", 17:"Everything that is not an island."}
   }],
   introTitle:"How to read a road number",
   intro:`<p>A black number on <b>white</b> has three digits. The first one gives you the part of the country: <b>2</b>07 is on Zealand, <b>3</b>29 on Funen.</p>
     <p>The digits go from east to west, then north: <b>2</b> and <b>3</b> are the islands, <b>4</b> and <b>5</b> are Jutland.</p>
-    <p>Numbers that start with <b>1</b> do not belong to this: <b>165</b> is on Funen, <b>181</b> in Jutland. They are not asked here.</p>
+    <p>After a <b>1</b> the second digit decides, in the same order: 1<b>6</b>7 is on Funen, 1<b>8</b>4 in Jutland.</p>
     <p>On <b>yellow</b> the numbers go from 6 to 59. These are the main roads, often through several parts of the country: no help.</p>`,
-  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads
-  parse:text => text.replace(/\D/g, ""),
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => key === "17" ? `{${r.slice(0, 2)}}${r[2]}` : r.replace(key, "{}")), // real roads. 17 stands for 18 and 19 as well
+  parse:text => text.replace(/\D/g, "").replace(/^0?1[789].*/, "17"),
   links:[["https://da.wikipedia.org/wiki/Sekund%C3%A6rrute", "Wikipedia: roads with three digits", "All numbers, most with their towns, in Danish."]],
-  about:`The digits: counted over the roads in the <a href="https://da.wikipedia.org/wiki/Skabelon:Sekund%C3%A6rruter" target="_blank" rel="noopener">list of Wikipedia</a> in Danish (CC BY-SA 4.0), January 2027. 149 of the 157 numbers could be placed by their towns, and all of them fit. The same digits are in <a href="https://www.oocities.org/marcelmonterie/dk.htm" target="_blank" rel="noopener">Marcel Monterie's list</a>. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no road from 201 on. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Coast and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  about:`The digits: counted over the roads in the <a href="https://da.wikipedia.org/wiki/Skabelon:Sekund%C3%A6rruter" target="_blank" rel="noopener">list of Wikipedia</a> in Danish (CC BY-SA 4.0), January 2027. 149 of the 157 numbers could be placed by their towns, and all of them fit. The same digits are in <a href="https://www.oocities.org/marcelmonterie/dk.htm" target="_blank" rel="noopener">Marcel Monterie's list</a>. That the second digit decides after a 1 was counted in the same way (31 of 32 numbers), the <a href="https://www.plonkit.net/denmark" target="_blank" rel="noopener">Plonk It guide</a> says it as well. Lines of the roads: from the same articles, where they have no map straight from town to town. Only roads whose line we have are asked. The border between 4 and 5 is not official: every place has the digit that most roads around it have. Gray islands have no such road. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Coast and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
   /* "Teach me", see learn/TEACH.md */
   lesson:[
     {intro:1},
     {layer:"1", t:"The islands: 2 and 3", ch:"2 and 3", keys:["2", "3"], html:`201 and 211 are close to Copenhagen, the capital. 2 is also on the islands south of Zealand: 283 is on Lolland, 287 on Møn. 3 is Funen, and 305 is on Langeland.`},
     {layer:"1", t:"Jutland: 4 and 5", ch:"4 and 5", keys:["4", "5"], html:`401 is close to Germany, 541 in the far north. The border runs from Herning to Aarhus: 451 goes south from Aarhus, 505 north.`},
-    {layer:"1", t:"All first digits", ch:"2 to 5", play:["you know the part of the country from most white numbers"]},
+    {layer:"1", t:"All first digits", ch:"2 to 5", play:["you know the part of the country from most white numbers", "the numbers that start with 1 are left"]},
+    {layer:"2", t:"Numbers that start with 1", ch:"150 to 195", keys:["15", "16", "17"], html:`Now the second digit decides: 153 is on Lolland, 167 on Funen, 184 and 195 in Jutland. Two exceptions: 158 and 159 are on Bornholm, an island far in the east.`},
     {t:"Ready for the quiz", end:1}
   ]
 };
 </script>
-<script src="learn/geo/denmark-roads.js?v=1"></script><script src="learn/towns.js?v=13"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=68"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=46"></script>
+<script src="learn/geo/denmark-roads.js?v=1"></script><script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
 <script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
-<script src="learn/quiz.js?v=117"></script><script src="learn/places/denmark-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=55"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/denmark-roads.js?v=2"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
 </body></html>

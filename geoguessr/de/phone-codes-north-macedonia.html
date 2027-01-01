@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-north-macedonia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen in Nordmazedonien</title>
+<meta name="description" content="02 ist Skopje, 03 der Osten, 04 der Westen und die Mitte: 12 Vorwahlen, 046 ist Ohrid.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen in Nordmazedonien">
+<meta property="og:description" content="02 ist Skopje, 03 der Osten, 04 der Westen und die Mitte: 12 Vorwahlen, 046 ist Ohrid.">
+<meta property="og:url" content="https://learnablemaps.com/de/phone-codes-north-macedonia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-north-macedonia-1.jpg?v=e3869880">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen in Nordmazedonien, 12 Vorwahlen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-north-macedonia.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=fe84d3"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=733feb"></script><script src="learn/use.js?v=559b80"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=9411cb"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=7ebbfc"></script><script src="learn/related.js?v=222044"></script>
+<script src="../learn/data/macedonia-phone.js?v=1"></script><script src="learn/names/macedonia-phone.js?v=7dde02"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Vorwahlen in Nordmazedonien", text:"02 ist Skopje, 03 der Osten, 04 der Westen und die Mitte: {n} Vorwahlen, 046 ist Ohrid."}
+  },
+  key:"macedonia-phone", id:"mkcodes", country:"Nordmazedonien", placeholder:"z. B. 046 234 567 oder Ohrid", search:"macedonia phone",
+  layers:[{
+    id:"1", label:"Vorwahlen", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"abbr",
+    groups:{1:{n:"Skopje und der Osten", h:214, s:72, k:"02 ist die Hauptstadt, 031 bis 034 sind der ganze Osten."}, 2:{n:"Der Westen", h:140, s:46, k:"042, 044, 045 und 046, an Kosovo und Albanien entlang."}, 3:{n:"Die Mitte und der Süden", h:46, s:84, k:"043, 047 und 048."}},
+    hints:{2:"Die Hauptstadt. Die einzige Vorwahl mit zwei Ziffern.", 31:"Der Norden, an der Grenze zu Serbien.", 32:"Die Mitte des Ostens.", 33:"Der Osten, an der Grenze zu Bulgarien.", 34:"Die Ecke im Südosten.", 42:"Südlich von Tetovo.", 44:"Westlich von Skopje, an der Grenze zum Kosovo.", 45:"Zwischen Gostivar und Ohrid.", 46:"Der große See im Südwesten.", 43:"Die Mitte, von Skopje bis hinunter nach Griechenland.", 47:"Der Süden, an der Grenze zu Griechenland.", 48:"Zwischen Veles und Bitola."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Die <b>zweite Ziffer</b> verrät den Landesteil:</p>
+    <ul><li><b>02</b> ist Skopje.</li><li><b>03</b> ist der Osten: 031 ist Kumanovo, 034 ist Strumica.</li><li><b>04</b> ist der Westen und die Mitte: 044 ist Tetovo, 047 ist Bitola.</li></ul>
+    <p><b>07</b> ist ein Handy: kein Ort. Aus dem Ausland fehlt die 0: +389 46.</p>`,
+  // as on real signs: nine digits with the 0, Skopje has one more after the code
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = (key === "2" ? "3" : "") + rnd(2, 5) + d(2), b = d(3);
+    return [`0{}/${a}-${b}`, `0{}/${a}-${b}`, `0{} ${a} ${b}`, `0{} ${a}-${b}`, `(0{}) ${a} ${b}`, `тел. 0{}/${a}-${b}`, `тел: 0{} ${a} ${b}`, `☎ 0{}/${a}-${b}`, `+389 {} ${a} ${b}`, `+389 (0){} ${a} ${b}`];
+  },
+  parse(text) { // without +389 and the 0, digits only. Mobile numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*389/, "").replace(/\D/g, "").replace(/^0/, ""); return /^[234]/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_North_Macedonia", "Wikipedia: Telefonnummern in Nordmazedonien", "Alle Vorwahlen mit ihren Gemeinden (auf Englisch)."]],
+  about:`Vorwahlen und ihre Gemeinden: Wikipedia auf <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_North_Macedonia" target="_blank" rel="noopener">Englisch</a>, <a href="https://mk.wikipedia.org/wiki/Повикувачки_броеви_во_Македонија" target="_blank" rel="noopener">Mazedonisch</a> und <a href="https://sr.wikipedia.org/wiki/Списак_позивних_бројева_у_Северној_Македонији" target="_blank" rel="noopener">Serbisch</a>, und dieselben Vorwahlen in der Liste von Googles <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Grenzen, Orte und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Skopje und der Osten: 02 und 03", en:"Skopje and the east: 02 and 03", ch:"02 und 03", keys:["2", "31", "32", "33", "34"], html:`Skopje ist 2. 31 Kumanovo ist der Norden, 32 Štip die Mitte des Ostens, 33 Kočani liegt an der Grenze zu Bulgarien, 34 Strumica ist der Südosten.`, play:["du kennst schon den ganzen Osten", "die nächsten liegen im Westen"]},
+    {layer:"1", t:"Der Westen: 042 bis 046", en:"The west: 042 to 046", ch:"042 bis 046", keys:["42", "44", "45", "46"], html:`Von Nord nach Süd: 44 Tetovo, 42 Gostivar, 45 Kičevo und 46 Ohrid am See.`},
+    {layer:"1", t:"Die Mitte und der Süden", en:"The middle and the south", ch:"043 bis 048", keys:["43", "47", "48"], html:`43 ist die lange Mitte rund um Veles. 47 ist Bitola im Süden, 48 ist Prilep dazwischen.`},
+    {layer:"1", t:"Alle Vorwahlen", en:"All area codes", ch:"alle", html:`2, 3 oder 4? Veles liegt östlich von Skopje, hat aber eine 4: 43.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/macedonia-phone.js?v=1"></script><script src="learn/towns.js?v=c2a109"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=dd0df4"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=e9303d"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=16a858"></script><script src="../learn/places/macedonia-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=a36953"></script>
+</body></html>

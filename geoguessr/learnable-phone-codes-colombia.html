@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Colombia</title>
+<meta name="description" content="(4) on a shop is Medellín, (5) the Caribbean coast. One digit splits Colombia into 7 zones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Colombia">
+<meta property="og:description" content="(4) on a shop is Medellín, (5) the Caribbean coast. One digit splits Colombia into 7 zones.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-phone-codes-colombia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-colombia-1.jpg?v=3a55b562">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Colombia, 7 zones">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-colombia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/colombia-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Colombia", text:"(4) on a shop is Medellín, (5) the Caribbean coast. One digit splits Colombia into {n} zones."}
+  },
+  key:"colombia-phone", id:"cocodes", country:"Colombia", placeholder:"e.g. (4) 234 5678 or Cali", always:["Bogotá"], search:"colombia phone",
+  layers:[{
+    id:"1", label:"Zones", unit:["zone", "zones"], ask:"number", show:"key", cityLabel:"Biggest city",
+    groups:{1:{n:"Bogotá and around it", h:350, s:66}, 2:{n:"The southwest", h:140, s:46}, 4:{n:"The northwest", h:46, s:84}, 5:{n:"The Caribbean coast", h:190, s:70}, 6:{n:"The coffee region", h:24, s:82}, 7:{n:"The northeast", h:276, s:50}, 8:{n:"The east and the south", h:214, s:72}},
+    hints:{
+      1:"Only the capital and the department of Cundinamarca.", 2:"Cali, Popayán and Pasto, down to Ecuador.", 4:"Medellín and Montería, and the rainy Pacific coast with Quibdó.", 5:"Barranquilla, Cartagena, Santa Marta and Valledupar.",
+      6:"The smallest one: Manizales, Pereira and Armenia.", 7:"Bucaramanga and Cúcuta, next to Venezuela.", 8:"All the rest: Ibagué, Neiva, Tunja, Villavicencio and the Amazon."
+    }
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>Until 2021, shops and vans showed the zone as <b>one digit</b>, often in brackets, and then seven digits: <b>(4)</b> 234 5678 is Medellín. Many pictures in Street View are from that time.</p>
+    <p>Since September 2021 there is a <b>60</b> in front of it: <b>604</b> 234 5678. The last one of these three digits is the old zone.</p>
+    <ul><li>There is no zone <b>3</b>: ten digits that start with a 3 are a cell phone, and that is no place.</li><li>Seven digits without a code are a landline, too, but they do not say where.</li></ul>`,
+  // as on real signs: until 2021 one digit in brackets, then 60 in front of it
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, (_, i) => rnd(i ? 0 : 2, i ? 9 : 8)).join(""), t = `${d(3)} ${d(2)} ${d(2)}`, u = `${d(3)} ${d(4)}`, v = d(7);
+    return [`({}) ${u}`, `({}) ${t}`, `({}) ${v}`, `PBX: ({}) ${u}`, `Tel: ({}) ${t}`, `Tel. ({}) ${v}`, `(57-{}) ${v}`, `(60{}) ${u}`, `60{} ${u}`, `PBX: (60{}) ${v}`, `+57 60{} ${u}`];
+  },
+  parse(text) { // without +57 and without the 60 of today. Cell phones are no place
+    const d = text.replace(/^\D*(\+|00)?\s*57(?=\D|\d{8})/, "").replace(/\D/g, "").replace(/^60(?=\d)/, ""); return /^[039]/.test(d) ? "" : d;
+  },
+  links:[["https://www.plonkit.net/colombia", "Plonk It guide: Colombia", "All other clues for the country."]],
+  about:`Zones: the <a href="https://normograma.mintic.gov.co/mintic/docs/pdf/circular_crc_0127_2020.pdf" target="_blank" rel="noopener">regulator of Colombia</a> (in Spanish) and <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Colombia" target="_blank" rel="noopener">Wikipedia</a>, the same as in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Checked with 37 real numbers of places in <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0): 36 are in the zone of their digit. Towns: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Borders, rivers and roads: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The four biggest cities", ch:"big cities", keys:["1", "2", "4", "5"], html:`Bogotá, Cali, Medellín and Barranquilla. You will see these most often.`},
+    {layer:"1", t:"The other three", ch:"6 7 8", keys:["6", "7", "8"], html:`6 is small, between Medellín and Cali. 7 is at the border with Venezuela. 8 is half of the country, but few people live there.`},
+    {layer:"1", t:"All zones", ch:"all", html:`The 8 is easy to get wrong: Ibagué and Tunja are close to Bogotá, but they have the 8, like the Amazon. The islands of San Andrés have it as well.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/colombia-phone.js?v=1"></script><script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/colombia-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+</body></html>

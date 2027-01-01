@@ -104,6 +104,18 @@ Now in
 = Heute in
 
 # neighboring countries
+Burkina Faso
+= Burkina Faso
+Togo
+= Togo
+Uganda
+= Uganda
+Somalia
+= Somalia
+Benin
+= Benin
+Niger
+= Niger
 Germany
 = Deutschland
 France
@@ -2366,6 +2378,8 @@ Uzbekistan
 = Usbekistan
 Kyrgyzstan
 = Kirgisistan
+Turkmenistan
+= Turkmenistan
 Tajikistan
 = Tadschikistan
 India
@@ -3569,6 +3583,65 @@ Geomastr: bollards
 = Geomastr: Leitpfosten
 Signlore: bollards
 = Signlore: Leitpfosten
+## phone-codes-ghana
+## postal-codes-kenya
+Nairobi and around
+= Nairobi und Umgebung
+South and west of Mount Kenya
+= Südlich und westlich vom Mount Kenya
+Narok and Maralal
+= Narok und Maralal
+Eldoret and the northwest
+= Eldoret und der Nordwesten
+Around Lake Victoria
+= Rund um den Victoriasee
+with Kisumu
+= mit Kisumu
+The west
+= Der Westen
+with Kakamega
+= mit Kakamega
+East of Mount Kenya and up to Ethiopia
+= Östlich vom Mount Kenya und bis Äthiopien
+The northeast
+= Der Nordosten
+with Garissa
+= mit Garissa
+The coast
+= Die Küste
+with Mombasa
+= mit Mombasa
+Southeast of Nairobi
+= Südöstlich von Nairobi
+with Machakos
+= mit Machakos
+## states-nigeria
+Biggest city
+= Größte Stadt
+Taxis
+= Taxis
+yellow and red
+= gelb und rot
+yellow
+= gelb
+two black stripes
+= zwei schwarze Streifen
+green
+= grün
+white stripes
+= weiße Streifen
+yellow and green
+= gelb und grün
+light blue and yellow
+= hellblau und gelb
+brown
+= braun
+yellow roof
+= gelbes Dach
+yellow stripes
+= gelbe Streifen
+blue and white
+= blau und weiß
 ## phone-codes-greece
 Athens and Piraeus
 = Athen und Piräus
@@ -5215,6 +5288,36 @@ Funen
 = Fünen
 Jutland
 = Jütland
+Zealand and Lolland
+= Seeland und Lolland
+## phone-codes-kazakhstan
+West Kazakhstan
+= Westkasachstan
+North Kazakhstan
+= Nordkasachstan
+East Kazakhstan
+= Ostkasachstan
+Zhezkazgan and Balkhash
+= Scheskasgan und Balchasch
+Aktobe
+= Aktobe
+Karaganda
+= Karaganda
+Shymkent and Turkistan
+= Schymkent und Turkistan
+## phone-codes-kyrgyzstan
+Bishkek and Chüy
+= Bischkek und Tschüi
+Talas
+= Talas
+Naryn
+= Naryn
+Batken
+= Batken
+Karakol
+= Karakol
+Issyk-Kul
+= Yssykköl
 ## phone-codes-sweden
 Sundsvall and Östersund
 = Sundsvall und Östersund
@@ -5501,3 +5604,221 @@ Most pri Bratislave
 = Most pri Bratislave
 Bobrov
 = Bobrov
+
+## phone-codes-colombia
+Bogotá and around it
+= Bogotá und Umgebung
+The southwest
+= Der Südwesten
+The northwest
+= Der Nordwesten
+The Caribbean coast
+= Die Karibikküste
+The coffee region
+= Die Kaffeeregion
+The northeast
+= Der Nordosten
+The east and the south
+= Der Osten und der Süden
+Panama
+= Panama
+Caribbean Sea
+= Karibisches Meer
+Pacific Ocean
+= Pazifischer Ozean
+Andes
+= Andes
+Albania
+= Albania
+
+## road-numbers-ecuador
+North of E10
+= Nördlich der E10
+Between E10 and E20
+= Zwischen E10 und E20
+Between E20 and E30
+= Zwischen E20 und E30
+Between E30 and E40
+= Zwischen E30 und E40
+Between E40 and E50
+= Zwischen E40 und E50
+South of E50
+= Südlich der E50
+Pacific Ocean
+= Pazifischer Ozean
+
+## road-numbers-ukraine
+Kyiv
+= Kyjiw
+Lviv
+= Lwiw
+Mykolaiv
+= Mykolajiw
+Poltava
+= Poltawa
+Rivne
+= Riwne
+Kharkiv
+= Charkiw
+Kherson
+= Cherson
+Khmelnytskyi
+= Chmelnyzkyj
+Cherkasy
+= Tscherkassy
+Chernihiv
+= Tschernihiw
+Chernivtsi
+= Czernowitz
+Vinnytsia
+= Winnyzja
+Donetsk
+= Donezk
+Zhytomyr
+= Schytomyr
+Zaporizhzhia
+= Saporischschja
+Sevastopol
+= Sewastopol
+Horlivka
+= Horliwka
+Pokrovsk
+= Pokrowsk
+Bar
+= Bar
+Khorol
+= Chorol
+Zelenodolsk
+= Selenodolsk
+Shatsk
+= Schazk
+Volyn
+= Wolhynien
+Crimea
+= Krim
+Zakarpattia
+= Transkarpatien
+Dnipropetrovsk
+= Dnipropetrowsk
+Kirovohrad
+= Kirowohrad
+Luhansk
+= Luhansk
+Kropyvnytskyi
+= Kropywnyzkyj
+Uzhhorod
+= Uschhorod
+Lutsk
+= Luzk
+Ivano-Frankivsk
+= Iwano-Frankiwsk
+Kryvyi Rih
+= Krywyj Rih
+Black Sea
+= Schwarzes Meer
+Sea of Azov
+= Asowsches Meer
+
+## phone-codes-bosnia
+Federation
+= Föderation
+Croatia
+= Kroatien
+Serbia
+= Serbien
+Montenegro
+= Montenegro
+Pale
+= Pale
+## phone-codes-lithuania
+Latvia
+= Lettland
+Curonian Spit
+= Kurische Nehrung
+Vilnius and Trakai
+= Vilnius und Trakai
+The south
+= Der Süden
+with Alytus
+= mit Alytus
+Both sides of Kaunas
+= Beide Seiten von Kaunas
+The east
+= Der Osten
+with Utena
+= mit Utena
+All around Šiauliai
+= Rund um Šiauliai
+The west
+= Der Westen
+with Telšiai and Tauragė
+= mit Telšiai und Tauragė
+The northeast
+= Der Nordosten
+with Panevėžys
+= mit Panevėžys
+Klaipėda and the coast
+= Klaipėda und die Küste
+## phone-codes-montenegro
+Albania
+= Albanien
+Croatia
+= Kroatien
+Serbia
+= Serbien
+Kosovo
+= Kosovo
+Bar
+= Bar
+## road-numbers-latvia
+Around Riga
+= Rund um Riga
+Around Cēsis
+= Rund um Cēsis
+Estonia
+= Estland
+Lithuania
+= Litauen
+The north
+= Der Norden
+with Valmiera
+= mit Valmiera
+The northeast
+= Der Nordosten
+with Alūksne
+= mit Alūksne
+The east
+= Der Osten
+with Rēzekne
+= mit Rēzekne
+The southeast
+= Der Südosten
+with Daugavpils
+= mit Daugavpils
+Along the Daugava
+= An der Daugava
+with Jēkabpils
+= mit Jēkabpils
+The south
+= Der Süden
+with Jelgava
+= mit Jelgava
+The southwest
+= Der Südwesten
+with Liepāja
+= mit Liepāja
+The northwest
+= Der Nordwesten
+with Ventspils
+= mit Ventspils
+## phone-codes-north-macedonia
+Albania
+= Albanien
+Serbia
+= Serbien
+Bulgaria
+= Bulgarien
+Greece
+= Griechenland
+Kosovo
+= Kosovo

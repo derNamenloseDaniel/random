@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-numbers-latvia.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Latvia</title>
+<meta name="description" content="P12 is in the north, P124 in the northwest: the numbers go around the country, in 10 regions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Latvia">
+<meta property="og:description" content="P12 is in the north, P124 in the northwest: the numbers go around the country, in 10 regions.">
+<meta property="og:url" content="https://learnablemaps.com/road-numbers-latvia.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-latvia-1.jpg?v=30798612">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Latvia, 10 regions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-numbers-latvia.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/latvia-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Latvia", text:"P12 is in the north, P124 in the northwest: the numbers go around the country, in {n} regions."}
+  },
+  key:"latvia-roads", id:"lvroads", country:"Latvia", placeholder:"e.g. P12 or Ventspils", search:"latvia",
+  layers:[{
+    id:"1", label:"P roads", unit:["region", "regions"], ask:"number", show:"abbr", rule:"The number after the P decides.",
+    groups:{1:{n:"Riga and the north", h:214, s:72, k:"1 to 44, from Riga to the border with Russia."}, 2:{n:"The east", h:140, s:46, k:"45 to 86, from the border with Russia down to Daugavpils and back along the Daugava."}, 3:{n:"The west", h:46, s:84, k:"87 to 131, from Bauska to Ventspils."}},
+    hints:{
+      1:"From the sea to Sigulda.", 11:"Along Estonia, from the sea to Valka.", 28:"Between Riga and Gulbene.", 34:"The corner between Estonia and Russia.",
+      45:"Along the border with Russia.", 58:"The southeast corner, at Lithuania and Belarus.", 72:"The middle of the country, on both sides of the river.",
+      87:"Along Lithuania, south of Riga.", 105:"The southwest, at the sea and Lithuania.", 120:"The northwest, up to the cape between the two seas."
+    }
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Roads with a <b>P</b> are numbered in one trip around the country: <b>P1</b> starts in Riga, then it goes north, east, south and west.</p>
+    <p>So <b>P12</b> is in the north at Salacgrīva, <b>P55</b> in the east at Rēzekne, <b>P97</b> in the south at Jelgava and <b>P124</b> in the northwest at Ventspils.</p>
+    <ul><li><b>A1</b> to <b>A15</b> are the main roads: other numbers, no region.</li><li><b>P132</b> and up came later: anywhere.</li></ul>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => `P{${r}}`), // real roads
+  parse(text) { // P12 is in the block that starts with 11
+    const n = +/\d+/.exec(text)?.[0], k = Object.keys(LEARN_DATA.roads).filter(k => +k <= n).pop(); return !k || n > 131 || [51, 53, 71, 77].includes(n) || /^\s*[AEV]/i.test(text) ? "" : k;
+  },
+  links:[["https://en.wikipedia.org/wiki/List_of_national_roads_in_Latvia", "Wikipedia: roads of Latvia", "All P roads with their start and end."]],
+  about:`The roads and their places in order: the list and the pages of the single roads in the <a href="https://lv.wikipedia.org/wiki/Latvijas_re%C4%A3ion%C4%81lie_autoce%C4%BCi" target="_blank" rel="noopener">Latvian Wikipedia</a>, the same numbers in the <a href="https://en.wikipedia.org/wiki/List_of_national_roads_in_Latvia" target="_blank" rel="noopener">English one</a>. The trip around the country is described in <a href="https://www.oocities.org/marcelmonterie/lv.htm" target="_blank" rel="noopener">Marcel Monterie's list</a>. The ten regions are our own work, checked with 126 roads from P1 to P131: only P53 and P77 are somewhere else, and the short P51 at Ventspils. They are not asked. Neither are roads that go far into the next region: P3, P4, P9, P14, P20, P27, P32, P35, P36, P37, P42, P59, P90, P91, P104, P109, P111 and P120. The regions are made of the districts from before 2009. The roads are drawn through their places (Wikipedia, and <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0), so they are not exact. Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Riga and the north: 1 to 44", ch:"1 to 44", keys:["1", "11", "28", "34"], html:`1 to 10 start around Riga. 11 to 27 are along Estonia, 28 to 33 around Cēsis south of it, 34 to 44 in the corner at Russia.`, play:["you already know the north", "the next ones go down the eastern border"]},
+    {layer:"1", t:"The east: 45 to 86", ch:"45 to 86", keys:["45", "58", "72"], html:`45 to 57 are along Russia, 58 to 70 around Daugavpils. 72 to 86 go back along the Daugava river towards Riga.`},
+    {layer:"1", t:"The west: 87 to 131", ch:"87 to 131", keys:["87", "105", "120"], html:`87 to 104 are south of Riga, 105 to 119 in the southwest. The highest numbers are in the northwest: 124 is Ventspils.`},
+    {layer:"1", t:"All regions", ch:"all", html:`Two numbers break the rule: P53 is in the north at Limbaži, P77 in the northwest at Ventspils. And long roads leave their region: P62 goes from Krāslava to Madona.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/latvia-roads.js?v=1"></script><script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/latvia-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+</body></html>

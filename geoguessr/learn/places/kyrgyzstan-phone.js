@@ -1,0 +1,1 @@
+window.LEARN_PLACES = {"id":"dae87752e5","all":{"Bishkek":[447.2,69.1],"China":[760.0,312.5,47.3],"Cholpon-Ata":[646.4,93.1],"Jalal-Abad":[319.2,276.6],"Karakol":[751.2,110.5],"Kazakhstan":[600.0,-5.5,49.6],"Osh":[304.0,319.9],"Tajikistan":[208.0,468.8,37.0],"Uzbekistan":[104.0,254.3,38.2]},"at":{},"no":[]};

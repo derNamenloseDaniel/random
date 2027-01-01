@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-road-numbers-ecuador.html" data-view="s"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Side roads of Ecuador</title>
+<meta name="description" content="E491 is between E30 and E40. The first digit of a green sign puts you into one of 6 strips of Ecuador.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Side roads of Ecuador">
+<meta property="og:description" content="E491 is between E30 and E40. The first digit of a green sign puts you into one of 6 strips of Ecuador.">
+<meta property="og:url" content="https://learnablemaps.com/road-numbers-ecuador-s.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-ecuador-s.jpg?v=e15bf72b">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Side roads of Ecuador, 6 strips">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/road-numbers-ecuador-s.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/ecuador-roads.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    m:{title:"Main roads of Ecuador", text:"E15 is the coast, E35 the Andes, E45 the jungle. Odd roads run north to south, even ones west to east. {n} roads to find."},
+    s:{title:"Side roads of Ecuador", text:"E491 is between E30 and E40. The first digit of a green sign puts you into one of {n} strips of Ecuador."}
+  },
+  key:"ecuador-roads", id:"ecroads", country:"Ecuador", placeholder:"e.g. E35 or Quito", always:["Quito"], search:"ecuador roads",
+  layers:[{
+    id:"m", label:"Main roads", unit:["road", "roads"], ask:"shield", show:"shield", shield:"ec", modes:["find", "name", "towns"],
+    groups:{
+      o:{n:"Odd: north to south", h:350, s:66, k:"From west to east: E15 at the coast, E25 in the lowlands, E35 in the Andes, E45 in the jungle."},
+      e:{n:"Even: west to east", h:214, s:72, k:"From north to south: E10, E20, E30, E40 and E50."}
+    },
+    hints:{
+      E15:"All along the Pacific. Its symbol is the dolphin.", E25:"The lowlands between the coast and the Andes. Its symbol is the butterfly.", E35:"The Panamericana through the Andes. Its symbol is the condor.", E45:"The edge of the jungle, east of the Andes. Its symbol is the toucan.", E45A:"A short second way in the oil region of the northeast.",
+      E10:"Near the border with Colombia. Its symbol is the jaguar.", E20:"From Esmeraldas past Quito into the jungle. Its symbol is the monkey.", E30:"From Manta to Puyo. Its symbol is the parrot.", E40:"From the beaches of Salinas through Guayaquil to Peru. Its symbol is the hummingbird.", E50:"The far south. Its symbol is the anteater."
+    }
+  }, {
+    id:"s", label:"Side roads", unit:["strip", "strips"], ask:"number", show:"key", cityLabel:"A town there",
+    groups:{1:{n:"North of E10", h:276, s:50}, 2:{n:"Between E10 and E20", h:46, s:84}, 3:{n:"Between E20 and E30", h:140, s:46}, 4:{n:"Between E30 and E40", h:350, s:66}, 5:{n:"Between E40 and E50", h:214, s:72}, 6:{n:"South of E50", h:24, s:82}},
+    hints:{
+      1:"The northern tip. There is only one side road, E182 near Tulcán.", 2:"Quito and the land northwest of it.", 3:"From the coast north of Manta to Santo Domingo and into the jungle.", 4:"The biggest one, with half of all side roads: Guayaquil, Guaranda and Riobamba.", 5:"Cuenca, Machala and the south of the jungle.", 6:"Around Loja, next to Peru."
+    }
+  }],
+  introTitle:"How to read an E road",
+  intro:`<p>A <b>blue</b> shield is a main road. <b>Odd</b> numbers run from north to south and count from the coast to the jungle: E15, E25, E35, E45. <b>Even</b> numbers run from west to east and count from north to south: E10, E20, E30, E40, E50.</p>
+    <p>A <b>green</b> shield is a side road. Its <b>first digit</b> tells you the strip: it is always the next even main road to the south. <b>E28</b> is north of E20, and <b>E491</b> is north of E40.</p>
+    <ul><li>There is no E60: a green sign with a <b>6</b> is anywhere south of E50, close to Peru.</li><li>Each main road has an animal as its symbol: the condor for E35 in the Andes, the dolphin for E15 at the coast.</li><li><b>E5</b> is on the Galápagos Islands.</li></ul>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => `E${r.replace(key, "{}")}`), // real side roads
+  parse:text => /^\s*e?\s*\d+\s*[a-c]?\s*$/i.test(text) ? text.replace(/\D/g, "") : "", // not the digits in "Between E10 and E20"
+  links:[["https://en.wikipedia.org/wiki/Highways_in_Ecuador", "Wikipedia: highways in Ecuador", "All roads with their signs."], ["https://www.plonkit.net/ecuador", "Plonk It guide: Ecuador", "All other clues for the country."]],
+  about:`The rule and the towns on each road: Wikipedia in <a href="https://es.wikipedia.org/wiki/Carreteras_de_Ecuador" target="_blank" rel="noopener">Spanish</a> and <a href="https://en.wikipedia.org/wiki/Highways_in_Ecuador" target="_blank" rel="noopener">English</a>. The first digit of the side roads is our own find: it is right for 29 of 30, only E489 to Posorja is on the other side of E40. The roads are drawn through their towns (<a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>, CC0), so they are not exact. Borders and most of the roads: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"m", t:"Odd: north to south", ch:"odd", g:"o"},
+    {layer:"m", t:"Even: west to east", ch:"even", g:"e"},
+    {layer:"m", t:"All main roads", ch:"main roads", html:`Two numbers make a grid: where E30 meets E35, you are near Ambato. E20 and E35 meet south of Quito.`, play:["you know all the main roads", "the green signs fit between them"]},
+    {layer:"s", t:"Side roads", ch:"green signs", keys:["1", "2", "3", "4", "5", "6"], html:`The strips lie between the even main roads. The digit belongs to the road at the southern side: everything from E30 down to E40 is the 4.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/ecuador-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+</body></html>

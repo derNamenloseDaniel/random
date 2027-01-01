@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-lithuania.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Lithuania</title>
+<meta name="description" content="5 is Vilnius, 37 is Kaunas, 46 is the coast: the first two digits split Lithuania into 10 areas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Lithuania">
+<meta property="og:description" content="5 is Vilnius, 37 is Kaunas, 46 is the coast: the first two digits split Lithuania into 10 areas.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-lithuania.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-lithuania-1.jpg?v=ea645092">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Lithuania, 10 areas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-lithuania.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/lithuania-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Lithuania", text:"5 is Vilnius, 37 is Kaunas, 46 is the coast: the first two digits split Lithuania into {n} areas."}
+  },
+  key:"lithuania-phone", id:"ltcodes", country:"Lithuania", placeholder:"e.g. 0 37 23 45 67 or Kaunas", search:"lithuania phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area", "areas"], ask:"number", show:"abbr", rule:"Without the 8 or 0, the first two digits decide.",
+    groups:{1:{n:"The south and the east", h:214, s:72, k:"31, 34, 37 and 38. Vilnius has the only 5."}, 2:{n:"The north and the west", h:46, s:84, k:"41, 42, 44, 45 and 46."}},
+    hints:{5:"The capital, with Trakai west of it.", 31:"The southern tip, with Druskininkai.", 34:"Two pieces: southwest of Kaunas, and northeast of it.", 37:"The second biggest city.", 38:"From Utena to Belarus, and a piece south of Vilnius.", 41:"The biggest city of the north.", 42:"A ring from Latvia down to the middle of the country.", 44:"From Latvia down to the border with Russia.", 45:"Up to the border with Latvia.", 46:"With Palanga and the Curonian Spit."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>In front there is an <b>8</b>, or a <b>0</b> since 2024. Skip it: 8 37 and 0 37 are both Kaunas.</p>
+    <p>The next digit gives half of the country: <b>3</b> is the south and the east, <b>4</b> is the north and the west. A <b>5</b> is Vilnius.</p>
+    <p>The digit after it gives the area. Small towns have one more digit: 8 <b>44</b>7 is Jurbarkas, 8 <b>44</b>3 is Mažeikiai, both in the west.</p>
+    <ul><li><b>6</b> is a mobile phone: no place.</li><li>From abroad: +370 37.</li></ul>`,
+  // as on real signs: eight digits after the 8 or 0, many of them still with the old 8
+  formats(key, rnd) {
+    const all = LEARN_DATA.codes[key].split(" "), c = all[rnd(0, all.length - 1)], r = c.slice(key.length), d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = c === "5" ? `2${d(2)} ${d(4)}` : c.length === 2 ? `${rnd(2, 7)}${d(1)} ${d(2)} ${d(2)}` : `${rnd(4, 7)}${d(1)} ${d(3)}`;
+    return [`8 {}${r} ${a}`, `(8 {}${r}) ${a}`, `(8-{}${r}) ${a.replace(/ /g, "")}`, `8-{}${r} ${a}`, `Tel. 8 {}${r} ${a}`, `tel. (8 {}${r}) ${a}`, `0 {}${r} ${a}`, `(0 {}${r}) ${a}`, `+370 {}${r} ${a}`, `+370 {}${r} ${a}`];
+  },
+  parse(text) { // without +370, 8 or 0, digits only. Mobile numbers are no place
+    const d = text.replace(/^\D*(\+|00)\s*370/, "").replace(/\D/g, "").replace(/^[08]/, ""); return /^[345]/.test(d) ? d : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Lithuania", "Wikipedia: phone numbers in Lithuania", "All 47 codes with their towns."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Lithuania" target="_blank" rel="noopener">Wikipedia</a>, the same with the same towns in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. We also compared 98 phone numbers of places in <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>: 97 fit, one is a typing error. The 0 in front: <a href="https://www.lrt.lt/en/news-in-english/19/2212150/lithuania-starts-replacing-8-with-0-as-phone-number-prefix" target="_blank" rel="noopener">LRT</a>. Where a county has several codes, the lines are our own: every place has the code of the nearest town (<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders, towns and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"The south and the east: 3 and 5", ch:"3 and 5", keys:["5", "31", "34", "37", "38"], html:`5 is Vilnius, 37 is Kaunas. 31 is the south, 38 is the east. 34 is on both sides of Kaunas.`, play:["you already know half of the country", "all the others start with 4"]},
+    {layer:"1", t:"The north and the west: 4", ch:"4", keys:["41", "42", "44", "45", "46"], html:`41 is Šiauliai, 42 is the ring around it. 45 is Panevėžys and the northeast. 46 is the coast with Klaipėda, 44 is the west behind it.`},
+    {layer:"1", t:"All ten areas", ch:"all", html:`Two surprises: 380 is Šalčininkai, south of Vilnius and far away from the other 38. And 340 is Ukmergė, northeast of Kaunas.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/lithuania-phone.js?v=1"></script><script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/lithuania-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+</body></html>

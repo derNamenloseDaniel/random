@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/colombia-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"1":{"n":"Bogotá und Umgebung"},"2":{"n":"Der Südwesten"},"4":{"n":"Der Nordwesten"},"5":{"n":"Die Karibikküste"},"6":{"n":"Die Kaffeeregion"},"7":{"n":"Der Nordosten"},"8":{"n":"Der Osten und der Süden"}}}},"base":{"names":{"1":{"0":"Brasilien"},"5":{"0":"Karibisches Meer"},"6":{"0":"Pazifischer Ozean"}}}},"also":{"Amazon":"Amazonas","Pacific":["Pazifik","Pazifikseite","Pazifikküste"]}});

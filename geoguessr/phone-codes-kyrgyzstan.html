@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-kyrgyzstan.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Kyrgyzstan</title>
+<meta name="description" content="0312 on a shop is Bishkek, 03222 is Osh. The digit after 03 gives you one of 7 provinces.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Kyrgyzstan">
+<meta property="og:description" content="0312 on a shop is Bishkek, 03222 is Osh. The digit after 03 gives you one of 7 provinces.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-kyrgyzstan.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-kyrgyzstan-1.jpg?v=98787958">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Kyrgyzstan, 7 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-kyrgyzstan.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=144"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=45"></script><script src="learn/use.js?v=11"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=7"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=10"></script><script src="learn/related.js?v=20"></script>
+<script src="learn/data/kyrgyzstan-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Kyrgyzstan", text:"0312 on a shop is Bishkek, 03222 is Osh. The digit after 03 gives you one of {n} provinces."}
+  },
+  key:"kyrgyzstan-phone", id:"kgcodes", country:"Kyrgyzstan", placeholder:"e.g. 03922 5 12 34 or Osh", always:["Bishkek"], search:"kyrgyzstan phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{n:{n:"The north and the middle", h:214, s:72}, s:{n:"The south", h:24, s:82}},
+    hints:{
+      31:"The capital and the flat land around it, on the border with Kazakhstan.", 34:"The northwest corner.", 35:"The high mountains in the middle, on the border with China.", 39:"The big lake in the east, with Karakol.",
+      32:"The second biggest city, in the south.", 36:"The southwest tip, between Uzbekistan and Tajikistan.", 37:"North of Osh. The town is called Manas since 2025, older signs say Jalal-Abad."
+    }
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>Every code of a town starts with <b>03</b>. The next digit is the province: 0<b>31</b>2 is Bishkek, 0<b>32</b>22 is Osh, 0<b>39</b>22 is Karakol.</p>
+    <p>If a 2 comes next, it is the main town. Other digits are smaller places: 0<b>39</b>43 is Cholpon-Ata.</p>
+    <p>The digits follow no order on the map, but there are only seven.</p>
+    <ul><li>Without the 0 it is <b>+996</b> and then the same digits.</li><li><b>05</b>, <b>07</b> and <b>09</b> are cell phones: no place.</li></ul>`,
+  // as on signs: nine digits after the 0. Bishkek has three digits and six, every other town four and five
+  formats(key, rnd) {
+    const TOWNS = {31:"2 2 2 2 32 33 38", 32:"22 22 32 33", 34:"22 22 56 57", 35:"22 22 34 35", 36:"22 22 55 57", 37:"22 22 42 47", 39:"22 22 43 44 46"}, d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), t = (TOWNS[key] || "22").split(" "), r = t[rnd(0, t.length - 1)], c = `{}${r}`, a = (r === "2" ? rnd(2, 6) + d(1) : rnd(2, 7)) + ` ${d(2)} ${d(2)}`, b = a.replace(/ /g, "-");
+    return [`0${c} ${a}`, `0${c} ${b}`, `(0${c}) ${a}`, `(0${c}) ${b}`, `тел.: (0${c}) ${b}`, `Тел. 0${c} ${a}`, `0 (${c}) ${b}`, `+996 ${c} ${a}`, `+996 (${c}) ${b}`];
+  },
+  parse(text) { // without +996 or the 0, digits only. Cell phones are no place
+    const d = text.replace(/\D/g, "").replace(/^(00)?996/, "").replace(/^0/, ""); return d[0] === "3" ? d.slice(0, 2) : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Kyrgyzstan", "Wikipedia: phone numbers in Kyrgyzstan", "The code of every town."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Kyrgyzstan" target="_blank" rel="noopener">Wikipedia</a>, town by town the same as in the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. New name of Jalal-Abad: <a href="https://24.kg/english/343941_Sadyr_Japarov_signs_law_renaming_Jalal-Abad_to_Manas/" target="_blank" rel="noopener">24.kg</a> and <a href="https://en.wikipedia.org/wiki/Manas_(city)" target="_blank" rel="noopener">Wikipedia</a>. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", g:"n", t:"The north and the middle", ch:"north"},
+    {layer:"1", g:"s", t:"The south", ch:"south"},
+    {layer:"1", t:"All area codes", ch:"all", html:`31 is both Bishkek and the province of Chüy around it. Every other province has its own digit, and 33 and 38 do not exist.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/kyrgyzstan-phone.js?v=1"></script><script src="learn/towns.js?v=14"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=47"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=118"></script><script src="learn/places/kyrgyzstan-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=56"></script>
+</body></html>
