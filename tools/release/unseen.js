@@ -1,0 +1,8 @@
+// Since when every view is there, for the word "New" (learn/unseen.js): node tools/release/unseen.js   (part of build.sh)
+// views.json: {view: day, or 0 for the old ones}. A view of the catalog that is not in it is new today. To take a view out of "New", write 0.
+"use strict";
+const fs = require("fs"), path = require("path"), root = path.join(__dirname, "../.."), list = path.join(__dirname, "views.json"), file = path.join(root, "geoguessr/learn/unseen.js"), window = {}; new Function("window", fs.readFileSync(path.join(root, "geoguessr/learn/catalog.js"), "utf8"))(window);
+const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, old = JSON.parse(fs.readFileSync(list, "utf8")), now = {}, born = {}, put = (f, t) => { if (fs.readFileSync(f, "utf8") !== t) fs.writeFileSync(f, t); };
+for (const m of window.LEARN_CATALOG.maps) { const days = m.modes.map(o => now[`${m.key}/${o.id}`] = old[`${m.key}/${o.id}`] ?? today), first = days.every(Boolean) ? [...days].sort()[0] : 0; if (first) born[m.key] = first; m.modes.forEach((o, i) => { if (days[i] && days[i] !== first) born[`${m.key}/${o.id}`] = days[i]; }); }
+put(list, "{\n" + Object.keys(now).sort().map(k => `${JSON.stringify(k)}: ${JSON.stringify(now[k])}`).join(",\n") + "\n}\n");
+const LINE = /const BORN = \{.*?\};/, t = fs.readFileSync(file, "utf8"); if (!LINE.test(t)) { console.log("FAIL unseen.js: no line BORN"); process.exit(1); } put(file, t.replace(LINE, `const BORN = ${JSON.stringify(born)};`)); console.log(`new views: ${Object.keys(born).join(" ") || "none"}`);

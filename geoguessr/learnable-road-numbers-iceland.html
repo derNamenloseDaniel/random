@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Road numbers of Iceland</title>
+<meta name="description" content="Road 54 is in the west. The first digit goes clockwise around the island and gives you one of 8 parts of Iceland.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Road numbers of Iceland">
+<meta property="og:description" content="Road 54 is in the west. The first digit goes clockwise around the island and gives you one of 8 parts of Iceland.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-iceland.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-iceland-1.jpg?v=618aaf51">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Road numbers of Iceland, 8 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-iceland.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=135"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=12"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/city-tips.js?v=4" data-cities="road-numbers-iceland.js?v=870528"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=7"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=62"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=40"></script><script src="learn/use.js?v=6"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=2"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=7"></script><script src="learn/related.js?v=15"></script>
+<script src="learn/data/iceland-roads.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Road numbers of Iceland", text:"Road 54 is in the west. The first digit goes clockwise around the island and gives you one of {n} parts of Iceland."}
+  },
+  key:"iceland-roads", id:"isroads", country:"Iceland", placeholder:"e.g. 54 or Akureyri", areaMap:"Digit map", always:["Reykjavík", "Akureyri"], left:["Reykjavík", "Keflavík", "Borgarnes", "Búðardalur", "Stykkishólmur", "Sauðárkrókur", "Siglufjörður", "Kirkjubæjarklaustur", "Patreksfjörður"], search:"iceland",
+  layers:[{
+    id:"1", label:"1st digit", unit:["area", "areas"], ask:"number", show:"key", rule:"The first digit decides.",
+    groups:{2:{n:"The south, east of the Þjórsá", h:350, s:66}, 3:{n:"Selfoss, Þingvellir, Gullfoss", h:140, s:46}, 4:{n:"Reykjavík and Reykjanes", h:46, s:84}, 5:{n:"The west, with Snæfellsnes", h:214, s:72}, 6:{n:"The Westfjords", h:24, s:82}, 7:{n:"From Hvammstangi to Siglufjörður", h:276, s:50}, 8:{n:"Akureyri and the northeast", h:184, s:56}, 9:{n:"The east, down to Höfn", h:322, s:58}},
+    hints:{6:"60 already starts in the west, north of Borgarnes.", 7:"76 goes to Siglufjörður. 82 to Dalvík is already in the area of 8."}
+  }],
+  introTitle:"How to read a road number",
+  intro:`<p>Yellow direction signs show the road number. The first digit gives you the part of the country: <b>54</b> is in the west.</p>
+    <p>The digits go <b>clockwise around the island</b>, from <b>2</b> in the south to <b>9</b> in the east.</p>
+    <p><b>1</b> is the ring road around the whole island. No other number starts with 1.</p>
+    <p>Two digits are main roads, three digits smaller ones. An <b>F</b> in front is a mountain road, only for four-wheel drive.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real roads
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/iceland", "Plonk It guide: Iceland", "All other clues for the country."]],
+  about:`The digits: Wikipedia in <a href="https://en.wikipedia.org/wiki/Roads_in_Iceland" target="_blank" rel="noopener">English</a> and <a href="https://is.wikipedia.org/wiki/Vegn%C3%BAmer" target="_blank" rel="noopener">Icelandic</a> (CC BY-SA 4.0), December 2026, in the English one also where every road starts and ends. Lines of the roads, coast, towns and the river Þjórsá: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. The areas are no official borders: every place has the digit that most roads around it have. 25, 26, 208 and 261 are asked without their line, because our map does not have it.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"From the south to the west", ch:"2 to 5", keys:["2", "3", "4", "5"], html:`Clockwise: 2, 3, 4, 5. Reykjavík, the capital, is in the area of 4. The river Þjórsá is the border between 2 and 3.`},
+    {layer:"1", t:"From the Westfjords to the east", ch:"6 to 9", keys:["6", "7", "8", "9"], html:`The circle goes on: 6, 7, 8, 9. Akureyri, the biggest town in the north, is in the area of 8.`},
+    {layer:"1", t:"All digits", ch:"all"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/iceland-roads.js?v=1"></script><script src="learn/towns.js?v=9"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=67"></script><script src="learn/sync.js?v=13"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=45"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=116"></script><script src="learn/places/iceland-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=54"></script>
+</body></html>

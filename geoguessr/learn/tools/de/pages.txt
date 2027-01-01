@@ -3697,7 +3697,7 @@ N with three digits, A and AP with two: the first digit gives the direction from
 Motorways along the coast
 = Autobahnen an der Küste
 7 is the Mediterranean, 8 the north coast and 9 Galicia.
-= 7 ist das Mittelmeer, 8 die Nordküste und 9 Galicien.
+= 7 ist das Mittelmeer, 8 die Nordküste und 9 Galicia.
 AC, LU, OU and PO. DP and EP are roads of one province only.
 = AC, LU, OU und PO. DP und EP gibt es nur in je einer Provinz.
 2xxx is green and 3xxx yellow in all three provinces.
@@ -3823,7 +3823,7 @@ First digit: direction. Second digit: distance. N-211 starts between the A-2 and
 N-432 starts between the A-4 and the A-5, 300 to 400 km from Madrid.
 = Die N-432 beginnt zwischen der A-4 und der A-5, 300 bis 400 km von Madrid.
 N-550 starts between the A-5 and the A-6, 500 km from Madrid. That leaves only Galicia.
-= Die N-550 beginnt zwischen der A-5 und der A-6, 500 km von Madrid. Da bleibt nur Galicien.
+= Die N-550 beginnt zwischen der A-5 und der A-6, 500 km von Madrid. Da bleibt nur Galicia.
 You do not have to learn every road. N with three digits, A and AP with two: the first digit gives the direction from Madrid. N-5xx is between the A-5 and the A-6.
 = Du musst nicht jede Straße lernen. N mit drei Ziffern, A und AP mit zwei: Die erste Ziffer zeigt die Richtung ab Madrid. N-5xx liegt zwischen der A-5 und der A-6.
 Valencia: count from north to south
@@ -8163,6 +8163,295 @@ on a slanted black band
 = auf schrägem schwarzem Band
 Sebastian Rittau
 = Sebastian Rittau
+## phone-codes-greece
+Greece phone codes: 2 digits
+= Vorwahlen Griechenland: 2 Ziffern
+21 is Athens, 28 is Crete. The first two digits of a phone number split Greece into {n} zones.
+= 21 ist Athen, 28 ist Kreta. Die ersten zwei Ziffern einer Telefonnummer teilen Griechenland in {n} Zonen.
+Greece
+= Griechenland
+e.g. 22410 12345 or Patras
+= z. B. 22410 12345 oder Patras
+Athens
+= Athen
+Athens and Piraeus
+= Athen und Piräus
+Central Greece and the Aegean Islands
+= Mittelgriechenland und die Ägäischen Inseln
+Thessaloniki and central Macedonia
+= Thessaloniki und Zentralmakedonien
+Thessaly and western Macedonia
+= Thessalien und Westmakedonien
+The northeast, with Kavala
+= Der Nordosten mit Kavala
+The west, with Corfu and Patras
+= Der Westen mit Korfu und Patras
+The Peloponnese
+= Die Peloponnes
+Crete
+= Kreta
+Only Athens, its suburbs and Piraeus.
+= Nur Athen, seine Vororte und Piräus.
+Lamia, Chalkida, Rhodes, Lesbos: nearly all islands in the Aegean Sea.
+= Lamia, Chalkida, Rhodos, Lesbos: fast alle Inseln in der Ägäis.
+From Florina to Serres, and down to Katerini.
+= Von Florina bis Serres und hinunter bis Katerini.
+Larissa, Volos and Kozani, and the islands of Skiathos and Skopelos.
+= Larissa, Volos und Kozani, dazu die Inseln Skiathos und Skopelos.
+Xanthi, Alexandroupoli, and the island of Thasos.
+= Xanthi, Alexandroupoli und die Insel Thasos.
+Ioannina, Patras and Pyrgos, and the islands along the coast.
+= Ioannina, Patras und Pyrgos, dazu die Inseln vor der Küste.
+Corinth, Tripoli and Kalamata, but not Patras.
+= Korinth, Tripoli und Kalamata, aber nicht Patras.
+Heraklion, Chania and Rethymno.
+= Heraklion, Chania und Rethymno.
+A number has ten digits. The first two give you the part of the country:
+= Eine Nummer hat zehn Ziffern. Die ersten zwei verraten den Teil des Landes:
+10 is Thessaloniki,
+= 10 ist Thessaloniki,
+10 is Heraklion.
+= 10 ist Heraklion.
+often follows after the area code:
+= folgt oft nach der Vorwahl:
+0 is Athens,
+= 0 ist Athen,
+410 is Rhodes.
+= 410 ist Rhodos.
+is mobile,
+= ist Mobilfunk,
+is for the whole country: no place.
+= gilt im ganzen Land: kein Ort.
+Wikipedia: Greek area codes
+= Wikipedia: Vorwahlen in Griechenland
+All codes with their towns.
+= Alle Vorwahlen mit ihren Orten.
+, compared with the list of Google's
+= , verglichen mit der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official: every place has the digits of the nearest town with a code, and every small island has only one zone. Towns:
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Ortes mit Vorwahl, jede kleine Insel nur eine Zone. Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 23, 24, 25
+= Der Norden: 23, 24, 25
+2310 is Thessaloniki, 2410 is Larissa, 2510 is Kavala. 25 is the northeast, 24 lies south of 23.
+= 2310 ist Thessaloniki, 2410 ist Larissa, 2510 ist Kavala. 25 ist der Nordosten, 24 liegt südlich von 23.
+The west and the south: 26, 27, 28
+= Der Westen und der Süden: 26, 27, 28
+2610 is Patras, 2710 is Tripoli, 2810 is Heraklion. 26 is the west coast, 27 the Peloponnese, 28 Crete.
+= 2610 ist Patras, 2710 ist Tripoli, 2810 ist Heraklion. 26 ist die Westküste, 27 die Peloponnes, 28 Kreta.
+Athens and the islands: 21, 22
+= Athen und die Inseln: 21, 22
+210 is only Athens. 22 begins right outside and goes far: 22310 is Lamia, 22410 is Rhodes, 22860 is Santorini.
+= 210 ist nur Athen. 22 beginnt gleich dahinter und reicht weit: 22310 ist Lamia, 22410 ist Rhodos, 22860 ist Santorin.
+All zones
+= Alle Zonen
+Easy to get wrong: Patras lies on the Peloponnese, but has 26. Skiathos has 24 and Thasos 25, most other islands in the Aegean Sea have 22.
+= Leicht zu verwechseln: Patras liegt auf der Peloponnes, hat aber 26. Skiathos hat 24 und Thasos 25, die meisten anderen Inseln in der Ägäis haben 22.
+First 2 digits
+= Erste 2 Ziffern
+## phone-codes-portugal
+Portugal phone codes: 2 digits
+= Vorwahlen Portugal: 2 Ziffern
+21 is Lisbon, 22 is Porto. The first two digits of a phone number split Portugal into {n} zones.
+= 21 ist Lissabon, 22 ist Porto. Die ersten zwei Ziffern einer Telefonnummer teilen Portugal in {n} Zonen.
+Portugal
+= Portugal
+e.g. 253 123 456 or Faro
+= z. B. 253 123 456 oder Faro
+First 2 digits
+= Erste 2 Ziffern
+Lisbon
+= Lissabon
+Porto
+= Porto
+The center, with Coimbra
+= Die Mitte mit Coimbra
+Leiria and the Tagus valley
+= Leiria und das Tal des Tejo
+The north, with Braga
+= Der Norden mit Braga
+Around Lisbon and Évora
+= Rund um Lissabon und Évora
+Along the Spanish border
+= Entlang der spanischen Grenze
+The south, with the Algarve
+= Der Süden mit der Algarve
+Madeira and the Azores
+= Madeira und die Azoren
+Only Lisbon and its suburbs, on both sides of the Tagus.
+= Nur Lissabon und seine Vororte, auf beiden Seiten des Tejo.
+Only Porto and its suburbs.
+= Nur Porto und seine Vororte.
+Coimbra, Aveiro and Viseu.
+= Coimbra, Aveiro und Viseu.
+Leiria, Santarém, and inland to Portalegre.
+= Leiria, Santarém und ins Land bis Portalegre.
+Braga, Viana do Castelo and Vila Real.
+= Braga, Viana do Castelo und Vila Real.
+Torres Vedras is north of Lisbon, Setúbal and Évora are south of it.
+= Torres Vedras liegt nördlich von Lissabon, Setúbal und Évora südlich davon.
+Bragança, Guarda and Castelo Branco.
+= Bragança, Guarda und Castelo Branco.
+Beja, Faro and the whole south coast.
+= Beja, Faro und die ganze Südküste.
+291 is Madeira, the other codes are the Azores.
+= 291 ist Madeira, die anderen Vorwahlen sind die Azoren.
+A number has nine digits. The first two give you the part of the country:
+= Eine Nummer hat neun Ziffern. Die ersten zwei verraten den Teil des Landes:
+3 is Braga,
+= 3 ist Braga,
+9 is Faro.
+= 9 ist Faro.
+Lisbon and Porto need only two:
+= Lissabon und Porto brauchen nur zwei:
+and
+= und
+. All other area codes have three digits.
+= . Alle anderen Vorwahlen haben drei Ziffern.
+is mobile,
+= ist Mobilfunk,
+are for the whole country: no place.
+= gelten im ganzen Land: kein Ort.
+Wikipedia: Portuguese area codes
+= Wikipedia: Vorwahlen in Portugal
+All codes with their towns.
+= Alle Vorwahlen mit ihren Orten.
+in Portuguese
+= auf Portugiesisch
+), compared with the list of Google's
+= ), verglichen mit der Liste von Googles
+libphonenumber
+= libphonenumber
+. The areas are not official: every place has the digits of the nearest town with a code, and the suburbs of Lisbon and Porto are set by hand. The Azores and Madeira are drawn smaller and closer. Towns:
+= . Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Ortes mit Vorwahl, die Vororte von Lissabon und Porto sind von Hand gesetzt. Die Azoren und Madeira sind kleiner und näher gezeichnet. Orte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+The north: 22, 25, 27
+= Der Norden: 22, 25, 27
+22 is only Porto. 253 is Braga and 259 Vila Real. 27 follows the border: 273 is Bragança, 271 is Guarda.
+= 22 ist nur Porto. 253 ist Braga und 259 Vila Real. 27 folgt der Grenze: 273 ist Bragança, 271 ist Guarda.
+The center: 23, 24
+= Die Mitte: 23, 24
+239 is Coimbra, 234 is Aveiro. 24 lies south of it: 244 is Leiria, 243 is Santarém, 245 is Portalegre.
+= 239 ist Coimbra, 234 ist Aveiro. 24 liegt südlich davon: 244 ist Leiria, 243 ist Santarém, 245 ist Portalegre.
+Around Lisbon: 21, 26
+= Rund um Lissabon: 21, 26
+21 is only Lisbon. 26 is on both sides of it: 261 is Torres Vedras, 265 is Setúbal, 266 is Évora.
+= 21 ist nur Lissabon. 26 liegt auf beiden Seiten davon: 261 ist Torres Vedras, 265 ist Setúbal, 266 ist Évora.
+The south and the islands: 28, 29
+= Der Süden und die Inseln: 28, 29
+284 is Beja, 289 is Faro. 291 is Madeira, 296 is Ponta Delgada in the Azores.
+= 284 ist Beja, 289 ist Faro. 291 ist Madeira, 296 ist Ponta Delgada auf den Azoren.
+All zones
+= Alle Zonen
+Easy to get wrong: Évora has 266, but Beja has 284. Portalegre is close to Spain, but has 245.
+= Leicht zu verwechseln: Évora hat 266, Beja aber 284. Portalegre liegt nah an Spanien, hat aber 245.
+## road-numbers-iceland
+Road numbers of Iceland
+= Straßennummern in Island
+Road 54 is in the west. The first digit goes clockwise around the island and gives you one of {n} parts of Iceland.
+= Die 54 liegt im Westen. Die erste Ziffer läuft im Uhrzeigersinn um die Insel und verrät dir einen von {n} Teilen Islands.
+Iceland
+= Island
+e.g. 54 or Akureyri
+= z. B. 54 oder Akureyri
+The first digit decides.
+= Die erste Ziffer entscheidet.
+Digit map
+= Ziffernkarte
+1st digit
+= 1. Ziffer
+area
+= Gebiet
+areas
+= Gebiete
+How to read a road number
+= So liest du eine Straßennummer
+The south, east of the Þjórsá
+= Der Süden, östlich der Þjórsá
+Selfoss, Þingvellir, Gullfoss
+= Selfoss, Þingvellir, Gullfoss
+Reykjavík and Reykjanes
+= Reykjavík und Reykjanes
+The west, with Snæfellsnes
+= Der Westen mit Snæfellsnes
+The Westfjords
+= Die Westfjorde
+From Hvammstangi to Siglufjörður
+= Von Hvammstangi bis Siglufjörður
+Akureyri and the northeast
+= Akureyri und der Nordosten
+The east, down to Höfn
+= Der Osten, bis Höfn
+60 already starts in the west, north of Borgarnes.
+= Die 60 beginnt schon im Westen, nördlich von Borgarnes.
+76 goes to Siglufjörður. 82 to Dalvík is already in the area of 8.
+= Die 76 führt nach Siglufjörður. Die 82 nach Dalvík gehört schon zur 8.
+Yellow direction signs show the road number. The first digit gives you the part of the country:
+= Gelbe Wegweiser zeigen die Straßennummer. Die erste Ziffer verrät den Landesteil: Die
+is in the west.
+= liegt im Westen.
+The digits go
+= Die Ziffern laufen
+clockwise around the island
+= im Uhrzeigersinn um die Insel
+, from
+= , von der
+in the south to
+= im Süden bis zur
+in the east.
+= im Osten.
+is the ring road around the whole island. No other number starts with 1.
+= ist die Ringstraße um die ganze Insel. Keine andere Nummer beginnt mit 1.
+Two digits are main roads, three digits smaller ones. An
+= Zwei Ziffern sind Hauptstraßen, drei Ziffern kleinere. Ein
+in front is a mountain road, only for four-wheel drive.
+= davor steht für eine Bergstraße, nur mit Allradantrieb erlaubt.
+Reykjavík
+= Reykjavík
+Akureyri
+= Akureyri
+Plonk It guide: Iceland
+= Plonk-It-Guide: Island
+All other clues for the country.
+= Alle anderen Hinweise zum Land.
+The digits: Wikipedia in
+= Die Ziffern: Wikipedia auf
+English
+= Englisch
+and
+= und
+Icelandic
+= Isländisch
+(CC BY-SA 4.0), December 2026, in the English one also where every road starts and ends. Lines of the roads, coast, towns and the river Þjórsá:
+= (CC BY-SA 4.0), Dezember 2026, in der englischen auch Anfang und Ende jeder Straße. Verlauf der Straßen, Küste, Orte und der Fluss Þjórsá:
+. The areas are no official borders: every place has the digit that most roads around it have. 25, 26, 208 and 261 are asked without their line, because our map does not have it.
+= . Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Ziffer, die die meisten Straßen um ihn herum haben. 25, 26, 208 und 261 werden ohne ihre Linie abgefragt, weil sie auf unserer Karte fehlt.
+From the south to the west
+= Vom Süden in den Westen
+2 to 5
+= 2 bis 5
+Clockwise: 2, 3, 4, 5. Reykjavík, the capital, is in the area of 4. The river Þjórsá is the border between 2 and 3.
+= Im Uhrzeigersinn: 2, 3, 4, 5. Reykjavík, die Hauptstadt, liegt im Gebiet der 4. Der Fluss Þjórsá ist die Grenze zwischen 2 und 3.
+From the Westfjords to the east
+= Von den Westfjorden in den Osten
+6 to 9
+= 6 bis 9
+The circle goes on: 6, 7, 8, 9. Akureyri, the biggest town in the north, is in the area of 8.
+= Der Kreis geht weiter: 6, 7, 8, 9. Akureyri, die größte Stadt im Norden, liegt im Gebiet der 8.
+All digits
+= Alle Ziffern
+all
+= alle
+Ready for the quiz
+= Bereit für das Quiz
 ## road-numbers-ireland
 R roads of Ireland
 = R-Straßen in Irland
@@ -8347,6 +8636,127 @@ Cornwall, near Plymouth
 = Cornwall, nahe Plymouth
 Bill Booth
 = Bill Booth
+## road-numbers-new-zealand
+State highways of New Zealand
+= State Highways in Neuseeland
+Highway 85 is in Otago. The tens count from north to south and give you one of {n} parts of New Zealand.
+= Der Highway 85 liegt in Otago. Die Zehner zählen von Nord nach Süd und verraten dir einen von {n} Teilen Neuseelands.
+New Zealand
+= Neuseeland
+e.g. 45 or Dunedin
+= z. B. 45 oder Dunedin
+Digit map
+= Ziffernkarte
+Tens
+= Zehner
+area
+= Gebiet
+areas
+= Gebiete
+The first of two digits decides.
+= Die erste von zwei Ziffern entscheidet.
+Northland and Auckland
+= Northland und Auckland
+Waikato, Coromandel, Tauranga
+= Waikato, Coromandel, Tauranga
+From Rotorua to the East Cape
+= Von Rotorua bis zum East Cape
+Taranaki and the volcanoes
+= Taranaki und die Vulkane
+From Napier to Wellington
+= Von Napier bis Wellington
+Nelson, Blenheim, Westport
+= Nelson, Blenheim, Westport
+Canterbury, to the West Coast
+= Canterbury, bis zur Westküste
+Otago
+= Otago
+Southland
+= Southland
+20 is an exception: it stays in Auckland.
+= Die 20 ist eine Ausnahme: Sie bleibt in Auckland.
+31 and 39 are in the west, south of Hamilton.
+= 31 und 39 liegen im Westen, südlich von Hamilton.
+73 crosses the mountains to the West Coast.
+= Die 73 führt über die Berge zur Westküste.
+80 goes up to Mount Cook, 83 comes from the coast north of Oamaru.
+= Die 80 führt zum Mount Cook, die 83 kommt von der Küste nördlich von Oamaru.
+How to read a highway number
+= So liest du eine Highway-Nummer
+State highways have a white number on a
+= State Highways haben eine weiße Nummer auf
+red shield
+= rotem Schild
+. With
+= . Bei
+two digits
+= zwei Ziffern
+the first one gives you the part of the country:
+= verrät die erste den Landesteil: Die
+is in Otago.
+= liegt in Otago.
+Green sign for a junction with the numbers 65 and 7 on red shields
+= Grünes Schild an einer Kreuzung mit den Nummern 65 und 7 auf roten Schildern
+5 to Nelson, 7 to Christchurch
+= 5 nach Nelson, 7 nach Christchurch
+Springs Junction, in the north of the South Island
+= Springs Junction, im Norden der Südinsel
+MattyJ44
+= MattyJ44
+The tens count from north to south:
+= Die Zehner zählen von Nord nach Süd:
+10 to 59
+= 10 bis 59
+are on the North Island,
+= liegen auf der Nordinsel,
+60 to 99
+= 60 bis 99
+on the South Island.
+= auf der Südinsel.
+One digit is a long road:
+= Eine Ziffer ist eine lange Straße: Die
+is on both islands,
+= gibt es auf beiden Inseln,
+2 to 5
+= 2 bis 5
+on the North Island,
+= auf der Nordinsel,
+6 to 8
+= 6 bis 8
+Wellington
+= Wellington
+Auckland
+= Auckland
+Plonk It guide: New Zealand
+= Plonk-It-Guide: Neuseeland
+All other clues for the country.
+= Alle anderen Hinweise zum Land.
+Blocks of numbers:
+= Nummernblöcke:
+NZ Transport Agency
+= NZ Transport Agency
+(CC BY-SA 4.0), December 2026, there also where every highway starts and ends. Lines of the roads, coast, towns, rivers and lakes:
+= (CC BY-SA 4.0), Dezember 2026, dort auch Anfang und Ende jedes Highways. Verlauf der Straßen, Küste, Orte, Flüsse und Seen:
+. The areas are no official borders: every place has the tens that most highways around it have. Not in the quiz: very short highways, and 32 and 47, because our map has a gap there.
+= . Die Gebiete sind keine amtlichen Grenzen: Jeder Ort hat die Zehner, die die meisten Highways um ihn herum haben. Nicht im Quiz: sehr kurze Highways sowie 32 und 47, weil unsere Karte dort eine Lücke hat.
+North Island: 10 to 59
+= Nordinsel: 10 bis 59
+North Island
+= Nordinsel
+Count from north to south. 10, 12 and 16 are around Auckland and north of it. 53, 58 and 59 are close to Wellington, the capital.
+= Zähle von Nord nach Süd. 10, 12 und 16 liegen bei Auckland und nördlich davon. 53, 58 und 59 liegen nah an Wellington, der Hauptstadt.
+South Island: 60 to 99
+= Südinsel: 60 bis 99
+South Island
+= Südinsel
+The count goes on from north to south. 60 starts near Nelson, 75 in Christchurch and 88 in Dunedin. 94 ends at Milford Sound.
+= Es geht von Nord nach Süd weiter. Die 60 beginnt bei Nelson, die 75 in Christchurch und die 88 in Dunedin. Die 94 endet am Milford Sound.
+Both islands
+= Beide Inseln
+both islands
+= beide Inseln
+Ready for the quiz
+= Bereit für das Quiz
 ## road-numbers-poland
 Road numbers of Poland
 = Straßennummern in Polen

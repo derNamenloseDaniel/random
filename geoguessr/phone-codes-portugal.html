@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-portugal.html" data-view="2"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Portugal phone codes: 2 digits</title>
+<meta name="description" content="21 is Lisbon, 22 is Porto. The first two digits of a phone number split Portugal into 9 zones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Portugal phone codes: 2 digits">
+<meta property="og:description" content="21 is Lisbon, 22 is Porto. The first two digits of a phone number split Portugal into 9 zones.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-portugal.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-portugal-2.jpg?v=59135cd4">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portugal phone codes: 2 digits, 9 zones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-portugal.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=135"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=12"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=7"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=62"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=40"></script><script src="learn/use.js?v=6"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=2"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=7"></script><script src="learn/related.js?v=15"></script>
+<script src="learn/data/portugal-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    2:{title:"Portugal phone codes: 2 digits", text:"21 is Lisbon, 22 is Porto. The first two digits of a phone number split Portugal into {n} zones."}
+  },
+  key:"portugal-phone", id:"ptcodes", country:"Portugal", placeholder:"e.g. 253 123 456 or Faro", search:"portugal phone", always:["Lisbon"],
+  layers:[{
+    id:"2", label:"First 2 digits", unit:["zone", "zones"], ask:"number", show:"abbr", beside:true,
+    groups:{21:{n:"Lisbon", h:350, s:66}, 22:{n:"Porto", h:322, s:58}, 23:{n:"The center, with Coimbra", h:214, s:72}, 24:{n:"Leiria and the Tagus valley", h:140, s:46}, 25:{n:"The north, with Braga", h:46, s:84}, 26:{n:"Around Lisbon and Évora", h:276, s:50}, 27:{n:"Along the Spanish border", h:24, s:82}, 28:{n:"The south, with the Algarve", h:184, s:56}, 29:{n:"Madeira and the Azores", h:92, s:50}},
+    hints:{21:"Only Lisbon and its suburbs, on both sides of the Tagus.", 22:"Only Porto and its suburbs.", 23:"Coimbra, Aveiro and Viseu.", 24:"Leiria, Santarém, and inland to Portalegre.", 25:"Braga, Viana do Castelo and Vila Real.", 26:"Torres Vedras is north of Lisbon, Setúbal and Évora are south of it.", 27:"Bragança, Guarda and Castelo Branco.", 28:"Beja, Faro and the whole south coast.", 29:"291 is Madeira, the other codes are the Azores."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>A number has nine digits. The first two give you the part of the country: <b>25</b>3 is Braga, <b>28</b>9 is Faro.</p>
+    <p>Lisbon and Porto need only two: <b>21</b> and <b>22</b>. All other area codes have three digits.</p>
+    <ul><li><b>9</b> is mobile, <b>800</b> and <b>808</b> are for the whole country: no place.</li></ul>`,
+  // real codes, written as on signs: mostly groups of three
+  formats(key, rnd) {
+    const all = LEARN_DATA.codes[key].split(" "), c = all[rnd(0, all.length - 1)], n = k => Array.from({length:k}, () => rnd(0, 9)).join(""), x = c.slice(2) || String(rnd(3, 8)), a = n(3), b = n(3), three = `{}${x} ${a} ${b}`, two = `{}${x} ${a.slice(0, 2)} ${a[2]}${b[0]} ${b.slice(1)}`;
+    return [three, three, three, `{}${x}${a}${b}`, `{}${x}-${a}-${b}`, two, `Tel. ${three}`, `Tel: ${three}`, `Telef. {}${x}${a}${b}`, `☎ ${three}`, `+351 ${three}`, `(+351) ${three}`];
+  },
+  parse(text) { return text.replace(/^\D*(\+|00)\s*351/, "").replace(/\D/g, ""); }, // without +351, digits only
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Portugal", "Wikipedia: Portuguese area codes", "All codes with their towns."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Portugal" target="_blank" rel="noopener">Wikipedia</a> (<a href="https://pt.wikipedia.org/wiki/N%C3%BAmeros_de_telefone_em_Portugal" target="_blank" rel="noopener">in Portuguese</a>), compared with the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. The areas are not official: every place has the digits of the nearest town with a code, and the suburbs of Lisbon and Porto are set by hand. The Azores and Madeira are drawn smaller and closer. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"The north: 22, 25, 27", ch:"22 25 27", keys:["22", "25", "27"], html:`22 is only Porto. 253 is Braga and 259 Vila Real. 27 follows the border: 273 is Bragança, 271 is Guarda.`},
+    {t:"The center: 23, 24", ch:"23 24", keys:["23", "24"], html:`239 is Coimbra, 234 is Aveiro. 24 lies south of it: 244 is Leiria, 243 is Santarém, 245 is Portalegre.`},
+    {t:"Around Lisbon: 21, 26", ch:"21 26", keys:["21", "26"], html:`21 is only Lisbon. 26 is on both sides of it: 261 is Torres Vedras, 265 is Setúbal, 266 is Évora.`},
+    {t:"The south and the islands: 28, 29", ch:"28 29", keys:["28", "29"], html:`284 is Beja, 289 is Faro. 291 is Madeira, 296 is Ponta Delgada in the Azores.`},
+    {t:"All zones", ch:"all", html:`Easy to get wrong: Évora has 266, but Beja has 284. Portalegre is close to Spain, but has 245.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/portugal-phone.js?v=1"></script><script src="learn/towns.js?v=9"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=67"></script><script src="learn/sync.js?v=13"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=45"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=116"></script><script src="learn/places/portugal-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=54"></script>
+</body></html>

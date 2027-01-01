@@ -711,7 +711,7 @@ function answer(k) {
   if (!pick && !panes[0].sees(...REG[mode][Q.key].l[0])) fit();
   score(); chips(); paint(); if (k && !pick) leadTo(REG[mode][Q.key].l);
 }
-Round.kit = {at:() => [C.id, mode, C.id + "|" + bestKey("all", false) + "|" + kind() + (Round.rush ? ".r" + Round.rush : "")], pre:() => "", name:f => areaOf(f), begin:ids => { if (typeof lesson !== "undefined" && lesson) return; begin(ids, false, "all"); }};
+Round.kit = {at:() => [C.id, mode, C.id + "|" + bestKey("all", false) + "|" + kind() + (Round.rush ? ".r" + Round.rush : "")], title:() => `Vorwahlen ${C.country}, ${mode}-stellig`, pre:() => "", name:f => areaOf(f), begin(ids) { if (typeof lesson !== "undefined" && lesson) return; const all = asked(Object.keys(REG[mode]), kind()); begin(ids.every(id => all.includes(id)) ? ids : asked([...new Set(ids.map(areaOf))], kind()) /* they were asked in another way: pieces or whole codes */, false, "all"); }};
 function finish() {
   clearInterval(tick); const ms = performance.now() - Q.t0, miss = [...Q.missed], codes = [...new Set(miss.map(areaOf))], id = bestKey(Q.set, Q.row, Q.type) + Round.key(Q.rush) + Round.manyKey(Q.some), team = Duel.own(Q), fixed = !team && !["retry", "due"].includes(Q.set), old = BEST[id], rec = fixed && (!old || ms < old);
   if (rec) { BEST[id] = Math.round(ms); store.set("best", BEST); }
@@ -764,7 +764,7 @@ function looks() { // which map style, and whether the phone code areas are visi
 function setRoad(v) { road = v && !!GEO; if (!lesson) store.set("road", road); HIST.follow(); looks(); if (road && !lesson) simpleView(false); if (!live() && !guide && !shown) show(null); foldSide(); paint(); if (guide) $("#gr").textContent = road ? "Auf der Lernkarte zeigen" : "Auf der Straßenkarte zeigen"; picker?.refresh(); }
 function setMode(m) {
   if (m === mode && panes[0].gL) return; const on = live(), row = Q?.row; if (Q) stop(); guide = tour = null; { const was = near2d; leave2d(); if (was) fit(); } mode = m; store.set("mode", m); HIST.headed(m); pitchAt(m); shown = pinned = hov = null;
-  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); dueSigns(); $("#ph").textContent = "Vorwahlen"; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
+  $("#m2").setAttribute("aria-pressed", m === 2); $("#m3").setAttribute("aria-pressed", m === 3); window.Unseen?.here(m); dueSigns(); $("#ph").textContent = "Vorwahlen"; if (GEO) $("#tour").hidden = m === 3; // 3 digits have hundreds of borders: they are in the details of each region
   fillSets(); $("#shade").hidden = mode === 2; draw(); show(null); chips(); if (on) begin(undefined, row); picker?.refresh(); HIST.follow();
 }
 const pickMode = m => { setMode(m); dispatchEvent(new CustomEvent("level", {detail:m})); }; $("#m2").onclick = () => pickMode(2); $("#m3").onclick = () => pickMode(3); /* the user chose it: the lesson follows */ if (GEO) $("#tour").onclick = () => openGuide(0, GEO.borders[mode]);

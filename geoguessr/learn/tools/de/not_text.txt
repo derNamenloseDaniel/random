@@ -27,7 +27,7 @@ pointerup
 some
 touch
 tried
-world
+2x world
 
 ## avatars.js
 #6b8fc9
@@ -51,7 +51,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-125x all
+129x all
 asia
 7x continents
 2x country
@@ -533,6 +533,7 @@ land
 late
 learnable-maps.png
 lesson
+live
 2x m-yes
 mexico-phone
 mexico-states
@@ -890,6 +891,7 @@ us
 #ffd9a8
 #fff
 5x bar
+beforeend
 bollard
 chevron
 city
@@ -924,7 +926,7 @@ lines
 list
 3x maps
 3x me
-4x menu
+5x menu
 more
 2x news
 6x next
@@ -949,7 +951,8 @@ world
 &type=find
 ?teach
 2x all
-due
+beforeend
+2x due
 hsl({0} {1}% {2}%)
 3x is
 known
@@ -959,6 +962,8 @@ m-list
 m-rise
 map
 mixed
+news
+2x next
 us
 {0}?mode={1}&set={2}{3}&view=code{4}&quiz
 {0}?mode={1}&view=code
@@ -1092,7 +1097,7 @@ b-road
 2x back
 3x bad
 bare
-2x beforeend
+3x beforeend
 blind
 4x cities
 class="own"
@@ -1373,7 +1378,7 @@ win
 #write
 5x .tbody
 .tfoot
-8x .tmsg
+9x .tmsg
 2x .wtip
 2x .wtop
 /From
@@ -1421,6 +1426,7 @@ title
 ## towns.js
 /learn/
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
+Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
 Bolivien=Bolivia|Brasilien=Brazil|Kambodscha=Cambodia
 Brasília|São Paulo|Rio de Janeiro|Fortaleza|Salvador|Belo Horizonte|Manaus|Curit...#0adeda
@@ -1430,15 +1436,18 @@ Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵn
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
 Kolkata|Agartala|Dispur|Dhaka|Bengaluru|Imphal|Mumbai|Bhopal|Raipur|Chandigarh|S...#5ac4fc
 Kuala Lumpur|George Town|Alor Setar|Kangar|Ipoh|Shah Alam|Seremban|Malacca City|...#bb007f
+Lisbon|Porto|Braga|Coimbra|Leiria|Setúbal|Funchal|Viseu|Aveiro|Faro|Évora|Guarda...#751635
 Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo...#814406
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
+Reykjavík
 Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha
 Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheo...#9a7245
 Stockholm|Uppsala|Nyköping|Linköping|Jönköping|Växjö|Kalmar|Visby|Karlskrona|Mal...#2f9cba
 Washington|Boise|Sacramento|Phoenix|Salt Lake City|Denver|Cheyenne|Oklahoma City...#05ca61
+Wellington
 Wien|Bregenz|Innsbruck|Salzburg|Linz|St. Pölten|Eisenstadt|Graz|Klagenfurt
 Zürich|Bern|Luzern|Altdorf|Schwyz|Sarnen|Stans|Glarus|Zug|Fribourg|Solothurn|Bas...#33530e
 india
@@ -1450,6 +1459,11 @@ m-gain
 m-list
 m-side
 
+## unseen.js
+pageshow
+storage
+synced
+
 ## version.js
 better
 en
@@ -1457,12 +1471,12 @@ fixed
 icon
 new
 notes
-3x numeric
-2x short
+2x numeric
+short
 small
 two
 vnotes
-vroad
+vplan
 
 ## chevrons-world
 AU JP NP BD
@@ -1560,7 +1574,6 @@ Gothenburg
 Havana
 2x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone
@@ -1616,7 +1629,6 @@ Tamil
 
 ## data phone-codes-argentina
 Choya
-Real del Padre
 4x Tierra del Fuego
 
 ## data phone-codes-brazil
@@ -1647,7 +1659,6 @@ None
 
 ## data phone-codes-mexico
 2x Mazatán
-Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa
@@ -1684,7 +1695,6 @@ Gothenburg
 Havana
 3x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone
@@ -1747,7 +1757,6 @@ Gothenburg
 Havana
 2x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone
@@ -1812,7 +1821,6 @@ Asia
 City of Isabela
 Fourth District of Quezon
 Jordan
-Real
 Zaragoza
 
 ## data provinces-spain
@@ -1898,7 +1906,6 @@ Plate
 
 ## data states-mexico
 2x Mazatán
-Real de Catorce
 Santiago Mexquititlán Barrio 4to.
 Tequila
 2x Xalapa
@@ -1926,7 +1933,6 @@ Gothenburg
 Havana
 2x Ithaca
 Jordan
-Junction
 Laurel
 6x Lebanon
 Limestone

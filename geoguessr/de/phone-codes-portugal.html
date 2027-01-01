@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-portugal.html" data-view="2"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen Portugal: 2 Ziffern</title>
+<meta name="description" content="21 ist Lissabon, 22 ist Porto. Die ersten zwei Ziffern einer Telefonnummer teilen Portugal in 9 Zonen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen Portugal: 2 Ziffern">
+<meta property="og:description" content="21 ist Lissabon, 22 ist Porto. Die ersten zwei Ziffern einer Telefonnummer teilen Portugal in 9 Zonen.">
+<meta property="og:url" content="https://learnablemaps.com/de/phone-codes-portugal.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-portugal-2.jpg?v=a90ffa59">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen Portugal: 2 Ziffern, 9 Zonen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-portugal.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=a1a35d"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=29504e"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=62"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=0a5965"></script><script src="learn/catalog.js?v=453d47"></script><script src="learn/use.js?v=89cef8"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=f82fc3"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=4bf99e"></script><script src="learn/related.js?v=92d614"></script>
+<script src="../learn/data/portugal-phone.js?v=1"></script><script src="learn/names/portugal-phone.js?v=69d0ca"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    2:{title:"Vorwahlen Portugal: 2 Ziffern", text:"21 ist Lissabon, 22 ist Porto. Die ersten zwei Ziffern einer Telefonnummer teilen Portugal in {n} Zonen."}
+  },
+  key:"portugal-phone", id:"ptcodes", country:"Portugal", placeholder:"z. B. 253 123 456 oder Faro", search:"portugal phone", always:["Lissabon"],
+  layers:[{
+    id:"2", label:"Erste 2 Ziffern", unit:["Zone", "Zonen"], ask:"number", show:"abbr", beside:true,
+    groups:{21:{n:"Lissabon", h:350, s:66}, 22:{n:"Porto", h:322, s:58}, 23:{n:"Die Mitte mit Coimbra", h:214, s:72}, 24:{n:"Leiria und das Tal des Tejo", h:140, s:46}, 25:{n:"Der Norden mit Braga", h:46, s:84}, 26:{n:"Rund um Lissabon und Évora", h:276, s:50}, 27:{n:"Entlang der spanischen Grenze", h:24, s:82}, 28:{n:"Der Süden mit der Algarve", h:184, s:56}, 29:{n:"Madeira und die Azoren", h:92, s:50}},
+    hints:{21:"Nur Lissabon und seine Vororte, auf beiden Seiten des Tejo.", 22:"Nur Porto und seine Vororte.", 23:"Coimbra, Aveiro und Viseu.", 24:"Leiria, Santarém und ins Land bis Portalegre.", 25:"Braga, Viana do Castelo und Vila Real.", 26:"Torres Vedras liegt nördlich von Lissabon, Setúbal und Évora südlich davon.", 27:"Bragança, Guarda und Castelo Branco.", 28:"Beja, Faro und die ganze Südküste.", 29:"291 ist Madeira, die anderen Vorwahlen sind die Azoren."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Eine Nummer hat neun Ziffern. Die ersten zwei verraten den Teil des Landes: <b>25</b>3 ist Braga, <b>28</b>9 ist Faro.</p>
+    <p>Lissabon und Porto brauchen nur zwei: <b>21</b> und <b>22</b>. Alle anderen Vorwahlen haben drei Ziffern.</p>
+    <ul><li><b>9</b> ist Mobilfunk, <b>800</b> und <b>808</b> gelten im ganzen Land: kein Ort.</li></ul>`,
+  // real codes, written as on signs: mostly groups of three
+  formats(key, rnd) {
+    const all = LEARN_DATA.codes[key].split(" "), c = all[rnd(0, all.length - 1)], n = k => Array.from({length:k}, () => rnd(0, 9)).join(""), x = c.slice(2) || String(rnd(3, 8)), a = n(3), b = n(3), three = `{}${x} ${a} ${b}`, two = `{}${x} ${a.slice(0, 2)} ${a[2]}${b[0]} ${b.slice(1)}`;
+    return [three, three, three, `{}${x}${a}${b}`, `{}${x}-${a}-${b}`, two, `Tel. ${three}`, `Tel: ${three}`, `Telef. {}${x}${a}${b}`, `☎ ${three}`, `+351 ${three}`, `(+351) ${three}`];
+  },
+  parse(text) { return text.replace(/^\D*(\+|00)\s*351/, "").replace(/\D/g, ""); }, // without +351, digits only
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Portugal", "Wikipedia: Vorwahlen in Portugal", "Alle Vorwahlen mit ihren Orten."]],
+  about:`Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Portugal" target="_blank" rel="noopener">Wikipedia</a> (<a href="https://pt.wikipedia.org/wiki/N%C3%BAmeros_de_telefone_em_Portugal" target="_blank" rel="noopener">auf Portugiesisch</a>), verglichen mit der Liste von Googles <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Ortes mit Vorwahl, die Vororte von Lissabon und Porto sind von Hand gesetzt. Die Azoren und Madeira sind kleiner und näher gezeichnet. Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Der Norden: 22, 25, 27", en:"The north: 22, 25, 27", ch:"22 25 27", keys:["22", "25", "27"], html:`22 ist nur Porto. 253 ist Braga und 259 Vila Real. 27 folgt der Grenze: 273 ist Bragança, 271 ist Guarda.`},
+    {t:"Die Mitte: 23, 24", en:"The center: 23, 24", ch:"23 24", keys:["23", "24"], html:`239 ist Coimbra, 234 ist Aveiro. 24 liegt südlich davon: 244 ist Leiria, 243 ist Santarém, 245 ist Portalegre.`},
+    {t:"Rund um Lissabon: 21, 26", en:"Around Lisbon: 21, 26", ch:"21 26", keys:["21", "26"], html:`21 ist nur Lissabon. 26 liegt auf beiden Seiten davon: 261 ist Torres Vedras, 265 ist Setúbal, 266 ist Évora.`},
+    {t:"Der Süden und die Inseln: 28, 29", en:"The south and the islands: 28, 29", ch:"28 29", keys:["28", "29"], html:`284 ist Beja, 289 ist Faro. 291 ist Madeira, 296 ist Ponta Delgada auf den Azoren.`},
+    {t:"Alle Zonen", en:"All zones", ch:"alle", html:`Leicht zu verwechseln: Évora hat 266, Beja aber 284. Portalegre liegt nah an Spanien, hat aber 245.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/portugal-phone.js?v=1"></script><script src="learn/towns.js?v=9d2199"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=006a75"></script><script src="learn/sync.js?v=5e978a"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=dd0df4"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=ec399f"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=a3f584"></script><script src="../learn/places/portugal-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=d9de27"></script>
+</body></html>

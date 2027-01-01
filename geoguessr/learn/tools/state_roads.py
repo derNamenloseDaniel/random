@@ -1,6 +1,7 @@
 """The road maps of the pages about states, provinces, districts and cantons: python state_roads.py <geo dir> <cities500.txt> <learn dir> <key> [road files ...]
 key = usa-states (also for usa-signs), canada-provinces (also for canada-signs), mexico-states, brazil-states, germany-states (also for germany-districts), austria-states, switzerland-cantons,
-ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, netherlands-roads, belgium-roads, sweden-phone,
+ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, new-zealand-roads and iceland-roads (roads and towns: new_zealand_roads.py, iceland_roads.py),
+netherlands-roads, belgium-roads, sweden-phone, greece-phone and portugal-phone (towns: greece_phone.py, portugal_phone.py),
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
 australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
@@ -32,10 +33,13 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "spain-provinces": (q.Proj(-9.4, 43.9, 60), "ESP", "ES", 5, .35, 60, (-25, 22, 14, 52)),
        "peru-provinces": (q.Proj(-81.4, 0.1, 50), "PER", "PE", 5, .35, 45, (-92, -28, -58, 10)),
        "japan-prefectures": (q.Proj(122.6, 45.8, 42), "JPN", "JP", 5, .35, 60, (105, 15, 165, 58)),
+       "new-zealand-roads": (q.Proj(166.2, -34.2, 50), "NZL", "NZ", 5, .3, 30, (164, -49, 180, -33)),
+       "iceland-roads": (q.Proj(-24.6, 66.6, 60), "ISL", "IS", 5, .3, 30, (-27, 62, -11, 68)),
        "ireland-roads": (q.Proj(-10.7, 55.45, 100), "IRL", "IE", 5, .35, 45, (-20, 48, 4, 59)),
        "britain-roads": (q.Proj(-8.8, 60.95, 40), "GBR", "GB", 5, .35, 45, (-30, 44, 24, 65)),
        "poland-roads": (q.Proj(14.0, 54.95, 75), "POL", "PL", 5, .35, 45, (1, 43, 37, 60)),
        "finland-roads": (q.Proj(19.0, 70.15, 32), "FIN", "FI", 5, .35, 45, (-8, 54, 60, 74)),
+       "greece-phone": (q.Proj(19.3, 41.8, 72), "GRC", "GR", 5, .35, 45, (5, 28, 45, 50)), "portugal-phone": (q.Proj(-9.55, 42.2, 100), "PRT", "PT", 5, .35, 45, (-12, 28, 12, 50)),
        "sweden-phone": (q.Proj(10.8, 69.1, 30), "SWE", "SE", 5, .35, 45, (-8, 48, 45, 75)), "netherlands-roads": (q.Proj(3.2, 53.65, 128), "NLD", "NL", 5, .35, 45, (-1, 48.5, 12, 56)), "belgium-roads": (q.Proj(2.4, 51.6, 150), "BEL", "BE", 5, .35, 45, (-1, 47, 11, 54)),
        "thailand-roads": (q.Proj(97.2, 20.6, 50), "THA", "TH", 5, .35, 45, (80, -3, 123, 28)),
        "turkey-phone": (q.Proj(25.5, 42.3, 42), "TUR", "TR", 5, .35, 45, (8, 26, 62, 50)),
@@ -155,7 +159,7 @@ if FILES:
             used |= {c(p) for p in pts}
         R[n] = out
 else:
-    BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)]}; mine = own.buffer(1)
+    BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "GRC": [(19, 34, 30, 42), "Road"], "PRT": [(-10, 36, -6, 43), "Road"], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)]}; mine = own.buffer(1)
     if A3 == "MYS": mine = own.buffer(1).union(AREA["Q"])
     for f in rd(os.path.join(G, "ne_roads.geojson"))["features"]:
         p = f["properties"]; n = (p["name"] or "").strip()
@@ -176,10 +180,10 @@ for n, v in R.items():
     if ls: s = MultiLineString(ls); roads.append([n, q.line_path(s), round(s.length)])
 roads = [r for r in roads if r[1]]; roads.sort(key=lambda r: (not r[0].startswith(("I-", "A")), -r[2])) # the numbers of freeways are written first
 
-# ---- rivers, lakes, neighbors
+# ---- rivers, lakes, neighbors. The only river of Iceland there has two names, one of them wrong
 RV = collections.defaultdict(list)
 for f in rd(os.path.join(G, "rivers.geojson"))["features"]:
-    if f["geometry"] and f["geometry"]["coordinates"] and shape(f["geometry"]).intersects(world): RV[f["properties"]["name"] or ""] += on_map(shape(f["geometry"]).intersection(world))
+    if f["geometry"] and f["geometry"]["coordinates"] and shape(f["geometry"]).intersects(world): RV["Þjórsá" if A3 == "ISL" else f["properties"]["name"] or ""] += on_map(shape(f["geometry"]).intersection(world))
 rivers = [r for r in ([n, q.line_path(thin(MultiLineString(v), TOL + .1))] for n, v in RV.items() if v) if r[1]]
 lk = []
 for f in rd(os.path.join(G, "ne_10m_lakes.geojson"))["features"]:

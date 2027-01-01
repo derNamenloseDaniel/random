@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/new-zealand-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"1":{"n":"Northland und Auckland"},"3":{"n":"Von Rotorua bis zum East Cape"},"4":{"n":"Taranaki und die Vulkane"},"5":{"n":"Von Napier bis Wellington"},"7":{"n":"Canterbury, bis zur Westküste"}}}}},"also":{"North Island":"Nordinsel","South Island":"Südinsel","West Coast":["West-Coast-Straße","Westküste"]}});

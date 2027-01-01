@@ -24,7 +24,7 @@
   const skill = e => { const t = (e.type || "find").replace(/(.)w$/, "$1"); return /^(find|name|high|split)$/.test(t) ? "place" : t; }, topic = (e, set = e.set) => [e.store, e.mode, set, skill(e)].join("|");
   const setsNow = () => { const s = load("learn.sets", {}); for (const k in s) { if (/\.sv(\.|$)/.test(k)) s[k].sv = 1; if (/\.terr(\.|$)/.test(k)) s[k].terr = 1; } return s; }; // older entries say it only in their name
   /* ---- the rounds of a whole quiz, mixed and played alone: the last 5, and for good the fastest one without a mistake and the fastest one with at least one. Each way to play has its own list.
-     learn.runs  {id: {s: store, m: mode, k: type and map, l: label, r: [the last ones], c: fastest without a mistake, w: fastest with mistakes, b: fewest mistakes as long as there is no c, f: the first one, only its numbers, o: a best time from before, nobody knows which kind}}
+     learn.runs  {id: {s: store, m: mode, k: type and map, r: [the last ones], c: fastest without a mistake, w: fastest with mistakes, b: fewest mistakes as long as there is no c, f: the first one, only its numbers, o: a best time from before, nobody knows which kind}}
      a round: [when, questions, missed (null: unknown), ms, every question with its time and result]. What is only repeated (missed, due, short) and what is only a part never gets here ---- */
   const LAST = 5, ROOM = 250000, KIND = ["ok", "hint", "hint2", "late", "no"], packed = (log, pre) => log.map(([k, t, w]) => `${k.startsWith(pre) ? k.slice(pre.length) : "/" + k}~${Math.min(46655, Math.round(t / 100)).toString(36)}${KIND.indexOf(w)}`).join("|");
   const logOf = (run, pre) => (run?.[4] || "").split("|").filter(Boolean).map(x => { const i = x.lastIndexOf("~"), k = x.slice(0, i); return [k[0] === "/" ? k.slice(1) : pre + k, parseInt(x.slice(i + 1, -1), 36) * 100, KIND[x.at(-1)]]; });
@@ -34,8 +34,8 @@
     if (!r.log || r.live || r.row || r.some || r.set === "due" || r.set === "short" || !counts({store:r.store, set:r.set})) return null;
     const all = load("learn.runs", {}), k = [r.type || "find", r.road && "road"].filter(Boolean).join("."), id = r.id + "|" + (r.type || "find") + (r.rush ? ".r" + r.rush : ""); let e = all[id];
     if (!e) { // the first one here: what is known from before
-      e = {s:r.store, m:r.mode, k, l:r.label}; const old = r.rush ? [] : load("learn.rounds", []).filter(x => x[1] === r.store && String(x[2]) === String(r.mode) && x[3] === r.label && x[7] === r.set && x[10] === k); for (const x of old) into(e, [x[0], x[4], x[5], x[6]]);
-      if (r.old && !old.some(x => Math.abs(x[6] - r.old) < 2)) { const s = setsNow()[r.id]; if (s && !s.np && !e.c) { if (!e.w || r.old < e.w[3]) e.w = [0, s.n || r.n, null, r.old]; } else if (k === "find" || k === "find.road") e.o = r.old; }
+      e = {s:r.store, m:r.mode, k}; const old = r.rush ? [] : load("learn.rounds", []).filter(x => x[1] === r.store && String(x[2]) === String(r.mode) && x[4] === r.n /* not only a part. The label is no help, it is in the language of that day */ && x[7] === r.set && x[10] === k); for (const x of old) into(e, [x[0], x[4], x[5], x[6]]);
+      if (r.old && r.type !== "two" /* has its best time together with "find" */ && !old.some(x => Math.abs(x[6] - r.old) < 2)) { const s = setsNow()[r.id]; if (s && !s.np && !e.c) { if (!e.w || r.old < e.w[3]) e.w = [0, s.n || r.n, null, r.old]; } else e.o = r.old; }
     }
     const best = r.missed ? "w" : "c", was = e[best]?.[3], run = [Date.now(), r.n, r.missed, Math.round(r.ms || 0), packed(r.log, r.pre || "")]; into(e, run); const rec = e[best] === run; if (rec && e.o && run[3] <= e.o) delete e.o; if (r.rush) e.q = r.rush; all[id] = e;
     for (const x of Object.values(all).sort((a, b) => a.r.at(-1)[0] - b.r.at(-1)[0])) { if (JSON.stringify(all).length < ROOM) break; if (x !== e) x.r = x.r.map(q => q.slice(0, 4)); } // very much was played: the oldest ones keep only their numbers
@@ -50,7 +50,7 @@
   }
   function add(r) {
     const run = addRun(r); // before the round itself is in the list
-    last = r; window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0, [r.type || "find", r.row && "order", r.road && "road"].filter(Boolean).join(".")]); save("learn.rounds", rounds.slice(-KEEP));
+    last = r; window.User?.ensure(); const now = Date.now(), today = dayOf(now), rounds = load("learn.rounds", []); rounds.push([now, r.store, r.mode, r.label, r.n, r.missed, Math.round(r.ms || 0), r.set, Math.round(r.med || 0), r.rate || 0, [r.type || "find", r.row && "order", r.road && "road", r.rush && "r" + r.rush, r.live && "live"].filter(Boolean).join(".")]); save("learn.rounds", rounds.slice(-KEEP));
     if (r.set === "due" || r.set === "short") return {say:r.missed ? "Good that you checked. What you missed comes back soon." : "All right! Repeating is what makes it stick.", kept:0, med:r.med};
     if (r.some) return {say:`${r.missed ? `${r.n - r.missed} of ${r.n} at the first try.` : "All right!"} Points come with all questions.`, kept:0, med:r.med}; // only some of the questions
     const was0 = worth(r.store, r.mode), had = was0?.now || 0, sets = setsNow(), e = sets[r.id] ||= {store:r.store, mode:r.mode, set:r.set, c:0, np:0, lv:0, best:0, keep:0}, own = e.p, was = e.best;

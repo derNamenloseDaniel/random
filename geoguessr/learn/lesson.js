@@ -161,11 +161,11 @@ if (C.lesson) (() => {
   function check(text) {
     const t = lesson?.test; if (!t?.write) return; if (!text.trim()) return toField(); const k = bare(text), say = h => { $(".tmsg").innerHTML = h; $("#wr").select(); };
     if (k === t.key) { clearCls("asked"); return tap(k); } if (t.reveal) return say(`Not yet. Write <b>${t.key}</b> to go on.`);
-    if (!REG[mode][k]) return say(`No area here has the number \u201c${esc(text.trim())}\u201d. Write another one.`); wrongNumber(k); toField(); // no mistake: probably a typo
+    if (!REG[mode][k]) return say(`No area here has the number \u201c${esc(text.trim())}\u201d. Write another one.`); wrongNumber(k, text.trim()); toField(); // no mistake: probably a typo
   }
-  function wrongNumber(k) { // k: what was written instead, null: "Show me"
+  function wrongNumber(k, text) { // k: the area that was written instead, text: as it was typed. null: "Show me"
     const t = lesson.test; clearTimeout(timer); wipe(); clearCls("asked"); t.missed.add(t.key); record(t.key, false, false); t.queue.splice(Math.min(2, t.queue.length), 0, t.ask); t.reveal = true; t.streak = 0; lesson.told = null; if (k) mark(k, "bad"); mark(t.key, "target"); lesson.labels = [k, t.key].filter(Boolean);
-    $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `That is ${k}.<br>` : ""}<b>${t.key}</b> is marked in yellow. Write it to go on.</span>`; paint();
+    $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `<span class="wrote">You typed: ${esc(text)}</span>${panes[0].sees(...REG[mode][k].l[0]) ? `${k} (red) is wrong.` : `${k} is wrong.`} ` : ""}<b>${t.key}</b> is marked in yellow. Write it to go on.</span>`; paint();
   }
   function tap(k) {
     const t = lesson.test; if (!t || !k || !t.key || k !== t.key && t.green.has(k)) return; /* green: solved already, a slip and no answer, as in the quiz */ clearTimeout(timer); wipe();

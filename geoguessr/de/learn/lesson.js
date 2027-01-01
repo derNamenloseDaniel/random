@@ -162,11 +162,11 @@ if (C.lesson) (() => {
   function check(text) {
     const t = lesson?.test; if (!t?.write) return; if (!text.trim()) return toField(); const k = bare(text), say = h => { $(".tmsg").innerHTML = h; $("#wr").select(); };
     if (k === t.key) { clearCls("asked"); return tap(k); } if (t.reveal) return say(`Noch nicht. Schreib <b>${t.key}</b> , um weiterzumachen.`);
-    if (!REG[mode][k]) return say(`Die Nummer „${esc(text.trim())}“ gibt es hier nicht. Schreib eine andere.`); wrongNumber(k); toField(); // no mistake: probably a typo
+    if (!REG[mode][k]) return say(`Die Nummer „${esc(text.trim())}“ gibt es hier nicht. Schreib eine andere.`); wrongNumber(k, text.trim()); toField(); // no mistake: probably a typo
   }
-  function wrongNumber(k) { // k: what was written instead, null: "Show me"
+  function wrongNumber(k, text) { // k: the area that was written instead, text: as it was typed. null: "Show me"
     const t = lesson.test; clearTimeout(timer); wipe(); clearCls("asked"); t.missed.add(t.key); record(t.key, false, false); t.queue.splice(Math.min(2, t.queue.length), 0, t.ask); t.reveal = true; t.streak = 0; lesson.told = null; if (k) mark(k, "bad"); mark(t.key, "target"); lesson.labels = [k, t.key].filter(Boolean);
-    $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `Das ist ${k}.<br>` : ""}<b>${t.key}</b> ist gelb markiert. Schreib es, um weiterzumachen.</span>`; paint();
+    $(".wtop").innerHTML = ""; $("#tshow").disabled = true; $("#wr").value = ""; $(".tmsg").innerHTML = `<span class="no">${k ? `<span class="wrote">Du hast eingegeben: ${esc(text)}</span>${panes[0].sees(...REG[mode][k].l[0]) ? `${k} (rot) ist falsch.` : `${k} ist falsch.`} ` : ""}<b>${t.key}</b> ist gelb markiert. Schreib es, um weiterzumachen.</span>`; paint();
   }
   function tap(k) {
     const t = lesson.test; if (!t || !k || !t.key || k !== t.key && t.green.has(k)) return; /* green: solved already, a slip and no answer, as in the quiz */ clearTimeout(timer); wipe();

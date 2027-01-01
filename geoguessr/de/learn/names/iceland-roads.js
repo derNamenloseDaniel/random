@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/iceland-roads.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"2":{"n":"Der Süden, östlich der Þjórsá"},"4":{"n":"Reykjavík und Reykjanes"},"5":{"n":"Der Westen, mit Snæfellsnes"},"6":{"n":"Die Westfjorde"},"7":{"n":"Von Hvammstangi bis Siglufjörður"},"8":{"n":"Akureyri und der Nordosten"},"9":{"n":"Der Osten, bis Höfn"}}}}}});

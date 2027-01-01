@@ -102,6 +102,9 @@ With `ask:"number"` and `show:"abbr"` the code is written as `a` (key `11`, a `"
 
 | `write:true` | layer | The types `name`, `flag`, `shape` and `abbr` can also be answered in writing (`namew`, `flagw` and so on, each with its own progress). Case, accents and other names (`alt` in the data) do not matter, one wrong letter in a longer name is fine (two from nine letters on) as long as no other name is just as close. A word that is no name at all is not a mistake. |
 | `modes:["flag"]` | layer | The picture `img` is the question: the flag of a country. `same` lists equal flags, both are right. `fh` in the data is the hint. |
+| `always:["Wellington"]` | page | Cities that stand on the map even while the whole country is in view, outside of a quiz: the capital. Names as in the `cities` of the map. In a layer with `beside` it comes before the labels: the code of a tiny area then stands beside it. |
+| `left:["New Plymouth"]` | page | Towns whose name goes to the left first, because it would lie on a border on the right. |
+| `ways:{"45":"M…"}` | data, `ask:"number"` | Lines of the roads behind the numbers, made with `tools/road_routes.py` (the shortest way in the road net of Natural Earth; compare its length with a second source). After an answer the road of the question is drawn, with an open area all roads that start with its digit. A road that breaks the rule stays in `ways` but not in `roads`, so it is shown and not asked. |
 | `way`, `rings` | data | `way` of a clue: the line of the road, drawn when it is pointed at, open or answered. `rings` of a layer: circles for distances, shown with groups and slides that have `rings:1`. |
 | `need:4` | layer | With `clues`: so many areas have to be clicked for one question, or all if it has fewer. An area gets greener with every question it was clicked for. |
 | `modes:["shape"]` | layer | The outline `d` is the question, always drawn at the same size. Four names to choose from. |
@@ -168,7 +171,7 @@ Every text also needs a line in `learn/tools/de/`, see "Languages" in the [READM
 Every place named in a text can be pointed at (on a phone: tapped), and the map shows it: towns, areas, old provinces, roads, rivers, lakes, seas, mountains, neighbors. This works by itself for the table, the hint, the group, "Good to know" and "Teach me"; nothing is marked in the texts.
 
 - `learn/mentions.js` finds the names and draws the place. `learn/places/<key>.js` (`window.LEARN_PLACES`) says where they are.
-- After a text was added or changed: `node learn/tools/mention_texts.js > texts.json`, then `python learn/tools/mentions.py texts.json <work dir> <learn dir> report <key>`. It lists names it cannot find: put them into `HAND` (with the place) or `SKIP` (no place). `data_check.js` fails while the places are older than the texts.
+- After a text was added or changed: `node learn/tools/mention_texts.js > texts.json`, then `python learn/tools/mentions.py texts.json <work dir> <learn dir> report <key>`. It lists names it cannot find: put them into `HAND` (with the place) or `SKIP` (no place). A small page does without the big sources: put its places into `learn/tools/places_hand.py` and run that. `data_check.js` fails while the places are older than the texts.
 - A name that lies outside the map stays plain text.
 - `tests/mention_test.js` points at every name of a page: `node tests/run.js names_1 names_2 names_3`.
 - The 3-digit maps (Argentina, Vietnam) do the same with `learn/refs.js`; only landscapes and neighbors come from `learn/places/`.
@@ -377,7 +380,7 @@ A list of countries at the end builds only their maps. After a change of the tex
 
 ## The rounds before
 
-`learn.runs` (`addRun` in `history.js`, the window is `past` in `round.js`) keeps for every way to play a whole quiz the last 5 rounds, the fastest one without a mistake, the fastest one with mistakes and the numbers of the first one. Only whole quizzes count, mixed and played alone: no part, nothing in order, no "Retry missed", no review, no party, no lesson. It changes no points. A page gives its part with `Round.kit`. The clock is in the result, beside "x of n learned" and in the choice of the quiz, and only there once a round is saved. Two devices are put together in `both` of `sync.js`.
+`learn.runs` (`addRun` in `history.js`, the window is `past` in `round.js`) keeps for every way to play a whole quiz the last 5 rounds, the fastest one without a mistake, the fastest one with mistakes and the numbers of the first one. Only whole quizzes count, mixed and played alone: no part, nothing in order, no "Retry missed", no review, no party, no lesson. It changes no points. A page gives its part with `Round.kit`. The first round of a list also takes over what `learn.rounds` and the old best time know: only rounds with as many questions, so no part. A rush round has its own list and says `r5` in `learn.rounds`, a live duel `live`. The clock is in the result, beside "x of n learned" and in the choice of the quiz, and only there once a round is saved. The result opens the list of its round, the choice of the quiz only that of what is chosen, the side panel the one played last if there is none of what is chosen. Two devices are put together in `both` of `sync.js`.
 
 ## Quiz of the day
 

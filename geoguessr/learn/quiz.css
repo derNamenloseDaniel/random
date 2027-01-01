@@ -149,6 +149,7 @@ label.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
   @media (max-height:600px){#num.image .shot img,#num.both .shot img{height:92px} #num.photos{height:144px} #num.photos:has(>.cap){height:168px} #num#num.wide .shot img{max-height:92px}} /* the smallest phones: a third of the screen stays for the map */
   @media (max-width:480px){.quiz #hud #msg{font-size:13px;line-height:1.28;height:52px} .quiz #hud .row:has(#skip:disabled)+#msg{height:100px}} /* after a miss the text takes the place of the buttons, so the map stays where it is */
   @media (max-width:480px) and (min-height:601px){.quiz #hud #msg{height:56px} .quiz #hud .row:has(#skip:disabled)+#msg{height:104px}} /* the longest names of countries after a miss */
+  @media (max-width:340px){.quiz #hud #msg:has(.wrote){font-size:12px;line-height:1.2}} /* what was typed stands above it */
   aside{border-left:0;border-top:1px solid var(--line)} .pic img{height:140px}
 }
 @media (max-width:380px){header .seg:has(button:nth-of-type(4)) button{padding:8px 4px;font-size:12px;letter-spacing:-.01em}}

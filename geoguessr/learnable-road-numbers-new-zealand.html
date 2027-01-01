@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>State highways of New Zealand</title>
+<meta name="description" content="Highway 85 is in Otago. The tens count from north to south and give you one of 9 parts of New Zealand.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="State highways of New Zealand">
+<meta property="og:description" content="Highway 85 is in Otago. The tens count from north to south and give you one of 9 parts of New Zealand.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-road-numbers-new-zealand.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/road-numbers-new-zealand-1.jpg?v=86041823">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="State highways of New Zealand, 9 areas">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-road-numbers-new-zealand.html">
+<script src="learn/spa.js?v=4"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=135"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=12"></script><script src="learn/settings.js?v=1"></script>
+<script src="learn/city-tips.js?v=4" data-cities="road-numbers-new-zealand.js?v=870528"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=31"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=7"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=62"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=40"></script><script src="learn/use.js?v=6"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=2"></script><script src="learn/chips.js?v=4"></script><script src="learn/send.js?v=7"></script><script src="learn/related.js?v=15"></script>
+<script src="learn/data/new-zealand-roads.js?v=1"></script>
+<script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"State highways of New Zealand", text:"Highway 85 is in Otago. The tens count from north to south and give you one of {n} parts of New Zealand."}
+  },
+  key:"new-zealand-roads", id:"nzroads", country:"New Zealand", placeholder:"e.g. 45 or Dunedin", areaMap:"Digit map", always:["Wellington", "Auckland"], left:["New Plymouth", "Westport", "Hokitika", "Invercargill"], search:"new zealand",
+  layers:[{
+    id:"1", label:"Tens", unit:["area", "areas"], ask:"number", show:"key", rule:"The first of two digits decides.",
+    groups:{1:{n:"Northland and Auckland", h:350, s:66}, 2:{n:"Waikato, Coromandel, Tauranga", h:140, s:46}, 3:{n:"From Rotorua to the East Cape", h:46, s:84}, 4:{n:"Taranaki and the volcanoes", h:214, s:72}, 5:{n:"From Napier to Wellington", h:24, s:82}, 6:{n:"Nelson, Blenheim, Westport", h:276, s:50}, 7:{n:"Canterbury, to the West Coast", h:184, s:56}, 8:{n:"Otago", h:322, s:58}, 9:{n:"Southland", h:92, s:50}},
+    hints:{2:"20 is an exception: it stays in Auckland.", 3:"31 and 39 are in the west, south of Hamilton.", 7:"73 crosses the mountains to the West Coast.", 8:"80 goes up to Mount Cook, 83 comes from the coast north of Oamaru."}
+  }],
+  introTitle:"How to read a highway number",
+  intro:`<p>State highways have a white number on a <b>red shield</b>. With <b>two digits</b> the first one gives you the part of the country: <b>85</b> is in Otago.</p><figure class="photo"><img src="learn/img/intro-road-numbers-new-zealand.webp" width="304" height="170" loading="lazy" alt="Green sign for a junction with the numbers 65 and 7 on red shields" style="width:300px;margin:0 auto"><figcaption><mark>6</mark>5 to Nelson, 7 to Christchurch <span>Springs Junction, in the north of the South Island</span></figcaption><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Springs_Junction_Road_Sign.jpg" target="_blank" rel="noopener">MattyJ44</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped</small></figure>
+    <p>The tens count from north to south: <b>10 to 59</b> are on the North Island, <b>60 to 99</b> on the South Island.</p>
+    <p>One digit is a long road: <b>1</b> is on both islands, <b>2 to 5</b> on the North Island, <b>6 to 8</b> on the South Island.</p>`,
+  formats:key => LEARN_DATA.roads[key].split(" ").map(r => r.replace(key, "{}")), // real highways
+  parse:text => text.replace(/\D/g, ""),
+  links:[["https://www.plonkit.net/new-zealand", "Plonk It guide: New Zealand", "All other clues for the country."]],
+  about:`Blocks of numbers: <a href="https://www.nzta.govt.nz/partners/data-and-tools/research-and-data/state-highway-frequently-asked-questions" target="_blank" rel="noopener">NZ Transport Agency</a> and <a href="https://en.wikipedia.org/wiki/List_of_New_Zealand_state_highways" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), December 2026, there also where every highway starts and ends. Lines of the roads, coast, towns, rivers and lakes: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. The areas are no official borders: every place has the tens that most highways around it have. Not in the quiz: very short highways, and 32 and 47, because our map has a gap there.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"North Island: 10 to 59", ch:"North Island", keys:["1", "2", "3", "4", "5"], html:`Count from north to south. 10, 12 and 16 are around Auckland and north of it. 53, 58 and 59 are close to Wellington, the capital.`},
+    {layer:"1", t:"South Island: 60 to 99", ch:"South Island", keys:["6", "7", "8", "9"], html:`The count goes on from north to south. 60 starts near Nelson, 75 in Christchurch and 88 in Dunedin. 94 ends at Milford Sound.`},
+    {layer:"1", t:"Both islands", ch:"both islands"},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/new-zealand-roads.js?v=1"></script><script src="learn/towns.js?v=9"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=67"></script><script src="learn/sync.js?v=13"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=32"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=45"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=3"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=116"></script><script src="learn/places/new-zealand-roads.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=54"></script>
+</body></html>

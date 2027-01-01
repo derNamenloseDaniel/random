@@ -3569,6 +3569,73 @@ Geomastr: bollards
 = Geomastr: Leitpfosten
 Signlore: bollards
 = Signlore: Leitpfosten
+## phone-codes-greece
+Athens and Piraeus
+= Athen und Piräus
+Central Greece and the Aegean Islands
+= Mittelgriechenland und die Ägäischen Inseln
+Thessaloniki and central Macedonia
+= Thessaloniki und Zentralmakedonien
+Thessaly and western Macedonia
+= Thessalien und Westmakedonien
+The northeast
+= Der Nordosten
+with Kavala
+= mit Kavala
+The west
+= Der Westen
+with Corfu and Patras
+= mit Korfu und Patras
+The Peloponnese
+= Die Peloponnes
+Crete
+= Kreta
+## phone-codes-portugal
+Lisbon
+= Lissabon
+The center
+= Die Mitte
+with Coimbra
+= mit Coimbra
+Leiria and the Tagus valley
+= Leiria und das Tal des Tejo
+The north
+= Der Norden
+with Braga
+= mit Braga
+Around Lisbon and Évora
+= Rund um Lissabon und Évora
+Along the Spanish border
+= Entlang der spanischen Grenze
+The south
+= Der Süden
+with the Algarve
+= mit der Algarve
+Madeira and the Azores
+= Madeira und die Azoren
+Madeira
+= Madeira
+## road-numbers-iceland
+The south
+= Der Süden
+east of the Þjórsá
+= östlich der Þjórsá
+Reykjavík and Reykjanes
+= Reykjavík und Reykjanes
+The west
+= Der Westen
+with Snæfellsnes
+= mit Snæfellsnes
+The Westfjords
+= Die Westfjorde
+From Hvammstangi to Siglufjörður
+= Von Hvammstangi bis Siglufjörður
+Akureyri and the northeast
+= Akureyri und der Nordosten
+The east
+= Der Osten
+down to Höfn
+= bis Höfn
 ## road-numbers-ireland
 Dublin and the northeast
 = Dublin und der Nordosten
@@ -3609,6 +3676,17 @@ Ireland
 = Irland
 France
 = Frankreich
+## road-numbers-new-zealand
+Northland and Auckland
+= Northland und Auckland
+From Rotorua to the East Cape
+= Von Rotorua bis zum East Cape
+Taranaki and the volcanoes
+= Taranaki und die Vulkane
+From Napier to Wellington
+= Von Napier bis Wellington
+to the West Coast
+= bis zur Westküste
 ## road-numbers-poland
 The northwest
 = Der Nordwesten

@@ -74,7 +74,7 @@ window.Live = (() => {
     const q = quizOf(); if (!st.me.host) { send({t:"tip", q:{...q, lang:document.documentElement.lang}}); st.me.tip = q; return tag(); } if (st.phase === "play") { heardLast = `${(st.many ? st.foes.find(p => !p.ms && !p.out) : st.you)?.name || "Your rival"} is still playing.`; unread ||= 1; return tag(); }
     send({t:"pick", q, done:true}); st = {...st, quiz:q, phase:"lobby"}; joined = linkOf(q); rival = null; lobby();
   }
-  const maps = () => { const page = LEARN_PAGE, {maps, categories} = window.LEARN_CATALOG, by = {}; for (const m of maps) if (/^learnable-/.test(m.page)) (by[categories.find(c => c.id === m.cat)?.title || m.topic] ||= []).push(m); return `<label class="lmap"><span>Map</span><select name="lmap">${Object.entries(by).map(([t, ms]) => `<optgroup label="${esc(t)}">${ms.map(m => `<option value="${m.page}"${m.page === page ? " selected" : ""}>${esc(HIST.nameOf(m))}</option>`).join("")}</optgroup>`).join("")}</select></label>`; };
+  const maps = () => { const page = LEARN_PAGE, {maps, categories} = window.LEARN_CATALOG, by = {}; for (const m of maps) if (/^learnable-/.test(m.page)) (by[categories.find(c => c.id === m.cat)?.title || m.topic] ||= []).push(m); return `<label class="lmap"><span>Map</span><select name="lmap">${Object.entries(by).map(([t, ms]) => `<optgroup label="${esc(t)}">${ms.map(m => `<option value="${m.page}"${m.page === page ? " selected" : ""}>${esc(HIST.nameOf(m))}${Unseen.text(Unseen.of(m))}</option>`).join("")}</optgroup>`).join("")}</select></label>`; };
 
   /* ---- what the store says ---- */
   function tune(m) { // the same shape from every store. many: up to six play. all: everybody who plays, foes: without me, you: the one who matters right now (suggests something, is ready)

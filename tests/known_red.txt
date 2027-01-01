@@ -1,7 +1,4 @@
 # Checks that were red before: suite | start of the line after FAIL. See run.js
-lesson_ar | 1024d: the switch chooses the chapter of the lesson
-lesson_ar | 390: the switch chooses the chapter of the lesson
-lesson_ar | 1440: the switch chooses the chapter of the lesson
 # The header is 128.1 px high without a switch and 129.0 with one: rounding, nobody sees it
 quiz_phone_6 | learnable-phone-codes-france: 390 px dark: looks like the other maps study header h: 128 instead of 129
 quiz_europe | learnable-states-germany: 390 px dark: looks like the other maps study header h: 128 instead of 129

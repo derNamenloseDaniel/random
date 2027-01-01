@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-greece.html" data-view="2"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen Griechenland: 2 Ziffern</title>
+<meta name="description" content="21 ist Athen, 28 ist Kreta. Die ersten zwei Ziffern einer Telefonnummer teilen Griechenland in 8 Zonen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen Griechenland: 2 Ziffern">
+<meta property="og:description" content="21 ist Athen, 28 ist Kreta. Die ersten zwei Ziffern einer Telefonnummer teilen Griechenland in 8 Zonen.">
+<meta property="og:url" content="https://learnablemaps.com/de/phone-codes-greece.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-greece-2.jpg?v=77d878b5">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen Griechenland: 2 Ziffern, 8 Zonen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-greece.html">
+<script src="learn/spa.js?v=5efdbb"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=a1a35d"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=29504e"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=31"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=7"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=62"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=0a5965"></script><script src="learn/catalog.js?v=453d47"></script><script src="learn/use.js?v=89cef8"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=f82fc3"></script><script src="learn/chips.js?v=19f31d"></script><script src="learn/send.js?v=4bf99e"></script><script src="learn/related.js?v=92d614"></script>
+<script src="../learn/data/greece-phone.js?v=1"></script><script src="learn/names/greece-phone.js?v=c73f7c"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    2:{title:"Vorwahlen Griechenland: 2 Ziffern", text:"21 ist Athen, 28 ist Kreta. Die ersten zwei Ziffern einer Telefonnummer teilen Griechenland in {n} Zonen."}
+  },
+  key:"greece-phone", id:"grcodes", country:"Griechenland", placeholder:"z. B. 22410 12345 oder Patras", search:"greece phone", always:["Athen"],
+  layers:[{
+    id:"2", label:"Erste 2 Ziffern", unit:["Zone", "Zonen"], ask:"number", show:"abbr", beside:true,
+    groups:{21:{n:"Athen und Piräus", h:350, s:66}, 22:{n:"Mittelgriechenland und die Ägäischen Inseln", h:140, s:46}, 23:{n:"Thessaloniki und Zentralmakedonien", h:214, s:72}, 24:{n:"Thessalien und Westmakedonien", h:24, s:82}, 25:{n:"Der Nordosten mit Kavala", h:276, s:50}, 26:{n:"Der Westen mit Korfu und Patras", h:46, s:84}, 27:{n:"Die Peloponnes", h:184, s:56}, 28:{n:"Kreta", h:92, s:50}},
+    hints:{21:"Nur Athen, seine Vororte und Piräus.", 22:"Lamia, Chalkida, Rhodos, Lesbos: fast alle Inseln in der Ägäis.", 23:"Von Florina bis Serres und hinunter bis Katerini.", 24:"Larissa, Volos und Kozani, dazu die Inseln Skiathos und Skopelos.", 25:"Xanthi, Alexandroupoli und die Insel Thasos.", 26:"Ioannina, Patras und Pyrgos, dazu die Inseln vor der Küste.", 27:"Korinth, Tripoli und Kalamata, aber nicht Patras.", 28:"Heraklion, Chania und Rethymno."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Eine Nummer hat zehn Ziffern. Die ersten zwei verraten den Teil des Landes: <b>23</b>10 ist Thessaloniki, <b>28</b>10 ist Heraklion.</p>
+    <p>A <b>0</b> folgt oft nach der Vorwahl: <b>21</b>0 ist Athen, <b>22</b>410 ist Rhodos.</p>
+    <ul><li><b>69</b> ist Mobilfunk, <b>80</b> gilt im ganzen Land: kein Ort.</li></ul>`,
+  // real codes, written as on signs: the 0 after the code stands together with it
+  formats(key, rnd) {
+    const all = LEARN_DATA.codes[key].split(" "), short = all.filter(c => c.length < 4), from = short.length && rnd(0, 1) ? short : all, c = from[rnd(0, from.length - 1)], rest = c.slice(2) + "0", n = k => Array.from({length:k}, (_, i) => i ? rnd(0, 9) : rnd(2, 9)).join("");
+    const a = n(9 - c.length), b = c.length === 2 ? `${a.slice(0, 3)} ${a.slice(3)}` : a;
+    return [`{}${rest} ${a}`, `{}${rest} ${a}`, `{}${rest} ${b}`, `{}${rest}-${a}`, `{}${rest}-${a}`, `Τηλ. {}${rest} ${a}`, `ΤΗΛ. {}${rest} ${b}`, `Τηλ: {}${rest}-${a}`, `☎ {}${rest} ${a}`, `+30 {}${rest} ${a}`];
+  },
+  parse(text) { return text.replace(/^\D*(\+|00)\s*30/, "").replace(/\D/g, ""); }, // without +30, digits only
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Greece", "Wikipedia: Vorwahlen in Griechenland", "Alle Vorwahlen mit ihren Orten."]],
+  about:`Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Greece" target="_blank" rel="noopener">Wikipedia</a>, verglichen mit der Liste von Googles <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Die Flächen sind nicht amtlich: Jeder Punkt hat die Ziffern des nächsten Ortes mit Vorwahl, jede kleine Insel nur eine Zone. Orte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {t:"Der Norden: 23, 24, 25", en:"The north: 23, 24, 25", ch:"23 24 25", keys:["23", "24", "25"], html:`2310 ist Thessaloniki, 2410 ist Larissa, 2510 ist Kavala. 25 ist der Nordosten, 24 liegt südlich von 23.`},
+    {t:"Der Westen und der Süden: 26, 27, 28", en:"The west and the south: 26, 27, 28", ch:"26 27 28", keys:["26", "27", "28"], html:`2610 ist Patras, 2710 ist Tripoli, 2810 ist Heraklion. 26 ist die Westküste, 27 die Peloponnes, 28 Kreta.`},
+    {t:"Athen und die Inseln: 21, 22", en:"Athens and the islands: 21, 22", ch:"21 22", keys:["21", "22"], html:`210 ist nur Athen. 22 beginnt gleich dahinter und reicht weit: 22310 ist Lamia, 22410 ist Rhodos, 22860 ist Santorin.`},
+    {t:"Alle Zonen", en:"All zones", ch:"alle", html:`Leicht zu verwechseln: Patras liegt auf der Peloponnes, hat aber 26. Skiathos hat 24 und Thasos 25, die meisten anderen Inseln in der Ägäis haben 22.`},
+    {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/greece-phone.js?v=1"></script><script src="learn/towns.js?v=9d2199"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=006a75"></script><script src="learn/sync.js?v=5e978a"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=dd0df4"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=ec399f"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=b318dc"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=a3f584"></script><script src="../learn/places/greece-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=d9de27"></script>
+</body></html>

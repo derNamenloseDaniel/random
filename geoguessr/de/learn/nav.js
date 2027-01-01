@@ -88,8 +88,10 @@ window.NAV = (() => {
   /* ================ rows ================ */
   const old = () => root.dataset.site === "old", where = () => page().replace(/^learnable-/, "").replace(/\.html$/, ""), isHere = u => !!u && !u.includes("?") && !u.includes("#") && u.replace(/^learnable-/, "").replace(/\.html$/, "") === where();
   const hot = () => { try { return document.body.dataset.ready && window.Profile ? Profile.notes().list.length : 0; } catch { return 0; } };
+  /* something new behind this row, this group (unseen.js). Pages without the list of maps know nothing of it */
+  const isNew = (k, url) => !!window.Unseen && (k === "maps" ? Unseen.any() : !!url && Unseen.page(url)), newIn = g => g.rows.some(r => isNew(r[0], r[3]));
   function row([k, name, say, url, o = {}]) {
-    if (o.own && old()) return ""; const n = o.hot && hot(), c = o.count && window.Later?.list().length, t = `${pic(k)}<span><b>${name}</b>${say ? `<small>${say}</small>` : ""}</span>${n ? `<i class="hot" aria-hidden="true">${n > 9 ? "9+" : n}</i>` : ""}${c ? `<i class="ncount">${c}</i>` : ""}`;
+    if (o.own && old()) return ""; const n = o.hot && hot(), c = o.count && window.Later?.list().length, t = `${pic(k)}<span><b>${name}${isNew(k, url) ? Unseen.flag(true) : ""}</b>${say ? `<small>${say}</small>` : ""}</span>${n ? `<i class="hot" aria-hidden="true">${n > 9 ? "9+" : n}</i>` : ""}${c ? `<i class="ncount">${c}</i>` : ""}`;
     return `<li>${url ? `<a class="nrow" href="${url}"${o.act ? ` data-nav="${o.act}"` : ""}${o.out ? ' target="_blank" rel="noopener"' : ""}${isHere(url) ? ' aria-current="page"' : ""}>${t}</a>` : `<button type="button" class="nrow" data-nav="${o.act}">${t}</button>`}</li>`;
   }
   const fits = (l, w) => l.filter(x => !(x.in || x[4]?.in) || (x.in || x[4].in) === w), words = () => `<ul class="nlist nwords">${GROUPS().find(g => g.id === "you").rows.map(row).join("")}</ul>`; // below the picture on the right, only the words
@@ -130,7 +132,7 @@ window.NAV = (() => {
     if (narrow.matches) return; const h1 = $e("h1", row), s = $e(".search", row), top = row.parentNode, late = s && !$e(".me", row) ? 64 : 0, right = row.getBoundingClientRect().right - late; // the picture comes a moment later: its place is kept
     const set = (fold, n) => { top.classList.toggle("sfold", !!s && fold); for (const e of bar.children) e.hidden = FOLD.slice(0, n).includes(e.dataset.g); }, fits = () => Math.max(...[...row.children].filter(e => e.offsetWidth && getComputedStyle(e).position !== "absolute").map(e => e.getBoundingClientRect().right)) <= right + .5;
     let n = 0; set(false, 0); if (!fits()) for (set(true, 0); n < FOLD.length && !fits();) set(true, ++n);
-    if (away.length !== n) { away = FOLD.slice(0, n); if (now) put(null); const a = areaOf(GROUPS().filter(g => !g.sheet)); for (const e of bar.children) e.classList.toggle("here", e.dataset.g === (away.includes(a) ? "more" : a)); }
+    if (away.length !== n) { away = FOLD.slice(0, n); if (now) put(null); const a = areaOf(GROUPS().filter(g => !g.sheet)); for (const e of bar.children) e.classList.toggle("here", e.dataset.g === (away.includes(a) ? "more" : a)); dots(); }
     if (s) top.style.setProperty("--sw", Math.min(520, Math.round(s.getBoundingClientRect().right - h1.getBoundingClientRect().right - 34)) + "px");
   }
   function finder(top, s) { // the magnifier. The field itself stays reachable with the keyboard: whoever gets there opens it
@@ -178,6 +180,11 @@ window.NAV = (() => {
 
   /* ================ into the page ================ */
   const resting = () => document.body.classList.contains("quiz") || document.body.classList.contains("teach"); // a round or a lesson runs: nothing may lead away by accident. The logo is still the way back
+  function dots() { // on the button of the menu and on the names in the bar
+    const put = (e, on) => { if (!e) return; e.querySelector(".udot")?.remove(); if (on) e.insertAdjacentHTML("beforeend", Unseen.dot(true)); }, gs = GROUPS(); if (!window.Unseen) return; put($e("#navb"), fits(gs, "menu").some(newIn));
+    if (bar) for (const e of bar.children) put(e.firstElementChild, gs.some(g => (g.id === e.dataset.g || e.dataset.g === "more" && away.includes(g.id)) && newIn(g)));
+  }
+  addEventListener("unseen", dots); if (document.readyState === "complete") dots(); else addEventListener("load", dots);
   function start() {
     const h = $e("body>header"); if (!h || h.dataset.nav) return; h.dataset.nav = 1; still(); const row = $e(":scope>div", h), top = h.classList.contains("top");
     if (!$e("#navb", h)) { const t = document.createElement("template"); t.innerHTML = button; (top && row || h).append(t.content); } const b = $e("#navb", h), gear = $e("#gear", h); b.onclick = open; gear.onclick = () => Settings.open();

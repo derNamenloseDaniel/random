@@ -8,6 +8,18 @@ Sweden
 = Schweden
 8 zones: one digit gives you the part of the country.
 = 8 Zonen: Eine Ziffer zeigt dir den Teil des Landes.
+Greece
+= Griechenland
+8 zones: the first two digits give you the part of the country.
+= 8 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+The first two digits give the region away: Where is 2410?
+= Die ersten zwei Ziffern verraten die Region: Wo ist 2410?
+Portugal
+= Portugal
+9 zones: the first two digits give you the part of the country.
+= 9 Zonen: Die ersten zwei Ziffern zeigen dir den Teil des Landes.
+The first two digits give the region away: Where is 253?
+= Die ersten zwei Ziffern verraten die Region: Wo ist 253?
 The first digit after the 0 gives the region away: Where is 0480?
 = Die erste Ziffer nach der 0 verrät die Region: Wo ist 0480?
 Road numbers
@@ -55,6 +67,54 @@ slower
 written
 = geschrieben
 ## *
+You typed: {0}
+= Du hast eingegeben: {0}
+{0} (red) is wrong.
+= {0} (rot) ist falsch.
+{0} is wrong.
+= {0} ist falsch.
+You mean {0} (red), that is wrong.
+= Du meinst {0} (rot), das ist falsch.
+You mean {0}, that is wrong.
+= Du meinst {0}, das ist falsch.
+Phone codes of Greece. The first two digits give you one of 8 zones: 21 is Athens, 28 is Crete
+= Vorwahlen in Griechenland. Die ersten zwei Ziffern verraten dir eine von 8 Zonen: 21 ist Athen, 28 ist Kreta
+Phone codes of Portugal. The first two digits give you one of 9 zones: 21 is Lisbon, 22 is Porto
+= Vorwahlen in Portugal. Die ersten zwei Ziffern verraten dir eine von 9 Zonen: 21 ist Lissabon, 22 ist Porto
+Your rounds: every quiz keeps your last 5 rounds and two best times, one without mistakes and one with. Click the clock beside your progress.
+= Deine Runden: Jedes Quiz merkt sich deine letzten 5 Runden und zwei Bestzeiten, eine ohne Fehler und eine mit. Klick auf die Uhr neben deinem Fortschritt.
+Your rounds show what still gets stuck, and you can practice just that.
+= Deine Runden zeigen, wo es noch hakt, und du kannst genau das üben.
+Our plan in the patch notes shows the one big goal we work on and how far we are
+= „Unser Plan“ in den Neuigkeiten zeigt das große Ziel, an dem wir arbeiten, und wie weit wir sind
+{0} of {1} countries
+= {0} von {1} Ländern
+Recognize all {0} countries and territories, even Christmas Island
+= Alle {0} Länder und Gebiete erkennen, sogar die Weihnachtsinsel
+Learnable Maps as an app on your phone
+= Learnable Maps als App auf dem Handy
+A quiz for every country
+= Ein Quiz für jedes Land
+After that
+= Danach
+On the side
+= Nebenbei
+Our goal right now
+= Unser Ziel gerade
+Our plan
+= Unser Plan
+{0}, {1} of {2} learned{3}
+= {0}, {1} von {2} gelernt{3}
+New quizzes say New until you open them for the first time. The country, the topic and the menu that lead there say so, too
+= Neue Quizze tragen „Neu“, bis du sie zum ersten Mal öffnest. Auch Land, Thema und Menü auf dem Weg dorthin zeigen es
+The recommended quiz on the start page is short now, with a picture for new, repeat or continue
+= Das empfohlene Quiz auf der Startseite steht jetzt kurz da, mit einem Bild für neu, Wiederholung oder weiter
+Recommended
+= Empfohlen
+New Zealand: two digits on a red shield count from north to south, so Highway 85 is in Otago. After every answer you see the road itself.
+= Neuseeland: Zwei Ziffern auf rotem Schild zählen von Nord nach Süd, der Highway 85 liegt also in Otago. Nach jeder Antwort siehst du die Straße selbst.
+Iceland: the first digit of a road goes clockwise around the island, from 2 in the south to 9 in the east.
+= Island: Die erste Ziffer einer Straße läuft im Uhrzeigersinn um die Insel, von der 2 im Süden bis zur 9 im Osten.
 Quiz of the day: a calendar with your medal for every day and your streak.
 = Quiz des Tages: ein Kalender mit deiner Medaille für jeden Tag und deiner Serie.
 Lookalike countries: after a miss the street word stands beside the street word of the other country, like улица and вулиця.
@@ -79,8 +139,6 @@ user#{0} has been asked.
 = {0}, alles richtig
 Look up a place
 = Ort suchen
-{0}, {1} of {2} learned
-= {0}, {1} von {2} gelernt
 . A try without mistakes turns this step green.
 = . Ein Versuch ohne Fehler macht diesen Schritt grün.
 . The quiz numbers are random. Progress is saved in this browser. To have it on other devices too, open the profile on the start page.
@@ -1381,8 +1439,6 @@ Nothing new in the last 24 hours
 = Nichts Neues in den letzten 24 Stunden
 current
 = aktuell
-now
-= jetzt
 Difficulty: {0} {1} of {2}
 = Schwierigkeit: {0} {1} von {2}
 Difficulty
@@ -2019,6 +2075,14 @@ First digit of road numbers
 = 4 Gebiete: Eine Ziffer verrät den Landesteil.
 7 areas: one digit gives you the part of the country.
 = 7 Gebiete: Eine Ziffer verrät den Landesteil.
+Tens of the state highways
+= Zehner der State Highways
+9 areas: the tens count from north to south.
+= 9 Gebiete: Die Zehner zählen von Nord nach Süd.
+Tens
+= Zehner
+8 areas: the first digit goes clockwise around the island.
+= 8 Gebiete: Die erste Ziffer läuft im Uhrzeigersinn um die Insel.
 9 areas: one digit gives you the part of the country.
 = 9 Gebiete: Eine Ziffer verrät den Landesteil.
 United Kingdom
@@ -4073,18 +4137,6 @@ Which song plays …
 = Welcher Song läuft …
 Patch notes
 = Versionshinweise
-The first maps, lessons and quizzes
-= Die ersten Karten, Lektionen und Quizze
-Learning like a game: duels, party and badges
-= Lernen wie im Spiel: Duelle, Party und Abzeichen
-At least 1 quiz for every country in GeoGuessr
-= Mindestens 1 Quiz für jedes Land in GeoGuessr
-Every known GeoGuessr meta in a quiz
-= Jede bekannte GeoGuessr-Meta in einem Quiz
-Week {0}
-= Woche {0}
-Roadmap
-= Roadmap
 Founder
 = Gründer
 Chief designer
@@ -4848,8 +4900,14 @@ An R with two digits is a main road between towns: Where does the R62 run?
 The first digit of a long R number gives the region away: Where is the R318?
 = Bei drei Ziffern verrät die erste den Landesteil: Wo liegt die R318?
 
+Two digits on a red shield count from north to south: Where is State Highway 45?
+= Zwei Ziffern auf rotem Schild zählen von Nord nach Süd: Wo liegt der State Highway 45?
+
 The first digit gives the region away: Where is the R639?
 = Die erste Ziffer verrät den Landesteil: Wo liegt die R639?
+
+The first digit goes clockwise around the island: Where is road 54?
+= Die erste Ziffer läuft im Uhrzeigersinn um die Insel: Wo liegt die 54?
 
 The first digit of an A or B road gives the region away: Where is the A38?
 = Die erste Ziffer einer A- oder B-Straße verrät den Landesteil: Wo liegt die A38?
@@ -5210,8 +5268,12 @@ Fifteen roads carry much of the coverage
 = 57 Straßen ohne klares Muster
 229 roads, the first digit is enough
 = 229 Straßen, die erste Ziffer genügt
+Nine blocks in order, and the number tells the island
+= Neun Blöcke der Reihe nach, und die Nummer verrät die Insel
 Seven digits, road signs are frequent in Ireland
 = Sieben Ziffern, Straßenschilder sind in Irland häufig
+Eight digits in a circle, on yellow signs
+= Acht Ziffern im Kreis, auf gelben Schildern
 Nine digits fit on every A and B road
 = Neun Ziffern passen zu jeder A- und B-Straße
 Nine digits on yellow signs, close to the province
@@ -5733,7 +5795,7 @@ Spain: you now learn the rule behind the numbers of national roads. The first di
 Spain: after your answer the map shows the course of the road.
 = Spanien: Nach deiner Antwort zeigt die Karte den Verlauf der Straße.
 Spain: the sign N-550 stood for all roads from N-500 to N-599. The N-550 itself is only in Galicia.
-= Spanien: Das Schild N-550 stand für alle Straßen von N-500 bis N-599. Die N-550 selbst gibt es nur in Galicien.
+= Spanien: Das Schild N-550 stand für alle Straßen von N-500 bis N-599. Die N-550 selbst gibt es nur in Galicia.
 Quiz: city names on the map stay where they are when you answer. The label of the answer gets its own free spot.
 = Quiz: Städtenamen auf der Karte bleiben beim Antworten, wo sie sind. Die Beschriftung der Lösung bekommt ihren eigenen freien Platz.
 Lessons: a click on a green, already solved area no longer counts as a mistake.
@@ -5838,7 +5900,13 @@ Malaysia. The letter on a small road gives the state away: learn all 12.
 = Malaysia. Der Buchstabe an kleinen Straßen verrät den Bundesstaat: Lerne alle 12.
 South Korea. The first digits of a phone number give the province away: 5 zones, then all 17 area codes.
 = Südkorea. Die ersten Ziffern einer Telefonnummer verraten die Provinz: 5 Zonen, dann alle 17 Vorwahlen.
+{0} phone codes, {1}-digit
+= Vorwahlen {0}, {1}-stellig
 ## use.js
+Nine zones, and numbers stand on most shops
+= Neun Zonen, und an den meisten Läden steht eine Nummer
+Eight zones, and every landline number shows one
+= Acht Zonen, und jede Festnetznummer zeigt eine
 Eight zones in a country that looks the same everywhere
 = Acht Zonen in einem Land, das überall gleich aussieht
 Four blocks, and the number is on most signs
