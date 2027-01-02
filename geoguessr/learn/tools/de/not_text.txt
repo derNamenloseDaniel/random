@@ -1561,10 +1561,10 @@ vplan
 
 ## chevrons-world
 AU JP NP BD
-DK BE NL DE AT PL CZ SK HU RO HR BA CY
+DK BE NL DE AT PL CZ SK HU RO SI HR BA CY
 EE LV LT RU UA GE TR
 FR AD ES SE QA
-GB CH LI IT AL GR SI RS ME MK IL
+GB CH LI IT AL GR RS ME MK IL
 IS NO FI IE PT LU
 KZ OM IN KR TW TH KH VN MY SG ID
 PH AR
@@ -1601,7 +1601,7 @@ Sent
 Wallis
 
 ## data chevrons-world
-5x sKY
+6x sKY
 
 ## data clues-indonesia
 Pematangsiantar

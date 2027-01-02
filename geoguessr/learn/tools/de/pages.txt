@@ -7927,10 +7927,10 @@ Flat dome
 = Flache Kuppel
 Front: orange, no black
 = Vorne: orange, kein Schwarz
-Orange across the whole post
-= Orange über die ganze Breite
-Back: black band only
-= Hinten: nur schwarzes Band
+Front: white, tall
+= Vorn: weiß, hoch
+Little white on top
+= Oben nur wenig Weiß
 Almost square and red
 = Fast quadratisch und rot
 Slanted black band, high up
@@ -10469,8 +10469,8 @@ Three tips are a trident. In Nepal there is a triangle below, in Albania the tri
 = Drei Spitzen sind ein Dreizack. In Nepal sitzt darunter ein Dreieck, in Albanien ist das Dreieck die Spitze.
 Hooks and arms
 = Haken und Arme
-Hooks point up in Bulgaria, arms are straight in Argentina. In Italy everything hangs.
-= In Bulgarien zeigen Haken nach oben, in Argentinien sind die Arme gerade. In Italien hängt alles.
+Hooks point up in Bulgaria, arms are straight in Argentina. In France and Spain everything hangs.
+= In Bulgarien zeigen Haken nach oben, in Argentinien sind die Arme gerade. In Frankreich und Spanien hängt alles.
 Not the same on both sides
 = Links und rechts verschieden
 Wood in Europe
@@ -10519,8 +10519,6 @@ Red on white
 = Rot auf Weiß
 White on red
 = Weiß auf Rot
-Black on white
-= Schwarz auf Weiß
 White on black
 = Weiß auf Schwarz
 White on blue
@@ -10835,10 +10833,6 @@ No strip here
 = Hier kein Streifen
 Back: yellow as well
 = Hinten: auch gelb
-Tiny holes to the ground
-= Winzige Löcher bis zum Boden
-And up to the top
-= Und bis ganz nach oben
 Signs above and below
 = Zeichen darüber und darunter
 Small hooks on top
@@ -11021,10 +11015,10 @@ Three or more long steps
 = Drei oder mehr lange Stufen
 Small holes further up
 = Weiter oben kleine Löcher
-Orange across the whole post
-= Orange über die ganze Breite
-Back: black band only
-= Hinten: nur schwarzes Band
+Front: white, tall
+= Vorn: weiß, hoch
+Little white on top
+= Oben nur wenig Weiß
 Front: red
 = Vorne: rot
 Back: gray
@@ -13358,8 +13352,8 @@ White arrows on red
 = Weiße Pfeile auf Rot
 Most countries have it the other way round: a red arrow on white.
 = In den meisten Ländern ist es umgekehrt: ein roter Pfeil auf Weiß.
-Black arrow: Slovenia to North Macedonia. White arrow: Italy, Switzerland, Albania and Greece.
-= Schwarzer Pfeil: Slowenien bis Nordmazedonien. Weißer Pfeil: Italien, Schweiz, Albanien und Griechenland.
+Black arrow: Serbia, Montenegro and North Macedonia. White arrow: Italy, Switzerland, Albania and Greece.
+= Schwarzer Pfeil: Serbien, Montenegro und Nordmazedonien. Weißer Pfeil: Italien, Schweiz, Albanien und Griechenland.
 A yellow arrow on black is rare. In most countries it is a black arrow on yellow.
 = Ein gelber Pfeil auf Schwarz ist selten. In den meisten Ländern ist es ein schwarzer Pfeil auf Gelb.
 you know the special signs now
@@ -13390,8 +13384,8 @@ Luxembourg changes from black to blue, but the arrows stay yellow.
 = Luxemburg wechselt von Schwarz zu Blau, aber die Pfeile bleiben gelb.
 Around the Alps
 = Rund um die Alpen
-Red is Germany or Austria. Italy and Slovenia are each other's opposite.
-= Rot ist Deutschland oder Österreich. Italien und Slowenien sind genau umgekehrt.
+Red is Germany, Austria and mostly Slovenia. White on black is Switzerland and Italy.
+= Rot sind Deutschland, Österreich und meistens Slowenien. Weiß auf Schwarz sind die Schweiz und Italien.
 Hungary and the Balkans
 = Ungarn und der Balkan
 Hungary and Romania have the same colors, only swapped.

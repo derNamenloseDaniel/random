@@ -16,7 +16,7 @@ EASY = """
 kr | paint | Stripes above the ground, spike on top | KR | | Yellow and black. The stripes stop before the ground. | geometas |
 tw | paint | Stripes down to the ground | TW | | Yellow and black. Often with a small blue plate. | geomastr |
 jp | paint | Short striped pad, bolts up the side | JP | | The pad hangs above the ground. The small plates tell you the region. | geomastr |
-co | paint | Yellow and black bands | CO | | Straight bands around the pole, sometimes orange and black. | geomastr | Some have eight sides, as in Mexico.
+co | paint | Yellow and black bands | CO | PE | Straight bands around the pole, sometimes orange and black. | geomastr | Some have eight sides, as in Mexico.
 id | paint | Red and white bands | ID | | The colors of the flag, often on black steel. | metaspotter |
 pl | holes | Holes stop above the ground | PL | | Thin concrete. The lowest part is solid. | geomastr |
 hu | holes | Narrow holes down to the ground | HU | RO | Concrete with holes to look through. | geomastr |
@@ -24,17 +24,17 @@ ro | holes | Wide holes down to the ground | RO | HU | Often a white foot or a y
 lk | holes | Large holes in the lower half | LK | | Concrete, the upper half is solid. | geomastr | Others are square, with tiny holes near the top.
 tr | holes | Metal with very large holes | TR | | Not concrete as in Hungary or Romania. | geometas |
 br | own | Three or more long steps | BR | PY NG | Flat concrete, small holes further up. | metaspotter | In Paraguay the foot is often white.
-mx | own | Concrete with eight sides | MX | CO GU | Often letters or numbers pressed into the side. | geomastr |
+mx | own | Concrete with eight sides | MX | CO EC GU | Often letters or numbers pressed into the side. | geomastr |
 fr | own | Small blue plate | FR | | On wooden and metal poles, all over the country. | metaspotter |
 au | own | Two steel beams with concrete between | AU | | Called Stobie pole. Almost only in South Australia. | geomastr | Most poles in Australia are plain wood.
 """
 MIDDLE = """
 esfr | ladder | Ladder with short steps | ES FR | SN | Shallow steps in concrete, no holes. | geomastr |
-pt | ladder | Very tall steps, a small hole in each | PT | | Concrete. In Spain the steps are short. | geomastr |
+pt | ladder | Very tall steps, a small hole in each | PT | ST | Concrete. In Spain the steps are short. | geomastr |
 kh | ladder | Ladder, but smooth at the foot | KH | | Square concrete, the steps do not reach the ground. | geometas | Others are round with tiny holes.
 ec | ladder | Many small steps | EC | | The only ladder like this in Latin America. | geomastr | Most poles there are round and plain.
 cl | ladder | One or two long steps | CL | | A groove on both sides, tiny holes near the top. | metaspotter |
-thla | tiny | Square, tiny holes all the way | TH LA | | One row from the bottom to the top. | geomastr |
+thla | tiny | Square, tiny holes all the way | TH LA | LK KH | One row from the bottom to the top. | geomastr |
 be | tiny | Tiny holes and thin metal bands | BE | | Square concrete, the bands go around it. | geomastr |
 vn | tiny | Holes in the lower half, often two poles | VN | KH | Concrete, two of them side by side. | geomastr |
 czsk | body | Two wide round poles tied together | CZ SK | AR | Concrete. Single ones are just as wide. | geomastr |
@@ -44,25 +44,25 @@ gt | body | Pink or green paint | GT | | Sometimes both colors on one pole. Most
 crnum | body | Yellow field with numbers | CR | | Two or three parts below each other. | plonkit/costa-rica |
 lb | body | Lattice in bright yellow | LB | | Metal, open on all sides. | geomastr |
 tn | body | Thin gray lattice | TN | BG IL SN | The most common pole there. | geometas |
-mn | body | Wood on a block of concrete | MN | RU SK | Alone on the open steppe. | geomastr |
+mn | body | Wood on a block of concrete | MN | RU UA SK | Alone on the open steppe. | geomastr |
 """
 HARD = """
 uy | top | Trident: three tips straight up | UY | BR ID | Round and plain below. | geometas | In Brazil only near the border.
 in | top | Trident on square concrete | IN | | Two tips on the crossbar, one in the middle. | geomastr |
 np | top | Trident with a triangle below | NP | | Square concrete, found only there. | geomastr | In the mountains thin metal poles.
-al | top | Triangle standing on its point | AL | RS | The crossbar rests on two slanted bars. | geomastr |
+al | top | Triangle standing on its point | AL | RS RO CZ SK | The crossbar rests on two slanted bars. | geomastr |
 bg | top | Three large hooks, left and right | BG | | Round concrete, the hooks point up. | geomastr |
-ar | top | Three arms, left and right | AR | | Round concrete. Often two or three poles joined. | geomastr |
-it | top | Three insulators hang from a raised bar | IT | FR ES PT SN | Like a trident upside down. | geomastr |
+ar | top | Three arms, left and right | AR | BO | Round concrete. Often two or three poles joined. | geomastr |
+hang | top | Three insulators hang from a raised bar | FR ES LU | PT IT SN | Like a trident upside down. | plonkit/luxembourg |
 crpa | top | One insulator left, two right | CR PA | LA | Round concrete, long silver insulators. In Costa Rica the bar often has slanted supports. | plonkit/costa-rica |
 do | top | Top like an L upside down | DO | | Square concrete, the foot is often painted. | geomastr |
 lv | wood | Hooks left, right, left | LV | HR | Often two poles lean together like an A. | geomastr |
-north | wood | Wood with a small metal cap | NO SE FI EE | | The cap is black in Sweden. | geomastr |
+north | wood | Wood with a small metal cap | NO SE FI EE | | The cap is often black in Norway and Sweden. | geomastr |
 gbie | wood | Metal steps and a yellow sticker | GB IE | IM | The sticker looks different in Ireland. | geomastr |
-de | wood | White sticker | DE | | A small rectangle on a wooden pole. | geomastr | Round concrete poles are typical for the east.
-gr | wood | Dark wood, small lamp with a round shade | GR | MK | Tall, often with five insulators above each other. | geomastr |
+de | wood | White sticker | DE | IT | A small rectangle on a wooden pole. | geomastr | Round concrete poles are typical for the east.
+gr | wood | Dark wood, small lamp with a round shade | GR | MK RS CY | Tall, often with five insulators above each other. | geomastr |
 usca | wood | One insulator on top, two at the sides | US CA | | Plain wood with a crossbar. | geomastr | Three yellow stripes near the foot: California.
-ghke | wood | Three insulators on a metal crossbar | GH KE | | In Ghana they drive on the right, in Kenya on the left. | geomastr |
+ghke | wood | Three insulators on a metal crossbar | GH KE | AE OM | In Ghana they drive on the right, in Kenya on the left. | geomastr |
 om | wood | Metal triangle above the end of the wood | OM | | Three insulators, found only there. | geomastr |
 bo | wood | Crooked like a tree trunk | BO | | Raw wood, all kinds of tops. | geomastr |
 lt | plain | Square, with a slanted support | LT | EE RU UA | Concrete, the insulators stand on short bars. | geomastr |
@@ -153,7 +153,7 @@ POLE = {
     "crnum": P(CON, 1, 38, "onetwobars", lambda x, w: rect(x - w / 2, 10, w, 75, YE) + "".join(rect(x - w / 2, y, w, 2.5, BK) for y in (34, 59)) + "".join(f'<text x="{n1(x)}" y="{y}" font-size="17" font-family="Arial" font-weight="700" fill="{BK}" text-anchor="middle">{t}</text>' for y, t in ((29, "60"), (54, "24"), (79, "7")))),
     "gt": P(CON, 1, 34, "none", lambda x, w: rect(x - w / 2, 10, w, 46, "#ee5fa5") + rect(x - w / 2, 56, w, 70, "#2fa568")), "lb": P(YE, 0, 46, "none", kind="lattice"), "tn": P("#7e8992", 0, 34, "none", kind="lattice"),
     "mn": P(WOOD, 1, 24, "none", None, lambda x, w: rect(x + 7, 46, 21, 76, CON, 2, OUT) + rect(x - 14, 60, 43, 4, LINE, 1) + rect(x - 14, 90, 43, 4, LINE, 1), kind="wood"),
-    "uy": P(CON, 1, 30, "utrident"), "in": P(CON, 0, 32, "trident"), "np": P(CON, 0, 32, "ntrident"), "al": P(CON, 1, 30, "triangle"), "bg": P(CON, 1, 32, "hooks"), "ar": P(CON, 1, 32, "arms"), "it": P(CON, 1, 30, "hang"), "crpa": P(CON, 1, 32, "onetwo"),
+    "uy": P(CON, 1, 30, "utrident"), "in": P(CON, 0, 32, "trident"), "np": P(CON, 0, 32, "ntrident"), "al": P(CON, 1, 30, "triangle"), "bg": P(CON, 1, 32, "hooks"), "ar": P(CON, 1, 32, "arms"), "hang": P(CON, 1, 30, "hang"), "crpa": P(CON, 1, 32, "onetwo"),
     "do": P(CON, 0, 32, "ell", lambda x, w: rect(x - w / 2, 50, w, 80, "#4b8fd0")), "lv": P(WOOD, 1, 26, "hooks", kind="a"), "north": P(WOOD, 1, 28, "cap", kind="wood"),
     "gbie": P(WOOD, 1, 32, "none", lambda x, w: rect(x - 9, 40, 18, 22, YE, 1, EDGE) + path([(x - 5, 57), (x, 45), (x + 5, 57)], BK), lambda x, w: "".join(rect(x + (w / 2 - 1 if k % 2 else -w / 2 - 9), 4 + k * 13, 10, 3, LINE, 1) for k in range(6)), kind="wood"),
     "de": P(WOOD, 1, 32, "none", lambda x, w: rect(x - 9, 38, 18, 12, WHITE, 1, EDGE), kind="wood"), "gr": P(DARK, 1, 30, "lamp", kind="wood"), "usca": P(WOOD, 1, 30, "raised", kind="wood"), "ghke": P(WOOD, 1, 28, "metalbar", kind="wood"), "om": P(DARK, 1, 28, "above", kind="wood"),

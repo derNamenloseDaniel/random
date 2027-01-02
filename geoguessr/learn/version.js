@@ -3,6 +3,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.74", at:"2027-01-02T01:33+01:00", list:[["fixed", "All clues of the world maps were checked again. Hanging insulators are France, Spain and Luxembourg, not Italy; bollards in Portugal have a white reflector; arrows in Slovenia are mostly red"]]},
     {v:"2.73", at:"2027-01-02T00:43+01:00", list:[["new", "Lebanon: phone codes. 06 is the north with Tripoli, 07 the south with Sidon, 08 the Bekaa with Baalbek"], ["new", "Oman: phone codes. Landlines start with 2, the next digit is the region: 23 is Salalah, 24 Muscat, 26 Sohar"], ["new", "United Arab Emirates: phone codes. 04 is Dubai, 06 Sharjah, 09 the whole east coast"], ["new", "Cyprus: phone codes. 22 is Nicosia, then along the coast from east to west: 23, 24, 25, 26"], ["fixed", "After an answer the names of its towns no longer lie on other names, like Zarqa on Amman in Jordan"]]},
     {v:"2.72", at:"2027-01-01T23:59+01:00", list:[["fixed", "The menu opens again after a quiz in the app, also when a new version came out while you played"], ["fixed", "The capital is always on the map, at every size: Mbabane is there on a phone, too"], ["fixed", "Answers read like a sentence: 23 is the east"]]},
     {v:"2.71", at:"2027-01-01T23:53+01:00", list:[["fixed", "Poles painted pink or green are in Guatemala. We had them in Costa Rica, and that was wrong. Costa Rica has a yellow field with numbers"], ["better", "Costa Rica or Panama? Red taxis are Costa Rica, yellow ones Panama"]]},

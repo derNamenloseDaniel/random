@@ -13,13 +13,13 @@ SRC = {
 
 EASY = """
 au | red | White, red in front, gray at the back | AU | CX | Flat, no black at all. The red ones are mostly on the left, the side they drive on. | plonkit/australia | Turkey has a similar one, but there they drive on the right.
-tr | red | White and flat, only red in front | TR | RO | No black, nothing at the back. The red ones are on the right, the side they drive on. | plonkit/turkey | In Australia they drive on the left, and the back is gray.
+tr | red | White and flat, only red in front | TR | RO KZ | No black, nothing at the back. The red ones are on the right, the side they drive on. | plonkit/turkey | In Australia they drive on the left, and the back is gray.
 nz | red | Red strip around the post | NZ | | In Australia the red stops at the edge. | plonkit/new-zealand | Some are green or black.
 fr | red | Round, red band below the top | FR | SN RE | White with a small tip. | signlore | Also gray instead of red.
 pl | red | Slanted red band | PL | UA | A dark red reflector inside the band, often a number below. | plonkit/poland | In Ukraine only in the far west.
 ec | red | Round, two red rings | EC | | Very common there. | signlore | Often only one ring.
 mn | red | Like a bowling pin | MN | | Two red bands and a wide foot. | geomastr |
-is | own | Yellow, slanted white reflector | IS | FO | On nearly every road in the country. | geomastr | On the Faroe Islands the one in front is orange.
+is | own | Yellow, slanted white reflector | IS | FO | On nearly every road in the country. | geomastr | On the Faroe Islands some have a red top.
 gb | own | Black top, white middle, black foot | GB | IM ID | Round, with a large red reflector. | plonkit/united-kingdom | In Indonesia mostly on Borneo.
 mx | own | Short and round, black foot | MX | | White, often with a light ring near the top. | geomastr |
 jp | own | Thin, round reflector on top | JP | | White on one side, orange on the other. | signlore |
@@ -27,15 +27,15 @@ lk | own | Short, wide block with a black foot | LK | | Stone, with a white top.
 tw | own | Yellow and black, round reflectors | TW | | Two or three on a black plate: orange on one side, red on the other. | geomastr |
 """
 MIDDLE = """
-czsk | europe2 | Two orange reflectors, one above the other | CZ SK | | One white reflector at the back. | geomastr | In winter some are blue.
+czsk | europe2 | Two orange reflectors, one above the other | CZ SK | | One white reflector at the back. | geomastr | Some are blue or red.
 it | europe2 | Black top with a red reflector in it | IT AL | SM MT | Slanted at the top, white at the back. | plonkit/italy | Albania also has gray at the back.
 nl | europe2 | Red reflector, no black | NL | CY | Light gray or white, with a flat dome. | geomastr |
 be | europe2 | Orange reflector, no black | BE | | White at the back. | geomastr | Others are dark brown with two red stripes.
-pt | europe2 | Round, wide orange reflector | PT | | The black band is slanted, the back is plain. | signlore | Near Spain also the Spanish one.
+ptw | europe2 | White reflector, thin white top | PT | | The black band is slanted. Some have an orange reflector, darker than in Spain. | plonkit/portugal | Near Spain also the Spanish one.
 gr | europe2 | Almost square red reflector | GR | | High up, in a slanted black band. | geomastr |
-thla | stone | Square, black and white bands | TH LA | KH ID | Concrete with a pointed top. | geomastr |
+thla | stone | Square, black and white bands | TH LA | KH ID NP | Concrete with a pointed top. | geomastr |
 vn | stone | Small, square, red top | VN | KH | Concrete, on almost every road. | geomastr |
-bd | stone | Thick, red and white | BD | RW | Concrete, round or square, in many stripes. | signlore |
+bd | stone | Thick, red and white | BD | RW KH | Concrete, round or square, in many stripes. | signlore |
 kg | stone | One thin black stripe, no reflector | KG | | White, the stripe is slanted and near the top. | geomastr |
 pe | stone | Yellow top | PE | | Concrete, sometimes with a red top instead. | geomastr |
 uy | stone | Square, one side is yellow | UY | | White in front, tall and made of concrete. | geomastr |
@@ -61,7 +61,7 @@ ch | light | Round with a dome, straight band | CH LI | SE | A light reflector, 
 at | red2 | Black top, dark red reflector | AT | | Dark gray at the back. Many have a small knob on top. | plonkit/austria |
 sime | red2 | Black top, bright red reflector | SI ME | RS BA XK RU | White at the back. | geomastr | Montenegro also has one with a slanted band.
 hr | red2 | Red reflector, sharp top | HR | MK | The black band is high up, little white above it. | geomastr |
-hu | red2 | Red reflector, rounded top | HU | BG UA GE | The black band is lower, more white above it. | geomastr |
+hu | red2 | Red reflector, rounded top | HU | BG UA GE SK | The black band is lower, more white above it. | geomastr |
 rs | red2 | Red reflector off the middle | RS | | Flat, often with a black top. White at the back. | geomastr |
 cy | red2 | Small red reflector, slanted top | CY | | No black, white at the back. In Turkey the post is flat. | geomastr |
 """
@@ -85,7 +85,7 @@ POST = {
     "gb": P("dome", 34, [B(-5, 38, BK, 0), R(24, 22, 24, RED), B(74, 110, BK, 0)], [B(-5, 38, BK, 0), R(24, 22, 24, LT), B(74, 110, BK, 0)], h=92, round=1), "mx": P("dome", 36, [B(16, 28, LT, 0), B(80, 110, BK, 0)], [B(16, 28, LT, 0), B(80, 110, BK, 0)], h=66, round=1),
     "jp": P("disc", 9, [C(-10, 15, "#f4f6f7")], [C(-10, 15, OR)], h=82, round=1), "lk": P("block", 60, [B(62, 110, BK, 0)], [B(62, 110, BK, 0)], h=50), "tw": P("plate", 11, [C(12, 7, OR), C(28, 7, OR), C(44, 7, OR)], [C(12, 7, RED), C(28, 7, RED), C(44, 7, RED)], h=104),
     "czsk": P("slant", 32, [B(12, 56), R(26, 11, 20, OR, .34), R(43, 11, 20, OR, .34)], [B(12, 56), R(34, 22, 12, LT, .34)]), "it": P("slant", 32, [B(-20, 34, BK, .25), R(20, 22, 9, RED)], [B(-20, 34, BK, .25), R(20, 22, 9, LT)]), "nl": P("dome", 26, [R(26, 26, 9, "#c02020", 0, 2)], [R(26, 26, 9, LT)], body="#eceeee"),
-    "be": P("slant", 30, [R(24, 14, 18, OR)], [R(24, 14, 18, LT)]), "pt": P("flat", 32, [B(8, 40), R(26, 18, 30, OR)], [B(8, 40)], round=1), "gr": P("flat", 30, [B(8, 40, BK, .3), R(26, 18, 20, RED)], [B(8, 40, BK, .3), R(26, 18, 20, LT)]),
+    "be": P("slant", 30, [R(24, 14, 18, OR)], [R(24, 14, 18, LT)]), "ptw": P("slant", 30, [B(5, 40), R(25, 22, 11, "#f4f6f7")], [B(5, 40)]), "gr": P("flat", 30, [B(8, 40, BK, .3), R(26, 18, 20, RED)], [B(8, 40, BK, .3), R(26, 18, 20, LT)]),
     "thla": P("pyramid", 34, [R(20, 7, 20, YE), B(34, 52, BK, 0), B(80, 110, BK, 0)], [("C2", 20, 4, RED), B(34, 52, BK, 0), B(80, 110, BK, 0)], h=84), "vn": P("pyramid", 34, [B(-20, 34, "#c0382b", 0)], [B(-20, 34, "#c0382b", 0)], h=64), "bd": P("flat", 40, [B(-5, 18, RED, 0), B(36, 54, RED, 0), B(72, 90, RED, 0)], [B(-5, 18, RED, 0), B(36, 54, RED, 0), B(72, 90, RED, 0)], h=84, round=1),
     "kg": P("flat", 34, [B(12, 20, BK, .3)], [B(12, 20, BK, .3)], h=84), "pe": P("dome", 36, [B(-9, 28, YE, 0), B(28, 38, BK, 0)], [B(-9, 28, YE, 0), B(28, 38, BK, 0)], h=84, round=1), "uy": P("flat", 34, [R(18, 12, 22, "#aeb6bd")], [B(-5, 110, YE, 0)], h=96),
     "kz": P("angle", 44, [B(18, 44, BK, .22), R(31, 13, 14, RED, 0, 0, -9)], [B(18, 44, BK, .22), R(31, 13, 14, LT, 0, 0, 9)]), "kr": P("slant", 32, [B(12, 48, BK, .5), C(34, 10, "#f4f6f7")], [B(12, 48, BK, .5), C(34, 10, YE)]), "my": P("flat", 20, [R(16, 12, 14, RED), B(42, 52, BK, 0), B(62, 72, BK, 0), B(82, 92, BK, 0)], [R(16, 12, 14, LT), B(42, 52, BK, 0), B(62, 72, BK, 0), B(82, 92, BK, 0)]),

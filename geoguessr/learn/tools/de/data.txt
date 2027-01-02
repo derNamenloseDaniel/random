@@ -2830,8 +2830,7 @@ In front of a crosswalk, mostly in cities.
 = Vor einem Zebrastreifen, meist in Städten.
 They tell drivers to slow down.
 = Sie sollen Autofahrer bremsen.
-Geometas
-= Geometas
+
 ## writing-world
 Khmer
 = Khmer
@@ -2987,8 +2986,8 @@ North Macedonia writes ѓ and ќ instead.
 = Nordmazedonien schreibt stattdessen ѓ und ќ.
 Serbia writes ђ and ћ instead.
 = Serbien schreibt stattdessen ђ und ћ.
-No other language has it.
-= Keine andere Sprache hat ihn.
+Only Belarusian has it, and Uzbek in Cyrillic letters.
+= Nur Belarussisch hat ihn, und Usbekisch in kyrillischer Schrift.
 Otherwise like Turkish.
 = Sonst wie Türkisch.
 No other marks.
@@ -3097,14 +3096,14 @@ Yellow only on vans
 = Gelb nur an Lieferwagen
 Normal cars are white with a blue strip.
 = Normale Autos haben Weiß mit blauem Streifen.
-In many other countries taxis and trucks have their own color, too.
-= Auch in vielen anderen Ländern haben Taxis und Lkw eine eigene Farbe.
+In Hungary only older vans. In many other countries taxis and trucks have their own color, too.
+= In Ungarn nur ältere Lieferwagen. Auch in vielen anderen Ländern haben Taxis und Lkw eine eigene Farbe.
 Pale yellow, white at the bottom
 = Blassgelb, unten weiß
 Short, and only at the back.
 = Kurz und nur hinten.
-New Jersey has a similar one.
-= New Jersey hat ein ähnliches.
+New Jersey has a similar one, and so do taxis in Peru.
+= New Jersey hat ein ähnliches, Taxis in Peru auch.
 Orange on taxis, buses and trucks
 = Orange an Taxis, Bussen und Lkw
 Normal cars are white.
@@ -3315,8 +3314,10 @@ Norway also has the ø, but green vans.
 = Norwegen hat auch das ø, aber Grün an Lieferwagen.
 Yellow vans + ő
 = Gelb an Lieferwagen + ő
-Cars are white with a blue strip.
-= Autos haben Weiß mit blauem Streifen.
+Only older vans. Cars are white with a blue strip.
+= Nur ältere Lieferwagen. Autos haben Weiß mit blauem Streifen.
+New ones in Ecuador only have an orange bar on top.
+= Neue in Ecuador haben nur oben einen orangen Balken.
 Orange taxis + green mountains
 = Orange an Taxis + grüne Berge
 On or near the equator.
@@ -3351,8 +3352,8 @@ Switzerland is white.
 = Die Schweiz ist weiß.
 Black + driving on the right
 = Schwarz + Rechtsverkehr
-Malaysia, Singapore and Indonesia drive on the left.
-= Malaysia, Singapur und Indonesien haben Linksverkehr.
+Malaysia, Singapore, Indonesia and Macau drive on the left.
+= Malaysia, Singapur, Indonesien und Macau haben Linksverkehr.
 Signlore: license plates
 = Signlore: Kennzeichen
 MetaSpotter: license plates
@@ -3407,8 +3408,8 @@ Yellow, slanted white reflector
 = Gelb, schräger weißer Reflektor
 On nearly every road in the country.
 = An fast jeder Straße im Land.
-On the Faroe Islands the one in front is orange.
-= Auf den Färöern ist der vordere orange.
+On the Faroe Islands some have a red top.
+= Auf den Färöern haben manche eine rote Spitze.
 Black top, white middle, black foot
 = Oben schwarz, Mitte weiß, unten schwarz
 Round, with a large red reflector.
@@ -3435,8 +3436,8 @@ Two orange reflectors, one above the other
 = Zwei orange Reflektoren übereinander
 One white reflector at the back.
 = Hinten ein weißer Reflektor.
-In winter some are blue.
-= Im Winter sind manche blau.
+Some are blue or red.
+= Manche sind blau oder rot.
 Black top with a red reflector in it
 = Schwarze Spitze mit rotem Reflektor
 Slanted at the top, white at the back.
@@ -3453,10 +3454,10 @@ White at the back.
 = Hinten weiß.
 Others are dark brown with two red stripes.
 = Andere sind dunkelbraun mit zwei roten Streifen.
-Round, wide orange reflector
-= Rund, breiter oranger Reflektor
-The black band is slanted, the back is plain.
-= Das schwarze Band ist schräg, hinten ist kein Reflektor.
+White reflector, thin white top
+= Weißer Reflektor, schmale weiße Spitze
+The black band is slanted. Some have an orange reflector, darker than in Spain.
+= Das schwarze Band ist schräg. Manche haben einen orangen Reflektor, dunkler als in Spanien.
 Near Spain also the Spanish one.
 = Nahe Spanien auch der spanische.
 Almost square red reflector
@@ -4016,8 +4017,8 @@ Square concrete, the foot is often painted.
 = Eckiger Beton, der Fuß ist oft bemalt.
 Often two poles lean together like an A.
 = Oft lehnen zwei Masten aneinander wie ein A.
-The cap is black in Sweden.
-= In Schweden ist die Kappe schwarz.
+The cap is often black in Norway and Sweden.
+= In Norwegen und Schweden ist die Kappe oft schwarz.
 The sticker looks different in Ireland.
 = In Irland sieht der Aufkleber anders aus.
 A small rectangle on a wooden pole.
@@ -4174,8 +4175,6 @@ Round concrete, long silver insulators. In Costa Rica the bar often has slanted 
 = Runder Beton, lange silberne Isolatoren. In Costa Rica hat der Querbalken oft schräge Stützen.
 
 ## pairs-world
-Black arrow on white
-= Schwarzer Pfeil auf Weiß
 Red arrow on white
 = Roter Pfeil auf Weiß
 White arrow on black
@@ -4404,8 +4403,6 @@ Like Thai, but rounder, with more curves.
 = Wie Thai, aber runder und geschwungener.
 At both ends of the car. The first two are short, in Namibia they are long.
 = Vorne und hinten am Auto. Meist kurz, in Namibia lang.
-One row from the bottom to the top.
-= Eine Reihe von unten bis oben.
 Small hooks on top, and more signs below the letters.
 = Oben kleine Haken, unter den Buchstaben weitere Zeichen.
 Square concrete, the steps do not reach the ground.
@@ -4526,8 +4523,8 @@ White, a bit shorter than in Europe.
 = Weiß, etwas kürzer als in Europa.
 Flat concrete, small holes further up.
 = Flacher Beton, weiter oben kleine Löcher.
-The black band is slanted, the back is plain.
-= Das schwarze Band ist schräg, hinten ist kein Reflektor.
+The black band is slanted. Some have an orange reflector, darker than in Spain.
+= Das schwarze Band ist schräg. Manche haben einen orangen Reflektor, dunkler als in Spanien.
 Flat, no black at all. The red ones are mostly on the left, the side they drive on.
 = Flach, ganz ohne Schwarz. Die roten stehen meist links, auf der Fahrseite.
 Called Stobie pole. Almost only in South Australia.
@@ -4642,8 +4639,6 @@ Red reflector, no black
 = Roter Reflektor, kein Schwarz
 Very long white dashes at the edges
 = Sehr lange weiße Striche am Rand
-Geometas
-= Geometas
 Round, red band below the top
 = Rund, rotes Band unter der Spitze
 Small blue plate
@@ -4686,8 +4681,6 @@ Yellow without a strip
 = Gelb ohne Streifen
 Geomastr: Thailand and Cambodia
 = Geomastr: Thailand und Kambodscha
-Square, tiny holes all the way
-= Eckig, durchgehend winzige Löcher
 Khmer
 = Khmer
 Ladder, but smooth at the foot
@@ -4808,8 +4801,8 @@ Blue bar on top
 = Blauer Balken oben
 Three or more long steps
 = Drei oder mehr lange Stufen
-Round, wide orange reflector
-= Rund, breiter oranger Reflektor
+White reflector, thin white top
+= Weißer Reflektor, schmale weiße Spitze
 White, red in front, gray at the back
 = Weiß, vorne rot, hinten grau
 Two steel beams with concrete between
@@ -4901,8 +4894,8 @@ Other countries have a black border or none.
 = Andere Länder haben einen schwarzen Rand oder gar keinen.
 Most countries have a red arrow on white.
 = Die meisten Länder haben einen roten Pfeil auf Weiß.
-Croatia and Bosnia use red.
-= Kroatien und Bosnien haben Rot.
+Croatia and Bosnia use red, and mostly Slovenia, too.
+= Kroatien und Bosnien haben Rot, meistens auch Slowenien.
 The frame is bright yellow-green.
 = Der Rahmen leuchtet gelbgrün.
 Tall in Switzerland, square in Italy.
@@ -4913,8 +4906,8 @@ The number is the safe speed for the curve.
 = Die Zahl ist das sichere Tempo für die Kurve.
 Most of the Americas have it the other way round: black on yellow.
 = Im größten Teil Amerikas ist es umgekehrt: Schwarz auf Gelb.
-The west and north edge of Europe.
-= Der westliche und nördliche Rand Europas.
+The west and north edge of Europe, and Luxembourg.
+= Der westliche und nördliche Rand Europas und Luxemburg.
 In most other countries this sign is taller than wide.
 = In den meisten anderen Ländern ist diese Tafel höher als breit.
 Next door in Thailand and Singapore there is no border.
@@ -4951,14 +4944,14 @@ One arrow, or several on a long board.
 = Ein Pfeil oder mehrere auf einer langen Tafel.
 One arrow per sign, always several signs in a row.
 = Ein Pfeil pro Tafel, immer mehrere Tafeln hintereinander.
-Old signs are black and yellow, new ones since 2018 are blue and yellow.
-= Alte Tafeln sind schwarz-gelb, neue seit 2018 blau-gelb.
+Mostly black and yellow. New ones since 2018 are blue and yellow, but still rare.
+= Meist schwarz-gelb. Neue seit 2018 sind blau-gelb, aber noch selten.
 Black on white is rare, for example in Valais.
 = Schwarz auf Weiß ist selten, zum Beispiel im Wallis.
 The same signs as in Switzerland.
 = Die gleichen Tafeln wie in der Schweiz.
-Black on white is common, red on white is rare.
-= Schwarz auf Weiß ist häufig, Rot auf Weiß selten.
+Red on white is common, black on white is less common.
+= Rot auf Weiß ist häufig, Schwarz auf Weiß seltener.
 More arrows mean a sharper curve.
 = Mehr Pfeile bedeuten eine schärfere Kurve.
 At road works: white on red.

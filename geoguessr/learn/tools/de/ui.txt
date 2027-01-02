@@ -311,6 +311,8 @@ slower
 written
 = geschrieben
 ## *
+All clues of the world maps were checked again. Hanging insulators are France, Spain and Luxembourg, not Italy; bollards in Portugal have a white reflector; arrows in Slovenia are mostly red
+= Alle Hinweise der Weltkarten wurden noch einmal geprüft. Hängende Isolatoren sind Frankreich, Spanien und Luxemburg, nicht Italien; Leitpfosten in Portugal haben einen weißen Reflektor; Pfeile in Slowenien sind meistens rot
 Lebanon: phone codes. 06 is the north with Tripoli, 07 the south with Sidon, 08 the Bekaa with Baalbek
 = Libanon: Vorwahlen. 06 ist der Norden mit Tripoli, 07 der Süden mit Sidon, 08 die Bekaa mit Baalbek
 Oman: phone codes. Landlines start with 2, the next digit is the region: 23 is Salalah, 24 Muscat, 26 Sohar

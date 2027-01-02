@@ -4,6 +4,7 @@
 "use strict";
 (() => {
   const NOTES = [
+    {v:"2.74", at:"2027-01-02T01:33+01:00", list:[["fixed", "Alle Hinweise der Weltkarten wurden noch einmal geprüft. Hängende Isolatoren sind Frankreich, Spanien und Luxemburg, nicht Italien; Leitpfosten in Portugal haben einen weißen Reflektor; Pfeile in Slowenien sind meistens rot"]]},
     {v:"2.73", at:"2027-01-02T00:43+01:00", list:[["new", "Libanon: Vorwahlen. 06 ist der Norden mit Tripoli, 07 der Süden mit Sidon, 08 die Bekaa mit Baalbek"], ["new", "Oman: Vorwahlen. Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region: 23 ist Salala, 24 Maskat, 26 Suhar"], ["new", "Vereinigte Arabische Emirate: Vorwahlen. 04 ist Dubai, 06 Schardscha, 09 die ganze Ostküste"], ["new", "Zypern: Vorwahlen. 22 ist Nikosia, dann an der Küste von Ost nach West: 23, 24, 25, 26"], ["fixed", "Nach einer Antwort liegen die Namen ihrer Orte nicht mehr auf anderen Namen, wie Zarqa auf Amman in Jordanien"]]},
     {v:"2.72", at:"2027-01-01T23:59+01:00", list:[["fixed", "Das Menü öffnet sich in der App nach einem Quiz wieder, auch wenn beim Spielen eine neue Version erschienen ist"], ["fixed", "Die Hauptstadt steht immer auf der Karte, in jeder Größe: Mbabane auch auf dem Handy"], ["fixed", "Antworten lesen sich wie ein Satz: 23 ist der Osten"]]},
     {v:"2.71", at:"2027-01-01T23:53+01:00", list:[["fixed", "Masten in Rosa oder Grün stehen in Guatemala. Bei uns standen sie in Costa Rica, das war falsch. Costa Rica hat ein gelbes Feld mit Zahlen"], ["better", "Costa Rica oder Panama? Rote Taxis sind Costa Rica, gelbe Panama"]]},

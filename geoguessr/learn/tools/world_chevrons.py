@@ -27,9 +27,9 @@ GB | lKW | wiki/Road signs in the United Kingdom |
 IE | sKY lKY2 lKY | wiki/Road signs in the Republic of Ireland | One arrow, or several on a long board.
 FR | sBWw | wiki/Road signs in France | One arrow per sign, always several signs in a row.
 AD | sBWw lWB | wiki/Road signs in Andorra |
-ES | lBW sBW | BOE: Norma 8.1-IC = https://www.boe.es/buscar/act.php?id=BOE-A-2014-3654 | More arrows mean a sharper curve.
+ES | lBW sBW lKW2 | BOE: Norma 8.1-IC = https://www.boe.es/buscar/act.php?id=BOE-A-2014-3654 | More arrows mean a sharper curve.
 PT | sKYi lKYi4 | wiki/Road signs in Portugal |
-LU | lKY5 lBY5 sBYw | commons/Luxembourg road sign E,24b (right).JPG | Old signs are black and yellow, new ones since 2018 are blue and yellow.
+LU | lKY5 sKY lBY5 sBYw | commons/Luxembourg road sign E,24b (right).JPG | Mostly black and yellow. New ones since 2018 are blue and yellow, but still rare.
 BE | lWR | wiki/Road signs in Belgium |
 NL | sWR lWR2 | CROW: BB12 = https://kennisbank.crow.nl |
 DE | sWRk lWRk | commons/Zeichen 625-20 - Richtungstafel in Kurven (Aufstellung links), 500x500; StVO 1992.svg |
@@ -39,7 +39,7 @@ AT | sWR lWR | Forster: Leitwinkel = https://shop.forster.at |
 IT | sKW lKW4 | wiki/Road signs in Italy | At road works: white on red.
 GR | sKW | wiki/Road signs in Greece |
 AL | sKW | wiki/Road signs in Albania |
-SI | sWKk lWKk sWRk | wiki/Road signs in Slovenia | Black on white is common, red on white is rare.
+SI | sWR sWKk | Plonk It: Slovenia = https://www.plonkit.net/slovenia | Red on white is common, black on white is less common.
 RS | sWKk lWKk | wiki/Road signs in Serbia |
 ME | sWKk lWKk | wiki/Road signs in Montenegro |
 MK | sWKk lWKk | wiki/Road signs in North Macedonia |
@@ -74,7 +74,7 @@ JP | lWR2 tYK | commons/Two red left shevrons on white board, Otsu.jpg |
 TW | tYK lYK | wiki/Road signs in Taiwan |
 TH | tYK lYK4 | wiki/Road signs in Thailand |
 KH | lKY sKY lWR | wiki/Road signs in Cambodia | Yellow on black. Thailand and Vietnam have black on yellow.
-VN | tYK lRW | wiki/Road signs in Vietnam |
+VN | tYK sRW lRW | wiki/Road signs in Vietnam |
 MY | tYKb | wiki/Road signs in Malaysia |
 SG | tYK lKW | wiki/Road signs in Singapore |
 ID | tYKb | wiki/Road signs in Indonesia |
@@ -99,21 +99,21 @@ UNKNOWN = "BG MT MC SM XK MN KG LK BT LA JO LB PS TN SN GH NG ST KE RW PA DO BO 
 
 # id | group | name | typical in | also in | how to recognize it | picture
 EASY = """
-se | blue | Yellow arrow on blue | SE LU | | The only blue signs with yellow arrows. | sBYi
+se | blue | Yellow arrow on blue | SE | LU | The only blue signs with yellow arrows. | sBYi
 fr | blue | White arrow on blue, white rim | FR AD | | One arrow on each sign, and a thin white rim. | sBWw
 es | blue | White arrows on a blue board | ES QA | | Up to four arrows on one board: the more, the sharper the curve. | lBW
 zared | red | Red arrow on white with a gap | ZA BW NA LS SZ AE TR | | The tip stops before the edge. | sWRki
 arred | red | Tall, red arrow, dark border | AR | | The countries around it use yellow and black. | tWRk
 phred | red | Tall, red arrow, no border | PH | | The countries around it have black arrows on yellow. | tWR
 ltred | red | Red arrow with a thin red border | LV LT | | Other countries have a black border or none. | sWRr
-hured | red | White arrow on red | HU GE RU UA | QA EE | Most countries have a red arrow on white. | sRW
-siblack | black | Black arrow on white | SI RS ME MK | CH | Croatia and Bosnia use red. | sWKk
+hured | red | White arrow on red | HU GE RU UA | QA EE VN | Most countries have a red arrow on white. | sRW
+siblack | black | Black arrow on white | RS ME MK | SI CH | Croatia and Bosnia use red, and mostly Slovenia, too. | sWKk
 uaframe | red | Red board in a bright frame | UA | RU | The frame is bright yellow-green. | lRWf
-chblack | black | White arrow on black | CH LI IT AL GR | AU NP BD | Tall in Switzerland, square in Italy. | sKW
-gbblack | black | White arrows on a long black board | GB IL | IT NP BD SG PH AU | Never one arrow alone: always a long board. | lKW
+chblack | black | White arrow on black | CH LI IT AL GR | ES AU NP BD | Tall in Switzerland, square in Italy. | sKW
+gbblack | black | White arrows on a long black board | GB IL | IT ES NP BD SG PH AU | Never one arrow alone: always a long board. | lKW
 nzspeed | yellow | Yellow board with arrows and speed | NZ | | The number is the safe speed for the curve. | lYKnv2
 brblack | yellow | Tall, yellow arrow on black | BR | | Most of the Americas have it the other way round: black on yellow. | tKY
-ieblack | yellow | Square, yellow arrow on black | IE NO FI IS PT | LU KH BD | The west and north edge of Europe. | sKY
+ieblack | yellow | Square, yellow arrow on black | IE NO FI IS PT LU | KH BD | The west and north edge of Europe, and Luxembourg. | sKY
 kzyellow | yellow | Square, black arrow on yellow | KZ UG | | In most other countries this sign is taller than wide. | sYK
 myborder | yellow | Yellow with a black border | MY ID | NZ | Next door in Thailand and Singapore there is no border. | tYKb
 """
@@ -132,7 +132,7 @@ frit | west | FR: sBWw | IT: sKW lKW4
 belu | west | BE: lWR | LU: lKY5 sBYw
 chde | middle | CH: tKW | DE: sWRk lWRk
 chat | middle | CH: tKW | AT: sWR lWR
-itsi | middle | IT: sKW | SI: sWKk
+itsi | middle | IT: sKW | SI: sWR sWKk
 huro | middle | HU: sRW lRW | RO: sWR lWR
 hrrs | middle | HR: sWRk | RS: sWKk lWKk
 grmk | middle | GR: sKW | MK: sWKk lWKk
