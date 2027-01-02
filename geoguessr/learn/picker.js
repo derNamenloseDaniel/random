@@ -222,6 +222,12 @@ window.seatGo = () => {
   const put = () => { const to = g.classList.contains("main") && !panel.hidden && !document.body.matches(".quiz,.teach,.result,.folded") ? box : head; if (g.parentNode === to) return; const had = document.activeElement === g; if (to === head) head.insertBefore(g, next?.parentNode === head ? next : null); else to.append(g); if (had) g.focus({preventScroll:true}); };
   const o = new MutationObserver(put), see = (e, a) => o.observe(e, {attributes:true, attributeFilter:[a]}); see(document.body, "class"); see(g, "class"); see(panel, "hidden"); put(); seatGo.put = put;
 };
+/* "Teach me" a second time, right below "Play a quiz": the one in the header is easy to miss. Same cap and same words, so it is made from that one (teach.js and lesson.js call this whenever theirs changes). Finished: it stays, only quieter, until there is something new in the lesson */
+window.seatTeach = done => {
+  const e = document.querySelector("#learn"), box = document.querySelector("#do"); if (!e || !box) return; let b = box.querySelector("#teachgo");
+  if (!b) { b = document.createElement("button"); b.id = "teachgo"; b.type = "button"; b.append(...[...e.childNodes].filter(n => n.nodeName !== "SMALL").map(n => n.cloneNode(true))); b.onclick = () => e.onclick(); box.prepend(b); }
+  b.className = done ? "btn did" : "btn redo"; b.title = e.title;
+};
 
 /* ---- lesson: an area with lines is asked in two parts, first in order, then mixed. Each has its own result and can be repeated on its own ---- */
 {
@@ -287,7 +293,7 @@ window.mapRoom = () => {
    and scaled as a whole, which costs almost nothing, and the map is drawn once when the fingers rest. drawn(v): the map was just drawn for this view.
    move(v): shows the view by moving the picture, false = it has to be drawn. hold(f): the size of the map is read once while f draws, not again after every new label. */
 window.Glide = (map, draw) => {
-  const pane = document.createElement("div"), film = document.createElement("div"), touch = matchMedia("(pointer:coarse)"); pane.id = "pane"; film.id = "film"; map.before(pane); pane.append(film); film.append(map); // pane: the frame, film: what moves in it. Not the map itself, its texts would be measured anew each time
+  const pane = document.createElement("div"), film = document.createElement("div"), touch = matchMedia("(pointer:coarse)"); pane.id = "pane"; if (window.LEARN.lesson) pane.className = "low"; film.id = "film"; map.before(pane); pane.append(film); film.append(map); // pane: the frame, film: what moves in it. Not the map itself, its texts would be measured anew each time
   let rect = null; map.getBoundingClientRect = () => moved && rect || (rect = pane.getBoundingClientRect()); addEventListener("scroll", () => rect = null, true); addEventListener("resize", () => rect = null); // the place on the page, no matter how the picture is moved
   let at = null, timer = 0, moved = false, size = null; const end = () => { clearTimeout(timer); if (moved) draw(); }, wait = ms => { clearTimeout(timer); timer = setTimeout(end, ms); };
   for (const n of ["clientWidth", "clientHeight"]) { const get = Object.getOwnPropertyDescriptor(Element.prototype, n).get; Object.defineProperty(map, n, {get:() => size ? size[n] : get.call(map)}); }

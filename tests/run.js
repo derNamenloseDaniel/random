@@ -6,7 +6,7 @@
 // --live tests the published pages instead of the files in this repo. Chrome is taken from the CHROME variable or its usual place on Windows.
 const { spawn } = require("child_process"), fs = require("fs"), os = require("os"), path = require("path"), { pathToFileURL } = require("url");
 const SUITES = { // name: file, extra argument
-  lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"],
+  lesson_ar: ["teach_test.js", "ar"], lesson_vn: ["teach_test.js", "vn"], chapters: ["chap_test.js"], teach_button: ["teach_button_test.js"],
   lessons_1: ["lessons_test.js", "districts-germany,states-germany,states-usa,states-mexico,states-brazil,provinces-vietnam,cantons-switzerland,states-austria,provinces-canada"],
   lessons_2: ["lessons_test.js", "highway-signs-usa,highway-signs-canada,highways-usa,highways-south-africa,highways-norway,phone-codes-brazil,phone-codes-mexico,phone-codes-south-africa,phone-codes-russia,phone-codes-vietnam-old"],
   big_rounds: ["big_round_test.js"], // the whole map in one round: a break, what was missed, writing, then a real round on GeoGuessr
@@ -88,7 +88,7 @@ const FILES = {
   "quiz.css": "places_layout quiz_spain signs_spain clues steady_1 overlap_1",
   "map-quiz.js": "still_3 page_ar page_vn area same four tips refs_1 refs_2 lesson_ar lesson_vn again places_names settings",
   "map-quiz.css": "page_ar page_vn area overlap_1",
-  "teach.js": "big_rounds lesson_write write_1 write_2 write_4 write_5 lessons_1 lessons_2 lessons_green", "profile.js": "lesson_write overview points", "lesson.js": "big_rounds rounds write_1 lessons_green lesson_ar lesson_vn chapters steps", "history.js": "history best boast result_1 due points lesson_write runs", "picker.js": "picks_1 picks_2 go many rush overlap_1", "picker.css": "picks_1 go overlap_1",
+  "teach.js": "big_rounds lesson_write write_1 write_2 write_4 write_5 lessons_1 lessons_2 lessons_green", "profile.js": "lesson_write overview points", "lesson.js": "big_rounds rounds write_1 lessons_green lesson_ar lesson_vn chapters steps", "history.js": "history best boast result_1 due points lesson_write runs", "picker.js": "picks_1 picks_2 go many rush overlap_1", "picker.css": "picks_1 go overlap_1 teach_button",
   "theme.css": "overlap_1 overlap_2 overlap_8 nav eye", "nav.js": "nav app spa back", "app.js": "app", "nav.css": "nav overlap_8", "settings.js": "settings nav overlap_settings", "tips.js": "tips hover pointer", "refs.js": "refs_1 refs_2", "towns.js": "dots cities places_names", "city-tips.js": "cities towntips",
   "party.js": "party party_2 load", "live.js": "live duel party load", "friends.js": "friends_1 friends_2 chat", "daily-page.js": "daily_1 daily_2 daily_3 daily_4", "send.js": "boast", "home.js": "home overview", "lang.js": "language_1 german_flag motion search", "new-site.js": "search moving", "music.js": "sound spa", "sounds.js": "sound", "version.js": "version", "unseen.js": "unseen", "atlas.js": "world_map unseen", "overview.js": "overview unseen due", "related.js": "unseen", "sync.js": "sync best friends_1",
 };
