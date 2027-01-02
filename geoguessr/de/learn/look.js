@@ -74,11 +74,11 @@ const Look = (() => {
 
   /* ---- zoom of the viewer: click = in, right click = out, wheel, buttons, two fingers. A tap goes in and out again ---- */
   function zoomable(box) {
-    const pic = box.querySelector(".lk"), P = new Map(); let s = 1, x = 0, y = 0, far = null, tap = null;
+    const pic = box.querySelector(".lk"), P = new Map(); let s = 1, x = 0, y = 0, far = null, tap = null, by = "";
     const set = () => { const w = pic.offsetWidth, h = pic.offsetHeight, X = Math.max(0, (w * s - box.clientWidth) / 2), Y = Math.max(0, (h * s - box.clientHeight) / 2); x = Math.max(-X, Math.min(X, x)); y = Math.max(-Y, Math.min(Y, y)); pic.style.transform = `translate(${x}px,${y}px) scale(${s})`; pic.style.setProperty("--k", 1 / s); box.classList.toggle("in", s > 1); };
     const zoom = box.zoom = (f, cx, cy) => { const r = box.getBoundingClientRect(), px = (cx ?? r.left + r.width / 2) - r.left - r.width / 2, py = (cy ?? r.top + r.height / 2) - r.top - r.height / 2, n = Math.max(1, Math.min(6, s * f)); x = px - (px - x) * n / s; y = py - (py - y) * n / s; s = n; set(); };
     box.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.25 : .8, e.clientX, e.clientY); }, {passive:false});
-    box.onpointerdown = e => { if (e.target.closest("button")) return; e.preventDefault(); box.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); far = null; tap = P.size === 1 && !e.button ? [e.clientX, e.clientY] : null; }; box.oncontextmenu = e => { e.preventDefault(); if (!P.size) zoom(1 / 1.8, e.clientX, e.clientY); };
+    box.onpointerdown = e => { if (e.target.closest("button")) return; e.preventDefault(); by = e.pointerType; box.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); far = null; tap = P.size === 1 && !e.button ? [e.clientX, e.clientY] : null; }; box.oncontextmenu = e => { e.preventDefault(); if (by !== "touch" || !P.size /* not a finger that rests. On a Mac the menu comes before the button is let go */) zoom(1 / 1.8, e.clientX, e.clientY); };
     box.onpointermove = e => { const o = P.get(e.pointerId); if (!o) return; if (tap && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) > 6) tap = null; P.set(e.pointerId, [e.clientX, e.clientY]); const l = [...P.values()]; if (l.length === 1) { x += e.clientX - o[0]; y += e.clientY - o[1]; return set(); } const g = Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]); if (far) zoom(g / far, (l[0][0] + l[1][0]) / 2, (l[0][1] + l[1][1]) / 2); far = g; };
     box.onpointerup = box.onpointercancel = e => { const t = tap; P.delete(e.pointerId); far = tap = null; if (t && e.type === "pointerup") zoom(e.pointerType !== "touch" ? 1.8 : s > 1 ? 1 / s : 2.5, ...t); };
   }

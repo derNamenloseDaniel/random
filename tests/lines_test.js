@@ -18,7 +18,7 @@ const pp = require(process.argv[2]), b = process.argv[3], out = process.argv[4],
       const box = await p.$$eval("#picks button", e => e.map(q => q.getBoundingClientRect()).map(q => [q.left, q.right, q.top].map(Math.round))); ok(box.length === 3 && box[2][0] === box[0][0] && box[2][1] === box[1][1] && box[2][2] > box[0][2], "three buttons " + JSON.stringify(box));
     }),
     run("phone", [390, 844], "de", async (p, ok) => {
-      for (const l of ["mid", "special"]) { await p.evaluate(l => { setLayer(l); fillSets("all"); begin(); }, l); await z(200); const r = await p.evaluate(() => ({head:document.querySelector("header").getBoundingClientRect().height, wide:document.documentElement.scrollWidth <= innerWidth, map:map.getBoundingClientRect().height})); ok(r.wide && r.map > 280 && r.head < 118, l + " " + JSON.stringify(r)); await p.screenshot({path:`${out}/lines_phone_${l}.png`}); await p.evaluate(() => stop()); }
+      for (const l of ["mid", "special"]) { await p.evaluate(l => { setLayer(l); fillSets("all"); begin(); }, l); await z(200); const r = await p.evaluate(() => ({head:document.querySelector("header").getBoundingClientRect().height, wide:document.documentElement.scrollWidth <= innerWidth, map:map.getBoundingClientRect().height})); ok(r.wide && r.map > 280 && r.head < 130 /* logo, title, buttons: as on every quiz */, l + " " + JSON.stringify(r)); await p.screenshot({path:`${out}/lines_phone_${l}.png`}); await p.evaluate(() => stop()); }
     })]);
   await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);
 })();

@@ -120,7 +120,7 @@ if (C.lesson) (() => {
     }); if ($("#zh")) $("#zh").onclick = flap;
     box.querySelectorAll("[data-bite]").forEach(e => e.onclick = () => { goBite(+e.dataset.bite); box.querySelector(".bites [aria-current]").focus({preventScroll:true}); });
     box.querySelectorAll("[data-quiz]").forEach(e => e.onclick = () => { close(); setMode(+e.dataset.quiz); fillSets(); begin(); });
-    box.querySelectorAll("[data-row]").forEach(e => { const on = v => { if (lesson.test || v && refs.code()) return; /* a code in the text of the row goes first */ const k = e.dataset.row; if (s.first) box.querySelectorAll("#tmap [data-d]").forEach(p => p.classList.toggle("off", v && p.dataset.d !== k)); else point(v ? k : null); }; e.onpointerenter = e.onfocus = () => on(true); e.onpointerleave = e.onblur = () => on(false); });
+    box.querySelectorAll("[data-row]").forEach(e => { const on = v => { if (!lesson || lesson.test || v && refs.code()) return; /* a code in the text of the row goes first */ const k = e.dataset.row; if (s.first) box.querySelectorAll("#tmap [data-d]").forEach(p => p.classList.toggle("off", v && p.dataset.d !== k)); else point(v ? k : null); }; e.onpointerenter = e.onfocus = () => on(true); e.onpointerleave = e.onblur = () => on(false); });
     if (s.first) $("#tmap").onclick = e => tap(e.target.closest("[data-d]")?.dataset.d);
     box.querySelectorAll("details").forEach(d => d.ontoggle = () => { if (lesson) place(); });
     if (last()) store.set("taught", 1); store.set("step", i); if (s.zones) store.set("about", 1);

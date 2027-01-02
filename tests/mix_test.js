@@ -1,5 +1,5 @@
 // Mixed order is never "in order", confetti for a perfect round, what a lesson says after a part. node mix_test.js <puppeteer> <base url> <outdir>
-const pp = require(process.argv[2]), base = process.argv[3], z = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
+const written = require("./written.js"), pp = require(process.argv[2]), base = process.argv[3], z = ms => new Promise(r => setTimeout(r, ms)); let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; };
 (async () => {
   const br = await pp.launch(require("./browser.js"));
   const open = async (f, still, day = "2026-06-15T12:00") => { const p = await (await br.createBrowserContext()).newPage(); p.er = []; p.on("pageerror", e => p.er.push(e.message)); await p.evaluateOnNewDocument((s, day) => { window.LEARN_DAY = day; const m = matchMedia; window.matchMedia = q => /reduced-motion/.test(q) ? {matches:s, addEventListener() {}} : m(q); }, !!still, day); await p.setViewport({width:1366, height:900}); await p.goto(base + f); await z(400); return p; };
@@ -37,8 +37,8 @@ const pp = require(process.argv[2]), base = process.argv[3], z = ms => new Promi
       for (let i = 0; i < 60 && await p.evaluate(() => !!lesson.test); i++) { await hit(); const s = await p.evaluate(() => { const t = lesson.test; if (!t) return null; const left = [t.ask, ...t.queue].map(q => q.replace(/^=(...).*/, "$1")); return [t.once.size, view.querySelectorAll(".once").length, [...t.once].every(k => left.includes(k))]; }); if (s) { marks = Math.max(marks, s[0]); if (s[0] !== s[1] || !s[2]) wrong++; } }
       ok(marks > 0 && !wrong, `right once and asked again: a green border, up to ${marks}`); await z(100);
       await p.evaluate(() => document.querySelector("[data-half='2']").click()); await all(); const say = await p.evaluate(() => [document.querySelector("#tgo")?.closest(".lway").querySelector("b").innerText, document.querySelector("#tre").innerText, document.activeElement.id, document.querySelector("#teach .twice .go") ? "two" : "one"].join("|"));
-      ok(say === "Now mixed|Again|tgo|one", "after a perfect first part: " + say); await p.evaluate(() => document.querySelector("#tgo").click()); ok(await p.evaluate(() => lesson.test.stage) === 2, "the button starts the mixed part"); await all();
-      ok(await p.evaluate(() => [...document.querySelectorAll(".twice small")].every(e => /10 of 10/.test(e.innerText))), "both parts count"); ok(!p.er.length, "no errors " + p.er);
+      ok(say === "Now mixed|Again|tgo|one", "after a perfect first part: " + say); await p.evaluate(() => document.querySelector("#tgo").click()); ok(await p.evaluate(() => lesson.test.stage) === 2, "the button starts the mixed part"); await all(); await p.evaluate(() => document.querySelector("#tgo").click()); ok(await written(p) === 10, "then the written part, all ten"); await z(120);
+      ok(await p.evaluate(() => [...document.querySelectorAll(".twice small")].every(e => /10 of 10/.test(e.innerText))), "all three parts count"); ok(!p.er.length, "no errors " + p.er);
     })(),
   ]);
   await br.close(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);

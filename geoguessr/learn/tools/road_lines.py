@@ -19,7 +19,7 @@ EDGE = "ZA BW NA LS SZ IL JO OM AE"  # yellow lines at the edges
 
 CLUES = """
 double | mid | Two yellow lines | US BR TW | CA MX PE AR CO EC PA CR GT DO PY KE RW TH KH KR JP PH NZ FI NO GR TR LB VN ID | The normal line in the middle here. White lines at the edges. | Plonk It: USA | united-states
-single | mid | One yellow line | CA MX GT PA KE RW KR TH | US BR TW PE CO EC CR DO PY KH JP LB VN ID PH FI NO UG TR QA AE BO | Solid or dashed. White lines at the edges. | Plonk It: Canada | canada
+single | mid | One yellow line | CA MX GT PA KE RW KR TH | US BR TW PE CO EC CR DO PY KH JP LB VN ID PH FI NO UG TR QA AE BO BM | Solid or dashed. White lines at the edges. | Plonk It: Canada | canada
 orange | mid | Orange-yellow line | NO | PH | The yellow has a clear touch of orange. On larger roads, small ones have no line in the middle. | Plonk It: Norway | norway
 mix | mid | Yellow line beside white dashes | AR UY FI PH JP BO | TR | One side may pass, the other may not. | Plonk It: Argentina | argentina
 triple | mid | White dashes between two yellow lines | UY | CA PH | Three lines in the middle. In South America nobody else has them. | Plonk It: Uruguay | uruguay
@@ -31,14 +31,14 @@ tiny | mid | Very short yellow dashes | VN | | Much shorter than dashes elsewher
 green | mid | Green line in the middle | NL | | Between two white lines. Not on every road, but found nowhere else. | Plonk It: Netherlands | netherlands
 threewhite | mid | Three white lines | ZA | BW NA LS SZ | Dashes between two solid lines, and yellow lines at the edges. | Plonk It: South Africa | south-africa
 yellowedge | edge | Yellow lines at the edges | ZA BW NA LS SZ IL JO OM AE | PS QA NG NP IN LK SG TR | White in the middle. Found at the southern tip of Africa and in the Middle East. | Plonk It: South Africa | south-africa
-yellowdash | edge | Yellow dashes at the edges | IE | NZ | White in the middle. Very common there. | Plonk It: Ireland | ireland
-longdash | edge | Long white dashes at the edges, no line in the middle | NO | IS | Smaller roads. The dashes are clearly longer than those of the neighbors. | Plonk It: Norway | norway
-verylong | edge | Very long white dashes at the edges | FR | SN | The longest ones in Europe, with wide gaps. White dashes in the middle. | Geometas | *https://geometas.com/metas/categories/street_markings
-shortdash | edge | Short white dashes at the edges | SE NL EE RO | LT ES IS TN FR FI | Clearly shorter than a car. All lines are white. | Plonk It: Sweden | sweden
+yellowdash | edge | Yellow dashes at the edges | IE | NZ NP | White in the middle. Very common there. | Plonk It: Ireland | ireland
+longdash | edge | Long white dashes at the edges, no line in the middle | NO | IS SI | Smaller roads. The dashes are clearly longer than those of the neighbors. | Plonk It: Norway | norway
+verylong | edge | Very long white dashes at the edges | FR | SN | The longest ones in Europe, with wide gaps. White dashes in the middle. | Plonk It: France | france
+shortdash | edge | Short white dashes at the edges | SE NL EE RO | LT ES IS TN FR AX | Clearly shorter than a car. All lines are white. | Plonk It: Sweden | sweden
 squares | edge | Small white squares at the edges | DK | SE RO | Each piece is about as long as it is wide. | Plonk It: Denmark | denmark
-nomiddle | edge | White lines at the edges only | CZ TW PE PA LK | DE AT PL SK NZ | Nothing in the middle, on smaller roads. | Plonk It: Czechia | czechia
+nomiddle | edge | White lines at the edges only | CZ TW PE PA LK IT | DE AT PL SK NZ | Nothing in the middle, on smaller roads. | Plonk It: Czechia | czechia
 rededge | edge | Red lines at the edges | TW | GB ZA NA | No stopping here. Mostly in cities. | Plonk It: Taiwan | taiwan
-zigzag | mark | White zigzag lines | GB | IE | In front of a crosswalk, mostly in cities. | Plonk It: beginner's guide | beginners-guide
+zigzag | mark | White zigzag lines | GB | IE BM | In front of a crosswalk, mostly in cities. | Plonk It: beginner's guide | beginners-guide
 bars | mark | Thick yellow bars across the road | MY | GB | They tell drivers to slow down. | Plonk It: Malaysia | malaysia
 """
 

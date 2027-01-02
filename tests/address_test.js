@@ -1,5 +1,5 @@
 // The address bar follows every choice and leads exactly there: a copied address, reload, back and forward, the other language, a running quiz, challenges, duels, a new version. Every view has a page of its own (history.js "the address", tools/previews.js).
-// node address_test.js <puppeteer> <base url> <outdir>     starts a server of its own and the store of sync/ (npx wrangler)
+// node address_test.js <puppeteer> <base url> <outdir> [world|codes|cities]     starts a server of its own and the store of sync/ (npx wrangler)
 const [, , lib, from] = process.argv, pp = require(lib), fs = require("fs"), path = require("path"), os = require("os"), { fileURLToPath } = require("url"), { spawn, execSync } = require("child_process"), z = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) fails++; }, dir = /^file:/.test(from) ? fileURLToPath(from) : path.join(__dirname, "../geoguessr"), SLOW = process.env.GITHUB_ACTIONS ? 3 : 1;
 const TYPE = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json" };
@@ -89,7 +89,7 @@ const what = () => { const map = typeof REG !== "undefined"; return JSON.stringi
     let loads = 0; p.on("domcontentloaded", () => loads++); await p.goto(s.base + de + M.page); await up(p); await z(1800); ok(await v() === "new" && loads <= 2 && !(await addr(p)).includes("fresh"), `${n}: the real page, too, without a loop: ${loads} ${await addr(p)}`); await p.ctx.close();
   };
 
-  const jobs = Object.keys(MAPS).flatMap(k => [["en", 1366], ["en", 390], ["de", 1366], ["de", 390]].flatMap(([l, w]) => [follows(k, w, l), old(k, w, l), parts(k, w, l), ...((l === "en") === (w === 390) ? [duel(k, w, l), fresh(k, w, l)] : [])])), only = process.env.ONLY;
+  const jobs = Object.keys(MAPS).filter(k => !process.argv[5] || k === process.argv[5]).flatMap(k => [["en", 1366], ["en", 390], ["de", 1366], ["de", 390]].flatMap(([l, w]) => [follows(k, w, l), old(k, w, l), parts(k, w, l), ...((l === "en") === (w === 390) ? [duel(k, w, l), fresh(k, w, l)] : [])])), only = process.env.ONLY;
   if (only) jobs.splice(0, jobs.length, ...Object.keys(MAPS).filter(k => only.includes(k)).flatMap(k => [follows, old, parts, duel, fresh].map(f => f(k, 1366, "en"))));
   await Promise.all(Array.from({ length: SLOW > 1 ? 2 : 4 }, async () => { while (jobs.length) await jobs.shift()().catch(e => ok(false, "stopped: " + e.stack.split("\n").slice(0, 4).join(" "))); }));
   await br.close(); end(); console.log(fails ? fails + " FAILED" : "ALL PASSED"); process.exit(fails ? 1 : 0);

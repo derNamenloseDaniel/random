@@ -13,7 +13,7 @@ const G = path.join(__dirname, "../geoguessr"), all = fs.readdirSync(G).filter(f
     ok(!marks.length, t + "every ring lies in its picture: " + marks.slice(0, 4));
     const lesson = await p.$("#learn"); /* the quiz of the day has none, it runs at once */ if (lesson) await p.click("#learn"); await z(150); const found = async () => { for (let i = 0; i < 8; i++) { if (await p.$(".trow img")) return true; if (!await p.$("#tn")) return false; await p.click("#tn"); await z(120); } return false; };
     if (lesson && await found()) {
-      const s = ".trow img"; await z(500); ok(await p.$eval(s, e => e.getBoundingClientRect().height >= 36), t + "the pictures of the lesson are large enough");
+      const s = ".trow img"; await z(500); await loaded(); /* without its picture it has no size and cannot be clicked */ ok(await p.$eval(s, e => e.getBoundingClientRect().height >= 36), t + "the pictures of the lesson are large enough");
       if (!touch) {
         await p.hover(s); ok(await is("#lktip.on"), t + "large beside the mouse"); ok(await p.evaluate(() => { const r = document.querySelector("#lktip")?.getBoundingClientRect(); return !!r && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }), t + "all of it on the screen");
         await p.mouse.move(5, 5); ok(await gone("#lktip"), t + "gone with the mouse");
@@ -24,7 +24,7 @@ const G = path.join(__dirname, "../geoguessr"), all = fs.readdirSync(G).filter(f
       if (await p.$("[data-cmp][aria-pressed=false]")) { const o = await p.$eval("#look h2", e => e.textContent); await p.evaluate(() => document.querySelector("[data-cmp][aria-pressed=false]").click()); ok(await p.$eval("#look h2", e => e.textContent) !== o, t + "compare with another one"); }
       await p.keyboard.press("Escape"); ok(await gone("#look") && await p.$("#tx"), t + "Esc closes only the picture");
     }
-    await p.click("#tx").catch(() => {}); await z(120);
+    await p.evaluate(() => document.querySelector("#tx")?.click()); await z(120); ok(!await p.$("#tx"), t + "the lesson is closed");
     if (await p.evaluate(() => L.ask === "image" || !!L.clues)) {
       await p.evaluate(() => { if (!Q) begin(); }); await is("#num"); await z(400);
       if (await p.$("#num img")) {

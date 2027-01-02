@@ -18,28 +18,28 @@ PLATE = """
 yellowstrip | yellow | Yellow with a blue strip | NL LU IL | PS | At both ends of the car. | plonkit/netherlands |
 yellow | yellow | Yellow without a strip | CO LA NA OM | AU PE CX JP | At both ends of the car. The first two are short, in Namibia they are long. | signlore | In Peru and Australia only a part of the cars.
 rear | yellow | White in front, yellow at the back | GB LK KE UG RW BW | HK GI JE IM CY FR SG | Always look at both ends of a car. | geoguess | In Cyprus and France only on old cars.
-square | yellow | Yellow at the back and nearly square | KE | HK UG | The one in front is long and white. | geometas |
-van | yellow | Yellow only on vans | DK HU | GR TH IN GH | Normal cars are white with a blue strip. | geometas | In many other countries taxis and trucks have their own color, too.
-fade | yellow | Pale yellow, white at the bottom | DO | US | Short, and only at the back. | plonkit/dominican-republic | New Jersey has a similar one.
-orange | yellow | Orange on taxis, buses and trucks | EC CL | | Normal cars are white. | geometas |
+square | yellow | Yellow at the back and nearly square | KE | HK UG LK | The one in front is long and white. | geometas |
+van | yellow | Yellow only on vans | DK HU | GR TH IN GH | Normal cars are white with a blue strip. | geometas | In Hungary only older vans. In many other countries taxis and trucks have their own color, too.
+fade | yellow | Pale yellow, white at the bottom | DO | US PE | Short, and only at the back. | plonkit/dominican-republic | New Jersey has a similar one, and so do taxis in Peru.
+orange | yellow | Orange on taxis, buses and trucks | EC CL | | Normal cars are white. | geometas | New ones in Ecuador only have an orange bar on top.
 green | color | Green on vans | NO | IN | Normal cars are white. | geometas | In India it is for electric cars.
 turquoise | color | Turquoise | BD | | Often together with white and black ones. | plonkit/bangladesh |
 red | color | Red | BT NP | | In Nepal painted by hand, often in two lines. | signlore | New ones in Nepal are white.
 blue | color | Blue | SN | AS | Long, with white characters. | plonkit/senegal | New ones are white with a blue strip.
 blocks3 | color | Black with three white blocks | ID | | Motorcycles have one in front as well. | plonkit/indonesia | Since 2022 new ones are white.
-blocks2 | color | Black with two white blocks | MY | SG MO | Long or in two lines, without any strip. | geometas |
-black | color | Black | TN LI | MO SG MY MG SJ | Long in Tunisia, small in Liechtenstein. | signlore |
+blocks2 | color | Black with two white blocks | MY | MO | Long or in two lines, without any strip. | geometas |
+black | color | Black | TN LI | MO SG MY MG NP BD SJ | Long in Tunisia, small in Liechtenstein. | signlore |
 dot | color | White with a black dot in the middle | AR | | A black plate with a white edge. The blur leaves only the dot. | plonkit/argentina | New ones have a blue bar on top.
 redfont | color | Reddish characters | BE | PY | White with a blue strip, the number looks pink. | geoguess |
 bluebar | bar | Blue bar on top | BR AR UY PY | GT | White, a bit shorter than in Europe. | geoguess | Many old plates have no bar.
 turqbar | bar | Turquoise bar on top, none in front | PA | | Short, and only at the back of the car. | plonkit/panama | Rarely the bar has another color.
-twostrips | bar | Blue strips at both ends | IT FR AL | RE MQ SM | In France the one on the right is smaller. | plonkit/france |
+twostrips | bar | Blue strips at both ends | IT FR AL | RE MQ | In France the one on the right is smaller. | plonkit/france |
 shortfront | bar | Two blue strips, short in front | IT | | The one at the back is as long as anywhere in Europe. | plonkit/italy |
-redstrip | bar | Red strip on the left | KG AL | IM | White otherwise. | geometas | Most in Albania have two blue strips.
+redstrip | bar | Red strip on the left | KG AL | IM AE | White otherwise. | geometas | Most in Albania have two blue strips.
 yellowright | bar | Yellow strip on the right | PT | | Blue on the left, yellow on the right. | geoguess | New ones since 2020 have no yellow.
 uastrip | bar | Blue and yellow strip | UA | | Blue on top, yellow below. | signlore | New ones have a blue strip with a small flag.
 maroon | bar | Dark red, jagged strip | QA | | White, long or short. | signlore |
-nostrip | bar | Long and white, no strip | RU CH IS | HR MK SE | Rare in Europe. In Switzerland the one in front is short. | geometas | In Croatia only old cars.
+nostrip | bar | Long and white, no strip | RU CH IS | HR MK GR SE | Rare in Europe. In Switzerland the one in front is short. | geometas | In Croatia only old cars.
 redblock | bar | Small red block after the first letters | MK | | White, some with a blue strip. | plonkit/north-macedonia |
 reddot | bar | Red circle in the middle | ME | | White with a blue strip. | meta |
 redlines | bar | Red lines above and below | AT | | White with a blue strip. | geoguess |
@@ -65,14 +65,14 @@ ie | strip | White + green, driving on the left | IE | | A blue strip, and white
 mt | strip | White + dry, driving on the left | MT | CY | A blue strip and houses of yellow stone. | plonkit/united-kingdom |
 cy | strip | White + Greek, driving on the left | CY | | A blue strip. Greece drives on the right. | plonkit/united-kingdom |
 fr | strip | Two strips + rue | FR | RE MQ | The word tells more than the strips. | plonkit/france |
-it | strip | Two strips + via | IT | SM | The word tells more than the strips. | plonkit/italy |
+it | strip | Two strips + via | IT | | The word tells more than the strips. | plonkit/italy |
 al | strip | Two strips + rruga | AL | XK | The word tells more than the strips. | plonkit/albania |
 kg | strip | Red strip + Cyrillic | KG | | Albania also has a red strip, but our letters. | geometas |
 ch | strip | No strip + Alps | CH | | Austria, Italy and France have strips. Liechtenstein is black. | geometas |
 ru | strip | No strip + Cyrillic | RU | MK | Ukraine has blue and yellow on the left. | geometas |
 is | strip | No strip + no trees | IS | | Wide land with moss and dark rock. | geometas |
 dk | other | Yellow vans + ø | DK | | Norway also has the ø, but green vans. | geometas |
-hu | other | Yellow vans + ő | HU | | Cars are white with a blue strip. | geometas |
+hu | other | Yellow vans + ő | HU | | Only older vans. Cars are white with a blue strip. | geometas |
 ec | other | Orange taxis + green mountains | EC | CO | On or near the equator. | plonkit/ecuador |
 cl | other | Orange taxis + dry mountains | CL | | A long and narrow country west of the Andes. | geometas |
 br | other | Blue bar + rua | BR | | Portuguese. All neighbors with this bar write calle. | geoguess |
@@ -81,7 +81,7 @@ np | other | Red + Devanagari | NP | | The line on top of the letters. Bhutan ha
 bt | other | Red + Dzongkha | BT | | Letters with long tails below. | plonkit/bhutan |
 tn | other | Black + Arabic | TN | | Long and narrow. | geometas |
 li | other | Black + Alps | LI | | Switzerland is white. | signlore |
-mg* | other | Black + driving on the right | MG | TN LI MO | Malaysia, Singapore and Indonesia drive on the left. | signlore |
+mg* | other | Black + driving on the right | MG | TN LI | Malaysia, Singapore, Indonesia and Macau drive on the left. | signlore |
 """
 W, H = 240, 110
 for a, b, n in [(0xE80, 0xEFF, "NotoSansLao"), (0xD80, 0xDFF, "NotoSansSinhala")]: glyphs.RANGES.append((a, b, n))

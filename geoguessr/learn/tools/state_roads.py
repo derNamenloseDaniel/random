@@ -4,7 +4,7 @@ ireland-roads, britain-roads, poland-roads, finland-roads, thailand-roads, new-z
 denmark-roads (towns: denmark_roads.py), kenya-postal (towns: kenya_postal.py), ghana-phone and nigeria-states (towns: west_africa.py), botswana-roads, botswana-phone, namibia-roads, namibia-phone and eswatini-phone (towns: africa_south.py),
 netherlands-roads, belgium-roads, sweden-phone, chile-roads, taiwan-poles, cambodia-roads, laos-phone, srilanka-phone, bangladesh-phone, nepal-phone, bhutan-phone, romania-phone, serbia-phone, slovenia-phone, estonia-roads, latvia-roads, lithuania-phone, bosnia-phone, montenegro-phone, macedonia-phone, bulgaria-roads, hungary-roads, greece-phone, portugal-phone and croatia-phone (towns: greece_phone.py, portugal_phone.py, croatia_phone.py), czechia-phone and slovakia-phone (towns: wikidata_towns.py), ukraine-roads and colombia-phone (the same),
 turkey-phone, thailand-phone, germany-phone, france-phone, france-departments, italy-phone,
-kazakhstan-phone (towns: kazakhstan_phone.py), kyrgyzstan-phone (towns: kyrgyzstan_phone.py), georgia-phone (towns: georgia_phone.py), israel-roads (towns: israel_roads.py), jordan-phone (towns: jordan_phone.py), australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
+kazakhstan-phone (towns: kazakhstan_phone.py), kyrgyzstan-phone (towns: kyrgyzstan_phone.py), georgia-phone (towns: georgia_phone.py), israel-roads (towns: israel_roads.py), jordan-phone (towns: jordan_phone.py), lebanon-phone (towns: lebanon_phone.py), oman-phone (towns: oman_phone.py), emirates-phone (towns: emirates_phone.py), cyprus-phone (towns: cyprus_phone.py), australia-clues, malaysia-roads, south-korea-phone (towns: natural_earth_towns.py), indonesia-provinces (also for indonesia-kabupaten), philippines-provinces, russia-phone, spain-provinces (also for spain-roads), peru-provinces, japan-prefectures (also for japan-phone)
 Run it after the script that writes data/<key>.js: the borders come from there, so both maps match.
 
 geo dir (Natural Earth 1:10m, public domain): ne_roads.geojson, rivers.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson
@@ -34,6 +34,10 @@ SET = {"usa-states": (q.Proj(-124.8, 49.5, 15), "USA", "US", 5, .3, 70, (-180, 1
        "georgia-phone": (q.Proj(41.4, 43.3, 130), "GEO", "GE", 5, .35, 45, (38, 39, 49, 45)),
        "israel-roads": (q.Proj(33.9, 33.5, 200), "ISR", "IL", 5, .35, 45, (32, 28, 38, 35)),
        "jordan-phone": (q.Proj(34.9, 33.4, 150), "JOR", "JO", 5, .35, 45, (33, 28, 41, 35)),
+       "lebanon-phone": (q.Proj(35.05, 34.75, 400), "LBN", "LB", 5, .35, 20, (33, 31, 39, 37)),
+       "oman-phone": (q.Proj(51.8, 26.5, 62), "OMN", "OM", 5, .35, 60, (50, 15, 62, 29)),
+       "emirates-phone": (q.Proj(51.5, 26.1, 145), "ARE", "AE", 5, .35, 45, (49, 21, 59, 28)),
+       "cyprus-phone": (q.Proj(32.2, 35.75, 300), "CYP", "CY", 5, .35, 20, (30, 33, 36, 37)),
        "south-korea-phone": (q.Proj(125.0, 38.75, 95), "KOR", "KR", 5, .3, 40, (118, 28, 137, 44)),
        "philippines-provinces": (q.Proj(116.7, 21.2, 60), "PHL", "PH", 5, .3, 40, (108, -2, 135, 27)),
        "spain-provinces": (q.Proj(-9.4, 43.9, 60), "ESP", "ES", 5, .35, 60, (-25, 22, 14, 52)),
@@ -190,7 +194,7 @@ if FILES:
             used |= {c(p) for p in pts}
         R[n] = out
 else:
-    BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "GRC": [(19, 34, 30, 42), "Road"], "HRV": [(13, 42, 20, 47), "Road"], "KAZ": [(38, 34, 96, 62), "Road"], "KGZ": [(64, 35, 86, 48), "Road"], "KEN": [(33.5, -5, 42, 5.6), "Road"], "SWZ": [(30.6, -27.5, 32.3, -25.6), "Road", "Unknown"], "GHA": [(-3.4, 4.5, 1.3, 11.3), "Road"], "NGA": [(2.5, 4, 15, 14), "Road"], "GEO": [(38, 39, 49, 45), "Road"], "ISR": [(32, 28, 38, 35), "Road"], "JOR": [(33, 28, 41, 35), "Road"], "DNK": [(8, 54.5, 15.3, 57.9), "Road"], "PRT": [(-10, 36, -6, 43), "Road"], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)], "CZE": [(11.9, 48.4, 19, 51.2), "Road"], "SVK": [(16.7, 47.6, 22.7, 49.7), "Road"]}; mine = own.buffer(1)
+    BARE = {"AUS": [(112, -44, 155, -10)], "MYS": [(99, .5, 120, 8), "Road"], "KOR": [(124, 32, 132, 39), "Road"], "SWE": [(10, 55, 25, 70)], "GRC": [(19, 34, 30, 42), "Road"], "HRV": [(13, 42, 20, 47), "Road"], "KAZ": [(38, 34, 96, 62), "Road"], "KGZ": [(64, 35, 86, 48), "Road"], "KEN": [(33.5, -5, 42, 5.6), "Road"], "SWZ": [(30.6, -27.5, 32.3, -25.6), "Road", "Unknown"], "GHA": [(-3.4, 4.5, 1.3, 11.3), "Road"], "NGA": [(2.5, 4, 15, 14), "Road"], "GEO": [(38, 39, 49, 45), "Road"], "ISR": [(32, 28, 38, 35), "Road"], "JOR": [(33, 28, 41, 35), "Road"], "LBN": [(33, 31, 39, 37), "Road", "Unknown"], "OMN": [(50, 15, 62, 29), "Road"], "ARE": [(49, 21, 59, 28), "Road"], "CYP": [(30, 33, 36, 37), "Road", "Unknown"], "DNK": [(8, 54.5, 15.3, 57.9), "Road"], "PRT": [(-10, 36, -6, 43), "Road"], "NLD": [(3, 50.5, 7.5, 54)], "BEL": [(2.4, 49.4, 6.6, 51.6)], "CZE": [(11.9, 48.4, 19, 51.2), "Road"], "SVK": [(16.7, 47.6, 22.7, 49.7), "Road"]}; mine = own.buffer(1)
     BARE["HUN"] = [(16, 45.5, 23, 48.7), "Road", "Unknown"]
     BARE["BGR"] = [(22, 41, 29, 44.5), "Road", "Unknown"]
     BARE["UKR"] = [(22, 44.2, 40.4, 52.5), "Road", "Unknown"]

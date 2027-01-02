@@ -53,5 +53,5 @@ const [, , pc, base, out] = process.argv, pp = require(pc), z = ms => new Promis
     const e = await p.evaluate(() => ["👍", "😂🔥", "🇩🇪", "👨‍👩‍👧", "❤️", "👍🏽", "1️⃣", "😂😂😂😂", "ok 👍", "12", ":)"].map(v => (/jumbo( two)?/.exec(Live.big(v)) || [""])[0])); ok(e.join() === "jumbo,jumbo two,jumbo,jumbo,jumbo,jumbo,jumbo,,,,", "emojis alone are large: " + e); await p.browserContext().close();
   }
   await Promise.all([solo(["learnable-clues-indonesia.html", "", 1366]), solo(["learnable-phone-codes-argentina.html?mode=3", "de/", 390]), solo(["learnable-world.html", "de/", 1366]), small()]); await Promise.all([codes(), clues("de/", 390), clues("", 1366), zoom()]);
-  await b.close(); console.log(bad ? `${bad} FAILED of ${n}` : `ALL ${n} PASSED`); process.exit(bad ? 1 : 0);
+  await b.close(); console.log(bad ? `${bad} FAILED of ${n}` : `ALL PASSED ${n}`); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log("FAIL " + e.stack); process.exit(1); });

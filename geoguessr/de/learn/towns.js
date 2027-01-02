@@ -55,6 +55,10 @@
     georgia:"Tbilisi|Batumi|Kutaisi|Rustavi|Gori|Poti|Zugdidi|Telavi|Akhaltsikhe|Chiatura|Ozurgeti|Zestaponi|Mestia|Borjomi|Marneuli|Mtskheta|Kobuleti|Gardabani|Oni|Tsageri",
     israel:"Jerusalem|Tel Aviv|Haifa|Beersheba|Ashdod|Netanya|Eilat|Nazareth|Tiberias|Akko|Hadera|Afula|Dimona|Ashkelon|Nablus|Hebron|Kiryat Shmona|Safed|Holon",
     jordan:"Amman|Irbid|Zarqa|Aqaba|Petra|Salt|Madaba|Mafraq|Ma'an|Karak|Jerash|Ajloun|Tafilah|Azraq|Wadi Musa",
+    lebanon:"Beirut|Tripoli|Sidon|Tyre|Aley|Nabatieh|Jounieh|Zahle|Arsal|Baalbek|Naqoura|Hermel|Byblos|Bsharri|Batroun|Halba|Anjar|Jezzine|Bint Jbeil|Rashaya|Hasbaya",
+    oman:"Muscat|Salalah|Ibri|Rustaq|Sohar|Al Suwaiq|Barka|Al Buraimi|Nizwa|Sur|Bahla|Shinas|Ibra|Khasab|Adam|Thumrait|Haima|Duqm",
+    "united-arab-emirates":"Dubai|Abu Dhabi|Sharjah|Al Ain|Ajman|Ras Al Khaimah|Fujairah|Madinat Zayed|Umm Al Quwain|Khor Fakkan|Kalba|Dibba|Ruwais|Al Dhaid|Liwa|Hatta|Ghayathi|Sila|Sweihan",
+    cyprus:"Nicosia|Limassol|Larnaca|Paphos|Paralimni|Ayia Napa|Polis|Dali|Troodos|Peristerona|Athienou|Lefkara|Pissouri",
     "south-korea":"Seoul|Suwon|Chuncheon|Hongseong|Cheongju|Jeonju|Andong|Changwon|Jeju City|Incheon|Daejeon|Sejong|Daegu|Ulsan|Busan|Gwangju",
     japan:"Sapporo|Sendai|Tokyo|Nagoya|Toyama|Osaka|Hiroshima|Takamatsu|Fukuoka|Naha"
   };

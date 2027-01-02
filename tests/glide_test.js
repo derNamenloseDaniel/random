@@ -1,6 +1,6 @@
 // Zooming and moving on a phone: while the fingers move, only the finished picture moves. The map is drawn once they rest, exactly where it was left.
 const fs = require("fs"), path = require("path"), pp = require(process.argv[2]), b = process.argv[3], only = process.argv[5];
-const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview)/.test(f)).map(f => f.slice(10, -5));
+const pages = only ? only.split(",") : fs.readdirSync(path.join(__dirname, "..", "geoguessr")).filter(f => /^learnable-(?!overview|daily|party)/.test(f)).map(f => f.slice(10, -5));
 (async () => {
   let fails = 0, next = 0; const ok = (c, t) => { if (!c) fails++; console.log((c ? "ok   " : "FAIL ") + t); }, sleep = t => new Promise(r => setTimeout(r, t)), br = await pp.launch(require("./browser.js"));
   await Promise.all([...Array(4)].map(async () => { while (next < pages.length) {

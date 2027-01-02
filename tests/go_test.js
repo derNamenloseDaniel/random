@@ -10,7 +10,7 @@ const [, , lib, from] = process.argv, pp = require(lib), z = ms => new Promise(r
   };
   const at = p => p.evaluate(() => {
     const r = s => { const e = [...document.querySelectorAll(s)].find(e => e.offsetWidth); if (!e) return null; const q = e.getBoundingClientRect(); return [q.left, q.top + scrollY, q.width, q.height].map(Math.round); }, g = document.querySelector("#go");
-    return {go:r("#go"), gg:r("#do .gg"), prog:r("#prog"), codes:r("#codes"), beside:[r("#learn"), r("header .seg"), r("#navb")], in:g.closest("header") ? "header" : g.closest("#gobox") ? "panel" : "?", text:g.innerText.trim(), wide:document.documentElement.scrollWidth > innerWidth};
+    return {go:r("#go"), gg:r("#do .gg"), prog:r("#prog"), codes:r("#codes"), beside:[r("#learn"), r("header .seg"), r("#navb") || r("#gear") /* on a phone the settings take the place of the menu during a quiz */], in:g.closest("header") ? "header" : g.closest("#gobox") ? "panel" : "?", text:g.innerText.trim(), wide:document.documentElement.scrollWidth > innerWidth};
   });
   const PAGES = ["world-side.html", "learnable-phone-codes-argentina.html", "learnable-states-germany.html", "learnable-poles-world.html"], SIZES = [[1366, 768], [390, 844], [844, 390], [360, 740], [320, 568]];
   const one = async (f, w, h) => {

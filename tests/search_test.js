@@ -1,5 +1,5 @@
 // What a search engine finds, on the site as it is published (tools/move/new-site.js): every address of the sitemap keeps its address, its language and its title, names itself as canonical and shows what is in it.
-// And people: for them nothing is different. node search_test.js <puppeteer> <base url> <outdir>
+// And people: for them nothing is different. node search_test.js <puppeteer> <base url> <outdir> [desktop|phone]
 const [, , lib] = process.argv, pp = require(lib), fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), G = path.join(__dirname, "..", "geoguessr"), sleep = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0, n = 0; const ok = (v, t) => { n++; if (!v) fails++; console.log(`${v ? "ok  " : "FAIL"} ${t}`); }, same = (a, b, t) => ok(JSON.stringify(a) === JSON.stringify(b), t + (JSON.stringify(a) === JSON.stringify(b) ? "" : `: ${JSON.stringify(a)} instead of ${JSON.stringify(b)}`));
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css", svg: "image/svg+xml", json: "application/json", xml: "application/xml", txt: "text/plain", webp: "image/webp", jpg: "image/jpeg", woff2: "font/woff2" };
@@ -36,7 +36,7 @@ const catalog = f => { const window = {}; new Function("window", fs.readFileSync
   }
   const state = p => p.evaluate(() => ({ url: location.href, title: document.title, lang: document.documentElement.lang, canonical: [...document.querySelectorAll("link[rel=canonical]")].map(l => l.href), shut: !!document.querySelector('meta[name=robots][content*="noindex"]'), shapes: document.querySelectorAll("#view path").length, map: !!document.querySelector("#map"), text: document.body.innerText.trim().length, broken: !!document.querySelector("#broken"), links: [...document.querySelectorAll("a[href]")].map(a => a.href.split(/[?#]/)[0]) }));
   const jobs = [];
-  for (const kind of ["desktop", "phone"]) for (const u of list) jobs.push(async () => { // at least 3 seconds, as a search engine waits
+  for (const kind of ["desktop", "phone"].filter(k => !process.argv[5] || k === process.argv[5])) for (const u of list) jobs.push(async () => { // at least 3 seconds, as a search engine waits
     const p = await open(u, { ua: BOT[kind], size: SIZE[kind] }), name = `${kind} ${u.slice(AT.length) || "start"}`; await sleep(3000); const s = await state(p), l = u.startsWith(AT + "de/") ? "de" : "en";
     const wrong = [s.url !== u && "the address is " + s.url, s.title !== titles[u] && `the title is "${s.title}", not "${titles[u]}"`, s.lang !== l && "the language is " + s.lang, (s.canonical.length !== 1 || s.canonical[0] !== u) && "canonical: " + s.canonical, s.shut && "noindex", s.map && s.shapes < 5 && `${s.shapes} shapes on the map`, s.text < 100 && `only ${s.text} letters`, s.broken && "it did not load completely", p.errs.length && "errors: " + p.errs.slice(0, 2)].filter(Boolean);
     if (u === AT || u === AT + "de/") { const miss = C[l].maps.filter(m => !s.links.includes(u + m.page)).map(m => m.page); if (miss.length) wrong.push("no link to " + miss); }

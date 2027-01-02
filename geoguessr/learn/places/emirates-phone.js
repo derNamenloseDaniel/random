@@ -1,0 +1,1 @@
+window.LEARN_PLACES = {"id":"335de69b7c","all":{"Abu Dhabi":[420.5,264.6],"Ajman":[578.6,112.7],"Al Ain":[617.7,306.0],"Dubai":[548.1,146.4],"Fujairah":[701.8,157.6],"Khor Fakkan":[701.8,123.9],"Liwa":[330.6,472.2],"Oman":[703.3,352.0,57.0],"Ras Al Khaimah":[643.8,50.0],"Sharjah":[566.9,123.9],"Umm Al Quwain":[588.7,87.0]},"at":{},"no":[]};

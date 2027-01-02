@@ -1,5 +1,5 @@
 {
- "about": "The simplest clue for each country with official Street View, for one quiz about all of them. Research only, nothing is built from it yet. parts are signs; a country fits if it is in the list of every part, the others that fit are explained in left. ours = a picture or drawing that is there already. read: page = opened and checked, repo = source of our own data, search = seen in a search result only.",
+ "about": "The simplest clue for each country with official Street View, for one quiz about all of them. Research only, nothing is built from it yet. parts are signs; a country fits if it is in the list of every part, the others that fit are explained in left. ours = a picture or drawing that is there already, photo = a real one with a free license, its author in data/world-clues-photos.js. more = further signs that help, not needed for the clue. one_page = the sign that decides was read on one site only. read: page = opened and checked, repo = source of our own data. What was only seen in a search result is no source and not listed.",
  "signs": {
   "pare": {
    "en": "PARE on the stop sign",
@@ -43,7 +43,10 @@
    "on": [
     "PE",
     "AE",
-    "JO"
+    "OM",
+    "JO",
+    "GH",
+    "TW"
    ]
   },
   "bluetext": {
@@ -159,7 +162,15 @@
    "on": [
     "MX",
     "CO",
+    "EC",
     "GU"
+   ],
+   "data": "world-poles.js"
+  },
+  "poles/middle/gt": {
+   "en": "Pink or green paint",
+   "on": [
+    "GT"
    ],
    "data": "world-poles.js"
   },
@@ -171,15 +182,18 @@
     "CW",
     "SN",
     "GH",
-    "RE"
+    "RE",
+    "LA",
+    "KE",
+    "NG"
    ]
   },
-  "poles/middle/cr": {
-   "en": "Pink or green paint",
+  "redtaxi": {
+   "en": "Red taxis",
    "on": [
-    "CR"
-   ],
-   "data": "world-poles.js"
+    "CR",
+    "HK"
+   ]
   },
   "plates/plate/nofront": {
    "en": "None in front",
@@ -192,10 +206,26 @@
    ],
    "data": "world-plates.js"
   },
+  "poles/hard/do": {
+   "en": "Top like an L upside down",
+   "on": [
+    "DO"
+   ],
+   "data": "world-poles.js"
+  },
   "greenland": {
    "en": "Greenlandic: very long words with many q and double vowels",
    "on": [
     "GL"
+   ]
+  },
+  "barehouses": {
+   "en": "Small colorful wooden houses on bare rock, no trees",
+   "on": [
+    "GL",
+    "FO",
+    "IS",
+    "NO"
    ]
   },
   "stepped": {
@@ -288,15 +318,20 @@
     "GU"
    ]
   },
-  "pacificwood": {
-   "en": "Wooden power poles on a small Pacific island",
+  "greenstreet": {
+   "en": "Green street name signs and thick concrete poles",
    "on": [
-    "MP",
-    "AS"
+    "GU"
    ]
   },
-  "blackpickup": {
-   "en": "Black bed of a pickup below you",
+  "bluestreet": {
+   "en": "Blue street name signs and wooden power poles on a tropical island",
+   "on": [
+    "MP"
+   ]
+  },
+  "samoan": {
+   "en": "Samoan",
    "on": [
     "AS"
    ]
@@ -314,7 +349,9 @@
     "LI",
     "MO",
     "SG",
-    "MY"
+    "MY",
+    "NP",
+    "BD"
    ],
    "data": "world-plates.js"
   },
@@ -392,16 +429,21 @@
     "RW"
    ]
   },
-  "tape": {
-   "en": "Black tape on a bar of the roof rack",
+  "fenders": {
+   "en": "Taxis with orange fenders",
    "on": [
     "GH",
-    "RE",
-    "DO"
+    "OM"
+   ]
+  },
+  "tape": {
+   "en": "Black tape on the right end of a bar of the roof rack",
+   "on": [
+    "GH"
    ]
   },
   "police": {
-   "en": "Police car or escort car behind the Google car",
+   "en": "Police car behind the Google car",
    "on": [
     "NG"
    ]
@@ -417,6 +459,22 @@
     "ST"
    ]
   },
+  "plates/plate/square": {
+   "en": "Yellow at the back and nearly square",
+   "on": [
+    "KE",
+    "HK",
+    "UG",
+    "LK"
+   ],
+   "data": "world-plates.js"
+  },
+  "safaricom": {
+   "en": "The name Safaricom on shops and walls",
+   "on": [
+    "KE"
+   ]
+  },
   "snorkel": {
    "en": "Black snorkel at the front of the Google car",
    "on": [
@@ -424,8 +482,8 @@
     "MN"
    ]
   },
-  "boxy": {
-   "en": "Boxy white car with square mirrors",
+  "minibus": {
+   "en": "White minibuses with a blue checkered band",
    "on": [
     "UG"
    ]
@@ -683,15 +741,38 @@
     "PS"
    ]
   },
+  "greenstrip": {
+   "en": "Green strip on the plates of taxis and trucks",
+   "on": [
+    "JO"
+   ]
+  },
   "blackcar": {
    "en": "Black Google car below you",
    "on": [
     "JO",
-    "PE",
-    "CO",
-    "UY",
-    "AR",
-    "BM"
+    "AE",
+    "IL",
+    "BM",
+    "CW"
+   ]
+  },
+  "whiteplate": {
+   "en": "White plates",
+   "on": [
+    "IN",
+    "NP",
+    "KR",
+    "TH",
+    "KH",
+    "VN",
+    "JP",
+    "AE",
+    "JO",
+    "TR",
+    "LB",
+    "PS",
+    "QA"
    ]
   },
   "plates/plate/maroon": {
@@ -738,7 +819,8 @@
    "on": [
     "KG",
     "AL",
-    "IM"
+    "IM",
+    "AE"
    ],
    "data": "world-plates.js"
   },
@@ -749,18 +831,6 @@
     "NP"
    ],
    "data": "world-writing.js"
-  },
-  "whiteplate": {
-   "en": "White plates",
-   "on": [
-    "IN",
-    "NP",
-    "KR",
-    "TH",
-    "KH",
-    "VN",
-    "JP"
-   ]
   },
   "plates/plate/red": {
    "en": "Red",
@@ -800,8 +870,21 @@
    ],
    "data": "world-writing.js"
   },
+  "bollards/easy/mn": {
+   "en": "Like a bowling pin",
+   "on": [
+    "MN"
+   ],
+   "data": "world-bollards.js"
+  },
+  "zogs": {
+   "en": "ЗОГС on the stop sign",
+   "on": [
+    "MN"
+   ]
+  },
   "tent": {
-   "en": "Tent and camping gear on the Google pickup",
+   "en": "Tent and spare wheel on the Google pickup",
    "on": [
     "MN"
    ]
@@ -1081,6 +1164,7 @@
     "IS",
     "HR",
     "MK",
+    "GR",
     "SE"
    ],
    "data": "world-plates.js"
@@ -1248,14 +1332,22 @@
    "en": "Latin and Cyrillic on the same road sign",
    "on": [
     "BA",
-    "RS",
-    "ME"
+    "RS"
    ]
   },
-  "noarms": {
-   "en": "Plate without arms, letters and numbers in three short groups",
+  "redcurve": {
+   "en": "Curve signs in red and white",
    "on": [
-    "BA"
+    "BA",
+    "HR",
+    "AT",
+    "DK",
+    "BE",
+    "DE",
+    "PL",
+    "CZ",
+    "SK",
+    "RO"
    ]
   },
   "writing/letter/rs": {
@@ -1305,8 +1397,7 @@
     "IT",
     "FR",
     "AL",
-    "RE",
-    "SM"
+    "RE"
    ],
    "data": "world-plates.js"
   },
@@ -1437,19 +1528,21 @@
     "plates/plate/yellow"
    ],
    "left": {
-    "PE": "Only old plates of 1995 to 2009 are yellow there, new ones are white"
+    "PE": "Some cars there, mostly taxis and old plates of 1995 to 2009, most are white"
    },
-   "check": "The example holds. Bolivia has yellow plates on government cars only.",
+   "check": "In Colombia nearly every car has them. Bolivia has yellow plates on government cars only.",
    "sure": "sure",
    "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
     {
      "sign": "plates/plate/yellow",
      "where": "world-plates.js plate/yellow",
      "img": "geoguessr/learn/img/world-plates/plate-yellow.svg"
     }
-   ],
-   "picture_missing": [
-    "pare"
    ],
    "sources": [
     {
@@ -1485,15 +1578,20 @@
    "left": {},
    "check": "Orange plates on taxis are not enough, Chile has them too.",
    "sure": "sure",
+   "one_page": [
+    "bollards/easy/ec"
+   ],
    "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
     {
      "sign": "bollards/easy/ec",
      "where": "world-bollards.js easy/ec",
      "img": "geoguessr/learn/img/world-bollards/ec.svg"
     }
-   ],
-   "picture_missing": [
-    "pare"
    ],
    "sources": [
     {
@@ -1503,14 +1601,6 @@
     {
      "u": "https://signlore.org/en/bollards",
      "read": "repo"
-    },
-    {
-     "u": "https://geomastr.com/bollards/",
-     "read": "search"
-    },
-    {
-     "u": "https://geometas.com/metas/countries/ecuador/",
-     "read": "search"
     }
    ]
   },
@@ -1527,15 +1617,22 @@
     "striped"
    ],
    "left": {},
-   "check": "The best known sign for Peru among players, but no page with pictures could be read.",
+   "check": "No other country in South America has them. The posts often stand in a block of concrete.",
    "sure": "sure",
-   "only_search": [
+   "one_page": [
     "striped"
    ],
-   "ours": [],
-   "picture_missing": [
-    "pare",
-    "striped"
+   "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
+    {
+     "sign": "striped",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/striped.svg"
+    }
    ],
    "sources": [
     {
@@ -1543,28 +1640,12 @@
      "read": "page"
     },
     {
-     "u": "https://geometas.com/metas/categories/signposts/",
-     "read": "search"
+     "u": "https://www.plonkit.net/peru",
+     "read": "page"
     },
     {
-     "u": "https://knowt.com/flashcards/32e24d18-e5b8-4d30-bad3-b4adfc7c021d",
-     "read": "search"
-    },
-    {
-     "u": "https://geometas.com/metas/countries/united_arab_emirates/",
-     "read": "search"
-    },
-    {
-     "u": "https://wikiwiki.jp/geoguessr/UAE",
-     "read": "search"
-    },
-    {
-     "u": "https://geomastr.com/country/united-arab-emirates/",
-     "read": "search"
-    },
-    {
-     "u": "https://www.reddit.com/r/geoguessr/comments/j38sc6/",
-     "read": "search"
+     "u": "https://www.plonkit.net/united-arab-emirates",
+     "read": "page"
     }
    ]
   },
@@ -1583,10 +1664,17 @@
    "left": {},
    "check": "All neighbors write in black.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "pare",
-    "bluetext"
+   "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
+    {
+     "sign": "bluetext",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/bluetext.svg"
+    }
    ],
    "sources": [
     {
@@ -1598,8 +1686,8 @@
      "read": "page"
     },
     {
-     "u": "https://geometas.com/metas/categories/license_plate/",
-     "read": "search"
+     "u": "https://www.plonkit.net/bolivia",
+     "read": "page"
     }
    ]
   },
@@ -1618,15 +1706,20 @@
    "left": {},
    "check": "Brazil has three or more steps, Ecuador many small ones.",
    "sure": "sure",
+   "one_page": [
+    "poles/middle/cl"
+   ],
    "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
     {
      "sign": "poles/middle/cl",
      "where": "world-poles.js middle/cl",
      "img": "geoguessr/learn/img/world-poles/cl.svg"
     }
-   ],
-   "picture_missing": [
-    "pare"
    ],
    "sources": [
     {
@@ -1636,10 +1729,6 @@
     {
      "u": "https://metaspotter.com/en/utility-poles/",
      "read": "repo"
-    },
-    {
-     "u": "https://geomastr.com/utility-poles/",
-     "read": "search"
     }
    ]
   },
@@ -1660,13 +1749,15 @@
    "sure": "sure",
    "ours": [
     {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
+    {
      "sign": "writing/street/rua",
      "where": "world-writing.js street/rua",
      "img": "geoguessr/learn/img/world-writing/street-rua.svg"
     }
-   ],
-   "picture_missing": [
-    "pare"
    ],
    "sources": [
     {
@@ -1683,8 +1774,8 @@
    "name": "Paraguay",
    "continent": "southam",
    "clue": {
-    "en": "PARE + road signs with PY and two digits",
-    "de": "PARE + Straßenschilder mit PY und zwei Ziffern"
+    "en": "PARE + road shields with PY, the flag and two digits",
+    "de": "PARE + Straßenschilder mit PY, der Flagge und zwei Ziffern"
    },
    "combination": false,
    "parts": [
@@ -1692,12 +1783,19 @@
     "pynum"
    ],
    "left": {},
-   "check": "Guaraní words with ỹ and g̃ are proof as well, but rare on the road.",
+   "check": "The flag is red, white and blue. Old shields have only a number.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "pare",
-    "pynum"
+   "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
+    {
+     "sign": "pynum",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pynum.svg"
+    }
    ],
    "sources": [
     {
@@ -1713,12 +1811,12 @@
      "read": "page"
     },
     {
-     "u": "https://www.abc.com.py/nacionales/2019/09/10/conoce-las-nuevas-rutas-nacionales/",
-     "read": "search"
+     "u": "https://en.wikipedia.org/wiki/Route_1_(Paraguay)",
+     "read": "page"
     },
     {
-     "u": "https://mopc.gov.py/uplmoo9eib8eefou3ooze4y/2024/03/Manual-de-Carteleria-MOPC.pdf",
-     "read": "search"
+     "u": "https://commons.wikimedia.org/wiki/File:R2-PY.svg",
+     "read": "page"
     }
    ]
   },
@@ -1737,15 +1835,20 @@
    "left": {},
    "check": "Argentina has one yellow line beside white dashes. Not on all roads.",
    "sure": "sure",
+   "one_page": [
+    "lines/special/triple"
+   ],
    "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
     {
      "sign": "lines/special/triple",
      "where": "world-lines.js special/triple",
      "img": "geoguessr/learn/img/world-lines/triple.svg"
     }
-   ],
-   "picture_missing": [
-    "pare"
    ],
    "sources": [
     {
@@ -1755,10 +1858,6 @@
     {
      "u": "https://www.plonkit.net/uruguay",
      "read": "repo"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/uruguay",
-     "read": "search"
     }
    ]
   },
@@ -1779,13 +1878,15 @@
    "sure": "sure",
    "ours": [
     {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
+    {
      "sign": "plates/plate/dot",
      "where": "world-plates.js plate/dot",
      "img": "geoguessr/learn/img/world-plates/plate-dot.svg"
     }
-   ],
-   "picture_missing": [
-    "pare"
    ],
    "sources": [
     {
@@ -1799,10 +1900,6 @@
     {
      "u": "https://www.plonkit.net/argentina",
      "read": "repo"
-    },
-    {
-     "u": "https://geometas.com/metas/countries/argentina/",
-     "read": "search"
     }
    ]
   },
@@ -1852,10 +1949,6 @@
     {
      "u": "https://www.plonkit.net/united-states",
      "read": "repo"
-    },
-    {
-     "u": "https://geotips.net/north-america/",
-     "read": "search"
     }
    ]
   },
@@ -1905,15 +1998,20 @@
    "left": {},
    "check": "Colombia has some of these poles, too, but writes PARE.",
    "sure": "sure",
+   "one_page": [
+    "poles/easy/mx"
+   ],
    "ours": [
+    {
+     "sign": "alto",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/alto.svg"
+    },
     {
      "sign": "poles/easy/mx",
      "where": "world-poles.js easy/mx",
      "img": "geoguessr/learn/img/world-poles/mx.svg"
     }
-   ],
-   "picture_missing": [
-    "alto"
    ],
    "sources": [
     {
@@ -1923,14 +2021,6 @@
     {
      "u": "https://geomastr.com/utility-poles",
      "read": "repo"
-    },
-    {
-     "u": "https://geotips.net/north-america/",
-     "read": "search"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/mexico",
-     "read": "search"
     }
    ]
   },
@@ -1938,24 +2028,41 @@
    "name": "Guatemala",
    "continent": "northam",
    "clue": {
-    "en": "ALTO + bars of a roof rack below you",
-    "de": "ALTO + Stangen vom Dachgepäckträger unter dir"
+    "en": "ALTO on the stop sign + poles painted pink or green",
+    "de": "ALTO auf dem Stoppschild + Masten in Rosa oder Grün"
    },
-   "combination": true,
+   "combination": false,
    "parts": [
     "alto",
-    "roofbars"
+    "poles/middle/gt"
    ],
    "left": {},
-   "check": "Look down. The Dominican Republic has black stripes on the bars and writes PARE.",
-   "sure": "sure",
-   "only_search": [
-    "roofbars"
+   "more": [
+    {
+     "sign": "roofbars",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/roofbars.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/guatemala",
+       "read": "page"
+      }
+     ]
+    }
    ],
-   "ours": [],
-   "picture_missing": [
-    "alto",
-    "roofbars"
+   "check": "Sometimes both colors on one pole. The bars of a roof rack are below you in all pictures taken by car.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "alto",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/alto.svg"
+    },
+    {
+     "sign": "poles/middle/gt",
+     "where": "world-poles.js middle/gt",
+     "img": "geoguessr/learn/img/world-poles/gt.svg"
+    }
    ],
    "sources": [
     {
@@ -1963,16 +2070,12 @@
      "read": "page"
     },
     {
-     "u": "https://geotips.net/?p=443",
-     "read": "search"
+     "u": "https://geomastr.com/country/guatemala",
+     "read": "page"
     },
     {
-     "u": "https://learnablemeta.com/maps/67d990c22e001b61f4f12506",
-     "read": "search"
-    },
-    {
-     "u": "https://awesome.ecosyste.ms/projects/2453473",
-     "read": "search"
+     "u": "https://www.plonkit.net/guatemala",
+     "read": "repo"
     }
    ]
   },
@@ -1980,27 +2083,29 @@
    "name": "Costa Rica",
    "continent": "northam",
    "clue": {
-    "en": "ALTO + pink or green paint on the poles",
-    "de": "ALTO + rosa oder grüne Farbe an den Masten"
+    "en": "ALTO on the stop sign + red taxis",
+    "de": "ALTO auf dem Stoppschild + rote Taxis"
    },
-   "combination": false,
+   "combination": true,
    "parts": [
     "alto",
-    "poles/middle/cr"
+    "redtaxi"
    ],
    "left": {},
-   "check": "",
-   "sure": "not sure",
-   "open": "Only one source for the paint, a search found no second one.",
+   "check": "Panama has yellow taxis. Many poles have a yellow field with numbers. The plates look light blue when blurred, because the writing is blue.",
+   "sure": "sure",
    "ours": [
     {
-     "sign": "poles/middle/cr",
-     "where": "world-poles.js middle/cr",
-     "img": "geoguessr/learn/img/world-poles/cr.svg"
+     "sign": "alto",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/alto.svg"
+    },
+    {
+     "sign": "redtaxi",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/redtaxi.svg",
+     "photo": "geoguessr/learn/img/world-clues/photo/sign-redtaxi-1.jpg"
     }
-   ],
-   "picture_missing": [
-    "alto"
    ],
    "sources": [
     {
@@ -2008,8 +2113,12 @@
      "read": "page"
     },
     {
-     "u": "https://geomastr.com/utility-poles",
-     "read": "repo"
+     "u": "https://www.plonkit.net/costa-rica",
+     "read": "page"
+    },
+    {
+     "u": "https://commons.wikimedia.org/wiki/Category:Taxis_in_Costa_Rica",
+     "read": "page"
     }
    ]
   },
@@ -2030,13 +2139,15 @@
    "sure": "sure",
    "ours": [
     {
+     "sign": "alto",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/alto.svg"
+    },
+    {
      "sign": "plates/plate/nofront",
      "where": "world-plates.js plate/nofront",
      "img": "geoguessr/learn/img/world-plates/plate-nofront.svg"
     }
-   ],
-   "picture_missing": [
-    "alto"
    ],
    "sources": [
     {
@@ -2061,24 +2172,28 @@
    "name": "Dominican Republic",
    "continent": "northam",
    "clue": {
-    "en": "PARE + black stripes on the roof bars below you",
-    "de": "PARE + schwarze Streifen auf den Dachstangen unter dir"
+    "en": "PARE + square concrete poles with a top like an L upside down",
+    "de": "PARE + eckige Betonmasten, oben wie ein umgedrehtes L"
    },
-   "combination": true,
+   "combination": false,
    "parts": [
     "pare",
-    "roofbars"
+    "poles/hard/do"
    ],
    "left": {},
-   "check": "No plate at the front, a pale yellow one at the back (one source, Wikipedia calls the plate white).",
+   "check": "No plate at the front, a pale yellow one at the back. Puerto Rico and Uruguay have square poles, too, but without the L.",
    "sure": "sure",
-   "only_search": [
-    "roofbars"
-   ],
-   "ours": [],
-   "picture_missing": [
-    "pare",
-    "roofbars"
+   "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
+    {
+     "sign": "poles/hard/do",
+     "where": "world-poles.js hard/do",
+     "img": "geoguessr/learn/img/world-poles/do.svg"
+    }
    ],
    "sources": [
     {
@@ -2087,19 +2202,11 @@
     },
     {
      "u": "https://www.plonkit.net/dominican-republic",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/utility-poles",
      "read": "repo"
-    },
-    {
-     "u": "https://geotips.net/?p=443",
-     "read": "search"
-    },
-    {
-     "u": "https://learnablemeta.com/maps/67d990c22e001b61f4f12506",
-     "read": "search"
-    },
-    {
-     "u": "https://awesome.ecosyste.ms/projects/2453473",
-     "read": "search"
     }
    ]
   },
@@ -2107,19 +2214,29 @@
    "name": "Greenland",
    "continent": "northam",
    "clue": {
-    "en": "Greenlandic: very long words with q and double vowels",
-    "de": "Grönländisch: sehr lange Wörter mit q und doppelten Vokalen"
+    "en": "Very long words with q + colorful wooden houses on bare rock",
+    "de": "Sehr lange Wörter mit q + bunte Holzhäuser auf kahlem Fels"
    },
    "combination": false,
    "parts": [
-    "greenland"
+    "greenland",
+    "barehouses"
    ],
    "left": {},
-   "check": "Danish beside it, bare rock, no trees.",
+   "check": "Danish beside it, no trees. Some places were taken from boats.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "greenland"
+   "ours": [
+    {
+     "sign": "greenland",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/greenland.svg",
+     "photo": "geoguessr/learn/img/world-clues/photo/sign-greenland-1.jpg"
+    },
+    {
+     "sign": "barehouses",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/barehouses.svg"
+    }
    ],
    "sources": [
     {
@@ -2131,8 +2248,12 @@
      "read": "page"
     },
     {
-     "u": "https://discovery.ucl.ac.uk/10094235/1/Kahn_linguistic_landscape_nuuk__centrevsperiphery_final.pdf",
-     "read": "search"
+     "u": "https://commons.wikimedia.org/wiki/File:Sisimiut-streetname-sign.jpg",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/greenland",
+     "read": "page"
     }
    ]
   },
@@ -2150,9 +2271,13 @@
    "left": {},
    "check": "Driving on the left.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "stepped"
+   "ours": [
+    {
+     "sign": "stepped",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/stepped.svg",
+     "photo": "geoguessr/learn/img/world-clues/photo/sign-stepped-1.jpg"
+    }
    ],
    "sources": [
     {
@@ -2160,12 +2285,8 @@
      "read": "page"
     },
     {
-     "u": "https://www.geometas.com/metas/countries/bermuda",
-     "read": "search"
-    },
-    {
-     "u": "https://gotobermuda.com/inspiration/article/art-architecture-bermudas-amazing-homes",
-     "read": "search"
+     "u": "https://www.plonkit.net/bermuda",
+     "read": "page"
     }
    ]
   },
@@ -2186,13 +2307,15 @@
    "sure": "sure",
    "ours": [
     {
+     "sign": "papia",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/papia.svg"
+    },
+    {
      "sign": "writing/street/straat",
      "where": "world-writing.js street/straat",
      "img": "geoguessr/learn/img/world-writing/street-straat.svg"
     }
-   ],
-   "picture_missing": [
-    "papia"
    ],
    "sources": [
     {
@@ -2204,20 +2327,12 @@
      "read": "page"
     },
     {
+     "u": "https://www.plonkit.net/curacao",
+     "read": "page"
+    },
+    {
      "u": "https://geomastr.com/street-names",
      "read": "repo"
-    },
-    {
-     "u": "https://relaxedcuracao.com/en/?p=9875",
-     "read": "search"
-    },
-    {
-     "u": "https://1000awesomethingsaboutcuracao.com/2013/10/16/629-curacaos-street-names/",
-     "read": "search"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/curaao",
-     "read": "search"
     }
    ]
   },
@@ -2236,10 +2351,17 @@
    "left": {},
    "check": "All other countries with PARE measure speed in kilometers. Here the speed is in miles.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "pare",
-    "american"
+   "ours": [
+    {
+     "sign": "pare",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/pare.svg"
+    },
+    {
+     "sign": "american",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/american.svg"
+    }
    ],
    "sources": [
     {
@@ -2259,8 +2381,8 @@
      "read": "page"
     },
     {
-     "u": "https://geo-guide.vercel.app/countries/PRI",
-     "read": "search"
+     "u": "https://www.plonkit.net/puerto-rico",
+     "read": "page"
     }
    ]
   },
@@ -2279,14 +2401,19 @@
    "left": {},
    "check": "Nowhere else.",
    "sure": "sure",
+   "one_page": [
+    "american"
+   ],
    "ours": [
+    {
+     "sign": "american",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/american.svg"
+    },
     {
      "sign": "left",
      "where": "world.js side"
     }
-   ],
-   "picture_missing": [
-    "american"
    ],
    "sources": [
     {
@@ -2316,10 +2443,6 @@
     {
      "u": "https://www.plonkit.net/united-kingdom",
      "read": "repo"
-    },
-    {
-     "u": "https://geo-guide.vercel.app/countries/PRI",
-     "read": "search"
     }
    ]
   },
@@ -2327,33 +2450,49 @@
    "name": "Australia",
    "continent": "oceania",
    "clue": {
-    "en": "White posts: red in front, gray at the back",
-    "de": "Weiße Pfosten: vorn rot, hinten grau"
+    "en": "White posts: red in front, gray at the back + driving on the left",
+    "de": "Weiße Pfosten: vorn rot, hinten grau + Linksverkehr"
    },
-   "combination": false,
+   "combination": true,
    "parts": [
-    "bollards/easy/au"
+    "bollards/easy/au",
+    "left"
    ],
    "left": {
     "CX": "Belongs to Australia and has the same signs, look for crabs"
    },
-   "check": "Driving on the left. New Zealand has a red band around the post.",
+   "check": "New Zealand has a red band around the post.",
    "sure": "sure",
+   "one_page": [
+    "bollards/easy/au"
+   ],
    "ours": [
     {
      "sign": "bollards/easy/au",
      "where": "world-bollards.js easy/au",
      "img": "geoguessr/learn/img/world-bollards/au.svg"
+    },
+    {
+     "sign": "left",
+     "where": "world.js side"
     }
    ],
    "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
     {
      "u": "https://www.plonkit.net/australia",
      "read": "repo"
     },
     {
-     "u": "https://geometas.com/metas/countries/australia/",
-     "read": "search"
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
     }
    ]
   },
@@ -2361,31 +2500,47 @@
    "name": "New Zealand",
    "continent": "oceania",
    "clue": {
-    "en": "White posts with a red band around them",
-    "de": "Weiße Pfosten mit rotem Band rundherum"
+    "en": "White posts with a red band around them + driving on the left",
+    "de": "Weiße Pfosten mit rotem Band rundherum + Linksverkehr"
    },
    "combination": false,
    "parts": [
-    "bollards/easy/nz"
+    "bollards/easy/nz",
+    "left"
    ],
    "left": {},
-   "check": "Driving on the left.",
+   "check": "In Australia the red stops at the side.",
    "sure": "sure",
+   "one_page": [
+    "bollards/easy/nz"
+   ],
    "ours": [
     {
      "sign": "bollards/easy/nz",
      "where": "world-bollards.js easy/nz",
      "img": "geoguessr/learn/img/world-bollards/nz.svg"
+    },
+    {
+     "sign": "left",
+     "where": "world.js side"
     }
    ],
    "sources": [
+    {
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
     {
      "u": "https://www.plonkit.net/new-zealand",
      "read": "repo"
     },
     {
-     "u": "https://geometas.com/metas/detail/ffd2ad65-b204-4d59-94ea-2f97d3720552/",
-     "read": "search"
+     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "read": "repo"
+    },
+    {
+     "u": "https://www.plonkit.net/united-kingdom",
+     "read": "repo"
     }
    ]
   },
@@ -2401,11 +2556,27 @@
     "guam"
    ],
    "left": {},
-   "check": "Big concrete poles, signs as in the USA.",
+   "more": [
+    {
+     "sign": "greenstreet",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/greenstreet.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/guam",
+       "read": "page"
+      }
+     ]
+    }
+   ],
+   "check": "Green street name signs, thick concrete poles, signs as in the USA.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "guam"
+   "ours": [
+    {
+     "sign": "guam",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/guam.svg"
+    }
    ],
    "sources": [
     {
@@ -2413,8 +2584,8 @@
      "read": "page"
     },
     {
-     "u": "https://geometas.com/metas/regions/oceania/",
-     "read": "search"
+     "u": "https://commons.wikimedia.org/wiki/Category:Guam_Route_shields",
+     "read": "page"
     }
    ]
   },
@@ -2422,24 +2593,29 @@
    "name": "Northern Mariana Islands",
    "continent": "oceania",
    "clue": {
-    "en": "Signs as in the USA + wooden poles on a tropical island",
-    "de": "Schilder wie in den USA + Holzmasten auf einer Tropeninsel"
+    "en": "Blue street name signs + wooden poles, signs as in the USA",
+    "de": "Blaue Straßennamen-Schilder + Holzmasten, Schilder wie in den USA"
    },
-   "combination": true,
+   "combination": false,
    "parts": [
     "american",
-    "pacificwood"
+    "bluestreet"
    ],
-   "left": {
-    "AS": "Samoan words, black pickup below you"
-   },
-   "check": "",
+   "left": {},
+   "check": "Guam has green street name signs and thick concrete poles.",
    "sure": "not sure",
-   "open": "Guam has concrete poles, but after the storms of 2015 and 2018 many poles here became concrete, too. A clear sign was not found: the slogan HAFA ADAI on the plate is blurred.",
-   "ours": [],
-   "picture_missing": [
-    "american",
-    "pacificwood"
+   "open": "Both signs come from one guide. Many wooden poles were replaced by concrete after the storms of 2015 and 2018. No free photo of a street name sign was found to check the color. Ask it together with Guam.",
+   "ours": [
+    {
+     "sign": "american",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/american.svg"
+    },
+    {
+     "sign": "bluestreet",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/bluestreet.svg"
+    }
    ],
    "sources": [
     {
@@ -2459,20 +2635,16 @@
      "read": "page"
     },
     {
-     "u": "https://en.wikipedia.org/wiki/Google_Street_View_in_Oceania",
+     "u": "https://www.plonkit.net/northern-mariana-islands",
      "read": "page"
     },
     {
-     "u": "https://geo-guide.vercel.app/countries/PRI",
-     "read": "search"
+     "u": "https://www.plonkit.net/guam",
+     "read": "page"
     },
     {
-     "u": "https://geometas.com/metas/regions/oceania/",
-     "read": "search"
-    },
-    {
-     "u": "https://saipantribune.com/?p=209175",
-     "read": "search"
+     "u": "https://en.wikipedia.org/wiki/Google_Street_View_in_Oceania",
+     "read": "page"
     }
    ]
   },
@@ -2480,24 +2652,28 @@
    "name": "American Samoa",
    "continent": "oceania",
    "clue": {
-    "en": "Signs as in the USA + black pickup below you",
-    "de": "Schilder wie in den USA + schwarzer Pick-up unter dir"
+    "en": "Signs as in the USA + Samoan words",
+    "de": "Schilder wie in den USA + samoanische Wörter"
    },
    "combination": false,
    "parts": [
     "american",
-    "blackpickup"
+    "samoan"
    ],
    "left": {},
-   "check": "Samoan words end in a vowel, often with an inverted comma: Fa'a, Ta'ū.",
+   "check": "Words end in a vowel, often with an inverted comma: Fa'a, Ta'ū. Steep green mountains, one main road.",
    "sure": "sure",
-   "only_search": [
-    "blackpickup"
-   ],
-   "ours": [],
-   "picture_missing": [
-    "american",
-    "blackpickup"
+   "ours": [
+    {
+     "sign": "american",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/american.svg"
+    },
+    {
+     "sign": "samoan",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/samoan.svg"
+    }
    ],
    "sources": [
     {
@@ -2529,20 +2705,8 @@
      "read": "page"
     },
     {
-     "u": "https://geo-guide.vercel.app/countries/PRI",
-     "read": "search"
-    },
-    {
-     "u": "https://geohints.com/meta/googleVehicles/cars",
-     "read": "search"
-    },
-    {
-     "u": "https://geometas.com/metas/categories/google_car/",
-     "read": "search"
-    },
-    {
-     "u": "https://metaspotter.com/en/google-car/",
-     "read": "search"
+     "u": "https://www.plonkit.net/american-samoa",
+     "read": "page"
     }
    ]
   },
@@ -2560,9 +2724,12 @@
    "left": {},
    "check": "Signs as in Australia, driving on the left.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "crabs"
+   "ours": [
+    {
+     "sign": "crabs",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/crabs.svg"
+    }
    ],
    "sources": [
     {
@@ -2570,8 +2737,8 @@
      "read": "page"
     },
     {
-     "u": "https://blog.google/products/maps/crabtivating-journey-street-view-joins-crab-migration-millions-christmas-island/",
-     "read": "search"
+     "u": "https://www.plonkit.net/christmas-island",
+     "read": "page"
     }
    ]
   },
@@ -2663,24 +2830,46 @@
    "name": "Ghana",
    "continent": "africa",
    "clue": {
-    "en": "English signs + black tape on the roof bar below you",
-    "de": "Englische Schilder + schwarzes Klebeband an der Dachstange unter dir"
+    "en": "English signs + taxis with orange fenders",
+    "de": "Englische Schilder + Taxis mit orangen Kotflügeln"
    },
    "combination": true,
    "parts": [
     "english",
-    "tape"
+    "fenders"
    ],
    "left": {},
-   "check": "Taxis with orange fenders are a good second sign. Réunion has tape as well, but is French. Driving on the right.",
-   "sure": "sure",
-   "only_search": [
-    "tape"
+   "more": [
+    {
+     "sign": "tape",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/tape.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/ghana",
+       "read": "page"
+      },
+      {
+       "u": "https://en.wikipedia.org/wiki/GeoGuessr",
+       "read": "page"
+      }
+     ]
+    }
    ],
-   "ours": [],
-   "picture_missing": [
-    "english",
-    "tape"
+   "check": "Driving on the right. Taxis in Oman have orange parts as well, but the signs are Arabic.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "english",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/english.svg"
+    },
+    {
+     "sign": "fenders",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/fenders.svg",
+     "photo": "geoguessr/learn/img/world-clues/photo/sign-fenders-1.jpg"
+    }
    ],
    "sources": [
     {
@@ -2688,20 +2877,12 @@
      "read": "page"
     },
     {
-     "u": "https://en.wikipedia.org/wiki/Taxis_by_country",
+     "u": "https://www.plonkit.net/ghana",
      "read": "page"
     },
     {
-     "u": "https://wikiwiki.jp/geoguessr/%E3%82%AC%E3%83%BC%E3%83%8A",
-     "read": "search"
-    },
-    {
-     "u": "https://www.gameskinny.com/tips/geoguessr-tips-strategies-to-improve-your-game/",
-     "read": "search"
-    },
-    {
-     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
-     "read": "search"
+     "u": "https://en.wikipedia.org/wiki/Taxis_by_country",
+     "read": "page"
     }
    ]
   },
@@ -2709,47 +2890,40 @@
    "name": "Nigeria",
    "continent": "africa",
    "clue": {
-    "en": "Police car or escort car behind the Google car",
-    "de": "Polizeiauto oder Begleitauto hinter dem Google-Auto"
+    "en": "English signs + police car behind the Google car",
+    "de": "Englische Schilder + Polizeiauto hinter dem Google-Auto"
    },
    "combination": false,
    "parts": [
+    "english",
     "police"
    ],
    "left": {},
-   "check": "Turn around. Not in all pictures. English signs, driving on the right. Kenya and Tunisia have follow cars, too, but no police.",
+   "check": "Turn around: it is there nearly always. Driving on the right, short plates that look greenish, names of cities on the shops.",
    "sure": "sure",
-   "only_search": [
+   "one_page": [
     "police"
    ],
-   "ours": [],
-   "picture_missing": [
-    "police"
+   "ours": [
+    {
+     "sign": "english",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/english.svg"
+    },
+    {
+     "sign": "police",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/police.svg"
+    }
    ],
    "sources": [
     {
-     "u": "https://www.geometas.com/metas/countries/nigeria",
-     "read": "search"
+     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
     },
     {
-     "u": "https://geotips.net/?p=235",
-     "read": "search"
-    },
-    {
-     "u": "https://www.kotaku.com.au/?p=1228999",
-     "read": "search"
-    },
-    {
-     "u": "https://www.pcgamer.com/uk/google-maps-makes-for-a-shockingly-compelling-speedrun/",
-     "read": "search"
-    },
-    {
-     "u": "https://education.openguessr.com/guides/read/intermediate/follow-cars",
-     "read": "search"
-    },
-    {
-     "u": "https://geohints.com/meta/followCars",
-     "read": "search"
+     "u": "https://www.plonkit.net/nigeria",
+     "read": "page"
     }
    ]
   },
@@ -2800,57 +2974,56 @@
    "name": "Kenya",
    "continent": "africa",
    "clue": {
-    "en": "Driving on the left + snorkel on the Google car",
-    "de": "Linksverkehr + Schnorchel am Google-Auto"
+    "en": "Nearly square yellow rear plates + the name Safaricom on shops",
+    "de": "Hinten fast quadratische gelbe Kennzeichen + der Name Safaricom an Läden"
    },
-   "combination": true,
+   "combination": false,
    "parts": [
-    "left",
-    "snorkel"
+    "plates/plate/square",
+    "safaricom"
    ],
    "left": {},
-   "check": "Newer pictures since 2022 can be without it. Then: white plate in front, square yellow one at the back.",
-   "sure": "sure",
-   "only_search": [
-    "snorkel"
+   "more": [
+    {
+     "sign": "snorkel",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/snorkel.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/kenya",
+       "read": "page"
+      }
+     ]
+    }
    ],
+   "check": "Driving on the left, green paint on many shops. Uganda has the same plates.",
+   "sure": "sure",
    "ours": [
     {
-     "sign": "left",
-     "where": "world.js side"
+     "sign": "plates/plate/square",
+     "where": "world-plates.js plate/square",
+     "img": "geoguessr/learn/img/world-plates/plate-square.svg"
     }
    ],
    "picture_missing": [
-    "snorkel"
+    "safaricom"
    ],
    "sources": [
     {
-     "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "u": "https://www.plonkit.net/kenya",
      "read": "page"
     },
     {
-     "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
+     "u": "https://en.wikipedia.org/wiki/Safaricom",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kenya",
+     "read": "page"
+    },
+    {
+     "u": "https://geometas.com/metas/categories/license_plate",
      "read": "repo"
-    },
-    {
-     "u": "https://www.plonkit.net/united-kingdom",
-     "read": "repo"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/kenya",
-     "read": "search"
-    },
-    {
-     "u": "https://www.bcnretail.com/topics_detail9/20231031_374257.html",
-     "read": "search"
-    },
-    {
-     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
-     "read": "search"
-    },
-    {
-     "u": "https://www.gameskinny.com/tips/geoguessr-tips-strategies-to-improve-your-game/",
-     "read": "search"
     }
    ]
   },
@@ -2858,33 +3031,39 @@
    "name": "Uganda",
    "continent": "africa",
    "clue": {
-    "en": "Driving on the left + boxy white car below you",
-    "de": "Linksverkehr + kantiges weißes Auto unter dir"
+    "en": "Driving on the left + white minibuses with a blue checkered band",
+    "de": "Linksverkehr + weiße Kleinbusse mit blau kariertem Band"
    },
    "combination": false,
    "parts": [
     "left",
-    "boxy"
+    "minibus"
    ],
    "left": {},
-   "check": "",
-   "sure": "not sure",
-   "open": "Plates are the same as in Kenya, and white cars appear in other countries. Only two player guides, seen in search results. The square curve signs, black on yellow, would be a better clue but have one source.",
-   "only_search": [
-    "boxy"
-   ],
+   "check": "Only in and around Kampala, where most pictures are. The rest are national parks. Kenya paints its minibuses in other ways.",
+   "sure": "sure",
    "ours": [
     {
      "sign": "left",
      "where": "world.js side"
+    },
+    {
+     "sign": "minibus",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/minibus.svg"
     }
-   ],
-   "picture_missing": [
-    "boxy"
    ],
    "sources": [
     {
      "u": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/uganda",
+     "read": "page"
+    },
+    {
+     "u": "https://commons.wikimedia.org/wiki/File:Taxis_in_Kampala.jpg",
      "read": "page"
     },
     {
@@ -2894,14 +3073,6 @@
     {
      "u": "https://www.plonkit.net/united-kingdom",
      "read": "repo"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/uganda",
-     "read": "search"
-    },
-    {
-     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
-     "read": "search"
     }
    ]
   },
@@ -3101,10 +3272,12 @@
     {
      "sign": "left",
      "where": "world.js side"
+    },
+    {
+     "sign": "numNR",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/numNR.svg"
     }
-   ],
-   "picture_missing": [
-    "numNR"
    ],
    "sources": [
     {
@@ -3134,10 +3307,6 @@
     {
      "u": "https://www.plonkit.net/united-kingdom",
      "read": "repo"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/eswatini",
-     "read": "search"
     }
    ]
   },
@@ -3156,10 +3325,18 @@
    "left": {},
    "check": "South Africa has round huts, too, but numbers with N and R. Botswana has A, but is flat.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "huts",
-    "numA"
+   "ours": [
+    {
+     "sign": "huts",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/huts.svg",
+     "photo": "geoguessr/learn/img/world-clues/photo/sign-huts-1.jpg"
+    },
+    {
+     "sign": "numA",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/numA.svg"
+    }
    ],
    "sources": [
     {
@@ -3171,16 +3348,16 @@
      "read": "page"
     },
     {
+     "u": "https://www.plonkit.net/lesotho",
+     "read": "page"
+    },
+    {
      "u": "https://en.wikipedia.org/wiki/Numbered_routes_in_Lesotho",
      "read": "page"
     },
     {
-     "u": "https://www.worldguessr.com/map/lesotho",
-     "read": "search"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/lesotho",
-     "read": "search"
+     "u": "https://www.plonkit.net/south-africa",
+     "read": "page"
     }
    ]
   },
@@ -3198,9 +3375,12 @@
    "left": {},
    "check": "Driving on the left, yellow lines at the edges, green hills.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "mr"
+   "ours": [
+    {
+     "sign": "mr",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/mr.svg"
+    }
    ],
    "sources": [
     {
@@ -3208,8 +3388,8 @@
      "read": "page"
     },
     {
-     "u": "https://www.geometas.com/metas/countries/eswatini",
-     "read": "search"
+     "u": "https://www.plonkit.net/eswatini",
+     "read": "page"
     }
    ]
   },
@@ -3228,15 +3408,20 @@
    "left": {},
    "check": "Plates as in France with 974. No other French tropical island is on the list.",
    "sure": "sure",
+   "one_page": [
+    "greenisland"
+   ],
    "ours": [
     {
      "sign": "writing/street/rue",
      "where": "world-writing.js street/rue",
      "img": "geoguessr/learn/img/world-writing/street-rue.svg"
+    },
+    {
+     "sign": "greenisland",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/greenisland.svg"
     }
-   ],
-   "picture_missing": [
-    "greenisland"
    ],
    "sources": [
     {
@@ -3296,10 +3481,6 @@
     {
      "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
      "read": "repo"
-    },
-    {
-     "u": "https://geotips.net/europe/",
-     "read": "search"
     }
    ]
   },
@@ -3351,10 +3532,6 @@
     {
      "u": "https://geomastr.com/utility-poles",
      "read": "repo"
-    },
-    {
-     "u": "https://geotips.net/asia/",
-     "read": "search"
     }
    ]
   },
@@ -3407,15 +3584,20 @@
    "left": {},
    "check": "Yellow Israeli plates are seen as well.",
    "sure": "sure",
+   "one_page": [
+    "greentext"
+   ],
    "ours": [
     {
      "sign": "writing/script/arabic",
      "where": "world-writing.js script/arabic",
      "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    },
+    {
+     "sign": "greentext",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/greentext.svg"
     }
-   ],
-   "picture_missing": [
-    "greentext"
    ],
    "sources": [
     {
@@ -3425,10 +3607,6 @@
     {
      "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
      "read": "repo"
-    },
-    {
-     "u": "https://geometas.com/metas/regions/middle_east/",
-     "read": "search"
     }
    ]
   },
@@ -3436,46 +3614,54 @@
    "name": "Jordan",
    "continent": "asia",
    "clue": {
-    "en": "Arabic + black Google car below you",
-    "de": "Arabisch + schwarzes Google-Auto unter dir"
+    "en": "Arabic + green strip on the plates of taxis and trucks",
+    "de": "Arabisch + grüner Streifen auf den Kennzeichen von Taxis und Lastwagen"
    },
-   "combination": true,
+   "combination": false,
    "parts": [
     "writing/script/arabic",
-    "blackcar"
+    "greenstrip"
    ],
    "left": {},
-   "check": "Look down. In the Emirates, Qatar and Oman the car is white. Dry hills. Seen in player guides only.",
-   "sure": "sure",
-   "only_search": [
-    "blackcar"
+   "more": [
+    {
+     "sign": "blackcar",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/blackcar.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/jordan",
+       "read": "page"
+      }
+     ]
+    }
    ],
+   "check": "Normal cars have plain white plates. Dry hills, houses of light stone, few English words.",
+   "sure": "sure",
    "ours": [
     {
      "sign": "writing/script/arabic",
      "where": "world-writing.js script/arabic",
      "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    },
+    {
+     "sign": "greenstrip",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/greenstrip.svg"
     }
-   ],
-   "picture_missing": [
-    "blackcar"
    ],
    "sources": [
     {
+     "u": "https://www.plonkit.net/jordan",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jordan",
+     "read": "page"
+    },
+    {
      "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
      "read": "repo"
-    },
-    {
-     "u": "https://geometas.com/metas/countries/united_arab_emirates/",
-     "read": "search"
-    },
-    {
-     "u": "https://geotips.net/asia/",
-     "read": "search"
-    },
-    {
-     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
-     "read": "search"
     }
    ]
   },
@@ -3529,20 +3715,21 @@
    "name": "United Arab Emirates",
    "continent": "asia",
    "clue": {
-    "en": "Arabic + sign posts striped black and white",
-    "de": "Arabisch + schwarz-weiß gestreifte Schilderpfosten"
+    "en": "Arabic + white plates + sign posts striped black and white",
+    "de": "Arabisch + weiße Kennzeichen + schwarz-weiß gestreifte Schilderpfosten"
    },
    "combination": true,
    "parts": [
     "writing/script/arabic",
+    "whiteplate",
     "striped"
    ],
    "left": {
-    "JO": "Rare there, and the Google car is black"
+    "JO": "Rare there, and taxis have a green strip on the plate"
    },
-   "check": "The Google car below you is white. Flat desert and new, wide roads.",
+   "check": "Oman has striped posts as well, but yellow plates. Flat desert, English beside the Arabic, striped curbs.",
    "sure": "sure",
-   "only_search": [
+   "one_page": [
     "striped"
    ],
    "ours": [
@@ -3550,43 +3737,37 @@
      "sign": "writing/script/arabic",
      "where": "world-writing.js script/arabic",
      "img": "geoguessr/learn/img/world-writing/script-arabic.svg"
+    },
+    {
+     "sign": "whiteplate",
+     "where": "world-plates: plate/usual"
+    },
+    {
+     "sign": "striped",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/striped.svg"
     }
-   ],
-   "picture_missing": [
-    "striped"
    ],
    "sources": [
     {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/peru",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/united-arab-emirates",
+     "read": "page"
+    },
+    {
      "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
      "read": "repo"
-    },
-    {
-     "u": "https://geometas.com/metas/categories/signposts/",
-     "read": "search"
-    },
-    {
-     "u": "https://knowt.com/flashcards/32e24d18-e5b8-4d30-bad3-b4adfc7c021d",
-     "read": "search"
-    },
-    {
-     "u": "https://geometas.com/metas/countries/united_arab_emirates/",
-     "read": "search"
-    },
-    {
-     "u": "https://wikiwiki.jp/geoguessr/UAE",
-     "read": "search"
-    },
-    {
-     "u": "https://geomastr.com/country/united-arab-emirates/",
-     "read": "search"
-    },
-    {
-     "u": "https://www.reddit.com/r/geoguessr/comments/j38sc6/",
-     "read": "search"
-    },
-    {
-     "u": "https://knowt.com/flashcards/6c5065fb-07c3-4b24-a525-8e7ebcb14396",
-     "read": "search"
     }
    ]
   },
@@ -3623,10 +3804,6 @@
     {
      "u": "https://geometas.com/metas/categories/license_plate",
      "read": "repo"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/qatar",
-     "read": "search"
     }
    ]
   },
@@ -3778,6 +3955,10 @@
      "read": "page"
     },
     {
+     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+     "read": "page"
+    },
+    {
      "u": "https://en.wikipedia.org/wiki/Languages_with_official_recognition_in_India",
      "read": "page"
     },
@@ -3788,14 +3969,6 @@
     {
      "u": "https://academygeo.com/en/guides/script-and-language/alphabets-and-accents",
      "read": "repo"
-    },
-    {
-     "u": "https://geo-guide.vercel.app/countries/IND",
-     "read": "search"
-    },
-    {
-     "u": "https://www.aptransport.org/html/registration-statecodes.html",
-     "read": "search"
     }
    ]
   },
@@ -3882,10 +4055,6 @@
     {
      "u": "https://signlore.org/en/licence-plates",
      "read": "repo"
-    },
-    {
-     "u": "https://matriculasdelmundo.com/en/bhutan.html",
-     "read": "search"
     }
    ]
   },
@@ -3909,10 +4078,11 @@
      "sign": "writing/script/bengali",
      "where": "world-writing.js script/bengali",
      "img": "geoguessr/learn/img/world-writing/script-bengali.svg"
+    },
+    {
+     "sign": "benplate",
+     "where": "world-writing: script/bengali"
     }
-   ],
-   "picture_missing": [
-    "benplate"
    ],
    "sources": [
     {
@@ -3969,47 +4139,63 @@
    "name": "Mongolia",
    "continent": "asia",
    "clue": {
-    "en": "Tent and camping gear on the Google pickup",
-    "de": "Zelt und Campingsachen auf dem Google-Pick-up"
+    "en": "White posts like a bowling pin with two red bands",
+    "de": "Weiße Pfosten wie ein Kegel mit zwei roten Ringen"
    },
    "combination": false,
    "parts": [
-    "tent"
+    "bollards/easy/mn"
    ],
    "left": {},
-   "check": "Empty steppe. In the towns: Cyrillic with ө and ү, гудамж for street.",
-   "sure": "sure",
-   "only_search": [
-    "tent"
+   "more": [
+    {
+     "sign": "zogs",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/zogs.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/mongolia",
+       "read": "page"
+      },
+      {
+       "u": "https://en.wikipedia.org/wiki/Stop_sign",
+       "read": "page"
+      }
+     ]
+    },
+    {
+     "sign": "tent",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/tent.svg",
+     "sources": [
+      {
+       "u": "https://www.plonkit.net/mongolia",
+       "read": "page"
+      }
+     ]
+    }
    ],
-   "ours": [],
-   "picture_missing": [
-    "tent"
+   "check": "Empty steppe with round tents. The stop sign says ЗОГС, nowhere else.",
+   "sure": "sure",
+   "ours": [
+    {
+     "sign": "bollards/easy/mn",
+     "where": "world-bollards.js easy/mn",
+     "img": "geoguessr/learn/img/world-bollards/mn.svg"
+    }
    ],
    "sources": [
     {
-     "u": "https://geomastr.com/street-names",
+     "u": "https://www.plonkit.net/mongolia",
+     "read": "page"
+    },
+    {
+     "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://geomastr.com/bollards",
      "read": "repo"
-    },
-    {
-     "u": "https://gwern.net/doc/cs/security/2021-kommu-themongoliangeoguessrmeta.pdf",
-     "read": "search"
-    },
-    {
-     "u": "https://geometas.com/metas/countries/mongolia/",
-     "read": "search"
-    },
-    {
-     "u": "https://super-duper.fr/country/mongolia_en.php",
-     "read": "search"
-    },
-    {
-     "u": "https://learnablemeta.com/maps/681149d3e340505bb9371890",
-     "read": "search"
-    },
-    {
-     "u": "https://docs.google.com/document/d/1W_QK69BXMHUZXI5VdNH93_aLhTd9SQzNYhRLrh_-ZVA/mobilebasic",
-     "read": "search"
     }
    ]
   },
@@ -4304,17 +4490,23 @@
    "sure": "sure",
    "ours": [
     {
+     "sign": "berhenti",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/berhenti.svg"
+    },
+    {
      "sign": "writing/street/jalan",
      "where": "world-writing.js street/jalan",
      "img": "geoguessr/learn/img/world-writing/street-jalan.svg"
     }
    ],
-   "picture_missing": [
-    "berhenti"
-   ],
    "sources": [
     {
      "u": "https://en.wikipedia.org/wiki/Stop_sign",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/malaysia",
      "read": "page"
     },
     {
@@ -4346,17 +4538,23 @@
    "sure": "sure",
    "ours": [
     {
+     "sign": "hdb",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/hdb.svg"
+    },
+    {
      "sign": "plates/plate/black",
      "where": "world-plates.js plate/black",
      "img": "geoguessr/learn/img/world-plates/plate-black.svg"
     }
    ],
-   "picture_missing": [
-    "hdb"
-   ],
    "sources": [
     {
      "u": "https://en.wikipedia.org/wiki/Public_housing_in_Singapore",
+     "read": "page"
+    },
+    {
+     "u": "https://www.plonkit.net/singapore",
      "read": "page"
     },
     {
@@ -4366,18 +4564,6 @@
     {
      "u": "https://signlore.org/en/licence-plates",
      "read": "repo"
-    },
-    {
-     "u": "https://geotips.net/asia/",
-     "read": "search"
-    },
-    {
-     "u": "https://geometas.com/metas/countries/singapore/",
-     "read": "search"
-    },
-    {
-     "u": "https://geomastr.com/bollards",
-     "read": "search"
     }
    ]
   },
@@ -4437,9 +4623,13 @@
    "left": {},
    "check": "Tricycles with a sidecar are nearly as common. English signs, driving on the right.",
    "sure": "sure",
-   "ours": [],
-   "picture_missing": [
-    "jeepney"
+   "ours": [
+    {
+     "sign": "jeepney",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/jeepney.svg",
+     "photo": "geoguessr/learn/img/world-clues/photo/sign-jeepney-1.jpg"
+    }
    ],
    "sources": [
     {
@@ -4451,12 +4641,8 @@
      "read": "page"
     },
     {
-     "u": "https://geoguessrguy.neocities.org/",
-     "read": "search"
-    },
-    {
-     "u": "https://geoguessrguy.neocities.org/trikes",
-     "read": "search"
+     "u": "https://commons.wikimedia.org/wiki/File:Jeepney,_Muralla_Street,_2018_(01).jpg",
+     "read": "page"
     }
    ]
   },
@@ -4545,14 +4731,6 @@
     {
      "u": "https://geomastr.com/street-names",
      "read": "repo"
-    },
-    {
-     "u": "https://macaubusiness.com/over-a-third-of-macaus-street-names-have-completely-different-meanings-in-chinese-and-portuguese-study-finds/",
-     "read": "search"
-    },
-    {
-     "u": "https://citiesinsider.com/country/china/macao/signage-&-communication/en",
-     "read": "search"
     }
    ]
   },
@@ -4643,6 +4821,9 @@
    "left": {},
    "check": "Parts of Finland write Swedish, too, but have yellow arrows on black.",
    "sure": "sure",
+   "one_page": [
+    "chevrons/easy/se"
+   ],
    "ours": [
     {
      "sign": "writing/street/vagen",
@@ -4713,6 +4894,9 @@
    "left": {},
    "check": "Norway writes vei and gate. Greenland has Danish, too, but no such plates.",
    "sure": "sure",
+   "one_page": [
+    "plates/plate/van"
+   ],
    "ours": [
     {
      "sign": "writing/street/vej",
@@ -4882,10 +5066,12 @@
      "sign": "plates/plate/rear",
      "where": "world-plates.js plate/rear",
      "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
+    },
+    {
+     "sign": "miles",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/miles.svg"
     }
-   ],
-   "picture_missing": [
-    "miles"
    ],
    "sources": [
     {
@@ -5153,15 +5339,20 @@
    "left": {},
    "check": "Tall buildings on a steep coast.",
    "sure": "sure",
+   "one_page": [
+    "mcplate"
+   ],
    "ours": [
     {
      "sign": "writing/street/rue",
      "where": "world-writing.js street/rue",
      "img": "geoguessr/learn/img/world-writing/street-rue.svg"
+    },
+    {
+     "sign": "mcplate",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/mcplate.svg"
     }
-   ],
-   "picture_missing": [
-    "mcplate"
    ],
    "sources": [
     {
@@ -5189,15 +5380,20 @@
    "left": {},
    "check": "Austria has white town signs with a blue edge and red lines on the plate, Switzerland writes ss.",
    "sure": "sure",
+   "one_page": [
+    "yellowtown"
+   ],
    "ours": [
     {
      "sign": "writing/street/strasse",
      "where": "world-writing.js street/strasse",
      "img": "geoguessr/learn/img/world-writing/street-strasse.svg"
+    },
+    {
+     "sign": "yellowtown",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/yellowtown.svg"
     }
-   ],
-   "picture_missing": [
-    "yellowtown"
    ],
    "sources": [
     {
@@ -5211,10 +5407,6 @@
     {
      "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
      "read": "repo"
-    },
-    {
-     "u": "https://red.ks32.dev/r/geoguessr/comments/1jyzh6f/am_new_how_to_tell_between_germany_and_austria",
-     "read": "search"
     }
    ]
   },
@@ -5528,10 +5720,12 @@
      "sign": "writing/street/calle",
      "where": "world-writing.js street/calle",
      "img": "geoguessr/learn/img/world-writing/street-calle.svg"
+    },
+    {
+     "sign": "stop",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/stop.svg"
     }
-   ],
-   "picture_missing": [
-    "stop"
    ],
    "sources": [
     {
@@ -5571,10 +5765,12 @@
      "sign": "writing/street/rua",
      "where": "world-writing.js street/rua",
      "img": "geoguessr/learn/img/world-writing/street-rua.svg"
+    },
+    {
+     "sign": "stop",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/stop.svg"
     }
-   ],
-   "picture_missing": [
-    "stop"
    ],
    "sources": [
     {
@@ -5615,10 +5811,12 @@
      "sign": "writing/street/carrer",
      "where": "world-writing.js street/carrer",
      "img": "geoguessr/learn/img/world-writing/street-carrer.svg"
+    },
+    {
+     "sign": "andplate",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/andplate.svg"
     }
-   ],
-   "picture_missing": [
-    "andplate"
    ],
    "sources": [
     {
@@ -5692,15 +5890,20 @@
    "left": {},
    "check": "A town on a steep hill. Many Italian cars are there, too.",
    "sure": "sure",
+   "one_page": [
+    "smplate"
+   ],
    "ours": [
     {
      "sign": "writing/street/via",
      "where": "world-writing.js street/via",
      "img": "geoguessr/learn/img/world-writing/street-via.svg"
+    },
+    {
+     "sign": "smplate",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/smplate.svg"
     }
-   ],
-   "picture_missing": [
-    "smplate"
    ],
    "sources": [
     {
@@ -5768,9 +5971,8 @@
     "bollards/hard/hr"
    ],
    "left": {},
-   "check": "Hardly any Cyrillic.",
-   "sure": "not sure",
-   "open": "The post has only one source. The letters alone also fit Bosnia and Herzegovina, Serbia and Montenegro. Plates differ little, and the arms are blurred.",
+   "check": "Hardly any Cyrillic. North Macedonia has similar posts, but writes Cyrillic.",
+   "sure": "sure",
    "ours": [
     {
      "sign": "writing/letter/hr",
@@ -5785,6 +5987,10 @@
    ],
    "sources": [
     {
+     "u": "https://www.plonkit.net/croatia",
+     "read": "page"
+    },
+    {
      "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
      "read": "repo"
     },
@@ -5798,22 +6004,31 @@
    "name": "Bosnia and Herzegovina",
    "continent": "europe",
    "clue": {
-    "en": "Latin and Cyrillic on the same road sign + plate without arms",
-    "de": "Lateinisch und Kyrillisch auf demselben Schild + Kennzeichen ohne Wappen"
+    "en": "Latin and Cyrillic on the same road sign + red arrows in curves",
+    "de": "Lateinisch und Kyrillisch auf demselben Schild + rote Pfeile in Kurven"
    },
-   "combination": false,
+   "combination": true,
    "parts": [
     "bothscripts",
-    "noarms"
+    "redcurve"
    ],
    "left": {},
-   "check": "All pictures are new, driven in 2024.",
+   "check": "Serbia has black arrows, Montenegro and Croatia write road signs in Latin letters only.",
    "sure": "not sure",
-   "open": "Serbia and Montenegro have both scripts, too. On the plate the difference is small and mostly lost in the blur. Nothing better with two sources was found.",
-   "ours": [],
-   "picture_missing": [
-    "bothscripts",
-    "noarms"
+   "open": "Its own signs were only found on Wikipedia. That Serbia has black arrows comes from Plonk It, which has no page for Bosnia. Places with Cyrillic on the signs are only a part of the country. Ask it together with Serbia, Montenegro and Croatia.",
+   "one_page": [
+    "bothscripts"
+   ],
+   "ours": [
+    {
+     "sign": "bothscripts",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/bothscripts.svg"
+    },
+    {
+     "sign": "redcurve",
+     "where": "world-chevrons"
+    }
    ],
    "sources": [
     {
@@ -5825,16 +6040,12 @@
      "read": "page"
     },
     {
-     "u": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bosnia_and_Herzegovina",
+     "u": "https://en.wikipedia.org/wiki/Road_signs_in_Montenegro",
      "read": "page"
     },
     {
-     "u": "https://licenseplatemania.com/landenpaginas/bosnie.htm",
-     "read": "search"
-    },
-    {
-     "u": "https://matriculasdelmundo.com/en/bosnia.html",
-     "read": "search"
+     "u": "https://www.plonkit.net/serbia",
+     "read": "page"
     }
    ]
   },
@@ -5881,10 +6092,6 @@
     {
      "u": "https://geoguess.com/guides/latin-alphabet-letters-by-language",
      "read": "repo"
-    },
-    {
-     "u": "https://www.geometas.com/metas/countries/serbia",
-     "read": "search"
     }
    ]
   },
@@ -6158,6 +6365,9 @@
    "left": {},
    "check": "Russian has ы and э and no blue strip. The only Cyrillic country in the EU.",
    "sure": "sure",
+   "one_page": [
+    "eustrip"
+   ],
    "ours": [
     {
      "sign": "writing/letter/bg",
@@ -6333,10 +6543,6 @@
     {
      "u": "https://en.wikipedia.org/wiki/List_of_telephone_country_codes",
      "read": "repo"
-    },
-    {
-     "u": "https://www.plonkit.net/faroe-islands",
-     "read": "search"
     }
    ]
   },
@@ -6359,10 +6565,12 @@
     {
      "sign": "swedish",
      "where": "world-writing: street/vagen"
+    },
+    {
+     "sign": "axplate",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/axplate.svg"
     }
-   ],
-   "picture_missing": [
-    "axplate"
    ],
    "sources": [
     {
@@ -6383,7 +6591,7 @@
     },
     {
      "u": "https://www.plonkit.net/finland",
-     "read": "search"
+     "read": "page"
     }
    ]
   },
@@ -6447,10 +6655,6 @@
     {
      "u": "https://geometas.com/metas/categories/license_plate",
      "read": "repo"
-    },
-    {
-     "u": "https://www.plonkit.net/isle-of-man",
-     "read": "search"
     }
    ]
   },
@@ -6469,6 +6673,9 @@
    "left": {},
    "check": "France drives on the right. Yellow rear plates, as in Britain. Guernsey is not on the list.",
    "sure": "sure",
+   "one_page": [
+    "frenchnames"
+   ],
    "ours": [
     {
      "sign": "left",
@@ -6499,10 +6706,6 @@
     {
      "u": "https://www.plonkit.net/united-kingdom",
      "read": "repo"
-    },
-    {
-     "u": "https://www.plonkit.net/jersey",
-     "read": "search"
     }
    ]
   },
@@ -6531,12 +6734,14 @@
      "img": "geoguessr/learn/img/world-plates/plate-rear.svg"
     },
     {
+     "sign": "english",
+     "where": "own drawing",
+     "img": "geoguessr/learn/img/world-clues/english.svg"
+    },
+    {
      "sign": "right",
      "where": "world.js side"
     }
-   ],
-   "picture_missing": [
-    "english"
    ],
    "sources": [
     {

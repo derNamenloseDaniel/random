@@ -110,6 +110,14 @@ Israel
 = Israel
 Jordan
 = Jordanien
+Lebanon
+= Libanon
+Oman
+= Oman
+United Arab Emirates
+= Vereinigte Arabische Emirate
+Cyprus
+= Zypern
 Kazakhstan
 = Kasachstan
 Kyrgyzstan
@@ -134,6 +142,22 @@ Every county has its own area code: Where is 021?
 = Jeder Bezirk hat seine eigene Vorwahl: Wo ist 021?
 Road numbers
 = Straßennummern
+22 is the capital, then along the coast from east to west: 23, 24, 25, 26.
+= 22 ist die Hauptstadt, dann an der Küste von Ost nach West: 23, 24, 25, 26.
+The codes run along the coast from east to west: Where is 25?
+= Die Vorwahlen laufen an der Küste von Ost nach West: Wo ist 25?
+Nearly every emirate has its own code. Al Ain has one, too, and so has the east coast.
+= Fast jedes Emirat hat seine Vorwahl. Auch Al Ain hat eine und die Ostküste.
+The digit after the 0 gives the emirate: Where is 09?
+= Die Ziffer nach der 0 verrät das Emirat: Wo ist 09?
+A landline starts with 2, the next digit is the region.
+= Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region.
+The second digit gives the region: Where is 23?
+= Die zweite Ziffer verrät die Region: Wo ist 23?
+06 is the north, 07 the south, 08 the Bekaa. Four more lie in and around Beirut.
+= 06 ist der Norden, 07 der Süden, 08 die Bekaa. Vier weitere liegen in und um Beirut.
+The digit after the 0 gives the part of Lebanon: Where is 06?
+= Die Ziffer nach der 0 verrät den Teil des Libanon: Wo ist 06?
 Only four codes: the north, the south, the capital and the towns around it.
 = Nur vier Vorwahlen: der Norden, der Süden, die Hauptstadt und die Orte darum herum.
 The digit after the 0 gives the part of the country: Where is 03?
@@ -287,6 +311,36 @@ slower
 written
 = geschrieben
 ## *
+All clues of the world maps were checked again. Hanging insulators are France, Spain and Luxembourg, not Italy; bollards in Portugal have a white reflector; arrows in Slovenia are mostly red
+= Alle Hinweise der Weltkarten wurden noch einmal geprüft. Hängende Isolatoren sind Frankreich, Spanien und Luxemburg, nicht Italien; Leitpfosten in Portugal haben einen weißen Reflektor; Pfeile in Slowenien sind meistens rot
+Lebanon: phone codes. 06 is the north with Tripoli, 07 the south with Sidon, 08 the Bekaa with Baalbek
+= Libanon: Vorwahlen. 06 ist der Norden mit Tripoli, 07 der Süden mit Sidon, 08 die Bekaa mit Baalbek
+Oman: phone codes. Landlines start with 2, the next digit is the region: 23 is Salalah, 24 Muscat, 26 Sohar
+= Oman: Vorwahlen. Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region: 23 ist Salala, 24 Maskat, 26 Suhar
+United Arab Emirates: phone codes. 04 is Dubai, 06 Sharjah, 09 the whole east coast
+= Vereinigte Arabische Emirate: Vorwahlen. 04 ist Dubai, 06 Schardscha, 09 die ganze Ostküste
+Cyprus: phone codes. 22 is Nicosia, then along the coast from east to west: 23, 24, 25, 26
+= Zypern: Vorwahlen. 22 ist Nikosia, dann an der Küste von Ost nach West: 23, 24, 25, 26
+After an answer the names of its towns no longer lie on other names, like Zarqa on Amman in Jordan
+= Nach einer Antwort liegen die Namen ihrer Orte nicht mehr auf anderen Namen, wie Zarqa auf Amman in Jordanien
+The menu opens again after a quiz in the app, also when a new version came out while you played
+= Das Menü öffnet sich in der App nach einem Quiz wieder, auch wenn beim Spielen eine neue Version erschienen ist
+The capital is always on the map, at every size: Mbabane is there on a phone, too
+= Die Hauptstadt steht immer auf der Karte, in jeder Größe: Mbabane auch auf dem Handy
+Answers read like a sentence: 23 is the east
+= Antworten lesen sich wie ein Satz: 23 ist der Osten
+Poles painted pink or green are in Guatemala. We had them in Costa Rica, and that was wrong. Costa Rica has a yellow field with numbers
+= Masten in Rosa oder Grün stehen in Guatemala. Bei uns standen sie in Costa Rica, das war falsch. Costa Rica hat ein gelbes Feld mit Zahlen
+Costa Rica or Panama? Red taxis are Costa Rica, yellow ones Panama
+= Costa Rica oder Panama? Rote Taxis sind Costa Rica, gelbe Panama
+Cambodia: road numbers. The first digit is the big road: 4 goes to Sihanoukville, 6 to Siem Reap
+= Kambodscha: Straßennummern. Die erste Ziffer ist die große Straße: 4 führt nach Sihanoukville, 6 nach Siem Reap
+Laos: phone codes. 071 is Luang Prabang, 021 is Vientiane
+= Laos: Vorwahlen. 071 ist Luang Prabang, 021 ist Vientiane
+Nepal: phone codes. The digit after the 0 climbs from 2 in the east to 9 in the far west, and 061 is Pokhara
+= Nepal: Vorwahlen. Die Ziffer nach der 0 steigt von 2 im Osten bis 9 im fernen Westen, und 061 ist Pokhara
+Sri Lanka, Bangladesh and Bhutan: phone codes. 021 in Sri Lanka is Jaffna, in the far north
+= Sri Lanka, Bangladesch und Bhutan: Vorwahlen. 021 ist in Sri Lanka Jaffna, ganz im Norden
 Privacy: the text now says party, as everywhere else, no longer live duel
 = Datenschutz: Der Text sagt jetzt Party, wie überall sonst, nicht mehr Live-Duell
 Uruguay: phone codes. 47 is the northwest, and 4722 is Paysandú
@@ -2541,8 +2595,8 @@ Start with the easy poles of the world, then the regions of one country.
 = Fang mit den leichten Masten der Welt an, dann kommen die Regionen eines Landes.
 Utility poles
 = Strommasten
-50 poles, each with its top and its foot: easy, medium and hard.
-= 50 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
+51 poles, each with its top and its foot: easy, medium and hard.
+= 51 Masten, jeweils mit Spitze und Fuß: leicht, mittel und schwer.
 50 utility poles of the world, with Teach me
 = 50 Strommasten der Welt, mit Lernmodus
 road line lines marking markings paint center edge yellow white plate plates license licence number car cars bollard bollards post posts reflector lookalike similar pair pairs difference arrow arrows chevron chevrons curve curves turn
@@ -6413,6 +6467,14 @@ One rule from south to north, on most road signs
 = Eine Regel von Süd nach Nord, auf den meisten Straßenschildern
 Only four codes, but most signs show cell phones
 = Nur vier Vorwahlen, aber auf den meisten Schildern stehen Handys
+Splits a tiny country into seven, cell phones say nothing
+= Teilt ein winziges Land in sieben Teile, Handys sagen nichts
+Four big regions, but most signs show cell phones
+= Vier große Gebiete, aber auf den meisten Schildern stehen Handys
+Signs in two languages, landlines lead to the emirate
+= Schilder in zwei Sprachen, das Festnetz führt zum Emirat
+Landlines on most signs, two digits lead to the district
+= Festnetz auf den meisten Schildern, zwei Ziffern führen zum Bezirk
 Nine digits lead to the province
 = Neun Ziffern führen zur Provinz
 On nearly every small road, and the alphabet follows the map

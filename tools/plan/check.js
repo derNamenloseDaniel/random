@@ -25,6 +25,11 @@ for (const [k, c] of Object.entries(all)) {
 if (!some) {
   const use = json(path.join(__dirname, "use.json")); for (const v of views) if (!use.views[v]) no("use.json", `${v} is missing`); for (const [v, u] of Object.entries(use.views)) { if (!views.has(v)) no("use.json", `no such view: ${v}`); if (![1, 2, 3].includes(u.use)) no("use.json", `${v}: ${u.use} is not 1 to 3`); if (!text(u.why, 160)) no("use.json", `${v}: no reason`); }
   if (!Array.isArray(use.start) || use.start.length < 8 || use.start.length > 12) no("use.json", "about ten steps to start"); else { if (use.start[0].view !== "world/side") no("use.json", "it starts with the driving side"); for (const s of use.start) { if (!views.has(s.view)) no("use.json", `start: no such view: ${s.view}`); if (!text(s.why, 200)) no("use.json", `start: ${s.view} has no reason`); } }
+  // checked.json: what a second look at every entry of the world maps gave. two: a second site says the same, one: only this site was opened, open: [why it is unsure, where to look]
+  const seen = json(path.join(__dirname, "checked.json")), now = new Set(), tally = {}; for (const m of ["poles", "bollards", "chevrons", "lines", "plates", "writing"]) for (const [l, { items }] of Object.entries(page(`data/world-${m}.js`).LEARN_DATA.layers)) for (const [i, x] of Object.entries(items)) if (x.on) now.add(`${m}/${l}/${i}`);
+  for (const k of now) if (!seen[k]) no("checked.json", `${k} is missing: open a second source for it`);
+  for (const [k, v] of Object.entries(seen)) { if (!now.has(k)) no("checked.json", `no such entry: ${k}`); if (!["two", "one", "open"].includes(v[0]) || v.length !== (v[0] === "open" ? 3 : 2) || !/^https:\/\/\S+$/.test(v.at(-1)) || v[0] === "open" && !text(v[1])) no("checked.json", `${k}: state, reason or address`); tally[v[0]] = (tally[v[0]] || 0) + 1; }
+  console.log(`world maps: ${now.size} entries, ${tally.two} with two sites, ${tally.one} with one, ${tally.open} unsure`);
   if (!fs.existsSync(path.join(__dirname, "PLAN.md"))) no("PLAN.md", "is missing");
 }
 for (const b of bad) console.log("FAIL " + b); console.log(`${Object.keys(all).length} of ${need.length} countries, ${clues} clues: ${count.two} with two sources, ${count.one} with one, ${count.unsure} unsure`); console.log(bad.length ? `${bad.length} FAILED` : "ALL PASSED"); process.exit(bad.length ? 1 : 0);

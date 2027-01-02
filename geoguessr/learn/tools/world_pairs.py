@@ -20,7 +20,7 @@ czpl | central | CZ: writing/cz poles/czsk bollards/czsk | PL: writing/pl poles/
 deat | central | DE: bollards/de poles/de | AT: bollards/at plates/redlines
 chat | central | CH: writing/schweiz plates/nostrip bollards/ch arrows/tKW | AT: plates/redlines bollards/at arrows/sWR
 huro | central | HU: writing/hu writing/utca bollards/hu arrows/lRW | RO: writing/ro writing/strada arrows/lWR
-sihr | central | SI: plates/greenframe bollards/sime arrows/sWKk | HR: writing/hr bollards/hr
+sihr | central | SI: plates/greenframe bollards/sime | HR: writing/hr bollards/hr
 gbie | west | IE: lines/yellowdash own/warndiamond arrows/lKY | GB: plates/rear lines/reflect bollards/gb arrows/lKW
 nlbe | west | BE: plates/redfont bollards/be poles/be | NL: plates/yellowstrip lines/green bollards/nl
 frbe | west | FR: lines/verylong bollards/fr poles/fr arrows/sBWw | BE: plates/redfont bollards/be poles/be arrows/lWR
@@ -33,7 +33,7 @@ grcy | east | GR: own/right bollards/gr arrows/sKW | CY: own/left bollards/cy ar
 """
 ASIA = """
 thla | southeast | TH: writing/thai own/left | LA: writing/lao own/right plates/yellow
-thkh | southeast | TH: writing/thai own/left poles/thla arrows/tYK | KH: writing/khmer own/right poles/kh arrows/lKY
+thkh | southeast | TH: writing/thai own/left arrows/tYK | KH: writing/khmer own/right poles/kh arrows/lKY
 myid | southeast | MY: plates/blocks2 lines/bars poles/my | ID: plates/blocks3 poles/id
 krjp | eastasia | KR: writing/korean poles/kr own/right | JP: writing/japanese poles/jp own/left arrows/lWR2
 twkr | eastasia | TW: writing/chinese poles/tw lines/rededge | KR: writing/korean poles/kr bollards/kr
@@ -47,14 +47,14 @@ rwug | dry | RW: own/right writing/kn | UG: own/left
 """
 AMERICA = """
 usca | north | US: own/speedlimit | CA: own/maximum own/arret
-mxgt | north | MX: bollards/mx poles/mx | GT: bollards/gt
-crpa | north | CR: poles/cr | PA: plates/turqbar poles/pa
+mxgt | north | MX: bollards/mx poles/mx | GT: bollards/gt poles/gt
+crpa | north | CR: own/redtaxi poles/crnum | PA: own/yellowtaxi plates/turqbar
 coec | andes | EC: plates/orange poles/ec bollards/ec | CO: plates/yellow poles/co writing/carrera
 ecpe | andes | EC: plates/orange bollards/ec | PE: lines/nomiddle bollards/pe
 pebo | andes | PE: lines/nomiddle bollards/pe | BO: lines/mix poles/bo
 clar | south | CL: lines/allyellow plates/orange poles/cl arrows/tYK | AR: plates/dot poles/ar arrows/tWRk
 aruy | south | AR: plates/dot poles/ar arrows/tWRk | UY: lines/triple poles/uy bollards/uy arrows/tYK
-brpt | south | BR: lines/double plates/bluebar poles/br | PT: plates/yellowright poles/pt bollards/pt
+brpt | south | BR: lines/double plates/bluebar poles/br | PT: plates/yellowright poles/pt bollards/ptw
 aunz | oceania | AU: bollards/au poles/au arrows/sKWi | NZ: bollards/nz poles/nz arrows/tYKn
 """
 # drawn here: name | how to recognize it | source, empty: the comparison of the two countries on Geomastr
@@ -64,6 +64,7 @@ OWN = {
     "left": ("They drive on the left", "Look at the other cars and at the parked ones.", ""), "right": ("They drive on the right", "Look at the other cars and at the parked ones.", ""),
     "housered": ("House number on red or blue", "The number is white on a colored plate.", "plonkit/czechia"), "housewhite": ("House number on white", "Dark number, with a thin red or black border.", "plonkit/slovakia"),
     "speedlimit": ("SPEED LIMIT", "In miles, on a tall white sign.", "plonkit/united-states"), "maximum": ("MAXIMUM", "In kilometers, on a tall white sign.", "plonkit/canada"), "arret": ("Stop sign with ARRÊT", "Only in the parts that speak French, most of all in Quebec.", "plonkit/canada"),
+    "redtaxi": ("Red taxis", "With a yellow triangle on the door.", "plonkit/costa-rica"), "yellowtaxi": ("Yellow taxis", "With a checkered stripe along the side.", "plonkit/panama"),
 }
 SLUG = {"US": "united-states", "GB": "united-kingdom", "CZ": "czech-republic"}
 W, H = 200, 130
@@ -88,6 +89,11 @@ def draw(k):
     elif k in ("speedlimit", "maximum"):
         a = k == "speedlimit"; s = pole + f'<rect x="64" y="8" width="72" height="92" rx="6" fill="#fff" stroke="#1b1c20" stroke-width="3"/>' + (T(100, 28, 15, "SPEED") + T(100, 44, 15, "LIMIT") + T(100, 88, 46, "55") if a else T(100, 27, 12.5, "MAXIMUM") + T(100, 72, 46, "80") + T(100, 91, 15, "km/h"))
     elif k == "arret": s = pole + '<path d="M82 8H118L144 34V70L118 96H82L56 70V34Z" fill="#c4262e" stroke="#fff" stroke-width="4"/>' + T(100, 61, 24, "ARRÊT", "#fff")
+    elif k in ("redtaxi", "yellowtaxi"):
+        a = k == "redtaxi"; c = "#cf2b2b" if a else "#f5c518"; bg = f'<rect width="{W}" height="{H}" rx="10" fill="#a9cfe2"/><path d="M0 84H{W}V120a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" fill="#8b9096"/>'
+        s = f'<path d="M20 98V78Q21 70 34 68L56 65 78 43Q82 39 90 39H134Q142 39 148 44L166 65 182 69Q190 71 190 80V98Z" fill="{c}"/><path d="M66 65L84 47H108V65ZM114 65V47H134L151 65Z" fill="#54626f"/><rect x="99" y="31" width="24" height="8" rx="2" fill="{"#f5c518" if a else "#fff"}"/>'
+        s += '<path d="M111 72L122 90H100Z" fill="#f5c518"/>' if a else "".join(f'<rect x="{58 + i * 6}" y="{76 + j * 6}" width="6" height="6" fill="{"#1b1c20" if (i + j) % 2 else "#fff"}"/>' for i in range(16) for j in range(2))
+        s += "".join(f'<circle cx="{x}" cy="98" r="14" fill="#1b1c20"/><circle cx="{x}" cy="98" r="6" fill="#aeb6bd"/>' for x in (56, 156))
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{bg}{s}</svg>'
 
 

@@ -2,34 +2,40 @@
 
 Research for one quiz about all 119 countries with official Street View. All clues with sources are in `clues.json`, this file is written by `node tools/plan/clues_check.js --write`.
 
-119 of 119 countries: 114 sure, 5 not sure, 58 combinations of two or three signs. The check counts for each clue which other countries have all its signs. Lists marked data come from our own data. The others were written by hand for this and hold the countries that matter for the clue, so they can lack a country elsewhere.
+119 of 119 countries: 117 sure, 2 not sure, 56 combinations of two or three signs. The check counts for each clue which other countries have all its signs. Lists marked data come from our own data. The others were written by hand for this and hold the countries that matter for the clue, so they can lack a country elsewhere.
 
 ## Open: not sure
 
 | Country | Clue | Why |
 |---|---|---|
-| Costa Rica | ALTO + pink or green paint on the poles | Only one source for the paint, a search found no second one. |
-| Northern Mariana Islands | Signs as in the USA + wooden poles on a tropical island | Guam has concrete poles, but after the storms of 2015 and 2018 many poles here became concrete, too. A clear sign was not found: the slogan HAFA ADAI on the plate is blurred. |
-| Uganda | Driving on the left + boxy white car below you | Plates are the same as in Kenya, and white cars appear in other countries. Only two player guides, seen in search results. The square curve signs, black on yellow, would be a better clue but have one source. |
-| Croatia | The letters ć and đ + posts with a sharp top, black band high up | The post has only one source. The letters alone also fit Bosnia and Herzegovina, Serbia and Montenegro. Plates differ little, and the arms are blurred. |
-| Bosnia and Herzegovina | Latin and Cyrillic on the same road sign + plate without arms | Serbia and Montenegro have both scripts, too. On the plate the difference is small and mostly lost in the blur. Nothing better with two sources was found. |
+| Northern Mariana Islands | Blue street name signs + wooden poles, signs as in the USA | Both signs come from one guide. Many wooden poles were replaced by concrete after the storms of 2015 and 2018. No free photo of a street name sign was found to check the color. Ask it together with Guam. |
+| Bosnia and Herzegovina | Latin and Cyrillic on the same road sign + red arrows in curves | Its own signs were only found on Wikipedia. That Serbia has black arrows comes from Plonk It, which has no page for Bosnia. Places with Cyrillic on the signs are only a part of the country. Ask it together with Serbia, Montenegro and Croatia. |
 
-## Two sources, but one sign was only seen in search results
+## Two sources, but the sign that decides was read on one site only
 
-Nobody has opened a page with pictures for these. Look at some places in the game before the quiz is built.
+The other source is for the rest of the clue. Nothing speaks against these, but look at some places in the game before the quiz is built. What was only seen in search results is not counted anywhere.
 
 | Country | Clue | Sign |
 |---|---|---|
+| Ecuador | PARE + round white posts with two red rings | Round, two red rings |
 | Peru | PARE + sign posts striped black and white | Sign posts striped black and white |
-| Guatemala | ALTO + bars of a roof rack below you | Bars of a roof rack in the picture, below you |
-| Dominican Republic | PARE + black stripes on the roof bars below you | Bars of a roof rack in the picture, below you |
-| American Samoa | Signs as in the USA + black pickup below you | Black bed of a pickup below you |
-| Ghana | English signs + black tape on the roof bar below you | Black tape on a bar of the roof rack |
-| Nigeria | Police car or escort car behind the Google car | Police car or escort car behind the Google car |
-| Kenya | Driving on the left + snorkel on the Google car | Black snorkel at the front of the Google car |
-| Jordan | Arabic + black Google car below you | Black Google car below you |
-| United Arab Emirates | Arabic + sign posts striped black and white | Sign posts striped black and white |
-| Mongolia | Tent and camping gear on the Google pickup | Tent and camping gear on the Google pickup |
+| Chile | PARE + flat concrete poles with one or two long steps | One or two long steps |
+| Uruguay | PARE + three lines in the middle: yellow, white dashes, yellow | White dashes between two yellow lines |
+| Mexico | ALTO on the stop sign + concrete poles with eight sides | Concrete with eight sides |
+| U.S. Virgin Islands | Signs as in the USA + driving on the left | Road signs as in the USA |
+| Australia | White posts: red in front, gray at the back + driving on the left | White, red in front, gray at the back |
+| New Zealand | White posts with a red band around them + driving on the left | Red strip around the post |
+| Nigeria | English signs + police car behind the Google car | Police car behind the Google car |
+| Réunion | French signs on a steep green island | Steep green tropical island |
+| Palestine | Arabic + white plates with green characters | Green characters on a white plate |
+| United Arab Emirates | Arabic + white plates + sign posts striped black and white | Sign posts striped black and white |
+| Sweden | Streets with -gatan and -vägen + yellow arrows on blue in curves | Yellow arrow on blue |
+| Denmark | Streets with -vej and -gade + yellow plates only on vans | Yellow only on vans |
+| Monaco | French + small plates with blue writing | Small plates, blue on white |
+| Germany | Streets with ß (-straße) + yellow town signs | Yellow town signs with black writing |
+| San Marino | Italian + plates with blue writing and no strips | White plates with blue characters and no blue strip |
+| Bulgaria | Cyrillic with many ъ + blue EU strip on the plate | Blue EU strip on the plate |
+| Jersey | Driving on the left + French road names | French road names: La Rue, La Route |
 
 ## Another country fits, too
 
@@ -37,17 +43,16 @@ The quiz should accept or never offer these side by side without the second sign
 
 | Country | Clue | Also fits |
 |---|---|---|
-| Colombia | PARE on the stop sign + yellow plates on nearly all cars | Peru: Only old plates of 1995 to 2009 are yellow there, new ones are white |
+| Colombia | PARE on the stop sign + yellow plates on nearly all cars | Peru: Some cars there, mostly taxis and old plates of 1995 to 2009, most are white |
 | United States | SPEED LIMIT + two yellow lines in the middle | Guam: Small tropical island, GUAM on the road shield<br>Northern Mariana Islands: Small tropical island<br>American Samoa: Small tropical island, one main road<br>U.S. Virgin Islands: Driving on the left |
-| Australia | White posts: red in front, gray at the back | Christmas Island: Belongs to Australia and has the same signs, look for crabs |
-| Northern Mariana Islands | Signs as in the USA + wooden poles on a tropical island | American Samoa: Samoan words, black pickup below you |
+| Australia | White posts: red in front, gray at the back + driving on the left | Christmas Island: Belongs to Australia and has the same signs, look for crabs |
 | São Tomé and Príncipe | Portuguese + black plates | Macau: A city with Chinese on all signs, driving on the left |
 | Rwanda | Yellow rear plates + driving on the right | Gibraltar: A small town below a huge rock, signs as in Britain<br>France: Only cars from before 2009, signs in French |
 | Botswana | Yellow rear plates + yellow lines at the edges | Sri Lanka: Round Sinhala letters on the signs<br>Singapore: A city with tall blocks |
 | Namibia | Yellow plates at both ends + driving on the left | Australia: Only in New South Wales, no yellow lines at the edge<br>Christmas Island: Signs with crabs<br>Japan: Only small cars, Japanese signs |
 | Turkey | The letters ı, ğ and ş | Cyprus: Only beside Greek, and on few signs |
 | Israel | Hebrew | Palestine: Only on Israeli road signs, the shops are in Arabic |
-| United Arab Emirates | Arabic + sign posts striped black and white | Jordan: Rare there, and the Google car is black |
+| United Arab Emirates | Arabic + white plates + sign posts striped black and white | Jordan: Rare there, and taxis have a green strip on the plate |
 | India | Devanagari + white plates | Nepal: Most plates are red, only new ones are white |
 | Bhutan | Dzongkha script + red plates | Nepal: Nepal writes Devanagari, Tibetan only at temples |
 | Singapore | Rows of tall blocks with big numbers + black plates | Macau: Chinese and Portuguese on all signs |
@@ -56,50 +61,27 @@ The quiz should accept or never offer these side by side without the second sign
 | Portugal | Portuguese (rua) + STOP on the stop sign | São Tomé and Príncipe: Tropical island with black plates, its stop sign was not checked<br>Macau: Chinese on all signs, its stop sign was not checked |
 | Gibraltar | Yellow rear plates + English signs + driving on the right | Rwanda: Green hills in Africa |
 
+## More signs that help, not needed for the clue
+
+What one sees of Google's own cars, and other things. All are drawn.
+
+| Country | Sign | Source |
+|---|---|---|
+| Guatemala | Bars of a roof rack in the picture, below you | https://www.plonkit.net/guatemala |
+| Guam | Green street name signs and thick concrete poles | https://www.plonkit.net/guam |
+| Ghana | Black tape on the right end of a bar of the roof rack | https://www.plonkit.net/ghana https://en.wikipedia.org/wiki/GeoGuessr |
+| Kenya | Black snorkel at the front of the Google car | https://www.plonkit.net/kenya |
+| Jordan | Black Google car below you | https://www.plonkit.net/jordan |
+| Mongolia | ЗОГС on the stop sign | https://www.plonkit.net/mongolia https://en.wikipedia.org/wiki/Stop_sign |
+| Mongolia | Tent and spare wheel on the Google pickup | https://www.plonkit.net/mongolia |
+
 ## Signs without a picture of ours
+
+The others are drawn in `geoguessr/learn/img/world-clues` by `learn/tools/clue_signs.py`. For six there is a real photo, too, with its author in `data/world-clues-photos.js`. These stay text, because the picture would be a brand or nothing free was found:
 
 | Sign | For |
 |---|---|
-| PARE on the stop sign | Colombia, Ecuador, Peru, Bolivia, Chile, Brazil, Paraguay, Uruguay, Argentina, Dominican Republic, Puerto Rico |
-| Sign posts striped black and white | Peru, United Arab Emirates |
-| Blue characters on a white plate | Bolivia |
-| PY and two digits on the road signs | Paraguay |
-| ALTO on the stop sign | Mexico, Guatemala, Costa Rica, Panama |
-| Bars of a roof rack in the picture, below you | Guatemala, Dominican Republic |
-| Greenlandic: very long words with many q and double vowels | Greenland |
-| White stone roofs built like steps | Bermuda |
-| Papiamentu, the street is called kaya | Curaçao |
-| Road signs as in the USA | Puerto Rico, U.S. Virgin Islands, Northern Mariana Islands, American Samoa |
-| Road shield with GUAM | Guam |
-| Wooden power poles on a small Pacific island | Northern Mariana Islands |
-| Black bed of a pickup below you | American Samoa |
-| Red crabs on signs and roads | Christmas Island |
-| Signs in English | Ghana, Gibraltar |
-| Black tape on a bar of the roof rack | Ghana |
-| Police car or escort car behind the Google car | Nigeria |
-| Black snorkel at the front of the Google car | Kenya |
-| Boxy white car with square mirrors | Uganda |
-| Road numbers with N or R | South Africa |
-| Bare mountains with round huts | Lesotho |
-| Road numbers with A | Lesotho |
-| Road numbers with MR | Eswatini |
-| Steep green tropical island | Réunion |
-| Green characters on a white plate | Palestine |
-| Black Google car below you | Jordan |
-| Bengali letters even on the plates | Bangladesh |
-| Tent and camping gear on the Google pickup | Mongolia |
-| BERHENTI on the stop sign | Malaysia |
-| Rows of tall housing blocks with a big number | Singapore |
-| Jeepneys: long, colorful, open at the back | Philippines |
-| Speed in miles | United Kingdom |
-| Small plates, blue on white | Monaco |
-| Yellow town signs with black writing | Germany |
-| STOP on the stop sign, as everywhere in Europe | Spain, Portugal |
-| Plate with the arms of Andorra and no blue strip | Andorra |
-| White plates with blue characters and no blue strip | San Marino |
-| Latin and Cyrillic on the same road sign | Bosnia and Herzegovina |
-| Plate without arms, letters and numbers in three short groups | Bosnia and Herzegovina |
-| Plates with blue characters and ÅLAND on top | Åland |
+| The name Safaricom on shops and walls | Kenya |
 
 ## All clues
 
@@ -111,34 +93,34 @@ The quiz should accept or never offer these side by side without the second sign
 | Bolivia | PARE + white plates with blue writing | PARE + weiße Kennzeichen mit blauer Schrift |  |
 | Chile | PARE + flat concrete poles with one or two long steps | PARE + flache Betonmasten mit ein oder zwei langen Stufen |  |
 | Brazil | PARE + Portuguese street names with rua | PARE + portugiesische Straßennamen mit rua |  |
-| Paraguay | PARE + road signs with PY and two digits | PARE + Straßenschilder mit PY und zwei Ziffern |  |
+| Paraguay | PARE + road shields with PY, the flag and two digits | PARE + Straßenschilder mit PY, der Flagge und zwei Ziffern |  |
 | Uruguay | PARE + three lines in the middle: yellow, white dashes, yellow | PARE + drei Linien in der Mitte: gelb, weiß gestrichelt, gelb |  |
 | Argentina | PARE + black dot in the middle of the blurred plate | PARE + schwarzer Punkt in der Mitte des verwischten Kennzeichens |  |
 | United States | SPEED LIMIT + two yellow lines in the middle | SPEED LIMIT + zwei gelbe Linien in der Mitte |  |
 | Canada | MAXIMUM on the speed sign | MAXIMUM auf dem Tempo-Schild |  |
 | Mexico | ALTO on the stop sign + concrete poles with eight sides | ALTO auf dem Stoppschild + achteckige Betonmasten |  |
-| Guatemala | ALTO + bars of a roof rack below you | ALTO + Stangen vom Dachgepäckträger unter dir |  |
-| Costa Rica | ALTO + pink or green paint on the poles | ALTO + rosa oder grüne Farbe an den Masten | not sure |
+| Guatemala | ALTO on the stop sign + poles painted pink or green | ALTO auf dem Stoppschild + Masten in Rosa oder Grün |  |
+| Costa Rica | ALTO on the stop sign + red taxis | ALTO auf dem Stoppschild + rote Taxis |  |
 | Panama | ALTO + no plate at the front of the cars | ALTO + vorn kein Kennzeichen am Auto |  |
-| Dominican Republic | PARE + black stripes on the roof bars below you | PARE + schwarze Streifen auf den Dachstangen unter dir |  |
-| Greenland | Greenlandic: very long words with q and double vowels | Grönländisch: sehr lange Wörter mit q und doppelten Vokalen |  |
+| Dominican Republic | PARE + square concrete poles with a top like an L upside down | PARE + eckige Betonmasten, oben wie ein umgedrehtes L |  |
+| Greenland | Very long words with q + colorful wooden houses on bare rock | Sehr lange Wörter mit q + bunte Holzhäuser auf kahlem Fels |  |
 | Bermuda | White roofs like steps | Weiße Dächer wie Treppen |  |
 | Curaçao | Kaya in the street names, with Dutch beside it | Kaya in den Straßennamen, daneben Niederländisch |  |
 | Puerto Rico | PARE on the stop sign + signs as in the USA | PARE auf dem Stoppschild + Schilder wie in den USA |  |
 | U.S. Virgin Islands | Signs as in the USA + driving on the left | Schilder wie in den USA + Linksverkehr |  |
-| Australia | White posts: red in front, gray at the back | Weiße Pfosten: vorn rot, hinten grau |  |
-| New Zealand | White posts with a red band around them | Weiße Pfosten mit rotem Band rundherum |  |
+| Australia | White posts: red in front, gray at the back + driving on the left | Weiße Pfosten: vorn rot, hinten grau + Linksverkehr |  |
+| New Zealand | White posts with a red band around them + driving on the left | Weiße Pfosten mit rotem Band rundherum + Linksverkehr |  |
 | Guam | Road shield with the word GUAM | Straßenschild mit dem Wort GUAM |  |
-| Northern Mariana Islands | Signs as in the USA + wooden poles on a tropical island | Schilder wie in den USA + Holzmasten auf einer Tropeninsel | not sure |
-| American Samoa | Signs as in the USA + black pickup below you | Schilder wie in den USA + schwarzer Pick-up unter dir |  |
+| Northern Mariana Islands | Blue street name signs + wooden poles, signs as in the USA | Blaue Straßennamen-Schilder + Holzmasten, Schilder wie in den USA | not sure |
+| American Samoa | Signs as in the USA + Samoan words | Schilder wie in den USA + samoanische Wörter |  |
 | Christmas Island | Red crabs on the signs | Rote Krabben auf den Schildern |  |
 | Tunisia | Black plates + Arabic | Schwarze Kennzeichen + Arabisch |  |
 | Senegal | French signs + blue plates | Französische Schilder + blaue Kennzeichen |  |
-| Ghana | English signs + black tape on the roof bar below you | Englische Schilder + schwarzes Klebeband an der Dachstange unter dir |  |
-| Nigeria | Police car or escort car behind the Google car | Polizeiauto oder Begleitauto hinter dem Google-Auto |  |
+| Ghana | English signs + taxis with orange fenders | Englische Schilder + Taxis mit orangen Kotflügeln |  |
+| Nigeria | English signs + police car behind the Google car | Englische Schilder + Polizeiauto hinter dem Google-Auto |  |
 | São Tomé and Príncipe | Portuguese + black plates | Portugiesisch + schwarze Kennzeichen |  |
-| Kenya | Driving on the left + snorkel on the Google car | Linksverkehr + Schnorchel am Google-Auto |  |
-| Uganda | Driving on the left + boxy white car below you | Linksverkehr + kantiges weißes Auto unter dir | not sure |
+| Kenya | Nearly square yellow rear plates + the name Safaricom on shops | Hinten fast quadratische gelbe Kennzeichen + der Name Safaricom an Läden |  |
+| Uganda | Driving on the left + white minibuses with a blue checkered band | Linksverkehr + weiße Kleinbusse mit blau kariertem Band |  |
 | Rwanda | Yellow rear plates + driving on the right | Hinten gelbe Kennzeichen + Rechtsverkehr |  |
 | Botswana | Yellow rear plates + yellow lines at the edges | Hinten gelbe Kennzeichen + gelbe Linien am Rand |  |
 | Namibia | Yellow plates at both ends + driving on the left | Vorn und hinten gelbe Kennzeichen + Linksverkehr |  |
@@ -150,9 +132,9 @@ The quiz should accept or never offer these side by side without the second sign
 | Lebanon | Arabic and French + white plates with a blue strip | Arabisch und Französisch + weiße Kennzeichen mit blauem Streifen |  |
 | Israel | Hebrew | Hebräisch |  |
 | Palestine | Arabic + white plates with green characters | Arabisch + weiße Kennzeichen mit grüner Schrift |  |
-| Jordan | Arabic + black Google car below you | Arabisch + schwarzes Google-Auto unter dir |  |
+| Jordan | Arabic + green strip on the plates of taxis and trucks | Arabisch + grüner Streifen auf den Kennzeichen von Taxis und Lastwagen |  |
 | Oman | Arabic + yellow plates | Arabisch + gelbe Kennzeichen |  |
-| United Arab Emirates | Arabic + sign posts striped black and white | Arabisch + schwarz-weiß gestreifte Schilderpfosten |  |
+| United Arab Emirates | Arabic + white plates + sign posts striped black and white | Arabisch + weiße Kennzeichen + schwarz-weiß gestreifte Schilderpfosten |  |
 | Qatar | Dark red strip with teeth on the plate | Dunkelroter Streifen mit Zacken auf dem Kennzeichen |  |
 | Georgia | Georgian script: round letters with loops | Georgische Schrift: runde Buchstaben mit Schlaufen |  |
 | Kazakhstan | Cyrillic with ә, ғ, қ and ұ | Kyrillisch mit ә, ғ, қ und ұ |  |
@@ -162,7 +144,7 @@ The quiz should accept or never offer these side by side without the second sign
 | Bhutan | Dzongkha script + red plates | Dzongkha-Schrift + rote Kennzeichen |  |
 | Bangladesh | Bengali letters, even on the plates | Bengalische Buchstaben, auch auf den Kennzeichen |  |
 | Sri Lanka | Sinhala: very round letters | Singhalesisch: sehr runde Buchstaben |  |
-| Mongolia | Tent and camping gear on the Google pickup | Zelt und Campingsachen auf dem Google-Pick-up |  |
+| Mongolia | White posts like a bowling pin with two red bands | Weiße Pfosten wie ein Kegel mit zwei roten Ringen |  |
 | South Korea | Korean: circles and straight lines in square blocks | Koreanisch: Kreise und gerade Striche in eckigen Blöcken |  |
 | Japan | Japanese: simple curved letters between Chinese ones | Japanisch: einfache runde Zeichen zwischen chinesischen |  |
 | Taiwan | Chinese + driving on the right | Chinesisch + Rechtsverkehr |  |
@@ -206,8 +188,8 @@ The quiz should accept or never offer these side by side without the second sign
 | Italy | Streets with via + short front plate with two blue strips | Straßen mit via + kurzes Kennzeichen vorn mit zwei blauen Streifen |  |
 | San Marino | Italian + plates with blue writing and no strips | Italienisch + Kennzeichen mit blauer Schrift ohne Streifen |  |
 | Malta | Streets with triq, the letter ħ | Straßen mit triq, der Buchstabe ħ |  |
-| Croatia | The letters ć and đ + posts with a sharp top, black band high up | Die Buchstaben ć und đ + Pfosten mit spitzem Ende, schwarzes Band weit oben | not sure |
-| Bosnia and Herzegovina | Latin and Cyrillic on the same road sign + plate without arms | Lateinisch und Kyrillisch auf demselben Schild + Kennzeichen ohne Wappen | not sure |
+| Croatia | The letters ć and đ + posts with a sharp top, black band high up | Die Buchstaben ć und đ + Pfosten mit spitzem Ende, schwarzes Band weit oben |  |
+| Bosnia and Herzegovina | Latin and Cyrillic on the same road sign + red arrows in curves | Lateinisch und Kyrillisch auf demselben Schild + rote Pfeile in Kurven | not sure |
 | Serbia | Cyrillic with ђ and ћ + posts with the reflector off the middle | Kyrillisch mit ђ und ћ + Pfosten mit dem Reflektor neben der Mitte |  |
 | Montenegro | The letters ć and đ + red dot in the middle of the plate | Die Buchstaben ć und đ + roter Punkt in der Mitte des Kennzeichens |  |
 | Kosovo | Albanian and Serbian on the same sign | Albanisch und Serbisch auf demselben Schild |  |
