@@ -162,6 +162,7 @@
    "on": [
     "MX",
     "CO",
+    "EC",
     "GU"
    ],
    "data": "world-poles.js"
@@ -348,7 +349,9 @@
     "LI",
     "MO",
     "SG",
-    "MY"
+    "MY",
+    "NP",
+    "BD"
    ],
    "data": "world-plates.js"
   },
@@ -461,7 +464,8 @@
    "on": [
     "KE",
     "HK",
-    "UG"
+    "UG",
+    "LK"
    ],
    "data": "world-plates.js"
   },
@@ -815,7 +819,8 @@
    "on": [
     "KG",
     "AL",
-    "IM"
+    "IM",
+    "AE"
    ],
    "data": "world-plates.js"
   },
@@ -1159,6 +1164,7 @@
     "IS",
     "HR",
     "MK",
+    "GR",
     "SE"
    ],
    "data": "world-plates.js"
@@ -1391,8 +1397,7 @@
     "IT",
     "FR",
     "AL",
-    "RE",
-    "SM"
+    "RE"
    ],
    "data": "world-plates.js"
   },

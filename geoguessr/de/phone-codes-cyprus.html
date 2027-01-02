@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="de" data-page="learnable-phone-codes-cyprus.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Vorwahlen auf Zypern</title>
+<meta name="description" content="22 ist Nikosia, dann geht es an der Küste von Ost nach West: 23 bis 26. Nur 5, in einer Minute gelernt.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Vorwahlen auf Zypern">
+<meta property="og:description" content="22 ist Nikosia, dann geht es an der Küste von Ost nach West: 23 bis 26. Nur 5, in einer Minute gelernt.">
+<meta property="og:url" content="https://learnablemaps.com/de/phone-codes-cyprus.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/de/phone-codes-cyprus-1.jpg?v=f1dd0117">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vorwahlen auf Zypern, 5 Vorwahlen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="en" href="../phone-codes-cyprus.html">
+<script src="learn/spa.js?v=e24328"></script><script src="../learn/lang.js?v=15"></script><script src="learn/tips.js?v=bdb3ce"></script><script src="learn/version.js?v=37d90f"></script><script src="learn/sound.js?v=b33099"></script><script src="learn/nav.js?v=f1ea47"></script><script src="learn/settings.js?v=075b06"></script>
+<link rel="icon" href="../learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../learn/theme.css?v=32"><link rel="stylesheet" href="../learn/quiz.css?v=67"><link rel="stylesheet" href="../learn/nav.css?v=8"><link rel="stylesheet" href="../learn/settings.css?v=1">
+<link rel="stylesheet" href="../learn/picker.css?v=63"><link rel="stylesheet" href="../learn/history.css?v=14">
+<link rel="stylesheet" href="../learn/duel.css?v=19"><link rel="stylesheet" href="../learn/float.css?v=1"><link rel="stylesheet" href="../learn/party.css?v=14"><link rel="stylesheet" href="../learn/teach.css?v=22"><link rel="stylesheet" href="../learn/look.css?v=8">
+<link rel="stylesheet" href="../learn/friends.css?v=6"><link rel="stylesheet" href="../learn/cosmetics.css?v=5">
+</head><body>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="learn/words.js?v=dd114f"></script><script src="learn/catalog.js?v=e6f203"></script><script src="learn/use.js?v=162bb9"></script><script src="learn/later.js?v=2af0f3"></script><script src="learn/unseen.js?v=d8fb2a"></script><script src="learn/chips.js?v=84d147"></script><script src="learn/send.js?v=e5d510"></script><script src="learn/related.js?v=e44979"></script>
+<script src="../learn/data/cyprus-phone.js?v=1"></script><script src="learn/names/cyprus-phone.js?v=8b07d8"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Vorwahlen auf Zypern", text:"22 ist Nikosia, dann geht es an der Küste von Ost nach West: 23 bis 26. Nur {n}, in einer Minute gelernt."}
+  },
+  key:"cyprus-phone", id:"cycodes", country:"Zypern", placeholder:"z. B. 25 321456 oder Limassol", always:["Nikosia"], left:["Ayia Napa", "Paralimni"], search:"cyprus phone",
+  layers:[{
+    id:"1", label:"Vorwahlen", unit:["Vorwahl", "Vorwahlen"], ask:"number", show:"abbr",
+    groups:{2:{n:"Nikosia", h:276, s:50}, 3:{n:"Paralimni und Agia Napa", h:46, s:84}, 4:{n:"Larnaka", h:214, s:72}, 5:{n:"Limassol", h:24, s:82}, 6:{n:"Paphos", h:140, s:46}},
+    hints:{22:"Die Hauptstadt und die Ebene und Berge westlich davon.", 23:"Die Strände ganz im Osten.", 24:"Die Küste südlich der Hauptstadt, mit dem Flughafen.", 25:"Der Hafen in der Mitte der Südküste.", 26:"Der äußerste Westen."}
+  }],
+  introTitle:"So liest du eine Nummer",
+  intro:`<p>Ein Festnetz hat acht Ziffern und beginnt mit 2. Die zweite Ziffer ist der Bezirk: 2<b>2</b> ist Nikosia, die Hauptstadt in der Mitte.</p>
+    <p>Die anderen liegen an der Küste von Ost nach West: 2<b>3</b> ist Agia Napa, 2<b>4</b> Larnaka, 2<b>5</b> Limassol, 2<b>6</b> Paphos.</p>
+    <ul><li>Vorn steht keine 0. Aus dem Ausland steht dort <b>+357</b> und dann dieselben Ziffern.</li><li><b>9</b> vorn ist ein Handy, <b>7</b> und <b>8</b> sind Servicenummern: kein Ort.</li><li>Der Norden ist grau: Er hat die türkische Vorwahl <b>0392</b> und kein Street View.</li></ul>`,
+  // as on signs: eight digits, mostly two and six
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(3);
+    return [`{} ${a}${b}`, `{}${a}${b}`, `{} ${a} ${b}`, `{}-${a}${b}`, `Tel: {} ${a}${b}`, `Τηλ. {} ${a}${b}`, `Τηλ: {}${a}${b}`, `+357 {} ${a}${b}`, `+357 {}${a}${b}`, `00357 {} ${a} ${b}`];
+  },
+  parse(text) { return /^2[2-6]/.exec(text.replace(/\D/g, "").replace(/^(00)?357/, ""))?.[0] || ""; }, // without +357, digits only. Cell phones and service numbers are no place
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus", "Wikipedia: Telefonnummern auf Zypern", "Die Vorwahlen und wie sie sich geändert haben."]],
+  about:`Vorwahlen: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus" target="_blank" rel="noopener">Wikipedia</a> und das <a href="https://help.unhcr.org/cyprus/country-information/general-information/" target="_blank" rel="noopener">UNHCR auf Zypern</a>. Die Vorwahl des Nordens: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Northern_Cyprus" target="_blank" rel="noopener">Wikipedia</a>. Die Farben sagen nichts über Grenzen. Städte: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Grenzen und Straßenkarte: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, vereinfacht.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"Alle Vorwahlen", en:"All area codes", ch:"alle", html:`22 ist die Hauptstadt. Dann an der Küste von Ost nach West, jedes Mal eins höher: 23, 24, 25, 26.`},
+    {t:"Bereit fürs Quiz", en:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="../learn/geo/cyprus-phone.js?v=1"></script><script src="learn/towns.js?v=26d193"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=1d5d22"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=227885"></script>
+<script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=059e81"></script><script src="learn/friends.js?v=b5781c"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=95c2d1"></script><script src="../learn/places/cyprus-phone.js?v=1"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=ba21e3"></script>
+</body></html>

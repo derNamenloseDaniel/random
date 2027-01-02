@@ -55,7 +55,7 @@ wizard
 ## catalog.js
 AE AL AR AT AU BA BD BE BG BO BR BT BW CA CH CL CO CR CY CZ DE DK DO EC EE ES FI...#422db4
 africa
-177x all
+181x all
 asia
 7x continents
 2x country
@@ -1477,6 +1477,7 @@ Amman|Irbid|Zarqa|Aqaba|Petra|Salt|Madaba|Mafraq|Ma'an|Karak|Jerash|Ajloun|Tafil
 Amsterdam|Haarlem|Den Haag|Utrecht|Middelburg|'s-Hertogenbosch|Maastricht|Arnhem...#7e864c
 Astana|Almaty|Shymkent|Aktobe|Karaganda|Taraz|Kyzylorda|Oral|Pavlodar|Oskemen|Se...#269df4
 Athens|Thessaloniki|Patras|Larissa|Heraklion|Ioannina|Komotini|Kozani|Lamia|Trip...#5cb01e
+Beirut|Tripoli|Sidon|Tyre|Aley|Nabatieh|Jounieh|Zahle|Arsal|Baalbek|Naqoura|Herm...#5191c6
 Belgrade|Novi Sad|Niš|Kragujevac|Subotica|Pančevo|Čačak|Novi Pazar|Zrenjanin|Kra...#fa6933
 Berlin|Hamburg|Bremen|Kiel|Hannover|Schwerin|Düsseldorf|Mainz|Saarbrücken|Wiesba...#dcc27d
 Bishkek|Osh|Karakol|Naryn|Talas|Batken|Tokmok|Kara-Balta|Balykchy|Cholpon-Ata|Uz...#eaadf3
@@ -1489,6 +1490,7 @@ Buenos Aires|La Plata|San Fernando del Valle de Catamarca|Resistencia|Rawson|Có
 Colombo|Kandy|Galle|Jaffna|Negombo|Trincomalee|Anuradhapura|Batticaloa|Nuwara El...#5f1951
 Copenhagen|Aarhus|Odense|Aalborg|Esbjerg|Herning|Kolding|Vejle|Randers|Viborg|Næ...#b6c6b3
 Dhaka|Chattogram|Khulna|Rajshahi|Sylhet|Cumilla|Rangpur|Mymensingh|Barishal|Jash...#1e7079
+Dubai|Abu Dhabi|Sharjah|Al Ain|Ajman|Ras Al Khaimah|Fujairah|Madinat Zayed|Umm A...#681014
 Edmonton|Victoria|Winnipeg|Fredericton|St. John's|Yellowknife|Halifax|Iqaluit|To...#14ac59
 Hà Nội|Hồ Chí Minh City|Sài Gòn|Hải Phòng|Cần Thơ|Huế|Đà Nẵng|Biên Hòa|Thanh Hóa...#d8fe0b
 Jakarta|Serang|Bandung|Pekanbaru|Tanjung Pinang|Semarang|Denpasar|Mataram|Kupang...#dc88ff
@@ -1501,8 +1503,10 @@ Ljubljana|Maribor|Celje|Kranj|Koper|Velenje|Novo mesto|Nova Gorica|Kočevje|Murs
 Manila|Alabel|Antipolo|Bacolod|Balanga|Baler|Bangued|Basco|Batangas City|Bayombo...#814406
 Mexico City|Guadalajara|Monterrey|Puebla|Toluca|Querétaro|San Luis Potosí|Mérida...#69b4df
 Montgomery|Juneau|Phoenix|Little Rock|Sacramento|Denver|Hartford|Dover|Tallahass...#1ee6f7
+Muscat|Salalah|Ibri|Rustaq|Sohar|Al Suwaiq|Barka|Al Buraimi|Nizwa|Sur|Bahla|Shin...#6305a1
 München=Munich|Nürnberg=Nuremberg|Köln=Cologne|Hannover=Hanover|Freiburg=Freibur...#45e397
 Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Nyeri|Kakamega|Garissa|Embu
+Nicosia|Limassol|Larnaca|Paphos|Paralimni|Ayia Napa|Polis|Dali|Troodos|Peristero...#b03553
 Phnom Penh|Siem Reap|Battambang|Sihanoukville|Kampong Cham|Poipet|Sisophon|Pursa...#15a105
 Podgorica|Nikšić|Cetinje|Bar|Herceg Novi|Kotor|Budva|Bijelo Polje|Berane|Pljevlja
 Pretoria|Cape Town|Bloemfontein|Johannesburg|Pietermaritzburg|Polokwane|Mbombela...#431f1d
@@ -1557,10 +1561,10 @@ vplan
 
 ## chevrons-world
 AU JP NP BD
-DK BE NL DE AT PL CZ SK HU RO HR BA CY
+DK BE NL DE AT PL CZ SK HU RO SI HR BA CY
 EE LV LT RU UA GE TR
 FR AD ES SE QA
-GB CH LI IT AL GR SI RS ME MK IL
+GB CH LI IT AL GR RS ME MK IL
 IS NO FI IE PT LU
 KZ OM IN KR TW TH KH VN MY SG ID
 PH AR
@@ -1597,7 +1601,7 @@ Sent
 Wallis
 
 ## data chevrons-world
-5x sKY
+6x sKY
 
 ## data clues-indonesia
 Pematangsiantar

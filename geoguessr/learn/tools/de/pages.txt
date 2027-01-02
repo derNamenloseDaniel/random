@@ -7927,10 +7927,10 @@ Flat dome
 = Flache Kuppel
 Front: orange, no black
 = Vorne: orange, kein Schwarz
-Orange across the whole post
-= Orange über die ganze Breite
-Back: black band only
-= Hinten: nur schwarzes Band
+Front: white, tall
+= Vorn: weiß, hoch
+Little white on top
+= Oben nur wenig Weiß
 Almost square and red
 = Fast quadratisch und rot
 Slanted black band, high up
@@ -10469,8 +10469,8 @@ Three tips are a trident. In Nepal there is a triangle below, in Albania the tri
 = Drei Spitzen sind ein Dreizack. In Nepal sitzt darunter ein Dreieck, in Albanien ist das Dreieck die Spitze.
 Hooks and arms
 = Haken und Arme
-Hooks point up in Bulgaria, arms are straight in Argentina. In Italy everything hangs.
-= In Bulgarien zeigen Haken nach oben, in Argentinien sind die Arme gerade. In Italien hängt alles.
+Hooks point up in Bulgaria, arms are straight in Argentina. In France and Spain everything hangs.
+= In Bulgarien zeigen Haken nach oben, in Argentinien sind die Arme gerade. In Frankreich und Spanien hängt alles.
 Not the same on both sides
 = Links und rechts verschieden
 Wood in Europe
@@ -10519,8 +10519,6 @@ Red on white
 = Rot auf Weiß
 White on red
 = Weiß auf Rot
-Black on white
-= Schwarz auf Weiß
 White on black
 = Weiß auf Schwarz
 White on blue
@@ -10835,10 +10833,6 @@ No strip here
 = Hier kein Streifen
 Back: yellow as well
 = Hinten: auch gelb
-Tiny holes to the ground
-= Winzige Löcher bis zum Boden
-And up to the top
-= Und bis ganz nach oben
 Signs above and below
 = Zeichen darüber und darunter
 Small hooks on top
@@ -11021,10 +11015,10 @@ Three or more long steps
 = Drei oder mehr lange Stufen
 Small holes further up
 = Weiter oben kleine Löcher
-Orange across the whole post
-= Orange über die ganze Breite
-Back: black band only
-= Hinten: nur schwarzes Band
+Front: white, tall
+= Vorn: weiß, hoch
+Little white on top
+= Oben nur wenig Weiß
 Front: red
 = Vorne: rot
 Back: gray
@@ -13358,8 +13352,8 @@ White arrows on red
 = Weiße Pfeile auf Rot
 Most countries have it the other way round: a red arrow on white.
 = In den meisten Ländern ist es umgekehrt: ein roter Pfeil auf Weiß.
-Black arrow: Slovenia to North Macedonia. White arrow: Italy, Switzerland, Albania and Greece.
-= Schwarzer Pfeil: Slowenien bis Nordmazedonien. Weißer Pfeil: Italien, Schweiz, Albanien und Griechenland.
+Black arrow: Serbia, Montenegro and North Macedonia. White arrow: Italy, Switzerland, Albania and Greece.
+= Schwarzer Pfeil: Serbien, Montenegro und Nordmazedonien. Weißer Pfeil: Italien, Schweiz, Albanien und Griechenland.
 A yellow arrow on black is rare. In most countries it is a black arrow on yellow.
 = Ein gelber Pfeil auf Schwarz ist selten. In den meisten Ländern ist es ein schwarzer Pfeil auf Gelb.
 you know the special signs now
@@ -13390,8 +13384,8 @@ Luxembourg changes from black to blue, but the arrows stay yellow.
 = Luxemburg wechselt von Schwarz zu Blau, aber die Pfeile bleiben gelb.
 Around the Alps
 = Rund um die Alpen
-Red is Germany or Austria. Italy and Slovenia are each other's opposite.
-= Rot ist Deutschland oder Österreich. Italien und Slowenien sind genau umgekehrt.
+Red is Germany, Austria and mostly Slovenia. White on black is Switzerland and Italy.
+= Rot sind Deutschland, Österreich und meistens Slowenien. Weiß auf Schwarz sind die Schweiz und Italien.
 Hungary and the Balkans
 = Ungarn und der Balkan
 Hungary and Romania have the same colors, only swapped.
@@ -16020,6 +16014,384 @@ libphonenumber
 = libphonenumber
 Amman
 = Amman
+## phone-codes-lebanon
+Phone codes of Lebanon
+= Vorwahlen im Libanon
+06 is the north, 07 the south, 08 the Bekaa behind the mountains. {n} area codes split a tiny country.
+= 06 ist der Norden, 07 der Süden, 08 die Bekaa hinter den Bergen. {n} Vorwahlen teilen ein winziges Land.
+Lebanon
+= Libanon
+e.g. 06 432 123 or Tripoli
+= z. B. 06 432 123 oder Tripoli
+Area codes
+= Vorwahlen
+Beirut
+= Beirut
+Metn
+= Metn
+Baabda, Aley, Chouf
+= Baabda, Aley, Chouf
+The north
+= Der Norden
+The south
+= Der Süden
+The Bekaa
+= Die Bekaa
+Keserwan and Byblos
+= Keserwan und Byblos
+Only the capital and its suburbs.
+= Nur die Hauptstadt und ihre Vororte.
+The mountains right behind Beirut, with Broummana.
+= Die Berge direkt hinter Beirut, mit Broummana.
+The mountains southeast of Beirut, with Aley.
+= Die Berge südöstlich von Beirut, mit Aley.
+Tripoli and everything up to the border.
+= Tripoli und alles bis zur Grenze.
+Sidon, Tyre and Nabatieh.
+= Sidon, Tyros und Nabatija.
+The valley behind the mountains, with Zahle and Baalbek.
+= Das Tal hinter den Bergen, mit Zahlé und Baalbek.
+The coast north of Beirut, with Jounieh and Byblos.
+= Die Küste nördlich von Beirut, mit Dschunija und Byblos.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the part of the country: 0
+= Die Ziffer nach der 0 ist der Teil des Landes: 0
+is the north with Tripoli, 0
+= ist der Norden mit Tripoli, 0
+the south with Sidon and Tyre, 0
+= der Süden mit Sidon und Tyros, 0
+the Bekaa with Zahle.
+= die Bekaa mit Zahlé.
+is Beirut, the capital. 0
+= ist Beirut, die Hauptstadt. 0
+and 0
+= und 0
+lie around it.
+= liegen darum herum.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 01,
+= ist 01,
+is 06,
+= ist 06,
+is 07,
+= ist 07,
+is 08.
+= ist 08.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+A 2 in between is a new line:
+= Eine 2 dazwischen ist ein neuer Anschluss:
+is the same place as 06.
+= ist derselbe Ort wie 06.
+is a cell phone, also
+= ist ein Handy, ebenso
+to
+= bis
+with six more digits: no place.
+= mit sechs weiteren Ziffern: kein Ort.
+Wikipedia: phone numbers in Lebanon
+= Wikipedia: Telefonnummern im Libanon
+All codes, cell phones too.
+= Alle Vorwahlen, auch die der Handys.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+, which also has the new form with a 2. Around Beirut every place has the code of the nearest town, so the borders between 04, 05 and 09 are not exact. Towns:
+= , in der auch die neue Form mit einer 2 steht. Rund um Beirut hat jeder Ort die Vorwahl der nächsten Stadt, deshalb sind die Grenzen zwischen 04, 05 und 09 nicht genau. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+North, south, Bekaa: 06, 07, 08
+= Nord, Süd, Bekaa: 06, 07, 08
+06 is the north with Tripoli, 07 the south with Sidon and Tyre. 08 is the long valley behind the mountains: Zahle and Baalbek.
+= 06 ist der Norden mit Tripoli, 07 der Süden mit Sidon und Tyros. 08 ist das lange Tal hinter den Bergen: Zahlé und Baalbek.
+Around Beirut: 01, 04, 05, 09
+= Rund um Beirut: 01, 04, 05, 09
+01 is only Beirut. Around it from north to south: 09 is Jounieh and Byblos, 04 is Metn, 05 is Aley and the Chouf.
+= 01 ist nur Beirut. Darum herum von Nord nach Süd: 09 ist Dschunija und Byblos, 04 ist Metn, 05 ist Aley und der Chouf.
+All area codes
+= Alle Vorwahlen
+Along the coast from north to south: 06, 09, 04, 01, 05, 07. Only 08 has no coast.
+= An der Küste von Nord nach Süd: 06, 09, 04, 01, 05, 07. Nur 08 hat keine Küste.
+Ready for the quiz
+= Bereit fürs Quiz
+## phone-codes-oman
+Phone codes of Oman
+= Vorwahlen im Oman
+A landline starts with 2, the next digit is the region: 23 is Salalah in the far south. Only {n} areas.
+= Ein Festnetz beginnt mit 2, die nächste Ziffer ist die Region: 23 ist Salala tief im Süden. Nur {n} Gebiete.
+Oman
+= Oman
+e.g. 2329 1234 or Salalah
+= z. B. 2329 1234 oder Salala
+Area codes
+= Vorwahlen
+The south
+= Der Süden
+Muscat
+= Maskat
+The interior and the east
+= Das Landesinnere und der Osten
+The north coast and Musandam
+= Die Nordküste und Musandam
+Salalah and the empty desert north of it.
+= Salala und die leere Wüste nördlich davon.
+Only the capital and its surroundings.
+= Nur die Hauptstadt und ihre Umgebung.
+Behind the mountains: Nizwa, Ibri, Al Buraimi. And Sur in the east.
+= Hinter den Bergen: Nizwa, Ibri, Al-Buraimi. Und Sur im Osten.
+The coast northwest of Muscat with Sohar, and Khasab at the very top.
+= Die Küste nordwestlich von Maskat mit Suhar, und Chasab ganz oben.
+How to read a number
+= So liest du eine Nummer
+A landline has eight digits and starts with 2. The second digit is the region: 2
+= Ein Festnetz hat acht Ziffern und beginnt mit 2. Die zweite Ziffer ist die Region: 2
+is the south with Salalah, 2
+= ist der Süden mit Salala, 2
+the north coast with Sohar.
+= die Nordküste mit Suhar.
+Between them are 2
+= Dazwischen liegen 2
+, the capital Muscat, and 2
+= , die Hauptstadt Maskat, und 2
+, the interior with Nizwa and the east with Sur.
+= , das Landesinnere mit Nizwa und der Osten mit Sur.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 23,
+= ist 23,
+is 24,
+= ist 24,
+is 25,
+= ist 25,
+is 26.
+= ist 26.
+There is no 0 in front. From abroad it is
+= Vorn steht keine 0. Aus dem Ausland steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+or
+= oder
+in front is a cell phone: no place.
+= vorn ist ein Handy: kein Ort.
+Wikipedia: phone numbers in Oman
+= Wikipedia: Telefonnummern im Oman
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+. Al Buraimi is in neither of them: its hospital and a
+= . Al-Buraimi steht in keiner von beiden: Sein Krankenhaus und eine
+list of towns
+= Liste der Städte
+have 25. Numbers with 22 are newer and say nothing about the place. Towns:
+= haben 25. Nummern mit 22 sind neuer und sagen nichts über den Ort. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+23 is the south, more than half of the country. 24 is only Muscat, 26 the coast northwest of it and the tip in the north. 25 is everything between.
+= 23 ist der Süden, mehr als das halbe Land. 24 ist nur Maskat, 26 die Küste nordwestlich davon und die Spitze im Norden. 25 ist alles dazwischen.
+Ready for the quiz
+= Bereit fürs Quiz
+## phone-codes-united-arab-emirates
+Phone codes of the Emirates
+= Vorwahlen in den Emiraten
+Nearly every emirate has its own code: 04 is Dubai, 06 Sharjah and Ajman, 09 the east coast. {n} area codes in all.
+= Fast jedes Emirat hat seine Vorwahl: 04 ist Dubai, 06 Schardscha, 09 die Ostküste. Insgesamt {n} Vorwahlen.
+United Arab Emirates
+= Vereinigte Arabische Emirate
+e.g. 04 321 4567 or Dubai
+= z. B. 04 321 4567 oder Dubai
+Area codes
+= Vorwahlen
+Abu Dhabi
+= Abu Dhabi
+Al Ain
+= Al Ain
+Dubai
+= Dubai
+Sharjah, Ajman, Umm Al Quwain
+= Schardscha, Adschman, Umm al-Qaiwain
+Ras Al Khaimah
+= Ras al-Chaima
+Fujairah and the east coast
+= Fudschaira und die Ostküste
+The capital and the desert west of it, down to Liwa.
+= Die Hauptstadt und die Wüste westlich davon, bis hinunter nach Liwa.
+The oasis on the border with Oman.
+= Die Oase an der Grenze zum Oman.
+Only Dubai, with Hatta in the mountains.
+= Nur Dubai, mit Hatta in den Bergen.
+The three emirates right after Dubai.
+= Die drei Emirate gleich nach Dubai.
+The northern tip.
+= Die Nordspitze.
+The coast on the other side of the mountains.
+= Die Küste auf der anderen Seite der Berge.
+How to read a number
+= So liest du eine Nummer
+The digit after the 0 is the emirate: 0
+= Die Ziffer nach der 0 ist das Emirat: 0
+is Abu Dhabi, the capital, 0
+= ist Abu Dhabi, die Hauptstadt, 0
+is Dubai, 0
+= ist Dubai, 0
+is Ras Al Khaimah.
+= ist Ras al-Chaima.
+Two do not fit: Al Ain belongs to Abu Dhabi but has its own code, 0
+= Zwei passen nicht: Al Ain gehört zu Abu Dhabi, hat aber eine eigene Vorwahl, 0
+. And Khor Fakkan belongs to Sharjah (0
+= . Und Chor Fakkan gehört zu Schardscha (0
+) but has 0
+= ), hat aber 0
+, like the whole east coast.
+= , wie die ganze Ostküste.
+Some signs have Arabic digits:
+= Manche Schilder haben arabische Ziffern:
+is 02,
+= ist 02,
+is 03,
+= ist 03,
+is 04,
+= ist 04,
+is 06,
+= ist 06,
+is 07,
+= ist 07,
+is 09.
+= ist 09.
+Without the 0 it is
+= Ohne die 0 steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+is a cell phone,
+= ist ein Handy,
+and
+= und
+are service numbers: no place.
+= sind Servicenummern: kein Ort.
+Wikipedia: phone numbers in the Emirates
+= Wikipedia: Telefonnummern in den Emiraten
+The short list.
+= Die kurze Liste.
+Codes:
+= Vorwahlen:
+and the list of Google's
+= und die Liste von Googles
+libphonenumber
+= libphonenumber
+. Only Wikipedia has 08 for the far west, but hotels in Liwa and hospitals in Ruwais and Ghayathi have 02, so it is 02 here. 09 for Khor Fakkan: the numbers of hotels and schools there. Every place in Abu Dhabi has the code of the nearest town, so the border between 02 and 03 is not exact. Towns:
+= . Nur Wikipedia nennt 08 für den äußersten Westen, aber Hotels in Liwa und Krankenhäuser in Ruwais und Ghayathi haben 02, deshalb ist es hier 02. 09 für Chor Fakkan: die Nummern von Hotels und Schulen dort. Jeder Ort in Abu Dhabi hat die Vorwahl der nächsten Stadt, deshalb ist die Grenze zwischen 02 und 03 nicht genau. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+From the west along the coast: 02, 04, 06, 07. Then 09 on the other side of the mountains. 03 is Al Ain, inland.
+= Von Westen an der Küste entlang: 02, 04, 06, 07. Dann 09 auf der anderen Seite der Berge. 03 ist Al Ain im Landesinneren.
+Ready for the quiz
+= Bereit fürs Quiz
+## phone-codes-cyprus
+Phone codes of Cyprus
+= Vorwahlen auf Zypern
+22 is Nicosia, then the codes run along the coast from east to west: 23 to 26. Only {n}, learned in a minute.
+= 22 ist Nikosia, dann geht es an der Küste von Ost nach West: 23 bis 26. Nur {n}, in einer Minute gelernt.
+Cyprus
+= Zypern
+e.g. 25 321456 or Limassol
+= z. B. 25 321456 oder Limassol
+Area codes
+= Vorwahlen
+Nicosia
+= Nikosia
+Paralimni and Ayia Napa
+= Paralimni und Agia Napa
+Larnaca
+= Larnaka
+Limassol
+= Limassol
+Paphos
+= Paphos
+The capital and the plain and mountains west of it.
+= Die Hauptstadt und die Ebene und Berge westlich davon.
+The beaches in the far east.
+= Die Strände ganz im Osten.
+The coast south of the capital, with the airport.
+= Die Küste südlich der Hauptstadt, mit dem Flughafen.
+The port in the middle of the south coast.
+= Der Hafen in der Mitte der Südküste.
+The far west.
+= Der äußerste Westen.
+How to read a number
+= So liest du eine Nummer
+A landline has eight digits and starts with 2. The second digit is the district: 2
+= Ein Festnetz hat acht Ziffern und beginnt mit 2. Die zweite Ziffer ist der Bezirk: 2
+is Nicosia, the capital in the middle.
+= ist Nikosia, die Hauptstadt in der Mitte.
+The others run along the coast from east to west: 2
+= Die anderen liegen an der Küste von Ost nach West: 2
+is Ayia Napa, 2
+= ist Agia Napa, 2
+Larnaca, 2
+= Larnaka, 2
+Limassol, 2
+= Limassol, 2
+Paphos.
+= Paphos.
+There is no 0 in front. From abroad it is
+= Vorn steht keine 0. Aus dem Ausland steht dort
+and then the same digits.
+= und dann dieselben Ziffern.
+in front is a cell phone,
+= vorn ist ein Handy,
+and
+= und
+are service numbers: no place.
+= sind Servicenummern: kein Ort.
+The north is gray: it has the Turkish code
+= Der Norden ist grau: Er hat die türkische Vorwahl
+and no Street View.
+= und kein Street View.
+Wikipedia: phone numbers in Cyprus
+= Wikipedia: Telefonnummern auf Zypern
+The codes and how they changed.
+= Die Vorwahlen und wie sie sich geändert haben.
+Codes:
+= Vorwahlen:
+and the
+= und das
+UNHCR in Cyprus
+= UNHCR auf Zypern
+. The code of the north:
+= . Die Vorwahl des Nordens:
+. The colors say nothing about borders. Towns:
+= . Die Farben sagen nichts über Grenzen. Städte:
+). Borders and road map:
+= ). Grenzen und Straßenkarte:
+, simplified.
+= , vereinfacht.
+All area codes
+= Alle Vorwahlen
+22 is the capital. Then along the coast from east to west, one higher each time: 23, 24, 25, 26.
+= 22 ist die Hauptstadt. Dann an der Küste von Ost nach West, jedes Mal eins höher: 23, 24, 25, 26.
+Ready for the quiz
+= Bereit fürs Quiz
 ## phone-codes-sweden
 Sweden phone codes: 1st digit
 = Vorwahlen Schweden: 1. Ziffer
@@ -16322,6 +16694,8 @@ A-27 is in the far north, Y-85 in the far south: {n} letters in order from north
 = Die A-27 ist ganz im Norden, die Y-85 ganz im Süden: {n} Buchstaben, der Reihe nach von Nord nach Süd.
 e.g. Temuco or S
 = z. B. Temuco oder S
+Santiago
+= Santiago
 The desert north: A to D
 = Der Norden, die Wüste: A bis D
 Four large areas, one below the other.
@@ -16479,6 +16853,8 @@ The first letter on the plate of a pole is a block on the map. Learn all {n}, in
 = Der erste Buchstabe auf der Masttafel ist ein Feld auf der Karte. Lerne alle {n}, Reihe für Reihe von Nord nach Süd.
 e.g. Hualien or H
 = z. B. Hualien oder H
+Taipei
+= Taipeh
 The north: A to F
 = Der Norden: A bis F
 Two full rows. B is Taipei.
@@ -16622,6 +16998,8 @@ A phone number on a shop names the county: {n} codes in one circle around Romani
 = Eine Telefonnummer am Laden nennt den Kreis: {n} Vorwahlen, einmal rund um Rumänien.
 e.g. 0264 123 456 or Cluj
 = z. B. 0264 123 456 oder Cluj
+Bucharest
+= Bukarest
 Bucharest and Ilfov
 = Bukarest und Ilfov
 The east
@@ -16855,6 +17233,8 @@ Bulgaria
 = Bulgarien
 e.g. 866 or Plovdiv
 = z. B. 866 oder Plovdiv
+Sofia
+= Sofia
 Digit map
 = Ziffernkarte
 The first digit decides.
@@ -16962,6 +17342,8 @@ Hungary
 = Ungarn
 e.g. 44 or Szeged
 = z. B. 44 oder Szeged
+Budapest
+= Budapest
 Digit map
 = Ziffernkarte
 sector
@@ -17077,6 +17459,8 @@ Serbia
 = Serbien
 e.g. 021 123 456 or Niš
 = z. B. 021 123 456 oder Niš
+Belgrade
+= Belgrad
 021 to 025, and 0230 in the corner. Everything here starts with 02.
 = 021 bis 025, dazu 0230 in der Ecke. Hier beginnt alles mit 02.
 Around Belgrade
@@ -17226,6 +17610,8 @@ Phone codes of Slovenia
 = 02 ist Maribor, 05 ist die Küste: Eine Ziffer nach der 0 teilt Slowenien in {n} Gebiete.
 e.g. 05 234 56 78 or Koper
 = z. B. 05 234 56 78 oder Koper
+Ljubljana
+= Ljubljana
 Ljubljana and the south
 = Ljubljana und der Süden
 The northeast, with Maribor
@@ -17319,6 +17705,8 @@ Road 43 is in Tartu, road 78 is on Saaremaa: two digits name one of {n} counties
 = Straße 43 ist in Tartu, Straße 78 auf Saaremaa: Zwei Ziffern nennen einen von {n} Landkreisen.
 e.g. 43 or Tartu
 = z. B. 43 oder Tartu
+Tallinn
+= Tallinn
 Two digits
 = Zwei Ziffern
 The two digits decide.
@@ -18072,7 +18460,7 @@ list of all T roads
 in the Ukrainian Wikipedia and
 = in der ukrainischen Wikipedia und
 Roads in Ukraine
-= Roads in Ukraine
+= die Übersicht über die Straßen
 in the English one. Checked with 483 real roads: 480 touch the region of their first two digits. The quiz asks for 174 of them. They are drawn through their towns (
 = in der englischen. Geprüft mit 483 echten Straßen: 480 berühren die Region ihrer ersten zwei Ziffern. Das Quiz fragt nach 174 davon. Sie sind durch ihre Orte gezeichnet (
 , CC0), so they are not exact. Borders, rivers and road map:
@@ -18093,6 +18481,8 @@ Bosnia and Herzegovina
 = Bosnien und Herzegowina
 e.g. 051 234 567 or Mostar
 = z. B. 051 234 567 oder Mostar
+Sarajevo
+= Sarajevo
 The middle and the northeast
 = Die Mitte und der Nordosten
 Federation: 030 to 033, 035 and 038. Brčko is a district of its own with 049.
@@ -18238,6 +18628,8 @@ Lithuania
 = Litauen
 e.g. 0 37 23 45 67 or Kaunas
 = z. B. 0 37 23 45 67 oder Kaunas
+Vilnius
+= Vilnius
 Without the 8 or 0, the first two digits decide.
 = Ohne die 8 oder 0 entscheiden die ersten zwei Ziffern.
 The south and the east
@@ -18339,6 +18731,8 @@ Montenegro
 = Montenegro
 e.g. 032 234 567 or Kotor
 = z. B. 032 234 567 oder Kotor
+Podgorica
+= Podgorica
 030 to 033. Every code with 03 is at the sea.
 = 030 bis 033. Jede Vorwahl mit 03 liegt am Meer.
 020 is the capital, 040 and 041 are west of it.
@@ -18424,6 +18818,8 @@ North Macedonia
 = Nordmazedonien
 e.g. 046 234 567 or Ohrid
 = z. B. 046 234 567 oder Ohrid
+Skopje
+= Skopje
 Skopje and the east
 = Skopje und der Osten
 02 is the capital, 031 to 034 are the whole east.
@@ -18521,6 +18917,8 @@ Latvia
 = Lettland
 e.g. P12 or Ventspils
 = z. B. P12 oder Ventspils
+Riga
+= Riga
 P roads
 = P-Straßen
 The number after the P decides.
@@ -19482,6 +19880,8 @@ Towns with two roads are the best places to know: Coronel Oviedo has PY02 and PY
 = Städte mit zwei Straßen helfen am meisten: Coronel Oviedo hat PY02 und PY08, San Estanislao PY03 und PY08, Concepción PY05 und PY22.
 
 ## phone-codes-laos
+Vientiane
+= Vientiane
 Phone codes of Laos
 = Vorwahlen in Laos
 021 is Vientiane, 071 is Luang Prabang: {n} codes, one for each province, and the first digit is the part of the country.
@@ -19594,6 +19994,8 @@ Codes that end in 1 are the towns to know first: 21 Vientiane, 31 Pakse, 41 Sava
 = Vorwahlen mit einer 1 am Ende sind die Städte, die man zuerst kennen sollte: 21 Vientiane, 31 Pakse, 41 Savannakhet, 51 Thakhek, 71 Luang Prabang.
 
 ## road-numbers-cambodia
+Phnom Penh
+= Phnom Penh
 Road numbers of Cambodia
 = Straßennummern in Kambodscha
 57 starts on main road 5, 33 on main road 3. The first digit tells you which of {n} main roads is near.
@@ -19816,6 +20218,8 @@ The digit does not follow the divisions: Bogura is in the division Rajshahi, but
 = Die Ziffer folgt nicht den Divisionen: Bogura liegt in der Division Rajshahi, hat aber 051. Kushtia liegt in der Division Khulna, hat aber 071.
 
 ## phone-codes-sri-lanka
+Colombo
+= Colombo
 Phone codes of Sri Lanka
 = Vorwahlen in Sri Lanka
 021 is Jaffna, 081 is Kandy: {n} area codes on shop signs, and the first digit is the part of the island.
@@ -19980,6 +20384,8 @@ Two towns are not where their digit is: Trincomalee, 26, is on the east coast. M
 = Zwei Städte liegen nicht dort, wo ihre Ziffer ist: Trincomalee, 26, liegt an der Ostküste. Matale, 66, liegt in der Mitte.
 
 ## phone-codes-bhutan
+Thimphu
+= Thimphu
 Phone codes of Bhutan
 = Vorwahlen in Bhutan
 02 is Thimphu, 08 is Paro. The first digit of a landline number gives you one of {n} areas.
@@ -20064,6 +20470,8 @@ Three towns at the border with India, from west to east: 5 Phuentsholing, 6 Gele
 = 2 3 4 oben, 5 6 7 unten, beide von West nach Ost. 8 ist Paro.
 
 ## phone-codes-nepal
+Kathmandu
+= Kathmandu
 Phone codes of Nepal
 = Vorwahlen in Nepal
 061 is Pokhara, 021 is Biratnagar. The digit after the 0 rises from east to west, one of {n} areas.

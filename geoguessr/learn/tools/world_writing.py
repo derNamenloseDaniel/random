@@ -73,7 +73,7 @@ mn | cyr | ө ү | MN KG | KZ RU | Mongolia writes double vowels like аа and �
 bg | cyr | ъ щ, no ы and no э | BG | RU | The ъ stands in the middle of words. | academy | | ъ щ
 rs | cyr | ђ ћ | RS | BA ME | North Macedonia writes ѓ and ќ instead. | academy | | ђ ћ
 mk | cyr | ѓ ќ ѕ | MK | | Serbia writes ђ and ћ instead. | academy | | ѓ ќ ѕ
-by* | cyr | ў | BY | | No other language has it. | academy | | ў і
+by* | cyr | ў | BY | UZ | Only Belarusian has it, and Uzbek in Cyrillic letters. | academy | | ў і
 az* | balkan | ə | AZ | | Otherwise like Turkish. | letters | | ə ğ ş ı
 uz* | latin | oʻ gʻ | UZ | | No other marks. | letters | | oʻ gʻ
 tm* | latin | ä ň ý ž | TM | | All four together. | letters | | ä ň ý ž

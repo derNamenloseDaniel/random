@@ -43,6 +43,8 @@ function audit(o) {
   const holds = (e, t) => t && (t.closest(o.deco) || e === t || e.contains(t) || t.closest("label")?.contains(e)), at = (x, y) => { document.querySelector("#profile")?.dispatchEvent(new Event("scroll")); /* its bar follows the scrolling, the browser would tell it a moment later */ return x < 0 || y < 0 || x >= W || y >= H ? null : document.elementFromPoint(x, y); };
   const scrolled = [...document.querySelectorAll("*")].filter(e => e.scrollTop || e.scrollLeft).map(e => [e, e.scrollTop, e.scrollLeft]), sy = scrollY, back = () => { for (const [e, t, l] of scrolled) { e.scrollTop = t; e.scrollLeft = l; } scrollTo(0, sy); };
 
+  if (o.names) for (const t of window.onNames || []) say(t, t);
+
   /* 1. nothing is wider than the page */
   const wide0 = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth); /* the body, too: where it hides what is too wide, a button beyond the edge would only be brought into view below */ if (wide0 > W + 1) { const w = all("*").filter(e => e.getBoundingClientRect().right > W + 1).at(-1); say("wide", `the page is ${wide0 - W} px too wide: ${w ? name(w) : "?"}`); }
 
@@ -98,10 +100,15 @@ function audit(o) {
 /* ---- the states. Each one: [name, what to do, options] ---- */
 const js = f => p => p.evaluate(f), tap = s => p => p.evaluate(s => document.querySelector(s).click(), s);
 const START = [["start"]], PICK = [["pick", js(() => picker.open()), {scope:"#pick"}]];
+/* the map after an answer: the towns of the solution appear then. No name of a town lies on another name, wherever the answer is (at most 30 of them). Only on phones, there is room on larger screens */
+const ANSWERS = ["answers", js(async () => { const bad = window.onNames = []; if (innerWidth > 450 || !live() || ["image", "two"].includes(Q.type) || C.two) return; const keys = KS.filter(k => !I[k].skip && I[k].l?.length), step = Math.ceil(keys.length / 30);
+  for (let i = 0; i < keys.length; i += step) for (const miss of [false, true]) { const k = keys[i]; clearTimeout(wait); begin(); clearTimeout(wait); Q.key = k; Q.right = [k]; answer(miss ? keys.find(o => o !== k) : k); clearTimeout(wait); await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
+    const l = [...document.querySelectorAll("#map text.town, #map text.far")].filter(e => e.checkVisibility({visibilityProperty:true})).map(e => { const r = e.getBoundingClientRect(), h = r.height * .2; return [e, r.left + 1, r.top + h, r.right - 1, r.bottom - h]; }); l.forEach((a, i) => { for (const b of l.slice(i + 1)) if (a[0].parentNode !== b[0].parentNode && [a, b].some(e => e[0].matches(".town")) && a[1] < b[3] && b[1] < a[3] && a[2] < b[4] && b[2] < a[4]) bad.push(`after the answer ${k}: ${a[0].textContent} lies on ${b[0].textContent}`); }); }
+}), {scope:"#map", names:true}];
 const QUIZ = [ // pages with quiz.js
   ["start"], ["area", js(() => { pin(KS[KS.length >> 1]); })], ["search", async p => { await p.evaluate(() => pin(null)); await p.type("#find", "a"); }], ["more", js(() => { const f = document.querySelector("#find"); f.value = ""; f.dispatchEvent(new Event("input", {bubbles:true})); document.querySelectorAll("#panel details").forEach(e => { e.open = true; }); })], ["pick", js(() => picker.open()), {scope:"#pick"}],
   ["focus", js(() => { picker.close(true); document.querySelector("#panel").scrollTop = 0; scrollTo(0, 0); setBare(true); })], ["focus-panel", js(() => document.querySelector("#unfold")?.click())], ["roadmap", js(() => { setBare(false); setRoad(true); scrollTo(0, 0); })],
-  ["ask", js(() => { setRoad(false); begin(); })], ["wrong", js(() => { answer(KS.find(k => ![].concat(Q.right).includes(k) && !Q.solved.has(k) && !I[k].skip)); })],
+  ["ask", js(() => { setRoad(false); begin(); })], ["wrong", js(() => { answer(KS.find(k => ![].concat(Q.right).includes(k) && !Q.solved.has(k) && !I[k].skip)); })], ANSWERS,
   ["result", js(() => { while (live()) { answer([].concat(Q.right)[0] ?? Q.key); if (live() && Q.reveal) { answer([].concat(Q.right)[0] ?? Q.key); } if (live()) { clearTimeout(wait); ask(); } } })],
 ];
 const LESSON = [["lesson", async p => { await p.evaluate(() => { document.querySelector("#close")?.click(); document.querySelector("#learn").click(); }); }, {scope:"#teach"}], ["lesson2", tap("#tn"), {scope:"#teach,#stage"}], ["exercise", js(() => { const t = document.querySelector("#ty"); if (t && !t.hidden) t.click(); }), {scope:"#teach,#stage"}]];
@@ -142,7 +149,8 @@ const PARTS = {
   sound:[["states-germany", [["sound", async p => { p.touch ? await p.tap("#snd>button") : await p.hover("#snd>button"); await z(600); }, {scope:".sndcard"}]], ALL]],
   area:[["states-germany", [...QUIZ, ...type(0, "name"), ...LESSON], ALL]], codes:[["phone-codes-germany", [...QUIZ, ...LESSON], ALL]], brazil:[["phone-codes-brazil", [...QUIZ, ...type(0, "high")], FEW]],
   argentina:[["phone-codes-argentina", [...AR, ...LESSON], ALL]], vietnam:[["phone-codes-vietnam", [...AR, ...LESSON], FEW]], japan:[["prefectures-japan", [...QUIZ, ...LESSON], ALL]],
-  asia:[["phone-codes-jordan", [...QUIZ, ...LESSON], FEW], ["road-numbers-israel", [...QUIZ, ...LESSON], FEW], ["phone-codes-georgia", [...QUIZ, ...LESSON], FEW], ["phone-codes-kyrgyzstan", [...QUIZ, ...LESSON], FEW], ["phone-codes-kazakhstan", [...QUIZ, ...LESSON], FEW], ["pole-letters-taiwan", [...QUIZ, ...LESSON], FEW], ["road-letters-malaysia", [...QUIZ, ...LESSON], FEW], ["phone-codes-south-korea", [...QUIZ, ...LESSON], FEW]],
+  mideast:[["phone-codes-cyprus", [...QUIZ, ...LESSON], FEW], ["phone-codes-united-arab-emirates", [...QUIZ, ...LESSON], FEW], ["phone-codes-oman", [...QUIZ, ...LESSON], FEW], ["phone-codes-lebanon", [...QUIZ, ...LESSON], FEW], ["phone-codes-jordan", [...QUIZ, ...LESSON], FEW], ["road-numbers-israel", [...QUIZ, ...LESSON], FEW], ["phone-codes-georgia", [...QUIZ, ...LESSON], FEW]],
+  asia:[["phone-codes-kyrgyzstan", [...QUIZ, ...LESSON], FEW], ["phone-codes-kazakhstan", [...QUIZ, ...LESSON], FEW], ["pole-letters-taiwan", [...QUIZ, ...LESSON], FEW], ["road-letters-malaysia", [...QUIZ, ...LESSON], FEW], ["phone-codes-south-korea", [...QUIZ, ...LESSON], FEW]],
   asia2:[["phone-codes-bhutan", [...QUIZ, ...LESSON], FEW], ["phone-codes-nepal", [...QUIZ, ...LESSON], FEW], ["phone-codes-bangladesh", [...QUIZ, ...LESSON], FEW], ["phone-codes-sri-lanka", [...QUIZ, ...LESSON], FEW], ["phone-codes-laos", [...QUIZ, ...LESSON], FEW], ["road-numbers-cambodia", [...QUIZ, ...LESSON], FEW]],
   southam:[["road-letters-chile", [...QUIZ, ...LESSON], FEW], ["phone-codes-colombia", [...QUIZ, ...LESSON], FEW], ["road-numbers-ecuador", [...QUIZ, ...LESSON], FEW]],
   southam2:[["phone-codes-uruguay", [...QUIZ, ...LESSON], FEW], ["phone-codes-bolivia", [...QUIZ, ...LESSON], FEW], ["road-numbers-paraguay", [...QUIZ, ...LESSON], FEW]],
@@ -175,7 +183,7 @@ async function duel(page, check, quiet, n, size, lang) {
   } catch (e) { ok(false, `${id} stopped: ${e.message.slice(0, 200)}`); for (const [i, p] of all.entries()) await p.screenshot({path:`${out}/overlap_stopped_${size}_${lang}_${i}.png`}).catch(() => {}); }
   for (const p of all) await p.browserContext().close();
 }
-const opts = o => ({scope:o?.scope || "", over:o?.over || "", may:MAY, deco:DECO + (o?.over ? "," + o.over : ""), rows:ROWS, small:SMALL.map(s => s[0]).join(",")});
+const opts = o => ({scope:o?.scope || "", over:o?.over || "", names:!!o?.names, may:MAY, deco:DECO + (o?.over ? "," + o.over : ""), rows:ROWS, small:SMALL.map(s => s[0]).join(",")});
 (async () => {
   const store = parts.includes("duel") ? require("./store.js") : null, API = store ? await store.start() : "http://127.0.0.1:9", br = await pp.launch(require("./browser.js")), jobs = [], only = states && states.split(",");
   const page = async (size, lang) => { const [w, h] = size.split("x").map(Number), touch = w < 1000, p = await (await br.createBrowserContext()).newPage(); p.er = []; p.on("pageerror", e => p.er.push(e.message)); p.on("dialog", d => d.dismiss()); await p.setViewport({width:w, height:h, isMobile:touch, hasTouch:touch}); await p.evaluateOnNewDocument((l, at) => { window.SYNC_API = at; localStorage.setItem("learn.lang", l); }, lang, API); p.at = n => `${base}${lang === "en" ? "" : lang + "/"}${n === "patch-notes" ? n : "learnable-" + n}.html`; p.touch = touch; p.w = w; p.tall = h > w; p.low = h <= 500; return p; };

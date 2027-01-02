@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- a view, made by learn/tools/previews.js, do not edit -->
+<html lang="en" data-page="learnable-phone-codes-united-arab-emirates.html" data-view="1"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of the Emirates</title>
+<meta name="description" content="Nearly every emirate has its own code: 04 is Dubai, 06 Sharjah and Ajman, 09 the east coast. 6 area codes in all.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of the Emirates">
+<meta property="og:description" content="Nearly every emirate has its own code: 04 is Dubai, 06 Sharjah and Ajman, 09 the east coast. 6 area codes in all.">
+<meta property="og:url" content="https://learnablemaps.com/phone-codes-united-arab-emirates.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-united-arab-emirates-1.jpg?v=74269ef6">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of the Emirates, 6 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/phone-codes-united-arab-emirates.html">
+<script src="learn/spa.js?v=5"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=154"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=32"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=52"></script><script src="learn/use.js?v=16"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=12"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=14"></script><script src="learn/related.js?v=25"></script>
+<script src="learn/data/emirates-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of the Emirates", text:"Nearly every emirate has its own code: 04 is Dubai, 06 Sharjah and Ajman, 09 the east coast. {n} area codes in all."}
+  },
+  key:"emirates-phone", id:"aecodes", country:"United Arab Emirates", placeholder:"e.g. 04 321 4567 or Dubai", always:["Abu Dhabi"], also:["Abu Dhabi"], left:["Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah"], search:"united arab emirates uae phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{2:{n:"Abu Dhabi", h:276, s:50}, 3:{n:"Al Ain", h:322, s:58}, 4:{n:"Dubai", h:46, s:84}, 6:{n:"Sharjah, Ajman, Umm Al Quwain", h:214, s:72}, 7:{n:"Ras Al Khaimah", h:140, s:46}, 9:{n:"Fujairah and the east coast", h:24, s:82}},
+    hints:{2:"The capital and the desert west of it, down to Liwa.", 3:"The oasis on the border with Oman.", 4:"Only Dubai, with Hatta in the mountains.", 6:"The three emirates right after Dubai.", 7:"The northern tip.", 9:"The coast on the other side of the mountains."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>The digit after the 0 is the emirate: 0<b>2</b> is Abu Dhabi, the capital, 0<b>4</b> is Dubai, 0<b>7</b> is Ras Al Khaimah.</p>
+    <p>Two do not fit: Al Ain belongs to Abu Dhabi but has its own code, 0<b>3</b>. And Khor Fakkan belongs to Sharjah (0<b>6</b>) but has 0<b>9</b>, like the whole east coast.</p>
+    <p>Some signs have Arabic digits: <b>٠٢</b> is 02, <b>٠٣</b> is 03, <b>٠٤</b> is 04, <b>٠٦</b> is 06, <b>٠٧</b> is 07, <b>٠٩</b> is 09.</p>
+    <ul><li>Without the 0 it is <b>+971</b> and then the same digits.</li><li><b>05</b> is a cell phone, <b>800</b> and <b>600</b> are service numbers: no place.</li></ul>`,
+  // as on signs: one digit for the area, then seven
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(4);
+    return [`0{} ${a} ${b}`, `0{}-${a}${b}`, `0{} ${a}${b}`, `0{} - ${a} ${b}`, `Tel: 0{} ${a} ${b}`, `Tel.: 0{}-${a}${b}`, `+971 {} ${a} ${b}`, `+971 {} ${a}${b}`, `00971 {} ${a}${b}`, `+971-{}-${a}${b}`];
+  },
+  parse(text) { // without +971 or the 0, digits only. Cell phones and service numbers are no place
+    const d = text.replace(/\D/g, "").replace(/^(00)?971/, "").replace(/^0/, ""); return /^600/.test(d) ? "" : /^[234679]/.test(d) ? d[0] : "";
+  },
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_the_United_Arab_Emirates", "Wikipedia: phone numbers in the Emirates", "The short list."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_the_United_Arab_Emirates" target="_blank" rel="noopener">Wikipedia</a> and the list of Google's <a href="https://github.com/google/libphonenumber" target="_blank" rel="noopener">libphonenumber</a>. Only Wikipedia has 08 for the far west, but hotels in Liwa and hospitals in Ruwais and Ghayathi have 02, so it is 02 here. 09 for Khor Fakkan: the numbers of hotels and schools there. Every place in Abu Dhabi has the code of the nearest town, so the border between 02 and 03 is not exact. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"All area codes", ch:"all", html:`From the west along the coast: 02, 04, 06, 07. Then 09 on the other side of the mountains. 03 is Al Ain, inland.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/emirates-phone.js?v=1"></script><script src="learn/towns.js?v=19"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=121"></script><script src="learn/places/emirates-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=58"></script>
+</body></html>

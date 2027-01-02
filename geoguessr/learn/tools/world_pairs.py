@@ -20,7 +20,7 @@ czpl | central | CZ: writing/cz poles/czsk bollards/czsk | PL: writing/pl poles/
 deat | central | DE: bollards/de poles/de | AT: bollards/at plates/redlines
 chat | central | CH: writing/schweiz plates/nostrip bollards/ch arrows/tKW | AT: plates/redlines bollards/at arrows/sWR
 huro | central | HU: writing/hu writing/utca bollards/hu arrows/lRW | RO: writing/ro writing/strada arrows/lWR
-sihr | central | SI: plates/greenframe bollards/sime arrows/sWKk | HR: writing/hr bollards/hr
+sihr | central | SI: plates/greenframe bollards/sime | HR: writing/hr bollards/hr
 gbie | west | IE: lines/yellowdash own/warndiamond arrows/lKY | GB: plates/rear lines/reflect bollards/gb arrows/lKW
 nlbe | west | BE: plates/redfont bollards/be poles/be | NL: plates/yellowstrip lines/green bollards/nl
 frbe | west | FR: lines/verylong bollards/fr poles/fr arrows/sBWw | BE: plates/redfont bollards/be poles/be arrows/lWR
@@ -33,7 +33,7 @@ grcy | east | GR: own/right bollards/gr arrows/sKW | CY: own/left bollards/cy ar
 """
 ASIA = """
 thla | southeast | TH: writing/thai own/left | LA: writing/lao own/right plates/yellow
-thkh | southeast | TH: writing/thai own/left poles/thla arrows/tYK | KH: writing/khmer own/right poles/kh arrows/lKY
+thkh | southeast | TH: writing/thai own/left arrows/tYK | KH: writing/khmer own/right poles/kh arrows/lKY
 myid | southeast | MY: plates/blocks2 lines/bars poles/my | ID: plates/blocks3 poles/id
 krjp | eastasia | KR: writing/korean poles/kr own/right | JP: writing/japanese poles/jp own/left arrows/lWR2
 twkr | eastasia | TW: writing/chinese poles/tw lines/rededge | KR: writing/korean poles/kr bollards/kr
@@ -54,7 +54,7 @@ ecpe | andes | EC: plates/orange bollards/ec | PE: lines/nomiddle bollards/pe
 pebo | andes | PE: lines/nomiddle bollards/pe | BO: lines/mix poles/bo
 clar | south | CL: lines/allyellow plates/orange poles/cl arrows/tYK | AR: plates/dot poles/ar arrows/tWRk
 aruy | south | AR: plates/dot poles/ar arrows/tWRk | UY: lines/triple poles/uy bollards/uy arrows/tYK
-brpt | south | BR: lines/double plates/bluebar poles/br | PT: plates/yellowright poles/pt bollards/pt
+brpt | south | BR: lines/double plates/bluebar poles/br | PT: plates/yellowright poles/pt bollards/ptw
 aunz | oceania | AU: bollards/au poles/au arrows/sKWi | NZ: bollards/nz poles/nz arrows/tYKn
 """
 # drawn here: name | how to recognize it | source, empty: the comparison of the two countries on Geomastr

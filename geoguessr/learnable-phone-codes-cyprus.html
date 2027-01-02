@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- previews.js -->
+<title>Phone codes of Cyprus</title>
+<meta name="description" content="22 is Nicosia, then the codes run along the coast from east to west: 23 to 26. Only 5, learned in a minute.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learnable maps">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Phone codes of Cyprus">
+<meta property="og:description" content="22 is Nicosia, then the codes run along the coast from east to west: 23 to 26. Only 5, learned in a minute.">
+<meta property="og:url" content="https://learnablemaps.com/learnable-phone-codes-cyprus.html">
+<meta property="og:image" content="https://learnablemaps.com/learn/preview/en/phone-codes-cyprus-1.jpg?v=a37fa181">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phone codes of Cyprus, 5 area codes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /previews.js -->
+<link rel="alternate" hreflang="de" href="de/learnable-phone-codes-jordan.html">
+<script src="learn/spa.js?v=5"></script><script src="learn/lang.js?v=15"></script><script src="learn/tips.js?v=4"></script><script src="learn/version.js?v=154"></script><script src="learn/sound.js?v=15"></script><script src="learn/nav.js?v=13"></script><script src="learn/settings.js?v=1"></script>
+<link rel="icon" href="learn/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="learn/theme.css?v=32"><link rel="stylesheet" href="learn/quiz.css?v=67"><link rel="stylesheet" href="learn/nav.css?v=8"><link rel="stylesheet" href="learn/settings.css?v=1">
+<link rel="stylesheet" href="learn/picker.css?v=63"><link rel="stylesheet" href="learn/history.css?v=14">
+<link rel="stylesheet" href="learn/duel.css?v=19"><link rel="stylesheet" href="learn/float.css?v=1"><link rel="stylesheet" href="learn/party.css?v=14"><link rel="stylesheet" href="learn/teach.css?v=22"><link rel="stylesheet" href="learn/look.css?v=8">
+<link rel="stylesheet" href="learn/friends.css?v=6"><link rel="stylesheet" href="learn/cosmetics.css?v=5">
+</head><body>
+<noscript>This page needs JavaScript.</noscript>
+<script src="learn/catalog.js?v=52"></script><script src="learn/use.js?v=16"></script><script src="learn/later.js?v=2"></script><script src="learn/unseen.js?v=12"></script><script src="learn/chips.js?v=5"></script><script src="learn/send.js?v=14"></script><script src="learn/related.js?v=25"></script>
+<script src="learn/data/cyprus-phone.js?v=1"></script><script>
+window.LEARN = {
+  views:{ // title and description of every view, see QUIZ.md. {n} = how many are asked
+    1:{title:"Phone codes of Cyprus", text:"22 is Nicosia, then the codes run along the coast from east to west: 23 to 26. Only {n}, learned in a minute."}
+  },
+  key:"cyprus-phone", id:"cycodes", country:"Cyprus", placeholder:"e.g. 25 321456 or Limassol", always:["Nicosia"], left:["Ayia Napa", "Paralimni"], search:"cyprus phone",
+  layers:[{
+    id:"1", label:"Area codes", unit:["area code", "area codes"], ask:"number", show:"abbr",
+    groups:{2:{n:"Nicosia", h:276, s:50}, 3:{n:"Paralimni and Ayia Napa", h:46, s:84}, 4:{n:"Larnaca", h:214, s:72}, 5:{n:"Limassol", h:24, s:82}, 6:{n:"Paphos", h:140, s:46}},
+    hints:{22:"The capital and the plain and mountains west of it.", 23:"The beaches in the far east.", 24:"The coast south of the capital, with the airport.", 25:"The port in the middle of the south coast.", 26:"The far west."}
+  }],
+  introTitle:"How to read a number",
+  intro:`<p>A landline has eight digits and starts with 2. The second digit is the district: 2<b>2</b> is Nicosia, the capital in the middle.</p>
+    <p>The others run along the coast from east to west: 2<b>3</b> is Ayia Napa, 2<b>4</b> Larnaca, 2<b>5</b> Limassol, 2<b>6</b> Paphos.</p>
+    <ul><li>There is no 0 in front. From abroad it is <b>+357</b> and then the same digits.</li><li><b>9</b> in front is a cell phone, <b>7</b> and <b>8</b> are service numbers: no place.</li><li>The north is gray: it has the Turkish code <b>0392</b> and no Street View.</li></ul>`,
+  // as on signs: eight digits, mostly two and six
+  formats(key, rnd) {
+    const d = n => Array.from({length:n}, () => rnd(0, 9)).join(""), a = rnd(2, 8) + d(2), b = d(3);
+    return [`{} ${a}${b}`, `{}${a}${b}`, `{} ${a} ${b}`, `{}-${a}${b}`, `Tel: {} ${a}${b}`, `Τηλ. {} ${a}${b}`, `Τηλ: {}${a}${b}`, `+357 {} ${a}${b}`, `+357 {}${a}${b}`, `00357 {} ${a} ${b}`];
+  },
+  parse(text) { return /^2[2-6]/.exec(text.replace(/\D/g, "").replace(/^(00)?357/, ""))?.[0] || ""; }, // without +357, digits only. Cell phones and service numbers are no place
+  links:[["https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus", "Wikipedia: phone numbers in Cyprus", "The codes and how they changed."]],
+  about:`Codes: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Cyprus" target="_blank" rel="noopener">Wikipedia</a> and the <a href="https://help.unhcr.org/cyprus/country-information/general-information/" target="_blank" rel="noopener">UNHCR in Cyprus</a>. The code of the north: <a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Northern_Cyprus" target="_blank" rel="noopener">Wikipedia</a>. The colors say nothing about borders. Towns: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Borders and road map: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, simplified.`,
+  /* "Teach me", see learn/TEACH.md */
+  lesson:[
+    {intro:1},
+    {layer:"1", t:"All area codes", ch:"all", html:`22 is the capital. Then along the coast from east to west, one higher each time: 23, 24, 25, 26.`},
+    {t:"Ready for the quiz", end:1}
+  ]
+};
+</script>
+<script src="learn/geo/cyprus-phone.js?v=1"></script><script src="learn/towns.js?v=19"></script><script src="learn/duel.js?v=20"></script><script src="learn/round.js?v=21"></script><script src="learn/picker.js?v=69"></script><script src="learn/sync.js?v=14"></script><script src="learn/qr.js?v=1"></script><script src="learn/float.js?v=1"></script><script src="learn/live.js?v=33"></script><script src="learn/party.js?v=6"></script><script src="learn/history.js?v=48"></script>
+<script src="learn/cosmetics.js?v=10"></script><script src="learn/collection.js?v=4"></script><script src="learn/friends.js?v=22"></script>
+<script src="learn/quiz.js?v=121"></script><script src="learn/places/cyprus-phone.js?v=1"></script><script src="learn/mentions.js?v=10"></script><script src="learn/teach.js?v=58"></script>
+</body></html>

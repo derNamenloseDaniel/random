@@ -1,0 +1,1 @@
+window.LEARN_PLACES = {"id":"5e18a854fc","all":{"Ayia Napa":[540.0,283.3],"Larnaca":[429.0,305.2],"Limassol":[252.0,392.9],"Nicosia":[348.0,217.3],"Paphos":[66.0,356.4],"Paralimni":[534.0,261.3]},"at":{},"no":[]};

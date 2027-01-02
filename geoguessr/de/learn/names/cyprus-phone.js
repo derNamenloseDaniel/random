@@ -1,0 +1,2 @@
+/* made by learn/tools/translate.js from learn/data/cyprus-phone.js and learn/tools/de/, do not edit */
+_de.names({"LEARN_DATA":{"layers":{"1":{"items":{"22":{"n":"Nikosia","city":{"0":"Nikosia"}},"23":{"n":"Paralimni und Agia Napa","city":{"0":"Agia Napa"}},"24":{"n":"Larnaka","city":{"0":"Larnaka"}}}}},"base":{"cities":{"0":{"0":"Nikosia"},"2":{"0":"Larnaka"},"5":{"0":"Agia Napa"}}}},"LEARN_GEO":{"cities":{"0":{"0":"Nikosia"},"2":{"0":"Larnaka"},"7":{"0":"Agia Napa"}}},"also":{"Ayia Napa":"Agia Napa","Larnaca":"Larnaka","Nicosia":"Nikosia"}});

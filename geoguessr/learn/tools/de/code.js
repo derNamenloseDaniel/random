@@ -11,6 +11,8 @@ const NOUNS = { // noun: gender, plural
 };
 /* names in the texts that are written differently on the English pages. Together with data.txt: English name -> German name */
 const NAMES = { Tenerife:"Teneriffa",
+  "Paraguay River":"Río Paraguay", "Paraná River":"Río Paraná", "Uruguay River":"Río Uruguay",
+  Galilee:"Galiläa", "Sea of Galilee":"See Genezareth", "Mount Hermon":"Berg Hermon", "Dead Sea":["Totes Meer", "Tote Meer", "Toten Meer"], "Kiryat Shmona":"Kirjat Schmona",
   Tyrol:"Tirol", Carinthia:"Kärnten", Styria:"Steiermark", Vienna:"Wien", "Lower Austria":"Niederösterreich", "Upper Austria":"Oberösterreich", Bavaria:"Bayern", Hesse:"Hessen", Saxony:"Sachsen", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "North Rhine-Westphalia":"Nordrhein-Westfalen",
   "Black Forest":"Schwarzwald", "Lake Constance":"Bodensee", "Lake Erie":"Eriesee", "Lake Huron":"Huronsee", "Lake Michigan":"Michigansee", "Lake Ontario":["Ontariosee", "Ontariosees"], "North Sea":"Nordsee", "Lake Lucerne":"Vierwaldstättersee", "Lake Zug":["Zugersee", "Zugersees"], Emirates:["Emirate", "Emiraten"], Rhine:["Rhein", "Rheins"], Alps:"Alpen", Andes:"Anden", Patagonia:"Patagonien",
   Atlantic:"Atlantik", "Atlantic provinces":"Atlantikprovinzen", "Pacific coast":"Pazifikküste", Pacific:["Pazifik", "Pazifikseite", "Pazifikküste"], Caribbean:"Karibik", Gulf:["Golf", "Golfs"], "Gulf coast":"Golfküste", "Gulf of Mexico":["Golf von Mexiko", "Golfs von Mexiko"], "Indian Ocean":["Indischen Ozean", "Indischer Ozean"], "Caspian Sea":["Kaspischen Meer", "Kaspisches Meer", "Kaspische Meer", "Kaspischen Meeres"],
@@ -49,6 +51,10 @@ const PLACES = { // towns and regions with a name of their own in German
   kyrgyzstan:{"Bishkek":"Bischkek", "Osh":"Osch", "Chüy":"Tschüi", "Jalal-Abad":"Dschalal-Abad", "Cholpon-Ata":"Tscholponata", "Kazakhstan":"Kasachstan", "Uzbekistan":"Usbekistan", "Tajikistan":"Tadschikistan"},
   georgia:{"Tbilisi":"Tiflis", "Kutaisi":"Kutaissi", "Rustavi":"Rustawi", "Zugdidi":"Sugdidi", "Telavi":"Telawi", "Akhaltsikhe":"Achalziche", "Chiatura":"Tschiatura", "Ozurgeti":"Osurgeti", "Zestaponi":"Sestaponi", "Borjomi":"Bordschomi", "Mtskheta":"Mzcheta", "Tsageri":"Zageri", "Abkhazia":"Abchasien", "Azerbaijan":"Aserbaidschan", "Armenia":"Armenien", "Russia":"Russland", "Turkey":"Türkei"},
   jordan:{"Aqaba":"Akaba", "Salt":"Salt", "Jerash":"Dscharasch", "Ajloun":"Adschlun", "Saudi Arabia":"Saudi-Arabien", "Syria":"Syrien", "Iraq":"Irak", "Egypt":"Ägypten"},
+  lebanon:{"Tyre":"Tyros", "Zahle":"Zahlé", "Jounieh":"Dschunija", "Nabatieh":"Nabatija", "Syria":"Syrien"},
+  oman:{"Muscat":"Maskat", "Salalah":"Salala", "Sohar":"Suhar", "Khasab":"Chasab", "Al Buraimi":"Al-Buraimi", "Saudi Arabia":"Saudi-Arabien", "UAE":"Emirate", "Iran":"Iran", "Yemen":"Jemen"},
+  "united-arab-emirates":{"Sharjah":"Schardscha", "Ajman":"Adschman", "Umm Al Quwain":"Umm al-Qaiwain", "Ras Al Khaimah":"Ras al-Chaima", "Fujairah":"Fudschaira", "Khor Fakkan":"Chor Fakkan", "Saudi Arabia":"Saudi-Arabien", "Oman":"Oman", "Qatar":"Katar", "Iran":"Iran"},
+  cyprus:{"Nicosia":"Nikosia", "Larnaca":"Larnaka", "Ayia Napa":"Agia Napa"},
   portugal:{"Lisbon":"Lissabon", "Azores":"Azoren", "Spain":"Spanien", "Tagus":"Tejo"},
   germany:{"Saxony":"Sachsen", "Saxony-Anhalt":"Sachsen-Anhalt", "Thuringia":"Thüringen", "Hesse":"Hessen", "North Rhine-Westphalia":"Nordrhein-Westfalen", "Rhineland-Palatinate":"Rheinland-Pfalz", "Mecklenburg-Western Pomerania":"Mecklenburg-Vorpommern", "Lower Saxony":"Niedersachsen", "Bavaria":"Bayern"}
 };
