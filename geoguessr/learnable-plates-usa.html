@@ -241,7 +241,7 @@ window.LEARN = {
     {g:"land"},
     {g:"blue", ch:"look-alikes"},
     {g:"white"},
-    {t:"Easy to mix up", ask:"none", keys:["CT", "KY", "CA", "LA", "FL", "GA", "PA", "WV"], rows:{CT:"Blue on top.", KY:"Blue at the bottom.", CA:"Red handwriting, nothing in the middle.", LA:"Red handwriting and a pelican.", FL:"Two oranges, green letters.", GA:"One peach, black letters.", PA:"Blue on top, yellow at the bottom.", WV:"Blue on top, white at the bottom."}, html:`Four pairs that look the same at first.`},
+    {t:"Easy to mix up", keys:["CT", "KY", "CA", "LA", "FL", "GA", "PA", "WV"], rows:{CT:"Blue on top.", KY:"Blue at the bottom.", CA:"Red handwriting, nothing in the middle.", LA:"Red handwriting and a pelican.", FL:"Two oranges, green letters.", GA:"One peach, black letters.", PA:"Blue on top, yellow at the bottom.", WV:"Blue on top, white at the bottom."}, html:`Four pairs that look the same at first.`},
     {t:"All plates", html:`Now all at once. What you miss comes again.`, ch:"all"},
     {layer:"second", g:"new", ch:"old and new"},
     {layer:"second", g:"old"},
@@ -251,7 +251,8 @@ window.LEARN = {
       north:{n:"From Indiana to Delaware", k:"IN MI OH PA DE", h:208, t:"Not Illinois, New York, New Jersey and Maryland."},
       west:{n:"From Kansas to Arizona", k:"KS NM AZ UT", h:285, t:"Not Colorado, Nevada and California."},
       alaska:{n:"Alaska", k:"AK", h:150, t:"Hawaii needs both."}}},
-    {layer:"front", t:"It depends on the year", ask:"none", keys:["OH", "AK", "UT", "ID"], rows:{OH:"None since July 2020.", AK:"None since August 2022.", UT:"None since January 2025.", ID:"Since July 2025 only with a holder in front."}, html:`Look at the date of the picture. Before that, these states had plates in front, too.`},
+    {layer:"front", t:"It depends on the year", task:"Its rule for plates in front changed then. Click the state.", parts:{
+      a:{n:"July 2020", t:"Ohio: none since then.", k:"OH", h:28}, b:{n:"August 2022", t:"Alaska: none since then.", k:"AK", h:214}, c:{n:"January 2025", t:"Utah: none since then.", k:"UT", h:150}, d:{n:"July 2025", t:"Idaho: since then only with a holder in front.", k:"ID", h:300}}, html:`Look at the date of the picture. Before that, these states had plates in front, too.`},
     {t:"Ready for the quiz", end:1, steps:["Start with \"Plates\" and the group \"Dark, with light letters\".", "Then do \"Front\": one look at a parked car rules out half of the country.", "\"Old/new\" is the last step."]}
   ]
 };

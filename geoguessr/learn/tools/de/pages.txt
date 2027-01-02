@@ -5547,8 +5547,6 @@ country
 = Land
 countries
 = Länder
-flag
-= Flagge
 Africa
 = Afrika
 54 countries. Five regions of about ten each are easier than all at once.
@@ -5647,20 +5645,6 @@ The only two in South America.
 = Die einzigen zwei in Südamerika.
 Easy to get wrong
 = Leicht zu verwechseln
-Left, but it was never British.
-= Links, war aber nie britisch.
-Left, but it was never a colony.
-= Links, war aber nie eine Kolonie.
-Left, it was Dutch.
-= Links, war niederländisch.
-Left like all its neighbors, it was Portuguese.
-= Links wie alle Nachbarn, war portugiesisch.
-Right since 1970, but it was British.
-= Rechts seit 1970, war aber britisch.
-Right, unlike the islands to the south.
-= Rechts, anders als die Inseln im Süden.
-Left since 2009, before that it was right.
-= Links seit 2009, vorher rechts.
 Being British once is a good guess, but not always right. The U.S. Virgin Islands are the only part of the USA on the left.
 = Früher britisch heißt oft links, aber nicht immer. Die Amerikanischen Jungferninseln sind der einzige Teil der USA mit Linksverkehr.
 Where the game can take you
@@ -12539,7 +12523,32 @@ Australia. A bit more than a quarter of all countries drive on the left
 = Australien. In etwas mehr als einem Viertel aller Länder fährt man links
 Calistemon
 = Calistemon
-
+Click a country that fits.
+= Klick ein Land an, das passt.
+Left, never a colony
+= Links, nie eine Kolonie
+Japan and Thailand.
+= Japan und Thailand.
+Left, was Dutch
+= Links, war niederländisch
+Indonesia and Suriname.
+= Indonesien und Suriname.
+Left, was Portuguese
+= Links, war portugiesisch
+Mozambique, like all its neighbors.
+= Mosambik, wie alle Nachbarn.
+Left since 2009
+= Links seit 2009
+Samoa. Before that it was right.
+= Samoa. Davor war es rechts.
+Right, was British
+= Rechts, war britisch
+Myanmar, since 1970.
+= Myanmar, seit 1970.
+Right, never British
+= Rechts, nie britisch
+The Philippines. South of them it is the left.
+= Die Philippinen. Südlich davon ist es links.
 ## departments-france
 Regions of France
 = Regionen von Frankreich
@@ -14645,14 +14654,6 @@ Hawaii needs both.
 = Hawaii braucht beide.
 It depends on the year
 = Es kommt auf das Jahr an
-None since July 2020.
-= Keins mehr seit Juli 2020.
-None since August 2022.
-= Keins mehr seit August 2022.
-None since January 2025.
-= Keins mehr seit Januar 2025.
-Since July 2025 only with a holder in front.
-= Seit Juli 2025 nur mit Halterung vorn.
 Look at the date of the picture. Before that, these states had plates in front, too.
 = Achte auf das Datum des Bildes. Vorher hatten Autos dort auch vorn ein Kennzeichen.
 Start with \"Plates\" and the group \"Dark, with light letters\".
@@ -14677,7 +14678,24 @@ Old and new together
 = Alt und neu zusammen
 all old and new
 = alle alten und neuen
-
+Its rule for plates in front changed then. Click the state.
+= Damals hat sich die Regel für vorne geändert. Klick den Bundesstaat an.
+July 2020
+= Juli 2020
+Ohio: none since then.
+= Ohio: seitdem keins.
+August 2022
+= August 2022
+Alaska: none since then.
+= Alaska: seitdem keins.
+January 2025
+= Januar 2025
+Utah: none since then.
+= Utah: seitdem keins.
+July 2025
+= Juli 2025
+Idaho: since then only with a holder in front.
+= Idaho: seitdem nur noch mit Halterung vorne.
 ## country-codes-world
 Country codes: {part}
 = Länderkennungen: {part}

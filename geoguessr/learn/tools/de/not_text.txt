@@ -512,7 +512,7 @@ ws
 2x argentina-phone
 australia-clues
 2x brazil-phone
-2x brazil-states
+3x brazil-states
 2x britain-roads
 bulgaria-roads
 4x center
@@ -522,13 +522,15 @@ close
 croatia-phone
 czechia-phone
 denmark-roads
+ecuador-roads
 en
 estonia-roads
 3x evenodd
 8x find
 2x finland-roads
-3x france-departments
+4x france-departments
 france-phone
+germany-districts
 2x germany-phone
 2x germany-states
 greece-phone
@@ -537,7 +539,8 @@ hint2
 hsl({0} 68% 45%)
 hungary-roads
 iceland-roads
-3x indonesia-provinces
+indonesia-kabupaten
+4x indonesia-provinces
 ireland-roads
 2x italy-phone
 2x japan-phone
@@ -550,18 +553,20 @@ lesson
 live
 2x m-yes
 2x mexico-phone
-2x mexico-states
+3x mexico-states
 2x mixed
 mixed.road
 mode
 new-zealand-roads
-nigeria-states
+2x nigeria-states
 no
 nonzero
+norway-highways
 ok
 2x order
-2x peru-provinces
-3x philippines-provinces
+paraguay-roads
+3x peru-provinces
+4x philippines-provinces
 place
 2x poland-roads
 portugal-phone
@@ -569,17 +574,18 @@ quiz:{0}:{1}
 right
 3x road
 romania-phone
-2x russia-phone
+3x russia-phone
 save
 serbia-phone
 3x set
 2x share
 slovakia-phone
 slovenia-phone
+south-africa-highways
 2x south-africa-phone
 south-korea-phone
 2x spain-phone
-3x spain-provinces
+4x spain-provinces
 steps
 sweden-phone
 2x switzerland-cantons
@@ -589,14 +595,15 @@ thailand-roads
 2x turkey-phone
 two
 type
+usa-highways
 2x usa-phone
-usa-plates
-3x usa-states
+2x usa-plates
+4x usa-states
 2x vietnam-phone
 2x vietnam-phone-old
 2x vietnam-provinces
 2x view
-world
+2x world
 
 ## journey.js
 en
@@ -1416,23 +1423,23 @@ win
 2x #tb
 2x #tl
 2x #tn
-3x #tshow
+4x #tshow
 2x #tt
 #tx
 4x #ty
-5x #wr
+7x #wr
 #write
 5x .tbody
 .tfoot
-9x .tmsg
+12x .tmsg
 2x .wtip
-2x .wtop
+3x .wtop
 /From
 /To
 all
 2x area
 2x asked
-3x bad
+4x bad
 beforebegin
 beforeend
 dim
@@ -2324,17 +2331,20 @@ Tây Ninh
 3x Đà Nẵng
 
 ## plates-usa
-AK
+2x AK
 2x Alaska
+ID
 IN MI OH PA DE
 Idaho
 KS NM AZ UT
 Kansas
 Maine
 New Mexico
+OH
 OK AR LA MS AL GA FL SC NC TN KY WV
 Ohio
 Pennsylvania
+UT
 Utah
 Vermont
 
@@ -2533,13 +2543,18 @@ GT BZ SV HN NI CR PA
 GY SR
 GY SR BR PY UY AR
 HR BA RS ME XK AL MK GR BG RO CY
+ID SR
 IN PK BD LK MV NP BT
 IS NO SE FI DK EE LV LT
 JM BS BB TT AG DM GD KN LC VC
 JP
+JP TH
 MA DZ TN LY EG SD
+MM
 MM TH LA KH VN MY SG ID BN PH TL
 MR SN GM GW GN SL LR ML CI BF GH TG BJ NE NG CV
+MZ
+PH
 PK IN NP BT BD LK MV
 RU UA BY MD
 SS ET ER DJ SO KE UG RW BI TZ SC KM MG MU
@@ -2547,9 +2562,11 @@ TD CM CF GQ GA CG CD ST AO
 TH MY SG BN ID TL
 TR SY LB IL PS JO IQ IR SA YE OM AE QA BH KW
 TV KI NR MH FM PW WS TO
+WS
 ZA LS SZ BW NA ZW ZM MW MZ TZ KE UG MU SC
 ZM MW MZ ZW BW NA ZA LS SZ
 dlbciz
+2x flag
 2x side
 sv
 view

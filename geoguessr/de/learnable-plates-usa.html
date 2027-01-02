@@ -242,7 +242,7 @@ window.LEARN = {
     {g:"land"},
     {g:"blue", ch:"ähnliche"},
     {g:"white"},
-    {t:"Leicht zu verwechseln", en:"Easy to mix up", ask:"none", keys:["CT", "KY", "CA", "LA", "FL", "GA", "PA", "WV"], rows:{CT:"Oben blau.", KY:"Unten blau.", CA:"Rote Schreibschrift, in der Mitte nichts.", LA:"Rote Schreibschrift und ein Pelikan.", FL:"Zwei Orangen, grüne Schrift.", GA:"Ein Pfirsich, schwarze Schrift.", PA:"Oben blau, unten gelb.", WV:"Oben blau, unten weiß."}, html:`Vier Paare, die auf den ersten Blick gleich aussehen.`},
+    {t:"Leicht zu verwechseln", en:"Easy to mix up", keys:["CT", "KY", "CA", "LA", "FL", "GA", "PA", "WV"], rows:{CT:"Oben blau.", KY:"Unten blau.", CA:"Rote Schreibschrift, in der Mitte nichts.", LA:"Rote Schreibschrift und ein Pelikan.", FL:"Zwei Orangen, grüne Schrift.", GA:"Ein Pfirsich, schwarze Schrift.", PA:"Oben blau, unten gelb.", WV:"Oben blau, unten weiß."}, html:`Vier Paare, die auf den ersten Blick gleich aussehen.`},
     {t:"Alle Kennzeichen", en:"All plates", html:`Jetzt alle auf einmal. Was falsch war, kommt noch mal.`, ch:"alle"},
     {layer:"second", g:"new", ch:"alt und neu"},
     {layer:"second", g:"old"},
@@ -252,7 +252,8 @@ window.LEARN = {
       north:{n:"Von Indiana bis Delaware", k:"IN MI OH PA DE", h:208, t:"Nicht Illinois, New York, New Jersey und Maryland."},
       west:{n:"Von Kansas bis Arizona", k:"KS NM AZ UT", h:285, t:"Nicht Colorado, Nevada und Kalifornien."},
       alaska:{n:"Alaska", k:"AK", h:150, t:"Hawaii braucht beide."}}},
-    {layer:"front", t:"Es kommt auf das Jahr an", en:"It depends on the year", ask:"none", keys:["OH", "AK", "UT", "ID"], rows:{OH:"Keins mehr seit Juli 2020.", AK:"Keins mehr seit August 2022.", UT:"Keins mehr seit Januar 2025.", ID:"Seit Juli 2025 nur mit Halterung vorn."}, html:`Achte auf das Datum des Bildes. Vorher hatten Autos dort auch vorn ein Kennzeichen.`},
+    {layer:"front", t:"Es kommt auf das Jahr an", en:"It depends on the year", task:"Damals hat sich die Regel für vorne geändert. Klick den Bundesstaat an.", parts:{
+      a:{n:"Juli 2020", t:"Ohio: seitdem keins.", k:"OH", h:28}, b:{n:"August 2022", t:"Alaska: seitdem keins.", k:"AK", h:214}, c:{n:"Januar 2025", t:"Utah: seitdem keins.", k:"UT", h:150}, d:{n:"Juli 2025", t:"Idaho: seitdem nur noch mit Halterung vorne.", k:"ID", h:300}}, html:`Achte auf das Datum des Bildes. Vorher hatten Autos dort auch vorn ein Kennzeichen.`},
     {t:"Bereit für das Quiz", en:"Ready for the quiz", end:1, steps:["Beginne mit „Schilder“ und der Gruppe „Dunkel mit heller Schrift“.", "Dann kommt „Vorn“: Ein Blick auf ein parkendes Auto schließt das halbe Land aus.", "„Alt/neu“ ist der letzte Schritt."]}
   ]
 };
@@ -263,7 +264,7 @@ window.LEARN = {
   window.LEARN_DATA.base = {land:Object.values(D.plate.items).map(v => v.d).join("")}; // "Old/new": the other states
 }
 </script>
-<script src="../learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=26d193"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=1d5d22"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=227885"></script>
+<script src="../learn/geo/usa-states.js?v=2"></script><script src="learn/towns.js?v=26d193"></script><script src="learn/duel.js?v=5fdb9d"></script><script src="learn/round.js?v=4cd13d"></script><script src="learn/picker.js?v=28508f"></script><script src="learn/sync.js?v=fc2e37"></script><script src="learn/qr.js?v=e324ad"></script><script src="learn/float.js?v=988261"></script><script src="learn/live.js?v=1d5d22"></script><script src="learn/party.js?v=c8c4e0"></script><script src="learn/history.js?v=ac59b3"></script>
 <script src="learn/cosmetics.js?v=3ee290"></script><script src="learn/collection.js?v=059e81"></script><script src="learn/friends.js?v=b5781c"></script>
-<script>_de.names()</script><script src="learn/quiz.js?v=95c2d1"></script><script src="../learn/places/usa-plates.js?v=3"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=c9edaf"></script><script src="learn/look.js?v=7ac3ad"></script>
+<script>_de.names()</script><script src="learn/quiz.js?v=95c2d1"></script><script src="../learn/places/usa-plates.js?v=3"></script><script src="learn/mentions.js?v=14ca7a"></script><script src="learn/teach.js?v=16c55e"></script><script src="learn/look.js?v=7ac3ad"></script>
 </body></html>

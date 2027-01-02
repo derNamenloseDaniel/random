@@ -13,7 +13,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); 
     await p.evaluate(() => { const own = typeof L === "undefined"; window.T = { own,
       items: () => own ? REG[mode] : I, num: () => own || L.ask === "number", code: k => own ? k : L.ask === "number" ? codeOf(k) : I[k].n, name: k => own ? "" : I[k].n, type: k => T.num() ? String(T.code(k)).replace(/[/–].*/, "") : T.code(k), // what is written: one of several numbers, or the whole name
      
-      slides: () => C.lesson.map((s, n) => ({ n, layer: own ? s.zones || s.all === 3 ? "3" : "2" : s.layer || C.layers[0].id, write: own ? !!(s.keys || s.zones || s.all) : !!s.write, kind: own && s.zones ? "zones" : s.keys ? "keys" : s.pick ? "pick" : s.g ? "g" : "all", by: s.by || "" })),
+      slides: () => C.lesson.map((s, n) => ({ n, layer: own ? s.zones || s.all === 3 ? "3" : "2" : s.layer || C.layers[0].id, write: own ? !!(s.keys || s.zones || s.all) : !!s.write && !s.parts && !s.words, /* those are in parts_write_test.js */ kind: own && s.zones ? "zones" : s.keys ? "keys" : s.pick ? "pick" : s.g ? "g" : "all", by: s.by || "" })),
       state: () => { const t = lesson?.test; return t && { key: t.key, write: !!t.write, reveal: !!t.reveal, done: t.done, n: t.n, stage: t.stage, missed: [...t.missed], right: t.right || [t.key], other: Object.keys(own ? REG[mode] : I).filter(k => k !== t.key && (own || !I[k].skip) && !(t.right || []).includes(k) && lesson.on[own ? "includes" : "has"](k)) }; },
       dot: n => document.querySelector(`#teach [data-go="${n}"]`).className, saved: () => JSON.parse(localStorage.getItem(C.id + (own ? ".steps" : ".lesson")) || "{}"),
       text: s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d"),

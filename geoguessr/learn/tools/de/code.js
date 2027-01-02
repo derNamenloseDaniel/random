@@ -97,6 +97,7 @@ module.exports = { NOUNS, NAMES, PLACES, words,
   pages:{
     "phone-codes-argentina":[['"Patagonia":[', '"Patagonien":[']],
     "phone-codes-vietnam":[["alias:{", 'alias:{"Hạ-Long-Bucht":"Hạ Long", "Roten Flusses":"Red River", "Roten Fluss":"Red River", ']],
+    "world":[['thing:"flag"', 'thing:"Flagge"']], // by:"flag" of a slide is a key
     "provinces-vietnam":[[/m\[0\] === "[^"]*"/, 'm[0] === "Now in"'], ['.join(" and ")', '.join(" und ")']] // the names of the rows are ids
   },
   value(v, k, page) {

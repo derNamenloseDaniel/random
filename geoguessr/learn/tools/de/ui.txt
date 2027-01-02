@@ -298,6 +298,30 @@ is
 = ist
 {0}{1} marked in yellow. Click it to go on.
 = {0}{1} gelb markiert. Klick darauf, um weiterzumachen.
+These roads are marked on the map. Write one number that fits.
+= Diese Straßen sind auf der Karte markiert. Schreib eine Nummer, die passt.
+These areas are marked on the map. Write one number that fits.
+= Diese Gebiete sind auf der Karte markiert. Schreib eine Nummer, die passt.
+This {0} is marked on the map. Write its name.
+= {Der:0} ist auf der Karte markiert. Schreib den Namen.
+The {0} is marked on the map. Write its number.
+= {Der:0} ist auf der Karte markiert. Schreib die Nummer.
+Name
+= Name
+No road here has the number \u201c{0}\u201d. Write another one.
+= Die Nummer „{0}“ hat hier keine Straße. Schreib eine andere.
+is marked in yellow. {0}
+= ist gelb markiert. {0}
+Write one that fits to go on.
+= Schreib eine, die passt, um weiterzumachen.
+Write it to go on.
+= Schreib es, um weiterzumachen.
+The areas are marked, you write a number that fits. This chapter needs both.
+= Die Gebiete sind markiert, du schreibst eine Nummer, die passt. Dieses Kapitel braucht beides.
+The {0} is marked, you write its name. This chapter needs both.
+= {Der:0} ist markiert, du schreibst den Namen. Dieses Kapitel braucht beides.
+The {0} is marked, you write its number. This chapter needs both.
+= {Der:0} ist markiert, du schreibst die Nummer. Dieses Kapitel braucht beides.
 ## live.js
 /party
 = /party
@@ -6512,3 +6536,8 @@ Mbabane
 = Mbabane
 Brussels|Antwerpen|Brugge|Gent|Mons|Liège|Hasselt|Arlon|Namur|Leuven|Wavre
 = Brüssel|Antwerpen|Brugge|Gent|Mons|Lüttich|Hasselt|Arlon|Namur|Leuven|Wavre
+## history.js
+Lessons: parts and roads are written, too
+= Lektionen: Teile und Straßen werden auch geschrieben
+What a slide explains, you can now try right there: the first digit of Russia, the parts of the USA, the numbers of the roads. First you click, then you write.
+= Was eine Folie erklärt, übst du jetzt gleich dort: die erste Ziffer in Russland, die Teile der USA, die Nummern der Straßen. Erst klickst du, dann schreibst du.
