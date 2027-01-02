@@ -106,13 +106,26 @@ window.streakUp = Q => { const n = Q.streak; if (n === Q.cheered) return; Q.chee
 /* a wrong click: a short line leads from there to the right place. at: places on the map, the nearest one counts. Nothing when the map has to move first */
 let tapAt = null; addEventListener("pointerup", e => { tapAt = e.target.closest?.("#map") ? [e.clientX, e.clientY, performance.now()] : null; }, true);
 window.leadTo = at => {
-  const from = tapAt; tapAt = null; if (!from || performance.now() - from[2] > 400 || atRest() || !at.length) return;
+  const from = tapAt; tapAt = null; leadTo.from = null; if (!from || performance.now() - from[2] > 400 || atRest() || !at.length) return; leadTo.from = from;
   const spot = () => { const m = view.getScreenCTM(); return at.map(([x, y]) => [x * m.a + m.e, y * m.d + m.f]).sort((a, b) => Math.hypot(a[0] - from[0], a[1] - from[1]) - Math.hypot(b[0] - from[0], b[1] - from[1]))[0]; }, was = spot();
   setTimeout(() => {
     const to = spot(), box = document.querySelector("#map").getBoundingClientRect(), d = Math.hypot(to[0] - from[0], to[1] - from[1]); if (Math.hypot(to[0] - was[0], to[1] - was[1]) > 2 || d < 26 || to[0] < box.left || to[0] > box.right || to[1] < box.top || to[1] > box.bottom) return;
     document.querySelector("#lead")?.remove(); const e = document.createElement("div"); e.id = "lead"; e.setAttribute("aria-hidden", "true"); e.style.cssText = `left:${from[0]}px;top:${from[1]}px;transform:rotate(${Math.atan2(to[1] - from[1], to[0] - from[0])}rad)`; e.innerHTML = `<i style="width:${d}px"></i><b style="left:${d}px"></b>`; document.body.append(e);
     const off = () => { e.remove(); for (const k of ["wheel", "pointerdown", "keydown"]) removeEventListener(k, off, true); }; for (const k of ["wheel", "pointerdown", "keydown"]) addEventListener(k, off, {capture:true, passive:true}); setTimeout(off, 1500); // the map may move now
   }, 60);
+};
+/* the place of the magnifier on the map, both quizzes: beside the area `r`, where it covers nothing that has to be seen. Free of everything as large as possible, otherwise where it covers least.
+   o: {W, H: size of the map, sizes, ar: width by height, r, cy, things: buttons and answers, names: [[box, dot or null, weight]] (the name of a country beside it may rather be covered than a town), line: [from, to] of `leadTo`, pts: other areas, each: how much one of them counts, all: up to this size it may stand anywhere} */
+window.lensPlace = ({W, H, sizes, ar, r, cy = (r[1] + r[3]) / 2, things, names = [], line, pts, each, all}) => {
+  const g = 16, cx = (r[0] + r[2]) / 2, mid = (r[1] + r[3]) / 2, way = [], put = (v, n) => Math.max(8, Math.min(n - 8, v)); let best = null; if (line) { const [[a, b], [c, d]] = line, n = Math.ceil(Math.hypot(c - a, d - b) / 6); for (let i = 0; i <= n; i++) way.push([a + (c - a) * i / n, b + (d - b) * i / n]); }
+  for (const max of sizes) {
+    const w = Math.round(ar > 1 ? max : max * ar), h = Math.round(w / ar), bw = w + 4, bh = h + 4, far = max <= all ? Array.from({length:14}, (_, i) => i / 13) : []; let got = null;
+    const over = (x, y, t) => Math.max(0, Math.min(x + bw, t[2]) - Math.max(x, t[0])) * Math.max(0, Math.min(y + bh, t[3]) - Math.max(y, t[1])), holds = (x, y, [u, v], m = 0) => u > x - m && u < x + bw + m && v > y - m && v < y + bh + m;
+    const look = (x, y, more) => { x = put(x, W - bw); y = put(y, H - bh); const hit = over(x, y, r) * 1e3 + things.reduce((s, t) => s + over(x, y, t), 0) * 8 + names.reduce((s, [b, dot, n = 4]) => s + over(x, y, [b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2]) * n + (dot && holds(x, y, dot, 6) ? 3e3 : 0), 0) + way.filter(q => holds(x, y, q, 5)).length * 400, c = hit * 100 + pts.filter(q => holds(x, y, q)).length * each + more; if (!got || c < got.c) got = {c, x, y, w, h, hit}; };
+    [r[2] + g, r[0] - g - bw, cx - bw / 2].forEach((x, i) => [cy - bh / 2, r[1] - g - bh, r[3] + g].forEach((y, j) => look(x, y, i * 9 + j * 5))); if (got.hit) for (const i of far) for (const j of far) { const x = 8 + i * (W - bw - 16), y = 8 + j * (H - bh - 16); look(x, y, 30 + Math.hypot(x + bw / 2 - cx, y + bh / 2 - mid) / 9); }
+    if (!best || got.hit < best.hit) best = got; if (!got.hit) break;
+  }
+  return best;
 };
 /* a number that was just earned counts up. The text is right from the start, the movement comes on top */
 window.countUp = (e, from = 0) => {

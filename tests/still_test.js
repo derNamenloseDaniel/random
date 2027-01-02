@@ -9,7 +9,7 @@ const SEE = () => { // what is written on the map: names = everything to go by, 
   window.see = () => {
     const svg = document.querySelector("#map"), key = new Map(typeof main === "undefined" ? [] : [...main.pool].map(([k, g]) => [g, k])), names = [], own = [], all = typeof main === "undefined" ? svg.querySelectorAll("text") : main.over.querySelectorAll("text,image,.sh"), r = svg.getBoundingClientRect();
     for (const e of all) { if (e.closest(".sh") && !e.classList.contains("sh") || !e.getClientRects().length || getComputedStyle(e).visibility === "hidden") continue; const g = e.closest("g"), k = key.get(e.parentNode) || key.get(g) || "", b = e.getBoundingClientRect(), m = e.getScreenCTM(), at = a => +(e.getAttribute(a) || 0);
-      if (b.right < r.left || b.left > r.right || b.bottom < r.top || b.top > r.bottom) continue; const d = e.tagName === "text" ? b.height * .22 : 2, o = {t:e.dataset?.n || e.textContent || k, x:m.a * at("x") + m.e, y:m.d * at("y") + m.f, told:e.classList.contains("told"), c:e.getAttribute("class"), b:[b.left + 1.5, b.top + d, b.right - 1.5, b.bottom - d]};
+      if (b.right < r.left || b.left > r.right || b.bottom < r.top || b.top > r.bottom) continue; const d = e.tagName === "text" ? b.height * .22 : 2, o = {t:e.dataset?.n || e.textContent || k, x:m.a * at("x") + m.e, y:m.d * at("y") + m.f, told:e.classList.contains("told"), aside:!!(g?.aside || e.aside) /* it makes room for the magnifier as long as that is there */, c:e.getAttribute("class"), b:[b.left + 1.5, b.top + d, b.right - 1.5, b.bottom - d]};
       const mine = typeof main === "undefined" ? /\blab\b/.test(o.c) : /^[ntisl]/.test(k) && !/\bfar\b/.test(o.c); if (mine) own.push({...o, k:k || e.dataset.of}); else names.push(o); }
     return {names, own, view:[V.x, V.y, V.s].map(v => v.toFixed(3)).join()};
   };
@@ -26,7 +26,7 @@ const SEE = () => { // what is written on the map: names = everything to go by, 
       for (const road of roads ? [false, true] : [false]) for (const zoom of [false, true]) {
         const r = await p.evaluate(async (road, zoom) => {
           setRoad(road); begin(); await frames(); if (zoom) { for (let i = 0; i < 3; i++) document.querySelector("#zi").click(); await new Promise(r => setTimeout(r, 450)); } await frames();
-          let from = see(), place = {}, moved = 0, looks = 0; const bad = {gone:new Set(), fresh:new Set(), on:new Set(), jump:new Set()}, start = from.names.length, same = (a, b) => a.t === b.t && Math.abs(a.x - b.x) < .8 && Math.abs(a.y - b.y) < .8, hit = (a, b) => a.b[0] < b.b[2] && a.b[2] > b.b[0] && a.b[1] < b.b[3] && a.b[3] > b.b[1];
+          let from = see(), place = {}, moved = 0, looks = 0; const bad = {gone:new Set(), fresh:new Set(), on:new Set(), jump:new Set()}, start = from.names.length, same = (a, b) => a.t === b.t && (a.aside || b.aside) || a.t === b.t && Math.abs(a.x - b.x) < .8 && Math.abs(a.y - b.y) < .8, hit = (a, b) => a.b[0] < b.b[2] && a.b[2] > b.b[0] && a.b[1] < b.b[3] && a.b[3] > b.b[1];
           const look = what => { if (!live()) return; const now = see(); looks++; if (now.view !== from.view) { moved++; from = now; place = {}; return; } // the map went to an answer outside of the view: a new start
             for (const a of from.names) if (!a.told && !now.names.some(b => same(a, b))) bad.gone.add(`${a.t} (${what})`); for (const b of now.names) if (!b.told && !from.names.some(a => same(a, b)) ) bad.fresh.add(`${b.t} (${what})`);
             for (const a of now.own) for (const b of now.names) if (hit(a, b)) bad.on.add(`${a.t} on ${b.t} (${what})`);
